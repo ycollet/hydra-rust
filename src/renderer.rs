@@ -312,7 +312,7 @@ impl ShaderRenderer {
         .expect("default shader must compile");
         let slot0 = Some(resolve_program_state(&gl, default_program));
 
-        Self {
+        let mut renderer = Self {
             snapshot: RenderSnapshot {
                 parameter_values: [0.0; crate::parameters::MAX_PARAMETERS],
                 targets,
@@ -334,7 +334,9 @@ impl ShaderRenderer {
             shader_sources: [Some(shader::DEFAULT_SHADER.into()), None, None, None],
             pass_sources: Vec::new(),
             parameters: Vec::new(),
-        }
+        };
+        renderer.clear_buffers([true; NUM_BUFFERS]);
+        renderer
     }
 
     pub fn ping(&self) -> &Arc<AtomicBool> {
@@ -454,6 +456,7 @@ impl ShaderRenderer {
         for cursor in &self.snapshot.extended.cursor {
             cursor.store(0, Ordering::Relaxed);
         }
+        self.clear_buffers([true; NUM_BUFFERS]);
     }
 
     pub fn ensure_resolution_checked(&mut self, width: u32, height: u32) -> Result<(), String> {
@@ -1271,6 +1274,32 @@ pub fn render_output_preview(
         return Err("Invalid output preview index or viewport".into());
     }
     unsafe {
+        if snapshot.programs[output].is_none() {
+            let scissor_enabled = gl.is_enabled(glow::SCISSOR_TEST);
+            let mut scissor = [0; 4];
+            let mut mask = [0; 4];
+            gl.get_parameter_i32_slice(glow::SCISSOR_BOX, &mut scissor);
+            gl.get_parameter_i32_slice(glow::COLOR_WRITEMASK, &mut mask);
+            let mut clip = viewport;
+            if scissor_enabled {
+                for axis in 0..2 {
+                    let end = (viewport[axis] + viewport[axis + 2])
+                        .min(scissor[axis] + scissor[axis + 2]);
+                    clip[axis] = viewport[axis].max(scissor[axis]);
+                    clip[axis + 2] = (end - clip[axis]).max(0);
+                }
+            }
+            gl.enable(glow::SCISSOR_TEST);
+            gl.scissor(clip[0], clip[1], clip[2], clip[3]);
+            gl.color_mask(true, true, true, true);
+            gl.clear_buffer_f32_slice(glow::COLOR, 0, &[0.0, 0.0, 0.0, 1.0]);
+            gl.color_mask(mask[0] != 0, mask[1] != 0, mask[2] != 0, mask[3] != 0);
+            gl.scissor(scissor[0], scissor[1], scissor[2], scissor[3]);
+            if !scissor_enabled {
+                gl.disable(glow::SCISSOR_TEST);
+            }
+            return Ok(());
+        }
         // Blitting avoids sharing shader and vertex state with the surrounding menu.
         // Multisampled destinations cannot accept scaled blits.
         if gl.get_parameter_i32(glow::SAMPLES) == 0 {

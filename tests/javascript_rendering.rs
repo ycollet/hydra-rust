@@ -366,6 +366,90 @@ fn live_parameters_and_previews_preserve_programs_feedback_and_graphics_state() 
             }
         }
         gl.disable(glow::SCISSOR_TEST);
+        for clipped in [false, true] {
+            gl.clear(glow::COLOR_BUFFER_BIT);
+            gl.scissor(3, 1, 2, 4);
+            if clipped {
+                gl.enable(glow::SCISSOR_TEST);
+            }
+            gl.color_mask(false, true, false, false);
+            let before = GL_CALLS.with_borrow(Clone::clone);
+            let ping = renderer.ping().load(Ordering::Relaxed);
+            hydra_rust::renderer::render_output_preview(
+                &gl,
+                &renderer.snapshot(),
+                renderer.ping(),
+                1,
+                [2, 2, 4, 4],
+            )
+            .unwrap();
+            let after = GL_CALLS.with_borrow(Clone::clone);
+            assert_eq!(after.readbacks, before.readbacks);
+            assert_eq!(after.programs, before.programs);
+            assert_eq!(after.textures, before.textures);
+            assert_eq!(renderer.ping().load(Ordering::Relaxed), ping);
+            assert_eq!(gl.is_enabled(glow::SCISSOR_TEST), clipped);
+            let mut scissor = [0; 4];
+            let mut mask = [0; 4];
+            gl.get_parameter_i32_slice(glow::SCISSOR_BOX, &mut scissor);
+            gl.get_parameter_i32_slice(glow::COLOR_WRITEMASK, &mut mask);
+            assert_eq!(scissor, [3, 1, 2, 4]);
+            assert_eq!(mask, [0, 1, 0, 0]);
+            gl.read_pixels(
+                0,
+                0,
+                8,
+                8,
+                glow::RGBA,
+                glow::UNSIGNED_BYTE,
+                glow::PixelPackData::Slice(Some(&mut pixels)),
+            );
+            for y in 0..8 {
+                for x in 0..8 {
+                    let inside = (2..6).contains(&x)
+                        && (2..6).contains(&y)
+                        && (!clipped || ((3..5).contains(&x) && y < 5));
+                    let expected = if inside {
+                        [0, 0, 0, 255]
+                    } else {
+                        [0, 255, 0, 255]
+                    };
+                    assert_eq!(&pixels[(y * 8 + x) * 4..][..4], &expected);
+                }
+            }
+            gl.color_mask(true, true, true, true);
+            gl.disable(glow::SCISSOR_TEST);
+        }
+        let feedback =
+            hydra_rust::eval("src(o1).out(o0);src(o1).out(o1);src(o2).out(o2);src(o3).out(o3)")
+                .unwrap();
+        assert!(renderer.compile_result_atomic(&feedback).is_empty());
+        for _ in 0..2 {
+            render_multipass(
+                &gl,
+                &renderer.snapshot(),
+                renderer.ping(),
+                uniforms([0.0; 128]),
+            );
+            assert_eq!(pixel(), [0, 255, 0, 255]);
+        }
+        renderer.ensure_resolution_checked(10, 10).unwrap();
+        for _ in 0..2 {
+            let mut resized_uniforms = uniforms([0.0; 128]);
+            resized_uniforms.resolution = [10.0; 2];
+            render_multipass(&gl, &renderer.snapshot(), renderer.ping(), resized_uniforms);
+            for output in 0..4 {
+                hydra_rust::renderer::render_output_preview(
+                    &gl,
+                    &renderer.snapshot(),
+                    renderer.ping(),
+                    output,
+                    [0, 0, 8, 8],
+                )
+                .unwrap();
+                assert_eq!(pixel(), [0; 4]);
+            }
+        }
         assert_eq!(gl.get_error(), glow::NO_ERROR);
         drop(renderer);
         gl.delete_sampler(sampler);

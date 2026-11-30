@@ -423,6 +423,8 @@ Expand **Output previews** in the sidebar to see `o0`, `o1`, `o2`, and `o3`.
 Previews retain each output's aspect ratio and match the main display's orientation.
 They sample existing textures without reading pixels back to the processor.
 They do not rerun sketch shaders, advance feedback, or allocate separate render targets.
+Outputs without an active shader show black previews.
+Their stored images remain available for feedback when you switch scenes.
 
 ```javascript
 osc(parameter("Frequency",12,1,40)).out(o0)
