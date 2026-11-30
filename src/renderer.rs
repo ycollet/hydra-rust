@@ -147,6 +147,7 @@ impl ProgramState {
 struct BufferTarget {
     fbo: [glow::Framebuffer; 2],
     texture: [glow::Texture; 2],
+    resolution: [u32; 2],
 }
 
 #[derive(Clone)]
@@ -421,7 +422,8 @@ impl ShaderRenderer {
             .unwrap()
             .destroy(&self.gl);
         unsafe {
-            for target in &self.snapshot.targets {
+            for target in &mut self.snapshot.targets {
+                target.resolution = self.resolution;
                 for i in 0..2 {
                     self.gl
                         .bind_texture(glow::TEXTURE_2D, Some(target.texture[i]));
@@ -1080,6 +1082,7 @@ fn create_buffer_target(gl: &glow::Context, resolution: [u32; 2]) -> BufferTarge
         BufferTarget {
             fbo: [fbos[0].unwrap(), fbos[1].unwrap()],
             texture: [textures[0].unwrap(), textures[1].unwrap()],
+            resolution,
         }
     }
 }
@@ -1268,6 +1271,32 @@ pub fn render_output_preview(
         return Err("Invalid output preview index or viewport".into());
     }
     unsafe {
+        // Blitting avoids sharing shader and vertex state with the surrounding menu.
+        // Multisampled destinations cannot accept scaled blits.
+        if gl.get_parameter_i32(glow::SAMPLES) == 0 {
+            let previous_read = gl.get_parameter_i32(glow::READ_FRAMEBUFFER_BINDING);
+            let latest = 1 - ping.load(Ordering::Relaxed) as usize;
+            let target = &snapshot.targets[output];
+            let [width, height] = target.resolution.map(|value| value as i32);
+            gl.bind_framebuffer(glow::READ_FRAMEBUFFER, Some(target.fbo[latest]));
+            gl.blit_framebuffer(
+                0,
+                height,
+                width,
+                0,
+                viewport[0],
+                viewport[1],
+                viewport[0] + viewport[2],
+                viewport[1] + viewport[3],
+                glow::COLOR_BUFFER_BIT,
+                glow::LINEAR,
+            );
+            gl.bind_framebuffer(
+                glow::READ_FRAMEBUFFER,
+                std::num::NonZeroU32::new(previous_read as u32).map(glow::NativeFramebuffer),
+            );
+            return Ok(());
+        }
         let mut previous_viewport = [0; 4];
         gl.get_parameter_i32_slice(glow::VIEWPORT, &mut previous_viewport);
         let program = gl.get_parameter_i32(glow::CURRENT_PROGRAM);

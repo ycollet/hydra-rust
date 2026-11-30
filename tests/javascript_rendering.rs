@@ -303,6 +303,69 @@ fn live_parameters_and_previews_preserve_programs_feedback_and_graphics_state() 
             uniforms([0.0; 128]),
         );
         assert!((pixel()[0] as i32 - 51).abs() <= 1);
+        let ramp = hydra_rust::eval(
+            "setFunction({name:'previewRamp',type:'src',inputs:[],glsl:'return vec4(st.y,0.0,0.0,1.0);'});previewRamp().out()",
+        ).unwrap();
+        assert!(renderer.compile_result_atomic(&ramp).is_empty());
+        render_multipass(
+            &gl,
+            &renderer.snapshot(),
+            renderer.ping(),
+            uniforms([0.0; 128]),
+        );
+        gl.clear_color(0.0, 1.0, 0.0, 1.0);
+        gl.clear(glow::COLOR_BUFFER_BIT);
+        gl.enable(glow::SCISSOR_TEST);
+        gl.scissor(2, 2, 2, 4);
+        gl.bind_framebuffer(glow::READ_FRAMEBUFFER, None);
+        let before = GL_CALLS.with_borrow(Clone::clone);
+        hydra_rust::renderer::render_output_preview(
+            &gl,
+            &renderer.snapshot(),
+            renderer.ping(),
+            0,
+            [2, 2, 4, 4],
+        )
+        .unwrap();
+        let after = GL_CALLS.with_borrow(Clone::clone);
+        assert_eq!(after.readbacks, before.readbacks);
+        assert_eq!(after.programs, before.programs);
+        assert_eq!(after.textures, before.textures);
+        assert_eq!(gl.get_parameter_i32(glow::READ_FRAMEBUFFER_BINDING), 0);
+        assert_eq!(
+            gl.get_parameter_i32(glow::DRAW_FRAMEBUFFER_BINDING),
+            target.0.get() as i32
+        );
+        let mut scissor = [0; 4];
+        gl.get_parameter_i32_slice(glow::SCISSOR_BOX, &mut scissor);
+        assert_eq!(scissor, [2, 2, 2, 4]);
+        assert!(gl.is_enabled(glow::SCISSOR_TEST));
+        gl.bind_framebuffer(glow::READ_FRAMEBUFFER, Some(target));
+        let mut pixels = [0; 8 * 8 * 4];
+        gl.read_pixels(
+            0,
+            0,
+            8,
+            8,
+            glow::RGBA,
+            glow::UNSIGNED_BYTE,
+            glow::PixelPackData::Slice(Some(&mut pixels)),
+        );
+        for (x, y, expected) in [
+            (2, 2, [223, 0, 0]),
+            (2, 5, [32, 0, 0]),
+            (4, 2, [0, 255, 0]),
+            (1, 2, [0, 255, 0]),
+        ] {
+            let actual = &pixels[(y * 8 + x) * 4..][..3];
+            for channel in 0..3 {
+                assert!(
+                    (actual[channel] as i32 - expected[channel]).abs() <= 1,
+                    "({x},{y}): {actual:?}"
+                );
+            }
+        }
+        gl.disable(glow::SCISSOR_TEST);
         assert_eq!(gl.get_error(), glow::NO_ERROR);
         drop(renderer);
         gl.delete_sampler(sampler);
