@@ -86,10 +86,21 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         hydra_rust::audio::AudioManager::new()
     };
 
+    let icon = image::load_from_memory_with_format(
+        include_bytes!("../../../assets/hydra.png"),
+        image::ImageFormat::Png,
+    )?
+    .into_rgba8();
+    let icon = egui::IconData {
+        width: icon.width(),
+        height: icon.height(),
+        rgba: icon.into_raw(),
+    };
     let options = eframe::NativeOptions {
         renderer: eframe::Renderer::Glow,
         viewport: egui::ViewportBuilder::default()
             .with_title("Hydra")
+            .with_icon(icon)
             .with_maximized(true)
             .with_min_inner_size([400.0, 300.0]),
         ..Default::default()
