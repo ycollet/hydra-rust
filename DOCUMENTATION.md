@@ -23,6 +23,7 @@ chains implicitly write to `o0`; an explicit `.out()` is also valid.
 - [Audio onset and beat reactivity](#audio-onset-and-beat-reactivity)
 - [Modulation toolkit](#modulation-toolkit)
 - [Performance workspace](#performance-workspace)
+- [Built-in help](#built-in-help)
 - [Keyboard shortcuts](#keyboard-shortcuts)
 - [Scene banks](#scene-banks)
 - [Feature-gated functions](#feature-gated-functions)
@@ -446,12 +447,27 @@ Dedicated modulation controls, feedback-preserving file hot reload, and export j
 For example, automatic reload after editing a file externally is not part of this workspace yet.
 Load [the Rhai workspace example](examples/extensions/workspace.hydra) or [the JavaScript workspace example](examples/javascript/extensions/workspace.js).
 
+## Built-in help
+
+Press **F1**, or open the sidebar and click **Help (F1)**.
+The standalone application opens a searchable, offline language reference.
+Search function names, arguments, descriptions, or examples.
+For example, search `osc frequency` to find the oscillator and its default frequency.
+Choose a category to narrow the results.
+Choose **Guides** for language differences, native extensions, and optional feature requirements.
+For example, open **JavaScript scripting** for callback and module syntax.
+Click **Copy example** to copy code without running it or replacing your sketch.
+The reference uses the documentation bundled with your application build.
+Official documentation links open your browser and require internet access.
+Press **F1** again, or close the help window, to dismiss it.
+
 ## Keyboard shortcuts
 
 The `Enter`-based shortcuts mirror [upstream Hydra](https://github.com/hydra-synth/hydra)'s own CodeMirror keymap (`Ctrl/Cmd+Enter`/`Alt+Enter`/`Ctrl/Cmd+Shift+Enter` for eval line/block/all); `Ctrl/Cmd+Alt+Enter` (eval selection) is specific to this native port, since upstream's `Ctrl/Cmd+Shift+Enter` slot was needed for "eval all" instead.
 
 | Shortcut | Action |
 |----------|--------|
+| `F1` | Open or close the offline language reference |
 | `Ctrl/Cmd + Enter` | Evaluate only the line the cursor is on |
 | `Alt + Enter` | Evaluate the current "block": the contiguous run of non-blank lines around the cursor, stopping at the first blank line (or file boundary) above/below |
 | `Ctrl/Cmd + Shift + Enter` | Evaluate the whole sketch |

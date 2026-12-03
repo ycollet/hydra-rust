@@ -48,6 +48,7 @@ use hydra_rust::video::VideoManager;
 use crate::highlight::HydraHighlighter;
 
 mod editor;
+mod help;
 mod storage;
 mod workspace;
 
@@ -116,6 +117,7 @@ pub fn open_nsm() -> std::io::Result<Option<ManagedSession>> {
 }
 
 pub struct HydraApp {
+    help: help::Help,
     parameters: Vec<Parameter>,
     parameter_values: ParameterValues,
     evaluation_id: u64,
@@ -308,6 +310,7 @@ impl HydraApp {
             editor_visible: true,
             editor_opacity: 1.0,
             sidebar_open: false,
+            help: help::Help::default(),
             current_file: session.current_file,
             pending_confirmation: false,
             pending_screenshot: false,
@@ -1236,6 +1239,9 @@ impl HydraApp {
             .show(ctx, |ui| {
                 egui::ScrollArea::vertical().show(ui, |ui| {
                     ui.heading("Options");
+                    if ui.button("Help (F1)").clicked() {
+                        self.help.open = true;
+                    }
                     ui.add_space(8.0);
                     #[cfg(feature = "javascript")]
                     {
@@ -1801,6 +1807,9 @@ impl eframe::App for HydraApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         self.poll_evaluation();
         self.paint_background(ctx);
+        if ctx.input_mut(|input| input.consume_key(egui::Modifiers::NONE, egui::Key::F1)) {
+            self.help.open = !self.help.open;
+        }
 
         // Keep the active slot's persisted content in sync with the
         // editor's live code every frame - otherwise recalling a
@@ -1967,6 +1976,7 @@ impl eframe::App for HydraApp {
         }
 
         self.show_editor(ctx);
+        self.help.show(ctx, self.javascript);
         self.show_error_toast(ctx);
         self.show_pending_confirmation_banner(ctx);
         #[cfg(feature = "audio")]
