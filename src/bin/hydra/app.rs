@@ -1807,9 +1807,7 @@ impl eframe::App for HydraApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         self.poll_evaluation();
         self.paint_background(ctx);
-        if ctx.input_mut(|input| input.consume_key(egui::Modifiers::NONE, egui::Key::F1)) {
-            self.help.open = !self.help.open;
-        }
+        self.help.handle_shortcuts(ctx);
 
         // Keep the active slot's persisted content in sync with the
         // editor's live code every frame - otherwise recalling a

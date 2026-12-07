@@ -30,6 +30,7 @@ impl Entry {
 
 pub(super) struct Help {
     pub open: bool,
+    was_open: bool,
     query: String,
     category: String,
     selected: Option<usize>,
@@ -40,6 +41,7 @@ impl Default for Help {
     fn default() -> Self {
         Self {
             open: false,
+            was_open: false,
             query: String::new(),
             category: "All".into(),
             selected: None,
@@ -174,10 +176,23 @@ fn document(ui: &mut egui::Ui, body: &str) {
 }
 
 impl Help {
+    pub fn handle_shortcuts(&mut self, ctx: &egui::Context) {
+        if ctx.input_mut(|input| input.consume_key(egui::Modifiers::NONE, egui::Key::F1)) {
+            self.open = !self.open;
+        }
+        if self.open
+            && ctx.input_mut(|input| input.consume_key(egui::Modifiers::NONE, egui::Key::Escape))
+        {
+            self.open = false;
+        }
+    }
+
     pub fn show(&mut self, ctx: &egui::Context, javascript: bool) {
         if !self.open {
+            self.was_open = false;
             return;
         }
+        let focus_search = !self.was_open;
         if self.entries.is_empty() {
             self.entries = entries(DOCUMENTATION);
         }
@@ -188,7 +203,13 @@ impl Help {
             .show(ctx, |ui| {
                 ui.horizontal(|ui| {
                     ui.label("Search");
-                    ui.text_edit_singleline(&mut self.query);
+                    let search = ui.add(
+                        egui::TextEdit::singleline(&mut self.query)
+                            .id_salt("help_search"),
+                    );
+                    if focus_search {
+                        search.request_focus();
+                    }
                     if ui.button("Clear").clicked() {
                         self.query.clear();
                     }
@@ -245,12 +266,62 @@ impl Help {
                     });
                 });
             });
+        self.was_open = self.open;
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn opening_focuses_search_and_escape_closes_help() {
+        let ctx = egui::Context::default();
+        let mut help = Help {
+            open: true,
+            ..Default::default()
+        };
+        let _ = ctx.run(Default::default(), |ctx| help.show(ctx, false));
+        let search = ctx.memory(|memory| memory.focused()).unwrap();
+        let _ = ctx.run(
+            egui::RawInput {
+                events: vec![egui::Event::Text("osc".into())],
+                ..Default::default()
+            },
+            |ctx| help.show(ctx, false),
+        );
+        assert_eq!(help.query, "osc");
+        ctx.memory_mut(|memory| memory.surrender_focus(search));
+        let _ = ctx.run(Default::default(), |ctx| help.show(ctx, false));
+        assert!(!ctx.memory(|memory| memory.has_focus(search)));
+
+        for key in [egui::Key::Escape, egui::Key::F1] {
+            let _ = ctx.run(
+                egui::RawInput {
+                    events: vec![egui::Event::Key {
+                        key,
+                        physical_key: None,
+                        pressed: true,
+                        repeat: false,
+                        modifiers: egui::Modifiers::NONE,
+                    }],
+                    ..Default::default()
+                },
+                |ctx| {
+                    help.handle_shortcuts(ctx);
+                    assert!(!ctx.input(|input| input.key_pressed(key)));
+                    help.show(ctx, false);
+                },
+            );
+            if key == egui::Key::Escape {
+                assert!(!help.open);
+            } else {
+                assert!(help.open);
+                assert!(ctx.memory(|memory| memory.has_focus(search)));
+                assert_eq!(help.query, "osc");
+            }
+        }
+    }
 
     #[test]
     fn reference_extracts_definitions_and_ignores_tables_inside_examples() {

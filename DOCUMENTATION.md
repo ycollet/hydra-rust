@@ -450,6 +450,7 @@ Load [the Rhai workspace example](examples/extensions/workspace.hydra) or [the J
 ## Built-in help
 
 Press **F1**, or open the sidebar and click **Help (F1)**.
+The search bar receives keyboard focus when you open help.
 The standalone application opens a searchable, offline language reference.
 Search function names, arguments, descriptions, or examples.
 For example, search `osc frequency` to find the oscillator and its default frequency.
@@ -459,7 +460,7 @@ For example, open **JavaScript scripting** for callback and module syntax.
 Click **Copy example** to copy code without running it or replacing your sketch.
 The reference uses the documentation bundled with your application build.
 Official documentation links open your browser and require internet access.
-Press **F1** again, or close the help window, to dismiss it.
+Press **Esc** or **F1**, or close the help window, to dismiss it.
 
 ## Keyboard shortcuts
 
@@ -468,6 +469,7 @@ The `Enter`-based shortcuts mirror [upstream Hydra](https://github.com/hydra-syn
 | Shortcut | Action |
 |----------|--------|
 | `F1` | Open or close the offline language reference |
+| `Esc` | Close the offline language reference when open |
 | `Ctrl/Cmd + Enter` | Evaluate only the line the cursor is on |
 | `Alt + Enter` | Evaluate the current "block": the contiguous run of non-blank lines around the cursor, stopping at the first blank line (or file boundary) above/below |
 | `Ctrl/Cmd + Shift + Enter` | Evaluate the whole sketch |
