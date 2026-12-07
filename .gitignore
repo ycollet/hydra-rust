@@ -23,5 +23,6 @@ CLAUDE.md
 
 # Third-party sketch corpus (CC BY-NC-SA, not project code)
 /sketches/
+/examples/gallery/
 check_corpus_failures.json
 sketches_failures*.json

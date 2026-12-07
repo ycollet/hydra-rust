@@ -9,7 +9,7 @@ and are NOT part of this repository - this script re-downloads them into a
 gitignored directory instead.
 
 Usage:
-    python3 scripts/fetch_corpus.py [output-dir]   # default: ./sketches
+    python3 scripts/fetch_corpus.py [output-dir]   # default: ./examples/gallery
 """
 import base64
 import json
@@ -33,7 +33,7 @@ def safe_filename(sketch_id: str) -> str:
 
 
 def main():
-    out_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("sketches")
+    out_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("examples/gallery")
     out_dir.mkdir(parents=True, exist_ok=True)
 
     print(f"fetching {API_URL} ...")
@@ -57,6 +57,10 @@ def main():
 
         fname = safe_filename(sketch_id)
         (out_dir / f"{fname}.hydra").write_text(code, encoding="utf-8")
+        metadata = {key: value for key, value in entry.items() if key != "code"}
+        (out_dir / f"{fname}.json").write_text(
+            json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
         ok += 1
 
     print(f"wrote {ok} .hydra files to {out_dir}/ ({failed} skipped: empty/undecodable)")

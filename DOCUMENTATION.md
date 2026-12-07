@@ -24,6 +24,7 @@ chains implicitly write to `o0`; an explicit `.out()` is also valid.
 - [Modulation toolkit](#modulation-toolkit)
 - [Performance workspace](#performance-workspace)
 - [Built-in help](#built-in-help)
+- [Script gallery](#script-gallery)
 - [Keyboard shortcuts](#keyboard-shortcuts)
 - [Scene banks](#scene-banks)
 - [Feature-gated functions](#feature-gated-functions)
@@ -461,6 +462,33 @@ Click **Copy example** to copy code without running it or replacing your sketch.
 The reference uses the documentation bundled with your application build.
 Official documentation links open your browser and require internet access.
 Press **Esc** or **F1**, or close the help window, to dismiss it.
+
+## Script gallery
+
+- Press **Tab** to open the sidebar, then click **Script gallery...**.
+- Search filenames and select a script.
+- Read its matching JSON metadata, including the sketch identifier, date, and parent when available.
+- Click **Load into editor**, then evaluate explicitly when ready.
+
+Loading replaces the editor text but does not run the script or overwrite its gallery file.
+Save your current script before loading another one.
+For example, select `example.hydra` to display information from `example.json`.
+Scripts without metadata remain loadable.
+The browser reports unreadable scripts and invalid metadata.
+Community scripts may require browser APIs or optional build features.
+The gallery uses your current language mode for `.hydra` files.
+Files ending in `.js` or `.mjs` select JavaScript mode.
+Choose **Refresh** after adding scripts, or **Choose folder** to browse another gallery.
+The default directory is `examples/gallery`.
+Downloaded community scripts stay outside Git and are not bundled with the executable.
+
+```bash
+python3 scripts/fetch_corpus.py
+```
+
+The fetch command saves script files and matching JSON metadata.
+The browser reads metadata only when you select a script.
+It lists scripts in the selected folder, without scanning subfolders.
 
 ## Keyboard shortcuts
 
@@ -1673,11 +1701,11 @@ syntax error, etc.) and writes the full per-file failure list to JSON.
 
 The sketches themselves are **not** part of this repository (they're
 third-party, user-submitted, CC BY-NC-SA-licensed content — see
-`sketches/` in `.gitignore`). Fetch a fresh copy of the public
+`examples/gallery/` in `.gitignore`). Fetch a fresh copy of the public
 [hydra-synth](https://hydra.ojack.xyz/) sketch database instead:
 
 ```bash
-python3 scripts/fetch_corpus.py          # downloads into ./sketches
+python3 scripts/fetch_corpus.py          # downloads into ./examples/gallery
 ```
 
 Then run the harness against it (built with `--release` and every feature,
@@ -1685,7 +1713,7 @@ so `a.fft[...]`/`initCam(...)`/`initImage(...)`/`note(...)`-style sketches
 don't fail just because those functions aren't registered):
 
 ```bash
-cargo run --release --features webcam,audio,image_url,midi,osc,video,stream --example check_corpus -- sketches
+cargo run --release --features webcam,audio,image_url,midi,osc,video,stream --example check_corpus -- examples/gallery
 ```
 
 This prints an ok/failed count and the top failure buckets, and writes

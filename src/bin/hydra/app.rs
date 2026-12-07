@@ -48,6 +48,7 @@ use hydra_rust::video::VideoManager;
 use crate::highlight::HydraHighlighter;
 
 mod editor;
+mod gallery;
 mod help;
 mod storage;
 mod workspace;
@@ -117,6 +118,7 @@ pub fn open_nsm() -> std::io::Result<Option<ManagedSession>> {
 }
 
 pub struct HydraApp {
+    gallery: gallery::Gallery,
     help: help::Help,
     parameters: Vec<Parameter>,
     parameter_values: ParameterValues,
@@ -154,7 +156,7 @@ pub struct HydraApp {
     editor_opacity: f32,
     sidebar_open: bool,
     current_file: Option<PathBuf>,
-    /// True while a file opened via a CLI argument is sitting in the editor
+    /// True while a file opened from the gallery or command line is sitting in the editor
     /// without having been run yet. Unlike the restored previous session
     /// (the user's own code, already run by them before), a freshly-opened
     /// file could be from an untrusted source (e.g. shared online) -
@@ -311,6 +313,7 @@ impl HydraApp {
             editor_opacity: 1.0,
             sidebar_open: false,
             help: help::Help::default(),
+            gallery: gallery::Gallery::default(),
             current_file: session.current_file,
             pending_confirmation: false,
             pending_screenshot: false,
@@ -1242,6 +1245,9 @@ impl HydraApp {
                     if ui.button("Help (F1)").clicked() {
                         self.help.open = true;
                     }
+                    if ui.button("Script gallery...").clicked() {
+                        self.gallery.open = true;
+                    }
                     ui.add_space(8.0);
                     #[cfg(feature = "javascript")]
                     {
@@ -1460,7 +1466,7 @@ impl HydraApp {
     }
 
     /// Persistent (non-fading, unlike `show_error_toast`) banner shown
-    /// while a file opened via a CLI argument hasn't been explicitly run
+    /// while a gallery or command-line file hasn't been explicitly run
     /// yet - see the `pending_confirmation` field doc comment.
     fn show_pending_confirmation_banner(&self, ctx: &egui::Context) {
         if !self.pending_confirmation {
@@ -1975,6 +1981,14 @@ impl eframe::App for HydraApp {
 
         self.show_editor(ctx);
         self.help.show(ctx, self.javascript);
+        if let Some(script) = self.gallery.show(ctx, self.javascript) {
+            self.code = script.code;
+            self.javascript = script.javascript;
+            self.javascript_module = script.module;
+            self.current_file = None;
+            self.active_slot = None;
+            self.pending_confirmation = !self.code.is_empty();
+        }
         self.show_error_toast(ctx);
         self.show_pending_confirmation_banner(ctx);
         #[cfg(feature = "audio")]
