@@ -466,7 +466,7 @@ Press **Esc** or **F1**, or close the help window, to dismiss it.
 ## Script gallery
 
 - Press **Tab** to open the sidebar, then click **Script gallery...**.
-- Search filenames and select a script.
+- Search filenames or code and select a script.
 - Read its matching JSON metadata, including the sketch identifier, date, and parent when available.
 - Click **Load into editor**, then evaluate explicitly when ready.
 
@@ -474,11 +474,14 @@ Loading replaces the editor text but does not run the script or overwrite its ga
 Save your current script before loading another one.
 For example, select `example.hydra` to display information from `example.json`.
 Scripts without metadata remain loadable.
+The code appears below `sketch_id`, or above the metadata when no identifier exists.
+For example, search `modulate` to find scripts containing that command.
+Search ignores letter case and matches every word across the filename and code.
 The browser reports unreadable scripts and invalid metadata.
 Community scripts may require browser APIs or optional build features.
 The gallery uses your current language mode for `.hydra` files.
 Files ending in `.js` or `.mjs` select JavaScript mode.
-Choose **Refresh** after adding scripts, or **Choose folder** to browse another gallery.
+Choose **Refresh** after adding or editing scripts, or **Choose folder** to browse another gallery.
 The default directory is `examples/gallery`.
 The repository includes community scripts and metadata, but the executable does not embed them.
 Their original licenses remain separate from the project's license.
@@ -490,6 +493,7 @@ python3 scripts/fetch_corpus.py
 
 The fetch command saves script files and matching JSON metadata.
 The browser reads metadata only when you select a script.
+It indexes code in the background when opening or refreshing the gallery.
 It lists scripts in the selected folder, without scanning subfolders.
 
 ## Keyboard shortcuts

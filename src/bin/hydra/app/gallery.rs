@@ -10,6 +10,7 @@ struct Entry {
     path: PathBuf,
     name: String,
     search: String,
+    code: Result<String, String>,
 }
 
 pub(super) struct LoadedScript {
@@ -74,10 +75,17 @@ fn scan(directory: &Path) -> Result<Vec<Entry>, String> {
             continue;
         }
         let name = file.file_name().to_string_lossy().into_owned();
+        let code = read_text(&path, MAX_SCRIPT_BYTES);
+        let mut search = name.to_lowercase();
+        if let Ok(code) = &code {
+            search.push('\n');
+            search.push_str(&code.to_lowercase());
+        }
         entries.push(Entry {
             path,
-            search: name.to_lowercase(),
+            search,
             name,
+            code,
         });
     }
     entries.sort_by(|left, right| left.name.cmp(&right.name));
@@ -170,7 +178,17 @@ impl Gallery {
         };
         self.receiver = None;
         match result {
-            Ok(entries) => self.entries = entries,
+            Ok(entries) => {
+                let unreadable = entries.iter().filter(|entry| entry.code.is_err()).count();
+                if unreadable > 0 {
+                    let error = format!(
+                        "{unreadable} scripts could not be indexed. Select them to see the read error."
+                    );
+                    log::error!("{error}");
+                    self.error = Some(error);
+                }
+                self.entries = entries;
+            }
             Err(error) => {
                 log::error!("{error}");
                 self.error = Some(error);
@@ -234,7 +252,7 @@ impl Gallery {
                 });
                 ui.label(self.directory.display().to_string());
                 ui.horizontal(|ui| {
-                    ui.label("Search filenames");
+                    ui.label("Search names and code");
                     if ui.text_edit_singleline(&mut self.query).changed() {
                         self.filter();
                     }
@@ -244,7 +262,7 @@ impl Gallery {
                     ui.colored_label(egui::Color32::RED, error);
                 }
                 if self.receiver.is_some() {
-                    ui.label("Reading gallery...");
+                    ui.label("Reading and indexing gallery code...");
                 } else if self.entries.is_empty() && self.error.is_none() {
                     ui.label("No scripts found. Choose a folder or run scripts/fetch_corpus.py.");
                 }
@@ -281,9 +299,24 @@ impl Gallery {
                                 }
                             }
                             ui.separator();
+                            if let Ok(Some(fields)) = &self.metadata
+                                && let Some(value) = fields.get("sketch_id")
+                            {
+                                ui.strong("sketch_id");
+                                ui.label(value.as_str().map_or_else(|| value.to_string(), str::to_owned));
+                                ui.add_space(4.0);
+                            }
+                            ui.strong("Code");
+                            match &entry.code {
+                                Ok(code) => {
+                                    ui.add(egui::Label::new(egui::RichText::new(code).monospace()).wrap().selectable(true));
+                                }
+                                Err(error) => { ui.colored_label(egui::Color32::RED, error); }
+                            }
+                            ui.add_space(8.0);
                             match &self.metadata {
                                 Ok(Some(fields)) => {
-                                    for (key, value) in fields {
+                                    for (key, value) in fields.iter().filter(|(key, _)| key.as_str() != "sketch_id") {
                                         ui.strong(key);
                                         let text = match value {
                                             serde_json::Value::String(text) => text.clone(),
@@ -375,6 +408,33 @@ mod tests {
     }
 
     #[test]
+    fn code_search_combines_filename_and_content_and_keeps_read_errors_visible() {
+        let fixture = Fixture::new();
+        let code = "osc().modulate(noise()).out()";
+        std::fs::write(fixture.0.join("Alpha.hydra"), code).unwrap();
+        std::fs::write(fixture.0.join("beta.hydra"), "solid().out()").unwrap();
+        std::fs::write(fixture.0.join("broken.hydra"), [0xff]).unwrap();
+        let mut gallery = Gallery {
+            entries: scan(&fixture.0).unwrap(),
+            query: "ALPHA MODULATE".into(),
+            ..Default::default()
+        };
+        gallery.filter();
+        assert_eq!(gallery.filtered, [0]);
+        assert_eq!(gallery.entries[0].code.as_ref().unwrap(), code);
+        gallery.query = "modulate".into();
+        gallery.filter();
+        assert_eq!(gallery.filtered, [0]);
+        gallery.query = "modulate solid".into();
+        gallery.filter();
+        assert!(gallery.filtered.is_empty());
+        gallery.query = "broken".into();
+        gallery.filter();
+        assert_eq!(gallery.filtered, [2]);
+        assert!(gallery.entries[2].code.is_err());
+    }
+
+    #[test]
     fn filename_filter_is_case_insensitive_and_clears_hidden_selection() {
         let mut gallery = Gallery {
             entries: vec![
@@ -382,11 +442,13 @@ mod tests {
                     path: "Alpha.hydra".into(),
                     name: "Alpha.hydra".into(),
                     search: "alpha.hydra".into(),
+                    code: Ok(String::new()),
                 },
                 Entry {
                     path: "beta.js".into(),
                     name: "beta.js".into(),
                     search: "beta.js".into(),
+                    code: Ok(String::new()),
                 },
             ],
             query: "ALPHA hydra".into(),
