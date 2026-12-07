@@ -496,6 +496,31 @@ The browser reads metadata only when you select a script.
 It indexes code in the background when opening or refreshing the gallery.
 It lists scripts in the selected folder, without scanning subfolders.
 
+### Gallery licensing
+
+Gallery scripts come from third-party contributors to the [public Hydra sketch database](https://api.hydrasynth.xyz/sketches).
+The project's GNU Affero General Public License does not relicense these scripts or their metadata.
+Check each script's comments and matching JSON file for author, source, and license information.
+Missing metadata or license notices do not grant unrestricted reuse.
+
+Some scripts declare **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International**, abbreviated **CC BY-NC-SA 4.0**.
+For scripts under that license:
+
+- Keep supplied author credits, source links, and license notices.
+- Link to the license and identify your changes when sharing modified versions.
+- Use the material only for noncommercial purposes, unless you obtain separate permission.
+- Share adaptations under the same license, or a license Creative Commons identifies as compatible.
+- Do not impose legal or technical restrictions that remove permissions the license grants.
+
+For example, retain the original attribution when sharing a modified script, and add a note describing your changes.
+Do not assume a paid performance or commercial distribution is permitted.
+Check the applicable terms and obtain additional permission when necessary.
+Different scripts may carry different licenses; check each one before reuse.
+
+See the [license summary](https://creativecommons.org/licenses/by-nc-sa/4.0/) and [full legal terms](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en).
+The [gallery notices](examples/gallery/README.md) provide additional provenance information.
+This overview does not replace the applicable license terms.
+
 ## Keyboard shortcuts
 
 The `Enter`-based shortcuts mirror [upstream Hydra](https://github.com/hydra-synth/hydra)'s own CodeMirror keymap (`Ctrl/Cmd+Enter`/`Alt+Enter`/`Ctrl/Cmd+Shift+Enter` for eval line/block/all); `Ctrl/Cmd+Alt+Enter` (eval selection) is specific to this native port, since upstream's `Ctrl/Cmd+Shift+Enter` slot was needed for "eval all" instead.
