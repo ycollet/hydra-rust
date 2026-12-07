@@ -1446,21 +1446,28 @@ impl HydraApp {
                         );
                     }
                     ui.add_space(4.0);
-                    ui.small("Tab — toggle this panel");
-                    ui.small("Ctrl+Enter — evaluate line");
-                    ui.small("Alt+Enter — evaluate block");
-                    ui.small("Ctrl+Shift+Enter — evaluate all");
-                    ui.small("Ctrl+Alt+Enter — evaluate selection");
-                    ui.small("Ctrl+Shift+H — toggle editor");
-                    ui.small("Ctrl+S — save");
-                    ui.small("Ctrl+O — open");
-                    ui.small("Ctrl+P / Ctrl+Shift+S — screenshot");
-                    ui.small("Ctrl+/ — toggle comment");
-                    ui.small("Ctrl+Shift+F — format code");
-                    ui.small("Alt+0-9/A-F — recall slot");
-                    ui.small("Alt+Shift+0-9/A-F — save slot");
-                    ui.small("Alt+←/→ — cycle bank");
-                    ui.small("Alt+X / Alt+I — export/import bank");
+                    ui.scope(|ui| {
+                        if let Some(font) =
+                            ui.style_mut().text_styles.get_mut(&egui::TextStyle::Small)
+                        {
+                            font.size += 2.0;
+                        }
+                        ui.small("Tab — toggle this panel");
+                        ui.small("Ctrl+Enter — evaluate line");
+                        ui.small("Alt+Enter — evaluate block");
+                        ui.small("Ctrl+Shift+Enter — evaluate all");
+                        ui.small("Ctrl+Alt+Enter — evaluate selection");
+                        ui.small("Ctrl+Shift+H — toggle editor");
+                        ui.small("Ctrl+S — save");
+                        ui.small("Ctrl+O — open");
+                        ui.small("Ctrl+P / Ctrl+Shift+S — screenshot");
+                        ui.small("Ctrl+/ — toggle comment");
+                        ui.small("Ctrl+Shift+F — format code");
+                        ui.small("Alt+0-9/A-F — recall slot");
+                        ui.small("Alt+Shift+0-9/A-F — save slot");
+                        ui.small("Alt+Left/Right — cycle bank");
+                        ui.small("Alt+X / Alt+I — export/import bank");
+                    });
                 });
             });
     }
