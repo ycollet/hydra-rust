@@ -1,0 +1,8 @@
+//hey wtf you didnt make ts!! i did (youll never know who made this)
+//no liscence
+osc(10,0.4,0.4)
+.modulateKaleid(osc(2),-0.2).modulate(noise(2,0.2),0.3).posterize(9)
+.modulateScrollX(voronoi(5,0.3,0.3),0.5,0)
+.pixelate(600,600)
+.colorama(-0.1)
+.hue(() => Math.sin(time)).out(o0)

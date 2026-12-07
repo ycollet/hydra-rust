@@ -1,0 +1,19 @@
+// by @laguirrepop
+// http://github.com/luis11011
+
+osc(30, .05)
+  .thresh(.75,.5)
+  .color(0,1,0)
+  .rotate(.6)
+  .modulate(noise(2.3,.2654), .05)
+  .add( 
+    osc(30, -.2)
+  	.thresh(.7,.55)
+    .color(1,0,0)
+    .modulate(noise(2.5,.27), .05)
+  )
+  .modulate(noise(2,.25), .05)
+  .thresh(.70,.15)
+  .color(2,0,.33).invert()
+  .contrast(1.9).brightness(-0.45).color(.9,.925,.9)
+  .out();

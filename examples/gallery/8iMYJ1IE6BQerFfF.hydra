@@ -1,0 +1,8 @@
+src(o0)
+	.shift(0.005,0.02,0.03).scrollX(0.02)
+	.rotate(0.35)
+	.add(osc([2.5])).scale(0.8)
+	.blend(o0,0.02)
+	.out(o0)
+
+speed=.5

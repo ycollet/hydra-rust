@@ -1,0 +1,26 @@
+// ANA G
+shape(176.109, () => a.fft[0] * 0.1)
+  .modulate(osc(98, 1))
+  .colorama(3)
+  .scale(-5)
+  .out(o0)
+
+shape(4, () => a.fft[0] * 1.8)
+  .modulateRotate(osc(98, 1))
+  .colorama(3)
+  //repeat(5)
+  .out(o1)
+
+shape(3, () => a.fft[0] * 0.761)
+  .modulateRotate(osc(98, 1))
+  .colorama(3)
+  //.repeat(5)
+  .out(o2)
+
+src(o2) .blend(o0) .blend(o1) . saturate(2) .out(o3) 
+
+
+render()
+
+
+a.show();

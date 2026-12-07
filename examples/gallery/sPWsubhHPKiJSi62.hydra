@@ -1,0 +1,10 @@
+
+ 
+noise(300,0.3) 
+  .luma (1, 0.7)
+  .contrast (7)
+  .pixelate (100, 1)
+  .scrollY (0.1, 10)
+  .mask(noise(),1000,0.1).invert( ({time}) => time*0.001 )
+  .mask(noise(250,1).modulateHue(osc(0.1,10,0.7),100000))
+  .out ()

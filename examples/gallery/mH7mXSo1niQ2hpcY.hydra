@@ -1,0 +1,8 @@
+s1.initCam()
+voronoi(0.3,0.73)
+.diff(s1).luma()
+
+  .modulate(o0)
+.blend(osc(2,0.1,2).saturate(0.5),0.2)
+.blend(o0,0.9)
+  .out()

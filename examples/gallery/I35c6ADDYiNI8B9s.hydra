@@ -1,0 +1,5 @@
+// Interactive Media Design
+// 21/02/2025
+// Anabel Miryana
+
+shape(6,0.5,0.65).colorama(() =>Math.sin(time/2,5)).brightness(0.1).repeat(2,2).scale(6).repeat(6,6, () => Math.sin(time/2), () => Math.sin(time/2)).out()

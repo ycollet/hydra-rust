@@ -1,0 +1,11 @@
+//Based on Snakes
+//by @SocietyOnSoma
+
+osc(30,0.1,0.7)
+.blend(osc(110,0.1,0.1).rotate(1,0.2),10)
+.luma(4)
+  .blend(osc(3000,-0.2,200),40)
+
+.rotate(0.3,0.0007)
+
+.out()

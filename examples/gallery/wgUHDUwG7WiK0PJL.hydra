@@ -1,0 +1,6 @@
+//cellphone by LaraVictory 
+noise(5,1.353).thresh(0.3,0.12).diff(o3,0.2).out(o1)
+gradient([0.3,0.5,3]).diff(o0).blend(o1).out(o2)
+voronoi(33,3,30,40).rotate(12,0.3,0).modulateScale(o2,0.3).color(-3,3,0).brightness(3).out(o0)
+shape(35,0.3,2).invert(({time})=>Math.sin(time)*10).out(o2)
+render(o3)

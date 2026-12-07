@@ -1,0 +1,7 @@
+// www.twoforlarry.com
+// !!!!! USE audio !!!!! //
+var s = ()=> a.fft[2]*50;
+shape([2,4].smooth()).scroll(-5,2,.25,.125).rotate(1.57,0).modulate(o2,1).out(o1)
+noise(s,1).brightness(.4).contrast(1).kaleid([4,5,8].smooth()).out(o2)
+osc([10,40,100,50],.1,({time}) => Math.sin(time/10) * 100).kaleid([2,8].smooth()).diff(o1).out(o3)
+src(o3).kaleid(8).repeat(2,2).rotate(0,.5).mult(o1,1).color([0,.5,1].smooth(),[.5,1,0].smooth(),[1,0,.5].smooth()).saturate([2,4].smooth()).out(o0)

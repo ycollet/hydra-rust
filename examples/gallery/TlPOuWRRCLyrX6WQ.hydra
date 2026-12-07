@@ -1,0 +1,24 @@
+
+speed = 0.65
+
+osc(8, 0.08, 1.2)
+  .color(0.35, 0.25, 0.9)
+  .rotate(() => time * 0.05)
+  .kaleid(5)
+  .modulate(
+    noise(3, 0.12).scale(1.2),
+    0.18
+  )
+  .blend(
+    osc(15, 0.03, 0.8)
+      .color(0.9, 0.55, 0.2)
+      .rotate(() => -time * 0.04)
+      .kaleid(6),
+    0.35
+  )
+  .contrast(1.25)
+  .saturate(1.4)
+  .out(o0)
+
+render(o0)
+

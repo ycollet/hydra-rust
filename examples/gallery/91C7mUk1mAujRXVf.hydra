@@ -1,0 +1,2 @@
+shape(4,0.7).add(src(o1).scrollX(0.01),-1).out(o1)
+osc(10,0,1).mask(o1).out(o0)

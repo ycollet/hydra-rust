@@ -1,0 +1,50 @@
+osc(20, 0.1, [300].smooth().fast(0.02))
+.modulateScale(osc(5,0.1,0.1)
+               .kaleid(60)
+               .rotate([Math.PI/-2, Math.PI/2].smooth().fast(0.1))
+               , [0.5,0].smooth())
+.kaleid(60)
+.mask(shape(4)
+      .rotate(0.1,0.1)
+      .modulateScale(osc(10))
+      .scale(1.5)
+     )
+.mult(src(s0)
+     .invert()
+      .scale([1,2].smooth())
+     )
+.modulate(src(o0), [-0.3, -0.1,0,0,0,0.3,0.1].smooth(0.3).fast(0.25))
+.modulate(src(o0), 0.1)
+.blend(src(o0), 0.9)
+.diff(src(o2).luma([-0.5,0,0.5].smooth().fast(0.5)))
+.modulate(src(o2)
+          .rotate(0.1,0.1) 
+          .kaleid(600),
+          [-0.6,0.1,0.6].smooth(0.01), 0.01)
+.modulateScale(src(o2), [0,0.1].smooth())
+.mult(src(o2)
+      .thresh()
+      //.contrast([0.5,1.1].smooth().fast(0.15))
+      //.saturate([1,0.5].smooth().fast(0.15))
+      .invert()
+     )
+.diff(src(o2))
+  .out(o0)
+
+osc().out(o1)
+
+noise(2,0.5)
+  .thresh()
+  .blend(src(o2), [0,0.9].smooth())
+  .kaleid([30,60].smooth().fast(0.000001))
+  .out(o2)
+
+shape(3).out(o3)
+
+render(o0)
+
+
+
+
+
+

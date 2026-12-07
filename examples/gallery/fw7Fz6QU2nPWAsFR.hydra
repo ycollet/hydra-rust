@@ -1,0 +1,13 @@
+
+//PNW-0 by ndr
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-noise.js")
+
+osc(8, 0.08, 2).color(3, 0.1, 2)
+	.mult(osc(20, 0.01, 0).pixelate(90, 90)).repeat(2, 2).rotate(0.5)
+	osc(30, 0.02, 0).color(3, 0.1, 2).mult(osc(8).pixelate(709, 700)).modulate(o0, 0.2)
+	.rotate(-0.1,0.1)
+	.modulate(warp(.1, .1, 9, 200))
+	.blend(shape(20).repeat(30000,30000).scrollX(2, 2).scrollY(2,2).rotate(.002, .002), .25)
+
+.out()

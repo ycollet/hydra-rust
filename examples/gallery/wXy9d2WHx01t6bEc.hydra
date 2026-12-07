@@ -1,0 +1,42 @@
+
+await loadScript("https://cdn.jsdelivr.net/gh/atfornes/Hydra-strudel-extension@latest/hydra-strudel.js")
+await initHydraStrudel()
+
+
+await loadScript("https://cdn.jsdelivr.net/gh/Scrawlink/scrawlink-extension@latest/scripts/hydra-extension/hydra-scrawlink.js")
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Dreamy Diamond
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+osc(7, -0.125)
+	.modulate(voronoi(1))
+	.diff(voronoi(1)
+		.mult(gradient(-1)
+			.luma(0.125)))
+	.luma(0.008)
+	.add(shape(7, 0.5)
+		.mult(voronoi(10, 2)
+			.blend(o0)
+			.diff(gradient(1))
+			.modulate(voronoi())))
+	.scrollY(-0.1)
+	.scrollX(0.125)
+	.blend(o0)
+	.blend(o0)
+	.out();s0.initCam()
+
+src(s0)
+  .blend(o0, 0.85)
+  .scale(1.01)
+  .rotate(0.002)
+  .out(o0)
+s0.initCam()
+
+src(s0)
+  .blend(o0, 0.85)
+  .scale(1.01)
+  .rotate(0.002)
+  .out(o0)
+
+

@@ -1,0 +1,4 @@
+(async() => {
+    osc(10,0.1, ({time}) => Math.sin(time/10) * 100 ).kaleid(5).kaleid(2).contrast( ({time}) => Math.sin(time) * 6.4 ) .layer(osc(100).rotate(3.25).luma(0.5, 0.3).color(1,2,3))
+  .out(o0)
+})().catch(err=>log(err.message,"log-error"))

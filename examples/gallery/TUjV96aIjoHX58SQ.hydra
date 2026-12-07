@@ -1,0 +1,16 @@
+
+
+
+
+
+shape(999, 1, 5)
+	.brightness(() => Math.random() * 0.0015)
+.color(20,0.258,0.489)
+	.modulatePixelate(noise(0.1,0.1), 100)
+	.modulateKaleid(osc(11, 0.5, 0), 50)
+	.modulate(noise(() => Math.sin(time/10)*50 , () => Math.sin(time/2)/500 ))
+	
+	.saturate(0.5)
+	.out()
+
+speed= 100

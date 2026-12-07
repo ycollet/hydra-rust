@@ -1,0 +1,11 @@
+//r4sjunior
+s0.initCam()
+osc(20, 0.5, 1.2)
+  .color(1.5, 1.2, 0.8)
+  .modulate(noise(10, 0.3).rotate(0.3))
+  .blend(src(s0).contrast(1.4).pixelate(80, 60), 0.4)
+  .modulateRotate(osc(3, 0.3), 0.3)
+  .kaleid(1)
+  .out(o0)
+render(o0)
+

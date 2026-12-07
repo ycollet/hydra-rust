@@ -1,0 +1,17 @@
+// Hydra — warm tropical palette (§7), oscillator interference modulated by fft,
+// colorama drift on percussion energy, kaleidoscope on the chorus accents
+osc(() => 8 + a.fft[0] * 14, 0.06, () => 1 + a.fft[2] * 0.6)
+  .modulate(noise(2, 0.08).rotate(() => time * 0.04), () => 0.18 + a.fft[1] * 0.12)
+  .kaleid(() => 4 + Math.floor(a.fft[3] * 5))
+  .colorama(() => 0.04 + a.fft[1] * 0.18)
+  .add(
+    src(o0)
+      .scale(() => 0.992 + a.fft[0] * 0.03)
+      .rotate(() => time * 0.012),
+    0.78
+  )
+  .color(1.05, 0.6, 0.32)
+  .saturate(1.6)
+  .contrast(1.35)
+  .brightness(-0.02)
+  .out()

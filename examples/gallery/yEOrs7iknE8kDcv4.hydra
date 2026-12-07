@@ -1,0 +1,16 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+hydraText.font = "serif"
+hydraText.lineWidth = "132%"
+str = " desp3rtame! veni hacia mi "
+solid(1,.2,80)
+.color(0.0015,1,0,3)
+  .color(0.5,8,-59,)
+  .scale(() => Math.sin(time)+1*2)
+  .repeat(() => Math.sin(time)*10)
+  .modulateKaleid(o0)
+	.mult(src(o0).scale(1.02).colorama(-3,.02,-15))
+	.blend(text(str))
+	.mult(strokeText(str).modulateScale(noise(1,1), 5.4))
+	.out()
+speed=5.0

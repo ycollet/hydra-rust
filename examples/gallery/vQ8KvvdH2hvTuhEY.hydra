@@ -1,0 +1,30 @@
+render(o0)
+setResolution(1920,1080)
+
+// Inicializa cámara y audio
+s0.initCam()
+a.show()
+
+let audio = () => a.fft[0]*0.3 // sensibilidad
+
+// base dinámica con ruido + kaleid
+noise(100)
+  .colorama(0.1 + audio()/3)
+  .posterize(2 + audio()*2)
+  .kaleid(15)
+  .mask(
+    shape(25, 25).modulateScale(noise(100.5, 0.5))
+  )
+  .mask(shape(400, 1, 2.125))
+  .modulateScale(osc(6 + audio()*5, 0.125, 0.05).kaleid(50))
+  .mult(osc(20, 0.05, 2.4).kaleid(50), 0.25)
+  .scale(0.5 + audio()/2, 0.65, 0.5)
+  .modulate(noise(0.5 + audio()/2))
+  .saturate(6 + audio()*2)
+  .posterize(10, 0.2)
+  .scale(1.5)
+  // 🔹 en lugar de poner la cámara “debajo”, la integramos modulando el ruido
+  .modulate(src(s0).contrast(3).brightness(-0.5), 0.3 + audio()/3)
+  // 🔹 la cámara también tiñe los colores
+  .mult(src(s0).colorama(0.2 + audio()/4), 0.3 + audio()/5)
+  .out(o0)

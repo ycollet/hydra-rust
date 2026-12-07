@@ -1,0 +1,24 @@
+// I was trying to use Hydra to visually teach myself Javascript, and this monstrosity was the result.
+// Keep hitting the arrow, and it will keep doing random visualizations.
+// Also, try using the "//" at the beginning of the effects lines to take things in and out of the code for added diversity.
+// Thirdly, play with the random values. =)888888
+// Lunarsight = way too caffeinated this evening. (Er, morning? It's really late here.)
+// http://www.alonetone.com/AMUC
+var n1 = Math.random() * 45.334;
+var n2 = Math.random() * 4.917;
+var n3 = Math.random() * 11.147;
+var n4 = Math.random() * 7.164;
+var p1 = Math.random() * 1841.52;
+var rot1 = Math.random() * 17.274;
+var rot2 = Math.random() * 16.157;
+var c1 = Math.random() * 0.485;
+var c2 = Math.random() * 1.43;
+var c3 = Math.random() * 1.626;
+var crama1 = Math.random() * 0.826;
+var maxsides = 95.343;
+var k1 = Math.random() * maxsides;
+var v1 = Math.random() * 15;
+var v2 = Math.random() * 1;
+var v3 = Math.random() * 1;
+noise(n1, n2).modulateKaleid(voronoi(v1, v2, v3), k1).posterize(p1, 1.189).modulateRotate(noise(n3, n4), rot1, rot2).colorama(crama1).out();
+// .color(c1,c2,c3)

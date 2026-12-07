@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by faacia
+// https://www.nayoung-lee.com
+
+osc(5,0.125).colorama(1)
+  .luma(0.125).add(shape(1,0.5).luma(2).diff(gradient(1)))
+  .diff(osc(5,0.125)).blend(o0).color(100*Math.sin(10),3*Math.sin(10),15*Math.sin(10))
+  .out()

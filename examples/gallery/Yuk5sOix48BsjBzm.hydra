@@ -1,0 +1,15 @@
+s0.initImage("https://cdn.discordapp.com/attachments/739885917472292907/1101373892251103262/00156-2432559753.png")
+s1.initImage("https://cdn.discordapp.com/attachments/739885917472292907/1101370485478010910/00116-3286918774.png")
+
+hush()
+src(o0)
+.layer(src(s0).modulateScale(s1,.25)
+       .scale(2,1,1,()=>Math.sin(time/8)/2+.5,()=>Math.cos(time/8)/2+.5)
+       .scrollX(()=>Math.sin(time/16)/2.25)
+       .mask(shape(4,1,0).scale(1,1/width,1,.5)))
+.modulate(gradient().brightness(-.5).pixelate(2,1).color(1,0),-8/width)
+.out()
+
+
+
+render(o0)

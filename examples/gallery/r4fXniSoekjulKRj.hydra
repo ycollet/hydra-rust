@@ -1,0 +1,11 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// osc(100, 0.01, 1.1)
+// noise(6,1)
+// voronoi(30, 2, 9.9)
+// solid(0,0,1)
+// gradient(2).repeat(5,3,0.5,0.5).rotate(1, 0.6).kalied(6)

@@ -1,0 +1,29 @@
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-color.js")
+
+// === Configurable Loop Settings ===
+let loopDuration = 10 // seconds
+let loopTime = () => Math.sin(time * (2 * Math.PI / loopDuration)) // smooth sine-based loop
+
+// === Background: rich blue, subtle flow ===
+osc(4, 0.03, 0.2)
+  .colorama(0.2)
+  .saturate(0.4)
+  .color(0.2, 0.4, 2)  // Boosted blue
+  .brightness(0.15)
+  .scrollX(() => loopTime() * 0.02)
+  .scrollY(() => loopTime() * 0.015)
+  .out(o0)
+
+// === Foreground: soft red, flowing at 253° (≈ -107°) ===
+// Convert angle to X/Y movement (unit vector)
+let angle = 275* (Math.PI / 90)
+let dx = Math.cos(angle) * 0.01
+let dy = Math.sin(angle) * 0.01
+
+osc(2, 0.04, 0.8)
+  .scrollX(() => loopTime() * dx)
+  .scrollY(() => loopTime() * dy)
+  .color(1.0, 0.1, 0.1)
+  .modulate(noise(2, 0.2).scale(1.3), 0.25)
+  .blend(o0, 0.5)
+  .out(o0)

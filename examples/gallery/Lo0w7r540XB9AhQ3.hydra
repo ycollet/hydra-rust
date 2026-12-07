@@ -1,0 +1,7 @@
+osc(14,.12,[.1,1].fast(.8).ease('sin'))
+.diff(src(o0)
+      .kaleid(2)
+      .saturate([.2,1.8].smooth().fast(.4))
+     )
+.modulateScale(osc(12,-.13),1.4)
+.out()

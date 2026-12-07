@@ -1,0 +1,19 @@
+//Ángel Jara
+s0.initCam()
+
+
+src(s0)
+.mask(shape(4,2))
+
+.modulate(osc(),0.1)
+
+  .out(o1)
+
+src(o0)
+.layer(o1)
+.modulateScale(o1)
+.scrollX(0.1,0.001)
+.blend(src(s0). mask(shape(4,0.5)))
+.kaleid(2)
+.modulate(noise(5),0.05)
+.out()

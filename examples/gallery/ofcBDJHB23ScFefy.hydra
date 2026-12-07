@@ -1,0 +1,19 @@
+//Aurora Borealis
+//@ferdoropeza
+
+src(o0)
+  .layer(
+    src(o0).scale(4, 0.3).rotate(-1, 1, 2, 4))
+  .modulate(noise(3), 0.01)
+  .layer(osc(30, 0.01, 2).rotate(1))
+  .mask(noise(9))
+  .colorama(0.01)
+  .saturate(2)
+  .modulateScrollX(o0,0.1)
+  .modulateScale(o0, 4)
+ .modulate(osc(3))
+  .shift()
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+  .out(o0);

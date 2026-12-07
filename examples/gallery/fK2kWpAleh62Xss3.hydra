@@ -1,0 +1,17 @@
+
+//@changodragon 
+//IG @dragonpoi
+//"flags juggling"
+hush()
+s0.initImage("https://i.ibb.co/dmYZWsq/neva.png")
+src(s0)
+//shape(4,[.2,.5,1].fast(5).smooth()).repeat().rotate()
+.mult(osc(10,1,2))
+.rotate( ({time}) => time%360 )
+//.mult(src(s0).scale([2,-2].smooth()))
+  .modulatePixelate(noise(function(){return 1 *Math.sin(time*2)}).color(100,1,1.4))
+  //.scale(0.5,[.90,0.5,0.7],.5)
+	
+//.repeat()
+  .out()
+speed=0.2

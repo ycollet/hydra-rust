@@ -1,0 +1,34 @@
+
+await loadScript("https://cdn.statically.io/gh/opheliagame/livecode@709eea9cfca2a1b4c279df6f7ba783747ff6b7ee/public/functions/draw-multiline-text-svg.js")
+
+
+index = 1
+wanttosay1 = [["IAM"], ["humans", "make"]]
+wanttosay2 = [Array(2).fill("human"), Array(2).fill("mistakes")]
+//setInterval(()=> {index = index % wanttosay1.length}, 1000)
+
+s0.initImage(op.svgTextUrl(wanttosay2[index], "system-ui"))
+s1.initImage(op.svgTextUrl(wanttosay1[index], "courier new"));
+
+
+
+// time to plug in cc magic! let me setup!
+await loadScript('https://cdn.jsdelivr.net/npm/hydra-midi@latest/dist/index.js')
+// Use midi messages from all channels of all inputs.
+await midi.start().show()
+ccr = (ch,r) => cc(ch).range(-r,r)
+
+src(s1).layer(src(s0),()=>Math.sin(time)).out(o1)
+
+src(s0)
+.mult(osc(2).color(ccr(5,4),ccr(6,8),4))
+  .modulateScrollX(osc(6).rotate(()=>time*0.5))
+  .diff(
+  src(o1).modulate(osc(3,1))
+  .modulateScale(osc(2), ccr(11,5)))
+  .out()
+
+
+
+
+

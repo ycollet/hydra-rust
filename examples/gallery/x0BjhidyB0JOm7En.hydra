@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Glitch River
+//Flor de Fuego
+//https://flordefuego.github.i94040 C
+voronoi(25,36,78).add(osc(45,36,10)).out()
+
+
+

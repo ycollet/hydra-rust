@@ -1,0 +1,28 @@
+//silentmodemz
+osc(5, 2, 2)
+  .layer(
+    osc(80, 0.3, 0)
+      .rotate(0.6)
+      .thresh(0.8)
+      .luma()
+      .modulate(osc(1, 10).rotate(2), 0.05)
+      .color(0, 0, 0)
+  )
+  .kaleid(6)
+  .rotate(({ time }) => time % 360)
+  .layer(
+    osc(31.4, 0, 1)
+      .thresh(0.7)
+      .luma()
+      .modulate(osc(10, 0.8).rotate(2), 0.1)
+      .modulate(osc(50, 1))
+  )
+  .add(
+    shape(360, 0.3, 0.005)
+.diff(shape(4,0.16,0.008).scale(1,0.3).add(shape(4,0.16,0.008).scale(1,1,0.3)))
+  //.mult(solid(0.8, 0.1, 0.1))
+  .scale(1.5)
+  .scale([2,1.8,1.6,1.4,1.2,1,0.8,0.6,0.4,0.2,].fast(46)),
+    1
+  )
+  .out();

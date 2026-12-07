@@ -1,0 +1,17 @@
+bpm = 134/4
+
+osc(10,.04,0)
+  .thresh(.1)
+  .modulateScale(noise(3))
+  // .thresh([0.1, .9].smooth().fast(1), 0)
+.color(.3,1,2)
+  // .kaleid(4)
+  .rotate(Math.PI/4)
+  .mult(src(o0)
+        .scrollY(-.01, .04)
+        .rotate(0,.02)
+      , .8)
+  .scale(.6)
+.out()
+// bye 
+// sooo nice

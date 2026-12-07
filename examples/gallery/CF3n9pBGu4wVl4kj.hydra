@@ -1,0 +1,24 @@
+let ccValue = 0;
+
+// Request access to the browser's MIDI devices
+navigator.requestMIDIAccess().then((midiAccess) => {
+  // Listen on any MIDI input
+  for (let input of midiAccess.inputs.values()) {
+    input.onmidimessage = handleMIDI;
+  }
+});
+
+function handleMIDI(message) {
+  // Typical MIDI CC message format: [176 + channel, ccNumber, ccValue]
+  // 176 decimal (0xB0) is the "control change" message on channel 1.
+  // If you are sending on channel 1 in Sonic Pi, the first byte is 176.
+  if (message.data[0] === 176) {
+    let ccNumber = message.data[1];
+    let value = message.data[2];
+    
+    // If ccNumber is 74, for example
+    if (ccNumber === 74) {
+      ccValue = value / 127; // Convert 0-127 into 0.0-1.0 for convenience
+    }
+  }
+}

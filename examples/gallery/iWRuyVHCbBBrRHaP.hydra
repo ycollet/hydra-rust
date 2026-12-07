@@ -1,0 +1,9 @@
+//pondering eye
+//bea shakow
+
+osc(2,1,8).rotate(0, 0).mask(o2).rotate(Math.PI/2).out(o1)
+
+noise(10,0,5).rotate(0,.01).modulateRotate(osc(70)).invert(1).brightness(-.5).scale(()=>Math.sin(time+1)/2+1.5).out(o2)
+
+src(o3).blend(src(o1).modulateRotate(o2, 1), .3).kaleid(()=>(Math.sin(time/10)*5 + 8.5)).modulateRotate(o3, .1).blend(o3, .3).scale(1,1,16/9).out(o3)
+render(o3)

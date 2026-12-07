@@ -1,0 +1,8 @@
+// we start simply.
+// an orb, in contrast to the void
+// @un1crom
+
+
+// show audio fft (fourier transform) analysis using the default microphone
+a.show();
+shape(113, () => 0.5 + a.fft[0]).scale(() => 0.5 + a.fft[1], () => 0.5 + a.fft[2]).out();

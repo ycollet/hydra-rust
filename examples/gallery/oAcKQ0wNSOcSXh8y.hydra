@@ -1,0 +1,17 @@
+
+
+
+
+
+
+
+
+
+
+osc(90, 0, 0.777)
+	.rotate(0.25)
+	.mult(osc(30, 0.01)
+		.modulate(noise(5), 0.1))
+	.color(5, 1, 5)
+	.mask(shape(4, 0.85))
+	.out(o0);

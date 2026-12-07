@@ -1,0 +1,10 @@
+//www.twoforlarry.com
+//late 90s tribal tattoo evideently?
+shape(4,.001,1)
+  .add(shape(4,.001,1).rotate(1.57))
+  .sub(osc(8,.125,.9))
+  .rotate(0,.5)
+  .modulateKaleid(src(o0).scale(1.5),[.9,.7].smooth().fast(.125))
+  .repeat(2,2,0,0)
+  .kaleid(2).rotate(.77)
+  .out(o0)

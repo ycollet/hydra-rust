@@ -1,0 +1,2 @@
+
+osc(5,2,2).add(noise(10,5)).rotate(10,2,6).scale(5).out()

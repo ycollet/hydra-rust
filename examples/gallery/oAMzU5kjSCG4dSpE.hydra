@@ -1,0 +1,8 @@
+function increase(j){
+  let ary=[];
+  for(i=0; i<=j; i++){
+    ary.push(i);
+  }
+  return ary;
+};
+shape(99).mult(osc().kaleid(99)).sub(osc().mask(osc("st.y/st.x")).r()).blend(o0).out()

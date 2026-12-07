@@ -1,0 +1,8 @@
+voronoi(1000)
+  .mult(voronoi(10000,2))
+  .luma(0.9)
+  .add(voronoi(300,125)
+       .rotate(1,16).mult(voronoi(1000,100))
+       .rotate(1.5)).scrollX([-0.0625,0.005,0.00001],7)
+  .scrollY([0.1,-0.0625,0.005,0.00001],5)
+  .out()

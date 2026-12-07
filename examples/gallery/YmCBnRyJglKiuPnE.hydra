@@ -1,0 +1,20 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(10,1,0).modulate(noise(100,25))
+.kaleid(10)
+.thresh(0.7,0.6)
+.invert(1,1,1)
+.pixelate(20,200)
+.add(noise(100,10))
+.thresh(0.5,0.6)
+.invert(1,10)
+.color(10,45,5)
+
+
+
+.out()
+
+
+speed = 0.2

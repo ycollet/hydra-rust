@@ -1,0 +1,14 @@
+//-a--i-
+
+voronoi(10,0.5)
+.color(0.10,0.1,0.9,3)
+.brightness(0.6)
+.hue(.01)
+ .modulateHue(src(o1).hue(.6).posterize(-1).contrast(.7),2)
+  .layer(src(o1)
+         .luma()
+         .mult(gradient(1)
+               .saturate(.99)))
+.modulate(osc(100000,a.fft[0]*6))
+.modulateRotate(o0)
+.out(o0)

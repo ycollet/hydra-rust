@@ -1,0 +1,11 @@
+//By LisandroPeralta IG: lisandro.peralta
+
+osc(10, 0.05, 0.2)
+  .diff(
+    src(o0)
+    .scale(0.9)
+    .kaleid(4)
+    .modulate(voronoi(2, 0.1, 0.5))
+    .saturate(1.01)
+  )
+  .out(o0)

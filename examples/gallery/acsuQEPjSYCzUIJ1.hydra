@@ -1,0 +1,9 @@
+(async() => {
+    
+ 
+osc(100)
+.rotate(7)
+.kaleid(5)
+.color(2,3,1)
+.out()
+})().catch(err=>log(err.message,"log-error"))

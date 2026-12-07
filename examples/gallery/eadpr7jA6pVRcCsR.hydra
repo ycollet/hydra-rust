@@ -1,0 +1,18 @@
+//ANA G 
+s0 .initScreen()
+src(s0) 
+  
+  .modulate(osc(0,0.2,2) .saturate(1))
+  
+  //.modulate(noise(10000,0))
+  //.invert(-2) //
+ //.colorama(-1)
+  //.saturate() 
+  .out(o0)
+
+src(o0) 
+  .modulate(src(s0), 0.1) 
+  
+  .out(o1)
+
+render(o1)

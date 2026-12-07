@@ -1,0 +1,59 @@
+// ===============================
+// Kamera initialisieren
+// ===============================
+s0.initCam()
+
+// ===============================
+// Initiales Frame für Feedback
+// ===============================
+src(s0).out(o0)
+
+// ===============================
+// Funktion für smooth 20s-random Blend
+// ===============================
+let blendVal = () => {
+  // Hydra-interne Zeit
+  let t = time
+  
+  // Zyklus alle 42 Sekunden
+  let step = Math.floor(t/42)
+  
+  // Pseudo-random Werte 0-1 basierend auf step (deterministisch)
+  let rand1 = (Math.sin(step * 12.9898) * 43758.5453) % 1
+  let rand2 = (Math.sin((step+1) * 12.9898) * 43758.5453) % 1
+  
+  // Linear interpolation innerhalb der 20s
+  let frac = (t % 20)/20
+  
+  // Map auf [0.1,0.9]
+  return 0.1 + 0.8 * (rand1*(1-frac) + rand2*frac)
+}
+
+// ===============================
+// Dynamische Visualisierung + Feedback + Raster + RGB-Split
+// ===============================
+src(s0)
+  .colorama(0.42)
+  .scale(() => 0.21 + a.fft[0]*0.042)        // sanftes Zooming
+  .rotate(() => a.fft[0]*0.021)             // leichte Rotation
+  .blend(
+    src(s0)
+      .scale(() => 0.21 + a.fft[0]*0.021)
+      .rotate(() => a.fft[0]*0.021),
+    () => blendVal()                        // jetzt zufällig alle 20s
+  )
+
+  .blend(
+    src(o0)
+      .scale(1.003), // leichtes Aufblasen → Echo-Kanten
+    0.99
+  )
+  .out()
+
+  .out(o0)
+
+// ===============================
+// Anzeige
+// ===============================
+render(o0)
+

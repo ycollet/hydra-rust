@@ -1,0 +1,19 @@
+//JYC
+
+noise(3, 0.1, 1)
+  .color(30, 1, 0.3)
+  .brightness(0.6)
+  .modulateKaleid(osc(3, -0.001), 0.003)
+  .blend(o0)
+  .mask(noise(3, 0.1).kaleid(3).brightness(0.2))
+  .blend(o0)
+  .modulateKaleid(osc(3, -0.001), 0.003)
+  .add(
+    noise(3, -0.1)
+      .kaleid(30)
+      .color(30, 1, 0.3)
+      .brightness(0.2)
+  )
+  .modulateKaleid(osc(3, -0.001), 0.003)
+  .blend(o0)
+  .out(o0);

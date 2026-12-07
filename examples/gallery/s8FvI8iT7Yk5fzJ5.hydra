@@ -1,0 +1,3 @@
+noise(5,2,2).color().colorama(() => mouse.x * 0.1 , 1, 0.8).out()
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

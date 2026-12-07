@@ -1,0 +1,40 @@
+//cc0
+//rainy night in the city
+//empresstrash.glitch.me
+//empresstrash
+
+a.show();
+a.setSmooth(0.8);
+
+
+voronoi(10, 0.3, 2)
+	.modulate(noise(4)
+		.mult(gradient()))
+	.luma(0.2, 0.5)
+	.color(() => 0.9 + 0.2 * a.fft[1], 0.9, 1) 	
+	.scale(() => 1 + 6 * a.fft[0]) 
+	.rotate(() => 0.003 + 0.002 * a.fft[1])
+	.blend(o0, 0.85)
+	.out(o0);
+
+
+osc(100, 0.1, 1)
+	.pixelate(100, 100)
+	.diff(o0, () => 0.12 + 0.12 * a.fft[2])
+	.mult(voronoi(40, 0.2)
+		.luma(0.5))
+	.color(1, 1, 1)
+	.blend(o0, .3)
+	.out(o1);
+
+
+src(o1)
+	.diff(o0, 0.015)
+	.modulate(noise(1.8), 0.033)
+	.colorama(() => 0.08 + 0.15 * a.fft[0]) 
+	.saturate(1.1) 
+	.contrast(1.1) 
+	.hue(0.1) 
+	.out(o2);
+
+render(o2);

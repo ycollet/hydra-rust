@@ -1,0 +1,34 @@
+// ─────────────── INIT & AUDIO ───────────────
+a.setSmooth(0.8);
+s1.initVideo("https://videos.pexels.com/video-files/10667657/10667657-sd_960_506_25fps.mp4")
+
+// ─────────────── COLORS ───────────────
+const turquoise = [0.6, 0.9, 0.9];
+const pink      = [1.0, 0.45, 0.5];
+const cactus    = [0.5, 1, 0.2];
+// ─────────────── MAIN VISUAL ───────────────
+src(s1)
+  .scale(1)
+  .saturate(0)
+  .contrast(1.2)
+  .blend(            // cactus bass-line wash
+    solid(...cactus),
+    () => a.fft[0] * 0.8
+  )
+  .modulate(         // subtle noise warp on mids
+    noise(2, 0.08),
+    () => a.fft[1] * 0.2
+  )
+  .blend(            // turquoise wash mid-high
+    solid(...turquoise),
+    () => a.fft[2] * 0.8
+  )
+  .blend(            // pink wash on highs
+    solid(...pink),
+    () => a.fft[3] * 0.5
+  )
+  .modulateScrollX(osc(10),0.5,.2) // modulateScroll for dynamics if the video is quite static
+  .add(voronoi(3, 0.3, 0.3), .15)
+  .saturate(1.5)     // final color boost
+  .contrast(1.1)     // final contrast tweak
+  .out();            // draw to the screen

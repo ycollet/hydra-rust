@@ -1,0 +1,14 @@
+shape(4, 0.5, 0.001)
+	.rotate(({time}) => time % 360)
+	.mult(gradient(() => a.fft[1]).hue(0.5).brightness(1))
+	.modulatePixelate(noise(40,({time}) => Math.sin(time/100) * 0.4), 1500, 1)
+	.mask(shape(4, 0.65, 0.001).color(1).rotate(({time}) => (time % 360)*0.5))
+	.add(shape(4, 0.25, 0.001).color(1).rotate(({time}) => (time % 360)*0.75))
+	.diff(shape(4, 0.65, 0.001).color(1).rotate(({time}) => (time % 360)*0.5))
+	.out(o1)
+
+src(o1).modulateScale(o1).modulateRotate(o1)
+	.out()
+
+a.setBins(10)
+a.hide()

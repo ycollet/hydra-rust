@@ -1,0 +1,13 @@
+
+ 
+
+//s0.initScreen()
+//a.show()
+//a.setBins(6)
+//setBins(8)
+osc(25,0.1,1).rotate(1.58).modulateScale(src(s0).scale(1.1)).add(gradient(.5)).diff(osc(55,0.01,2.6)).out(o0)
+  
+  src(s0).luma(0.1).modulateScale(osc(25,0.27).posterize(5).rotate(1.58),0.08).out(o1)
+
+src(o1).diff(src(o0)).mask(src(s0).modulateScale(noise(),0.1)).out(o2)
+render(o2)  

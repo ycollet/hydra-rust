@@ -1,0 +1,32 @@
+//Daniel Oropeza
+//https://ferdoropeza.wixsite.com/danieloropeza
+
+
+window.initImg = function(source,url,isVideo=false){
+  var img = document.createElement('img');
+  img.crossOrigin = 'anonnymous';
+  img.src = url;
+  img.onload = function(){
+    source.init({ src: img, dynamic: isVideo});}
+}
+
+osc().constructor.prototype.correctScala = function(source){
+  return this.scale(1,source.src.width/source.src.height*innerHeight/innerWidth)
+}
+
+initImg(s0,'https://pbs.twimg.com/media/EaIv7c-XkAA5gOJ?format=jpg&name=large')
+src(s0).correctScala(s0)
+ .contrast(1.5)
+.diff(gradient(1).colorama(0,1,0,({time})=>Math.sin(time*5)))
+.blend(o0)
+  .blend(o0)
+  .blend(o0)
+  .out()
+
+src(o0)
+.modulate(noise(0.005,0).rotate(Math.PI/2),99)
+.modulateScrollY(voronoi(8,0).thresh(.5,0).rotate(Math.PI/2),.3,.016)
+.modulateScale(shape(8,0).thresh(.5,0).rotate(Math.PI/2),2)
+.out(o1)
+
+render(o1);

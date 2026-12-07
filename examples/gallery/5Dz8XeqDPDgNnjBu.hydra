@@ -1,0 +1,3 @@
+//Pixelated clouds
+//@HirotoshiUchida
+noise(3).pixelate().sub(src(o0).scroll([.2,-.7,.3,-.5,.5,-.3,.7,-.2].smooth(),[-.9,.1,-.8,.4,-.6,.6,-.4,.8,-.1,.9].smooth())).thresh().colorama(3).luma().add(o0,15/16).scroll(()=>(time/100000),()=>(time/100000)).out()

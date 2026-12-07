@@ -1,0 +1,11 @@
+s0.initCam() //initialize webcam as external source 's0'
+src(s0).out() // use external source 's0' inside Hydra
+function setup() {
+  createCanvas(400, 400);
+  background(0);
+}
+
+function draw() {
+  stroke(255);
+  line(random(width), random(height), random(width), random(height));
+}

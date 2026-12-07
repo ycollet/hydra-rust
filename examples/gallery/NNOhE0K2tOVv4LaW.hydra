@@ -1,0 +1,17 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(9,.3,[0,1].fast(0.5).smooth(1))
+	.mult(
+  		osc(13,.4,[0,1].fast(0.4).smooth(1))
+  			.rotate(0.3,0.1)
+  	)
+	.blend(
+  		noise(2,1)
+  			.pixelate(8,32)
+ 	)
+	.saturate([1,2].fast(0.4).smooth(1))
+	.add(
+  		solid(.8,0,.8,.33)
+	)
+	.out()

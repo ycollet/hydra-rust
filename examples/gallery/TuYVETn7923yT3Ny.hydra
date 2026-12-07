@@ -1,0 +1,37 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Velvet Pool
+// by Mahalia H-R
+// IG: mm_hr_
+const bg =
+  solid(0.12, 0.12, 0.13)
+    .blend(
+      noise(8.4, 0.05).saturate(-0.1).contrast(0.01).brightness(5.2),
+      -0.18
+    )
+
+const puddles =
+  noise(-0.4, 0.06)
+    .contrast(-0.1)
+    .thresh(-0.5)
+    .invert(0.01)
+
+const interference =
+  gradient(1)
+    .colorama(() => 0.35 + 0.25 * Math.sin(time * 0.01))
+    .saturate(0.52)
+    .posterize(-20)
+    .modulate(
+      osc(9, 0.02, 0.4)
+        .rotate(() => Math.PI + 0.1 * Math.sin(time * 0.007))
+        .scale(0.2),
+      0.35
+    )
+    .modulate(noise(-3, 0.712), 0.35)
+    .modulateHue(osc(1.15, 0.02).kaleid(3), 0.2)
+    .scrollX(() => 0.001 * Math.sin(time * 0.13))
+    .scrollY(() => 0.001 * Math.cos(time * 0.73))
+
+const oilFilm = interference.mask(puddles)
+
+bg.layer(oilFilm).out(o0)
+render(o0)

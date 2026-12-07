@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(10,0.2,1).rotate(-2.5).out(o0)
+osc(10,0.2,1).out(o1)
+
+src(o0).mult(o1).rotate(1.5).out(o3)
+
+render()

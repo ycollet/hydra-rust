@@ -1,0 +1,53 @@
+//  𝕺𝖙𝖗𝖔 𝖈𝖚𝖊𝖓𝖙𝖎𝖙𝖔 𝖒𝖆́𝖘 𝖉𝖊 𝖈𝖚𝖆𝖗𝖊𝖓𝖙𝖊𝖓𝖆 x @VisforVioleta
+
+p0 = new P5({mode: 'WEBGL'})
+p0.cam = p0.createCapture(p0.VIDEO);
+p0.cam.hide();
+p0.hide()
+
+s0.init({src:p0.canvas})
+p0.draw = () => {
+p0.rotateY(time*0.95);
+p0.noStroke;
+p0.texture(p0.cam);
+p0.sphere(150);
+p0.noStroke();}
+
+p1 = new P5 ()
+p1.frameRate(5);
+//Aquí dejas tu mensaje (pandémico) esperanzador/desolador
+textArray = ["pequeños invisibles, casi inservibles", "tratando de rescatar lo mejor posible", "de estos tiempos ineludibles", "♡"] 
+
+p1.draw = () =>{
+p1.fill("pink");
+p1.textSize(60);
+p1.textFont("Georgia");
+p1.textStyle(p1.BOLD);
+p1.textAlign(p1.CENTER);
+index = Math.floor((p1.random*0,1.15)*time%textArray.length)
+p1.clear()
+p1.text(textArray[index], (p1.width/2), (p1.height/1.15));
+p1.hide()
+}
+
+s1.init({src:p1.canvas})
+
+noise(85, () => mouse.y).color(3, 1, 2).brightness(0.5)
+.blend(o0,.95)
+.modulate (o0,.01)
+.layer(src(o1))
+.out()
+
+src(s0).color(1.,0.753,0.8).brightness(0.4).modulateScale(o1,({time}) => Math.sin(time)*2)
+.out(o1)
+
+src(s1)
+.modulate(noise(() => mouse.x,0.25).modulate(s1,10))
+.blend(src(s1).thresh(.825))
+//.mult(s1)
+.out(o2)
+
+src(o0).layer(src(o2)).mask(shape(400,0.75,0.75)).out(o3)
+
+render(o3)
+speed=0.45

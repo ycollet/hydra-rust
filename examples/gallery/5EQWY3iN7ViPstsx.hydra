@@ -1,0 +1,28 @@
+// ventana dos
+// @ojack mod based on @devonwho https://twitter.com/hydra_patterns/status/1343743399275474946
+
+speed = 0.4;
+noise(3, 0.1, 1)
+  .mult(osc(3, 0.2, 1.1), 3)
+  .modulateScrollY(osc(7), 0.5, 0.15)
+  .diff(src(o0).luma().scale(0.999))
+  .modulate(noise(0.01, 0.01))
+.diff(src(o0).scale(0.9))
+.color(1.6, 1.5, 1.3)
+  .modulatePixelate(osc(3322), 0.2, 10000)
+.blend(src(o0), 0.96)
+.mult(shape(4, 0.7, 0))
+ .out();
+
+src(o0)
+ .layer(
+  src(o0)
+  //.scale(10, 1, 1, 0.5)
+  .luma(0.1, 0).modulateScale(osc(10, 0.002).pixelate(10).kaleid(4).rotate(Math.PI/4), 60)
+  //.modulatePixelate(osc(2, 0))
+)
+  .out(o1)
+
+render(o1)
+
+render(o1)

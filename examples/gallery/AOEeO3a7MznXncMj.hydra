@@ -1,0 +1,21 @@
+
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/0/0e/Test2.webm");
+
+a.setBins(4);
+a.setCutoff(1); // Adjust this to better catch the kick drum
+a.setMax(4); // Adjust the maximum threshold
+
+render()
+
+function render() {
+  src(s0)
+    .repeat(1, 2)
+    .kaleid()
+    // Use conditional rendering based on the volume of the first FFT bin
+    .modulate(noise(() => a.fft[0] * 10), () => a.fft[0])
+    .contrast(() => a.fft[0] > 0.1 ? 1 : -5) // Increase contrast based on the beat, '-5' turns the screen black when there's no beat
+    .out();
+
+  requestAnimationFrame(render);
+}
+

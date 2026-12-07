@@ -1,0 +1,25 @@
+// Visual inspirado en "Innerbloom" de RÜFÜS DU SOL
+
+// Oscilador de fondo suave y pulsante para capturar el ambiente lento de la canción
+osc(10, 0.03, 0.6)
+    .color(0.2, 0.3, 0.9) // Paleta fría y envolvente
+    .modulate(noise(1.5, 0.1), 0.2) // Suave modulación con ruido
+    .brightness(0.1)
+    .contrast(1.1)
+    .blend(
+        // Oscilador adicional con rotación y desplazamiento para transiciones lentas
+        osc(20, 0.05, 0.8)
+            .rotate(() => Math.sin(time / 5) * Math.PI / 3) // Rotación oscilante
+            .modulateScale(osc(2), 0.1)
+            .color(0.5, 0.3, 1.0)
+            .contrast(1.5)
+            .brightness(0.05),
+        0.3
+    )
+    .add(src(o0).scale(1.01), 0.5) // Ligero efecto de feedback para profundidad
+    .modulateScale(osc(0.5, 0.2).rotate(0.1), -0.3) // Cambio lento de escala
+    .luma(0.2, 0.05) // Resaltado suave de los brillos
+    .scrollX(() => Math.sin(time / 10) * 0.05) // Movimiento horizontal al ritmo
+    .scrollY(() => Math.cos(time / 8) * 0.05) // Movimiento vertical al ritmo
+    .out()
+

@@ -1,0 +1,2 @@
+//@HirotoshiUchida 
+osc(60,1/64,300).luma().sub(src(o0).rotate(1.57).mask(voronoi(5,1,.5).luma())).layer(src(o0).rotate(1.57).thresh()).out()

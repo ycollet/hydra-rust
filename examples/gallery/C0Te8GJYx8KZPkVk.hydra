@@ -1,0 +1,8 @@
+s0.initCam()
+	src(s0)
+.colorama(() => mouse.x, () => mouse.y)
+.mask(shape(3,0.7))
+.modulateRotate(noise(200,0.3,0.4))
+.modulateScrollX(s0,0.3)
+.out(o1)
+render(o1)

@@ -1,0 +1,11 @@
+osc(10, 0.1, 0.5)
+  .rotate(Math.PI / 2)
+  .kaleid(8)
+  .pixelate(20, 20)
+  .colorama(() => Math.sin(time))
+  .modulate(osc(3))
+  .modulateScale(osc(4), 0.5)
+  .out();
+
+
+

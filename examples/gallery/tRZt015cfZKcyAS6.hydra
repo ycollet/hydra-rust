@@ -1,0 +1,6 @@
+
+src(s0).scale(1,.9).modulateScale(o0,3).modulate(o0,.1)
+ .blend(o0,.4).mult(gradient(),1).scrollX(1,0.2)
+.colorama(.01).diff(o0).modulate(osc(4,.4).pixelate(400,350))
+.add(noise(2,.4).luma(.5).pixelate(600,60).hue(1))
+  .out()

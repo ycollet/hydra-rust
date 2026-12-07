@@ -1,0 +1,7 @@
+//Flor de Fuego
+//https://flordefuego.github.io/
+osc(2,3.01,21)
+.mult(osc(2.0,-70.51,1).modulate(noise(13,1)).rotate(50.7))
+.posterize([3,190,2].fast(70.5).smooth(18))
+.modulateRotate(o0,()=>mouse.x*0.003)
+.out()

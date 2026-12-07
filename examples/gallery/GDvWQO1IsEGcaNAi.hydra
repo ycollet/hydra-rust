@@ -1,0 +1,5 @@
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-noise.js")
+
+iDevil(.12,20).ipCylinder(pCrossCap(.011,.3)).colorama(10,5,).scroll(2,1).rotate(2,.09).
+out()

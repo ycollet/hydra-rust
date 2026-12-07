@@ -1,0 +1,10 @@
+osc(1200, 0, 0.1)
+  .thresh(0.5)
+  .modulate(
+    osc(600, 0, 70),
+    0.1
+  )
+  .scrollX(() => time * 0.1)
+  .color(1, 1, 1)
+  .out()
+

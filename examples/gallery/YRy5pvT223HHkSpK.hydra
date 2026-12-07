@@ -1,0 +1,8 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+shape(4, 0.85, 0.005)
+	.repeat(13.972, 21.044)
+	.scale(() => 1 + Math.sin(time * 0.644) * 0.1)
+	.modulate(noise(8, 0.2), () => Math.abs(Math.sin(time)) * 0.05)
+	.rotate(() => Math.sin(time * 0.2) * 0.05)
+	.invert(() => Math.sin(time * 1.049) > 0.786 ? 1.453 : 0.394)
+	.out();

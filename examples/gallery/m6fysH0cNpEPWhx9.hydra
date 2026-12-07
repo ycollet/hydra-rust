@@ -1,0 +1,7 @@
+
+osc(5,1,1)
+.rotate(4,7)
+.add(shape(90,0.5,0.1)).repeat(9,9)
+.scrollX(2,0.3)
+.add(voronoi(0,0,0))
+ .out(o0)

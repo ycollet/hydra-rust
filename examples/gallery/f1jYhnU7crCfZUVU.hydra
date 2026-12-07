@@ -1,0 +1,4 @@
+(async() => {
+    gradient(5).pixelate().add(osc(10,0,1).kaleid(3)).color(10).out()
+
+})().catch(err=>log(err.message,"log-error"))

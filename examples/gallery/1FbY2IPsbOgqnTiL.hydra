@@ -1,0 +1,55 @@
+// track: shades of Love - the blessed madonna, the joy 
+
+
+speed=0.5
+a.setSmooth(0.89) // good that you used it! :) i made it higher up to 0.8 instead of 0.4 because i changed the a.setScale and it was a bit jumpy with 0.4
+a.show()
+a.setBins(11) // added for you as you used bin 10
+a.setScale(1) // if you want a stronger reaction to sound - use lower value like 1 here. you will also see that a blue line in the visualisatoion of the frequency bins in your screen corner will more lower - meaning that frequencies trigger visual when they cross that line
+
+
+osc(10,1,1).modulate(voronoi(1,2,30)) // i like this big voronoi! :)
+.out(o0)
+
+
+s0.initVideo("https://media.giphy.com/media/MXQnyEQwBJ6eTj90L5/giphy.mp4")
+src(s0)
+.modulate(osc(10,0.3,8))
+.invert()
+
+    .out(o1)
+
+src(o0)
+.mult(o1)
+  .modulateScale(osc(6,-0.2,2)
+                .modulateKaleid(voronoi(1,3,()=>a.fft[10],1))  // you assigned bin 10 - for that you also need to use command a.setBins(11) - as we start from bin 0
+                 .scale(0.5),15,0) // very nice look when all other lines below are deactivated! :)) cool!
+	.rotate(3)
+.hue(() => Math.sin(time)) // beautiful!
+ //.modulatePixelate(noise(3,1),100) // nice effect, well done! like we later had at Feedback session 4 on Agny's visual :) cool that you found it sooner! :)
+//.modulatePixelate(noise(3,1),100) // i deactivated both of these modulatePixelate to achieve a more chrisp final update - but on your visual they work perfectly!
+  .out(o2)
+
+
+
+// what else you can try on this one:
+
+
+src(o2)
+.saturate(1.5) // just to make it a bit more clear in colors :)
+.add(o2,1) // makes it even brighter with white flashes due to overlaying that gives white instead of black
+.blend(o3,.8) // ghosty
+
+// then i took one line from this one: https://hydra.ojack.xyz/?sketch_id=ritchse_3
+
+.modulateScale(noise(3.5,0.55).modulateScale(osc(15).rotate(()=>Math.sin(time/2))),1) // this line and a bit modified the values to see what it can give :) play with it as well! :)
+
+.luma(.25) // added luma and contrast for more contrast in the pattern that came out
+.contrast(1).luma(.25)
+
+.invert(3) // some interesting effect of blinks and "drawn" pattern! weird effect because of .blend() :)
+
+.out(o3)
+
+
+render(o3)

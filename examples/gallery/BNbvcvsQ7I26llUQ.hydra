@@ -1,0 +1,7 @@
+// 2020-11-21a
+// Alexandre Rangel | www.alexandrerangel.art.br
+// instagram.com/quasecinema
+
+shape(2,.03).repeat(1,7)
+.diff( shape(2,.03).repeat(1,14).scrollY(()=>time/100) )
+.out()

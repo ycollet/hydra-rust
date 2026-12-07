@@ -1,0 +1,20 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+
+speed=0.2
+shape(61,.15,.5).color(6.9,11,11).colorama(111.6).diff(o1).mult(o1)
+
+.modulate(noise(9.35))
+
+.modulateScale(shape(58,.15,.5)
+.scrollX(.08).rotate( ()=>time/10 ),()=>(Math.sin(time/3)*.2)+.2 )
+
+.scale(2.1,.8,1)
+.out()
+
+noise(3).color(6.9,1,16).diff(o0).modulate(noise(9)).out(o1)
+
+render(o0)

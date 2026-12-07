@@ -1,0 +1,15 @@
+
+ 
+ //Ángel Jara
+x = 0
+
+update = () => {
+  x += 0.0001
+osc(5,0.1,1)
+.blend(osc(5,0.1,1).rotate(Math.PI/2))
+  .modulate(src(o0).rotate(0.001,0.01))
+.saturate(()=>Math.sin(x)*15)
+.posterize(25)
+.colorama(12)
+.modulate(noise(),0.00851)
+.out()}

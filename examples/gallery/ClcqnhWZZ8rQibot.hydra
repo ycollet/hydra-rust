@@ -1,0 +1,24 @@
+
+noise(100).luma(0.1,0.01).brightness(0.01).color(3,2,5)
+ .add(voronoi(10,1,1.5).colorama(-10),3)
+  .out(o0)
+
+src(o0).invert(5).color(2,6,1).out(o3)
+src(o0).modulateScale(noise(7).scale(5),2).color(2,0,1).out(o2)
+s1.initCam(1)
+src(s1).thresh().color(3,2,1).modulate(voronoi(10,5,5).repeat(5,3),0.1).out(o1)
+s0.initScreen(0)
+src(s0).modulateScale(src(o2).add(noise(),0.1) ,0.2)
+.colorama(0.3).out(o3)
+
+render()
+
+
+
+
+
+
+
+
+
+

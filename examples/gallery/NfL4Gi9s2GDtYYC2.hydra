@@ -1,0 +1,6 @@
+
+//saharodulacion
+//afalfl
+speed=0.007
+voronoi(10.2,155,1,0,25).modulate(shape(500,1.5)).color(2,1.5).scrollX(6).blend(o0).modulate(voronoi(-100,0.5)).scale(22,0.8).modulate(noise(100,5,1.5).scrollY(.5,1.6)).out()
+

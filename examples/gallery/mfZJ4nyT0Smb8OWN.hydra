@@ -1,0 +1,12 @@
+// thing by josh giesbrecht
+
+s0.initVideo("https://media.giphy.com/media/lSzJMVUZYoinUWRX85/giphy.mp4")
+
+src(s0)
+	.rotate(() => (Math.sin(time)), 0.2)
+	.kaleid(4)
+	.modulate(s0)
+	.colorama(0.3, 0.3, 0.3)
+	.blend(s0,0.2)
+//	.modulate(osc(0.3, () => (a.fft[0]*0.1), 1))
+.out()

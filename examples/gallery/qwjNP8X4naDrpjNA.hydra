@@ -1,0 +1,13 @@
+//Ángel Jara
+solid(1)
+.mask(shape(20,[0.5,0.1,0.9].smooth(1),0))
+.repeat()
+.rotate(()=>time)
+
+.scrollX([0.5,-0.5,1.5].smooth(1))
+.scrollY([0.05,-0.05,0.5].smooth(1))
+.scale([1,0.3].smooth(1).fast(0.2))
+.diff(o0)
+.add(osc(5,0.1,2),0.03)
+ .out()
+

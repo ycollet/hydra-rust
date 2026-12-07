@@ -1,0 +1,70 @@
+
+ 
+// licensed with CC BY-NC-SA 4.0
+// https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+speed = 1
+hush()
+
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43511088/original_dd2735664605d3fa81f58d17defcdb0e.png?1770781825?bc=0')
+
+// AUDIO
+a.hide()
+a.setBins(4)
+a.setSmooth(0.95)
+a.setCutoff(1)
+
+src(s0)
+
+  .modulateScrollX(
+    src(s0)
+      .invert()
+      .luma(),
+
+    () =>
+      0.01*Math.sin(time*0.2)
+      + a.fft[0]*0.03
+  )
+
+  .modulateScrollY(
+    src(s0)
+      .luma(),
+
+    () =>
+      0.01*Math.cos(time*0.18)  
+      + a.fft[1]*0.025
+  )
+
+  .blend(
+
+    src(o0)
+
+      .scale(() =>
+        1.01 + a.fft[0]*0.025
+      )
+
+      .rotate(() =>
+        a.fft[2]*0.004
+      )
+
+      .brightness(() =>
+        -0.01 - a.fft[1]*0.015
+      ),
+
+    () => 0.24 + a.fft[0]*0.1
+  )
+
+  .modulate(
+    noise(
+      () => 2 + a.fft[2]*4,
+      () => 0.03 + a.fft[1]*0.02
+    ),
+
+    () => 0.001 + a.fft[2]*0.008
+  )
+
+  .saturate(() => 0.72 + a.fft[2]*0.08)
+
+  .contrast(() => 1.05 + a.fft[1]*0.05)
+
+  .out(o0)

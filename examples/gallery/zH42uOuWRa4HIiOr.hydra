@@ -1,0 +1,30 @@
+//20220614_Black Hole
+//by WhereIsChappie
+//https://www.instagram.com/whereischappie
+
+src(o0)
+.scale(1.25,1.8,.5)
+.blend(
+shape(40,.2,.6)
+  .modulate(noise(500,.5).scrollX(0,-.01),.1)
+)
+.out(o0)
+
+
+ src(o0)
+.scale(1.05,2,2)
+.brightness(.7)
+.blend(
+shape(2)
+.modulate(noise(400,.5).scrollX(0,.03),.1)
+  ,.7)
+.mask(src(o0))
+.modulateRotate(
+   shape(99,.5,.25).rotate(1,.5).scale(1,9/16)
+   ,1.5)
+.brightness(.05)
+.contrast(1.1)
+.layer(solid(0).scale(1,9/16).mask(shape(99,.45,.15).scale(1,9/16)))
+.out(o1)
+
+render(o1)

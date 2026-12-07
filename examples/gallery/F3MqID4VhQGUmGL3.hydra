@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s1.initImage("https://imgur.com/a/xVEtXD4#j6A1QSR")
+
+src(s1)
+  .scale(0.3)
+  .out()

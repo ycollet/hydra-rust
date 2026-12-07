@@ -1,0 +1,4 @@
+solid(o0,o1,o2).out()
+shape([3,4,5,6,7,8,9,10,11,12],0.1,0.5).modulate(noise(2.5)).modulate(voronoi(2.5,5,3.75)).rotate(0.5,0.5).repeat(5,5).modulateScrollY(osc(1).scroll(1,1).scrollX(1,0.1),10).scroll(10,10).mult(osc(1,2,300).diff(gradient(1))).color([0,0,0,1,1,1,1],[0,1,1,0,0,1,1],[1,0,1,0,1,0,1]).colorama(10).luma(0.5).out(o0)
+shape([3,4,5,6,7,8,9,10,11,12],0.1,0.5).modulate(noise(2.5)).modulate(voronoi(2.5,5,3.75)).rotate(0.5,0.5).repeat(5,5).modulateScrollY(osc(1).scroll(1,1).scrollX(1,0.1),10).scroll(10,10).mult(osc(1,2,300).diff(gradient(1))).color([0,0,0,1,1,1,1],[0,1,1,0,0,1,1],[1,0,1,0,1,0,1]).colorama(10).out(o1)
+shape([3,4,5,6,7,8,9,10,11,12],0.1,0.5).modulate(noise(2.5)).modulate(voronoi(2.5,5,3.75)).rotate(0.5,0.5).repeat(5,5).modulateScrollY(osc(1).scroll(1,1).scrollX(1,0.1),10).scroll(10,10).mult(osc(1,2,300).diff(gradient(1))).color([0,0,0,1,1,1,1],[0,1,1,0,0,1,1],[1,0,1,0,1,0,1]).luma(0.5).out(o2)

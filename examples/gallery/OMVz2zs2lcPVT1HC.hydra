@@ -1,0 +1,19 @@
+
+ //Hola Mono
+//@lupin.alvarez
+
+osc(12,1,3) 
+.scale(2,0.9)
+.rotate( ({time}) => time%180 )
+.kaleid([0.5,1.9],0.2)
+.rotate([9,1],0.4)
+.diff(osc(10,0.3,5))
+//.thresh(0.3)
+.luma(0.2)
+  .contrast(6)
+//.posterize(0.9)
+.saturate(-0.5)
+  .out()
+
+
+speed= 0.3

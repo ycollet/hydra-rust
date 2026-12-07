@@ -1,0 +1,11 @@
+osc(10)
+	.color([.1, .4, 1].smooth(), [.2, .5].smooth(), [.15, 0.767].smooth())
+	.kaleid(0.601)
+	.saturate(() => Math.sin(time) * 4.862)
+	.modulateScale(osc(2), 4, .2)
+	.modulateKaleid(osc(4), 130, 10)
+	.scale([.2, .4, .5].smooth())
+	.mult(shape([2, 1.087, 3, 60].smooth(10)
+			.smooth(1.881))
+		.scale([0.566, 2.693, 1.256, .5, , 5].smooth(120)))
+	.out(o0);

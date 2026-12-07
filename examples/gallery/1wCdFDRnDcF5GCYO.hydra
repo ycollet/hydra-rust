@@ -1,0 +1,18 @@
+(async() => {
+    //canekzapata.net
+//
+
+
+shape(99, .02, .2)
+  .rotate(0,0.03)
+  .diff(o0)
+  .mult(osc(520,0.01,0.75))
+  .modulate(shape(331,9.1,0.3).rotate(9,33.05),0.05)
+ .modulateScrollY(shape(331,9.1,0.3).rotate(9,-3.05),9.05)
+  .modulateRotate(shape(8,0.2,0.5).thresh(9.5))
+  .diff(shape(3.9,.1,.3).rotate(0,0.08))
+  .modulateRepeat(noise(9,.05),3,3)
+  .scale( () => (9.99 + 0.09 * Math.sin(0.1 * time) ))
+  .out(o0)
+
+})().catch(err=>log(err.message,"log-error"))

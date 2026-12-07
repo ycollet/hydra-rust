@@ -1,0 +1,16 @@
+(async() => {
+    //eeeeee
+//ritchse
+f = 25
+osc(f)
+	.diff(osc(f/2).modulateRotate(osc(3).rotate()))
+	.diff(osc(f).rotate(Math.PI/2))
+	.posterize([3,4].smooth().fast(.5)).brightness().luma(.55)
+  	.out()
+src(o1)
+	.colorDodge(src(o1).colorama(.01))
+	.color(2,1,1).saturate(-4)
+	.layer(o0)
+	.out(o1)
+render(o1)
+})().catch(err=>log(err.message,"log-error"))

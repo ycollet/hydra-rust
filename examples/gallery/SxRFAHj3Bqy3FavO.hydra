@@ -1,0 +1,5 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initImage("https://gateway.pinata.cloud/ipfs/QmXi4PE75SPdycHb8s58pNsPh1hcgkZEKhNk1aCqCC82sS")
+voronoi(5,5,5).modulate(src(s0),1).color([1,0,0,1,0],[0,1,0,1,0],[0,0,1,1,0]).out(o0)

@@ -1,0 +1,7 @@
+gradient()
+.hue(() => Math.cos(time*0.3))
+  .repeat( () => 5*Math.sin(time*0.5) )
+.modulate(voronoi(() => 5*Math.sin(time*0.5),0.3,4))
+.mult(osc(13,.2,1).color(() => 2*Math.random(time*0.5).hue( ()=> Math.random(time*2))))
+.modulatePixelate(voronoi( ()=>5*mouse.x*0.05,0.1,43))
+  .out()

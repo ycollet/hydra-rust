@@ -1,0 +1,18 @@
+//Ángel Jara
+//@bruveping@mastodon.art
+if (s0.src == null) s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/1/1b/%22Rodrigo_Pederneiras_e_o_Grupo_Corpo%22_na_Cole%C3%A7%C3%A3o_Aplauso.webm")
+
+
+
+if(s0.src) s0.src.currentTime = (s0.src.duration / 25) * 16
+//s0.src.pause()
+//s0.src.play()
+
+src(s0)
+.modulate(noise().kaleid([1,2,3,15,2,3,1]),[0.02,.05,0.066,0.5,0.02].smooth())
+.colorama(0.1,0.1)
+	.out()
+
+
+
+//hush()

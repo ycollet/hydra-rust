@@ -1,0 +1,4 @@
+//April Fools' Day
+//@HirotoshiUchida
+osc(6,1/8,300).add(src(o1)).diff(osc(1,2,300)).diff(osc(6,1/8,300).diff(osc(1,2,300)).rotate(1.57)).scale(1/2).invert().sub(src(o0).scale([.9,1.1].smooth().fast(1/4)).invert([0,1].reverse().ease('easeInOutHalf').fast(3/2))).add(o0,[0,1].smooth().fast(1/8)).blend(o0,[0,1].reverse().ease('sin').fast(1/6)).out()
+src(o0).add(src(o1).luma(),[1,0,0].smooth()).add(src(o1).luma(),[0,1,0].smooth()).add(src(o1).luma(),[0,0,1].smooth()).out(o1)

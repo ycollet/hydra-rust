@@ -1,0 +1,9 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+shape(6, 0.4, 0.01)
+  .rotate(0, 0.1)
+  .modulate(o0, 0.2)
+  .color(0.8, 0.2, 0.7)
+  .out()
+

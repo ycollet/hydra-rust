@@ -1,0 +1,8 @@
+osc(38, 0.01, 1.7)
+    .modulate(noise(3,0).add(gradient()))
+	.rotate(4, 0.1)
+	.mult(osc(25, 0.05).modulate(osc(10).rotate(0, -0.1), 2))
+	.color(2.7,2.5,4)
+  .out(o0)
+
+

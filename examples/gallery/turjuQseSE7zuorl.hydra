@@ -1,0 +1,9 @@
+
+
+
+
+
+
+
+
+osc(10,0.2,0.8).colorama().luma().rotate(0.8,0.3).pixelate(20,20).scrollX(1.6,0.8).repeat(2,2).kaleid(4,4).out()

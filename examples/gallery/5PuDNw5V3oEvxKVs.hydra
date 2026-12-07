@@ -1,0 +1,17 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Flor de Fuego
+// https://flordefuego.github.io/
+
+shape(6)  // Usamos 'shape(4)' para crear figuras cuadradas (en lugar de círculos)
+  .mult(
+    osc(20, -0.1, 331)  // Oscilador para modificar la figura cuadrada
+      .modulate(noise(23, 1))  // Ruido para glitch
+      .rotate(0.7)  // Rotación constante
+  )
+  .posterize([3, 10, 2].fast(0.5).smooth(1))  // Posterización para crear bloques de color
+  .modulateRotate(o0, () => mouse.x * 0.003)  // Modulación de rotación con el movimiento del ratón
+  .modulate(
+    osc(110, 0.1, 0.3).diff(osc(25).rotate(0.5)),  // Efecto glitch adicional
+    0.7
+  )
+  .out()  // Mostrar el resultado

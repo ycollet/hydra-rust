@@ -1,0 +1,11 @@
+osc(5, 0.9, 0.01)
+    .kaleid([3,6,9,12].fast(0.1))
+.colorama([0.15,0.35].smooth()).scrollX(3,0.5).rotate(() => time%360,6)
+.blend(src(o0),[0.35,0,95,0.69,0.99].ease('easeInOutCubic'))
+    .scale(0.5)
+.modulateScale(osc(2))
+//.mask(shape(200,0.8))
+//.scale(0.5,0.8)
+    .out(o0)
+speed = 0.25
+

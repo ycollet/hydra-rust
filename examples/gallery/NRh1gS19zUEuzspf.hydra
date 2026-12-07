@@ -1,0 +1,13 @@
+
+ 
+noise(90 * Math.sin (time * 0.2)).mult(o1).out(o0)
+
+s0.initCam(o1)
+
+src(s0).color(12, 1, 5).invert().pixelate(100, 200).out(o1)
+
+ osc(() => (20 * Math.sin (time * 0.5))).rotate(120).modulate (o1).colorama(2).diff(osc(10)).out(o2)
+
+shape(3, 60 , 2).out(o3)
+
+render()

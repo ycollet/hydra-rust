@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Débora Falleiros Gonzales
+// https://www.gonzalesdebora.com/
+
+osc(3).modulateScrollX(noise(3)).modulateKaleid(voronoi(0.3,.002,0.001)).modulateRepeatY(osc(30.24)).colorama(amount = 0.7).color(.2,.9,10).modulateScale(noise(.03,0.06,0.020)).diff(noise(3,0.4,0.9)).modulateRepeatX(noise(.30)).blend(osc(200)).modulateScale(osc(200)).modulateKaleid(noise(.3)).modulateRepeatX(noise(2,.003,.2)).diff(noise(2)).modulateScale(osc(9)).modulateKaleid(noise(.02)).out()
+
+
+
+

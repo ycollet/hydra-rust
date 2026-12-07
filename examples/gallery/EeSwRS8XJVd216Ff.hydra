@@ -1,0 +1,24 @@
+noise(1,0.5)
+  
+.thresh(0.29)
+.blend(o0).blend(o0).blend(o0).blend(o0)
+  .color(0.5, 0.3)
+  .colorama(0.4)
+  .modulateHue(s0).blend(o0)
+.diff(s0).diff(s0).blend(o0)//.diff(s0)
+  .out(o0)
+
+shape(50)
+  .repeat(5.5,5.2)
+.rotate(5)
+  .blend(s0)//.blend(s1)
+.diff(osc(1,1))//.modulatePixelate(o1,0.6)
+  .blend(s0).diff(s1).modulateRotate(o1)
+.kaleid(2).scale(0.2).modulateScale(o1)
+  .out(o1)
+
+src( o0 )
+.diff( o1, 1)
+.out( o2 );
+
+render( o2 );

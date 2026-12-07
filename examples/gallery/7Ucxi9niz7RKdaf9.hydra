@@ -1,0 +1,13 @@
+// Opening
+// by Brand L.
+// @linambrand
+
+ voronoi(2)
+   .color(20,25,80)
+   .rotate(({time})=>(time%360*3))
+   .scale(({time})=>Math.sin(time*1)*0.4)
+   .diff(osc( 10,[-10,-1,-0.1,0,0.1,1,10],0).kaleid(200))
+   .modulateKaleid(osc(11,0,0.5),30)
+   .out(o0)
+
+

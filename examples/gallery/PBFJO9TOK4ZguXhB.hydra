@@ -1,0 +1,55 @@
+(async() => {
+    //phising feelings
+//RITCHSE
+//instagram.com/ritchse
+//instagram.com/ritchse_jp
+setFunction({
+	name: 'polar',
+	type: 'coord',
+	inputs: [{
+		name: 'repeat',
+		type: 'float',
+		default: 1
+	}],
+	glsl: `   vec2 st = _st - 0.5;
+   float r = length(st);
+   float a = atan(st.y, st.x);
+   float pi = 2./repeat*3.1416;
+   a=mod(a+3.1416,pi*2.);
+   if(a>pi)a=pi*2.-a;
+   return vec2(r*2., a/pi);`
+});
+osc(8, .15)
+	.polar()
+	.diff(osc(16, .05))
+	.diff(osc(16, .1)
+		.rotate(Math.PI / 2))
+	.diff(osc(12, -.15, 1))
+	.scale(1,()=>(innerHeight/innerWidth))
+	.out();
+src(o1)
+	.rotate(-.01)
+	.scrollX(-.008)
+	.posterize(6)
+	.brightness(-.01)
+	.layer(src(o0)
+		.luma(0.35)
+		.saturate()
+		.color(1, -1, 0))
+	.blend(o1, -.2)
+	.out(o1);
+src(o1)
+	.add(src(o1)
+		.g()
+		.color(.1, 0, 1.5), .9)
+	.out(o2);
+render(o2);
+setResolution(innerWidth/2,innerHeight/2)
+fps=40
+window.onresize = ()=> {setResolution(innerWidth/2,innerHeight/2)}
+
+
+
+
+
+})().catch(err=>log(err.message,"log-error"))

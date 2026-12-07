@@ -1,0 +1,18 @@
+// @_ojack_
+
+s0.initImage("https://live.staticflickr.com/3461/3368933347_380a739ddf_b.jpg")
+setFunction({
+  name: 'modulatePolar',
+  type: 'combineCoord',
+  inputs: [{ type: 'float', name: 'amount', default: 0.1 }],
+  glsl:
+`  vec2 st = _st - 0.5;
+  // float pi = 3.1416 * 2.;
+  float pi = 1.;
+   float r = length(st) + _c0.x*amount;
+   float a = atan(st.y, st.x) + _c0.y*amount;
+	return r*vec2(cos(a), sin(a)) - vec2(0.5, 0.5);`
+})
+
+src(s0).modulatePolar(osc(4, 0.04).rotate(0, 0.1).kaleid(4, -0.1).color(-4, 0), 1).out()
+

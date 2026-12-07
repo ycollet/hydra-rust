@@ -1,0 +1,97 @@
+
+ 
+ 
+// ==================================================
+// OCTAGON INFINITY - ULTRA DETAIL
+// Mandala geometrico de ocho lados
+// ==================================================
+
+osc(20, 0.015, 1)
+  .kaleid(8)
+  .color(0.05, 0.8, 1)
+
+  // CAPA 2 - ESTRELLA
+  .add(
+    osc(32, 0.02, 0.8)
+      .kaleid(8)
+      .rotate(Math.PI / 8)
+      .color(1, 0.05, 0.45),
+    0.65
+  )
+
+  // CAPA 3 - POLIGONO EXTERIOR
+  .add(
+    shape(8, 0.48, 0.01)
+      .color(1, 0.7, 0.08),
+    0.8
+  )
+
+  // CAPA 4 - POLIGONO INTERMEDIO
+  .add(
+    shape(8, 0.40, 0.01)
+      .rotate(Math.PI / 8)
+      .color(0.4, 0.1, 1),
+    0.9
+  )
+
+  // CAPA 5 - GEOMETRIA RADIAL
+  .add(
+    osc(45, 0.015, 1.2)
+      .kaleid(16)
+      .color(0.1, 1, 0.55),
+    0.45
+  )
+
+  // CAPA 6 - PETALOS
+  .add(
+    osc(14, 0.03, 0.7)
+      .kaleid(24)
+      .rotate(() => time * 0.018)
+      .color(1, 0.3, 0.08),
+    0.4
+  )
+
+  // CAPA 7 - HEXAGONOS INTERIORES
+  .add(
+    shape(6, 0.25, 0.01)
+      .kaleid(8)
+      .color(0.1, 0.8, 1),
+    0.75
+  )
+
+  // CAPA 8 - ESTRELLA CENTRAL
+  .add(
+    osc(55, 0.01, 1)
+      .kaleid(8)
+      .color(1, 0.8, 0.2)
+      .contrast(1.5),
+    0.5
+  )
+
+  // CAPA 9 - TEXTURA GEOMETRICA
+  .add(
+    voronoi(12, 0.08, 0.2)
+      .kaleid(8)
+      .color(0.8, 0.1, 1),
+    0.2
+  )
+
+  // CAPA 10 - CENTRO
+  .add(
+    shape(8, 0.095, 0.005)
+      .color(1, 0.15, 0.5),
+    0.9
+  )
+
+  // MOVIMIENTO SUAVE
+  .modulate(
+    osc(6, 0.025, 1)
+      .kaleid(8),
+    0.018
+  )
+
+  // ACABADO FINAL
+  .scale(0.52)
+  .saturate(1.8)
+  .contrast(1.5)
+  .out()

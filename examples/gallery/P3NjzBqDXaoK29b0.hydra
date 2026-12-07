@@ -1,0 +1,39 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+a.show()
+
+let min = .2
+
+let ampl = 2
+
+bass = ()=>min + a.fft[0]*ampl
+midLo = ()=>min + a.fft[1]*ampl
+midHi = ()=>min + a.fft[2]*ampl
+high = ()=>min + a.fft[3]*ampl
+
+shape([4,3,1,10].smooth())
+.scale(1.5)
+.modulateKaleid(o0)
+.rotate(50,1)
+.add(o0)
+.modulateKaleid(o0)
+
+.color (1,0.2,0.2)
+
+.modulate(shape(3)
+         .scale ((midLo),bass)
+          .color(1,0,1)
+         )
+.blend(shape(5)
+       	.scale (0.5,0.5)
+         .scale ((midHi),high)
+          .color(0,0.5,0.8)
+       .rotate(50,1)
+       	)
+.out()
+voronoi(2,3)
+.modulateKaleid(o0)
+.color (0.5,0.2,0.3)
+.colorama()
+.add(o0)
+.out(o1)
+render(o1)

@@ -1,0 +1,12 @@
+shape(7,[0.6,0.4,0.5,0.5,0.3,0.35,0.4].fast(11),0.13)
+.repeat(3,4)
+.luma([0,0.7,0.25,0.6,0.84,0.6,0.25].fast(15))
+.modulateScale(noise(2.5,0.41),0.094).modulateHue(o0,100)
+.modulateScrollX(noise(1.7,0.07471),0.0243)
+.modulateScrollY(noise(1.6,0.1471),0.0132).modulateHue(o0,50)
+.diff(src(o0).hue(0.63).modulateHue(osc(5,0.13,1),130).modulate(noise(1,0.03),0.31))
+ .modulateRotate(noise(2,0.3),0.13).mult(osc(1,0.021,1),0.9).saturate(-0.37)
+
+
+
+.out()

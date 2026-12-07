@@ -1,0 +1,12 @@
+(async() => {
+    
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(220,0.9,9)
+.modulateRotate(shape(22,9,1,9))
+.modulateRotate(shape(9.0,9,8))    
+.scale(0.89,9)
+.rotate(()=>time)
+.out()
+})().catch(err=>log(err.message,"log-error"))

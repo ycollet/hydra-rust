@@ -1,0 +1,86 @@
+// Selva — Suanny y su hija
+// Juguetes en cámara + formas básicas + la canción favorita moviendo todo
+
+// 1. La canción y su análisis (no necesita micrófono)
+if (!window.selva) {
+  const audio = new Audio("https://raw.githubusercontent.com/Saralunarm1/Clase/main/Take%20You%20by%20the%20Hand%20(feat.%20Karina%20Hayes)%20-%20Mr.%20Pauer.mp3")
+  audio.crossOrigin = "anonymous"
+  audio.loop = true
+  const ctx = new AudioContext()
+  const fuente = ctx.createMediaElementSource(audio)
+  const an = ctx.createAnalyser()
+  an.fftSize = 256
+  an.smoothingTimeConstant = 0.8
+  fuente.connect(an)
+  an.connect(ctx.destination)
+  const data = new Uint8Array(an.frequencyBinCount)
+  window.selva = { audio, ctx, bajo: 0, medio: 0, alto: 0 }
+  const prom = (a, b) => { let s = 0; for (let i = a; i < b; i++) s += data[i]; return s / (b - a) / 255 }
+  const leer = () => {
+    an.getByteFrequencyData(data)
+    selva.bajo = prom(1, 6)
+    selva.medio = prom(6, 30)
+    selva.alto = prom(30, 100)
+    requestAnimationFrame(leer)
+  }
+  leer()
+}
+selva.ctx.resume()
+selva.audio.play()
+// para pausar: selva.audio.pause()
+
+const B = () => selva.bajo    // bombo
+const M = () => selva.medio   // voz y melodía
+const A = () => selva.alto    // brillos
+
+// 2. Paleta de los referentes
+const rosa = [0.95, 0.55, 0.85]
+const amarillo = [0.98, 0.82, 0.12]
+const rojo = [0.91, 0.14, 0.12]
+const naranja = [0.94, 0.42, 0.06]
+const verde = [0.12, 0.65, 0.29]
+
+// 3. La cámara con los juguetes
+s0.initCam()
+
+// 4. Escenario 1: círculos, rayas y la cámara en el centro
+
+// rayas blanco y negro que giran despacio
+osc(30, 0, 0).thresh(0.5, 0).rotate(0.4, 0.02).out(o1)
+
+// anillos de colores que laten con la canción
+solid(...rosa)
+  .mask(osc(20, -0.05).kaleid(200).thresh(0.5, 0.02))
+  .layer(solid(...amarillo).mask(shape(100, () => 0.42 + B() * 0.08, 0.01)))
+  .layer(solid(...naranja).mask(shape(100, 0.32, 0.01)))
+  .layer(solid(...verde).mask(shape(100, 0.06, 0.01).scrollX(0.32, 0.03)))
+  .out(o2)
+
+// los juguetes: más color y una distorsión que sigue la voz
+src(s0)
+  .saturate(2.5)
+  .posterize(5, 0.6)
+  .modulate(noise(3, 0.1), () => 0.01 + M() * 0.15)
+  .out(o3)
+
+// todo junto: la cámara dentro de un círculo que respira con el bombo
+src(o1)
+  .layer(src(o2))
+  .layer(src(o3).mask(shape(100, () => 0.26 + B() * 0.12, 0.01)))
+  .hue(() => A() * 0.15)
+  .out(o0)
+
+render(o0)
+
+// 5. Escenario 2 (selecciona este bloque y Ctrl + Enter para cambiar)
+// la selva distorsionada: caleidoscopio y rayas que invierten la mitad
+/*
+src(s0)
+  .saturate(3)
+  .posterize(5, 0.5)
+  .modulateScale(osc(8, 0.05).kaleid(200), () => B() * 0.6)
+  .kaleid(4)
+  .diff(osc(30, 0, 0).thresh(0.5, 0).rotate(Math.PI / 2).mask(shape(4, 0.5, 0).scrollX(0.5)))
+  .layer(solid(...rojo).mask(shape(100, () => 0.08 + B() * 0.1, 0.01).scrollY(-0.3)))
+  .out(o0)
+*/

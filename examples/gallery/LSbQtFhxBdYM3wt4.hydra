@@ -1,0 +1,6 @@
+s0.initImage("https://sun9-71.userapi.com/impg/gP7aGgakxp0fHFRrLKL9GKo2ZuCEDd17FAbsbA/NtL26-3ZcTg.jpg?size=1620x2160&quality=95&sign=b3c2466c7940ab3de67f1bcb36f0e9c2&type=album")
+src(s0)
+    .modulateScrollX(s0, 0.1, 0.3)
+	//.modulateRotate(s0, 0.2, 0.7)
+	//.modulate(noise(200),0)
+    .out()

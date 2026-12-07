@@ -1,0 +1,9 @@
+ //
+// nine row blooms 
+solid(1,0,0)
+.add(noise(10,1))
+.pixelate(10,10)
+.rotate(0.1,0.1)
+.kaleid(10)
+
+.out()

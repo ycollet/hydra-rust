@@ -1,0 +1,13 @@
+// 2021.01.20
+// @ChiakiUehira
+
+voronoi(1000)
+  .mask(
+    shape(100, 0.5)
+    .modulateScale(noise(10))
+  )
+  .rotate(0, 0.1)
+	.modulate(o0, () =>  time * 0.0003)
+	.scale(1.5)
+  .out()
+  

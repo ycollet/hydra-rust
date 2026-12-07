@@ -1,0 +1,7 @@
+// defaulta.setSmooth(0.9)
+voronoi(1, ).color(1,2,)
+.kaleid(90)
+  .mult(osc(6)).sub(osc(90))
+  .modulateRepeat(osc(10),  3.0, 0.5, 0.5)
+	.modulate(noise(0), () => a.fft[0])
+	.out(o0);

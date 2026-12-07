@@ -1,0 +1,51 @@
+window.update = function (dt) {
+  peak = Math.max(peak * 0.94, a.fft[1])
+}
+
+s0.initCam()
+a.setSmooth(0.5)
+a.setBins(4)
+
+var peak = 0
+
+// Mirrored camera source - use this instead of src(s0) everywhere
+let cam = () => src(s0).scale(1, -1)
+
+let borderMask = shape(100, 0.25, 0.02).invert()
+
+let centerLayer = cam()
+  .pixelate(50, 20)
+  .kaleid(4)
+  .rotate(() => time * 0.2)
+
+let borderLayer = cam()
+  .scale(2.5)
+  .pixelate(50, 20)
+  .kaleid(() => 20 + Math.floor(peak * 12))
+  .rotate(() => time * -0.15 - a.fft[2] * 0.5)
+  .mask(borderMask)
+
+let organicOverlay = voronoi(5, 0.3, 0.3).colorama(0.5)
+
+let motionGlow = cam().diff(cam()).color(0, 1, 2)
+
+let ghostLayer = cam().scale(1.3).rotate(() => time * -0.05).pixelate(30, 15).luma(0.6, 0.3)
+
+centerLayer
+  .layer(borderLayer)
+  .add(organicOverlay, 0.15)
+  .layer(ghostLayer)
+  .add(motionGlow, 0.4)
+  .hue(() => time * .015 + a.fft[3] * 0.1)
+  .colorama(0.003)
+  .brightness(-0.1)
+  .contrast(1.0)
+  .saturate(() => 1.0 + Math.min(a.fft[0], 0.3) * 0.5)
+  .modulate(cam().scale(1.2), 0.6)
+  .modulateHue(cam().diff(src(o1)), 2)
+  .blend(o0, 0.95)
+  .scale(() => 1 + peak * 0.1)
+  .add(solid(1, 1, 1, 1), () => peak > 0.75 ? 0.1 : 0)
+  .out(o0)
+
+src(s0).out(o1)

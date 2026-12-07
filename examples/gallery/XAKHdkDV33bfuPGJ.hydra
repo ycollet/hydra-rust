@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Psychedelic, big, slow, fat, fake metaballs, a.k.a. blobby objects
+// over a kaleidescopic, rotating gradient with colorama
+// by bikemule
+
+new Array(9).fill().reduce(
+  (a,b,i)=>a.layer(gradient(.25) // How fast the colors change
+                   .kaleid([3,4,5,7,8,11,12,13,16,17,19,17,16,13,7,5,4,].smooth()).rotate(1,1)
+                   .diff(noise(i/4,.25)  // first arg affects size of balls, second is speed
+                         .thresh(i/20,.2)))
+  // Much more interesting with colorama
+  .colorama(.1), //([.1,.95].smooth().fast(1/16)),
+  osc(3,0,2)).out()

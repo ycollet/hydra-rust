@@ -1,0 +1,8 @@
+s0.initCam(1.844);
+src(s0)
+	.diff(o1)
+	.out(o0);
+noise()
+	.pixelate(10.073, 26.947)
+	.out(o1);
+render(o0);

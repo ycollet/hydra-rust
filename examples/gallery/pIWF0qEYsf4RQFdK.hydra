@@ -1,0 +1,1 @@
+osc(30).pixelate(20,30).scrollX(0.01,0.1).colorama(1.2).diff(noise(3,0.1).colorama(0.1)).diff(o0).hue(()=>Math.sin(0.6*time)).mult(o0,0.01).scale(0.99).saturate(1.8).modulate(o0,0.001).scale(1.02).out()

@@ -1,0 +1,11 @@
+//arbeit nr. 34
+speed = 1
+//
+voronoi(200, 0.6, 3.2)
+	.scrollX(0, 0.005)
+	.mult(solid(1, 1, 0)
+		.add(osc(12,-0.034, 0.45).modulate(noise(7,0.3))))
+.add(
+voronoi(180, 0.3, 3.2).rotate(Math.PI/2).color(.5,.5,0).mult(osc(14.32,0.015,0.45).rotate(Math.PI/2)).modulateScale(osc(11,0.03).add(osc(4.5,0.23).rotate(0.1,0.023)),0.2)
+)
+	.out()

@@ -1,0 +1,17 @@
+
+ 
+//A.V.SUALS EXPERIMENTATION//
+
+s0.initCam()
+src(s0).out(s0)
+
+osc(10,0.6,0.4)
+.mult(osc(100,0.1,()=>Math.sin(time)*10).kaleid(5))
+.modulate(o0,0.9)
+.add(s0,0.8)
+.scrollY(-0.01)
+.scale(0.98)
+.modulate(noise(150,6),0.06)
+.thresh(0.4,0.2)
+.out()
+

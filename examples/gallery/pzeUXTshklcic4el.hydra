@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Perpetual elevator buttons
+// By Khoparzi
+osc(5,-0.1,1).kaleid(50).colorama(3, 10).color(1,0,1)
+  .modulateRepeat(osc(10), 3.0, 3.0, 0.5, 0.5).out(o0)
+
+

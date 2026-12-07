@@ -1,0 +1,18 @@
+(async() => {// Glitch River
+// Flor de Fuego
+// https://flordefuego.github.io/
+voronoi(6.741, 0.269)
+	.mult(
+		osc(17.317, 0.1, () => Math.sin(time) * 5.046)
+			.saturate(3)
+			.kaleid(373.063)
+	)
+	.modulate(o0, 0.882)
+	.add(o0, 0.2)
+	.scrollY(-1.01)
+	.scale(0.298)
+	.modulate(voronoi(6, 3.353), 0.004)
+	.luma(0.406)
+	.out()
+speed = 0.019
+})()

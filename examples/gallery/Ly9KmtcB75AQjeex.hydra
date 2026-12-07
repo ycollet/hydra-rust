@@ -1,0 +1,15 @@
+
+ 
+s0.initCam()
+src(o0)
+.colorama(0.01)
+.rotate(0.01)
+.scale(1.001).layer(
+  src(s0)
+  .mask(
+    shape(999, 1.2)     .scale(1,innerHeight/innerWidth))
+  .luma(0.46)
+)
+.luma(0.1)
+.layer(src(s0).modulateScale(osc(5), 0.1).luma().invert())
+.out()

@@ -1,0 +1,2 @@
+shape(30, () => 0.3 + 0.1 * Math.sin(time), 0.01)
+  .out()

@@ -1,0 +1,16 @@
+//DANIELA CAÑIZARES
+s0.initCam()
+src(s0).modulate(noise(10,0.3)).diff(o0)
+.out(o1)
+a.setBins(4)
+osc(()=>a.fft[0],-0.0018,0.17).diff(osc(20,0.00008,1).rotate(Math.sin(time)).add(o0,0.8))
+.modulateScale(noise(20,0.18).modulatePixelate(gradient(({time})=>Math.sin(time),2).rotate(()=>Math.sin(time*0.6))),0.2,0.5)
+.posterize(1) .rotate(1, 0.2, 0.01, 0.001)
+.color([5, 3,3],[5, 5,3],[5, 3,3]).diff(o0,0.9).contrast(0.18, 0.3, 0.1, 0.2, 0.03, 1).modulate(osc(13,0,1)
+  .kaleid()
+  .scale(0.7)
+  .rotate(()=>time)) 
+              .out(o0)
+a.show()
+render(o1)
+

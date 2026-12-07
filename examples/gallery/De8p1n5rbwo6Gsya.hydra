@@ -1,0 +1,13 @@
+
+ 
+ // made: fluxusDEE
+voronoi(8,2)
+.brightness(()=>Math.random()*0.22)
+  .modulatePixelate(noise(45,0.8),100)
+  .diff(shape(6,1.1,0.01)
+        .scale(({time})=>Math.sin(time)*0.05 + 0.9)
+        .kaleid(15)
+        .rotate(({time})=>time%360))
+  .colorama(2,0.2,2)
+.blend(osc(14,2,[0,0.5,1,2]).luma([2,0.25,.3,1].fast(0.2),0.2))
+.out()

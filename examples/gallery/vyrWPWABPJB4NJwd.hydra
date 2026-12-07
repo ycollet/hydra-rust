@@ -1,0 +1,22 @@
+(async() => {
+    // lenses
+// @devonwho
+
+speed=0.1
+
+osc(50,0.1)
+.out(o1)
+
+noise(2,0.00001).mult(o1,2)
+	//.diff(osc(0.001,0.1,0.1).rotate(Math.PI/2))
+	.modulate(o0, 0.9)
+	.thresh(0.1)
+.out(o2)
+
+osc()
+	.diff(o2)
+	.colorama(1.1)
+	.pixelate(3,20)
+	.diff(o2)
+.out()
+})().catch(err=>log(err.message,"log-error"))

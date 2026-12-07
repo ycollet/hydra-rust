@@ -1,0 +1,8 @@
+
+
+ola =()=> shape(4,0.5).colorama().diff(marea().scrollX(2,3),0.2).modulate(src(o0),0.9)
+
+
+marea =()=> noise(0.9)
+
+ola().blend(sonido()).out()

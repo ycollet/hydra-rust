@@ -1,0 +1,22 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//CNDSD
+//http://malitzincortes.net/
+// sand spirals
+
+s0.initCam();
+
+src(s0)
+.modulate(shape(11,0.1), 0.1 )
+.color( r = -2, g = 2, b = -9, a = 10 )
+.rotate(10, 0.1)
+.blend(noise(11, 0.1),0.5 )
+.out(o0);
+
+shape(10, 0.1)
+.rotate(10, 0.1)
+.modulate(shape(11,0.1), 0.1 )
+.color( r = -2, g = 2, b = -9, a = 10 )
+.blend(noise(11, 0.1),0.5 )
+.out (o1);
+
+render(o0);

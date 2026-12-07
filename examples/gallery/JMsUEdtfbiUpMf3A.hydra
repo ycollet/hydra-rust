@@ -1,0 +1,40 @@
+
+ 
+//ferdoropeza
+
+s0.initCam()
+src(s0)
+.thresh(0.5,0.5)
+.layer(
+    src(s0)
+      .repeat(1,1)
+      .invert()
+      .luma(0.9,0.4)
+      .invert()
+      //.color(1.2, 0.7, -1)
+     .mult(osc(10, -0.1, 0.8))
+  )
+.out()
+
+src(o1)
+.layer(src(o0).diff(noise(5,0.2).scrollY(-1,0.01).scale(2.1,0.05).modulateScrollY(shape(2,1,1),4,0.1).color(0.5,-0.5,-1).saturate(1.2).luma(0.5,0.1).modulate(noise(3.5).modulateScale(osc(10),0.1),0.1).diff(o0),0.9).blend(o0,0.3))
+.out(o1)
+
+solid().out(o2)
+
+src(o2).brightness(-0.008).add(src(o1).luma(), 0.9).brightness(-0.008).out(o2)
+
+src(o0)
+.thresh(0.7,0.9)
+  .layer(
+    src(s0)
+      .repeat(1, 1)
+      .invert(-2)
+      .luma()
+      .color(1.2, 0.7, -1)
+  )
+  .modulate(o2, 0.7)
+ .blend(src(o2).color(0, 1, 1))
+  .out(o3)
+
+render(o3)

@@ -1,0 +1,2 @@
+
+shape(2.077).add(shape(5.5)).add(osc(20, 0, 0.1)).scrollX(0, 0.3).scrollY(0, 0.1).diff(osc(15, 0, 0.3)).rotate(0, 3.14 / 6).out();

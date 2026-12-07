@@ -1,0 +1,50 @@
+a.setSmooth(0.94);
+a.setCutoff(0);
+
+osc(0.01, () => (a.fft[3] * 0.1 + 0.01), () => (a.fft[0] * 0.4 + 0.01))
+  .color(
+  	() => (a.fft[0] * 100 + 2),
+    () => (a.fft[0] * 2 + 0.05),
+  	() => (a.fft[0] * 10 + 0.05)
+  )
+  .mult( osc(10, 0.4, 0.4) )
+  .repeat(6)
+  .rotate(
+  	() => (a.fft[2] * 4 + 20)
+  )
+  .diff(o1)
+  .modulate(o1)
+  .out(o0)
+
+
+noise(() => (a.fft[3] * 800 + 2))
+  .colorama( () => (a.fft[0] * 2 + 2) )
+  .posterize( 2 )
+  .kaleid( () => (a.fft[3] * 0.5 + 10) )
+  .mask(
+    shape( 200, () => (a.fft[0] * 15 + 2) )
+      .modulateScale( noise(() => (a.fft[1] * 2 + 10), 0.05) )
+  )
+  .mask( shape(10, 50, 7.125) )
+  .modulateScale( osc(0.01, 0.01, 0.05).kaleid(6) )
+  .mult( osc(20, 0.05, 2.4).kaleid(100), 0.5 )
+  .scale(
+    () => (a.fft[3] * 2 - 10),
+    () => (a.fft[3] * 0.1 + 1),
+    () => (a.fft[3] * 0.2 - 2)
+  )
+  .saturate(3)
+  .posterize(20, 0.8)
+  .scale( () => (a.fft[2] * 2 + 10) )
+  .rotate( () => a.fft[0] * 20 + 2 )
+  .diff(o0)
+  .modulate(o3)
+  .out(o1);
+
+osc(0, 0, 0).out(o3)
+
+src( o3 )
+.diff(o1)
+.out( o2 );
+
+render( o2 );

@@ -1,0 +1,3 @@
+//Utiliza distintos tipos de blend para crear diferentes cisualizaciones.
+//Use different blend types to create different visualizations.
+shape(7).add(osc(2,0.5,32)).diff(voronoi(30,0.3,1.5)).out()

@@ -1,0 +1,2 @@
+n=1/2
+solid().add(shape().scale(-n,n).scrollX(.132)).add(shape().scale(-n,n).scrollX(-.132)).scrollY(.2275).add(shape().scale(2*n,3*n/2)).diff(shape(99).scale(1/6,1/4).scroll(-.075,.0)).diff(shape(99).scale(1/6,1/4).scroll(.075,.0)).diff(shape().scale(1/8,6/8).scrollY(-.265)).out()

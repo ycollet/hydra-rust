@@ -1,0 +1,5 @@
+// Visual by Franky93 >>> Instagram: @franky93__
+
+voronoi(25,0.1,10).color(1,1,0).brightness(0.05).colorama(1).scale(10,1,1)
+  .add(osc(10)).brightness(0.001).colorama(0.51).scale(10).modulate(noise())
+  .out()

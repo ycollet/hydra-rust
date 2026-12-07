@@ -1,0 +1,72 @@
+// 🌎 Globals
+speed = 1
+
+// 🌎 Oscillators
+const newBaseOsc = () => osc(15, 0.1, 0.3)
+
+const newOscGoing = (dir = "left") => {
+  var baseOsc = osc(30, 0.1, 0);
+  switch (dir) {
+    case "left": 	return baseOsc;
+    case "right": 	return osc(30, -0.1, 0);
+    case "up": 		return rotate90(baseOsc);
+    case "down": 	return rotate270(baseOsc);
+    default: 		return baseOsc;
+  }
+}
+
+// 🌎 Render Func
+function renderOscs(osc1 = null, osc2 = null, osc3 = null, osc4 = null) {
+	if (osc1 !== null && osc2 === null && osc3 === null && osc4 === null) {
+    	osc1.out(o0); render(o0); return;
+    }
+    osc1 !== null ? osc1.out(o0) : solid(0, 0, 0, 1).out(o0)
+	osc2 !== null ? osc2.out(o1) : solid(0, 0, 0, 1).out(o1)
+	osc3 !== null ? osc3.out(o2) : solid(0, 0, 0, 1).out(o2)
+	osc4 !== null ? osc4.out(o3) : solid(0, 0, 0, 1).out(o3)
+	render()
+}
+
+// 🌎 Funcs
+const rotate45 = osc => osc.rotate(Math.PI / 4)
+const rotate90 = osc => osc.rotate(Math.PI / 2)
+const rotate180 = osc => osc.rotate(Math.PI)
+const rotate270 = osc => osc.rotate((3 * Math.PI) / 2)
+const wobble = (osc, resist = 2) => osc.rotate(() => Math.sin(time * 2) / resist)
+const colorRed = osc => osc.color(1, 0, 0)
+const colorGreen = osc => osc.color(0, 1, 0)
+const colorBlue = osc => osc.color(0, 0, 1)
+const setBrightness = (osc, amount = 0.5) => osc.brightness(amount);
+const setContrast = (osc, amount = 1.5) => osc.contrast(amount);
+const addOscs = (osc1, osc2) => osc1.add(osc2);
+const multOscs = (osc1, osc2) => osc1.mult(osc2);
+const blendOscs = (osc1, osc2) => osc1.blend(osc2);
+const diffOscs = (osc1, osc2) => osc1.diff(osc2);
+const maskOscs = (osc1, osc2) => osc1.mask(osc2);
+const subOscs = (osc1, osc2) => osc1.sub(osc2);
+const layerOscs = (osc1, osc2) => osc1.layer(osc2);
+const kaleidOsc = (osc) => osc.kaleid(()=>1.5+Math.sin(time) / 10);
+const kaleidOsc2 = (osc) => osc.kaleid(()=>6+Math.sin(time)*4);
+
+// 🔻
+// 🔻 Here starts the real code
+osc1 = newBaseOsc()
+osc2 = newBaseOsc()
+osc3 = newBaseOsc()
+osc4 = newBaseOsc()
+
+rotate45(rotate180(osc1))
+rotate45(rotate90(osc2))
+rotate45(rotate270(osc3))
+rotate45(osc4)
+
+wobble(osc1, 5)
+wobble(osc2, -5)
+wobble(osc3, -5)
+wobble(osc4, 5)
+
+colorBlue(kaleidOsc(blendOscs(diffOscs(blendOscs(osc1, osc2), osc3), osc4)).rotate(0, .15))
+
+// renderOscs()
+renderOscs(osc1)
+//renderOscs(osc1, osc2, osc3, osc4)

@@ -1,0 +1,8 @@
+//s0.initScreen("C:\Users\39342\Desktop")
+src(s0)   
+.saturate(1.5)
+.posterize(5.5)
+  .blend(o0)
+  .blend(o0)
+.out(o0)
+ 

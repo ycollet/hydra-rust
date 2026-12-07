@@ -1,0 +1,21 @@
+osc(50)
+  .rotate(4)
+  .rotate(50)
+  .color(0.15,1,0.85)
+  .modulateRepeatY(osc(0.2), 1.0, ({time}) => Math.sin(time) * 0.5)
+ .scale(0.75)
+  .out(o0)
+
+
+osc(11)
+  .rotate(1)
+  .saturate(0.2)
+  .diff(o0)
+  .modulate(o1,0.051)
+  .out(o1)
+
+
+
+render(o1)
+
+

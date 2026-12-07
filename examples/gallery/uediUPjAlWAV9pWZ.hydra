@@ -1,0 +1,23 @@
+// instagr.am/dnlsmm.studio
+
+A = window.innerHeight/window.innerWidth
+
+
+src(o0)
+
+.layer(solid(.9,.75,.75))
+.layer(shape(300,.4,.7).scale(1,A,1).luma(.5,.6).color(0,0,1))
+.diff(o0).scrollX(.1).hue(.01)
+.scale([1,1.1].ease('easeInOutCubic').fast(.2))
+.scrollX([.001,-.001].ease('sin').fast(.5))
+
+.modulateRotate(shape(300,.1).scrollY(0,.025).scale(1,A,1),.45)
+.modulateRotate(shape(300,.1).scrollY(0,-.025).scale(1,A,1),.45)
+.modulateRotate(shape(300,.5).scrollX(-.2).scale(1,A,1),.1)
+
+.blend(src(o0))
+.contrast(1.025)
+
+
+.out()
+

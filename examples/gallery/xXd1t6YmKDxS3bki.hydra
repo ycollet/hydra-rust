@@ -1,0 +1,20 @@
+(async() => {
+    
+ 
+//raphael.ars
+//test.naoto
+
+src(o0).modulateHue(src(o0).scale(1.01),1).hue(0.001)
+    .layer(
+	osc(10,.1,2).mask(
+  		shape(4,0.6,1e-6)
+      	.modulateScale(osc(7,.3).thresh(0.8,0.2).color(0,1),-.999,1)
+)
+  ).out()
+
+
+
+osc(10,.1,2).mask(osc(200).modulate(noise(23)).thresh(.95,1e-6)).out(o1)
+
+shape(4).mult(osc(1,3).thresh(.7, 0.1)).out(o1)
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,45 @@
+a.setSmooth(1) 
+
+shape(99,0.005,0.3)
+.modulate(noise(1,0.2))
+.scroll(
+() => -mouse.x / width +0.5, () => -mouse.y / height +0.5)
+.kaleid(()=>6+Math.sin(time)*4)
+.color(1,0,3)
+.mask(o2)
+.out(o0) 
+
+s0.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExd2VmY2M5anNhdHRneHlvOXdveHowb2k2cHhvb2x1bGVtcWo0ODQyMyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/M82RcG2hpUIbi4NcGp/giphy.mp4") 
+src(s0)
+.modulateKaleid(osc(11,0.5,0),50)
+.out(o2)
+
+src(s0)
+.modulate((shape(99,0.005,0.3) .modulate(noise(1,0.2))
+.scroll(
+() => -mouse.x / width +0.5,
+() => -mouse.y / height +0.5)),0.3)
+.modulate(o0, 12)
+.color(1,0,5)
+.modulatePixelate(noise(300,0.5),4000)
+.mult(osc(10,0.1,()=>Math.sin(time)*3).kaleid(200))
+//.scrollX(0,0.2)
+ // .modulateScrollX(osc(10),0.4,0)
+//.rotate(1,-1,-2)
+  .mask(shape(2000,2))
+//.colorama(0.3)
+//.luma(.8)
+//.hue(0.3)
+//.saturate(4)
+.modulateScale(o2)
+.modulateScale(o2,1,)
+.blend(o2)
+.blend(o2)
+
+
+.out(o2)
+
+//move mouse to the top left corner for cool effect
+
+
+render(o2)

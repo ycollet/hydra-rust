@@ -1,0 +1,10 @@
+// Black Widow
+// by LaraVictory
+
+
+pattern = () => osc(200, 0).kaleid(10).scale(1, 0.5)
+//
+pattern()
+  .scrollX(0.0, 0.03)
+  .mult(pattern())
+  .out()

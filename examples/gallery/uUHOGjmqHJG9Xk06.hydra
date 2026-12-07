@@ -1,0 +1,15 @@
+imgEl = document.createElement('img');
+imgEl.crossOrigin = 'anonymous';
+imgEl.src = 'https://i.ibb.co/719HM6G/MOSHED-2022-3-6-12-14-31.jpg'
+
+s0.init({src: imgEl});
+
+src(s0).diff(osc(1, 1.2)).out(o0)
+
+render(o0)
+src(o0)
+	.layer(src(s0)
+		.modulate(noise(0.573)))
+	.hue(0.493)
+	.scale([0.8].ease(NaN))
+	.out();

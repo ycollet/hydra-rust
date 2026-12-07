@@ -1,0 +1,14 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initCam()
+
+src(s0)
+.modulate(noise(15,0.2))
+
+.color(0.94,0.2,1)
+.repeat(3,2,0.2,0.5)
+.scroll(1,1,0.1,0.1)
+.saturate(2)
+
+  .out()

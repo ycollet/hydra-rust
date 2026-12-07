@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack by El Bee
+// @_ojack_
+
+s0.initCam(0)
+src(s0)
+	.saturate(4)
+	.contrast(2.3)
+	.layer(src(o0)
+		.mask(shape(4, 2)
+			.scale(0.5, 0.7)
+			.scrollX(0.25))
+		.scrollX(0.002))
+	.out(o0)

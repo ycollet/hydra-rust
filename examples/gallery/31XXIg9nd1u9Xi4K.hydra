@@ -1,0 +1,22 @@
+
+//@ferdoropeza
+
+s0.initCam();
+
+
+src(s0)
+.scrollX(0.5,0.0)
+.rotate(()=>time)
+.modulateRotate(osc(20,0.1).pixelate(10).repeatY(6.0, 0.0))
+.color(0.4,0.9,0.9)
+.hue(0.04)
+.saturate(-2.9)
+.out(o0)
+
+src(o0)
+.scrollY(0.9,0.01)
+.modulateScrollY(osc(20,0.1).pixelate(2).repeatY(9.0, 0.0))
+.contrast(1.01)
+.out(o1)
+
+render(o1)

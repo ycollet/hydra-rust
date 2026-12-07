@@ -1,0 +1,2 @@
+// default
+voronoi(20,1,0.5).color(3,3,50).brightness(0,5).out(o0)

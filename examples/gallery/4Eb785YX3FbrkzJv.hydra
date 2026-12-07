@@ -1,0 +1,5 @@
+osc(25,-0.1).colorama(1)
+  .rotate(Math.PI/-7)
+.modulateScale(shape(60,0.2,1.3).modulate(noise(0.7).kaleid([1,0.5].smooth().fast(0.7)),0.03).repeat(6,1).scale(1,0.4,0.9).rotate(-0.6),1.3).kaleid()
+.modulateRotate(gradient(0.05),[0.1,1.3,0.2,1.4,0.3,1].smooth().fast(0.3),0.3)
+.out()

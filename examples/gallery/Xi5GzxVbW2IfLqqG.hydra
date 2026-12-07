@@ -1,0 +1,7 @@
+osc(20, 90, () => (a.fft[0]*100))
+.rotate(1)
+  .diff(osc(40))
+.luma(0.1,0.1)
+.saturate( ({time}) => Math.sin(time) * 2 )
+
+  .out()

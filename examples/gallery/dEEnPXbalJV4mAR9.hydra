@@ -1,0 +1,12 @@
+noise(()=>Math.sin(time/9)*20+30)
+	.thresh(.77)
+	.rotate(0, 0.1)
+	.luma(0.01, .91)
+	.diff(src(o1))
+	.out(o1)
+
+src(o1)
+	.mult(osc(2,.001,1).rotate(0, 0.08).modulate(noise(0.13), 2))
+	.saturate(3)
+	.contrast(0.95)
+	.out()

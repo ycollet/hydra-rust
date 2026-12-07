@@ -1,0 +1,7 @@
+//Nishioka Diddley
+
+osc(10,-0.1,1)
+.mult(osc(10) .color(1,.5,0) .modulate(noise(5)) .modulate(noise(5)) )
+.add(o0, .3)
+.modulate(o0, .2) .rotate(0.5, .2)
+.out(o0)

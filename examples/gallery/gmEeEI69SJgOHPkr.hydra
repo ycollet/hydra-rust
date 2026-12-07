@@ -1,0 +1,29 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Reiniscouple
+//http://instagram.com/reiniscouple
+//mode
+
+noise()
+.pixelate (20,20)
+.repeat (3, 3, 1, 0)
+.scroll(2, 0.5, -0.03)
+.color([120, 0, 0], [0, 48, 73], [193, 18, 31])
+.colorama([0.005,0.33,0.66,1.0].fast(0.125))
+.rotate(({time})=>(time%360)/2)
+//.posterize( [1, 5, 15, 30] , 0.5 )
+.modulateRepeatY(osc(10), 5.0, ({time}) => Math.sin(time) * 3)
+.scale(1,0.5,0.05)
+//.modulateKaleid(osc(11,0.5,0),50)
+.scale(0.1,0.3)
+//.modulateScrollX(osc(10),0.5,0)
+//.modulateScrollY(osc(10),0.5,0)
+//.modulate(osc(25,0.1,0.5)
+              //.kaleid(50)
+              //.scale(({time})=>Math.sin(time*1)*0.5+1)
+//.modulateScale(osc(4,-0.5,0)
+               //.kaleid(50)
+               //.scale(0.5),15,0)
+//.modulateHue(src(o0).scale(1.01),1)
+  //.layer(osc(4,0.5,2).mask(shape(4,0.5,0.001)))
+
+.out() 

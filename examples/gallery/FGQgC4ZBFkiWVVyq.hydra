@@ -1,0 +1,16 @@
+// 1. De Basis: Een simpele, zacht gekleurde oscillator
+osc(10, 0.1, 0.8)
+  
+  // SUPERKRACHT 1 & 3: Modulatie + Dynamische Wiskunde
+  // We vervormen de oscillator met ruis. De hevigheid van de vervorming
+  // 'ademt' mee op een sinusgolf tussen de 0 en 1.
+  .modulate(noise(3), () => Math.sin(time * 0.5) * 0.5 + 0.5)
+  
+  // SUPERKRACHT 2 & 4: Feedback + Diff
+  // We pakken het vorige frame (o0), maken het iets groter, en in plaats
+  // van het er bovenop te plakken, snijden we het eruit met diff().
+  .diff(src(o0).scale(1.05).rotate(0.005))
+  
+  // Voeg een lichte kleurschuiving toe zodat het niet statisch wordt
+  .colorama(2)
+  .out()

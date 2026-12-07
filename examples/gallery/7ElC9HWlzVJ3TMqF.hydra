@@ -1,0 +1,41 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+//by nebel
+
+// evolved from Olivia Jack
+// https://ojack.github.io
+
+
+osc(100, 0.01, 1.4)
+	.rotate(0,3 )
+	.mult(
+  osc(10, 0.1).modulate(osc(10).rotate(0, 0.6))
+  .modulate(osc(10))
+)
+.modulate(src(o1).scale(0.9))
+
+.diff(src(o1).scale(.9).rotate(0,.1)
+     )
+	.color(.2,0,.7)//(2.83,0.91,0.39)
+//.invert(.2)
+//src(o0)
+
+.modulateScale(osc(2))
+
+
+  .out(o0)
+
+
+src(o1)
+      
+    .modulateHue(src(o0).scale(1.1))
+.layer(src(o0)
+       .mask(shape(3).rotate(0,-.6)
+            .color(1.5,.8,9)
+             .modulateScale(osc(2))
+            )
+      )
+
+
+
+.out(o1)

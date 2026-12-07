@@ -1,0 +1,4 @@
+s0.initVideo("video.mp4")
+
+src(s0)
+.out()

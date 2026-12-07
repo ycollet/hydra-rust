@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// JP Bilowus
+osc(5, 5.355, 108.554)
+	.kaleid(3.953)
+	.scrollX(0, () => Math.sin(time * -0.29) * 0.031)
+	.blend(shape(3.623), [0])
+	.rotate(42.841)
+	.scale(3.5)
+	.repeat(3.946, 40.5)
+	.scrollY(0.707, 0.056)
+	.scrollX(0.284, -0.08)
+	.kaleid(18)
+	.rotate(0.238, 5)
+	.out(o0);
+speed = 0.01;

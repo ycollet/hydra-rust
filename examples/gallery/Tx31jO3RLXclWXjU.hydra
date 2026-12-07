@@ -1,0 +1,14 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-outputs.js")
+await loadScript("https://cdn.statically.io/gh/boggodan/boggohydra/main/lib/terrain.js")
+
+o0.setLinear()
+o1.setLinear()
+
+src(o0)
+ .layer(osc(30,.2,1).mask(shape(4,.1,0)))
+ .scale(1.01).rotate(.01)
+ .out(o0)
+
+src(o0).terrainCheapest().out(o1)
+
+render(o1)

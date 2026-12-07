@@ -1,0 +1,11 @@
+// by Débora Falleiros Gonzales
+// https://www.gonzalesdebora.com/
+
+osc(5).add(noise(5.5, 3.3)).color(3.3, 3, 3).colorama(3.4).out(3
+                                                              
+                                                              
+                                                              
+                              )
+
+
+

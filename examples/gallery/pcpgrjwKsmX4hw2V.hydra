@@ -1,0 +1,14 @@
+
+//ANA G
+ shape (4)
+.out(o0)
+
+osc(2,0.5,4) .saturate(10)
+.out(o1) 
+
+voronoi()
+.out(o3)
+
+src(o3) .colorama(9.999) .diff(o1) .repeat(40,40)  .out(o2)
+
+render()

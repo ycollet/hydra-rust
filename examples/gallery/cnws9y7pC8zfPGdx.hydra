@@ -1,0 +1,25 @@
+
+osc(5, 0.9, 0.001)
+  .kaleid([3, 4, 5, 7, 8, 9, 10].fast(0.1))
+  .color(0.6, 0.3)
+  .colorama(() => a.fft[1] * 7) // Controlling color mixing with audio low frequencies
+  .rotate(0.009, () => a.fft[1] * -0.01) // Control rotation with audio mid-band
+  .modulateRotate(o0, () => a.fft[2] * 0.02) // Control rotation with audio high frequencies
+  .modulate(o0, () => a.fft[0] * 0.8) // Use low frequencies to control modulation intensity
+  .scale(() => 0.6 + 0.4 * a.fft[1]) // Dynamic scaling with intermediate frequencies
+  .modulate(
+    noise(3, 0.5)
+      .scale(() => 1 + a.fft[0] * 2) // Scale noise with low frequencies
+      .brightness(() => 0.5 + a.fft[2] * 0.5) // Use high frequencies to increase brightness
+      .contrast(() => 1 + a.fft[1] * 0.5), // Use mid-range frequencies to improve contrast
+    () => 0.5 + a.fft[0] * 0.5 // Enhanced dynamic modulation
+  )
+  .scale(() => 1 - a.fft[0] * 0.5) // More pronounced central gathering
+  .add(
+    shape(10, 0.1, 0.1)
+      .scale(() => 1 - a.fft[1] * 0.8) // Use mid-frequency to control shape scaling
+      .color(1, 0.5 + a.fft[2] * 0.5, 0.8) // Use high frequencies to affect color brightness
+  )
+  .brightness(() => 0.3 + a.fft[0] * 0.2) // Improve overall brightness
+  .contrast(() => 1.2 + a.fft[1] * 0.2) // Enhance overall contrast
+  .out(o0)

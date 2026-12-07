@@ -1,0 +1,16 @@
+// Alexandre Rangel
+// instagram.com/quasecinema
+
+speed=.4
+osc(360,-.025).thresh(.9,.02)
+.mult( noise(2).pixelate(5).thresh(.4,0)
+      .rotate(()=>time/9+(Math.sin(time/3)*.2)) )
+
+.diff(
+osc(260,.03).thresh(.9,.02).rotate(Math.PI/2)
+.mult( noise(2).pixelate(5).thresh(.3,0).invert().rotate(()=>time/9) )
+)
+
+.modulateRotate( src(o0) , .1)
+
+  .out()

@@ -1,0 +1,6 @@
+src(o1).scrollX(-.003).hue(.003).layer(
+  shape(1,-0.99,0).rotate(Math.PI/2).r().color(1,0,0)
+).out(o1)
+
+src(o1).rotate(Math.PI/2).scale(1,1,.55).mult(shape(2,.5,0))
+  .modulate(osc(Math.PI,0).brightness(-.75),.5).out()

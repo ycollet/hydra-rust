@@ -1,0 +1,9 @@
+//Ángel Jara 
+voronoi(30,0.5,6)
+.pixelate(1,1000)
+.colorama(30)
+.luma()
+.rotate(2,0.12)
+.modulate(noise())
+.kaleid(13)
+.out()

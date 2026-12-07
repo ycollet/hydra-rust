@@ -1,0 +1,10 @@
+
+ 
+ //Ángel Jara
+
+osc(()=> a.fft [0]*125,.01).thresh(0.95,0.31)
+.diff(osc(90,.01).thresh(0.65,0.1).rotate(Math.PI/2).diff(osc(90,.01).thresh(0.65,0.1).rotate(Math.PI/3)))
+.colorama(8)
+.modulate(noise(3,0.6),0.127)
+.blend(o0)
+.out()

@@ -1,0 +1,79 @@
+setFunction({
+    name: 'zoomspiral',
+    type: 'coord',
+    inputs: [
+      { name: 'freq', type: 'float', default: 1 },
+      { name: 'mult', type: 'float', default: 0.25 }
+    ],
+    glsl: `float r=length(_st-0.5),a=atan(_st.x-0.5,_st.y-0.5);
+        return (vec2(sin(a),cos(a))*sqrt(fract(log(r)*mult+fract(time*freq)+a*0.16))+0.5);
+    `
+})
+setFunction({
+  name: 'pulsetrain',
+  type: 'src',
+  inputs: [
+    {name: 'train',   type: 'float', default: 3.0},
+    {name: 'edge',    type: 'float', default: 0.5},
+    {name: 'width',   type: 'float', default: 0.05},
+    {name: 'epsilon', type: 'float', default: 0.001},
+  ],
+  glsl: `
+    float ea = abs(epsilon);
+    float wa = abs(width);
+    float xp = _st.x;
+    float d = 0.0;
+    int itr = int(train);
+    for(int ii = 0; ii < 10; ii++) {
+      float d0 = smoothstep(edge-ea, edge+ea, xp);
+      float d1 = smoothstep(edge+wa-ea, edge+wa+ea, xp);
+      if(ii >= itr) break;
+      d += d0-d1;
+      xp += 1.0 / float(itr);
+    }
+    return vec4(d, d, d, 1);
+`})
+setFunction({
+  name: 'phasenoise',
+  type: 'src',
+  inputs: [
+    {name: 'base',  type: 'float', default: 0.0},
+    {name: 'range', type: 'float', default: 0.1},
+    {name: 'scale', type: 'float', default: 5.0},
+    {name: 'speed', type: 'float', default: 0.5},
+    {name: 'phase', type: 'float', default: 0.03},
+  ],
+  glsl: `
+  float h = range * _noise(vec3(_st*scale, speed*time)) + base;
+  float s = 0.5 * _noise(vec3((_st+vec2(phase, 0.0))*scale, speed*time)) + 0.5;
+  float v = 0.5 * _noise(vec3((_st+vec2(0.0, phase))*scale, speed*time)) + 0.5;
+  return vec4(_hsvToRgb(vec3(h, s, v)), 1.0);
+`})
+
+
+osc(9,.1,1).color(0.5,0.6,0.4).rotate(1.98).scroll(0.5,0.5).kaleid(9).add(shape(9,0.99,0.3),-0.2).zoomspiral(1,2).color(2,2,2).hue(()=>time).modulateScale(shape(360,0.3,0.9),-0.4).add(pulsetrain(9,0.5,0.02).zoomspiral(0.5,2.0),-0.2).color(0.5,0.5,0.5).add(phasenoise(1,1).zoomspiral(1,1.5),0.9)
+	.out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

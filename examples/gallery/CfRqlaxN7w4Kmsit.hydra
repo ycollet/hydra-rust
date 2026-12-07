@@ -1,0 +1,9 @@
+voronoi().color( () => mouse.y/ height * 5, 2, 10).out()
+shape(6).color(() => mouse.x * 0.01, 0,0).rotate( () => time%360 ).out()
+solid([1,0,0],[0,1,0],[0,0,1],1).mask(shape(7)).scroll(() => -mouse.x / width,() => -mouse.y / height).out()
+gradient([1,2,4]).mask(shape(6)).scrollY(() => -mouse.y / height).out(o0)
+noise(100, 1).mask(shape(99)).scrollX(() => -mouse.x / width).out()
+voronoi().color(() => mouse.x / width * 10, 2, 5).out()
+
+
+

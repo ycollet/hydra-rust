@@ -1,0 +1,14 @@
+try{p.remove()}catch{}
+p = new P5() // start again
+p.draw = () => {
+  p.background(0);
+  p.fill(255)
+  p.textSize(p.width/5)
+  p.text("HOLA",300,500)
+}
+p.hide()
+s0.init({src: p.canvas})
+src(s0)
+  .mult(osc(5, 0.2, 2),0.5)
+  .hue(0.04)
+  .out()

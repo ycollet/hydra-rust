@@ -1,0 +1,6 @@
+// highly reactive lsd-like vjfx, requires access to a cam+mic
+// check out my music, i'm sbstrd https://soundcloud.com/sebastard
+s0.initCam()
+  src(s0).blend(o0, ()=>a.fft[0]*1).modulate(o0, ()=>a.fft[2]*0.5).modulateRotate(o1, ()=>a.fft[3]*.25).out()
+a.show()
+ 

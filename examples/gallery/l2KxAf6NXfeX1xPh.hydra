@@ -1,0 +1,6 @@
+
+voronoi(19,-1,0.9).color(5,-1.9,2.7).invert(1,0).scale(5,0.9,1.008,-0.9,-10,40,1,0.3,30,-9.2,12,-3)
+  
+  .modulate(noise(3),()=>a.fft[1]).kaleid(5)
+  .rotate([1,6].ease('easeInOutCubic'))
+  .out(o0)

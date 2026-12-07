@@ -1,0 +1,8 @@
+src(o0).layer(
+// noise(3,.1).pixelate(1,1).add(solid(1,1,1)).color(.5,.5,.5)
+  gradient(2).mask(
+shape(2,.003,0).rotate(0,.1))).out()
+
+osc(30,0,1.5).mult(shape(4,.3,0))
+  .modulateScale(src(o0).brightness(-.5).b(),2,2).out(o1)
+render(o1)

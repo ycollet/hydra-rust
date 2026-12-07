@@ -1,0 +1,5 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by catra : warna spiral
+s0.initCam()
+src(s0).hue("sin(length(st-0.5)*90.0-time)*0.1+time*0.1").rotate("atan(st.y-0.5,st.x-0.5)*4.0+sin(length(st-0.5)*90.0+time)*1.0+cos(length(st-0.5)*4.0+time)*5.0").out()
+

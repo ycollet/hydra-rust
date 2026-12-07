@@ -1,0 +1,39 @@
+hush()
+
+speed = 0.6
+
+s0.initImage("https://images.unsplash.com/photo-1583591002925-86dcd12a0fb0?q=80&w=1969&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D")
+
+// Dein Abendhimmel-Bild mit transparentem Wohlfühl-Schimmer + 3 transparente Glühwürmchen-Ebenen
+src(s0).brightness(0.2)
+  .add(
+    noise(1.8, 0.025)
+      .color(0.55, 0.38, 0.12),
+    1
+  )
+  .blend(
+    osc(2.2, 0.015, 0.5)
+      .color(1.0, 0.72, 0.45),
+    0.18
+  )
+  .brightness(0.08)
+  // Deine drei Glühwürmchen-Ebenen mit eigener Transparenz (0.25 bis 0.35 statt 1.0):
+  .add(
+    noise(54, 0.12)
+      .thresh(0.86, 0.14)
+      .color(1.0, 0.92, 0.65),
+    0.75 // Transparenz für die größeren Glühwürmchen
+  )
+  .add(
+    noise(55, 0.22)
+      .thresh(0.86, 0.14)
+      .color(1.0, 0.94, 0.68),
+    0.40 // Transparenz für die mittleren Glühwürmchen
+  )
+  .add(
+    noise(85, 0.22)
+      .thresh(0.86, 0.14)
+      .color(1.0, 0.94, 0.68),
+    0.55 // Transparenz für den feinen Glitzerstaub
+  )
+  .out(o0)

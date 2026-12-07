@@ -1,0 +1,24 @@
+await loadScript("https://nodegl.glitch.me/function-list.js");
+synth = () => repeatoperator("modulatePixelate", () => src(o0)
+		.posterize(2, 2), 8, gradient(1)
+		.colorama(1)
+		.rotate(1, 1))
+	.layer(chaos()
+		.diff(huecircle())
+		.blend(beam()
+			.rotate(1, 1))
+		.mask(sphere()));
+synth()
+	.disassemble()
+	.out(o0);
+synth()
+	.pixelate(() => Math.cos(time / 10) * window.innerWidth, () => Math.sin(time / 10) * window.innerHeight)
+	.out(o1);
+synth()
+	.split()
+	.out(o2);
+synth()
+	.diff(src(o3)
+		.hue("cos(st.x+time)/sin(st.y+time)"))
+	.out(o3);
+render();

@@ -1,0 +1,13 @@
+
+s0.initScreen(0)
+src(s0)
+.rotate(0.021,0.1,0.02)
+.scale(0.99999,.969,[1,1.02].smooth(1))
+//.colorama([0.00009,0.00001].smooth(2))
+.saturate(-1.0032)
+.contrast(-5)
+.blend(o0,0.69)
+.out()
+
+fps=30
+speed=0.1

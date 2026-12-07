@@ -1,0 +1,9 @@
+
+solid(0, 0.35, 0.5)
+  .add(voronoi(10, 0.5, 0.1), 0.5)
+  .mult(voronoi(1, 0.5, 2).modulate(noise(20,1)).modulate(osc(8, 0.2, 1)).colorama(0.21).rotate(360,0.01), 1)
+  .modulate(noise(13, 0.8))
+  .modulate(osc(8, 0.2, 1))
+//  .modulate(noise(13, 0.8))
+//  .modulate(osc(6, 0.2, 1))
+  .out(o0)

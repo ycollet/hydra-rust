@@ -1,0 +1,7 @@
+s3.initCam()
+function thing(){return mouse.y*.003}
+src(s3)
+
+.modulate(src(s3),()=>thing())
+.diff(o0)
+.out()

@@ -1,0 +1,14 @@
+
+ //@yaya_ren__
+//Audio reactive 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+a.setBins(5)
+osc(6,01,0.09)
+.color(-1,-1,20)
+.rotate(0.3,()=>a.fft[2]*0.04)
+.pixelate(20,3)
+.modulate(noise(()=>a.fft[1]*20),() => 2 * Math.sin(time))
+.kaleid(5)
+.out()
+
+a.setSmooth(0.9)

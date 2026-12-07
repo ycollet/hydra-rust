@@ -1,0 +1,4 @@
+s1.initVideo("https://media.istockphoto.com/videos/holographic-brain-glowing-particles-with-data-stream-video-id1172730848")
+src(s1).color(0.3,0.2,1).contrast(2).out(o1)
+
+voronoi(50,1,10).luma(0.5,0.1).color(1,1,8).add(o0).layer(o1).out(o2)

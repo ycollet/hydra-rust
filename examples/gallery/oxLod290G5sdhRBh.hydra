@@ -1,0 +1,2 @@
+//@h1r010sh1
+shape(2,0).mult(osc(60,1/8,300).luma()).modulateRotate(osc(()=>(a.fft[0]*1/10+10),1/2)).add(src(o0).scale(()=>(a.fft[0]*1/2+1)),3/4).out()

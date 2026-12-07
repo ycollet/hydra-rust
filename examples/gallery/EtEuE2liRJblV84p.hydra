@@ -1,0 +1,17 @@
+shape(200,0.4)
+.add(shape(500,0.8).diff(shape(500,0.7)))
+.add(shape(500,1.8).diff(shape(500,1.7)))
+.modulateRotate(o1)
+//.add(shape(500,0.8).diff(shape(500,0.7)))
+  .modulate(noise(3,0.1))
+.modulateScale(osc(3,0.1))
+
+.modulate(osc(1,0,1))
+.kaleid(1)
+.scale(0.3).rotate(4.7)
+.invert()
+.scale(0.3)
+
+.modulateScale(noise(2))
+
+.out()

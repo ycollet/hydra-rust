@@ -1,0 +1,19 @@
+// --- Sources
+s0.initCam() 
+s1.initVideo("https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4")
+
+// --- Réglage du mix (0 = caméra, 1 = vidéo)
+mixAmount = 0.5
+
+// --- Mixer
+src(s0)
+  .blend(src(s1), mixAmount)
+  .out(o0)
+
+
+
+
+
+
+
+

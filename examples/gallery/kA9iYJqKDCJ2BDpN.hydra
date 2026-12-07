@@ -1,0 +1,7 @@
+// by santiago valenzuela
+
+osc(200, 0.41, 4.7)
+	.rotate(10, 9.1)
+	.mult(osc(15, 13.1).modulate(osc(1).rotate(9, -8.1), 9))
+	.color(6.93,10.1,0.13)
+  .out(o0)

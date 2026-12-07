@@ -1,0 +1,10 @@
+
+//@ferdoropeza
+
+shape(2,0)
+  .scale(() => Math.sin(time)*1+2)
+  .repeat()
+  .rotate(240,() =>Math.round(time*0.09))
+  .add(o0,0.7)
+.diff(solid(0,0.3,0.6))
+  .out()

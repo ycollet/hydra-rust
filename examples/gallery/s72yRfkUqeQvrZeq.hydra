@@ -1,0 +1,9 @@
+shape(4,0.5,0.2)
+.color(0.5,0.8,20)
+.rotate(() => Math.sin(time))
+.kaleid(3)
+.scale(0.5)
+.modulateRotate(o0)
+.modulateRepeat(noise(2,2))
+.out(o0)
+

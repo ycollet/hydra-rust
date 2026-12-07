@@ -1,0 +1,13 @@
+s0.initImage("你的图片URL")
+
+src(s0)
+  .modulate(
+    noise(2, 0.08)
+      .scrollX(() => time * 0.01),
+    0.015
+  )
+  .modulate(
+    noise(3, 0.08),
+    0.008
+  )
+  .out()

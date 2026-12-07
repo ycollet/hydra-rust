@@ -1,0 +1,59 @@
+// Inicializar la cámara
+s0.initCam();
+// Variable para almacenar el efecto actual
+let efecto = 0;
+// Detectar teclas presionadas
+window.addEventListener("keydown", event => {
+	if (event.key === "ArrowUp") efecto = 0.123;
+	else if (event.key === "ArrowDown") efecto = 2;
+	else if (event.key === "ArrowLeft") efecto = 3;
+	else if (event.key === "ArrowRight") efecto = 4;
+	else if (event.key === " ") efecto = 5;
+	else if (event.key === "Enter") efecto = 6;
+	// Flecha ↑ (efecto 1)
+	// Flecha ↓ (efecto 2)
+	// Flecha ← (efecto 3)
+	// Flecha → (efecto 4)
+	// Espacio (efecto 5)
+	// Enter (efecto 6)
+});
+// Función para cambiar efectos en Hydra
+function aplicarEfecto() {
+	if (efecto === 1) {
+		// Blanco y negro con alto contraste
+		src(s0)
+			.saturate(0)
+			.contrast(1.5)
+			.out();
+	} else if (efecto === 2) {
+		// Escala de grises + desenfoque
+		src(s0)
+			.saturate(0)
+			.blur(0.5)
+			.out();
+	} else if (efecto === 3) {
+		// Inversión de colores
+		src(s0)
+			.invert()
+			.out();
+	} else if (efecto === 4) {
+		// Efecto glitch/distorsión
+		src(s0)
+			.modulate(noise(3), 0.3)
+			.out();
+	} else if (efecto === 5) {
+		// Efecto de posterización
+		src(s0)
+			.posterize(3, 0.5)
+			.out();
+	} else if (efecto === 6) {
+		// Efecto caleidoscopio
+		src(s0)
+			.kaleid(4)
+			.out();
+	}
+	// Llama a la función de nuevo para actualizar
+	requestAnimationFrame(aplicarEfecto);
+}
+// Iniciar animación en bucle
+aplicarEfecto();

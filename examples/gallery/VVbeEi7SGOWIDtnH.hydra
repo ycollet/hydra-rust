@@ -1,0 +1,20 @@
+//Otro amor vendrá
+//Activar webcam y micrófono
+//@inconexo_lab
+
+s0.initImage("https://i.ibb.co/vXQw0MS/ambas.jpg")
+s1.initImage("https://i.ibb.co/h89df0g/desnudo.jpg")
+s2.initImage("https://i.ibb.co/tMBBbnj/corazon.jpg")
+s3.initCam()
+
+src(s0).scale(1,9/25).modulate(o0,()=>Math.sin(time)/25).colorama(()=>a.fft[0])
+  .blend(o1,[1,1,0,0,0,0,1,1].smooth(1.5))
+  .blend(o2,[0,0,1,1,0,0,1,1].smooth(1.5))
+  .out(o0)
+
+src(s1).scale(1,9/26).layer(src(o1).scale(1.01)).rotate(()=>a.fft[0]/25).out(o1)
+src(s3).modulatePixelate(noise(()=>a.fft[0]/0.25),25,25).scale(0.5,9/12).layer(src(s2).scale(1,9/26).luma(0.025,0.025)).modulateScale(osc(12.5),0.5).out(o2)
+
+render(o0)
+a.setSmooth(0.65)
+bpm = 63.5

@@ -1,0 +1,2 @@
+noise().pixelate([100,20,10,50,4].fast(1).smooth(.4),1)
+  .out()

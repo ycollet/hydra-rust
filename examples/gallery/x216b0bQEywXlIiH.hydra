@@ -1,0 +1,29 @@
+s0.initCam(1)
+src(s0)
+.luma(0.1)
+.posterize(1.1)
+.repeat(3)
+.rotate(0.7,0.03)
+.out(o0)
+
+
+//s1.initScreen()
+src(s1)
+s2.initVideo("https://media.giphy.com/media/KasZzipEr3khqtCAIv/giphy.mp4")
+src(s2)
+.blend(src(s1))
+.out(o3)
+
+voronoi(1)
+  .colorama(1.2,0.2,1,1)
+.modulate(osc())
+  .repeat(0.3)
+  .out(o1)
+
+gradient(5)
+.pixelate(7,1,3)
+.out(o2)
+
+
+render()
+

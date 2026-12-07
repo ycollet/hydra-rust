@@ -1,0 +1,4 @@
+s0.initCam()
+shape(4,1,0.001).scale(1,0.1,100).out(o2)
+src(s0).mask(src(o2).scrollX(0.1,0.2)).out(o1)
+src(o0).layer(o1).out(o0)

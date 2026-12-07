@@ -1,0 +1,46 @@
+// First, initialize audio input and analysis
+a = new Audio()
+a.src = 'song.mp3' // Replace with your audio file
+a.crossOrigin = 'anonymous'
+a.play()
+
+// Create audio context and analyzer
+const audioContext = new AudioContext()
+const source = audioContext.createMediaElementSource(a)
+const analyzer = audioContext.createAnalyser()
+analyzer.fftSize = 512
+source.connect(analyzer)
+analyzer.connect(audioContext.destination)
+
+// Create arrays for audio analysis
+const bufferLength = analyzer.frequencyBinCount
+const dataArray = new Uint8Array(bufferLength)
+
+// Function to get average audio level from a frequency range
+const getAudioRange = (start, end) => {
+  analyzer.getByteFrequencyData(dataArray)
+  const slice = dataArray.slice(start, end)
+  const average = slice.reduce((a, b) => a + b) / slice.length
+  return average / 255 // Normalize to 0-1
+}
+
+// Use these functions to get different frequency ranges
+const getLows = () => getAudioRange(0, 20)    // Bass
+const getMids = () => getAudioRange(20, 50)   // Midrange
+const getHighs = () => getAudioRange(50, 100) // High frequencies
+
+// Main animation
+osc(10, 0.1, 0.8)
+  .modulate(
+    noise(3, 0.1)
+      .modulateScale(osc(8).rotate(() => Math.sin(time/2)), 0.3)
+  )
+  .color(() => getLows()*2, () => getMids(), () => getHighs())
+  .modulate(
+    shape(4)
+      .scale(() => 1 + getLows()*2)
+      .rotate(() => time/4)
+  )
+  .blend(o0, 0.4)
+  .scale(() => 0.8 + getMids()*0.5)
+  .out()

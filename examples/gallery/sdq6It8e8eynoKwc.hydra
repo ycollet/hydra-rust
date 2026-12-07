@@ -1,0 +1,10 @@
+//Blue Lego by @SocietyOnSoma
+ 
+shape([80].fast(0.2))
+.scrollX(()=>Math.sin(time*0.2))
+.color(0,0,0.5)
+.add(o0,0.95)
+.scrollY(4,0.02)
+.pixelate(20,10)
+.add(o0,0.02)
+  .out()

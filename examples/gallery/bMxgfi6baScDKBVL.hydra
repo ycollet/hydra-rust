@@ -1,0 +1,12 @@
+//by J Braithwaite
+
+gradient()
+	.scrollX()
+	.rotate(2, 0.5)
+	.scrollY()
+	.modulate(osc(6, 0.2, 0.5),0.5)
+	.modulate(noise(14, 0.2))
+	.posterize(4,4)
+	.kaleid()
+	.out(o0)
+

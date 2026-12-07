@@ -1,0 +1,5 @@
+s0.initCam() 
+src(s0).scroll(1,10,0.1).modulate(noise(9,0.3,0.1)).out(o0)
+
+render(o0)
+

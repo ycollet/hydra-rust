@@ -1,0 +1,6 @@
+shape(() => Math.sin(time)+1*2)
+.rotate(() => Math.PI * mouse.x /180)
+.repeatX(3)
+.repeatY(()=>Math.sin(time)*4)
+.scale(() => Math.PI/4)
+.out(o0)

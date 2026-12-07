@@ -1,0 +1,17 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//ee_5 . FUGITIVE GEOMETRY VHS . audioreactive shapes and gradients
+// e_e // @eerie_ear
+//
+osc(190,0.91,75)
+.kaleid(7.92)
+.rotate(100,278)
+.pixelate(280,100)
+.out()
+
+noise(30.79,0.773,3).thresh(0.63,1.03).diff(o3,0.83).out(o1)
+shape(70,0.3,1).invert(({noise})=>Math.tan(time)*73).out(o2)
+
+osc(107, 0, 60.7).color(1.9, 70, 1).rotate(8.70, -70.08).modulateRotate(o1, 0.84).out(o0)
+osc(3.83).rotate(27, 0.8).modulateRotate(o0, () => (a.fft[50]*6.96)).out(o1)
+
+render(o3)

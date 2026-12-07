@@ -1,0 +1,18 @@
+// Foto de Gin Patin de Pexels: https://www.pexels.com/es-es/foto/tres-personas-sentadas-en-red-grande-verde-2692556/
+ 
+ //Ángel Jara
+s0.initImage("https://images.pexels.com/photos/2692556/pexels-photo-2692556.jpeg")
+osc(16,0.1,1)
+.mask(shape(5))
+.modulate(noise(3))
+.kaleid(3)
+.modulateScale(osc(),[0.1,0.99].smooth())
+.modulateScale(osc().rotate(0.1,0.1),[0.1,0.99].smooth())
+.scale(0.3)
+.out(o1)
+
+src(s0)
+.blend(src(s0).mask(o1))
+.modulate(o1,[0.2,0,1,0,0.5,0.05,0.3].smooth())
+.modulate(noise(4),[0.2,0,1,0,0.5,0.05,0.3].smooth())
+.out()

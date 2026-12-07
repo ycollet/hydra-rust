@@ -1,0 +1,12 @@
+
+s1.initImage('https://cdn.pixabay.com/photo/2021/09/28/05/49/background-6663345_960_720.jpg') 
+
+s2.initImage('https://c8.alamy.com/compes/aam14r/1950-1960-retrato-de-mujer-chiflados-manos-a-la-cara-con-sonrisa-emocionada-feliz-cara-divertida-mirando-a-la-camara-aam14r.jpg') 
+
+
+src(s2).add(src(s1)).modulate(osc().kaleid(2),()=>a.fft[0]).out(o0)
+
+//osc(353).rotate(23).diff(src(s1)).out(o0)
+
+
+

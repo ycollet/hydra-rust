@@ -1,0 +1,12 @@
+// Homeland 1.0 
+// @estepar_ia
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/2/28/GoogleMap3.png")
+src(s0).thresh(.35).contrast(5)
+.out(o0)
+shape(4,.6,()=>Math.sin(time)*0.31).rotate(()=>time%60).color(()=>Math.sin(time*.05),-.2,-.3).posterize(20)
+.repeat(10,5)
+.modulateScale(voronoi(-.1).modulate(o0,4).thresh(.35))
+.modulate(o1,.073)
+.mult(src(o0).blend(src(o0).scrollX(.005)))
+.out(o1)
+render(o1)

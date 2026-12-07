@@ -1,0 +1,47 @@
+p5 = new P5({
+	mode: 'WEBGL'
+})
+
+p5.hide();
+s0.init({
+	src: p5.canvas
+})
+
+p5.draw = () => {
+	p5.background(0);
+   p5.rotateX(time / -10);
+	p5.rotateY(time / -10);
+   p5.rotateZ(time / -10);
+	p5.torus(100, 25);
+}
+src(o1)
+	.blend(o0)
+	.out()
+src(o2)
+	.diff(src(o1)
+		.pixelate(10, 10)
+		.mult(shape(4, 0, 1)
+			.repeat(10, 10)
+			.invert())
+		.diff(src(o1)
+			.scale(.99)
+			.diff(src(o1)
+				.scale(1.01))))
+	.out(o1)
+src(o2)
+	.hue(() => Math.sin(time / 20), () => Math.cos(time / 20), () => Math.tan(time / 20))
+	.saturate([0, 10].ease('easeInOutQuint')
+		.fit(5)
+		.offset(1 / 5)
+		.fast(1 / 10))
+	.brightness([-1, 1].smooth())
+	.modulateScale(osc(Math.PI + Math.E)
+		.shift([0, 1 / 2].smooth()
+			.fast(1 / 7)), 1 / 2, "st.y+st.y")
+	.layer(src(s0)
+		.mask(osc(30, 1 / 8)
+			.kaleid(99)
+			.luma()
+			.scale(1, 1 / 2)
+			.invert()))
+	.out(o2)

@@ -1,0 +1,13 @@
+osc(10, 0.1, 9)
+  .color(0.8, 0.19, 0.9
+       )
+  .rotate(() => Math.sin(time) * 0.9)
+  .pixelate([4, 9, 16], [4, 8, 16])
+  .mult(osc(30))
+  .diff(osc(25))
+  .out(o1);
+
+solid()
+  .layer(o1)
+  .blend(o1, () => Math.sin(time) * 0.9)
+  .out();

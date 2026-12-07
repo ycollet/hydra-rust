@@ -1,0 +1,15 @@
+// Cellular & Blobular
+// by Mahalia H-R
+// IG: mm_hr_
+
+speed = 0.3
+
+shape(20,0.2,0.3)
+.color(9,0.9,80)
+  .scale(() => Math.sin(time)+1*0.9)
+  .repeat(() => Math.sin(time)*5)
+  .modulateRotate(o0)
+  .scale(() => Math.sin(time)+ 7*9009)
+  .modulate(noise(2,0))
+  .rotate(1, .2)  // .invert(2.4)
+.out(o0)

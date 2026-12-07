@@ -1,0 +1,11 @@
+s0.initCam()
+
+src(s0)
+  .modulate(noise(3),0.1)
+  .layer(
+    osc(5,0.1,2)
+      .mask(src(s0).luma(0.2,0.5))
+      .colorama(0.5)
+  )
+  .modulatePixelate(noise(10,0.5),100)
+  .out()

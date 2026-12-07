@@ -1,0 +1,26 @@
+p = new P5();
+
+p.draw =()=>{
+  p.clear()
+p.textSize(300);
+  p.textAlign(p.CENTER);
+  p.fill("white");
+p.text("⋆｡ ﾟ☁︎｡ ⋆｡ ﾟ☾ ﾟ｡ ⋆",p.mouseX/2,p.height/2)
+}
+
+p.hide();
+
+s0.init({src:p.canvas});
+
+bpm=98
+
+osc(5,0.1).modulateRotate(o0).diff(src(o0).rotate(0.01).modulateScale(o0,0.01)).scrollY(0.005).blend(o0,.15)
+  .out(o0)
+osc(5,0.1).modulateRotate(o1).diff(src(o1).kaleid(5).rotate(0.01).modulateScale(o1)).blend(o1,.25)
+  .out(o1)
+
+src(o0).blend(o1,[1,1,0,0]).layer(src(o3).modulateScale(noise(1))).out(o2)
+
+src(s0).scale(()=>2+a.fft[0]).scrollY(()=>Math.sin(time)/5).modulateScale(o3,()=>a.fft[0]).blend(o3,.75).out(o3)
+
+render(o2)

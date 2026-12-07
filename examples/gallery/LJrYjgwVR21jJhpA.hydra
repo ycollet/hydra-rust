@@ -1,0 +1,18 @@
+(async() => {
+    
+//lucas y su computadora
+//nice movement
+//lucasysucomputadora.gihub.io/lysuc-web
+
+src(o0).blend(osc(71,-0.02,1.6).contrast(1.8)
+  .mask(osc(70,0).rotate(0.8,0.05).pixelate(70,40))
+  .mask(osc(70,0).rotate(-0.4,-0.05).pixelate(50,50)),0.15)
+  .rotate([1.09, 3.09].smooth().fast(0.03))
+  //.repeat(1.1,1.1)
+  .out()
+
+
+
+
+//hush()
+})().catch(err=>log(err.message,"log-error"))

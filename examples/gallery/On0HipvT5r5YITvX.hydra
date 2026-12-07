@@ -1,0 +1,6 @@
+
+
+
+osc(5, -0.5, 5).rotate(5).pixelate().out()
+
+

@@ -1,0 +1,1 @@
+gradient("tan(sin(st.y)/cos(st.x))").color("st.x+st.y","st.x-st.y","st.y-st.x").hue("st.x*st.y").brightness("st.x/st.y").contrast("st.y/st.x").invert().scale(.01).blend(o0).out()

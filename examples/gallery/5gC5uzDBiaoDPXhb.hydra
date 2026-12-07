@@ -1,0 +1,13 @@
+shape(4,0.5,0.0).rotate(-0.2,0.1).pixelate(8).color(1,0,0)
+.diff(shape(100,0.4,0.0).pixelate(4).color(0.2,0.5,0.9))
+.diff(shape(4,0.3,0.0).rotate(0.1).rotate(0.06,0.9).pixelate(64).color(0.9,0.8,0.2))
+.rotate(0.0,0.2).pixelate(256,256)
+.modulateScrollY(osc(5).pixelate(32,1).thresh(0.5,0.2).posterize(6))
+.out(o0)
+
+src(o0)
+.add(src(o1).scale(0.9).brightness(-0.2).hue(0.2).modulateScrollX(noise().pixelate(1,64)).pixelate(64,64),()=>Math.cos(time))
+.modulateScale(src(o1).pixelate(32,32))
+.out(o1)
+
+render(o1)

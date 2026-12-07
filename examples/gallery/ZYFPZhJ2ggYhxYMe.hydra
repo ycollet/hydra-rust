@@ -1,0 +1,9 @@
+(async() => {
+    //Vortex1 - Mouse Position for Morph
+//by Axcolotl
+
+src(o0).modulateScale(shape(99, 0.8, 0.9), ()=>mouse.y/window.innerWidth/10).layer(shape(99, 0.01, 0.1).repeat(16,16).scale(()=>1-(Math.sin(time)/8)).rotate(0,()=>a.fft[0]/80).luma(0.07)).mult(gradient().hue(()=>mouse.x/window.innerWidth).brightness(()=>a.fft[0]*2.5)).modulateHue(src(o0).scale(1.01),-5).out()
+
+a.setCutoff(5)
+a.show()
+})().catch(err=>log(err.message,"log-error"))

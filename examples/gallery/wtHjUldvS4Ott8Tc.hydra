@@ -1,0 +1,5 @@
+// "the-wall"
+// Alexandre Rangel // triplesix remix
+// www.alexandrerangel.art.br/hydra.html
+speed = .0222;
+osc(48, -0.161, 0).thresh([.3, .7].fast(1.172), 0).color(0.027, 0, 0.939).add(osc(3.2006, 1.175, 0).thresh([.3, .7].fast(.75), 0.776).rotate(3.14 / 0.788).color(2, 0, 0).modulateScale(osc(52.854, -.01, 0).thresh([2.3, 2.096].fast(.75), 0.311))).diff(osc(28, .1, 0.589).thresh([0.367, .7].fast(.5), 0).rotate(3.969 / 2).color(-.712, 0, 1.915).modulateScale(osc(64, -.015, 0).thresh([.3, .7].fast(0.175), 0))).modulateRotate(osc(54, -.005, 0).thresh([.3, 11.023].fast(3.825), 0)).modulateScale(osc(55.849, -.020, 0).thresh([0.455, .7].fast(.25), 0)).colorama(() => Math.sin(time / 27) * .222 + 6.84).scale(2.209122).out();

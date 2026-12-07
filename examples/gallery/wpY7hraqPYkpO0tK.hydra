@@ -1,0 +1,43 @@
+a.setScale(20); a.setCutoff(0); a.setSmooth(0.7)
+
+window.nrg = window.nrg || 0
+window.hit = window.hit || 0
+update = () => {
+  let e = (a.fft[0]*1.6 + a.fft[1]*1.2 + a.fft[2]*0.6 + a.fft[3]*0.4)/3
+  nrg = Math.max(e, nrg*0.95)
+  hit = Math.max(a.fft[0], hit*0.85)
+}
+
+if(!window.MTX){
+  let cv = document.createElement('canvas')
+  cv.width = window.innerWidth; cv.height = window.innerHeight
+  let cx = cv.getContext('2d'), fs = 18
+  let cols = Math.floor(cv.width/fs)
+  let drops = Array(cols).fill(0).map(()=>Math.random()*-50)
+  let chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789'.split('')
+  ;(function draw(){
+    cx.fillStyle = 'rgba(0,0,0,'+(0.10 - nrg*0.04)+')'
+    cx.fillRect(0,0,cv.width,cv.height)
+    cx.font = fs+'px monospace'
+    for(let i=0;i<cols;i++){
+      let y = drops[i]*fs
+      if(Math.random() < 0.12 + nrg*0.3) cx.fillStyle = 'rgb('+Math.floor(180+nrg*75)+',255,'+Math.floor(200+nrg*55)+')'
+      else cx.fillStyle = 'rgb(0,'+Math.floor(170+nrg*70)+',70)'
+      cx.fillText(chars[Math.floor(Math.random()*chars.length)], i*fs, y)
+      drops[i] += 0.35 + nrg*1.6
+      if(y > cv.height && Math.random() > 0.97) drops[i] = 0
+    }
+    requestAnimationFrame(draw)
+  })()
+  window.MTX = cv
+}
+s0.init({ src: window.MTX, dynamic: true })
+
+src(s0)
+  .add(src(o0).scale(() => 1.004 + nrg*0.02), () => 0.3 + nrg*0.35)
+  .color(() => 0.4 + nrg*1.2, () => 0.9 + nrg*0.6, () => 0.5 + nrg)
+  .modulateScrollX(noise(8), () => hit*0.02)
+  .scale(() => 1 + hit*0.04)
+  .add(solid(() => hit*0.15, () => hit*0.25, () => hit*0.15))
+  .contrast(1.2)
+  .out()

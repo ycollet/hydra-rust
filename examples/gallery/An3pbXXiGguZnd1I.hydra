@@ -1,0 +1,2 @@
+voronoi(5,0.7,0.67).add(osc(20,5,0.4))
+.add(voronoi(1.5,3,0.3)).out()

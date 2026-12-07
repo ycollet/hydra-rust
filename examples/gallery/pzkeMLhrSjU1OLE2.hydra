@@ -1,0 +1,9 @@
+osc(12,0.53,33)
+.kaleid(666,2.445)
+.blend(o0,2.0891)
+.diff(o0)
+.contrast(48)
+.pixelate(95324,95.8,2.909)
+.out()
+ 
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

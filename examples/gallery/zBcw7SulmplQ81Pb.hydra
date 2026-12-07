@@ -1,0 +1,12 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+voronoi(1.467, 0.134, 0.1)
+	.diff(osc(0.749, 0.105, ({
+		time
+	}) => Math.cos(time / 16.88)))
+	.scrollX(4.0, 0.111)
+	.kaleid(3).rotate(() => time*0.001 )
+	.sub(src(o0)
+		.modulate(noise(1.841), 0.001)
+		.diff(voronoi(7.338, 1.111, 0.1)))
+		.blend(src(o0))
+	.out(o0);

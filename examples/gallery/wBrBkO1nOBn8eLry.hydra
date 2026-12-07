@@ -1,0 +1,95 @@
+(async() => {
+    
+A = ()=> window.innerHeight/window.innerWidth
+S = ()=> .5+(a.fft[1]/2.5)
+
+a.hide()
+a.setSmooth(.75)
+
+
+
+
+
+osc(()=>innerWidth/1.5,0).contrast().thresh(()=>.5-(a.fft[1]/1.5))
+
+.modulateScale(shape(100,.75,1)
+               .scale(.5,A,1)//.scale(SR)
+               .scrollX(()=>Math.sin(time/10)/50)
+               .scrollY(()=>Math.sin(time/7)/50)
+               //.scrollX(0,.025)
+            
+               ,1)
+
+
+.mult(osc(()=>innerWidth/100,.1,10)   .modulate(osc(5,0).scrollX(-.175),3).modulate(noise(5,0)))
+.add(noise(()=>innerWidth*2,.05),.25)
+.blend(solid(0,0,1),.1)
+
+.mult(shape(4,.9).repeat(()=>Math.floor((innerWidth/innerHeight)*2.25),1))
+.scale(1,.975,1).mult(shape(4,.975).thresh())
+.modulateScale(src(o1),2)
+
+
+.out()
+
+
+///
+
+
+
+shape(100,.25,.25) .scale(.5,A,1)
+     .scrollX(()=>.25+Math.sin(time/2)/20)
+     .scrollY(0,.05).luma(.5,1)
+
+ .add (shape(100,.25,.25) .scale(.45,A,1)
+     .scrollX(()=>-.45+Math.sin(time/4)/10)
+     .scrollY(-.35,.05).luma(.5,1)
+              
+// @dnlsmmS  
+// FINDING YOUR WAY IN A MAZE OF OPPORTUNITY pt 1
+// https://hicetnunc.art/objkt/606326
+       
+       
+
+.add(shape(100,.25,.25) .scale(.25,A,1)
+.scrollX(()=>-.2+Math.sin(time/3)/15)
+     .scrollY(0,.025).luma(.5,1)
+
+
+     .add(shape(100,.25,.25) .scale(.3,A,1)
+.scrollX(()=>.25+Math.sin(time/7)/7)
+     .scrollY(.15,.02).luma(.5,1)
+              
+     .add(shape(100,.25,.25) .scale(.3,A,1)
+     .scrollX(()=>.2+Math.sin(time/8)/5)
+          .scrollY(-.15,.02).luma(.5,1)
+                        
+              
+     .add(shape(100,.25,.25) .scale(.35,A,1)
+.scrollX(()=>-.1+Math.sin(time/-5)/7.5)
+     .scrollY(-.21,.035).luma(.5,1)
+               
+
+.add(shape(100,.25,1) .scale(.125,A,1)
+.scrollX(()=>-.35+Math.sin(time/5)/10)
+   .scrollY(0,.0125).luma(.5,1)
+         
+   .add(shape(100,.25,1) .scale(.125,A,1)
+   .scrollX(()=>.17+Math.sin(time/-12)/4)
+      .scrollY(.25,.0125).luma(.5,1)
+            
+   
+.add(shape(100,.125,2) .scale(.05,A,1)
+.scrollX(()=>Math.sin(time/10)/5)
+     .scrollY(0,.005).luma(.5,1) 
+
+.add(shape(100,.125,2) .scale(.1,A,1)
+     .scrollX(()=>.25+Math.sin(time/15)/10)
+          .scrollY(-.4,.005).luma(.5,1) 
+
+            ))))))))).contrast()
+
+
+           
+.out(o1)
+})().catch(err=>log(err.message,"log-error"))

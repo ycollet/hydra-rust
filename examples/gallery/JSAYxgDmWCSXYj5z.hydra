@@ -1,0 +1,5 @@
+(async() => {
+    osc(5,0.1,1.0).kaleid(3).modulate(src(o0).rotate(()=>time*0.5).posterize().kaleid(4)
+                       .modulate(noise(20)) ).diff(
+src(o0).scale(0.5)).scale(0.5).out()
+})().catch(err=>log(err.message,"log-error"))

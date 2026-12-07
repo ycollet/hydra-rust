@@ -1,0 +1,11 @@
+s0.initCam()
+
+src(s0)
+	.repeat(5,5)
+	.hue(0.9)
+	.saturate(10)
+	.colorama([0.005,0.33,0.66,1.0].fast(0.125))
+	.mask(shape(2,0.5))
+	.rotate(10,0.6,10,0.3)
+	.modulate(osc(100,0.3))
+.out()

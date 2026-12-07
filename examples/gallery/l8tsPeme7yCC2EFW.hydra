@@ -1,0 +1,2 @@
+//@HirotoshiUchida
+gradient(1).thresh().colorama().rotate(()=>Math.PI/10).sub(src(o0).rotate(Math.PI/2).scale([9/10,11/10].smooth())).add(src(o0).scale(-1),1/2).add(src(o0).rotate(Math.PI/2),1/2).diff(osc(1,2,300)).sub(osc(18,1/8,300).luma().sub(osc(18,1/8,300).luma().rotate(1.57))).modulate(shape(4,.5,.6).repeat(4,4).scroll(()=>(time/8),()=>(time/8)).thresh()).out()

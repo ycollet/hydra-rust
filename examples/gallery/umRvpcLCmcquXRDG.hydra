@@ -1,0 +1,26 @@
+//POLYGNOSIS HYPER INTROSPECTOR AUDIO ANALYSIS ENGINE by CHEMOTROPH
+//CHECK ME OUT ON BANDCAMP
+//PLAY A NOISE SHOW IN CORVALLIS, OREGON
+//MAKE FEEBACK BASED VIDEO ART
+osc(20, 0.125)
+	.colorama(() => a.fft[0] * 12)
+	.luma(1.125)
+	.add(shape(() => Math.round(8 * Math.sin(time / 8)+a.fft[3]*6), )
+		.scale(()=>.5+a.fft[0]*2)
+		.rotate(() => time / 7)
+		.add(gradient(() => a.fft[3])),() => ((time / 60)%50)/50 )
+	.diff(osc(-1, -0.25))
+	.blend(o0, .25)
+	.color(() => (time / 50) % 1, Math.sin(time / 50) / 2 + .5, .75)
+	.add(osc(40)
+		.modulate(osc(12)
+			.rotate(() => time / 3)))
+	.blend(src(o1))
+	.out(o0)
+
+//FEEDBACK SECTION
+src(o1)
+	.diff(src(o0)
+		.rotate(() => time * .3))
+	.scale(() => .75 * (Math.sin(time / 60)))
+	.out(o1)

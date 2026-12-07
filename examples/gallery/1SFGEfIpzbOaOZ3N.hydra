@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(360,20,360).rotate(15,3).kaleid(20,10).pixelate(720,8).out()

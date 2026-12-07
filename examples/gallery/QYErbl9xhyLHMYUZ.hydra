@@ -1,0 +1,7 @@
+s0.initScreen()
+src(s0)
+  .scale(0.995)
+  .modulate(osc(1.15,-0.02,0))
+  .blend(osc(32,0.1,0)
+         .rotate(0.15),0.10)
+  .out()

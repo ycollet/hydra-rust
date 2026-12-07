@@ -1,0 +1,18 @@
+// Inicializar el logo de Groovers Den
+s0.initImage("https://i1.sndcdn.com/artworks-YRE9Lvz8krl5Bhw0-Wt0Jtw-t240x240.jpg")
+
+// Fondo dinámico con textura sutil
+voronoi(15, 0.2, 0.5) // Textura tipo voronoi
+  .color(0.6, 0.4, 1) // Colores vivos, pero no saturados
+  .rotate(0.1, 0.05) // Rotación suave del fondo
+  .modulate(osc(10, 0.1, 0.5), 0.2) // Movimiento sutil
+  .blend(o0, 0.7) // Integración ligera
+  .out(o0) // Renderizar en la capa de fondo
+
+// Logo animado sobre el fondo
+src(s0)
+  .scale(() => Math.sin(time * 0.5) * 0.1 + 0.7) // Efecto de pulso moderado
+  .rotate(() => time * 0.2) // Rotación más marcada
+  .modulate(noise(1, 0.1), 0.1) // Toque ligero de modulación para dinamismo
+  .blend(o0, 0.8) // Mezcla con el fondo
+  .out() // Renderizar la salida final

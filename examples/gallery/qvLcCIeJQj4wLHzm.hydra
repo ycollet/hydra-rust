@@ -1,0 +1,14 @@
+
+
+noise(3,0.1,7)
+.rotate(1,-1,-2).mask(shape(()=> Math.abs(Math.sin(time/100)*1000)))
+.colorama(()=> Math.abs(Math.sin(time/1000)*10))
+.scrollX(() => 0.1*Math.sin(time))
+.modulateScale(o0)
+.modulateScale(o0,() => Math.sin(time/100)*3,)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.out(o0)
+

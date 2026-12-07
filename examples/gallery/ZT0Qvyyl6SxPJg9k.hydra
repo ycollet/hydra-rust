@@ -1,0 +1,29 @@
+(async() => {
+    //the relaxing feeling of something new
+//by Ritchse
+oscFreq = 13 // lower value means bigger lines
+subColors = 3
+f = Math.PI*oscFreq
+osc(f,.1,2)
+	.mult(osc(f/4).thresh(.5))
+	.sub(osc(f*subColors)) //change the multiplier !
+  	.add(src(o0).scale(2).mask(noise(2)),.49)
+	.luma(.1).rotate(0,.2)
+	.kaleid(6)
+ 	.scrollY(0,.1)
+  	.kaleid(2)
+  	.rotate(Math.PI/2)
+	.out()
+src(o1)
+	.modulateScale(o2,-.042)
+  	.brightness(-.12)
+	.layer(src(o0))
+	.out(o1)
+shape(2,.02,.8).invert()
+  .out(o2)
+render(o1)
+speed = 0.8
+setResolution(innerWidth,innerHeight)
+//instagram.com/ritchse
+//instagram.com/ritchse_jp
+})().catch(err=>log(err.message,"log-error"))

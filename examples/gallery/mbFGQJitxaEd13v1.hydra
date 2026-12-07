@@ -1,0 +1,9 @@
+//darkside of the moon
+//tw  rukitruki
+
+osc(-100,0.01,15)
+  .kaleid(9999)
+  .diff(osc(100,0.1,15))
+  .color(1.01,1.01,1.01)
+  .rotate(0.1,0.1)
+	.out()

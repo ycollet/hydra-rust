@@ -1,0 +1,12 @@
+rn=()=>Math.random()
+ns=(f=.375,v=0,dx=rn(),dy=rn())=>noise(f,v).modulate(solid(1,0),()=>Math.sin(time))
+.blend(noise(f,v).modulate(solid(1,0),1).modulate(solid(0,1),()=>Math.cos(time)),.5)
+.modulate(solid(width*dx,height*dy),1)
+fps=120
+speed=.25
+shape(4,1,0).scale(1,1/width,1/height)
+.modulate(gradient().brightness(-.5).pixelate(2,2).mult(ns(4).brightness(1).pixelate(2,2)),-.05)
+.add(o0)
+.modulate(ns().color(1,0).blend(ns().color(0,1),.5).pixelate(1,1),.01)
+.out()
+

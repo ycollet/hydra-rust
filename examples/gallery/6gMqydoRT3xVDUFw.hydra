@@ -1,0 +1,19 @@
+
+ 
+// === BPM SETUP ===
+bpm = 118
+beat = () => time * (bpm / 60)
+
+// === VISUAL ===
+osc(4, 0.05, () => Math.sin(beat()) * 0.5 + 0.6)
+  .rotate(() => Math.sin(beat() / 2) * 0.1)
+  .scale(() => 1 + Math.sin(beat()) * 0.05)
+  .contrast(1.8)
+  .thresh(0.5)
+  .modulate(
+    noise(2, 0.2)
+      .scale(1.01)
+      .contrast(1.2),
+    0.15
+  )
+  .out()

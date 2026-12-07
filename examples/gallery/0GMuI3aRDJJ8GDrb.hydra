@@ -1,0 +1,71 @@
+//zoen_Calega
+//inti raimi
+
+
+speed=0.2
+n = 4
+s0.initCam()
+
+shape(200,0.5)
+ .modulate(noise(2))
+.color(1,1)
+.mult(shape(3).modulate(osc(50).rotate(0, -0.1), 1))
+ .modulateRepeatX(osc(0.2), 1.0, ({time}) => Math.sin(time) * 5)
+  .scale(1,2,1)
+
+//.color(2,1,0)
+.saturate(0.5)
+
+.repeat([2,5].ease('easeInOutCubic'))
+
+//src(s0).modulate(noise(1))
+
+
+//bolas rojas que se mueven chill like a liquid
+.add(solid(0.15)
+      .diff(shape(20)
+            .repeat(10,16)
+            .modulate(noise(5,1))
+            .color(1,0,0)
+            .scale([5,10].ease('easeInOutCubic'))
+
+           )
+
+)
+
+
+//formaz azules y y noise azul
+.add(noise(1,1)
+     .add(shape(200))
+     .modulate(noise(2))
+    .scale([0.2,2].ease('easeInOutCubic')) 
+     .repeat([0.2,2].ease('easeInOutCubic')) 
+      .modulateRepeatX(osc(5), 1.0, ({time}) => Math.sin(time) * 5)
+  .scale(1,1,1)
+     //.brightness([0,50].ease('easeInOutQuint')) 
+      .color(0,0,2)
+     )
+
+
+
+
+  .modulateScale(
+//bolas tranparentes
+  shape(50,0.1,0)
+ .contrast(1)
+   //.color(4,1)
+ .scale([0.5,70].ease('easeInOutCubic'))
+ //.repeat([1,5].ease('easeInOutCubic'))
+  .scrollX().rotate( ()=>time/01 )
+  .scrollX().rotate( ()=>time/0.9 )
+  , ()=>(Math.sin(time/5)*.2)+.5 )
+//fin de bolas tranparentes
+
+
+
+
+
+.out(o0)
+
+
+

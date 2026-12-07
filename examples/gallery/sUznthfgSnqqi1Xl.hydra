@@ -1,0 +1,9 @@
+//ritchse
+osc(25,0.05,.1).color(1.1,.7,1).colorama(.0001).pixelate(64*2,64)
+	.modulate(o0)
+	.kaleid(1.99)
+	.brightness(-.1).luma(.2)
+	.out(o0)
+solid(0,0,0).add(o0)
+	.out(o1)
+render(o1)

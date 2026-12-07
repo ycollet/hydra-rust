@@ -1,0 +1,9 @@
+// Quantum Leap by @rfpuyana
+osc(1,1,1).modulateHue(osc(1,2,3))
+  .layer(src(o0).mask(noise(2)))
+  .mask(shape(100,.7,.1).modulate(noise(.4,3)))
+  .add(src(o0).scale(-1),.5)
+  .mult(src(o0).scale(-1,-1),.5)
+  .scale([1,.8,.6,.4,1.1].fast(2))
+  .rotate(()=>time/2)
+  .out()

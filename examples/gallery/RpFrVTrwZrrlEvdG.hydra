@@ -1,0 +1,6 @@
+//@HirotoshiUchida @_ojack_
+shape(4,.25,0).mult(osc(100,0.1,300).luma(0.5, 0).kaleid(4).rotate(0)).rotate(0)
+  .modulate(osc(Math.PI,.2,Math.PI/2).color(1,0).add(osc(Math.PI,.2).color(0,1)).brightness(-.5),.5)
+  .diff(
+  src(o0).modulate(gradient().pixelate(2,2).blend(gradient()).blend(o0,.1).brightness(-.5).mult(
+    osc(1,.1).thresh(.5,.3).brightness(-.5)),0.01)).rotate(-.001).out()

@@ -1,0 +1,5 @@
+(async() => {
+    osc(100)
+
+  .out()
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+a.show()
+gradient([1,2,4])
+  .repeat(({time}) => Math.sin(time*0.02) * 5, ({time}) => Math.sin(time*0.02) * 5, 2.5, 2.5)
+//  .saturate(0.5)
+  .luma(() => a.fft[0]+0.5, 0.5)
+  .out(o0)

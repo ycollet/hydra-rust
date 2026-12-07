@@ -1,0 +1,35 @@
+/** 
+
+Purple Flames
+@cryoxphere
+This is my first time using hyrda, made this from reading the getting started guide. 
+
+
+**/
+
+noise(4, 0.4)
+.color(1, 0.6, 2)
+.pixelate(100,50)
+.rotate(0,0.05)
+.repeat(0.1,1)
+.kaleid(1.5)
+.scrollY(1,0.1)
+.out(o0)
+
+shape(3)
+.color(1, 0.6, 0.7)
+.repeat(1,10)
+.modulateScrollY(osc(10),0.5,0)
+.kaleid(0.7)
+.repeatX(0.4)
+.rotate(1.45)
+.out(o1)
+
+solid()
+.blend(o0, 1)
+.modulate(noise(3))
+.blend(o1, 0.3)
+.modulate(osc(0.6))
+.out(o3)
+
+render(o3)

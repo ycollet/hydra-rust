@@ -1,0 +1,33 @@
+
+
+let speed = 0.025
+
+osc(6,speed,1.8)
+.scrollX(100000,speed)
+.pixelate(32,20)
+.rotate(4)
+.modulateRotate(o2,.3)
+  .out(o0)
+
+osc(10,speed,2)
+.scroll(-10,-1000)
+.pixelate(100,10)
+  .out(o1)
+
+noise(200,.2)
+.kaleid(2)
+.scroll(1,2)
+  .out(o2)
+
+src(o0)
+  .blend(o1,.5)
+.pixelate(7,108)
+.rotate(.2,speed)
+
+	.modulateRepeat(osc(30,speed),5,2)
+.kaleid(1,speed)
+.scrollY(.1)
+  .pixelate(100,90)
+  .out(o3)
+
+render(o3)

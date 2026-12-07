@@ -1,0 +1,6 @@
+
+osc(100, 0.1, 58.3)
+.kaleid(6)
+.rotate(0, 0.8)
+.kaleid(6)
+.out()

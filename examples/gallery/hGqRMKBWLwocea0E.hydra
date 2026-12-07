@@ -1,0 +1,9 @@
+(async() => {
+    //s0.initCam()
+s0.initImage("https://64.media.tumblr.com/80389cd6406358171062501b8cdef667/d594f38e4122a279-2f/s2048x3072/1ec38252b122a6e28c77b92496ebc737b9b4c36a.jpg")
+
+osc(1,1,2).diff(shape(1,1,0.01))
+.diff(src(s0).brightness(Math.sin(time)+1.5))
+.out()
+
+})().catch(err=>log(err.message,"log-error"))

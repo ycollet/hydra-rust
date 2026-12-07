@@ -1,0 +1,25 @@
+// 1. Creamos la base topográfica usando ruido y pixelación
+noise(3, 0.05)
+  .pixelate(200, 200) // Crea bloques tipo cuadrícula de datos/GIS
+  .posterize(4, 0.5)  // Contornea las líneas de nivel (como un mapa topográfico)
+
+// 2. Modulamos la geografía dinámicamente
+  .modulate(
+    noise(2, 0.08).scrollX(0.1), 
+    0.5 // Intensidad de la distorsión del mapa
+  )
+
+// 3. Añadimos colorama para simular mapas de calor cromáticos
+  .colorama(0.01)
+  .layer(
+    // Superponemos una rejilla de coordenadas "satelital"
+    shape(4, 0.8, 0.01)
+      .scrollX(0.05)
+      .scrollY(0.02)
+      .color(0, 1, 0.5, 0.2) // Líneas verdes semi-transparentes
+      .mult(osc(40, 0.1, 1).scrollY(0.5))
+  )
+
+// 4. Retroalimentación (Feedback) para dejar estelas de datos
+  .blend(o0, 0.7) 
+  .out(o0) // Renderiza el resultado en la salida o0

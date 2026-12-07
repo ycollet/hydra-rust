@@ -1,0 +1,14 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+a.show()
+
+
+
+shape(8,()=> a.fft[2]*2,0.2).modulate(noise(3,0.5),0.5).colorama(-8000).out()
+
+osc(4,0.5,2)
+.colorama(2)
+.modulateRotate(voronoi(5,0.5),300)
+.out()
+

@@ -1,0 +1,9 @@
+
+ 
+
+s0.initImage("https://www.laurapitingaro.it/assets/76_thumbnail.png")
+
+src(s0)
+  .modulate(noise(15
+                 ), 0.2)
+  .out()

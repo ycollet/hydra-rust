@@ -1,0 +1,14 @@
+//"El Faso de la Suerte" @by Comando Prograbanda Sound System
+s1.initImage('https://64.media.tumblr.com/c3453bc35bf2ec799e95f7e10e9fb70b/b983a89180fdff6b-a0/s1280x1920/f4835e5ddfcd9e938335dc08f8446034e0e3cd77.jpg')
+
+src(s1)
+  .modulateKaleid(osc(3,1,2),12)
+  .modulate(noise(12,0.2))
+  .scale(0.8)
+  .mult(solid([0.8,4].smooth(),[5,3].smooth(),[1,20].smooth().fast(0.1)))
+  .saturate(0.3)
+  .brightness(-0.8)
+  .contrast(0.5)
+  .blend(s0)
+  .blend(o0,0.6)
+  .out(o0)

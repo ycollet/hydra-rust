@@ -1,0 +1,4 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//por: glenda.sousa
+
+src(o0).modulate(noise(3),0.005).blend(shape(10),0.06).repeat(1).out(o0)

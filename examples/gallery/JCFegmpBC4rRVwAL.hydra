@@ -1,0 +1,48 @@
+//by @cy2:cyWaves1919
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-color.js")
+
+setFunction({
+    name: 'kaleidpow',
+    type: 'coord',
+    inputs: [
+      { name: 'polars', type: 'float', default: 1 },
+      { name: 'rep', type: 'float', default: 8 }
+    ],
+    glsl: `
+     highp vec2 p=_st*2.0-1.0;
+    highp float d =1.0-(2.0/(length(p)+0.35)),th=atan(p.x,p.y);
+d=cos(d+polars)*d;  p=vec2(fract(d),fract(th*0.16*rep+sin(d*8.0+time*2.0)*0.3));
+  return (p);
+    `
+})
+osc(20).rotate().mult(osc(20).color(1,1,0).hsvshift(()=>time*0.1,0.6)).diff(osc(3,0.5,2).kaleid()).diff(osc(20).rotate().mult(osc(20).kaleid(99))).kaleidpow(()=>time)
+	.out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

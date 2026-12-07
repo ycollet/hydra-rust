@@ -1,0 +1,17 @@
+noise(20,2.3)
+  .color(0.05,0.1,0.9)
+  .colorama(1)
+
+  .rotate(3, -0.05)
+  .brightness(0.4)
+  .invert(0.70)
+
+.blend(osc(2,0.9,1))
+
+  .out(o0)
+
+
+
+
+
+

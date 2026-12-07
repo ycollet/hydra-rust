@@ -1,0 +1,21 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Rodrigo Velasco
+// https://yecto.github.io/
+// MODIFIED for a "warping" effect
+
+// Use a Voronoi pattern for a cellular, organic look
+voronoi(90, 1, 0.9)
+	.colorama(20)
+	.rotate( ({time}) => time * 0.01)
+	.modulatePixelate(o0, 10000, 5) // <-- Modulate the pixelation!
+	.modulate(o1, 0.1)
+	.scale(1, () => a.fft[0] * 5 + 4) // <-- Audio-reactive zoom
+	.diff(o1)
+	.out(o0);
+
+osc(5, 0.1, 0.8)
+	.colorama(0.4)
+	.modulateScale(o0, 0.5) // <-- Modulate the scale!
+	.kaleid(1) // Higher number for a more fractured look
+	.rotate(75)
+	.out(o1);

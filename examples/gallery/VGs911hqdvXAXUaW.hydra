@@ -1,0 +1,19 @@
+// homage à Louis Anquetin (1861 - 1932)
+
+s1.initImage(
+  "https://ia803009.us.archive.org/34/items/download2_20190719/Louis_Anquetin_-_Autoportrait_%C3%A0_la_pipe%2C_1892.jpg"
+);
+
+w = window.innerWidth;
+h = window.innerHeight;
+
+src(s1)
+  .scale(0.9, h / w)
+  .mask(shape(4).scale(w / h, h / w))
+  .scrollX(() => Math.sin(time/2))
+  .modulateScrollY(osc(4))
+  .diff(o0)
+    .kaleid([1, 4, 8].fast(0.2))
+  .out();
+
+

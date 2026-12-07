@@ -1,0 +1,14 @@
+
+speed = 1.4
+osc(20, .2, 0)
+ .scroll(() => Math.sin(time) / 3, 100, 0)
+ .invert(() => Math.sin(time))
+ .modulate(src(o0)
+  .blend(osc(10, .09)))
+ .sub(osc(20, 0.1))
+ .modulate(osc(10))
+ .modulateKaleid(shape(4, 0.6, 1))
+ .modulateKaleid(osc(2, 0.7))
+ .scale(.7)
+ .luma(.2)
+ .out(o0)

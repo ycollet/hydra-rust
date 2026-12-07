@@ -1,0 +1,15 @@
+s1.initCam(1)
+src(s1)
+.kaleid(12)
+.rotate(1,1)
+
+.invert([2,1])
+.scale( ({time})=>Math.sin(time/8)*0.1 )
+.out()
+
+
+
+
+
+
+

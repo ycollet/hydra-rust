@@ -1,0 +1,19 @@
+s0.initVideo("https://videos.pexels.com/video-files/856882/856882-hd_1920_1080_24fps.mp4")
+s0.src.playbackRate =.8
+setResolution(1920,1080)
+
+src(s0).modulate(noise(4,.2,2)).luma(.25).saturate(.35).out(o0)
+
+osc(8,.5,2).saturate(1).kaleid(10).modulate(voronoi(100,.5,10)).out(o1)
+
+src(o1).mask(
+shape(50).scale(.25,1.5,4).rotate(140,2).repeatY(4,[-.25,0,.25,.5].smooth()).repeatX(4,[-.5,0,.5].ease("easeInOutQuad"))
+  .modulateRotate(voronoi([0,5,10].ease("easeInCubic").fast(.125),.1,10),.2,0)).pixelate(20,800)
+.out(o2)
+ 
+src(o2).layer(src(o0)).out(o3)
+
+render(o3)
+
+// Suspended in the currents of data's deep
+// We pulse,jellyfish adrift in flows of blue light

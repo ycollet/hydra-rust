@@ -1,0 +1,10 @@
+// metalic gills
+// ffd8
+
+step = 1.5
+stepSize = .9 // 3
+noise(step, .3).rotate(1).repeat(50, 3)
+  .modulate(noise(step*stepSize, .1))
+  .modulate(noise(step*stepSize*stepSize, .2))
+  .out()
+

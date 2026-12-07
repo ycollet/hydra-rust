@@ -1,0 +1,22 @@
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-fractals.js")
+await loadScript("https://hyper-hydra.glitch.me/hydra-blend.js") 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+src(o0)
+  .modulate(
+  	noise(50,0.5)
+  	.color(5,0,0)
+  ,0.5
+	)
+	.modulate(
+  	noise(1,0.1)
+  	.color(0,5,0)
+  ,0.05
+	)
+  .blend(
+  	noise(2,0.1)
+  	.color(5,0,0)
+  	.hue(() => Math.sin(time/4))
+  ,0.1
+	)
+  .out(o0)

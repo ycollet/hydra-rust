@@ -1,0 +1,34 @@
+speed = 1
+hush()
+
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43195781/original_743e61bf346a04af95971bee7826035f.png?1769974267?bc=0')
+src(s0).out(o0)
+
+src(s0)
+  // Cizallamiento suave (parallax falso) con ciclos largos y desincronizados
+  .modulateScrollX(
+    noise(2, 0.08).pixelate(28, 28),
+    () => 0.012 * (0.5 + 0.5 * Math.sin(time * 0.07))
+  )
+  .modulateScrollY(
+    noise(3, 0.08).pixelate(28, 28),
+    () => 0.009 * (0.5 + 0.5 * Math.cos(time * 0.05))
+  )
+  // "Error material" sutil: gating orgánico con umbral que respira
+  .layer(
+    src(s0)
+      .mask(
+        noise(1.5, 0.10)
+          .thresh(() => 0.58 + 0.02 * Math.sin(time * 0.03), 0.08)
+      )
+  )
+  // Feedback rotacional mínimo para profundidad temporal
+  .blend(
+    src(o0).rotate(() => 0.0006 * Math.sin(time * 0.09)),
+    0.26
+  )
+  // Micro-flicker leve para “desgaste”
+  .brightness(() => -0.006 * (0.5 + 0.5 * Math.sin(time * 0.90)))
+  .saturate(0.78)
+  .contrast(1.02)
+  .out(o0)

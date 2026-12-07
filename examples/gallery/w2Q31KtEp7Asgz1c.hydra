@@ -1,0 +1,14 @@
+gradient()
+  .invert([0,1])
+  .colorama()
+  .rotate(()=>Math.tan(time/20)*-1)
+  .out(o0)
+
+noise(500)
+  .rotate(()=>time/4)
+  .modulate(voronoi(25))
+  .blend(o0)
+  .kaleid(()=>Math.tan(time/100))
+  .out(o2)
+
+render(o2)

@@ -1,0 +1,102 @@
+//NTR HS
+//ZOEN CALEGA
+b = 0
+update = () => b += 0.01 * Math.sin(time)
+speed=2
+
+escaloni = [1,0.15].ease("easeInOutCubic")
+escaloni2 = [0.4,0.15].ease("easeInOutCubic")
+
+solid()
+.modulateScale(osc())
+.diff(shape(4,0.2,0.3).scale(1,0.2,0.3).color(1,1,0).scrollY(1,0.2).scrollX(0.45))
+.diff(shape(4,0.2,0.3).scale(1,0.2,0.3).color(1,1,0).scrollY(1,-0.2).scrollX(-0.45))
+.diff(shape(4,0.2,0.3).scale(1,0.2,0.3).color(1,1,0).scrollX(1,0.2).scrollY(0.45))
+.diff(shape(4,0.2,0.3).scale(1,0.2,0.3).color(1,1,0).scrollX(1,-0.2).scrollY(-0.45))
+//OTREÑ
+.diff(shape(4,0.2,0.3).scale(1,0.2,0.3).color(1,0,0).scrollY(1,-0.3).scrollX(-0.35))
+.diff(shape(4,0.2,0.3).scale(1,0.2,0.3).color(1,0,0).scrollY(1,0.3).scrollX(0.35))
+
+.diff(shape(4,0.2,0.3).scale(1,0.2,0.3).color(1,0,0).scrollX(1,-0.1).scrollY(0.31))
+.diff(shape(4,0.2,0.3).scale(1,0.2,0.3).color(1,0,0).scrollX(1,0.1).scrollY(-0.31))
+//OTREÑ
+.diff(shape(4,0.2,0.3).scale(1,0.2,0.3).color(0,0,1).scrollY(1,0.3).scrollX(-0.25))
+.diff(shape(4,0.2,0.3).scale(1,0.2,0.3).color(0,0,1).scrollY(1,-0.3).scrollX(0.25))
+
+.diff(shape(4,0.2,0.3).scale(1,0.2,0.3).color(0,0,1).scrollX(1,0.3).scrollY(0.18))
+.diff(shape(4,0.2,0.3).scale(1,0.2,0.3).color(0,0,1).scrollX(1,-0.3).scrollY(-0.18))
+
+//OTREÑ
+.diff(shape(4,0.2,0.3).scale(1,0.2,0.3).color(0,1,1).scrollY(1,-0.4).scrollX(-0.16))
+.diff(shape(4,0.2,0.3).scale(1,0.2,0.3).color(0,1,2).scrollY(1,0.1).scrollX(0.16))
+
+.diff(shape(4,0.2,0.3).scale(1,0.2,0.3).color(0,1,0).scrollX(1,-0.1).scrollY(0.8))
+.diff(shape(4,0.2,0.3).scale(1,0.2,0.3).color(0,1,0).scrollX(1,0.3).scrollY(-0.8))
+
+
+
+.mask(voronoi(30,2,[100,120].ease("easeInOutCubic")))
+.diff(o1)
+.modulate(o0)
+
+//.modulateScale(osc())
+.out()
+
+
+
+
+
+//shape().scrollX(()=>b)
+
+solid()
+
+.blend(src(o0))
+
+//.diff(shape(3).scale(0.4,0.3,1).rotate(2.4).scrollX(1,1).scrollY(1,1))
+
+//.modulate(o0)
+//.blend(o0)
+
+//.diff(shape(3,0.1,0.1).rotate(1,2).mask(voronoi(20,2,120)))
+.diff(shape(4,0.05,0.2)
+      .pixelate(100)
+     .color(1,1,0)
+            .scale([0.7],0.2,5)
+      .modulate(noise(4))
+      .scrollX(1,-0.1)
+      .scrollY(1,-0.1)
+      .modulateScrollY(osc(3))
+        .modulateScale(osc(2))
+      .modulateScrollX(osc(2)).pixelate([10,100,20,30,10,100])
+     )
+
+.diff(shape(4,0.05,0.2)
+      .pixelate(100)
+     .color(1,0,0)
+            .scale([0.7],0.2,5)
+      .modulate(noise(4))
+      .scrollX(1,0.1)
+      .scrollY(1,0.1)
+      .modulateScrollY(osc(3))
+        .modulateScale(osc(2))
+      .modulateScrollX(osc(2)).pixelate([10,100,20,30,10,100])
+     )
+
+
+
+.diff(shape(4,0.05,0.2)
+      .pixelate(100)
+     .color(1,1,1)
+            .scale([0.7],2,0.5)
+      .modulate(noise(1))
+      .scrollY(1,0.1)
+      .modulateScrollX(osc(2)).pixelate([10,100,20,30,10,100])
+        .modulateScale(osc(2))
+      .modulateScrollY(osc(2)).pixelate([10,100,20,30,10,100])
+     )
+
+
+
+.out(o1)
+
+render(o1)

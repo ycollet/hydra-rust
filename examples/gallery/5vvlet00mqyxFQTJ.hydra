@@ -1,0 +1,35 @@
+// by Débor Falleiros Gonzales
+// https://www.gonzalesdebora.com/
+
+a.show(6)
+
+a.hide(37)
+
+a.show(-18)
+  osc(-54)
+  .add(noise(0.58, 485))
+  .repeat(632.7)
+    .color(
+      () => {
+        if(a.fft[0] > 0.4) return 0.1
+        else
+        return 0.6
+      },
+      0.2, 0.6, 0.4
+    )
+     .colorama(0.7, 0.5)
+    .out()
+
+    
+
+a.setSmooth(0.3)
+
+a.setCutoff(6)
+
+a.setScale(3)
+
+a.setBins(6)
+
+a.settings[0].cutoff = 2
+
+a.settings[0].scale = 4

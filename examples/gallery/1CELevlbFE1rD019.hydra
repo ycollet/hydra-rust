@@ -1,0 +1,12 @@
+
+speed =0.3
+
+
+voronoi(15, 8, 0.5) //voronoi() crea un patrón de celdas Voronoi
+  .color(2, 0.5, 8)  //color() permite modificar los colores de la visualización.
+  .kaleid(10) //kaleid() crea repetición de la imagen y forma un mosaico.
+  .scrollX(2, -0.1) //mueve la imagen a lo largo del eje X
+  .saturate (()=>Math.sin(time)) //ajusta la saturación de los colores en la imagen
+
+  .out(o0);//muestra la visualización en pantalla.
+

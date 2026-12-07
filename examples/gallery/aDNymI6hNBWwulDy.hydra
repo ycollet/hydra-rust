@@ -1,0 +1,14 @@
+
+
+
+s0.initCam()
+
+src(s0).color(1,0,0).add(src(s0).color(0,1,1).scrollX([0,0.03,0.06])).out(o0)
+
+
+render(o0)
+
+
+
+
+

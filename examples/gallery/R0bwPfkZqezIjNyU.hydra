@@ -1,0 +1,15 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+//
+solid(0.5,0.1,0.5)
+//pruebas con add
+//.add(shape(200),.5)
+//.add(shape(3,0,.1),.5)
+//.add(noise(3,1,1),.5)
+//pruebas con mult
+.mult(shape(3,0,0.6),.5)
+.diff(shape(3,0,.1),.5).rotate(1,1).thresh(0.1,0.1)
+.add(noise(3,1,1),.5)
+       
+.out()

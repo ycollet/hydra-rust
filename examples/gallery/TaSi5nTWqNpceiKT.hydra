@@ -1,0 +1,24 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//tropical juice
+//by Ritchse
+//instagram.com/ritchse
+
+myCanvas = document.createElement('canvas')
+ctx = myCanvas.getContext('2d')
+ctx.font = "30px Georgia "
+ctx.fillStyle = "red";
+ctx.fillText("Tootsie Yeonas", 50, 150) ;
+
+s0.init({ src: myCanvas, dynamic: true });
+ 
+voronoi(2,0.3,0.2).shift(0.5)
+.modulatePixelate(voronoi(4,0.2),32,2)
+.scale(()=>1+(Math.sin(time*2.5)*0.05))
+.diff(voronoi(3).shift(0.6))
+.diff(osc(2,0.15,1.1).rotate())
+.brightness(0.1).contrast(1.2).saturate(1.2)
+	.out(o1)
+bpm = 60
+
+src(s0).diff(o1).out(o2);
+render(o2)

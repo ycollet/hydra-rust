@@ -1,0 +1,19 @@
+osc(100,3,[3,4].smooth())
+	.brightness(-0.8)
+	//.color(3,0,3)
+  	.modulate(voronoi([1,1000].smooth(),1))
+	.rotate( ()=>-time%360)
+	.blend(o1)
+	.out(o0)
+
+
+shape(4,0.1,1)
+	.color([0,10].smooth(),0,[0,5].smooth())
+	.repeat(10,6)
+	.kaleid(-10)
+	.rotate( ()=>time%360)
+	.out(o1)
+
+speed=-0.5
+
+render(o0)

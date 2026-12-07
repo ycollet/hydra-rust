@@ -1,0 +1,7 @@
+s0.initVideo("https://media0.giphy.com/media/m7sYf6u0fAclbxqepk/giphy360p.mp4?cid=ecf05e4726176li4hsr084d2mrm6bmq10mtlgi1mgf6b83fq&rid=giphy360p.mp4&ct=v");
+s1.initVideo("https://media0.giphy.com/media/73IyB1Zp0LESv2Eu0d/giphy360p.mp4?cid=ecf05e4726176li4hsr084d2mrm6bmq10mtlgi1mgf6b83fq&rid=giphy360p.mp4&ct=v");
+src(s0)
+.modulate(src(s0), 0.288)
+.modulate(src(s1), 0.320)
+.modulate(osc(2), 0.85)
+.out(o0)

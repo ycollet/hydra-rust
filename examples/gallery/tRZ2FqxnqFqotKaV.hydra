@@ -1,0 +1,12 @@
+
+ 
+ // SAN  @sandra.nevermore 
+noise(6)
+.color(0.5,0.8,50)
+  .posterize(5)
+  .kaleid(30)
+.repeat(() => Math.sin(time)*10)
+  .modulateRotate(o0)
+.modulate(o0, () => mouse.y *0.0002 )
+.scale(1).diff(o1)
+.out(o0)

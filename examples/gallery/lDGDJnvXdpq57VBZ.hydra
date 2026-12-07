@@ -1,0 +1,4 @@
+p1 = new P5()
+var x = p1.millis()
+var y = p1.frameCount
+osc(10,1).diff(gradient(1)).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).mult(shape([3,7].ease('sin')).repeat(x,y)).diff(osc(1,2,300).diff(gradient(1)).hue(()=>Math.cos(time),()=>Math.tan(time),()=>Math.sin(time)).kaleid([3,7].ease('easeInOut')).mult(shape([7,3].ease('cos')).repeat(y,x))).diff(solid([0,0,0,0,1,1,1,1].smooth(),[0,0,1,1,0,0,1,1].smooth(),[0,1,0,1,0,1,0,1].smooth())).rotate([0,1].smooth().fast(1/2)).scale([0,1].smooth().offset()).out()

@@ -1,0 +1,7 @@
+voronoi(20, 0.3, 4)
+  .mult(noise(3).color(0.6, 0.1, 0.9))
+  .modulate(noise(0.6), 0.3)
+  .rotate(0.1, 0.05)
+  .contrast(1.6)
+  .scale(() => Math.sin(time * 0.1) * 0.05 + 1)
+  .out()

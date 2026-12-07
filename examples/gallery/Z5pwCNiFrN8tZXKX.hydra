@@ -1,0 +1,17 @@
+src(o0)
+.shift(-.1,-.1,-.5)
+.modulate(osc(()=>Math.sin(time/2)))
+.rotate(.01,-.91)
+.scrollX(.02)
+.scale(.99)
+.diff(noise(.04).scale(.02).rotate(.2,.1))
+//.luma(.02,1)
+//.posterize(()=>Math.sin(time*.2)+10)
+.modulateScrollY(osc(()=>Math.abs(Math.sin(time/.11))),.009)
+//.diff(noise(1),scale(.2))
+.blend(o0,.1)
+.out(o0)
+
+render(o0)
+
+speed=.02

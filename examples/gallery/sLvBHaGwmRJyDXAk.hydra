@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+osc(810,0,3)
+  .layer(osc(20,880,4).mask(shape(4)).modulateScale(voronoi(3)))
+  .mult(osc(400,0,4).mask(shape(5)).modulateScale(voronoi(81.5)))
+  .blend(osc(680,0,4).mask(shape(6)).modulateScale(voronoi(0.75)))
+  .modulatePixelate(gradient(56))
+  .out()

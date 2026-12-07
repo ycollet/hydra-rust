@@ -1,0 +1,18 @@
+//6d6f7264686f6e
+s0.initCam()
+
+solid(1,1,1)
+  	.mult(solid(1,0.5,0.5).mask(shape(4)))
+	.repeat(1,1)
+	.repeat(() => a.fft[0], () => Math.sin(time))
+	.blend(src(o0))
+	.scale(0.1,0.2)
+	.scrollX(() => Math.sin(time))
+	.modulateKaleid(noise(2))
+	.kaleid(9)
+	.rotate(0, 0.1)
+	.blend(osc(6,0.1,0.6))
+	.hue(0.92)
+	.rotate(3.14*0.5)
+	.modulate(src(s0))
+.out(o0)

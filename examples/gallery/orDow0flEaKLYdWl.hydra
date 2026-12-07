@@ -1,0 +1,22 @@
+a.setBins(4)
+a.setSmooth(0.5)
+a.setCutoff(2)
+a.setScale(6)
+// a.show() // descomentalo para calibrar
+
+osc(40, 0.05, 0)
+  .thresh(0.5, 0.05)
+  .rotate(1.57)
+  .diff(shape(4, () => 0.2 + a.fft[0] * 0.8, 0.01).rotate(() => time * 0.5))
+  .modulate(noise(6, 0.8), () => a.fft[0] * 0.4)
+  .scrollX(() => a.fft[3] > 0.6 ? Math.random() * 0.2 : 0)
+  .pixelate(() => 600 - a.fft[1] * 550, () => 600 - a.fft[1] * 550)
+  .color(1, 0.15, 0.1)
+  .contrast(1.8)
+  .brightness(() => a.fft[0] > 0.7 ? 0.3 : -0.1)
+  .out()
+
+
+
+
+

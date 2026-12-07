@@ -1,0 +1,21 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Glitch River
+//Flor de Fuego
+//https://flordefuego.github.io/
+voronoi(8,1)
+noise.rotate(125,78)
+.osc(15,69,58)
+.add(o0,0.8)
+.scrollY(-0.01)
+.scale(0.99)
+.solid(69,454,44)
+.layer(0.3)
+.out()
+
+
+
+
+
+
+
+

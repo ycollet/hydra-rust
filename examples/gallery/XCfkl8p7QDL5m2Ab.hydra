@@ -1,0 +1,12 @@
+
+ osc([30, 40], [.05, .1], [.7, 1])
+   .hue(()=>time)
+   .posterize([8, 16])
+.saturate([0.2, 1, 1, 1, 1].fast(1))
+.rotate(Math.PI*.25)
+.kaleid([4, 2, 8, 1.5])
+.modulate(osc(20).modulateRotate(noise(2), 5), [.01, .03])
+.modulate(src(o0).scale(.95), [0, .01, 0, .2, .3, .3])
+.blend(solid(0), ()=> Math.sin(time * 6))
+.blend(src(o0).scale(1.1).rotate(-.05), [0, .8].fast(.9))
+   .out()

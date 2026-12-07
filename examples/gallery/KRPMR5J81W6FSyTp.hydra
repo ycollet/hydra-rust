@@ -1,0 +1,4 @@
+t=10
+y=0.5
+r=0.1
+osc(t,r,y).repeat(y,y).kaleid(t).scrollX(y,r).scrollY(r,y).out()

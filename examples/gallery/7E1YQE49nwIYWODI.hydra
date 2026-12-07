@@ -1,0 +1,3 @@
+// default
+s0.initCam()
+src(s0).modulatePixelate(noise(0.1,0.5), 70).colorama(.9).out(o0)

@@ -1,0 +1,9 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+src(o0)
+ .modulateHue(src(o0).scale(1.02),500)
+
+.layer(osc(Math.PI*4,3.1,2).mask(shape(4,0.3,0.001,4))).out()
+
+render(o0)

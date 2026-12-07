@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// @_ojack_
+
+osc(13,-0.1,0.7)
+.mask(noise(50,0.3))
+.add(voronoi(9,4,3))
+.rotate(20,0.3)
+.kaleid(80)
+.scroll()
+.pixelate(200,1000)
+.out(o0)
+

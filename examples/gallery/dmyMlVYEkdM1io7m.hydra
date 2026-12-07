@@ -1,0 +1,11 @@
+shape(400,0.5).repeat(400,60)
+	.modulate(osc(60, 0.05)
+		.modulateScale(osc(3, 0.2))
+		.kaleid(400), 0.02).color(-.3, 5, 1)
+	.contrast(() => Math.sin(time) * 0.5)
+	.blend(noise(7, 0.2).invert())
+	.rotate(0.9)
+	.posterize([70, 35, 70], 0.25)
+	.color(1.6, 3)
+	.invert(0.9, 0.8)
+	.out();

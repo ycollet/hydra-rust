@@ -1,0 +1,26 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// clouds of passage
+// by Nesso
+// www.nesso.xyz
+shape([() => (a.fft[0]*0.03), () => (a.fft[0]*0.07), () => (a.fft[0]*0.7)]
+		.smooth(8), 0, [0.2, 0.7].smooth(0.01))
+	.color(0.3, 0.3, 0.3)
+	.scrollX(() => Math.sin(time * 0.09))
+	.add(shape([4, 2, 0.3].fast(0.1)
+			.smooth(1), 0.01, [0.2, 1.365, 0.5, 0.3].smooth(0.571))
+		.color(0.6, 0.6, () => (a.fft[0]*0.4))
+
+	.add(shape([4, 2, 0.5].fast(0.1)
+			.smooth(() => (a.fft[0]*4)), 0, [0.2, 0.7, 0.159].smooth(0.01))
+		.color(() => (a.fft[0]*4), 0.1, 0.1)
+		.scrollY(-0.35)
+		.scrollX(() => Math.sin(time * 0.5) * -0.6))
+	.add(src(o0)
+		.shift(0, () => (a.fft[0]*0.01), 0.001)
+		.scrollX([0.08, -0.05].fast(0.4)
+			.smooth(0.1))
+		.scale([1, 0.].fast(0.3)
+			.smooth(1), [1.05, 0.9, 1].fast(0.29)
+			.smooth(1)), 0.85)
+	.modulate(voronoi(() => (a.fft[0]*2),() => (a.fft[0]*0.02), 0.4)))
+	.out();

@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ // Puertas II
+// por Celeste Betancur
+// https://github.com/essteban
+
+osc(7,2,1)
+  .kaleid()
+  .mask(shape(1,1.5,8))
+  .modulateRotate(shape(9,0.2,9))
+  .modulateRotate(shape(9,0.1,2.9))
+  .modulateRotate(shape(9,0.1,2.8))
+  .scale(0.3)
+  .add(shape(4,0.2,1).color(.3,1,1,8.5))
+  .rotate (4,1)
+  .out()

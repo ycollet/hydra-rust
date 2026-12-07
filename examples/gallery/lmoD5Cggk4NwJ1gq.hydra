@@ -1,0 +1,2 @@
+//@h1r010sh1
+osc(30,1/8,[0,300].smooth().fast(1/30)).luma().r().invert().diff(osc(30,1/8,[0,300].smooth().fast(1/30)).luma().r().invert().rotate(Math.PI/2)).diff(shape(2,0,1).repeatY(5)).diff(shape(2,0,1).repeatY(5).rotate(Math.PI/2)).diff(shape(4,0.99,1).repeat(5,5)).diff(gradient(1).colorama()).modulateRotate(src(o0).scale([.9,1.1].smooth().fast(1/10)),Math.PI/2,Math.PI/2).blend(src(o0).scale([.9,1.1].reverse().smooth().fast(1/10)),.99).out()

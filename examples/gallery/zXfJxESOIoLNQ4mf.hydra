@@ -1,0 +1,5 @@
+gradient(.02).colorama(.1).colorama(.1).colorama(.1)
+  .colorama(.1).colorama(.1).colorama(.1).hue()
+.colorama(.1).colorama(.1).colorama(.1).scale(8)
+	.modulateRotate(shape(2))
+.out(o0)

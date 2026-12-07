@@ -1,0 +1,18 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+ente
+s0.initCam()
+a.show() // ativa input de áudio
+a.setSmooth(0.8)
+a.setBins(64)
+
+src(s0)
+  .color(0.5, 0.2, 0.8) // tons púrpura
+  .contrast(1.4)
+  .modulate(
+    noise(4, 0.2)
+      .scale(() => a.fft[2] * 1.5 + 1)
+      .rotate(() => a.fft[1])
+  )
+  .blend(o0, 0.5)
+  .out()

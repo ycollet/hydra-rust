@@ -1,0 +1,42 @@
+// Glitchtober 2025 10.13.2025 — Formidable (Digital Colossus)
+// Cam Mansanarez | @noir_mak
+
+a.setBins(6)
+a.setSmooth(0.7)
+a.setScale(10)
+a.setCutoff(2)
+a.show()
+
+// === VIDEO SOURCES ===
+s0.initVideo("https://files.catbox.moe/ii9ot0.mp4") // Colossus base
+s1.initVideo("https://files.catbox.moe/4bi1m9.mp4") // Glyph Rain overlay
+
+// === BASE LAYER (o0): Colossus video with slight motion texture ===
+src(s0)
+  .contrast(1.2)
+  .saturate(() => 0.5 + 0.5 * Math.sin(time * 0.5))
+  .rotate(Math.PI/2)
+  .out(o0)
+
+// === GLYPH RAIN LAYER (o1): Revealed on bass ===
+src(s1)
+  .saturate(() => 0.5 + 0.5 * Math.sin(time * 0.75))
+  .scale(() => 2 + a.fft[0] * 0.35)
+  .contrast(() => 1 + a.fft[0] * 3.0)  // more bass = harder contrast
+  .rotate(Math.PI / 2)
+  .out(o1)
+
+// === FINAL COMPOSITE (o2): Audio-reactive mix ===
+src(o0)
+  
+  .add(o1, () => 0.25 + a.fft[0] * 0.8) // bass-reactive blend intensity
+  .scrollX(() => (a.fft[1] + a.fft[2]) * 0.02 * Math.sin(time * 40))
+  .scrollY(() => (a.fft[0] + a.fft[3]) * 0.02 * Math.cos(time * 30))
+  .rotate(() => (a.fft[1] + a.fft[2]) * 0.02)
+  .scale(1.2)
+  .contrast(1.3)
+  .brightness(0.05)
+  .saturate(1.1)
+  .out(o2)
+
+render(o2)

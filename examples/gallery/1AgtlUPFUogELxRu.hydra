@@ -1,0 +1,8 @@
+// Happy Mandala
+// By Abhinay Khoparzi
+// twitter/github/instagram: @khoparzi
+voronoi(2,0.5,50)
+.add(osc(10,0.5,0.5))
+.scale(0.2,2,2)
+  .out(o0)
+

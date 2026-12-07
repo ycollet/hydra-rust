@@ -1,0 +1,10 @@
+(async() => {
+    //mtts
+osc(90, .008, 8)
+	.diff(osc(20, .4, 2))
+	.kaleid(3)
+	.modulateScale(voronoi(50, .005, 60)
+		.repeat(() => Math.PI * time))
+	.modulate(src(o0).repeat().modulateKaleid(o0, time * .0000009), Math.sin(time * a.fft[0]) / 12)
+	.out()
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,44 @@
+// Made by @khoparzi with a lot of help from P5 and
+await loadScript("https://unpkg.com/hydra-p5")
+
+drawPoint = (p, x, y, noiseFactor) => {
+  p.push()
+  p.translate(x * noiseFactor * 4, y * noiseFactor * 4, -y)
+  edgeSize = noiseFactor * 26
+  p.ellipse(0, 0, edgeSize)
+  p.pop()
+}
+p5src(s0, 'WEBGL')
+  .setup((p) => {
+  	p.background(150)
+  	p.stroke(0, 50)
+  	p.fill(255, 200)
+  	p.frameRate(30)
+  })
+  .draw((p) => {
+  	xstart = p.random(10)
+  	ynoise = p.random(10)
+    for(y = -(height/8); y <= (height/8); y+= 3) {
+        ynoise += 0.02
+        xnoise = xstart
+        for (x = -(width/8); x <= (width/8); x += 3) {
+          xnoise += 0.02
+          p.colorMode(p.HSB, 10);
+		  c = p.color(xnoise, ynoise, xnoise);
+          p.fill(c)
+          drawPoint(p, x, y, p.noise(xnoise, ynoise))
+        }
+    }
+  }).out()
+  
+
+src(s0)
+  .modulateRotate(osc(4, 0.1, 1.2))
+  //.out()
+	//.blend(osc(4, 0.01, 1.1))
+	.kaleid(6)
+	//.color(2.83,0.91,0.39)
+	.rotate(0, 0.1)
+	.modulate(o0, () => (Math.sin(time/128) * 0.03))
+	.scale(1.01)
+  	.out(o0)

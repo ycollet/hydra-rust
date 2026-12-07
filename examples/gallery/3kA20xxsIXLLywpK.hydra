@@ -1,0 +1,6 @@
+
+ 
+
+			s0.initCam()
+
+			src(s0).color(2.6, 1, 4).diff(osc(0.5, 1.2).repeat(22).hue(0.5).thresh(0.5,0.04)).out()

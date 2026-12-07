@@ -1,0 +1,11 @@
+
+osc(20,0.1,2)
+	.rotate(()=>time*0.5)
+	//.color(1, 0, 1)
+	.kaleid(3)
+//.add(noise())
+.add(osc())
+	.out()
+
+
+shape(4).out(o1)

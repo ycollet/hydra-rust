@@ -1,0 +1,25 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Galaxy Trip
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+// Meia-lua principal se movendo na horizontal
+s0 = shape(99, 0.5)                             // círculo maior
+  .sub(                                         // subtrai círculo menor → meia-lua
+    shape(99, 0.5).scrollX(0.05)
+  )
+  .color(1, 0.2, 0.2)                           // vermelho por do sol
+  .rotate(0.5, 0.1)                             // rotação rápida
+  .scrollX(0.2, 0.2)                            // movimento horizontal rápido
+
+// Meia-lua secundária se movendo na vertical
+s1 = shape(99, 0.5)
+  .sub(
+    shape(99, 0.5).scrollX(0.05)
+  )
+  .color(1, 0.2, 0.2)
+  .rotate(0.5, 0.1)
+  .scrollY(0.2, 0.2)                            // movimento vertical rápido
+
+// Combina as duas formas
+s0.add(s1).out()

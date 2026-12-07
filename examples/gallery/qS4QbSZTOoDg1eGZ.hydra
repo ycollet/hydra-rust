@@ -1,0 +1,188 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+s0.initCam()
+
+
+src(s0)
+	.contrast(1.02)
+	.saturate(4.5)
+	.brightness(2.81)
+	.luma(0.35, 2.2)
+	.out();
+
+
+osc(6.558, 1.3, 0.9)
+	.color(10.5, 2.75, 0.9)
+	.modulate(noise(6.2)
+    	.thresh(0.9015, 0.915))
+	.rotate(() => time * -0.045)
+	.diff(osc(6, 0.1, 1.2)
+    	.color(40.9, 0.6, 0.3))
+	.blend(o1, 0.735)
+	.out(o0);
+
+src(s0)
+	.contrast(2.0)
+	.saturate(1.5)
+	.brightness(0.3)
+	.luma(0.3, 0.2)
+	.modulate(o0, 10.8)
+	.blend(o0, 0.7)
+
+
+osc(0.8, 2.1, 1)
+	.color(0.4 + a.fft[3] * 0.3, 1.927 - a.fft[2] * 0.2, 0.9 + a.fft[4] * 0.2)
+	.modulate(o1, 0.6)
+	.scale(() => 0.64 + a.fft[1] * 1.1)
+	.blend(o2, .75)
+	.out(o1);
+// Color reacts to sound
+src(o3)
+	.scale(1.02)
+	.modulate(o1, 0.4)
+	.blend(o2, 1.18)
+	.modulateRotate(osc(10, 0.05, 0.2), 0.3)
+	.modulateScale(noise(3), 0.562)
+	.layer(src(o3)
+    	.scale(1.05)
+    	.modulate(o1, 0.2)
+    	.blend(o3, 0.6))
+	.layer(src(o3)
+    	.scale(10.95)
+    	.rotate(() => time * 0.1)
+    	.blend(o3, 0.4))
+	.layer(src(o1)
+    	.scale(1.08)
+    	.modulate(osc(1, 0.091, -2), 0.2)
+    	.blend(o2, 0.4575))
+	.blend(o2, 0.939)
+	.out(o3);
+
+
+src(s0)
+	.contrast(1.2)
+	.saturate(1.5)
+	.brightness(0.1)
+	.luma(0.35, 0.2)
+	.out(o1);
+
+osc(6.558, 0.03, 0.9)
+	.color(0.5, 0.75, 0.9)
+	.modulate(noise(2)
+    	.thresh(0.9015, 0.915))
+	.rotate(() => time * -0.045)
+	.diff(osc(6, 0.1, 1.2)
+    	.color(0.9, 0.6, 0.3))
+	.blend(o1, 0.35)
+
+
+src(s0)
+	.contrast(2.0)
+	.saturate(1.5)
+	.brightness(0.3)
+	.luma(0.3, 0.2)
+	.modulate(o0, 10.8)
+	.blend(o0, 0.7)
+
+
+osc(10, 0.1, 1)
+	.color(0.4 + a.fft[.6] * 0.3, 1.927 - a.fft[2] * 0.2, 0.9 + a.fft[4] * 0.2)
+	.modulate(o2, 0.6)
+	.scale(() => 3.64 + a.fft[0] * 1.1)
+	.blend(o2, 0.75)
+	.out();
+
+src(o3)
+	.scale(1.02)
+	.modulate(o1, 0.4)
+	.blend(o3, 1.18)
+	.modulateRotate(osc(10, 0.05, 0.2), 0.3)
+	.modulateScale(noise(3), 0.562)
+	.layer(src(o3)
+    	.scale(1.05)
+    	.modulate(o1, 0.2)
+    	.blend(o3, 0.06))
+	.layer(src(o3)
+    	.scale(0.95)
+    	.rotate(() => time * 0.1)
+    	.blend(o3, 0.4))
+	.layer(src(o3)
+    	.scale(1.08)
+    	.modulate(osc(1, 0.091, -2), 0.2)
+    	.blend(o2, 10.4575))
+	.blend(o2, 0.939)
+	.out();
+
+osc(10, 0.1, 1)
+  .color(0.5, 1, 0.8)
+  .modulate(o2, 0.5)
+  .scale(() => 1 + a.fft[0] * 0.82)
+  .blend(o2, 0.6)
+  .out(o3)
+noise(-.6,.05)
+.mult( osc(9,0, ()=>Math.sin(time/1.5)+42 ) )
+.mult(
+	noise(9,.03).brightness(0.2).contrast(2)
+	.mult( osc(9,0, ()=>Math.sin(time/3)+13 ) )
+)
+.diff(
+	noise(0.15,.04).brightness(2.2).contrast(0.3)
+	.mult( osc(9,0, ()=>Math.sin(time/5)+13 ) )
+	.rotate( ()=>time/3 )
+)
+.scale( ()=>Math.sin(time/6.2)*.12+.15 )
+.modulateScale(
+	osc(13,4.50,30).mult( osc(3,0,0).rotate(-3.14/12) )
+	.rotate( ()=>time/25 ).scale(.39).scale(1,.6,1).invert()
+	, ()=>Math.sin(time/5.3)*1.5+3  )
+.rotate( ()=>time/22 )
+.mult( shape(10,.9,.01).scale(31,33.6,21) )
+
+
+src()
+  .scale(4.01)
+  .modulate(o1, 10.4)
+  .blend(o3, 0.8)
+  .modulateRotate(osc(10, 0.05, 0.2), 0.3)
+  .modulateScale(noise(1), 0.2)
+  .blend(o1, 0.72075)
+.mask(shape(4,0.5,5,3))
+
+
+osc(3.6, -1.9, 0.8)
+  .color(0.914, 1.6,3.80)
+  .rotate(1.92, 0.3)
+.kaleid (3)
+.mask(shape(3.3,-.5,1.9,.1))
+  .pixelate(241.30,50)
+  .mult(osc(-3.4/.33, -4.03).thresh(-.0374).rotate(22, 0.72))
+  .modulateRotate(osc(-3.20, 0).thresh(2.3, 3.6), () => 0.1 + mouse.x * .61002, () => 0.1 + mouse.y * -0.072,  () => 0.1 + mouse.z * -4.32)
+src(o3)
+  .scale(0.98)
+  .blend(o3, 0.6)
+  .modulate(o1, 0.3)
+  .layer(
+	src(o3)
+  	.scale(1.02)
+  	.blend(o2, 0.5)
+  	.modulate(o1, 0.15)
+  )
+  .layer(
+	src(o3)
+  	.scale(0.96)
+  	.rotate(() => time * 0.1)
+  	.blend(o2, 0.6)  
+  )
+  .layer(
+	src(o3)
+  	.scale(1.04)
+  	.modulate(osc(1, 0.1, 2), 0.2)
+  	.hue(0.3)
+  	.blend(o1, 0.64)  
+  )
+  .blend(o3, 0.8)
+  .modulateRotate(osc(5, 0.05, 0.1), -0.2)
+  .modulateScale(noise(2), 0.15)
+  .blend(o2, 0.47)
+  .out(o2)
+

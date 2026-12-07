@@ -1,0 +1,10 @@
+
+//s0.initCam()
+//src(s0).scale(0.60,0.60)
+//.thresh(0.3)
+//.mult(osc(20,0.1,20).modulateHue(osc(1)))
+osc(20,0.1,20).modulateHue(osc(1))
+.modulateScale(osc(5,0.1,2).rotate(10,1).kaleid(50))
+.modulateRotate(shape(100,0.5,0.1).rotate(20,1))
+.out()
+

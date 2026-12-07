@@ -1,0 +1,50 @@
+//@estepar_ia
+p1 = new P5();
+s0.init({src: p1.canvas});
+p1.hide();
+
+var fr = ['¿Hacer arte o hacer ruido?', 'La oscuridad es otro sol', 'Todo es recuerdo de nuestra condición'];
+var sum = 0;
+p1.draw = () => {
+  p1.fill(90, 3, 252);
+  p1.textSize(50);
+  if(sum == 0) {
+    p1.clear();
+    p1.text(fr[0], p1.mouseX,p1.mouseY);
+    }
+  if(sum == 1) {
+    p1.clear();
+p1.text(fr[1], p1.mouseX,p1.mouseY);
+    }
+  if(sum == 2) {
+    p1.clear();
+p1.text(fr[2], p1.mouseX,p1.mouseY);
+    }
+}
+p1.mousePressed = () => {
+  sum = sum + 1;
+  if(sum==3) {
+    sum = 0;
+    }
+}
+src(s0)
+.out()
+src(o1).thresh(.44,.15)
+.layer(
+  shape(2)
+.color(.86,.2,.63).saturate(1.5)
+    .modulateScale(noise(7,.3,.05),.5,.4)
+  .scrollY(.01,-.1)
+.blend(
+      src(o1)
+      .luma(.13)
+    )
+  .modulate(o1, ()=>mouse.x*.0002)
+  )
+.diff(src(o1))
+.add(
+  src(o0).modulateScale(osc(3,.2))
+)
+
+.out(o1)
+ render(o1)

@@ -1,0 +1,29 @@
+
+//p1 = new P5()
+
+
+p1.draw=()=>{
+p1.fill(193, 23, 255)
+p1.stroke(5)
+p1.textSize(80)
+p1.text('vivas nos queremos',p1.mouseX,p1.mouseY)  
+}
+
+p1.mousePressed=()=>{
+p1.clear()
+}
+
+p1.mouseWheel=()=>{
+p1.textSize(200)
+p1.fill('purple')
+p1.stroke(3)
+p1.text('vivas nos queremos',p1.mouseX,p1.mouseY)   
+}
+
+
+p1.hide();
+
+
+s0.init({src:p1.canvas})
+
+src(o0).saturate(1.1).layer(src(s0)).out()

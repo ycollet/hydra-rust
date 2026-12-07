@@ -1,0 +1,39 @@
+shape(4, () => 0.18 + a.fft[2] * 0.25, 0.01)
+  .rotate(() => time * 0.2)
+
+  // safe scale – niemals unter 0.3 → immer sichtbar
+  .scale(() => 0.8 + a.fft[1] * 0.4)
+
+  // techno structure
+  .mult(
+    osc(6, 0.1, 0.8)
+      .rotate(1.4)
+      .thresh(0.5)
+      .contrast(1.4)
+  )
+
+  // audio modulation (light, no blackout)
+  .modulate(
+    osc(3, 0.1, 0.2),
+    () => a.fft[0] * 0.2
+  )
+
+  // soft monochrome techno
+  .color(0.2, 0.25, 0.3)
+  .saturate(0)
+  .contrast(1.2)
+  .brightness(() => -0.05 + a.fft[3] * 0.2)
+
+  // safer luma – löscht nie das ganze Bild
+  .luma(0.35, 0.15)
+
+  // blend statt diff → keine Blackouts
+  .blend(
+    src(o0)
+      .scale(1.01)
+      .contrast(1.1)
+      .brightness(-0.03),
+    0.25
+  )
+
+.out(o0)

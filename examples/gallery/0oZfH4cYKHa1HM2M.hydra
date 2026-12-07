@@ -1,0 +1,1 @@
+osc(20,0.5,0.2).diff(voronoi(100,0.3,1.5)).layer(noise(5,5)).mult(gradient(55,30,90)).mask(solid(50,80,60)).add(shape(50,60.50)).out()

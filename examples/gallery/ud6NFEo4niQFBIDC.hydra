@@ -1,0 +1,3 @@
+// MDN cam
+s0.initCam()
+src(s0).scale([1,2,3].smooth(),[1,2,3].smooth()).diff(s0).out(o0)

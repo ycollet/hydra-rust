@@ -1,0 +1,13 @@
+// ameba 
+// @mokitzo
+
+
+noise(5,.9)
+
+.repeat([1,2,3], [1,2,3], () => Math.sin(time/2), () => Math.sin(time/2))
+.color(2,5,3.5)
+
+
+
+.modulate(o0, () => time* 0.0005)
+  	.out(o0)

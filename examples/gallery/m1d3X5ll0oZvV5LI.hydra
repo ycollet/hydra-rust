@@ -1,0 +1,16 @@
+var v0 = ()=> Math.sin(time* Math.cos(time/2)*.05)
+var v1 = ()=> Math.cos(time /Math.sin(time))
+
+shape(99, v0, 1)
+.modulatePixelate(o0, v1)
+.modulate(o0, v0)
+.mask(shape(99, .5, v1))
+.diff(osc(1,1,1).invert(v0))
+.sub(shape(99, v0, 1)
+.modulatePixelate(o0, v1)
+.modulate(o0, v0)
+.mask(shape(99, .5, v1))
+.diff(osc(1,1,1).invert(v0)).scale(.99))
+.scale(.5)
+.out(o0)
+

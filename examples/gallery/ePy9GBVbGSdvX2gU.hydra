@@ -1,0 +1,12 @@
+(async() => {
+    // t: @dnlsmms
+// i: @dnlsmm.studio
+
+shape(2).repeat(1,()=>innerWidth/10).modulate(noise(800,.125).mult(noise().thresh().pixelate(4,1))).layer(shape(4).luma().color(1,0,0).hue(()=>(time*5)).scale(1,5,.0125).scrollY(0,.05).rotate(Math.PI/2)).modulateRotate(shape(4,.25,5).scale(1,.25,5).scrollX(.5,.025),.5).modulateRotate(shape(4,.25,5).scale(1,.25,5).scrollY(0,-.025),.9).modulateScrollY(noise(5,.25).thresh().pixelate(1,10)).modulateScrollY(noise(2,.125).thresh().pixelate(1,5)).modulateScale(noise(10,.125).thresh().pixelate(2,1))
+// 
+
+
+.out()
+
+// hush()
+})().catch(err=>log(err.message,"log-error"))

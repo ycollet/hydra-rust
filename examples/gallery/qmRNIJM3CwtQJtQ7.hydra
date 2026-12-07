@@ -1,0 +1,2 @@
+//@h7t2u1d
+noise(1).modulateRotate(noise(1).rotate(-.1,-.1),()=>(time/10)).scale(1/2).modulateRotate(noise(1).rotate(.1,.1),()=>(time/-10)).modulateScale(shape(99,1,0).luma().scale([.99,1.01].smooth()),[.9,1.1].reverse().smooth()).modulateScale(shape(99,0,1).colorama(3).thresh().scale([.9,1.1].smooth()),[.99,1.01].reverse().smooth()).mult(osc(15,1/8,300).luma().diff(gradient(1).thresh()).kaleid(99)).diff(gradient().colorama(1).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).luma()).sub(src(o0).rotate([-.1,.1].smooth(),[-.1,.1].smooth())).out()

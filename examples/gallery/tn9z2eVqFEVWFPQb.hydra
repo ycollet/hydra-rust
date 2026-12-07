@@ -1,0 +1,20 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+hush() // Stop all previous outputs
+
+s0.initCam() // Start camera as source s0
+src(s0).out(o0) // Send camera feed to buffer o0
+
+//src(s0)
+//.saturate(0) // Grayscale
+//.brightness(0.1) // Slightly bright
+//.contrast(3) // Increase contrast
+//.mask(
+//shape(99, 0.35) // Shape mask
+//.scrollX(() => -mouse.x/width - 0.7) // Mask moves with mouse
+//.scrollY(() => -mouse.y/height - 0.5) // Mask moves with mouse
+// )
+//.diff(src(o0).scroll(() => Math.sin(time)*0.001, 0.001)) // Blend
+//.luma(0.5, 0.1) // Keep bright areas only
+//.out() // Display final output

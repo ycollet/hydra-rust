@@ -1,0 +1,2 @@
+// rippling
+osc(Math.PI*2*30,0.01, 0.9).posterize(22).modulateRotate(noise(5).thresh(0.17).color(0.2,0.6)).kaleid(36).blend(noise(5)).modulateScale(osc(0.02,0.1)).out(o0)

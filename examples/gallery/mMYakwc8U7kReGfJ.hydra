@@ -1,0 +1,50 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Mahalia H-R
+// IG: @mm_hr_
+
+// Audio capture and processing
+const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+const analyser = audioContext.createAnalyser();
+navigator.mediaDevices.getUserMedia({ audio: true })
+    .then(stream => {
+        const source = audioContext.createMediaStreamSource(stream);
+        source.connect(analyser);
+    })
+    .catch(err => console.error('Error accessing audio stream:', err));
+
+const dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+function getAmplitude() {
+    analyser.getByteTimeDomainData(dataArray);
+    let sum = 0;
+    for(let i = 0; i < dataArray.length; i++) {
+        sum += (dataArray[i] - 128);
+    }
+    return sum / dataArray.length;
+}
+
+// Hydra code with enhanced audio interaction
+function updateHydra() {
+    const amplitude = getAmplitude() * 9;  // Increase sensitivity
+
+    shape(4 + amplitude * 10, 0.1, 0.01)
+        .scale(() => Math.sin(time) * amplitude)
+        .repeat(() => Math.sin(time) * 1 + amplitude * 5)
+        .modulateRotate(o0, amplitude * 0.1)
+        .modulate(noise(3 + amplitude, 0.857))
+        .rotate(0.1, amplitude * 0.5)
+        .out(o0);
+
+    src(o0)
+        .modulate(osc(200 + amplitude * 20, 0, 0.00))
+        .out(o1);
+
+    src(o1)
+        .modulateKaleid(voronoi(() => Math.sin(time) * 2 + amplitude, 0.1, 0.01), () => Math.sin(time) * 1 + amplitude)
+        .scale(() => Math.sin(time) * 2 + amplitude)
+        .out(o2);
+
+    render(o2);
+}
+
+setInterval(updateHydra, 33);  // Update approximately every 33ms for smoother visuals

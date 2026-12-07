@@ -1,0 +1,33 @@
+shape(2,.3) //aurora
+.repeat(1,6)
+.mask(shape(2,.1,.6))
+.modulate(noise(6,.3),.05)
+.color(1,0,0)
+.colorama(.03)
+.hue(.9)
+.scale(.1)
+.modulateScale(gradient().g().invert(),12) //perspective
+.blend(o0,.9) 
+.modulateScrollY(noise(),.01)
+.scrollY(.01)
+.out(o0)
+
+solid()
+.add( //horizon light
+shape(2,.01,.7).color(0.2,0.1,0).scrollY(.6).modulate(noise(3,0)).mult(shape(2,.4).scrollY(.9))
+)
+.add(voronoi(200,0,10).sub(noise(100,1),.06).luma()) //stars
+.add(voronoi(100,0,2).sub(noise(50,1),.1).luma(.8)) //stars
+.add(src(o0)) //add aurora
+.mult( //mountain foreground
+shape(2,.5)
+.scrollY(.05)
+.modulate(noise(3,0))
+.invert()
+.mask(shape(1,.3))
+.invert()
+)
+.out(o1)
+
+render(o1)
+

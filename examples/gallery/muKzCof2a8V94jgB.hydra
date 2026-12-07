@@ -1,0 +1,4 @@
+//by mittnavnermike
+//instagram.com/mittnavnermike
+ 
+gradient(0).hue(.5).repeatX(10).repeatY(20).modulate(noise(100)).pixelate(500, 500).kaleid(3).out()

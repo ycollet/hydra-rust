@@ -1,0 +1,5 @@
+osc(60)
+.kaleid(12)
+.colorama(5)
+.modulateRotate(noise(2))
+.out()

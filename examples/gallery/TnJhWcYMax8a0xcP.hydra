@@ -1,0 +1,31 @@
+(async() => {
+    //Example of antlia-shapes
+//Learn more at: https://github.com/ritchse/hydra-antlia/blob/master/doc/antlia-shapes.md
+//Ritchse
+
+await loadScript('https://hydra-antlia-2-0.glitch.me/antlia-shapes.js')
+
+grid(16,8)
+	.modulateScale(circle(.3,.9),-.5)
+	.layer(star(.8,7,.2))
+	.out()
+	
+thing = solid()
+for(i=5; i>0; i--){
+  	gb = 1/(i+1)
+ 	thing.layer(circle(.2*i).color(1,gb,gb))
+}
+thing.out(o1)
+	
+rectangle(.5,[4,5])
+	.diff(rectangle(.7,[2,1]).color(0,1,.5))
+	.add(square())
+	.out(o2)
+	
+osc()
+  	.layer(leftdiag(.2))
+	.diff(vert())
+	.out(o3)
+
+render()
+})().catch(err=>log(err.message,"log-error"))

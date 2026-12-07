@@ -1,0 +1,8 @@
+(async() => {
+    shape()
+.color(1,0.2,0.8)
+.blend(o0,0.99)
+.colorama(0.01)
+.scale(() => a.fft[0]*0.1+1,() => a.fft[0]*0.1+1)
+.out()
+})().catch(err=>log(err.message,"log-error"))

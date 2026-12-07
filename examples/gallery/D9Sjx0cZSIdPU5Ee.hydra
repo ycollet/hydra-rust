@@ -1,0 +1,8 @@
+// by lucas y su computadora
+// search |me on internet
+
+osc(4, 0.1, 0.51).color(2.04,0.41, -0.1).rotate(0.30, 0.1).kaleid(8).pixelate(8, 8).modulate(noise(6), () => 0.5 * Math.sin(0.08 * time))
+  .kaleid(4)
+  .diff(src(o0).scale(1.031).rotate(0.01,0.01))
+	.diff(osc(0.51,0.7,0.5).kaleid(9))
+  .out(o0)

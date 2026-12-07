@@ -1,0 +1,20 @@
+// Create a star pattern with the oscillating pattern
+osc(8, 19, 10).kaleid(5).out(o0) // 5-pointed star
+render(o2)
+
+// Add rotation to the star pattern
+osc(10, 0.1, 1).rotate(1).kaleid(100).out(o0)
+render(o2)
+
+// Mix the star pattern with another oscillating pattern and render to full screen
+osc(200, 0.1, 0.8).rotate(0.8).kaleid(5).out(o0)
+osc(300, 0.1, 1).rotate(-10).out(o1)
+src(o0).blend(o1, 150).out(o2)
+render(o2)
+
+// Use camera input, add the star effect, and render to full screen
+s0.initCam() // initialize a camera input
+src(s0).kaleid(5).out(o1)
+render(o0)
+
+

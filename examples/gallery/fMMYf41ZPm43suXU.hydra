@@ -1,0 +1,10 @@
+s0.initCam()
+speed = 1
+
+src(s0)
+	.kaleid(2) 
+ 	.repeat(8,8)
+	.scale(1, 1, 1.25)
+	.pixelate(10)
+//src(s0).modulateScrollX(src(s0)).out()
+.out()

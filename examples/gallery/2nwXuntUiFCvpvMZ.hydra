@@ -1,0 +1,12 @@
+// FLOATING MIST
+s0.initScreen()
+
+noise(0.8, 0.2)
+  .scale(1.0)
+  .color(0.7, 0.7, 0.9)
+  .modulate(
+    noise(0.5, 0.1)
+    .rotate(() => time*0.01),
+    () => 0.3 + a.fft[0]*0.2
+  )
+  .out()

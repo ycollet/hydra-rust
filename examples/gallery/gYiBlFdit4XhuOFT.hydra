@@ -1,0 +1,31 @@
+
+A = window.innerHeight/window.innerWidth
+
+noise(500).blend(
+shape(4).scale(2,A,1))
+
+.kaleid()
+.modulateRepeatX(noise(1000,.01))
+.modulateRotate(src(o0).scale(10))
+
+.modulateRepeat(gradient())
+
+.add(src(o0).color(1,0,0).modulate(noise(.01)))
+.add(src(o0).color(1,1,0).modulate(noise(.5).thresh()))
+.add(src(o0).color(0,0,1).modulate(noise(.02)))
+.contrast(5)
+//.modulateRotate(src(o0).scale(20))
+.scale(3)
+.hue(.2)
+
+.layer(noise(2000).luma())
+.mult(shape(3,.3,.03)
+      .rotate(Math.PI/3).scale(1.5,A,1).scrollY(-.1))
+
+// .blend(src(o0).scrollX(0,100).hue(.5),.3)
+// .modulate(noise(.1).contrast(.2).brightness(-.5))
+
+  .out()
+
+
+//hush()

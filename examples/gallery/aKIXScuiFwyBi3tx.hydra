@@ -1,0 +1,6 @@
+//by @akatitina
+//Lineas direccionales 
+ osc(0.3,5,8).color(5,3).rotate(120,5).out(o0)
+osc(3,6,7).modulateRotate(osc(0.3,-0.1,0.2).kaleid(50).scale(0.5),15,0)
+  .mult(osc(10,-0.1,8).kaleid(0.145))
+  .out(o0)

@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initCam()
+
+src(s0)
+//.diff(o0)
+.blend(src(o0), 0.99)
+.modulate(o0, 0.01)
+.contrast(1.01)
+//.saturate(() => 0.99 + 0.2*mouse.x/width)
+  .out(o0)
+
+
+
+render(o0)

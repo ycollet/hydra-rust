@@ -1,0 +1,44 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enterawait loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-fractals.js")
+
+// Камера с OBS
+s0.initCam(0)
+
+// MIDI (номера CC смотри в F12 -> Console, если у тебя другие — замени 70..74)
+cc = Array(128).fill(0.5)
+navigator.requestMIDIAccess().then(m => {
+  for (let input of m.inputs.values()) {
+    input.onmidimessage = e => {
+      if ((e.data[0] & 0xF0) === 0xB0) {
+        cc[e.data[1]] = e.data[2] / 127
+        console.log("CC:", e.data[1], "=", cc[e.data[1]].toFixed(2))
+      }
+    }
+  }
+  
+})
+
+// Звук с Apollo/микрофона
+a.show()
+a.setBins(4)
+
+// Дезинтеграция силуэта внутри фрактала
+src(s0)
+  .contrast(() => 1.2 + cc[71] * 3)                     // Кноб 2: жёсткость контуров и отсечение фона
+  .modulate(
+    src(o0).scale(() => 0.7 + cc[72] * 0.4),             // Кноб 3: масштаб фрактального искажения
+    () => 0.05 + cc[70] * 0.8 + a.fft[0] * 0.4           // Кноб 1 + бас: сила «уничтожения» пикселей
+  )
+  .diff(
+    src(o0)
+      .scale(0.75)
+      .rotate(() => (cc[73] - 0.5) * 0.3)                // Кноб 4: вращение воронки
+      .add(noise(2, 1), () => 0.25 + a.fft[1] * 0.35)
+      .invert()
+      .inversion()
+      .mirrorX2(),
+    () => 0.35 + cc[70] * 0.6                            // Кноб 1: баланс между тобой и фракталом
+  )
+  .blend(o0, () => 0.2 + cc[74] * 0.65)                  // Кноб 5: вязкость шлейфа
+  .out()

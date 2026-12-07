@@ -1,0 +1,71 @@
+
+ 
+// licensed with CC BY-NC-SA 4.0 
+// https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43511088/original_dd2735664605d3fa81f58d17defcdb0e.png?1770781825?bc=0')
+
+// --- AUDIO INPUT ---
+a.show()
+a.setBins(4)
+a.setSmooth(0.94)
+a.setCutoff(1)
+
+// a.fft[0] = graves
+// a.fft[1] = medios
+// a.fft[2] = agudos
+
+src(s0)
+
+  // relieve horizontal reactivo
+  .modulateScrollX(
+    src(s0)
+      .invert()
+      .luma()
+      .contrast(() => 1 + a.fft[2] * 0.4),
+
+    () => 
+      0.02 * Math.sin(time * 0.15)
+      + a.fft[0] * 0.04
+  )
+
+  // relieve vertical reactivo
+  .modulateScrollY(
+    src(s0)
+      .luma()
+      .brightness(() => a.fft[1] * 0.08),
+
+    () => 
+      0.02 * Math.cos(time * 0.15)
+      + a.fft[1] * 0.04
+  )
+
+  // microdeformación líquida
+  .modulate(
+    noise(
+      () => 2 + a.fft[2] * 5,
+      () => 0.03 + a.fft[1] * 0.03
+    ),
+
+    () => 0.001 + a.fft[2] * 0.012
+  )
+
+  // respiración cromática
+  .saturate(() => 
+    0.8 + a.fft[2] * 0.2
+  )
+
+  .contrast(() => 
+    1.1 + a.fft[0] * 0.15
+  )
+
+  .brightness(() => 
+    -0.02 + a.fft[1] * 0.04
+  )
+
+  // deriva tonal mínima
+  .hue(() => 
+    a.fft[2] * 0.03
+  )
+
+  .out(o0)

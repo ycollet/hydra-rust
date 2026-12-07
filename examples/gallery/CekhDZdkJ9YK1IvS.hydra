@@ -1,0 +1,23 @@
+
+src(o0)
+   //.rotate(-0.1)
+  // .scale(1.1)
+    .scrollY(-0.002)
+  .modulateScale(osc(5, 0.02, 1.2).thresh(0.5, 0.5).repeat(2, 1), -0.4, 1.2)
+  //.scale(1, 1, 1.01, () => 0.5 - 0.5 * Math.sin(time))
+  .layer(
+    osc(10, 0.02, 0.08)
+      .color(-0.3, 0.8, 0.6)
+      .add(osc(4, -0.1).color(1.2, 0.2, -0.1))
+      .modulateScale(osc(4, 0.1).rotate(0, 0.2))
+      .mask(shape(4, 0.4, 0).scrollX(0, 0.02))
+  )
+  .layer(
+    osc(6, -0.04)
+      .modulateScale(osc(10, 0.01).thresh(0.4, 0.2).kaleid(4), -0.8, 1)
+      .mask(shape(4, 0.6, 0).scale(1, 1, 0.3).repeat(2, 1)).rotate(0, 0.0)
+  )
+ // .layer(src(s0).mask(shape(4, 0.8, 0).invert().modulateScale(osc(2))))
+ //.invert()
+ // .brightness(-0.004)
+  .out();

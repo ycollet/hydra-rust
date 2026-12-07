@@ -1,0 +1,26 @@
+// 1. your images (edit)
+const repo = "https://raw.githubusercontent.com/saralunarm-cpu/Cartografias_de_lo_comun/main/"
+const images = [
+  repo + "tech%20(1).jpg",
+  repo + "Veg%20(1).jpg",
+  repo + "tech%20(6).jpg"
+]
+
+// 2. seconds per image (edit)
+const seconds = 4
+
+// 3. the machine (copy, do not change)
+let current = -1
+update = () => {                                     // runs every frame
+  const n = Math.floor(time / seconds) % images.length   // which image now
+  if (n !== current) {                               // only when it changes
+    current = n
+    s0.initImage(images[n])                          // load it in s0
+  }
+}
+
+// 4. your effect (edit)
+src(s0)
+  .modulate(osc(10, 0.1), 0.2)
+  .kaleid(4)
+  .out()

@@ -1,0 +1,9 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(7,0,2).mult(shape(3))
+  .scroll(()=>(time/5))
+  .kaleid(5)
+  .out(o1)
+src(o0).blend(o1,0.2).scroll(-0.02,0.02).scale(0.70).modulate(pixelate())
+	.out()

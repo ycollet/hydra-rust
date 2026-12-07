@@ -1,0 +1,28 @@
+sin = (amp=1,ph=0,freq=1) => Math.sin(time*freq+ph)*amp
+rand = (min=0,max=1) => Math.random()*(max-min)+min
+c = (s=1,a=0,ph=0,y=0) => 
+	shape(64,s,0.005).scroll(()=>sin(a,ph),y)
+s = solid(0,0,0,0)
+q = 128
+step = 1/q
+size = .3
+for(i=0;i<q;i++){
+  y = step*i*3
+  s=s.add(
+    c(.02,Math.sin(y)*size,rand(0,Math.PI*3),Math.cos(y)*size)
+    	.scale(()=>1+a.fft[0]/6)
+  )
+}
+s = s.luma().color(()=>.2+a.fft[2],.1,0,.72)
+		.rotate(()=>a.fft[3]/5)
+solid(0,0,0,0)
+  .layer(s).add(src(o0).scale(()=>1-(a.fft[2]*0.07)).rotate(-.05),.434)
+.out()
+
+setResolution(innerWidth/2,innerHeight/2)
+
+//fake 3d
+//play some music!!!
+//by Ritchse
+
+a.setCutoff(4)

@@ -1,0 +1,17 @@
+(async() => {
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+shape(99)
+.diff(
+  osc(55,2.6,2.71828).blend(noise(4)).diff(osc(4,.09999,800)).scrollX(0.5,0)
+
+	.modulate(shape(5),0.5).brightness(.9).scrollX(-222,.08).scrollY(8.62222222,0.2).kaleid()
+	.kaleid(.222).scrollX(.8,.1)
+  )
+	.brightness(-.83)
+	.rotate(10,2)
+
+.out(o0)
+
+render(o0)})()

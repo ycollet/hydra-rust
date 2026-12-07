@@ -1,0 +1,25 @@
+// by Zach Krall
+// http://zachkrall.online/
+
+osc(20, 0.1, 100)
+.color(0.5, 0.8, 0.8)
+.diff(
+  osc(1, 0.3, -35)
+  .color(0.5, 0.7, 0.9)
+  .rotate(0.2)
+  .colorama()
+  .kaleid()
+)
+.scrollX(2)
+.scrollY(-10)
+
+.repeatX(2)
+.repeatY(2)
+.pixelate(50)
+.modulate(
+  osc(30, 0.3, 10)
+  .rotate(-0.85)
+)
+  .kaleid()
+.scale(0.5)
+.out()

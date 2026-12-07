@@ -1,0 +1,22 @@
+(async() => {
+    s0.initCam()
+
+src(s0)
+  .colorama(0.05)
+  .color(8, 0, 0)
+  .diff(s1)
+  .diff(o0)
+  .out(o0)
+
+src(s0)
+  .colorama(.1)
+  .color(0.7, 0, 0.)
+  .diff(s0)
+  .diff(o1)
+  .contrast()
+  .out(o1)
+
+
+render()
+
+})().catch(err=>log(err.message,"log-error"))

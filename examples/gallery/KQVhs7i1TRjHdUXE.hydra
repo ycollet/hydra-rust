@@ -1,0 +1,13 @@
+// November Rainbow
+// by Melody Loveless 
+// Instagram @melodycodes
+
+shape(()=>mouse.x/1000 * 5, 0.5)
+  .luma()
+  .diff(gradient())
+  .rotate(0,0.3)
+  .scale(()=>mouse.y/500 + 0.3)
+  .posterize(20)
+  .diff(src(o0).scale(0.99).hue(()=>mouse.y/1000), 0.01)
+  .hue(()=>mouse.y/3000)
+  .out(o0)

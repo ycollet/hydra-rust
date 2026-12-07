@@ -1,0 +1,10 @@
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-outputs.js")
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-color.js")
+o0.setLinear() 
+src(o0)
+  .modulateHue(src(o0).scale(1.01),1).add(src(o0).modulateHue(o0,20),0.52).mult(solid(0.5,0.5,0.5),0.69).scale(1.01).hue(0.02) 
+  .layer(osc(49,0.05,1).mask(shape(4,0.1,0.001).rotate(()=>mouse.x*9.0)))
+  .out(o0)
+src(o0).grarose(1).hue(()=>time*0.2).coldot(src(o0).scrollX(0.02).grarose().add(osc(9,0,2).kaleid(99)),-1). out(o1) 
+render(o1)

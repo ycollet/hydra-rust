@@ -1,0 +1,1 @@
+noise(5, 0.5).color(1,2,13).colorama(0.1).pixelate(250,500).invert(3).out()

@@ -1,0 +1,3 @@
+(async() => {
+    noise(100, 10).out(o0)
+})().catch(err=>log(err.message,"log-error"))

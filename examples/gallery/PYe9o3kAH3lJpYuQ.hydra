@@ -1,0 +1,4 @@
+s0.initAudio("https://tu-audio.mp3")
+src(s0).out()
+
+

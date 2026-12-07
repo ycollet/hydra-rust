@@ -1,0 +1,40 @@
+s0.initImage("https://raw.githubusercontent.com/saralunarm-cpu/Creative-Code/main/Jaw1%20Full.png")
+s1.initImage("https://raw.githubusercontent.com/saralunarm-cpu/Creative-Code/main/Jaw2%20Full.png")
+
+let actx = new (window.AudioContext || window.webkitAudioContext)()
+let analyserF = actx.createAnalyser()
+analyserF.fftSize = 1024
+analyserF.smoothingTimeConstant = 0.3
+let dataF = new Uint8Array(analyserF.frequencyBinCount)
+let voiceF = 0
+let micStarted = false
+
+// Click anywhere to activate the microphone
+document.addEventListener('click', () => {
+  if (micStarted) return
+  micStarted = true
+  actx.resume()
+  navigator.mediaDevices.getUserMedia({ audio: true, video: false })
+    .then(stream => {
+      let micSource = actx.createMediaStreamSource(stream)
+      micSource.connect(analyserF)
+    })
+})
+
+// Runs every frame — extracts voice level from speech frequency range
+update = () => {
+  analyserF.getByteFrequencyData(dataF)
+  let sum = 0
+  for (let i = 4; i < 47; i++) sum += dataF[i]
+  let raw = (sum / 43) / 255
+  // Below 0.5 = total silence, mouth stays completely still
+  voiceF = raw > 0.2 ? (raw - 0.1) * 1.5 : 0
+}
+
+// 0.04 = small resting gap when silent. voiceF * 0.15 = opens when speaking
+src(s0).scrollY(() =>  0.04 + voiceF * 0.15).out(o0)
+src(s1).scrollY(() => -0.04 - voiceF * 0.15).out(o1)
+
+// mult() combines white backgrounds cleanly
+src(o0).mult(src(o1)).out(o2)
+render(o2)

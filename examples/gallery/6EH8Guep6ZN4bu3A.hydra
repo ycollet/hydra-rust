@@ -1,0 +1,17 @@
+// Ángel Jara
+osc(10,0.5,4)
+.diff(shape(5).scale(1.5))
+.mask(shape(6).scale(2))
+.kaleid(10)
+.rotate(2,1)
+.scale([0.2,0.5,0.6,0.4])
+.modulateScale(osc(40,0.5),0.5)
+.out(o1)
+
+src(o0)
+.scrollX(()=>Math.sin(time)/900) 
+.scrollY(()=>Math.sin(time)/950) 
+.layer(o1)
+
+.color(1,()=>Math.sin(time),[1,2,0.6,0])
+.out()

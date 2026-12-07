@@ -1,0 +1,13 @@
+epsilon=0.0008
+func = () => noise(4,0)
+solid(1,0,10, 3)
+ .layer(func()
+ .luma(-epsilon,0))
+ .hue(0.55, 0.77, 1, )
+ .posterize(320)
+ .rotate(1, -0.002, 0.0005)
+ .saturate(1, 0.5, 0.075)
+  .add(noise(10,0, 0.001),0.5, 12)
+  .add(func(),0.5)
+  .add(o0,0.5)
+  .out(o0)

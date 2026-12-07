@@ -1,0 +1,26 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Hellwave
+// CMint
+// https://github.com/CMint
+src(o0)
+	.saturate(0.872)
+	.scale(.999)
+	.color(1.01, 1.01, 1.941)
+	.hue(.01)
+	.modulateHue(src(o1)
+		.hue(0.002)
+		.posterize(-0.574)
+		.contrast(0.844), 0.86)
+	.layer(src(o1)
+		.luma()
+		.mult(gradient(0.449)
+			.saturate(1.218)))
+	.out(o0);
+noise(1, 0.312)
+	.rotate(3.232, 0.319)
+	.layer(src(o0)
+		.scrollX(0.226))
+	.out(o1);
+render(o0);
+
+

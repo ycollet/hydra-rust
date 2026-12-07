@@ -1,0 +1,12 @@
+s0.initCam()
+
+src(o0)
+   .scrollX(0.002)
+  // .scale(0.02)
+   .layer(
+       src(s0).repeat(3,
+  2).invert().luma().invert().mult(osc(10,0.02
+,5.0))
+  )
+    // .luma(6)
+       .out()

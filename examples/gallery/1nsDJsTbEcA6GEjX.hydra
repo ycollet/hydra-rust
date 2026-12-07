@@ -1,0 +1,4 @@
+
+//chandelier. AS
+
+shape(4,0.85).repeat(2,2).rotate(Math.PI/4).diff(src(o0).scrollX(0.1,0.01).mask(shape(4,0.8,0)).diff(src(o0)).modulateHue(osc(-1,-0.5,0.9)).scrollY(0.3,0.2,0.1).rotate(Math.PI/4)).scale(0.8).modulate(osc(1,0.5,0.4)).modulateHue(osc(1,0.5,0.9)).out(o0)

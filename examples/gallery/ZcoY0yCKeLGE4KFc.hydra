@@ -1,0 +1,9 @@
+(async() => {
+    s0.initVideo('https://ak.picdn.net/shutterstock/videos/1042398643/preview/stock-footage--d-hypercube-tesseract-array-matrix-with-trippy-visual-neon-colors-k-loop-motion-background.webm')
+
+
+src(s0).scale(()=>1+Math.sin(0.2*time)).kaleid(5)
+  .rotate(()=>Math.sin(0.4*time))
+.diff(o0)
+  .out()
+})().catch(err=>log(err.message,"log-error"))

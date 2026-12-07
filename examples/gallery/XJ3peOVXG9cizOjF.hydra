@@ -1,0 +1,28 @@
+s0.initCam()
+function transform(synth, freq, speed, direction) {
+	if (direction == "x") {
+		return synth.modulateScrollX(osc(freq, speed)
+			.shift("st.x"));
+	} else if (direction == "y") {
+		return synth.modulateScrollY(osc(freq, speed)
+			.shift("st.y"));
+	}
+}
+transform(osc(1, 2, 300)
+		.diff(gradient(1))
+		.scale(.1)
+		.invert()
+		.hue(() => (time / 10))
+		.saturate([0, 10].smooth()
+			.fast(1 / 10))
+		.brightness([-1, 1].smooth()
+			.fast(1 / 10))
+		.color("tan(st.y)", "tan(st.x)", "atan(st.y,st.x)")
+		.invert([0, 1].reverse()
+			.smooth()
+			.fast(1 / 10)), Math.PI, [0, 1].smooth()
+		.fast(1 / 10), "x")
+	.diff(o0)
+	.blend(o0, [0, 1].smooth()
+		.fast(1 / 10))
+	.out()

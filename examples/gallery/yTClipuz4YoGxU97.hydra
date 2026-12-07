@@ -1,0 +1,1 @@
+osc(30,0.1,0.3).rotate(()=>Math.PI/180).kaleid(()=>Math.sin(time)*0.5+1).add(shape(4,2).add(shape(4,0.95),-1),-2).scrollY(0,-0.5).repeat(2,2,()=>Math.sin(time)*0.9,()=>Math.sin(time)*0.2).repeat(2,2,()=>Math.sin(time)*-0.5,()=>Math.sin(time)*-1).repeatY(1,()=>Math.sin(time)*2).out()

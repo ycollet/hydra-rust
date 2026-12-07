@@ -1,0 +1,27 @@
+
+ 
+ //Ángel Jara
+
+p5 = new P5()
+p5.show()
+
+s0.init({src:p5.canvas})
+p5.hide()
+p5.clear()
+
+p5.draw = () => {
+  p5.fill(0);
+  p5.stroke(255);
+  for(let i = 0; i <10; i++){
+    for(let j = 0; j <2; j++)
+    {
+p5.rect(i*150+200,j*350+100,120,330);
+    }
+  }
+}
+
+
+
+src(s0)
+  .modulate(noise(),0.05)
+  .out()

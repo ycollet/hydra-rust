@@ -1,0 +1,9 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(20).color(2,1,5)
+.rotate(0.6,1,1)
+  .modulatePixelate(noise(9.7,0.01),5)
+.kaleid([27].fast(0))
+.rotate( () => time%180 )
+  .out(o0)

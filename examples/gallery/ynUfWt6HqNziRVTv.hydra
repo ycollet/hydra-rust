@@ -1,0 +1,12 @@
+speed = 1
+hush()
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43197708/original_b35736d1317430e30fb5c850b4ce88a3.png?1769980294?bc=0')
+src(s0).out(o0)
+
+src(s0)
+  .modulateScrollX(src(s0).invert().luma(), () => 0.018*(0.5+0.5*Math.sin(time*0.22)))
+  .modulateScrollY(src(s0).luma(), () => 0.015*(0.5+0.5*Math.cos(time*0.19)))
+  .blend(src(o0).scale(1.003), 0.30)
+  .saturate(0.80)
+  .contrast(1.02)
+  .out(o0)

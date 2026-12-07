@@ -1,0 +1,12 @@
+speed = 1
+
+noise(10, 0.3)//.blend(gradient(1))
+  .out(o0)
+
+src(o0).modulate(noise(10, () =>  a.fft[0]*0.02+0.5), 1)
+	.out(o1)
+
+a.show()
+a.setBins(6)
+
+render(o1)

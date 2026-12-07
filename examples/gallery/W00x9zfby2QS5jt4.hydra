@@ -1,0 +1,13 @@
+//Bacterial Funhouse Mirrors
+
+shape(3).add(noise(2,0.5), 1)
+
+.add(o1, () => (Math.sin(time/4) * 0.7 + 0.1))
+//.kaleid(5)
+.modulatePixelate(noise(30,0.9),150)
+.scale(()=>Math.sin(time / 16)).rotate(0, -0.1)
+.color(4)
+.modulate(osc(1,0.8,1))
+//.invert(2)
+.modulateScrollX(osc(1),0.7,0.1)
+.out()

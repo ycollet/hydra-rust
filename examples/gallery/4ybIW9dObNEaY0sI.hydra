@@ -1,0 +1,121 @@
+(async() => {
+    /// this code doesnt work in the hydra editor, but it does once embedded on a server
+/// in this editor you need to call p5 in instance mode. see https://github.com/ojack/hydra-examples/blob/master/6-p5.js
+
+
+
+// create a new hydra-synth instance
+hc = document.getElementById("myCanvas0")
+hc.width = innerWidth
+hc.height = innerHeight
+document.body.appendChild(hc)
+let hydra = new Hydra({
+  detectAudio: false,
+  canvas: hc,
+})
+hydra.setResolution(window.innerWidth, window.innerHeight)
+console.log(hydra);
+
+window.addEventListener('resize', (evt) => {
+  hydra.setResolution(window.innerWidth, window.innerHeight)
+})
+
+
+
+///////shiny
+function setup() {
+  hg = createCanvas(hc.width, hc.height, WEBGL);
+  s0.init({src:drawingContext.canvas});
+  background(0);
+  mymodel = loadModel('pentahedron.stl', true);
+  ortho();
+  hg.hide();
+}
+
+draw = () => {
+ windowResized = ()=> {
+resizeCanvas(windowWidth, windowHeight);}
+ directionalLight(255, 255, 255, 0 ,0 ,1000);  
+  
+  
+   
+  // orbitControl(1,1,0);
+ scale(2.5);
+
+  for (var row=0; row<15; row = row + 5){
+    
+rotateX(millis()/25000);
+rotateY(millis()/-15000);
+rotateZ(millis()/40000);
+  
+  noStroke();
+    smooth();
+  model(mymodel);
+  shininess(10);
+  specularMaterial(255);
+    
+ }
+
+}
+
+
+//hydra
+
+
+    
+A = ()=> window.innerHeight/window.innerWidth
+
+
+
+//pentahedron
+// the pentahredron model is made by Jørgen Henningsen on thingiverse.com
+osc(2,.2,2).add(noise(2,.2)).modulatePixelate(src(s0),(()=>innerWidth/100),0)
+.out(o1)
+
+
+//background animation
+src(s0).modulateScale(voronoi((()=>innerWidth/100)),5)
+.mult(shape(100,1,1).color(0,.2,.92).scrollX(0,.1)
+     .blend(shape(100,.2,1).color(.2,.75,.15).scrollY(0,.1))
+      .blend(shape(100,.2,1).color(.92,.175,.05).scroll(0,-.1))
+    .scale(1,A,1)
+     )
+.saturate(15) 
+
+.pixelate((()=>innerWidth*10),()=>innerHeight/75)
+
+.add(src(o2).scrollY(.01),[.1,.8].fast(.25).ease('sin').offset(.5))
+.scrollY(0,.025)
+.modulateScale(src(o0),[.1,2].fast(.5).ease('sin'))
+
+.out(o2)
+
+
+
+//composite
+
+src(o2)  //bg
+.saturate()
+.modulateScale(shape(300,.58,.1).scale(1,A,1),-.75)
+.modulateRotate(shape(300,.58,.1).scale(1,A,1),Math.PI)
+
+
+ .blend(shape(300,.275,.5).luma(.5,.1).color(0,0,0),.5) // orb matte
+.layer(src(o1).luma(.1)
+   
+      )  //penta
+
+.add(src(o2).modulateScale(shape(300,.58,.1).scale(1,A,1),1 ))
+
+
+.out(o0)
+
+
+
+
+//hush()
+
+
+
+
+})().catch(err=>log(err.message,"log-error"))

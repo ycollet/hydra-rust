@@ -1,0 +1,14 @@
+shape(1.519)
+  .repeat()
+  .diff(
+    osc(Math.PI * 2 * 10, 0.1, 0.27).thresh(0.8)
+  )
+  .add(osc(2, 0.2).posterize(6, 0.2))
+  .add(
+    osc(Math.PI * 0.3, 0.8, 0.9).posterize(4, 0.5)
+  )
+  .out(o1);
+
+shape(36).scale(0.6, 0.5, 1).modulateScrollX(noise(1.4), 2).color(0.2, 0.7).repeat(1,2).kaleid(4).out(o2);
+
+solid(0.5).diff(o1).blend(o2).out();

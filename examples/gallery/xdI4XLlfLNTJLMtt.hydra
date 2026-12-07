@@ -1,0 +1,24 @@
+// folder pillows
+// by
+// @zaneschaffer
+
+
+
+speed = 1;
+
+osc(10)
+  .rotate(Math.PI / 2)
+  .kaleid()
+  .blend(o1)
+  .out(o0);
+
+osc(1)
+  .thresh()
+  .diff(o1)
+  .blend(o0)
+  .modulatePixelate(src(o0), 2000)
+  .out(o1);
+
+src(o0).modulate(o1).out(o2);
+
+render(o2);

@@ -1,0 +1,9 @@
+voronoi(35, 3, 0.5)
+  .color(2, 1, 0)
+  .brightness(0.66)
+  .colorama(0.02)
+  .luma(0.001)
+  .saturate()
+           .mult(gradient(0.25).color(0.5,0,0.8))
+
+  .out(o0);

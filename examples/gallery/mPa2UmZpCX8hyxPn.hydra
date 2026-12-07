@@ -1,0 +1,30 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+noise().
+thresh(0.3).
+modulate(
+  osc().
+  kaleid(), 0.01
+).
+blend(
+  noise().
+  thresh(0.5).
+  modulate(
+    osc().
+    kaleid(), 0.02
+  )
+).
+blend(
+  noise().
+  thresh(0.7).
+  modulate(
+    osc().
+    kaleid(), 0.03
+  )
+).
+mult(
+  solid(0,0.6,0.7)
+).
+out()

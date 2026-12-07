@@ -1,0 +1,17 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(10, 0.1, 0.5)
+  .color(1, 1, 1)
+  .rotate(1, 0.1)
+  .scrollX(1, 0.1)
+  .modulate(
+    osc(1, 0.1, 1)
+      .thresh(0.5)
+      .rotate(1, 0.1)
+  )
+  .mult(
+    solid(1, 1, 1)
+      .mask(noise(2, 0.5))
+  )
+  .out()

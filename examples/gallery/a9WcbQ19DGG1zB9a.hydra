@@ -1,0 +1,7 @@
+// algae pulse
+osc(100,-0.5,10).color(10,2,1).saturate(2).kaleid(50)
+  .mask(noise(35,300).modulateScale(noise(0.25,0.5)))
+  .modulateScale(osc(6,-0.5,2).kaleid(150))
+  .mult(osc(8,-0.25,2).kaleid(700))
+  .scale(0.3,.5,0.75)
+  .out()

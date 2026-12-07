@@ -1,0 +1,22 @@
+await loadScript("https://cdn.jsdelivr.net/gh/ojack/hydra-helpers@latest/gamepad.js")
+
+connectGamepads(false) // set to true to log gamepads to the console
+
+sprite0 = () => shape(4, () => 0.1 + game[0].z)
+	.luma() // make dark areas transparent
+	.color(1, 0, 0)
+	.invert(() => game[0].b[1]) // invert based on "A" button 
+	.scrollX(() => game[0].x)
+	.scrollY(() => game[0].y)
+
+sprite1 = () => shape(4, () => 0.1)
+  	.color(0, 1, 0)
+	.luma() // make dark areas transparent
+	.invert(() => game[1].b[1])
+	.scrollX(() => game[1].x)
+	.scrollY(() => game[1].y)
+
+solid()
+.layer(sprite0())
+.layer(sprite1())
+.out()

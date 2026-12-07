@@ -1,0 +1,20 @@
+// Sonnet 4.5 + Jérémie Lumbroso
+// lumbroso@seas.upenn.edu
+// Étude 6: Turbulent Breath
+//
+// Builds on Étude 4 (Tidal Pendulum) by adding noise as a coordinate 
+// modulator rather than a visual layer. The noise creates spatially-
+// varying turbulence - each region of the spiral now has its own 
+// semi-autonomous motion, like eddies in water. The feedback loop 
+// accumulates this turbulence, creating organic texture fully 
+// integrated into the flow rather than sitting on top.
+//
+// The breathing rhythm remains at the same frequency, but now 
+// every pixel breathes independently.
+
+osc(40, 0.1, 1)
+  .modulate(src(o0), 0.05)
+  .modulate(noise(10, 0.3), 0.02)
+  .scale(1.005)
+  .rotate(() => Math.sin(time * 0.5) * 0.3)
+  .out(o0)

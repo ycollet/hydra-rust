@@ -1,0 +1,11 @@
+
+ 
+voronoi(3)
+.color(0.8,0.5,1)
+.scale(0.9,0.7)
+//.repeat(2,4.0.6,0.7)
+//.scrollY(-1.4)
+//.scrollX(1.2)
+.rotate(1.9,2)
+.kaleid(50)
+.out()

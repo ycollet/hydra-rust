@@ -1,0 +1,25 @@
+
+
+//@feroropeza
+
+p5 = new P5();
+p5.hide();
+s0.init({src: p5.canvas});
+
+g = p5.loadImage('https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/46aa9a06-0b0b-4368-b7c3-91a4b127c1de/d4kod97-372c2ceb-a1bf-444b-85b1-e5e47b45d397.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiJcL2ZcLzQ2YWE5YTA2LTBiMGItNDM2OC1iN2MzLTkxYTRiMTI3YzFkZVwvZDRrb2Q5Ny0zNzJjMmNlYi1hMWJmLTQ0NGItODViMS1lNWU0N2I0NWQzOTcucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.kSASeCMn3PUyZ1VF3rHCX9BumgPSiA6D1aUK7P6ekrE');
+
+p5.noCursor();
+p5.imageMode(p5.CENTER);
+
+p5.draw = ()=> { 
+p5.background(204, 102, 0);
+p5.texture(g, p5.mouseX, p5.mouseY);
+}
+
+src(o0).layer(o0).modulateHue(src(o0).rotate().scale(1.01),8).hue(0.04)
+	 .layer(src(s0).mask(src(s0).luma(0.09).saturate(1.51).invert(1).luma([0.78,0.1].smooth().fast(.25))))
+  .modulate(osc(2), 0.004)
+  .modulateScale(voronoi(10, .1), 0.01)
+  .modulateRotate(osc(5, .01), .001, .004)
+  .modulate(o0, 0.001)
+  .hue(0.04).out()

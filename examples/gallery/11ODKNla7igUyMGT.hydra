@@ -1,0 +1,5 @@
+speed=-0.5
+fps=20
+frame=100
+time=1
+osc(10,1).diff(gradient(1)).color([0,0,0,1,1,1,1].smooth(),[0,1,1,0,0,1,1].smooth(),[1,0,1,0,1,0,1].smooth()).kaleid([3,7].smooth()).mult(shape([3,7].smooth(),[0.1,0.5].smooth(),[0.5,0.1].smooth())).contrast([1,2].smooth()).repeat([1,4].smooth(),[1,4].smooth()).scale([0.1,1].smooth()).scrollX([-1,-1,1,1,1,-1,1,-1].smooth()).scrollY([-1,1,-1,1,1,1,-1,-1]).rotate(()=>(Math.sin(time))).modulate(voronoi(()=>(Math.sin(time))*10)).blend(o0).out()

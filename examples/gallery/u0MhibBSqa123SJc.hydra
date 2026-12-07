@@ -1,0 +1,41 @@
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/5/59/Palestinian_protesters_clash_with_Israeli_forces_near_the_Qalandiya_checkpoint_in_the_West_Bank_on_December_20%2C_2017_-_by_Ultra_Palestine_on_Youtube.webm")
+p1 = new P5()
+textArray = ["Global Flotilla", "FREE GAZA", "NO WAR", "STOP GENOCIDIO"]
+
+
+p1.draw = () => {
+ if (p1.mouseIsPressed){
+p1.fill(0.1,0.1,0.1);
+ } else {
+  p1.fill(p1.random(255),0,0); 
+  }
+  p1.clear()
+  index = Math.floor(time%textArray.length)
+  p1.textSize(178)
+  p1.stroke(p1.random(120),p1.random(20),p1.random(20));
+  p1.strokeWeight(7.5)
+  p1.textFont('Arial Black');
+  p1.text(textArray[index],p1.mouseX,p1.mouseY)
+}
+
+s1.init({src: p1.canvas})
+
+src(s0).rotate(1,.1).colorama(.4) 
+/*.add(shape(6,.6).color(1,0,0,1).saturate(7).modulate(osc(83)).rotate(()=>a.fft[3]*5).scrollX(11,.910))//.layer(src(s0))
+.add(shape( 6, .5).color(0.4,.91,.3).saturate(7).modulate(osc(55)).rotate(()=>a.fft[3]).scrollX(49.6,.70))
+.add(shape(99, .4).color(0,0.5,2).saturate(1.7).modulate(osc(75)).rotate(()=>a.fft[1]*15).scrollX(17, 1.510))
+.add(shape(99, .3).color(0.51,.51,1.0).saturate(.7).modulate(osc(45)).rotate(()=>a.fft[3]*3).scrollX(2,.510))
+.add(shape(99, .2).color(1.85,.95,.1).saturate(.7).modulate(osc(25)).rotate(()=>a.fft[2]*2).scrollX(55,.810))
+//.layer(shape(4,.25).color(0.7,.2,()=>a.fft[5]))  //()=>Math.sin(time*2)))*/
+//.add(shape(6, .01).color(3,0,0.1).saturate(7).rotate(()=>a.fft[5]).repeat(8,8))
+.add(src(s1).rotate(.1,()=>a.fft[5]).repeat(2,2).scale(1).color(.3,0,1).saturate(11))
+//.layer(src(s1).scrollX([-0.12,10.2].smooth(0.051)))
+
+//.add(src(s1).add(src(o1).scale(()=>1-cos(time/4)/2))
+//.add(src(s1).color(1,0,0). luma(1).scale(()=>1+sin(time/4)/2), .8) 
+//.modulateScale(noise(3000), .2).saturate(5.3))  
+
+.add(src(s1).scrollX([-0.12,10.2].smooth(19,()=>a.fft[5])).scale(1.).saturate(11.3))//(19.131)
+//(()=>a.fft[5])
+
+.out()

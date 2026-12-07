@@ -1,0 +1,4 @@
+pb.setName("Tarja")
+osc(20,0.4,1.1)
+.rotate(2.0,40)
+.out()

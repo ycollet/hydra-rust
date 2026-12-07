@@ -1,0 +1,3 @@
+
+ 
+voronoi(100,0.2,0.5,10).rotate(20,0.3).blend(osc(10,0.2,1),5).rotate(7).add(noise(2,0.5,1),1).out()

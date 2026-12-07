@@ -1,0 +1,7 @@
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43130395/original_e311d63682392bb69c427ec5fdb5f5af.png?1769737491?bc=0')
+
+src(o0)
+  .modulateScrollX(noise(2).thresh(0.2,0.5).pixelate(40,40), () => 0.018*(0.5+0.5*Math.sin(time*0.08)))
+  .modulateScrollY(noise(3).thresh(0.2,0.5).pixelate(40,40), () => 0.018*(0.5+0.5*Math.cos(time*0.085)))
+  .layer(src(s0).mask(shape(4,0.69,0.025)).scale(1,9/16/(5/3)))
+  .out(o0)

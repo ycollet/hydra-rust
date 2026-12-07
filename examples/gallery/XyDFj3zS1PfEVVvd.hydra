@@ -1,0 +1,61 @@
+
+speed = 0.2
+
+/* generadores */
+
+g1 = () => { return osc(100) }
+g2 = () => { return noise(2) }
+g3 = () => { return voronoi(1) }
+g4 = (n=3) => { return shape(n, 0.5, 0.5).rotate(1, n/2) }
+
+/* operaciones */
+
+op1  = (a, b) => { return a.add(b) }
+op2  = (a, b) => { return a.sub(b) }
+op3  = (a, b) => { return a.mult(b) }
+
+
+/* modificadores */
+
+m0 = (s) => { return s }
+
+m1 = (s) => { return s
+.modulate(osc(4)
+.contrast(10)
+.rotate(Math.PI/2))
+}
+
+m2 = (s) => { return s
+.diff(osc(1,1,-1).rotate(-1,-1))
+.rotate(Math.PI/2)
+}
+
+m3 = (s,m=0) => {
+	let o = 3, x = noise(1,2)
+	if (m % o == 0){
+		x = x.contrast(4)
+	}
+	else if (m % o == 1){
+		x = x.thresh()
+	}
+	else if (m % o == 2){
+		x = x.contrast(4).thresh()
+	}
+
+	return s.modulatePixelate(x)
+}
+
+m4 = (s) => { return s
+	.thresh()
+	.kaleid(Math.E)
+}
+
+/* composicion */
+
+m3(m2(m1(
+op2( 
+op1(g4(14).colorama(4).rotate(1,-10), m1(g4(4))),
+g2()
+)
+)),1)
+.out()

@@ -1,0 +1,7 @@
+osc(111,1,11)
+.colorama(11,10)
+.rotate(4)
+.kaleid(3)
+.scale(4,1)
+.modulateRotate(o0,()=>mouse.x*0.8)
+.out()

@@ -1,0 +1,36 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// tentativa de halógenos
+// Sketch using a custom convolution
+// by GEIKHA instagram.com/geikha_
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-convolutions.js")
+await loadScript("https://hyper-hydra.glitch.me/hydra-canvas.js")
+await loadScript("https://hyper-hydra.glitch.me/hydra-outputs.js")
+await loadScript("https://hyper-hydra.glitch.me/hydra-wrap.js")
+
+s0.initImage('https://upload.wikimedia.org/wikipedia/commons/d/d3/Bougainvillea_flowers_%28shot_by_Stanley_Bloom%29.jpg',
+             {mag:'linear',min:'linear'})
+
+setResolution(1920,1920)
+oS.setLinear()
+canvas.setLinear()
+canvas.setRelativeSize(.4)
+hydraWrap.setMirror()
+
+blur5(s0,4).wrap()
+	.thresh(.3,.2).blend(src(s0).hue(.75))
+	.modulate(
+  		noise(1.5,.1).pixelate(6,6).rotate(Math.PI/4)
+  		,2.3
+	)
+  	.out()
+sharpenOnY(o0,.3,3).hue(-.05)
+	.saturate()
+	.add(
+  		noise(4,.2).thresh(0,0).pixelate(6,6).rotate(Math.PI/4),2
+	)
+	.out(o1)
+render(o1)
+
+speed = 0.7
+

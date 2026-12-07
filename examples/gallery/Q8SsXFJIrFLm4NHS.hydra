@@ -1,0 +1,34 @@
+s0.initCam()
+
+src(s0)
+.contrast(1.2)
+.scrollY(.04)
+.scale(1.04)
+.blend(src(o1).scale(1.02).rotate(.01), () => Math.max(0, Math.sin(time * .5) * .6))
+.out(o1)
+
+solid()
+.add(src(o1).color(1,0,0).modulate(noise(3, [.18, .1, .13, .08].fast(.1)), .02))
+.add(src(o1).color(0,1,0).scrollX(()=> time * .001 % .01 + .01))
+.add(src(o1).color(0,0,1).scale(()=> time * .02 % -.1 + 1.08))
+.saturate(1.5)
+.brightness(.03)
+.hue(()=>time * .425 % .08)
+.out(o2)
+
+src(o2)
+.modulate(osc(), .15)
+.hue(()=>time)
+.scrollY(0, -.1)
+.kaleid(3)
+.repeat(2,3)
+.rotate(0, -.13)
+.kaleid(6)
+.blend(src(o2), .5345)
+.layer(src(o1).luma(.319))
+.brightness(.01)
+.modulateScale(src(o0).scale(1.07), .3025)
+.out()
+
+
+

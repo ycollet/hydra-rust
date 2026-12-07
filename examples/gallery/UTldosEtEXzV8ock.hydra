@@ -1,0 +1,7 @@
+osc(10).out()
+osc(5, -0.126, 0.514).out()
+osc(5,-0.126,0.514).rotate(0, 0.2).kaleid().out()
+osc(5,-0.126,0.514).rotate(0, 0.2).kaleid().repeat().out()
+osc(10, 0.1, 1.2).blend(noise(3)).out(o0)
+
+render(o0) // render output o0

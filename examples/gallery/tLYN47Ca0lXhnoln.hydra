@@ -1,0 +1,35 @@
+// Snake Paths (Ultra Lento y Fluido - YAGA Poleana)
+// by Nesso (Mod)
+
+shape([4,5,6].fast(0.02).smooth(1), 0.01, 0.08) // Cabeza más fina para dejar una línea limpia
+  .color(0.9, 0.1, 0.1) // Jugador 1: ROJO (Recorrido amplio horizontal)
+  .scrollX(() => time * 0.02) // Avance muy lento
+  .scrollY(() => Math.sin(time * 0.2) * 0.4) // Ondulación amplia y suave
+  .add(
+    shape([4,5,6].fast(0.02).smooth(1), 0.01, 0.08)
+    .color(0.1, 0.8, 0.2) // Jugador 2: VERDE (Recorrido amplio vertical)
+    .scrollY(() => time * -0.018) 
+    .scrollX(() => Math.cos(time * 0.25) * 0.4) 
+  )
+  .add(
+    shape([4,5,6].fast(0.02).smooth(1), 0.01, 0.08)
+    .color(0.1, 0.2, 0.9) // Jugador 3: AZUL (Recorrido inverso horizontal)
+    .scrollX(() => time * -0.022) 
+    .scrollY(() => Math.sin(time * 0.15) * 0.45) 
+  )
+  .add(
+    shape([4,5,6].fast(0.02).smooth(1), 0.01, 0.08)
+    .color(0.9, 0.8, 0.1) // Jugador 4: AMARILLO (Recorrido inverso vertical)
+    .scrollY(() => time * 0.02) 
+    .scrollX(() => Math.cos(time * 0.22) * 0.45) 
+  )
+  .add(
+    // Efecto de estela ajustado para velocidades lentas
+    src(o0)
+    .scale(0.998) // Reducción mínima para que la cola se mantenga viva más tiempo
+    .scrollX(() => Math.sin(time * 0.02) * 0.001) // Deriva casi imperceptible
+    .scrollY(() => Math.cos(time * 0.02) * 0.001),
+    0.9 // Alta retención para que la cola sea larga
+  )
+  .modulate(voronoi(8, 1, 1), 0.02) // Voronoi muy sutil para darle una textura orgánica sin romper la línea
+  .out()

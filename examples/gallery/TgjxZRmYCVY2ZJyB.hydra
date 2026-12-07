@@ -1,0 +1,2 @@
+//@HirotoshiUchida 
+solid(0,0,1).diff(gradient()).modulateScale(osc(60,1/8,300).luma().thresh().diff(osc(60,1/8,300).luma().rotate(1.57).thresh()),[1,0,0,0].smooth()).modulateRotate(noise(Math.PI).thresh(),[0,1,0,0].smooth()).modulateScale(shape(4,.4,.9).colorama(5).thresh(),[0,0,1,0].smooth()).modulateRotate(voronoi(2,1,5).luma(),[0,0,0,1].smooth()).out()

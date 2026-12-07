@@ -1,0 +1,5 @@
+//@h1r010sh1
+gradient(1).colorama(.1).invert().modulatePixelate(src(o3).thresh()).posterize(10).luma().out(o3)
+src(o3).diff(src(o3).scale(1.01)).blend(o3).out(o2)
+src(o3).diff(src(o3).scale(.99)).blend(o3).out(o1)
+solid().add(o1).sub(o2).contrast(1).add(src(o0).scale(.9).repeat().luma()).sub(src(o0).scale(1.1).repeat().thresh()).add(src(o0).rotate(Math.PI/2).scroll(1/2,1/2),1).sub(src(o0).rotate(Math.PI/2).scroll(-1/2,-1/2),1).out()

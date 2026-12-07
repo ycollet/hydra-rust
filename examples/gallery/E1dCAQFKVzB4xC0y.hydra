@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Velvet Pool
+// by Mahalia H-R
+// IG: mm_hr_
+
+
+voronoi(2,0.3,0.2)
+.pixelate(voronoi(4,0.2))
+.diff(voronoi(3))
+.diff(osc(2,0.15,1.1)).rotate(6,13)
+.add(solid(20,6,0.9))
+.mult(osc(7,13)).add(gradient(5))
+.out()

@@ -1,0 +1,46 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+(async() => {
+    (async() => {
+    (async() => {
+    (async() => {
+    // Sumet
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+osc(0.5,1.25).mult(shape(1,0.09).rotate(1.5))
+  .diff(gradient())
+  .add(shape(2,2).blend(gradient(1)))
+  .modulate(noise()
+            .modulate(noise().scrollY(1,0.0625)))
+  .blend(o0)
+  .color(1,-0.5,-0.75)
+  .out()
+
+p1 = new P5()
+//write your own poem here
+textArray = ["témpano que suena", "colina irisada de bemoles", "viento y ardiente materia", "Asume forma", "evanescente estrella", "paso de sangre", "y lejana cabeza", "Asume forma", "las palabras no caen", "en el vacío", "remontan","el vacío", "algo como la lengua", "por el aire", "danza", "signo y latido","Asume forma","el vacío", "signo y latido", "Asume forma", "¿Jaula ordenada","para qué habitas",  "nuestro hábito de creer", "esa Orden imperante", "súbita erosión del", "Cerebro", "casi a oscuras" ,"aparta los ojos","de remotos","vórtices" ,"si a la víscera","radiante" ,"no le clavas las uñas","Asume forma" ,"papel maltratado con","rápidas enmiendas" ,"evasivo pueblo" ,"de pájaros" ,"papel como quien deja","la morada del sentido" ,"Vindicativa chispa" ,"Asume forma" ,"escenario corazón Vino","que asentó","Forma imaginada" ,"emigran los pájaros","verano blanco" ,"frente rocío","Asume forma","pálida oriflama","no había nadie","¿Pálida oriflama" ,"No había nadie?","Sombra cubre","Otra sombra", "𝒜𝒩𝐼𝑀𝒜𝐿 𝒟𝐸 𝑀𝒜𝒟𝐸𝑅𝒜", "𝒫𝐸𝒩𝐸𝒯𝑅𝒜𝒟𝒪 𝒟𝐸𝐿 𝒜𝒩𝒮𝐼𝒜", "𝕟𝕦𝕓𝕖𝕤 𝕢𝕦𝕖 𝕤𝕠𝕟 𝕤í𝕟𝕥𝕠𝕞𝕒𝕤"]
+
+
+p1.draw = () => {
+ if (p1.mouseIsPressed){
+ p1.fill(p1.random(255),p1.random(255),p1.random(255));
+ } else {
+  p1.fill(p1.random(255),p1.random(255),p1.random(255));
+  }
+  p1.clear()
+  index = Math.floor(time%textArray.length)
+  p1.textSize(90)
+  p1.stroke(p1.random(255),p1.random(255),p1.random(255));
+  p1.strokeWeight(15)
+  p1.textFont('Courier');
+  p1.text(textArray[index],p1.mouseX,p1.mouseY)
+}
+
+s0.init({src: p1.canvas})
+
+
+
+})().catch(err=>log(err.message,"log-error"))
+})().catch(err=>log(err.message,"log-error"))
+})().catch(err=>log(err.message,"log-error"))
+})().catch(err=>log(err.message,"log-error"))

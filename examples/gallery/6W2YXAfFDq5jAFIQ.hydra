@@ -1,0 +1,7 @@
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/1/1e/Underwater_coral%2C_crystal_clear_water%2C_Bacuit_Bay%2C_El_Nido%2C_Palawan%2C_Philippines.jpg")
+s1.initVideo("https://upload.wikimedia.org/wikipedia/commons/9/98/Waves_on_the_Thames.webm")
+src(s0).out(o0)
+src(s1).out(o1)
+src(o0).modulateScale(osc(3)).out(o2)
+src(o2).blend(o1).out(o3)
+render(o3)

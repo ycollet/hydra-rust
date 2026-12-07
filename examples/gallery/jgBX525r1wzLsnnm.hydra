@@ -1,0 +1,29 @@
+var myImage = document.createElement("img");
+myImage.crossOrigin = "Anonymous";
+myImage.src =
+  "https://66.media.tumblr.com/bf15019d742e1a5dc1b4914cc8c9a18e/tumblr_mvfnzzZ8Te1sq8elfo1_1280.jpg";
+
+s0.init({ src: myImage, dynamic: false });
+
+src(s0)
+.scrollY(0,0.1)
+.scale(()=>Math.random()*0.03+1,1,1)
+.invert()
+.saturate()
+.contrast(()=>Math.random()*3)
+  .blend(
+src(s0).scrollY(0,0.1)
+.modulateKaleid(noise(2),3)
+  
+
+)
+.invert([0,1])
+  .out()
+
+
+
+
+
+
+
+

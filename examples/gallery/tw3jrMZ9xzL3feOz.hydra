@@ -1,0 +1,14 @@
+// test
+
+s0.initCam()
+speed = 0.5;
+noise(3, 0.1, 1)
+  .mult(osc(3, 0.2, 1.1), 3)
+  .modulateScrollY(osc(7), 0.5, 0.15)
+  .diff(src(o0).luma().scale(0.999))
+  .modulate(noise(0.01, 0.01))
+.diff(s0)
+  .modulatePixelate(osc(3322), 0.2, 10000)
+  //.mask(shape(4).scale(2.5))
+  .modulate(src(s0).rotate(0.29).scale(0.999).color(2))
+  .out();

@@ -1,0 +1,24 @@
+// Interactiva - Cuadrícula reactiva al mouse
+voronoi(
+  () => 4 + mouse.x * 0.01,            // más celdas si el mouse está a la derecha
+  () => 1 + mouse.y * 0.002            // velocidad del patrón
+)
+  .mult(
+    osc(10, 0.1, () => Math.sin(time) * 3)
+      .saturate(() => 1 + Math.abs(mouse.y) * 0.002) // saturación dinámica
+      .color(
+        () => 0.5 + mouse.x / width,   // cambia tono con X
+        () => 0.5 + mouse.y / height,  // cambia saturación con Y
+        0.5
+      )
+      .kaleid(200)
+  )
+  .modulate(o0, () => 0.3 + Math.abs(mouse.x - width/2) / width * 0.2)
+  .add(o0, 0.8)
+  .scrollY(-0.01)
+  .scale(() => 0.99 + Math.sin(time * 0.5) * 0.002)
+  .modulate(voronoi(8,1), 0.008)
+  .luma(0.3)
+  .out()
+
+speed = 0.1

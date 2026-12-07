@@ -1,0 +1,20 @@
+(async() => {
+    
+ osc(30,.003,1)
+ .mult(noise(3,.02))
+.modulateKaleid(osc(12,.06).repeat(3,.003).rotate(12,.005))
+.color(1,10,12)
+.luma(.1,.1)
+	
+.out(o1)
+src(o0)
+  
+.diff(o1,.05)
+.modulateScale(shape(3,.002))
+.mult(shape(3,.003),.002)
+
+//.layer(src(s0).luma(.3,.1))
+
+
+.out(o0)
+})().catch(err=>log(err.message,"log-error"))

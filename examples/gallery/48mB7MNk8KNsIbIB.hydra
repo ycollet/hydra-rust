@@ -1,0 +1,13 @@
+
+a.show()
+a.setBins(3)
+a.setCutoff(4)
+a.setSmooth(0.9)
+solid(
+  () => (a.fft[0]), //red 
+  () => (a.fft[1]), //green
+  () => (a.fft[2])  //blue
+).diff(osc( [1,2,3,5,8,13].fast(2) ))
+  .kaleid(4)
+  .out()
+

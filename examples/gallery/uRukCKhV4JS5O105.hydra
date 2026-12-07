@@ -1,0 +1,21 @@
+p = new P5()
+
+p.draw = ()=>{
+//background(0,0,0);  
+let input, button, greeting;
+  p.clear();
+  input = p.createInput();
+input.position(p.mouseX, p.mouseY);
+
+  button = p.createButton('submit');
+  button.position(p.mouseX+50, p.mouseY+50)
+
+}
+
+p.hide()
+
+
+s0.init({src:p.canvas})
+s1.initCam()
+
+osc().layer(s0).layer(src(s1).hue(0.8).mask(shape(4,0.5,0))).out()

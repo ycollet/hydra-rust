@@ -1,0 +1,6 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-gif.js")
+
+s0.initGif('https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNGdseDd3NHRlNGpxbDI2eng3cTE4MTNrcnp4MzVrb2tyZHFvdTUyMSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l4FGuhL4U2WyjdkaY/giphy.gif')
+
+src(s0).scale(0.5,0.5)
+	.out()	

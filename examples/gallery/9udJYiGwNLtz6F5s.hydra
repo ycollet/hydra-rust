@@ -1,0 +1,6 @@
+osc(100,-0.01245,1).pixelate(31).kaleid(()=>(Math.sin(time/6)*9+3)).rotate(0,0.125)
+.modulateRotate(shape(3).scale(()=>(Math.cos(time)*2)).rotate(1,-0.25)).diff(src(o0).brightness(1))
+.colorama(33)
+ .blend(o0) .blend(o0)
+
+.out(o0)

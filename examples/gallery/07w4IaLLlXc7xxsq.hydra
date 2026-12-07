@@ -1,0 +1,21 @@
+
+
+shape(4,({time})=>.5*Math.abs(Math.sin(.25*time))).rotate(2,-1).
+diff(	
+  shape(3,({time})=>.45*Math.abs(Math.sin(.20*time))).rotate(2,1)
+)
+ .add( 
+shape(4,({time})=>.75*Math.abs(Math.sin(.5*time))).rotate(3,0.2).
+diff(	
+  shape(4,({time})=>.100*Math.abs(Math.sin(.20*time))).rotate(3,0.2)
+))
+  
+  
+  .colorama(0.8).pixelate(500,500).modulateRepeatX(osc(10), 1, ({time}) => Math.sin(time) * 5).
+add (shape(3,({time})=>.30*Math.abs(Math.sin(.25*time))).rotate(2,-1)
+).
+      diff (
+shape(3,({time})=>.45*Math.abs(Math.sin(.20*time))).rotate(2,1)
+).
+saturate(2).thresh(0.5,0.04).
+  out(o0)

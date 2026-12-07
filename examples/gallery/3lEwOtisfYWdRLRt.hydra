@@ -1,0 +1,15 @@
+
+noise(10, 0.1, ({time}) =>Math.sin(time*0.005)).modulateScrollY(voronoi(100))
+	.pixelate(5, 2).rotate(({time}) =>Math.sin(time*0.05)*0.5).scrollX(Math.PI*0.05).kaleid(2)
+	.out(o0);
+noise()
+	.modulate(osc()).kaleid(5).layer(o3)
+	.out(o1);
+voronoi(123.428, 0.452, 1)
+	.modulateRotate(noise(100).posterize(5).shift()).repeatX().mask(osc(25,5,1).blend(osc(3,-0.25,2)
+.kaleid(50)))
+	.out(o2);
+gradient(1,0.5,1,0.5)
+.modulate(osc(5,0.1,1).rotate(({time}) =>Math.sin(time*0.05)*0.05).pixelate(20,20).colorama().scrollX()).add(o0).blend(o2).shift()
+	.out(o3);
+render(o3);

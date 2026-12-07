@@ -1,0 +1,27 @@
+
+p1 = new P5()
+
+textArray = ["hyper", "poesía", "eres", "tú"]
+
+
+p1.draw = () => {
+ if (p1.mouseIsPressed){ 
+ p1.fill('blue')
+ } else {
+  p1.fill('red')
+  }
+  p1.clear()
+  index = Math.floor(time%textArray.length)
+  p1.textSize(45)
+  p1.stroke('black')
+  p1.strokeWeight(5)
+  p1.text(textArray[index],p1.mouseX,p1.mouseY)
+}
+  
+p1.hide()
+
+s0.init({src:p1.canvas})
+s1.initCam(1)
+
+
+src(s1).saturate(0).layer(src(s0).scale(1.5).repeat([1,2],[1,2])).out()

@@ -1,0 +1,67 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Load upper jaw image into slot s0
+s0.initImage("https://raw.githubusercontent.com/saralunarm-cpu/Creative-Code/main/Jaw1%20Full.png")
+// Load lower jaw image into slot s1
+s1.initImage("https://raw.githubusercontent.com/saralunarm-cpu/Creative-Code/main/Jaw2%20Full.png")
+
+// Create the Web Audio context (the engine that processes all audio)
+let actx = new (window.AudioContext || window.webkitAudioContext)()
+
+// Create an analyser to measure how loud the voice is
+let analyser = actx.createAnalyser()
+analyser.fftSize = 1024
+
+// Ask for the microphone and connect it to the analyser
+// (no connection to the speakers, so you don't hear yourself / no feedback)
+navigator.mediaDevices.getUserMedia({
+  audio: {
+    echoCancellation: true,   // removes echo from the room
+    noiseSuppression: true,   // removes background noise, keeps the voice
+    autoGainControl: false    // stops the browser from boosting silence
+  }
+}).then(stream => {
+  let mic = actx.createMediaStreamSource(stream)
+  mic.connect(analyser)       // Microphone → analyser
+  actx.resume()
+})
+
+// Array that stores the sound wave each frame
+let wave = new Float32Array(analyser.fftSize)
+
+// ===== CALIBRATION =====
+let gate   = 0.006  // below this = silence, mouth closed (raise it if the mouth opens by itself)
+let loud   = 0.07   // at this volume the mouth is fully open (lower it if it barely opens)
+let open   = 0.5    // how fast the mouth opens (0 to 1)
+let close  = 0.15   // how fast the mouth closes (lower = softer closing)
+
+// How open the mouth is: 0 = closed, 1 = fully open
+let voice = 0
+
+// This runs every frame — measures the voice volume and moves the mouth smoothly
+update = () => {
+  analyser.getFloatTimeDomainData(wave)
+
+  // Volume of the voice (RMS: the average energy of the sound wave)
+  let sum = 0
+  for (let i = 0; i < wave.length; i++) sum += wave[i] * wave[i]
+  let volume = Math.sqrt(sum / wave.length)
+
+  // Noise gate: below "gate" counts as 0, at "loud" counts as 1
+  let target = Math.min(1, Math.max(0, (volume - gate) / (loud - gate)))
+
+  // Smooth movement: opens fast, closes softly (no flickering)
+  voice += (target - voice) * (target > voice ? open : close)
+}
+
+// Click anywhere on screen to wake up the audio (browser requires user interaction)
+document.addEventListener('click', () => { actx.resume() })
+
+// Upper jaw: closed position when silent, moves up in proportion to the voice
+src(s0).scrollY(() =>  0.03 + voice * 0.08).out(o0)
+// Lower jaw: closed position when silent, moves down in proportion to the voice
+src(s1).scrollY(() => -0.05 - voice * 0.08).out(o1)
+
+// Combine both jaws using mult — white backgrounds stay white, jaws overlap cleanly
+src(o0).mult(src(o1)).out(o2)
+// Display the final result on screen
+render(o2)

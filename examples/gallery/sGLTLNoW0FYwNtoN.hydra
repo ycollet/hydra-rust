@@ -1,0 +1,16 @@
+pal=()=>"https://coolors.co/1f271b-19647e-28afb0-f4d35e-ee964b".split("/")[3].split("-").reduce((a,v,i)=>a.layer(solid(...([0,2,4].map(r=>parseInt(`0x${v.substring(r,r+2)}`)/255))).mask(shape(4,0.2,1e-6).scrollX((1-i)*0.2))),solid()).scale(1,1.1,1000).modulate(noise(9999,0),0.05)
+
+pat=()=>osc(15).kaleid(4).add(gradient(),-1)
+
+src(o0).modulateHue(src(o0),8)
+  .layer(
+    pal().modulate(pat(),1).invert().mask(shape(4,.5,1e-6).scale(1,.25).scrollX(-.125*1.25))
+    .modulateRotate(osc(1,1.5).pixelate(1).thresh(0.23,0.2),Math.PI)
+    .modulate(osc(1,3).thresh(0.23,0.2).rotate(Math.PI/2),1)
+  )
+  .layer(
+    pal().modulate(pat(),1).mask(shape(4,.5,1e-6).scale(1,.25).scrollX(.125*1.25))
+    .modulateRotate(osc(1,1.5/2).pixelate(1).thresh(0.23,0.2),Math.PI)
+    .modulate(osc(1,3/2).thresh(0.23,0.2).rotate(Math.PI/2),1)
+  )
+.out()

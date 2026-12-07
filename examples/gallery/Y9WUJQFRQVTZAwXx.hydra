@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-fractals.js")
+
+//await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-outputs.js")
+
+//oS.setLinear()
+
+src(o0)
+	.scale(.65)
+	.add(noise(4, 2, 1),.4)
+	.invert()
+	.inversion()
+	.mirrorX2()
+	.blend(o0,.21)
+	.out()
+
+

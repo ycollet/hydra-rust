@@ -1,0 +1,10 @@
+s0.initCam()
+src(s0)
+.pixelate(50,50)
+.kaleid(8)
+.add(osc(5.676,0.5,20))
+.color(0.8,0.2,0.8)
+.out()
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

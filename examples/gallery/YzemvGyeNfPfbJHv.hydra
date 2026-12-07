@@ -1,0 +1,5 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(60,.05,.9).posterize(6,.6).kaleid(3).rotate(10,.1).scrollX(.5,.1).repeatX(2).pixelate(40,40).out(o0)

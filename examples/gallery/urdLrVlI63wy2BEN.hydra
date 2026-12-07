@@ -1,0 +1,5 @@
+// by Olivia Jack
+
+s0.initCam()
+
+src(s0).modulate(noise(2,1)).colorama(2.1).luma(0.3).diff(s0).kaleid(2).out()

@@ -1,0 +1,41 @@
+// Audio setup
+a.show(); // Visualize the audio input
+a.setSmooth(0.9); // Smooths the audio signal for more stable reactivity
+a.setCutoff(0.5); // Set a threshold to capture louder sounds (especially bass)
+
+// Video setup (webcam or video input)
+s0.initCam(); // Initialize webcam input
+// To use a different video source, use s0.initVideo('path_to_video.mp4')
+
+// Combine video, audio reactivity, and shape animations
+shape([4, 5, 6].fast(0.1).smooth(1), 0.000001, [0.2, 0.7].smooth(1))
+  .color(0.2, 0.4, 0.3)
+  .scrollX(() => Math.sin(time * 0.27))
+  .add(
+    shape([4, 5, 6].fast(0.1).smooth(1), 0.000001, [0.2, 0.7, 0.5, 0.3].smooth(1))
+      .color(0.6, 0.2, 0.5)
+      .scrollY(0.35)
+      .scrollX(() => Math.sin(time * 0.33))
+  )
+  .add(
+    shape([4, 5, 6].fast(0.1).smooth(1), 0.000001, [0.2, 0.7, 0.3].smooth(1))
+      .color(0.2, 0.4, 0.6)
+      .scrollY(-0.35)
+      .scrollX(() => Math.sin(time * 0.41) * -1)
+  )
+  // Add the video source, modulated by audio input (adjust brightness and saturation based on fft[0] for bass reactivity)
+  .add(
+    src(s0)  // Use live video feed from webcam
+      .invert()
+      .brightness(() => -1.1 + a.fft[0] * 2)  // Reacts to bass, adjusting brightness
+      .saturate(() => a.fft[0] * 2)  // Reacts to bass, adjusting saturation
+      .kaleid(() => Math.floor(1 + 6 * Math.sin(time * 0.2)))  // Slowly oscillates kaleidoscope sides between 1 and 7
+      .rotate(1, 0.1)
+      .hue(0.5)
+      .scrollX([0.05, -0.05].fast(0.1).smooth(1))  // Smooth scrolling
+      .scale([1.05, 0.9].fast(0.3).smooth(1), [1.05, 0.9, 1].fast(0.29).smooth(1))
+    , 0.85 // Opacity of video layer
+  )
+  // Add additional modulation for distortion
+  .modulate(voronoi(10, 2, 2))
+  .out();

@@ -1,0 +1,19 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Hydra Lasers: Square & Dots
+// IG: @beatmelab
+
+
+shape(2)
+	.scale(.005)
+	.color(0, 1, 0)
+	.add(
+		shape(99)
+  			.scale(.015,1,1)
+  			.scrollX([0,.207].ease("sin").fast(1/2))
+	)
+	.scrollY(.5)
+	.rotate(Math.PI/1.333)
+	.kaleid(4)
+	.scale(1,.8,1.4)
+	//.rotate( () => time/10 )
+	.out()

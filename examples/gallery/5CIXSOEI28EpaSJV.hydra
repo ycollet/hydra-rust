@@ -1,0 +1,12 @@
+src(o0)
+  .scroll(.003,.006)
+  .layer(
+    osc(30,0.1,0)
+    .color(()=>Math.sin(time*0.2)*0.5+0.5, 0, ()=>Math.cos(time*0.15)*0.5+0.5)
+    .mask(noise(10, 1))
+  )
+  .modulateScrollY(osc(20),0.1,0)
+  .kaleid(()=>Math.floor(Math.sin(time*0.1)*2)+5)
+  .hue(()=>Math.sin(time*0.05)*0.15)
+  .scrollX(0, -0.05)
+  .out(o0)

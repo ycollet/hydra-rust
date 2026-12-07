@@ -1,0 +1,19 @@
+ar = window.innerHeight / window.innerWidth
+
+start = time
+
+duration = 10
+
+progress = () => (time-start)/duration
+
+noi = () => 10+Math.sin(progress())*9
+
+noise(noi, 0.2)
+	.pixelate(150,150)
+	.thresh(0.5, 0.1)
+	.color(1.8, 0.8, 0.8)
+	.add(o0, 0.5)
+	.hue(0.5)
+	.rotate(0.1,0.1)
+	.scale(1,ar)
+	.out(o0)

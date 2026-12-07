@@ -1,0 +1,10 @@
+// top left
+osc(300, 0.10, 0).rotate(1, 1).out(o0)
+// bottom left
+osc(40, 0.10, 0).rotate(1, -2).out(o1)
+//bottom right
+gradient(1).out(o3)
+// top right
+// adds tleft and gradient. 
+src(o0).add(o1).add(o3).contrast(1).out(o2)
+render(o2)

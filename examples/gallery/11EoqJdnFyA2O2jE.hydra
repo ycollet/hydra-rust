@@ -1,0 +1,13 @@
+//arbeit nr.30
+osc(2, -0.052, 0.45)
+	.hue(0.041)
+	.modulate(noise(4, 0.006).luma(0.5))
+	.modulateScale(shape(40, 0.8, 0.6)
+		.mult(osc(22, 0.04))
+		.modulate(voronoi(22, 1.1, 0.57))
+		.repeat(0.612, 5))
+	.scale(1, height / width, 1)
+	//.rotate(()=>Math.sin(time*0.03)*Math.PI)
+	//.kaleid(2)
+	.rotate(Math.PI / 2)
+	.out(o0);

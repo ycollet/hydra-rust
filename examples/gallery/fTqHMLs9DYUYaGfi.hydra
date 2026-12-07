@@ -1,0 +1,17 @@
+a = 10;
+b = 4;
+c = 5;
+
+noise(a,b)
+  .colorama(a)
+  .out(o0)
+shape(b)
+  .rotate(a,c)
+  .out(o1)
+voronoi(b,c,a)
+  .out(o2)
+src(o0)
+  .diff(o1)
+  .out(o3)
+
+render()

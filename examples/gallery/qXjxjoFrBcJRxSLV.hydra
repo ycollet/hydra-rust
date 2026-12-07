@@ -1,0 +1,14 @@
+const editor = document.getElementById (`editor-container`)
+editor.onpointermove = mouseHandler
+console.dir (editor)
+
+let mouseX = 0
+let mouseY = 0
+
+function mouseHandler (e) {
+  mouseX = e.clientX
+  mouseY = e.clientY
+  console.log (e)
+}
+
+osc(_ => mouseX / 100,1,0).out(o0)

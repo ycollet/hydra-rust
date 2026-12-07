@@ -1,0 +1,15 @@
+osc(({time})=>5+2*Math.sin(time*.003),.2)
+.modulateRepeat(o1)
+.modulateScale(osc(2,.4))
+.color(1,0,1)
+.out(o0)
+
+osc(({time})=>4+3*Math.sin(time),.002)
+.modulateRepeat(o0)
+.rotate(({time})=>time*.01)
+.blend(o1,.25)
+.out(o1)
+
+render(o0)
+
+speed=.5

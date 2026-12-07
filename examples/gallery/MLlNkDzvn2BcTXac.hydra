@@ -1,0 +1,43 @@
+
+p1 = new P5
+p1.clear();
+p1.textSize(95);
+p1.fill('#e75480');
+p1.textFont("Tahoma");
+p1.textStyle(p1.BOLD);
+p1.text('DESEMPOLVANDO CANCIONES',p1.displayWidth/2, p1.displayHeight/2-100);
+p1.textSize(75);
+p1.fill('#54E7BB');
+p1.textFont("Tahoma");
+p1.textStyle(p1.BOLDITALIC);
+p1.textAlign(p1);
+p1.text('INSTAGRAM LIVE @VILLASALAS',p1.displayWidth/1.75, p1.displayHeight/2);
+p1.textSize(60);
+p1.fill('#WHITE');
+p1.textStyle(p1.BOLD);
+p1.textFont("Georgia");
+p1.text('• V I E R N E S  0 2 / A B R I L  -  1 8 : 0 0  H R S •',p1.displayWidth/2, p1.displayHeight/1.65);
+p1.hide()
+
+p2 = new P5
+p2.clear();
+p2.textSize(90);
+p2.textFont("Georgia");
+p2.textStyle(p2.ITALIC);
+p2.fill('#e75480');
+p2.textAlign(p2.CENTER);
+p2.text('a  l o  m a l d i t o',p1.displayWidth/2+1000, p1.displayHeight/2+75);
+p2.hide()
+
+s0.init({src:p1.canvas})
+osc(4,0.05,90).kaleid(2).blend(osc(2)).color(5, 1.5, -2)
+.layer(s0).modulatePixelate(noise(1000),1000,100).scale(0.85).add(o1).mask(shape(4,0.65,0.75).rotate(3.91,0.5)).blend(o2)
+.out(o0)
+
+s1.init({src:p2.canvas})
+src(s1).modulate(osc(2).rotate(0,1)).modulate(noise(1)).modulate(o1).out(o1)
+
+s2.initImage("https://media.istockphoto.com/photos/close-up-beautiful-woman-playing-acoustic-guitar-on-watercolor-picture-id1077858708?b=1&k=6&m=1077858708&s=170667a&w=0&h=L1PcNxFnIqH0W4utfAr_MmGljyqk4z68V5r5b6BA0nE=")
+src(s2).scale(0.7,1,1,0.75,0.25).brightness(-0.8).modulate(o2,-0.05).modulateScale(o2).out(o2)
+
+render(o0)

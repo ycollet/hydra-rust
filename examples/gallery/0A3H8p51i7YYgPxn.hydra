@@ -1,0 +1,23 @@
+// Código en Hydra para una visualización sincronizada con el audio
+// Se recomienda conectar Hydra con un micrófono o una fuente de sonido externa
+
+osc(10, 0.1, 0.8)
+  .color(0.9, 0.2, 0.5)
+  .modulate(noise(3).scale(1.5))
+  .rotate( ({time}) => Math.sin(time) * 0.5 )
+  .modulateScale(osc(4, 0.1, 2))
+  .out();
+
+// Agregamos pulsaciones que reaccionen al audio
+audio = new Audio();
+audio.src = "ruta-del-audio.mp3";
+audio.loop = true;
+audio.play();
+
+src(o0)
+  .modulate(noise( () => Math.abs(audio.volume) * 10 ))
+  .modulateScale(osc(8, 0.2, 2))
+  .blend(osc(2, 0.5, 2), 0.5)
+  .out();
+
+

@@ -1,0 +1,10 @@
+// by hijadelaire
+// instagram.com/_hijadelaire
+
+speed = 0.12
+pattern = () => noise().scale(10).modulateRotate(osc()).modulatePixelate(shape(1,0.001,0.3)).modulateScale(gradient(0.3))
+pattern()
+.color(0,0.2,1).colorama([1,0.2,2.14].smooth().fast(0.1)).saturate(5)
+.diff(voronoi(1100,0.001,0.3)).scrollX(0.5,0.4)
+.luma([0.01,0.1,0.3,0.6]).scale([0.6,1,1.2,5,10].smooth())
+.out()	

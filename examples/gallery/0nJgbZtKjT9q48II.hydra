@@ -1,0 +1,9 @@
+//primeiro teste? experimentações salvas
+osc(40,0.5,0.8)
+  .shift(0.9,0.1,0.6)
+  .pixelate (100,100)
+  .rotate(0.9)
+  .modulateScrollX(osc(15),0.5,0.5)
+.modulateScrollY(osc(0.8),0.5,0)
+.blend(voronoi(9,3,7))
+  .out () 

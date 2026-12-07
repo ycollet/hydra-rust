@@ -1,0 +1,2 @@
+
+osc(-2,.5,5).rotate(100).kaleid(80).pixelate(30).color(1000,200).repeat(10).out()

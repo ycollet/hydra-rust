@@ -1,0 +1,14 @@
+//Cotton Candy Petals
+//ඞP
+
+ osc(1,1,0.0001)
+   .kaleid([1,2,3,4,5].smooth())
+   .color(1.5, 0.5, 5)
+   .scrollX([1,-1].smooth())
+   .modulate(osc(10,01),0.4)
+   .modulate(noise(3,1),0.4)
+   .modulateRepeat(osc(2,0.5))
+   .add(voronoi(3,0.4), 0.1)
+   .modulateRotate(voronoi(),0.7)
+   .modulate(o0,0.3)
+   .out()

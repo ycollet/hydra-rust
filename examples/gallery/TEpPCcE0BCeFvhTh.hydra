@@ -1,0 +1,11 @@
+
+ 
+ //Ángel Jara
+
+osc()
+.modulate(osc().rotate(Math.PI/2))
+.mask(shape(4,0.5,0.2))
+.scrollX(0.1,0.2)
+.kaleid(3)
+.blend(src(o0).scrollY(-0.2))
+.out()

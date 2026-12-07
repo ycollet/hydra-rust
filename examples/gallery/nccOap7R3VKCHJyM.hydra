@@ -1,0 +1,1 @@
+osc(1,0.5,300).diff(gradient(1)).diff(solid([0,0,0,0,1,1,1,1].smooth(),[0,0,1,1,0,0,1,1].smooth(),[0,1,0,1,0,1,0,1].smooth())).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).invert().modulateKaleid(osc(5),[3,7].smooth()).modulateRotate(shape([3,7].smooth(),[0,1].smooth(),[1,0].smooth()),()=>Math.tan(time)).luma().contrast(2).shift().colorama().out()

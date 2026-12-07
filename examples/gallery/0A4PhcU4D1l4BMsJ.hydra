@@ -1,0 +1,11 @@
+// Sketch by night session with schnuffi and mcmelon
+
+noise(200)
+	.add(noise(1))
+	.color(1,1,9)
+	.add(noise(30).pixelate(500,1000))
+  	.pixelate(200,200)
+	.rotate(() => time/16%30)
+	.modulate(noise(2).pixelate(200,200).rotate(), 0.3)
+	.modulateRotate(osc(0.2,0.1,0).kaleid(200).scale(0.5),10,0)
+.out()

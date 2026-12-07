@@ -1,0 +1,16 @@
+//q
+
+noise(10, 0.1)
+  .diff(osc(13,0.5,5))
+  .colorama(1)
+  .luma(0.7)
+  .out(o1)
+
+osc(6,0.25,2)
+  .mask(shape(4,0.6))
+  .mask(voronoi(1,3))
+  .out(o2)
+
+src(o1)
+  .diff(o2)
+  .out(o0)

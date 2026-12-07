@@ -1,0 +1,6 @@
+osc().mask(voronoi(18)).out(o0)
+
+voronoi(5, 0.3, 0.3).diff(shape(12)). out(o1)
+noise(10, 0.1).diff(shape(24)).out(o2)
+shape(18).blend(osc(84)).out(o3)
+render()

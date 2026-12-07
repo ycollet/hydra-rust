@@ -1,0 +1,65 @@
+// Glitchtober 2025 — Day 2: Jester
+// Cam Mansanarez | @noir_mak
+
+// Audio
+a.show()
+a.setBins(6)
+a.setScale(8)
+a.setSmooth(.15)
+a.setCutoff(2)
+
+// Palette: jester vibes (red, yellow, green, purple)
+const PAL = [
+  [1.00, 0.10, 0.10], // red
+  [1.00, 0.88, 0.10], // yellow
+  [0.10, 1.00, 0.40], // green
+  [0.65, 0.10, 1.00], // purple
+]
+const pIndex = () => Math.floor((time * (0.35 + a.fft[1]*0.8)) % PAL.length)
+const pr = () => PAL[pIndex()][0]
+const pg = () => PAL[pIndex()][1]
+const pb = () => PAL[pIndex()][2]
+
+// Layer A: abstract harlequin diamonds
+// Square → rotate to diamond → tile → wobble
+shape(4, 0.6, 0.3)
+  .rotate(Math.PI/4)
+  .repeat(9, 16, 0.5, 0.5)
+  .scale(() => 1 + a.fft[2]*0.15)
+  .modulateRotate(osc(12, 0.03, 0), () => 0.15 + a.fft[0]*0.25)
+  .color(pr, pg, pb)
+  .contrast(1.15)
+  .out(o0)
+
+// Layer B: playful chaos glitch
+// Oscillators, pixelation, and feedback ghosts
+osc(15, 0.06, 1.5)
+  .kaleid(4)
+  .modulate(noise(4, 0.2).pixelate(80, 40), () => 0.12 + a.fft[3]*0.25)
+  .colorama(() => 0.3 + a.fft[4]*0.6)
+  .diff(src(o1).scale(1.005).rotate(0.002)) // light ghost
+  .out(o1)
+
+// Layer C: strobe sprinkle
+osc(7, 0.05, 2)
+  .thresh(0.6)
+  .mult(osc(29, 0.02).rotate(0.08))
+  .out(o2)
+
+// Composite: fuse A + B, then season with C
+src(o0)
+  .contrast()
+  .blend(o1, () => 0.5 + a.fft[2]*0.35)     // more midrange = more chaos
+  .blend(o2, () => 0.08 + a.fft[5]*0.12)     // gentle strobe kiss
+  .saturate(1.1)
+  .contrast(1.15)
+  .rotate(
+  () => (a.fft[4] > 0.15 ? 0.5 : 0),   // amount
+  () => (a.fft[3] > 0.35 ? 2.0 : 0)    // speed
+)
+  //.scrollY(.5)
+  .scrollX(.5)
+  .kaleid(4)
+  .out(o3)
+
+render(o3)

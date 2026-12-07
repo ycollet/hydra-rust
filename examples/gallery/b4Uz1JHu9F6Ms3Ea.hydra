@@ -1,0 +1,5 @@
+src(s0).color(() => 15 * Math.sin(0.8 * time),() => 1.5 * Math.sin(0.3 * time),0).modulatePixelate(pixelate(() => 1.5 * Math.sin(8 * time),80)).blend(o0,0.8).blend(o1,0.5).out()
+s1.initScreen()
+src(s1).colorama(0.5).out(o1)
+
+s0.initVideo("https://media.giphy.com/media/AS9LIFttYzkc0/giphy.mp4")

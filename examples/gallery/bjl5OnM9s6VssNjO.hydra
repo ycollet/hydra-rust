@@ -1,0 +1,25 @@
+(async() => {
+    // by glxtchghost
+// instagram glxtchghost
+
+lfo = () => osc(Math.PI * 11, 0.05, 1).pixelate(10, 2).rotate(40/25.5)
+voronoi(2, 1, 0.7)
+	.add(osc(2, 0.2, 1),1)
+	.modulate(noise(2.935))
+	.mask(shape(4, 8.941, 8.297)
+    .mult(voronoi(Math.PI * 2, 0, 1)))
+	.modulateScale(noise(2, 0.2, 0).blend([0.1, 0.4], 0))
+	.luma()
+	.scale(0.5)
+	.mult(lfo())
+ 	.add(shape(99).scale(2).color(1,1,1) .mult(lfo()),0.8)
+	.modulateRotate(shape(3).rotate(1,0.33,1)
+    .saturate(10.9)  
+    .posterize(4.2)
+    .hue(-1))                
+    .rotate(1,0.025,0)
+	.diff(src(o0))
+	.out()
+
+
+})().catch(err=>log(err.message,"log-error"))

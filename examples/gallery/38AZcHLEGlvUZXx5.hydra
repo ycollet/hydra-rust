@@ -1,0 +1,29 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-canvas.js"),await loadScript("https://hyper-hydra.glitch.me/hydra-convolutions.js"),setResolution(window.innerHeight,window.innerHeight),canvas.setRelativeSize(1),canvas.setAlign("center"),canvas.setLinear(),rn=()=>Math.random(),A=height/width
+
+shape(4,1,0).scale(.25,1,1,0,0).repeat(width/4,height/4).color(1,0,0)
+.add(shape(4,1,0).scale(.25,1,1,0,0).repeat(width/4,height/4).color(0,1,0)
+     .modulate(noise(3,1).color(1/width,0/height).add(noise(9,-1/3).color(0/width,1/height)).pixelate(1,1).mask(noise(22,-.1).pixelate(1,height).mask(noise(2,-.01)).thresh(0,0)),20))
+.add(shape(4,1,0).scale(.25,1,1,0,0).repeat(width/4,height/4).color(0,0,1)
+     .modulate(noise(3,-1).color(0/width,1/height).add(noise(9,1/3).color(1/width,0/height)).pixelate(1,1).mask(noise(22,.1).pixelate(width,1).mask(noise(2,.01)).thresh(0,0)),20))
+.add(o0,.75).blend(o0,.625)
+.rotate(.01)
+.out()
+
+
+src(o0).mask(noise(7.5,.1).mask(noise(3,-.0375))/*.pixelate(8,8)*/.thresh(.25,0))
+.out(o1)
+render(o1)
+
+
+src(o2)
+.modulate(solid(0,0,0,0)
+.add(solid(1,0),-2)
+.add(noise(3,.1).color(0,1),1)
+.add(noise(3,.125).color(1,0),1)
+.modulateScale(osc(Math.PI*5,.1).pixelate(2,1),10)
+.color(1/width,1/height)
+,1)
+.layer(src(o1).scrollX(0,-100/width).mask(shape(4,1,0).scale(1,2/width,1,0,.5).repeat(2,1)))
+.out(o2)
+
+render(o2)

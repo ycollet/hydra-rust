@@ -1,0 +1,19 @@
+// this is the first video for the blender version
+s1.initImage(
+  "https://live.staticflickr.com/65535/51483155447_a886cbb99b_o_d.jpg"
+);
+
+// src(s1).brightness(.5).out(o0)
+
+src(s1)
+  .mult(
+    noise(9, 0.03)
+      .brightness(1.1)
+      .contrast(2.2)
+      .mult(
+        osc(8, 0, () => Math.sin(time / 3) + 13)
+      ).modulateScale(noise(.614, 0.01, 0.2).sub(o1))
+  )
+  .out(o1);
+
+render(o1)

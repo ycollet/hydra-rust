@@ -1,0 +1,12 @@
+// Fogata en casa de José
+// Navidad del 2020
+// @ernestoxbox
+
+
+osc(10,0.05,1)
+  .modulate(noise(),.2)
+  .modulateRotate(osc(() => time/100,.05,1)
+  .rotate(90)
+  .modulate(voronoi(5, 0.1, 1),2).modulateKaleid(noise(1,0.1,1),0.2),0.75)
+  .out(o1)
+render(o1)

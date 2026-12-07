@@ -1,0 +1,22 @@
+
+// opheliagame
+// blood bath
+
+
+pi = Math.PI
+
+
+shape([100,2,1,2,100], ()=>Math.abs(Math.sin(time*0.05))*0.8, 0.1)
+  .invert()
+  .modulate(noise(12).modulateScale(osc([2,4,2])), [0.2,0.4,-0.4,-0.2].ease() )
+  .diff(o2)
+  .modulateScrollY(
+  	osc(1)
+  )
+  .out(o2)
+
+
+src(o2)
+  .invert([1,0,0,1])
+  .shift([0.05,0.2,0.3].smooth()) 
+  .out()

@@ -1,0 +1,23 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Mahalia H-R
+// IG: @mm_hr_
+
+shape(300,0.17,0.019)
+  .scale(() => Math.sin(time)*3)
+  .repeat(() => Math.sin(time)*9)
+  .modulateRotate(o0)
+  .scale(() => Math.sin(time)*8)
+  .modulate(noise(20,90))
+  .rotate(0.91, 0.9111)
+.out(o0)
+
+src(o0)
+.modulate(osc(555,7,88))
+.out(o1)
+
+src(o1)
+.modulateKaleid(voronoi(() => Math.sin(time)*8,0.19,3.01),() => Math.sin(time)*3)
+.scale(() => Math.sin(time)*19)
+.out(o2)
+
+render(o2)

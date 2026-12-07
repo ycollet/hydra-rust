@@ -1,0 +1,11 @@
+s0.initCam()
+
+src(s0)
+  .contrast(1.2)
+  .saturate(1.4)
+  .kaleid(6)
+  .modulate(
+    noise(3,0.1),
+    0.05
+  )
+  .out()

@@ -1,0 +1,45 @@
+//@dnlsmm
+//danielsamama.nl
+
+A = window.innerHeight/window.innerWidth
+
+shape(300,.005,.1)
+.scrollX([.1,0,.1,.2,.3,.2,.3,.2,.1,0,-.1,0].smooth(.3))
+.scrollY([.1,0,-.1,-.2,-.1,-.2,-.3,-.2,-.3,-.2,-.1,0].smooth(.3))
+.out(o1)
+
+shape(300,.005,.1)
+.scrollX([0,.1,.2,.1,.2,.3,.4,.3,.2,.1,0,-.1].smooth(.3))
+.scrollY([-.1,-.2,-.3,-.2,-.1,-.2,-.1,0,.1,.2,.1,0].smooth(.3))
+.out(o2)
+
+src(o1)
+.add(src(o1).rotate(1.57))
+.add(src(o1).rotate(-1.57))
+.add(src(o1).scrollX(.3))
+.add(src(o1).scrollY(.6))
+.add(src(o1).scrollX(.9).scrollY(.4))
+.add(src(o1).scrollX(.2).scrollY(.9).rotate(-1.57))
+//
+.add(src(o2).rotate(1.57))
+.add(src(o2).rotate(-1.57))
+.add(src(o2).scrollX(.2))
+.add(src(o2).scrollY(.7))
+.add(src(o2).scrollX(.3).scrollY(.8))
+.add(src(o2).scrollX(.1).scrollY(.3).rotate(-1.57))
+.contrast(50)
+.mult(osc(5,.02,10).kaleid(4).color(0.02,[0.005,0.01].smooth(1).fast(.25),1))
+.out(o3)
+
+src(o3)
+.diff(shape(300,.01).luma().repeat(10,10))
+.add(src(o3).scale(.6).hue(.35).scrollX(.5)).scrollY(2,.05)
+ .add(shape(300,.6,.01).color(1,1,1)
+     .diff(shape(300,.52,.13).color(1,1,1)),.1)
+.modulateScale(shape(300,.5,.13),.25)
+.scale([1,1,1,1,1,2,2].fast(.5),A,1)
+.out()
+
+speed =.75
+
+//hush()

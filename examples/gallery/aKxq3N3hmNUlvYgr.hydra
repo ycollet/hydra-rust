@@ -1,0 +1,3 @@
+
+ 
+osc(10,0.8,[0,1,2,3,4].fast(0.25)).invert([0,1,4].fast(0.5)).rotate(0,0.1).blend(gradient(5).luma(0.7).rotate([0,1,2,3]).repeat(10,4).scrollX(0,0.2).scrollY(0,0)).pixelate().repeat(4,4).modulateScale(voronoi()).out()

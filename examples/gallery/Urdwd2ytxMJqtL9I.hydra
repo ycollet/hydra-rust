@@ -1,0 +1,7 @@
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-softpattern.js")
+phasenoise(2, 0.15, 5, 0.5, 0.07).add(blinking(10).add(blinking(20)))
+  .kaleid()
+  .repeat()
+  .color(-3, 1.34)
+  .out(o0)
+render(o0)

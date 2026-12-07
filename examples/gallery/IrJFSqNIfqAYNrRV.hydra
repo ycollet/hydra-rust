@@ -1,0 +1,20 @@
+let easeType = 'easeOutQuint'
+
+shape(4, [.3,.4,.2].ease(easeType))
+.scale(1,1,[1.,1.5].ease(easeType).fast(.5))
+.mult(gradient().scrollY([-.25,.25].ease(easeType).fast(.2)))
+.scrollX([0,.1].ease(easeType))
+.repeat(3,3)
+.rotate([0,0,1].fit(-Math.PI/2, -Math.PI/6).ease(easeType))
+.kaleid(4)
+.repeat(2,2)
+.rotate([0,0,1,1].fit(-Math.PI/6,Math.PI/2).ease(easeType).fast(1.5))
+.kaleid(6)
+.rotate([0,1,0,-1].fit(0,Math.PI).ease(easeType).fast(.25))
+.layer(
+  src(o0)
+  .hue([.019,-.005].ease(easeType))
+  .brightness([0,-.016,0].ease(easeType).fast(2))
+  .luma(.1,.0)
+)
+.out()

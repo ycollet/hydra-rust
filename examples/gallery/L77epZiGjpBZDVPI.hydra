@@ -1,0 +1,38 @@
+p1 = new P5()
+p1.textSize(100);
+p1.fill('white');
+p1.textFont('Georgia'); 
+p1.text(' ...y yo quería volar ', (p1.displayWidth/4)-40, p1.displayHeight/2);
+p1.hide()
+//p1.clear()
+s1.init({src: p1.canvas})
+solid(2,0.5,0.9)
+  .layer(src(s1))
+  .contrast(2)
+  .modulateScale(o0,0.9)
+  .contrast(2)
+  .scrollX(-0.02,0.01).scrollY(0.01,-0.01)
+  .contrast(2).modulate(noise(1))
+.blend(src(o0,0.1)).blend(src(o0,0.1))
+  .scale(0.5)
+  .modulate(noise(1.25))
+  .modulate(osc(2.5))
+.out(o0)
+
+osc(100,0.1)
+.modulateKaleid(o0)
+.modulate(osc(25,0.25,3))
+.add(osc(500, 1, 90).color(0.2,0,1))
+.mult(shape(3,0.35))
+.mult(shape(3,0.35).rotate(-1.05))
+.scale(0.65,0.75).modulateRotate(o0)
+.modulate(noise(2).color(15))
+.out(o1)
+
+src(o1).add(o0).mask(src(o3).modulate(o0)).out(o2)
+
+shape(2,0.75,0.1)
+  .modulatePixelate(osc(1),2.5,50)
+  .out(o3)
+
+render(o2)

@@ -1,0 +1,1 @@
+src(o0).hue(1/10,1/5,3/10).saturate(1.01).brightness(1).modulateKaleid(osc(15).kaleid(99).thresh()).layer(gradient(1).sub(shape(99,0,1).scale(3/2).luma().mask(osc(15).kaleid(99)))).blend(o0,99/100).out()

@@ -1,0 +1,4 @@
+// lavalamp by onthepeakofnormal
+
+
+(shape(3).rotate(Math.PI).scale(2.5).scrollY(-0.4)).mult(voronoi(5).color(0.2,0.5,0.7).saturate(2).modulate(noise(5)).brightness(0.2).diff(src(o0).brightness(0.4))).out()

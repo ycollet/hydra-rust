@@ -1,0 +1,15 @@
+
+
+gradient(2,2)
+.scrollY(0.3, 0.5)
+ .repeat(1,1)
+ .rotate(0.4,[-0.5, 1]
+         .fast(0.25))
+.pixelate(8,4)
+.kaleid(2,4)
+.rotate(0,0.15)
+ .out(o0) 
+
+
+
+render(o0) 

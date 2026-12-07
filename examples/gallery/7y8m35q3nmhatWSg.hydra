@@ -1,0 +1,62 @@
+// =========================================================
+// Distorcion en el internet - @zsamustar
+// Codigo potenciado y guiado por IA (Gemini - Google)
+// =========================================================
+
+// 1. CARGA DIRECTA DEL AUDIO
+var audioUrl = 'https://raw.githubusercontent.com/zsamustar/musica/main/cancionnormal.mp3'
+
+if (!window.myAudio) {
+  window.myAudio = new Audio(audioUrl)
+  window.myAudio.crossOrigin = 'Anonymous'
+  window.myAudio.loop = true
+}
+
+// 2. CONEXIÓN DE NODOS DE AUDIO - IA
+if (!window.audioCtx) {
+  window.audioCtx = new (window.AudioContext || window.webkitAudioContext)()
+  window.source = window.audioCtx.createMediaElementSource(window.myAudio)
+  window.analyser = window.audioCtx.createAnalyser()
+  window.analyser.fftSize = 64
+  window.source.connect(window.analyser)
+  window.analyser.connect(window.audioCtx.destination)
+  window.audioData = new Uint8Array(window.analyser.frequencyBinCount)
+}
+
+// 3. ACTIVACIÓN AUTOMÁTICA
+window.audioCtx.resume()
+window.myAudio.play()
+
+// LECTURA DE FRECUENCIAS
+getBass = () => {
+  if (!window.analyser) return 0
+  window.analyser.getByteFrequencyData(window.audioData)
+  return window.audioData[1] / 255
+}
+
+getTreble = () => {
+  if (!window.analyser) return 0
+  window.analyser.getByteFrequencyData(window.audioData)
+  return window.audioData[10] / 255
+}
+
+//A PARTIR DE AQUI, MUEVE VALORES, EXPLORA Y DIVERTETE
+// 4. SISTEMA VISUAL EN VIVO - MANUAL
+osc(8, 0.1, 1.5)
+  .color(2.0, 0.2, 1.4)
+  .mult(shape(5, () => 0.2 + getBass() * 0.4, 0.08))
+  .posterize(3, 0.5)
+
+  // [PASO 1: VIRALIDAD Y MASA (1, 1) -> (4, 4) -> (8, 8)]
+  .repeat(1, 1)
+
+  // [PASO 2: DISTORSIÓN DE RUIDO]
+  .modulate(noise(3, 0.2), () => 0.02 + getTreble() * 0.4)
+
+  // [PASO 3: ROTACIÓN CON EL RITMO]
+  .rotate(() => time * 0.05 + getBass() * 0.2)
+
+  // [PASO 4: PIXELACIÓN]
+  .pixelate(200, 200)
+
+  .out(o0)

@@ -1,0 +1,2 @@
+//@h1r010sh1
+osc(6,0).add(gradient(1),[0,1].smooth().fast(1/10)).luma().diff(shape(2,1/2).repeatY(1)).invert([0,1].fast(20)).rotate([0,Math.PI/2,Math.PI,Math.PI*3/2,Math.PI*2].fast(Math.PI*4)).diff(src(o0).scale([.99,1.01].smooth().fast(1/10))).out()

@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+osc(10,.5,10).mask(shape(4,.5,.3)).out()
+
+src(o0).rotate(.002).modulate(noise(),.003).out()

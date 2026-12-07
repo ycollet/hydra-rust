@@ -1,0 +1,6 @@
+// glanzallein.com
+
+noise(340).modulate(osc(8,1)).color(1,0,3).out(o0)
+noise(2).mult(o0).out(o1)
+
+render(o1)

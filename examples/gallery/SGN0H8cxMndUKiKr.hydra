@@ -1,0 +1,5 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+voronoi(500,2.1,1.5).mult (osc(6,2.2,0.4)).out()
+

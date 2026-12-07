@@ -1,0 +1,119 @@
+a.show()
+a.setBins(4)
+a.setScale(11)
+a.setCutoff(1)
+a.setSmooth(0.7)
+let makeLayer = (bin, scrollNum, outId) => {
+osc(28.3,0,()=>a.fft[bin]*20)
+  .rotate(44/14/2)
+  .modulate(osc().kaleid(2),()=>a.fft[bin]/4)
+  .mult(shape(2,0.25,0)
+        .rotate(44/14/2)
+        .mult(shape(2,()=>a.fft[bin]/4+0.01,0).rotate(44/14/2),1)
+        .scrollX(scrollNum))
+  .out(outId)
+}
+
+makeLayer(0, 0.375 , o0)
+makeLayer(1, 0.125 , o1)
+makeLayer(2, -0.125 , o2)
+
+osc(28.3,0,()=>a.fft[3]*20)
+  .rotate(44/14/2)
+  .modulate(osc().kaleid(2),()=>a.fft[3]/4)
+  .mult(shape(2,0.25,0)
+        .rotate(44/14/2)
+        .mult(shape(2,()=>a.fft[3]/4+0.01,0).rotate(44/14/2),1)
+        .scrollX(-0.375))
+  .add(o0)
+  .add(o1)
+  .add(o2)
+  .blend(src(o3))
+  .mult(shape(2,0.25,0.3),(()=>a.fft[0,1,2,3]*(-1.)+(1.1)))
+  .out(o3)
+
+render(o3)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

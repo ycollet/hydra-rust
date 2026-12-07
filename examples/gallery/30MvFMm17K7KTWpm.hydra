@@ -1,0 +1,43 @@
+//daniel samama @dnlsmm
+
+A = window.innerHeight/window.innerWidth
+
+solid(.9,.1,.3)
+
+.layer(solid(.1,.1,.9).mult(noise(2,.1).thresh().thresh()).luma(.1))
+.layer(solid(.9,.75,.1).mult(noise(1,.05).thresh().thresh()).luma())
+  
+.modulate(noise(2000),.025)
+
+  .modulateRotate(voronoi(20))
+  
+.modulateScale(src(o0).scale(.95))
+.add(gradient().rotate(Math.PI/2),.2)
+
+.blend(src(o0).rotate(Math.PI/2).scale(1,1.8,1).invert().repeat(10,10),.1)
+
+.layer(src(o1) 
+      .scrollY([.1,0,0,0].fast(.25).ease('easeInOutQuart'))
+      )
+
+  .add(noise(2000,.3).luma(),.15)
+
+.modulate(src(o0).scrollY(.001),1.99)
+
+.hue(.015)
+
+  .mult(shape(4,.99).repeat(5,5))
+
+  .out()
+
+shape([3,8,300,8].fast(.25).ease('easeInOutQuart'),[.3,.6,.6,.6].fast(.25).ease('easeInOutQuart'),.2).scale(1.25,A,1).luma()
+.blend(src(o1).scrollX(.002).scrollY(.002),.9)
+.layer(shape([3,8,300,8].fast(.25).ease('easeInOutQuart'),[.3,.6,.6,.6].fast(.25).ease('easeInOutQuart'),.2).scale(1.25,A,1).luma())
+.modulate(noise(2000),.0025)
+
+  .color(0,0,0)
+
+
+    .out(o1)
+
+//hush()

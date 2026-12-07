@@ -1,0 +1,5 @@
+osc(60)
+.kaleid(12)
+.colorama(5)
+.scale(()=>1+0.4*Math.sin(time*5))
+.out()

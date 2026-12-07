@@ -1,0 +1,12 @@
+
+osc(22,0.,2).color(3,0.5,1)
+
+.diff(osc(32,0.3).rotate(45))
+
+.modulatePixelate(noise(60),1300,6)
+
+.diff(shape(99,0.7,1).repeat(15,10).scrollY(-20,0.1))
+.diff(shape(99,0.7,1).repeat(15,10).scrollY(-5,0.1))
+
+
+ .out()

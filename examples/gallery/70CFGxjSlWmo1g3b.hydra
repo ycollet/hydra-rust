@@ -1,0 +1,10 @@
+
+osc().modulateRotate(o0,0.3).out()
+osc(33,0.3,0.3).diff(o3,3).mult(o1,3).out(o1)
+
+
+
+
+
+
+

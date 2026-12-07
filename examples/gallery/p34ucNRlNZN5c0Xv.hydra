@@ -1,0 +1,14 @@
+src(o0)
+  .layer(
+  src(o0).mask(
+    voronoi(6,.1,0)
+    .sub(voronoi(6,.1,0.02)).thresh(.01,0)).colorama(.05).hue(-.05))
+  .modulate(
+  osc(12,0,1.5).brightness(-.5).modulate(
+    voronoi(6,.1,0).layer(
+      voronoi(90,.1,0).mask(voronoi(30,.1,0).thresh(.7,0)))
+    .sub(gradient()),1)
+  ,.003)
+  .layer(
+  osc(6).mask(voronoi(12,.1,0).thresh(.9,0)))
+  .out(o0)

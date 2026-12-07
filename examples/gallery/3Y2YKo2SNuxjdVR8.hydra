@@ -1,0 +1,3 @@
+// by Olivia Jack
+// https://ojack.github.io
+osc(4.5, 3.48, 0.997).color(0.563, 0.638, 0.178).rotate(0.426, 0.133).pixelate(2.5,5).modulate(noise(5.511), () => 5.5 * Math.sin(0.056 * time)).out(o0);

@@ -1,0 +1,17 @@
+// By Esteparia
+// www.instagram.com/border.sollie
+
+noise(50, .01).posterize(15,15)
+	.modulateRotate(noise(10,.2))
+	.contrast(.7)
+  
+  .diff(
+shape(3,0,.5)
+  .repeatX(10)
+  .repeatY(10)
+  .color(2,3)
+  .colorama(5)
+	.modulateScale(noise(.3))
+	.scrollY(10)
+	)
+  .out() 

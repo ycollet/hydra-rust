@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//por @Eph3mme aka princezadiamante
+
+osc(100,0.98)
+noise(1,0.50)
+.add(shape(20,3)
+.color(-8,0,9)).colorama([.3,.9]).saturate(9).shift(0.3)
+.modulateRepeat(osc(10),1, 2, 4, 3)
+//.luma(-10)
+.scale(1).diff(o1)
+.out()
+    

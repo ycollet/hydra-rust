@@ -1,0 +1,3 @@
+s0.initCam()
+src(s0).rotate(45).scale([1]).kaleid(4).invert(1).out(o0)
+// osc([1,19,5],0.2,2).rotate([2,8]).kaleid([2,5]).out()

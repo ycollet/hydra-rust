@@ -1,0 +1,31 @@
+
+bpm = 90/2
+
+function myShape(size, displacement, rotation, speed) {
+  return shape(110)
+    .scale(size)
+    .scrollX([displacement, -displacement].smooth().fast(speed))
+    .scrollY([displacement, -displacement].smooth().fast(speed))
+    .rotate(0, rotation)
+}
+// .out()
+
+
+myShape(2, .8, .01, 1/32)
+.out(o1)
+
+s0.initVideo("https://media.mas.to/media_attachments/files/113/520/234/520/639/356/original/0acd6982dcebd67d.mp4")
+s1.initVideo("https://media.mas.to/media_attachments/files/113/147/158/315/329/154/original/32d70ea6c7f5d81e.mp4")
+
+src(s1)
+  // .scale(.4)
+  // .invert()
+  .scale([1.1, .5, .33333, .2, .4].ease("easeInOutCubic").smooth())
+  .kaleid([3, 2, 5].ease("easeOutCubic"))
+  .rotate([-.5, .5].ease("easeOutCubic"))
+  // .modulateScale(
+  //   src(s1)
+  //   .scale(.2)
+  //   .kaleid(4)
+  //   , .3)
+.out()

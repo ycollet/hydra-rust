@@ -1,0 +1,13 @@
+osc(20, 0.03, 1.7).kaleid().diff(osc(20, 0.001, 0).rotate(1.58)).blend(o1, 0.94).modulateScale(osc(10, 0),-0.03).scale(0.8, () => (1.05 + 0.1 * Math.sin(0.05*time))).out(o1)
+shape(4, (0.01, ()=> 0.2 + a.fft[2]),1)
+.mult(osc(1, 1).modulate(osc(5).rotate(1.4,1),3))
+.color(1,2,4)
+.saturate(0.2)
+.luma(1.2,0.05, (5, ()=> 2 + a.fft[3]))
+.scale(0.6, ()=> 0.9 + a.fft[3])
+
+
+.blend(o1)
+.blend(o0)// o0
+.out(o0)// o1
+render(o0)

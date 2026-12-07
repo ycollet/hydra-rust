@@ -1,0 +1,55 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// TEXTURAS  ------>  add()  - BLEND
+// voronoi(100,0.3,0.3)
+// noise(100,10)
+// shape()
+// gradient()
+// solid()
+
+solid().diff(noise()).out()
+
+// COMPORTAMIENTOS  -----> directo
+// rotate(,).
+// scale()
+// pixelate().
+// repeat().
+// scroll()
+// kailed()
+
+//ScrollX() no la eligen 
+
+osc(20, 0.01, 1.1)
+	.kaleid(5)
+	.color(2.83, 0.91, 0.39)
+	.rotate(0.122, 0.1)
+	.scale(1.01)
+	.out();
+
+
+//BLEND para mezclar texturas
+
+//add()   ---- sumar 
+//layer()
+//mult() --- multiplicar ....O MEZCLAR 
+//diff() ----- restar 
+//mask()
+
+
+//ENCAPSULAMIENTO
+visual_1 = () => osc(20,0.5,0.2).diff(voronoi(100,0.3,1.5))
+
+
+
+//"IS NOT FUCTION"
+//MEZCLAR DOS TEXTURAS INCORRECTAMENTE
+
+
+Visual_1().out(o0)
+visual_2().out(o1)
+visual_3().out(o2)
+visual_4().add(src(o2)).mult(src(o1).diff(o0)).out(o3)
+
+//src me indica el canal que esta tomando la textura 
+
+// las lineas de division me sirven para agregar comentarios o para que no afecte mi codigo, todo lo de color naranja es como si no existiese
+

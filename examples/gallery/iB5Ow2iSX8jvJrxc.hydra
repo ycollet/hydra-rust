@@ -1,0 +1,47 @@
+// Hydra by Olivia Jack
+// https://hydra.ojack.xyz/
+
+// Audio analysis is enabled to make the visuals react to sound.
+a.show();
+a.setBins(4);
+
+// Camera input has been removed. This is now a purely generative sketch.
+
+// --- Main Datamosh Feedback Loop (o0) ---
+// This loop creates the primary visual effect by continuously
+// processing and feeding back on itself.
+src(o0)
+  // The scale now pulses with the bass frequencies (a.fft[0]) from the audio.
+  .scale(() => 1 + a.fft[0] * 0.2)
+  // Add the crazy, audio-reactive oscillator layer.
+  .layer(
+    osc()
+    .layer(osc(90, 0.01, () => (a.fft[0] * 3.2)).mask(shape(2)))
+  )
+  // Add a general modulation from the second buffer for texture.
+  .modulate(src(o1), 0.05)
+  // Add audio-reactive color. The color channels are now driven by audio.
+  .color(
+      () => a.fft[0] * 2,
+      () => a.fft[1] * 1.5,
+      () => a.fft[2] * 3
+  )
+  // Saturate is removed to allow color.
+  .out(o0);
+
+// --- Secondary Feedback Loop (o1) ---
+// This loop creates a noisy, scrolling texture that gets
+// fed into the main loop via modulate.
+noise(1, .2)
+  .rotate(2, .5)
+  .layer(src(o0).scrollX(.2))
+  // The secondary loop also gets audio-reactive color for more complexity.
+  .color(
+      () => a.fft[3] * 2,
+      () => a.fft[0] * 1.5,
+      () => a.fft[1] * 3
+  )
+  .out(o1);
+
+// Render the main output buffer to the screen.
+render(o0);

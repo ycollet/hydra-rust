@@ -1,0 +1,1 @@
+gradient(1).rotate(5, 5).kaleid(3).out()

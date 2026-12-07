@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+  osc()
+	.kaleid(70)
+    .color(1,0,3)
+    .mask(shape(50,0.5,0.001))
+    .scrollX([-0.2,0.2].smooth())
+    .out(o0)
+
+render(o0)
+

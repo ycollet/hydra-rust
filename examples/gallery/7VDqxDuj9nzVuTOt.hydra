@@ -1,0 +1,22 @@
+// favorite book by sardoche
+
+
+noise(10,0.2)
+	.kaleid(15)
+	.color(( () => Math.sin(time) * 0.91 ),1.91,1,-1)
+	.contrast(0.5)
+	.rotate(0,0.1)
+	.modulate(o0, () => mouse.x * 0.00003)
+	.modulate(o0, () => mouse.y * -0.00003)
+	.scale(1,1,1,1,1)
+  	.out(o0)
+
+s0.initImage("https://i.imgur.com/gacxzOI.png")
+osc(6).modulate(src(s0),1).out(o1)
+
+src(o0)
+.modulate(o1)
+.out(o3)
+
+render(o3)
+

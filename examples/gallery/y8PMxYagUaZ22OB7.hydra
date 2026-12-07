@@ -1,0 +1,30 @@
+//José José - Experimentación
+//Habilita el que gustes, todos los efectos son diferentes
+
+s0.initImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiAqRVU7QjXqU1Ccc_GiZuYoahuQwEtvhhxYubyWdXQXFlwdnR")
+src(s0)
+//Rotación
+	//.rotate(0.3,0.3)
+
+//José José. Exe
+  //.posterize( [1,5,3,5], 1 )
+
+//José José sabe el contexto
+	//.luma(0.9,0.5)
+
+//José José RGB
+	//.color([1,0,1,1,0],[0,1,0,1,1],[1,1,0,1,0])
+ 	 //.colorama([0.005,0.33,0.66,1.0].fast(1))
+     
+
+//José José con la superestrella
+	//.hue(() => Math.sin(time))
+	
+//Variación de color
+	//.saturate( () => Math.sin(time) * 3 )
+
+//Efecto Kaleidoscopio
+	//.kaleid(nSides=8)
+
+	.out()
+ 

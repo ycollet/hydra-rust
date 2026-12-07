@@ -1,0 +1,26 @@
+(async() => {
+    //Alienated Entity
+//IG: alienatedentity
+solid(0.2,0.3,0.8)
+.blend(noise(1).modulate(noise(2)).add(shape(100,0.9).mask(osc(10).modulate(noise(2,0.5)),0.6)),0.5)
+.rotate(0,0.02)
+.add(shape(2,0.5,0.2).modulate(noise(2),0.2).repeat(4).kaleid(4).modulate(o0,1).mult(shape(100,1).invert(1.)),0.3)
+.add(solid(0,0.1,0.3),0.2)
+.modulate(o0)
+.blend(
+  noise(5,0.05)
+  .modulate(noise(8),0.2)
+  .add(noise(10,0.05).modulate(noise(10,0.05).rotate(0,0.01)),0.5)
+  .rotate(0.5,0.05)
+  .modulate(noise(1).rotate(0,0.05),0.05)
+  .modulate(noise(8),0.02)
+  .add(noise(10).kaleid(0.2),0.2)
+  .rotate(1.5)
+  .add(solid(0.2,0.1,0.15))
+  .modulateScale(noise(1).kaleid(2),0.5)
+  .invert(-0.2)
+  .mult(shape(100,0.8))
+,0.5)
+.out(o0)
+
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,49 @@
+// NOSTÆ ox // Readable Colourful 010 // Pseudoevent (Corrected V2)
+a.setSmooth(0.95)
+var sub = () => (a.fft[0] ? a.fft[0] * 7 : 0) 
+
+// NEW: Rich multi-color palette blending function
+var richPalette = (pos) => {
+  return osc(5, 0.05, pos * Math.PI)
+    .scrollX(pos)
+    .color(1, 0, 1) // Base Magenta
+    .add(osc(8, 0.08, pos * Math.PI).color(0, 1, 1), 0.5) // Blend Cyan
+    .add(osc(10, 0.1, pos * Math.PI).color(1, 1, 0), 0.3) // Blend Gold
+    .luma(0.7)
+}
+
+// 1. LOADING THE NAME
+s0.initImage("https://i.imgur.com/kGXweVC.png") // (Verified direct link)
+
+// 2. THE 010 + LOGO MOTIF (VIBRANT & DEFINED)
+var motif = () => shape(400, 0.3, 0.005).scrollX(-0.38) // Left 0
+  .add(shape(400, 0.3, 0.005).scrollX(0.38)) // Right 0
+  .add(shape(4, 0.8, 0.001).scale(0.1, 2)) // Center 1 Spine
+  .layer(
+    src(s0) // The logo image
+      .scale(0.4)
+      // Removed .luma and .modulate for readability. Keeping text clean.
+      .color(1, 1, 1) // Crisp white/silver text
+  )
+
+// 3. THE LIQUID VOID (COMPLEX multi-color void)
+osc(30, 0.02, 1.5) // Faster, wider oscillator
+  .modulate(o0, () => 0.05 + sub() * 0.02) // Dynamic background flow
+  .color(0.1, 0.2, 0.9) // Saturated Blue base
+  // NEW: Integrate the rich multi-color palette into feedback loop
+  .mult(richPalette(time * 0.05).add(o0, 0.1)) // Complex feedback blending
+  .brightness(0.1) // Brighter background void
+
+// 4. COMBINING
+  .layer(
+    motif()
+      // NEW: Pixelation is restricted to only the 010 shapes and outline!
+      // The text content is clean and unaffected by this glitch.
+      .modulatePixelate(noise(20, 0.8), () => 2000 - sub() * 1500) 
+      .color(1, 1, 0) // Distinct gold outline
+      .add(o0, 0.2) // Blend defined symbols with feedback
+  )
+  .contrast(2.8) // High contrast for maximum visibility
+  .out(o0)
+
+a.show() // Audio reactive graphs will be visible on screen

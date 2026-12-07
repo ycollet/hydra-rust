@@ -1,0 +1,4 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+
+voronoi(1111, 1, 6).pixelate(5,989).blend(noise(77).modulateRotate(noise(888)).pixelate(122, 117).diff(osc(6))).blend(src(s0).diff(voronoi(7, .9)).pixelate(1,6)).modulateHue(src(s0).rotate(88),555).mult(noise(7777).rotate(8,.1)).modulateScale(osc(899),.1).brightness( 0.1).contrast(1.2).out()

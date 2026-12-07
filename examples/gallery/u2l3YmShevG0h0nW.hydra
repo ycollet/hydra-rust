@@ -1,0 +1,10 @@
+osc(50,.2,.7).modulateRotate(noise())
+	.modulateRotate(o1,.1)
+	.out()
+
+noise(4,.02).modulateRotate(noise(2,0))
+	.brightness(.5)
+	.pixelate()
+	.out(o1)
+
+render(o0)

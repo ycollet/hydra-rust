@@ -1,0 +1,36 @@
+// by Ritchse / Check out my library of functions for Hydra: https://github.com/ritchse/hydra-antlia
+//vars
+window.click = 0;
+//funcs
+window.mouseX = () => ((-mouse.x/window.innerWidth)+.5-.0135);
+window.mouseY = () => ((-mouse.y/window.innerHeight)+.5-.0253);
+//adding Listeners
+window.document.body.addEventListener('mousedown', function(){ click = 1; }, true);
+window.document.body.addEventListener('mouseup', function(){ click = 0 }, true);
+//img
+window.initImg = function(source,url,isVideo=false){
+var img = document.createElement('img');
+img.crossOrigin = "anonymous";
+img.src = url;
+img.onload = function() {
+source.init({ src: img, dynamic: isVideo });};
+}
+initImg(s0,'https://i.imgur.com/dm1N4dd.jpg')
+// Hydra code
+src(s0).scale(.9,.45).invert(()=>click).out(o1)
+solid()
+  .add(src(o0).modulateScale(o1,-.05),.97) // makes that circle permanent using total feedback (drawing, shows the 'drawing')
+// from now on every line will affect the drawing, and everything will be applied endlessly (given the feedback), 
+	//giving the different motions preceived
+  .modulateScale(osc(10).diff(o0),()=>mouseY()*-.2) // modulates what's been drawn
+  .add(o0,-.26) // feedbacks what's been drawn
+  .scale(1.02).modulate(o0,()=>mouseX()*-.05) // makes what's been drawn bigger, and self-modulates it (making it go towards the diagonals)
+  .add(o1,.2)
+  .out(o0) // outputs
+
+// Draw inside Hydra! Ctrl+Shift+H to hide code
+
+ hush() //to reset
+
+
+

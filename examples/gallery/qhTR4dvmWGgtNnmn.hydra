@@ -1,0 +1,36 @@
+render(o0)
+render(o1)
+render(o2)
+render(o3)
+
+scalar = 5
+
+//shape1
+shape(10,0.1)
+.mult(osc(6,0.25,1))
+  .modulateRepeatX(osc(10), 5.0, ({time}) => Math.sin(time) * 5)
+  .scale(1,0.5,0.09)
+  .out()
+
+//shape2
+shape(10,0.1)
+.mult(osc(4,0.25,1))
+  .modulateRepeatX(osc(10), 5.0, ({time}) => Math.cos(time) * 5)
+  .scale(1,0.5,0.01)
+  .out(o2)
+
+//shape3
+shape(10,0.1)
+.mult(osc(4,0.25,1))
+  .modulateRepeatX(osc(10), 5.0, ({time}) => Math.sin(time) * 5)
+  .scale(1,0.5,0.05)
+  .out(o1)
+
+//shape4
+shape(10,0.1)
+.mult(osc(6,0.25,1))
+  .modulateRepeatX(osc(10), 5.0, ({time}) => Math.cos(time) * 5)
+  .scale(1,0.5,0.01)
+  .out(o3)
+
+render()

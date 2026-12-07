@@ -1,0 +1,2 @@
+
+ shape(4).rotate(-45,2,3).color(1,0.6,2).pixelate().repeat(10,5).out(o0)

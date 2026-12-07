@@ -1,0 +1,8 @@
+osc(4, 0.1, 0.8)
+  .color(0.4,0.6, -1.1)
+	.colorama(0.01)
+  .rotate(-0.30, 0.1)
+  .pixelate(2, 20)
+  .modulate(noise(2), () => 1.5 * Math.sin(0.08 * time))
+  .modulate(o0,()=>Math.sin(time/100)+1)
+  .out(o0)

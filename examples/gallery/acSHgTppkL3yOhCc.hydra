@@ -1,0 +1,16 @@
+var k = 16
+var d = Math.PI/2/k
+shape(2,d,0).scrollY(d/2).rotate(Math.atan2(d,1))
+  .scrollY(-d/2-.5)
+  .kaleid(k).out(o0);
+
+src(o0).rotate(({time})=>(time%360)/2)
+  .out(o1);
+
+osc(32,0.3,1.2).posterize(3,1).kaleid(12)
+.scale(1,1,()=>window.innerWidth/window.innerHeight)
+.diff(o1).out(o2);
+
+
+
+render()

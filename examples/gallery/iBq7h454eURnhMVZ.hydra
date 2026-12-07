@@ -1,0 +1,15 @@
+solid().out()
+osc(100, 0.05, 9).color(9, 1, 1).add(noise(2.5,5,4)).out(o0);
+
+solid(1,0,0).out(o1)
+osc(100,0.05,0.8).color(7,7,8).rotate(0.05,01).pixelate(10,20).modulate(noise(2.5)).out(o1)
+
+
+solid(0,1,0).out(o2)
+osc(100,1,9).pixelate(10,20,30).add(voronoi()).out(o2)
+
+
+solid(0,0,1).out(o3)
+osc(18, 0.5,2).add(shape()).out(o3)
+
+render()

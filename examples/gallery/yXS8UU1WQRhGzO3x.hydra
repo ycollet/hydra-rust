@@ -1,0 +1,13 @@
+s0.initCam()
+src(o0)
+   .scrollX(0.002)
+  // .scale(0.02)
+   .layer(
+       src(s0).scale().repeat(1,
+  1).invert(-1).luma().invert().mult(shape(4,0.6
+,0).modulate(shape(4,0.8),0.9).repeat(1,1).diff(shape(4,0.6).scale(),0.9))
+  )
+    .luma(0.01)
+    .saturate()
+   .diff(osc(30,0.1,305).saturate(1.1))
+       .out()

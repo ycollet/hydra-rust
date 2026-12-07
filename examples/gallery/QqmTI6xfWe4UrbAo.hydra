@@ -1,0 +1,19 @@
+(async() => {
+    //Vorotrip
+ osc().diff(osc(()=>Math.ceil(1),.9,2))
+   .hue(8,0,90,1)
+	.contrast(.7)
+	
+	.modulatePixelate(voronoi(()=>Math.ceil(40).posterize(1),.09))
+	.diff(shape(7))
+
+	.modulateScale(osc(30,.03,3).scroll(5,-5,.01,.01))
+	.invert()
+
+
+   
+   
+   .out()
+
+
+})().catch(err=>log(err.message,"log-error"))

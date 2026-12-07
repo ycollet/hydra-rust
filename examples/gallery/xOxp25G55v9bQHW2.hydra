@@ -1,0 +1,11 @@
+x = osc(7,.16,.4)
+q = 10
+for(i=1;i<=q;i++)
+  x = x
+    	.diff(shape(32,.09*i,.1*i)
+              .modulateScale(src(o0)
+                             .rotate(Math.PI/4*i),1).color(1,1,i/q)
+              ,.04*i)
+x.color(-1.1)
+  .out()
+//by RITCHSE

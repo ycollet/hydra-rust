@@ -1,0 +1,21 @@
+
+scale=()=> Math.sin(time)
+
+ osc(30).out(o0)
+
+osc(10,0.1,[1,-2]
+    .smooth())
+
+.modulate(noise(0.2), scale)
+.modulate(o1,0.5)
+
+.out(o1)
+
+src(o1)
+  .modulateKaleid(src(o0))
+  .rotate( 200, 0.05)
+  .kaleid(5)
+.add(shape(5, 0.001, 1).color(0.7, 0.7, 0.7) )
+  .out(o3)
+
+render(o3)

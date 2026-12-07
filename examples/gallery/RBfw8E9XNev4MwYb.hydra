@@ -1,0 +1,25 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initImage("https://64.media.tumblr.com/ea69940ffd665d0509f03e90d15490de/6bca7949fbc789fb-4f/s2048x3072/3af7f4c16836d37a12aef2e7a88cba1d57447c03.jpg")
+osc(50).modulate(src(s0),1)
+.out(o0)
+
+s1.initVideo("https://va.media.tumblr.com/tumblr_tcmafh4vXS1b1w8bd_720.mp4")
+src(o1).scale(1).layer(src(s3).luma(0.3)).kaleid(5)
+.out(o1)
+
+s2.initVideo("https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2k1aWdqcW8zcXpyaXhlODMwcWhjbnBoOHdiNHNjc3h0YWYzOXpucSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/X7Bckr1JaJS1opWTzO/giphy.mp4")
+src(o2).scale(0,01).layer(src(s2).luma(0.1)).scrollY(0.8,0.8)
+.out(o2)
+
+
+s3.initVideo("https://va.media.tumblr.com/tumblr_tcm7efZ4pu1b1w8bd_720.mp4")
+src(o3).scale(1).layer(src(s3).luma(0.5))
+.out(o3)
+
+//hush()
+
+render()
+

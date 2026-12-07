@@ -1,0 +1,8 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initCam()
+src(s0)
+  .pixelate(1000)
+  //.invert()
+  .colorama(0.1)
+  //.modulate(voronoi())
+  .out()

@@ -1,0 +1,23 @@
+// Created by a.v.suals
+
+
+
+shape(2, 0.2, 0.1)
+	.scrollY(-0.3, 0.2)
+	.scrollX(-0.2, 0.2)
+	.rotate(-0.1, 0.1)
+	.diff(osc()
+		.thresh()
+		.hue(() => Math.cos(time)))
+	.modulateScale(o0)
+	.modulate(o0)
+	.out(o0)
+
+src(o0)
+	.blend(s0, 0.5)
+	.modulate(o0, 0.2)
+	.brightness(0.2)
+	.contrast(10)
+	.out(o1)
+
+render(o1)

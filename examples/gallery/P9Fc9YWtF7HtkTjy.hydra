@@ -1,0 +1,13 @@
+
+    let os1 = () =>
+    osc(5,.01,2).rotate(0,.1)
+    
+    let show = () =>
+    os1().modulate(os1().rotate(1).scale(-2)).modulate(noise(1)).modulate(os1().posterize(4))
+    .scrollY(1,.02).diff(os1()).kaleid().repeat(2,2).posterize(2).saturate(3)
+    .colorama([.36,.48,.17,.03,1.54].smooth().fast(.1))
+    .modulateScale(os1().blend(noise(5,.01),5).pixelate(16,9))
+    
+    show().diff(src(o0).thresh())
+    .mask(os1().diff(show().scroll(.0015,.0015)))
+    .out()

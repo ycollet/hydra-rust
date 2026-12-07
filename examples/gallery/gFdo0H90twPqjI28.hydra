@@ -1,0 +1,50 @@
+// be quiet
+// photo by daniel samama: frozen central park lake on medium film
+// @dnlsmm. instagr.am/dnlsmm.studio
+
+a.setBins(1)
+a.setCutoff(8)
+
+BLUR = 50
+B = .2
+X = (()=>a.fft[0]/5)
+XX = (()=>a.fft[0]/-8)
+
+
+s0.initImage("https://i.imgur.com/jxO39hH.png")
+
+src(s0).rotate(-.01)
+//   .scale(.9,(window.innerHeight/1000),(window.innerWidth/1000))
+.scrollX(()=>Math.sin(time/3)/100)
+.scrollY(()=>Math.sin(time/5)/100)
+
+  .out(o1)
+
+
+src(o1)
+.blend(src(o1).scrollX(()=>a.fft[0]/BLUR),B)
+.blend(src(o1).scrollX(()=>a.fft[0]/-BLUR),B)
+.blend(src(o1).scrollY(()=>a.fft[0]/BLUR),B)
+.blend(src(o1).scrollY(()=>a.fft[0]/-BLUR),B)
+.blend(src(o1).scrollX(()=>a.fft[0]/BLUR*2),B/2)
+.blend(src(o1).scrollX(()=>a.fft[0]/-BLUR*2),B/2)
+.blend(src(o1).scrollY(()=>a.fft[0]/BLUR*2),B/2)
+.blend(src(o1).scrollY(()=>a.fft[0]/-BLUR*2),B/2)
+.out(o2)
+
+
+src(o2)
+.modulateScrollY(src(o3),X)
+.scrollY(XX)
+.scale(()=>a.fft[0]/25+1)
+.out(o3)
+
+
+src(o3)
+.mult(shape(4,.98))
+
+
+
+.out()
+
+

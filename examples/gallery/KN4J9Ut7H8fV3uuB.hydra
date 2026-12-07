@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+
+osc(60,0,0.1).rotate(1.5,0.1).pixelate(3,40).mask(4,1.8).layer(2,1.1).modulate(20,3.1).color(1,0.2,1.1).scroll(40,3.1).add(solid(20,0.3))
+  .out()
+

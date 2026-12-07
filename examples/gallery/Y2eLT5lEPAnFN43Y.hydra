@@ -1,0 +1,4 @@
+
+ 
+ osc(12,1.3,22).mult(noise(1.7, -0.4).modulate(osc(2).color(0, 1, 2).rotate(1.75/2))).out(o1)
+osc(10, 0.01, 0).color(2, 0.7, 1).modulate(o1, 0).add(o1,1).modulatePixelate(o1,1,10).kaleid(4).modulate(noise(2,0.7)).out(o0)

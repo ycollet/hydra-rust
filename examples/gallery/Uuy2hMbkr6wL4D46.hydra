@@ -1,0 +1,9 @@
+osc().color(0.7, 0.3, 1).kaleid(99).out(o0)
+
+shape().out(o1)
+
+noise().color(0.7, 1, 1).add( shape().color(1, 0, 1) ).out(o3)
+
+osc().color(0.5, 1, 0.7).add( blend().color(1, 0.4, 0) ).out(o4)
+
+render(o45)

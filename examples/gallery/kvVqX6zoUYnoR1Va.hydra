@@ -1,0 +1,3 @@
+noise(128).thresh(.8)
+	.diff(src(o0).scale(.99).rotate(.01).brightness(-.0001))
+	.out()

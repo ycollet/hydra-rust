@@ -1,0 +1,23 @@
+
+ 
+ //Ángel Jara
+
+
+
+
+shape(3,0.05,0.5)
+.scrollX(()=>Math.sin(time)/5) 
+// [2,2.5,3.2,7.5,3.6,2]
+.scrollY(()=>Math.sin(time)/2.6) 
+         //[3,5,2.3,1.5,0.7,6.7]
+.luma()
+  .out(o1)
+
+src(o0)
+.scrollX(()=>Math.sin(time)/5) 
+.layer(o1)
+.modulate(shape())
+.color(1,()=>Math.sin(time),0)
+.modulate(osc(12,.2,0.3))
+//.kaleid(3)
+  .out()

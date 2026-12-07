@@ -1,0 +1,5 @@
+shape([3,7].smooth(),[0,1].smooth(),[0,1].reverse().smooth()).mult(shape([3,7].reverse().smooth(),[0,1].reverse().smooth(),[0,1].smooth())).diff(osc(10,0.5,300).diff(gradient(1)).diff(solid([0,0,0,0,1,1,1,1].smooth(),[0,0,1,1,0,0,1,1].smooth(),[0,1,0,1,0,1,0,1].smooth())).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).kaleid([3,7].smooth())).modulateKaleid(shape([3,7].smooth(),[0,1].smooth(),[0,1].reverse().smooth()),[3,7].smooth()).mult(gradient(1).luma([0,1/2].offset().smooth(1/4)).colorama(10).shift().invert([0,1].smooth())).modulateScrollY(osc(2).repeat([1,2].smooth(1/16).ease('sin'),[1,2].ease('sin').smooth(1/16)).scroll(()=>Math.sin(time),()=>Math.cos(time))).modulateScrollY(osc(3).repeat([3,1].ease('sin').smooth(1/8),[3,1].smooth(1/8).ease('sin')).scroll(()=>Math.cos(time)/2,()=>Math.sin(time)/2)).scale(1/4).add(o1,[1,0,0].smooth()).blend(o2,[0,1,0].smooth()).diff(o3,[0,0,1].smooth()).out(o0)
+src(o1).modulateHue(o0,10,10).colorama(10).out(o1)
+src(o2).blend(o0).modulateScale(o0,()=>Math.tan(time)).contrast(10).out(o2)
+src(o3).blend(o0).diff(o1).add(o2).modulateRotate(o0,()=>Math.tan(time)).out(o3)
+render()

@@ -1,0 +1,4 @@
+
+
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(200,-0.01245,1).pixelate(55).kaleid(()=>(Math.sin(time/2)*2+3)).out()

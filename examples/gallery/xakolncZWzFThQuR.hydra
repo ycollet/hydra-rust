@@ -1,0 +1,4 @@
+noise(7,777)
+.mult(osc(39))
+.mult(voronoi(3))
+.mult(osc(3).color(0.5,0,0.3)).out()

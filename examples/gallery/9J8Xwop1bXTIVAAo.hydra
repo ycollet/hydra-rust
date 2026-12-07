@@ -1,0 +1,14 @@
+//sapphic_bee 2026
+setResolution(250,250)
+speed=2
+hueOffset=1
+amountX=1
+amountY=1
+modOsc=2
+osc(12,0,()=>Math.sin(time*speed)/2+hueOffset)
+.kaleid(100)
+.kaleid(()=>(Math.sin(time/75)*12+15))
+.modulateKaleid(voronoi(50,0.3,0.3).kaleid(()=>Math.sin(time/500)+.5),1)
+.kaleid(6)
+.rotate(()=>(time/16)%360)
+.out()

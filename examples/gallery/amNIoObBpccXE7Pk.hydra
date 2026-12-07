@@ -1,0 +1,30 @@
+// Interplanetary
+// daniel samama
+// instagram.com/dnlsmm.studio
+
+
+A = window.innerHeight/window.innerWidth
+
+
+
+shape(4,.5,.2)
+  .modulatePixelate(noise())
+.modulateRotate(o0,.5).blend(o0,.5).contrast()
+.shift(()=>Math.sin(time/25),()=>Math.sin(time/5),()=>Math.sin(time/10))
+.hue(-.25)
+.blend(o0,.9)
+.mult(shape(300,.1).repeat(2,2).rotate(Math.PI/4).scale(1,A,1).scrollX(0,.02).color(1,.9,.5) .layer(shape(300,.4).repeat(1,1).rotate(Math.PI/3).scale(1,A,1).scrollX(0,.05).luma()))
+
+  .add(gradient(.1),.05)
+.add(shape(300,.05).repeat(20,20).scale(1,A,1).modulate(noise())
+     .mask(shape(300,.1).repeat(2,2).rotate(Math.PI/4).scale(1,A,1).scrollX(0,.02)
+           .layer(shape(300,.4).repeat(1,1).rotate(Math.PI/3).scale(1,A,1).scrollX(0,.05).luma())
+           .invert(1)),.5)
+
+.mult(shape(4,.95).repeatX(2))
+
+
+
+  .out()
+
+//hush()

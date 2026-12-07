@@ -1,0 +1,15 @@
+// techno-luminescence
+// @devonwho
+
+noise(10, 0.1)
+  .color(2.1, 0.12, 1)
+  .luma(0.1)
+  .diff(
+    noise(8, 0.5)
+    .color(0.1, 0.52, 1)
+    .luma(0.05))
+  .modulate(o0, 0.1)
+  .modulateScale(osc(10, 0, 1), 0.1)
+  .modulate(osc(20, 0.1, 1), 0.01)
+  .pixelate(80,80)
+.out();

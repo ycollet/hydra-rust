@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Rodrigo Velasco
+// https://yecto.github.io/
+
+osc(40, 0.1, 1)
+  .color(1, 0.5, 0.2)
+  .modulate(osc(10, 0.2, 0.8))
+  .kaleid(4)
+  .rotate(() => Math.sin(time) * 0.1)
+  .pixelate(8, 8)
+  .modulateScale(osc(4, 0.2, 0.5))
+  .out();
+

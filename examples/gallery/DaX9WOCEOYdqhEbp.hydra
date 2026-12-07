@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initImage("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASIAAACuCAMAAAClZfCTAAAAFVBMVEVbzvr1qbj///96yfH8p7T1prb5zdXCztQVAAABBElEQVR4nO3dwQmDAAAEwdMY+y85JexLhDBTwr4PbgMAAAAAAAAAAIDHfAi7CDsIEiWJkkRJoiRRkihJlCRKEiWJkkRJoiRRkihJlCRKEiWJkkRJoiRRkihJlCRKEiWJkkRJoiRRkihJlPYl7CbsJEiUJEoSJYmSREmiJFGSKEmUJEoSJYmSREmiJFGSKEmUJEoSJYmSREmiJFGSKEmUJEoSJYmSREmiJFGSKEmUDPmSOWgyKk4SJYmSREmiJFGSKEmUJEoSJYmSREmiJFGSKEmUJEoSJYmSREmiJFGSKEmUJEoSJYmSREmiJFGSKEmUnKIm17rp7fNjAAAAAAAAAAAA/tkP8mG+UfW+bzIAAAAASUVORK5CYII=")
+s1.initCam()
+s2.initScreen()
+
+src(s1)
+.blend(s0,0.5)
+.modulateRepeat(s1, 1, 2, 0.5, 0.5)
+.blend(s2,0.3)
+.contrast(5)
+.blend(s1,0.7)
+.out(o0)

@@ -1,0 +1,2 @@
+//@h1r010sh1
+osc().luma().modulateScale(shape(2).scale(3/2).repeatY(10),1/10).diff(gradient(1)).invert().out()

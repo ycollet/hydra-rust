@@ -1,0 +1,14 @@
+
+console.log("unrooted")
+s0.initCam()
+
+src(s0)
+	//.rotate(1,-1)
+	.modulate(noise(50, .5), .05)
+  	.scale(1)
+	.modulateRotate(noise(10,1),.2)
+	.color(.5,1,1)
+	.scale(1,-1)
+  	.out(o3)
+
+render(o3)

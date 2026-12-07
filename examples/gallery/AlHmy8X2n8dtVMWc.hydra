@@ -1,0 +1,16 @@
+
+ 
+ //Augusto Pelo Pasquare @augustopelo
+
+shape(250,0.3).rotate(0.2,0.3).thresh().add(gradient(1),0.1).scrollX(0.3).scrollY(0.3)
+.diff(shape(250,0.3).rotate(0.3,0.2).thresh().add(gradient(1),0.1).scrollX(0.1).scrollY(0.1))
+.diff(shape(250,0.3).rotate(0.7,0.1).thresh().add(gradient(1),0.1).scrollX(0.1).scrollY(-0.1))
+.diff(shape(250,0.3).rotate(1,1).thresh().add(gradient(1),0.1).scrollX(-0.3).scrollY(-0.3))
+.diff(shape(250,0.3).rotate(0.4,0.5).thresh().add(gradient(1),0.1).scrollX(-0.3).scrollY(0.3))
+.diff(shape(250,0.3).rotate(0.5,0.4).thresh().add(gradient(1),0.1).scrollX(-0.1).scrollY(0.1))
+.diff(shape(250,0.3).rotate(0.8,0.2).thresh().add(gradient(1),0.1).scrollX(0.3).scrollY(-0.3))
+
+.mult(osc(25,0.1).scrollX(-0.5).color(1,0,0).kaleid(25).diff(voronoi(20,0.2,20)))
+
+  .out(o0)
+

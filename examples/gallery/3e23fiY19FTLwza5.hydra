@@ -1,0 +1,1 @@
+shape([3,7].smooth(),[0,1].smooth(),[1,0].smooth()).kaleid([3,7].smooth()).modulateKaleid(shape([3,7].smooth(),[1,0].smooth(),[0,1].smooth()),[3,7].smooth()).modulateRotate(shape([3,7].smooth(),[0,1].smooth(),[1,0].smooth()),()=>Math.tan(time)).blend(noise(1).thresh().diff(shape(360,[1,0].smooth(),[0,1].smooth()).repeat(2,2))).mult(voronoi(20,1,20),[0,1].smooth().fast(1/4)).out()

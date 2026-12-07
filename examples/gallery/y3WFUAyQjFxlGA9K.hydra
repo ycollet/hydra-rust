@@ -1,0 +1,9 @@
+
+ 
+ // @rayitodesombra & @mandarinagalactica
+
+n = 7
+a = () => shape(4,0.3,0.2).modulate(noise(2.2,1,2,2,5)) .repeat(n,n)  
+a().add(a().scrollX(0.5/n).scrollY(0.5/n),1).rotate(0.2,0.1).scale(() => Math.PI/4).color(6,0,1)
+
+.out()

@@ -1,0 +1,10 @@
+
+
+
+
+osc(10, 1, 2).mult(shape(2.4)).out(o1)
+
+osc(10, 1, 4).mult(gradient(4)).out(o2)
+
+src(o0).scale(0.4).rotate(1.8, 0.7)
+  .blend(o1,0.56).out()

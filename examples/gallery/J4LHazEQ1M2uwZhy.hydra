@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(8, 0.2, 0.9).kaleid(30).rotate (9,1).out()
+
+vidRecorder.start()
+vidRecorder.stop()

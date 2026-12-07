@@ -1,0 +1,63 @@
+hush()
+s0.initCam()
+src(s0).out()
+s0.initCam()
+
+src(o0)
+  .scale(0.95)
+  .blend(src(s0), 0.4)
+  .out()
+// 1. Inicializamos la cámara
+s0.initCam()
+// 1. Inicializamos la cámara
+s0.initCam()
+
+// 2. Configuramos el efecto de aceite espeso
+src(s0)
+  // Aumentamos el brillo y contraste inicial para endurecer la imagen de la cámara
+  .contrast(2)
+  .brightness(0.1)
+
+  // 3. Iniciamos el Bucle de Feedback
+  .blend(o0, () => Math.sin(time * 0.5) * 0.4 + 0.5) // Blend que pulsa lentamente
+
+  // 4. El "motor" del efecto de aceite:
+  // Al escalar y rotar levemente el feedback, generamos el arrastre viscoso.
+  .scale(0.99)
+  .rotate(0.005)
+
+  // 5. Funciones clave para el look aceitoso y psicodélico
+  .pixelate(150, 150) // Crea bloques de color tipo pintura
+  .posterize(4)       // Reduce la paleta a colores planos e intensos
+
+  // 6. Aplicamos un tinte de color que cambia lentamente
+  .shift(0.06, 0.9, 0.5)
+
+  .out()
+// 1. Inicializamos la cámara web
+s0.initCam()
+
+// 2. Activamos el análisis de audio y ajustamos la sensibilidad (opcional)
+a.show() // Esto te muestra las barras de audio abajo a la derecha para ver si detecta sonido
+a.setCutoff(2) // Ajusta el umbral de sensibilidad de los graves
+
+// 3. Efecto de aceite reactivo a la música
+src(s0)
+  .contrast(2)
+  .brightness(0.1)
+  
+  // Usamos el ritmo (graves / bass) para que el feedback "respire" con la música
+  .blend(o0, () => a.fft[0] * 0.8 + 0.2) 
+
+  // El zoom y la rotación ahora responden a los golpes de la música
+  .scale(() => 0.98 + a.fft[1] * 0.02)
+  .rotate(() => a.fft[2] * 0.01)
+
+  // Look de aceite / pintura espesa
+  .pixelate(150, 150)
+  .posterize(4)
+  .shift(0.01, 0.3, 0.5)
+  
+  .out()
+
+

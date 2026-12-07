@@ -1,0 +1,47 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Cellular & Blobular
+// by Mahalia H-R
+// IG: mm_hr_
+speed = 0.3;
+shape(20, 0.346, 0.3)
+	.color(0.5, 0.8, 28.023)
+	.scale(() => Math.sin(time) + 1 * 2)
+	.repeat(() => Math.sin(time) * 10)
+	.modulateRotate(o0)
+	.scale(() => Math.sin(time) + 0.19 * 1.5)
+	.modulate(noise(2, 2))
+	.rotate(1, .2)
+	.out(o0);
+// .invert(2.4)
+osc(0.5, 1.25)
+	.mult(shape(1, 0.09)
+		.rotate(1.5))
+	.diff(gradient())
+	.add(shape(2, 2)
+		.blend(gradient(1)))
+	.modulate(noise()
+		.modulate(noise()
+			.scrollY(1.178, 0.0625)))
+	.blend(o0)
+	.color(1, -0.5, 45)
+	.out();
+noise(2)
+	.modulate(o0, () => a.fft[1] * 0.01)
+	.out();
+// listening to the 2nd band
+// amount of bins (bands) to separate the audio spectrum
+a.setBins(5);
+noise(2)
+	.modulate(o0, () => a.fft[1] * .5)
+	.out();
+// listening to the 2nd band
+// audio reactivity smoothness from 0 to 1, uses linear interpolation
+a.setSmooth(.8);
+// loudness upper limit (maps to 0)
+a.setScale(8);
+// loudness from which to start listening to (maps to 0)
+a.setCutoff(0.1);
+// show what hydra's listening to
+a.show();
+// a.hide()
+render(o0);

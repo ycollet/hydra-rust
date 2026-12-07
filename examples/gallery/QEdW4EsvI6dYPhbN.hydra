@@ -1,0 +1,7 @@
+(async() => {
+    
+osc(50,0.04,0.3).rotate(1.5)
+  .layer(shape(3,0.2,0.4).rotate(({time})=>(time%360)/9).luma())
+  .diff(shape(3,0.3,0.3).rotate(({time})=>(time%360)/(-5)))
+  .out(o0)
+})().catch(err=>log(err.message,"log-error"))

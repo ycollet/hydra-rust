@@ -1,0 +1,5 @@
+
+await import("https://unpkg.com/three@0.163.0/build/three.module.js")
+osc(8,-0.5, 1).color(-.5, -.5, -1.5).blend(o0).rotate(-0.7, -0.1).modulate(shape(7).rotate(0.5, 0.5).scale(2).repeatX(2, 2).modulate(o0, () => mouse.x * 0.0005).repeatY(2, 2)).out(o0)
+.noise (638272637272) .contrast(9) .render(676767)
+

@@ -1,0 +1,11 @@
+gradient([0.8]).hue(0.2).repeatY(4.0, 2.0).color(-0.75,0.35,-0.75)
+.scale( ({time})=>Math.sin(time/5)*1.5 )
+.kaleid(16)
+.diff(noise(8,0.75,7))
+.luma(0.55,0.0000001)
+
+
+
+
+
+.out(o0)

@@ -1,0 +1,19 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+shape(0.1)
+	.thresh(0.7, () => Math.random() * 0.2)
+	.color(1, .4)
+	.hue(()=> Math.cos(time))
+	.modulateKaleid(osc(1,0.8,10),5)
+	.modulateKaleid(osc(1,0.8,10),5)
+	.modulate(osc(15, .5))
+	.scale(.3)
+
+
+
+.out(o0)
+
+
+

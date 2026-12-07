@@ -1,0 +1,24 @@
+osc(160,0).thresh(.9)
+  .modulateScale(gradient().g().repeatY(3).posterize(4,1),1,.1)
+  .modulate(
+  osc(10,0).mult(gradient().g().repeatY(3).posterize(4,1)).color(0,1),.2)
+  .modulate(noise(9,0).pixelate(3,3),1)
+  .mask(
+  shape(4,.9,0).invert().repeat(3,3))
+.layer(
+osc(160,0).thresh(.9)
+  .modulateScale(gradient().g().repeatY(2).posterize(4,1),1,.1)
+  .modulate(
+  osc(10,0.1).mult(gradient().g().repeatY(2).posterize(4,1)).color(0,1),.2)
+  .modulate(noise(19,0).pixelate(3,3),1)
+  .mask(
+  noise(14,0.1).pixelate(3,3).thresh(0,0).mult(shape(4,.9,0).repeat(3,3)))
+).layer(
+osc(360,0).rotate(Math.PI/2).thresh(.9)
+  .mask(noise(16,0.1).thresh(0)).mask(
+  noise(9,0.1).pixelate(3,3).thresh(0,0).mult(shape(4,.9,0).repeat(3,3)))
+).layer(
+noise(16,0.1).thresh(0).diff(noise(16,0.1).thresh(0.1))
+  .mask(
+  noise(10,0.1).pixelate(3,3).thresh(0.2,0).mult(shape(4,.9,0).repeat(3,3))))
+  .scale(1,9/16).out()

@@ -1,0 +1,38 @@
+
+//@ferdoropeza
+
+solid()
+.rotate(1.9,0.03)
+.layer(osc(160,0.01).rotate(Math.PI/2)
+  .thresh(0.95,0.03).modulate(
+  osc(50,0).rotate(0.5).modulate(osc(6,0),0.5).thresh(0.7,0.2),0.02)
+  .scale(0.75).mask(shape(4,0.75,0))
+  .rotate(.3)
+  )
+.modulateScale(gradient().g(7).diff(
+    shape(100, 0.29, 0.34)
+      .scale(2.1, 0.6)
+      .r()
+      .scale(1.4,1,2)
+      .kaleid(3)
+      .mult(
+        noise(3, 0.03)
+          .brightness(4)
+          .mult(
+            osc(
+              9,
+              0.09,
+              () => 0.2 * Math.sin(time * 3) + 0.5
+            ).color(-0.5, 0.5, 0.5)
+          )
+      )
+  ))
+.modulateScale(
+    gradient()
+      .scale(1, 0.6)
+      .g(),
+    1,
+    1,
+    () => (time * 1) % 2
+  )
+.out()

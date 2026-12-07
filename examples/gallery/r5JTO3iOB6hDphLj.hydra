@@ -1,0 +1,6 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+gradient().repeat(30).kaleid([3,4,5,6].fast(0.1))
+  .modulateScale(osc(4,-0.5,0).kaleid(100).scale(0.1),15,5).posterize(10).rotate( () => time%360).shape(3,0.5,0.001)
+  .out(o0)

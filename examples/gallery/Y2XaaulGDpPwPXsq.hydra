@@ -1,0 +1,9 @@
+
+//s0.initCam()
+//s1.initScreen()
+//s2.initScreen()
+
+src(s1)
+.add(s2,1)
+.kaleid(3)
+.out()

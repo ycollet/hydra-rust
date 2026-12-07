@@ -1,0 +1,20 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+bpm = 85
+arr = [2.6, 2.8, 3.1, 4.5, 4.9, 4.3, 3.7, 2.9]
+
+shape(arr.ease('linear')
+		.fast(.25))
+	.sub(osc(3.1, 1., .9)
+		.modulate(noise(9)
+			.modulateRotate(src(o0)
+				.modulate(noise(Math.sin(time) * 20)))))
+	.rotate(0, .1)
+	.sub(src(o0).scale(.9).hue(()=>time).modulateRotate(o0,.2).rotate(0,-.5).modulate(src(o0).color(-1,-1,-1).scrollY(0,.4).scrollX(0,-.2)),[.2,.6,.4,.7].ease('linear')).sub(o1).modulateRotate(o1).modulate(o0).modulate(noise(.2)).blend(o0).blend(o0).blend(o0)
+	.blend(o0).out()
+
+
+osc([5,22,13,4],[.1,.2,1.2],[.4,0,-.4,2.1].fast(2)).colorama(arr).mask(osc().rotate(Math.PI*.5).modulate(o1)).blend(o1).blend(o1).out(o1)
+
+
+render(o0)

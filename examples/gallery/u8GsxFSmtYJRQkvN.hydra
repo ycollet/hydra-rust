@@ -1,0 +1,17 @@
+
+/* "En la oscuridad total, la poesía sigue ahí, y está ahí para ti".
+(Abbas Kiarostami)*/
+
+//@ferdoropeza
+
+s0.initVideo("https://64.media.tumblr.com/ca791e51f6034377f85e6ecf6903cb68/tumblr_nr5n1yVQVZ1un9ehlo3_540.mp4");
+src(s0)
+.layer(src(s0).luma(0.4,0.3).saturate(6).thresh(0.8,0.2).invert())
+.blend(o0, 0.75) 
+.modulate(o0, 0.01)
+.modulateScale(o0,0.2)
+.color(-0.7,1,1)
+.shift(0.1,0,0)
+.luma(0.1,0.2)
+.blend(o0,0.7)
+.out()

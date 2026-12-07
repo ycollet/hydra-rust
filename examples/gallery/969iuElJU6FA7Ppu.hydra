@@ -1,0 +1,21 @@
+// Crystal Ice Theater
+// By PLN
+
+voronoi(50,32)
+  .layer(src(o0).repeatY(8), 1)
+  .mult(
+  	osc([...Array(15).keys()].concat([...Array(15).keys()].reverse())
+        .map(x => 0.125*x + 0.95)
+        .fast(16)
+        ,0,1)
+  		.luma(0.5,0.03)
+  )
+  .blend(src(o0)
+        .scale(() => 0.25)
+        .pixelate(512)
+//    ,0.425)
+   ,[0.1,0.2,0.3,0.4,0.5,0.6,0.5,0.4,0.3,0.2].fast(4))
+//   .mask(shape(5,0.75,0.1)) // Pentagon
+  .mask(shape(50,0.85,0.4)) // Round focus
+  .brightness(0.05)
+  .out()

@@ -1,0 +1,24 @@
+(async() => {
+    // variation by cymatiste
+// on this cool sketch
+// by Zach Krall: https://hydra.ojack.xyz/?sketch_id=example_11
+// http://zachkrall.online/
+
+osc(10, 0.09, 300)
+.color(0.9, 0.7, 0.5)
+.diff(
+ osc(()=>50+30*Math.sin(time*0.1).rotate(-Math.PI/2), 0.03, 100)
+ .rotate(()=>time*0.005)
+ .pixelate(()=>60+58*Math.sin(time*0.05),()=>60+58*Math.cos(time*0.05))
+)
+.scrollX(10)
+.colorama()
+.luma()
+.scale(()=>0.5+0.25*Math.sin(time*0.001))
+.modulate(osc(1, -0.9, 300))
+.modulate(noise(1,0.01))
+.rotate(()=>time*0.005)
+.scale(2)
+.out()
+
+})().catch(err=>log(err.message,"log-error"))

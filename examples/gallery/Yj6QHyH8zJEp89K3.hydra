@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//three b&w oscillators, for each rgb channel are offseted randomly and by a noise
+//each run changes
+rn=()=>Math.random()
+
+setInterval(()=>{
+solid()
+.add(osc(Math.PI*2,.5).modulate(solid(.25,0),rn()).color(1,0,0).hue(rn()/8)
+     .modulate(noise(.5,.075).modulate(solid(rn(),rn()),width),1)
+    .scale(1,1+rn(),1+rn(),rn(),rn()))
+.add(osc(Math.PI*2,.5).modulate(solid(.25,0),rn()).color(0,1,0).hue(rn()/8)
+     .modulate(noise(.5,.075).modulate(solid(rn(),rn()),width),1)
+    .scale(1,1+rn(),1+rn(),rn(),rn()))
+.add(osc(Math.PI*2,.5).modulate(solid(.25,0),rn()).color(0,0,1).hue(rn()/8)
+     .modulate(noise(.5,.075).modulate(solid(rn(),rn()),width),1)
+    .scale(1,1+rn(),1+rn(),rn(),rn()))
+.out()
+},250)

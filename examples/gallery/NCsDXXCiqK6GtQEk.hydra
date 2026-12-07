@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+osc([22,5,30,14].fast(10)).out(4)
+ osc(85, 86, 7).color(0.30,0.50,0.50).out(o0)
+ 
+ 
+ 
+ 

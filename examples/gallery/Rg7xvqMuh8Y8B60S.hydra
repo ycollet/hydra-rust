@@ -1,0 +1,34 @@
+// Goaty
+//STROBE WARNING
+//Using mostly demo code
+
+var blue_elec = gradient(10).r().repeat(100,1).scrollX(0,0.001).color(1,0,3)
+var rot = osc(2, 0.1, 10)
+var voronoi1 = voronoi(10, 0.2 , 0.8)
+
+var stepping_strobe = voronoi1.
+blend(blue_elec).
+scale(2,[1,5,7,9]).
+scrollY(10, ({time}) => Math.tan(time*0.05)*0.0005 +10 ).
+scrollX(10, ({time}) => Math.cos(time*0.05)*0.0005 -1).
+//rotate(({time}) => time%360 * Math.sin(time/10)*0.001).
+//modulate(src(o0).kaleid(5).repeat(5)).
+modulate(noise(10,0.1))
+
+var neon_candy = src(o1).
+modulate(src(stepping_strobe).
+         rotate(({time}) => time%360 * Math.sin(time/10)*0.001).
+         pixelate(100)).
+modulateRotate(shape(99,0.3,0.5),0.1)
+
+s0.initCam(0)
+var cam = src(s0)
+stepping_strobe.out(o0)
+
+stepping_strobe.modulate(cam).out(o3)
+blue_elec.out(o1)
+neon_candy.out(o2)
+
+//
+
+render()

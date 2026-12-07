@@ -1,0 +1,23 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+// base layer
+let base = osc(4, 1.5, 0.6)              // lower frequency & speed
+  .color(1, 0.6, 25)
+  .rotate(40, 0.4)                       // slower rotation
+  .pixelate(20, 10);
+
+// moving modulation layer
+let modLayer = osc(20, 0.01).rotate(0, -0.005);  // slower oscillation & rotation
+
+// feedback and kaleidoscope
+base
+  .mult(modLayer)
+  .modulateRotate(osc(10, 0), () => 0.03 + mouse.x * 0.001) // gentler modulation
+  .blend(src(o0).scale(1.003).rotate(0.0008), 0.18)         // slower feedback drift
+  .kaleid(6)
+  .out(o0)
+
+
+
+

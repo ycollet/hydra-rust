@@ -1,0 +1,5 @@
+
+ 
+ // Mousi
+
+osc(2,1,8).colorama(5).modulate(noise(),[50,2,120,18].fast(50)).out()

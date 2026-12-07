@@ -1,0 +1,8 @@
+s0.initVideo("https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExejVqbnVqeWdma216d2pheDBrdDRqOGwwaXlhODBoM3Z4dnA2bzF3NSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/oZaVNTws4nyly3vwq9/giphy.mp4")
+
+src(s0)
+.hue(0.7)
+.pixelate(600.500)
+.repeat(6,7)
+.saturate(40)
+.out()

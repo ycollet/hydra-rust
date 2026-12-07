@@ -1,0 +1,34 @@
+//by @cy2
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-color.js")
+
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-softpattern.js")
+
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-pattern.js")
+spiral(2,6,0.2).rotate(0,0.2).diff(concentric(99,0.4,0.4)).modulate(o1,0.03).modulate(o1,0.03).modulate(o1,0.03).colcross(src(o2)).add(solid(0.5,0.5,0.5),0.5).kaleid(29).diff(sdfmove().repeat(1).scale(0.2)).blend(phasenoise(0.3,0.5,2),0.6).modulateKaleid(solid(1),1).scrollX(0,0.3).scale("pow(abs(length(st-0.5)-0.5),-0.3)*0.5").blend(src(o0).scale(0.5)).out(o0)
+osc(50,0.05,2).kaleid(999).modulate(o1,0.01).modulate(o1,0.005).modulate(o1,0.005).modulate(o1,0.005).modulate(o1,0.005).add(o1,0.9).out(o1)
+blinking(5).add(blinking(10).add(blinking(30))).out(o2)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

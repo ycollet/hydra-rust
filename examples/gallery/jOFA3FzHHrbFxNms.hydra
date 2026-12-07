@@ -1,0 +1,7 @@
+//s2.initScreen()
+//@kardaver2
+src(s1).scrollX(0,.1)
+  .modulateKaleid(src(s1).scale(()=>Math.abs(Math.tan(time))+.1),2).scale(.8)
+.diff(src(s2).repeat(2))
+  .out()
+

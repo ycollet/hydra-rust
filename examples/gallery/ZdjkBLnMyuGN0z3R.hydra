@@ -1,0 +1,67 @@
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/transcoded/6/63/Dancing_Mvi3175.ogv/Dancing_Mvi3175.ogv.480p.vp9.webm?download")
+
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/a/a8/Casa_hist%C3%B3rica_de_Abbasi%2C_Kashan%2C_Ir%C3%A1n%2C_2016-09-19%2C_DD_75.jpg")
+
+
+
+
+src(s0)
+.scroll(0.0001,0.01)
+  .rotate(()=>a.fft[7]*0.4+.8)
+  .modulateScrollX(osc([10],0.1,8))
+//                    .thresh(0.5)
+//   ,0.99)
+//   .pixelate(4,8)
+ .scale(()=>Math.sin(time)*1 + 1.4)
+.kaleid(8)
+// .scrollX(1,0.1)
+.layer(
+src(s0)
+  .mask(shape(4,()=>.0)
+)
+  .repeat(2).scale(()=>a.fft[7]*4+1)
+       )
+// .modulateRepeatX(osc(40), 0.1, ({time}) =>Math.sin(time) * 4)
+.kaleid([10,5])
+// .scrollX(0.001,0.01)
+.rotate(1,8)
+// .modulateRotate(noise(8),)
+//   .colorama(8.09)
+// .modulate(o0,0.01)
+  .out(o0)
+
+hush()
+
+// .odulatePixelate(noise(30).pixelate(8,8),1024,8)
+
+
+
+src(s0)
+.scroll(0.0001,0.01)
+  .rotate(()=>a.fft[7]*0.4+.8)
+//   .modulateScrollX(osc([10],0.1,8))
+//                    .thresh(0.5)
+//   ,0.99)
+//   .pixelate(4,8)
+ .scale(()=>Math.sin(time)+14 /12)
+.kaleid(8)
+// .scrollX(1,0.1)
+.layer(
+src(s0)
+  .mask(shape(4,()=>.2)
+             .scale(1,8/1/([1]))
+         .modulateKaleid(osc(4).rotate(0,1),2.8)
+//         .scrollX(0.2,0.1).scrollY(0.1,0.5).pixelate(80,8).luma(0.1).color(1,1,1)
+)
+//   .repeat(8,8)
+//   .scale(()=>a.fft[7]*0.2+1)
+       )
+// .modulateRepeatX(osc(4), 0.1, ({time}) =>Math.sin(time) * 4)
+//   .luma(0.1)
+// .kaleid([10,50,5])
+// .rotate(1,0.5)
+// .modulateRotate(osc(()=>a.fft[4]*4+.8,1,1),0.1)
+//   .colorama(8.09)
+// .modulate(o0,0.01)
+  .out(o0)
+

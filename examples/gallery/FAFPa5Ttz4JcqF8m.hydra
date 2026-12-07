@@ -1,0 +1,13 @@
+shape(2, 1).scale(1, innerHeight/innerWidth, 0.1)
+.repeat(4,4, [0.5, 0].ease().fast(0.1), [0, 0.5].ease().fast(0.1))
+.rotate(()=>time/6)
+.mult(osc(1, 1,2))
+.layer(src(o0).scrollY(-0.00001, [0.00001, -0.00005, -0.00001].smooth().fast(0.1)).luma(0.2)) //velocidade da queda
+.blend(src(o0).saturate(1.01).colorama([0.001, 0.005]), [0.9, 0.2].fast(0.2))
+//.pixelate(30, 30) //gerador de paleta de cores
+.modulate(voronoi(), 0.001)
+.brightness(-0.00001) //numeros muito baixos
+.scale(1.01)
+.out()
+
+speed = 1

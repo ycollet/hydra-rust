@@ -1,0 +1,10 @@
+(async() => {
+    noise(200,.1).modulate(noise(),.06).rotate(3.5,.09).out()
+osc(120,.2,.03).diff([1,.3,.2]).add(noise(333,.4)).rotate(3.3,.002).out()
+src(o1).modulateHue(osc(2,2,.09),4).out()
+src(o2).scrollX(.01,.06).out()
+src(o1).add(noise(20,.5)).diff([.2,.3,.2]).brightness(-.09,-.3).modulateRotate(osc(1,.4,.2)).scrollX(.002,.01).scale(.3,.9).modulateScale(osc(100,.01,.1)).out()
+src(o1).kaleid(.01,100).pattern = () => osc(200, 0).kaleid(200).scale(1, 0.4).out()
+
+
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// 3.3
+// by ΔNDR0M3DΔ
+// https://www.instagram.com/androm3_da/
+
+osc(45, .75, .2)
+  .sub(noise(() => a.fft[1] * 10 , ()=> a.fft[0] * 20))
+  .saturate( () => Math.sin(time) * 10 )
+  //.luma(0.5,0.1)
+  .hue(()=> a.fft[0])
+  .kaleid(50).kaleid(6).kaleid([6,7,9])
+  .scale(()=>a.fft[0])
+  .scrollX(.3, .25)
+  	.out()

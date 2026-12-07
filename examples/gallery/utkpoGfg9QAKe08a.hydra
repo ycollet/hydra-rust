@@ -1,0 +1,8 @@
+(async() => {
+    // Podemos rotar la fuente con el código "rotate()"
+osc().rotate(-2.5, 1).out(o0) //el segundo valor le otorga movimiento
+osc().rotate(2.5).out(o1)
+osc().rotate(3).out(o2)
+osc().rotate(4).out(o3)
+render()
+})().catch(err=>log(err.message,"log-error"))

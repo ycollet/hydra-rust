@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(3, 0.5,20)
+.rotate(3, -0.9)
+.colorama([0.9, 3, 6, 9.99])
+.out()

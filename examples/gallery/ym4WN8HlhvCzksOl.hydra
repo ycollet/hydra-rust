@@ -1,0 +1,6 @@
+shape(60,0.003,0.7).rotate(Math.PI/2).out(o3)
+osc(12,0.1,3.4).modulateRotate(o3,-3).colorama(0.042)
+.hue(0.1).mask(src(o3).scale(1.5))
+.modulate(noise(2).shift(0.15))
+
+.out()

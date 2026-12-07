@@ -1,0 +1,21 @@
+// Ángel Jara
+p1 = new P5()
+p1.textSize(width / 12)
+p1.textAlign(p1.CENTER,p1.CENTER)
+let c = 
+    p1.color(p1.frameCount*128,p1.frameCount*128,p1.frameCount*128)
+p1.fill(c)
+p1.text('hola Mundo',750,200)
+p1.hide()
+s0.init({src: p1.canvas})
+src(s0)
+.modulate(osc(3))
+.out(o2)
+solid(0.8,0.5,[0,0.5,0.2,0.4,1,2].smooth(1)).mask(shape(12,4)).kaleid(4).scale(0.1).modulateScale(osc(32,0.2)).diff(solid(0.8,[0,0.5,0.2,0.4,1,2].smooth(1),1).mask(shape(12,3)).layer(o2).kaleid(4).scale(0.1).modulateScale(osc(32,0.2)) ).kaleid(4).repeat().out(o1)
+src(o0).layer(o1).scrollY(time)
+.blend(o2)
+.rotate(Math.PI/6,1/6).modulateScale(osc(12,0.2)) .pixelate([100,200,150,60,20],[100,200,150,60,20])
+.modulateScale(noise(6,0.5))
+.layer(o2)
+.out()
+  

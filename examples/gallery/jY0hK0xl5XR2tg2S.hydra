@@ -1,0 +1,75 @@
+// Inicia el micrófono
+a.show()
+a.setBins(4)
+a.setSmooth(0.8)
+a.setCutoff(2)
+
+// Define niveles de audio
+bajo = () => a.fft[0]
+medio = () => a.fft[1]
+alto = () => a.fft[2]
+explosivo = () => a.fft[3]
+
+// Selecciona un color reactivo al sonido
+colorSelector = () => {
+  if (explosivo() > 0.6) {
+    return [Math.random(), 0, 0]  // rojo
+  } else if (alto() > 0.4) {
+    return [0, 0, Math.random()]  // azul
+  } else if (medio() > 0.3) {
+    return [0, Math.random(), 0]  // verde
+  } else {
+    return [Math.random(), Math.random(), Math.random()]  // colores locos
+  }
+}
+
+// Fondo 1: Noise dinámico
+fondo1 = () =>
+  noise(3, 0.4)
+    .colorama(0.8)
+    .rotate(0.1)
+    .brightness(() => bajo() * 0.6)
+
+// Fondo 2: Voronoi espacial
+fondo2 = () =>
+  voronoi(8, 0.4)
+    .color(0.3, 0.6, 1)
+    .brightness(() => medio() * 0.5)
+    .scrollY(() => time * 0.05)
+
+// Fondo 3: Oscilador psicodélico
+fondo3 = () =>
+  osc(10, 0.1, 1.2)
+    .kaleid(5)
+    .color(1, 0.3, 0.8)
+    .modulate(noise(3).rotate(1), 0.2)
+
+// Fondo 4: Gradiente que gira
+fondo4 = () =>
+  gradient()
+    .rotate(() => time * 0.05)
+    .colorama(() => Math.sin(time * 0.3))
+
+// Selector de fondo según nivel de audio
+selectorFondo = () => {
+  if (explosivo() > 0.6) {
+    return fondo3()
+  } else if (alto() > 0.4) {
+    return fondo2()
+  } else if (medio() > 0.3) {
+    return fondo1()
+  } else {
+    return fondo4()
+  }
+}
+
+// Forma central que reacciona al sonido
+shape(6, () => 0.3 + alto() * 0.5, () => 0.2 + medio() * 0.3)
+  .color(() => colorSelector()[0], () => colorSelector()[1], () => colorSelector()[2])
+  .repeat(() => 1 + bajo() * 5, () => 1 + medio() * 3)
+  .rotate(() => time * 0.1)
+  .blend(
+    selectorFondo(),
+    0.4
+  )
+  .out()

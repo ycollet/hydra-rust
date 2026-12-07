@@ -1,0 +1,14 @@
+osc(5,0.5,2).mult(shape(1.5))
+	.rotate(3)
+  .out(o1)
+
+
+src(o0)
+	.modulate(o0,0.09)
+      .rotate(1.5)
+      .scale(1.04)
+  .blend(o1,0.1)
+.out()
+
+
+

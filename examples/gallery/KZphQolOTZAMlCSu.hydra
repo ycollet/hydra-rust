@@ -1,0 +1,6 @@
+(async() => {
+    osc(40,0.21,2).out(o0)
+noise(7,0.24).blend(o1,-0.33).out(o1)
+osc(3,0.013,2).modulatePixelate(noise(2.04,0.31)).modulate(src(o1).add(solid(1,1.7),-0.05),0.4).blend(o2,0.015).out(o3)
+render()
+})().catch(err=>log(err.message,"log-error"))

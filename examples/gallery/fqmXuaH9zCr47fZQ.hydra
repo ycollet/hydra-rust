@@ -1,0 +1,27 @@
+osc()
+  .modulateScale(o1, 0.04)
+  .blend(o0)
+  .modulateRotate(o0)
+  .add(osc())
+  .diff(osc())
+  .out(o0);
+osc()
+  .modulate(o0, 0.03)
+  .mask(osc())
+  .blend(o0)
+  .modulateRotate(osc())
+  .mask(osc())
+  .modulateScale(osc())
+  .modulate(o1, 0.02)
+  .diff(o1)
+  .modulateScale(osc())
+  //.modulate(o1)
+  .blend(o2)
+  .out(o1);
+src(o1)
+  .layer(src(o1).luma(0.22).colorama(0.2666))
+  .blend(o1)
+  .saturate(1.3)
+  .contrast(1.1)
+  .out(o2);
+render(o2);

@@ -1,0 +1,7 @@
+
+bpm = 120
+voronoi(10, 3, .5)
+  .color([1, 0].smooth(), [0, 1].smooth(), [1, 0].smooth())
+  .posterize( 5 , 0.5 )
+  .modulateScale(osc(10), .5)
+  .out(o0)

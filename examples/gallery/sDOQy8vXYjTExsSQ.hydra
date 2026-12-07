@@ -1,0 +1,7 @@
+render(o3)
+
+shape(4).scale(()=>a.fft[2],1000).repeat(1,5).out(o0)
+osc(20,-.25).out(o1)
+src(o0).modulate(o1,.4).invert(1).modulateScale(o1).out(o3)
+
+

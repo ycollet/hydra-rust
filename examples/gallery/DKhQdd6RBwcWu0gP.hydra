@@ -1,0 +1,3 @@
+//Smooth
+//@HirotoshiUchida
+osc(10,1/8,300).diff(gradient(1)).diff(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth())).contrast([1/2,2].smooth().fast(1/2)).kaleid(360).scale([1/2,2].smooth(),[1/2,2].reverse().smooth()).scale(1/2).rotate(()=>(time)).layer(voronoi(5,1,5).luma()).modulate(noise(3).thresh()).modulateScale(shape(360,[0,1].smooth(),[0,1].reverse().smooth()).colorama(5).scale([1/2,2].smooth(),[1/2,2].reverse().smooth()).scale(1/2).rotate(()=>(time*-1))).color([0,1].smooth(),[0,1].smooth().fast(1/2),[0,1].smooth().fast(1/4)).out()

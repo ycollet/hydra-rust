@@ -1,0 +1,6 @@
+
+ 
+ // by matteo sotomayor kooyip avantgard college
+osc (20,0.1,1.2)
+.rotate (20,0.9)
+.out ()

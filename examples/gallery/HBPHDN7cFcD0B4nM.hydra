@@ -1,0 +1,29 @@
+
+ 
+// @_ojack_ remixed by flor de fuego
+// using p5 3d in hydra
+
+p5 = new P5({mode: 'WEBGL'})
+
+s0.init({ src: p5.canvas } )
+s1.initCam()
+src(o0).repeat(1.001,0.999).saturate(1.01).blend(o0).scrollY(-0.001).layer(src(s0).luma(0.8).mult(src(s1).mask(s0)).mult(osc(10,0.1,10),0.5)).out()
+
+p5.draw = () => {
+  p5.strokeWeight(10);
+  p5.stroke(0);
+  p5.rotateX(time * 0.4);
+  p5.rotateY(time * 0.4);
+  p5.translate(100,150);
+  p5.rotateZ(time * 0.4);
+  p5.box(180, 180);
+  p5.translate(200,250);
+  p5.rotateX(time * 0.1);
+  p5.translate(200,250);
+  p5.rotateY(time * 0.1);
+  p5.translate(100,250);
+  p5.rotateZ(time * 0.4);
+  p5.box(80, 80);
+}
+
+p5.hide();

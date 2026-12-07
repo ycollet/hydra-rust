@@ -1,0 +1,5 @@
+
+osc(20,0.02,2)
+.kaleid(20)
+.modulate(noise(3))
+.out()

@@ -1,0 +1,9 @@
+//@__janicebryson
+
+shape(9,0.5,.5)
+.color(1,0.09,-7)
+.mult(osc(-6.6,0.2,12))
+.modulate(noise(6666,9))
+.modulateScale(osc(5),2)
+fps=0,5
+.out

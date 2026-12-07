@@ -1,0 +1,18 @@
+await loadScript("https://unpkg.com/hydra-nodegl");
+src(o0)
+	.colorama()
+	.modulateHue(src(o0)
+		.saturate()
+		.brightness()
+		.contrast()
+		.shift()
+		.scale(1.01), 2)
+	.blend(o0, 5 / 8)
+	.layer(osc(1,2,300).kaleid(99).diff(gradient(1).polar()).diff(visual().swirl(Math.E)).diff(huecircle())
+		.invert()
+		.scale(1 / 10)
+		.mask(shape(4, 0, 1)))
+	.scale([window.innerWidth / window.outerWidth, window.innerWidth / width].ease('easeInOutCubic')
+		.fast(1 / 10), "st.x", [window.innerHeight / window.outerHeight, window.innerHeight / height].ease('easeInOutCubic')
+		.fast(1 / 10), "st.y")
+	.out();

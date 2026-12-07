@@ -1,0 +1,14 @@
+// I should stop watching so much Nam June Paik
+// https://mnemofagia.hotglue.me/
+
+noise(2,0.4)
+  .color(1,0,1)
+.saturate(.05)
+.modulate(noise(8).pixelate(50,10),0.001)
+.scrollX(-0.01,0.3)
+.mult(src(o0)).pixelate(300,350)
+.modulate(o0)
+.diff(src(o0))
+.rotate(0.4,-0.001)
+.brightness(0.001)
+.out()

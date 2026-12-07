@@ -1,0 +1,46 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//"Oscillating Fractal v2"
+//Cam Mansanarez
+//@noir_mak
+
+a.setScale(6)
+a.setSmooth(.98)
+a.setCutoff(6.5)
+
+s1.initVideo("https://files.catbox.moe/o667jg.mp4")
+src(s1)
+  .scale([1,3].smooth(2).fast(2)) // you can switch it on on refrain in the song and then deactivate
+  .contrast(2)
+  .saturate(0)
+  .thresh(0.05, 2) // i recommend higher tolerance so there is no pixelation and just smooth beautiful shapes of lines
+  .scrollX(() => time * 0.05) // nice! gives a dynamic to the visual
+ // .scrollY(() => a.fft[3] * 1)
+.scrollY([1,3].smooth(2).fast(1)) // same comment about better using array instead of audio reactivity for the commands that work with movement. to avoid shakiness
+.out(o1)
+
+// MAIN VISUAL
+gradient()
+  .hue(() => time * .01)
+  .colorama(() => 0.2 + 0.1 * Math.sin(time * 0.3))
+  .modulate(noise(15, 0.2)) // line without audio-reactivity - just flow-y feel
+  .diff(o1, 0.85)
+
+.contrast() // contrast to make viual a bit more intense in colors
+.brightness(()=> a.fft[3]*1.2) // brightness gets higher when 3rd frequency crosses the threshold
+//.brightness()
+
+//some color schemes you can use during the set:
+
+//1 - green-blue
+  .color(0,1,1).contrast()
+
+//2 - blue-red
+ // .color(1,0,1).contrast()
+//.hue(.8) // you can add it after .color() for more diverse color schemes. each value from 0 to 1 will give a new scheme
+
+  .out(o0)
+
+render(o0)
+
+
+

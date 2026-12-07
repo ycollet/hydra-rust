@@ -1,0 +1,13 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+shape()
+  .scale(0.5)
+  .blend(shape(4),[0.25,0.5,0.75,1].fast(6.7))
+  .repeat([2,4,6])
+  .color(1,0.6,1.8).colorama(1)
+  
+  
+  
+  .out()

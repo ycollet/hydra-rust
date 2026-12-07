@@ -1,0 +1,4 @@
+osc(4,0.1,0,1).modulate(noise(0.8),0.4).diff(shape(4))
+   	.modulateScrollY(osc(4.9,0.8).modulate(noise())) .modulateScrollX(osc(8),0.5,0.25)
+	.scale(0.3, ()=> 0.6 + a.fft[3]).color(0.4,0.8,0.5).colorama(2).hue(0.1).brightness(0.3)
+  	.out(o0)

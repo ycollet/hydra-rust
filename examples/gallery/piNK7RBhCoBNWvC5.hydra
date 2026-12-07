@@ -1,0 +1,25 @@
+
+ 
+osc(20, 0.1, 0.8) // AI engineers
+  .mult(osc(40, 0.1, 0.7)) // hierarchical structures
+  .mult(osc(60, 0.1, 0.5)) // can produce errors and replicate biases
+  .add(osc(10, 0.1, 0.5), 0.5) // tech companies
+  .blend(gradient(0.5).color(3, 0, 1), 0.5) // free market
+  .blend(
+    osc(25, 0.1, 0.6) // funding
+      .blend(noise(10, 0.1).color(0, 1, 0), 0.5) // private funding
+      .blend(noise(5, 0.2).color(1, 0, 0), 0.5) // unbeknownst taxpayer citizens
+      .blend(gradient(0.5).color(0, 1, 1), 0.5) // federal research agencies
+      .blend(voronoi(20, 0.1).color(8, 0, 1), 0.5) // military funding
+      .blend(voronoi(10, 0.5).color(0, 0, 1), 0.5) // public entities
+      .blend(shape(4, 0.1, 0.5).color(1, 1, 0), 0.5) /// tax exemptions
+      .blend(shape(3, 0.1, 0.8).color(1, 0.5, 0), 0.5) /// reduction costs on energy consumption
+      .blend(gradient(0.2).color(7.5, 0.5, 1), 0.5) //// regulation
+      .blend(shape(5, 0.1, 0.6).color(0.5, 0, 1), 0.5) //// concentration of power
+      .blend(shape(3, 0.1, 0.5).color(0.3, 1, 0.3), 0.5) //// algorithm patents
+      .blend(voronoi(50, 0.1).color(1, 0.2, 0.2), 0.5) // ethical principles
+      .blend(shape(7, 0.1, 0.4).color(1, 1, 0), 0.5) // no governance structure
+      .blend(shape(6, 0.1, 0.3).color(0.9, 0.9, 0.2), 0.5) // no ethical practice enforced
+    , 0.5)
+  .blend(osc(30, 0.1, 0.3).color(0, 0.5, 0), 0.5) // self regulation
+  .out();

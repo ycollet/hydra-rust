@@ -1,0 +1,7 @@
+
+ 
+solid(0,0,0)
+.layer(noise(8).modulateScale(osc(3,0.5),2).color([2,0].smooth(1),1,1))
+.layer(src(o0).color(3,0,0).mask(noise(3).thresh().invert()).luma().scale(1.01))
+.layer(src(o0).color(1,1,7).mask(noise(3,1).thresh().invert()).rotate(0.008).luma())
+.out()

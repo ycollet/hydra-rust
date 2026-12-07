@@ -1,0 +1,19 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// trying to get closer
+// by Ritchse
+// instagram.com/ritchse
+osc(60, -0.015, 0.3)
+	.diff(osc(1.782, 1.08)
+		.rotate(Math.PI / 2))
+	.modulateScale(noise(0.6, 0.25)
+		.modulateScale(osc(13)
+			.rotate(() => Math.sin(time / 1.292))), 0.6)
+	.color(1.8, 0.637, 0)
+	.contrast(0.9)
+	.add(src(o0)
+		.modulate(o0, .04), .1)
+	.invert()
+	.brightness(0.1)
+	.contrast(1.2)
+	.modulateScale(osc(0.522), -0.267)
+	.out();

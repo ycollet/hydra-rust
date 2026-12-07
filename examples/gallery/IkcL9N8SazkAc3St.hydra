@@ -1,0 +1,7 @@
+osc(7,0.13,1.7).rotate(0.5)
+  .modulateHue(src(o0).hue(0.42).modulate(noise(0.5).scrollY(0,-0.03),0.23).saturate(3).contrast(0.6).modulateScale(noise(1.5),0.3),300).luma(0.1)
+.hue(0.03)
+.mult(gradient(-0.3).contrast(0.1).saturate(9).brightness(0.9).invert(),0.3)
+.modulatePixelate(noise(1),0.2,1000,1000)
+.brightness(0.1)
+  .out()

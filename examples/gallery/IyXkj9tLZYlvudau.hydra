@@ -1,0 +1,4 @@
+
+
+s0.initCam()
+src(s0).modulate(o0).diff(o0).color(2).hue().invert(0.2).luma().scrollX(2).rotate(0.2).out()

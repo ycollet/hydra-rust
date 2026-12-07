@@ -1,0 +1,2 @@
+//Hirotoshi Uchida
+shape(99,.01).scale(()=>(a.fft[2]+0.1),()=>(a.fft[3]+0.1)).scroll(()=>(a.fft[0]),()=>(a.fft[1])).add(o0).out()

@@ -1,0 +1,38 @@
+// --- Logo GAF multiplié & déformé ---
+// On dessine "GAF" en blanc dans un canvas
+
+s0.init({src: document.createElement("canvas")})
+c = s0.src
+ctx = c.getContext("2d")
+c.width = 512
+c.height = 512
+
+function drawText(){
+  ctx.clearRect(0,0,c.width,c.height)
+  ctx.fillStyle = "white"
+  ctx.font = "AauxNextComp-BlackItalic"
+  ctx.textAlign = "center"
+  ctx.textBaseline = "middle"
+  ctx.fillText("GAF", c.width/2, c.height/2)
+  requestAnimationFrame(drawText)
+}
+drawText()
+
+// --- Hydra : duplication & déformation ---
+src(s0)
+  .repeat(3, 3)                          // logo en grille
+  .rotate(({time}) => time * 0.5)        // rotation continue
+  .modulate(osc(10, 0.1, 0.5), 0.2)      // ondulations psyché
+  .scale(() => 1 + 0.2*Math.sin(time))   // zoom pulsant
+  .kaleid(5)                             // effet kaléidoscope
+  .modulateRotate(noise(3, 0.2), 0.5)    // déformations fluides
+
+
+
+  .mask(shape(400, 1, 2.125))
+  .scale(0.4)
+ 
+  .out(o0)
+
+render(o0)
+

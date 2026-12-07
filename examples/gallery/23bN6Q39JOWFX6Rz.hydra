@@ -1,0 +1,4 @@
+noise( 100 ).color( () => mouse.x * 0.01, 0, 1).out()
+osc().out()
+shape().out()
+voronoi().out()

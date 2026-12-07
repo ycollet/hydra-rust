@@ -1,0 +1,11 @@
+// INTERACCIONES
+
+s0.initCam()
+
+s1.initScreen()
+
+src(s1).modulate(o0,05).out()
+
+
+
+

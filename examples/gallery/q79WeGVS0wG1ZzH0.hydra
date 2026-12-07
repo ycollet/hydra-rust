@@ -1,0 +1,5 @@
+await loadScript("https://hydra-strudel.glitch.me/hydra-strudel.js")
+
+note('<c a f e>(3,8)').play()
+
+shush()

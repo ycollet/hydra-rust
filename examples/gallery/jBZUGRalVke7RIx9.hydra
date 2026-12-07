@@ -1,0 +1,24 @@
+//dnlsmm
+//instagr.am/dnlsmm.studio
+
+A = window.innerHeight/window.innerWidth
+
+solid(0,0,1)
+.mult(voronoi(3,.125))
+
+.layer(shape(300,.1).color(1,1,1).luma(.1).repeatY(5))
+.layer(shape(2).color(1,0,0).scale(1,1,.1).luma(.1))
+.modulateRotate(voronoi())
+
+.modulate(noise(500),.02)
+
+.modulateRotate(src(o0).hue(.25))
+.modulate(src(o0).hue(-.5).scrollX(-.5))
+
+.modulateRotate(shape(2,.4,.2).rotate(Math.PI/2).repeatX(4).scrollX(0,.01))
+
+.modulateRotate(shape(3,.25,.05).rotate(()=>(time/10)).scale(1.25,A,1),5)
+.modulateRotate(shape(3,.35,.05).rotate(()=>(time/-10)).scale(1.25,A,1),5)
+
+
+.out(o0)

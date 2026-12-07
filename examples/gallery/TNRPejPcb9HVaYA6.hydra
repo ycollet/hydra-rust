@@ -1,0 +1,15 @@
+
+
+shape(999,0.1,0.5).add(noise(3).add(solid(1)),2).add(src(o1)).out(o0)
+
+//osc().out()
+
+
+//osc(10).color(0,0,1).out(o1)
+
+gradient().out(o2)
+
+noise(100).out(o3)
+
+
+render(o0)

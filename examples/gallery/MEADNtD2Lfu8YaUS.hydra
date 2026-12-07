@@ -1,0 +1,14 @@
+s0.initImage("https://pbs.twimg.com/media/ExRkJ-GWgAAEyLo?format=jpg&name=medium")
+
+src(s0).out(o0);
+
+src(o0)
+//         .scrollX(10)
+//         .scale(0.9)
+  .modulate(o0, -0.1)
+//         .saturate(10)
+  .blend(s0, 0.5)
+  .kaleid(5)
+  .saturate(1.09)
+  .rotate(1, 1, 1)
+  .out(o0)

@@ -1,0 +1,40 @@
+hush()
+
+
+s0.initImage("https://scontent-fra5-2.xx.fbcdn.net/v/t39.30808-6/407919819_7033172733387748_478850992196979791_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=a73e89&_nc_eui2=AeHMYgl6djT_myriBcyE7D3Hclv1UxfZEnxyW_VTF9kSfEBYIKf4HaZm5kEihgLTXcfklZE2aqTM6xfWOYJ4szsx&_nc_ohc=y22A1bHhWR0AX_Tjd9h&_nc_ht=scontent-fra5-2.xx&oh=00_AfDq3AbBG7uq0blGDWR3t0Z5oI54AQNUjDZ3O7-7Y0x5YA&oe=65789D5A")
+src(s0)
+ // .hue(()=>time*10)
+//.saturate(0)
+.invert([1,0].fast(200))
+//.invert(({time}) => Math.sin(time) * 500)
+  .out(o0)
+
+
+
+s1.initImage("https://scontent-fra5-2.xx.fbcdn.net/v/t39.30808-6/408762203_7033172760054412_2361200676818912428_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=a73e89&_nc_eui2=AeHZIa2-9c1N6uOkz7ONo-nhsipOLaOfQZqyKk4to59BmjItRF5Sv4jQ02jZRcg9StRbDCvV8Y6l65l30XhP-Ebk&_nc_ohc=FPClwWeFoMQAX-6AZkl&_nc_ht=scontent-fra5-2.xx&oh=00_AfDjCIm-IZUMpGhPwfqSHHeDLeqe4h_4-9DfRKnWn6Q16w&oe=657776C8")
+src(s1)
+ // .hue(()=>time*10)
+//.saturate(0)
+.invert([1,0].fast(200))
+//.invert(({time}) => Math.sin(time) * 500)
+  .out(o1)
+
+
+//src(o0)
+//.mult(shape(4).color(0,0,0),[1,1,1,0].fast(5))
+ // .out(o2)
+//render(o2)
+
+
+
+shape(4).color(0,0,0)
+.add(src(o0),[1,1,0,0,0,0,0].fast(5))
+.add(src(o1),[0,0,0,0,1,1,0].fast(5))
+.contrast()
+  .out(o2)
+render(o2)
+
+render(o2)
+
+a.hide()
+

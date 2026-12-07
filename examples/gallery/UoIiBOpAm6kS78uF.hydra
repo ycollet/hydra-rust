@@ -1,0 +1,52 @@
+// PUZZLE SOL'N
+// @xidist (kiki)
+
+const THREE = await import("https://unpkg.com/three@0.163.0/build/three.module.js")
+
+scene = new THREE.Scene()
+camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000)
+
+renderer = new THREE.WebGLRenderer()
+renderer.setSize(width, height)
+geometry = new THREE.BoxGeometry()
+material = new THREE.MeshBasicMaterial({color: 0x00ffff})
+cube = new THREE.Mesh(geometry, material);
+
+
+line_mat = new THREE.MeshBasicMaterial( { color: 0xff0000 } ); // sol'n
+line_cube = new THREE.Mesh(geometry, line_mat); // sol'n
+
+scene.add(cube)
+
+scene.add(line_cube) //sol'n
+
+camera.position.z = 1.5
+
+//sol'n constants. they don't have to be exact, just enough to animate the camera moving in and out in z dir.
+let time = 0;
+let z_offset = 1.5;
+let amp = 4;
+let time_stretch = 0.01;
+
+// 'update' is a reserved function that will be run every time the main hydra rendering context is updated
+// this is the animation loop
+update = () => {
+  cube.rotation.x += 0.01;
+  cube.rotation.y += 0.01;
+  
+  line_cube.rotation.z += 0.01; //sol'n
+  line_cube.rotation.x += 0.02; //sol'n
+  
+
+  camera.position.z = z_offset + amp*Math.abs((Math.cos(time * time_stretch)));
+  time++;
+  
+  
+  renderer.render( scene, camera );
+}
+
+s0.init({ src: renderer.domElement })
+
+src(s0)
+  //.repeat() //sol'n
+  .out()

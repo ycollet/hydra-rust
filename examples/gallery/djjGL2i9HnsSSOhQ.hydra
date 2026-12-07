@@ -1,0 +1,8 @@
+
+var s = () =>noise(3).contrast(0.6).r()
+.layer(noise(4).rotate(Math.PI).color(1,1,1,0.01).r())
+.layer(noise(20).rotate(Math.PI/2).color(1,1,1,0.01).scale(2).r())
+.invert()
+
+osc(1,-0.2,0).kaleid(9).modulate(s(),3)
+.out()

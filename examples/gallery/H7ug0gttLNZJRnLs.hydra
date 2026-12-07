@@ -1,0 +1,108 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Rainbow design showing the remaining days for the 6th e-sports tournament on d-career Omiya group
+//Hirotoshi Uchida
+await loadScript("https://hydra-extensions.glitch.me/hydra-text.js");
+await loadScript("https://nodegl.glitch.me/function-list.js");
+hydraText.font = "serif";
+hydraText.lineWidth = "2%";
+
+function controlKey() {
+	value = 1;
+	document.addEventListener('keydown', () => {
+		value = 0;
+	});
+	document.addEventListener('keyup', () => {
+		value = 1;
+	});
+}
+
+controlKey();
+
+function showDiffDate(tYear, tMonth, tDay) {
+	var nowDate = new Date();
+	var dnumNow = nowDate.getTime();
+	var targetDate = new Date(tYear, tMonth - 1, tDay);
+	var dnumTarget = targetDate.getTime();
+	var diffMSec = dnumTarget - dnumNow;
+	var diffDays = diffMSec / (1000 * 60 * 60 * 24);
+	var showDays = Math.ceil(diffDays);
+	var Msg;
+	if (showDays >= 0) {
+		Msg = "第6回 e-sports大会\nまであと\n" + showDays + "日";
+	} else {
+		Msg = "第6回 e-sports大会は\n" + (showDays * -1) + "日前に過ぎました。";
+	}
+	return Msg;
+}
+
+function displayImage() {
+	let width = prompt("幅の値を入力して下さい。", "（例）2100");
+	let height = prompt("高さの値を入力して下さい。", "（例）2970");
+	let mozaic = prompt("モザイク付き影効果の解像度を入力して下さい。", "（例）50");
+	setResolution(width, height);
+	fps = 1;
+	solid()
+		.layer(src(o1)
+			.invert(), 1)
+		.diff(zebra(solid()
+			.add(gradient(0)
+				.diff(rainbow(0))
+				.mult(shape(2, 1 / 7)
+					.rotate(Math.PI / 2))
+				.scrollX(3 / 7))
+			.add(gradient(0)
+				.diff(rainbow(1))
+				.mult(shape(2, 1 / 7)
+					.rotate(Math.PI / 2))
+				.scrollX(2 / 7))
+			.add(gradient(0)
+				.diff(rainbow(2))
+				.mult(shape(2, 1 / 7)
+					.rotate(Math.PI / 2))
+				.scrollX(1 / 7))
+			.add(gradient(0)
+				.diff(rainbow(3))
+				.mult(shape(2, 1 / 7)
+					.rotate(Math.PI / 2))
+				.scrollX(0 / 7))
+			.add(gradient(0)
+				.diff(rainbow(4))
+				.mult(shape(2, 1 / 7)
+					.rotate(Math.PI / 2))
+				.scrollX(6 / 7))
+			.add(gradient(0)
+				.diff(rainbow(5))
+				.mult(shape(2, 1 / 7)
+					.rotate(Math.PI / 2))
+				.scrollX(5 / 7))
+			.add(gradient(0)
+				.diff(rainbow(6))
+				.mult(shape(2, 1 / 7)
+					.rotate(Math.PI / 2))
+				.scrollX(4 / 7)), 4, 1, Math.sin, 0.1))
+		.invert(() => value)
+		.out();
+	solid()
+		.layer(text(showDiffDate(2023, 5, 24))
+			.brightness(3)
+			.contrast(3)
+			.invert("st.y/st.x+st.x/st.y")
+			.mult(osc(1, 0, 300)
+				.diff(gradient(0))
+				.scale(.1)
+				.invert(() => value)))
+		.diff(src(o1)
+			.pixelate(mozaic, mozaic)
+			.mult(shape(4, 0, 1)
+				.repeat(mozaic, mozaic)))
+		.out(o1);
+}
+
+displayImage();
+
+function printImage() {
+	alert("ファイルを出力します。\n※以下の際には、背景のみが出力されます。 \n 1. ページ読み込み時 \n 2. 幅と高さの入力値変更後の初回の出力時");
+	screencap();
+}
+
+printImage();

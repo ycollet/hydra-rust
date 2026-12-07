@@ -1,0 +1,22 @@
+voronoi(20, 1)
+	.blend(shape(8)
+		.repeat(()=>a.fft[2]))
+	.add(osc(() => a.fft[2] * 10000, -0.5, 1)
+		.colorama(
+			Array.from({
+				length: 90
+			}, () => Math.random() * a.fft[2]))
+		.color(-8.5, 6.5, 1.9))
+	.rotate(() => a.fft[2] * .2, a.fft[2])
+	.modulate(shape(8)
+		.hue(() => Math.sin(a.fft[2]))
+              		.repeatY(()=>a.fft[3],()=> a.fft[1]*9)
+		.repeatX(()=>a.fft[1],()=>a.fft[3])
+		.rotate(() => a.fft[2] * .002, () => a.fft[3])
+		.scale(() => Math.random(a.fft[2]))
+		.blend(o0)
+		.blend(o0)
+		.repeatY(9, 9)
+		.repeatX(2, 2)
+	)
+	.out(o0)

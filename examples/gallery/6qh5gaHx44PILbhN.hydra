@@ -1,0 +1,31 @@
+s0.initCam();
+
+a.show();
+a.setBins(5);
+// The blue lines in the audio visualizer correspond to values between 0 and 1.
+// changing the cutoff value changes the minimum value detected.
+a.setCutoff(1)
+// Values are between 0 and 1. 0 is most senstive 1 is most smooth
+a.setSmooth(0.6)
+// change the range of values detected
+a.setScale(4)
+
+osc( 60, 0.05 , 0.6)
+.modulate(
+  src(s0) , 2
+)
+.pixelate( 10, 150 )
+.scale(
+  () => a.fft[1] * Math.abs(Math.cos(time * .2)) * .3  + .001
+)
+.rotate(
+      () => {
+        if(a.fft[1] < 0.6) return 0
+        return 1.57
+        
+      }
+    )
+.kaleid( () => Math.abs(Math.sin(a.fft[3] * 4.)) * 12)
+ .out( o0 );
+
+render(o0);        

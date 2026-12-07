@@ -1,0 +1,39 @@
+
+//Adiós, Mariquita linda
+//@ferdoropeza
+
+s0.initVideo("https://media.giphy.com/media/YSZI56QG450ZZ3qwkq/giphy.mp4");
+s1.initVideo("https://media.giphy.com/media/TrOMR6REnWN1u/giphy.mp4");
+
+src(o0)
+.blend(o0,.97)
+  .scrollX(0.001)
+  .modulateHue(
+    src(o0)
+  	  .rotate()
+      .scale(1.05)
+      .hue(() => time /32)
+      .saturate(2),
+    10  )
+  .color(1,0.5,-0.1)
+.saturate(1.02)
+  .layer(
+    src(s1).mask(
+      src(s1)
+      .scale([2,1,3,1,2,1].smooth(1))
+        .mult(src(s0))
+        .mult(src(s0))
+        .thresh(0.10, 0.125)
+    ).invert(1)
+  )
+  .hue(0.01)
+  .out()
+
+src(o2)
+  .layer(src(o0).diff(src(s1).luma()).mult(src(s0).brightness(0.5)).luma(0.19,0.015))
+  .scrollX([0.001, 0])
+  .scrollY([0, 0.001])
+  .modulateScale(osc(1), 0.02, 0.99)
+  .out(o2)
+
+render(o2)

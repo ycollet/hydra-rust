@@ -1,0 +1,13 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+voronoi(10,0.3,0.3)
+.pixelate(17,30)
+.posterize(9,9)
+.brightness(0.03,2)
+.sub(osc(10))
+
+
+
+
+  .out(o0)

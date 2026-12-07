@@ -1,0 +1,6 @@
+
+ 
+ // by Luchao Hurtado Colegio Avant gard
+osc(25,0.3,4,2)
+.rotate(20,0.9)
+.out()

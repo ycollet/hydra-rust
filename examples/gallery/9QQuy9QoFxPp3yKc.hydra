@@ -1,0 +1,5 @@
+
+ 
+ // Emmanuel Martínez
+
+osc(10,20,0.5).layer((shape(4,0.1,()=>mouse.x*0.005)).luma()).color(()=>mouse.y*0.001,()=>mouse.y*0.001,()=>mouse.y*0.001).repeatX(5,0.5).scale(()=>Math.tan(time)*1).out()

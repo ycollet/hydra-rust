@@ -1,0 +1,1 @@
+src(o0).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).saturate([.9,1.1].smooth().fast(1/10)).brightness([-1,1].ease('easeInOutQuint').fast(1/16)).modulateRepeat(src(o0).rotate(.1).scale(1.01),2).layer(osc(15,-1/16,300).kaleid(99).mask(shape(99,0,1).colorama(Math.PI))).out()

@@ -1,0 +1,5 @@
+noise(6, 0.2)
+  .modulateScrollY(noise(4, 0.1), 0.8)
+  .colorama(0.9)
+  .contrast(1.4)
+  .out()

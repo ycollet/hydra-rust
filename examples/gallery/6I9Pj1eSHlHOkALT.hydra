@@ -1,0 +1,7 @@
+s0.initCam()
+src(s0)
+.modulateRepeatY(osc(28))
+.mult(voronoi(3).color( 0.4 ,0.9, ()=>a.fft[0]*25 ))
+
+.out()
+// () => a.fft[0]

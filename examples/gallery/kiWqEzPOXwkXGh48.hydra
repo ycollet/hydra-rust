@@ -1,0 +1,3 @@
+//Painting text by mouse
+//@HirotoshiUchida
+shape(360).scale(.05).scroll(()=>mouse.x*-.0005+.3,()=>mouse.y*-.00125+.5).mult(osc(10,1/2,300).diff(gradient(1)).diff(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth()))).add(o0).out()

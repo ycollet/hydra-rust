@@ -1,0 +1,19 @@
+s0.initImage("https://i.imgur.com/mxnHlVF.jpeg")
+
+src(s0)
+  .out()
+
+src(s0)
+  .modulate(noise(3, 0.15), 0.025)
+  .scale(() => 1 + Math.sin(time * 0.8) * 0.015)
+  .out()
+
+a.show()
+
+src(s0)
+  .modulate(noise(3, 0.15), () => a.fft[0] * 0.15)
+  .modulate(osc(8, 0.05, 0).rotate(() => time * 0.2), () => a.fft[1] * 0.04)
+  .scale(() => 1 + a.fft[0] * 0.08)
+  .brightness(() => a.fft[0] * 0.08)
+  .out()
+

@@ -1,0 +1,2 @@
+//@h1r010sh1
+voronoi(5,1,5).add(osc(60,1/16,300).diff(gradient(1).colorama()).sub(noise(5))).luma().modulateRotate(shape(99,0,1).add(src(o0).scale([.57,2.1].smooth().fast(1/10))).sub(o0).thresh().kaleid(99),Math.PI/2,Math.PI/2).mask(osc(60,1/8,300).kaleid(99).mult(shape(99,1,0)).scale(1/2)).add(src(o0).rotate(.001,.001).scale(1.001),.9).mask(shape(99,0,1)).sub(src(o0).rotate(-.001,-.001).scale(.999),.9).add(src(o0).rotate(-.0001,-.0001).scale(.9999)).sub(src(o0).rotate(.0001,.0001).scale(1.0001)).out()

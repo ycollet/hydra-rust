@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+gradient(2, 1, 1)
+.blend(src(o1), 0.5)
+  .diff(osc(20, 0.2, 0.5).rotate(1.5).pixelate(10, 50).modulate(osc(10, 0.1)))
+.modulate(shape(3, 0.2).modulate(voronoi()).hue(0.2))
+.rotate(0.1, 0.3)
+  .out(o1)

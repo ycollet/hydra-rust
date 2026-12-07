@@ -1,0 +1,34 @@
+// dx=1/width
+// dy=1/height
+
+dx=1/400
+dy=1/400
+
+setResolution(400,400)
+
+osc(300,0).rotate(Math.PI/2).thresh(0.5,0).mult(osc(50,0)).thresh(0.5,0)
+  .mult(shape(99,.5,0)).out()
+
+src(o0).scroll(-dx,-dy)
+  .add(src(o0).scroll(0,-dy))
+  .add(src(o0).scroll(dx,-dy))
+  .add(src(o0).scroll(-dx,0))
+  .add(src(o0).scroll(dx,0))
+  .add(src(o0).scroll(-dx,dy))
+  .add(src(o0).scroll(0,dy))
+  .add(src(o0).scroll(dx,dy))
+.color(1/8,1/8,1/8).out(o1)
+
+src(o0).out(o2)
+
+src(o2).layer(
+  solid(1,1,1).mask(
+    src(o1).thresh(2.5/8,0)
+    .mult(src(o1).thresh(3.5/8,0).invert()).mult(src(o2).invert()))
+).layer(
+  solid(0,0,0).mask(
+    src(o1).thresh(3.5/8,0)
+    .add(src(o1).thresh(1.5/8,0).invert()).mult(src(o2)))
+).out()
+
+render(o0)

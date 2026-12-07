@@ -1,0 +1,28 @@
+// Add a secondary moving layer
+voronoi(5, 0.3, 0.9)
+  .color(0.2, 0.8, 1.0) // Blue-cyan tones
+  .rotate(0.5)
+  .modulateScale(osc(20, 0.1), 0.2)
+  .modulate(
+    noise()
+    .kaleid(100)
+    .mask(osc(100, -0.05, 2)),
+     1.25
+  )
+  .diff(
+    src(o0)
+      .modulate(noise())
+      .kaleid(8)
+  )
+  .scale(() => 0.75 + 0.25 * Math.sin(time/2))
+  .rotate(() => Math.sin(time/80))
+  .modulate(
+    osc(10, -0.05, 3)
+      .kaleid(10)
+  )
+  .modulate(
+    voronoi(10)
+      .diff(noise().thresh(0.25)),
+    0.25
+  )
+  .out(o0)

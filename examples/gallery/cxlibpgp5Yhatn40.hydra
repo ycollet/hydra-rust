@@ -1,0 +1,28 @@
+bpm = 120
+
+osc(1, 0.01, 1)
+  .rotate(()=>time())
+  .repeatY(()=> time())
+  .repeatX(()=> time/20)
+  .rotate(()=>time/100)
+  .luma(.2)
+  .modulateScale(
+    voronoi(54, 1, [.03, .1].smooth(10))
+    .luma()
+    .hue(.3)
+    .color(3, 3)
+    .scale(1)
+    .rotate(()=>time)
+    .hue(2).luma([2, 2.5].smooth(.5))
+  )
+  // .scale([3,6, 9].smooth(.35))
+  .add(
+    shape(
+      [3,4,7,8,9].fast(.25),
+      [.05, .5].smooth(.25),
+      [.9,.4,.6].smooth(),
+    )
+    .scale(.15)
+    .rotate(()=>time/2)
+  )
+  .out(o0)

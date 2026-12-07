@@ -1,0 +1,12 @@
+// Sierpiński triangle
+
+shape(3).rotate(3.14).scroll(0,0,0,0).out(o0)
+
+shape(3).rotate(3.14).mult(
+  src(o0).scale(0.55).scroll(0.14,-0.08)
+  .add(src(o0).scale(0.55).scroll(-0.14,-0.08))
+	.add(src(o0).scale(0.55).scroll(0,0.15)))
+.add(shape(3).scale(1.1).diff(shape(3)).rotate(3.14))
+.out(o0)
+
+render(o0)

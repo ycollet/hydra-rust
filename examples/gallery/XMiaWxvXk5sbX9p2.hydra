@@ -1,0 +1,5 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-canvas.js")
+setResolution(window.innerHeight,window.innerHeight),canvas.setAlign("center"),canvas.setRelativeSize(1)
+
+osc(Math.PI*2,-1,1).kaleid(width)
+.out()

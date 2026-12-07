@@ -1,0 +1,14 @@
+a.setBins(8)
+a.show()
+s0.initCam()
+//s1.initScreen()
+a.setSmooth(0.5)
+src(s1).modulateScale(o1,()=>a.fft[0]*0.01).colorama(()=>a.fft[0]*0.5).out(o0)
+
+osc(10,-.1,2).pixelate(100,10).kaleid(100).add(osc(10)).out(o1)
+
+src(o2).scale(.81).scroll(-1,0.5,0.2).layer(src(o0).luma(0.1)).out(o2)
+
+
+
+render(o2)

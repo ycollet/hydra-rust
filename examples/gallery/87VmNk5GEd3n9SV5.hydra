@@ -1,0 +1,20 @@
+sr = innerHeight/innerWidth
+square = (s=.2)=> shape(4,s,.01).scale(1,sr)
+r = ()=> Math.random()
+osc().constructor.prototype.scrollRandom = function(){ return this.scroll(()=>r(),()=>r())}
+solid(255,255,255)
+.layer(o0)
+.modulate(osc(2).mask(noise(1)),-.01)
+.sub(src(o0).scale(1.01),.9) //STROBE WARNING FOR THIS LINE !!!
+.scale(1,()=>.99+(r()/100))
+.layer(
+square(.03).luma()
+  .color(0,.4).hue(()=>r()).saturate(()=>.2+r())
+  .scrollRandom()
+)
+.luma(.4,.09)
+.colorama(.0016)
+	.out()
+//RITCHSE
+//github.com/ritchse
+//日本語: instagram.com/ritchse_jp

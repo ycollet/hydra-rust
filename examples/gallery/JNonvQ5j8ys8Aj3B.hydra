@@ -1,0 +1,11 @@
+s0.initCam() //initialize webcam as external source 's0'
+src(s0).out(9) // use external source 's0' inside Hydra
+// Activa la webcam
+s0.initCam()
+
+// Visual simple usando la webcam como entrada
+src(s0)
+  .rotate(0.1)
+  .kaleid(3)
+  .modulate(o0, 0.1)
+  .out()

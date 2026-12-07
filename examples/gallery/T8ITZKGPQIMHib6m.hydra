@@ -1,0 +1,10 @@
+shape(2).mult(osc(10,0.1,1.7))
+  .modulateScale(noise(1,0.071))
+.scrollX([-0.05,0.05]).modulateRepeat(noise(3))
+.diff(o0)
+.scrollY(0.01)
+.modulate(noise(2,0),0.12)
+      .modulateScale(noise(1,0.006),0.3)
+.diff(src(o0).scale(1.01).saturate(0.2))
+
+.out()

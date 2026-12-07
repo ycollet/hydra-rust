@@ -1,0 +1,8 @@
+// Trippy fractal tunnel with feedback
+osc(10, 0.1, 1.2)  // Base oscillation
+  .color(1, 0.5, 2) // Psychedelic colors
+  .rotate(0.3, 0.1) // Constant rotation
+  .kaleid(6)        // Fractal-like mirroring
+  .modulate(osc(5).rotate(1.57), 0.5) // Warping effect
+  .diff(src(o0).scale(1.02)) // Feedback loop for depth
+  .out(o0);

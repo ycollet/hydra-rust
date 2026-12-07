@@ -1,0 +1,6 @@
+
+ 
+//no tiene que decir nada RuiCart
+osc(18, 0.1, 0).color(2, 0.2, 2)
+.mult(osc(20, 0.01, 0)).repeat(2, 20).rotate(0.9).modulate(o0)
+.scale(0.3, () =>  (a.fft[2]*9.9 + 2)).out(o0)

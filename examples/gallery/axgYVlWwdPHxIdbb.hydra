@@ -1,0 +1,6 @@
+// 2020-11-19a
+// Alexandre Rangel | www.alexandrerangel.art.br
+// instagram.com/quasecinema
+
+shape(2,.1).thresh(.1).rotate(1).repeat(()=>Math.sin(time/4)*10,4)
+.out()

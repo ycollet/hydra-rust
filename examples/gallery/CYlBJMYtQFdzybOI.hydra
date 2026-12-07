@@ -1,0 +1,9 @@
+(async() => {
+    gradient(0.1).hue(() => time*0.02).rotate(0, 0.1).colorama(1).kaleid(3)
+  .rotate(-0).repeat().luma().out()
+
+solid().layer(o0).out(o1)
+
+
+render(o1)
+})().catch(err=>log(err.message,"log-error"))

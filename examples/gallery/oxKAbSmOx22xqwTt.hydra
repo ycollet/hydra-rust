@@ -1,0 +1,62 @@
+// main comments:
+// try to make it less jumpy and make the pattern from modulateKaleid in o0 more visible
+
+
+a.setSmooth(.2)
+a.setCutoff(5) // to control on which height of frequency the trigger happens
+
+osc(50,0.05, 0.7)
+  .color(1,0,0.5)
+//  .diff(o2)
+  .blend(o3)
+  .pixelate(20, 10)
+  .modulateKaleid(osc(50000,0.1,7)) // cool effect with high frequency of osc 50000 :)
+  //.modulateKaleid(osc(12,0.05,0),1) // you can play more with the geometry of the base visual (created by modulateKaleid)
+  .rotate(4,.5)
+  .contrast([60].smooth)
+  .out(o0)
+
+osc(1.5, 0.271, 6.721) // made the frequency of osc (1st value) a bit hight to make visual more visible and not disappear completely dur to too wide osc wave/ when track becomes faster you can also make 2nd value (spee) higher
+	.diff(o0)
+	.rotate(3,.5)
+	.colorama([5].smooth) // interesting how it works with array even though it's just one value! nice discovery :)
+
+
+//TRY ON AND OFF - GOOD FOR DROP:
+
+//.scale(1,()=>(a.fft[3]*3)) // would recommend to use on drops and then switch off when track gradually becomes smoother. i changed to the 3rd bin [3] as it jumps higher and you can easier control the reaction with setting cutoff higher - so that only 3rd bin reaches it
+
+.invert(9)
+
+.contrast()
+.luma(4) // to add more black 
+
+
+//additions you can try out - try them on and off each line and then combining:
+
+
+.diff(src(o0).hue(.99))// to have o0 always a bit visible in the background + with hue you can change the color of that background
+
+//.modulateScale(o1) // a bit of feedback / modulation effect if you like :)
+
+// .modulateScrollX(osc(5),0.9,0) // always interesting to try out on the final visual :)
+.modulate(o0, () => mouse.y *0.02 ) // mouse reaction you can play with (up-down)
+.saturate(1)
+
+
+
+.out(o1)
+
+osc(0.21, 0.27, 6.7)
+.color(.3,.5,0)
+.hue(()=>Math.sin(time)*90000)
+	.colorama(1.85)
+	.blend(o0)
+    .repeat(()=>a.fft[2]*5)
+	.layer(o1)
+.out(o2)
+
+
+render(o1)
+a.hide()
+a.show()

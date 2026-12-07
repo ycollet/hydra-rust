@@ -1,0 +1,17 @@
+//scale ?!?!
+src(o0)
+  .scale(.9,1,1,.75,.25)
+  .layer(
+    noise(16)
+      .luma(.6)
+  )
+  .out()
+render(o0)
+
+
+
+
+
+
+
+

@@ -1,0 +1,33 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+// TEXTURAS  ------>  add()  - BLEND
+// voronoi(100,0.3,0.3)
+// noise(100,10)
+// shape()
+// gradient()
+// solid()
+// osc()
+
+// COMPORTAMIENTOS  -----> directo
+// rotate(,)
+// scale()
+// pixelate()
+// repeat()
+// scroll()
+// kailed()
+
+//BLEND cuando tenemos más de dos texturas
+//add()
+//layer()
+//mult()
+//diff()
+//mask()
+
+
+osc(20,0.01,1.1).add(noise(100,10)).diff(voronoi(100,0.3,0.3)).scale(1.01).rotate(0.122,0.1).out()
+
+
+
+
+
+

@@ -1,0 +1,11 @@
+// by Ludens "more eye experiments"
+await loadScript("https://glfmn.io/code/hydra-ludens.js")
+src(o0)
+	.layer(mariposa())
+	.mult(osc(2, 3., 2).rotate().kaleid().saturate([0,2,0.8].smooth(3)))
+	.scrollY(0.1)
+	.rotate()
+	.modulate(eye([1, -1].smooth(9), [1, 0, -1, 0, 0.4].smooth(3.695)
+			.fast(3), () => cos(time * 200.4))
+		.repeat(), 30.412)
+	.out();

@@ -1,0 +1,19 @@
+//@ferdoropeza
+
+osc(100)
+  .thresh()
+  .kaleid(4)
+.contrast(3.5)
+  .modulate(osc(7, 0, 2).rotate())
+  .layer(o0)
+  .scale(0.99)
+  .rotate(-0.01)
+  .luma()
+  .invert()
+  .blend(osc(), -0.1)
+  .diff(
+    osc(4).modulateScale(osc(7).rotate().modulate(noise(3))).thresh(),
+    ()=>Math.sin(time)*5
+  )
+.invert(-1)
+  .out();

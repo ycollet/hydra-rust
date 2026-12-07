@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// @naoto_hieda
+solid(0.064, 1.088, 0.9)
+	.layer(osc(44.957, 0.09)
+		.thresh(0.512)
+		.luma()
+		.modulate(osc(0.75, 0.187)
+			.rotate(1.46), 0.05)
+		.color(0.252, 0.761, 0.805))
+	.layer(osc(59.583, 0.192)
+		.thresh(0.943)
+		.luma()
+		.modulate(osc(4, 1.387)
+			.rotate(0.649), 0.1))
+	.out();

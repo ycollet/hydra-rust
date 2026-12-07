@@ -1,0 +1,10 @@
+fps=10
+speed=0.3
+   osc(35,0.03).luma(0.2).brightness(1).modulate(noise(1))
+.diff(osc(13,0.07).luma(0).brightness(1)
+      .modulateScale(noise(0.7).rotate(Math.PI/-2),0.6))
+.mult(shape(2,0.3,0).repeat(2))
+.modulate(noise(5,0.03)).scrollY(0,-0.1)
+.modulate(noise(10,0.1))
+  .brightness(0.2).contrast().pixelate(3,6).thresh()
+.out()

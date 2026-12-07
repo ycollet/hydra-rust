@@ -1,0 +1,15 @@
+//MADE BY @ALTERNATE_LNVLDLDUAL 3-8-2025
+RotaitonInt = 1
+Plasma_ScaleInt = 10
+
+setResolution(2000,2000)
+
+osc(10,.2,1).luma(0.2,0).mask(voronoi(2.5,.2,0).color(1, 0, 0).invert(1).scale(.5))
+
+.rotate(()=>(time%360)/5*RotaitonInt)
+
+.modulateScale(noise(.2*Plasma_ScaleInt,.05).scale(.5))
+
+.invert(1)
+
+.scale(.5,.5,1).out()

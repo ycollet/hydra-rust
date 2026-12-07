@@ -1,0 +1,2 @@
+shape(1,1).mult(voronoi(1000,1).blend(o0).luma()).add(shape(50,0.2).mult(voronoi(1000,1).luma()).rotate(1.5)).scrollY([1,1,0.01],0).colorama(0).out()
+  

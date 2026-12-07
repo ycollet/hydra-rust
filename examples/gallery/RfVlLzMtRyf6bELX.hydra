@@ -1,0 +1,43 @@
+//arbeit nr. 20
+s = () => shape(4, 0.9, 0.1)
+	.scale(1, 0.51, 1)
+	.repeatY(15)
+//
+s()
+	.repeatX(8)
+	.scrollY(2, () => Math.sin(time * 0.0003) * -0.13)
+	.mult(osc(2, 0.13, 0.42)
+		.diff(osc(11.1, 0.012, 0.44)
+			.rotate(0, 0.123)))
+	//
+	.add(
+		s()
+		.repeatX(8)
+		.scrollX(0.125 / 2.0)
+		.scrollY(2, () => Math.sin(time * 0.0002) * .12)
+		.mult(
+			osc(3.2, 0.2, 0.1)
+			.mult(osc(11, 0.21, 0.34)
+				.rotate(1, 0.234))
+		)
+	)
+	//	
+	.color(0.8, 0.5, 0.4)
+	.modulateScrollY(
+		osc(2)
+		.mult(osc(7, 0.2)
+			.rotate(0, -0.341))
+		.rotate(0, 0.7)
+		.thresh(0.01)
+		.pixelate(16, 15)
+		.scrollX(0.125 / 4)
+	)
+//
+.scrollX(0.1,-0.01)
+.rotate(Math.PI/2)
+.kaleid(32)
+.scale(0.2,height/width,1)
+//
+	.out()
+//
+speed= 0.9

@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+osc()
+noise().pixelate(0,2)
+.mult( shape(0,.1,.01).scale(1,.1,1) )
+osc(300, 0.01, 0).rotate(0., 0.5).color(2, 0.7, 1).modulate(0, 0).add(o1,1).modulatePixelate(o1,1,0).kaleid(1,1).colorama(0., 0.5)
+  .out(o0)

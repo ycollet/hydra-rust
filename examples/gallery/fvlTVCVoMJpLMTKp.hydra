@@ -1,0 +1,2 @@
+(async() => {osc(91,0.00345,0.161).pixelate(1000,400,30).diff(osc(2.4)).modulate(
+    osc(1,0.09,1.5).modulate(noise(27.5).sub(gradient(99)),2.3).brightness(-0.5)).add(gradient(),-0.2).out()})()

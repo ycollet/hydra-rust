@@ -1,0 +1,2 @@
+// constant rotation
+osc(2,0.1,13580000).posterize(100).pixelate(200,200).out(o0)

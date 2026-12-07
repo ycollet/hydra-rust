@@ -1,0 +1,10 @@
+(async() => {
+    osc(60, 0.7, 1)
+  .rotate(1, 1)
+  .kaleid()
+  .modulate(shape(4, 0.5, 0.2)
+            .luma())
+  .rotate(1, -1)
+  .repeat()
+  .out()
+})().catch(err=>log(err.message,"log-error"))

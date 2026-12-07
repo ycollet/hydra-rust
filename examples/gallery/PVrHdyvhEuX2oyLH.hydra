@@ -1,0 +1,8 @@
+osc(200, 0.5, 5)
+.kaleid(16, 0.1, 1)
+.posterize(1, 0.5)
+.scrollY(0.5, 0)
+.scrollX(0, 0.5)
+
+.out()
+

@@ -1,0 +1,4 @@
+shape()
+  .blend(osc().luma())
+  .brightness(({time}) => Math.sin(time))
+  .out()

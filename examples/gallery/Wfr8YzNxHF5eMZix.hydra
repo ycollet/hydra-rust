@@ -1,0 +1,5 @@
+//flordefuego
+src(o0).layer(osc(10,0.1,0.5).kaleid(3).modulate(noise(3)).mult(shape(4,[0.8,0.1].smooth(),0.5)).repeat(4,8).scrollX(0,0.1).kaleid(5).luma().rotate(()=>time*0.3).hue(0.3).saturate(2)).out(o0)
+
+
+speed=0.5

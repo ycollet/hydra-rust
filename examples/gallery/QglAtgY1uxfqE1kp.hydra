@@ -1,0 +1,4 @@
+s0.initImage("https://d3fc22kf489ohb.cloudfront.net/img/logo/original/5cfd33b3efb3a-5cfd33b3efdb55.27565710.png")
+src(s0).scale(.25,.5,1).scrollX(({time})=>Math.sin(time/5)*0.5).scrollY(({time})=>Math.sin(time/5)*0.5).modulateRotate(o1, .5).out(o0)
+osc(10).modulateRotate(o0, 1.5).diff(o0).out(o1)
+render(o1)

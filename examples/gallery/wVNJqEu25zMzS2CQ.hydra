@@ -1,0 +1,21 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+osc(0.8,0,9)
+.color(1,10,4)
+.kaleid(0)
+.modulate(noise(0.20,30))
+.rotate(3)
+.scale(10)
+.sub(osc(3,1,90),0.8)
+.modulateRepeat( osc(8,0.8,0.4), repeatX = 89, repeatY = 0.2, offsetX = 5, offsetY = 0.5 )
+.mask(voronoi(4,0.7))
+.kaleid(9)
+.scale(0.7)
+.mask(shape(4,0.3,2))
+.scale(0.9)
+.add(osc(1,0.7,5).color(1,0,0,0))
+.modulateScale(osc(4,-0.5,6).kaleid(6).scale(0.2),15,0)
+.pixelate(400,200)
+
+
+  .out()

@@ -1,0 +1,19 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(45,0.2,300)
+.kaleid(10)
+.add(noise(4))
+.color(0.2,0.5,1)
+.contrast()
+.add(gradient(1))
+.invert(58)
+.repeatX(40)
+.repeatY(2)
+.rotate(0)
+.kaleid(6)
+.scrollX(1,-0.5)
+.scrollY(-2,0.8)
+.thresh(78)
+.out()

@@ -1,0 +1,6 @@
+// default
+osc().modulate(noise(0),()=>a.fft[0]).colorama(-100).modulate(noise(5),()=>a.fft[0]).out(o0)
+
+/
+s0.initCam()
+src(s0).colorama(-100).modulate(noise(3),()=>a.fft[0]).out(o0)

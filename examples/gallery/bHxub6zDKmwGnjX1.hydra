@@ -1,0 +1,15 @@
+
+s0.initCam()
+
+solid(0.5,0.3,0.8)
+.layer(osc(104,0.1).thresh(0.99,0)
+.add(osc(100,-0.1).thresh(0.99,0).rotate(()=>Math.PI/2),2)
+.luma()
+.color(0.6,0.5,1)
+.modulateScale(gradient().g(),2,0.1)
+.modulateScale(noise(5),-0.1))
+.layer(src(s0).color(1,0.3,0).mask(shape(999,0.4,0.2)))
+.out()
+
+
+document.getElementById("editor-container").style.display = "none";

@@ -1,0 +1,8 @@
+
+osc(8, 0.3, () => time * 0.2)
+  .rotate(() => time * 0.2)
+  .kaleid(6)
+  .repeat()
+  .rotate(() => time * 0.1)
+  .modulate(osc(12, 0.2, 0.5))
+  .out()

@@ -1,0 +1,11 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(5,.05,.3)
+.kaleid(20)
+.add(osc(5,.04,.3).kaleid(20).mask(shape(20,.5,.1)))
+  .blend(o0,[0,1].smooth().fast(.1))
+.modulateRepeat(osc(1), [3,10].fast(.01), [4,9].fast(.01), 0.5, 0.5)
+.colorama([.005,.00001].ease().fast(1))
+  .out()

@@ -1,0 +1,30 @@
+//@abby_ismo
+s0.initImage("https://media0.giphy.com/media/l3E6NUe6XgK41gKMo/giphy.gif?cid=ecf05e47ecbv2rlt6h0re1s1bf12aqfzojsqijkivz2yy19t&rid=giphy.gif&ct=g");
+p1 = new P5();
+p1.draw = () => {
+  p1.clear()
+  p1.textSize(60);
+  p1.fill('black')
+  p1.textFont('baloo 2');
+  p1.text(`koala`)
+}
+
+//holi
+src(s0)
+  .color(
+  	[4, 0.0045, 1, 0.1],
+  	[1, 0.1, 0.1, 0.7],
+  	[1, 0.5, 3.7, 6.5]
+	)
+  .modulate(
+  	voronoi(1, 0.25, .19).pixelate(() => mouse.x * 0.000050, () => mouse.y * 0.00955, 1.5)
+  ,-0.15)
+
+	.layer(src(s1))
+  .layer(
+    src(s0).scale(.3).mask(shape(20,0.3,1e-6))
+    .scale(1.25, .55)
+  )
+  
+  
+  .out(o0)

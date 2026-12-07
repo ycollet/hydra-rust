@@ -1,0 +1,24 @@
+s0.initVideo("C:\Users\athen\Downloads\Billie.mp4")
+ 
+osc(10,1).color(1,1,1).rotate(3).kaleid(6)
+  .modulate(osc(15).rotate(5).kaleid(3),()=>a.fft[0]).out(o0)
+
+voronoi(11).kaleid(3)
+  .modulate(voronoi(2).kaleid(5),()=>a.fft[0]).out(o1)
+
+noise(6
+).kaleid(3
+)
+  .modulatePixelate(noise(5).pixelate(9,9),1024,8)
+  .modulate(noise(10,0.5
+).kaleid(5).pixelate(7,8),()=>a.fft[3])
+  .out(o2)
+
+a.setBins(8)
+a.setCutoff(2)
+a.setScale(10)
+
+noise(2,0.8).kaleid(8)
+  .modulate(noise(7).color(6,0,0).rotate(5).kaleid(5),()=>a.fft[2]).out(o3)
+
+render(o3)

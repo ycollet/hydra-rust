@@ -1,0 +1,13 @@
+//ffnorieg
+
+a.show()
+
+shape(70,0.3,0.5)
+.scale(0.5,0.5)
+.color([].smooth(1),0.5,100)
+.scale(5,0.5,()=> a.fft[1]*2)
+.repeat(100,2)
+.modulateScale(osc(10,0.2),-0.6)
+.add(o0,0.9,0.3)
+.scale(1)
+.out()

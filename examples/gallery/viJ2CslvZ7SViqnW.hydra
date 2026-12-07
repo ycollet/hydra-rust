@@ -1,0 +1,18 @@
+s0.initCam()
+a.show()
+
+gradient()
+	.diff(osc()
+		.kaleid(6))
+	//  .modulateRotate(
+	//	osc(20).rotate(()=>time,1).mult(noise())
+	//)
+	.modulate(s0)
+	//  .kaleid([2,8])
+	.mult(src(s0)
+		.invert()
+		.thresh(0.5, 0.04)
+//		.pixelate(64, 64)
+	)
+	.modulateHue(noise(2))
+	.out()

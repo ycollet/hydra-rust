@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Parche PD  Mike
+
+s0.initImage("https://i.ibb.co/6ynjynK/Cenotes-y-Haciendas-Hacienda-Sotutade-Peo-n-Trabajador-120.jpg")
+
+ src(o2)
+   .layer(src(s0).mask(shape([2,3,5,7], [0.3,0.9,1.2], 10)).scrollX(0.9, 0.5))
+   .blend(o1, [0.02, 10000].smooth().fast(0.75).ease('easeInOutCubic'))
+	.modulate(noise([10.33,10.66,10.99]),()=>a.fft[0])	
+	.kaleid([3,5,7,8],2)
+.rotate(1.3,1.3,4.2)
+   .out(o2)
+
+render(o2)
+
+ 
+
+

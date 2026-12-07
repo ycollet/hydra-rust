@@ -1,0 +1,3 @@
+synth=()=>shape(2,.1).diff(src(o0).rotate(-.1,-.1).scale(.99).diff(src(o0).rotate(.1,.1).scale(1.01)))
+pixel=(k,n)=>synth().modulatePixelate(shape(k,0,1).colorama(1).luma().repeat(n,n),n,n)
+pixel(4,10).out()

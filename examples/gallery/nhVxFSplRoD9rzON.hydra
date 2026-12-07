@@ -1,0 +1,10 @@
+
+
+
+
+osc(30, 0.05, 1)
+	.mask(noise(15, 0.1).repeat(5, 5))
+	.kaleid(5)
+	.rotate(0, 0.05)
+	.scale(9/16, 1, 16/9)
+	.out()

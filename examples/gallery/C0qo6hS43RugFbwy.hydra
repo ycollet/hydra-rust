@@ -1,0 +1,14 @@
+
+ //camila
+ // 
+// te veo
+
+
+  osc (13,0,1)
+  .kaleid ()
+  .modulateRotate( shape(4,0.1,1))
+  .modulateRotate( shape(4,0.1,0.9))
+  .scale(0.1)
+  .add( shape(4,0.2,1). color(2,2,3,1,))
+  .rotate(()=>time)
+  .out()

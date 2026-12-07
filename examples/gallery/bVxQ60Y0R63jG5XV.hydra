@@ -1,0 +1,1 @@
+osc().modulate(voronoi()).repeat(1,1000).thresh().out()

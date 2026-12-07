@@ -1,0 +1,7 @@
+
+ 
+ //Eduardo Mendoza	
+//Ig: @Memory_b_o_y
+
+s0.initCam()
+src(s0).diff(osc( 10).kaleid(12)).rotate(3.15).color(0.8, 0.2, 0.9).out()

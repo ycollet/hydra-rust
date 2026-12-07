@@ -1,0 +1,33 @@
+// upstream punchcard detritus
+// @tsc67 2021-05-02
+
+osc(14)
+  .color(0.345, 0.13452, 0.1075)
+  .modulateKaleid(8)
+  .out(o3);
+osc(8.222)
+  .rotate(Math.PI / 0.839)
+  .modulateScale(
+    noise(10).modulatePixelate(shape(58.66))
+  )
+  .diff(o2)
+  .scrollX(() => time / 0.447)
+  .out(o2);
+shape(5.103, 0.924, 0.0001)
+  .scale(
+    1,
+    1,
+    window.innerWidth / window.innerHeight
+  )
+  .modulatePixelate(noise(64).pixelate(100), [4, 45, 100].smooth())
+  .repeat(10, 10)
+  .invert()
+  .diff(
+    gradient(0.468).saturate(
+      [0.172, 11.5].ease("sin").fast(0.3)
+    )
+  )
+  .rotate(() => Math.cos(time / 7.603))
+  .modulateScale(src(o3).invert())
+  .modulateHue(src(o2))
+  .out();

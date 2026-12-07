@@ -1,0 +1,3 @@
+shape(5).contrast(({time})=>Math.sin(time)*10)
+  .mult(osc(20, 1, 64).pixelate(60))
+  .blend(noise(100)).out(o0)

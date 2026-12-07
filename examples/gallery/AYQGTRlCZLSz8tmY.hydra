@@ -1,0 +1,42 @@
+p1 = new P5({mode: 'WEBGL'}) 
+
+s0.init({src: p1.canvas})
+src(s0).mult(osc(10,1,100),1)
+.add(src(s0).scale(1.4).mult(osc(3,3,1),1).rotate(30).modulate(noise(.3,.1),.1))
+.add(src(s0).scale(1.4).rotate(30).modulate(noise(1,.1),(time)/30)).out()
+p1.hide()
+
+let angle = 0;
+let x, y, z, radius1, radius2, npoints;
+
+p1.draw = () => {
+  p1.background(0);
+  p1.strokeWeight(10);
+  p1.stroke(255);
+  p1.noFill();
+  p1.rotateX(angle);
+  p1.rotateY(angle*1.3);
+  p1.rotateZ(angle*0.7);
+  p1.star(10, 10, 10, 100, 200, 5);
+  angle += 0.01;
+
+}
+
+p1.star = (x, y, z, radius1, radius2, npoints) => {
+  let angle = p1.TWO_PI / npoints;
+  let halfAngle = angle/2.0;
+  p1.beginShape();
+  for (let a = 0; a < p1.TWO_PI; a += angle) {
+    let sx = x + p1.cos(a) * radius2;
+    let sy = y + p1.sin(a) * radius2;
+    p1.vertex(sx, sy, z);
+    sx = x + p1.cos(a+halfAngle) * radius1;
+    sy = y + p1.sin(a+halfAngle) * radius1;
+    p1.vertex(sx, sy, z);
+  }
+  p1.endShape(p1.CLOSE);
+}
+
+
+
+

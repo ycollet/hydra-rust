@@ -1,0 +1,15 @@
+//Ángel Jara
+osc(30)
+ .mult(osc(30).rotate(Math.PI/2))
+.modulateScale(osc(),[0.8,-0.8].smooth(1))
+.luma()
+.color(1,0,0)
+.kaleid(8)
+.mask(shape(4,0.2,0.5))
+
+.repeat()
+.rotate(()=>time)
+.diff(o0)
+.modulate(noise(3),[0.1,0.001].smooth(1))
+
+ .out()

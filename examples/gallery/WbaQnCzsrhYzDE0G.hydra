@@ -1,0 +1,4 @@
+voronoi (3,6,1)
+.color(6.0,1.,6)
+  .scale(() => Math.sin(time)+0.5*2)
+.out()

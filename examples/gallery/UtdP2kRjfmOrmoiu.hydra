@@ -1,0 +1,5 @@
+osc(10, .1, 1)
+	.modulateKaleid(osc(20, .2, 0), 50)
+	.modulate(noise(5, .3))
+	.color(1, 0, 3)
+	.out()

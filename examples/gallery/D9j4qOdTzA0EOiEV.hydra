@@ -1,0 +1,34 @@
+s0.initCam();
+src(s0)
+  .color(1, 1, 0)
+  .add(
+    src(o0)
+      .color(0, 1, 1)
+      .modulate(
+        osc(1, -0.5)
+          .thresh()
+          .rotate(1)
+          .color(1, 0),
+        0.03
+      )
+  )
+  .add(
+    src(o0)
+      .color(1, 0, 1)
+      .modulate(
+        osc(1, -1).thresh().rotate(1).color(1, 0),
+        -0.03
+      )
+  .diff(osc(2, 0.1, 2)
+  .mult(
+    src(s0)
+      .luma(0.01)
+      .scale(0.2)
+    .modulateHue(o0,8)
+  )
+  ))
+  .color(0.5, 0.5, 0.5)
+.posterize(10,3)
+  .out(o0);
+
+render(o0);

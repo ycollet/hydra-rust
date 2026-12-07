@@ -1,0 +1,11 @@
+  pattern = () => osc(36, 0,0.3).kaleid(200).scale(0.9, 0.6).pixelate(16,32);
+  //
+  pattern()
+    .scrollY(0.1, -0.1)
+    .scrollX(0.1,-0.1)
+    .mult(pattern()
+          .hue(0.3))
+    .repeat(3,3)
+    .kaleid(2)
+    .repeat(2,2)
+    .out(o0);

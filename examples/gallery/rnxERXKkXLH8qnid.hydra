@@ -1,0 +1,13 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+(shape().color(()=> (a.fft[1]*0.2),0,()=> Math.tan(time)*6).repeat(20,()=> Math.sin(time)*10).modulate(noise(10,3)))
+
+//.diff(shape(1000).modulateKaleid(osc(()=> (a.fft[0]*0.3), 0.5)))
+
+
+.blend(voronoi(1000,0.2).color(()=>Math.tan(time)*3,0,0.3).modulate(osc(9,0.2)))
+
+
+  .out()

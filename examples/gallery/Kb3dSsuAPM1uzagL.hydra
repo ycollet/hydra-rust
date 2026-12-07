@@ -1,0 +1,7 @@
+s0.initCam()
+osc(10,.6,1).pixelate(30,3).scale(2).out(o0)
+src(s0).modulate(src(o0),.1).modulateRotate(src(o0),.01).kaleid(10).out(o1)
+src(o1).blend(src(o0),.6).modulate(osc(),.5).out(o2)
+src(s0).diff(shape(20,.7).modulatePixelate(src(o2),10,2)).out(o3)
+
+render()

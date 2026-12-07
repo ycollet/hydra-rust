@@ -1,0 +1,25 @@
+// arduous ritual telemetry
+// @tsc67 @cediorio 2021-04-27
+
+shape(13, 0.1, 0.2)
+  .modulate(noise(12, 0.1), 0.2)
+  .scrollX(() => time / 20)
+  .luma()
+  .thresh(0.4, 0.2)
+  .color(0.5, 0, 1)
+  .add(
+    voronoi(13)
+      .modulateScale(
+        noise([20, 100].smooth().fast(0.1))
+      )
+      .rotate(() => time / 20)
+      .diff(noise(1200)),
+    0.2
+  )
+  .kaleid(2)
+  .modulateScrollX(
+    shape(46).modulate(osc(120, 0.05)).invert()
+  )
+  .diff(o0)
+  .rotate(() => time / 100)
+  .out();

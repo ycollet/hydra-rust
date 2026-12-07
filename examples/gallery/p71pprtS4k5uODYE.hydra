@@ -1,0 +1,20 @@
+
+let a = osc() .kaleid(3).pixelate(50,50,50)
+
+noise()
+.add(osc()
+.kaleid(3)
+.pixelate(80,70,50))
+  .out(o0)
+
+ voronoi()
+.add(osc()
+.kaleid(3)
+.pixelate(80,70,50))
+.blend(osc()
+.kaleid(3)
+.pixelate(80,70,50))
+
+  .out(o1)
+render(
+)

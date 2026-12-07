@@ -1,0 +1,4 @@
+voronoi()
+.color(0.4,0.9,0.3)
+  .rotate(90,0.3)
+  .pixelate(200,130).out()

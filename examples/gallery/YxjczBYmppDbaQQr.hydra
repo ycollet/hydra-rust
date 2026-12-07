@@ -1,0 +1,37 @@
+
+ 
+s0.initImage(
+  "https://pbs.twimg.com/media/EwtOT2QXAAQKoos?format=jpg&name=medium"
+);
+src(o0)
+  .blend(o0,0.9)
+.modulateHue(src(o0).rotate(()=>time,0.3))
+  .layer(
+    src(s0)
+  .thresh(0.3,0.3)
+  .rotate(0,0.1)
+      .scale(
+        [
+          0.6,
+          0.9,
+          2.8,
+          1,
+          0.9,
+          0.7,
+          1.9,
+          1.4,
+        ].smooth(2),
+        0.6
+      )
+      .modulate(noise(3), 0.01)
+      .modulateScale(
+        shape(4, 1, 1),
+        [0.5, 1].ease().fast(0.1)
+      )
+      .luma(0.5,0.4)
+      .shift(0.5, 0.1, 0.9)
+  .hue(0.8)
+  .invert()
+  )
+.blend(o0)
+  .out();

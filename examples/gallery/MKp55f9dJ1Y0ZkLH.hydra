@@ -1,0 +1,9 @@
+
+ 
+shape(3,0.5)
+.add(shape(5),0.2).scale(({time}) =>Math.sin(time)*4)
+.repeat()
+.scrollY(1,0.01)
+ .scale(2)
+ .blend(src(o0).mult(osc(3,0.1,99).modulate(s0,1).repeat(2,2).diff(s0).add(s0,0.3)))
+  .out()

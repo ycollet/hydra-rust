@@ -1,0 +1,9 @@
+// Blu 
+// by Delfina Levalle
+osc(10)
+  .rotate(0.8)
+  .kaleid(10)
+.color(0.0,0.5)
+.repeat(3,3)
+.rotate(9,0)
+  .out()

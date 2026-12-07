@@ -1,0 +1,8 @@
+// chocolate dippp
+voronoi()
+  .color(0.9,0.25,0.15)
+  .modulate(osc(25,1,5)
+            .kaleid(3000)
+            .scale(({time})=>Math.sin(time*17)*.91)
+            .modulate(noise(6,.5)),2.5)
+  .out(o0)

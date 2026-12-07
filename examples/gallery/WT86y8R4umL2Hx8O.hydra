@@ -1,0 +1,12 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(11, 0.1, 1.5)
+.rotate(3,0.1)
+.mask( osc(20).rotate(3,0.01) )
+.mask( osc(100).kaleid(6) )
+.rotate(1,1)
+  .kaleid(6)
+
+.out()

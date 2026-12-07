@@ -1,0 +1,33 @@
+
+
+//ig: @vfracto
+//tt: @printnaosome && @visualfracto
+
+osc(200, -0.05)
+  .thresh()
+.kaleid()
+.rotate(Math.PI/4)
+//.modulateScrollX(o0, 0.15)
+.add(
+src(o0).layer(src(o0).scale(1.01)
+  .diff(
+shape(999, [0.05, 0.35].smooth().fast(0.3))
+  .repeat(20, 20)
+.rotate(()=>time/50)
+.color(0, 2, 1)
+.diff(shape(999, [0.335, 0.1].smooth().fast(0.3))
+  .repeat(20, 20)
+//.rotate(()=>time/-30)
+     .color(1, 0))
+  .luma()
+    .scale(
+1.01)
+  .modulateScale(osc(10, 0.01))
+.modulatePixelate(noise(8, 0.01).pixelate(8,8), 512, 8))
+))
+
+.invert(0.9)
+.contrast(3)
+.saturate(2)
+.hue([0.3, 0.6].smooth())
+  .out()

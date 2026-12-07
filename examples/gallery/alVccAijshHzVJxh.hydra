@@ -1,0 +1,2 @@
+noise(5,2,0.5).color(() => mouse.x * 0.88 , 1, 0.2).
+out() //si muevo el puntero del mouse en el eje x, el color verde va a aumentar.

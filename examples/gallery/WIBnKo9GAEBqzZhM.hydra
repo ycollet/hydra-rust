@@ -1,0 +1,5 @@
+solid(2, 3, 4)
+  .mult( voronoi(.524869).scale(.35))
+  .scroll(0.03,0.05,0.06)
+  .modulate(o0)
+  .out(o0)

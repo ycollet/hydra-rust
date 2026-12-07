@@ -1,0 +1,9 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(5,0.4, 0,2).pixelate(6,8).out(o1)
+src(o0).blend(o1, 0.018)
+.diff(shape(4,0.7,0.01)).scrollX(0.00001,0.000123).scrollY(-0.00001,0.000122)
+.scale(1).hue(0.1)
+    .out(o0)

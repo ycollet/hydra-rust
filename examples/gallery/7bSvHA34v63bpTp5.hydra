@@ -1,0 +1,19 @@
+s0.initCam();
+a.show();
+src(s0)
+	.mask(osc(0.508, 0.402, () => a.fft[0] * 0.281)
+		.rotate(10.709)
+		.modulatePixelate(osc(0.062)))
+	.color(3.62, 0.369, 3.127)
+	.scale(1.329)
+	.saturate(-0.139)
+	.contrast(1.078)
+	.brightness(0.318)
+	.diff(shape(3.061, 0.024, 0.012)
+		.color(3.963, 0.636, 2.646)
+		.repeat(0.156, 0.19)
+		.rotate(0.01)
+		.scrollX(0.009, 0.186)
+		.scrollY(0.244, -0.222))
+	.modulate(osc(23.027, 0.008), () => Math.random() * 0.03)
+	.out(o0);

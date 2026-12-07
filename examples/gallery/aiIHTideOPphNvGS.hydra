@@ -1,0 +1,11 @@
+//Morph
+//@ferdoropeza
+ 
+solid()
+.layer(osc(60).thresh().modulateScale(noise(2)).mask(shape(300,0.9).scale(1,0.6).modulateScale(noise(2))))
+.modulateScale(gradient().r(),0.5)
+.mask(osc(100).thresh().modulateScale(noise(2)).mask(shape(300,0.9).scale(1,0.6).modulateScale(noise(2))).luma().invert())
+.diff(osc(100).thresh().modulateScale(noise(2)).mask(shape(300,0.9).scale(1,0.6).modulateScale(noise(2))).luma().invert())
+.modulateScale(gradient().r(-1),-3,0.3)
+.rotate(()=>time*0.1)
+.out()

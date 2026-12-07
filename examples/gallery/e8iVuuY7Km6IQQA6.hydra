@@ -1,0 +1,8 @@
+
+ //nahuel moco 2024
+//ladrillo sicotropicos
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+noise([1,2,3,5,8,12,20,32,52,84].smooth()).modulateScale(noise(15)).diff(noise().pixelate(20,20)).out(o0)
+
+src(o0).diff(gradient(1).modulate(noise()).diff(gradient(1).modulate(osc()).rotate(-0.5,1)).repeat(20,20)).out(o1)
+            render(o1)

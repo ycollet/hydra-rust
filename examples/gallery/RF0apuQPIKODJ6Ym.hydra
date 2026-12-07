@@ -1,0 +1,7 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(2,1.1,130)
+  .modulateRotate(noise(25,0.001), 6, 0.8)
+  .blend(voronoi(10,0.065,1.75),6.75)
+  .out(o0)

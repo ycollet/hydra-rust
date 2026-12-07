@@ -1,0 +1,12 @@
+// twitter: fipiaggio
+voronoi()
+.diff(gradient(1))
+.modulate(noise(4, 0.1))
+.modulate(osc(5,0,3))
+.kaleid([2,10,4,12,6])
+.rotate(0, 1)
+.scale(0.6)
+.blend(o0).blend(o0).blend(o0).blend(o0)
+.modulate(o0, 0.005)
+.scale(0.98)
+.out()

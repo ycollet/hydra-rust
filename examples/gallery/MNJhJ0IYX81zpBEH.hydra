@@ -1,0 +1,15 @@
+
+
+
+
+
+
+
+voronoi(200,0.5,1.5)
+.kaleid(0.5,0.5)
+.colorama([0.5,2].smooth(1),0.3,0)
+  .scale(22)
+.modulateKaleid(shape(3,0.5),-0.6)
+.mult(o0,0.5)
+.scale(0.9)
+.out()

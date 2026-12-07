@@ -1,0 +1,12 @@
+
+speed=0.5
+shape(4)
+.mult(osc())
+.modulate(o0)
+.modulateScale(shape(7).scrollY(0.3))
+.modulate(osc())
+.repeat(2,[3,4,7,9,3])
+.color([01,0.3,0.6],[1,0.3,0.6,01],[1,0.9,0.5,0.1].smooth())
+.kaleid([3,0.9,0.2,6,9].smooth())
+.modulateScale(o0)
+.out()

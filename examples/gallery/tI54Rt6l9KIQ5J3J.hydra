@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Asdrúbal Gomez
+osc(2,1).
+add(noise(100,1.5,1.5)).
+kaleid(34,7).rotate(1,3).
+mult(voronoi(9,7,34)).scroll(8,0,0).
+scroll(87,8).add(gradient(8))
+.out()

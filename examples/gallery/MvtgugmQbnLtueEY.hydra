@@ -1,0 +1,16 @@
+//Delimitación de la extensión del mar de maíz.
+//Al norte: Mil leguas de donde se reúnen las aves.
+//Al este: Desde su centro la distancia del primer papiro de un texto sagrado.
+//Al sur: La distancia en tiempo de lo que tarda una en averiguar la vida.
+//Al Oeste: El límite es la montaña de la cual la barquita de papel no retornó.
+//
+//osc(()=>a.fft[0]*15,0,1).modulate(s1).out(o2)
+//noise(()=>-a.fft[0]*5, 1).color(1, 0.5, 1).blend(s1, 0.4)
+
+s1.initImage("https://archive.org/download/geoid_gra_2003/geoid_gra_2003.jpg")
+src(s1).scrollY(()=>math.sin(time))
+.modulate(osc(2,()=>a.fft[0]*0.007).mult(voronoi(()=>a.fft[0]*1,()=>a.fft[0]*0.005,8).modulate(o0)).scrollY(1,0.3))
+
+
+  .out(o0)
+render(o0)

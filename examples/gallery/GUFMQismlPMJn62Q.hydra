@@ -1,0 +1,9 @@
+s0.initCam() // Attiva solo la webcam
+
+src(s0)
+  .contrast(4) // Scurisce lo sfondo per nascondere il viso
+  .thresh(0.4) // Tiene accese solo le mani vicine alla luce
+  .color(0, 1, 0.8) // Mani azzurro neon
+  .modulateScale(osc(8, 0.1, 1), () => Math.sin(time * 2) * 0.3) // Le scie si muovono da sole a ritmo ondulatorio!
+  .blend(o0, 0.85) // Effetto scia magica quando muovi le mani
+  .out(o0)

@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// trying to understand
+//by Lucas Jaramillo
+//instagram.com/picturebones
+
+speed = 1
+ 
+osc([4,6,8,10,14].fast(0.2),0.02,14)
+.modulateRotate(voronoi(20,0.3).repeat(3))
+.posterize(10,1)
+.modulate(noise(20).pixelate(500,500))
+.modulateScale(osc(10,0.017,1).kaleid(2).diff(o0).add(o0)).rotate(90,0.1)
+.modulateRotate(shape(3,[0.2,0.38].smooth().fast(0.3),0.1).rotate(90,0.5),0.5,2).kaleid().rotate(1.1)
+.scale(0.88).rotate(0.2,0.1)
+
+  .out()

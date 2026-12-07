@@ -1,0 +1,11 @@
+(async() => {
+    
+osc(24, 0.05, 0.1)
+  .color(5, 0.7, 9)
+  .pixelate([2,6,4,7].smooth().fast(.2))
+  .kaleid(2.5)
+  .kaleid()
+  .rotate(0,0.1)
+  .modulateScale(o0,({time}) => Math.sin(time/20))
+  .out(o0)
+})().catch(err=>log(err.message,"log-error"))

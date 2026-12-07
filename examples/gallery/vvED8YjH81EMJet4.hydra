@@ -1,0 +1,45 @@
+
+ 
+let circles= ['.', '⦁', '●'];
+let triangles= ['◣', '◥', '◤', '◢'];
+
+
+
+let word = 'planeta';
+let gap = 50;
+
+let counter = 0; 
+	p1 = new P5(); 
+	p1.textAlign(p1.CENTER);
+    p1.fill('white');
+    p1.textFont('Georgia');
+    p1.textSize(gap);
+  
+	p1.clear();	
+  
+  	for (let x = 0; x < p1.displayWidth; x++) {
+  		for (let y = 0; y < p1.displayHeight; y++) {
+      
+    	let tri = p1.random(triangles);  
+      	
+          p1.text(tri, x * gap, y * gap);
+    	}
+    }
+
+p1.hide()
+
+s1.init({src: p1.canvas})
+
+//para sacar p1 por output
+solid()
+  .layer(s1)
+  .add(osc(1,0.5,1), .91).luma(0.25)
+  
+  
+  .out()
+
+
+
+
+
+

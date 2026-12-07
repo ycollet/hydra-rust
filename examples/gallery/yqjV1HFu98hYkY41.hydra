@@ -1,0 +1,33 @@
+//Nishioka Diddley
+//Flying Checker Balls
+
+osc(50,.1)
+.thresh()
+.color(1,.5,0)
+.rotate(Math.PI/2)
+.diff(o1)
+.add(src(o2),.8)
+.scale(.5)
+.out(o0)
+
+osc(50,0)
+.thresh()
+.color(1,.5,0)
+.out(o1)
+
+solid(0,0,.5)
+.out(o2)
+
+osc(30,.05,5).modulate(noise(2))
+.color(-.5,.5,2)
+.layer(shape(200)
+.scale(2,1.2)
+.mult(src(o0))
+.repeat(5,5)
+.modulate(osc(20,.05))
+.add(src(o3).scrollX(.01,.01).scale(2),.5)
+.luma(.2))
+.out(o3)
+
+render(o3)
+speed = .4

@@ -1,0 +1,27 @@
+//Tomy Herseta - In Between
+//BDG Lights - 04102025
+//Modified based on Flor de Fuego's Hydra Glitchy Slit Scan
+
+a.setBins(8)
+a.show(3)
+s0.initCam()
+src(s0).saturate(0.1)
+  .contrast(10).invert(1)//.colorama(0.01)
+  .layer(src(o0).mask(shape(4,1).scale(1,0.5)
+  .scrollX(0.25)).scrollX(0.001))
+  .modulate(o0,0.001)
+  .modulate(o0, () => a.fft[1]*0.5)
+  .out(o0)
+
+//Hands can now speaking
+//And the mouth starts to listen
+//Then the eyes and the ears
+//Are complementing each other 
+//To believe
+
+
+//What if I could find the equilibrium
+//In the end we’ll get through the dead end
+//What if I could break beyond the boundary
+//Between the here and now
+//The past and the future

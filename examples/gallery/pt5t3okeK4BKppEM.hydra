@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// decomposition
+// by @jdcalvelli
+// https://github.com/jdcalvelli
+
+shape(4, 0.4, 0.1)
+	.mult(shape(4, 0.8, 0.5)
+		.color(() => Math.sin(time * 2), 0, 4)
+		.mult(noise(10, 0.5))
+		.modulate(noise(20, 0.05)))
+	.mult(shape(2, 0.05)
+		.repeatY(50))
+	.out()

@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+// Nitcha Tothong(fame)
+// https://www.nitcha.info/
+
+osc(20,0.2,1)
+  .modulateScale(osc(40,0,1)
+  .kaleid(8))
+  .repeat(4,3)
+  .modulate(o0,0.05)
+  .saturate()
+  //.colorama(0.9, 0.2, 0.1)
+  .modulateKaleid(shape(9,0.1,1))
+  .out(o0)

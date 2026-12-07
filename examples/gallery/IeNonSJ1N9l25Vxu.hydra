@@ -1,0 +1,13 @@
+
+s0.initCam() 
+
+osc(6).rotate(0, 0.1).kaleid().color(1, -1).out()
+
+src(s0).out(o1)
+
+src(o1)
+  .modulate(o0)
+  .diff(o0)
+  .out(o2)
+
+render(o2)

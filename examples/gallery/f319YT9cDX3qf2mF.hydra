@@ -1,0 +1,10 @@
+
+//ANA G
+
+osc(1, 0.9, 1) 
+    .kaleid([3,4,5,7,8,99,11].fast(1))
+    .color(0.0007, 0.01)
+    .colorama(22)
+    .modulate(o0, 2)
+    .scale(4)
+    .out(o0)

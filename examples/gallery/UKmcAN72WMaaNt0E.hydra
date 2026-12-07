@@ -1,0 +1,8 @@
+s0.initVideo("https://media.giphy.com/media/XE0AFMZ0Q8WHQINszU/giphy.mp4?cid=790b76111db9fa9b1fb5ce8776ccbd0a8ec762e12765a52b&rid=giphy.mp4&ct=s")
+
+osc(20,0.1,1.55).rotate(1,0.1).modulate(osc(5)).modulate(src(s0)).add(voronoi(0.05)).add(o1)
+  .out(o0)
+
+render(o0)
+
+voronoi(200,0.5,10).out(o1)

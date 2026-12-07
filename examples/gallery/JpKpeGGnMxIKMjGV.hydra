@@ -1,0 +1,10 @@
+s0.initCam();
+osc(4.592, 0.14, 16.566)
+	.modulateRotate(osc(7.429, 0.019, 3.343))
+	.blend(src(s0), 0.788)
+	.colorama(8)
+	.thresh(0.8, 0.3)
+	.pixelate(291.681, 371.406)
+	.colorama(8)
+	.out(o0);
+render(o0);

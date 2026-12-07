@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://hydra-strudel.glitch.me/hydra-strudel.js")
+
+// myPattern = mini('30 40 50 60 70 80 90').slow(4)
+// note(myPattern).play()
+
+
+
+// shape().repeat(() =>  myPattern.value()/10).out()
+//shush()
+
+
+

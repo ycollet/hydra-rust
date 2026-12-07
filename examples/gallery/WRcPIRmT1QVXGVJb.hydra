@@ -1,0 +1,12 @@
+
+ // licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// "cosmos"
+// by Beryann Parker
+https://linktr.ee/beryann.parker 
+
+osc(10,0.1,1.5)
+.diff(noise())
+.hue(() => Math.sin(time*0.1))
+.rotate(180,0.1)
+.scale( ()=>Math.sin(time/5)*0.5 )
+.out()

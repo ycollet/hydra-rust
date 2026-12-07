@@ -1,0 +1,10 @@
+(async() => {
+    
+osc(10,0.4)
+  .pixelate(10,5)
+  .kaleid(4)
+  .color(1.5,2,2.5)
+  .modulateRepeat(noise(2,0.5).thresh(0.1,4))
+.mult(voronoi(5,1).pixelate(100,50).modulate(noise(1000,100)))
+  .modulateKaleid(osc(1,0.5)).out()
+})().catch(err=>log(err.message,"log-error"))

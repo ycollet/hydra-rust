@@ -1,0 +1,16 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initScreen()
+src(s0).colorama(0.5).out(o0)
+
+s1.initImage("https://upload.wikimedia.org/wikipedia/commons/2/25/Hydra-Foto.jpg")
+osc(6).modulate(src(s1),1).invert().out(o1)
+
+s2.initImage("https://upload.wikimedia.org/wikipedia/commons/2/25/Hydra-Foto.jpg")
+osc(6).modulate(src(s2),1).invert().out(o2)
+
+s3.initScreen()
+src(s3).colorama(0.5).out(o3)
+
+render()

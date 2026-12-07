@@ -1,0 +1,4 @@
+//Smoke rings and pendulum
+//@HirotoshiUchida
+src(o1).rotate(()=>Math.sin(time)).add(src(o1).rotate(()=>Math.sin(time/2))).add(src(o1).rotate(()=>Math.sin(time/3))).add(src(o1).rotate(()=>Math.sin(time/4))).add(src(o1).rotate(()=>Math.sin(time/5))).add(src(o1).rotate(()=>Math.sin(time/6))).add(src(o1).rotate(()=>Math.sin(time/7))).add(src(o1).rotate(()=>Math.sin(time/8))).add(src(o1).rotate(()=>Math.sin(time/9))).add(src(o1).rotate(()=>Math.sin(time/10))).add(shape([3,4,360]).mult(osc(60,1/8,300).diff(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth())).luma().kaleid([3,4,360]).rotate([1.57,1.57/2,1.57/2])).scale([0,3].smooth())).out()
+shape(2,.01,.02).rotate(1.57).mult(osc(1,2,300).diff(gradient(1)).rotate(1.57).luma().scale(1/10)).out(o1)

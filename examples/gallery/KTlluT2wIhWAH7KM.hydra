@@ -1,0 +1,28 @@
+// 1. Cargar la imagen
+s0.initImage("https://imgcdn.stablediffusionweb.com/2026/4/22/14420b21-9e7a-4555-b27b-0f3d237410ef.webp")
+
+// 2. Procesar la imagen base y mandarla al buffer o1
+src(s0)
+  .scale(1.5, 1.5)
+  .scrollX(0, 0.1)
+  .modulate(osc(1, 0.1, 0.5).kaleid(4))
+  .pixelate(500, 500)
+  .colorama(0.05)
+  .contrast(1.2)
+  .kaleid(() => Math.sin(time * 0.00015) + 0.1) // Ajusté la velocidad (0.00015 era casi estático)
+  .rotate(0,0.5)
+  .out(o1)
+
+// 3. Tomar o1, aplicar el feedback/diff y sacarlo a la pantalla principal
+src(o1)
+  .posterize(3)
+  .diff(
+    src(o1)
+    .scale(1.25)
+    .contrast(3)
+  )
+  .modulate(osc(10))
+  .diff(src(s0).scale(1.5,1.5).modulate(osc(10,0.1).scrollY(0,0.5)).contrast(3))
+  .posterize(1)
+  .pixelate(200,200)
+  .out(o0) // o simplemente .out()

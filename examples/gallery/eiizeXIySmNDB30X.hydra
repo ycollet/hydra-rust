@@ -1,0 +1,4 @@
+osc(100, 0.0001, 1.5)
+.rotate(10, 0.3)
+.mult(osc(20, 0.9).modulate(osc(10).rotate(0, -0.2), 1))
+.color(2.41,0.38,0.61).out(o0)

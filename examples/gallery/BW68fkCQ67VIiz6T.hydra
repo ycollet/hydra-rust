@@ -1,0 +1,11 @@
+//flordefuego
+
+osc(15,0.3).diff(osc(10,0.1,0.5).rotate(0.5))
+.hue(0.2).modulate(noise(2),0.1).modulateRotate(gradient().r(),2)
+.modulateScale(osc(3,0.1),-0.6)
+.modulateScale(noise(5,0.3).r().pixelate([5,10].smooth().fast(0.1),-0.5).scrollX(0,0.2).modulate(noise(8,1).pixelate(10,30)),-0.8)
+.blend(o0,0.5).diff(osc(10,0.1,0.1)).hue(0.5).blend(solid(0,0,1),0.1)
+.modulate(shape(4,0.6).modulate(o0,0.01).modulate(noise(8,1).pixelate(5,3)).scrollX(-0.1))
+.out()
+
+speed=0.3

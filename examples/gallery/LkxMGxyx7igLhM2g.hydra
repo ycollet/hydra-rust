@@ -1,0 +1,31 @@
+// Flashbulb 
+// @Vak.ancy
+
+
+s0.initCam()
+var elapsedtime = 0
+var time_limit = 1000
+update = (dt) => {
+	elapsedtime += dt
+	if (elapsedtime >= time_limit) {
+		src(o0)
+			.add(src(s0))
+      .mult(s0)
+			.out(o0)
+      time_limit += 2000
+	} else {
+		src(o0)
+      .sub(src(o0),.005)
+      .layer(src(s0).luma())
+			.out(o0)
+	}
+
+}
+noise(4, .2, 1.2)
+.layer(o0)
+.modulate(src(s0))
+              .out(o1)
+
+
+              
+render(o0)

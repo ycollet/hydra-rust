@@ -1,0 +1,14 @@
+
+
+
+src(o0)
+  .scroll(.005,.004)
+  .layer(
+  osc(500,0.10,1.1).mask(shape(4,0.2,0.02))
+  ).out(o0)
+
+src(o0)
+  .scroll(.001,.020)
+  .layer(
+  osc(500,0.10,1.1).mask(shape(4,0.2,0.02))
+  ).out(o0)

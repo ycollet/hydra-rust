@@ -1,0 +1,17 @@
+//_luiszayas
+// escuchando 'Fight!Fight!Fight!'
+// 20201121
+
+solid(0.7, 0.35, 0.20)
+  .blend(noise(500, 2).modulateScale(src(o0).add(noise(4))), 0.1)
+  .layer(
+    noise(60,1).modulate(voronoi(60).modulate(o0)).color(0,1,0).mask(
+      shape(4).scale(1, 0.5, 2.2).scrollX(0.12)
+    )
+  )
+  .layer(
+    noise(60,1).modulate(voronoi(60).modulate(o0)).color(0,1,0).mask(
+      shape(4).scale(1, 0.5, 2.2).scrollX(-0.12)
+    )
+  )
+  .out();

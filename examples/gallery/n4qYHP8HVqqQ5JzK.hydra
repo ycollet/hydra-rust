@@ -1,0 +1,7 @@
+shape(1000,0.5,0).scale(1,innerHeight/innerWidth)
+.color(-.07,0.5,-.3)
+.scrollX(()=>(-mouse.x/innerWidth + .5),0)
+.scrollY(()=>(-mouse.y/innerHeight + .5),0)
+.add(src(o0),.927)
+.colorama(.0046)
+.out()

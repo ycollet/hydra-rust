@@ -1,0 +1,7 @@
+//con in:verse
+s0.initScreen()
+src(s0).modulate(noise(1.9,0.9,1.3)).modulate(voronoi(1.3,0.3)).modulate(o0, () => mouse.x * -0.0043).modulateScale(osc(0.02,0.2)).out(o0)
+s1.initCam()
+src(s1).out(o1)
+src(s0).add(src(s1)).modulate(o0, () => mouse.x * -0.000043).saturate(3.9).scale(0.6,0.6,0.9).modulate(o1, () => mouse.x * -0.00043).out(o2)
+render(o2)

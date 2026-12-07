@@ -1,0 +1,12 @@
+
+ 
+ // FEED
+
+//feedback1
+
+osc(10,.2,10).pixelate(10,200).rotate(45,1).mask(shape(4,.6,.2)).out()
+
+src(o0).rotate(0.006).modulateRotate(src(o0),0.04).out()
+
+
+

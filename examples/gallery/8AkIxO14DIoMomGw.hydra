@@ -1,0 +1,8 @@
+voronoi(4, 0.12, 0.562)
+	.kaleid(6)
+	.modulate(osc(4, 0.03, 0.2), 0.15)
+	.rotate(0, -0.02)
+	.contrast(1.8)
+	.color(0.6, 0.8, 0.35)
+	.brightness(-0.2)
+	.out();

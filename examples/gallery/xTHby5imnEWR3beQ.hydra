@@ -1,0 +1,28 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+src(o1).mult(
+osc(Math.PI*2,0).scale(1/8).thresh(.1,0).modulate(
+    noise(2,.01).sub(gradient()),1)
+)
+  .modulate(
+  osc(Math.PI*2,0,Math.PI/2).scale(1/8).brightness(-.5).modulate(
+    noise(2,.01).sub(gradient())
+  ,1),.01)
+.modulatePixelate(
+  osc(Math.PI*2,0,Math.PI/2).r().thresh(.15,0).color(1,0,0).add(
+    osc(Math.PI*2,0,Math.PI).g().thresh(.15,0).color(0,1,0))
+  .scale(.25)
+  .modulate(noise(2,.01).sub(gradient()),1),10240,128)
+.layer(
+  src(o1).mask(
+    osc(24,0).thresh(.9,0).modulate(noise(2,.01).sub(gradient()),1)
+  .mult(src(o1).thresh(0.01,0)))
+  .colorama(.01))
+  .layer(
+  osc(15,0.1,1.5)
+  .mask(
+    shape(4,.3,0))
+)
+  .out(o1)
+
+solid().layer(o1).out()
+

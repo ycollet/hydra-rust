@@ -1,0 +1,13 @@
+solid(1,1,1)
+shape(4, 0.8, 0)
+  .invert()
+  .diff(
+    shape(100, 0.5)
+      .color(-1, 2, 2)
+      .scale(1, 0.6)
+      .repeat(20, 20)
+      .modulateScale(osc(5).kaleid(50), 1, 0.7)
+  .mult(shape(4,.95).repeat(10,10).scale([.8,.8].fast(.25),0.6,1))
+      .mask(shape(4, 0.795))
+  )
+  .out();

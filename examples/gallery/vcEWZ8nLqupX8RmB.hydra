@@ -1,0 +1,10 @@
+osc(40,0.05,4)
+.modulate(voronoi())
+
+.mask(o1)
+
+.out(o0)
+shape(3)
+   .repeat(20, 1,5,10)
+	.scrollY(1,0.05)
+.out(o1)

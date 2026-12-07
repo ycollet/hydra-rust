@@ -1,0 +1,9 @@
+speed = 1001
+osc(400, 0.2)
+  .mask(osc(400, 0.5).rotate(3))
+  .color(3,1,3)
+.modulateScale(voronoi(150,.3,.3))
+.scale(1.5)
+  .mask(osc(20, 2))
+.rotate(4.5)
+  .out()

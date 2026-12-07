@@ -1,0 +1,7 @@
+function intgr(min, max) {min = Math.ceil(min);max = Math.floor(max);return Math.floor((Math.random()) * (max - min + 1)) + min;};
+
+shape(4,1,0).scale(intgr(3,4)/intgr(16,24),1,1,0,1).repeat(width/intgr(3,7),height/intgr(3,7))
+.diff(shape(4,1,0).scale(intgr(3,4)/intgr(16,24),1,1,0,1).repeat(width/intgr(3,7),height/intgr(3,7))
+)
+.diff(shape(4,1,0).scale(intgr(3,4)/intgr(16,24),1,1,0,1).repeat(width/intgr(3,7),height/intgr(3,7)).modulateScale(noise(17,0).scale(8,1,1,0,0))
+).out()

@@ -1,0 +1,2 @@
+osc(32,8,1.9).mult(voronoi(50,10,3)).diff(gradient([1,2,4])).add(noise(100,10))
+.out()

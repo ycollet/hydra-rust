@@ -1,0 +1,47 @@
+// ---- Tone.js + Audio Setup ----
+const mic = new Tone.UserMedia();
+await mic.open(); // Choose Voicemeeter Output or virtual cable
+const fft = new Tone.FFT(32);
+mic.connect(fft);
+Tone.Transport.start();
+
+// ---- Helper Function to Get Energy for Specific Frequency Bands ----
+function getEnergy(bin = 4) {
+  const v = fft.getValue();
+  return Math.max(0, (v[bin] + 100) / 100); // Normalize from dB
+}
+
+// ---- Random Function Definition ----
+function r(min = 0, max = 1) {
+  return Math.random() * (max - min) + min;
+}
+
+// ---- Continuous Color Function ----
+function getColor() {
+  return [Math.sin(Tone.now() * 0.3), Math.sin(Tone.now() * 0.4 + Math.PI / 2), Math.sin(Tone.now() * 0.5 + Math.PI)];
+}
+
+// ---- Base Pattern with Waveform ----
+solid(0.1, 0.1, 0.1)  // Set background to dark grey
+   .diff(
+      // Create a smooth waveform-like shape that reacts to bass energy
+      shape(30, 0.05)  // Single smooth waveform with a low number of points for simplicity
+      .modulateScale(osc(8).rotate(r(-0.5, 0.5)), 0.1)  // Subtle scale modulation
+      .repeat(1, 1)  // No repeating, just a single waveform
+   )
+   .add(
+      src(o0)
+         .scale(() => 0.5 + getEnergy(0) * 0.6)  // Scale based on low-frequency energy (bass)
+         .color(...getColor())  // Continuously changing colors
+         .brightness(() => 0.15 + getEnergy(1) * 0.3)  // Brightness reacting to bass energy
+   )
+   // Adding smooth scrolling to create continuous motion
+   .scrollY(0.05)  // Scroll for smooth, ongoing motion
+   .modulate(noise(1), 0.05)  // Apply smooth noise modulation for fluidity
+   .out();
+
+// ---- Helper Functions to Update Energy ----
+function update() {
+   requestAnimationFrame(update);  // Keep the update going
+}
+update();

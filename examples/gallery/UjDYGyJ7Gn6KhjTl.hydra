@@ -1,0 +1,6 @@
+shape(6,0.8)
+//.pixelate()
+.diff(src(o0)
+.scale(0.9))
+.repeat(2,1)
+.out()

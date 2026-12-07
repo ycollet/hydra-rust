@@ -1,0 +1,45 @@
+//_luiszayas
+// mitocondria
+// 20201112
+
+noise(5, 0.05)
+  .color(1, 0, 0)
+  .colorama(-0.01)
+  .diff(noise(15, 0.1).color(0, 1, 0))
+  .diff(noise(10, 0.2).color(0, 0, 1))
+  .mult(shape(2, 0.5))
+  .modulate(osc().add(noise()))
+  .modulateRotate(noise(), 0.2)
+  .blend(src(o0))
+  .kaleid([2, 11, 23, 16, 27, 5].fast(9))
+  .scale(0.2)
+  .out();
+
+osc(30, 0.2, 0)
+  .color(1, 0, 0)
+  .diff(osc(20, 0, 0).color(0, 1, 0))
+  .diff(osc(10, 0.1, 0).color(0, 0, 1))
+  .colorama(-0.22)
+  .modulateRotate(noise(), 0.2)
+  .modulate(src(o1).add(noise()))
+  .blend(src(o1))
+  .kaleid([2, 1, 3].fast(9))
+  .out(o1);
+
+src(o0)
+  .blend(src(o1))
+  .blend(src(o2))
+  .scale(5)
+  .out(o3);
+osc(1, 1, 1)
+  .modulate(noise())
+  .diff(
+    shape()
+      .color(1, 0, 0)
+      .diff(shape(100, 0.2).color(0, 1, 1))
+      .modulateScale(noise())
+      .luma(0.1, 0.1)
+      .blend(src(o2))
+  )
+  .out(o2);
+render(o3);

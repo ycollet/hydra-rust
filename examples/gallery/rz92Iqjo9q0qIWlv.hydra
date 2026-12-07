@@ -1,0 +1,11 @@
+s0.initImage("https://i.ibb.co/FH0rTPn/g.png")
+s1.initImage("https://i.ibb.co/QHy1Z1k/g.jpg")
+
+
+var f=0
+src(s1).layer(
+src(o0).modulate(osc(6,0,1.6).brightness(-.4),0.01)
+  .mask(src(s0).luma(0.6,0.3).a().invert())
+).layer(
+src(s1).mask(src(s0).luma(0.01,0).a().invert())
+).layer(src(s1).color(1,1,1,()=>f++<3?1:0)).out()

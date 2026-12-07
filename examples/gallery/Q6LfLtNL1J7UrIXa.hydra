@@ -1,0 +1,52 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://hyper-hydra.glitch.me/hydra-canvas.js"),await loadScript("https://hyper-hydra.glitch.me/hydra-convolutions.js"),setResolution(window.innerWidth,window.innerHeight),canvas.setRelativeSize(1),canvas.setAlign("center"),canvas.setLinear(),rn=()=>Math.random(),A=height/width,dx=rn(),dy=rn(),ns=(f,v,x=rn(),y=rn())=>noise(f,v).modulate(solid(width*x,height*y),1)
+
+s0.initImage("https://cdn.glitch.global/d34bbbaf-9b89-444b-aea7-868cd5dec2e2/6d1a2ef82e5f4148b371096665da1048_ComfyUI_temp_sjjng_01905_.png?v=1723256946351",{min:'linear',mag:'linear'})
+fps=24
+src(s0).invert().mask(shape(4,1,0)).scale(1,A*1016/632).scale(1,1/A).rotate(rn()*Math.PI*2,.1).scale(1,A)
+.add(src(s0).invert().mask(shape(4,1,0)).scale(1,A*1016/632).scale(.5,1/A).rotate(rn()*Math.PI*2,.1).scale(1,A))
+//.modulateScale(osc(Math.PI*27,.01).kaleid(12).rotate(0,.001),-.05)
+//.modulate(osc(Math.PI*2,.1).color(0,1).add(osc(Math.PI*2,-.1).color(1,0)),.0125)
+.scale(.5).thresh(.5,0)
+//.blend(o3,.625).add(src(o3),.125)
+//.modulate(gradient().rotate(0,-.1).pixelate(4,4).rotate(0,.1).brightness(-.5).color(1/width,1/height),-4)
+.modulate(gradient().brightness(-.5).mask(osc(Math.PI*16,.025).thresh(.5,.1).rotate(Math.PI/2).kaleid(8).rotate(0,.25).scale(1,A)),1)
+.out(o3)
+
+src(o0)//.add(o0,.01).mask(shape(4,1,0))
+.layer(src(o3)
+.layer(solid()
+.diff(osc(Math.PI*.6,.0666,1).modulate(solid(dx*width,0),1).pixelate(1,1),1).add(osc(Math.PI*.2,.075,1).modulate(solid(dx*width,0),1).kaleid(60000).scale(1,A),.5)
+.diff(osc(Math.PI*6,.0666,1).modulate(solid(dy*width,0),1).pixelate(1,1),-.25).add(osc(Math.PI*2,.075,1).modulate(solid(dy*width,0),1).kaleid(60000).scale(1,A),-.25))
+//.mask(shape(4,.001,0).rotate(0,Math.PI/4/1.5).scale(1,A)
+//.modulateScale(ns(4.5,0).pixelate(8,1).scrollX(0,1).pixelate(1,1).brightness(1),500)
+//.mask(ns(4.5,0).pixelate(8,1).thresh(-.5,0).scrollX(0,1.75).pixelate(1,1))
+//.mask(shape(400,1,0).scale(.25/2,1,1,rn(),rn()).repeat(width/4/8,height/4/8,.5,0)
+
+      //)
+//.mask(ns(.7,-2).thresh(0,0))
+//)
+      
+//.mask(src(o3).thresh(.5,0))
+      .mask(o3)
+      )
+
+.modulateRotate(ns(.3,.25),Math.PI/360*2)
+.modulate(ns(.3,.25).color(.05,1).add(ns(.3,.25).color(1,.05)).color(1/width,1/height),2.5)
+.modulateHue(o0,2)
+.modulateScale(ns(.3,1).pixelate(16,4).scrollX(0,.125).pixelate(1,1).brightness(-2).color(1/width,1/height),-5)
+.diff(solid()).layer(src(o0).colorama(.00025).mask(ns(.3,1).thresh(.875,0)))
+
+.out()
+
+
+src(o0).blend(src(o0).b().blend(src(o0).r(),()=>Math.sin(time/8)/2+.5).contrast(2),()=>Math.sin(time/8)*.125+.375)
+.out(o1)
+
+src(o2)//.modulateHue(o2,2)
+.modulate(gradient().scale(.5,A).brightness(-.5).mult(noise(3,1).pixelate(8,7).add(solid(1,1),1)).color(2/width,2/height),-1)
+.modulate(ns(3,1).pixelate(8,7).color(1,0).add(ns(3,1).pixelate(13,7).color(0,1)).color(2/width,2/height),-1)
+.layer(solid().layer(o1).mask(shape(400,1,0).scale(.75,A)))
+.out(o2)
+render(o2)
+//screencap()

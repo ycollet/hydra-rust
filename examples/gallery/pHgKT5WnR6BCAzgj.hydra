@@ -1,0 +1,1 @@
+osc(10,0,0.1).kaleid().kaleid().contrast(2).pixelate(10,10).color(2,2,2).blend(o0,0.5).colorama(0.001).scale(0.3).out(o0)

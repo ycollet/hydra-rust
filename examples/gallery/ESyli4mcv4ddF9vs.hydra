@@ -1,0 +1,9 @@
+(async() => {
+    
+
+osc(13,0,1)
+  .modulate(osc(1,90,5))
+  .modulateScale(osc(34))
+  .modulateKaleid(osc(50),0.1,1)
+  .out()
+})().catch(err=>log(err.message,"log-error"))

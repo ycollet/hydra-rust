@@ -1,0 +1,3 @@
+
+
+noise(2).blend(o0,0.5).blend(noise(5).pixelate(60,20),0.04).modulate(noise(3),0.01).colorama(-1).out()

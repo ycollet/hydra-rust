@@ -1,0 +1,23 @@
+// Define the "moving" effect by using a sine wave to change the horizontal position over time
+// let x = () => Math.sin(time*0.1) * 0.5 + 0.5;
+let speed = 0.01;
+let radius = 0.1;
+
+function frac(x){
+ return Math.ceil(x)-x;  
+}
+function saw(x){
+ return 4*Math.abs(Math.ceil(x)-x-0.5)-1; 
+}
+
+function pnoise(x){
+ return Math.sin(x)+0.5*Math.sin(Math.PI*x)+0.25*Math.sin(Math.pow(Math.PI,2)*x)+0.125*Math.sin(Math.pow(Math.PI,4)*x); 
+}
+let t = () => pnoise(time*speed);
+// let x = () => (1-radius/2)*saw(time*speed)/2;
+// let y = () => (1-radius/2)*saw(Math.PI*time*speed+0.1)/2;
+let x = () => (1-radius/2)*saw(pnoise(time*speed))/2;
+let y = () => (1-radius/2)*saw(pnoise(Math.PI*time*speed+0.1))/2;
+
+// Create a circle and move it horizontally based on our "moving" effect
+shape(20,radius).scale(1,window.innerHeight/window.innerWidth,1).scroll(x,y).out();

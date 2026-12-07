@@ -1,0 +1,16 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+Jules
+
+shape(-0.9,0.45)
+  	.mult(osc(3.5,0.25,1).kaleid(1.666).color(0.25,0,0).repeat(0,1.6,0.5))
+.add(voronoi(666,0,20)
+.add(solid(1,0,0,1).layer(shape(-2))))
+
+	
+
+
+
+  .out(o0)

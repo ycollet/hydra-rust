@@ -1,0 +1,23 @@
+a.setSmooth(0.5) // Más suavidad en la lectura del micrófono
+
+// Bandas de frecuencia con baja sensibilidad
+low = () => a.fft[0] * 0.4
+mid = () => a.fft[3] * 0.3
+high = () => a.fft[6] * 0.2
+
+// Visual con movimiento lento y respuesta suave al sonido
+osc(() => 12 + low(), () => 0.005 + mid() * 0.003, () => 0.08 + high() * 0.008)
+  .mult(
+    osc(0.4, 0.5) 
+      .modulate(
+        osc(1.5)
+          .color(() => 1.5 + mid() * 0.1,1)
+          .rotate(() => 3 + high() * 0.9, 1),
+        () => 4 + low() * 0.1
+      )
+  )
+  .color(2, 0.5, 3)   
+  .saturate(0.5)
+  .brightness(0.7)
+  .scale(0.2)
+  .out()

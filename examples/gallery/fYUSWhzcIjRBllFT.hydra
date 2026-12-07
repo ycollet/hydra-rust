@@ -1,0 +1,7 @@
+//@mandarinagalactica
+
+osc().modulateRotate(o0,8).out()
+osc(20,0.1,1).diff(o3,4).out()
+osc(4,0.01,333).modulateKaleid(o3,3).diff(o1).out()
+
+

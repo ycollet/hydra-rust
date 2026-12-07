@@ -1,0 +1,21 @@
+//by Andrei Slach
+//@HypnagogiaTV
+//IG: @hypnagogic_states
+
+
+voronoi(5,()=>Math.sin(time)*0.0008,0.2)
+.modulate(osc(20,-0.02).rotate(1.57).diff(osc(2,0.02)))
+.color(2.1,0.7,0.5)
+.modulate(osc(100,-0.02).scale(3).diff(osc(2,-0.01,30)))
+.modulate(voronoi(1,0.9).luma().modulate(o0,-0.31))
+.modulate(o0,0.21)
+.add(o0,0.38)
+.colorama()
+.diff(shape(300,0.8,0.1).color(1.9,1.4,1.1).scale(0.8,0.52).luma())
+.diff(shape(2,0.2,0.1).scale(0.05,0.05).color(1.31,1.5,0.99).modulateRotate(osc(5,0.1)))
+.diff(shape(2,0.2,0.1).scale(0.05,0.05).rotate(1.57).color(1.31,1.1,0.99).modulateRotate(osc(5,0.1)))
+.blend(o0)
+.scrollX(()=>Math.sin(time)/200)
+.blend(o0,()=>0.59*Math.sin(time)/2)
+.scrollY(-0.01)
+.out(o0)

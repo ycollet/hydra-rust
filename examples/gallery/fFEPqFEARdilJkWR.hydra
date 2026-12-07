@@ -1,0 +1,6 @@
+noise().
+thresh(0.5).
+rotate(
+  () => time * 0.1
+).
+out()

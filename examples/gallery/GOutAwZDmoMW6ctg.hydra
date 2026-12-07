@@ -1,0 +1,53 @@
+//Optic Fiber
+//Eme
+
+var caos = 0.2;
+function doCaos() {
+  if (caos == 0.2) {
+    caos = 0.5;
+  } else {
+    caos = 0.2;
+  }
+  return caos;
+}
+
+var flash = 1;
+function doFlash() {
+  if (flash == 1) {
+    flash = 2;
+  } else {
+    flash = 1;
+  }
+  return flash;
+}
+
+osc(50, 0.1, 1)
+  .thresh(
+    [0.8, 0.7].smooth().fast(2),
+    () => Math.random() * doCaos()
+  )
+  .mult(osc(50, 0.1, 1))
+  .modulate(
+    osc([5, 5.1, 4.9, 5].smooth()).rotate(
+      Math.PI / 2
+    )
+  )
+  .scale(1, 0.5, 0.8)
+  .mult(
+    solid(
+      () => 0.4 + Math.random() * doFlash(),
+      0.1,
+      0.7
+    )
+  )
+  .blend(
+    src(o0)
+      .rotate(Math.PI / 2)
+      .scale([1, 1.2].smooth().fast(10))
+      .color(0, 1.5, 1)
+      .contrast(0.9)
+      .rotate()
+  )
+  .modulate(o0, () => Math.random() * 0.03)
+  .contrast(1.03)
+  .out();

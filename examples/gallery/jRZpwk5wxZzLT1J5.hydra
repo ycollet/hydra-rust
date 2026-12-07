@@ -1,0 +1,76 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+// Capa 1: Efecto de ondas y distorsión
+osc(20, 0.2, 0.8)
+  .color(() => Math.sin(time), () => Math.cos(time), () => Math.sin(time * 2))
+  .rotate(() => Math.sin(time) * 2)
+  .kaleid(8)
+  .repeat(4, 4)
+  .colorama(() => Math.sin(time * 0.5) * 0.5 + 0.5)
+  .contrast(() => Math.cos(time) * 2)
+  .brightness(() => Math.sin(time * 0.8) * 0.5 + 0.5)
+  .repeatX(2)
+  .modulateScale(osc(2, 0.5, 0.2), 15)
+  .blend(o2, 0.7)
+  .out()
+
+// Capa 2: Efecto de líneas diagonales con desplazamiento y modulación
+voronoi(20, 0.8, 0.1)
+  .color(0.2, 0.8, 0.5)
+  .rotate(() => Math.sin(time) * 0.8)
+  .scrollX(() => Math.sin(time) * 0.1)
+  .modulateScale(osc(1, 0.5, 0), 15)
+  .luma(0.5)
+  .thresh(0.5)
+  .out(o1)
+
+// Capa 3: Efecto de círculos pulsantes con modulación y rotación
+shape(4, 0.5, 0.5)
+  .color(() => Math.sin(time), () => Math.cos(time), 0.8)
+  .scale(() => Math.sin(time * 2) * 3 + 4)
+  .modulateRotate(osc(1, 0.1, 0))
+  .repeat(2, 2)
+  .rotate(() => Math.sin(time) * 0.5)
+  .pixelate(100, 100)
+  .colorama(() => Math.cos(time * 0.7) * 0.5 + 0.5)
+  .brightness(() => Math.sin(time * 0.6) * 0.5 + 0.5)
+  .out(o2)
+
+// Capa 4: Efecto de espiral y modulación de color
+osc(40, 0.1, 0.5)
+  .color(() => Math.sin(time), () => Math.cos(time), () => Math.sin(time * 2))
+  .rotate(() => Math.sin(time * 0.5) * 10)
+  .kaleid(12)
+  .scale(2)
+  .pixelate(200, 200)
+  .colorama(() => Math.sin(time * 0.3) * 0.5 + 0.5)
+  .brightness(() => Math.cos(time * 0.7) * 0.5 + 0.5)
+  .out(o3)
+
+// Capa 5: Efecto de líneas verticales y modulación
+voronoi(30, 0.5, 0.1)
+  .color(0.1, 0.9, 0.4)
+  .rotate(() => Math.sin(time * 0.8) * 0.4)
+  .scrollY(() => Math.cos(time) * 0.1)
+  .modulateScale(osc(2, 0.5, 0.2), 15)
+  .luma(0.4)
+  .thresh(0.5)
+  .out(o4)
+
+// Capa 6: Combinar todas las capas anteriores con efectos adicionales
+src(o0)
+  .blend(o1, 0.9)
+  .modulate(o2, 0.7)
+  .modulate(o3, 0.6)
+  .modulate(o4, 0.5)
+  .repeat(2, 2)
+  .rotate(0.2)
+  .scale(() => Math.cos(time * 0.4) * 0.5 + 1.5)
+  .pixelate(50, 50)
+  .contrast(2)
+  .brightness(() => Math.sin(time * 0.5) * 0.5 + 0.5)
+  .luma(0.6)
+  .thresh(() => Math.sin(time * 0.3) * 0.2 + 0.5)
+  .out()

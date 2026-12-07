@@ -1,0 +1,6 @@
+rotate(0, 0.1)
+	.mult(osc(6.272, 0.174)
+		.modulate(osc(50)
+			.rotate(0.045, -0.1), 1))
+	.color(100.657, 0.91, 0.036)
+	.out(o0);

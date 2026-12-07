@@ -1,0 +1,2 @@
+shape(5).scale(2).rotate(0,001).out()
+ 

@@ -1,0 +1,30 @@
+s0.initVideo("https://va.media.tumblr.com/tumblr_sy4g4gaX1Y1aytrdx_720.mp4")
+src(s0) .repeat(3)
+.saturate(-.5) 
+.modulateHue(gradient(400,0.2),3,.2)
+.hue(()=>9+(Math.sin(time*2.5)*0.05)) 
+  .out(o0)
+s1.initVideo("https://va.media.tumblr.com/tumblr_sy4fyejJmI1aytrdx_720.mp4") 
+src(s1) .scrollY(2)
+.mask(osc(2.00,615,9.11))
+.mult (voronoi(.3).shift(0.6))
+//.pixelate(1081)
+ .modulateHue(osc(39))
+  .contrast(1.2).saturate(-1.2) //.invert(5) 
+  .hue(9)
+.out(o1)
+
+s2.initVideo("https://va.media.tumblr.com/tumblr_sy4fuokSPP1aytrdx_720.mp4")
+src(s2) .repeat(3)
+.saturate(3) .pixelate(9000)
+
+.out(o2)
+s3.initVideo("https://va.media.tumblr.com/tumblr_t9r7ktOLZs1aytrdx_720.mp4") 
+ src(s3)
+.colorama(-.9999) 
+.mult(shape(3)) 
+  
+   
+.out(o3)
+render(o0)
+speed =0.03

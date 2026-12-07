@@ -1,0 +1,12 @@
+let box_radius = 6
+ 
+osc(5, 0)
+	.mult(osc(15, 0.25))
+	.mult(noise())
+	.pixelate()
+	.kaleid(()=>math.sin(time))
+	.thresh(0.25)
+	.color([80/255, 255/255].smooth(), 0, 255/255)
+	.repeat(box_radius,box_radius)
+	.rotate(1, 0.05)
+	.out()

@@ -1,0 +1,11 @@
+//Insecta
+//by Juliana Hernández Rocha
+//instagram.com/liennez
+ 
+osc(2,1,0.1).diff(osc(55,0.01).rotate(Math.PI/5))
+	.modulateScale(noise(5.6,-0.9).modulateScale(osc(500).rotate(()=>Math.sin(time/0.5))),600)
+	.color(5,20,32).contrast(1.5)
+	.add(src(o0).modulate(o0,.14),.6)
+	.invert().brightness(1.0).contrast(0.1)
+	.modulateScale(osc(0.01),-0.09)
+  .out()

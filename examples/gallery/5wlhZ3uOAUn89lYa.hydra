@@ -1,0 +1,5 @@
+(async() => {
+    // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(1, 0.527, 13.263).kaleid(12.5)
+osc(5, 0.1, 25).kaleid(2.5).out()
+})().catch(err=>log(err.message,"log-error"))

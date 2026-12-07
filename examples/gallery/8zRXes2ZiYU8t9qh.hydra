@@ -1,0 +1,68 @@
+// COLOSO DEL 4TO REINO — primera versión
+// Letras blancas, contorno negro y fondo rojo.
+
+var reinoCanvas = document.createElement("canvas");
+reinoCanvas.width = 1280;
+reinoCanvas.height = 720;
+var reinoCtx = reinoCanvas.getContext("2d");
+var reinoInicio = performance.now();
+
+update = () => {
+  var t = (performance.now() - reinoInicio) / 1000;
+  var c = reinoCtx;
+
+  // Fondo rojo con iluminación central.
+  var fondo = c.createRadialGradient(
+    640, 360, 30, 640, 360, 780
+  );
+  fondo.addColorStop(0, "#ff243b");
+  fondo.addColorStop(0.55, "#bd001c");
+  fondo.addColorStop(1, "#350008");
+  c.fillStyle = fondo;
+  c.fillRect(0, 0, 1280, 720);
+
+  // Bandas diagonales que atraviesan el fondo.
+  for (var i = -3; i < 10; i++) {
+    var x = ((t * 150) % 200) + i * 200;
+    c.fillStyle = "rgba(0,0,0,0.18)";
+    c.beginPath();
+    c.moveTo(x, 0);
+    c.lineTo(x + 75, 0);
+    c.lineTo(x - 245, 720);
+    c.lineTo(x - 320, 720);
+    c.closePath();
+    c.fill();
+  }
+
+  // Nombre central con un ligero pulso de tamaño.
+  c.save();
+  c.translate(640, 360);
+  var zoom = 1 + 0.025 * Math.sin(t * 3);
+  c.scale(zoom, zoom);
+  c.transform(1, 0, -0.12, 1, 0, 0);
+
+  c.textAlign = "center";
+  c.textBaseline = "middle";
+  c.lineJoin = "round";
+  c.strokeStyle = "#000000";
+  c.fillStyle = "#ffffff";
+  c.shadowColor = "rgba(0,0,0,0.7)";
+  c.shadowBlur = 12;
+  c.shadowOffsetY = 10;
+
+  c.font = '900 170px Impact, "Arial Black", sans-serif';
+  c.lineWidth = 16;
+  c.strokeText("COLOSO", 0, -90, 1080);
+  c.fillText("COLOSO", 0, -90, 1080);
+
+  c.font = '900 95px Impact, "Arial Black", sans-serif';
+  c.lineWidth = 12;
+  c.strokeText("DEL 4TO REINO", 0, 85, 1080);
+  c.fillText("DEL 4TO REINO", 0, 85, 1080);
+  c.restore();
+};
+
+update();
+s0.init({ src: reinoCanvas });
+src(s0).out(o0);
+render(o0);

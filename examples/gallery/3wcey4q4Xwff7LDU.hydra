@@ -1,0 +1,17 @@
+
+ //Daniel Oropeza
+
+
+shape(4,0.9)
+  .mult(osc(10,0.1,5))
+  .modulateRotate(osc(5,0.1,5),50)
+  .modulateKaleid(noise(1,0.1,0),4)
+  .out(o0)
+
+shape(3)
+  .blend(shape(3,0.1,1),0)
+  .scale(1.5)
+  .blend(o0,0.05)
+  .mult(o0).out(o1);
+
+render(o1)

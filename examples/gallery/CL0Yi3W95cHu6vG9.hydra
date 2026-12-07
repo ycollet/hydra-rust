@@ -1,0 +1,8 @@
+//@hypereikon
+
+osc(6,-0.02).colorama(0.3).blend(src(o0).scale(1.01),0.3)
+.repeat()
+.modulateRotate(osc(6,-0.01).kaleid(4)
+.repeat(),0.6)
+.modulate(noise(2),0.01)
+.out()

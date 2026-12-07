@@ -1,0 +1,19 @@
+//@schuyberg
+// "magic mirror 1"
+
+a.setSmooth(0.6)
+s1.initCam()
+src(s1).out(o1)
+osc(3,0.2,10).diff(o1)
+  .modulate(osc(0.2,0.6,2), Math.cos(a.fft[0])*3)
+  .modulate( 
+    //osc(0.2,0.6,2)
+    shape(3, Math.sin(a.fft[2])/1.2)
+    .modulate(
+      noise(()=>Math.sin(a.fft[1])*7,[0])
+      , 0.18)
+    .rotate(()=>Math.sin(a.fft[3])*6)
+    .invert(1.6)
+  , 120)
+
+.out(o0)

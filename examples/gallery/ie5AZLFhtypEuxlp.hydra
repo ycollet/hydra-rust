@@ -1,0 +1,8 @@
+
+ 
+shape(3)
+.scale(()=>Math.tan(time)*1)
+.color(0.1,0,2)
+.modulateScale(osc(1,2))
+.rotate(1,-10)
+.out(o0)

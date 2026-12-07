@@ -1,0 +1,11 @@
+shape(()=>time*.002).modulateScrollY(noise(2),.1).scale(.2).rotate(1.55).repeatX(2.5).modulate(voronoi(2,.2,1),.8).modulate(noise(.3))
+.luma(.7,.2).colorama(()=>time*.002)  
+.mult(o2,.3).scrollX(()=>time*.02).scrollY(()=>time*.002)
+  .add(o2,.4).scrollX(2,.02).modulate(src(o2),.81).shift(.2)
+.mult(shape(()=>time*.002)).modulateScale(voronoi(3))
+//.diff(o2)
+  .out(o2)
+
+
+
+render(o2)

@@ -1,0 +1,20 @@
+shape(4).out()
+
+
+
+voronoi(8,1)
+.mult(osc(3,0.005,()=>Math.sin(time)*3).saturate(3).kaleid(300))
+.modulate(o0,0.5)
+.add(o0,0.8)
+.scrollX(0, 0.25, 0.5)
+  .modulateScale(osc(2,-0.5,0).kaleid(50).scale(0.5),15,0)
+//.modulate(voronoi(8,1),0.008)
+.blend(shape(150).rotate(0, 0.4))
+.luma(0.3)
+.out()
+
+
+speed = 0.01
+
+
+

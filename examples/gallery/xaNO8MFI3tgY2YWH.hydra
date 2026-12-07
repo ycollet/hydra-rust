@@ -1,0 +1,16 @@
+//Daniel Oropeza
+
+a.show()
+
+noise(1.5,0.1)
+.hue(2.6,0.9)
+.colorama(() => a.fft[0],9)
+.contrast(3.5)
+.repeat(99)
+.scale(1.9)
+  .kaleid(5)
+  .rotate(Math.PI/2)
+  .scrollX(0.5)
+  .scrollY(0.35)
+  .scale(0.8)
+  .out()

@@ -1,0 +1,10 @@
+//amoeba party
+//by aliazcaa
+//https://linktr.ee/aliazcaa
+
+osc(15,2,5)
+  .rotate(2,4)
+  .scale(1.5,2,2)
+  .blend(voronoi(8,12,6).blend(noise(10,0.25))).modulateScrollX(osc(1,0.25,1),5,0.5)
+  .modulatePixelate(noise(5,0.75),1)
+  .out(o0)

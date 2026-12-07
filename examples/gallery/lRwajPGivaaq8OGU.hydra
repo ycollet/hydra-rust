@@ -1,0 +1,14 @@
+
+p5 = new P5
+s0.init({src:p5.canvas})
+p5.hide()
+p5.textSize(100)
+p5.fill("white")
+p5.text("阿",width/2+100,height/2+150)
+p5.fill("black")
+p5.text("吽",width/2-100,height/2-150)
+
+gradient(1).repeat(4)
+.diff(osc(5,0.2,3))
+.kaleid(11)
+.layer(src(s0).modulate(noise(),0.03)).rotate(1,0.2).out()

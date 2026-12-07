@@ -1,0 +1,20 @@
+
+ 
+ // Decoherence
+
+let initialTime = time;
+s0.initCam() // initialize a webcam in source buffer s0
+src(s0).modulateScale(
+  solid(0,0,0).add(
+  noise(time / 100, 3), () => Math.tan((time - initialTime) / 500))
+).modulateRotate(
+  solid(0,0,0).add(
+  noise(time / 200), () => Math.tan((time - initialTime) / 500))
+).modulateHue(
+  solid(0,0,0).add(
+  noise(time / 200, 1), () => Math.tan((time - initialTime) / 500))
+).modulateRepeatX(
+  solid(0,0,0).add(
+  noise(time / 200, 2), () => Math.tan((time - initialTime) / 500)),
+  1
+).out() // render the webcam to a kaleidoscope

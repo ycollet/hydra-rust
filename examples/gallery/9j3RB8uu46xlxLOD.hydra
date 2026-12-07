@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Débora Falleiros Gonzales
+// https://www.gonzalesdebora.com/
+osc(-5,-1,-5).
+kaleid(5).
+repeat(3.0, 3.0, 0.0).
+color(20,0.3,0.1).out()
+
+

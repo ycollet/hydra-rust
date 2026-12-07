@@ -1,0 +1,17 @@
+(async() => {
+    
+//clouds of passage
+//by Nesso
+//www.nesso.xyz
+
+shape([4,5,1].fast(0.1).smooth(1),0.000001,[0.2,0.7].smooth(1))
+.color(0.2,0.4,0.3)
+.scrollX(()=>Math.sin(time*0.27))
+.add(
+  shape([4,5,6].fast(0.01).smooth(1),0.000001,[0.2,0.7,0.5,0.3].smooth(1))
+  .color(0.6,0.2,0.5)
+  .scrollY(0.35)
+  .scrollX(()=>Math.sin(time*0.33)))
+
+
+})().catch(err=>log(err.message,"log-error"))

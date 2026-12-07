@@ -1,0 +1,40 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//by @cy2 :cyWaveK0
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-color.js")
+await loadScript("https://unpkg.com/hydra-nodegl")
+gradient(0).repeat(9,9).diff(gradient(0).hue("sin(time)*0.2+0.5").repeat(9,9)).repeat(1,3).rotate(0.11*4).scale(1,0.2,4.0).polar().swirl(-50).hue("time*0.5").scale(5).hsvshift(0,0.5,0.7).diff(chaos().color(1,1,0)).hsvshift("time*-0.2",1,0.9).modulateRotate(osc(5,0.2).polar()).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

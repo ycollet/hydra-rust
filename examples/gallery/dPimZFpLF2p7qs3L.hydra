@@ -1,0 +1,5 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//BrokenSunshine by Kenji
+// https://cr8r.gg/@vamoscreciendo
+osc(20,0,.4).rotate(0,.51).modulate(o0,.12).blend(osc(8,.4,.2),.3).color(2.45,1.2,.75,0.4
+).out()

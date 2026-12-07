@@ -1,0 +1,17 @@
+//s0.initCam()
+s0.initScreen()
+src(o0).scale(1.01)
+	.blend(src(s0)
+  		//osc(10, .1, ({time})=>Math.sin(time*10))
+		.mult(shape(4, .7, 1e-6)
+        .modulateKaleid(osc(({time})=>Math.sin(time*.5)))
+        .modulateScrollX(osc(({time})=>Math.sin(time*.4)),.01)
+              .pixelate(()=>Math.sin(time*11)*10,()=>Math.sin(time*5.11)*10)
+        .rotate(.01,.01)
+        .scale(()=>Math.sin(time*.52)*.5)
+        .color(1.12,-1.04,-1.31)
+        .modulateScale(noise(.1))),({time})=>Math.sin(time*2)/.2)
+	.modulate(o0,.02)
+.out(o0)
+
+speed=1

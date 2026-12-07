@@ -1,0 +1,26 @@
+
+
+
+
+
+
+
+
+
+
+
+s0.initImage('https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Brown_thrasher_in_CP_%2802147%29.jpg/640px-Brown_thrasher_in_CP_%2802147%29.jpg')
+
+shape().mult(s0).repeat().modulate(noise()).hue(0.2).diff(o2).scale(0.99)
+  .out(o2)
+
+osc(10,1,() => a.fft[1]*2).blend(shape(3,.3,0).rotate(1,1).repeat())
+  .kaleid(3.5).add(o2)
+  .colorama().luma().add(noise(400),0.02)
+  .add(voronoi(2,.3,5), () => a.fft[0])
+  //.modulate(src(o0).blend(s0),2)
+  .add(o2,0.1)
+  .out()
+ // .modulateKaleid(osc([0,100].smooth().fast(.1),0,0)).out()
+
+render(o0)

@@ -1,0 +1,15 @@
+(async() => {
+    
+
+voronoi(10, 0.1, 0.7)
+.thresh(0.5, 0.5)
+.modulate(o0, 0.9)
+.scale(1)
+.rotate(()=>time/6)
+.modulateRotate(noise(), 0.8)
+.brightness()
+.diff(noise(3).colorama(1.2).rotate(()=>time/-20))
+//.colorama([1.1, 1.2, 1.3])
+//.invert(()=>Math.sin(time)) 
+.out()
+})().catch(err=>log(err.message,"log-error"))

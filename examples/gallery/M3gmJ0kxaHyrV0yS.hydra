@@ -1,0 +1,11 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+shape(8,0.8,.2)
+.add(solid(0.5,0,0.8))
+.add(osc(3,0.4,0.3),.5)
+.kaleid(20)
+.rotate(2,0.1)
+.out()
+

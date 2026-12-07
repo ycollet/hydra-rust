@@ -1,0 +1,12 @@
+s0.initCam()
+speed = 1
+osc(60, 1 / 8)
+	.thresh()
+	.mult(gradient("st.y")
+		.diff(osc(60, 1 / 8, 300)))
+	.contrast(10)
+	.mult(src(s0)
+		.repeat(10, 10)
+		.pixelate(10, 10))
+	.blend(o0, .99)
+	.out();

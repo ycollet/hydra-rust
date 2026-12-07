@@ -1,0 +1,7 @@
+(async() => {// moire
+// by Olivia Jack
+// twitter: @_ojack_
+pattern = () => osc(200, 0.185).kaleid(231.964).scale(1.595, 0.4)
+//
+pattern().scrollX(0.15, 0.01).mult(pattern()).out()
+})()

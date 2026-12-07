@@ -1,0 +1,26 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+var n = 2
+
+osc(30, 0.5, 0.2)
+  	.rotate(0, 0.1)
+	.mult(osc(79, 0.5, 0).modulate(osc(10, 0.5, 0).rotate(0, -0.1)))
+	.color(0.961 * n, 0.663 * n, 0.722 * n)
+	.mult(
+  		osc(30, 0.5, 0.2).rotate(0, -0.1)
+			.mult(osc(79, 0.5, 0).modulate(osc(10, 0.5, 0).rotate(0, -0.1)))
+			.color(0.961 * n, 0.663 * n, 0.722 * n)
+  			
+    		.rotate(0, 0.1)
+	)
+	.diff(
+  	src(o0).modulate(
+    	osc(6,0,1.5).modulate(noise(3).sub(gradient()),1)
+    	.brightness(-0.5)
+  		,0.003)
+    )
+	.modulate(noise(1, 0.1))
+	
+	
+  	.out(o0)

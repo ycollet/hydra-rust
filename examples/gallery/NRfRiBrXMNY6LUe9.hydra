@@ -1,0 +1,22 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+hydraText.font = "arial"        // fuente tipográfica
+hydraText.fontSize = "55"       // tamaño de la letra
+hydraText.fontStyle = "bold"    // estilo
+hydraText.fillStyle= "blue"    // color de relleno  
+hydraText.lineWidth= "3"      // ancho de la línea, del contorno 
+hydraText.strokeStyle= "#ff008" // color del contorno, puede ser texto o código hexadecimal 
+str = "¡Zona de zacrificio, \n  río Loa en resistencia!" // texto
+text(str) // función generadora
+.layer(fillStrokeText(str))
+.scrollY(0.1,-0.1)
+.saturate()
+.modulatePixelate(osc(10),[400,300,100].smooth())
+.out()
+
+//hush()
+

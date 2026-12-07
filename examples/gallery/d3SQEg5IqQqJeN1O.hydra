@@ -1,0 +1,5 @@
+// default
+s0.initCam()
+osc(50).rotate( () => time%360 )
+src(s0).invert().out(o0)
+

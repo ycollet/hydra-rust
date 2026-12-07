@@ -1,0 +1,6 @@
+
+
+s0.initCam()
+src(s0).color(-1,.1)
+  .kaleid(5,5,5)
+  .out()

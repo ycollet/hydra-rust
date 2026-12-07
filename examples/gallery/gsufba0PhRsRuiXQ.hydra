@@ -1,0 +1,70 @@
+speed=.5
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+a.setSmooth(0.9)
+osc(9,0.01,5)
+  .colorama()
+.shift(0.5,0.2,0.6)
+.rotate(0.02,0.05)
+  .mask(osc(10,0.2,0).rotate(1.58))
+  .luma(
+ //()=>a.fft[0]*1
+ ()=>a.fft[0]*0 // this 2
+)
+  .modulate(src(o0).scale(1.5,1,1),0.6,1)
+//.modulateScrollX(osc().scale(1.5,1,1),0.6,1)
+.modulate(src(o0).scale(1.5,1,1),0.6,1)
+.modulateScale(noise(3,0.12))
+.hue(()=>Math.sin(time)) // this 1
+.blend(o0,0.9) // this 2
+//.modulatePixelate(noise(2,0.05),[100,1000].smooth(1).fast(1))
+.modulatePixelate(noise(2,0.05),()=>50+a.fft[2]*999) // this 1
+  .out(o0)
+
+a.setSmooth(.95)
+osc(10,0.2,4)
+//   .modulateScale(osc(40,0,5).kaleid(8))
+.sub(osc(20, 0.1)) //NEW
+  .modulateKaleid(shape(4,0.6,1))
+  .repeat(2,2)
+// .scale(()=>a.fft[2]/4)
+// .modulatePixelate(noise(4,0.001),100) //with blend(osc
+  .modulate(o0,0.03)
+  .posterize(10,4)
+.blend(gradient()) //try w/o this; I think I prefer this
+  .brightness(-.2)
+  .color(.8,.2,.9)
+.contrast(2)
+.hue(.47)
+.luma(.3)
+// .repeat().repeat() //NEW
+// .colorama(()=>a.fft[0]/2) //neon effect //NEW
+// .modulateScale(osc(4,-0.07,0).scale(100),1,0) //NEW //could be used to transiton
+// .blend(osc(2,0.1,1.5))//.color(1,.4,.8) //NEW
+.diff(o0)
+  .out(o1)
+shape(()=>Math.sin(time)*2)
+// .kaleid() //squares
+.scale(()=>Math.sin(time)/5)
+.repeat()
+.kaleid() //creates x
+//.color(.65, 0.28,0) //dark amber
+   .color(0.36,.1,.6) //violet
+// .modulateKaleid(o0).rotate(2.35) //more 
+//  .modulateRepeatY(o0) //house of glitch mirrors
+.out(o2)
+osc(8, 0.4,0)
+ .modulate(shape(106,1,0.05))
+  .color(.9,0,7).luma(.4)
+  .blend(o3)
+  .scrollX(()=>Math.sin(time*0.33))
+  .scale(0.8, () => (1.05 + 0.1 * Math.sin(0.05*time)))
+  .blend(o1)
+//   .modulate(o1)
+//   .colorama(.0001).hue(.9)//speed is fun at .3 with colorama on
+//   .pixelate(300,100)//kind of fun variation
+// .modulateKaleid(o2) //VERY FUN VARIATION
+.out(o3)
+render(o3)

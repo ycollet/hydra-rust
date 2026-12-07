@@ -1,0 +1,27 @@
+//@dnlsmm
+//music: instagram.com/dnl.snds
+
+A = window.innerHeight/window.innerWidth
+
+
+var audio = new Audio('http://danielsamama.nl/wp-content/uploads/2020/09/DIGITAKT_GRAN.mp3');
+audio.play();
+
+
+shape(300).color(1,0,0).scale(1,A,1).scrollX([0,0,.1,0].ease('sin'))
+.add(shape(300).color(0,0,1).scale(1,A,1).scrollY([-.2,.2,].ease('sin')))
+.add(shape(300).color(0,1,0).scale(1,A,1).scrollX([-.1,0,0,0].ease('sin')))
+.diff(shape(300).scale(.99,A,1))
+.scale(2)
+.repeat([2,6,1,10].fast(.2).smooth(.01),[2,6,1,10].fast(.2).smooth(.01))
+.modulateScale(src(o0).scrollX(.5,.01))
+.contrast(.85)
+.hue([-.05,.05].smooth(1).fast(.2))
+.blend(src(o0).scale(.9),.5)
+.blend(src(o0).pixelate(5,3).hue(.25).posterize())
+.diff(src(o0).scale(.5))
+.out()
+
+speed=2.5
+
+//hush()

@@ -1,0 +1,16 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s1.initVideo("https://raw.githubusercontent.com/M4y4Ti4/hydra-visulas/main/tinyfishvid.mp4")
+src(s1)
+  .scrollX(0.1)
+  .color(1.5, 0.5, 0.5)
+  .blend(
+    src(s1)
+      .scrollX(-0.001)
+      .color(0.4, 1.0, 0.1)
+      .modulate(noise(1.5).rotate(0.2), 4),
+    0.5
+  )
+  .out()

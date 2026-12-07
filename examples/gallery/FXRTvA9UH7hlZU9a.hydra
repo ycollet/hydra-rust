@@ -1,0 +1,5 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(3,.5,2).scale(.2,1,1.5,1).rotate(100,.2,4).pixelate(33,20).contrast(3).kaleid(100).repeat(3, 4).kaleid(4).out()

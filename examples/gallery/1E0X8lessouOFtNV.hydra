@@ -1,0 +1,4 @@
+noise(100).pixelate(10,11).add(osc(1,1,1)).rotate(1,1)
+//Agrega la función .pixelate (0,0) y averigua como funcionan sus parámetros.
+
+.out()

@@ -1,0 +1,12 @@
+s0.initImage(
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Orbital_X-ray_(Waters_view).tif/lossy-page1-1200px-Orbital_X-ray_(Waters_view).tif.jpg"
+);
+
+solid(0,0.6,0.9)
+  .mask(
+    src(s0)
+      .scale()
+      .modulate(noise(({time}) => 5*(Math.sin(time/10)), 0.1))
+      .invert()
+  )
+  .out();

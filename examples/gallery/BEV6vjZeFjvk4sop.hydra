@@ -1,0 +1,26 @@
+(async() => {
+    (async() => {
+    (async() => {
+    setResolution(innerWidth/2,innerHeight/2)
+
+s0.initCam()
+anchura = 1
+cam = ()=> src(s0).scale(1.5,anchura)
+solid(0,0,0,0)
+	.layer(o0).hue(.013).luma(.5,-.01).color(1,.9,1.05)
+	.scrollX(.01).modulateScale(o0,.2)
+  	.layer(
+  		cam().luma()
+		.saturate(-3).hue(.37)	
+)
+	.out()
+      
+var m = document.getElementById('modal-header')
+m.style.display = 'none'
+
+//BY RITCHSE
+//en_es: instagram.com/ritchse
+//日本語: instagram.com/ritchse_jp
+})().catch(err=>log(err.message,"log-error"))
+})().catch(err=>log(err.message,"log-error"))
+})().catch(err=>log(err.message,"log-error"))

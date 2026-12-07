@@ -1,0 +1,19 @@
+// @mattiwheels
+// scribbles.
+
+osc(5,-1)
+  .layer(osc()
+         .mask(shape(4)
+               .add(gradient(.21))
+               .scrollX(.2)
+               .scrollY(-.13)))
+  .blend(shape(4).scale(1.3).color(1,0,1).scrollX(.21, .1).scrollY(-.14))
+  .blend(shape(4).modulate(o0,.51).scale(1.3).scrollX(-.566).scrollY(-.14,[-.01,0,.01].smooth()).brightness(-.51))
+  .blend(solid(-1.3,0,2).invert().brightness(-.4))
+  .out(o0)
+
+src(o0)
+  .modulateScale(o0,1)
+  .out(o1)
+
+render(o1)

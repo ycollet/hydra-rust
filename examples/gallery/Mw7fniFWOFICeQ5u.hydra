@@ -1,0 +1,55 @@
+// TETRIS MEMORY ABSTRACT
+// Hydra live coding visuals inspired by the geometric and rhythmic
+// aesthetics of Tetris. Not a literal game recreation.
+//
+// Visual ideas:
+// - Modular grids
+// - Falling colored blocks
+// - Line-clear flashes
+// - CRT-style scanlines
+// - Rotating and repeating rectangles
+
+shape(4, 0.25, 0.001)        // square blocks
+  .repeat(12, 20)            // grid-like arrangement
+  .scrollY(() => time * 0.08) // falling motion
+  .modulateScale(
+    osc(4, 0.1, 0.2),        // subtle pulsing
+    0.15
+  )
+  .color(
+    () => 0.5 + 0.5 * Math.sin(time * 0.3),
+    () => 0.5 + 0.5 * Math.sin(time * 0.5 + 2),
+    () => 0.5 + 0.5 * Math.sin(time * 0.7 + 4)
+  )
+  // Horizontal flashes suggesting line clears
+  .add(
+    shape(4, 1.5, 0)
+      .scale(2, 0.03)
+      .scrollY(() => Math.sin(time * 0.7) * 0.4)
+      .color(1, 1, 1)
+      .brightness(0.3)
+  )
+  // Grid distortion and geometric motion
+  .modulate(
+    osc(8, 0.02, 0.1)
+      .rotate(() => time * 0.03),
+    0.05
+  )
+  // CRT scanlines
+  .mult(
+    osc(240, 0, 0)
+      .thresh(0.9)
+      .brightness(-0.35)
+  )
+  // Subtle feedback for hypnotic movement
+  .blend(
+    src(o0)
+      .scale(1.003)
+      .rotate(0.0005),
+    0.15
+  )
+  .contrast(1.25)
+  .saturate(1.4)
+  .out(o0)
+
+render(o0)

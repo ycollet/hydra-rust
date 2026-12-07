@@ -1,0 +1,5 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initImage("https://i.ibb.co/Mcd8956/Feliz-dia-mam.png")
+src(s0).add(osc(15,1.5,1.5)).out()

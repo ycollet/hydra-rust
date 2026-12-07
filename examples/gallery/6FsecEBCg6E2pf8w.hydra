@@ -1,0 +1,8 @@
+// :*
+
+osc(5, 0.01, 1)
+  .rotate(90)
+  .hue(() => Math.sin(time))
+  .modulateScrollY(osc(15).kaleid())
+  .out(o0)
+

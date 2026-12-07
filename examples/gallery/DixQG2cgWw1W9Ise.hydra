@@ -1,0 +1,26 @@
+// Doors, by instagram.com/haute.rod
+// Best viewed in a square window
+
+osc(220, 0, 1)
+.pixelate(12, 12)
+.modulateHue(
+  osc(2, 0.1, 0.1).hue(-0.2),
+  4
+)
+.modulate(
+  osc(4, 0.3, 2).rotate(25)
+)
+.modulateRotate(
+  osc(4, 0.01),
+  4
+)
+.mult(
+  shape(4, 0.7, 0.5)
+  .luma()
+  .scale(0.5)
+  .repeat(4, 4, -0.25, -0.25)
+)
+.modulate(
+  voronoi(5)
+)
+.out()

@@ -1,0 +1,163 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-outputs.js")
+
+oS.setNearest()
+
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+fps=30
+speed=1
+
+s0.initImage("https://cdn.discordapp.com/attachments/739885917472292907/1216122487209721996/parte2_largochico.png?ex=65ff3d53&is=65ecc853&hm=6b56eeea31dd59c8815694a78d3bb71ea0747df6265150f5970c83b086a9309a&", {min: 'linear', mag: 'linear'});
+
+rn=()=>Math.random()
+ww=width>height?height/width:1
+hh=height>width?width/height:1
+
+rat=15800/540//2416/480//8500/816//2416/480
+fstscrl=5
+rat2=25
+fstscrl2=25
+
+
+src(o0)
+
+
+//affines
+.blend(src(o0)/*.hue(-1/width)*/,()=>(Math.sin(time/4)+1)/2)
+.scrollX(1/width)
+.scale(1,1/ww).modulateRotate(solid(1).mask(noise(.3,.1).pixelate(width,1)),Math.PI/width*0).scale(1,ww)
+//modulation
+//.modulateHue(o1,2.5)
+//.modulateHue(src(s0).scale(1,rat,1).modulate(solid(1,0),()=>(time/fstscrl)%rat).scrollX(0,[.01,0,.005].fast(5)).scale(1,ww,hh),[5,0,3].fast(3))
+//.modulateScale(noise(1,-.1).scale(1,ww,hh,rn(),rn()).color(1/width,1/height),[5,0,3].fast(4))
+//.modulate(noise(1,.1).color(1,0).add(noise(3,.025).color(0,1)).scale(1,ww,hh,rn(),rn()).color(1/width,1/height),1)
+.modulate(solid()
+          .add(gradient().brightness(-.5).mult(noise(1,-.1).scale(1,ww,hh,rn(),rn())))
+          .add(noise(1,.1).color(1,0).add(noise(3,.025).color(0,1)).scale(1,ww,hh,rn(),rn()))
+          .add(src(s0).scale(1,rat*ww,hh).modulate(solid(1,0),()=>time/50).brightness(-.5).color(1,0))
+.color(1/width,1/height)
+       ,.5)
+
+//layers
+.layer(src(s0).scale(.375,rat*ww,hh,rn())//.scale(.125,rat*ww,hh,rn())
+//.modulate(noise(7,.1).scrollY(.0625).pixelate(1,8).scrollY(-.0625).color(1,0),.25)
+//.modulateScale(noise(3,0).brightness(1).pixelate(width,1).scrollX(0,.0004).mask(noise(3,.1)),.0004)
+//.mask(noise(3,1).pixelate(10,16).thresh(0,0))
+//.modulateScale(noise(3,0).brightness(1).pixelate(width,1).scrollX(0,.0004).pixelate(1,1).mask(noise(3,1).pixelate(10,16).thresh(0,0)),4)
+       //.diff(src(o2))
+       //doble imagen
+       .modulate(src(s0).scale(1,rat*ww,hh,rn()).color(0,1),()=>.25*Math.sin(time/2))
+       //movimiento de imagenes
+       .modulate(solid(1,0),()=>time/25)
+       .mask(src(o2)
+             //.mask(noise(200,1).thresh(.25,0))
+            )//.mask(noise(3,.1).thresh(-.375,0))
+      )
+.modulate(osc(Math.PI*2,.5).brightness(-.5).color(0,1/height).add(osc(Math.PI*2,.25).rotate(Math.PI/2).brightness(-.5).color(1/width,0)),
+          1)
+.out()
+
+//screencap()
+src(o1)
+.layer(src(o0).mask(noise(1,.1).pixelate(width,1).thresh(.5,0)),.01)
+.layer(src(o0).modulateScale(noise(1,.1)).modulate(noise(2,.1))
+.modulate(src(o0),.1))
+.out(o1)
+
+
+osc(Math.PI,.25).add(noise(.7,.1).scale(1,ww,hh)).modulateScale(noise(3,-.25).brightness(1),1).thresh(1,0).modulateScale(
+src(s0).scale(1,rat*ww,hh,rn()).modulate(solid(1,0),()=>time/25).thresh(.75,0)
+.add(src(s0).scale(1,rat*ww,hh,rn()).modulate(solid(1,0),()=>time/35).thresh(.75,0))
+.modulateScale(src(s0).scale(1,rat*ww,hh,rn()).modulate(solid(1,0),()=>time/55),-.5)
+,1)
+.out(o2)
+
+render(o0)
+
+src(o0)
+.contrast(1.25).saturate(1.05)
+  .color(1-.075,1.075,1-.05)
+.blend(o0,.75)
+  .out(o3)
+
+render(o3)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

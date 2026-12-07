@@ -1,0 +1,13 @@
+noise(2,0.2,2).diff(src(o0))
+.mult(gradient(2))
+.scale(0.5)
+
+.colorama(100000)
+
+
+
+
+  .out(o0)
+
+
+speed = 3

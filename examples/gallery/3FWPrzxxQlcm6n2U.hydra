@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// "we excel at breaking things"
+// by #pastagang
+
+shape(50)
+.scale(()=>a.fft[0]+a.fft[1])
+.color(()=>a.fft[0],()=>a.fft[1],()=>(a.fft[2]+a.fft[3])/2)
+.blend(src(o0).scale(()=>.5+a.fft[2]+a.fft[3]).modulate(noise(3)),()=>0.2*(a.fft[2]+a.fft[3])+.8)
+.out()
+
+a.show()

@@ -1,0 +1,5 @@
+m = await import("https://emptyfla.sh/hydra-datamosh/datamosh.js")
+await s0.initCam()
+
+moshed = await m.datamosh(s0)
+src(moshed).out()

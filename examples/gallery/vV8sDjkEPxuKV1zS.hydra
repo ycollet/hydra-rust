@@ -1,0 +1,6 @@
+
+x = Math.random()*200
+osc(x,0,3).out()
+noise().pixelate(15,30).out(o0)
+osc().color(1,0,3).out(o0)
+osc(10,0,3).saturate( ({time}) => Math.sin(time) * 10 ).out(o0)

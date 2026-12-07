@@ -1,0 +1,15 @@
+s1.initImage("https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Soyuz_TMA-16_relocates_from_Zvezda_Service_Module_to_Poisk_module.jpg/640px-Soyuz_TMA-16_relocates_from_Zvezda_Service_Module_to_Poisk_module.jpg");
+shape(90)
+	.blend(src(o1), 0.2)
+	.modulateScale(noise(2994.002))
+	.diff(src(o0)
+		.rotate(-0.1, 0.1)
+		.shift(0.1, [0.2].smooth(), -1)
+        .mask(src(o1).scale(0.9,0.8).kaleid()))
+	.scale()
+	.add(src(o1).modulateRotate(gradient()).color([1], 0.1, 1))
+	.out();
+src(s1)
+	.scale(0.227)
+	.thresh(0.6, 0)
+	.out(o1);

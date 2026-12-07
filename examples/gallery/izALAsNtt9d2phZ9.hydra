@@ -1,0 +1,21 @@
+p1 = new P5()
+let brian= 10 
+let voice= osc()
+voice2 = () => noise().modulateScale(osc(),1)
+
+p1.textSize(100);
+p1.fill(1, 1, 1);
+p1.strokeWeight(10);
+p1.textFont('courier');
+p1.text('aletheia', p1.displayWidth/4, p1.displayHeight/2);
+
+p1.hide()
+s1.init({src: p1.canvas})
+
+
+
+voronoi(brian).diff(osc(10)).modulate(voice,brian).
+add(shape(7)).modulate(voice,brian).layer(src(s1).scrollY(0,0.1).scrollX(0,0.1))
+.out()
+
+//voice2().out()

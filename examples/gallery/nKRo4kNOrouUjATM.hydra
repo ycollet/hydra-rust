@@ -1,0 +1,13 @@
+voronoi(10, -0.2, 10) // Changement des valeurs
+  .add(osc(2, 0, 2)) // Changement des valeurs
+  .kaleid(30) // Changement des valeurs
+  .scale(2, 2, 4) // Changement des valeurs
+  .colorama(2,2,5) // Gardé tel quel
+  .out(o1);
+
+src(o1)
+  .mult(src(s0).modulateRotate(o1, 200), -0.5) // Changement des valeurs
+  .out(o0);
+
+
+

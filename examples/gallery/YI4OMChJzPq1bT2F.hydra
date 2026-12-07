@@ -1,0 +1,12 @@
+
+osc(4, 0.1, 0.8).color(0,0, -1.1).rotate(0.30, 0.1).pixelate(2, 20).modulate(noise(5), () => 1.5 * Math.sin(0.08 * time)).out(o0)
+
+osc(4,0.7,0.8).color(0.4,0,-1.1).rotate(1,0.1).pixelate(2,20).modulate(noise(5),() => 1.5 * Math.sin(0.08 * time)).out(o1)
+
+osc(6,0.9,2).color(0.7,0,-0.9).rotate(7, 0.1).pixelate(2,20).modulate(noise(5),() => 1.5 * Math.sin(0.08 * time)).out(o2)
+
+
+solid(0,0,0).out(o3)
+
+render(o1)
+

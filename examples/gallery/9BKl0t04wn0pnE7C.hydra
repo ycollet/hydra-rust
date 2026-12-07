@@ -1,0 +1,35 @@
+// Sinapses
+// by Breno Collins BC
+// IG: brenocollins
+
+
+noise()
+.color(() => a.fft[8]*4,0,.8)
+.modulate(noise(() => a.fft[7]*420))
+.scale(()=> a.fft[2]*10)
+.layer(
+  src(o0)
+  .mask(osc(10).modulateRotate(osc(),45,4))
+  .scale(() => a.fft[420]*2)
+  .luma(0.2,0.6)
+)
+.blend(o0)
+.out(o0)
+
+osc()
+.modulate(noise(() => a.fft[1]+8))
+.color(12,25,57)
+.out(o1)
+
+src(o0)
+.modulate(o1)
+.layer(
+  src(o1)
+  .mask(o1)
+  .saturate(7)
+)
+.modulateRotate(o1)
+.rotate(({time}) => time%420*0.05)
+.out(o2)
+
+render(o2)

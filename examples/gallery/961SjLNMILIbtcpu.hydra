@@ -1,0 +1,4 @@
+
+osc(18, 0.1, 0).color(0.9, 0.7, 1)
+.mult(osc(60, 0.01, 0)).repeat(7, 20).rotate(0.5).modulate(o1)
+.scale(5, () =>  (a.fft[0]*0.9 + 1)).blend(o1).out(o0)

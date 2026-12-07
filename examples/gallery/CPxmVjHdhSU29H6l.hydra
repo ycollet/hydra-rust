@@ -1,0 +1,7 @@
+
+ 
+shape(4, 0.9, 0.1)
+ .diff(src(o0).rotate(0, 0.1))
+ .mask(shape(4, 0.99))
+ .scale(0.9)
+ .out()

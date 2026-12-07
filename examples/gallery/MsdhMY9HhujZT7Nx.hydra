@@ -1,0 +1,32 @@
+//MIFTA KHUDDIN
+//IG:@miftch
+//AUDIO RESPONSIVE VISUAL
+
+a.setBins(8);
+a.setSmooth(0.9);
+a.show();
+let low = () => a.fft[0.01] || 0.5;
+let mid = () => a.fft[0.05] || 0.9;
+let high = () => a.fft[6] || 0;
+let frequencyHue = () =>
+  0.02 +
+  low() * 0.06 +
+  mid() * 0.35 +
+  high() * 0.89;
+src(o0)
+  .scale(() => 0.98 + low() * 0.12)
+  .rotate(() => (a.fft[6] - a.fft[7]) * 0)
+  .modulateRotate(
+    noise(1, 1),
+    () => 0.3 + low() * 1.5
+  )
+  .blend(
+    src(o1),
+    () => 0.2 + mid() * 0.2
+  )
+  .colorama(() => frequencyHue())
+  .saturate()
+  .contrast()
+  .brightness(0.15)
+  .out(o0);
+render(o0);

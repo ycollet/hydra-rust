@@ -1,0 +1,8 @@
+osc(20,.2,[0,.9].fast(.125).ease('sin'))
+.modulate(osc(13))
+.kaleid(2)
+.modulate(noise(2))
+.add(o0, [.2,.5])
+.kaleid(4).colorama(.1)
+.add(src(o0).repeat(3,3), .2)
+.out()

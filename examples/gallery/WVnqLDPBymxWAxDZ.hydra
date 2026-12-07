@@ -1,0 +1,26 @@
+
+ 
+ // Augusto Pasquare
+
+shape(200,0.1).color(0,1,0).scale(0.5,0.5).scrollX(({time}) => Math.sin(1*time)*0.26).rotate(0,0.8)
+.add(shape(200,0.1).color(0,1,0).scale(0.1,0.5).scrollX(({time}) => Math.sin(0.8*time)*0.2).rotate(0,0.4))
+.add(shape(200,0.2).color(0,1,0).scale(0.4,0.2).scrollX(({time}) => Math.tan(1*time)*0.6).rotate(0,0.8))
+.add(shape(200,0.1).color(0,1,0).scale(0.8,0.1).scrollX(({time}) => Math.cos(1.2*time)*0.3).rotate(0,0.8))
+.add(shape(200,0.2).color(0,1,0).scale(0.5,0.5).scrollX(({time}) => Math.sin(0.4*time)*0.22).rotate(0,0.5))
+.add(shape(200,0.3).color(0,0,1).scale(0.3,0.3).scrollX(({time}) => Math.cos(0.1*time)*0.15).rotate(0,0.8))
+.modulateRepeat(shape(200,0.1).color(0,1,0).scale(0.4,0.5).scrollX(({time}) => Math.sin(1*time)*0.10).rotate(0,0.6))
+.add(shape(200,0.2).color(0,1,0).scale(0.6,0.2).scrollX(({time}) => Math.tan(1*time)*0.18).rotate(0,0.8))
+.add(shape(200,0.1).color(1,0,0).scale(0.7,0.8).scrollX(({time}) => Math.sin(1.5*time)*0.23).rotate(0,0.2))
+.add(shape(200,0.3).color(0,1,0).scale(0.2,0.5).scrollX(({time}) => Math.sin(1.2*time)*0.5).rotate(0,0.8))
+.modulatePixelate(osc(20,0.1).color(0,1,0).scale(2,0.4).scrollX(({time}) => Math.sin(1*time)*0.4))
+
+.modulateKaleid(osc(25))
+.modulate(src(o0) .mult(solid(1,0.1,0.3)))
+.modulateRepeat(osc(10), 3.0, 3.0, 0.5, 0.5)
+
+
+
+
+
+
+.out(o0)

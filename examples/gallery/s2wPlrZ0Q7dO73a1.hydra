@@ -1,0 +1,29 @@
+function InitImage(url){ s0.initImage(url) }
+InitImage('https://d2w9rnfcy7mm78.cloudfront.net/43197708/original_b35736d1317430e30fb5c850b4ce88a3.png?1769980294?bc=0')
+
+ghostColor = (hShift, scaleAmt, phase) =>
+  src(o0)
+    .luma(() => 0.5 + 0.06*Math.sin(time*0.19 + phase))
+    .thresh(() => 0.6 + 0.05*Math.sin(time*0.23 + phase), 0.32)
+    .hue(hShift)
+    .saturate(0.8)
+    .color(0.9, 0.97, 1.1)
+    .scale(() => 1.0 + scaleAmt*Math.sin(time*0.21 + phase))
+    .rotate(() => 0.0015*Math.sin(time*0.17 + phase))
+    .scrollX(() => 0.0013*Math.sin(time*0.29 + phase))
+    .scrollY(() => 0.0013*Math.cos(time*0.24 + phase))
+
+src(s0)
+  .blend(
+    src(o0)
+      .scale(() => 1.003 + 0.004*Math.sin(time*0.16))
+      .scrollX(() => 0.0004 + 0.0004*Math.sin(time*0.27))
+      .scrollY(() => 0.0004*Math.cos(time*0.23)),
+    () => 0.10 + 0.07*(0.5+0.5*Math.sin(time*0.2))
+  )
+  .blend(ghostColor( 0.02, 0.012, 0.0), 0.18)
+  .blend(ghostColor(-0.015, 0.010, 2.3), 0.14)
+  .hue(() => 0.01*Math.sin(time*0.19))
+  .colorama(() => 0.003 + 0.003*(0.5+0.5*Math.sin(time*0.15)))
+  .saturate(0.98)
+  .out(o0)

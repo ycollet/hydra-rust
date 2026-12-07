@@ -1,0 +1,39 @@
+function rn(x=1) {return Math.random()*x;}
+function btw(min, max, x=1) {return (rn()**x) * (max - min) + min;};
+function intgr(min, max, x=1) {min = Math.ceil(min);max = Math.floor(max);return Math.floor((rn()**x) * (max - min + 1)) + min;};
+function chc(x,y=1){return x[Math.floor(btw(0, x.length * 0.99, y))];};
+function bi(x=.5) {return rn()>x?1:-1};
+function dbl(x=.5) {return rn()>x?1:2};
+function hlf(x=.5) {return rn()>x?1:.5};
+function bl(x=.5) {return rn()>x?1:0};
+function rot() {return chc([0,Math.PI/2,Math.PI,Math.PI/-2])}
+
+solid()
+.out()
+
+setTimeout(()=>{
+src(o0).modulateHue(o0,.125)
+.layer(shape(4000,.015,.000).scale(1,height/width)
+.modulate(solid()
+          .add(noise(100,1.5).scale(10,1,1,rn(),rn()).pixelate(1,1).scale(2).color(0,1))
+          .add(noise(100,-1.5).scale(10,1,1,rn(),rn()).pixelate(1,1).scale(2).color(1,0))
+          ,.45).luma(.5,0))
+.modulate(solid()
+.add(gradient()
+.pixelate(Array.from({length:10},()=>intgr(1,7)),Array.from({length:10},()=>intgr(1,7)))
+.brightness(-.5)
+.rotate(Math.PI/2).scale(1.5)
+.repeat(Array.from({length:10},()=>intgr(1,5)),Array.from({length:10},()=>intgr(1,5)))
+)
+.add(gradient()
+.pixelate(Array.from({length:10},()=>intgr(1,7)),Array.from({length:10},()=>intgr(1,7)))
+.brightness(-.5)
+.rotate(Math.PI/-2).scale(1.5)
+.repeat(Array.from({length:10},()=>intgr(1,5)),Array.from({length:10},()=>intgr(1,5)))
+)
+.color(height/width,1)
+,.01)
+.out()
+},1)
+
+speed=.5

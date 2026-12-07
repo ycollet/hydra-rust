@@ -1,0 +1,5 @@
+src.initCam
+s0.initImage("https://i.ibb.co/Sd1zfcp/fondo1.jpg")
+s1.initCam()
+src(s0).modulate(src(s1).scale(0.5).mask(shape(100,0.3,0.075).scrollY(0.91).scale(1,0.75)),0.5).modulate(voronoi(1).colorama(2.5))
+    .out()

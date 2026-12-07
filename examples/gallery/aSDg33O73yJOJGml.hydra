@@ -1,0 +1,10 @@
+//winter - Amelie Lee
+voronoi(20,3)
+  .kaleid(7.5)
+  .color(1,2,6)
+  .modulate(noise(0.7,0),2)
+  .out()
+
+
+
+

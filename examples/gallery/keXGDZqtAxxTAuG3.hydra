@@ -1,0 +1,6 @@
+osc(10, 1 / 8, 300)
+	.diff(gradient(1))
+	.invert()
+	.modulatePixelate(osc(Math.PI + Math.E), "st.x", "st.y")
+	.modulateScale(osc(Math.PI + Math.E))
+	.out()

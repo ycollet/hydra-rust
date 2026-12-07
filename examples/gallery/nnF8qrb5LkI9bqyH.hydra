@@ -1,0 +1,87 @@
+// ==========================================
+// 1. SETUP DE DATOS (VIDEO DESDE GITHUB)
+// ==========================================
+//PROYECTO 5
+//JOSE ZABALA
+var linkVideo = "https://cdn.jsdelivr.net/gh/Jose-Zabala/video_hydra@main/videoplayback.mp4";
+
+vid = document.createElement('video')
+vid.autoplay = true
+vid.loop = true
+vid.crossOrigin = "anonymous"
+vid.src = linkVideo
+
+// Forzamos la reproducción. Si el navegador bloquea el sonido por seguridad, 
+// el video iniciará silenciado automáticamente para evitar la pantalla negra.
+vid.play().catch(() => {
+    vid.muted = true;
+    vid.play();
+})
+
+s0.init({src: vid}) // Inyectamos el video en el canal s0
+
+// Encendemos el motor de audio
+a.show();        
+a.setBins(4);    
+a.setScale(5);
+
+
+// ==========================================
+// 2. VARIABLES DE ESTADO DE LA IA (Live Coding)
+// ==========================================
+multiplicador = () => 4.0;  // Densidad de datos (Súbelo a 8.0 o 10.0 para sobrecargar)
+velocidad = () => 0.4;      // Velocidad del flujo de procesamiento
+sobrecarga = () => 0.5;     // Nivel de estrés y deformación geométrica
+corrupcion = () => 0.0;     // Fallo crítico cromático (Súbelo de 0.0 a 1.0 o más)
+
+// ==========================================
+// 3. SKETCH PRINCIPAL: EL COLAPSO (Alto Contraste)
+// ==========================================
+solid(0.05, 0.05, 0.08).layer(
+  
+  // Arquitectura (Trazos un poco más gruesos para que destaquen)
+  shape(99, 0.25, 0.01).diff(shape(99, 0.20, 0.01))
+    .add(shape(99, 0.1, 0.01).diff(shape(99, 0.06, 0.01)))
+    .add(shape(4, 0.6, 0.01).scale(1, 0.08))
+    .add(shape(4, 0.6, 0.01).scale(0.08, 1))
+    .add(shape(4, 0.3, 0.01).scale(1, 0.08).rotate(0.78))
+    .add(shape(3, 0.15, 0.01).diff(shape(3, 0.10, 0.01)).rotate(3.14))
+    
+    .repeat(multiplicador, multiplicador) 
+    
+    // COLOR NEÓN INTENSO: Le damos luz propia antes de aplicar el video
+    .color(1.5, 0.2, 1.5) 
+    // Inyectamos el video subiéndole el brillo para que no apague las formas
+    .mult(src(s0).brightness(0.3).contrast(1.2)) 
+    .luma(0.1) // Mantiene los bordes sólidos y nítidos
+    
+    // Flujo constante de procesamiento
+    .scrollX(() => time * velocidad())
+    .scrollY(() => Math.sin(time * sobrecarga()) * 0.2)
+    
+    // AUDIO-REACTIVIDAD
+    .kaleid(() => 6 + (a.fft[2] * 3.0)) 
+    .scale(() => 0.8 + (a.fft[0] * 1.5)) 
+    .rotate(() => (time * velocidad()) + (a.fft[1] * 0.8)) 
+    
+    // Deformación por estrés estructural
+    .modulate(noise(4, 0.1), () => sobrecarga() + (a.fft[0] * 1.2))
+    
+    // Alucinación cromática
+    .colorama(() => corrupcion() * (a.fft[1] + 0.1))
+    
+    // ========================================
+    // ZONA DE INTERVENCIÓN (Borrar las barras // en vivo)
+    // ========================================
+    
+    // 1. RASTRO DE MEMORIA:
+    // .blend(o0, 0.85)
+    
+    // 2. DESGARRO DE DATOS (Glitch):
+    // .modulateScrollX(osc(25, 0, 1).thresh(), () => sobrecarga() * 1.5 + (a.fft[1] * 2.0))
+    
+    // 3. COLAPSO 3D:
+    // .modulate(gradient().pixelate(8, 8).brightness(-0.5).mult(osc(6, sobrecarga)), () => -0.2 * (sobrecarga() + a.fft[0]))
+    // .pixelate(() => 150 / (corrupcion() + 0.5), 150)
+    
+).out(o0)

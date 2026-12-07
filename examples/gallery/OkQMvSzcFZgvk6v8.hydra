@@ -1,0 +1,15 @@
+// Alexandre Rangel
+// www.alexandrerangel.art.br
+
+speed=-.5
+osc(490,0).thresh(.9,.1).color(0,2,1)
+.mult( noise(2,.1).thresh(.5,0) )
+
+.diff( osc(340,0).thresh(.9,.1).color(0,1,2) 
+      .rotate(Math.PI/2)
+      .mult( noise(2,.1).thresh(.5,0).invert() )
+     )
+
+.modulate( noise(2,.1) )
+.scale(.72)
+.out()

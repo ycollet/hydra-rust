@@ -1,0 +1,11 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter// default
+noise(10, 0.1).out(o0)
+// default
+osc(9,-0.1,0.1)
+  .modulateKaleid(osc(11,0.5,0),50)
+  .scale(0.1,0.3)
+  .modulate(noise(8,0.7))
+  .mult(solid(1,5,0.7))
+  .out(o0)

@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+rn=()=>Math.random()
+s0.initVideo('https://cdn.glitch.global/3ef91d7b-3eb5-40ec-853b-21851bcffe9c/florshis_30FPS_loop.mp4?v=1666878694017')
+src(s0).scale(5,1,1,()=>Math.sin(time/25)/2+.5,()=>Math.sin(Math.PI/2+time/25)/2+.5)
+.modulateScale(src(s0).rotate(0,.025).scale(4,1,1,()=>-Math.sin(time/35)/2+.5,()=>-Math.sin(Math.PI/-2+time/35)/2+.5),-1)
+.modulate(src(s0).scale(4,1,1,()=>Math.sin(time/35)/2+.5,()=>Math.sin(Math.PI/-2+time/35)/2+.5),.25)
+.out()
+

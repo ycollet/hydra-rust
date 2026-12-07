@@ -1,0 +1,41 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//CNDSD
+//http://malitzincortes.net/
+//ameba
+
+p = new P5({mode: 'WEBGL'}) // loads p5js library, comment this line after using it once
+p.hide() // hide p5js canvas.
+
+rot = 0
+rotDelta = 0
+rotDeltaDelta = 0.02
+rotDeltaMax = 0.6
+
+p.setup = () => {
+  //
+}
+
+p.draw = () => {
+  p.background(0)
+  p.rotateY(p.radians(rot))
+  if (rotDelta < rotDeltaMax) {
+    rotDelta += rotDeltaDelta
+  }
+  rot += rotDelta
+  
+  p.stroke(255)
+  p.strokeWeight(4)
+  p.noFill()
+  p.beginShape()
+  for (let i=0; i<100; i++) {
+    x = p.random(p.height) - p.height/4
+    y = p.random(-p.height) + p.height/12
+    z = p.random(p.height)
+    p.vertex(x, y, z)
+  }
+  p.endShape()
+}
+
+s0.init({src: p.canvas})
+
+src(s0).repeat(4, 4).scroll(0.1,-0.3,0.05,0.05).out()

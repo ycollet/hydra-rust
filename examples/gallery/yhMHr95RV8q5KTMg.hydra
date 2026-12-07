@@ -1,0 +1,20 @@
+shape([4,5,2].fast(0.013).smooth(1),0.000001,[0.2,0.7].smooth(1))
+.color(0.10,0.11,0.12)
+.scrollX(()=>Math.sin(time*0.7))
+.add(
+  shape([4,3,6].fast(0.002).smooth(1),0.01,[0.2,0.7,0.5,0.3].smooth(2))
+  .color(0.11,0.00001,0.15)
+  .scrollY(0.5)
+  .scrollX(()=>Math.sin(time*0.333)))
+.add(
+  shape([4,5,6].fast(0.0001).smooth(0.009),0.0001,[0.2,0.7,0.3].smooth(3))
+  .color(0.2,0.4,0.6)
+  .scrollY(9)
+  .scrollX(()=>Math.sin(time*0.1)*1))
+.add(
+      src(o0).shift(0.001,0.01,0.001)
+      .scrollX([0.05,-0.05].fast(0.1).smooth(6))
+      .scale([1.05,0.9].fast(0.3).smooth(13),[1.05,0.9,1].fast(0.8).smooth(1))
+      ,0.85)
+.modulate(voronoi(9,4,2))
+.out()

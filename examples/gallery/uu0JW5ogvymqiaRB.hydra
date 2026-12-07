@@ -1,0 +1,4 @@
+// moire
+// by Olivia Jack
+// twitter: @_ojack_
+osc(175.53, 0.011, 1.4).modulate(noise(9.691), 0.005).diff(o0).rotate(0.869, 0.1).mult(osc(12.269, 0.091).modulate(osc(17.999).rotate(0.866, -0.094), 1)).color(1.739, 0.21, 0.164).modulateScrollY(osc(0.225).modulate(osc().rotate(), 0.009)).scale(0.862).color(1.218, 0.084, 0.694).out();

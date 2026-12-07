@@ -1,0 +1,16 @@
+// Varundo
+// Second ever Hydra sketch
+// 18 Sept 2021
+osc(32.218, 0.01, 0.416)
+  .luma(0.414, 0.25)
+  .rotate(3.14)
+  //.pixelate(10.308, 25.904)
+  .kaleid(4)
+  .diff(osc(8.876, 0.1, 1.914))
+  .luma(0.5, 0.1)
+  .modulateKaleid(
+    osc(2.329, 0.1, 0.432).kaleid(4),
+    0.009
+  )
+  .kaleid(4)
+  .out();

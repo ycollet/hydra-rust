@@ -1,0 +1,4 @@
+// by hscottroth
+shape(() => Math.sin(time) + 1.315 * 18.99, 0.851, 0.349).repeat(19.058, 18.573, () => a.fft[0] * 0.995, () => a.fft[1] * 1.143).scrollY(1.896, 0.007).layer(src(o1).mask(o0).luma(0.06, -3.736).invert(0.178)).modulate(o1, 0.08).out(o0);
+osc(1.904, 34.436, 0.226).color(2.84, 0.756, 2.573).modulate(osc(0.478).rotate(1, 1.773)).rotate(32, 0.045).out(o1);
+render(o0);

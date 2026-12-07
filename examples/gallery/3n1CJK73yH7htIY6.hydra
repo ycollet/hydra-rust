@@ -1,0 +1,9 @@
+// Carga la imagen de tu cara (puedes usar la URL de la imagen o subirla a Hydra)
+src('https://i.imgur.com/tuImagen.jpg') // Cambia por la URL real o el nombre de la imagen subida
+  .blend(
+    noise(3)
+      .modulate(noise(5).rotate(() => time * 0.3), 0.2)
+      .rotate(() => time * 0.5),
+    0.4 // nivel de mezcla entre la imagen y el ruido
+  )
+  .out()

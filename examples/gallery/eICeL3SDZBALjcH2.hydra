@@ -1,0 +1,11 @@
+(async() => {
+    noise(3)
+.posterize(8)
+.colorama( ()=>time/100 )
+.kaleid(10)
+
+ .out()
+
+
+
+})().catch(err=>log(err.message,"log-error"))

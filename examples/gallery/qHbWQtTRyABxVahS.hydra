@@ -1,0 +1,10 @@
+
+speed =0.01
+
+noise(155, -5, 0.5).kaleid(1, 1.5, 10).modulateRotate(o0,0.8)
+.colorama(100, 1.8, -5)
+.scale(55, 10, 70).hue(40).posterize(150).out()
+noise(330).saturate(0.01, 1.5, 1.8, 10).diff(o1,3).out(o1)
+noise(13,0.3,-33).modulateKaleid(o3,3).diff(o0).out(o2)
+src(o0,3).mult(o1,3).kaleid(3).out(o3)
+render(o2)

@@ -1,0 +1,2 @@
+
+osc(Math.PI*2,0,1.5).pixelate().repeat(4).mask(shape()).modulate(noise(3).add(gradient(),-1),1).out()

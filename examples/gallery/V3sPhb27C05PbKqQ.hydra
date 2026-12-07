@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://hydra-strudel.glitch.me/hydra-strudel.js")
+
+
+// myPattern = mini('0 10 [2 51]*4').slow(3)
+// note(myPattern).play()
+// osc(() => 10 * myPattern.value()).out()
+
+//shush()
+
+
+
+
+

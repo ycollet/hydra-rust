@@ -1,0 +1,7 @@
+// default
+s0.initVideo("https://files.catbox.moe/z5xm24.mp4")
+//src(s0).modulate(noise(15).add(osc(90).rotate(time % 16))).out(o0)
+//a.setSmooth(0.8)
+//src(s0).modulate(noise(50)).modulate(osc(90).rotate(90)).out(o0)
+//src(s0).modulate(noise(30).add(osc(a.fft[1]*.9).rotate(time % 2))).out(o0)
+src(s0).pixelate(100,100).modulatePixelate(osc(60), 20, 3).hue(() => Math.sin(time)).out(o0)

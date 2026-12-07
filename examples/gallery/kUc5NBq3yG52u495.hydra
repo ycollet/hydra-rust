@@ -1,0 +1,14 @@
+//SLIT SCAN por Flor de Fuego en FEID
+//https://feidfda.wixsite.com/inicio
+//https://flordefuego.github.io/
+//PARA OCULTAR EL CODIGO USAR:  SHIFT+ CTRL + H
+
+s0.initCam()
+src(s0)
+.layer(src(o0)
+.mask(shape(4,1)
+.scrollX(0.3))
+.scrollX(0.001))
+.out()
+
+speed= 0.2

@@ -1,0 +1,6 @@
+gradient(0.05).colorama(0.25).saturate(1.11).contrast(1.6).mult(solid(1),10)
+.add(shape(2,0.1).rotate(1.57).scrollX(0,0.15)).modulateRepeat(osc([5,5.01].smooth()),1)
+.mult(shape(2,0.5).rotate(0).scrollX(0,-0.15).modulateRepeat(osc([7,300]),3,[5,5,5,10,10,1]).pixelate([20,500,1000,2], [5,10,250].smooth()),0.98)
+  .out()
+//
+speed= 0.7

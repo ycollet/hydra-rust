@@ -1,0 +1,24 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//by Ángel Jara
+// homenaje a Dziga_Vertov
+//File:Man With A Movie Camera (Dziga Vertov, 1929).webm. (2023, December 28). Wikimedia Commons. Retrieved 13:04, May 8, 2024 from https://commons.wikimedia.org/w/index.php?title=File:Man_With_A_Movie_Camera_(Dziga_Vertov,_1929).webm&oldid=836134591
+
+if(s0.src == null)s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/5/52/Man_With_A_Movie_Camera_%28Dziga_Vertov%2C_1929%29.webm")
+
+src(s0)
+.modulate(osc(5))
+.repeat(2,2)
+// .blend(src(s0).mask(shape(4,0.7)).scrollX(0.3),0.3)
+// .blend(src(s0).mask(shape(4,0.7)).scrollX(0.5),0.3)
+// .blend(src(s0).mask(shape(4,0.7)).scrollY(0.1,0.1),0.3)
+.kaleid(3)
+.out()
+
+s0.src.currentTime = (s0.src.duration/25)*16
+
+s0.src.pause()
+
+// s0.src.play()
+
+
+

@@ -1,0 +1,5 @@
+
+s0.initImage("https://cdn.glitch.global/df4e588d-7e8b-4afc-ac24-a36a01fc5e94/webb.webp?v=1667862059676")
+	src(s0).repeat(10,10).kaleid(5,5).rotate(1,1).out()
+
+

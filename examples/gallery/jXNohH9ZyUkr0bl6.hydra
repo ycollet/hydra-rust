@@ -1,0 +1,27 @@
+(async() => {
+    //what the static
+//tweaked by coolcalmrom
+//twitter @jicyap
+ 
+//original code created
+//by Ritchse
+//instagram.com/ritchse
+
+voronoi(1200)
+	.modulateScale(osc(4.3, 0.2).rotate(Math.cos(0.23)), 0.15)
+	.thresh(0.3)
+    .scale(() => Math.sin(time)+1*22)
+    .repeat(() => Math.cos(time)*0.2)
+	.modulateRotate(osc(0.3, 0.2, 9), 8.4)
+	.thresh(0.1)
+	.diff(src(o0).scale(50.8))
+	.modulateScale(osc(0.5).modulateRotate(o0, 45))
+	.diff(
+		src(o0)
+			.rotate([-0.12, -0.81, -12.52, 0])
+			.scrollX(0, [-1 / 19000, 0].fast(0.02)))
+	.brightness([-0.2, -0.876].smooth().fast(0.5))
+	.out()
+
+
+})().catch(err=>log(err.message,"log-error"))

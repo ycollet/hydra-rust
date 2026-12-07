@@ -1,0 +1,5 @@
+
+
+osc(9,0.19,2,32).mult(shape(4)).out(o1)
+
+src(o0).blend(o1, 0.1).out()

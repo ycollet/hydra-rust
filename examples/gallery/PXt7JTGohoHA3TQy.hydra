@@ -1,0 +1,18 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+ente
+s0.initCam() // Inicializa la cámara como fuente
+src(s0) // Usa la cámara como entrada
+  .modulate(
+    osc(6, 0, 0.8) // Oscilador principal
+      .color(1.14, 0.6, 0.80) // Ajuste de color
+      .rotate(0.92, 0.3) // Rotación
+      .pixelate(20, 10) // Pixelación
+      .mult(osc(40, 0.03).thresh(0.4).rotate(0, -0.02)) // Mult con un oscilador adicional
+      .modulateRotate(
+        osc(20, 0).thresh(0.3, 0.6), 
+        () => 0.1 + mouse.x * 0.002 // Modulación interactiva con el mouse
+      ),
+    0.5 // Ajusta la intensidad de la modulación aplicada a la cámara
+  )
+  .out(o0) // Renderiza la salida

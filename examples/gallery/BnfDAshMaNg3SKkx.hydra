@@ -1,0 +1,4 @@
+// default
+noise(100
+    , 0.1).out(o0)
+

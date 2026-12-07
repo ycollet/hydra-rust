@@ -1,0 +1,18 @@
+(async() => {
+    function rand(min=0,max=100) { return Math.random()*(max-min)+min; }
+
+var osc2=rand(0,100)
+
+shape(1,0.1,1).color([1,0,0],[0,1,0],[0,0,1]).scale(({time})=>Math.sin(time)*0.05 + 0.9)
+  .add (noise(10))
+  .add (voronoi(1,1,100))
+  .repeat(osc2,2)
+  .add(osc(osc2,0.5,1))
+  .scrollX(osc2,-0.15)
+  .out(o0)
+
+
+
+
+
+})().catch(err=>log(err.message,"log-error"))

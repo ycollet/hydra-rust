@@ -1,0 +1,8 @@
+solid([0, 0, 1], [0, 1, 0], [1, 0, 0])
+	.add(shape(4)
+		.scrollX(() => Math.sin(mouse.x / width))
+        .color( () => Math.sin(time), () => Math.sin(time), () => Math.sin(time))
+        .diff(osc())
+        .modulate(osc().posterize(20, 1) ))
+		.mask(gradient())
+	.out()

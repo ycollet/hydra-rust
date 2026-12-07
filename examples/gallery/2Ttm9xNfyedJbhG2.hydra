@@ -1,0 +1,5 @@
+osc(700,0)
+.kaleid(2)
+.kaleid()
+.modulateKaleid(osc(1,0.3).kaleid(2))
+.out()

@@ -1,0 +1,8 @@
+osc(6,0,1.5).repeat(20,20)
+  .modulatePixelate(
+  noise(9,.02).pixelate(40,40).thresh(0,.2),40,80)
+  .modulateRotate(
+  noise(32,.02).modulatePixelate(
+    noise(2,.02).pixelate(40,40).add(solid(1,1)).color(.5,.5).posterize(4,2),40,4)
+  .thresh(0),Math.PI/2)
+  .out()

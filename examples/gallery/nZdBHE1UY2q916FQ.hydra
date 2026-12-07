@@ -1,0 +1,22 @@
+// Estética de estallido con interacción del mouse
+
+shape(99, 0.5, 0.01) // muchas líneas tipo malla
+  .rotate(() => time * 0.3 + mouse.x * 2)
+  .scale(() => Math.sin(time) * 0.5 + 1 + mouse.y)
+  .color(1, 1, 1) // base blanca
+  .blend(
+    shape(3, 0.5, 0.01)
+      .rotate(() => time * 1.2 + mouse.x)
+      .scale(() => Math.sin(time * 2) * 1 + 1.5 + mouse.y)
+      .color(1, 0, 0) // rojo
+  , 0.5)
+  .blend(
+    shape(4, 0.5, 0.005)
+      .rotate(() => -time * 1.5 - mouse.x)
+      .scale(() => Math.sin(time * 3) * 0.5 + 1.3 + mouse.y)
+      .color(0.7, 1, 0.1) // verde ácido
+  , 0.4)
+  .modulate(osc(20, 0.2).rotate(() => Math.PI/4 + mouse.x * 2), 0.2 + mouse.y * 0.5)
+  .kaleid(3)
+  .contrast(1.5)
+  .out()

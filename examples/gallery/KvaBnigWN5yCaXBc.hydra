@@ -1,0 +1,9 @@
+
+
+// Shihpin Lin, (d) edit
+
+voronoi(2,0.3,0.2).colorama(-3.992).saturate(0.1)
+  .modulate(noise(4).modulatePixelate(osc(1,0.6,0.01),1,10).modulate(o0,10),0.6).contrast(16)
+    .thresh( ({time})=>Math.sin(time/2) , [0.04,0.25,0.75,1].fast(0.25) )
+  .out(o0)
+  

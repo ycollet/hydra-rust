@@ -1,0 +1,5 @@
+voronoi(20, 1, 5)
+	.modulateRotate(shape(99, 0, 1)
+		.colorama(2)
+		.thresh(), () => (time/10))
+	.out()

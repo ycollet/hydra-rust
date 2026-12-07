@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+a.setBins(4) // amount of bins (bands) to separate the audio spectrum
+
+noise(2)
+	.modulate(o0,()=>a.fft[0]*.5) // listening to the 2nd band
+	.out()
+
+a.setSmooth(0.9) // audio reactivity smoothness from 0 to 1, uses linear interpolation
+a.setScale(8)    // loudness upper limit (maps to 0)
+a.setCutoff(3)   // loudness from which to start listening to (maps to 0)
+
+a.show() // show what hydra's listening to
+
+// a.hide()

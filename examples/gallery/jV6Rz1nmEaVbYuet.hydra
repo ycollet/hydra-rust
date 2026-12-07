@@ -1,0 +1,12 @@
+n=()=>voronoi(5,.1,0)
+osc(30,0,1.5)
+  .modulateScale(
+  n().thresh(.2,0).color(4,4)
+  .add(n().thresh(.4,0),32-4)
+  .add(n().thresh(.6,0),64-32)
+  .add(
+    n().thresh(.8,0),1000)
+//   .pixelate(128,128)
+  ,1,0.03)
+.out(o0)
+

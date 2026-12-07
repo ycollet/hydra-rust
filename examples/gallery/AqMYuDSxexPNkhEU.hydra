@@ -1,0 +1,27 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Title: My Insides After Too Many Tacos 🌮
+// by Stephen Botts
+//IG @steves_art_and_cacti, Website https://www.stevesartandcacti.com
+
+noise(3,0.1)
+
+  .thresh(0.5,0.04)
+  
+.modulateScrollY(osc(10),0.5,0)
+.modulateScrollY(osc(10),0.5,0.25)
+.rotate(({time})=>(time%360)/2)
+  .modulate(osc(25,0.1,0.5)
+              .kaleid(50)
+              .scale(({time})=>Math.sin(time*0.5)*0.5+1)
+              .modulate(noise(0.5,0.5)),
+              0.5)
+
+
+.repeat(50,50).kaleid([3,5,7,9].fast(0.1))
+  .modulateScale(osc(4,-0.5,0).kaleid(50).scale(0.5),15,0)
+
+
+
+
+  
+  .out(o0)

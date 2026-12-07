@@ -1,0 +1,6 @@
+(async() => {
+    
+ 
+ //osc(100,0.1,0).scale(0.03).mask(voronoi(5,2,0)).add( shape (4,0.1,0.3).scale(3,0.2,01).modulateRepeatY(os c(20,0.1,2)).add(shape(50).scale(0.5,2,4).invert([1]))). invert([2]).mask(shape(100)).modulateRepeat Y(noise (1,0.1)).invert([2]).mask(shape(4,0.12,0).invert([2]).sc ale(2,111,1)).mask(osc(1000,0.001,0).modulateScale (noise(10,0,0))). pixelate(20000,200).out()
+
+})().catch(err=>log(err.message,"log-error"))

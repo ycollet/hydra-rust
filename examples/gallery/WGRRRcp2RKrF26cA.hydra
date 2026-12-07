@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+noise(5,2)
+  .color(0, 0, 3)
+  .colorama(4)
+  .out()

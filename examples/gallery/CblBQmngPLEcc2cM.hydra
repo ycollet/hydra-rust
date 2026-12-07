@@ -1,0 +1,14 @@
+osc(50,.1,2).rotate(0,-.01).shift(0,.3)
+	.layer(src(o0).rotate(.008).hue(.002)
+           .luma(.2)
+           .mask(osc(75,.075).modulateRotate(o0).thresh(.15)))
+	.scale(1.007).modulate(noise(2),.015)
+	.out()
+screenratio = window.innerHeight/window.innerWidth
+solid()
+  	.layer(src(o0).mask(shape(4,.5,0).scale(1,screenratio*3.5,1.5)))
+	.out(o1)
+render(o1)
+speed = .5
+//by ritchse
+//instagram.com/ritchse

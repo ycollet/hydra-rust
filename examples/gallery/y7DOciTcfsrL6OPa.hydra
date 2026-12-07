@@ -1,0 +1,4 @@
+gradient(5)
+  .diff(solid(1,0,1))
+  .modulateScale(osc(5,-0.8,0).kaleid(50).scale(0.2),20,0)
+  .out()

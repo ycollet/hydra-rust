@@ -1,0 +1,5 @@
+// Prova 001
+osc(50,0.1,4)
+  .kaleid(5)
+  .rotate(180)
+  .out();

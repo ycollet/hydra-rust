@@ -1,0 +1,9 @@
+(async() => {
+    // by dayren y salvatore, MAIQUETIA
+osc(100, 0.015, 2.258)
+	.rotate(0, 0.1)
+	.mult(osc(11.43, 0.1).modulate(osc(10).rotate(0, -0.1), 0.089))
+	.color(2.83, 0.91, 0.39)
+	.out(o0)
+
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,10 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+hydraText.font = "ARIAL"
+hydraText.lineWidth = "8%"
+str = " le fun"
+solid(1,.6)
+	.blend(src(o0).scale(1.02).colorama(.09))
+	.layer(text(str))
+	.diff(strokeText(str).modulateScale(noise(1,0.3), .4))
+	.out()

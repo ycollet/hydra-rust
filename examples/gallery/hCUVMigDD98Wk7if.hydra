@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initVideo("https://static.videezy.com/system/resources/previews/000/045/166/original/stockfootage0380.mp4")
+s1.initImage("https://s31.third.earth/tichus-holnet/tichus-holnet/2023.9.15..16.01.53-Screenshot%202023-09-15%20at%2017.59.13.png")
+
+src(o0)
+src(s0)
+	.mult(src(s1).scale(.95)
+        .scrollY(.95))
+	.out(o0)
+
+speed = 1

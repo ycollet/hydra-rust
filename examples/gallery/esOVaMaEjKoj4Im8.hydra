@@ -1,0 +1,25 @@
+// LIT AUDIO RESPONSIVE SQUARES
+// you have to know the darkness before you can appreciate the light..
+// by HVMANI
+// https://solo.to/hvmani_
+
+// this uses Audio Responsiveness (experimental), 
+// so for the full experience:
+// 1) enable mic/sound input in your browser 
+// 2) select your audio input in your system 
+// 3) refresh the browser/run the Hydra
+
+a.setBins(8)
+a.setCutoff(4)
+a.setScale(.75)
+a.setSmooth(0)
+a.show()
+
+// (a.fft[0])
+// (a.fft[0]*1)
+// () => (a.fft[0]*4)
+
+voronoi(10,1,5).brightness(()=>Math.random()*(a.fft[0]))
+  .modulatePixelate(noise(25,0.5),(a.fft[0]))
+  .color(1,0,3)
+ .out()

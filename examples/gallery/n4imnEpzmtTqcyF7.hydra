@@ -1,0 +1,38 @@
+function setLoop(speed0 = 1, speed1 = 1, speed2 = 1, speed3 = 1,speed4=1,speed5=1,speed6=1,speed7=1, ms = 1000) {
+  let count = 0;
+  let sf = [speed0, speed1, speed2, speed3,speed4,speed5,speed6,speed7];
+  let o = [o0,"", o1,"", o2,"", o3,""];
+  const countUp = () => {
+    count++;
+  };
+  const intervalId = setInterval(() => {
+    countUp();
+    for (let i = 0; i < o.length; i++) {
+      if (count % o.length == i) {
+        speed = sf[i];
+        render(o[i]);
+      }
+    }
+  }, ms);
+}
+feedback = (output, synth, amount=4,shift=1/2,hue=1/10,saturate=3,brightness=1/10,contrast=3) => src(output)
+	.posterize(amount, amount)
+.shift(shift,shift,shift)
+.hue(hue,hue,hue)
+.saturate(saturate)
+.brightness(brightness)
+.contrast(contrast)
+	.modulatePixelate(src(output)
+		.scale(1.01), amount, amount)
+	.layer(synth.mask(shape(4)
+		.repeat(amount, amount)))
+feedback(o1, osc(60, 1 / 8, 300))
+	.out()
+feedback(o2, gradient(1)
+		.colorama(1))
+	.out(o1)
+feedback(o3, noise())
+	.out(o2)
+feedback(o0, voronoi(10, 1, 2))
+	.out(o3)
+setLoop()

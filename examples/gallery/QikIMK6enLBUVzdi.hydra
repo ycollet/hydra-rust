@@ -1,0 +1,4 @@
+//Sofia
+noise (26,0.2)
+.color(0,0,9)
+.out(o0)

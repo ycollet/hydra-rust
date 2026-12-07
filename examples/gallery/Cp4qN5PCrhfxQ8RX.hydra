@@ -1,0 +1,8 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(5, 0.13, 0.514)
+	.rotate(0.2075)
+	.repeat(50, 50)
+	.kaleid(1560.855)
+	.pixelate(10000)
+	.colorama(1)
+	.out();

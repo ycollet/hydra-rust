@@ -1,0 +1,5 @@
+//osc(10, 0.01).thresh(0.4, 0.03).out()
+//osc(10, 0.01, 1).saturate(2).out()
+//osc(10, 0.01, 1).hue(0.2).out()
+voronoi(100, 0.09, 500).colorama(0.8)
+.out()

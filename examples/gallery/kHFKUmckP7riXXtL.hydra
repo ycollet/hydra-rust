@@ -1,0 +1,3 @@
+await import('https://www.fentonia.com/hydra-extensions/vertex/index.js').then(m => m.install(window.hydraSynth))
+
+osc(9, 0.1, 9).diffuse(9, 1, 0).out(0, sphere(1.5).perspective(90).rotateY(() => time))

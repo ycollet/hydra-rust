@@ -1,0 +1,13 @@
+//"Klugean Mirrors"   by billysean
+// inspired after reading: https://www.artnome.com/news/2019/7/24/generative-portraiture-of-espen-kluge
+
+s0.initCam()
+
+shape(2, 0.01, 0.5)
+	.rotate(1.6)
+	.mult(src(s0)
+		.modulateRotate(osc(60, 0.1, -1), 0.1)
+		.modulate(noise(999, 0), 0.03)
+		.modulate(voronoi(10, 0.5, 0.1), 0.011)
+		.modulate(noise(), 0.03))
+	.out()

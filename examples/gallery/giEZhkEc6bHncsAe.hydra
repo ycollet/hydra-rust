@@ -1,0 +1,12 @@
+//Alexandre Rangel
+//www.alexandrerangel.art.br
+
+osc(8,-.05,13).rotate(3.14/2)
+
+.modulateScale(
+  osc(80,-.03,0)
+  .rotate( ()=>time/20 )
+  .thresh(.7,.6)
+  ,5)
+
+.out()

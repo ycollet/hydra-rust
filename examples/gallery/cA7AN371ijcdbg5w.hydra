@@ -1,0 +1,4 @@
+// by Rodrigo Velasco
+// https://yecto.github.io/
+osc(37.553, 0.797, 0.975).color(1, 0.18, 0.453).rotate(0.194, -0.019).modulateRotate(o1, 0.31).out(o0);
+osc(41.164).rotate(3.569, 0.665).modulateRotate(o0, () => a.fft[0] * 2).out(o1);

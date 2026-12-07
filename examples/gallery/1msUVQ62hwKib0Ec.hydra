@@ -1,0 +1,2 @@
+
+osc(10,.1,3).modulate(shape(99)).kaleid(4).color(1,0,.5).diff(noise(25,1).posterize().modulate(osc().kaleid(3))).out()

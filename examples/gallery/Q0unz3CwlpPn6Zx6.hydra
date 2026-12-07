@@ -1,0 +1,13 @@
+// Sun surface
+// Fran Piaggio
+gradient()
+.modulate(
+  noise(10, 0.5)
+  .diff( 
+    osc(100, 0.02, 2.5) 
+  )
+  .kaleid(4)
+  .rotate(({time}) => Math.sin(time / 4) * Math.PI)
+)
+.modulate(o0, 0.35)
+.out()

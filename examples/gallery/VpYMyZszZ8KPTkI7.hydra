@@ -1,0 +1,4 @@
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/d/d0/040_Eqi_glacier_calving_filmed_in_slow_motion_%28Greenland%29_Video_by_Giles_Laurent.webm")
+
+src(s0).repeatX(3)
+.repeatY(()=>Math.sin(time/4)*5).modulateScale(osc(40,0,1)).posterize([3,10,2].fast(0.25).smooth(1)).kaleid(2).out(o0)

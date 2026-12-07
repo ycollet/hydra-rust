@@ -1,0 +1,43 @@
+
+
+
+osc(20, 0.1, [0.6, 0.8].smooth(1))
+.rotate([0.5, 1.5].smooth(1))
+.kaleid(40)
+.invert(1)
+.luma(0.75)
+.modulate(osc(10).kaleid(4), 0.3)
+.rotate(3.9)
+.sub(shape(40, 0.7, 1)
+	.invert().colorama(0.14))
+.add(o3)
+.out(o0)
+
+src(o2)
+.modulateScrollX(osc(10),0.5,0)
+.rotate(1.57)
+.mult(solid(0.8,0.92,0.9))
+.scale(2)
+.modulateScale(shape(40, 0.041, 1), 1, 1)
+.mult(solid(0.8,0.8,1))
+.invert()
+.out(o1)
+
+
+
+
+shape(20, 0.1, 0.1)
+.scale(2,[1, 0.2, 1, 0.2].smooth(1).fast(2).offset(0.3).ease('easeInOutQuad'), 0.2)
+.scrollX(0.1, [-0.00008, 0.00008].smooth(1).ease('easeInOutCubic'))
+.out(o2)
+
+src(o2)
+.scale(0.7)
+.modulate(osc(1,0.5,0).kaleid(50).scale(0.05), 0.3)
+.colorama(0.1)
+.rotate(45)
+.modulateRepeat(noise(100), 0.3)
+.modulate(osc(10).kaleid(4), 0.3)
+.out(o3)
+
+

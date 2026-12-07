@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//trying to get closer
+//by Ritchse
+//instagram.com/ritchse
+ 
+osc(360,-0.015,0.3).diff(osc(65,0.08).rotate(Math.PI/4))
+	.modulateScale(noise(6,0.25).modulateScale(osc(6).rotate(()=>Math.sin(time/6))),0.6)
+	.color(1,0.5,0.4).contrast(5)
+	.add(src(o0).modulate(o0,1.5),.6)
+	.invert().brightness(-2.4).contrast(3)
+	.modulateScale(osc(2),-0.2)
+  .out()

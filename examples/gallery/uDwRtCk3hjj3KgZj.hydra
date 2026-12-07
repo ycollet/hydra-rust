@@ -1,0 +1,21 @@
+
+s0.initVideo("https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2E3Z282MW1mcHk5aTYxNDJzaDJkbm12ZGQ3djE0MWN0ajg1NGNhNyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/p8yHyMZgh3ma4/giphy.mp4")
+
+
+src(s0)
+  .contrast(1)
+  .scale(0.4) // Adjust scale to match the size of the shape
+  //.repeat(1, 1) // Prevent the video from repeating
+  .mask(shape(4, 0.35), 0.5)// Mask the video using a shape to match its boundaries
+  .brightness(-0.1)
+.scrollX(()=>Math.sin(time/4)*0.1) // Move shape horizontally
+  .scrollY(()=>Math.cos(time/4)*0.1)
+  .out(o1)
+
+
+src(o0)
+  .scale(1.02)
+  .rotate(()=>Math.sin(time/6)*0.03)
+  .scrollY(0.006)
+  .blend(o1, 0.08)
+  .out()

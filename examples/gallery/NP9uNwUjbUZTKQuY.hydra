@@ -1,0 +1,24 @@
+// SEÑALES GENERADORAS
+// osc(frecuencia, velocidad, fase)
+// voronoi(cantidad, velocidad, contraste)
+// noise(cantidad, velocidad)
+// shape(lados, tamaño, difuminado)
+// gradient(velocidad)
+// solid(r, g, b)  ---> normalizado de 0 a 1
+
+// s0.initCam()
+// s1.initScreen()
+
+// CONECTAR SEÑALES GENERADORAS
+
+// .add(señal generadora, opacidad)
+// .mult(señal generadora, opacidad)
+// .blend(||, ||)
+// .diff(||, ||)
+
+src(s1)
+	.add(voronoi(), 0.1)
+	.mult(s0)
+	.blend(osc())
+	.diff(gradient())
+  .out()

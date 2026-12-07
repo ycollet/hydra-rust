@@ -1,0 +1,26 @@
+
+//Zócalo
+//@ferdoropeza
+
+s0.initImage(
+  "https://pbs.twimg.com/media/EnomieuWEAAvBiN?format=jpg&name=large"
+);
+src(s0);
+
+image = () => src(s0);
+
+image()
+ .diff(src(s0)
+       .scrollX(0,0.01)
+       .modulateHue(src(o0),20)
+               .color(-0.4,1,0.8)
+              ).scrollX(0.002,0.02)
+                      
+  .mask(
+    src(s0)
+  .color(-1,-1,-1)
+      .scrollX(0.01, 0.01)
+  .scrollX(0,-0.01).color(-1,-1,1).thresh()
+  )
+  .blend(o0,0.6)
+  .out();

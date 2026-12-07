@@ -1,0 +1,49 @@
+//Drakken Hypnosis
+//10.15.2025
+//@Vak.ancy 
+
+speed = .45
+osc(2, .33, .3)
+
+	.kaleid(.44)
+
+	.kaleid([3, 4, 5, 6, 7, 6, 5, 4, 3].smooth())
+	.diff(src(o0)
+		.scale(.12)
+		.rotate(() => time * .001))
+	.luma(() => Math.sin(time / 20))
+	.modulate(shape(27, .3, .1)
+		.modulateScale(osc(.1, 1)))
+	.add(osc(5, .21, 1.2)
+		.mask(shape(27, .3, .1)))
+	.modulateHue(src(o0)
+		.mask(shape(27, .4, .15)), [1,1, 2.5, 4, 3, 2, 4, 2.5].smooth().fast(2))
+	.scale(1, 1, 16 / 9)
+	.mask(shape(27, .3, .1)
+		.scale([4].smooth()
+			.fast(.2), 1, 16 / 9))
+	.modulateHue(o2, 10)
+	.out()
+
+src(o1)
+	.scale([1, 1, .21, .21, 1].smooth(.4))
+	.rotate(0, .005)
+	.diff(src(o0)
+		.rotate(0, .2), .1)
+	.mask(shape(27, .3, [.4, .4, .09, .09, .9].smooth(.4))
+		.scale([1, 1.1, .5,.1, .5, 1, 1.4].smooth(),1, 1).modulateScale(osc(10,.5)))
+	.luma(.1)
+
+	.out(o1)
+
+src(o0)
+	.layer(src(o1))
+	.luma(.05)
+	.brightness(-.1)
+.saturate(1.2)
+.sub(src(o2).rotate([-3.14,-1.57,0,1.57,3.14,1.57,0,-1.57].smooth()),[0,1].smooth().fast(.6))
+.scale([1,1.2,1.4,1.9].smooth().fast(.5))
+.sub(src(o0).scale([.3,.3,.3,1,1,1].smooth()).rotate(0,.11))
+	.out(o2)
+
+render(o2)

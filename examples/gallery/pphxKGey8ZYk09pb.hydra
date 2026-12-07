@@ -1,0 +1,12 @@
+// Texturas base
+let v = voronoi(5)
+let n = noise(3)
+let s = shape(4).color(1, 0, 0)
+
+// Blends simples
+v.add(n, 0.3)         // suma voronoi + ruido
+ .layer(s)            // coloca figura encima
+ .mask(shape(3, 0.5)) // máscara con triángulo
+ .diff(noise(5))      // resta ruido
+ .blend(osc(10), 0.2) // mezcla onda
+ .out()

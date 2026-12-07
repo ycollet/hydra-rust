@@ -1,0 +1,2 @@
+n=16
+osc(15,1/n).luma().modulateScrollX(shape(2).scale(3/2).repeatY(2).thresh(0),()=>(time/n)).scrollY(()=>(time/n)).diff(osc(15,1/n).luma().rotate(Math.PI/2)).modulateScale(osc(Math.PI)).out()

@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+var x = "st.x";
+var y = "st.y";
+gradation = (v, w) => solid(v, w)
+gradation(x, y)
+	.out()

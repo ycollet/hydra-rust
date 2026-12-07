@@ -1,0 +1,28 @@
+osc(2,1,18)
+  .modulateKaleid(osc(10,0.5,8),45)
+  .scale(0.2,0.3)
+  .modulate(noise(5,.5))
+  .mult(solid(2,1,0.2))
+  .out(o0)
+
+voronoi(500,6,5)
+.add(shape(100,.4,.6)
+.scale(({time})=>Math.cos(time+2))
+.color(10,5,3,2)
+.invert(({time})=>Math.sin(time)*2)).out(o1)
+
+
+osc(2, .5, 10)
+.modulateKaleid(shape(100, 2, 5))
+.scale(() => Math.tan(time)+1 *1.5)
+.modulate(noise(10, 5))
+.out(o3)
+
+
+src(o0)
+.modulate(src(o2))
+.blend(o0,.2)
+.kaleid(2, 5,8)
+.out()
+
+render(o3)

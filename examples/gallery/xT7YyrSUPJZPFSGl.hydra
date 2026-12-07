@@ -1,0 +1,12 @@
+shape(6,0.2,0.0001)
+.rotate(0, 2)
+.color(0.961, 0.757, 0.859)
+
+.blend(o0, 0.99)
+.modulateHue(o0, 20)
+
+//.colorama(0.0001)
+.scale(1.01)
+
+
+.out(o0)

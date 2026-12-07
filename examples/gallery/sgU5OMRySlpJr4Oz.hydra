@@ -1,0 +1,1 @@
+shape(100,0.01,1).invert(()=>Math.sin(time)*5).blend(osc(5,2,0.5)).out(o0)

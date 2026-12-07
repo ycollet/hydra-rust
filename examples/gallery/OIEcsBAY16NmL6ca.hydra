@@ -1,0 +1,19 @@
+
+ 
+//@giovanniivolta
+
+
+
+let img = document.createElement('img');
+
+img.crossOrigin = "anonymous";
+img.src = 'https://i.ibb.co/tmSwsKy/fractal-hydra.jpg';
+img.onload = () =>  {
+  
+  s0.init({ src: img, dynamic: false });
+
+  src(s0)
+    .scrollX(0, 0.01)
+  	.modulateScrollY(osc(1).modulate(osc().rotate(),.11))
+    .out();
+};

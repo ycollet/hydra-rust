@@ -1,0 +1,4 @@
+
+osc(5, 0.1, 10).pixelate(2000).diff(o1).rotate(4).modulate(o1, 0.5).out(o0)
+osc(50, 0.1, ()=>[o0]).modulate(o0).rotate(4).out(o1)
+render(o0)

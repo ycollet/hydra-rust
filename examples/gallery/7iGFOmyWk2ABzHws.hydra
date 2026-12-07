@@ -1,0 +1,14 @@
+// CNDSD
+// http://malitzincortes.net/
+// crazy squares
+shape(4, (0,001, () => 0.2 + a.fft[2]), 1)
+	.mult(osc(1, 1.482)
+		.modulate(osc(5)
+			.rotate(1.412, 1.332), 3))
+	.color(0.989, 2, 4)
+	.saturate(0.331)
+	.luma(1.65
+          , 0.059, (5, () => 2 + a.fft[3]))
+	.scale(0.6, () => 0.9 + a.fft[5])
+	.diff(o0)
+	.out(o0);

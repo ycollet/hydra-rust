@@ -1,0 +1,7 @@
+
+
+/// JOIN THE TRIP/// HXLX MXNDX - BY @TERCER.MUNDISTX 
+//210123//
+
+speed=0.5
+osc(11,11,11).blend(noise().diff(src(o0))).add(osc(1.5,1,1).invert().kaleid().colorama()).out()

@@ -1,0 +1,15 @@
+ 
+voronoi(2,0.3,0.2).shift(0.8)
+.modulatePixelate(voronoi(4,0.2),34,2)
+.scale(()=>1+(Math.sin(time*2.5)*0.08))
+.diff(voronoi(8).shift(0.9))
+.diff(osc(2,0.18,1.1).rotate())
+.brightness(0.1).contrast(1.2).saturate(1.2)
+.rotate( () => time%180 )
+.pixelate(5,5)
+.mult(osc(4,0.25,1))
+  .modulateRepeatX(osc(20), 5.0, ({time}) => Math.sin(time) * 10)
+  .scale(1,0.5,0.05)
+
+	.out()
+speed = 1.20

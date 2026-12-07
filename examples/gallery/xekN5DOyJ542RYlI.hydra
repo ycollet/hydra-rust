@@ -1,0 +1,19 @@
+//s0.initScreen()
+pb.setName('rendezvouz')
+src(s0)
+
+	.layer(src(s0))
+	.color(8.9, 10, 6)
+
+	.posterize(.4)
+.shift(1)
+	.hue([-.49])
+	
+
+	.invert(.4)
+
+
+	.saturate(5)
+
+	.mask(s0)
+	.out(o0)

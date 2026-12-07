@@ -1,0 +1,12 @@
+
+
+
+src(o0).layer(src(o0).scale(1.009)
+.diff(
+osc(3, 0.1)
+.mask(shape(4)).thresh([0.1, 0.9].smooth())
+))
+.contrast(2)
+.modulatePixelate(noise(3).pixelate(8,8), 512, 1)
+.layer(osc(4, 0.01,2) .mask(shape(999,0.03)).repeat(10).rotate(()=>time))
+.out()

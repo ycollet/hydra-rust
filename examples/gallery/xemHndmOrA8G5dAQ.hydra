@@ -1,0 +1,23 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//https://github.com/ritchse/hydra-extensions/blob/main/doc/hydra-text.md
+ 
+await loadScript("https://hydra-extensions.glitch.me/hydra-fractals.js")
+
+shape(3)
+noise()
+
+  .layer(osc(20,2,2).luma(.1))
+// .colorama(20)
+.inversion()
+.kaleid(2)
+
+.kaleid(2)
+.inversion()
+.scale(2)
+.mirrorY(()=>Math.sin(time))
+.inversion()
+// .mirrorX(()=>Math.cos(time))
+// .diff(o0)
+	.out()
+
+setResolution(1920,1080)

@@ -1,0 +1,17 @@
+// a glitch
+// @estepar_ia
+// www.instagram.com/border.sollie
+
+a = () => (Math.random()*Math.sin(time))
+osc(1,.2).kaleid(10)
+.blend(
+  noise(200,1)
+  )
+.mult(
+	shape(3)
+  	.repeat(3,3)
+	.rotate(()=>Math.sin(time*0.01)*40)
+  	.color(a, a, a).saturate(3)
+  	.modulateScale(voronoi(a%10))
+)
+.out()

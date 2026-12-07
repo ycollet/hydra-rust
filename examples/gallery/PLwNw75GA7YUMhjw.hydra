@@ -1,0 +1,13 @@
+// mtitis
+voronoi(100, .2)
+	.rotate(() => time * .2, .1)
+	.scale(() => a.fft[0] * .5)
+	.color(1, 0, 7)
+	.add(o2)
+	.kaleid(() => time * .001)
+	.out(o1)
+noise()
+	.modulate(o2)
+	.color(1, 0, 6)
+	.out(o2)
+render(o1)

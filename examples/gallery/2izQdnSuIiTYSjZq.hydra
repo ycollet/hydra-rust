@@ -1,0 +1,10 @@
+s0.initVideo("https://media.giphy.com/media/KGpqOc3kbnFt9DYgQN/giphy.mp4")
+src(s0).kaleid(9).out(o0)
+s1.initImage("https://i.imgur.com/1cKJw5e.jpeg")
+src(s1).color(5632).out(o1)
+s2.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ3dwYnBmYTR1N3M4b2o4Y3FmMWFoa25ybTEzMnl5ZGZzb2x2ZTA4eSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/JROf8HSzrBLOud2NwW/giphy.mp4")
+src(s2).out(o2)
+s3.initImage("https://i.imgur.com/5AsQXQw.jpeg")
+src(s3).out(o3)
+
+render(o2)

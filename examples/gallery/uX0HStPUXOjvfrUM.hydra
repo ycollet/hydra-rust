@@ -1,0 +1,34 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initScreen()
+s1.initCam()
+
+src(s1).scale(.4)
+  //.modulate(shape(6, 0.6).rotate(0, 0.2))
+  .saturate(1)
+  //.color(1.1,1.1,1.6)
+
+  .out(o1)
+
+src(o1).out(o2)
+//osc(10).blend(noise(3)).diff(o1).out(o2)
+
+a.setBins(6)
+a.setSmooth(.8)
+a.setScale(8)
+a.setCutoff(0)
+a.show()
+
+//audio interactivity
+src(o2).color(()=>a.fft[0]+.3,()=>a.fft[1]+.3,()=>a.fft[2]+.3)
+	.modulate(noise(2).rotate(2, .5),()=>a.fft[4]*.1)
+	.out(o0)
+
+//layer
+src(o0).saturate(.1).color(1.5,1.5,1.5).luma()
+		.mult(gradient(0.1).saturate(.9))
+        .scrollX(.0).add(o0).out(o3)
+
+
+render(o0);
+
+

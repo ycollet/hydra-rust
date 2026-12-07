@@ -1,0 +1,22 @@
+src(o0).scrollX(0.001).scrollY(0.0025).modulateScale(o0,.01).modulate(osc(5)).rotate(0.01).
+colorama(0.0001).blend(o0,.85).diff(osc(1,0.1,0.2)).kaleid(1).color(0.69,0.2,0.1).add(gradient(0.01).colorama(0.001)).scrollY(0.8)
+  .pixelate(50,50).modulateRotate(o0,0.9,1).modulateScrollY(osc(5)).blend(o0,.75)
+.layer(src(s0).modulateScale(osc(2))
+       .scrollX(0.01,0.01)
+      )
+.color(0.9,0.9,2)
+  //.colorama(0.000001)
+  .out()
+
+p1 = new P5() // start again
+s0.init({src: p1.canvas})
+
+p1.draw = () => {
+  p1.clear();
+    p1.textSize(100);
+  p1.text('🏄',p1.mouseX,p1.mouseY);
+}
+
+ p1.mousePressed= function(){
+ p1.clear();  
+ } 

@@ -1,0 +1,12 @@
+//shapie shapeau
+//by Pao MMLLRLL
+
+speed = 0.001
+pattern = () => osc(200, 30).kaleid(200).scale(1, 0.4).kaleid(60).colorama(025)
+
+//
+pattern()
+  .scrollX(0.1, 0.01)
+  .mult(pattern())
+  .out()
+

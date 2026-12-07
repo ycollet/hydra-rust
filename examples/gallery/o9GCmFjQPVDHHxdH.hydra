@@ -1,0 +1,28 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initCam()
+src(s0)
+.mask(shape(8)
+.invert()
+.scrollX(1,2)
+.scrollY(1,2)
+.kaleid(5))
+.add(o1)
+.invert()
+.saturate(3)
+.color(9,0,2)
+.posterize(7)
+.out(o1)
+
+solid(1,0,2)
+.layer(
+  osc()
+  .mask(shape(8)
+       .scrollX(1,2)
+       .scrollY(3,4))
+  .luma())
+  .out(o2)
+
+render()

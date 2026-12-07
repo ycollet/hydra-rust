@@ -1,0 +1,32 @@
+//"The Noun Destroys"
+//Cam Mansanarez
+//@noir_mak
+
+s0.initVideo("https://files.catbox.moe/x6d8pg.mp4")
+
+//a.show()
+a.hide()
+a.setSmooth(0.89)
+//speed =.5
+
+osc(3, 1, 0)
+	.color(2, 2, 0.5)
+	.mult(osc(1, 5, 0))
+	.repeat(1, 2)
+	.rotate(0.5)
+	.modulate(o1)
+	.scale(.75, () =>  (a.fft[0]*0.9 + 2))
+  	.diff(o1)
+	.modulatePixelate(noise(3).pixelate(2,8),1024,2)
+  .out(o0)
+
+osc(200, 2, 0)
+  	.color(2, 0.2, 2)
+  	.mult(osc(4))
+  	.modulateRotate(o0, 2)
+	.rotate(0.2, 0.32)
+	.blend(src(s0).scale(0.9), 0.6)
+	.blend(src(s0), 0.3)
+  .out(o1)
+
+render(o0)

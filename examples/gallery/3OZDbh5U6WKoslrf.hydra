@@ -1,0 +1,5 @@
+osc(5, 0.1, 0)
+	.modulateRotate(noise(1),10)
+	.rotate(Math.PI)
+	.luma().color(0.33, 0.93, 1.05)
+.out()

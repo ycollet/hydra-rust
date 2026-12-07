@@ -1,0 +1,10 @@
+//@hanny_la_kiwi
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(9.481, 0.029, 0.775)
+.rotate(15.084, 1.759)
+.diff(osc(13.985))
+.diff(osc(7.4))
+.color(0.754, 6.353, 24.111)
+.pixelate(191.774, 111.925)
+.kaleid(200)
+.out();

@@ -1,0 +1,78 @@
+//Glitch Cult 2026 Festival Art Challenge
+// Cameron Mansanarez @noir_mak
+
+a.setSmooth(.8)
+a.setBins(6)
+a.setScale(10)
+a.setCutoff(2)
+//a.show() // Enable audio input
+a.hide()
+
+s0.initVideo("https://videos.pexels.com/video-files/9667217/9667217-hd_1920_1080_25fps.mp4") //FIRE 
+s1.initVideo("https://files.catbox.moe/zysnl8.mp4") //marble figure 
+s2.initImage("https://files.catbox.moe/9c3143.png") //glitch cult logo crop
+s3.initImage("https://files.catbox.moe/fuxw38.png") //glitch cult noirmak
+
+let palette = [
+  [1, 1, 1],   // White
+  [1, 1, 0.3],     // Yellow
+  [0.75, 1, 0],   // Chartreuse
+  [0.2, 1, 1]      // Cyan
+]
+
+// Glitch Layer
+osc(10, 0.1, 1)
+  .modulate(noise(3))
+  .contrast(2)
+  .pixelate(100, 100)
+  .modulate(osc(() => 5 + a.fft[1] * 5, 0.1)) // gentle audio-pulse warping
+  .out(o0)
+
+//Fire Video Input
+src(s0)
+  .out(o1)
+
+// Masked and colorized output with palette cycling + modulation
+src(o0)
+  .blend(o1, () => a.fft[0] * 0.8)
+  .mask(s0)
+  .color(
+    () => {
+      let i = Math.floor(time % palette.length)
+      return palette[i][0]
+    },
+    () => {
+      let i = Math.floor(time % palette.length)
+      return palette[i][1]
+    },
+    () => {
+      let i = Math.floor(time % palette.length)
+      return palette[i][2]
+    }
+  )
+  .modulate(osc(() => 10 + a.fft[1] * 5, 0.01)) // light pulse motion
+  .scale(1.25)
+  .modulate(o2, () => a.fft[3] * 0.6)
+  .contrast(2)
+  .rotate(Math.PI / 2)
+  .scale(1,1,2,1)
+
+  .out(o2)
+
+//Image Layer and Modulation
+src(o2).contrast(1.2)
+  .layer(src(s2).saturate(0).contrast(2).rotate(Math.PI/2).luma(0).modulateScrollX(osc(10),[0.5, -0.5].fast(0.5).smooth(0.4), 0.25)
+  .color(
+    () => 1,                                  // red constant
+    () => 0.5 + 0.5 * Math.sin(time * 1.2),   // green flickers
+    () => 0.5 + 0.5 * Math.sin(time * 2.4)    // blue flickers
+  ))
+  .contrast(1.4)
+  .brightness(0.3)
+  .blend(src(s1).rotate(Math.PI/2).modulatePixelate(src(o0), 50, [10, 1000].fast(0.73).smooth(0.8)).luma(0), [0, 1].fast(2).smooth(1))
+  .modulate(src(s3).scale(0.9).rotate(Math.PI/2).luma(0),[1, 0, -1, 0].fast(2).smooth(1))  
+  .scale(1.1)
+  .out(o3)
+
+render(o3)
+

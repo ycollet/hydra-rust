@@ -1,0 +1,23 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Firepattern
+// Firey ripples on a pool's surface
+// by skiffle
+
+osc(0.6, () => Math.sin(time*0.1)*0.1, 0.2).color(2, 1, 0.5).add(osc(7)).sub(shape(4, 10), 0.4).modulate(noise(800, 2)).kaleid(60)
+  .mask(shape(3).scale(1, 1, 2, 0.25).repeat(3).scroll(2, 2, 0.1, 0.1).rotate(0.1, 0.1).kaleid(20)).rotate(1, 0.1).modulate(noise(12, 0.1), 0.05)
+  .diff(
+    osc(0.72, () => Math.sin(time*0.16)*0.1, 0.211).color(2, 1, 0.5).add(osc(7)).sub(shape(4, 10), 0.4).modulate(noise(800, 2)).kaleid(60)
+  .mask(shape(3).scale(1, 1, 2.1, 0.195).repeat(3).scroll(2, 2, 0.11, 0.18).rotate(0.1, 0.1).kaleid(42)).rotate(1, 0.16).modulate(noise(12, 0.1), 0.05)
+  , 0.1)
+//  .diff(shape(60, 0.10))
+//  .diff(shape(60, 0.11))
+//  .diff(shape(60, 0.12))
+//  .diff(shape(60, 0.13))
+//  .diff(shape(60, 0.14))
+//  .diff(shape(60, 0.15))
+
+  .sub(src(o0), 0.001)
+  .contrast(() => 2.5-mouse.x*0.001)
+  .modulate(voronoi(10000), () => mouse.x*-0.0001)
+  //.add(src(o0).modulate(noise(1600, 1)), 0.2)
+  .out()

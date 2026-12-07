@@ -1,0 +1,10 @@
+
+s0.initVideo("https://media.giphy.com/media/lok1uvFDHMwpMOtzYD/giphy.mp4")
+src(s0).out(o0)
+s1.initVideo("https://media.giphy.com/media/WzR8zb0PN6bUmfz4DW/giphy.mp4")
+src(s1).out(o1)
+s2.initVideo("https://media.giphy.com/media/Vk0foG0izDUXu/giphy.mp4")
+src(s2).out(o2)
+s3.initVideo("https://media.giphy.com/media/1ncuQB870RawGxP2CQ/giphy.mp4")
+src(s3).out(o3)
+render()

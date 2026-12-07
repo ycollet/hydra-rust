@@ -1,0 +1,14 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initCam()
+
+
+
+
+
+src(s0).mult(shape(4,({time}) => Math.tan(time)*2)).colorama(-3).out(o1)
+
+
+src(o0).modulate(o0,0.01).diff(o1,0.9).out()

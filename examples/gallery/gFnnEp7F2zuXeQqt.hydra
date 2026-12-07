@@ -1,0 +1,5 @@
+osc(10, 0.2, 55).mult(shape(11))
+.out(o1)
+
+src(o0).scale (1.04).rotate(44).blend(o1, 0.01)
+.out()

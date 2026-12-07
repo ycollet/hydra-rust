@@ -1,0 +1,30 @@
+// licensed with CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+// "rotting nest"
+// By Delphine Brantschen
+// https://www.instagram.com/dd3lf/
+s0.initVideo("https://raw.githubusercontent.com/delphinehobby/rottingnest/main/Composition%203.mp4");
+
+vor = voronoi(300, 0.02)
+  .modulateScale(osc(10).rotate(time), 0.01)
+  .thresh(0.3)
+  .modulateRotate(osc(30), 0.03)
+  .thresh(0.15)
+  .sub(src(s0).scale(1));
+
+
+
+
+moved = src(s0)
+  .modulateScrollX(vor, 0)
+  .modulateScrollY(vor, 0)
+.scale (1.5)
+     .modulate(o0, () => mouse.x * 0.02)
+
+  .invert(10);
+
+
+moved
+  .mask(vor) // ne garde que là où vor=1
+  // .out();
+  	.out(o0)
+

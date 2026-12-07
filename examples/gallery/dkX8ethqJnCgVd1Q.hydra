@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// random trypophobia - changes everytime you load it!
+// by Ritchse
+// instagram.com/ritchse
+function r(min = 0, max = 1.847) {
+	return Math.random() * (max - min) + min;
+}
+solid(1.08, 1.993, 1.61)
+	.diff(shape([2.387, 7.904, 7.302, 36.215].smooth()
+			.fast(0.552), r(0.6, 0.93), 0.054)
+		.repeat(38.906, 6.52))
+	.modulateScale(osc(6.39)
+		.rotate(r(-0.578, 0.465)), .52)
+	.add(src(o0)
+		.scale(0.965)
+		.rotate(0.018 * Math.round(r(-3.6, 1.135)))
+		.color(r(), r(), r())
+		.modulateRotate(o0, r(0.157, 0.669))
+		.brightness(0.149), 0.99)
+	.out();

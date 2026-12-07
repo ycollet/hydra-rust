@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Galaxy Trip
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+shape(1.341, 0.076)
+	.mult(voronoi(210.43, 3.513)
+		.blend(o0)
+		.luma())
+	.add(shape(5.975, 0.13)
+		.rotate(0.988, 1.321)
+		.mult(voronoi(120.267, 1.496)
+			.luma())
+		.rotate(2.118))
+	.scrollX([0.176, -0, 0.002, 0], 0.534)
+	.scrollY([0.089, -0.121, 0.008, 0], 0.577)
+	.out();

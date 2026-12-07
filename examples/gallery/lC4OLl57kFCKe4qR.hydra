@@ -1,0 +1,5 @@
+voronoi(20).color(0,()=> (a.fft[0]*2),2).modulate(noise(2), ()=> (a.fft[0]*2))
+.kaleid(25)
+
+.out()
+

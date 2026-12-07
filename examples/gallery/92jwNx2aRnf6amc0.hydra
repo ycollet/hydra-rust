@@ -1,0 +1,35 @@
+osc(1.136, 0.063, 2.185)
+	.colorama(5, 2, 3)//cool to toggle
+	.scroll(15)
+	.rotate(3.757, 3.867, 4, 5, 0.669)
+	.blend(noise(0.02))
+	.out(o1);
+voronoi(5, 0.3, 0.3)
+	.colorama(5, 2, 3)
+	.saturate(15)
+	.out(o2);
+src(o1)
+	.colorama(5, 2, 3)
+	.modulateRotate(o1, 0.5)
+	.out(o0);
+gradient(7.455, 4, 3)
+	.saturate()
+	//.pixelate(500)
+	.blend(noise(1.716))
+	.saturate(1)
+	.out(o3);
+src(o0).saturate(2).out(o0)
+src(o0)
+	.modulateKaleid(osc(11,0.5,0),50)
+	.mult(osc(13,0.5,5))
+	.modulate(src(o3),0.5)
+	.modulateRotate(o3, 9.403)
+	.mult(src(o3))
+	.saturate(0.287)
+	.contrast()
+	.out(o2);
+// .modulate(o0, () => mouse.x * 2)
+// .thresh(1,2,3)
+// render output o0
+render(o2);
+speed=1

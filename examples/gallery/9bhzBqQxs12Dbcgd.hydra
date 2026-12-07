@@ -1,0 +1,14 @@
+
+ 
+//ferdoropeza
+
+shape(2,0.002)
+  .rotate(() =>(time/10))
+.repeat()
+.diff(shape(2,0.001).repeat().add(o0,0.6).scrollY(0.1,0.01))
+.modulateScale(osc(4),0.4)
+.modulate(shape(2,0.3,0).scrollX(0.1,0.1).scale(2),0.9)
+.blend(o0,0.6)
+.saturate(5.)
+.brightness(0.001,.9)
+  .out()

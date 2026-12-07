@@ -1,0 +1,37 @@
+
+ 
+ // ELLIAN K.M.R
+
+pb.setName("karin")
+
+s1.initScreen()
+
+s2.initVideo("https://media.giphy.com/media/S9oNGC1E42VT2JRysv/giphy.mp4")
+
+a.show()
+
+a.setBins(7)
+
+osc(()=>a.fft[6]*20,0.9,8).out()
+
+osc(()=> mouse.x,0.3,()=> mouse.y*5).out()
+
+noise(2,0.9).modulate(voronoi(),()=> mouse.x/3).out()
+
+
+
+src(s0)
+ .colorama([1,7,90,0.8,0.6]
+ .fast(9))
+.diff(noise(4,0.2))
+ .out()
+
+src(s1).colorama(0.7).out()
+
+
+src(s2).colorama(0.7).out()
+
+osc(0.9,0.7).kaleid(700,32).colorama(.8900).out()
+
+
+hush()

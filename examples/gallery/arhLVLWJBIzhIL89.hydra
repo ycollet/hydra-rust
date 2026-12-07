@@ -1,0 +1,15 @@
+// mohini
+// twitter: @OoakosiM
+
+shape(4,0.9)
+  .mult(osc(10,20.5,2))
+  .modulateRepeat(osc(10), 30.0, 300.0, 9.5, 0.5)
+  .out(o0)
+shape(5,0.5,0.6).repeat(1,19,12)
+  .mult(osc(10,10,2))
+  .rotate( ({time}) => time%360 )
+  .scrollX(1,-0.25)
+  .mult(shape(5,0.7,0.01)
+  .rotate( ({time}) => time%360 )
+  .scrollX(1,-0.05))
+  .out(o0)

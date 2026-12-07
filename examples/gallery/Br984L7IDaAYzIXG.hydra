@@ -1,0 +1,21 @@
+speed = 2
+
+noise(() => time * 0.089, 0.2)
+  .thresh(0.1)
+  .diff(gradient())
+  .out(o0);
+
+src(o0)
+  .diff(
+    src(o1)
+      .scale(() => time * 0.01 + 0.2)
+      .rotate(() => time * 0.01)
+  )
+  .thresh(0.7)
+  .modulate(src(o0))
+  .scrollX(() => time * 0.1)
+  .scrollY(() => time * 0.01)
+  .rotate(() => time * 0.2)
+  .out(o1);
+
+render(o1);

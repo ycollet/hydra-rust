@@ -1,0 +1,18 @@
+
+
+
+
+
+
+voronoi(25, 0.1)
+	.color(2, 0.5, 0.5)
+	.modulate(noise(5, 0.1))
+	.sub(osc(250, 0).rotate(0.5))
+	.mask(shape(4, 0.75))
+	.modulate(o0, 0.05)
+
+//.invert()
+
+	.out()
+
+

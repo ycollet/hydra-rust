@@ -1,0 +1,27 @@
+
+ 
+
+voronoi(350,0.15)
+  	.thresh(.8)
+	.modulateRotate(osc(7),.4)
+	.thresh(.7)
+  	.diff(src(o0).scale(1.8))
+	.modulateScale(osc(2).modulateRotate(o0,.74))
+	.diff(src(o0).rotate([-.012,.01,-.002,0]))
+	
+.add(o1)
+	.out()
+
+speed=5
+shape(3).color(0,1,2)
+
+.diff( shape(3).scrollX(.05).rotate( ()=>time/10 ).color(1,0,.75) )
+.diff( shape(3).scrollX(.10).rotate( ()=>time/20 ).color(1,0,.75) )
+.diff( shape(4).scrollX(.15).rotate( ()=>time/30 ).color(1,0,.75) )
+.diff( shape(5).scrollX(.20).rotate( ()=>time/40 ).color(1,0,.75) )
+.diff( shape(6).scrollX(.25).rotate( ()=>time/50 ).color(1,0,.75) )
+
+
+.scale(1.6,.6,1)
+.out(o1)
+render(o0)

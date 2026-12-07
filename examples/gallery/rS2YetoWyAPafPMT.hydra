@@ -1,0 +1,62 @@
+//Genuary, Day 21 - Bauhaus Poster
+//C_Mansanarez | @noir_mak
+
+speed=0.5
+//Modular Lines
+osc(100, 0.1, 0)
+  .thresh(0.5, 0)
+  .modulateScrollX(osc(10), 0.3, 0)
+  .modulateRotate(shape(99, 0.2, 0.7).repeat(1, 2), 1.5)
+  .color(0.95, 0.92, 0.88)
+.out(o0)
+
+//Mask Layer
+driftX = () => {
+  let base = Math.sin(time * 0.3)
+  let eased = Math.pow(base, 3)
+  return (eased + 1) * 0.5
+}
+
+//Mask Drift
+maskX = () => 0.48 * driftX()
+
+//Mask
+solid(0.75, 0.75, 0)
+  .layer(
+    src(o0).mask(shape(2, 0.2, 0)
+      .modulateRotate(shape(99, 0.1, 1), 1)
+        .rotate(Math.PI / 2)
+        .scrollX(maskX)
+    )
+  )
+  .out(o1)
+
+//Shapes and Stripes
+c1 = shape(99, 0.6, 0).scrollX(-0.12).scale(1, 1, 1.7, 1)
+c2 = shape(99, 0.6, 0).scrollX( 0.12).scale(1, 1, 1.7, 1)
+overlap = c1.mult(c2)
+c3 = shape(99, 0.3, 0).scale(1, 0.7).scrollX(-0.28)
+c4 = shape(99, 0.2, 0).scale(1, 0.7).scrollX(-0.28)
+
+//Vertical Stripes
+stripes = osc(100, 0.1, 0)  .thresh(0.5, 0).rotate(Math.PI / 2)
+
+//Circle Mask
+circles = c1.mask(c2).thresh(0.01, 0).scrollX(-0.28)
+
+//Layer Shapes
+src(o1)
+  .layer( src(o1).mask(circles) )
+  .layer( stripes.mask(overlap).color(0.95, 0.92, 0.88) )
+  .layer(solid(1, 0, 0).mask(c3))
+  .layer(solid(0, 0, 0).mask(c4))
+  .out(o2)
+
+//Video Layer
+s0.initVideo("https://litter.catbox.moe/fminfx.mp4")
+
+src(o2)
+  .layer(src(s0).scrollY(-0.1).scrollX(0, -0.1).scale(0.8).rotate(Math.PI/2).luma(0.15).color(0, 0, 0))
+  .out(o3)
+
+render(o3)

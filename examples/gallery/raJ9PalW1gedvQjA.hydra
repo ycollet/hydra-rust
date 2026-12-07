@@ -1,0 +1,5 @@
+// initialize webcam as external source 's011194948;84848'
+s0.initCam();
+// use external source 's1110' inside Hydra
+src(s0)
+	.out();

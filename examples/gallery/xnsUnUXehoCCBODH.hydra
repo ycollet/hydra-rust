@@ -1,0 +1,10 @@
+(async() => {
+    
+//by Antonio Mario Pio Frioli
+//@antonio_frioli
+
+
+osc(10,0.11,0.3 ).rotate(({time})=>-time).layer(voronoi(2,1, 1).rotate(360).repeat().colorama(({time})=>(time)/(50)).mask(shape(3).rotate(({time})=>time).scale(({time})=>Math.sin(time/5)*3).repeat(4)))
+
+  .out()
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,71 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript('https://hydra-antlia-2-0.glitch.me/antlia-colors.js')
+
+setResolution(540,540)
+canvas = document.  getElementsByTagName('canvas')[0]
+canvas.style['imageRendering'] = 'auto'
+canvas.style['width'] = ''
+canvas.style['height'] = ''
+canvas.parentElement .style['text-align'] = 'right'
+
+o0.constructor.prototype.setMode = function(){
+    this.fbos = (Array(2)).fill().map(() => this.regl.framebuffer({
+		color: this.regl.texture({
+		mag: 'nearest',
+		min: 'nearest',
+		width: width,
+		height: height,
+		format: 'rgba'
+		}),
+		depthStencil: false
+  	}));
+}
+o0.setMode()
+
+arr = (a=1,o=0)=> Array.from({length: 64}, () => (Math.random()*a)+o);
+src(o0)
+	.scale([1.02,1.01,.99].fast(2).smooth(),1,1,arr(.5,.25).smooth().fast(.3333),arr(.5,.25).fast(.5))
+	.saturate([.99,1.02])
+	.brightness([.0015,0].fast(.2))
+	.rotate([0,.02].fast(3))
+	.blend(o0,[.05,0].fast(3/8))
+	.hue(()=>a.fft[1]*-.001)
+	.layer(o1)
+	.modulateScale(noise(2,.1),[.1,0,-.1,0].fast(.25))
+	.modulate(src(o1),arr(.1))
+	.out()
+dots = (amt,sz,sm)=> {
+	init = solid(0,0,0,0)
+  	for(i = 0; i < amt; i++)
+      init.layer(
+        	shape(64,sz,sm)
+        		.scroll(arr().smooth(),arr())
+        		.luma(.2,.2)
+      	)
+  	return init
+}
+op=0.5
+dots(5,.05,.05)
+	.rotate(0,-.2)
+	.color_([pink,purple,violet,white,grey,lightred])
+	.color(1,1,1,()=>op)
+	.out(o1)
+src(o0)
+	.brightness(.1)
+	.out(o2)
+render(o2)
+bpm=170
+
+a.show()
+a.setBins(5)
+a.setSmooth(.5)
+a.setScale(5)
+
+
+
+
+
+
+
+
+

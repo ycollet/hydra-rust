@@ -1,0 +1,31 @@
+setResolution(3024, 1964)
+var bpm = 120 // 輸入你的音樂 BPM（例如 120, 128, 90 ...）
+var bps = 123 / 60 // 換算成每秒幾拍
+var triangles = shape(2, 0.18, 1)
+	.repeat(5, 10) 
+	.rotate(() => time * 0)
+	.modulate(noise(2, 0.1), 0.15)
+	.modulate(noise(2, 0.1), 25)
+	.scroll(
+		() => Math.sin(time * 0.37) * 0.25 + Math.cos(time * 0.13) * 1, 
+		() => Math.cos(time * 0.23) * 0.25 + Math.sin(time * 0.41) * 1 )
+.modulate(noise(2, 0.1), 0.1)
+	.color(5, 5, 11) 
+.scale(() => 0.8 + Math.abs(Math.sin(time * Math.PI * bps)) * 0.1)
+
+noise(4, 0.5)
+	.color(0.05, 0.85, 0.75)
+	.modulate(
+		osc(2, 0.05, 0.01)
+		.color(0.1, 0.4, 0.8),
+		0.5
+	)
+	.modulateScale(
+		noise(0.5, 0.09),
+		0.9
+	)
+	.contrast(1.5)
+.scale(() => 1 + Math.abs(Math.sin(time * Math.PI * bps)) * 0.25)
+	.add(triangles,0.13)
+	.out()
+

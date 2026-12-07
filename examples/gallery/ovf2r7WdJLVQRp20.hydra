@@ -1,0 +1,10 @@
+s0.initImage("https://pbs.twimg.com/media/E4aVfOMUYAUIyrP?format=jpg&name=orig")
+
+src(s0)
+.scale(1,()=>window.height/window.width,1)
+.mask(shape(4,1).scale(1,.45,1))
+.saturate(9)
+.invert([0,0,0,1].fast(4))
+.add(src(o0).hue(()=>time).scale(1.5).kaleid([2,4].fast(4)),[.3,.8].ease('sin'))
+.diff(src(s0).saturate(8).hue(()=>time))
+.out()

@@ -1,0 +1,7 @@
+
+ 
+gradient(4)
+.modulateRepeatX(osc(10,0.5,0.5),5,5)
+.modulateScale(osc(0.5,0.5,0.5),0.10,0.1)
+.colorama(0.2)
+.out()

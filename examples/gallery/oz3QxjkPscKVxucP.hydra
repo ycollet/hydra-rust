@@ -1,0 +1,4 @@
+s0.initCam();
+src(s0)
+.modulate(osc()).color(0.34, -10.586, 5.641)
+.diff(o0, 0.094).contrast(0.887).scale(3.056).color(0.377, -2.311, 5.034).out();

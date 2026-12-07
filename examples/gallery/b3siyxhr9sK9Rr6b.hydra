@@ -1,0 +1,29 @@
+//flor de fuego - loading 3D model
+// modified by __phoneme__
+p5 = new P5({mode: 'WEBGL'})
+p5.hide()
+
+flower = p5.loadModel('https://cdn.glitch.com/cfa00734-df05-4f06-b85d-713365f49c8b%2FFlower.obj', true);
+
+s0.init({ src: p5.canvas } )
+
+// voronoi(0.6,0.01).blend(src(s0))
+//   .modulate(src(o0).scale(1.01),0.5)
+//   .out()
+
+src(s0).modulateScale(o0, 1.5, 6).out()
+
+p5.draw = () => {
+  p5.background(0, 0, 0, 0);
+  p5.push();
+  p5.scale(2);
+  p5.rotateX(time * -1);
+  p5.rotateY(time * 0.3);
+  p5.normalMaterial();
+  p5.model(flower);
+  p5.pop();
+  p5.scale(Math.sin(time/3)+ 5)
+//   p5.normalMaterial();
+  p5.model(flower);
+}
+

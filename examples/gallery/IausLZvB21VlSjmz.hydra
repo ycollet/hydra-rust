@@ -1,0 +1,1 @@
+voronoi(7,0.8).diff(src(o0).scale(0.7)).luma().color(1,8,3).out(o0)

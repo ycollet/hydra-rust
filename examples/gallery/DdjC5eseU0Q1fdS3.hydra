@@ -1,0 +1,24 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Débora Falleiros Gonzales
+//remix de jules_dreams
+// https://www.gonzalesdebora.com/
+//@jules.dreams.r.glitched
+
+
+p1 = new P5() 
+
+p1.textSize(72);
+p1.fill('blue');
+p1.stroke ('red');
+p1.strokeWeight (5);
+p1.textFont ('calibri');
+p1.text('lo infinito no esta(ya)',(p1.displayWidth/4)+100,(p1.displayHeight/4)+50);
+
+p1.hide()
+s1.init({src:p1.canvas});
+
+osc(5).add(noise(5, 2).diff(src(o0))).color(0, 0, 3).colorama(0.4).add(src(s1)).out()
+
+
+
+

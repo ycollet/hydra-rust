@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+noise(({time}) => Math.sin(time)*50)
+  .color(({time}) => Math.sin(time)*1,0.6,0.9)
+.saturate(()=> mouse.x/1000)
+//.invert()
+.kaleid(5)
+  .out()

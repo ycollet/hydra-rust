@@ -1,0 +1,4 @@
+// combina distintos comportamientos para lograr crear una textura unica.
+// combines different behaviors to create a unique texture.
+osc(1.605, 0.5, 0.919)
+	.out();

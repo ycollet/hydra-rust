@@ -1,0 +1,38 @@
+(async() => {
+    
+
+
+//https://media.giphy.com/media/zrtho2m0Oeqd4aK4kq/giphy.gif   // hypothese bleu
+//https://media.giphy.com/media/5u4Bjh0nToWYuNjxiH/giphy.gif  // hypothese noir 
+//https://media.giphy.com/media/W2b1RKJZU3ibEOHcWg/giphy.mp4  // hypothese gris
+//https://media.giphy.com/media/sXIROs18FgdWuoXdcO/giphy.gif  // defi/idée 
+//https://media.giphy.com/media/cOUOIWhlB9FbYa3T7p/giphy.gif  // utopie
+//https://media.giphy.com/media/iO0CrEJlnMr42iaJeQ/giphy.gif// visage tele
+//https://media.giphy.com/media/vU57akIrTWq6sUzi18/giphy.gif // visage ombre 
+//https://media.giphy.com/media/vlFqzwie8VCITyCCLE/giphy.gif  // bombe 
+// https://media.giphy.com/media/9oWaRjhKK4HHI2S3S7/giphy.mp4 // 2084
+
+s0.initVideo("https://media.giphy.com/media/1LwWepD05VCGGBZYei/giphy.mp4")  //robot
+src(s0).out()
+
+s1.initVideo("https://media.giphy.com/media/1LwWepD05VCGGBZYei/giphy.mp4")  //robot
+src(s0).out()
+
+
+//https://media.giphy.com/media/zrtho2m0Oeqd4aK4kq/giphy.gif   // hypothese bleu
+
+//https://media.giphy.com/media/5u4Bjh0nToWYuNjxiH/giphy.gif  // hypothese noir 
+
+//https://media.giphy.com/media/W2b1RKJZU3ibEOHcWg/giphy.gif  // hypothese gris
+
+//https://media.giphy.com/media/sXIROs18FgdWuoXdcO/giphy.gif  // defi/idée 
+//https://media.giphy.com/media/cOUOIWhlB9FbYa3T7p/giphy.gif  // utopie
+
+//https://media.giphy.com/media/iO0CrEJlnMr42iaJeQ/giphy.gif// visage tele
+
+//https://media.giphy.com/media/vU57akIrTWq6sUzi18/giphy.gif // visage ombre 
+
+//https://media.giphy.com/media/vlFqzwie8VCITyCCLE/giphy.gif  // bombe 
+
+
+})().catch(err=>log(err.message,"log-error"))

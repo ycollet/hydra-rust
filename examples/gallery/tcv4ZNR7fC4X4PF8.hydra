@@ -1,0 +1,15 @@
+
+ 
+  
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+voronoi(3,6).mask(shape(3).scale(()=>a.fft[0]*3.5).rotate(2).pixelate()).out(o1)
+
+src(o0).rotate(()=> Math.sine(time)).diff(o1).modulate(o0,[0.02,0.06,0.09]).colorama(()=> Math.cos).out()
+
+a.show()
+//feed
+
+noise(4,0.9).mult(shape(3)).colorama(0.5).rotate(45,9).out(o1)
+
+src(o0).modulate(o0,0.01).blend(o1,0.03).out()

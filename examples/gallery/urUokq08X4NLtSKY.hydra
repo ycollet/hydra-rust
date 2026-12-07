@@ -1,0 +1,7 @@
+
+ 
+voronoi(8,2,5)
+.mult(osc(1,0,1)).kaleid(21)
+.kaleid(1,1,2).brightness().out(o1)
+src(o1).mult(src(s0).modulateRotate(o1,100), -0.5)
+  .out(o0)

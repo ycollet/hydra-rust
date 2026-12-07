@@ -1,0 +1,21 @@
+await loadScript('https://cdn.jsdelivr.net/gh/ncavazos/rings@main/rings.js')
+
+osc(5,0.25,7.5).rotate(3,3).saturate([5,10,15].smooth().fast(0.05)).blend(o0,.99).mask(ring(.3,.38,.22,.28).rotate(1,5).scale(1,0.5))
+  //.modulate(o0)
+  .out()
+//src(o0).modulate(o0,10).out(o1)
+src(o0).scale(1.5).modulate(o1,0.5).blend(o1,0.5).add(o0).modulateScale(osc(0.5,0.5))
+  .add(src(o2))
+  .blend(o1,.25)
+  //.modulate(o1)
+//.modulateScrollX(o1)
+//.modulateScrollY(o1)
+  .out(o1)
+
+osc(5,0.25,7.5).rotate(-3,-3).saturate([5,10,15].smooth().fast(0.05)).blend(o2,.99).mask(ring(.3,.38,.22,.28).rotate(-1,-5).scale(1,0.5)).scale(0.75).modulateScale(osc(0.5,0.5))
+  //.scale(({time})=>Math.tan(time*0.1))
+  //.scale(0.75)
+  //.modulate(o2,.99).blend(o2,.5)
+  .out(o2)
+
+render(o1)

@@ -1,0 +1,14 @@
+
+speed = 0.5
+
+shape(20,0.2,0.3)
+.color(12,.8,3)
+
+  .scale(() => Math.cos(time)+1*2)
+  .repeat(() => Math.cos(time)*15)
+  .modulateRotate(o0)
+  .scale(() => Math.tan(time)+2 *2.5)
+  .modulate(noise(2,2))
+  .rotate(1, 1.5)
+  // .invert(1)
+.out(o0)

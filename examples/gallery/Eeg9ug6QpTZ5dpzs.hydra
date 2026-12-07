@@ -1,0 +1,12 @@
+s1.initCam(1)
+src(s1)
+.kaleid(8)
+.rotate(8,3)
+.add(osc(2,3,7))
+.luma(.3,20)
+.layer(shape(3).repeat(6))
+.blend(shape(7))
+.add(voronoi(11))
+.color(6,.9,.5)
+
+.out()

@@ -1,0 +1,5 @@
+osc(5,[1,3],.2)
+a.setBins(10)
+.rotate([1,4,200,4],()=>a.fft[5])
+.kaleid(2)
+.out()

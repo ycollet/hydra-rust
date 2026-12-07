@@ -1,0 +1,8 @@
+a.show()
+a.setSmooth(0.8)
+
+shape(6, () => (a.fft[2]*2)+0.2, 0.0001).repeat(1,1)
+  .scale(2)
+  .mult(osc(6, 0.1, 2).scale(2), 0.8)
+  .add(noise().scale(5))
+  .out();

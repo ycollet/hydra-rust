@@ -1,0 +1,32 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+osc(({time})=> 5+2*Math.sin(time*.03),.02)
+.modulateRepeat(o1)
+.modulateScale(osc(2,.4))
+//.rotate(({time})=>-time*.07)
+.blend(o0)
+.out(o0)
+
+osc(({time})=>6+3*Math.sin(time*.5),.02)
+.modulateRepeat(o0)
+.rotate(({time})=>time*.01)
+.blend(o1,.25)
+.out(o1)
+
+osc(1,.05,({time})=>2*Math.sin(time*.11))
+.kaleid(6)
+.diff(o1)
+.mult(shape(4,.9))
+.mask(src(o0).thresh())
+.out(o2)
+
+src(o3)
+//.colorama(.095)
+//.scale(.99)
+.modulateScale(noise(1,.08))
+.blend(o3)
+.layer(o2)
+.out(o3)
+
+render(o3)
+
+speed=1.3

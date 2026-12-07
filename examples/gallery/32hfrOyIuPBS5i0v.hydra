@@ -1,0 +1,41 @@
+setFunction({
+  name: 'voro',  type: 'src',
+  inputs: [    {      type: 'float',      name: 'scale',
+      default: 5,    },
+{      type: 'float',      name: 'speed',      default: 0.3,    },
+{      type: 'float',      name: 'blending',      default: 0.3,    }
+  ],  glsl:
+`   vec3 color = vec3(.0);
+   // Scale
+   _st *= scale;
+   // Tile the space
+   vec2 i_st = floor(_st);
+   vec2 f_st = fract(_st);
+   float m_dist = 10.;  // minimun distance
+   vec2 m_point;        // minimum point
+   for (int j=-1; j<=1; j++ ) {
+   for (int i=-1; i<=1; i++ ) {
+   vec2 neighbor = vec2(float(i),float(j));
+   vec2 p = i_st + neighbor;
+   vec2 point = fract(sin(vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))))*43758.5453);
+   point = 0.5 + 0.5*sin(time*speed + 6.2831*point);
+   vec2 diff = neighbor + point - f_st;
+   float dist = length(diff);
+   if( dist < m_dist ) {
+   m_dist = dist;
+   m_point = point;
+   }
+   }
+   }
+   // Assign a color using the closest point position
+//    color += dot(m_point,vec2(.3,.6));
+   color.rgb = vec3(1.0 - blending*m_dist);
+   return vec4(color, 1.0);`
+})
+  
+src(o0).modulate(gradient().brightness(-.5),-0.01)
+  .layer(osc(120).thresh(.5,0).r().mult(osc(9,0.1,2).modulate(osc(1,1),.5).mask(shape(2,0.3,0)))
+  .modulate(
+  osc(6,0,1.5).brightness(-.5).modulate(voro(9,0.3,1).sub(gradient()),1),.1)
+  ).out()
+

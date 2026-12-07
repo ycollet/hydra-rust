@@ -1,0 +1,17 @@
+// "Rainbow Framing" - avlnch.pro
+
+src(o0)
+osc(10, .01, 2.0)
+	.rotate(10.0, 0.5)
+	.modulate(noise(2, .01, 0.1), 0.3)
+	.diff(shape(4, 0.8, 0.1))
+	.luma(0.2, 0.1)
+	.out(o0)
+
+src(o1)
+shape(4, 0.65, 0.001)
+	.add(shape(4, 0.7, 0.001), 0.3)
+	.diff(o0)
+	.out(o1)
+
+render(o1)

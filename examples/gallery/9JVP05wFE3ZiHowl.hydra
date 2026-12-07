@@ -1,0 +1,12 @@
+voronoi(1, 1.305, 0)
+	.color(0, 0.587, 1)
+	.add(noise(3, 0.1)
+		.colorama(2, 0, 2)
+		.mult(osc(249, 30, 2)
+			.kaleid(99)))
+	.pixelate(100, 100)
+	.rotate(1, 1)
+	.mask(shape(4, 0.8, 0.01))
+	.diff(src(o0)
+		.scale(0.3))
+	.out(o0);

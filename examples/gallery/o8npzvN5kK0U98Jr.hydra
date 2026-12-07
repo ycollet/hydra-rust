@@ -1,0 +1,22 @@
+ar = window.innerHeight / window.innerWidth
+
+shape(40,0.025,1).scale(0.4,1,1/ar)
+	.repeat(4,[4.25,3.75].ease('sin').fast(0.9827),[4.25,3.75].ease('sin').fast(1.0827))
+	.mult(gradient(0.12).scale(-1),0.6).modulate(noise(0.1))
+	.out(o1)
+
+shape(40,0.025,1).scale(0.41,1,1/ar)
+	.repeat(4.1,[4,4.01].ease('sin'),[0.25,-0.25].ease('sin'))
+	.scrollX(0,0.1).scrollY(0,0.1)
+	.mult(gradient(0.017),0.6).modulate(noise(0.124))
+	.out(o2)
+
+solid(0.02,0,0).add(o1).add(o2)
+	.color(7,3,3).thresh(0.5)
+	.out(o3)
+
+gradient(0).hue(0.5)
+	.add(o1,1.5).add(o2,1.5).mult(o3)
+	.add(solid(0.1,0.1,0.066),0.333)
+	.out(o0)
+

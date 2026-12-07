@@ -1,0 +1,11 @@
+// by Olivia Jack
+// https://ojack.github.io
+
+osc(100, 0.01, 1.4)
+  .colorama(.100)
+  .rotate(0, 0.1)
+	.mult(osc(10, 0.1).modulate(osc(10).rotate(0, -0.1), 1))
+	.color(2.83, 9.1, 39)
+  .kaleid(12)
+  .kaleid(10)
+  .out(o0)

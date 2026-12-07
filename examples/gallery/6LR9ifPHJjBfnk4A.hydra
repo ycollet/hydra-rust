@@ -1,0 +1,1 @@
+osc(9044, 0.002, 4.8).rotate(19, -4).kaleid(58).repeat(1, 10).pixelate(882, 48).out();

@@ -1,0 +1,47 @@
+
+ 
+ 
+await loadScript("https://cdn.jsdelivr.net/npm/p5.glitch@latest/p5.glitch.js") //loads p5glitch library in Hydra
+
+//generate a variable for glitch 
+let glitch;
+let capture, w = 320, h = 240;
+
+p = new P5() //load p5 in Hydra
+
+capture = p.createCapture(p.VIDEO);
+	capture.size(w, h);
+	capture.hide();
+
+p.createCanvas(p.windowWidth, p.windowHeight);
+p.background(0);
+p.imageMode(p.CENTER);
+
+glitch = new Glitch(p); //loads glitch lib. It's important to link p5's variable here (p).
+glitch.pixelate(1);
+
+p.draw = () => {
+	if(p.frameCount % 3 === 0) {
+		if(!p.mouseIsPressed){
+			glitch.loadImage(capture);
+		}
+		
+		// map mouseX to # of randomBytes() + mouseY to limitBytes()
+		glitch.limitBytes(p.map(p.mouseY, 0, p.height, 0, 1));
+		glitch.randomBytes(p.map(p.mouseX, 0, p.width, 0, 100));
+		glitch.buildImage();
+	}
+	
+	p.image(glitch.image, p.width / 2, p.height / 2, glitch.width, glitch.height)
+}
+
+//hide p5's canvas
+p.hide();
+
+//load p5 source to use it in Hydra
+s0.init({src: p.canvas}) 
+s1.initImage("https://i.ibb.co/bRrGxQ2S/av3.webp")
+//osc(10).layer(src(s0).modulate(noise(2))).out()
+osc(10).layer(src(s0).mask(s1)).out()
+
+//hush()

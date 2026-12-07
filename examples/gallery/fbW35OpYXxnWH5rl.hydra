@@ -1,0 +1,11 @@
+//Emilia Arcentales
+ 
+ osc(100,-0.0018,0.17).diff(osc(20,0.00008,1).rotate(Math.sin(time)).add(o0,0.8)).modulateScale(noise(()=>a.fft[0],0.18).modulatePixelate(gradient(({time})=>Math.sin(time),2).rotate(()=>Math.sin(time*0.0006))),0.2,0.5).posterize(5) .rotate(1, 0.2, 0.01, 0.001).color([5, 3,3],[5, 5,3],[5, 3,3]).diff(o0,0.9).contrast(0.18, 0.3, 0.1, 0.2, 0.03, 1)               
+   .out()
+
+s0.initVideo("https://media0.giphy.com/media/9Droa8yvn2QSs/giphy.mp4?cid=ecf05e47ugfou4ixf6k10lto91zrbx632hpc94bmne127de7&rid=giphy.mp4&ct=g")
+src(s0).modulate(osc(()=>a.fft[0],0.2,1)).posterize(5).diff(o0)
+  .out(o1)
+
+render(o1)
+a.show()

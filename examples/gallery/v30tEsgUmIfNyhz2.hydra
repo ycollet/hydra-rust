@@ -1,0 +1,12 @@
+//por @Eph3mme 
+
+
+noise(1,0.50) .kaleid(2)
+
+.add(shape(10,3).mask(shape(0.4,0.7,10))
+ .color(8,0,9)).colorama([.03,.9]).saturate(4).shift(0.5)
+.modulateRepeat(osc(10),1, 2, 4, 3)
+.scale(0.5).diff(o1)
+ .mask(shape(100, 0.9).repeat(40, 30))
+.out()
+    

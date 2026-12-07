@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+voronoi()
+.color(2,2,4)
+.rotate(1,3)
+.out()
+

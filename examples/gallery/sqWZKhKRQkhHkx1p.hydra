@@ -1,0 +1,12 @@
+// "egg of the phoenix"
+// Alexandre Rangel
+// www.alexandrerangel.art.br/hydra.html
+
+speed=1.2
+
+s0.initImage("https://lapses.s3.ap-northeast-2.amazonaws.com/eobchae/ixex1.jpg");
+voronoi(20,13,30).modulate(s0).rotate(.1,.1,.1).modulateScale(s0, 1).color(5,5,3)
+  
+  .brightness(2).modulate(noise(1.1, 0.274)).blend(s0).out(o2)
+//noise(3,30,3).thresh(17,3).diff(o2,3).out(o1)
+render(o2)

@@ -1,0 +1,11 @@
+//el tiempo del agua
+//flor de fuego
+//flordefuego.github.io
+
+await loadScript("https://unpkg.com/tone")
+
+const player = new Tone.Player("https://cdn.freesound.org/previews/586/586423_12834859-lq.mp3").toDestination();
+// play as soon as the buffer is loaded
+player.autostart = true;
+
+osc(10,-0.1).blend(solid(0,0,1),0.2).color(0.9,0.8,1).kaleid(888).modulate(noise(777),0.01).modulate(o0).out()

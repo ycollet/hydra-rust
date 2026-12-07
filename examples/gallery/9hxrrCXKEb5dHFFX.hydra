@@ -1,0 +1,18 @@
+
+ 
+ // @lalindrac
+
+s0.initCam()
+osc(40,0.01,2)
+.pixelate(150,0)
+.modulate(src(s0))
+  .mult(osc(50,-0.02,15))
+//.repeat(4,2)
+ .diff(osc(50,0.01,5))
+
+.modulateRepeatY(osc(5,-0.1), 2.0, ({time}) => Math.sin(time) * 2)
+.blend(noise(1,0.5))
+//.modulatePixelate(noise(5,0.01),1)    
+
+
+  .out(o0)

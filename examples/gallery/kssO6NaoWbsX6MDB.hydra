@@ -1,0 +1,6 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(10,6).out(o0)
+render(o0)

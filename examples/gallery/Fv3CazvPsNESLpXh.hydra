@@ -1,0 +1,15 @@
+//08/12
+//Alexandra
+
+solid(0.7,0.3,0)
+  .blend(
+    noise(5, 0.1, 1).blend(solid(0.8, 0.4, 0)),
+    0.8
+  )
+  .mask(shape(100, 0.4, 0.01))
+  .modulate(noise(2))
+  .scrollX(0.5)
+  .scrollY([0.7, 0.3].fast(0.1).smooth())
+  .kaleid(1)
+  .rotate(Math.PI / 2)
+  .out();

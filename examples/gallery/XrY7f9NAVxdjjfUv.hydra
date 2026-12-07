@@ -1,0 +1,6 @@
+await loadScript("https://hydra-extensions.glitch.me/hydra-gif.js")
+
+s0.initGif('https://media.giphy.com/media/juTxjjZW0HCWQ/giphy.gif')
+
+src(s0)
+	.out()

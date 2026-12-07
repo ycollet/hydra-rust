@@ -1,0 +1,16 @@
+(async() => {
+    
+const ratio = () => window.innerWidth/window.innerHeight; const pi = Math.PI
+const sin = (t = 0.1) => Math.sin(time * t)
+
+const rainbow = osc(() => sin(0.001) + pi*2,-0.05,pi/2)
+   .rotate(0.01,() => sin(-0.001) +0.2).scale(1.5,1.5,ratio)
+const triangles = shape(3)
+   .rotate(1,() => sin(0.001) + 0.2)
+   .repeat(() => sin() + 4,() => sin() + 2)
+   .rotate(0.01,() => sin(0.0001) +0.1)
+
+ rainbow.blend(triangles,() => Math.abs(sin(0.2) + .2))
+   // .scale(1,1,ratio)
+   .out()
+})().catch(err=>log(err.message,"log-error"))

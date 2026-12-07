@@ -1,0 +1,23 @@
+osc(20,.4,-2)
+.modulate(noise(100,300),.002)
+.modulateKaleid(osc(10,.1),1)
+.pixelate(100,3)
+.mult(shape(40,.4,.1))
+
+.kaleid(2)
+
+.scrollY( () => mouse.y * .001)
+.scrollX( () => mouse.x * .001)
+
+.rotate(()=>time*.1)
+.blend(src(o0),.5)
+
+.modulateScale(noise(1).scale(1,1.01))
+.modulate(noise(1000),.01)
+
+
+.add(o0,.2)
+
+.modulate(shape(100,.4,.1))
+
+.out(o0)

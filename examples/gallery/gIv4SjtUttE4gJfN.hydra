@@ -1,0 +1,8 @@
+osc(60,-.05,2)
+	.add(osc(30).saturate(0))
+	.modulate(noise(4))
+	.luma(.72,-.02)
+	.scale(1.75)
+	.saturate(1.1)
+	.out()
+//ritchse

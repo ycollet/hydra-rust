@@ -1,0 +1,27 @@
+//Mitosis v2
+//by Buer
+//@ignacio.franco.992
+//@mitosis.mitosis
+ 
+shape(2,.35).thresh(0.1)
+.rotate(60)
+.modulate(noise(20,.06,0.2))
+.color(0.9,0.2,0.2)
+.modulateScale(osc(-15,0.015))
+.modulateRotate(noise(5,0.1,0.1))
+.kaleid(3)
+.out(o0)
+
+shape(3,.56).thresh(0.1)
+.modulateScale(noise(20,.08,0.3))
+.color(0.3,0.75,0.3)
+.modulateScale(osc(-15,0.015,.1))
+.modulateRotate(noise(5,0.1,0.1))
+.kaleid(-2)
+.out(o1)
+
+src(o0)
+.blend(o0).blend(o1).blend(o0).blend(o1).blend(o0).blend(o1).blend(o0).blend(o1).blend(o0).blend(o1).blend(o0).blend(o1)
+.out(o2)
+
+render(o2)

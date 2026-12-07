@@ -1,0 +1,30 @@
+// erweiterungen
+await loadScript("https://hydra-extensions.glitch.me/hydra-wrap.js")
+await loadScript("https://hydra-extensions.glitch.me/hydra-arrays.js")
+// keine repeats bei kleineren / bewegten kreisen
+hydraWrap.setNoWrap()
+// kreis:
+shape(4,2)
+  .color(0.0,0.4,0.2) 
+  // bewegung
+  .scroll(
+  	Array.random(50, -1.2, 1.2).smooth(0.95).fast(0.1),
+  	Array.random(50, -0.8, 0.8).smooth(0.8).fast(0.2)
+  )
+.add(
+shape(99, 0.3) 
+  .color(0.3,0.9,0.0)
+  // bewegung
+  .scroll(
+  	Array.random(10,-1.1, 1.1).smooth(0.95).fast(0.3),
+  	Array.random(10, -0.7, 0.7).smooth(0.9).fast(0.3)
+  )
+)
+    
+// verformen (ganz leicht weil random values nur von 0 bis 0.01  
+.modulateRotate(noise(5,0.01),Array.random(3,0,0.01).smooth())
+.modulate(noise(10),Array.random(2,100,0.2).smooth(0.9))
+// alles rund machen und richtig skalieren 
+.scale(1, height/width).out()
+
+

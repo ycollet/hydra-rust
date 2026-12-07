@@ -1,0 +1,5 @@
+osc(50 , 0.2 , 78)
+. kaleid(10 )
+.saturate(0.4)
+.pixelate(50)
+  .out(o0)

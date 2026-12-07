@@ -1,0 +1,22 @@
+//FONORI
+
+
+a.show()
+
+osc(100,-0.0018,0.17).diff(osc(20,0.00008).rotate(Math.PI/0.00003))
+.modulateScale(noise(10,1)
+.modulateScale(osc(80))
+.color(11,0.5,0.4, 0.9, 0.2, 0.011, 5, 22,  0.5, -1)
+.contrast(1)
+.add(src(o0)
+.modulate(o0,0.04),0.6,0.9)
+.scale(3,0.5,()=> a.fft[2]*2)
+.invert().brightness(0.0003,5)
+  .contrast(1, 3, 0.1,5)
+  .color(10, -2, 0.1)
+.modulateScale(osc(2),-0.2, 2, 1, 0.3)
+ .posterize(200).rotate(0, 0.1, 0,1))
+ .color(22, -2, 0.5, 0.5, 0.0001,  0.1, 0.2, 8)
+  .contrast(0.18, 0.3, 0.1, 0.2, 0.03, 1) 
+  .brightness(0.0001, -1, 10)
+.out()

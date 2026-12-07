@@ -1,0 +1,18 @@
+
+//ELEVATOR TO EREBUS
+await loadScript("https://hyper-hydra.glitch.me/hydra-blend.js")
+
+src(o0).
+scale(3,.8,.4)
+.layer(
+osc(15,.4,()=>Math.sin(10))
+.multiply(osc(5,.4,.2).color(()=>Math.sin(time),.3,.01).contrast(1.2)
+      .rotate(20))
+  .modulate(noise(3))
+.modulateRotate(osc(()=>Math.sin(10)/5))
+.overlay(gradient(.9))
+.mask(shape(2).rotate(1.559).scale(1,.01)))
+  .out()
+
+speed=.8
+

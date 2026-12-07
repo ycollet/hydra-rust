@@ -1,0 +1,68 @@
+
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+speed=1
+
+a.show()
+a.setBins(8)
+a.setCutoff(3)
+a.setSmooth(0.6)
+
+osc()
+  .modulateKaleid(osc(33))
+.kaleid(3)
+  .modulateScale(noise(0.6).scroll( 
+  () => -mouse.x / width,
+  () => -mouse.y / height))//move the mouse with the beat it works somehow
+.add(shape(3,0.5,()=>a.fft[5]*0.9+0.2).color(1,0,1).mask(voronoi()))
+.add(gradient(2.5))
+.kaleid(4)
+.blend(o0,0.9)
+//.luma(()=>a.fft[2]*2.3,()=>a.fft[7]*0.7)//when the guy sings on then off
+.luma(()=>a.fft[6]*2.3,()=>a.fft[7]*0.7)//off the figure follow more the wave girls singing and drums drops
+//.contrast(0.9).brightness(0.001).saturate(1.1)
+
+//.modulateScrollX(osc(5),0.9,0)
+.out(o0)
+
+osc(13,-0.05,0)
+.kaleid(100)
+.out(o1)
+
+/*osc(13,-0.05,0)
+.kaleid(100)*/
+src(o2).modulate(o2).kaleid().scroll(()=>a.fft[6]*0.1(time),0)
+.color(1,0,0.6).hue(()=>a.fft[2]*0.4)
+.out(o3)
+
+src(o0).modulateScale(o1,2,1)
+//.color(0.6,0.1,0.5)
+.blend(o2,0.9)//melting when on, off cool shapes
+//.kaleid()//one more kalleid :P
+//.modulateScale(o2,2,1)//noise glitch
+ .out(o2)
+
+render()
+a.hide()
+//hush()
+
+
+
+
+//no need to uuse:-----------------------
+/*src(o0).rotate(0,-0.2).out(o1)
+src(o0).rotate(0,-0.2).out(o2)
+src(o0).rotate(0,0.2).out(o3)*/
+
+/*osc()
+  .modulateKaleid(osc())
+//.modulateScale(noise(0.4))
+.kaleid(3).modulateScale(noise(0.8).scroll( 
+  () => -mouse.x / width,
+  () => -mouse.y / height))
+.kaleid(4)
+.add(gradient([1]))
+  .out(o1)*/ 
+
+
+

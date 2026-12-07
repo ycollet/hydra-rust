@@ -1,0 +1,10 @@
+
+ 
+ // junior xd 0.1
+noise(26,2)
+.color(6,2,3)
+.kaleid(2,1)
+.repeat(5,2,2)
+.add(osc(6,3)
+.color(1,2,3)
+.rotate(5,3)).out()

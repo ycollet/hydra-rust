@@ -1,0 +1,8 @@
+
+ 
+voronoi(10)
+.shift()
+.mult(gradient(1,2,4,8))
+.hue(() =>Math.sin(time))
+.rotate(10,0.2)
+.out()

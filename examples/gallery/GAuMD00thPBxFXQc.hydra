@@ -1,0 +1,13 @@
+// by Rodrigo Velasco
+// https://yecto.github.io/
+
+shape().scale(150,[25,50,7.5,10],//.fast(0.25),
+[50,200,100])
+ // .invert([0,1].fast(0.25))
+  //.color([1,0,0,1,0],[0,1,0,1,0],[0,0,1,1,0])
+osc(30, .015, .7) 
+  .kaleid(150)
+  .kaleid(12)  
+  //.scale( ({time})=>Math.sin(time/5)*0.5 )
+  .rotate(1,1)
+  .out(o0)

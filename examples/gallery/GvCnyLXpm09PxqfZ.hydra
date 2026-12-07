@@ -1,0 +1,8 @@
+a.setSmooth(.99)
+src(o0)
+	.scale(1.03)
+	.blend(shape(3, () => a.fft[0] * 2, 1e-6).rotate(0,(()=>a.fft[0]/20))
+		.mult(osc(10, .2, () => Math.sin(time / 2) + 2.04)
+			.kaleid(4)
+			.modulateScrollY(osc(() => Math.sin(time * .04), .2, 3))), .02)
+	.out(o0)

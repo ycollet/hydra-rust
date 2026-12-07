@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Foto de Rebecca Swafford de Pexels: https://www.pexels.com/es-es/foto/foto-de-primer-plano-del-ojo-humano-801867/
+// Foto de Sami  Abdullah de Pexels: https://www.pexels.com/es-es/foto/ciudad-hombre-noche-calle-15252557/ 
+ //Ángel Jara
+s0.initImage("https://images.pexels.com/photos/801867/pexels-photo-801867.jpeg")
+s1.initImage("https://images.pexels.com/photos/15252557/pexels-photo-15252557.jpeg")
+
+src(s0)
+  .modulate(src(s1).scale([0.5,1,0.1].smooth(),[0.1,1,0.5].smooth()))
+.blend(o1)
+  .out()
+
+src(s1)
+  .modulate(src(s0).scale([0.5,1,0.1].smooth(),[0.1,1,0.5].smooth()))
+.blend(o0)
+  .out(o1)
+
+render(o1)

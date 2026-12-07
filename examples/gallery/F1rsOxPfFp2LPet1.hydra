@@ -1,0 +1,13 @@
+(async() => {
+    shape(130,0.2, 0.05)
+	.scale(1,2.5,0.35)
+	.scroll(0.4,0.5,0.1)
+	.kaleid(12)
+	.color(0.1,0.7,0.15)
+	.contrast(0.95)
+// 	.rotate(0,0.1)
+	.repeat(16,9)
+	.scroll(0,0,0.02,-0.01)
+	.mult(shape(130,0.5,1))
+	.out(o0)
+})().catch(err=>log(err.message,"log-error"))

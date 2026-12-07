@@ -1,0 +1,13 @@
+
+ 
+ //Ángel Jara
+osc(()=> Math.sin(time)*50)
+.modulate(osc(()=> Math.sin(time)*50).rotate(1,0.02))
+ .color(()=> Math.sin(time)*50,3,0.5) 
+.scale(0.05)
+  .modulateRotate(o0)
+  .scale(() => Math.sin(time)+1 *1.5)
+  .modulate(noise(4,4))
+  .rotate(1, .2)
+//.kaleid(5)
+.out()

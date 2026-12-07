@@ -1,0 +1,2 @@
+
+ osc(10,2,2).add(voronoi(10,2,2)).kaleid(10,2,2).out()

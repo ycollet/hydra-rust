@@ -1,0 +1,9 @@
+
+ 
+ 
+
+osc (41,-.22,.92). pixelate (349.64,77.2). modulatePixelate (o0, 90). posterize (3.5). kaleid (72).
+repeat (()=> Math.sin (time)*.001). modulateScale(osc(33,.2,2)). modulate (o0, ()=> mouse.x * 0.0003).
+modulateHue (osc(277,24,2)).modulateRotate (osc(.2,.2,2)). scale (1, ()=> (a.fft [0]*.2+2)).
+
+out()

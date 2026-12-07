@@ -1,0 +1,50 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+//sarah_Blume
+hush()
+speed = 0.1
+a.show()//you can see the frequencies
+a.setBins(4)//slect how many channels
+a.setScale(4)//the high level like a filter play with this:)
+a.setCutoff(2.5)//where to cut the frecuency for the efect play with this:)
+a.setSmooth(0.85)// how rought or smooth you will like the transitions, strobes effects
+shape(20,0.2,0.3)
+.color(0.5,0.8,50)
+  .scale(2)
+  .repeat(() => Math.sin(time)*10)
+  .modulateRotate(o0)
+  .scale(1.02)
+  .modulate(noise(2,()=> a.fft[0]*0.012+0.2))
+  .rotate(1,0.2)
+  //.invert(2.4)
+.out(o0)
+// -------------------------------
+osc(33,0.01,()=> a.fft[0]*1)
+.modulate(osc(33,0.03,0).rotate(1.58))
+.modulateScale(noise(5,0.06),0.8)
+.luma(0.5
+//        0.9
+      ,()=> a.fft[3]*0.9)//0.9trnastion for Zoes one
+.modulate(src(o1).scale(1.02),0.09)
+.diff(o0)
+.blend(o1,0.9)
+  .modulatePixelate(noise(),10,1000)
+.blend(o1,0.9)
+.contrast(1.003)
+ .modulateScrollX(osc(10,0).rotate(1,0.005).kaleid(),0.0005,0)//osc en 1 10 100 1000 10000
+ .modulateScrollY(osc(1000,0.03).rotate(1,0.235),-0.005,0)//osc en 1 10 100 1000 10000 y en -0,00005 vangoh
+ .saturate(1.009)
+.out(o1)
+//---------------------------------------------------------
+src(o1)
+   .modulateScale(noise(3,0.52),0.52)
+// .luma([0.25,0.095,0.05].smooth(),0)
+.luma(0.35,0.04)
+.modulateScrollY(osc(100,0.03).rotate(1,0.235),0.005,0)
+.modulateRepeat(osc(10), 3.0, 3.0, 0.5, 0.5)
+.kaleid(7)
+.blend(o2,0.9)
+.out(o2)
+a.hide()
+render(o2)

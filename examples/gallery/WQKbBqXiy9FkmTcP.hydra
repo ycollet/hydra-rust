@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+noise(100, 10).out(o0)
+.invert(70.6)
+  .brightness(0.0003, 2)
+  .contrast( 0.5, 2, 0.1, 2)
+  .color(4, -2, 0.1)

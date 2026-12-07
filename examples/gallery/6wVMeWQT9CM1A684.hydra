@@ -1,0 +1,3 @@
+ireland = "https://upload.wikimedia.org/wikipedia/commons/6/68/St_Patrick%27s_day_2015%2C_Dublin%2C_Ireland_%2816232314073%29.jpg"
+s0.initImage(ireland)
+src(s0).modulate(noise(), 0.1).out()

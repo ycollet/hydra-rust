@@ -1,0 +1,3 @@
+
+s0.initImage('https://cloudflare-ipfs.com/ipfs/QmVHcWaYNPxPgfccZzoq4fjzRsK7eR46V3zR2sY3cr4nwk')
+src(s0).rotate(1,1).scale(0.5).color(1,2,1).kaleid(2).add(noise(1,1)).colorama([0,0.2].smooth()).out(o0)

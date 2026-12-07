@@ -1,0 +1,12 @@
+let aspectRatio = window.height/window.width
+src(o0)
+.invert()
+.scale(.95, 1, 1)
+.scrollX([-.01, .01, .015, 0].fast(4))
+.scrollY([.01, -.01, .02, 0, 0])
+.mask(
+	shape(100, .3, .001).scale(3.2, aspectRatio, 1)
+)
+.out()
+
+// hush()

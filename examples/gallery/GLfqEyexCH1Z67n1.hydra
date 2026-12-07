@@ -1,0 +1,2 @@
+// frequency
+osc(100, 1, () => Math.sin(time/100) * 100 ).out(o0)

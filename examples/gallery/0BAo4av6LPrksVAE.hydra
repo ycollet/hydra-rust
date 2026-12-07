@@ -1,0 +1,5 @@
+//Ángel Jara
+osc(10,0.3,1)
+  .modulateRotate(osc().modulateRotate(osc().modulateRotate(osc())))
+.modulateScale(osc(),[-1,2].smooth())
+  .out()

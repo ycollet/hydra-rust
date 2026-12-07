@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Mahalia H-R
+// IG: @mm_hr_
+
+shape(() => Math.sin(time)+1*2, 0.3, 0.05)
+.rotate(() => Math.PI * mouse.x /180)
+.repeatX(()=>Math.sin(time)*2.5)
+.repeatY(()=>Math.sin(time)*5)
+
+.blend(src(o0).color(0.3,0.0,0.5))
+.modulate(osc(10, 0,.4))
+.kaleid(2)
+.colorama(0.0, 0.1, 0.2)
+  .out(o0)
+
+render(o0)

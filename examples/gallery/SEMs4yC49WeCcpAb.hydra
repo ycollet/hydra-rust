@@ -1,0 +1,17 @@
+(async() => {
+    //CNDSD
+//http://malitzincortes.net/
+// sand spirals
+
+osc(3, 0.01, 0.4)
+.color(9.7,9.2,5.7)
+.saturate(1.6)
+.modulateRepeat(osc(22),7, 3, 4, 6)
+.modulateKaleid(osc(99,0.05,0),1)
+.luma (7.5)
+.rotate(9, 1.1,0)
+.modulate(o0, () => mouse.y *1.0002 )
+.scale(6).diff(o1)
+.out(o0
+    )
+})().catch(err=>log(err.message,"log-error"))

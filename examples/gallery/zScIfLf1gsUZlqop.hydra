@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(5,0.4,0.4).mask(shape([9,12,6,15],6).invert(-1).add(noise(10,0.04,0.05).color([1,0.7,0,1,0],[0,1,0,1,0],[0,0,1,1,0]))).out(o0)
+
+src(o0).modulatePixelate(src((o1),50).color([1,0.4,0,1,0],[0,1,0.4,1,0],[0.7,0,1,1,0]))
+  .modulatePixelate(shape([-83,4,100],0.04,0.9)).out(o1)
+src(o1).modulatePixelate(voronoi(15,0.4,54)).diff(src(o0).modulatePixelate(osc(-5,-0.4,-0.4),40)).out(o2)
+
+render(o2)

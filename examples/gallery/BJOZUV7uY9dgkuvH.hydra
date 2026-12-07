@@ -1,0 +1,16 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+hydraText.font = "Times New Roman"
+
+src(o0)
+	.scale(1.01)
+	.colorama(-.2)
+	.saturate([5], [10])
+	.kaleid(2)
+	.blend(
+		text('here')
+		.repeat(10, 10)
+		.modulateScale(osc(10)
+			.add(noise(3)))
+		.invert(), 0.7)
+	.out(o0)

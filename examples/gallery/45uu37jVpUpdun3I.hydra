@@ -1,0 +1,7 @@
+
+
+
+
+
+voronoi(1.5,.8,2).rotate([-3.14,3.14].ease('easeInOutCubic')).color(5,10,3).modulateRepeat(osc(90), 5.0, 3.0, 0.3, 0.5).rotate([-3.14,3.14]).out(o0)
+

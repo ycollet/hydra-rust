@@ -1,0 +1,23 @@
+// plaid generator
+// zane
+
+
+p1 = new P5
+
+p1.noStroke()
+p1.fill(255, 0, 100)
+p1.hide()
+p1.draw = () => {
+  p1.clear()
+  p1.rect(p1.mouseX, p1.mouseY, 300, 300)
+}
+
+
+s0.init({src: p1.canvas})
+
+
+src(s0)
+  .diff(o0)
+  .scale(1)
+  .hue(0)
+  .out()

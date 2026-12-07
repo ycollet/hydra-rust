@@ -1,0 +1,20 @@
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-blend.js")
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+s0.initImage("https://64.media.tumblr.com/97c46a114a7757660c593e8cbc97916e/ecb0d2a97d8baed6-95/s1280x1920/fe90dfa4530903aeddbfbe557b29cf8f2f3c8425.jpg")
+s1.initImage("https://64.media.tumblr.com/8c303d095d6e80a4972768833204408a/9b61403c3d1efc69-90/s1280x1920/3c5b8d4045a1db1d496235b7e7a937424b6b3c5a.jpg")
+
+osc(1,1,1.7)
+.blend(src(s0), 0.4)
+.modulateRepeat(src(s0), 1,1,2,3)
+.blend(src(s1), 0.8)
+.overlay(osc(1,1,2))
+.blend(src(s1), 0.8)
+.add(shape(4,0.1,0.1))
+.modulateScrollX(osc(1,0.3,1).repeat(1))
+.modulateScrollY(osc(1,0.3,1).repeat(1))
+.blend(text("Kame", "helvetica").scale(0.3,1,1).repeat(4,4))
+.modulate(o0)
+  .out()
+

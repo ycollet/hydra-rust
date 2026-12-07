@@ -1,0 +1,3 @@
+osc(100, 0.02).thresh().rotate(200).kaleid(() => mouse.x/100).colorama()
+.add(osc(4,0.2,5)).kaleid().scale(1,1,2).colorama()
+.out()

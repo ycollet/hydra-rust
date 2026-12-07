@@ -1,0 +1,53 @@
+// ===== LIVE CAMERA / HIGH MOTION VISUAL =====
+
+s0.initCam()
+
+src(s0)
+
+  // massive motion distortion
+  .modulate(
+    osc(12, 0.15, 1.5)
+      .rotate(() => time * 0.3),
+    () => 0.08 + Math.sin(time * 2) * 0.04
+  )
+
+  // flowing wave movement
+  .scrollX(() => Math.sin(time * 0.7) * 0.08)
+  .scrollY(() => Math.cos(time * 0.5) * 0.08)
+
+  // zoom breathing
+  .scale(() => 1 + Math.sin(time * 0.8) * 0.08)
+
+  // rotating energy
+  .rotate(() => Math.sin(time * 0.4) * 0.3)
+
+  // kaleid motion
+  .kaleid(() => 5 + Math.sin(time) * 3)
+
+  // color pulse
+  .color(
+    () => 1 + Math.sin(time * 0.5) * 0.5,
+    () => 0.3 + Math.sin(time * 0.8) * 0.3,
+    () => 1 + Math.cos(time * 0.4) * 0.5
+  )
+
+  // feedback trails
+  .blend(
+    src(o0)
+      .scale(1.01)
+      .brightness(-0.01),
+    0.25
+  )
+
+  // pixel glitch
+  .modulatePixelate(
+    noise(8, 0.2),
+    () => 20 + Math.sin(time * 4) * 15
+  )
+
+  .contrast(1.4)
+  .saturate(1.8)
+
+  .out(o0)
+
+render(o0)

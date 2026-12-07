@@ -1,0 +1,24 @@
+(async() => {
+    //ritchse
+//instagram.com/ritchse
+//instagram.com/ritchse_jp
+window.osctorange = (osc, min, max) => (0.5 + (osc / 2)) * (max - min) + min 
+window.sinrange = (x = time, min = 0, max = 1, freq = 1) => osctorange(Math.sin(x * freq), min, max)
+sc = 32
+osc(sc/3,.15).diff(osc(sc/4,.02,2).rotate(Math.PI/2))
+ .add(o0,.4)
+ .out(o1)
+osc(sc).modulateHue(o1,6000/sc)
+ .sub(osc(sc).modulateHue(o1,7200/sc))
+ .brightness(.25).contrast(1.5)
+ .out()
+xf = ()=> {return sinrange(time,0.05,1,.5)}; s = .05
+src(o2).luma(.1).modulateScale(noise(16).pixelate(2**8,2),-.2)
+ .blend(src(o2).scale(1.01),.4).modulate(o0,1.6)
+ .brightness(.02).saturate(1.2).hue(-.007)
+ .layer(src(o0).luma(()=>xf()+.2,-s).luma(.04,.04).color(2.5,.9,4.6))
+ .layer(src(o0).luma(()=>xf(),s).color(1,1.5,.2))
+ .out(o2)
+render(o2)
+speed=1
+})().catch(err=>log(err.message,"log-error"))

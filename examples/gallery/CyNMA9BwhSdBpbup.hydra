@@ -1,0 +1,8 @@
+//21 06 23 Sketch
+//Kasey Pocius
+//kpocius.bandcamp.com
+
+osc(2,0.2,2).colorama(2).modulate(noise(20,0.2,2).pixelate(12,120)).mult(shape(2).scrollY(0.1,0.1).rotate(1,0).add(o0).diff(src(o0).scale(0.9,0.9))).out(o0)
+shape(2).modulate(osc(0.2,0.2,2).add(o0,0.02)).rotate(-1,0).mult(noise(20,0.2,2).pixelate(120,1200).colorama(0.9).scrollX(0.1,0.1)).diff(o0).diff(src(o0).rotate(1,0)).out(o1)
+src(o1).mask(src(o1).rotate(-1,0)).add(shape(4).modulateRotate(o1,0.2,0.2).mask(o0).modulate(noise(22,2,2).colorama(2).mask(shape(4).modulateRotate(o0,-0.2,-0.2)))).out(o2)
+render(o2)

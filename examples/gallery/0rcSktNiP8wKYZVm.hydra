@@ -1,0 +1,13 @@
+
+speed = 3.4
+osc(40, 0.1, -.2)
+ .modulateScale(osc(16, 0, 1)
+  .kaleid(50))
+ .repeat(4, 8)
+     .diff(o0)
+ //  .mask(o0) //alt of diff(o0) //different color/texture
+ .modulateKaleid(osc(1, 0.2))
+ .invert(.4)
+ .brightness(.06)
+ .contrast(4.5)
+ .out(o0)

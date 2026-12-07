@@ -1,0 +1,16 @@
+// @laguirrepop
+// left click: draw
+// right click: erase all
+
+time=-0
+
+solid()
+  .add(shape(()=>Math.ceil(3+Math.random()*10),0.02,()=>Math.random()*0.05).color(1,0.0,0.05).hue(0).rotate(0,1).scroll(()=>0.49-(mouse.x/width), ()=>0.49-mouse.y/height), ()=>mouse.buttons)
+  .add(o1, ()=>mouse.buttons>1 ? 0 : 1)
+  .out(o1)
+
+src(o1)
+  .add(o0, 0.75)
+  .scale(1.002)
+  .modulate(noise(),0.001)
+  .out(o0)

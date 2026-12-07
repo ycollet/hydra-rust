@@ -1,0 +1,47 @@
+// set the controls for the heart of the sun
+// Alexandre Rangel
+// www.alexandrerangel.art.br
+
+function loadAudio() {
+  var num = Math.floor(Math.random()*100)
+  var audio1 = new Audio('https://www.alexandrerangel.art.br/hydra/civilizacao/audio/sat'+num+'.mp3')
+  console.log('https://www.alexandrerangel.art.br/hydra/civilizacao/audio/sat' + num + '.mp3')
+  audio1.playbackRate = Math.random()*0.2+0.4
+  audio1.volume = 0.4
+  audio1.play()
+}
+
+function loadImage() {
+  var myImage = document.createElement('img');
+  myImage.onload = ()=> s0.init({src:myImage, dynamic:false})
+  var num = Math.floor(Math.random()*87)
+  myImage.crossOrigin = "Anonymous"
+  myImage.src = 'https://www.alexandrerangel.art.br/hydra/civilizacao/images/URSS'+num+'.jpg'
+}
+
+loadAudio()
+loadImage()
+
+// mousedown plays audio and switches images
+window.document.body.addEventListener("mousedown", ()=>loadAudio() )
+window.document.body.addEventListener("mousedown", ()=>loadImage() )
+
+// timers
+setInterval( ()=> { if(Math.random()>.3){ loadAudio() } }, 12000)
+setInterval( ()=> { if(Math.random()>.2){ loadImage() } }, 9000)
+
+speed = .9
+posY = ()=> (Math.sin(time/21)*.3)+.6
+
+src(s0).colorama( ()=>(Math.random()*.02)-.04) 
+.modulateScrollY(osc(8,0).thresh( .5 ,0).rotate(Math.PI/2),.3,.016)
+.modulateScale(osc(8,0).thresh( .5 ,0).rotate(Math.PI/2), 2 )
+
+.mult( src(s0).saturate(2)
+.modulateScrollY(osc(8,0).thresh( ()=>posY ,0).rotate(Math.PI/2), .3, .016 )
+.modulateScale(osc(8,0).thresh( ()=>posY ,0).rotate(Math.PI/2), 2 )
+.modulatePixelate( osc(10,-.1,3).thresh( ()=>(Math.sin(time/2)*.15)+.4 ,0).rotate(Math.PI/2)
+  , ()=> (Math.random()*50)+80 )
+.add( osc(3,.08).thresh( .5 ,0).rotate(Math.PI/2) , .9 )
+,.8)
+.out()

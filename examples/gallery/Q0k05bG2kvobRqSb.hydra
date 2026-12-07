@@ -1,0 +1,6 @@
+osc()
+  .modulate(osc(), 1)
+  .modulateRotate(shape(3).scrollY(1,1).rotate(1,100), 2)
+	.luma(1,1,0)
+	.pixelate(10,100)
+  .out()

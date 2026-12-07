@@ -1,0 +1,24 @@
+//                                                                          audioreactividarks
+//s2.initScreen()
+a.setSmooth(0.6) // suavidad de la audioreactividad de 0 a 1 (en 1 no hay reacción) 
+a.setScale(5)    // modifica el rango, límite superior de sonoridad, menor escala mayor reacción
+a.setCutoff(2)   // mínimo valor detectado, cuanto menor es más sensible es la reacción
+a.setBins(4)  // cantidad de bandas para separar el espectro del audio (ver abajo a la derecha)
+a.show() // muestra la onda de audio de lo que Hydra está escuchando abajo a la derecha
+//a.hide() // lo esconde
+//a.fft[0] donde 0 es la frecuencia más baja
+
+
+s1.initImage('https://cdn.glitch.global/5ddbdc7c-e3d7-476d-85a8-b813f8c86271/cuerpes.jpg?v=1743641523969')
+src(s1)
+.scale(1.2,1.3)
+
+.modulateScale(noise(0.9),0.2)         
+.scrollY(-0.90,0.19)
+.scrollX(0.19,-0.1
+)
+.scale([1,1,1].smooth().fast(0.40),0.90,0.6)
+.hue(()=>a.fft[1])
+//diff(src(s2).scrollY(2,-20))
+.out()
+

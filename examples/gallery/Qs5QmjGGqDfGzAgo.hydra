@@ -1,0 +1,18 @@
+
+osc(23, 0.1, 1.2)
+  .rotate(0, 0.2)
+  .kaleid()
+.modulateKaleid(osc(11,0.5,0),50)
+  .repeat()
+  .out()
+
+s0.initCam(1) 
+
+src(s0).out(o1)
+src(o0).blend(o1)
+  .out(o2)
+
+render() 
+
+
+

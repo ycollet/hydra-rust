@@ -1,0 +1,9 @@
+// Visualización del Enfado
+osc(110, 8.1, 11)
+  .mult(osc(5, 0.2, 1).color(1, 0, 0))
+  .modulate(noise(3, 0.5).color(0.8, 0.2, 0.2))
+  .rotate(({time}) => Math.sin(time) * 0.55)
+  .out();
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

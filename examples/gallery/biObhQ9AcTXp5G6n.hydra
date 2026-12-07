@@ -1,0 +1,22 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// random trypophobia - changes everytime you load it!
+// by Ritchse
+// adapted by euFraktus.X (audio reactive programming)
+// dedicated to Thisbe.31.Prates
+// instagram.com/ritchse
+function r(min = 0, max = 1) {
+	return Math.random() * (max - min) + min;
+}
+solid(() => a.fft[3] * 1, () => a.fft[2] * 1, () => a.fft[2] * 1)
+	.diff(shape([4, 4, 4, 24].smooth()
+			.fast(.5), r(0.6, 0.93), .09)
+		.repeat(16, () => a.fft[0] * 73.14))
+	.modulateScale(osc(8)
+		.rotate(r(-.5, .5)), () => a.fft[2] * .61)
+	.add(src(o0)
+		.scale(0.965)
+		.rotate(.012 * Math.round(r(-2, 1)))
+		.color(r(), r(), r())
+		.modulateRotate(o0, r(0, 0.5))
+		.brightness(0.154), .7)
+	.out();

@@ -1,0 +1,6 @@
+//@hoynoestarey
+
+noise(3,0.6,9)
+voronoi(30,0.25)
+.out()
+

@@ -1,0 +1,9 @@
+
+ // JPM
+// TECH-ED 2021 - 001
+
+osc(55,0,100)
+  .modulate(osc(.05,100.25,0))
+  .modulateScale(osc(60))
+  .modulateKaleid(osc(0.25),8,1)
+  .out()

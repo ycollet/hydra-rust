@@ -1,0 +1,9 @@
+src(s0).pixelate(512, 512).posterize(32).brightness(0.001).out()
+
+osc(700, 0.05, 1000).rotate(1.6).out(o1)
+
+noise(100, 100).brightness( ({time})  => 0.1*Math.sin(time*10) ).out(o2)
+
+src(o0).add(o1, 0.2).mult(o2, 0.2).out(o3)
+
+render(o3)

@@ -1,0 +1,21 @@
+// Mike Patterson
+// IG: mittnavnermike
+
+osc(10,0)
+  .color(-1,-5, ({time})=>Math.sin(time))
+.luma(-.4)
+.modulate(
+	osc(10,0).rotate(2).add(o0, .1)
+)
+  .out(o1)
+
+osc((window.innerWidth / 1000) * 10, .1, .7)
+.color(1,.7,.5)
+.diff(o1)
+.luma(-0)
+.saturate(1.5)
+.modulate(osc(22))
+.modulate(noise(.5))
+.diff(o1)
+.scale(1.5)
+.out(o0)

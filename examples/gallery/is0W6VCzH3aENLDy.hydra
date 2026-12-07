@@ -1,0 +1,12 @@
+ s0.initImage("https://i.ibb.co/QFcjZ6J/Captura-de-pantalla-2022-04-27-a-la-s-20-33-48.jpg")
+
+osc(1,0.9,4).modulate(src(s0),0.8).modulate(src(s0),0.79).modulate(src(s0), 0.82).modulate(src(s0), 0.9).modulate(src(s0), 0.86).modulate(src(s0),1)
+.color(4.1,230.1,90.1)
+.kaleid(300000)
+.modulate(osc(25,0.1,0.5)
+              .kaleid(50)
+              .scale(({time})=>Math.sin(time*1)*0.9+1)
+              .modulate(noise(1.6,0.5)),
+              0.5)
+
+  .out(o0)

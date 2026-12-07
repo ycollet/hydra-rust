@@ -1,0 +1,7 @@
+
+// tinyspigotstream background simple
+// sat, jan 18 2025
+
+osc(130,0,1)
+  .modulate(osc(4,.5,.5))
+  .out()

@@ -1,0 +1,9 @@
+// Una onda oscilatoria mezclada con formas que siguen al ratón
+osc(10, 0.1, 0.8)
+  .rotate(0.5)
+  .kaleid(4)
+  .color(1, 0.5, 0.4)
+  .modulate(noise(10), () => mouse.x * 0.001)
+  .out()
+
+//WKMM .RD.

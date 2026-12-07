@@ -1,0 +1,10 @@
+// by dreat
+// https://dreat.info
+
+
+noise( ({time}) => Math.sin(time/10)*50 , ({time}) => Math.sin(time/2)/500 )
+  .add(voronoi(100,5,10))
+.add(osc(10, 0.3, 100)
+     .color(0.3, 0.5, 0.8)
+     .kaleid())
+  .out(o0)

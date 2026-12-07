@@ -1,0 +1,4 @@
+//RuiCa
+s0.initCam()
+src(s0).add( shape(3).modulate(o0,0.3).color(3,4,2).repeat( () => a.fft[0] *9 ).scrollY(-2)).add( shape(4).modulate(o0,0.6).color(3,3,0).repeat( () => a.fft[0] *-9 ).scrollY(2,0.03).rotate(0.2,0.02)).posterize(6.6).saturate(6).out(o0)
+render(o0)

@@ -1,0 +1,22 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Dreamy Diamond
+// by Rangga Purnama Aji
+// Audio reactiveness by euFraktus.X (aka Eufrasio Prates)
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+a.show()
+osc(7, -0.125)
+	.modulate(voronoi(0.962))
+	.diff(voronoi(1)
+		.mult(gradient(-1)
+			.luma(0.18)))
+	.luma(0.125)
+	.add(shape(a.fft[0] * 2, 0.2)
+		.mult(voronoi(18.414, 1.586)
+			.blend(o0)
+			.diff(gradient(1))
+			.modulate(voronoi())))
+	.scrollY(-0.1)
+	.scrollX(0.081)
+	.blend(o0)
+	.blend(o0)
+	.out();

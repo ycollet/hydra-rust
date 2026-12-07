@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Hydra Glitchy Slit Scan
+// Flor de Fuego
+// https://flordefuego.github.io/
+s0.initCam();
+src(s0)
+	.saturate(17.759)
+	.contrast(3.296)
+	.layer(src(o0)
+		.mask(shape(4.973, 2.575)
+			.scale(0.061, 0.7)
+			.scrollX(0.302))
+		.scrollX(0.002))
+	.modulate(o0, 0)
+	.out(o0);

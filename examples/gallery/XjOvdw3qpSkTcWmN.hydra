@@ -1,0 +1,12 @@
+// Draw a red triangle, move it to the side, and 
+
+shape(3, 0.1, 0.0001) // Define first shape (3 sides, 0.1 size (of browser width/height) 0.0001 blur)
+	.color(1, 0, 0) // Change colour (red)
+	.scroll(-0.25, -0.25, 0) // Move it along the X axis and Y axis by a quarter of the browser width
+	.add( // Let's add another shape! A tile of yellow rectangles.
+  		shape(4, 0.5, 0.0001) // Draw a square( 4 sides)
+  		.color(1, 1, 0) // Yellow
+  		.rotate(45) // Rotate by 45 degrees
+  		.repeat(8, 8, 0.5) // Tile it (8 x 8, offset of 0.5)
+	)
+  .out(o0)

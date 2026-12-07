@@ -1,0 +1,41 @@
+
+
+//osc(4, 0.1, 0.8).color(1.04,0, -1.1).rotate(0.30, 0.1).pixelate(2, 20).modulate(noise(2.5), () => 1.5 * Math.sin(0.08 * time)).out(o0)
+//s0.initVideo("https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExMmNpNHd3cXJmaTZyamZqdGc3ZXNndWhjODE3YXRneWh5Mm56cjZwZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q..........")
+//src(s0).color(1,0,1).scale(1,.6)
+//.out()
+//s0.initVideo //("https://upload.wikimedia.org/wikipedia/commons/8/8a/Domenica_paulista_-_Sao_Paulo_-br.webm")  //https://upload.wikimedia.org/wikipedia/commons/4/46/Salar_de_Uyuni_Bolivia.webm")//("https://upload.wikimedia.org/wikipedia/commons/b/b0/Mexico_City_Cycling.webm")
+//src(s0).scale(1)
+ // .modulate(noise(2),()=>a.fft[3]*15)
+ // .modulate(noise(3),()=>a.fft[10])
+//.colorama(4.2)
+
+//s0.initCam()
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/8/8a/Domenica_paulista_-_Sao_Paulo_-br.webm")
+p1 = new P5()
+textArray = ["poiana 11", "PINHA", "SOCIAL CLUB", "LA PINHA VIVE"]
+
+p1.draw = () => {
+ if (p1.mouseIsPressed){
+ p1.fill(p1.random(255),p1.random(255),p1.random(255));
+ } else {
+  p1.fill(p1.random(255),p1.random(255),p1.random(255));
+  }
+  p1.clear()
+  index = Math.floor(time%textArray.length)
+  p1.textSize(280)
+  p1.stroke(p1.random(255),p1.random(255),p1.random(255));
+  p1.strokeWeight(7.5)
+  p1.textFont('Bungee Spice');  //font altro
+  p1.text(textArray[index],p1.mouseX,p1.mouseY)
+}
+
+s1.init({src: p1.canvas})
+src(s0).diff(noise(6,.1).scrollX(2,.1).rotate(.1,.01).color(1,.2,0.9).layer(s1))
+  .modulate(noise(2),()=>a.fft[3]*15)
+  .modulate(noise(3),()=>a.fft[10]
+           .rotate(5))//.add(layer(s1))//.scrollX(.1,.1)
+.out()
+//diff = molto bello
+//speedy=10
+

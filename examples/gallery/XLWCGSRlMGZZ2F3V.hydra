@@ -1,0 +1,9 @@
+//olhar de máquina 002
+//Filipe Rossetti, 2026
+
+osc(26, -0.5)
+    .thresh()
+    .kaleid(2)
+    .rotate(Math.PI / 1)
+    .out()
+oii

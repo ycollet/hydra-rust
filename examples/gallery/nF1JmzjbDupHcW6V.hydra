@@ -1,0 +1,8 @@
+
+
+osc(32,4,0.9).mult(voronoi(50,10,3))
+ .kaleid(224)
+.diff(shape(30,5,1.6))
+.color(15,12.04,-3)
+.rotate(4,0.75,2)
+  .out()

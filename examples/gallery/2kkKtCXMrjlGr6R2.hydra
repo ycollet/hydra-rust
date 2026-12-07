@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+noise()//es una fuente de imagen
+.modulateScale//es una secuencia de degradés con velocidades 
+(shape(5)//es una fuente que crea una forma
+.repeat(7,7))//repite una forma en la fuente de imagen
+.color(.2,.3,.1)//modificacion o cambio de color en la fuente de imagen RGB(red,green and blue)
+.rotate(.1,.2)//nos permite rotar la imagen a una forma determinada
+.out()//es una fuente de imagen
+// trabajo de pablo y sebastian

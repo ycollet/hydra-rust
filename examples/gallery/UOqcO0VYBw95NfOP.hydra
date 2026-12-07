@@ -1,0 +1,11 @@
+// Feeling Silly
+// by Andrew Doud
+
+s0.initCam()
+src(s0)
+//.invert()
+.rotate(90)
+.modulateKaleid(osc(4, -.1),2)
+.modulate(noise(6, .1).add(gradient(), .5),.1)
+.modulateScale(osc(4, -.1))
+.out(o0)

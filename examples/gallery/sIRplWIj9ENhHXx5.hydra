@@ -1,0 +1,22 @@
+//e_e // eerie_ear // @sebzabs
+
+gr= 
+  ()=> shape(4).scale(3).repeat(8,8)
+//   ()=> shape([40,1].smooth(0.9).fast(0.15)).repeat(80,80).rotate(()=>time/64)
+sh= ()=>shape(4).invert([1,0,1].smooth(0.99).fast(0.05)).modulateScale(noise([1.5,8].smooth(0.5).fast(0.05))).rotate(()=>time/-32)
+//
+solid(1,1,1)
+	.mult(gr().scale(0.95).scrollX(-0.2,-0.1).invert([1,0,1].smooth(0.99)))
+	.diff(sh())
+	.diff(sh().scale(0.85))
+	.mask(sh().scale(0.5).repeat(2,2).add(osc(2).colorama(5.5))
+	.diff(sh().scale(0.25)
+          .repeat(
+  			[4,2,4].smooth(0.9).fast(0.05)),
+          	[4,2,4].smooth(0.9).fast(0.05))
+  	.add(osc(2,-0.2).colorama(5.5))
+	.diff(sh().mult(noise(4).contrast(2).thresh(0.6)).luma(0.5)
+.mult(osc(14,0.02).thresh(0.25).contrast(0.5)).scale(1.5).modulateScale(osc(1,0.002).rotate(()=>time/24)).scrollY(0.2,-0.03),0.75)
+)
+	.saturate(2)
+  .out()

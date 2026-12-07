@@ -1,0 +1,32 @@
+//osc() graffiti
+//Draw with the mouse and erase with the mouse click
+//by flor de fuego
+//flordefuego.github.io
+
+p = new P5() //comment this line after using once
+
+p.draw = () => {
+	p.noStroke();
+	p.ellipse(p.mouseX, p.mouseY, Math.sin(time) * 60 + 10)
+}
+
+p.mousePressed = () => {
+	p.clear();
+}
+
+p.hide()
+
+
+s0.init({
+	src: p.canvas
+})
+
+
+solid(0.3, 0.1, 0)
+.mult(shape(4,0.8,0).repeat(5,10,0.5))
+.add(src(s0).scrollX(0.01),-0.5)
+	.layer(src(s0)
+		.mult(osc()
+			.modulate(s0)).modulate(noise(200), 0.01))
+	.blend(o0, 0.8)
+	.out()

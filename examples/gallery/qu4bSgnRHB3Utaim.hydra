@@ -1,0 +1,6 @@
+osc(6, 0.1, 0.8)
+.scroll(0.01, 0.01)
+.color(0.6, 0.9, 1)
+.brightness(0.3)
+.contrast(1.2)
+.out()

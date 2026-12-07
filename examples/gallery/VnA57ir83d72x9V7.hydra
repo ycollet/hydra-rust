@@ -1,0 +1,21 @@
+// @pireuslejonet
+// https://twitter.com/pireuslejonet
+
+s0.initScreen()
+src(s0).out(o0)
+
+osc(2, 0.1, 0)
+	.color(0.71, 0.51, 0.27)
+	.modulateRotate(noise(1),10)
+	.rotate(Math.PI)
+	.pixelate(250,250)
+.out(o2)
+
+src(o0)
+	.modulateScale(src(o0))
+	.modulate(o0,250*0.0003)
+	.modulateScale(o0,1.5,1)
+	.diff(o2)
+.out(o1)
+
+render(o1)

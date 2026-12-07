@@ -1,0 +1,19 @@
+s0.initScreen();
+
+osc(12, -0.02)
+  .kaleid(99)
+  .modulateScale(
+    osc(40, 0, 1).kaleid(4).kaleid(4),
+    0.3
+  )
+  .repeat(4, 4, 0.5, 0.5)
+  .modulate(o0, 0.1)
+  .modulateRotate(src(o0), 0.01)
+  .out(o0);
+
+src(o1)
+  .modulate(src(o0).thresh(), 0.05)
+  .layer(src(s0).luma(0.5))
+  .out(o1);
+
+render(o1);

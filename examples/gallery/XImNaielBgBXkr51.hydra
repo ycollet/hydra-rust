@@ -1,0 +1,8 @@
+shape(4, 1)
+	.mult(shape(99, .001)
+		.mult(osc(15, 1 / 8, 300)
+			.kaleid(99)
+			.luma())
+		.scroll([-1 / 2, 1 / 2].smooth(), () => Math.sin(time)))
+	.add(o0)
+	.out()

@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Glitch River
+//Flor de Fuego
+//https://flordefuego.github.io/
+solid(1,1,1).add(noise(1,2,3)).add(voronoi(1,3,6)).add(gradient(1,5,10)).add(osc(1,2,3)).add(shape(0.4,0.3,0.5)).out()
+
+
+

@@ -1,0 +1,11 @@
+// Adapted from Alban C by wispeh
+voronoi(4,2,1)
+  .modulate(o0)
+.kaleid(2)
+.color(1,0,0)
+.hue([0.1,0,-0.1])
+.diff(src(o1).mult(noise(2,1).kaleid(2),0.2))
+.out(o0)
+shape(8).repeat(2,2).rotate(1,1).color(1,1,0.9).add(o1,0.6).hue(0.15).saturate(3).scrollX(0.01).scrollY(0.01).brightness(-0.03).out(o1)
+render(o0)
+

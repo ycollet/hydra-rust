@@ -1,0 +1,19 @@
+solid(0.972, 0.505, 0.149).
+mult(
+  osc().
+  thresh(0.5)
+).
+sub(
+  osc().
+  scale(2)
+).
+rotate(
+  () => time * 0.1
+).
+kaleid(
+  ()=> Math.sin(time * 0.5) + 3
+).
+rotate(
+  () => time * 0.1
+).
+out()

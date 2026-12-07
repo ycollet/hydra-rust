@@ -1,0 +1,17 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+bpm = 510
+osc(7, 0.2, 1)
+	.colorama([1.2, 1.6, 1, 2].fast(.005)
+		.smooth())
+	.modulate(shape([3, 4, 8].smooth()
+			.fast(.9), 0.5)
+		.mult(voronoi(10, 2))
+		.rotate(() => time * 0.8)
+		//.repeat([1, 2, 4, 2].smooth().fast(.7), [1, 2, 4, 2].smooth().fast(.7))
+		.rotate(() => time * 0.2))
+	.scrollX(() => time * 0.2)
+	.out(o1)
+
+src(o1)
+	.modulate(src(o0), 0.03)
+	.out(o0)

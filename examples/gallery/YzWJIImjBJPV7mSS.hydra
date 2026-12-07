@@ -1,0 +1,8 @@
+voronoi(10,0.2,1)
+.add(src(o0).scrollX(1),0.4)
+.modulate(src(o0).scrollX(1))
+.blend(o0,0.9)
+.modulate(osc(10,10,10), 0.0001)
+.blend(osc(1,1,1), 0.001)
+.colorama(0.01)
+.out()

@@ -1,0 +1,8 @@
+const melody = [261.63, 311.13, 392.00, 311.13]
+
+let step = 0
+
+setInterval(() => {
+  playNote(melody[step % melody.length], ctx.currentTime)
+  step++
+}, 250)

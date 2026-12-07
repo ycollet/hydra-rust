@@ -1,0 +1,3 @@
+//Electric fan
+//@HirotoshiUchida 
+shape(360,.4,.9).scale(1/5).scrollX(1/4).mult(osc([5,30].smooth().fast(1/10),1/8,300).luma().kaleid(42)).add(src(o0).scale(-1),.9).add(src(o0).scale([.9,.99].smooth().fast(1/9)).invert()).rotate(1/10,1/100).out()

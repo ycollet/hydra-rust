@@ -1,0 +1,5 @@
+// by Olivia Jack
+//colab!
+
+
+  shape(400,0.9,0).kaleid(8).diff(osc(20,0.1,0.95).hue(0.89).rotate(1.58)).blend(o0, 0.9).modulateScale(osc(10, 0),-0.03).scale(0.8, () => (1.05 + 0.1 * Math.sin(0.05*time))).contrast(1.01).out(o0)

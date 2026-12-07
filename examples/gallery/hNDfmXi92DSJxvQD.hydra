@@ -1,0 +1,24 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Pixelscape
+// Marianne Teixido
+// https://github.com/MarianneTeixido
+src(o0)
+	.saturate(5.01)
+	.scale(.999)
+	.color(5.01, 1.09, 7.01)
+	.hue(6.01)
+	.modulateHue(src(o1)
+		.hue(.3)
+		.posterize(-4.095)
+		.contrast(.71), 2)
+	.layer(src(o1)
+		.luma()
+		.mult(gradient(3)
+			.saturate(2.9)))
+	.out(o3);
+noise(9, .6)
+	.rotate(2, .5)
+	.layer(src(o3)
+		.scrollX(.6))
+	.out(o1);
+render(o0);

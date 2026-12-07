@@ -1,0 +1,10 @@
+a = "https://upload.wikimedia.org/wikipedia/commons/3/39/Sardinia_Arbatax_Rocce_rosse-1464.jpg"
+b = "https://upload.wikimedia.org/wikipedia/commons/3/3d/Taste_The_Blood_of_Dracula_-_Original_Theatrical_Trailer_%281970%29_Dracula_red_eye.png"
+
+s0.initImage(b)
+src(s0)
+.repeat(2)
+.color(2,1,3)
+.modulate(voronoi(20))
+.kaleid(0.1)
+.out()

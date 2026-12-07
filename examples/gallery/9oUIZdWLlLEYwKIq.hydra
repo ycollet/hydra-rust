@@ -1,0 +1,2 @@
+//@h7t2u1d
+noise(1,0).colorama().luma().diff(voronoi(1,1,1).thresh()).modulateRotate(src(o0).rotate(-.1,-.1).thresh(),()=>(time/10)).diff(osc(1,2,300).diff(gradient(1)).luma().colorama(1)).out()

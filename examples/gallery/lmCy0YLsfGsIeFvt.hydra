@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+(async() => {
+
+osc(25,0.25,1.25).rotate(-0,-5).out()
+
+
+
+
+
+})()

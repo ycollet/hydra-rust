@@ -1,0 +1,7 @@
+//Layer split screen for video composition control
+//@HirotoshiUchida
+osc(10,0.5,300).diff(noise(1).thresh([-1,1].smooth()).luma(1)).add(o1,[1,0,0]).add(o2,[0,1,0]).add(o3,[0,0,1]).diff(o1,[0,0,0,0,0,1]).diff(o2,[0,0,0,1,0,0]).diff(o3,[0,0,0,0,1,0]).mult(o1,[0,0,0,0,0,0,0,1,0]).mult(o2,[0,0,0,0,0,0,0,0,1]).mult(o3,[0,0,0,0,0,0,1,0,0]).modulateScrollY(osc(1).repeat(()=>Math.cos(time),()=>Math.sin(time)).scroll(()=>Math.sin(time),()=>Math.cos(time))).modulateScrollY(osc(2).repeat(()=>Math.sin(time)*2,()=>Math.cos(time)*2).scroll(()=>Math.cos(time)/2,()=>Math.sin(time)/2)).modulate(osc(3).repeat(()=>Math.cos(time)/3,()=>Math.sin(time)/3).scroll(Math.sin(time)/3,()=>Math.cos(time)/3)).out(o0)
+gradient(1).diff(solid([0,0,0,0,1,1,1,1].smooth(),[0,0,1,1,0,0,1,1].smooth(),[0,1,0,1,0,1,0,1].smooth()).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time))).modulateScale(o2,()=>Math.tan(time)).saturate([0,5].smooth()).brightness([0,1].reverse().smooth()).out(o1)
+voronoi(5,5,1).scroll(()=>Math.sin(time),()=>Math.cos(time)).modulateRepeat(o3,()=>Math.cos(time),()=>Math.sin(time)).contrast([0,2].smooth()).out(o2)
+shape([3,7].smooth(),[0,1].smooth(),[0,1].reverse().smooth()).rotate(()=>Math.tan(time)).modulateKaleid(o1,[3,7].smooth(),[0,1].smooth(),[0,1].reverse().smooth()).thresh([0,1].smooth()).colorama([-1,1].smooth()).out(o3)
+render()

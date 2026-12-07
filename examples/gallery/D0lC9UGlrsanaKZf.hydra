@@ -1,0 +1,74 @@
+// ShapelessGolem CC-BY-SA
+// osc(1.334)
+// 	.color(0.899, 0.209, 14.728)
+// 	.modulateRotate(osc(2.905))
+// 	.posterize(36)
+// 	.pixelate(80,40)
+//   	.out(o1);
+    
+
+
+// s0.initCam()
+//   src(s0).diff(o0).out(o2)
+// render(o1)
+
+
+
+// ShapelessGolem CC-BY-SA
+
+
+//---------------------------------//
+// ShapelessGolem CC-BY-SA
+//wayveeeee
+// solid(0.2, 0.6, 0.9)
+// 	.layer(osc(31.4, 0)
+//     	.thresh(0.7)
+//     	.luma()
+//     	.modulate(osc(0.904, 1.499)
+//         	.rotate(1), 0.05)
+//     	.color(0, 0.475, 0.368))
+// 	.layer(osc(31.4, 0)
+//     	.thresh(0.7)
+//     	.luma()
+//     	.modulate(osc(4, 1)
+//         	.rotate(1), 0.1))
+// 	.out();
+//---------------------------------//
+
+// canvas = document.createElement("canvas")
+// s0.init({src:canvas})
+// s1.initVideo("https://media.giphy.com/media/AS9LIFttYzkc0/giphy.mp4")
+// src(s0).out(o0)
+// src(s1).out(o1)
+// render()
+
+//------------------------//
+// osc(20, 0.01, 1.1)
+// 	.kaleid(5)
+// 	.color(2.83,0.91,0.39)
+// 	.rotate(0, 0.1)
+// 	.modulate(o0, () => 6 * ((0.5 * time) % 1.0))
+// 	.scale(1.01)
+//   	.out(o0)
+//----------------------//
+
+
+//COOL CAMER AUSE HANDS TOP LEFT
+// s0.initCam()
+
+// s1.initCam()
+// src(s0).kaleid().rotate(4,5).out()
+
+// src(s1).out(o1)
+
+// ////////////////////////////////////
+
+
+//repeat cam
+s0.initCam()
+
+s1.initCam()
+
+src(s0).kaleid().rotate(4,3).repeat(4,4).out(o0)
+src(s1).out(o1)
+render(o0,o1)

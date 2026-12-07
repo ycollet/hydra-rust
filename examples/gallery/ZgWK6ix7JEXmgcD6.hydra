@@ -1,0 +1,10 @@
+voronoi(2,0.2).colorama(()=>Math.sin(time/4)).modulate(osc(4),0.2).modulate(noise(2,0.5)).luma(0.5)
+.blend(
+osc(100,0.1).colorama(0.1).rotate(1,0.4).modulate(noise(2,0.5))).colorama(()=>Math.sin(time/2)).modulateScale(osc(20,0.4))
+ .invert(2)
+.luma(0.9)
+  .blend(o0)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+  .out(o0)

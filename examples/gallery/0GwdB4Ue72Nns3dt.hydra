@@ -1,0 +1,35 @@
+hush();
+a.show();
+a.setBins(4);
+a.setSmooth(0.665);
+a.setCutoff(0.5);
+a.setScale(5);
+base = () => noise(1.898, 0.5)
+	.contrast(1)
+	.brightness(0)
+	.color(1, 1, 1);
+flow = () => noise(1.312, 0.411)
+	.rotate(() => a.fft[0] * time % 1.696)
+	.modulate(voronoi(6, 0.01, 0.006), () => a.fft[0]);
+stress = () => noise(14.96, 0.04)
+	.thresh(() => 0.137 - a.fft[2] * 0.18, 0.32);
+liquid = () =>
+  noise(3, 0.08)
+    .rotate(() => time * 0.03)
+    .modulate(
+      noise(1.5, 0.03),
+      0.15
+    )
+base()
+	.modulate(flow(), () => 0.004 + a.fft[0] * 0.255)
+	.layer(solid(1.96, 0.62, 0.05)
+		.mult(stress()))
+	.rotate(a.fft[2])
+	.kaleid(2)
+	.modulate(liquid(), a.fft[0]*5+0.2)
+	.out(o0);
+render(o0);
+
+
+
+src(o0).modulate(noise(5,() => Math.cos(1)),0.005).blend(shape(4,0.2,0.5),0.03).color(4,1,0).scroll(() => Math.sin(time)*0.002, 0).out(o0)

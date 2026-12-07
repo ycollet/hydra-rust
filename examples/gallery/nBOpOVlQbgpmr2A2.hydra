@@ -1,0 +1,19 @@
+
+
+//afalfl
+speed=1
+voronoi([-100,0.2,45],0.2,1)
+.color(1,25,0.5,14)
+//.brightness(0.02,1.5)
+.modulateHue(voronoi(0.04, 1.4, 6))
+.modulateKaleid(osc(5))
+.rotate(1,-0.6,1.9)
+.modulate(osc(44,0.3,5))
+.colorama(1,-2,0.9,-0.2)
+.repeatX(1,0,1)
+//.scrollX(-2)
+.scrollY(10)
+.modulate(gradient(100,20,0.5,1.7,-3))
+//.hue(500)
+.out()
+

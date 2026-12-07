@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Hydra Lasers: Gradients In
+// IG: @beatmelab
+
+
+shape(4, .1, 0)
+	.scale(1, 10, .01)
+	.mult(gradient().hue(.9))
+	.repeat(6, 1)
+	.scrollX( () => time/10 )
+	.kaleid(2)
+	.rotate(Math.PI/2)
+	.scrollY(.5)
+	//.scrollY([.15,-.15].ease("sin"))
+	//.modulate(osc(6,.2))
+	.out()

@@ -1,0 +1,14 @@
+ s0.initImage(
+              "https://i.ibb.co/3y9WvYy/2295490346-c6545b5f6e-o.jpg"
+            );
+            s1.initImage(
+              "https://i.ibb.co/r7Y3f14/2356094319-b742c58cf0-o.jpg"
+            );
+            s2.initVideo(
+              "https://live.staticflickr.com/video/3407497661/debf2657d8/700.mp4?s=eyJpIjozNDA3NDk3NjYxLCJlIjoxNjMwNDI4NTM3LCJzIjoiZmVlOWRhZTA3ZDQ1YmZlNzkxYzYzNWQ1ZGRkZThhNGQyYzc4YmE1YyIsInYiOjF9"
+            );
+            src(s0)
+              .modulateScrollY(o0, -0.1, 0.1)
+              .add(src(s1).modulateScrollX(s1, 0.1, -0.1))
+              .add(s2, 0.4)
+              .out();

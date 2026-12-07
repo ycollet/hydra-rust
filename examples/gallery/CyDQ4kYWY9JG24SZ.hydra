@@ -1,0 +1,19 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+
+src(o1)
+	//.invert()
+//.colorama()
+.modulateHue(o1, 4)
+ //.layer(osc(30,.2,1).mask(shape(4,.1,0)))
+.blend(o1, 0.8)
+ .layer(text('hi nai <3').color(1, 0).hue(() => time*0.1).modulate(noise(2), 0.06))
+ .scale(1.004, 1, 1, [0.2, 0.9].smooth().fast(0.1))//.rotate(.01)
+.layer(text('hi nai <3').color(0, 1, 0).hue(() => time*0.1).modulate(noise(2), 0.06))
+ .out(o1)
+
+
+render(o1)
+

@@ -1,0 +1,17 @@
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-noise.js")
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// 3.0
+// by ΔNDR0M3DΔ
+// https://www.instagram.com/androm3_da/
+
+
+noise(7,0.4,25).thresh(0.9,0.03).diff(o3,7.3).out(o1)
+gradient([0.5,0.1,9]).diff(o0).blend(o1).out(o3)
+voronoi(33,3,30).rotate(3,0.3,0).modulateScale(o2,0.3).color(-3,3,0).brightness(3).out(o0)
+shape(50,0.3,2).invert(({time})=>Math.sin(time)*3).out(o2)
+
+render(o5)
+
+

@@ -1,0 +1,14 @@
+// by Hacs-Art
+// https://www.instagram.com/hacs_art/
+// https://www.flickr.com/photos/hacs-art/
+
+imgEl = document.createElement('img');
+imgEl.crossOrigin = 'anonymous';
+imgEl.src = 'https://assets.rebelmouse.io/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpbWFnZSI6Imh0dHBzOi8vYXNzZXRzLnJibC5tcy8yNDQyNzMyMS9vcmlnaW4uanBnIiwiZXhwaXJlc19hdCI6MTYyNTI4MzU2MH0.YQdnaAR4sugGYomJl5PvZ6tf8kHXKHYWhxanGhOV3Ak/img.jpg?width=1245&coordinates=0%2C0%2C0%2C0&height=700'
+
+s0.init({src: imgEl});
+
+src(s0).blend(osc(4,0.5,1.5)).modulate(noise(0.9)).hue(0.9).out(o0)
+
+render(o0)
+

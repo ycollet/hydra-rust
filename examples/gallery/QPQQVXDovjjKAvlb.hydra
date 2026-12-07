@@ -1,0 +1,21 @@
+ar = window.innerHeight / window.innerWidth
+start = time
+duration = 20
+intensity = () => Math.min((time - start) / duration, 1)
+
+voronoi(50, 2, () => 10 - intensity() * 1.513)
+  .thresh(0.5, 0.3).scrollY(0, -0.02)
+  .mask(shape(66, 0.1, 0.1))
+  .add(o1, 0.48).scrollY(0.0015)
+  .add(o1, 0.48).scrollY(0.0015)
+  .luma(0.02)
+  .out(o1)
+
+solid()
+  .add(gradient(1).scale(1, 0.33, 0.33), 1)
+  .color(1,()=>1+intensity()*4,1)
+  .mask(o1)
+  .hue(0.3)
+  .saturate(1.1)
+  .scale(1, 1, 1 / ar)
+  .out(o0)

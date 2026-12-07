@@ -1,0 +1,16 @@
+(async() => {
+    s0.initImage('https://raw.githubusercontent.com/macavilla/theythem/345c7089f0904d6a9dfc51abbcb1b6ab614806d1/tucaybertie.png')
+
+src(o0)
+.layer(
+    src(s0).modulateRotate(voronoi(2500, ()=>Math.sin(time*.002)))
+
+)
+
+
+.blend(
+   src(s0).modulateKaleid(shape(4))
+
+)
+.out(o0)
+})().catch(err=>log(err.message,"log-error"))

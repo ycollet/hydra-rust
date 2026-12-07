@@ -1,0 +1,16 @@
+//ig: rifalltaufani
+voronoi(2,5, 1)
+.mult(osc(20,0.1,()=>Math.sin(time)*5).saturate(5).kaleid(250))
+.modulate(o1,0.5)
+.add(o0,0.8)
+.scrollY(-0.01)
+.scale(1.9)
+.modulate(voronoi(2,1),1.008)
+.luma(0.1)
+.out(o0)
+
+
+speed = 5.1
+
+
+

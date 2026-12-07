@@ -1,0 +1,22 @@
+a.show() //
+a.setBins(5) // set number of frequency bands
+
+s0.initImage("https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Claude_Monet_-_The_Water_Lilies_-_The_Clouds_-_Google_Art_Project.jpg/3840px-Claude_Monet_-_The_Water_Lilies_-_The_Clouds_-_Google_Art_Project.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail")
+
+src(s0)
+//  .color(1,0,-1)
+	.scale(0.5, 2, 1)
+//	.rotate(90*Math.PI/180, 0.0)
+	.scroll(0.25, 0)
+//	.colorama(0.1)
+//	.scale(2, 1, 1)
+    .scrollX(()=>time*0.25)
+//	.rotate(90*Math.PI/180, 0.0)
+
+	.out(o1)
+
+src(o1)
+	.modulateKaleid(shape(4,0.1,1))
+//    .modulate(noise(1))
+	.out()
+

@@ -1,0 +1,22 @@
+(async() => {
+    /*  fungible haptic secondment
+	tsc67 2021-11-23
+*/
+
+voronoi(12)
+	.color([0.2, 12].ease("sin").fast(0.02), 0.5, [1, 20].ease("sin").fast(0.2))
+	.modulateHue(gradient())
+	.modulate(osc(2).diff(noise(12).invert().mask(noise(112))))
+	.diff(src(o0))
+	.modulateKaleid(
+		shape(2, 0.001)
+			.sub(src(o0).diff(o0))
+			.scale(() => time % 150)
+			.scrollX(() => (time % 100) / 20)
+			.scrollY(Math.random())
+			.diff(o0)
+	)
+	.scale(1, window.innerHeight / window.innerWidth)
+	.out()
+
+})().catch(err=>log(err.message,"log-error"))

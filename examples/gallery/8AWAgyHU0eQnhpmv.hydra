@@ -1,0 +1,18 @@
+// Photo by Ash Edmonds on Unsplash
+// creator: radoiz
+// tw: ahmetlivacengiz
+// graphic name: mashrooms are blowing
+
+
+imgEl = document.createElement('img');
+imgEl.crossOrigin = 'anonymous';
+imgEl.src = "https://images.unsplash.com/photo-1524169113253-c6ba17f68498?ixlib=rb-1.2.1&ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&auto=format&fit=crop&w=1650&q=80"
+
+s0.init({src: imgEl});
+
+bpm = 87
+osc().layer(s0, 0.2).pixelate([10, 50, 100, 200, 300].smooth(2)).repeat([1,2,4,6,8].fast(2)).rotate(0.1,0.1).add(noise(2, 0.4, 0))
+.kaleid(4)
+.modulate(o0, 0.05)
+.modulate(o0, 0.05)
+.out()

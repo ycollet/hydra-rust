@@ -1,0 +1,47 @@
+// track: (It Goes Like) Nanana - Peggy Gou
+// logo used from: https://www.google.com/search?sca_esv=584912597&hl=es-419&q=peggy+gou+logo&tbm=isch&source=lnms&sa=X&ved=2ahUKEwjkqd2L8tqCAxXobPEDHSmLBOkQ0pQJegQIDBAB&biw=1403&bih=694&dpr=2#imgrc=TUO3-uClm4mAlM 
+
+a.show()
+a.setBins(4)
+a.setSmooth(0.92) // try finding the prefered combination of values together with setScale and setCutoff - so that the reaction is smooth but visible and to the beat how you want it :)
+a.setScale(10) 
+a.setCutoff(5)
+
+voronoi(18,0.2,1)
+.modulateScale(osc(3,0.3,()=>a.fft[2]*8))
+.modulate(o0,0.05)
+.kaleid(()=>6+Math.sin(time)*1) // nice effect!
+.modulatePixelate(noise(2,0.5),1) // good effect on the full visual in buffer o0 :) when it's deactivate the visual is not that geometrical, love it how you made it altogether!
+.modulateKaleid(shape(3,0.1,1))// cooool! looks like a buttefly when you deactivate all the lines below in this buffer :)
+.contrast(()=>a.fft[8])
+.color(0.5,-0.5,-0.9).kaleid(3)
+.colorama(()=>a.fft[5])
+.modulateRotate(osc(4,0.5,1))
+.out(o0)
+
+
+s0.initScreen()
+src(s0)
+.invert()
+.modulateRepeat(osc(4), 1, 1, ()=>a.fft[4]) // in this one you can assign bins up to number 3, because when we have 4 bins - they have numbers 0, 1, 2, 3 - so it should be 3 instead of 4. but when we change it to 3 - the logo starts to jump. i think it's better to then delete the sound function in this line because in your visual it's not needed - and the logo will be still moving smoothly :) // apart from that - i really love the slow flow of the logo and that it contrasts with the active background! :)
+.scale(1)
+
+
+ .out(o1)
+
+src(o0)
+//.mask(o1)
+
+//some updates you can try out:
+
+.mask(src(o1).invert()) // deactivated the array invert and left just on inverted all the time 
+
+//.mask(src(o1).invert([1,1,1,0,0].smooth().fast(10)))  // you can make rhythms with different sequences of on/off (1/0) for invert as an array with [] and make it switch on/off with more interesting rhythms if you use not just [1,0] but a more interesting combinations :) .smooth() makes the transition smooth through gradient, and with fast() you can control the speed of transition
+.colorama() // to make logo and background "sing together" more - you can add up a couple of effect over them when they are already blended - so the effect holds them together and adds style :)
+.colorama(2)  // more acid effect :) can be used together with the previous colorama
+.add(o2,.3) // adds nice colored "shadow" to the logo - nicely matches this style, font and hieroglyphs - makes it look a bit like old TV advertisements but in a good fun way like designers like to do haha ;))
+
+  .modulateScrollX(osc(.1),0.05,.05) // adds cool effect of layered logos scrolling!
+ .out(o2)
+
+render(o2)

@@ -1,0 +1,11 @@
+//+room.path(I)
+//by fr.ogsbs
+//instagram.com/fr.oba
+osc(70,-0.15,3).kaleid(200)
+	.modulate(noise(15),()=>a.fft[3])
+	.color(4.8,1.9,2.9).contrast(0.8)
+	.add(src(o0).modulate(o0,.04),.6)
+	.invert().brightness(0.01).contrast(0.7)
+	.modulateScale(osc(2),-0.2)
+ 	.out()
+

@@ -1,0 +1,17 @@
+speed=1
+
+
+noise(.5,.14).color(.5,.23,.31).colorama(()=>Math.Cotan(7000/6)*5)
+.modulate(osc(1.,.8),1.5).colorama([100,500,2,.2,12,-4].fast(6))
+.pixelate(420,210)
+  
+  .out(o0)
+
+
+shape().modulate(noise(.65,.21)).layer(o0).color(1,40,11,()=>Math.sin(time*8)/72)
+.modulate(src(o1).modulate(osc(-1,-.8)),1)
+
+.out(o1)
+
+
+render(o1)

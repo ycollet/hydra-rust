@@ -1,0 +1,2 @@
+s0.initVideo("baby_talking.mp4") // Replace with your video path or hosted link
+src(s0).out()

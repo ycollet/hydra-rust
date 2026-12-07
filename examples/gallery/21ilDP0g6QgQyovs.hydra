@@ -1,0 +1,16 @@
+//Arty Party
+// @estepar_ia
+// www.instagram.com/border.sollie
+
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/6/66/Johannes_Vermeer_%281632-1675%29_-_The_Girl_With_The_Pearl_Earring_%281665%29.jpg")
+src(s0)
+.mult(
+	shape(2,.03,.02)
+  	.repeatY(5)
+  	.modulate(osc(30,.01),1)
+	.modulatePixelate(noise(.5,.2),2,150)
+   	.scale(()=>(mouse.x+mouse.y) *.007) 
+)
+
+  
+.out()

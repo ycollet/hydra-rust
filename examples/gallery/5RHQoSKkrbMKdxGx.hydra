@@ -1,0 +1,8 @@
+//UFO
+//by Ritchse - instagram.com/ritchse
+x = ()=> shape(128,.4,0).scale(2.7,.52)
+y = ()=> x().diff(x().scale(.6)).modulate(o0,-.5)
+//
+y().diff(y().rotate(Math.PI/4)).pixelate(256,128).scale(1.8)
+	.add(o0,.7).scale(.2)
+  .out()

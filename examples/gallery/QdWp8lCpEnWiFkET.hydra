@@ -1,0 +1,8 @@
+shape(3,.3,.08)
+.color(1,.2,.1)
+.hue(()=>time*.1)
+.rotate(Math.PI)
+.modulate(osc(10,.12).mult(osc(8,-.06),.5).rotate(Math.PI/2).color(1,.1), [.05,.2].ease('sin'))
+.add(src(o0).hue([.2,0].ease('sin')).scale(.95).rotate([.01,.01,.1,.1].smooth()).kaleid(2).rotate([Math.PI,0].fast(4)).repeat([1,1,1,2].fast(2)),.8)
+.diff(src(o0).thresh([0,.1].ease('sin').fast(.5)).scale(.9).hue(.3))
+.out()

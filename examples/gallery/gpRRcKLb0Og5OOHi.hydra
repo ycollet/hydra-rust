@@ -1,0 +1,11 @@
+///@_Sofia_mh_
+osc(mouse.x * 0.1 + 5, 0.1, 1)
+	.colorama(0.01)
+	.modulate(noise(10)
+		.mult(osc(10)), mouse.y * 0.001)
+	.kaleid(4)
+	.scale(1.2)
+	.contrast(mouse.y * 0.002 + 1)
+	.rotate(() => mouse.x * 0.001)
+	.saturate(0.1)
+	.out();

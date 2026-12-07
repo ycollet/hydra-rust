@@ -1,0 +1,13 @@
+// Fran Piaggio
+voronoi(50, 0.1).blend(s1)
+.blend(
+  osc(10, 0.1, 10.5).diff( noise(2, 0.1) )
+)
+.modulate(
+  osc(5).rotate(({time}) => Math.sin(time * 0.5))
+)
+.modulateScale( noise(3) )
+.mask(
+	shape(200).scale(2).repeatY(200)
+)
+.out()

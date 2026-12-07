@@ -1,0 +1,8 @@
+
+osc(10, 0.1, 1.2)
+  .color(()=>a.fft[0]*4, 0, 0)
+  .rotate(()=>a.fft[2]*2) 
+.diff(o0)
+  .rotate(0.01)
+  .out()
+

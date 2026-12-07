@@ -1,0 +1,14 @@
+s0.initCam()
+	src(s0).scale(.25,.25)
+	.modulate(s0).scale(.8,.8).repeat(2)
+	.diff(osc(11,1,1).luma(0.1,0.1,.7))
+     .pixelate(120,120)
+.out(o0)
+
+voronoi(10,10,.2)
+    .modulateKaleid(o0).scale(.5,.5)
+	.luma(.7,0.1)
+	.add(o0)
+      .out(o1)
+
+render(o1)

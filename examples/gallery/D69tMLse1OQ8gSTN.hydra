@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initImage("http://i.bb.co/9Wt5F1z/madre-rosas.jpg")
+             
+ src(s0)
+     .add(noise(10,0.1)).diff(voronoi(3,0.2,0.1))
+     .add(osc(1.2,0.3,3.0)).repeatY(1.0,0.0)
+     .add(shape(3,0.5,0.001)).invert([0,1])
+.out()

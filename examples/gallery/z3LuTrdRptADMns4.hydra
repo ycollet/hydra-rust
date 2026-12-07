@@ -1,0 +1,19 @@
+//Connecting to HypnoSpace
+
+shape(255,0,1,44)
+
+.scale(0.5,0.5)
+.color([66,255,3].smooth(15),6)
+.repeat(33,5)
+.modulateScale(osc(6,0.2),-0.6)
+.kaleid(32)
+.scale(1)
+shape(255,0,1,44)
+.color([1,0.5,6].smooth(1),0)
+.repeat(33,25)
+.modulateScale(osc(1,0.8),-0.6)
+.kaleid(250)
+.add(o0,0.8)
+.scale(1)
+
+.out()

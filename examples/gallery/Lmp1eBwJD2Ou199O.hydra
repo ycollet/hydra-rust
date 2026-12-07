@@ -1,0 +1,44 @@
+(async() => {
+    A = ()=> window.innerHeight/window.innerWidth
+
+ p1 = new P5({mode: 'WEBGL'}) 
+s0.init({src: p1.canvas}) 
+mymodel = p1.loadModel('https://cdn.glitch.me/fd55b150-3668-41d0-9622-d8b353506d69%2Fbladeren.stl', true);
+p1.hide()
+
+
+p1.draw = () => {
+    
+  p1.background(0, 0, 0, 0) 
+  p1.rotateX(time /5);
+  p1.rotateY(time /5);
+  p1.scale(5);
+p1.model(mymodel);
+}
+
+
+
+shape(3,1).thresh()
+.sub(src(o1).scale(.95))
+.blend(o1)
+
+.out(o1)
+
+
+noise(25,-0.1).thresh(.01).invert().color(.95,.25,.1).scale(3)
+.modulateScale(gradient(),7.5)
+.out(o2)
+
+
+      
+src(o1).scroll().scrollY(0,0.025)
+
+
+.scale(1.5,A,1)
+.layer(src(o2).luma(.2))
+.layer(src(s0).mult(osc(2,1,20)))
+.layer(src(o1).scale(.25).luma(.5,-.1).color(5,2,0))
+.out()
+
+
+})().catch(err=>log(err.message,"log-error"))

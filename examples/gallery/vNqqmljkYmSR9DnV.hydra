@@ -1,0 +1,59 @@
+//www.twoforlarry.com
+s0.initCam()
+a.setSmooth(.5)
+var v1 = .005
+var v2 = .125
+src(o1)
+  .mask(o2)
+  .add(src(o2).invert(1).brightness(-.5))
+  .mult(src(o2).thresh(.08))
+  .scroll(0,0,.0312,.0312)
+  .kaleid(7)
+  .rotate(0,.125)
+  .add(o3)
+  .out(o0)
+shape(2,v2,0).rotate(()=>a.fft[3],0).scroll(0,.375,0,0).color(1,0,1)//pink
+  .add(shape(2,v2,0).rotate(()=>a.fft[2],0).scroll(0,.125,0,0).color(1,0,0))//red
+  .add(shape(2,v2,0).rotate(()=>a.fft[0],0).scroll(0,-.375,0,0).color(1,1,0))// yellow
+  .add(shape(2,v2,0).rotate(()=>a.fft[1],0).scroll(0,-.125,0,0).color(1,.5,0))// orange
+  .repeat(2,2,0,0)
+  .kaleid(2)
+  .add(shape(2,v2,0).rotate(()=>a.fft[3],0).scroll(0,.375,0,0).color(1,0,1)//pink
+  .add(shape(2,v2,0).rotate(()=>a.fft[2],0).scroll(0,.125,0,0).color(1,0,0))//red
+  .add(shape(2,v2,0).rotate(()=>a.fft[0],0).scroll(0,-.375,0,0).color(1,1,0))// yellow
+  .add(shape(2,v2,0).rotate(()=>a.fft[1],0).scroll(0,-.125,0,0).color(1,.5,0))// orange
+  .repeat(2,2,0,0)
+  .kaleid(2).rotate(1.57,0))
+  .repeat(2,2,0,0)
+  .rotate(0,.125)
+  .kaleid(4)
+  .out(o1)
+src(s0)
+  .hue(.55)
+  .brightness(-.3)
+  .contrast(1.25)
+  .posterize(12)
+  .rotate(1.57,0)
+  .repeat(2,2,0,0)
+  .kaleid(2)
+  .repeat(2,2,0,0)
+  .out(o2)
+shape(2,v1,0).rotate(()=>a.fft[3],0).scroll(0,.375,0,0).color(1,0,1)//pink
+  .add(shape(2,v1,0).rotate(()=>a.fft[2],0).scroll(0,.125,0,0).color(1,0,0))//red
+  .add(shape(2,v1,0).rotate(()=>a.fft[0],0).scroll(0,-.375,0,0).color(1,1,0))// yellow
+  .add(shape(2,v1,0).rotate(()=>a.fft[1],0).scroll(0,-.125,0,0).color(1,.5,0))// orange
+  .repeat(2,2,0,0)
+  .kaleid(2)
+  .add(shape(2,v1,0).rotate(()=>a.fft[3],0).scroll(0,.375,0,0).color(1,0,1)//pink
+  .add(shape(2,v1,0).rotate(()=>a.fft[2],0).scroll(0,.125,0,0).color(1,0,0))//red
+  .add(shape(2,v1,0).rotate(()=>a.fft[0],0).scroll(0,-.375,0,0).color(1,1,0))// yellow
+  .add(shape(2,v1,0).rotate(()=>a.fft[1],0).scroll(0,-.125,0,0).color(1,.5,0))// orange
+  .repeat(2,2,0,0)
+  .kaleid(2).rotate(1.57,0))
+  .repeat(2,2,0,0)
+  .rotate(0,.125)
+  .kaleid(4)
+  .scroll(0,0,.0312,.0312)
+  .kaleid(7)
+  .rotate(0,.125)
+  .out(o3)

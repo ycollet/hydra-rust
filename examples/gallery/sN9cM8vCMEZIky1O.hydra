@@ -1,0 +1,7 @@
+noise(6, 0.08).add(osc(1,0.1,1))
+.color([8,9,3,8,8],[5,4,3,4,6,4],[6,2,3,7,5,3])
+.colorama([4,0.3,1,2].fast(0.001))
+.saturate( () => Math.sin(time) *2)
+.kaleid(2)
+.rotate(4.707)
+.out(o0)

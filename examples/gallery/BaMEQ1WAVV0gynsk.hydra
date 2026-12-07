@@ -1,0 +1,10 @@
+//@literalmeaning1 twitter
+//I made changes to work below
+
+
+// Really Love
+// by Abhinay Khoparzi
+// http://khoparzi.com
+osc(600,-0.01245,1).pixelate(10).kaleid(()=>(Math.sin(time/8)*1+3)).rotate(0,0.125)
+.modulateRotate(shape(1).scale(()=>(Math.cos(time)*2)).rotate(0,-0.25)).diff(src(o0).brightness(0.3))
+  .out()

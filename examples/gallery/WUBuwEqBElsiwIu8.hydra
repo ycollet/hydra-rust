@@ -1,0 +1,15 @@
+osc(2, -.6, 0.514)
+
+  .rotate()
+  .modulate(o0,1)
+ .out(o1)
+
+shape(0.2).color(1,-1).scale(1.2).repeat(16).rotate().modulateRotate(osc(2,1)).scrollX(0.5, .9).out(o2)
+
+noise(1,0.9,10)
+//.kaleid()
+ .modulate(o0,0.3)
+  .blend(o1, 0.2)
+  .blend(o2, 0.25)
+  .out(o0)
+

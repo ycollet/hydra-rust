@@ -1,0 +1,20 @@
+//Budding Bloom
+//@Vak.ancy
+
+speed = .4
+voronoi(2.1,1,1.9)
+.mult(osc(12,.15,[.2,.6].smooth().fast(.6)))
+.diff(src(o0).rotate(.15).scale(.89))
+.diff(shape(2,.15,.9))
+
+.colorama()
+.kaleid(() => abs(Math.sin(time/1)*2))
+.mult(osc(3,.9,1.2))
+.luma(.1)
+.out(o0)
+      
+shape(3,[.01,.05].smooth(),[.01,.1].smooth())
+.add(shape(3,[.01,.05].smooth(),[.1,.01].smooth()).rotate(1))
+.mask(o0)
+.out(o1)
+render(o0)

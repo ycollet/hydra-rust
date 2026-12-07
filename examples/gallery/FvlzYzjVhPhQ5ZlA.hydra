@@ -1,0 +1,24 @@
+// UNTITLED #33 // OPTION_03 // MODIFIED CODE BY NESSO
+// HERMETIC TUNNEL LIGHT ARCHIVE 
+
+shape([3,4].fast(0.33).smooth(1), 0.000001, [0.1, 0.33].smooth(1))
+.color(0.88, 0.65, 0.14) // Semaphore glow [E1A624]
+.scrollX(()=>Math.sin(time*0.33)) // Driven by 33 frequency
+.add(
+  shape([4,3].fast(0.33).smooth(1), 0.000001, [0.2, 0.5, 0.33].smooth(1))
+  .color(0.18, 0.31, 0.31) // Sub-level slate [2F4F4F]
+  .scrollY(0.33)
+  .scrollX(()=>Math.sin(time*0.33)))
+.add(
+  shape([3,4].fast(0.33).smooth(1), 0.000001, [0.1, 0.4].smooth(1))
+  .color(0.54, 0.27, 0.07) // Subterranean rust [8B4513]
+  .scrollY(-0.33)
+  .scrollX(()=>Math.sin(time*0.33)*-1))
+.add(
+      src(o0).shift(0.003, 0.03, 0.003) // Increased trails for long exposure effect
+      .scrollX([0.033, -0.033].fast(0.33).smooth(1))
+      .scale([1.033, 0.9].fast(0.33).smooth(1), [1.033, 0.9, 1].fast(0.33).smooth(1))
+      , 0.92) // Higher feedback for deeper analog light persistence
+.modulate(voronoi(33, 3, 3)) // Heavy structural fragmentation 
+.contrast(1.6) // Hard brutalist cutoff, zero smooth gradients
+.out()

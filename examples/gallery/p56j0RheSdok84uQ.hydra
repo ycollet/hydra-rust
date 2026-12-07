@@ -1,0 +1,5 @@
+src(o0)
+  .modulate(gradient().brightness(-0.1),-0.05)
+.layer(osc(10,0.2,2).mask(shape(99,0.5,1e-6).repeat(2,2).scale(1,0.5).scrollY(2,0.5)))
+
+.out()

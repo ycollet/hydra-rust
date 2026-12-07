@@ -1,0 +1,21 @@
+(async() => {
+    // corrupted screensaver
+// by Ritchse
+// instagram.com/ritchse
+voronoi(350, 0.15)
+	.modulateScale(osc(8)
+		.rotate(Math.sin(time)), .6)
+	.thresh(.8)
+	.modulateRotate(osc(7), .4)
+	.thresh(.8)
+	.diff(src(o0)
+		.scale(1.8))
+	.modulateScale(osc(2)
+		.modulateRotate(o0, 0.506))
+	.diff(src(o0)
+		.rotate([-.012, .01, -.002, 0])
+		.scrollY(0.533, [-1 / 25871, 0].fast(0.9)))
+	.brightness([.02, -.17].smooth()
+		.fast(.5))
+	.out();
+})().catch(err=>log(err.message,"log-error"))

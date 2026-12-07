@@ -1,0 +1,8 @@
+voronoi(62,4.2,0.6)
+.kaleid(50)
+.kaleid(40)
+.kaleid(30)
+.kaleid(20)
+.rotate(74)
+.colorama(2)
+.out()

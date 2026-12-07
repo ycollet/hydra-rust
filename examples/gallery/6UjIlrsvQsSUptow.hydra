@@ -1,0 +1,1 @@
+osc(15,1/8,"st.x/st.y").diff(gradient("st.x*st.y")).rotate("st.x").scale("st.y").invert().modulateScale(osc(Math.PI+Math.E)).blend(o0,9/10).out()

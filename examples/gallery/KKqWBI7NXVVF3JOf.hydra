@@ -1,0 +1,11 @@
+(async() => {
+    
+ 
+osc (10,0.1,() => (a.ff[0]*4))
+.kaleid (4) 
+.rotate (0.1,0.3) 
+.pixelate (34,20)
+.out ()
+a.show ()
+
+})().catch(err=>log(err.message,"log-error"))

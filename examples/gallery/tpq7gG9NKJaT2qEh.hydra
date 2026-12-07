@@ -1,0 +1,23 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+s0.initCam()
+
+hydraText.font = "serif"
+hydraText.lineWidth = "2%"
+str = " CATAAA! "
+solid(1,.2)
+	.blend(src(s0)
+           .saturate(10)
+           .repeat(2,2)
+           .rotate(0,-0.05)
+           .pixelate(55,55)
+           .rotate(0,0.05)
+           .scale(1.02)
+           .colorama(.02)
+          )
+	.layer(text(str).rotate(0,0.1).pixelate(200,200))
+	.diff(strokeText(str).modulateScale(noise(1,1), .4).pixelate(300,300))
+  .out()
+
+
+

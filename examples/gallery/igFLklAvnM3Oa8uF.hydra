@@ -1,0 +1,33 @@
+bpm = 130
+
+
+osc(2, 0.1)
+	.rotate(() => time * 2)
+	.modulateScale(o0, 0.8, 0.1)
+	.diff(noise(4)
+		.blend(o1, .43))
+	.mask(shape(4)
+		.scale([0.5, 3])
+		.modulateScale(o1, .3, 0.5)
+
+	)
+
+	.out(o0)
+
+
+noise([9, 2, 10, 100].smooth())
+	.scrollX([10, 100])
+	.repeat([3, 8, 4])
+	//.kaleid()
+	//.colorama(0.7)
+	.scrollY(() => time * 0.1)
+	//.repeat()
+	.modulateScrollY(o0)
+	.colorama([1.2, 2.4])
+	//.blend(o1)
+	.out(o1)
+
+
+//hush()
+
+render(o0)

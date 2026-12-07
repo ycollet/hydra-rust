@@ -1,0 +1,31 @@
+//face feedback
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initCam()
+src(o0)
+	// .scale(1.1)
+
+	.layer(src(s0)
+		.scale(() => 0.7 + mouse.y * 0.0009)
+		.mask(shape(4, () => 0.15 + mouse.x * 0.00009))
+		// .saturate(() => 0.2+mouse.x * 0.006)
+		// .luma(() => 0.1+mouse.y * 0.006)
+		// .scroll(0,0,0.1,0.1)
+		.scroll(() => -mouse.x / width + 0.5, () => -mouse.y / height + 0.5)
+	)
+	//.scroll([0.1,1].smooth(),0.9,0.2)
+	// .scale(-0.9)
+	//.luma(.02)
+	.modulate(o0, 0.0099)
+	
+.modulateScale(noise(1,0), 0.02)
+.modulateScale(noise(10,0), 0.001)
+.colorama(0.001)
+//.modulate(o0,0.01)
+
+//.modulateScale(osc(1), 0.009)
+//.saturate(2)
+	//.colorama(.004)
+	//.invert()
+
+	.out()

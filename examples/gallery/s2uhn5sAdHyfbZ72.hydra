@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// camera game for more color 
+// my first contribution here
+// by Bruno Rhinn
+
+
+
+
+solid(0.6,0.1,0.3).out()
+setResolution(10,10)
+s1.initCam()
+src(s1).scale(0.7,0.7).colorama().out(o0)
+
+
+//s0.initCam()
+//src(s0).invert().out(o0)

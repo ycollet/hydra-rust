@@ -1,0 +1,9 @@
+s0.initCam();
+
+src(o0)
+	.layer(src(s0).luma(.5,.5).color(1.8, .6, -.5))
+       .modulateHue(o0,-4)
+       .scrollX(.005)
+       .hue(.05)
+       .contrast(1.02)
+       .out();

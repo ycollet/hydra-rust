@@ -1,0 +1,6 @@
+s0.initCam()
+s1.initScreen()
+
+
+
+src(s1).modulate(osc(10),0.3).diff(s0).modulate(s0, 0.3).scale([0.2,0.5,0.7,0.10].fast(0.5).smooth()).out()

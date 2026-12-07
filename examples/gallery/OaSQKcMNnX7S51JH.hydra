@@ -1,0 +1,8 @@
+noise()
+  .modulate(noise())
+  .color(0.1, 2, 30)
+  .modulate(osc(10, -0.01))
+  .blend(o0)
+  .repeat(2, 2)
+  .kaleid(20)
+  .out(o0);

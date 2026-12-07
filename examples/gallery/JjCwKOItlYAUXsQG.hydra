@@ -1,0 +1,4 @@
+// by Vlad Voskoboynikov
+
+n = Math.sin(time)
+osc(4, 0.1,n).repeat(2).diff(src(o0)).modulate(src(o0).add(noise(n))).out(o0)

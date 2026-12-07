@@ -1,0 +1,37 @@
+solid(131/255,58/255,249/255)
+.blend(
+  shape(40, 0.2, 1)
+  .scrollX(0.5)
+	.color(249/255,58/255,144/255)
+ )
+.blend(
+  shape(40, 0.2, 1)
+  .scrollY(0.5)
+	.color(249/255,66/255,58/255)
+ )
+.blend(
+  shape(40, 0.2, 1)
+.color(68/255,58/255,249/255)
+  )
+.saturate(5)
+.modulateScale(
+  noise(0.9)
+)
+.modulate(
+  src(o0)
+  .scale(0.9)
+  .scrollX(0,0.5)
+)
+.modulate(
+ osc(900, 0.1).thresh()
+)
+.add(
+  osc(3, 0.5, ({time})=>Math.sin(time)), 0.4
+)
+.mult(
+  noise(9000, 10), 0.3
+ )
+.add(
+  src(o0).scrollY(0.1, 0.1).color(0.3, 0.4, 0), 1
+)
+.out()

@@ -1,0 +1,6 @@
+voronoi(() => 3.719 + 3.371 * Math.sin(time * 0.012), 0.241, 0.033).out(o0);
+voronoi(15, 3, () => 0.125 + 1.2 * Math.sin(time * 0.06)).out(o1);
+src(o0).color(0.276, 1, 0.611).modulate(o1).mask(noise(25, 2).modulateScale(noise(0.315, 0.102))).out(o2);
+src(o1).color(0.3, 1, 0.122).diff(src(o0).modulateScale(osc(6, -0.5, 2).kaleid(50))).mask(src(o1).color(0.026, 0.445, 1.068).saturate(2)).out(o3);
+render(o3);
+

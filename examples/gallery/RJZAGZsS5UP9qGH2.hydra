@@ -1,0 +1,31 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+await loadScript("https://threejs.org/build/three.js")
+// escena
+scene = new THREE.Scene()
+// camara
+camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000)
+// render
+renderer = new THREE.WebGLRenderer()
+renderer.setSize(width, height)
+// geometria
+geometry = new THREE.TorusGeometry()
+// material
+material = new THREE.MeshBasicMaterial({color: 0x00ff00, wireframe:false})
+torus = new THREE.Mesh(geometry, material);
+scene.add(torus)
+camera.position.z = 1.2
+
+// 'update' is a reserved function that will be run every time the main hydra rendering context is updated
+update = () => {
+  torus.rotation.x += 0.02;
+  torus.rotation.y += 0.02;
+  renderer.render( scene, camera );
+}
+
+s0.init({ src: renderer.domElement })
+
+src(s0).out()
+

@@ -1,0 +1,2 @@
+//@h1r010sh1
+osc(30,1/7,300).luma().modulateRotate(shape(2).repeatY(5).scrollY(()=>(time/8)),Math.PI/2).modulateRotate(shape(4,0.2,1).repeat(5,5).thresh(),Math.PI).out()

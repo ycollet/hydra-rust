@@ -1,0 +1,8 @@
+// Fiestas de terciopelo
+// by chigüire
+// https://instagram.com/chigui.re
+
+
+solid(1,0,0.2).kaleid().mask(osc([23,41,53,43,27].fast(4),0.1).rotate([1,2,3,4,5].fast(1.5)).modulate(noise(7, 0.5))).out(o1)
+
+src(o1).mult(noise().contrast(0.5)).out()

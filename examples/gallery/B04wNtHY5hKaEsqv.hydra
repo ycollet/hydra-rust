@@ -1,0 +1,35 @@
+// experiment creating a function to apply a chain of functions
+applyChain = (a, t) => {
+	for (var i = 0; i < t.length; i++) {
+		const args = t[i].length > 1 ? t[i][1] : []
+		a = a[t[i][0]](...args)
+	}
+	return a
+}
+
+osc(100, 0.01, 0.8)
+	.color(-1, 1)
+	.modulateScale(noise(3), () => mouse.y / 200)
+	.out()
+
+circle = () => src(o0)
+	.mask(shape(400, 0.3, 0.001)
+		.scale(1, () => innerHeight / innerWidth))
+//
+layers = new Array(10)
+	.fill()
+	.map((_, i) => ['layer', [circle()
+		.scrollX(() => mouse.x * 0.001 * i * 0.04)
+		.rotate(() => 0.000 * i * mouse.y)
+	]])
+
+applyChain(solid(), layers)
+	.out(o1)
+
+
+
+
+
+
+
+

@@ -1,0 +1,8 @@
+//Ángel Jara
+shape(60,0.8)
+.diff(shape(60,0.79))
+.modulate(noise(2,[0.01,0.5,0.3].smooth(1),0.001))
+.scale(()=> a.fft[0]+0.5)
+.blend(o0)
+.blend(o0)
+.out()

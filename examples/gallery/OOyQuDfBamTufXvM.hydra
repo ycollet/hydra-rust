@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+noise(1, 1)
+.color(25, 1, 10)
+.mult(osc(300,.1312, .128))
+.pixelate(375, 375)
+.kaleid(13)
+.rotate(11)
+.out()

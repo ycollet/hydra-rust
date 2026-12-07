@@ -1,0 +1,4 @@
+//windows sticker peel
+
+osc(5, 0.1, 0.7).mult(shape(4)).out(o1);
+src(o0).scale(1.6).modulateRotate(osc(6.625, 0.767).brightness(0.108), 0.181).scrollX(-0.02).layer(src(o1).luma(0.046, 0)).out();

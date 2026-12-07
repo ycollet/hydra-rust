@@ -1,0 +1,6 @@
+//http:servando.teks.no
+noise(3,0.1,0.2).thresh(0.05)
+  //.pixelate(18,18)
+.posterize(2)
+//.colorama(0.65)
+.out()

@@ -1,0 +1,12 @@
+voronoi(8.589, 0.52)
+	.mult(osc(19.237, 0.056, () => Math.sin(time) * 1.558)
+		.saturate(3)
+		.kaleid(351.326))
+	.modulate(o0, 0.775)
+	.add(o0, 0.422)
+	.scrollY(-0.01)
+	.scale(0.424)
+	.modulate(voronoi(12.933, 0.302), 0.007)
+	.luma(0.333)
+	.out();
+speed = 0.027;

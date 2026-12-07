@@ -1,0 +1,33 @@
+//Hydra inside p5 inside Hydra
+//by: ritchse
+//github.com/ritchse
+//日本語: instagram.com/ritchse_jp
+
+p1 = new P5({mode: 'WEBGL'})
+
+s0.init({src: p1.canvas})
+p1.hide()
+
+osc(Math.PI*4,.1,2).modulate(noise(5))
+  	.layer(src(s0).invert().hue(.1))
+	.luma(.37).saturate(1.2)
+  	.out()
+
+hc = document.getElementById('hydra-canvas')
+hg = p1.createGraphics(hc.width, hc.height)
+
+p1.strokeWeight(5)
+p1.draw = () => {
+    p1.background(0, 0, 0, 0)
+    hg.clear()
+    hg.drawingContext.drawImage(hc, 0, 0, hg.width, hg.height)
+    p1.texture(hg)
+    p1.rotateX(time/3)
+  	p1.rotateY(time/2)
+  	p1.rotateZ(time/2.5)
+    p1.box(innerHeight/1.7,innerHeight/1.7)
+}
+
+
+
+

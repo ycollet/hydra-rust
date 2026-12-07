@@ -1,0 +1,18 @@
+// Fuego fatuo
+// by Son of a Panda
+// twitter: @sonofapanda_
+
+osc(7,0.3,0.2)
+.color(0.6,0.2)
+.saturate(1.6)
+.modulate(shape(3)
+.rotate(1,2)
+.modulate(noise(9)))
+.diff(src(o0))
+.kaleid(4)
+.scale(.45)
+.scrollX(.4,.2)
+.scrollY(.1,.1)
+.modulate(osc(5)
+.modulate(noise(2)))
+.out(o0)

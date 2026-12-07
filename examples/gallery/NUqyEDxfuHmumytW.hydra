@@ -1,0 +1,2 @@
+
+src(o0).saturate(1.03).modulate(osc(10,0,1).modulate(voronoi(10,0).thresh()).add(solid(1,1),-0.5),0.01).layer(gradient(2).luma(0.8)).modulate(osc(10,0).kaleid(200),0.009).modulateScale(osc(30).modulateRotate(osc(10),2).thresh(),-0.01).out(o0)

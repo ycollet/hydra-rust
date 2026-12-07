@@ -1,0 +1,3 @@
+//bry /Putre
+s0.initScreen()
+src(s0).colorama(1.01) .modulateRotate(osc(0.2,2.1,4.2)).out()

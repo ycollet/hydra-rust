@@ -1,0 +1,15 @@
+//Edits by Me
+// twitter @literalmeaning1 
+
+
+
+// by Olivia Jack
+// @_ojack_
+
+osc(20, 0.01, 4)
+	.kaleid(7,3,1)
+	.color(1,0.91,0.39).pixelate(0.0977)
+	.rotate(1, 1)
+	.modulate(o0, () => mouse.x * 0.103)
+	.scale(1,1)
+  	.out(o0)

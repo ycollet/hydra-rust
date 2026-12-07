@@ -1,0 +1,11 @@
+osc(128,-.02,0).thresh()
+.diff(
+  osc(320,.01,0)
+  .rotate(( 3.14/2,({time}) => Math.sin(time)*[-1] ))
+  .thresh((({time}) => Math.sin(time)/80))
+  .diff(o0)
+)
+// .thresh(0.6)
+  .mult(osc(20,0,[0.5,2]).saturate(0.8))
+  .add((osc(10,0.02)).modulate(o0,0.4))
+.out()

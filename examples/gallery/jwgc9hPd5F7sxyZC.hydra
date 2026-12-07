@@ -1,0 +1,10 @@
+s0.initImage("https://i.postimg.cc/Gh3PCkYZ/05.jpg")
+s1.initImage("https://i.postimg.cc/SKL74VZB/01.jpg")
+s2.initImage("https://i.postimg.cc/43vbGwLk/02.jpg")
+s3.initImage("https://i.postimg.cc/ZqPFmj7k/03.jpg")
+src(s0).mult(gradient([1, 2.5, 4])).out(o0)
+src(s1).mult(gradient(3)).out(o1)
+src(s2).mult(gradient(0.10).hue(0.3)).out(o2)
+src(s3).mult(gradient(-2)).out(o3)
+
+render()

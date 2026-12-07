@@ -1,0 +1,14 @@
+/*n.u.b.e.s.
+@luzefimero*/
+ 
+ noise(3,.3)
+.diff(osc(4,.3).color(.6,.09,.9).hue([.1,.6].smooth()).saturate(5))
+//.modulatePixelate(osc(9,.1).kaleid(9),8)
+.modulateKaleid(osc(4,.3).scale(1.1),1)
+.rotate(4,.1)
+.blend(o0,.8)
+.modulate(o0,.1)
+
+.out()
+
+speed=.2

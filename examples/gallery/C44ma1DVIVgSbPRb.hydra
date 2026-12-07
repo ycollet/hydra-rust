@@ -1,0 +1,32 @@
+(async() => {
+    // @awarua
+p5 = new P5()
+p5.noStroke()
+p5.fill(255, 50)
+p5.textSize(200)
+p5.textAlign(p5.LEFT, p5.CENTER)
+
+
+p5.draw = () => {
+  p5.clear()
+  let msg = "IF NOT NOW WHEN?"
+  let th = p5.textSize()
+  let tw = p5.textWidth(msg)
+  // let y = p5.height / 2
+  for (let y = th / 2; y < p5.height; y+= th){
+    let nx = p5.noise(y * 1000, p5.frameCount * 0.001)
+    // nx = p5.map(p5.frameCount % 1000, 0, 1000, 0, 1);
+    let ox = p5.map(nx, 0, 1, -tw, tw)
+    p5.text(`${msg}`, ox, y) 
+  }
+}
+p5.hide()
+
+let rippleAmt = Math.sin(time * 0.01)
+
+s0.init({src: p5.canvas})
+src(s0).rotate(() => p5.map(
+  Math.sin(time * 0.1), -1, 1, -p5.HALF_PI / 3, p5.HALF_PI / 3))
+  .repeat(4, 4)
+  .modulateRotate(noise(), () => (1.2 + rippleAmt) * 0.2).out()
+})().catch(err=>log(err.message,"log-error"))

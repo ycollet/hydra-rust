@@ -1,0 +1,15 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+visual_1 = () => osc(20,0.5,0.2).blend(shape(67,3,1.5)).pixelate(9000000000000000,59980)
+visual_2 = () =>noise(10,10).mult(gradient([1,3,508])).scroll(20000000,3560)
+visual_3 = () =>shape(5).add(osc(1506,15,1.5)).kaleid(80000000000000,9000)
+visual_4 = () =>voronoi(200,100).diff(osc(20,1.5,1.5)).rotate(1111111100,800)
+
+visual_1().add(src(o3)).mult(src(o1).sub(o2)).out(o0)
+visual_2().add(src(o2)).mult(src(o0).mask(o3)).out(o1)
+visual_3().add(src(o0)).mask(src(o2).blend(o3)).out(o1)
+visual_4().out(o3)
+
+
+render()

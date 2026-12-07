@@ -1,0 +1,15 @@
+// ink + bull and matador fighting in the sky
+// @nachoal2090
+s1.initVideo("https://media.giphy.com/media/42xJlYeSxV5B0XSboZ/source.mp4")
+osc([4,4,4,15,15,15,30,30,30],0,1).scrollX(0,[-0.01,0.05,0.04,-0.01,0.02]).scrollY(0,[0.04,-0.08,0.02,0.03,-0.09]).kaleid(()=>a.fft[0]*20+time).modulate(noise(3,0.2))
+.add(solid(()=>a.fft[0],0,1))
+.modulate(src(o0),0.2)
+.modulate(src(o0),0.1)
+.modulate(src(o0),0.1)
+.modulateRotate(noise(),0.5)
+.blend(src(o0),0.9)
+.blend(src(o0),0.4)
+// .luma(()=>a.fft[0]*-.1+.2)
+// .invert()?
+.blend(s1,()=>a.fft[0]*.2)
+.out()

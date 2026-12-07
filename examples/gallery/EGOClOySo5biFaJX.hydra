@@ -1,0 +1,5 @@
+
+x = fxrand()*100
+osc(x,0,3).out()
+noise().pixelate(15,30).out(o0)
+osc().color(1,0,9).out(o0)

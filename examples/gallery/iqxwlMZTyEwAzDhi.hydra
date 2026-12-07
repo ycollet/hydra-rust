@@ -1,0 +1,17 @@
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-wrap.js")
+
+s0.initVideo("https://media.giphy.com/media/AS9LIFttYzkc0/giphy.mp4")
+
+//hydraWrap.setMirror()
+
+hydraWrap.setWrap()
+//hydraWrap.setNoWrap()
+//hydraWrap.setVoid()
+
+src(o0)
+	.layer(src(s0).mask(shape(4,1,0)))
+	.scale(.5)
+	.scrollX(0.4)
+	//.blend(noise(),.2)
+	.out()

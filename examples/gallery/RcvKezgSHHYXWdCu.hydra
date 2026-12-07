@@ -1,0 +1,7 @@
+s0.initCam()
+randomArray = (l=12)=> Array.from({length: l}, Math.random);
+src(s0)
+.color(randomArray(), [0], randomArray())
+.add(src(s0).scrollX(.1).thresh())
+.blend(s0,.1)
+.out()

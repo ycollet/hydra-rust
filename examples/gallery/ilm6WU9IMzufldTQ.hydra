@@ -1,0 +1,33 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// ~botsyp-matrev
+
+
+osc(()=>7+Math.square(time*.03),.02)
+.modulateRepeat(o1)
+.modulateScale(osc(2,.4))
+.blend(o0)
+.out(o0)
+
+osc(()=>3+Math.sin(time*.25))
+.modulateRepeat(o0)
+.rotate(()=>time*.01)
+.blend(o1,.25)
+.out(o1)
+
+osc(1,.05,()=>2*Math.saw(time*.11))
+.kaleid(6,2)
+.diff(o1)
+.mult(shape(5,.9))
+.rotate(noise(5,0.5))
+.mask(src(o0).thresh(7,.1))
+.out(o2)
+
+src(o3)
+.modulateScale(noise(1,.09))
+.blend(o3)
+.layer(o2)
+.out(o3)
+
+render(o3)
+
+speed=.7

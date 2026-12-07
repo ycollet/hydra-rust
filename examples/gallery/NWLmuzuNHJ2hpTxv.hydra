@@ -1,0 +1,18 @@
+
+
+s0.initVideo("https://i.imgur.com/TqwkafL.mp4")
+s1.initImage("https://i.imgur.com/N5H7LVC.jpg")
+s2.initImage("https://i.imgur.com/gjXXkrZ.jpg")
+s3.initImage("https://i.imgur.com/gjXXkrZ.jpg")
+
+
+
+render()
+ src(s0).modulate(osc(50)).out(o0)
+ src(s1).luma (0.50).out(o1)
+ src(s2).modulatePixelate(o1,10,20).out(o2)
+ src(s3).blend(o3).modulateScale(o3).out(o3)
+
+
+
+

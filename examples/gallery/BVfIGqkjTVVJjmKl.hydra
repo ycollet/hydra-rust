@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Burning Iron
+// Mark Lei
+ 
+speed=.5
+osc(40,0.2,1).color(.5,.2,.5)
+  .modulateScale(osc(40,0,1).kaleid(10))
+  .modulateHue(o0,0.05)
+
+  .out(o0)

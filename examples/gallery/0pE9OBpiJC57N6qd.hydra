@@ -1,0 +1,117 @@
+setFunction({
+	name: 'bugeye',
+	type: 'coord',
+	inputs: [{
+		type: 'float',
+		name: 'scale',
+		default: 5
+	}, {
+		type: 'float',
+		name: 'speed',
+		default: 0.3
+	}],
+	glsl: `   vec3 color = vec3(.0);
+
+   // Scale
+   _st *= scale;
+
+   // Tile the space
+   vec2 i_st = floor(_st);
+   vec2 f_st = fract(_st);
+   float m_dist = 10.;  // minimun distance
+   vec2 m_diff;         // minimum difference 
+   for (int j=-1; j<=1; j++ ) {
+     for (int i=-1; i<=1; i++ ) {
+       vec2 neighbor = vec2(float(i),float(j));
+       vec2 p = i_st + neighbor;
+       vec2 point = fract(sin(vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))))*43758.5453);
+       point = 0.5 + 0.5*sin(time*speed + 6.2831*point);
+       vec2 diff = neighbor + point - f_st;
+       float dist = length(diff);
+       if( dist < m_dist ) {
+         m_diff = diff;
+         m_dist = dist;
+       }
+     }
+   }
+   // Use the distance from our point as the new UV coordinate
+   return m_diff + 0.5;`
+});
+setFunction({
+	name: 'manhattan',
+	type: 'src',
+	inputs: [{
+		type: 'float',
+		name: 'scale',
+		default: 5
+	}, {
+		type: 'float',
+		name: 'speed',
+		default: 0.3
+	}],
+	glsl: `   vec3 color = vec3(.0);
+
+   // Scale
+   _st *= scale;
+
+   // Tile the space
+   vec2 i_st = floor(_st);
+   vec2 f_st = fract(_st);
+   float m_dist = 10.;  // minimun distance
+   vec2 m_point;        // point with minimum dist
+   for (int j=-1; j<=1; j++ ) {
+     for (int i=-1; i<=1; i++ ) {
+       vec2 neighbor = vec2(float(i),float(j));
+       vec2 p = i_st + neighbor;
+       vec2 point = fract(sin(vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))))*43758.5453);
+       point = 0.5 + 0.5*sin(time*speed + 6.2831*point);
+       // Use manhattan distance to create more square cells
+       vec2 diff = abs(neighbor + point - f_st);
+       float dist = diff.x + diff.y;
+       if( dist < m_dist ) {
+         m_dist = dist;
+         m_point = point;
+       }
+     }
+   }
+   // Calculate color of the cell from its position
+   vec3 col = vec3(dot(m_point,vec2(.3,.6)));
+   return vec4(col, 1.0);`
+});
+setFunction({
+	name: "step",
+	type: "color",
+	inputs: [{
+		type: "float",
+		name: "steps",
+		default: "5.0"
+	}],
+	glsl: `return fract(_c0*steps);`
+});
+osc(5, 0.001, 0.2)
+	.rotate(1)
+	.add(shape(3)
+		.color(1, 0, 1)
+		.mult(osc(4, 0.01, 2)
+			.kaleid())
+		.bugeye(5, 2))
+	.modulateRotate(manhattan(5))
+	.step([4, 5, 2].fast(2))
+	.luma()
+	.saturate(0.4)
+	.hue(0.1)
+	.color(0.4, () => a.fft[3] + 0.1, 0.4)
+	.hue(0.9)
+	.diff(src(o0)
+		.saturate(1.4)
+		.scale(0.999))
+	.modulate(src(o0)
+		.bugeye(), () => a.fft[1] * a.fft[1] * 0.1 + 0.01)
+	.blend(o0, 0.097)
+	.saturate(() => a.fft[0] * 0.5 + 0.7).modulateScale(osc().rotate(2),0.1)
+	.add(shape(40, 0.5, () => a.fft[2])
+		.bugeye(3,)
+		.color(0.0, 0.1, 0.0)
+		.hue([0, 0.2].fast(2)))
+	.out();
+render(o0);

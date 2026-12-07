@@ -1,0 +1,5 @@
+
+osc().color(90, 10, 90).out(o0)
+shape(3).scroll(0.1,-0.3).out(o1)
+
+

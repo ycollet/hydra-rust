@@ -1,0 +1,6 @@
+noise(100, 0.6).out(o0)
+osc( [9,10,50,100,250,500].fast(10) ).out(o0)
+// gradient sequence at speeds of 1, 2 & 4
+gradient([1,2,4]).out(o0)
+// default
+osc(9,0.1,2).mult(osc(13,0.5,5)).out()

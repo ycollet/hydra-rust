@@ -1,0 +1,24 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+
+//
+shape(120,0.2,0.3)
+s0.initVideo("https://va.media.tumblr.com/tumblr_sthf7ntqZP1aytrdx_720.mp4")
+src(s0)
+
+  //.color(0.15,0.1,0.5)
+  .color(() => Math.sin(time)+1*2)
+  .rotate(() => Math.sin(time)*10)
+.modulateHue(osc(-5,-9,15.50))
+.modulateRotate(osc(-5))
+.modulatePixelate(osc(1).kaleid(49),1)
+  .modulateKaleid(osc(1).kaleid(-99),1)
+  .scale(() => Math.sin(time)+1 *1.5)
+  .modulate(noise(-2,2)).repeat(3,4)
+  .modulateRotate(noise(9,4,8))
+  .scale(01, .2) 
+  .saturate(06)
+   //.invert(2.4)
+.out(o0)
+speed=-1.20
+//bpm=90

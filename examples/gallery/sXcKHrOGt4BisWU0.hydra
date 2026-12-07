@@ -1,0 +1,13 @@
+//pixelshore by @obakegaku
+solid(0)
+	.diff(
+		gradient(.5)
+		.thresh(.65)
+		.pixelate()
+		.modulate(noise(22, .2), .05)
+		.color(0, 0.4, 1)
+		.add(src(o0)
+			.luma(.9)
+			.thresh(.16), .1))
+	.modulatePixelate(voronoi(0, .00001, 100))
+	.out(o0)

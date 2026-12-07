@@ -1,0 +1,42 @@
+// I was the one worth leaving
+// by Clara
+// twitter.com/clarabellum 
+
+bpm = 139
+osc(4, 0, 0.4)
+.mult(
+  solid(0.1, 0.2, 0.3)
+)
+.add(
+  osc(10, 0).thresh(0.1).kaleid(3).scale(0.2).add(gradient()).invert()
+)
+.rotate(Math.PI/2 + 0.2)
+.scrollX(0.5)
+.rotate(0.4)
+.scale(0.5)
+.mult(
+  solid(0.6, 0.2, 0.2)
+)
+// yeah jump around little lines
+.modulateScrollY(src(o2))
+.add(
+  // bouncy square
+  shape(4, 0.2)
+  	.scrollX([0.2, -0.2, 0.1, 0, 0.3, -0.25])
+  	.scrollY([0.1, 0, 0.3, -0.25, 0.2, -0.2, -0.05])
+, 1.1
+)
+.scrollX(0.2)
+.out(o1)
+
+osc(bpm/8, [-1, 1])
+.mult(solid(0.1, 0.1, 0.1))
+.pixelate(8, 8)
+.out(o0)
+
+osc(bpm/16, 0.5)
+.pixelate(6, 6)
+.mult(o0)
+.out(o2)
+
+render(o1)

@@ -1,0 +1,6 @@
+osc(10, 0.1, 0.5) // Oscilador para base de ruido
+  .diff(noise(3, 0.3)) // Agregamos ruido con bajo desplazamiento
+  .saturate(0) // Quitamos color para dejarlo en escala de grises
+  .contrast(1.5) // Aumentamos el contraste para una textura más marcada
+  .out()
+

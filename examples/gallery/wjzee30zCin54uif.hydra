@@ -1,0 +1,42 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+await loadScript("https://cdn.jsdelivr.net/gh/Saralunarm1/Hydra@main/audio-setup.js")
+loadSong("https://raw.githubusercontent.com/neurobotanicalnetwork/HYDRA/main/Soham_Shivoham.mp3")
+await loadScript("https://cdn.jsdelivr.net/gh/Saralunarm1/Hydra@main/keys-setup.js")
+listen = () => on.Space ? 0 : 1
+
+a.setBins(4)
+a.setSmooth(0.9)
+a.setCutoff(1)
+
+s0.initImage("https://raw.githubusercontent.com/Saralunarm1/Natalia/main/natalia%20(3).png")
+s1.initImage("https://raw.githubusercontent.com/Saralunarm1/Natalia/main/natalia%20(4).png")
+s2.initVideo("https://raw.githubusercontent.com/neurobotanicalnetwork/HYDRA/main/NBN_Shiva-Rotation-Black-BG.mp4")
+
+src(s0)
+  .modulate(noise(2.5, 0.08), () => 0.03 + a.fft[0] * 0.04)
+  .layer(
+    src(s1)
+      .modulate(noise(2.5, 0.08), () => 0.03 + a.fft[0] * 0.04)
+      .mask(
+        noise(0.6, 0.015)
+          .modulate(src(s0), 0.3)
+          .thresh(() => 0.5 + Math.sin(time * 0.05) * 0.7, 0.35)
+      )
+  )
+  .out(o1)
+
+src(o1)
+  .blend(src(o1).scale(1.025), () => 0.3 + a.fft[1] * 0.4)
+  .blend(src(o0).scale(1.004), () => 0.1 + a.fft[2] * 0.4)
+  .out(o0)
+
+src(o0)
+  .layer(
+    src(s2)
+      .scale(0.9)
+      .luma(0.08, 0.06)
+  )
+  .out(o2)
+
+render(o2)

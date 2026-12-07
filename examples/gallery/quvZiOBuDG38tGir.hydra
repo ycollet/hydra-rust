@@ -1,0 +1,12 @@
+//Asdrúbal Gomez
+
+noise(20,0.1,7)
+.rotate(30,20,-2).mask(shape(35))
+.colorama(5.5).modulateScale(o1).rotate(20,1,-5)
+.modulateScale(o1)
+.modulateScale(o0,50,)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.out(o0)

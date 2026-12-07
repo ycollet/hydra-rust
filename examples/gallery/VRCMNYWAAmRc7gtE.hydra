@@ -1,0 +1,52 @@
+//Glitchtober 2025 10.20.2025 - Repeal
+//Cam Mansanarez | @noir_mak
+
+a.setBins(6)
+a.setSmooth(0.7)
+a.setScale(5)
+a.setCutoff(2)
+//a.show()
+a.hide()
+
+//Video Sources
+s0.initVideo("https://litter.catbox.moe/2rkss6fa0y7tcwau.mov") //Pixel Glitch
+s1.initImage("https://litter.catbox.moe/syxgkdyp88bo2new.png") //Beautiful
+s2.initImage("https://litter.catbox.moe/m0d761k507a3c1es.png") //Broken
+
+// === Flicker Functions ===
+// slower image flicker (Beautiful ↔ Broken)
+let imageFlicker = () => 0.5 + 0.5 * Math.sin(time * 1)
+// faster glitch flicker (for o0 interaction)
+let glitchFlicker = () => 0.5 + 0.5 * Math.sin(time * 3 + Math.PI / 2) // offset phase
+
+// === Pixel Glitch Base ===
+src(s0)
+  .pixelate(() => 150 + a.fft[1] * 80 * Math.sin(time * 3),
+             () => 150 + a.fft[1] * 80 * Math.cos(time * 2.5))
+  .modulate(o0, 0.25)
+  .out(o0)
+
+// === Alternating Still Images (Beautiful ↔ Broken) ===
+src(s1)
+  .invert()
+  .blend(
+    src(s2)
+      .scrollX([0, 0.01, -0.02, 0.015, 0].smooth().fast(1))
+      .scrollY([0, 0.005, -0.01, 0.02, 0].smooth().fast(0.7))
+      .scale([1, 1.01, 0.99, 1.02, 1].smooth().fast(0.9)),
+    () => imageFlicker()
+  )
+  .rotate(Math.PI/2)
+  .out(o1)
+
+// === Final Video Mix ===
+src(o0)
+  .blend(
+    src(o1),
+    () => glitchFlicker() // flicker between o0 & image layer at a different phase
+  )
+  .modulatePixelate(noise(3).rotate( () => Math.sin(time * 0.3)).pixelate(8, 8),() => 512 + a.fft[0] * 512,8)
+  .scale(() => 1 + a.fft[2] * 0.2)
+  .out(o2)
+
+render(o2)

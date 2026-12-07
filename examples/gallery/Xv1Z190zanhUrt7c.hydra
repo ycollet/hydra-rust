@@ -1,0 +1,15 @@
+// nervousdata
+
+s0.initScreen(2);
+
+type = () => src(s0).scale(1.5)
+  .modulateRotate(osc(20,0.1).pixelate(8,1),0.2)
+crush = () => src(s0).scale(10).saturate(0).invert(1).mask(noise(50,0.1).thresh(0.1))
+
+type().blend(type().mult(type().scale(2)
+             .modulateScrollY(osc(4,0.1).pixelate(14,1),2),1),4)
+.modulateScale(crush(),8)
+.layer(src(o0).scrollX(0.001)
+       .mask(shape(2,0.7).scrollY(1,0.1).rotate(4))
+       .hue(0.1)).saturate(1.02)
+.out(o0);

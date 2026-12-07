@@ -1,0 +1,12 @@
+//JYC
+
+noise()
+  .mult(osc(3,0.1,1))
+  .scrollY(1,0.25)
+  .pixelate([100,40,20,70].fast(1))
+  .scale(() => Math.sin(time*0.5)*2+1)
+    .modulateRotate(src(o0).scale(0.5),0.125)
+    .diff(src(o0).rotate([-0.5,0.5].fast(1)))
+  .modulate(noise(5).add(gradient(), -1))
+  .kaleid(4)
+  .out(o0)

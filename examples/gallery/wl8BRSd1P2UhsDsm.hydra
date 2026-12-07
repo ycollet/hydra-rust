@@ -1,0 +1,18 @@
+(async() => {
+    //synapse
+
+osc(20, 0.2, 0.2).mult(osc(10).diff(noise(12))).out(o2)
+
+noise(1, 0.1).mult(osc(60)).out(o1)
+
+noise(3, 0, 1)
+	.modulate(src(o2).modulateKaleid(osc(20).rotate(Math.PI / 4)))
+	.modulate(src(o1).modulate(osc(20).rotate(Math.PI / 2)))
+	.color(0.1,0.8,2.5)
+	.pixelate(180,40)
+	.diff(src(o2).rotate(Math.PI/2))
+	.out()
+
+render(o0)
+
+})().catch(err=>log(err.message,"log-error"))

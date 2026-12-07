@@ -1,0 +1,5 @@
+osc(50,0.1,10).diff(osc(10,0.2,15).rotate(180)).modulate(osc(10,0.25,10))
+  .modulate(osc(20,0.1,10).rotate(180)).color(5,1,5)
+.modulateRepeat(osc(10,0.05,10).scale(1))
+.modulate(noise(1,0.2).diff(osc(500,0.05,10).rotate(180).scale(0.5).luma(0.45,0.5)).color(1,1,1))
+.out()

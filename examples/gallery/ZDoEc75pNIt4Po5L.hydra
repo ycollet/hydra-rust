@@ -1,0 +1,9 @@
+
+voronoi(350,0.15)
+  	.modulateScale(osc(8).rotate(Math.sin(time)),.5)
+  	.thresh(0.8)
+	.modulateRotate(osc(0.5),50)
+	.thresh(1)
+  	.diff(src(o0).scale(1.8))
+	.modulateScale(osc(2).modulateRotate(o0,.74))
+	.out()

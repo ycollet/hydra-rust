@@ -1,0 +1,26 @@
+
+
+solid(0).out(o1)
+render(o1)
+
+solid(0).out(o0)
+render(o0)
+
+
+
+
+
+
+
+
+osc(10, 0.1).out(o0)
+
+
+shape(2).modulate(o0).out(o1)
+
+
+
+
+
+
+

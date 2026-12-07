@@ -1,0 +1,18 @@
+osc(12.386, 0.033, 200.363)
+	.color(() => mouse.y / 2472.245, 0.453, 1.477)
+	.rotate(-0.303)
+	.mult(osc(14.725, -0.138, 198.171)
+		.color(0.677, 0.064, 0.771)
+		.modulate(noise(() => mouse.y * 0, 0.017))
+		.rotate(0.381))
+	.posterize(() => 3.158 + mouse.x / 400)
+	.modulateScale(o1, () => -mouse.y * 0.005, 0.029)
+	.out(o1);
+// .scrollX(0.5,1e-2)
+// .modulateScrollX(o1,()=>mouse.x*8e-5, .2)
+src(o0)
+	.modulateHue(src(o0)
+		.scale(0.223), 3.774)
+	.layer(src(o1)
+		.luma(0.184, .1))
+	.out();

@@ -1,0 +1,8 @@
+
+//Flash
+//by Lorenzo Bove
+ osc(10, 1,1)
+   .add(noise(1, 4).color(20, 10)).pixelate(1000,10)
+   .diff(osc(5).colorama(30)).kaleid(2).rotate(100,1)
+   .modulate(shape(5,0.2,0.6).kaleid(10).repeat(3,3),5)
+   .kaleid(4).out()

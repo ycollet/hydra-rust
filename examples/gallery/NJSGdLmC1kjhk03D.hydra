@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(10).out(o0)
+
+shape(3).out(o1)
+
+src(o0).diff(o1).rotate(0, 0.1).color(-2, 1).colorama(). out(o2)
+
+render(o2)

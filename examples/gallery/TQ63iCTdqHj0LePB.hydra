@@ -1,0 +1,51 @@
+
+
+
+
+a.setBins(4)
+a.show()
+//console.log(a.fft[1])
+a.setCutoff(2)
+
+// p5 
+p = new P5()
+p.draw = () => {
+  	p.clear()
+    p.fill(400 * a.fft[0])
+  	p.textSize(100)
+    p.text('D A N C E ? ', p.width/2 - p.width*0.1, p.height * a.fft[2] * 1.5)
+    p.text('zoomies', p.width * a.fft[2] * 1.2, p.height*0.9)
+}
+p.hide()
+s0.init({src:p.canvas})
+
+
+// shappeeee
+shape(
+  () => Math.max(Math.round(20 * a.fft[0]), 3),
+  () => 0.2 * a.fft[3],
+  0.1
+  )
+	.repeatX(() => (a.fft[1] * 10))
+	.repeatY(() => (a.fft[3] * 10))
+
+
+//module p5
+
+  .layer(src(s0).modulate(osc(() => 50 * a.fft[3])))
+  .out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,8 @@
+a.show()
+osc(30, 0.01)
+  .color(
+    () => a.fft[0] * 4,  // R: bajos
+    () => a.fft[1] * 4,  // G: medios
+    () => a.fft[0] * 4   // B: agudos
+  )
+  .out()

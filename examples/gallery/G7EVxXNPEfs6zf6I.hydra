@@ -1,0 +1,17 @@
+// 1. Iniciamos el audio y dividimos las frecuencias
+a.show() 
+a.setBins(4)
+
+// 2. Definimos el flujo visual
+osc(10, 0.05, 0.8) // Base de color y movimiento
+  .modulate(noise(3, 0.1)) // Crea la textura de "humo" u orgánica[span_0](start_span)[span_0](end_span)
+  .modulate(o0, () => a.fft[0] * 0.05) // El bajo de la música hace que el humo vibre[span_1](start_span)[span_1](end_span)
+  .blend(
+    shape(4, () => a.fft[1] * 0.5 + 0.1, 0.5) // Formas suaves que aparecen con los medios
+    .color(0.6, 0.1, 0.9) // Tono Violeta
+    .luma(0.2)
+  )
+  .color(0.9, 0.8, 0.2) // Tono Amarillo
+  .contrast(1.2)
+  .brightness(() => a.fft[0] * -0.2) // El negro aumenta con los golpes de sonido (bajos)
+  .out(o0)

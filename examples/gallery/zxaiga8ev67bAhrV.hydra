@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+osc(98, 0.5, 6.895)
+  .rotate(0.251, 0.1)
+  .color(0.495, 0.8, 1.331)
+  .luma(0.157, .7)
+  .thresh(0.239)
+  .rotate(65.483, 8.326)
+  .kaleid(11.716)
+  .scrollX(8)
+  .color(0.418, 0.165, 1.692)
+  .repeatX(0.491)
+  .repeatY(2.867)
+  .rotate(95.132, 6)
+  .out()
+

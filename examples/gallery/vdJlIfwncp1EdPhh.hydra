@@ -1,0 +1,11 @@
+//Pixel sort
+//@ferdoropeza
+ 
+s0.initCam()
+
+src(o0).colorama(-0.47).hue(-0.04)
+.mult(s0).blend(o0,0.29)
+.contrast(1.05).saturate(2.9).add(o0,0.50).luma(0.25,0.01)
+.pixelate(1000,990)
+.scrollY(-0.0005,-0.000007)
+.out()

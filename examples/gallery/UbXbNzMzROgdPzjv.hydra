@@ -1,0 +1,6 @@
+voronoi(8,2,10)
+.modulateRotate(10)
+.repeat(200)
+.scale(200)
+.out()
+

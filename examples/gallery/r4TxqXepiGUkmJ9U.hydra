@@ -1,0 +1,18 @@
+//Cover
+//Eme
+
+speed = 1;
+shape(20)
+.color(0.5,0.5,() => Math.random())
+.colorama()
+.hue()
+  .modulate(noise(3, 1))
+  .scale(1, 0.5)
+  .scrollX(() => -0.5 + mouse.x * 0.0008)
+  .scrollY(() => 0.2 - mouse.y * 0.0004)
+//   .repeat(2, 2, [0,0.5].smooth())
+  .out();
+
+solid([0.3,0.4].fast(5)).add(o0).diff(o1).out(o1);
+
+render(o1);

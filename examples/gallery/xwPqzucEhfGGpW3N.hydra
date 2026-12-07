@@ -1,0 +1,10 @@
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-screen.js")
+
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-color.js")
+
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+

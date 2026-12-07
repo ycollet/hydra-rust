@@ -1,0 +1,10 @@
+/*<meta content=" movement , scores , scripts, computer, programming, bodies" name="keywords">
+<meta content="live coding web performance" name="description">
+<meta name="author" content="Joana Chicau">
+<title> choreo-graphic-coding </title>*/
+
+
+src(s0)
+.add(shape(2).color(1,1,1).scale(0.006).rotate(-1)).rotate( 360, 30)
+.modulate(noise(()=> a.fft[1]*10 +0.01).scale(5,0.1))
+.out()

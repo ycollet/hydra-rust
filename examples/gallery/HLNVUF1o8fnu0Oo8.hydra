@@ -1,0 +1,10 @@
+
+//instagram.com/fr.oba
+
+osc(60,-0.55,2).diff(osc(9,0.09).rotate(Math.PI/2))
+.modulateScale(noise(13,0.1).modulateScale(osc(14).rotate(()=>Math.sin(time/2))),0.6)
+.color(5,2.2,6)
+.add(src(o0).modulate(o0,.003),.01)
+.modulateScale(osc(2),-0.02)
+.invert().brightness(0.1).contrast(1.2)
+  .out()

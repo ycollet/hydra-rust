@@ -1,0 +1,12 @@
+// audio syncing -------------------------
+
+bpm = 72 // change 
+a.show(); // show fft audio bands (Right Bottom)
+// a.hide();
+// ()-> ()=>a.fft[0]
+// ---------------------------------------
+
+osc(60, 0.1, [0, 1.5].offset(0.3))
+	.add(shape([3., 10, 5., 7.].offset(0.3)
+		.fast(2)))
+	.out(o0)

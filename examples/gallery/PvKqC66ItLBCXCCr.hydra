@@ -1,0 +1,4 @@
+osc().layer(src(o1).thresh(0).sub(src(o2).luma().mask(src(o3).colorama(1/4)))).out()
+noise().layer(src(o2).thresh(0).sub(src(o3).luma().mask(src(o0).colorama(1/4)))).out(o1)
+gradient().layer(src(o3).thresh(0).sub(src(o0).luma().mask(src(o1).colorama(1/4)))).out(o2)
+voronoi().layer(src(o0).thresh(0).sub(src(o1).luma().mask(src(o2).colorama(1/4)))).out(o3)

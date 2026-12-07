@@ -1,0 +1,8 @@
+//cymatist
+shape(()=>4,0.9,0.1).repeat(()=>50*Math.sin(time*0.001),()=>50*Math.cos(time*0.002)).modulate(noise(5,0.08,0))
+.mult(osc(2,0.1,30),0.8)
+.scrollY(0.1,0.04)
+.scale(1,()=>2 + 3*Math.sin(time*0.05),1)
+.invert()
+.blend(o0,0.99)
+.out()

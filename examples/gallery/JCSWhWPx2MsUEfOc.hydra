@@ -1,0 +1,5 @@
+shape(32,.75)
+.mult(osc(30,-0.15,0.5).modulate(noise(3,2)).rotate(0.1, 1.))
+.posterize([5,10,2,9,1].fast(1.15).smooth(10,.5))
+.mult(gradient(1,.5))
+.out()

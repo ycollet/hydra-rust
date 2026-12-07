@@ -1,0 +1,28 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//port
+// sweet surrender
+//by Lucas Jaramillo
+//http://instagram.com/picturebones
+
+s0.initImage("https://cdn.prod.website-files.com/6283648ad9f7c4fb64df4f8e/6368ea4677c48f25511d426c_Header%20Starling%20singing.jpg")
+s1.initImage("https://static-ca-cdn.eporner.com/gallery/Rp/3Y/yvC2wPG3YRp/603423-tasteful-nude.jpg")
+speed = 1
+
+voronoi(25,1,[1,2].ease().fast(0.2))
+
+.modulate(noise([0.2,5].fast(0.05).smooth()),0.1).colorama(5)
+.posterize([2,22].offset(2).fast(0.3).smooth(10),0.2)
+.diff(s0)
+.saturate(0.2)
+.diff(voronoi(3).shift(0.6))
+.modulate(s0,0.05)
+
+.modulateKaleid(osc(1,0.3,2),16)
+.mult(s1)
+.modulateRotate(voronoi(10))
+.modulateRotate(s1)
+.modulate(s0,0.7)
+
+    .out(o0)
+
+

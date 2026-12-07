@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+osc(1,2,5)// es una fncion de oscilacion
+  .mask(shape(3,0.6,1)) // mask es una funcion de fusion de mascara 
+  .modulateRotate(shape(3,0.4,1)) // modulateRotate hace,girar lo modulado 
+  .modulateRotate(shape(3,0.6,1.7))// modulateRotate hace,girar lo modulado 
+  .modulateRotate(shape(3,0.6,1))// es un funcion de modulacion de modulateRotate hace lo modulado 
+  .scale(2)//la escala es el tamaño
+  .add(shape(2,0.3,1)//add es una funcion que añade una fuente al plano
+  .color(0.7,2,4,0.3))//es un una fucion que cambia el color,R(ROJO)G(VERDE)B(AZUL).
+  .rotate(2,4,4)//rotate hace girar la fuente
+  .out()//es el modificador para sacar todo lo hecho

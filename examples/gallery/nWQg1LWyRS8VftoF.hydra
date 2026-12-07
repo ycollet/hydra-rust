@@ -1,0 +1,2 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(22, 0.011, 0.416).rotate(40.293).pixelate(440.12, 181.964).kaleid(15).saturate(0.979).hue(0.635).out();

@@ -1,0 +1,18 @@
+//Ángel Jara
+osc(20,0.1)
+.modulateScale(osc(10).rotate(Math.PI/2),2).thresh()
+.diff(osc().modulateScale(osc(10).rotate(Math.PI/2),2).thresh().rotate(Math.PI/2))
+.scale(0.5)
+.kaleid(4)
+.pixelate(100,100)
+.mask(shape(4))
+.out(o1)
+
+src(o0)
+.scrollX(()=>Math.sin(time)/120) 
+.scrollY(()=>Math.sin(time)/60) 
+.layer(o1)
+.color(1,()=>Math.sin(time),0)
+.out()
+
+speed = 0.2

@@ -1,0 +1,19 @@
+p1=new P5({mode:"WEBGL"})
+p1.hide()
+s0.init({src:p1.canvas})
+src(s0).modulate(noise(3),0.03).out()
+
+p1.draw=()=>{
+  p1.background(0)
+  p1.rotateY(time)
+  p1.rotateX(time/2)
+  p1.normalMaterial()
+  for(let i = 0; i < 16; i++) {
+    p1.push()
+    p1.rotateZ(i/8*Math.PI)
+    p1.translate(400,0,0)
+    p1.rotateX(time*(i+1)/8)
+    p1.box(100)
+    p1.pop()
+  }
+}

@@ -1,0 +1,7 @@
+
+
+osc(40,0,1.5).mult(osc(60,-0.1)).add(osc(30,-.1)).modulateRotate(shape(99,0,1).repeat(8,8).add(noise(9,0),.3)).mult(noise(12,-0.5).luma().thresh(0,.9)).scale(1,9/16).hue(0.5).out(o0)
+src(o0).pixelate(128, 320).blend(o0).mult(o0).posterize().hue(-4).diff(shape(3)).out(o1)
+osc(40, 0.1, Math.PI/2).r(115).rotate(.2).kaleid(33).mask(o1).pixelate(160,160).out(o2)
+src(o2).diff(o1).out(o3)
+render()

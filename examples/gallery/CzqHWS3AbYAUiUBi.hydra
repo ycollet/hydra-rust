@@ -1,0 +1,8 @@
+//Por @Eph3mme
+
+shape([3,0.2],0.2).modulateKaleid(osc(5))
+.color(0.3, 0.7, 0.8)
+.repeatX(4)
+
+
+.out()

@@ -1,0 +1,23 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+s0.initCam()
+
+s1.initImage("https://64.media.tumblr.com/4313817d3272eeb8e9821e3a4391fbff/4e2056117de9b57c-4f/s1280x1920/6f1745d48f97f15deaa8ad4e1bd7783b3877d7e6.pnj")
+
+src(s1)
+	.scale(() => 10*cc[6])
+	.out(o0)
+
+src(o0)
+  .scale(() => cc[7])
+  .luma(() => cc[4])
+  .mask(shape(4,() =>cc[8],0.01))
+  .out(o1)
+
+
+src(s0)
+	.saturate(()=>cc[1]*5)
+	.mult(o1, () => 1 - cc[5])
+    .out(o2)
+
+render(o2)

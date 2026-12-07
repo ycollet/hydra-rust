@@ -1,0 +1,23 @@
+// Junct.ions
+// By @esterpar_ia
+// www.instagram.com//border.sollie
+ 
+ shape(2)
+.repeatY(15)
+.rotate(Math.PI/2)
+.color(() => Math.sin(time)*1.5)
+.modulateRotate(noise(()=> Math.sin(time)*0.2))
+.blend(
+    shape(2)
+   .repeatY(15)
+   .color(() => Math.sin(time)*1.5)
+   .modulateRotate(noise(()=> Math.cos(time)*0.2))
+ )
+.colorama(()=>mouse.x *0.00082).posterize(200)
+.modulateScale(noise(()=>Math.sin(time)/40))
+
+
+
+ 
+
+.out()

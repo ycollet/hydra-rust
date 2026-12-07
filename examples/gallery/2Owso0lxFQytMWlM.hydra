@@ -1,0 +1,2 @@
+// by Olivia Jack
+osc(8.952, 0.03, 1.7).mult(osc(20, 0.002, 0).rotate(1.365)).blend(o0, 0.037).modulateScale(osc(7.182, 0.571), -0.03).scale(0.10, () => 0.449 + 0.008 * Math.sin(0.015 * time)).out(o0);

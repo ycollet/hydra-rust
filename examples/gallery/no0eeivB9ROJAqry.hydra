@@ -1,0 +1,3 @@
+(async() => {
+    voronoi(58,02,73).scale(89,35,61).brightness(21,54,87).out()
+})().catch(err=>log(err.message,"log-error"))

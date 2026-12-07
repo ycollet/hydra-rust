@@ -1,0 +1,6 @@
+// Octopus Moire
+// by Steve Angstrom
+osc(18.441).rotate(({time}) => time % 268.487).modulateRotate(osc(1, 0.645, 0).kaleid(15).scale(0.5), 18.153, 0.081).out(o1);
+osc(80).modulateRotate(osc(0.29, 0.027)).diff(o1).out(o2);
+gradient([1, 2, 3]).mask(o2).colorama([0.782, 0.224, 0, 0.778, 1.653]).modulateRotate(osc(-1.121, -0.5, 0.1), -12, 0.254).brightness(0.421).invert().out(o3);
+render(o3);

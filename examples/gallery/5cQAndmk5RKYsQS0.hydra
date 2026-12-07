@@ -1,0 +1,19 @@
+// FLORENCIA @_FLORTNITE
+// 2025-04-15
+// Edited from the base code provided by the plugin creator.
+// Cant't think of a name for these things so today's date will do
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-color.js")
+
+await import("https://emptyfla.sh/bitfolly/bundle-global.js")
+window.bitfolly = window.bitfolly || new Bitfolly(() => a.fft)
+bitfolly.update("Math.tan(x|y^t/10)*1.25")
+s0.init({
+    src: bitfolly.canvas
+})
+src(s0)
+	.diff(src(o0).scale(2))
+	.luma(0.2)
+	.colorama([0.005,0.33,0.66,1.0].fast(0.125))
+	.kaleid(2)
+    .out()

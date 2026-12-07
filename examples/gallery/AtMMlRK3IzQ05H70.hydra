@@ -1,0 +1,10 @@
+speed=2
+shape(200,0.6,0.1).repeat(2,1)
+  .modulateScrollY(noise(0.7),0.3)
+  .diff(shape(60,0.5,0.2).repeat(2,1).modulateScrollY(noise(0.9,0.13),0.2))
+  .diff(shape(60,0.4,0.3).repeat(2,1).modulateScrollY(noise(1.2,0.15),0.25))
+.kaleid(3)
+.modulateRotate(shape(60,0.4,0.6),1)
+.modulateRotate(shape(60,0.1,0.74),2)
+.modulateScale(noise(1.1),0.13)
+  .out()

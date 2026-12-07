@@ -1,0 +1,8 @@
+a.show()
+a.setSmooth(0.3)
+osc(10, 4, 58)
+  .color(1,0.1,1120)
+  .rotate(60,4)
+  .kaleid(()=>10+ a.fft[0]*1)
+  .repeat(-30)
+  .out()

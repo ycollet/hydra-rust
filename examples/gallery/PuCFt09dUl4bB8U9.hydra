@@ -1,0 +1,12 @@
+osc(30, 0.05)
+	.luma(0.5, 0.75)
+    .rotate(Math.PI/4)
+    .modulate(o1)
+	.repeatY(20)
+	.color(1, 0.4, 3)
+	.out()
+
+voronoi(3, 2)
+	.kaleid()
+	.modulateRotate(o0)
+	.out(o1)

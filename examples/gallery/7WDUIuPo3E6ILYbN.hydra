@@ -1,0 +1,4 @@
+// Really Love
+// by Abhinay Khoparzi
+// http://khoparzi.com
+osc(36.155, -0.022, 0.878).pixelate(50).kaleid(() => Math.sin(time / 6.148) * 9 + 3).rotate(0, 0.064).modulateRotate(shape(3).scale(() => Math.cos(time) * 2).rotate(0, -0.25)).diff(src(o0).brightness(0.461)).out();

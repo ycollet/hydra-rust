@@ -1,0 +1,14 @@
+(async() => {
+    
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initCam()
+
+
+  src(o0)
+  .layer(
+  	src(s0).repeat().invert().luma().mult(osc(10, -.1, 0.8))
+  )
+  //.luma(.2)
+  .out()
+})().catch(err=>log(err.message,"log-error"))

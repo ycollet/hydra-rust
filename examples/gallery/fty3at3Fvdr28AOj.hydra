@@ -1,0 +1,1 @@
+voronoi(-5, 8, 10).add(osc(250)).kaleid(21).blend(osc(780)).diff(noise(5)).layer(osc(1000, 0.1, 56).mask(shape(5))).mask(osc(897.367, -0, 5, 25)).scrollX(5, 0.125, 5, 0.385).mask(solid(40, 0, 5, 78)).blend(gradient(13.102)).modulate(voronoi(1)).diff(voronoi(1).mult(gradient(-1).luma(0.125))).out(o0);

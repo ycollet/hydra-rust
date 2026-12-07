@@ -1,0 +1,21 @@
+
+p5 = new P5
+s0.init({src:p5.canvas})
+p5.hide()
+
+p5.ellipse(100,100,100)
+p5.ellipse(200,100,100)
+p5.textSize(200)
+p5.fill("white")
+p5.text("hi",130,300)
+
+
+gradient(1).repeat(4)
+  .diff(osc(5,0.2,1))
+  .rotate(1,3)
+  .kaleid(15)
+  .scrollX(()=>Math.sin(time))
+  .mult(shape(5,0.8))
+  .rotate(()=>Math.cos(time))
+  //.blend(voronoi(8,2))
+  .layer(src(s0).modulate(noise(),0.03).kaleid()).out(o0)

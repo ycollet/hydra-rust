@@ -1,0 +1,11 @@
+//work by: Llibert Espuny @llibeeert 
+//work made during BOTCAMP 2025 @eufonic.fest
+//contact me llibeeert@gmail.com/@llibeeert(instagram)      
+
+shape(3).modulate(noise(3),()=>a.fft[0]).colorama(1).out(o1) //base(triangle)
+shape(4,0.5,0).scale(0.4,1).scrollY(0.08).add(shape(4,0.5,0).scale(1,0.2)).modulate(noise(3),()=>a.fft[0]).color(1).out(o2) //creu animada
+shape(4,0.5,0).scale(0.4,1).scrollY(0.08).add(shape(4,0.5,0).scale(1,0.2)).out(o3) //creu estatica
+
+render(o2)
+
+//()=>a.fft[0]/8 (sound function)

@@ -1,0 +1,23 @@
+// Acid House
+//@estepar_ia
+//www.instagram.com/border.sollie
+
+ 	voronoi(.1,.5, ()=>Math.sin(time)).modulateKaleid(osc()).kaleid(9)
+	.diff(
+    	gradient(()=>Math.sin(time)*.00005)
+    )
+.scrollX(0,-.2).scrollX(0,.1)
+.pixelate(1000,1000)
+.modulateRotate(osc(10,.02)).kaleid(2)
+	
+      .kaleid(2)
+	.modulateRepeat(osc(5,0,3))
+	.repeatY(2).modulate(osc(100,.05))
+    .layer(
+    	src(s0)
+    )
+.posterize(3).modulateScrollY(osc(2,.2),.7)
+
+
+
+.out()

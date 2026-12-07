@@ -1,0 +1,7 @@
+s0.initVideo("https://abigailfuentesp.github.io/abigailfuentesp/docs/vid/grimes.mp4")
+src(s0)
+.scrollY(2)
+.scrollY(() => (a.fft[0]*0),0.15)
+.diff(src(o0).rotate([0,0]))
+.modulateHue(src(o0).scale(-8.2),5)
+ .out()

@@ -1,0 +1,5 @@
+
+
+//sh4d
+
+voronoi() .color(6, 4, 4.5) .kaleid(20) .repeat(3.5, 3.0, 3.0, 3.0) .rotate(3, -1) .pixelate(60, 50)  .out()

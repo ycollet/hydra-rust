@@ -1,0 +1,9 @@
+// remix flor de fuego
+solid(0.5,0.1,1)
+.diff(
+  src(o0).modulate(
+    osc(6,0,1.5).brightness(-.5).modulate(voronoi(5,0.1,1).sub(gradient()),1)
+  ,0.02))
+.add(src(o0).scrollY(-0.001),0.3)
+.layer(shape(4).r().color(0.3,0.2,1))
+.out()

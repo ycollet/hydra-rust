@@ -1,0 +1,13 @@
+//flordefuego
+s0.initImage('https://i.ibb.co/gT3n9GL/image.png')
+
+src(o0)
+.repeat(1,0.999).colorama(-0.001).modulate(o0,0.001)
+.scale(1.001).rotate(0.001).shift(-0.01,0,-0.01,0.9)
+.layer(src(s0).scale(1,0.95).saturate(3).contrast(1.2)
+.modulateScale(osc(10,0).thresh(),0.5).luma(0.7))
+//.modulate(noise(3,0.3).pixelate(120,100),0.01)
+//.modulate(src(o0).scale(1.5),-0.01))
+.out()
+
+

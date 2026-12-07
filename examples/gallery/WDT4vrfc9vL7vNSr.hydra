@@ -1,0 +1,28 @@
+s0.initImage("https://i.ibb.co/k6DJ7TJ/190120-dusseldorf-tile-3.jpg")
+
+s=()=>src(s0)
+
+d=0.001
+solid(1,1,1).diff(
+  src(o0).modulate(
+    osc(6,0,1.5).modulate(
+      noise(6,0.03).pixelate(16,16).sub(gradient()),1).brightness(-.5)
+  ,0.007))
+.mult(src(o0).scroll(0.00,d)
+.add(src(o0).scroll(0.00,-d))
+.add(src(o0).scroll(d,0.00))
+.add(src(o0).scroll(-d,0.00))
+.color(.5,.5,.5).add(src(o0))
+.color(1/3,1/3,1/3).contrast(2)
+,.7)
+  .layer(
+  src(s0).contrast(1.25).scale(.6).mask(shape(4,0.6,1e-6))
+  .modulateScale(//gradient().pixelate(2,2).brightness(-.5).mult(
+    noise(8,.05).pixelate(8,8).brightness(1)
+    .color(.5,.5,.5).posterize(3,1)//.brightness(1))
+    ,1,0.01)
+//  ,1)
+  )
+.out()
+
+render(o0)

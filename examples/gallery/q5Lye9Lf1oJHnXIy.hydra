@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+p1 = new P5()
+speed=0.2
+osc(12, -0.03, () => p1.noise(time/1)*3).modulate(src(o0).scrollX(-0.2),.04)
+  .modulateRotate(noise(0.3),() => p1.noise(time/3)).modulateHue(src(o0).repeat(1.01,1.01).saturate(1.4).contrast(0.7).luma(0.5),200)
+.diff(osc(3, 0.1, () => p1.noise(time/7)*2).rotate(Math.PI/2)).modulateRotate(noise(0.7),() => p1.noise(time/7)*-0.3)
+.out()

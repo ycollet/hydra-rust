@@ -1,0 +1,16 @@
+// Function to smoothly cycle between 4 colors
+function rippleColor(t) {
+  let phase = (t % 12); // 12 seconds full cycle (4 colors × 3s each)
+  if(phase < 3) return [1, 0.4, 0.8];      // Pink
+  else if(phase < 6) return [0.6, 0, 1];   // Purple
+  else if(phase < 9) return [1, 1, 1];     // White
+  else return [0.8, 0.8, 0.8];             // Silver
+}
+
+// Base wave
+osc(20, 0.1, 1)
+  .modulate(
+    noise(5).rotate(time * 0.1), 0.3    // Ripple distortion
+  )
+  .color(...rippleColor(time))           // Pink, Purple, White, Silver
+  .out()

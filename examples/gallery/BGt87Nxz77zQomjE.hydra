@@ -1,0 +1,5 @@
+//by @ritchse
+solid(.4,.4,.95)
+	.add(osc(512,0).thresh()).modulateScale(osc(12,.012).rotate(Math.PI/2))
+	.diff(src(o0).rotate(Math.PI/6))
+	.out()

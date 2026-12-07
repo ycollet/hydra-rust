@@ -1,0 +1,47 @@
+bpm=120/2
+
+
+solid(0,0,0)
+  // .brightness(.4)
+  // .contrast(3)
+  // .thresh(.2)
+  // .brightness(-.3)
+  .colorama(1)
+  .hue(.5)
+  // .layer(src(s0).rotate(.3).scale(.4))
+  .scale(0.6)
+  .mask(shape(3, .4).scale(1))
+  // .mult(solid(0,1,1))
+  .add(solid(.02,.02,.02))
+  .rotate(0, .3)
+  .scrollY(.08, 0)
+  .add(noise(100, 1)
+      .thresh(.9))
+  .layer(solid(.1,.1,.4)
+       .mask(shape(100)
+       // .invert(1)
+      // .scrollX(.3)
+       // .scrollY(.3)
+             .modulate(noise(10))
+             .scale(3)
+      ))
+  .add(src(o3)
+       // .modulateRotate(noise(1), .1)
+       .hue([-.02, .02].ease("easeInOutCubic").fast(.1))
+       // .brightness(-.03)
+       .scrollY(-.01)
+       .mask(shape(4, .98, 0))
+       , .93)
+  .scale([0.97].ease("easeInOutCubic")
+        )
+  // .modulate(voronoi(10, 5))
+  // .scale()
+.out(o3)
+
+// i now see how hydra is much better than raw shader, but i think we need to generate
+// the base image using a toy with uniforms, then the modulation would triggles down
+// the visuals. Need to look if the canvas from the shader iframe can be used as
+          // an hydra source
+render(o3)
+// one hap per cursor. now its more nooodles
+// we're not eatng well tonight. ok, that's better 🍽️🪑

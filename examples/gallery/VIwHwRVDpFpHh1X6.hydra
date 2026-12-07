@@ -1,0 +1,15 @@
+(async() => {
+    // Mahalia H-R
+// IG: @mm_hr_
+shape(() => Math.sin(time) + 0.042 * 0.808)
+	.rotate(() => (Math.PI * mouse.x) / 136.124)
+	.repeatX(5.288)
+	.repeatY(() => Math.sin(time) * 7.247)
+	.scale(() => Math.PI / 7.965)
+	.blend(src(o0).color(0.768, 0.749, 0.009))
+	.modulate(osc(20, 0.595, 0.562))
+	.kaleid(0.295)
+	.out(o0)
+render(o0)
+
+})().catch(err=>log(err.message,"log-error"))

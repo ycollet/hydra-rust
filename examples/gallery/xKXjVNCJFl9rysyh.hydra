@@ -1,0 +1,2 @@
+osc (300,0.01,1) .modulate (o1) .out (o0)
+osc (4,0,04,1).rotate(1).diff(noise(2,0.04)) .out (o1)

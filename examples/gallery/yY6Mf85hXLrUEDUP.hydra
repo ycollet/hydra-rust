@@ -1,0 +1,4 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Title: Coloured Star Oscillator
+// By Jean Phillippe - La Pampa - jeanphillippe.com @jeanphilb
+osc(60,0,1).modulate(noise(1),()=>a.fft[0]).kaleid(5).rotate(55).out(o0)

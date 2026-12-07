@@ -1,0 +1,10 @@
+//flor de fuego
+
+osc(10,0.1,2)
+.diff(osc(10).rotate().modulate(noise(3)).modulate(osc(30)))
+.diff(osc(10).modulateScale(osc(10)),-0.5)
+.saturate(0.5)
+.hue(0.5)
+.modulate(src(o0).mask(shape(200,1.5,0.5)
+.scale(0.5,0.5).modulate(noise(1))),[0.5,0.1].smooth())
+.out()

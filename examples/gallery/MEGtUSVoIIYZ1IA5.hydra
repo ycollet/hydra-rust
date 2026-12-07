@@ -1,0 +1,9 @@
+pi = Math.PI
+osc(pi*8).diff(osc(pi*16).rotate(pi/4))
+	.sub(src(o0).rotate(),1)
+  	.pixelate(2**7,2**7).modulate(noise(1),.1)
+	.scrollX(.01).mask(osc(pi*8).modulate(osc(pi*8).rotate(pi/4)))
+	.modulate(o0,.02).colorama(.01)
+	.out()
+//ritchse
+//github.com/ritchse

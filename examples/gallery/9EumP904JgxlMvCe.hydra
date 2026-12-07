@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Nelson Vera
+// twitter: @nel_sonologia
+
+osc(1,-0.5, 1).color(-1.8, -1.5, -1.5).blend(o0).rotate(-0.5, -0.5).modulate(shape(9).rotate(0.9, 0.5).scale(5).repeatX(2, 2).modulate(o0, () => mouse.x * 0.0005).repeatY(6, 1)).out(o0)
+
+
+
+
+
+

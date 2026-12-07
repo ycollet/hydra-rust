@@ -1,0 +1,14 @@
+(async() => {
+    (async() => {
+    
+
+s0 .initScreen()
+src(s0) 
+  .modulate(s0) 
+   
+ .colorama(0.01)
+.mask((shape(4))).scale(2.5).rotate(0.25) 
+
+  .out(o0)
+})().catch(err=>log(err.message,"log-error"))
+})().catch(err=>log(err.message,"log-error"))

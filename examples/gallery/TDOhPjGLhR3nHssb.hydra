@@ -1,0 +1,4 @@
+
+ 
+//@dnlzqn
+osc(5,.9).thresh().rotate(30,-.5).repeat(13,10).kaleid(2).out()

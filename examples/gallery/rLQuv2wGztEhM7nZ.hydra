@@ -1,0 +1,7 @@
+s0.initCam(0);
+src(s0).out(o0);
+//src(s0).pixelate(6, () => mouse.y).out(0);
+src(s0).pixelate(2,10).out(o1);
+src(s0).kaleid(10).out(o0);
+osc(10, 0.2, 2).diff(o0).out(o1);
+render(o1);

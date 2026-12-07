@@ -1,0 +1,20 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+shape( 8, 0.1 , 0.1)
+.color( 0,1,1 )
+.pixelate(100,10)
+.invert(1)
+.rotate(10, 1)
+.repeat(6 ,6 )
+.kaleid(8)
+.colorama( 4, 2)
+.out()
+
+
+
+
+
+
+
+

@@ -1,0 +1,2 @@
+//@HirotoshiUchida 
+osc(60,1/8,300).luma().modulateRotate(shape(4,.3,.7).colorama(3).thresh(),1.57).out()

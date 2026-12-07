@@ -1,0 +1,25 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+setResolution(630,630)
+canvas = document.  getElementsByTagName('canvas')[0]
+canvas.style['imageRendering'] = 'auto'
+canvas.style['width'] = '100%'
+canvas.style['height'] = '100%'
+canvas.parentElement .style['text-align'] = 'right'
+
+s0.initCam(0,{mag:'linear'})
+c = ()=> src(s0).scroll(.01,.1).scale(1.25,-1.3)
+src(o0)
+	.scale(1.005,1,1,()=>Math.sin(time),()=>Math.cos(time/2.5))
+	.colorama(.02).luma(.1)
+  	.blend(src(o0).rotate(-Math.PI/256),.4)
+	.layer(noise(80,1).mult(noise(4,.2).thresh(-.1)).luma(.7,0),.2)
+	.blend(src(o0).rotate(-.005))
+	.out()
+render(o0)
+fps=24
+
+
+
+
+
+

@@ -1,0 +1,76 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9e/Life_In_Qom%2C_Free_Video_License_Creative_Commons_-_IRAN_08.ogv/Life_In_Qom%2C_Free_Video_License_Creative_Commons_-_IRAN_08.o gv.1080p.vp9.webm?download")
+
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3c/White-cheeked_Honeyeater_cool.ogv/White-cheeked_Honeyeater_cool.ogv.240p.vp9.webm?download")
+
+s0.initCam()
+
+s0.initScreen()
+
+setResolution(1080, 1920) // برای پوستر عمودی
+
+a.setBins(4)
+
+
+
+
+
+
+
+
+
+
+src(o0)
+.scale(()=>a.fft[0]*1+1.08-2.3)
+.modulateHue(src(o0).color(1,0,0.5),1)
+.diff(src(o0,0.9).scrollY(-0.007).hue(0.4),0.1)
+  .layer(src(s0).mask(shape(4,()=>a.fft[0]*0.9+.1,0).scale(1.02)
+.scrollX(-0.1,0.5).modulateRotate(osc(10,8),0.03)
+                     ))
+.diff(src(o0,0.9).scrollY(-0.0001).hue(0.4),0.001)
+      .mask(shape(4,0.9,0.4)
+       .modulateScrollY(osc(4,()=>a.fft[0]*1.4+0.1)
+        .scale(4,(2/64))
+                       )
+                        .scale(0.9)
+//             .repeat(16,11)
+            .scrollY(0,8)
+                        ,0.009)
+//             .scale(5,4/8)
+//            )
+.scale(0.9)
+.blend(o0,0.01)
+    .out(o0)
+
+
+hush()
+
+a.setBins(4)
+
+.scrollX(1,0.1)
+
+src(o0)
+.scale(1.01).hue(0.04).invert(-0.1)
+// .saturate(1.2)
+// .hue(0.45) 
+.modulate(src(s0).sub(gradient(),0.003).mask(shape(4,0.5,0.0)),0.1)
+  .layer(src(s0).mask(shape(4,0.2,.0).scale(1,4/2).pixelate(64,80).scale(1.9).modulateScrollY(osc(()=>a.fft[0]*8+8,.01,1),0.1)
+   ) )
+      .mask(shape(4,0.9,0.5).scale(()=>a.fft[0]*8+.8,(4/2)).pixelate(20,80))
+.diff(src  (o0,0.9).scrollY(-0.0001).hue(0.08).modulateHue(noise(4),1))
+  .scrollX([1.001,-1.001,-1,1.004])
+.scale(1.01)
+  .hue(0.03)
+.saturate(1.1)
+.luma(0.2)
+// .mask(shape(3,0.5,0.1).scale(4,4/6),8.1)
+.blend(o0,0.7)
+.scale(0.9)
+  .scrollY([1.004,1.001])
+  .out(o0)
+
+
+
+
+

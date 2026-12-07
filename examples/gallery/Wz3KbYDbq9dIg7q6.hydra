@@ -1,0 +1,27 @@
+
+ 
+ //Iris of Abstraction
+//IG @Vak.ancy
+//March 12, 2025
+speed = .6 
+
+noise(25,.4,0).scale(() => Math.tan(time/10))
+	.color(.2,.7,() => Math.abs(Math.sin(time)))
+	.layer((voronoi(7,3).scale(1,() => Math.cos(time/10)+1.4)).mask(shape(6,.4,.01).modulateScale((o0))))
+	.mult(osc(.25,1,1.2))
+.blend(o0)
+.blend(o0)
+.modulate(o0,.01)
+	.repeat(1,() => Math.sin(time/2),() => Math.cos(time/3))
+.colorama(() => Math.sin(time/1000000000))
+  .out(o0)
+
+src(o0).mask(shape(2,[-.2,.1,.3,.4,.5].ease(),.01))
+//() => (5/(time % 55))-.1
+.modulateScale(osc(3,0,0))
+             .out(o1)
+
+console.log(time)
+
+
+render(o1)

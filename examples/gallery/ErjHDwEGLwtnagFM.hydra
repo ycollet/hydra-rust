@@ -1,0 +1,6 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initCam();
+src(s0).saturate(0.0).contrast(1.13).out(o0);
+osc(19.002, 0.079, 1.333).out(o1);
+src(o0).modulate(o1).scrollY(-0.5,.2).scale(1.3).out(o2);
+render(o2);

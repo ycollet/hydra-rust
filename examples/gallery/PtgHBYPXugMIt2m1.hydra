@@ -1,0 +1,5 @@
+//Lavafloor by simone.cavallaro.art
+
+noise(2.5)
+.color(140,1.4,1)
+.out()

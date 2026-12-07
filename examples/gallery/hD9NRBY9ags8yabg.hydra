@@ -1,0 +1,11 @@
+// los píxeles del video salen del cuadrito hacia afuera, empujados por su propio color
+s0.initVideo("https://raw.githubusercontent.com/JUANHercs/HydraMoon/main/Lava1.mp4")
+
+src(o0)
+  .modulateHue(src(o0).scale(1.01), 2)                 // cada píxel se desplaza según su color: así se esparcen hacia afuera
+  .layer(src(s0).scale(0.3)
+    .saturate(4).contrast(1.4)                         // colores fuertes = más empuje
+    .hue(() => time * 0.1)                             // el tono gira para que siempre haya cambio de color
+    .blend(osc(8, 0.1, 2), 0.35)                       // un poco del oscilador original mezclado con la lava
+    .mask(shape(4, 0.3, 1e-6)))
+  .out(o0)

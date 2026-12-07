@@ -1,0 +1,9 @@
+s0.initCam()
+
+osc(1,.0,.1).pixelate(2,2).rotate(()=>Math.PI * 50 / 180).luma().out()
+osc(6,.4,.04).diff(o0).colorama(2).out(o1)
+osc(3,.2,.2).diff(o1).colorama(1).out(o2)
+src(s0).pixelate(100,100).diff(o2).colorama().out(o3)
+render(o3)
+
+

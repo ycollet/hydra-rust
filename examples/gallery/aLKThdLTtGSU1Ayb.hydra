@@ -1,0 +1,46 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+const array = [1 / 2, 9 / 10, 99 / 100];
+let form = 4;
+
+function fx(func, min, max, param1) {
+	let pos = [];
+	if (func === Math.atan2 || func === Math.hypot || func === Math.imul || func === Math.max || func === Math.min || func === Math.pow) {
+		for (param0 = min; param0 <= max; param0++) {
+			pos.push(func(param0, param1));
+		};
+	} else {
+		for (param0 = min; param0 <= max; param0++) {
+			pos.push(func(param0));
+		};
+		return pos;
+	}
+};
+src(o3)
+	.colorama([0, 1].smooth()
+		.fit(1)
+		.offset(1 / 5)
+		.fast(1 / 10))
+	.hue(() => Math.sin(time / 10), () => Math.cos(time / 10), () => Math.tan(time / 10))
+	.saturate([0, 1].smooth()
+		.fast(1 / 10))
+	.brightness([0, -1].reverse()
+		.smooth()
+		.fast(1 / 2))
+	.diff(src(o0)
+		.scale(.99)
+		.diff(src(o0)
+			.scale(1.01)))
+	.out()
+solid()
+	.diff(o1)
+	.diff(o2)
+	.out(o3)
+shape(form)
+	.rotate(array, array)
+	.scrollX(fx(Math.sin, -1 / 2, 1 / 2)
+		.smooth())
+	.out(o1)
+shape(form)
+	.rotate(array, array)
+	.scrollX(() => Math.sin(time))
+	.out(o2)

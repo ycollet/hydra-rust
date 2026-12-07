@@ -1,0 +1,7 @@
+x = ()=> (-mouse.x/innerWidth)+.5
+shape(2,0.05,0.05).modulate(noise(2).modulateRotate(osc(1))).modulateScale(osc(0.5)).add(o1).kaleid(2).out()
+8
+osc(10,0.1,2).modulateScale(osc(10)).scrollX(1,0.1).blend(o1,.91).rotate(()=>x()).out(o1)
+render(o0)
+
+setResolution(1920,1080)

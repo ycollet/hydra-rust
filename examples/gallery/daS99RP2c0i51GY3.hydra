@@ -1,0 +1,23 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()") and press CTRL+shift+enter
+osc(12,0.1,0.8)
+  .modulate(noise(3,.1))
+  .mult(
+      osc(7,0.2, ()=>Math.sin(time/3)*0.5+0.8 )
+      .rotate( ()=>Math.sin(time/4)/2 )
+  )
+  .diff(
+      noise(5,0.08).brightness(.5).contrast(1.6)
+      .mult( osc(10,0, ()=>Math.cos(time/2)+10 ) )
+      .rotate( ()=>time/20 )
+  )
+  .scale( ()=>Math.sin(time/7)*.15+.2 )
+  .modulate(
+      osc(5,0,0).rotate(3.14/4)
+      .scale(.45).scale(1,.65,1).invert()
+      , ()=>Math.sin(time/4.5)*1.2+2.7  )
+  .rotate( ()=>time/17 )
+  .mult( shape(80,.95,.02).scale(1,.7,1) )
+  .out()
+

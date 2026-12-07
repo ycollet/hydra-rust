@@ -1,0 +1,15 @@
+//osc(10,1,({time}) => 2*Math.sin(time)).
+
+osc(10,.1,0).
+modulateRepeat(osc(9,.1,0)).
+add(shape(4).invert()).
+//invert().
+diff(src(o0).
+    modulateScale(osc(({time}) => 10*Math.sin(time*.005),.01,1).
+     			 modulate(osc(1,.4,0))
+                  ,1,1)
+    ).
+invert().
+out()
+
+speed=.5

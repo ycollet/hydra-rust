@@ -1,0 +1,4 @@
+osc(3,0.1,0.5)
+.modulateKaleid(noise(100,1,1))
+.diff(osc(100,1))
+.out()

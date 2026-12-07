@@ -1,0 +1,13 @@
+osc(7, 0.02)
+  .diff(osc(6, 0.05).rotate(Math.PI / 2), 1)
+  .kaleid(5)
+  .rotate(0, 0.01)
+  .invert()
+  .contrast(1.1)
+  .scale(1.1)
+  .modulate(o0)
+  .rotate(0, -0.01)
+  .colorama()
+.mult(osc(40,0.05))
+
+  .out()

@@ -1,0 +1,11 @@
+//UFO
+//by Ritchse - instagram.com/ritchse
+x = ()=> shape(128,.4,0).scale(2.7,.52)
+y = ()=> x().diff(x().scale(.6)).modulate(o0,()=>0-.5+a.fft[0]).scale(()=>1+a.fft[1])
+//
+y().scale(()=>1-a.fft[0]).diff(y().rotate(()=>time)).pixelate([256,512],[128,256]).scale(1.8)
+	.add(o0,.6).scale(.22).modulateScrollY(noise(4),()=>0-(a.fft[2]/15))
+  .out()
+src(o0).color(1,.5,1.5).hue(()=>time/32).brightness(.1)
+	.out(o1)
+render(o1)

@@ -1,0 +1,12 @@
+s0.initCam()
+
+s2.initVideo("https://media.giphy.com/media/cfuL5gqFDreXxkWQ4o/giphy.mp4")
+
+a.show()
+
+src(s0).colorama([1.5,1.8,1.9].fast(15)).add(noise(0.8,1)).out()
+
+src(s2).colorama([1.5,1.8,1.9].fast(15)).out()
+
+
+

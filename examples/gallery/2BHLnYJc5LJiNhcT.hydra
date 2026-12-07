@@ -1,0 +1,23 @@
+let array=[1 / 2, 9 / 10, 99 / 100];
+function fx(func, min, max, param1) {
+	let pos = [];
+	if (func === Math.atan2 || func === Math.hypot || func === Math.imul || func === Math.max || func === Math.min || func === Math.pow) {
+		for (param0 = min; param0 <= max; param0++) {
+			pos.push(func(param0, param1));
+		};
+	} else {
+		for (param0 = min; param0 <= max; param0++) {
+			pos.push(func(param0));
+		};
+		return pos;
+	}
+};
+solid("st.x", "st.y", "st.x*st.y")
+	.colorama("sin(st.y)/sin(st.y)")
+	.hue("cos(st.x)*cos(st.x)")
+	.saturate("st.x/st.y")
+	.brightness("st.x*st.y")
+	.invert("cos(st.x)/sin(st.y)")
+	.modulateRotate(osc(Math.imul(Math.PI, Math.E)), fx(Math.sin, -100, 100), fx(Math.cos, -100, 100))
+	.blend(o0, array.ease('easeInOutCubic').fast(1/array.length))
+	.out()

@@ -1,0 +1,5 @@
+osc(9, 0.25).kaleid(4).out(o0);
+src(o0).thresh().kaleid(0.222).out(o1);
+src(o0).posterize(1.477, 1.351).kaleid(4).out(o2);
+src(o0).pixelate(18.054, 35.399).kaleid(5.305).out(o3);
+render();

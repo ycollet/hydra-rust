@@ -1,0 +1,12 @@
+
+ 
+s0.initCam(1)
+s1.initScreen(1)
+
+src(o0)
+.scale(1.01)
+.color(0,0,255)
+.modulate(noise(40),0.01)
+  .blend(src(s1), 0.05)
+.add(src(s1)).modulate(noise(40),0.01)
+  .out(o0)

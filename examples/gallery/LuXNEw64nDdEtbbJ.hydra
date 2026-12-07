@@ -1,0 +1,5 @@
+osc(10,0.2,1).color(2,5,0.6)
+.modulateKaleid(osc(10,0.2,1).rotate(10))
+.mult(shape(2,0.1,0.1).modulateRepeat(noise(2))).rotate(0,0.1)
+.modulateScale(src(o0).diff(shape(300,[0.2,0.5,0.9])).repeat(3).rotate(-10,0.2))
+  .out()

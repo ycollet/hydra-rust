@@ -1,0 +1,16 @@
+
+
+
+
+shape(4, 0.76).color(1, 1, 1).layer(
+
+
+osc(60, 0.1, 1)
+	.mult(noise(300, 0.1))
+	.kaleid(999)
+	.modulate(noise(30, 0.1).kaleid(999), 0.01)
+
+	.mask(shape(4, 0.75))
+  
+  )
+	.out()

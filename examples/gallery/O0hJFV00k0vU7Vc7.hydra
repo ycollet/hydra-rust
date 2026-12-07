@@ -1,0 +1,5 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(21, 0).modulate(o1).out(o0)
+noise(.1 * time/360).mult(osc(20).contrast( () => Math.sin(time) * 5 )).invert().out(o1)

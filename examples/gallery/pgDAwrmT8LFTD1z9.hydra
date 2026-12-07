@@ -1,0 +1,16 @@
+
+//github.com/mglavall
+//@Suspicious_Dog
+
+
+osc(({time}) => Math.sin(time/10)*0.001).out()
+solid([0,50,200],[43,200,0],0)
+  .out(o2)
+s0.initCam()
+src(s0).out(o3)
+noise(130,0.6,({time}) => Math.sin(time/10) * 100)
+.modulateRotate(o0)
+.luma(0.5,0.3).blend(o2)
+.diff(o3)
+  .out(o1)
+render(o1)

@@ -1,0 +1,4 @@
+shape(99,0.3,0.3).out()
+voronoi(5).color(255,8.5).rotate(30, 6).out()
+osc(100,5,8).rotate(30, 6).out()
+voronoi(20).color(50,1.0).kaleid(30, 6).out()

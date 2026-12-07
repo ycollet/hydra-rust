@@ -1,0 +1,12 @@
+
+//ESCORPIO//
+//SOMA//
+
+osc(77.416, 80.018, 30.28)
+	.mult(osc(20, -0.086, 0.169)
+		.modulate(noise(0.417, 1))
+		.rotate(0.289))
+	.posterize([7, 10, 0.922].fast(0.1)
+		.smooth(0.706))
+	.modulateRotate(o0, () => mouse.x * 0.003)
+	.out();

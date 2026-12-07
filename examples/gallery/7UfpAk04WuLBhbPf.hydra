@@ -1,0 +1,34 @@
+p1 = new P5()
+
+textArray = ["una", "secuencia", "de", "palabras"]
+textArray2 = ["hola","mundo"]
+
+p1.draw = () => {
+ if (p1.mouseIsPressed){
+  p1.fill('white')
+  p1.textSize(200)
+  p1.stroke('black')
+  p1.strokeWeight(5)
+   p1.clear()
+  index = Math.floor(4*time%textArray.length) 
+  p1.text(textArray2[index],p1.mouseX,p1.mouseY) 
+ } else {
+  p1.fill('white')
+  p1.textSize(100)
+  p1.stroke('black')
+  p1.strokeWeight(5)
+  p1.clear()
+  index = Math.floor(4*time%textArray.length)
+  p1.text(textArray[index],p1.mouseX,p1.mouseY)
+  }
+}
+p1.hide()
+
+s0.init({src:p1.canvas})
+imgE1 = document.createElement('img')
+imgE1.crossOrigin ='anonymus'
+imgE1.src = 'https://i.ibb.co/5BzhVc1/textura2.jpg'
+
+s2.init({src:imgE1})
+
+solid().layer(src(s0).scale(2).mult(src(s2))).out()

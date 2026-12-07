@@ -1,0 +1,5 @@
+//www.twoforlarry.com
+osc([12.5,11].smooth(50),.0125,[.75,8].ease()).modulate(o1,.09375).rotate(0,-.0125).mult(osc([12.5,14].smooth(50),-.0125,[4,1.5].ease()).modulate(src(o1).rotate(1.57,0)).rotate(0,.0125)).saturate(2).contrast(2).kaleid([7,13].smooth(2)).rotate(0,.25).modulate(osc(50,.25,0),.005).shift([1,0,1].smooth(100),[0,1,1].smooth(100),[1,1,0].smooth(100)).mask(gradient(5).brightness(1).kaleid(3).rotate(0,1)).saturate(1.25).kaleid(2).scroll(0,0,.0125,.0125).add(o2,.25).rotate(0,.125).mult(o3,.5).out(o0)
+noise(5,.125).out(o1)
+shape(2,[.001,.2].smooth(1),.01).repeat(1,4,0,0).add(shape(2,[.001,.2].smooth(1),.01).repeat(1,4,0,0).rotate(1.57)).scroll(0,0,.0125,.0125).out(o2)
+shape(5,[.75,.3].smooth(1),.25).rotate(0,.2).repeat([8,16].smooth(1),[8,16].smooth(1),0,0).kaleid(2).scroll(0,0,-.0125,0).kaleid(5).invert(1).out(o3)

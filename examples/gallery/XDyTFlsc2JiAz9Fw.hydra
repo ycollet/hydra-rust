@@ -1,0 +1,26 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(10, 0.1, 0.5)
+  .color(1, 0, 0)
+  .modulate(
+    osc(30)
+      .thresh()
+      .rotate(1, 0.1)
+  )
+  .kaleid(4)
+  .scale(() => Math.sin(time) * 0.5 + 1)
+  .rotate(() => Math.sin(time) * 0.1)
+  .add(
+    osc(20, 0.5, 0.8)
+      .color(0, 1, 0)
+      .rotate(1, 0.1)
+      .modulate(
+        osc(10)
+          .thresh()
+      )
+      .kaleid(0.5)
+      .blend(o0, 0.8)
+  )
+  .mult(osc(3, 0.1, 0.8))
+  .out()

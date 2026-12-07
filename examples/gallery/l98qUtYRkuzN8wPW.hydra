@@ -1,0 +1,28 @@
+// Mars Bike Graveyards
+// By ParVagues avec Fit SLK
+
+a.show()
+a.setBins(4)
+a.setCutoff(0.1)
+a.setSmooth(0.55)
+a.setScale(7)
+
+s0.initImage("https://img.20mn.fr/JeaDLfqyQoaieoEtgcLXpSk/768x492_colline-martienne-santa-cruz-photographiee-29-avril-2021-rover-perseverance-mars-nasa.jpg")
+s1.initImage("https://ecovelo.com/wp-content/uploads/2018/10/Bike-graveyard.jpg")
+src(s0).out(o0)
+src(s1)
+  .rotate(() => time / 10)
+  .blend(src(o3)
+         .scale(0.1 + 0.02), () => 0.2 + 0.8 * Math.sin(time * 0.2)
+        )
+  .scale(() => 0.95 + 0.02 * mouse.y)
+  .colorama(() => a.fft[0] * 0.051)
+  .out(o2)
+src(o0).scale(() => time / 100).out(o1)
+src(o2)
+//  .modulate(src(s1).scale(() => 1.2 - mouse.x / 100))
+  .blend(src(o0).scale(0.5 * time % 360),0.75)
+  .brightness(-0.1)
+  .luma(() => 0.5 * a.fft[3])
+  .out(o3)
+render(o3)

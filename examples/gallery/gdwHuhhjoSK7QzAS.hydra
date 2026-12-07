@@ -1,0 +1,7 @@
+s0.initImage("https://i.imgur.com/kDGWC5i.png")
+src(s0).scale(0.5, 1, () => window.innerWidth/window.innerHeight).out(o1)
+
+gradient(0.4)
+  .mult(noise(2,.1))
+  .layer(src(o1))
+  .out(o0)

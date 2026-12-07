@@ -1,0 +1,5 @@
+
+ 
+ // alien
+
+osc(2,5,2).colorama(24).modulate(noise(),[0.2,100,0,05,24,40].FAST(90)).out()

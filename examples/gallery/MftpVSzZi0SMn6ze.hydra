@@ -1,0 +1,17 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-blend.js")
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/all.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-text.js")
+
+osc(30)
+.layer(noise().invert())
+	.screen(osc(3,1).pm())
+	.linearBurn(gradient(1).hue(.3).blend(noise(()=>a.fft[0]*3)))
+.blend(spiral(1,1,1).rotate(0.9,0.9),()=>Math.sin(time))
+  .colorama(3)
+.luma(()=>mouse.x/3000)
+	.scale(1,1,()=>mouse.y/3000)
+
+.out()

@@ -1,0 +1,11 @@
+//dog roinuxxx
+
+shape(200,0.9,1.5)
+.scale(0.9,0.4)
+.color([9.5,0].smooth(1),0.30,6)
+.repeat(2,9)
+.modulateScale(osc(39,0.5),-33.6)
+.add(o0,0.5)
+.scale(0.9)
+.out()
+render(o0)

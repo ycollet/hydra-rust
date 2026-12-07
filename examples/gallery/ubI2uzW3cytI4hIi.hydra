@@ -1,0 +1,16 @@
+//By Behnam
+osc(3,0.1,0)
+ .modulateScrollX(noise(1,0.1).kaleid(500),10)
+.modulateRotate(noise(10).scrollY(4.0001))
+.thresh(0.5)
+.blend(o0,0.04)
+.scrollY(1.001,[-0.2,0.1])
+.rotate(0,.1)
+.hue(5)
+.luma(0.6)
+.blend(o0,.4)
+  .blend(o0)
+  .out()
+
+
+hush()

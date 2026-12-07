@@ -1,0 +1,17 @@
+
+s1.initImage("https://hyper-death.neocities.org/HARDCOREHELLLOGO.png")
+s2.initImage("https://hyper-death.neocities.org/PENTAGRAM.png")
+
+noise(5,1)
+	.color(1,0,0,()=>a.fft[0]*1)
+	.modulatePixelate(noise(25,1,50))
+	.rotate( () => time%360)
+	.layer(src(s2)
+		.rotate(() => time%360))
+	.invert(()=>a.fft[0])
+	.layer(src(s1)
+		.modulate(noise(0.1,()=>a.fft[0])))
+.out(o0)
+a.setCutoff(4)
+a.setBins(5) 
+a.setScale(5)

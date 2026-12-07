@@ -1,0 +1,39 @@
+hush()
+
+
+s0.initImage("https://sun9-62.userapi.com/impg/rqT7RI2gEY7JoZdZR4kpedOP1TZa2XfPWIyuzQ/gL8FdR2j4Mo.jpg?size=1215x2160&quality=95&sign=0b00de27420ba1bee420339ae6069d6b&type=album")
+src(s0)
+ // .hue(()=>time*10)
+//.saturate(0)
+.invert([1,0].fast(200))
+//.invert(({time}) => Math.sin(time) * 500)
+  .out(o0)
+
+
+
+s1.initImage("https://sun9-40.userapi.com/impg/O9Stoza_3SGZ-SYUUQDrav6f-iYcU2zU7t1Rsw/Gak3wGctaLY.jpg?size=607x1080&quality=95&sign=fd74f41ffbfa78ed8b83f76bda7c426c&type=album")
+src(s1)
+ // .hue(()=>time*10)
+//.saturate(0)
+.invert([1,0].fast(200))
+//.invert(({time}) => Math.sin(time) * 500)
+  .out(o1)
+
+
+//src(o0)
+//.mult(shape(4).color(0,0,0),[1,1,1,0].fast(5))
+ // .out(o2)
+//render(o2)
+
+
+
+shape(4).color(0,0,0)
+.add(src(o0),[1,1,0,0,0,0,0].fast(5))
+.add(src(o1),[0,0,0,0,1,1,0].fast(5))
+  .out(o2)
+render(o2)
+
+render(o2)
+
+a.show()
+

@@ -1,0 +1,17 @@
+/* @luzefimero 
+	@luzefimero */
+
+
+osc(10, -0.1, [2, 4].smooth().fast(0.1))
+  .diff(
+    osc(2, 0.2, 4)
+     .rotate(0, 0.8)
+      .modulate(noise(3, 0.4))
+  )
+  .saturate()
+  //.colorama(.001)
+  .contrast(1)
+//.modulateScale(osc(1,.1))
+  .modulate(o0, 0.5)
+
+  .out();

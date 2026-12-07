@@ -1,0 +1,101 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+// for steps: check instructions at the bottom
+// and you can try experimenting on your own, changing values and activationg/deactivating lines of code
+
+// to check the meaning of the commands: https://hydra.ojack.xyz/api/
+// to activate code line - delete "//". To deactivate - add "//" at the beginning of the line 
+// to run the code: shift+ Control + Enter (or "Play" button in the right upper corner)
+// to hide/unhide code Shift+Control+H
+
+// loadScript - taken from Hydra Libraries (puzzle icon in the upper right corner) - for .ifeven():
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-cond.js")
+
+
+
+speed=1
+s0.initVideo("https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExa3hqaWw3eGIwZDRib29uZzF0NGl5OHJiMHZ4YzZkaW8wbnNucmJiNiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/TQmVlE6Kmg69q/giphy.mp4")
+src(s0)
+.repeatX(-1)
+
+  .contrast(2)
+
+// .modulateScale(src(s0).pixelate(1,[100,20,10,50,4].fast(1).smooth(.8)),-1) // USE
+
+ // .modulateScale(src(s0).pixelate([100,20,10,50,4].fast(1).smooth(.2),1),-1)
+ 
+ // .modulateScale(src(s0).repeatX(-1).pixelate(100,1),-.5)
+
+  .modulateScale(noise().repeatX(-10).pixelate([100,50,10,3].fast(10),1),-.5,.5) // START - set .fast() to beat
+
+ //.modulateScale(noise().pixelate([100,20,10,50,4].fast(1).smooth(.4),1),-1)
+  .modulateScale(noise().pixelate(1,[100,20,10,50,4,2].fast(1).smooth(.4)),-1)//USE
+
+
+
+
+.saturate(0)//.brightness(.6)
+//.mult(solid(0,1,0))
+//.mask(solid(0,0,1).invert([4,0].fast(10)))
+
+
+.ifeven(src(s0).diff(solid(1,0,0)).contrast(2).repeat([6,2].smooth(.5).fast(1)).kaleid([1,3,2]),() => time*3.5) // EVENIF
+
+.contrast(1)
+
+//.diff(noise(.5,.4).invert()) // nice effect both with and without .ifeven() 
+
+//.invert()
+//.brightness(.2)
+//.color(0,1,0) // green
+
+
+ // .thresh(.75)
+
+//.scrollX(0.5).repeatX(2)
+
+//.repeatX([2,10,-5].fast().smooth(.5))
+
+
+ // .invert([1,0].fast()).saturate(50) // final crazy
+
+// running lines:
+.layer(src(o0).mask(shape(4,2).scale(0.7,0.7).scrollX(0.25,[-.8,.1,.5,-.2,.3].fast(1))).scrollX(0.005)) // ON SLOW down moment before drop
+
+//.invert([1,1,1,0].fast(3).smooth(.4)).brightness(-.7) // final crazy
+
+ // .modulate(o0,0.0039)// FEEDBACK
+
+
+  
+//.layer(src(o0).mask(shape(4,2).scale([-.9,.2,0.3].smooth().fast(2),0.9).scrollX(0.2,[-.9,.9,.2].fast(2))).scrollX(0.001)).modulateScale(o0,0.02) // get back to bio BG with evenif and activate. shape make value (1,2) - cool
+
+  .out(o0)
+
+
+// texture used in the first .layer()
+src(o0).mask(shape(4,2).scale([-.9,.2,0.3].smooth().fast(2),0.9)
+             .scrollX(0.2,[-.9,.9,.2].fast(2))).scrollX(0.001)
+  .modulateScale(o0,0.02).out(o1)
+
+
+// texture used in .mask() in the previous buffe o1 and in first .layer()
+shape(4,2).scale([-.9,.2,0.3].smooth().fast(2),0.9)
+             .scrollX(0.2,[-.9,.9,.2].fast(2))
+  //.scrollX(0.001)
+  .out(o2)
+
+render() // with o1 and o2 for analysing the works of textures used in masks
+render(o0) // final visual
+
+
+
+
+// begin with START - make .fast() fit the beat; change in modulateScale last value to .1
+// play with .modulateScale() notes as USE and other .modulateScale() options for different combinations
+// on drop activate .ifeven()
+// and final invert with saturate (optional)
+// then activate the first .layer(); then also activate .modulate(o0,0.0039) - for feedback
+// deactivate first .layer() and activate the second .layer() - works well both with .ifeven() activated and deactivated
+// other lines are mostly to play with color and overlays - you can try switching on and off on your own :)
+

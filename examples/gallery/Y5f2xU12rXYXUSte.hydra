@@ -1,0 +1,2 @@
+//@HirotoshiUchida 
+noise().add(voronoi(10,1,5).luma(),1/2).add(shape(360,.4,.9).repeat(10,10).rotate(-1,-1),1/2).add(osc(60,1/8,300).luma().diff(osc(60,1/8,300).luma().rotate(Math.PI/2)),1/2).diff(gradient().rotate(1,1),1/2).out()

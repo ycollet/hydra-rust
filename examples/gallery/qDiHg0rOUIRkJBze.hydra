@@ -1,0 +1,34 @@
+//self_phaser
+//by Playercito
+//ig: @playerc1to
+
+s0.initCam()
+
+src(s0)
+.thresh(.15)
+.mult(osc(.5,4).thresh().rotate(-1.56))
+.modulateScale(o0)
+.mult(osc(800,.2,2).modulateScale(s1))
+.diff(noise(800,.2,2).modulateScale(s1))
+.color(.1,.8,.8)
+.pixelate(1200,1600)
+.colorama(1)
+.out(o0)
+
+src(s0)
+.thresh(.2)
+.diff(o1)
+.diff(o1)
+.blend(o0)
+.out(o1)
+
+src(o2)
+.blend(o2)
+.blend(o2)
+.blend(o2)
+.blend(o2)
+.blend(o2)
+.diff(o1)
+.out(o2)
+
+render(o2)

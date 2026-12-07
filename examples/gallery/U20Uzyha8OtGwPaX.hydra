@@ -1,0 +1,31 @@
+shape(4,2)
+  //.scale(.2,0.9)
+ // .scale([-.9,.2,0.3].smooth().fast(2),0.9)
+ // .scrollX(0.2,[-.9,.9].fast(2))
+  .out(o0)
+
+
+
+
+osc(60,0.2,0)
+  .mask(shape(4,2).scale([-.9,.2,0.3].smooth().fast(2),0.9).scrollX(0.2,[-.9,.9].fast(2)))
+.out(o1)
+
+
+
+osc(60,0.2,0)
+  .layer(src(o2).mask(shape(4,2).scale([-.9,.2,0.3].smooth().fast(2),0.9).scrollX(0.2,[-.9,.9].fast(2))))
+ // .scrollX(0.001) // so everything keeps moving
+.out(o2)
+
+
+osc(60,0.2,0)
+  .layer(src(o3).mask(shape(4,2).scale([-.9,.2,0.3].smooth().fast(2),0.9).scrollX(0.2,[-.9,.9].fast(2))))
+  .scrollX(0.001) // so everything keeps moving
+.modulateScale(o3,0.02)
+.out(o3)
+
+
+
+
+render(o0)

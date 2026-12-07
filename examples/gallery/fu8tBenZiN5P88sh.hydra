@@ -1,0 +1,8 @@
+s0.initImage("https://ia600607.us.archive.org/4/items/601614main_Dynamic_loops-orig/601614main_Dynamic_loops-orig_full.jpg")
+src(s0)
+  .colorama(0.2)
+  .kaleid(8)
+  .repeat(3,3)
+  .rotate(1,0.2)
+  .out(o2)
+render(o2)

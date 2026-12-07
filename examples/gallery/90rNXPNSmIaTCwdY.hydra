@@ -1,0 +1,5 @@
+// by Rodrigo Velasco
+// https://yecto.github.io/
+
+
+noise(20, 3).rotate(111113).kaleid(30).out(o0)

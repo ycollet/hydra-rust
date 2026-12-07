@@ -1,0 +1,5 @@
+shape(4).scrollX([0.2,-0.2].smooth())
+.diff(osc(1,1,0.4))
+.modulate(noise(10,0.8))
+  .out()
+

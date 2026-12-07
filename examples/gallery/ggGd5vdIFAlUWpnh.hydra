@@ -1,0 +1,16 @@
+
+
+
+
+
+
+
+noise(10, 0.1)
+	.color(1, 0, 0)
+	.blend(osc(60, 0.05, 1))
+	.rotate(0, 0.1)
+	.kaleid(3)
+	.thresh(0.25, 0.1)
+	.colorama(1)
+	.scale(9/16, 1, 16/9)
+	.out()

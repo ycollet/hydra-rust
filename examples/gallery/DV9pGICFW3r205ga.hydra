@@ -1,0 +1,14 @@
+(async() => {
+    //By @Paol.ux
+//living serigraphy
+
+s1.initCam()
+src(s1).color(0,0,4).colorama(0.3).modulate(noise(()=>Math.sin(time/1.5))).diff(
+  osc(30,0.03).color(5,0,5).modulate(noise(4)).rotate(30,()=>Maths.sin(time*30)).colorama(0.03)).diff(
+src(s1).color(0,0,4).colorama(0.04).modulate(noise(()=>Math.sin(time/1.5))))
+  .add(
+src(s1).color(0.5,50,4).colorama(0.01).modulate(noise(()=>Math.sin(time)*Math.sin(time*4))).rotate(0,()=>Maths.sin(a.fft[0]))
+  )
+  .out()
+
+})().catch(err=>log(err.message,"log-error"))

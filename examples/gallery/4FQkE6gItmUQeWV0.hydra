@@ -1,0 +1,8 @@
+osc(10,.2,[1,10].smooth())
+.modulatePixelate(noise(1,.05))
+.mult(src(o0).scale(1.2),.1)
+.blend(solid([.25,.35,-.5].smooth(),[.1,-.1,.3].smooth(),[.3,.2,-.1].smooth()),[1.7,1.4].smooth())
+.pixelate(20,4000).scrollX(0,-.025).scrollY(0,.025)
+.add(src(o0).scale(1.2,0.2),.75)
+.out()
+

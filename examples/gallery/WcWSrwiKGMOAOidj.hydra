@@ -1,0 +1,10 @@
+(async() => {
+    //Hippie Flag
+
+//by Gandenda
+ 
+osc().rotate(1,1).kaleid().pixelate(20,10).modulate((osc(10))).modulate(osc(10,0.3).rotate(1)).color(-2,1,-1).out()
+
+render(o0)
+
+})().catch(err=>log(err.message,"log-error"))

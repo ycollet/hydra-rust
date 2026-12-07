@@ -1,0 +1,57 @@
+s1.initImage("https://raw.githubusercontent.com/samuelkarabetian/hydratest/refs/heads/main/texture_atlas_4x.png")
+
+setFunction({
+  name: 'density',
+  type: 'coord',
+  inputs: [
+    {
+      name: 'tex',
+      type: 'sampler2D',
+      default: NaN
+    },    
+    {
+      name: 'res',
+      type: 'float',
+      default: '20'
+    },
+    {
+      name: 'count',
+      type: 'float',
+      default: '4'
+    },    
+  ],
+  glsl:
+`
+	float inv_count = 1.0 / count;
+	
+    // Sample source texture
+	vec4 c = texture2D(tex, (floor(_st * res) + 0.5) / res);
+    
+    // Compute luminance
+    float lu = _luminance(c.rgb);
+    
+    // Quantize luminance
+    lu = floor(lu * count) * inv_count;
+    
+    vec2 uv = fract(_st * res * vec2(inv_count, 1.0));
+    
+    // Offset horizontal UV based on luminance
+    uv.x = lu + mod(uv.x, inv_count);
+    
+	return uv; 
+`
+})
+
+osc(30, 0.2, 0.2)
+.rotate(20, 0.5)
+.modulate(noise(10), 0.1)
+.out(o1)
+
+src(s1)
+.density(o1, 50, 8)
+.scale(1, 1, 16/9)
+.color(0,1,0)
+.out(o2)
+
+render(o2)
+

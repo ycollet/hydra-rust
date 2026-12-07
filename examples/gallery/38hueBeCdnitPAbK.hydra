@@ -1,0 +1,11 @@
+
+
+
+
+
+
+s0.initImage("https://i.ibb.co/nDfgB9h/descarga.jpg")
+
+src(s0).out()
+
+

@@ -1,0 +1,4 @@
+s0.initCam();
+src(s0)
+ .modulate(osc(10,0.1,2).pixelate(10, 10)).colorama(10)
+  .out(o0)  

@@ -1,0 +1,4 @@
+ // rostrA
+//Tangente 13
+s0.initCam()
+src(s0).saturate(12).modulate(o0).modulateScale(osc(8.8,8.8)).repeat(1,1).out()

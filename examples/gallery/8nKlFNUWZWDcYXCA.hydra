@@ -1,0 +1,8 @@
+
+ 
+
+osc(3,0,5)
+  .rotate(0.6,0.4)
+  .repeat(2,8)
+  .kaleid()
+  .out()

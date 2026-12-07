@@ -1,0 +1,28 @@
+
+//Daniel Oropeza
+//ferdoropeza.wixsite.com/danieloropeza
+
+
+var myImage = document.createElement("img");
+myImage.crossOrigin = "Anonymous";
+myImage.src =
+  "https://pbs.twimg.com/media/EbZ7KgNVcAAFxi-?format=jpg&name=small";
+
+s0.init({ src: myImage, dynamic: false });
+src(s0)
+.scrollX(0.5,0.0)
+.modulateRotate(osc(20,0.1).pixelate(10).repeatY(6.0,0.0))
+.add(osc(-3,0.1))
+.colorama()
+.saturate(4.1)
+.blend(o0,0.5)
+.out(o0);
+
+src(o0)
+.scrollY(0.9,0.0)
+.modulateScrollY(osc(20,0.1).pixelate(2).repeatY(9.0,0.0))
+.contrast()
+.diff(osc(3,0.5))
+.out(o1);
+
+render(o1);

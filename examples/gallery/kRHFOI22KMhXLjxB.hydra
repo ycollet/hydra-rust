@@ -1,0 +1,8 @@
+osc (20,01,1).out(o0)
+noise(3).out(o2)
+
+//agrea la función modulate a esta línea de código y fíjate lo que sucede
+//add the modulate function to this line of code and see what happens
+ocs(20,0.1,1).modulate(noise(3)).out(o3)
+
+render()

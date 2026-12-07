@@ -1,0 +1,9 @@
+
+ 
+ //Ángel Jara
+osc(5,0.3,1)
+  .mask(shape(4,0.4))
+.modulateScale(noise())
+  .out(o1)
+
+src(o0).layer(o1).out()

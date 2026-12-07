@@ -1,0 +1,10 @@
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-gif.js")
+
+s0.initGif('https://i.giphy.com/media/kZqbBT64ECtjy/giphy.gif')
+
+src(s0).scale(1,.6)
+  .modulateScale(osc(40,0,1).kaleid(1))
+  .repeat(2,4)
+  .out(o0)
+	.out()

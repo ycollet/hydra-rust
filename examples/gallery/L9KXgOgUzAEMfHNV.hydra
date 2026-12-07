@@ -1,0 +1,20 @@
+// "wossum" - this visual licensed under VPL, viva lasogette and long live the karmic grid B) - luki
+
+await s0.initImage("https://karmicgrid.com/sprites/wossum.png");
+a.setBins(5)
+a.setSmooth(0.96)
+a.show()
+
+src(s0)
+  .scale(()=>a.fft[4]*3,0.777,1)
+  .sub(s0,()=>a.fft[2]*0.777)
+  .scale(()=>a.fft[0]*8,0.777,1) 
+.colorama(()=>a.fft[2]*0.01)
+.modulateHue(src(s0).scale(()=>a.fft[2]),()=>a.fft[1]*777)
+.colorama(()=>a.fft[1]*0.0777)
+.saturate(()=>a.fft[4]*1)
+.modulateScale(()=>a.fft[3]*0.25,()=>a.fft[1]*2)
+.posterize(()=>a.fft[2]*30)
+  .out()
+
+speed = 0.330

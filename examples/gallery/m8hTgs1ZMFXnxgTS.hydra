@@ -1,0 +1,9 @@
+// MMAG
+//IG MUY_MAL_ANA_GABRIELA
+
+s0.initImage('https://64.media.tumblr.com/743bd68f83e15935896094461d946167/f28edb06fb2c7e1a-01/s500x750/146f7ab709b9eff04b0281bc2db15b9de8ae25f0.jpg') 
+src(s0) .scale(0.2) 
+  //.mask(shape(400,0.25))
+  .modulate(noise(3,3))
+  .out()
+

@@ -1,0 +1,34 @@
+
+ 
+
+//condicionales
+p1 = new P5()
+
+textArray = ["secuencia", "de", "palabras"]
+
+
+p1.draw = () => {
+ if (p1.mouseIsPressed){ //si el mouse está presionado hace esto
+   p1.fill('green')
+   p1.textSize(100)
+  p1.stroke('grey')
+  p1.strokeWeight(5)
+ p1.text('hola mundo',p1.mouseX,p1.mouseY) 
+ } else { //y sino, esto otro
+  p1.fill('pink')
+  p1.textSize(60)
+  p1.stroke('black')
+  p1.strokeWeight(5)
+  p1.clear()
+ index = Math.floor(time%textArray.length)
+  p1.text(textArray[index],p1.mouseX,p1.mouseY)
+}
+}
+  
+p1.hide()
+
+s0.init({src:p1.canvas})
+s1.initCam(1)
+
+
+solid(1,0,1).layer(src(s0)).out()

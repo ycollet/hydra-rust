@@ -1,0 +1,18 @@
+//by fionacosima
+
+a.setSmooth(0.5)
+
+gradient(2, 0.009, 0)
+	.mult(noise(2.5, 0.09)
+		.modulate(noise(4))
+                  .modulate(noise(0.01))
+          				.modulate(noise(0.5))
+          					.modulate(noise(11))
+					.rotate(Math.PI / 2))
+	.color(0, 0, 0.5)
+	.saturate(0.7)
+	//.luma(0.003, 0.033, (3.667, () => 0.701 + a.fft[1]))
+	.scale(0.457, () => 1.502 + a.fft[2])
+	.diff(o0)
+	.out(o0);
+speed = 0.3;

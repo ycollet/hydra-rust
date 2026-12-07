@@ -1,0 +1,15 @@
+// 5nail
+// By eeeeaaii
+// https://twitter.com/eeeeaaii
+
+
+s0.initImage("https://raw.githubusercontent.com/Noisk8/esdup/master/ESDUP.jpg");
+
+src(s0)
+	.diff(gradient().rotate(()=>(time)).repeat(20,20))
+	.modulate(voronoi(100),.02)
+	.modulate(noise(),.01)
+	.diff(src(s0))
+	.add(src(s0).brightness(-.4))
+	.diff(src(o0).mult(solid(.5,.5,.5,1)))
+	.out();

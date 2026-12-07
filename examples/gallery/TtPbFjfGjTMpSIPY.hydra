@@ -1,0 +1,15 @@
+osc(5, 2, 0)
+    .out(o0)
+
+osc(2, 1, 5)
+    .out(o1)
+
+osc(20, 11, 0)
+.repeatX(5)
+    .out(o2)
+
+osc(2, 5, 0)
+.repeatX(5)
+    .out(o3)
+
+render()

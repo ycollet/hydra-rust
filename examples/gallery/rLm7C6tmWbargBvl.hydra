@@ -1,0 +1,11 @@
+// Otra textura ilegal
+// feedthecrush
+
+
+osc(20.292, 0.028, 1.126)
+  .mult(osc(36.952, 0.002, 0.623).rotate(299))
+  .blend(o0, 0.773)
+  .modulateScale(
+  	osc(6.573, 0.18), -.046)
+  	.scale(0.623, () => 1.771 + 0.59 * sin(0.035)).rotate(.8).kaleid(8)
+  .out(o0);

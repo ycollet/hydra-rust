@@ -1,0 +1,15 @@
+
+navigator.mediaDevices.getUserMedia({
+  audio: false,
+  video: { facingMode: "environment" },
+}).then((stream) => {
+  console.log('got stream', stream)
+  const video = document.createElement('video')
+      video.setAttribute('autoplay', '')
+      video.setAttribute('muted', '')
+      video.setAttribute('playsinline', '')
+      video.srcObject = stream
+  s0.init({ src: video })
+})
+
+src(s0).out()

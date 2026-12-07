@@ -1,0 +1,7 @@
+setResolution(250,250)
+//posterize as fancy pixelate test
+//works as intended in square format and a resolution of below 250 px
+src(o0)
+.diff(shape(4,.025,0).rotate(0,1).diff(shape(4,.01,0)))
+.modulate(gradient().posterize(2,1).brightness(-.25).rotate(0,.5),-.0125)
+.out()

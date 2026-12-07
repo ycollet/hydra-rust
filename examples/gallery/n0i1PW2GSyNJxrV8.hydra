@@ -1,0 +1,13 @@
+
+speed = 0.1
+
+shape(20,0,0.008)
+.color(55,58,50)
+  .scale(() => Math.sin(time)+1*2)
+  .repeat(() => Math.sin(time)*100)
+  .modulateRotate(o0)
+  .scale(() => Math.sin(time)+1 *1.5)
+  .modulate(noise(2,2))
+  .rotate(1, .2)
+  .invert(2.4)
+.out(o0)

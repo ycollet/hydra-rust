@@ -1,0 +1,36 @@
+
+A = window.innerHeight/window.innerWidth
+
+
+
+osc(10,0,24).rotate()
+.modulate(noise(10,0),2)
+.pixelate(6,6)
+
+.diff(osc(10,0,5).rotate()
+.modulate(noise(10,0),2)
+.pixelate(2,2)
+      .mult(noise(21,0)
+            .thresh(.25).pixelate(9,9).luma())
+      )
+
+.diff(osc(8,0,8).mult(shape(100,.9,0).thresh().repeat(9,9)
+                     .mult(noise(15,0).thresh(.5).pixelate(9,9).luma())
+                     ))
+
+.diff(osc(8,0,8).mult(shape(100,.9,0).thresh().repeat(3,3)
+                     .mult(noise(5,0).thresh(.33).pixelate(3,3).luma())
+                     ))
+
+.diff(osc(8,0,8).mult(shape(100,.9,0).thresh().repeat(2,2)
+                     .mult(noise(45,0).thresh(.2).pixelate(4,4).luma())
+                     ))
+
+
+
+.hue(-.05)
+.add(noise(innerWidth,0).modulateRotate(osc(2,0),.5),.25)
+.rotate(Math.PI/4)
+
+.scale(1,A)
+.out()

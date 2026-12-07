@@ -1,0 +1,4 @@
+s0.initImage("")
+
+src(s0)
+  .out()

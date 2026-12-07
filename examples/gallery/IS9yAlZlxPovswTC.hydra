@@ -1,0 +1,70 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await import("https://threejs.org/build/three.js")
+
+// Set up Three.js scene, camera, and renderer
+var scene = new THREE.Scene();
+var camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 10000);
+var renderer = new THREE.WebGLRenderer();
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+// Create a group to hold all of the space objects
+var spaceObjects = new THREE.Group();
+
+// Add the space objects group to the scene
+scene.add(spaceObjects);
+
+// Set the initial camera position and direction
+var cameraPos = new THREE.Vector3(0, 0, 1000);
+var cameraDir = new THREE.Vector3(0, 0, -1);
+
+// Create the first 50000 stars
+createStars(50000);
+
+// Animate the camera to fly through the space objects
+function animate() {
+  requestAnimationFrame(animate);
+
+  // Move the camera forward
+  cameraPos.add(cameraDir.clone().multiplyScalar(20));
+
+  // Create new stars as the camera moves forward
+  if (cameraPos.z < spaceObjects.children[spaceObjects.children.length - 1].position.z - 100) {
+    createStars(1000);
+  }
+
+  // Set the camera position and look at the origin
+  camera.position.copy(cameraPos);
+  camera.lookAt(new THREE.Vector3(0, 0, 0));
+
+  renderer.render(scene, camera);
+}
+animate();
+
+// Create stars at random positions within a cube
+function createStars(numStars) {
+  for (var i = 0; i < numStars; i++) {
+    var x = Math.random() * 10000 - 5000;
+    var y = Math.random() * 10000 - 5000;
+    var z = spaceObjects.children.length * -100;
+
+    var size = Math.random() * 70 + 1;
+
+    var geometry = new THREE.SphereGeometry(size, 32, 32);
+    var material = new THREE.MeshBasicMaterial({ color: Math.random() * 0xffffff });
+    var star = new THREE.Mesh(geometry, material);
+    star.position.set(x, y, z);
+
+    spaceObjects.add(star);
+  }
+}
+
+
+
+
+s0.init({ src: renderer.domElement })
+
+src(s0)
+
+  .out()
+

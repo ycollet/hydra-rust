@@ -1,0 +1,3 @@
+
+osc(8,2,6).rotate(0.2,-0.1).repeat(7,1).rotate(-0.3,0.6).kaleid(943).rotate(1,1).out(o0)
+

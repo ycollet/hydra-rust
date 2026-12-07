@@ -1,0 +1,37 @@
+// by Breno Collins
+// @brenocollins
+
+osc( 42, 0.7, 7 )
+.modulate(
+  osc( 2, -0.7, 15 )
+  .rotate(666)
+)
+.mult(
+  osc( 42, -0.2, 8)
+  .pixelate( 22, 44 )
+)
+.color( 0.8, 2.0, 0.4 )
+.modulate(
+  osc( 2, -0.8 )
+  .rotate( 4 )
+)
+.add(
+  osc( 12, -0.8, 4 )
+  .color(2,0,2)
+)
+.mult(
+  shape(4, 0.4, 8)
+  .luma(0, 0, 0)
+  .repeatX(24)
+  .repeatY(24)
+  .colorama(24)
+)
+.modulate(
+  osc( 8, -0.1, 8 )
+  .rotate( 8 )
+)
+.add(
+  osc(5, 5, 4)
+  .color(0.8,0,4)
+)
+.out()

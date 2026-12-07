@@ -1,0 +1,21 @@
+speed = 1
+
+// Cargar la imagen
+s1.initImage("https://cdn.glitch.global/ccf5eef5-c9d8-4f95-9c3a-58f5a6b39127/image.jpg?v=1738697900044")
+
+// Crear la imagen, escala suave de 0 a 1, sin multiplicarse
+src(s1)
+  .repeat(1.0, 1.0, 0.0, 0.0)
+  .scale(1)
+  .mask(osc(1,0.1))
+  .out(o1)
+
+
+osc(2,0.1)  // Modulación de escala con voronoi
+  .add(noise(10000,0.8))// Efecto de ruido para texturizar
+  .kaleid(100)
+  .mask(o1)
+  .out(o0)
+
+render(o0)
+

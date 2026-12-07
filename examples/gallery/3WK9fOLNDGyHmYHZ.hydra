@@ -1,0 +1,18 @@
+function s(w, h, x, y) { return shape(4, 0.5, 0).scale(1, h, w).scrollX(x).scrollY(y); }
+function v(x) { return s(1.758, .1, x, 0); }
+solid(0, 0, 0)
+  .add(v(.32))
+  .add(s(0.234, .2, 0.394, 0))
+  .add(v(.2))
+  .add(v(.13))
+  .add(s(.2, .2, .06, .2))
+  .add(s(.2, .2, .06, 0))
+  .add(s(0.001, .2, .06, -.2))
+  .add(v(-0.041))
+  .add(s(.2, .2, -.07, -.2))
+  .add(v(-0.163))
+  .add(s(.2, .2, -0.008, -.2)).scale(.8)
+.out(o1)
+src(o1).diff(src(o0).rotate(.07).modulateScale(osc(5))).shift(.99).hue(()=>time/15)
+.mask(src(o1).add(o0,1.2).scale(1.08).invert())
+.out();

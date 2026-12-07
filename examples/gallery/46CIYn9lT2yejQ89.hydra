@@ -1,0 +1,13 @@
+// eerie_ear //@sebzabs
+s= ()=>
+  shape(4)
+.scrollX([-0.5,-0.2,0.3,-0.1,-0.1].smooth(0.1).fast(0.3))
+.scrollY([0.25,-0.2,0.3,-0.1,0.2].smooth(0.9).fast(0.15))
+//
+solid()
+.add(gradient(3).contrast(0.6),[1,0,1,0.5,0,0.6].smooth(0.9))
+.add(s())
+.mult(s().scale(0.8).scrollX(0.01).scrollY(-0.01).rotate(0.2,0.03).add(gradient(3).contrast(0.6),[1,0,1,0.5].smooth(0.9),0.5)
+     )
+.diff(s().modulate(shape(300)).scale(1.7))
+  .out()

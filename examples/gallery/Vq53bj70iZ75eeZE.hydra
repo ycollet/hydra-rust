@@ -1,0 +1,33 @@
+// @estepar_ia
+
+verde = () => Math.sin(time)*0.4
+shape(300,.12)
+.color(verde,.321)
+.modulateRotate(osc(()=>Math.sin(time)))
+.repeat([3,5,7,9].smooth(.2))
+.modulateScale(
+  noise(.3,.1)
+)
+.blend(
+  src(o0)
+  .scrollX([.001,.02,-.3,.9,-6,-.5].smooth(.42),[.04,-.01,.3].smooth(.3))
+  .scrollY([.001,.02,-.5,.7,-3,-.8].smooth(.42),[-.01,.03].smooth(.3))
+)
+.modulateRotate(osc(.2))
+.mult(
+  src(o1)
+)
+.diff(src(o0))
+.add(src(s1))
+.out(o0)
+noise(13,.2)
+.modulate(o1,.2)
+.repeat()
+.blend(
+  src(o1)
+  .scrollX(.001,.05)
+  .scrollY(.001,[-.05,.05].smooth(.2))
+)
+.thresh(.38)
+.out(o1)
+render(o0)

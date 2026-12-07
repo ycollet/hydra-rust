@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Mushroom Hunting
+//By Guillermo VS
+
+voronoi(5,2)
+.color(1,1,5).kaleid(0.5,0.03).shift(1,4)
+.rotate(5,0.5)
+//
+.blend(noise(6,0.05).pixelate(800,500)
+     .contrast().colorama(20)
+    )
+//
+.diff(shape(3).rotate(1,0.5).repeat(21,21).scale(2)
+     )
+.out()

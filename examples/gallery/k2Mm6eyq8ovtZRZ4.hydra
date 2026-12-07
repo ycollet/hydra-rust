@@ -1,0 +1,10 @@
+
+shape(130,.15,.01).color(0,1,2)
+    .hue(()=>time/5)
+	.scroll(0.13, 0.03)
+  	.diff(o0)
+	.rotate([.2,.4].ease('sin').fast(.2))
+	.brightness(-0.05)
+	.scale([1,1.05].ease('sin'))
+	.hue(0.19)
+	.out(o0)

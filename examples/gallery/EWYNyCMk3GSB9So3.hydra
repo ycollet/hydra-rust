@@ -1,0 +1,8 @@
+// Alexandre Rangel
+// www.alexandrerangel.art.br
+
+osc(555,-.005).thresh(.95,.01)
+.modulateScale( voronoi(1,.01,0), 2 )
+.modulateRotate( voronoi(.9,.05,0), ()=>time/222 )
+.modulateScale( voronoi(.8,-.01,0), -1 )
+.out()

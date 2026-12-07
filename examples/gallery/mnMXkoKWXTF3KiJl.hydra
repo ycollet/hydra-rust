@@ -1,0 +1,8 @@
+(async() => {
+    // El King43rd
+// by king43rd
+// www.thebeatbank.net
+osc(50,-0.01245,1).pixelate(2).kaleid(()=>(Math.sin(time/7)*9+3)).rotate(0,0.25)
+.modulateRotate(shape(5).scale(()=>(Math.cos(time)*2)).rotate(0,-0.25)).diff(src(o0).brightness(0.3))
+  .out()
+})().catch(err=>log(err.message,"log-error"))

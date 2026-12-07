@@ -1,0 +1,3 @@
+s1.initCam(2);
+src(s1).repeat(9).modulateScrollX(osc(2, 0.9, 1)).diff(osc([100, 500], 0.2, 1)).out(o0);
+

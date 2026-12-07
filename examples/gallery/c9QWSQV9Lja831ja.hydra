@@ -1,0 +1,29 @@
+// Inspired by https://www.fxhash.xyz/generative/15657
+// Made by Vitaly Pavlenko
+
+osc(20,.1)
+.brightness(-0.5)
+.pixelate(40,1)
+.add(osc(20).modulate(noise(1,.1)),.3)
+.color(2,1,0)
+.add(noise(1000))
+.out(o0)
+
+gradient(3)
+.rotate(0,.4)
+.scale([0.3,1,1.5,0.1].smooth())
+.add(noise(10,0.3).scale(1).pixelate(50,50))
+.brightness(-0.3)
+.out(o1)
+
+shape(100,0.8,0).repeat(3,3)
+.modulateKaleid(voronoi(),.1)
+.rotate(1).mult(src(o1)).luma()
+.blend(src(o3).scale(0.99)).blend(src(o3).scale(1.03))
+.out(o3)
+
+src(o0)
+.layer(src(o3))
+.out(o2)
+
+render(o2)

@@ -1,0 +1,13 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(5, 0.1, 0.8).out()
+
+osc(5, 0.1, 0.8).rotate(0.8).pixelate(1, 50).out()
+
+osc(5, 0.1, 0.8).color(10,8,57).out()
+
+osc(5, 0.1, 0.8).invert(0,9,3).out()
+
+osc(5, 0.1, 0.8).kaleid( 2).out()

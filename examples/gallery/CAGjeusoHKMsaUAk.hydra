@@ -1,0 +1,4 @@
+s0.initCam(0)
+src(s0).rotate(180).repeat(230).out()
+
+render(o0)

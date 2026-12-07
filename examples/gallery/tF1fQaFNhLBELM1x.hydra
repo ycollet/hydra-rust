@@ -1,0 +1,3 @@
+// default
+s0.initVideo("https://www.youtube.com/watch?v=r1tBSYy8gA84")
+src(s0).modulate(noise(3)).out(o0)

@@ -1,0 +1,19 @@
+noise(2000)
+  .colorama(4)
+  .posterize(1.5)
+  .kaleid(50)
+  .mask(
+    shape(25, 0.25).modulateScale(
+      noise(40.5, 0.5)
+    )
+  )
+  .mask(shape(400, 1, 2.125))
+  .modulateScale(osc(6, 0.125, 0.05).kaleid(50))
+  .mult(osc(20, 0.05, 2.4).kaleid(50))
+  .scale(2.75, 10000.65, 0.7)
+  .modulate(noise(0.1))
+  .saturate(6)
+  .posterize(4, 0.9)
+  .rotate(50)
+  .scale(2.5)
+  .out();

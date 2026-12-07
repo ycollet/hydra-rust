@@ -1,0 +1,36 @@
+
+ 
+ // BikBen
+
+voronoi(5,0.2,1).thresh().color(1,2,3)
+
+.modulate(osc(10,0.0002,1).rotate(()=>time*0.5))
+.kaleid(4)
+.modulateHue(src(o0).scale(1.01),1)
+  .layer(osc(4,0.5,2).mask(shape(6,0.5,0.001)))
+  .kaleid(5)
+  .diff(src(o1))
+.diff(src(o2))
+.blend(src(o0))
+.diff(o0).rotate(()=>Math.sin(time)*-0.5)
+
+.out(o0)
+
+osc(10,0.2,()=>Math.sin(time))
+.kaleid(4).rotate(()=> Math.sin(time/2))
+.kaleid(4)
+.modulate(src(o0))
+.modulate(osc(10,0.1,0.2))
+
+.out(o1)
+
+osc(80,0.02)
+.thresh()
+.modulate(noise(1,0.25).rotate(()=>Math.cos(time)*0.5))
+.rotate(()=>time/2)
+.diff(shape(3).repeat(()=>Math.sin(time),2).rotate(()=>time/-2))
+.modulatePixelate(noise(5).pixelate(8,6),2004,2)
+
+.out(o2)
+speed=0.05
+render(o0)

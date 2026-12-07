@@ -1,0 +1,13 @@
+s0.initScreen()
+src(s0)
+.diff(noise().modulate(osc(15,3,3)).colorama(.88))
+.layer(voronoi().luma().modulate(noise()).rotate(1,2).colorama(.55).modulatePixelate(osc()))
+.diff(shape().scale(2).rotate(2,1))
+.diff(shape().repeat().rotate(2,-1))
+
+
+
+
+
+
+.out()

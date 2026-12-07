@@ -1,0 +1,9 @@
+voronoi([10,1,20,50,25,45,5].smooth(0.4).fast(0.2),[0.1,0.5,1,0.7,0.05,10])
+.rotate(0,0.1)
+.colorama(2897.501)
+.diff(
+  osc()
+.modulate(osc(-10).pixelate().rotate(1.5,-0.1))
+     )
+.modulateScale(src(o0),0.12)
+  .out()

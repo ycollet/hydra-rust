@@ -1,0 +1,47 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initCam()
+
+function hsb(hueSpeed, saturateRange, saturateSpeed, brightnessRange, brightnessSpeed) {
+	return solid("st.x+st.y", "st.x-st.y", "st.y-st.x")
+		.hue(() => Math.sin(time / hueSpeed), () => Math.cos(time / hueSpeed), () => Math.tan(time / hueSpeed))
+		.saturate([-saturateRange, saturateRange].smooth()
+			.fast(1 / saturateSpeed))
+		.brightness([-brightnessRange, brightnessRange].smooth()
+			.fast(1 / brightnessSpeed));
+}
+
+function transform(synth, freq, sync, direction) {
+	if (direction == "x") {
+		return synth.modulateScrollX(osc(freq, sync)
+			.shift("st.x"));
+	} else if (direction == "y") {
+		return synth.modulateScrollY(osc(freq, sync)
+			.shift("st.y"));
+	}
+}
+
+function form(corner, small, large, limit, freq, sync, offset, speed) {
+	return shape(corner, small, large)
+		.colorama([0, limit].smooth()
+			.fast(1 / limit))
+		.mult(osc(freq, sync, offset)
+			.diff(gradient(speed))
+			.kaleid(corner)
+			.rotate(Math.PI / corner));
+}
+
+function cartoon(synth, cluster, element, rate, transparent) {
+	return synth.pixelate(cluster, cluster)
+		.posterize(element, element / 100)
+		.colorama(rate)
+		.luma(transparent);
+}
+
+hsb(10, 2, 20, 1, 10)
+	.diff(transform(form(4, 0, 1, 3, 30, 1 / 8, 300, 1), Math.PI, 1 / 8, "x"))
+	.diff(transform(form(4, 0, 1, 3, 30, 1 / 8, 300, 1), Math.PI, 1 / 8, "y"))
+	.invert()
+	.sub(cartoon(src(s0), 150, 200, 3 / 10, 3 / 5))
+	.blend(o0, [0, 1].smooth()
+		.fast(1 / 10))
+	.out();

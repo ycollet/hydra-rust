@@ -1,0 +1,9 @@
+
+
+s0.initCam(3)
+src(s0)
+.blend(o0, 0.9)
+.modulate(o0, 0.01)
+.pixelate(150,150)
+.saturate( () => Math.cos(time)*2)
+.out()

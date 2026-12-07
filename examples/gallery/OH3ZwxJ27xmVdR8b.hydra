@@ -1,0 +1,7 @@
+//Ángel Jara 
+s0.initCam()
+
+src(o0)
+  .layer(src(s0).mask(shape(4,0.8).scale(1,0.0005)).scrollX(0.5))
+.scrollX(0.0005)
+  .out()

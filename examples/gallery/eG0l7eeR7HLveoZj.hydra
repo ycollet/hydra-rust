@@ -1,0 +1,32 @@
+(async() => {
+    n = 0.911
+a = () =>
+	shape(6.887, 0.023, 0.017)
+		.rotate(() => time / -13.945)
+		.repeat(n, n)
+a()
+	.add(
+		a()
+			.scrollX(0.69 / n)
+			.scrollY(0.915 / n),
+		0.665
+	)
+	.modulate(o1, 0.162)
+	.modulate(
+		src(o1)
+			.color(14.305, 15.102)
+			.add(solid(-9.458, -7.987))
+			.rotate(() => time / 48.015),
+		0.004
+	)
+	.add(src(o1).scrollY(0.008, 0.024), 0.815)
+	.out(o1)
+src(o1)
+	.colorama(1.535)
+	.posterize(7.136)
+	.saturate(0.678)
+	.contrast(6)
+	.mult(solid(), 0.15)
+	.out(o0)
+
+})().catch(err=>log(err.message,"log-error"))

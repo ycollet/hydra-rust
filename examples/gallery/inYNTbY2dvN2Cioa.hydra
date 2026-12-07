@@ -1,0 +1,5 @@
+shape(2,0.5)
+	.colorama(100)
+	.modulateRotate(noise(0.7,0.01),100)
+	.posterize(10,0.5)
+.out()

@@ -1,0 +1,6 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+ osc(1,5,8).color(0.50,0.50,0).out(o0)
+osc([1,20,40,50].fast(30)).out(0)
+

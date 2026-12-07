@@ -1,0 +1,9 @@
+// stress release
+osc(1.316, 0.939, 0.804)
+	.rotate(1)
+	.color(1.433, 0.549, 0.428)
+	.kaleid(0.299, 1.266, 1.28)
+	.modulateRotate(osc(54, -.005, 0)
+		.thresh([.3, .7].fast(.25), 0))
+.modulateKaleid(osc(2.212), 0.3, 1.504)
+	.out();

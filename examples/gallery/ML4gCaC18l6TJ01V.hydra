@@ -1,0 +1,5 @@
+// por glendab.sousa
+
+osc(5, -0.98, 0305).modulate(voronoi())
+.color(0.9,0.25,0.15).
+out()

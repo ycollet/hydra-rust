@@ -1,0 +1,18 @@
+// nome: GRUPPO GUERNICA
+a.show()
+
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/8/86/Guernica_Rathaus_PF.jpg")
+// in alternativa, puoi inserire il link all’immagine che preferisci tra le virgolette dopo: s0.initImage(" ")
+src(s0) //Come texture iniziale usa l’immagine sorgente
+
+.kaleid() //trasformazione geometrica di s0
+.posterize() //trasformazione cromatica di s0
+.blend( // tipo di filtro (operatore del colore o modulazione)
+gradient() //texture per il filtro
+// NB: se si usa una texture animata (osc, noise, voronoi) meglio rallentare la velocità:
+// nelle parentesi, come secondo valore inserire un numero inferiore a 1
+// ad es: osc(20, 0.1, 2)
+.pixelate() //trasformazione geometrica del filtro
+.colorama() //trasformazione cromatica del filtro
+, () => (a.fft[0])) //intensità dell’effetto “filtro”
+.out()

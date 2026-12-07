@@ -1,0 +1,11 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+shape(3,0.2,0).rotate(4).scale(0.5,5,0.8)
+  .scrollY(0.4,0).scrollX(() => 0.22 * Math.sin(time % 20),0.8).kaleid(10)
+  .modulateRotate(shape(20,0.4,0.6),() => 0.6 * Math.sin(time*4))
+  .repeat(4,4).mult(osc(1,8,0.05).scale(0.02,5,1).kaleid(8).scale(1,1,1.5).posterize(20).repeat(2,2).saturate(0.4).color(1,0.2,0.7)
+                     .hue(() => 0.18 * Math.sin(time/2)))
+  .add(src(o1).scrollY(() => 0.5 * Math.sin(time % 10),0.1).scale(1.8).hue(0.8)).saturate(1.5).out(o1)
+render(o1)

@@ -1,0 +1,11 @@
+s0.initCam()
+src(s0)
+  .rotate(-0.4, [-0.1])
+  .kaleid(5) 
+  .colorama( amount = 0.5 )
+  .modulate(o0, 0.2) 
+  .brightness(0.1)
+  .contrast(1.2)
+  .out()
+
+//Hooray! - Lyndaura

@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+
+s0.initImage("https://i.imgur.com/8q9GLtS.jpg")
+src(s0).hue(() =>Math.sin(time)).kaleid(50).mask(noise(1,2).modulateScale(noise(1,0.05))).modulateScale(osc(1,1,2).kaleid(4)).kaleid(4).scale(0.5,0.5,0.75).out()
+src(s0).hue(() =>Math.sin(time)).kaleid(50).out()
+fps=30

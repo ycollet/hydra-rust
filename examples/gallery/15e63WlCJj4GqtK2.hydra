@@ -1,0 +1,19 @@
+// carga taller.js, siempre primero
+await loadScript("https://cdn.jsdelivr.net/gh/" +
+  "saralunarm-cpu/HYDRA-STREAM@main/taller.js")
+
+// recibe a cuatro personas, una en cada fuente
+recibir(s0, "usuario1")
+recibir(s1, "usuario2")
+recibir(s2, "usuario3")
+recibir(s3, "usuario4")
+
+// mézclalas
+src(s0)
+  .blend(src(s1), 0.5)      // la mitad de usuario 2
+  .modulate(src(s2), 0.1)   // usuario 3 mueve la imagen
+  .diff(src(s3))            // usuario 4 recorta los colores
+  .out()
+
+// comparte la mezcla como usuario5
+compartir("usuario5")

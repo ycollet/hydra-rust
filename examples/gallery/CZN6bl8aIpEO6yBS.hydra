@@ -1,0 +1,1 @@
+gradient(4).repeat(3).luma().shift(4).posterize(2).out()

@@ -1,0 +1,20 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initCam()
+
+src(s0).out()
+
+s0.initCam()
+
+src(s0)
+.blend(src(o0),0.95)
+.out(o0)
+
+s0.initCam()
+
+src(s0)
+.scrollX(0.002)
+.blend(src(o0),0.96)
+.out(o0)

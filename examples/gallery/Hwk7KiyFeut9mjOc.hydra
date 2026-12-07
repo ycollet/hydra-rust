@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+
+osc(190, -5, 9.4)
+	.rotate(0, 0.1)
+	.mult(osc(80, 0.1).modulate(osc(14).rotate(0, -0.1), 1.3))
+	.color(1.83,6.91,4.89)
+	.kaleid(51)
+	.blend(o0)
+	.blend(o0)
+  .out(o0)

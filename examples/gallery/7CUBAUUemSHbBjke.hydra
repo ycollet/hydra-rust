@@ -1,0 +1,8 @@
+voronoi(10, 0.3, 0.3)
+  .add(
+    noise(80, 80)
+      .add(voronoi(80, 2, 3.0))
+      .add(noise(8, 1))
+      .add(noise(2, 25))
+  )
+  .out()

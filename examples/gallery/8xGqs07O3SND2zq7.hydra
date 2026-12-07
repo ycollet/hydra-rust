@@ -1,0 +1,12 @@
+//Obsidian reflections
+//ඞP
+
+shape([4,5,6,7].smooth())
+  .scale(2)
+  .mask(voronoi(3,0.5))
+  .color(2,0,3)
+  .repeat(10,10)
+  .modulateScale(osc(0.6,0.5))
+  .modulateRotate(osc(1,0.6))
+  .blend(src(o2).scale(0.95).modulateRotate(osc(0.6,0.5)))
+.out()

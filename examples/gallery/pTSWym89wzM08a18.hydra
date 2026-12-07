@@ -1,0 +1,8 @@
+
+noise(10,1,()=> a.fft[0])
+	.colorama(10)
+	.kaleid(10,()=> a.fft[0])
+
+.mult(osc(10,0.05,0.9)).kaleid(()=> a.fft[4],0.09)
+
+.out()

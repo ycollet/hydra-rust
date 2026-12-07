@@ -1,0 +1,13 @@
+s0.initScreen()
+
+src(s0)
+.scale(1.2).scrollX(({time})=>Math.sin(time/17.20), ).scale(.91,1, 3).posterize( 31.62,({time})=>Math.sin(time/.5).fast(.2) )
+  .add(src(o2).scrollX(({time})=>Math.sin(time*0.002)),.52)
+.mult(src(o2).scrollX(({time})=>Math.sin(time/0.002)),.32)
+.add(src(o2).scrollX(({time})=>Math.sin(time*0.002)),.00122)
+.mult(shape(4).scale(2.8,2))
+//.diff(src(o2).modulateScale(src(s0),.2),.002)
+  //.thresh( ({time})=>Math.sin(time/3.2) , [0.04,0.25,0.75,1].fast(2.525))
+  .out(o2)
+
+render(o2)

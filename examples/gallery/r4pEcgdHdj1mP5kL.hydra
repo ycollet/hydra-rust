@@ -1,0 +1,3 @@
+//Retro modern
+//@HirotoshiUchida
+shape(4).scrollX(()=>(time)).scale(3.3).diff(o0).diff(osc(10,1)).scale([0.5,0.875].smooth()).invert([0,1]).color(0,1,1).out()

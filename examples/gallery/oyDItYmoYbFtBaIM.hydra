@@ -1,0 +1,53 @@
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-color.js")
+
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-outputs.js")
+
+//by @cy2, ProjectM:jarmo - fractipolar 
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-softpattern.js")
+o0.setLinear()
+setFunction({
+  name: 'sinpolar9',
+  type: 'coord',
+  inputs: [],
+  glsl: `
+    vec2 st = (_st - 0.5)+sin(fract(time*0.03)*-6.0+vec2(0,5))*0.1;
+   st=(st/dot(st, st))+3.0*sin(fract(time*0.03)*6.0+vec2(0,5));
+   float r = length(st);
+   float a = atan(st.y, st.x);
+   float pi = 2.*3.1416;
+   return abs(fract( vec2(log(r)*0.25+a*0.16*0.5, a/pi)*0.16*2.0*6.0+fract(time*0.02))-0.5)+0.25;`
+})
+src(o0).scale((()=>a.fft[2]*0.1+0.95)).rotate(0.1,0.0).modulateRotate(noise(0.9),0.1).r().color(0.995,0,0).layer(solid(1,1,0).mask(shape(4,0.95).invert())).add(src(o0).g().color(0,01,0).modulateHue(o0,20).modulateHue(o0,-20).scale(0.99).rotate(-0.1),0.995).add(src(o0).color(0,0,0.9).scale(0.9).layer(solid(0,0,1).mask(shape()))).out(o0)
+phasenoise(0.1,0.01,9,0.0).scrollX(0.9).modulate(src(o0).add(gradient(),-10)).colreflect(src(o0).hue(1.5).scrollX(0.0),0.2).add(solid(0.5,0.5,0.5),0.0).sinpolar9().rotate(()=>a.fft[2],-0.4).sinpolar9().scroll(0.5,0.5). kaleid(1) .out(o1)
+render(o1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,10 @@
+//run with music
+
+osc(20, .5, 1) // basic sinus (freq 20, speed 0.05, color offset 1)
+  .color(1, .4, 1, 1) // colorize rgba
+  .modulate(
+    noise(3), // modulate by noise
+    () => a.fft[0] * .8 // bass 0 from microphone, strenght multiplicated by 0.8 
+  )
+  .scale(0.5) // just scale
+  .out(o0) // send all to screen

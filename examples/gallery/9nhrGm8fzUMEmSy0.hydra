@@ -1,0 +1,10 @@
+//landfall
+//chromaseer
+
+osc([7],.07,7777)
+.saturate(.27)
+.hue(.7777)
+.rotate(.7,.07)
+.repeatX(7)
+.pixelate(77,77)
+.out(o0)

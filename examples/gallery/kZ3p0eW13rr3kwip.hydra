@@ -1,0 +1,5 @@
+voronoi(2,0.4)
+.diff(voronoi(2.01,0.4))
+.modulateScale(osc(1,0.1))
+.diff(src(o0))
+.out()

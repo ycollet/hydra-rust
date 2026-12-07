@@ -1,0 +1,7 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+voronoi(5,0.3,0.1)
+.modulateRotate(osc(0.5,0.5,0).kaleid(50).scale(0.25),20,0)
+.color(0.3,0.3,1).saturate(4)
+.out(o0)

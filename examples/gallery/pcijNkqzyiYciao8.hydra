@@ -1,0 +1,20 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+noise(3)
+.rotate(5,5)
+.out(o0)
+ 
+shape(11)
+.rotate(4,4)
+.out(o1)
+ 
+osc(7, 20, 14)
+.out(o2)
+ 
+osc(13)
+.rotate(2,5)
+.out(o3)
+ 
+render()

@@ -1,0 +1,7 @@
+
+
+ osc(10, 0.1, 0)
+   .posterize(() => 2 + Math.abs((Math.sin(time)) * 20))
+   .modulateRotate(noise(1))
+   .modulate(noise(10))
+   .out()

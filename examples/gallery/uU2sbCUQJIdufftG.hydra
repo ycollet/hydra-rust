@@ -1,0 +1,12 @@
+//Hydra exploration Ngakan Anandhya #5
+// BLOOM
+
+noise()
+  .colorama(-5)
+  .scale(() => 5+ Math.sin(time)*.5)
+  .modulate(osc(3,0.5).rotate(() => 20 + time*2))
+  .kaleid(6)
+  .modulate(noise(2,.09))
+  .modulate(o0)
+
+  .out()

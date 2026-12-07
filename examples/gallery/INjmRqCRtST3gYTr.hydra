@@ -1,0 +1,32 @@
+
+ 
+ // lili
+a.show()
+
+
+osc(6,)
+.rotate(6,2)
+.modulatePixelate(noise(()=>a.fft[5]),18)
+.out(o0)
+
+voronoi(3,3,4)
+  .modulateRotate(noise(( )=>a.fft[0]*2),0.5)
+  .colorama(2)
+  .add(osc(3,0.5,2),2)
+  .modulate(shape(8,3,5),5)
+  .out(o1)
+
+
+gradient(()=>a.fft[0]*100)
+.modulateRepeatX(noise(2),20,50,4)
+.kaleid(()=>mouse.x/50)
+.colorama(()=>mouse.y/10)
+.mult(osc(()=>a.fft[3]*80))
+//.pixelate(20)
+.out(o2)
+
+
+voronoi().add(o1).diff(o0).diff(o2).out(o3)
+
+render()
+

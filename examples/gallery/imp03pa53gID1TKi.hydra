@@ -1,0 +1,10 @@
+// cam osc
+// by azertype
+// https://soundcloud.com/azertype
+//https://www.instagram.com/azertype_/
+
+      s0.initCam() 
+      osc(200,0.03,0)
+      .invert(10)//.modulate(osc(10,0.1))
+.modulate(src(s0))//.blend(solid(1))
+      .out() 

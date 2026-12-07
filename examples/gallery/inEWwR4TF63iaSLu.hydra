@@ -1,0 +1,1 @@
+osc(20, 2.1, 4.8).rotate(0.8).pixelate(20, 30).out()

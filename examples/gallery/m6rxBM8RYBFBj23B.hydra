@@ -1,0 +1,4 @@
+osc(15)
+.repeatX(20)
+.repeatY(2)
+.out()

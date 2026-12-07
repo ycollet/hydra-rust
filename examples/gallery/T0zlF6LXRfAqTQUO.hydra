@@ -1,0 +1,7 @@
+
+// horizons by @ojack@post.lurk.org
+
+osc(6).color(1, 0.3, 0)
+  .add(osc(20, -0.1).modulateScale(osc(5, 0.05), -0.97).color(0, 0, 1))
+  .rotate(Math.PI/2)
+  .out()

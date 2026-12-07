@@ -1,0 +1,43 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+
+ 
+
+// Inicializar P5
+p5 = new P5()
+
+// Configurar el canvas
+p5.setup = () => {
+  p5.createCanvas(windowWidth, windowHeight)
+  p5.textAlign(p5.CENTER, p5.CENTER)
+  
+}
+p5.draw = () => {
+  p5.clear()
+  p5.fill(0)
+  p5.textAlign(p5.LEFT, p5.TOP)
+  
+  p5.textSize(120)
+  p5.text("Tecnologías\notras", p5.width * 0.1, p5.height * 0.15)
+  
+  p5.textSize(50)
+  p5.text("Saberes-hacer\nen Abya Yala", p5.width * 0.1, p5.height * 0.45)
+}
+
+// Inicializar Hydra con el canvas de P5
+s0.init({src: p5.canvas})
+
+
+
+osc(5, 0.009, 0.001)
+	.kaleid([9, 4, 5, 7, 8, 9, 5].fast(0.0001))
+	.color(0.4, 0.35)
+	.colorama(0.4)
+	.rotate(0.009, () => Math.sin(time) * -0.001)
+	.modulateRotate(o0, () => Math.sin(time) * 0.2)
+	.modulate(o0, 1.0009)
+	.scale(.90)
+	.layer(src(s0).modulate(noise(2),0.09))
+	.out(o0)
+

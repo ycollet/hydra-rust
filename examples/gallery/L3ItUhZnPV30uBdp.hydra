@@ -1,0 +1,5 @@
+(async() => {osc(10,.2,2)
+.modulate(osc(10,-.5,1))
+.add(noise(2,.07),.7)
+.layer(shape(5,.3,.01).luma().scale(1.5).mult(osc(50,.5).color(1,.7,.2).blend(osc(50,.5).color(-.8,-.3,-1),.5)).rotate(.1,.5).repeat(2,2,0,.5).scrollX(.1,.1).modulate(osc(15,.2).pixelate(50,50)))
+.out(o0)})()

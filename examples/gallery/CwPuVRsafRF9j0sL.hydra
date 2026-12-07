@@ -1,0 +1,29 @@
+// Weird pink & black horizontal pattern
+osc(({time}) => Math.abs(Math.sin(time) * 20), .08, 1.5)
+.color(.85, .55, .55)
+
+// Add different colors
+.add(
+    osc(28, .05, 0)
+	.color(.5, 0, .6)
+)
+
+// Add different colors:
+.sub(
+    osc(18, .1, 0)
+)
+
+.scale(({time}) => Math.sin(time /* * time */) + 2)
+.rotate(0, .01)
+
+// Add white & black brightness points based on a noise function
+.blend(noise(1, 1))
+
+// Add some brightness idk
+.brightness(.30)
+
+// Rotate right
+.rotate(0, ({time}) => Math.cos(time) * 0.001)
+
+// :)
+.out()

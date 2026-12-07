@@ -1,0 +1,41 @@
+
+
+setInterval( ()=> {
+R1 = .5 + Math.random()* 5 ;
+R2= Math.random()
+},2500)
+
+
+
+
+osc(7,.1,7).hue(-.05)
+.saturate(1.5)
+  .scroll(0,.1)
+  .modulate(noise(2,.05),1)
+
+.pixelate(1,16)
+.modulatePixelate(o0)
+.mult(shape(4,1,0))
+
+.modulate(noise(10,.1).pixelate(1,16).color(1,0,0),1)
+
+.scrollX()
+
+.modulate(noise(20,.1).pixelate(1,8).color(1,0,0),.5)
+
+.out()
+
+src(o0)
+.modulateScale(src(o0).scale(3).rotate(Math.PI/2))
+
+.scale(()=>R1)
+.scroll(()=>R2)
+
+
+
+
+.out(o1)
+
+render(o1)
+fps=60
+speed=.01

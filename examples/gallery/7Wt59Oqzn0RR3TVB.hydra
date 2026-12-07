@@ -1,0 +1,10 @@
+// by Olivia Jack
+// @_ojack_
+//ritchse edit
+osc(50, 0.09, .35)
+	.kaleid(90).modulateScale(osc(20).rotate(.5),.08)
+	.color(0.3,0.91,1.39)
+	.rotate(0, 0.1)
+	.modulate(src(o0).modulateRotate(osc(6).rotate(),-.07), () => 0.04)
+	.scale(1.011).blend(src(o0).scale(1.018).scrollX(-.025).modulate(o0,.052).rotate(-.05),()=>0.65+(Math.sin(time/3)/2.6))
+  	.out(o0)

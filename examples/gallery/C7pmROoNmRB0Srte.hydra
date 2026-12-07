@@ -1,0 +1,14 @@
+
+ 
+
+osc(22)
+
+ .modulate(voronoi(11)).diff(voronoi(10).mult(gradient(1).luma(1.5)))
+.color(10,1,1.5)
+//.scrollY(0.3,0)
+.kaleid(0.5).modulate(o0, () => mouse.x * 0.0007)
+ .scale(1.01)
+.mult(osc(10,0.1,()=>Math.sin(time)*3).saturate(3).kaleid(200))
+//.scrollX(0.2,0)
+  .out()
+speed = 0.5

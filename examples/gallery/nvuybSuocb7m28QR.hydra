@@ -1,0 +1,10 @@
+s0.initCam();
+
+src(o0)
+  .layer(src(s0).luma(() =>mouse.x/width + 0.01).color(1, 0.6, -0.5))
+  .modulateHue(o0,-4)
+  .scrollX(0.001)
+  .hue(0.01)
+// .contrast(1.02)
+  .contrast(1.02)
+  .out();

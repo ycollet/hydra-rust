@@ -1,0 +1,38 @@
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-text.js");
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js");
+await loadScript("https://unpkg.com/hydra-nodegl");
+
+setResolution(1600, 900);
+
+hydraText.font = "serif";
+hydraText.lineWidth = "2%";
+str = "Happy New Year 2026! ";
+t = () => text(str);
+st = () => strokeText(str);
+fst = () => fillStrokeText(str);
+sft = () => strokeFillText(str);
+
+src(o0)
+	.posterize(2, 2)
+	.shift("cos(st.x+time)", "sin(st.y+time)")
+	.hue("cos(st.x+time)+sin(st.y+time)")
+	.saturate(2)
+	.brightness(-1 / 10)
+	.contrast(1)
+	.modulatePixelate(t(), () => Math.cos(time / 10) * 75, () => Math.sin(time / 10) * 75)
+	.modulateRingModulator(o0)
+	.layer(st()
+		.sub(fst()
+			.luma())
+		.mask(sft()))
+	.layer(osc(1, 2, 300)
+		.kaleid(99)
+		.diff(huecircle())
+		.mask(gradient(1)
+			.polar()
+			.mult(visual()
+				.swirl(10))))
+	.blend(o0, 9 / 10)
+	.out();
+
+//screencap();

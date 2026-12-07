@@ -1,0 +1,17 @@
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43194963/original_34a27d3772a4c376334e6c0e6a40ffca.png?1769972577?bc=0')
+
+src(s0)
+  .scrollX(() => Math.sin(time * 0.2) * 0.02)
+  .scrollY(() => Math.cos(time * 0.15) * 0.02)
+  .blend(
+    src(o0) // <--- Aquí estaba el error, ahora está envuelto en src()
+      .scale(1.02)
+      .brightness(-0.01), 
+    0.7
+  )
+  .modulateHue(
+      src(s0).scale(1.05), 
+      0.5
+  )
+  .saturate(0.9)
+  .out(o0)

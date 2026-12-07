@@ -1,0 +1,13 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+//osc(.5,1).out(o0)
+
+s0.initImage("https://pbs.twimg.com/media/Dk9qBT0X0AAUO1r.jpg:large")
+
+
+
+
+src(s0).modulateScale(osc(10,1,1)).rotate(.15,.03).invert([1,1]).hue(() => Math.sin(time)).out(o0)
+

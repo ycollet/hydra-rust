@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Foto de Sami  Abdullah de Pexels: https://www.pexels.com/es-es/foto/ciudad-hombre-noche-calle-15252557/
+ 
+ //Ángel Jara
+s0.initImage("https://images.pexels.com/photos/15252557/pexels-photo-15252557.jpeg")
+osc([50,10,13,30],0.1,[0.5,0.6,0.8,1,0.8,1.5,2,3])
+.modulate(osc().rotate(Math.PI/2),0.1)
+.kaleid([2,3,4,5,7])
+.pixelate(10,10) 
+.modulate(o0)
+.pixelate(100,100)
+.modulate(o0)
+.blend(o0)
+  .out(o1)
+
+src(s0)
+.modulate(o1,[0,1].smooth())
+.modulateScale(o1,[0,1].smooth())
+.out()
+speed=0.1

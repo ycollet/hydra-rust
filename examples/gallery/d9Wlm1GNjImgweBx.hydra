@@ -1,0 +1,19 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// 3.3
+// by ΔNDR0M3DΔ
+// https://www.instagram.com/androm3_da/
+osc()
+	.modulateRotate(o0, 0.10)
+	.out();
+osc(52.017, 0.129, 0.377)
+	.diff(o3, 1.272)
+	.out(o1);
+osc(5.115, 0.3, 16.076)
+	.modulateKaleid(o3, 3.037)
+	.diff(o0)
+	.out(o2);
+src(o0, 2.241)
+	.mult(o1, 709.407)
+	.kaleid(8.00)
+	.out(o3);
+render(o2);

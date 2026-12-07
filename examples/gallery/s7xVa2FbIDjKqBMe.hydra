@@ -1,0 +1,78 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+// for steps: check instructions at the bottom
+// and you can try experimenting on your own, changing values and activationg/deactivating lines of code
+
+// to check the meaning of the commands: https://hydra.ojack.xyz/api/
+// to activate code line - delete "//". To deactivate - add "//" at the beginning of the line 
+// to run the code: shift+ Control + Enter (or "Play" button in the right upper corner)
+// to hide/unhide code Shift+Control+H
+
+
+
+s0.initVideo("https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExcWZhdzRnYXR4MDJ4ZmF3cGVsbm9icHA5NGR4a3luNDdybWpjY3dobCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/AJOPQxlRBCwmHFLSKb/giphy.mp4")
+
+
+speed=1
+
+
+// o0:
+src(s0).out(o1)
+noise(0.6,0.9,5)
+.pixelate(2,[3,4,10,50].fast(5))
+.contrast(5)
+//.thresh(.2)
+.out(o0)
+
+
+// o2:
+src(o1).modulate(o0,[1,10].fast(20))
+.contrast()
+
+//.invert([1.5,0].fast(5)) // strobe works when o2 in rrender 
+
+
+ // .thresh([.4,.1].fast(5)) // NICE rhythmical change
+.invert()
+//.color(0,1,1)
+
+
+  .add(solid(1,0,0)).contrast()//FOR o3 - blue color GOOD when invert at the end activated
+
+//.diff(osc(10,0.2,1).color(0,1,0)).contrast(2) // pink green neon
+
+.add(osc(10,0.2,1).color(0,1,0)).contrast(2) // pink green neon
+
+  .modulateScrollX(osc(5,.2),1,0)
+
+//.repeatY([3,1,5].fast(5), .5)//ARRAY FOR DYNAMIC
+//.repeatY(3, .5)//2nd value - to offset/move
+
+//.scrollX(0.5).kaleid([2,4,1].fast(2))
+
+  .out(o2)
+
+
+// o3:
+src(o2).diff(src(o2).scrollY(0,0).modulateScrollX(osc(1,.01),.1,-1))
+  //.invert([1,0,0].fast(20)) // flash strobe
+
+  .out(o3)
+
+
+//render(o2)
+render(o3)
+
+a.hide()
+
+
+// after you started -  activate .modulateScrollX() in o2
+// activate invert() in o2
+// then activate render(o3)
+// then activate repeatY 3
+// then activate repeat() with array
+// then strobe at the end - activate .invert() in o3 - activate render(o3)
+// then color - activate .add() / .diff() / another .add() in o2
+// and just play with switching on/off other lines 
+
+

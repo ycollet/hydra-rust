@@ -1,0 +1,7 @@
+a.hide();
+a.setSmooth(0.95);
+a.setCutoff(2);
+a.setScale(6);
+
+voronoi(10,0,0)
+  .out();

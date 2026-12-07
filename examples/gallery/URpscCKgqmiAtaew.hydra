@@ -1,0 +1,8 @@
+gradient(0.1).blend(o0,0.1).modulateHue(o0,125)
+.modulate(noise(3))
+.diff(shape(5,[0.4,0.2,0.1,0.3].smooth(),1).diff(osc(3,0.03)))
+.modulate(o0)
+.modulateScale(o0,0.3)
+.modulateHue(noise(2).color(1,0,0),55)
+.mask(shape(100,0.7,0.5).scrollX(0.2).modulateScrollY(noise(1,0.2)).kaleid(1).rotate(Math.PI/2))
+.out()

@@ -1,0 +1,20 @@
+//DNA untangler
+
+//@zaneschaffer
+
+
+osc(100)
+.add(o0)
+.thresh(0.4)
+.diff(noise(1))
+.thresh()
+.diff(o1)
+.scale(0.9)
+.colorama(200)
+.out(o0)
+
+shape(2)
+.mask(src(o0).mask(src(o0).colorama(100)))
+.out(o1)
+
+render(o0)

@@ -1,0 +1,12 @@
+
+s1.initImage('https://cdn.pixabay.com/photo/2021/09/28/05/49/background-6663345_960_720.jpg') 
+
+s2.initImage('https://cdn.pixabay.com/photo/2021/03/05/09/27/abstract-6070789_960_720.jpg') 
+
+
+src(s2).modulate(noise(6)).diff(src(s1).modulate(noise(6))).out(o0)
+
+//osc(353).rotate(23).diff(src(s1)).out(o0)
+
+
+

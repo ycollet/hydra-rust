@@ -1,0 +1,12 @@
+//www.alexandrerangel.art.br
+
+osc(40,.01,0).thresh()
+.modulateScale( osc(30,-.01,0).thresh() )
+.modulateScrollX( osc(10,2000,0).thresh() )
+.modulateRotate( osc(30,-.01,0).thresh() )
+.modulateScrollY( osc(21,-.01,0).thresh() )
+.modulateScale( voronoi(.15,.15,1),10 )
+.scale( .5 )
+.colorama( ()=>time/2000 )
+.contrast(100)
+  .out()

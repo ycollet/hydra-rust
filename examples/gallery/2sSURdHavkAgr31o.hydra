@@ -1,0 +1,14 @@
+var l = 0
+var k = 0.01;
+var func=Math.sin;
+let f = (x) => {
+    const y = func(x);
+    return y;
+};
+function fx(j){
+    for (let i=0; i<=j; i++){
+     return f(i);
+    };
+};
+update = () => l += k * f(time)
+osc(10,1/10,"st.x").rotate(()=>l).scale("st.y").modulateRotate(osc(5),()=>(time/100)).modulateScale(osc(5),window.innerWidth/100,window.innerHeight/500).out()

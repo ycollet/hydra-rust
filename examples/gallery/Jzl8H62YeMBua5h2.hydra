@@ -1,0 +1,22 @@
+//Duality/Escapism
+// by SouthLander
+// IG: flynnbattles
+
+noise(10)
+  .colorama(10)
+  .posterize(6000)
+  .kaleid(5)
+  .mask(
+    shape(25, 0.2).modulateScale(noise(400.5, 5))
+  )
+  .mask(shape(40, 1, 2.125))
+  .modulateScale(osc(15, 0.125, 0.05).kaleid(50))
+  .mult(osc(200, 0.05, 24).kaleid(5), 0.25)
+  .scale(2.5, 0.65, 0.8)
+  .modulate(noise(2))
+  .saturate(6)
+  .posterize(6, 0.2)
+  .scale(2)
+  .modulateScale(o0, () => mouse.x * 0.06)
+  .modulateRotate(o0, () => mouse.y * 0.006)
+  .out();

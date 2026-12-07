@@ -1,0 +1,4 @@
+noise(3, 0.2)
+	.color(0.045, 3, 5)
+	.modulate(noise(3))
+	.out();

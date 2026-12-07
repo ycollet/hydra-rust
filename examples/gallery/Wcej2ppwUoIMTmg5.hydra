@@ -1,0 +1,5 @@
+
+// default
+s0.initImage("https://whitehouseofmusic.com/wp-content/uploads/Cindy-Coy-1-985x1024.jpg")
+osc(1.9, 15.5, 4.8).modulate(src(s0),6.90).rotate(() => (100 * Math.sin(time * 0.1))).pixelate(200, 1550).out(o0)
+

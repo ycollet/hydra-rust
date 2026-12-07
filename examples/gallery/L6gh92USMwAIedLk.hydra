@@ -1,0 +1,12 @@
+a.setBins(8)
+a.show()
+s0.initCam()
+a.setSmooth(0.4)
+src(s0)
+	.modulateScrollX(osc()
+		.pixelate(100, 100)
+		.rotate(1.58)
+		.modulate(noise()
+			.pixelate(100, 100)), () => a.fft[0] * 0.1).
+colorama(()=>a.fft[0]+0.15)
+	.out()

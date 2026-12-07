@@ -1,0 +1,63 @@
+let pi=Math.PI;
+let zero=(x)=>(x?x:0);
+let lerp=(v,a,b)=>((b-a)*v+a);let unlerp=(v,a,b)=>((v-b)/(a-b));
+let t=(scl,off,min,max)=>(()=>{
+  scl=(typeof(scl)==='undefined')?1:scl;off=zero(off);min=zero(min);max=zero(max);if(max<min){let tmp=min;min=max;max=tmp;}
+  let r = (time+off)*scl;
+  if (max!=min && r>max) {while(r>max) r-=(max-min);}
+  return r;
+});
+let s=(scl,off,min,max)=>(()=>{
+  scl=(typeof(scl)==='undefined')?1:scl;off=zero(off);min=zero(min);max=zero(max);if(max<min){let tmp=min;min=max;max=tmp;}
+  let r = Math.sin((time+off)*scl);
+  return (max==min)?r:lerp(unlerp(r,-1,1),min,max);
+});
+
+
+
+
+
+
+
+
+
+
+
+osc(100)
+  .rotate(t(-10))
+  .diff(osc(100).rotate(t(10)))
+  .diff(noise().rotate(s(.7)))
+  .mult(gradient().scale(s(1,0,.6,.9)).kaleid())
+  .out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

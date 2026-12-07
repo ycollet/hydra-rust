@@ -1,0 +1,21 @@
+
+//Daniel Oropeza
+//@ferdoropeza
+
+shape(4)
+  .add(o0,0.6)
+  .repeat()
+  .scrollY(0.1,0.01)
+  .brightness(-0.07)
+  .out(o0)
+
+shape(4)
+.add(o0,0.6)
+.repeat()
+.scrollX(0.01,0.01)
+.thresh(0.9)
+.out(o1)
+
+src(o2).modulateKaleid(o1,4).blend(o0,0.11).out(o2)
+
+render(o2)

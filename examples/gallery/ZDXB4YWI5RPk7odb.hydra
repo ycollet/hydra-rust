@@ -1,0 +1,10 @@
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/all.js")
+s0.initImage("https://i.imgur.com/Oi7m2kQ.jpeg")
+
+var layeredNoise = noise(100, 0).luma(0.9, 0.5).pixelate(20, 500).scrollX(1, -0.8).scale(2, 3, 0.25)
+
+var oscVerticalNoise = shape(2, 0.05, 0.1).luma(1, 0.5).scrollY(2, -0.5).scale(3)
+
+var modulated = src(s0).modulate(oscVerticalNoise, 0.02).luma(0.1, 0.1)
+
+solid(0.05).layer(modulated).dither4().modulate(layeredNoise, 0.2).out()

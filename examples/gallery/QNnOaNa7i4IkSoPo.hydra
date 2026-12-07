@@ -1,0 +1,10 @@
+// mtitis
+osc(10, .2, 4)
+	.scale(1, () => a.fft[0] * .1)
+	.out(o0)
+voronoi(10, .2, 10)
+	.kaleid()
+	.add(o0)
+	.modulate(1, () => time * .9)
+	.out(o1)
+render(o1)

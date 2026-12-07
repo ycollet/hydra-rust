@@ -1,0 +1,21 @@
+osc(20,0)
+.thresh(.99)
+.luma(.65)
+.brightness(1)
+.add(
+  osc(100,.35).rotate(()=>Math.PI/2)
+  .thresh(.99)
+  .luma(.65)
+  .brightness(1)
+)
+.modulateScale(osc(.75,0).rotate(()=>Math.PI/2),-1.35)
+.out(o1)
+
+solid(0,0,0)
+.layer(src(o1).mask(shape(4,.5).scale(1,2).scrollY(0.25))).scrollX(-.005)
+.layer(src(o1).rotate(()=>Math.PI).mask(shape(4,.5).scale(1,2).scrollY(-0.25)))
+.mult(solid(0,1,0))
+.mult(shape(4,.025,.75).scale(1,4).invert(1),.75)
+.mult(shape(4,.025,.5).scale(1,4).invert(1),.95)
+.out(o0)
+

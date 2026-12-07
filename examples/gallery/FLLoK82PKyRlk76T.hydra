@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+s0.initScreen(1)
+
+src(o0).scale(.99).saturate(1.1)
+.modulate(voronoi(),.005)
+.modulateRotate(noise(5,.1),.01)
+
+
+.layer(src(s0).luma([.5,.25,.5,1,.5,.6,.5,.5,.5,.5].ease('sin').fast(2))
+      .r().contrast()
+      )
+
+.add(src(s0).r().thresh(.9).luma().color(0.15,1,0.2).hue(()=>Math.sin(time*10)))
+
+
+
+.out()

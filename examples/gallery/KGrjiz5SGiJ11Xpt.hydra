@@ -1,0 +1,15 @@
+(async() => {
+    
+ 
+ //olhos fechados
+// By Danda Odara
+//https://twitter.com/dandaodara
+
+osc(220,0.9,9)
+.modulateRotate(shape(22,9,1,9))
+.modulateRotate(shape(9.0,9,8))    
+.scale(()=>Math.sin(time / 16)).rotate(0, -0.1)
+.rotate(()=>time)
+.out()
+
+})().catch(err=>log(err.message,"log-error"))

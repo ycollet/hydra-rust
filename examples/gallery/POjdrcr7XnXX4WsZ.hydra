@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by 
+// https://ojack.github.io
+
+osc(6, 0, 0.8)
+  .color(1.14, 0.6,.80)
+  .rotate(0.92, 0.3)
+  .pixelate(20, 10)
+  .mult(osc(40, 0.03).rotate(0, -0.02))
+.mult(gradient(1))
+  .out()

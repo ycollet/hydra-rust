@@ -1,0 +1,26 @@
+(async() => {
+    
+ 
+ // K N T S G i 
+
+// 金継ぎ
+
+osc(100, 10, 320)
+.color(7,7,7)
+.diff(
+  osc(20, 0.4, 150)
+  .rotate(0.90)
+  .kaleid(5)
+)
+.scrollX(12)
+.colorama()
+.luma(0.01)
+.repeatX(6)
+.repeatY(8)
+.modulate(
+  osc(6, -0.7, 350)
+)
+.scale(100)
+.out()
+
+})().catch(err=>log(err.message,"log-error"))

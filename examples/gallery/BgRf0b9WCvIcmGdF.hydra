@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//corrupted screensaver
+//by Ritchse
+//instagram.com/ritchse
+ 
+voronoi (27). rotate (7,6).add(noise(1.9)). repeat(12)
+.diff(osc (99.7)). scale (3,2).add(gradient(2)).pixelate(12).scroll (19.5). kaleid (9.5)
+	.out()

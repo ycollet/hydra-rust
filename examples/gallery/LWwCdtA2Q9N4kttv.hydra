@@ -1,0 +1,4 @@
+osc(30,0.1,2).modulate(noise(3,0))
+//   .modulatePixelate(shape(999,0.5,0.001).invert(),2048,32)
+  .modulateScale(shape(999,0.01,0.7).contrast(2),1,1)
+  .out()

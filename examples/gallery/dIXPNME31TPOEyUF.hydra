@@ -1,0 +1,9 @@
+
+ 
+noise(7, 0.9).blend(voronoi()).invert(5) 
+  .mask(shape())
+
+
+  
+  
+  .out()

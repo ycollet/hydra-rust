@@ -1,0 +1,17 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+x = 10
+b = 0.1
+a = 2
+c = 1.5
+w = 20
+z = 50
+
+code = () => osc(x, b, a).blend(gradient(b).invert().saturate(a).colorama(a)).kaleid([a, b, x, 3, x, 60, b, a, 4, 3, 2].smooth())
+
+code1 = () => shape(a, b, z).rotate(a, a).add(osc(a, w, c).modulatePixelate(osc(a, 0.2, 1).kaleid(c))).mult(voronoi(w, c, () => Math.sin(time)*x))
+
+code2 = () => osc(x, w, c).add(osc(x -b, 0.8)).saturate().modulateScale(voronoi(z, a, ()=>Math.sin(time)*c)).blend(noise().color(1, 1, 0.3)).pixelate(200, 200).kaleid().rotate(1, 1)
+
+code3 = () => osc(z, b, a).colorama(-a).mask(noise().thresh()).kaleid(10).repeat((1, Math.sin(time)/360)).layer(osc(60, 0.1, 4).colorama(c).mask(noise().thresh()).kaleid(10).repeat((1, Math.sin(time)/360)).luma().rotate(1.57)).blend(o0)
+
+code3().out()

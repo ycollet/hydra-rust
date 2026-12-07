@@ -1,0 +1,21 @@
+//@dnlsmm
+
+A = window.innerHeight/window.innerWidth
+
+shape(300,.3,.1).color(1,0.2,0).hue(()=>time/-100)
+  .scale([2,.5].ease('sin').fast(.5))
+  .scrollX([.4,-.4].ease('sin').fast(1))
+.add(shape(300,.3,1).color(0,0.2,1).hue(()=>time/100)
+  .scale([.5,2].ease('sin').fast(.5))
+  .scrollX([-.4,.4].ease('sin').fast(1)))
+.add(shape(300,.3,1).color(0,1,0).hue(()=>time/100)
+  .scale([.5,2].ease('sin').fast(1))
+  .scrollX([.4,-.4].ease('sin').fast(.5)))
+.modulate(noise(2000,2),.02)
+.scale(1,A,1)
+  .mask(shape(4,.5))
+  .out()
+
+
+speed=.5
+//hush()

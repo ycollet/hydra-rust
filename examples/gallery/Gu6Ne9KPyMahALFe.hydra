@@ -1,0 +1,21 @@
+// by @goulvenpop
+// qkTJTf7Yvk8@yt
+
+ar = window.innerHeight / window.innerWidth
+
+osc(20,-0.2,1.5)
+	.blend(o1)
+	.repeat(4,0)
+	.out(o1)
+
+solid()
+	.add(o1,1)
+	.kaleid(3)
+	.kaleid(2)
+	.kaleid(5)
+	.rotate(-Math.PI/10)
+	.color(1.1,0,0.9)
+	.luma(0.2)
+	.hue(0.04)
+	.scale(1,1,1/ar)
+	.out(o0)

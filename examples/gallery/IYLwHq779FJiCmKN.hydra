@@ -1,0 +1,18 @@
+// slauson eclipse
+// by @goodeggny
+
+s0.initImage('https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Solar_Eclipse_May_20%2C2012.jpg/640px-Solar_Eclipse_May_20%2C2012.jpg')
+
+src(s0)
+  .scale(0.5, 1, window.innerWidth/window.innerHeight)
+  .out(o0)
+
+src(o0)
+ .repeat(3, 3,  ({time}) => Math.sin(time), ({time}) => Math.sin(time/2))
+ .modulateRepeat(src(o0), [0, 1, 0].fast(1/4), [0, 0, 1].fast(1/4))
+ .modulateScale(gradient(4), ({time}) => Math.sin(time/2))
+ .out(o1)
+
+render(o1)
+
+bpm = 120

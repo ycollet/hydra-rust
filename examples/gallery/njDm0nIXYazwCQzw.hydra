@@ -1,0 +1,31 @@
+null;
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+osc(20, 0.03, 1.7)
+	.kaleid()
+	.mult(osc(25, 0.001, 0)
+		.rotate(1.58))
+	.blend(o0, 0.94)
+	.modulateScale(osc(10, 0), -0.03)
+	.scale(0.8, () => 1.05 + 0.1 * Math.sin(0.05 * time))
+	.out(o0);
+// default
+osc(20, 0, 2.464)
+	.brightness(() => Math.sin(time))
+	.out(o0);
+// straight lines illusion
+shape(4, 1.369)
+	.mult(osc(4, 0.25, 1))
+	.modulateRepeatX(osc(10), 5.0, ({
+		time
+	}) => Math.sin(time) * 5)
+	.scale(1, 0.5, 0.05)
+	.out(o0);
+// // 20Hz oscillator source
+// // color sequence of Red, Green, Blue, White, Black
+// // colorama sequence of 0.005, 0.5, 1.0 at 1/8 speed
+// // output to buffer o0
+osc(20)
+  .color([1,8,3,1,0],[0,1,8,1,0],[0,0,1,1,0])
+  .colorama([0.005,0.33,0.66,1.0].fast(0.125))
+  .out(o0)

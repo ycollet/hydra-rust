@@ -1,0 +1,19 @@
+
+
+let t = 20
+
+shape(2, 0.1)
+	.repeat(t, t)
+	.scrollY(0, -0.008)
+	.modulateScrollY(o0, 0.02)
+	.diff(shape(2, 0.1)
+		.repeat(t, t)
+		.rotate(Math.PI / 2)
+		.scrollX(0, 0.001)
+		.modulateScrollX(o0, ()=>0.002*Math.sin(time))
+	)
+
+	.mult(solid(() => Math.sin(time / 2), 1, () => Math.sin(time / 3)))
+	.modulatePixelate(noise(1), 5000, 1)
+	.scale(2)
+	.out()

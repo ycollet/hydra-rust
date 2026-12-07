@@ -1,0 +1,10 @@
+
+ 
+osc(20, 0.5, 0.5)
+.rotate(10)
+.kaleid(80) .saturate(3,3)
+.colorama(9,0012)
+.scale(13)
+.modulateHue(o1,8)
+.kaleid(1,5)
+.kaleid(4).out()

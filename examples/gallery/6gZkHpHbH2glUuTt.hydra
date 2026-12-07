@@ -1,0 +1,31 @@
+var coralPink = [0.96, 0.34, 0.49];
+var red = [1.0, 0.42, 0.42];
+var goldenYellow = [0.93, 0.7, 0.19];
+var lightBlue = [0.49, 0.52, 0.7];
+var darkBlue = [0.26, 0.49, 0.56];
+
+
+solid(0.26, 0.49, 0.56)
+.layer(noise(20).thresh(.1).thresh().luma().color(0.96, 0.34, 0.49))
+.layer(noise(15).thresh(.1).thresh().luma().color(1.0, 0.42, 0.42))
+.layer(noise(10).thresh(.2).thresh().luma().color(0.93, 0.7, 0.19))
+.layer(noise(25).thresh(.25).thresh().luma().color(0.49, 0.52, 0.7))
+
+
+.modulate(src(o0),.1)
+.blend(o0).blend(o0)
+.modulateScale(noise(1,.01),.2)
+.blend(o0).blend(o0)
+
+
+
+.out()
+
+src(o0)
+.add(noise(1000,.5),.15)
+.scrollY()
+.modulate(osc(10,.05))
+.scale(1.25)
+.out(o1)
+
+render(o1)

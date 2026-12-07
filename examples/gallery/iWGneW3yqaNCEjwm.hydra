@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+A = () => height / width;
+shape(8.147, [0.016, 0.05, 0.167, 0.006, 0.012, 0.952, 0.49, 0.764, 0.028, 0.415, 0.001, 0.308, 0.023].fast(13.418), 0.094)
+	.scale(0.204, A)
+	.diff(o0)
+	.modulate(gradient(4.451)
+		.brightness([-0.47, -0.54, -0.438, -0.54].fast(0.1)), -.013)
+	.scale(0.988)
+	.out(o0);
+solid()
+	.layer(o0)
+	.out(o1);
+render(o1);

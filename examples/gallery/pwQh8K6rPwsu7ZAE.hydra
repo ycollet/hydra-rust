@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+// galaxy777
+// by s.widy
+// @s.widy
+
+speed = 0.007;
+osc(77, 0.7, 77)
+	.modulateRotate(o0)
+  	.modulate(noise(77,7))
+	.luma(0.07)
+	.modulate(o1)
+	.diff(osc(777))
+	.scale(0.7)
+	.out(o0);

@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// SERIES - Vertebrae
+// IG - https://www.instagram.com/seriesgenerativeworks/
+// YT - https://www.youtube.com/@seriesgenerativeworks
+src(o0)
+  .scroll(.003,.006)
+  .layer(
+  	osc(30,0.1,0)
+  	.color(.5,0,.5)
+    .hue(() => Math.sin(time))
+  	.mask(noise(10, 1))
+    .rotate(30)
+  )
+  .modulateScrollY(osc(() => a.fft[0] * .7),0.1,0)
+  .out(o0)

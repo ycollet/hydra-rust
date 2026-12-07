@@ -1,0 +1,4 @@
+noise(69,01).color(0.3,0,0.5).kaleid(77).
+add(voronoi(77,0.7,0.7).color(0,0,0.9)).rotate(77,-45).
+sub(osc(77)).
+mult(voronoi(7,0.5,5)).out()

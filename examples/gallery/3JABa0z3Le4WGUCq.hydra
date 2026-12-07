@@ -1,0 +1,10 @@
+s0.initCam()
+src(s0).thresh()
+.mask(
+  shape(200,0.1,0.9).modulateRepeat(osc(1,0).kaleid()))
+.modulateScale(noise(1,0.01))
+
+.color(2,0.9,1.2)
+.modulateHue(osc(2,0.1,0.5),300)
+.blend(s0,0.2)
+.out()

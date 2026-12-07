@@ -1,0 +1,4 @@
+n=.01
+solid().diff(src(o1).rotate(-.1,-.1).diff(src(o1).rotate(.1,.1))).blend(o0,[n,1-n].ease('easeInOutCubic').fast(1/4)).out()
+shape(99,0,1).colorama([0,1].smooth().fast(1/10)).mult(osc().kaleid(99).add(src(o1).pixelate(),[0,1].ease('easeInOutQuart').fast(1/5)).add(o2)).diff(src(o1).scale(1.01)).out(o1)
+voronoi(5,1,5).luma().contrast([0,2].smooth().fast(1/2)).diff(src(o2).scale(.99)).out(o2)

@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(100, 11, 15)
+  .color(4, 0.01, 0.5)
+  .rotate(0.1)
+  .modulate(noise(20, -0.8))
+  .mult(voronoi(15,30).color(1, 3, 30))
+  .blend(o0, 0.9)
+  .out(0)

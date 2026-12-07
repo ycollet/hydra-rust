@@ -1,0 +1,10 @@
+(async() => {
+    s0.initCam()
+src(s0)
+  .colorama(0.3)
+  .kaleid(4)
+  .pixelate(50,50)
+  .out(o2)
+render(o2)
+
+})().catch(err=>log(err.message,"log-error"))

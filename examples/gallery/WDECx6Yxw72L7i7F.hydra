@@ -1,0 +1,60 @@
+(async() => {
+    //PLAYING WITH FIRE
+//RITCHSE
+//instagram.com/ritchse
+//instagram.com/ritchse_jp
+
+
+window.mouseXOffset = -.0135
+window.mouseYOffset = -.0253
+window.mouseX = () => ((-mouse.x/window.innerWidth)+.5+mouseXOffset);
+window.mouseY = () => ((-mouse.y/window.innerHeight)+.5+mouseYOffset);
+startOn = .555
+currentPos = .555
+window.document.body.addEventListener('mousedown', function(){
+  currentPos = startOn;
+  posX = mouseX(); posY = mouseY();
+  let interval = setInterval(()=>{
+    	currentPos -= .004
+    	if(currentPos < .15)
+          	clearInterval(interval)
+  	},20)
+}, true);
+
+shape(2,.05,.06).scrollY(()=>currentPos)
+	.kaleid(8)
+	//.rotate(0,.3)
+	//.modulateRotate(osc(3),.4,0)
+	.scroll(()=>posX,()=>posY)
+  	.luma(.35)
+	.out()
+src(o1)
+	.layer(src(o3).color(1,1,1,()=>0.52+mouseY()))
+  	.modulateScrollX(o1,()=>mouseX()*2*.01)
+	.modulateScale(o1,()=>(mouseY()*2)*.012)
+	.modulateScrollX(
+  		shape(2,.3,.9).rotate(Math.PI/2).invert()
+  	,()=>mouseX()*2*-.01)
+	.add(o2,.03)
+	.layer(o0)
+	.out(o1)
+src(o1).brightness(.06)
+	.luma(.9,-.01).luma(.3).sub(src(o1).thresh(.9))
+	.scrollY(-.02).rotate(.05)
+	.hue(.1)
+	.out(o2)
+src(o1)
+	.luma(.37,-.02)
+	.color(1.02,.2,.2)
+	.sub(o1,.02)
+  	.rotate(.005)
+	.out(o3)
+render(o1)
+
+setResolution(innerWidth/2,innerHeight/2)
+
+document.getElementById('modal-header').style.display = "none"
+document.getElementsByClassName('CodeMirror-scroll')[0].style.display = 'none'
+document.getElementsByClassName('CodeMirror-vscrollbar')[0].remove
+
+})().catch(err=>log(err.message,"log-error"))

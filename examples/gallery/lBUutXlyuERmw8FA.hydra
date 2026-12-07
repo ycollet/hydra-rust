@@ -1,0 +1,2 @@
+//by byakta:bwaves00
+osc(100,0.05).color(0,1,0).add(solid(()=>Math.sin(time))).rotate("-atan(st.y-0.5,st.x-0.5)").out()

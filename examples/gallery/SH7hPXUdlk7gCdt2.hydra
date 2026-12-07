@@ -1,0 +1,2 @@
+
+src(o0).scrollX(.01).colorama(.03).layer(osc().mask(shape(2,.1,.03).rotate(-Math.PI/4))).out()

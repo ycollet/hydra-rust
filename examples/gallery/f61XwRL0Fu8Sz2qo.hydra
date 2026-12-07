@@ -1,0 +1,9 @@
+
+ 
+ //Ángel Jara
+
+solid(4,0.5,1)
+  .diff(osc(30,0.2))
+  .diff(osc(30,0.2).rotate(Math.PI/2))
+.scale(()=> a.fft[0]*2+0.3)
+  .out()

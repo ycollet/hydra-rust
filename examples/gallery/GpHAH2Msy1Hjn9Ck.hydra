@@ -1,0 +1,18 @@
+
+s0.initCam()
+src(o0)
+.scrollX(0.001)
+.modulate(o0 ,0.02)
+ .diff(osc(2,0.01,0.8))
+
+.layer
+(src(s0)
+ .repeat(1,1)
+  .invert()
+ .luma(0.9)
+ .invert()
+  .mult(osc(8,-0.9,55))
+ 
+ )
+
+.out()

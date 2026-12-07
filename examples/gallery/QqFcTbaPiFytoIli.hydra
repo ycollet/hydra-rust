@@ -1,0 +1,17 @@
+//xas abra
+
+p5 = new P5({mode: 'WEBGL'})
+p5.hide()
+
+
+s0.init({ src: p5.canvas } )
+
+src(o0).layer(s0).modulateScale(osc(2), 0.02).contrast(1.1).out()
+
+p5.draw = () => {
+  p5.background(0, 0, 0, 0);
+  p5.rotateX(time * 0.4);
+  p5.rotateY(time * 0.4);
+  //oFill()
+  p5.box(180, 180);
+}

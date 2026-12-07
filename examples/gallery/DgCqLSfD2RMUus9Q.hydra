@@ -1,0 +1,8 @@
+// default
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/0/00/Flag_of_Palestine.svg")
+src(s0)
+.scale(.2)
+.modulate(noise(4,.1,.1))
+.rotate(()=> Math.sin(time *.2))
+.scrollX(()=> time *.01)
+.out(o0)

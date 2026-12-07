@@ -1,0 +1,14 @@
+//globes
+//Picklecloud
+
+osc(75, 0.25)
+  .colorama(.5)
+  .luma(0.5)
+
+  .scale(0.25)
+  .kaleid(7)
+  .modulateRotate(osc(25).kaleid(7))
+  .modulatePixelate(voronoi(25))
+  .modulateScale(osc(20).kaleid(20))
+.scale(2)
+  .out();

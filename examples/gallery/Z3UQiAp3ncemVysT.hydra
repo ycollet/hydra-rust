@@ -1,0 +1,21 @@
+p5=new P5()
+p5.hide()
+s0.init({src:p5.canvas})
+p5.background("white")
+p5.textSize(200)
+p5.textAlign(p5.CENTER,p5.CENTER)
+p5.strokeWeight(6)
+var txt = "HYDRA"
+p5.text(txt,p5.width/2,p5.height/2)
+h = ()=> src(s0).scrollX(.01).scrollY(-.023).scale(1,1,4.75)
+h()
+  .repeat(3,7)
+  .modulateRotate(
+  	noise(3).pixelate(3,7)
+  		.diff(noise(2))
+  ,-.06)
+  .modulateScale(osc(10).rotate().modulate(noise(2),.1),.4)
+  .modulate(noise(1.5).rotate(-.3),.07)
+	.modulateRotate(o0,.02)
+  .out()
+//byRitchse

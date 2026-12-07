@@ -1,0 +1,8 @@
+voronoi(6, 0.2, 0.05)
+  .kaleid([3, 4, 6, 9].fast(0.5))
+  //.invert(({time})=>Math.sin(time)*1.5)
+  .color(0.1, 1.2, 3)
+  .modulateKaleid(o0, ()=> Math.sin(time)*0.009 - 0.3)
+  .scrollY([-2, -0.1, -1.5, -4, -3].smooth(0.9).fast(0.1))
+  .saturate(0.75)
+  .out(o0)

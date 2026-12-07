@@ -1,0 +1,5 @@
+// xas abra
+
+voronoi(5,1,1).brightness(()=>Math.random()*0.10)
+ .diff(shape(0,0.0,0.0))
+  .out(o0)

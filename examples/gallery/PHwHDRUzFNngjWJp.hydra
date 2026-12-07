@@ -1,0 +1,31 @@
+
+```javascript
+// FIRE VOICE REACTOR - Joaquin Deza
+// Basado en Flor de Fuego
+// CC BY-NC-SA 4.0
+
+// Configurar microfono
+a.setBins(4)
+a.setSmooth(0.6)
+a.setCutoff(1)
+a.setScale(10)
+a.show()
+
+// Bolas de fuego
+shape(200, 0.35, 0.15)
+  .scale(() => 0.6 + a.fft[0] * 0.8)
+  .color(1, 0.25, 0)
+  .repeat(2, 2)
+  .modulateScale(
+    osc(5, 0.2, 1.5),
+    () => 0.15 + a.fft[0] * 0.7
+  )
+  .add(
+    shape(200, 0.18, 0.3)
+      .color(1, 0.8, 0)
+      .repeat(2, 2)
+      .scale(() => 0.6 + a.fft[0] * 0.8),
+    0.5
+  )
+  .out(o0)
+```

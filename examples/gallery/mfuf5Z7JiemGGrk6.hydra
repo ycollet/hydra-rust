@@ -1,0 +1,8 @@
+
+osc(1,1,1).add(solid(1,1,1)).add(shape (1,0.01,0.0001)).add(shape(5,1,0.5)).add(voronoi(5,0,100))
+.rotate(9)
+.repeat(2,2,1,9)
+.scroll(1,-1,10000,10)
+.kalied(9)
+.scale(1,1,1,1,1)
+  .out()

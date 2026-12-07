@@ -1,0 +1,10 @@
+//Ángel Jara
+shape([3,4,5].smooth(1),0.001,[0.01,0.8].smooth(1))
+.color(200,30,20)
+.repeat(6)
+.mult(osc(12,0.3,24))
+.modulate(noise(2,0.1))
+.kaleid(30)
+.scale(()=> a.fft[0]*2+0.5)
+.repeat()
+.out()

@@ -1,0 +1,24 @@
+shape([3, 4, 100])
+.scale(5, 0.6, 1)
+.modulate(osc(10).pixelate(10,10).scale().rotate(1, 2))
+.color(1, [1,0].smooth(), 0)
+.repeat(3, 3, 0.5)
+//.scrollx(1, 0.05)
+//.diff(o0)
+.modulate(o1)
+.out()
+
+s0.initCam()
+
+src(s0)
+.color(1,0,1)
+.modulate(o0)
+.out(o1)
+render(o0)
+
+
+           
+           
+//osc()
+//,out(01)         
+

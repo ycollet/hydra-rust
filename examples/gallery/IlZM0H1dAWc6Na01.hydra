@@ -1,0 +1,16 @@
+// sleepy
+
+shape(8, 0.9)
+  .diff(shape(4).rotate(Math.PI / 4).scroll(0.5))
+  .invert()
+  .scroll(0, 0, 0.125, 0.125)
+  .repeat(4, 4)
+  .add(src(o1).scale(0.9), 0.6)
+  .out(o1)
+
+src(o1)
+  .brightness(0.02)
+  .colorama(9.9)
+  .out(o0)
+
+render(o0)

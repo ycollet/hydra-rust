@@ -1,0 +1,55 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+s0.initCam();
+src(s0)
+	.luma(0.5).thresh(0.3,0.1).colorama(0.3)
+	.out(o1);
+voronoi(2.999, 0.017, 6.594)
+	.add(osc(2, 0.1, 1.192).mask(shape(40,0,0.5).invert())
+		.hue(0.8))
+	.scale(() => 0.99 - 0.001 * Math.sine(time))
+	.add(osc(), [0.1, -0.1].smooth())
+	.modulate(shape(5, 0, () => a.fft[1]*0.3+.1), 1)
+	.color(1, 1, .1)
+	.diff(src(o0)
+		.scale(0.99), 0.4)
+	.scrollY(0.061, -0.07)
+	.scrollX(0, () => a.fft[0] * -0.0001)
+	.modulate(osc(4, 0.146, 0.01)
+		.scale(0.8)
+		.mult(shape([90, 20].smooth(), 0.1, 0.9))
+		.repeat(4, 4)
+		.rotate()
+		.scrollX(0.1, 0.1)
+		.rotate()
+		.invert(), 0.4)
+.modulate(src(o1).rotate().repeat().add(src(o1).rotate(), 2),0.05)
+	.saturate(0.9)
+	.contrast(0.7)
+	.add(noise(400), 0.1)
+	.hue(0.1)
+    .brightness(-0.1)
+	.out();
+render(o0);

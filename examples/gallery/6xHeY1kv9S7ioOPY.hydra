@@ -1,0 +1,5 @@
+gradient(.5)
+  .modulate(voronoi().rotate(0.1,0.1).pixelate(10,10))
+  .add(shape(3).colorama(.1).modulate(osc(60,.01,1)).rotate(-0.1,-0.1).pixelate(50,50))
+  .add(shape(3).colorama(.1).modulate(osc(60,.01,1)).rotate(-0.1,0.1).pixelate(50,50))
+  .out()

@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(998,1,44).color(33,0.9,88)
+.mult(osc(100,0.06,40))
+.scale(4, () =>  (a.fft[0]*4 + 1)).diff(o1).out(o0)
+osc(8, 0.8, 20).color(55, 0.1, 0.9).mult(osc(20)).modulateRotate(o0, 0.6)
+.rotate(0.5).out(o1)

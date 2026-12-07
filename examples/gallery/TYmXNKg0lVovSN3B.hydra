@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// ty
+// by Anastasia
+s0.initCam()
+src(s0).grawave(0.4).out(o0)
+src(s0).grarose(0.6).out(o1)
+cwarp().contrast(0.2).grawave(0.7).out(o2)
+cwarp().grawave(0.9).invert().out(o3)
+render()
+
+osc().modulateRotate(o0,51.6).out()
+osc(83,0.3,0.3).diff(o3,3).out(o1)
+osc(3,0.83,83).modulateKaleid(o3,3).diff(o0).out(o2)
+src(o0,3).mult(o1,3).kaleid(6).out(o3)
+render(o5)

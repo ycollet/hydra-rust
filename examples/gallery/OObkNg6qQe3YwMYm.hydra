@@ -1,0 +1,7 @@
+osc(20,0.1,()=>Math.sin(time/4)*2 +.5)
+.modulateScale(osc(20,.25,5).kaleid(16))
+  .repeat(3,3)
+  .modulate(o0,0.05)
+.modulateKaleid(shape(32,.01,()=>Math.cos(time/4)+1))
+  .rotate(.5,.5)
+  .out(o0)

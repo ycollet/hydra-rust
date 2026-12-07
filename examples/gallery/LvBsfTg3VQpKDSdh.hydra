@@ -1,0 +1,10 @@
+width = 1267,
+height = 15000,
+noise(8,.04,5)
+	.modulateKaleid(noise(.8,.9,.1),100)
+	.scroll(
+  		() => -mouse.x * width,
+  		() => -mouse.y / height / 3)
+	.out(o1)
+
+render(o1)

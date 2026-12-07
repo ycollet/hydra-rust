@@ -1,0 +1,3 @@
+
+ 
+ osc().kaleid(30).pixelate(10,20).colorama(0.6).out()

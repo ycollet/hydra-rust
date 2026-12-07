@@ -1,0 +1,9 @@
+// ngx ou
+
+noise(1,0.1,7)
+.rotate(1,-1,-2)
+.colorama([0.01,0.3,0.6].fast(0.125))
+.modulateScale(o0)
+.modulateRotate(osc().rotate())
+.modulatePixelate(noise(1), 100)
+.out(o0)

@@ -1,0 +1,13 @@
+p1 = new P5()
+let c = p1.color(p1.frameCount*256,p1.frameCount*256,p1.frameCount*256);
+p1.fill(c);
+p1.noStroke();
+p1.textFont();
+p1.textSize(width / 8);
+p1.textAlign(p1.CENTER, p1.CENTER);
+p1.text('(´・ω・`)',500,500)
+//p1.clear()
+p1.stroke(p1.frameCount*256,p1.frameCount*256,p1.frameCount*256)
+p1.hide()
+s0.init({src: p1.canvas})
+src(s0).contrast([1,3].smooth()).scroll(()=>Math.sin(time),()=>Math.cos(time)).diff(shape([3,7].smooth(),[0,1].smooth(),[1,0].smooth())).diff(shape([3,7].smooth(),[1,0].smooth(),[0,1].smooth())).diff(noise([1,3].smooth()).thresh()).blend(voronoi(20,1,[0,10].smooth().fast(1/10))).repeat(()=>window.innerWidth/window.innerHeight).scale(()=>Math.tan(time/10)).mult(osc(10,0.5,300).diff(gradient(1)).diff(solid([0,0,0,0,1,1,1,1].smooth(1/8),[0,0,1,1,0,0,1,1].smooth(1/4),[0,1,0,1,0,1,0,1].smooth(1/2))).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).invert()).out()

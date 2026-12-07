@@ -1,0 +1,2 @@
+
+gradient(1).mask(voronoi(),10,50).pixelate(5,5).out(o0)

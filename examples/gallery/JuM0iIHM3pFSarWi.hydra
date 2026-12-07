@@ -1,0 +1,6 @@
+
+
+// By Shihpin Lin      Taipei City   April 13, 2020
+
+noise(2,0.3).contrast(1).modulatePixelate(osc(0.3,0.9,0.2).modulate(noise(3).kaleid(6),0.2),10,9).color(0.99,0.22,0.5)
+    .mult(noise(11),0.09).posterize(6,0.17).luma(-5.23001).modulate(o0,0.3).saturate(13).out()

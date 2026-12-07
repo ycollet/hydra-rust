@@ -1,0 +1,18 @@
+//killbill noise
+//feedthecrush
+
+noise(10)
+ .scrollY(1,.0001)
+ .scrollX(1,.0001)
+ .scale(9)
+  .add(noise(10)
+   .scrollY(1,-.001)
+   .scrollX(1,-.001)
+   .scale(13))
+.out(o0)
+
+
+noise().modulate(o0,446).blend(o0).color(13,8,.4)
+.out(o1)
+
+render(o1)

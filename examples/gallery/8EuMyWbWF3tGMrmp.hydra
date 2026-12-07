@@ -1,0 +1,10 @@
+s1.initCam(1)
+src(s1)
+
+.add(noise(1,1))
+.color(5,7,9)
+.mask(voronoi(),3,0.5).invert([0,1])
+ .scale( ({time})=>Math.sin(time/8)*0.5 )
+  .scrollX(0, ({time}) => Math.sin(time*0.05)*0.05 )
+.saturate(4)
+.out()

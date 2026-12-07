@@ -1,0 +1,42 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+a.show()
+a.setSmooth(0.85)
+a.setBins(6)
+a.setCutoff(1)
+a.setScale(5)
+
+phasedNoise = (freq,speed,phase,spVar)=> {
+	return noise(freq-phase,speed*(1+spVar))
+  	.modulate(src(o0),()=>(a.fft[2]*0.3))
+	.color(1,0,0)
+	.add(
+  		noise(()=>freq+(a.fft[4]*phase*2),speed)
+		.color(0,1,0)
+	)
+	.add(
+  		noise(freq+phase,speed*(1-spVar))
+		.color(0,0,1)
+	)
+  .luma(0.1)
+}
+
+solid()
+.add(src(o0).hue(-0.2),0.5)
+.rotate(()=>a.fft[1]* -0.1)
+.layer(
+phasedNoise(0.9,0.06,-0.05,0.0006)
+  )
+.hue(()=>time*0.03*(1+a.fft[3]*0.008))
+.rotate(()=>a.fft[3]* 0.1)
+.add(phasedNoise(1.5,0.05,-0.06,0.0005))
+.modulateRotate(noise(0.5),()=>-0.1+(a.fft[2]*0.08))
+.modulateRotate(src(o0).invert(),()=>0.1+(a.fft[5]*0.2))
+// .invert()
+.modulate(src(o0),()=>-0.05+(a.fft[3]*0.07))
+.color(1,()=>0.5+(a.fft[2]*0.1),1.2+(a.fft[0]*0.06))
+.modulateRotate(noise(1.5),()=>0.1+(a.fft[1]*0.08))
+// .invert()
+.hue(()=>time*0.03*(1+a.fft[0]*0.007))
+.out(o0)
+
+render(o0)

@@ -1,0 +1,15 @@
+//Thing
+//by Eme
+
+shape([5, 2].smooth().fast(1.5), 0.1, 0.2)
+  .diff(shape([2, 5].smooth().fast(2), 0.12, 0.1))
+  .scale(2)
+  .mult(gradient(10).hue([-1, 1].smooth()))
+  .modulateRotate(
+    osc(3, 2).modulateKaleid(
+      osc(3, 2).rotate(Math.PI / 1.5)
+    )
+  )
+  .add(src(o0), 0.05)
+  .modulateRotate(src(o0).kaleid().repeat(), 0.5)
+  .out();

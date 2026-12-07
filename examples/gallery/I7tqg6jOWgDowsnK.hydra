@@ -1,0 +1,26 @@
+//cambiar el numero para que se vayan viendo los demas codigos
+visual11().out()
+
+visual11=()=> noise(2)
+  .pixelate(10,5)
+  .brightness( ({time}) => Math.sin(time) )
+  .color(0,0,255)
+  .mult(voronoi(10,0.9,1.5))
+
+visual12=()=> shape(100,0.01,1)
+  .invert(({time})=>Math.sin(time)*2)
+  .color(255,0,0)
+
+visual13=()=> voronoi(10,0.9,1.5)
+  .mult(noise(1000))
+
+visual14=()=> osc(90,0.1,0.9)
+  .mult(voronoi(10,0.9,1.5))
+  .rotate(0.785398)
+  .pixelate(100,100)
+  .color(255,0,255)
+
+visual15=()=> noise(3,0.1,7)
+  .blend(voronoi(30,3.5,2.9))
+  .rotate(1,-1,-2)
+  .color(255,255,255)

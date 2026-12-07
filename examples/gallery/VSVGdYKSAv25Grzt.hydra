@@ -1,0 +1,9 @@
+// e_e // eerie_ear// @sebzabs
+//based on 
+//bit.ly/3fhsnVj by @naoto_hieda
+ 
+osc([4,2],0.05,2)
+  .kaleid(4).rotate(0.79).posterize(24,2.5)
+  	.diff(src(o0).scale(0.98),0.75)
+  .contrast(-1.5).out(o2)
+src(o2).modulate(src(o2).colorama(1.3).diff(o0)).mult(solid(),0.5).out()

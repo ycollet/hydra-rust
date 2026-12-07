@@ -1,0 +1,26 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+conicalSphere = () => shape(50,0.5,0.5).repeat(5,5).scale(0.25,1).modulateScale(osc(10,0.1)).repeat(2,2).scrollX(0.5)
+
+osc(9,0.1,() => Math.sin(time*1), 0.8)
+  .saturate(({time}) => Math.sin(time*0.2))
+  .colorama(2)
+  .modulate(noise(3,({time}) => Math.sin(time*0.1)*0.5+1))
+  .mult(conicalSphere(),0.9)
+  .modulateHue(osc([2,3,4,5].fast(0.125)), 0.3)
+  .blend(o0,0.9)
+  .out()

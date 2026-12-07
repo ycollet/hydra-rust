@@ -1,0 +1,23 @@
+// Miss Virgacs
+
+voronoi(5, .13, 1)
+.modulate(noise(10, 1))
+.color(.7, .1, 9)
+  .diff(shape(50, .25, .1)).modulateRepeat(osc(10),3, 3, .09, .09).mult(osc(15, [-10,-1,-0.1,0,0.1,1,10].fast(2.5), 0.2)).modulate(osc(15, .01, .2)).rotate(10, ({time}) => Math.saw(time/10) * .01)
+.diff(noise(.63,100))
+.blend(o0, .0005)
+.out(o0)
+
+render(o0)
+
+
+
+
+
+
+
+
+
+
+
+

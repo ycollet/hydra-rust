@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+shape(5, 0.5, 0.5).modulate(osc(10)).scale(()=>mouse.x*0.001,()=>mouse.y*0.001,0.5).color(()=>mouse.x*0.01,()=>mouse.y*0.01,0).repeat(3,3).rotate(time*0.5).modulateRepeat(osc(5)). out()

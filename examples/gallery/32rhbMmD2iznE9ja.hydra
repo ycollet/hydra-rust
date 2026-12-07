@@ -1,0 +1,36 @@
+
+/* NOW OR NEVER. Tom Smith. Why is that blue square there? */
+var x = 0
+var inc = 5
+
+p5 = new P5()
+p5.createCanvas(p5.windowWidth, p5.windowHeight)
+p5.textAlign(p5.CENTER)
+p5.textSize(350)
+p5.noStroke()
+p5.print(p5.windowWidth, p5.windowHeight)
+
+s0.init({src:p5.canvas})
+p5.hide()
+
+p5.draw = function (){
+  p5.textAlign(p5.CENTER)
+  p5.textSize(350)
+  p5.noStroke()
+  
+  p5.fill(255-x, 0, x )
+  p5.translate(p5.width/2, p5.height/2)
+  p5.rotate( p5.millis()/10000)
+  p5.text("EVERY CLOUD", 0, 0)
+  p5.textSize(100 + inc)
+  p5.text("has a lining", 0, 100)
+  x = x + inc
+  
+  if (x > 255){
+    inc = -5
+  }else if (x < 0){
+    inc = 5
+  }
+}
+
+src(s0).modulateScale(osc(140, 0),-0.03).kaleid(3).rotate(4.58).rotate(0.5, 0.5).out(o0)

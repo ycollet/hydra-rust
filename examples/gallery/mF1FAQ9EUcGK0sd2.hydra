@@ -1,0 +1,10 @@
+// By Lucas
+// https://github.com/lsei
+
+shape(100, .5, 0).scale(1, () => window.innerHeight/window.innerWidth, 1).out(o1);
+shape(100, .5, 0).scale(1, () => window.innerHeight/window.innerWidth, 1).invert().out(o2);
+
+osc(10, 0, .3).scale(3).scrollX(0.3).rotate(({time})=>time/1).mask(o1).out(o3);
+osc(10, 0, .3).scale(3).scrollX(0.3).rotate(({time})=>(time/2) + 2).mask(o2).add(o3).out(o0);
+
+render(o0);

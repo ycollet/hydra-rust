@@ -1,0 +1,39 @@
+//Untitled
+//by genesis c.
+
+await import("https://emptyfla.sh/bl4st/bundle-global.js")
+
+flameEngine.setConfig(
+		flame()
+  		.colorful(2)
+  		.exposure(5)
+    
+  .addTransform(
+  		transform()
+    	.power()
+  	)
+  .addTransform(
+		transform()
+    	.julia()
+		.rotateX()
+    )
+  .addTransform(
+    	transform()
+		.heart()
+	)
+)
+
+flameEngine.start()
+
+s0.init({
+	src: flameEngine.canvas
+})
+
+src(o0)
+	.layer(
+		src(s0)
+		.luma(.15))
+	.scale(.5)
+	.modulateRotate(noise(1), .5)
+	.modulateScrollX(osc(1),.9,0)
+	.out()

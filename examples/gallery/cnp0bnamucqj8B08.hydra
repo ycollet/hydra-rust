@@ -1,0 +1,22 @@
+// Iniciamos la cámara
+s0.initCam()
+
+src(s0)
+  // 1. Distorsión orgánica (simula tejidos o fluidos)
+  .modulate(osc(10, 0.1, 1.5).kaleid(4).noise(2), 0.1)
+  
+  // 2. Capa de "invasión" tecnológica (glitch y pixeles)
+  .layer(
+    src(s0)
+    .luma(0.2, 0.1) // Solo toma las partes oscuras del cuerpo
+    .color(0.8, 0, 0.4) // Un tono "carne digital" o neón visceral
+    .modulatePixelate(noise(20, 0.5), 80) // Fragmenta el cuerpo
+  )
+  
+  // 3. El efecto de "transformación" constante
+  .modulateScale(osc(5, 0.5).thresh(0.5), 0.05) 
+  
+  // 4. Inestabilidad de la imagen (como un cuerpo que falla)
+  .scrollX(0, 0.02)
+  .posterize(5) // Reduce colores para que parezca una interfaz vieja o médica
+  .out()

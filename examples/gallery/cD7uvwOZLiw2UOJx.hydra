@@ -1,0 +1,45 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Mahalia H-R
+// IG: mm_hr_
+var ar = () => window.innerWidth / window.innerHeight
+bpm = 100
+
+solid(0)
+	.sub(shape(88, 0.1))
+	.scrollX(0.2)
+	.sub(shape(88, 0.1))
+	.scrollX(-0.1)
+	.scale(0.6, 0.5, 1.25)
+	.scrollY(0.02)
+	.sub(shape(88)
+		.scale(0.035)
+		.scrollY(-0.035))
+	.add(shape(88, 0.3, 0.)
+		.scale(1.4))
+	.rotate(() => time)
+	.scale(1, 1, ar)
+	.out(o0)
+
+
+
+osc(1, 2, 2)
+	.modulate(noise(1000))
+	.mask(
+		shape(3)
+		.modulate(noise(20, 1))
+		.repeat([5, 10, 100], 1)
+		.modulate(noise())
+	)
+	.scale(1, 1, ar)
+	.out(o1)
+
+src(o1)
+	.invert()
+	.saturate(0.1)
+	.modulate(noise(0.1))
+	.scale(0.5)
+	.mult(o0)
+	.add(src(o1).mask(src(o0).invert()))
+	.out(o2)
+
+render(o2)

@@ -1,0 +1,21 @@
+(async() => {
+    //Glitch River
+//Flor de Fuego
+//https://flordefuego.github.io/
+voronoi(1,3)
+.mult(osc(10,0.1,()=>Math.sin(time)*3).saturate(3).kaleid(315))
+.modulate(o0,0.8)
+.add(o0,0.8)
+.scrollY(-1.01)
+.scale(0.99)
+.modulate(voronoi(8,1),0.028)
+.luma(0.3)
+.out()
+
+
+speed = 0.1
+
+
+
+
+})().catch(err=>log(err.message,"log-error"))

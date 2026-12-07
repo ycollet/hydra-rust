@@ -1,0 +1,23 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Yerick t session
+// CC-By Pablo Ramirez
+// @By MonoCanal~
+
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+hydraText.font = "sans-serif"
+hydraText.lineWidth = "10%"
+str = "Yerick t "
+
+
+noise().pixelate()
+  .diff(shape().rotate(1,1).modulateRotate(noise()))
+  .diff(shape(3,.5).rotate(1,-1).pixelate())
+    .mult(shape(4,.8).rotate(1,-1).colorama(.8).modulateScale(noise(3,3,3)))
+
+.diff(strokeText(str) .scale(.7, () => a.fft[0] * 0.1 + 1.1).modulateScale(noise(1,1), .9))
+
+  .out(o0)

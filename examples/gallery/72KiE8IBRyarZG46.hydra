@@ -1,0 +1,15 @@
+//Lineas
+//₲∆|o͇
+//@nexo_inconstante
+
+shape(2).scale(0.01).scrollY(()=>Math.sin(time/5))
+.add(shape(2).scale(0.01).scrollY(()=>Math.sin(time/7))
+.add(shape(2).scale(0.01).scrollY(()=>-3*Math.sin(time/100))))
+.add(shape(2).scale(0.01).scrollY(()=>-3*Math.sin(time/100)))
+.add(shape(2).scale(0.01).scrollY(()=>10*Math.sin(time/100)))
+.add(shape(2).scale(0.01).scrollX(()=>-10*Math.sin(time/10)))
+.add(shape(2).scale(0.01).scrollX(-.1,0.01).rotate(1,-.1))
+.add(shape(2).scale(0.01).scrollY(-.1,0.01).rotate(1,0.2))
+.modulate(osc(20,0.2))
+.modulate(noise(3,.01))
+.out()

@@ -1,0 +1,4 @@
+
+ 
+//dnlzqn
+osc(5,.9).thresh().rotate(30,-.5).repeat(100).kaleid(2).modulate(noise(.6),5).out()

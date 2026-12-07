@@ -1,0 +1,7 @@
+osc(60,2.2,0).rotate()
+	.out(o1)
+osc(30,0,2).luma(.65,-.01)
+	.modulate(o1)
+	.out()
+speed=0
+//BY RITCHSE

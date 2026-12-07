@@ -1,0 +1,9 @@
+
+
+osc( [1,10,50,100,250,50].fast(15) )
+  .mask(shape(101,1,))
+  .color([.20,.2,4,6])
+  .repeat([1,5,2,10,20,5].fast(4))
+  .scale(({time}) => Math.sin(time)*.8+1)
+  .saturate(.2).diff(o0)
+   .out()

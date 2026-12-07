@@ -1,0 +1,11 @@
+//@zerkalo_av
+
+noise(15,0.5)
+.thresh()
+.kaleid(500)
+.color(0.7,0.5,0.1)
+.modulate(shape(10,0.1).color(1,0.7,0.6))
+.repeat(6,6)
+.modulate(osc(80,-0.1))
+.modulateScale(noise(1,0.30))
+.out()

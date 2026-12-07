@@ -1,0 +1,8 @@
+//midnight.trip.by.PRIMO
+
+osc(107, 0, 0.7).color(1, 0, 1).rotate(0, -0.08).modulateRotate(o1, 0.4).out(o0)
+osc(33).rotate(2, 0.8).modulateRotate(o0, () => (a.fft[0]*2)).out(o1)
+s0.initVideo("https://media.giphy.com/media/L4T3K3YBxtE5vuRauD/giphy.mp4")
+solid().colorama(() => (a.fft[0]*2)).blend(o1).blend(o0).kaleid(20).repeatX().repeatY().out(o2)
+render(o2)
+

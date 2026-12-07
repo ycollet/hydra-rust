@@ -1,0 +1,12 @@
+
+ 
+ //HYPB >> MZY
+
+noise([1,2,3,4].fast(2),0.5)
+.modulateRotate(o0,0.6)
+.modulatePixelate(o0,100,900)
+.diff(src(o0).scale([1.2,1.5,2.7]))
+.colorama(0.003)
+.shift(10, 20, 5, 20 )
+.modulateScale(src(o0).diff(osc(3,0.5,2)),10)
+.out()

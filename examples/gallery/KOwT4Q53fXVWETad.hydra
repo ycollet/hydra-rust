@@ -1,0 +1,1 @@
+osc(() => mouse.x).out(o0)

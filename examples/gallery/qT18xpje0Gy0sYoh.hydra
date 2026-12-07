@@ -1,0 +1,29 @@
+
+//@dnlsmm
+//danielsamama.nl
+
+
+
+A = window.innerHeight/window.innerWidth
+
+shape(300,.2,.2).scale(1,A,1).scrollX(()=>Math.sin(time/2)/10).color(0.3,0.3,1)
+.add(shape(4,.2,.2).rotate(.785).scale(.8,A,1).scrollX(()=>Math.sin(time/-2.2)/4).color(1,1,.9))
+.add(shape(6,.2,.2).scale(1,A,1).scrollX(()=>Math.sin(time/1.5)/5).color(1,1,.9))
+.add(shape(300,.05,.2).scale(1,A,1).scrollX(()=>Math.sin(time)/2).color(1,0.3,0))
+.contrast(30)
+.modulateScale(src(o0).hue(1).scale(.5),[0,1].smooth(.2).fast(.5))
+.modulateRotate(src(o0).scale(.1),[0,1,0,0,0].fast(.5))
+.out(o0)
+
+
+solid(1,1,.9).diff(shape(4,1.08).scale(.9)).luma().out(o1)
+
+src(o1)
+.add(src(o0))
+.modulateScrollY(src(o2).scrollY([.9,.1,.9].smooth(9).fast(.2)).contrast(()=>(time)/5),.1)
+     .out(o2)
+
+     
+     render(o2)
+
+//hush()

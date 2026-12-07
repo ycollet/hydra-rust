@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Really Love
+// by Abhinay Khoparzi
+// http://khoparzi.com
+
+src(o0)
+  .scale(0.92, 0.95)       // Achica ligeramente la imagen previa (crea el efecto de profundidad)
+  .rotate(0.01)            // Opcional: le da un leve giro para que gire en espiral
+  .layer(src(s0).scale(0.6).mask(shape(4, 0.4, 0.01))) // Inserta tu cara enmascarada en el centro
+  .blend(o0, 0.4)          // Mezcla el fotograma anterior con el nuevo
+  .out()

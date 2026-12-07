@@ -1,0 +1,5 @@
+
+shape(3)
+  .mult(noise(10,0.3,0.5).colorama(()=>Math.sin(time)*20))
+  .rotate(1, 0.2)
+  .out(o0)

@@ -1,0 +1,37 @@
+
+ //@effece ©️🧉
+osc(80, 0.01, 1.5)
+  .thresh(0.5, 0.1)
+  .rotate(() => time * 0.1)
+  .modulateRotate(
+    osc(20, 0.03, 0)
+      .thresh(0.4, 0.06),
+    () => 0.2 + Math.sin(time * 0.1) * 0.3
+  )
+  .kaleid(5)
+  .scale(() => 1 + Math.sin(time * 0.15) * 0.15)
+  .modulate(
+    noise(2.5, 0.15)
+      .rotate(() => -time * 0.05),
+    0.15
+  )
+  .color(0.9, 0.3, 1.4)
+  .saturate(1.6)
+  .blend(
+   noise(4, 0.2)
+      .rotate(() => time * 0.06)
+      .modulate(voronoi(8, 0.5, 0.3), 0.3)
+      .color(0.3, 0.7, 1.2)
+      .saturate(0.7),
+    0.35
+  )
+  .add(
+   shape(100, 0.4, 0.5)
+      .scale(() => 0.25 + Math.sin(time * 0.4) * 0.08)
+      .color(1.2, 0.8, 1.5)
+      .modulate(noise(1.5, 0.05), 0.08),
+    0.25
+  )
+  .contrast(1.25)
+  .brightness(0.03)
+  .out()

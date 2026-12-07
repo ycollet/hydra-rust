@@ -1,0 +1,2 @@
+//@HirotoshiUchida 
+osc(60,1/8,300).luma().kaleid(4).rotate(1.57/2).modulateKaleid(osc(1).rotate(()=>(time/-1)),4).modulateRotate(osc(1).kaleid(4),()=>(time)).add(src(o0).scale(-1,-1),[-1,1].smooth().fast(1/10)).scale([1/2,2].smooth().fast(1/2)).out()

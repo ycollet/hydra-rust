@@ -1,0 +1,7 @@
+// by Will Robinson
+// 
+osc(11.491, 0.001, 0.358).
+color(2.4, 0.023, 4).
+mult(osc(17.515, 0.01, 0.816)).
+repeat(1.491, 14.31).rotate(0.6).modulate(o1).scale(1.506, () => a.fft[0] * 78.4 + 91).diff(o1).out(o0);
+osc(26, 0.158, 0.937).color(1.668, 0.987, 0.074).mult(osc(11)).modulateRotate(o0, 0.8).rotate(0.339).out(o1);

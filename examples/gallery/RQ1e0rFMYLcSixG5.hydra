@@ -1,0 +1,14 @@
+// backrooms 3.0
+// MDN @markdenardo 2026
+bpm = 1.405;
+voronoi(0.359, 1, 0.902)
+	.scale([1, 0.566, 3], [0.103, 0.654, 3, 4.965])
+	.diff(noise(0.443, 1, 0.372), 0.5)
+	.modulate(o0)
+	.diff(osc(0.025, 1.457, 1)
+		.scale(164.032, 1))
+	.scale([1, 2, 3, 4], [1, 2, 2.256])
+	.diff(o0, [0.907].smooth()).scale(0.5,0.5)
+	.out(o0);
+// .invert()
+render(o0);

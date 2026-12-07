@@ -1,0 +1,55 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+acceleration = { x: 0, y: 0 }
+deviceOrientation = { alpha: 0, beta: 0, gamma: 0 }
+
+handleOrientation = (event) => {
+  deviceOrientation = event
+}
+
+editor = document.getElementById('editor-container')
+b = document.createElement('button')
+b.innerText = 'request accelerometer permissions'
+b.style.position = 'fixed'
+editor.appendChild(b)
+
+requestPermissions = () =>  {
+  b.style.background = 'blue'
+  if (typeof DeviceMotionEvent.requestPermission === 'function') {
+    // Handle iOS 13+ devices.
+    DeviceMotionEvent.requestPermission()
+      .then((state) => {
+        if (state === 'granted') {
+          b.style.background = 'green'
+          window.addEventListener('deviceorientation', handleOrientation);
+        } else {
+          b.innerText = 'Request to access the orientation was rejected'
+          console.error('Request to access the orientation was rejected');
+        }
+      })
+      .catch((err) => {
+      b.style.background =  'red'
+      b.innerText = err
+      console.error(err)
+    });
+  } else {
+      b.style.background = 'orange'
+
+    // Handle regular non iOS 13+ devices.
+    window.addEventListener('deviceorientation', handleOrientation);
+  }
+}
+
+b.addEventListener('click', requestPermissions)
+
+src(o0)
+	.layer(
+  osc(4, 0.1, 1.2).mask(
+    shape(3, 0.1)
+      .scrollY(() => -deviceOrientation.beta*0.04)
+      .scrollX(() => -deviceOrientation.gamma*0.03)
+    )
+  )
+  .out()
+
+a.show()
+a.setSmooth(0.9)

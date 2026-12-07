@@ -1,0 +1,16 @@
+// This spell not stoppable and must be cast
+// @verysleepy.flac on IG
+
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/e/e4/Holy_Grail_Original_Magic_Card.png?20210623203301")
+
+src(s0)
+  .scale(0.5,0.38)
+  .scroll(0.5,0.1,0.1)
+  .add(gradient(1))
+  .contrast(2)
+  .brightness(-1)
+  .modulateScrollY(osc(3,0.2,2),1)
+  .modulate(src(o0).scrollY(0.1,0.1),0.02)
+  .modulate(src(o0).pixelate(1080,720),0.01)
+
+  .out(o0)

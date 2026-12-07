@@ -1,0 +1,57 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//arbeit nr. 21.2
+s = height / width
+r = 5.0
+speed=2
+//
+solid(0.1, 0.1, 0.5)
+	.add(
+		shape([6, 3].smooth()
+			.fast(0.2), 0.9, 0.05)
+		.mult(noise(400, 0.02), 0.2)
+		.rotate(0.1, 0.12)
+		.scale(1, s, 1)
+		.repeat(r, r)
+		.color(0.9, 0.1, 0.9)
+	)
+	.diff(
+		shape(4, 0.6, 0.05)
+		.mult(noise(400, 0.02), 0.1)
+		.rotate(1, -0.21)
+		.scale(1, s, 1)
+		.modulate(voronoi(1.5, 1.3)
+			.rotate(0.1, -0.23))
+		.repeat(r, r)
+		.scrollX(1.0 / (2 * r))
+		.color(0.9, 0.2, 0.6)
+		.scrollY(0, 0.02)
+	)
+	.add(
+		shape([3,7].smooth().fast(0.2), 0.5, 0)
+		.mult(noise(400, 0.02), 0.3)
+		.rotate(0.1, 0.2)
+		.scale(1, s, 1)
+		.repeat(r, r)
+		.scrollY(1.0 / (2 * r))
+		.color(0.4, 0.4, 0)
+		.scrollX(0.2, 0.026)
+	)
+	.diff(
+		shape(4, 0.9, 0)
+		.mult(noise(300, 0.02), 0.3)
+		.rotate(0.6, -0.16)
+		.repeat(r, r)
+		.scrollY(0.3,0.014)
+		.color(0.1, 0.4, 2)
+		//.scrollX(0.8,0.026)
+	)
+	.add(
+  shape(3,0.9).rotate(0.456,0.0421)
+  .mult(noise(300, 0.02), 0.3)
+  .repeat(r*2,r*2)
+  .color(0.1,0.4,0)
+  .scrollY(0.34,-0.012302)
+)
+	.modulateHue(src(o0).scale(.2).rotate(0,0.0231),20)
+.scale(2.4)
+	.out(o0)

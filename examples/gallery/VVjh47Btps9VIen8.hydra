@@ -1,0 +1,9 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+shape(6, .2, 1.1)
+	.repeat(20, 3.0, 0.0, 0.0)
+	.scale(.5, 1, 1.8, 1, 2)
+	.kaleid(8)
+	.color(0.7,.3,.5)
+	.brightness(.2)
+	.out()

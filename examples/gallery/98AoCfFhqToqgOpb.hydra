@@ -1,0 +1,5 @@
+//primooo
+
+osc(8,3,8).kaleid([11,22,33]).colorama(()=>a.fft[0]).repeatX(3)
+.repeatY(()=>Math.sin(time)*5)
+.scale(() => Math.PI/4).out()

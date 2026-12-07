@@ -1,0 +1,15 @@
+osc(25,.25,({time})=>3*Math.abs(Math.sin(time*.25))).
+diff(shape(400,({time})=>0.25*Math.abs(Math.sin(time*0.75)),0.3)).
+diff(shape(4,({time})=>0.5*Math.abs(Math.sin(time*0.65)),0.2))
+.modulate(o0,()=> 0.0025 + a.fft[2]).rotate(0,.25)
+.blend(o0,.75)
+.out()
+
+s0.initCam()
+src(s0).modulateRepeat(s0).kaleid(2).rotate(0,0.25).scale(()=> 0.9 + a.fft[2]).blend(o1,.75).out(o1)
+
+src(o0).modulate(o1,0.25).blend(o2,.75).out(o2)
+
+render(o2)
+speed=.5
+

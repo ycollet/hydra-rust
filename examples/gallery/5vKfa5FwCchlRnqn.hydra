@@ -1,0 +1,28 @@
+// Vars:
+red1 = .8, 	gre1 = .7, 	blu1 = .4
+red2 = .3, gre2 = .1, blu2 = .4
+red3 = 1.2, gre3 = .2, 	blu3 = .8
+
+// Osc1:
+osc(10, 0, 1).color(red1, gre1, blu1)
+
+// Add Osc2:
+.add(
+    osc(100, .18, 0).color(red2, gre2, blu2)
+)
+
+// Add Osc3:
+.add(
+  osc(30, 1, 0).color(red3, gre3, blu3)
+)
+
+// Rotate right, kaleidoscope it.
+.rotate(0, ({time}) => Math.sin(time) * 0.0004 + 0.4)
+.kaleid(({time}) => Math.sin(time) * 6.2 + 10)
+
+// Rotate right, invert colors, scale:
+.rotate(0, .5)
+.invert(({time}) => Math.sin(time) * 1.2)
+.scale(({time}) => Math.cos(time) / 3 + .5)
+
+.out()

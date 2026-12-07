@@ -1,0 +1,14 @@
+//https://youtu.be/slvY9XBAyww?list=RDslvY9XBAyww&t=878
+//FRGRL -> ig: @cuerpo.que.siente
+
+s0.initCam()
+osc(4).rotate()
+
+  .colorama(1.3)
+  .pixelate(40,40)
+  .modulateRotate(osc(30).modulate(noise(10)),.1)
+  .rotate()
+
+  .blend(src(o0).scrollY(.03).modulate(noise(3)),.3)
+
+  .out()

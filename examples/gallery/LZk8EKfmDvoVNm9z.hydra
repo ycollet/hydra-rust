@@ -1,0 +1,13 @@
+a.show()
+a.setBins(3)
+a.setCutoff(.05)
+osc(.1, -1)
+  .rotate( () => (a.fft[0]))
+  .kaleid(() => (a.fft[1]))
+  .blend(
+    noise(() => (a.fft[2]*10))
+      .color(-.1,() => (a.fft[0]))
+      .kaleid()
+	)
+	.out()
+render(o0)

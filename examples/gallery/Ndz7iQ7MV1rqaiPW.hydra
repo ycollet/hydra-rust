@@ -1,0 +1,7 @@
+ voronoi(400,0.15)
+  	.modulateScale(osc(0.2).rotate(20,9))
+  	.thresh(.8).diff(src(o0).scale(1.8))
+	.modulateScale(osc(7).modulateRotate(o0,0.1).color(21,86,158))
+	.diff(src(o0).rotate([-0.01,0.01,2,1,-0.1]))
+	.brightness([-0.01,-0.1].fast(0.9))
+	.out()

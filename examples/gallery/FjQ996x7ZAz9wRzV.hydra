@@ -1,0 +1,23 @@
+// Le Fantôme
+// Par PLN
+s0.initImage("https://freesvg.org/img/PutinFace.png")
+src(s0).scale(1.1,0.9).out(o0)
+src(o0)
+  	.brightness(-0.15)
+  	.thresh(() => 0.05 + Math.abs(0.5 * Math.sin(time / 20)))
+	.scrollY(-0.1)
+	.scale(() => 1.85 + 0.5 * Math.sin(time / 1993))
+  	.out(o2)
+
+noise()
+  	.modulatePixelate(src(o3).scale(0.8))
+  	.out(o1)
+
+src(o2)
+  	.blend(src(o2).scale(0.95), 0.5)
+  	.blend(src(o3).scale(0.97))
+  	.blend(src(o3).scale(0.999))
+  	.modulate(o1)
+  	.out(o3)
+
+render(o3)

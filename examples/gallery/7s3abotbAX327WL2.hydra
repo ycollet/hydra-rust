@@ -1,0 +1,4 @@
+osc(700,0).luma().rotate(-0.05)
+.diff(osc(330,0).luma().mult(shape(2,0.6,0).rotate(Math.PI/2)).modulate(noise(2),0.1).scale(1,0.3))
+.mult(shape(2,0.2,0).rotate(Math.PI/2))
+  .out()

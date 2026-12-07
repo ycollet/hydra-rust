@@ -1,0 +1,61 @@
+//by @cy2:cyWaveWaveWaveWave0
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-softpattern.js")
+
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-wave.js")
+
+
+await loadScript("https://unpkg.com/hydra-nodegl")
+
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-color.js")
+
+setFunction({
+    name: 'kaleidpow',
+    type: 'coord',
+    inputs: [
+      { name: 'polars', type: 'float', default: 1 },
+      { name: 'rep', type: 'float', default: 8 }
+    ],
+    glsl: `
+     highp vec2 p=_st*2.0-1.0;
+    highp float d =1.0-(2.0/(length(p)+0.35)),th=atan(p.x,p.y);
+d=cos(d+polars)*d;  p=vec2(fract(d),fract(th*0.16*rep+sin(d*8.0+time*2.0)*0.3));
+  return (p);
+    `
+})
+src(o1).hsvshift(0,1,0.9).swirl(9).color(0,1,0).diff(shape(4,0,1).color(1,0.5,1.9).colorama().repeat(1,1,()=>time).kaleidpow()).hue(()=>time*0.3).modulateScale(osc(2).polar().kaleidpow(),-0.4).modulate(flower(),0.01).modulateScale(sphere().diff(osc(60,0.02).rotate(0.2).polar().scale(2))).out()
+rtri(1).color(1,-1,1).diff(shape().color(1,0,0)).kaleidpow(()=>time).r().modulateScale(o0,0.5).modulateScale(o1,0.5).modulateScale(o1,0.5).modulateScale(o1,0.5).modulateScale(o1,0.5).blend(o1,0.9).out(o1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

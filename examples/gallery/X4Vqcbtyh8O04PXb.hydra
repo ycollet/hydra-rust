@@ -1,0 +1,12 @@
+
+
+osc(100,3).color([91,3,2,1,1],[90,1,2,1,1],[90,10,1,1,1])
+.scale(0.5,0.5)
+.color([0.5,2].smooth(1),0.3,0)
+.repeat(2,2)
+.modulateScale(osc(3,0.5),-0.6)
+.add(o0,0.5)
+.scale(0.99)
+.modulate(voronoi(8,1),0.008)
+.luma(0.3)
+  .out(o0)

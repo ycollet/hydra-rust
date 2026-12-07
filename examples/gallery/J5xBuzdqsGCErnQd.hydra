@@ -1,0 +1,11 @@
+pi = Math.PI
+sr = innerHeight/innerWidth
+r = [4,8].smooth()
+c = (rep=1)=> shape(64,1,.01).scale(1,sr).repeat(rep,rep)
+c(32).diff(c(31).color(1,0,.2))
+	.modulateRotate(osc(pi*2).rotate(pi/4),-1)
+	.modulateScale(osc(pi*4).rotate(pi/-4),-.4)
+	.out()
+speed=.3
+//ritchse
+//github.com/ritchse

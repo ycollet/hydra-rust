@@ -1,0 +1,5 @@
+//Sofia
+gradient(3)
+.pixelate(20,20)
+.rotate(0,0.7)
+.out()

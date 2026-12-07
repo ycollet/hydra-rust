@@ -1,0 +1,76 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+//using "Honey trap" - with melting. for "Do it clean" track is too fast for maleting shapes effect
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+speed=.5
+
+a.show()
+a.setBins(8)
+a.setCutoff(3)
+a.setSmooth(0.6)
+
+a.setScale(6) // again nice to have this setting to modify the intensity of the overall sound reaction
+
+osc()
+  .modulateKaleid(osc(33))
+.kaleid(3)
+  .modulateScale(noise(0.6).scroll( 
+  () => -mouse.x / width,
+  () => -mouse.y / height))//move the mouse with the beat it works somehow - very good to have it! same comment about hiding cursor as in visual 1 from HW2 :) remember to hide cursor if you want to interact with visual //
+.add(shape(3,0.5,()=>a.fft[5]*0.9+0.2).color(1,0,1).mask(voronoi()))
+.add(gradient(0.5))
+.kaleid(4)
+//.blend(o0,0.9) // also nice when off
+//.luma(()=>a.fft[2]*2.3,()=>a.fft[7]*0.7)//when the guy sings on then off
+.luma(()=>a.fft[6]*2.3,()=>a.fft[7]*0.7)//off the figure follow more the wave girls singing and drums drops
+//.contrast(0.9).brightness(0.001).saturate(1.1)
+
+//.modulateScrollX(osc(5),0.9,0)
+.out(o0)
+
+osc(13,-0.05,0)
+.kaleid(100)
+.out(o1)
+
+/*osc(13,-0.05,0)
+.kaleid(100)*/
+src(o2)
+  .modulate(o2)
+  .kaleid()
+  .scroll(()=>a.fft[6]*0.1(time),0) // also cool when off
+.color(1,0,0.6).hue(()=>a.fft[2]*0.4)
+
+
+// added updates:
+
+.contrast(2) // don't be afraid of higher contrast - it will be better for screen and in dark room. just keep it on values that still allow you to show all the nuances of the pattern (on higher values it will be too "overexposed")
+  
+
+//bw flashy effect
+ // .thresh(.1)
+
+
+.modulateScale(osc(10,0.2),-0.6).rotate(1.58) // modulateScale but rotated - i think ooks nice! to stil be in the symmetry but make it look ununusal
+
+
+
+.out(o3)
+
+src(o0)
+  
+  .modulateScale(o1,2,1)
+
+.blend(o2,0.9)//melting off cool shapes - nice for mellow effect if you need slow visuals at performance 
+//.kaleid()//one more kalleid :P - i'd say it's too much of kaleid - overused effect in VJing + if the screen if not very big it will not look good
+.modulateScale(o2,.02,1)//noise glitch - nice! i made values a bit lower to adapt to the update. moves really nicely! for your "slower" performance you can just change speed of the visual (setting at the top)
+ .out(o2)
+
+render(o3)
+//hush()
+
+
+
+
+

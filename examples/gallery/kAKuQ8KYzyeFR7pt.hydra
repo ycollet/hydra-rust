@@ -1,0 +1,14 @@
+//By Esteparia 
+//# AbortoLegal #SeraLey
+
+osc(100,.02)
+  .color(.2,2,.2)	
+  .kaleid(3)
+  .pixelate(100,30)
+	.modulateRotate(
+  		voronoi(100,Math.sin(time),.5)
+ 	)
+  	.modulateScale(
+  		noise(Math.sin(time/20))
+  	)
+.out()

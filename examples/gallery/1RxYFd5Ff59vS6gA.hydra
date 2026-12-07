@@ -1,0 +1,14 @@
+
+voronoi( scale = 100, speed = 1 )
+.rotate( angle = 10, speed = 0.5 )
+.color( r = 0, g = 0, b = 1, a = 0.6 )
+.add(shape(100).rotate(10,10).color(1,0,0).repeat(4,2)).rotate(-11,-1).modulateRepeat(voronoi(11,0.5,0),50).rotate(1,1,1)
+.out()
+
+src(o0).posterize(10,10).repeat(0.2,0.5).diff(o0)
+.out(o2)
+
+src(o2).modulatePixelate(o2).modulateScale(o0).colorama( amount = 0.005 ).diff(o0)
+.out(o1)
+
+render(o2)

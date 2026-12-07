@@ -1,0 +1,43 @@
+
+//the black hole rose
+//genesis c.
+
+await import("https://emptyfla.sh/bl4st/bundle-global.js")
+
+flameEngine.setConfig(
+	flame()
+  	.colorful(.5)
+	.iterations(4)
+	.exposure(1.9)
+	.addTransform(
+		transform()
+		.diamond()
+      	.rotateX()
+	)
+	.addTransform(
+		transform()
+		.julia()
+      	.rotateY()
+	)
+	.addTransform(
+		transform()
+		.horseshoe()
+    	.weight(.3)
+	)
+  )
+
+flameEngine.start()
+
+s0.init({
+	src: flameEngine.canvas
+})
+
+src(o0)
+	.layer(
+		src(s0)
+		.luma())
+	.scale(1.2)
+	.mult(osc(9000,0.5,3))
+	.modulateHue(src(o0).scale(1.002),4)
+  	.modulateRotate(noise(1), .01)
+	.out()

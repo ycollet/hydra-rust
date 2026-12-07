@@ -1,0 +1,1 @@
+osc(10,0.5,300).diff(gradient(1)).diff(solid([0,0,0,0,1,1,1,1].smooth(),[0,0,1,1,0,0,1,1].smooth(),[0,1,0,1,0,1,0,1].smooth())).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).saturate([0,5].smooth()).brightness([0,1].smooth()).contrast([1,2].smooth()).diff(noise(()=>time/1000).thresh()).mask(voronoi(2,1,5).scale(3)).scale(0.1).invert().out()

@@ -1,0 +1,29 @@
+//Instagram sol.dug
+// Bachlor project
+
+s0.initCam()
+a.show()
+
+a.setCutoff(4.5)
+
+src(o0)
+.modulateHue(s0, ( ()=> (a.fft[0]*1000)))
+// .saturate(()=> (a.fft[1]*500))
+.modulateScale(s0,( ()=> (a.fft[1]*0.1)))
+.modulate(s0,( ()=> (a.fft[0]*200)))
+.layer(
+  src(s0)
+   .repeat(1,1)
+  .invert()
+  .luma()
+.invert()
+  .color( ( ()=> mouse.x/800), (()=>mouse.y/40))
+  .colorama(0.4)
+  )
+.out(o0)
+
+
+src(s0).layer(o0).brightness(0.1).blend(o2,0.988)
+.out(o2)
+
+render(o2)

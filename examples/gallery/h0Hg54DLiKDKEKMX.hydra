@@ -1,0 +1,8 @@
+(async() => {
+    
+src(o0)
+  .modulateHue(src(o0).scale(2.01),1)
+  .layer(osc(4,0.5,2).mask(shape(4,2.5,0.010)))
+  .out(o1)
+
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,61 @@
+
+
+setResolution(innerWidth,innerHeight)
+
+p = new P5()
+let permissionGranted = false;
+let cx, cy;
+cx = p.width/2;
+cy = p.height/2;
+  // DeviceOrientationEvent, DeviceMotionEvent
+  if (typeof(DeviceOrientationEvent) !== 'undefined' && typeof(DeviceOrientationEvent.requestPermission) === 'function') {
+    // ios 13 device
+    DeviceOrientationEvent.requestPermission()
+      .catch(() => {
+        // show permission dialog only the first time
+        let button = createButton("click to allow access to sensors");
+        button.style("font-size", "24px");
+        button.center();
+        button.mousePressed( requestAccess );
+        throw error;
+      })
+      .then(() => {
+        // on any subsequent visits
+        permissionGranted = true;
+      })
+  } else {
+    // non ios 13 device
+    p.textSize(48);
+    // text("non ios 13 device", 100, 100);
+    permissionGranted = true;
+  }
+
+function requestAccess() {
+  DeviceOrientationEvent.requestPermission()
+    .then(response => {
+      if (response == 'granted') {
+        permissionGranted = true;
+      } else {
+        permissionGranted = false;
+      }
+    })
+  .catch(console.error);
+  
+  this.remove();
+}
+p.draw=()=>{
+if (!permissionGranted) return;
+
+  // rotationX, rotationY
+  const dx = p.constrain(p.rotationY, -3, 3);
+  const dy = p.constrain(p.rotationX, -3, 3);
+  cx += dx*2;
+  cy += dy*2;
+  cx = p.constrain(cx, 0, p.width);
+  cy = p.constrain(cy, 0, p.height);
+}
+
+src(o0).hue(0.01).scroll(()=>cx/innerWidth*0.001,()=>cy/innerHeight*0.001).rotate(()=>cx/innerWidth*0.001)
+  .rotate(()=>cy/innerHeight*-0.001)
+.layer(shape(4,0.1,0.1).luma().scale(()=>cx/innerWidth*0.5+1).mult(osc(10,0.1,10)).scroll(()=>cx/innerWidth,()=>cy/innerHeight))
+  .out()

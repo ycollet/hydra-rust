@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+noise(5, 1).color(-2, 1).rotate(0, 0.01)
+  .mult(noise(8, 0.5).color(1, -4).rotate(0, -0.2))
+  .kaleid()
+  .colorama()
+  .sub(o0).rotate(0.2).scale(1.1)
+  .out(o0)

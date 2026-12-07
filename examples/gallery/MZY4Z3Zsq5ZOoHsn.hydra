@@ -1,0 +1,7 @@
+         
+
+
+osc()
+.layer (osc(30,0.1, 2)
+       .mask(shape(4)))
+ .out()

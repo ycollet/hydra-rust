@@ -1,0 +1,8 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-arithmetics.js")
+
+a.show()
+gradient(()=>Math.cos(time*.01)).modulateScale(o1).saturate(4.1).colorama(-.4).modulateRotate(src(o0).scale(1.1).modulate(noise())).mask(shape(()=>a.fft[3]*5+3).rotate(0,.1).modulateScale(shape(()=>a.fft[0]*10).rotate(0,-.2))).modulateRotate(o0).brightness(-.5).div(src(o0).scale(1.01).mask(shape(()=>a.fft[0]*20)).scale(2.0)).blend(o0).blend(o0).blend(o1).modulateScale(o1).blend(o0).sub(src(o1).scrollX(0,.5)).out(o0)
+
+src(o0).contrast(5.2).brightness(-.5).diff(src(o0).saturate(5.1).brightness(-.1)).mask(shape(4).scale(2.4).modulateScale(o1).rotate(0,.01).sub(src(o0).modulateRotate(o1))).blend(o1).blend(o1).blend(o1).blend(o1).saturate(0.0).brightness(-.1).out(o1)//((.saturate(.1).out(o1)
+
+render(o1)

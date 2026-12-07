@@ -1,0 +1,21 @@
+//ritchse //instagram.com/ritchse
+
+await loadScript("https://hydra-extensions.glitch.me/hydra-nowrap.js")
+await loadScript("https://hydra-extensions.glitch.me/hydra-canvas.js")
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-noise.js")
+
+setResolution(512,512)
+canvas.setRelativeSize(1.5)
+canvas.setAlign('right')
+canvas.setLinear()
+
+bg = ()=> solid(67 / 255, 70 / 255, 121 / 255).sub(osc(1).rotate(Math.PI/2).add(noise(8,5),.2),.04)
+blob = ()=> solid(237 / 255, 37 / 255, 10 / 255).mask(shape(1,.0,.3).modulateScrollY(noise(2,.06),.18).add(noise(2,.2),.2))
+bg()
+	.layer(src(o0).scale(1.05,1,1,.6,1).luma(.2).color(1,1,1,.2))
+	.layer(blob())
+	.brightness(.01).contrast(.99).hue(.01).saturate(1.01)
+	.blend(src(o0).modulateScale(whitenoise(1,1),-.1),.2)
+	.out()
+
+speed = 1

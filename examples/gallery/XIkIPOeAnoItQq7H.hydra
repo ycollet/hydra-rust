@@ -1,0 +1,41 @@
+//untitled
+//genesis cabrera
+await import("https://emptyfla.sh/bl4st/bundle-global.js")
+
+flameEngine.setConfig(
+	flame()
+	.colorful(.9)
+  	.iterations(3)
+	.exposure(1.5)
+	.addTransform(
+		transform()
+		.fisheye()
+		.rotateY()
+	)
+	.addTransform(
+		transform()
+		.spherical()
+		.rotateX()
+	)
+	.addTransform(
+		transform()
+		.swirl()
+		.weight(.5)
+	)
+)
+
+flameEngine.start()
+
+s0.init({
+	src: flameEngine.canvas
+})
+
+src(o0)
+	.layer(
+		src(s0)
+		.luma())
+	.scale(1.002)
+	.modulateRotate(noise(1), .01)
+	.colorama([0.09,0.3,.093,2.0].fast(0.125))
+.out()
+

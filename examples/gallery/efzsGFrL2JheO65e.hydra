@@ -1,0 +1,22 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+fps = 15
+
+b = () => {
+	//screencap();
+	return 10
+}
+
+src(o0)
+	.modulateHue(src(o0)
+		.scale(1.1), 4)
+	.layer(
+		osc(b, .15, 2)
+		.mask(
+			shape(4, 0.5, 0.004)
+		)
+	)
+	.out(o0)
+
+
+render(o0)

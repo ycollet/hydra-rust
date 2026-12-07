@@ -1,0 +1,1 @@
+shape(3).rotate(1,-1,-2).color(255,0,255).modulate(voronoi(12,1.2,1.5),()=>a.fft[0]).out(o0)

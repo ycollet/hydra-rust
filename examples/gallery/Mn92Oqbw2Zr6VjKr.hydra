@@ -1,0 +1,27 @@
+//instagram.com./dnlsmm.studio
+
+
+A = window.innerHeight/window.innerWidth
+
+
+
+solid(0,.1,.8)
+
+.layer(shape(4).scrollX(.5).color(1,0,0).rotate([Math.PI/2,-Math.PI/2].ease('easeInOutQuint')).luma(.1))
+.layer(shape(4).scrollX(.5).color(1,.25,0).rotate([Math.PI/2,-Math.PI/2].ease('easeInOutQuint').offset(.1)).luma(.1))
+ .layer(shape(4).scrollX(.5).color(1,.5,0).rotate([Math.PI/2,-Math.PI/2].ease('easeInOutQuint').offset(.2)).luma(.1))
+ .layer(shape(4).scrollX(.5).color(1,.9,0).rotate([Math.PI/2,-Math.PI/2].ease('easeInOutQuint').offset(.3)).luma(.1))
+.scrollX([-.5,.5].ease('easeInQuint'))
+.scale([.5,.5,.5,.75,.75,.75].offset(.25).ease('easeInOutQuint'))
+.scale([1,1.25].ease('sin').fast(.1))
+.blend(src(o0).contrast(),[0,0,.1,0,0,.5].ease('easeInOutQuint'))
+.blend(noise(500,1),.1)
+.blend(src(o0).scale(.9),[0,0,0,0,0,0,1,0,0,0,0,0,0].ease('easeInOutQuint'))
+
+
+
+.scale(1,A,1)
+
+.out()
+
+//hush()

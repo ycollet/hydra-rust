@@ -1,0 +1,12 @@
+//CNDSD
+//http://malitzincortes.net/
+//crazy squares
+
+shape(36, (0.08, ()=> 0.4 + a.fft[5]),10)
+.mult(osc(3, 2).modulate(osc(6).rotate(1.2,5),1))
+.color(10,2,44)
+.saturate(4.2)
+.luma(1.4,0.05, (5, ()=> 2 + a.fft[3]))
+.scale(0.6, ()=> 0.5 + a.fft[3])
+.diff(o0)// o0
+.out(o0)// o1

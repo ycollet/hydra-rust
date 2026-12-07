@@ -1,0 +1,2 @@
+
+noise(5, 0.4).thresh(0.62).color(10, 0.9).rotate(0.7, 0.12).out()

@@ -1,0 +1,9 @@
+osc(10, 0.25, 0.1)
+  .modulateRotate(noise(1, 0.1).rotate(0, 0.1))
+  .modulate(src(o0).scale(1.03), 10000)
+  .thresh()
+  .contrast(100000)
+  .mult(osc(10, 100, 100).modulate(noise(2)))
+  .out(o0)
+
+render(o0)

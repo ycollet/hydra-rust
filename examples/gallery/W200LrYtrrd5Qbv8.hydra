@@ -1,0 +1,112 @@
+s0.initCam();
+
+const typelist = ['src', 'color', 'combine', 'combineCoords'];
+
+let synth = "bass";
+
+var value = [0.5, 1];
+
+setFunction({
+	name: synth,
+	type: typelist[0],
+	inputs: [{
+		type: 'float',
+		name: 'attack',
+		default: value[1]
+	}, {
+		type: 'float',
+		name: 'decay',
+		default: value[1]
+	}, {
+		type: 'float',
+		name: 'sustain',
+		default: value[1]
+	}, {
+		type: 'float',
+		name: 'release',
+		default: value[1]
+	}, {
+		type: 'float',
+		name: 'amp',
+		default: value[1]
+	}, {
+		type: 'float',
+		name: 'mix',
+		default: value[0]
+	}],
+	glsl: ` vec2 st=_st;
+  float gain=amp*(attack+decay+sustain+release)*mix+amp*st.x*st.y;
+  float pan=sin(st.y)+cos(st.x);
+  pan*=sin(st.y)+cos(st.x);
+  float pingpong=pow(pan,pan)*(st.x+st.y);
+  pingpong+=st.x*st.y;
+  float reverb=gain*gain*(st.x+st.y);
+  reverb+=st.x*st.y;
+  return vec4(pan,pingpong,reverb,.002);
+  `
+});
+
+bar = (n, k) => shape(2, 1 / k)
+	.scrollY(n / k);
+
+cam = (l, m) => src(s0)
+	.scrollY(l / m);
+
+synth = (n, k, l, m, o) => bar(n, k)
+	.mult(cam(l, m))
+	.scrollX(o);
+
+function canon(func, p) {
+	let q = 1.1 - p;
+	return () => func(time * p) * q;
+};
+
+function fx(func0, param0, param1, func1, param2, param3) {
+	let name0 = () => func0(time / param0) * param1;
+	let name1 = () => func1(time / param2) * param3;
+	return () => name0() * name1()
+};
+
+var amountX = function(x) {
+	let xAmount = (x) => mouse.x / window.innerWidth * 5 * x;
+	return () => xAmount(x);
+};
+
+var amountY = function(y) {
+	let yAmount = (y) => mouse.y.window.innerHeight * 2 * y;
+	return () => yAmount(y);
+};
+
+pad = () => src(o0)
+	.sub(src(s0)
+		.luma())
+	.hue(.99)
+	.saturate(1.01)
+	.brightness(.01)
+	.contrast(1.1)
+	.posterize(2, 2)
+	.shift(.1)
+	.colorama(.99)
+	.modulatePixelate(src(o0)
+		.mult(shape(4, () => (a.fft[0]))
+			.repeat(amountX(10), amountY(10))
+			.invert()), amountX(10), amountY(10));
+
+pad()
+	.modulateHue(src(o0)
+		.scale(1.01), fx(Math.sin, 2, 2, Math.cos, 2, 2))
+	.layer(
+		solid()
+		.add(synth(1, 10, 0, 10, [0, 1].ease(canon(Math.sin, 1))))
+		.add(synth(2, 10, 0, 10, [0, 1].ease(canon(Math.cos, .9))))
+		.add(synth(3, 10, 0, 10, [0, 1].ease(canon(Math.sin, .8))))
+		.add(synth(4, 10, 0, 10, [0, 1].ease(canon(Math.cos, .7))))
+		.add(synth(5, 10, 0, 10, [0, 1].ease(canon(Math.sin, .6))))
+		.add(synth(6, 10, 0, 10, [0, 1].ease(canon(Math.cos, .5))))
+		.add(synth(7, 10, 0, 10, [0, 1].ease(canon(Math.sin, .4))))
+		.add(synth(8, 10, 0, 10, [0, 1].ease(canon(Math.cos, .3))))
+		.add(synth(9, 10, 0, 10, [0, 1].ease(canon(Math.sin, .2))))
+		.add(synth(10, 10, 0, 10, [0, 1].ease(canon(Math.cos, .1))))
+		.mask(bass(.01, .02, .01))
+		.invert())
+	.out();

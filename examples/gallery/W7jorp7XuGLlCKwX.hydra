@@ -1,0 +1,24 @@
+
+ // Puertas II
+// por Celeste Betancur
+// https://github.com/essteban
+
+
+
+
+
+
+
+
+s0.initCam() // initialize a webcam in source buffer s0
+src(s0).out(o0) // set the source of o0 to render the buffer containing the webcam
+osc(13,0,1)
+  .kaleid()
+  .mask(shape(14,0.3,1))
+  .modulateRotate(shape(42,0.1,1))
+  .modulateRotate(shape(4,0.1,0.9))
+  .modulateRotate(shape(4,0.1,0.8))
+  .scale(0.3)
+  .add(shape(4,0.2,1).color(10.371,1,770.5))
+  .rotate(()=>time).diff(o0).out(o1) // initialize a gradient in output buffer o1, composite with the contents of o0
+render(o1) // render o1 to the screen

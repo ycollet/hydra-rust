@@ -1,0 +1,40 @@
+//////////OBLIGATORIO PROGRAMACiÓN INTERACTIVA AUDIOVISUAL
+// ///MARTINA QUEIROLO 268119
+// /////EJERCICIO 2, CÓDIGO 1
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Inicializar video solar de Wikimedia
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/transcoded/1/13/PIA16909_Earth-Facing_Coronal_Holes.ogv/PIA16909_Earth-Facing_Coronal_Holes.ogv.480p.vp9.webm");
+
+// Capa principal con efecto "TV vieja"
+src(s0)
+  .pixelate(320, 240)                    // pixelado como baja resolución
+  .color(1.2, 0.8, 0.6)                  // virado a sepia/ámbar
+  .contrast(3)
+  .saturate(0.7)
+  .colorama(0.05)                        // efecto de distorsión de color
+  .scrollX(() => Math.sin(time * 0.3) * 0.002)  // leve inestabilidad
+  .blend(o1, 0.5)
+  .mult(o3)
+  .out(o2);
+
+// Interferencia tipo glitch de televisor
+osc(60, 0.2, 2)
+  .modulate(noise(0.3, 0.1))
+  .pixelate(4, 4)
+  .luma(0.5, 0.1)
+  .out(o1);
+
+// Máscara que distorsiona verticalmente (como líneas CRT)
+shape(4, 0.01, 0.5)
+  .repeat(50, 8)
+  .scrollY(0, () => Math.sin(time) * 4)
+  .modulate(noise(0.1, 0.2))
+  .invert()
+  .out(o3);
+
+// Render final
+render(o2);
+
+
+

@@ -1,0 +1,11 @@
+(async() => {
+    // Puertas
+// por Celeste Betancur
+// https://github.com/essteban
+osc(13, 0, 0.157)
+	.modulate(osc(22.34, 0.25, 0))
+	.modulateScale(osc(34))
+	.modulateKaleid(osc(55), 0.1, 1)
+	.out()
+
+})().catch(err=>log(err.message,"log-error"))

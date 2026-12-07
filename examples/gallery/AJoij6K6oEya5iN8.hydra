@@ -1,0 +1,1 @@
+voronoi(8, 3, 0.2).color(0.2, 0.8, 0.7, 0.2).saturate(({time}) => Math.sin(time) * 7).modulateKaleid(voronoi(8, 3, 0.2), 25).diff(noise().pixelate(50, 50).rotate(10, 0.5)).blend(gradient(15.129, 0.5, 5)).out(o0);

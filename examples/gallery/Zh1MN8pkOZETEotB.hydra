@@ -1,0 +1,6 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+voronoi(5,0.3,0.3).out(o0)
+noise().pixelate(20,20).out(o0)
+gradient(0).posterize( [1, 5, 15, 30] , 0.5 ).out(o0)

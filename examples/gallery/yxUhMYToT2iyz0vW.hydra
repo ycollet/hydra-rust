@@ -1,0 +1,11 @@
+
+// Paraná v0 x Mati Ávalos
+
+osc(2,-0.5, 1)
+	.rotate([1,5,0,5], ({time})=>Math.sin(time)*0.00004)
+    .scale([-0.7,0.2,0.5])
+	.out(o1)
+
+voronoi(60,2)
+.modulate(o0,0.2).blend(o1,0.6)
+.out(o0)

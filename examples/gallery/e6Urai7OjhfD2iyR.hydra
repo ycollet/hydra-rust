@@ -1,0 +1,10 @@
+//Ángel Jara
+ 
+solid(() => Math.sin(time/4),() => Math.sin(time/10),() => Math.sin(time/2))
+.mask(shape(4))
+.scrollY(() => Math.sin(time) * 0.3)
+.scale(1, () => Math.sin(time/2)+ 0.5)
+.scrollX(() => Math.sin(time/6) * 0.7)
+.add(src(o0).scrollX(0.35),0.3)
+.add(src(o0).scrollY(0.35),0.3)
+ .out()

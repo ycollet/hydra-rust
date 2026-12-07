@@ -1,0 +1,5 @@
+solid(0,0.6,0.1).add(shape).out()
+osc(100,0.01,0,5).out()
+noise(100,2).mask(shape(5).rotate(0, 2)).out()
+voronoi(100,10,4).add(shape(8)).out()
+shape(5,0.1,0.4).out()

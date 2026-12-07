@@ -1,0 +1,10 @@
+// Created by Narisa
+// CC0
+
+speed = 2
+
+noise(10, 0.5)
+	.modulate(noise(5, 0.25))
+	.shift(12, 55, 25, 0.025)
+	.pixelate(50, 50)
+.out()

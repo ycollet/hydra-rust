@@ -1,0 +1,10 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initVideo('https://cdn.glitch.me/491e483c-a70d-422d-b811-9ed516623573/mosco.mp4?v=1694975884243');
+src(s0)
+	.colorama(2)
+	.mask(noise(0.01, 0.3, 0.316), 1.196, 4)
+	.invert([0.041, 0.063, 0.012])
+	.repeat(3, 1)
+.scrollX(() => -mouse. x/ width)
+.scrollY(() => -mouse.y / height)
+	.out(o0);

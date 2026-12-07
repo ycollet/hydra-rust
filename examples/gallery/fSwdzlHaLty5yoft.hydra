@@ -1,0 +1,8 @@
+osc(900)
+  .thresh(1)
+  .color(2,[4, .3].smooth(2))
+  .luma(.1)
+  .saturate(2)
+  .mult(shape(100).scrollY(10,.1).repeat(2))
+  .modulateRepeat(osc(), 2,2)
+  .out()

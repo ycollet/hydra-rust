@@ -1,0 +1,5 @@
+MATTHIUM
+osc(10,0.125,1.5)
+  .rotate(5,1.7)
+.kaleid(12)
+  .out()

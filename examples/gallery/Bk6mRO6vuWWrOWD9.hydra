@@ -1,0 +1,7 @@
+
+
+s0.initImage("https://www.unison.org.uk/content/uploads/2021/01/ahmed-abu-hameeda-D9lCSvUcErk-unsplash-745x420.jpg")
+
+src(s0).repeat(3,3).scroll(
+  () => -mouse.x / width,
+  () => -mouse.y / height).out(o0)

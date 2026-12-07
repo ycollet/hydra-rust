@@ -1,0 +1,8 @@
+//@__janicebryson
+
+shape(99,0.2,0.4)
+.color(79,0.06,0.6)
+.mult(osc(12,0.2,2.5)
+.rotate(2,2))
+
+  .out()

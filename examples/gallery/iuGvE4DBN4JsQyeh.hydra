@@ -1,0 +1,10 @@
+//brainfood
+//chromaseer
+ 
+voronoi(77,0.7,()=>a.fft[0]*2.7)
+.modulateRepeat(osc(7), 7.0, 7.0, 0.07, 0.07)
+.mult(osc(.77,.07,7777).saturate(.7).hue(.777).rotate(.7,.07))
+.mult(osc(7.7,.07,7).saturate(.7).hue(.77).rotate(.7,.07))
+.layer(voronoi(77,0.7,()=>a.fft[0]*7.7).modulateRepeat(osc(7), 7.0, 7.0, 0.07, 0.07).pixelate(777,777).luma())
+.modulateRotate(voronoi(77,0.7,()=>a.fft[0]*1.7),.07,.07)
+.out(o0)

@@ -1,0 +1,7 @@
+voronoi(() => 69.899 * Math.sin(time * 0.001), () => 904.254 * Math.cos(time * 0.314)).out(o0);
+s0.initCam();
+src(s0).rotate(180).contrast(1).kaleid(30).rotate(() => 8 * Math.sin(time * 0.009)).colorama(() => 
+                                                                                            2 * Math.sin(time * 0.0068)).out(o1);
+src(s0).contrast(() => 213.158 * Math.sin(time * 0.00127)).modulate(o0).out(o2);
+src(o1).rotate(() => 31.155 * Math.sin(time * 0.104)).contrast(() => 400 * Math.sin(time * 0.032)).modulate(o2).out(o3);
+render();

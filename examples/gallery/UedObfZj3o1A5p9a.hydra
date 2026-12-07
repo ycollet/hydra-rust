@@ -1,0 +1,16 @@
+speed=0.3
+
+shape([2,3].smooth().fast(0.6)).rotate(Math.PI/5)
+.add(shape([3,4].smooth().fast(0.7)).rotate(2*Math.PI/5))
+.add(shape([4,5].smooth().fast(0.8)).rotate(3*Math.PI/5))
+.add(shape([5,6].smooth().fast(0.9)).rotate(4*Math.PI/5))
+.add(shape([6,7].smooth().fast(1)).rotate(5*Math.PI/5)).repeat(1,1)
+  .diff(osc(15,0.2,1.8)).brightness(-0.3).saturate(2)
+.modulate(noise(3),0.13)
+.scrollY(0.4).kaleid([1,4].smooth().fast(0.5)).modulateRotate(noise(1)).kaleid([1,4].smooth().fast(0.333)).diff(osc(12,0.12,0.8)).brightness(-0.3).saturate(2)
+.rotate(Math.PI/2).modulateScale(noise(3),0.3)
+  .thresh(2)
+  .diff(src(o0).modulate(noise(0.3),0.0031).scale(1.003).luma(0.3).mult(noise(1,0.5),0.1))
+ // .rotate(Math.PI/412)
+//.scrollX([0.002,0.001,0,-0.01].smooth(0.1))
+  .out()

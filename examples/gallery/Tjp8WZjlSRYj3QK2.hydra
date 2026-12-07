@@ -1,0 +1,19 @@
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Flor de Fuego
+
+shape(2,0.5,1.5)
+.sub(text("ESSAI").scale(10))
+.scale(0.1,0.5)
+.modulateRotate(osc(3,0.5),-0.6)
+.repeat(2,2)
+.color([0.5,2])
+
+.repeat(2,2)
+.modulateScale(osc(2,0.3),-0.6)
+.add(o0,0.5)
+.scale(0.9)
+.out()
+

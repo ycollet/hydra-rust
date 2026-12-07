@@ -1,0 +1,11 @@
+//@lorranameloo
+
+shape(200,1,2)
+.scale(0.5,0.5)
+.color(6,-3)
+.modulateScale(osc(4,0.5),-0.8)
+.saturate(3,8,1)
+.add(o0,0.5)
+.scale(0.9)
+.out()
+

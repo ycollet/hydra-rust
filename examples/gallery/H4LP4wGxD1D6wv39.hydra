@@ -1,0 +1,14 @@
+(async() => {// SoundSweepsBy
+// Ligeia_Mare
+
+osc(5, 0.9, 0.23)
+    .kaleid([1,2,3,5,8,13,21].fast(0.1))
+    .color(.5, 0.5, 0.3)
+    .colorama(0.4).osc(1, 0.6, 0.4)
+    .rotate(0.009,()=>Math.sin(time)* -0.001 )
+    .modulateRotate(o0,()=>Math.sin(time) * 0.003)
+    .modulate(o0, .45)
+    .scale(0.9)
+    .out(o0)
+
+})()

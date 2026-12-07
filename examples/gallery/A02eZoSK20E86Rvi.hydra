@@ -1,0 +1,1 @@
+shape(3,0.1,0.5).diff(shape(4,0.1,0.5)).diff(shape(5,0.1,0.5)).diff(shape(6,0.1,0.5)).diff(shape(7,0.1,0.5)).mult(osc(1,2,300).diff(gradient(1).color([0,0,0,1,1,1,1],[0,1,1,0,0,1,1],[1,0,1,0,1,0,1]))).modulate(voronoi(5,1,0.1)).modulate(noise(2)).modulateRepeat(osc(1).scroll(1,1).scrollX(1,1).scrollY(1,1)).colorama().out()

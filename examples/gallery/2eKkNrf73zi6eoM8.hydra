@@ -1,0 +1,24 @@
+// Fuente de ruido para generar patrones en movimiento
+noise(3, 0.1)
+	.color(1.0, 0.3, 0.6)
+	.rotate(0.219, 0.1)
+	.modulate(osc(10, 0.178, 1)
+		.rotate(0.3))
+	.colorama(0.5)
+	.out();
+// Añadir colores rosados
+// Rotar ligeramente el patrón
+// Modulación con oscilador para mayor dinamismo
+// Efecto de arcoiris para más colores
+// Añadir una capa de oscilador colorido
+osc(20, 0.1, 1.5)
+	.color(0.8, 0.5, 0.2)
+	.modulate(noise(2)
+		.rotate(0.1), 0.5)
+	.blend(o0, 0.7)
+	.out(o1);
+// Colores anaranjados
+// Modulación con ruido
+// Mezclar con la capa anterior
+// Mostrar ambas capas
+render(o1);

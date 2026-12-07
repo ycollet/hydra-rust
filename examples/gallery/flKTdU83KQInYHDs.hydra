@@ -1,0 +1,1 @@
+osc(15.093, 0.069, 1).color(1, 1, 2).mult(osc(28.054)).kaleid(2).kaleid(7.282).kaleid(1).kaleid(11).kaleid(903).out(o0);

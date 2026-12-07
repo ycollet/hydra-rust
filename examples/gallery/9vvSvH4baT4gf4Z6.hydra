@@ -1,0 +1,24 @@
+// porous hex request
+// @tsc67 2021-05-02
+
+s0.initImage(
+  "https://live.staticflickr.com/3733/11744295354_ef5014e139_b_d.jpg"
+);
+
+noise(10000)
+  .color(22, 1, 10)
+  .invert([0, 1].ease("sin").fast(0.1))
+  .pixelate(80, 1)
+  .kaleid(6)
+  .repeat(6, 6)
+  .saturate([0.1, 10].ease("sin").fast(0.3))
+  .scale(
+    1,
+    1,
+    window.innerWidth / window.innerHeight
+  )
+  .add(src(s0).pixelate(500, 500))
+  .layer(
+    src(s0).mask(src(s0).invert())
+  )
+  .out();

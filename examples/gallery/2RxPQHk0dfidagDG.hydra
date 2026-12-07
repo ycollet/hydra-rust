@@ -1,0 +1,22 @@
+//voronoi(5,0,0.01).thresh(0.5,0.0001).out(o0)
+
+blur = (o)=>{
+  let pt=0.001,rt=0, n=16, ph=Math.PI*2/n
+  let s=solid(0), t=Math.random()*ph
+  for(let i=0;i<n;i++){
+    x=Math.cos(t+i*ph),y=Math.sin(t+i*ph)
+    s=s.add(src(o).scrollX(pt*x).scrollY(pt*y),1/n);
+  }
+  return s;
+}
+r=1.2
+r2=10
+q=2
+l=0.1
+blur(o0).add(o0,-1).color(r,r,r).blend(o1,l).out(o1)
+blur(o1).color(r,r,r).blend(o2,l).out(o2)
+blur(o2).color(r,r,r).blend(o3,l).out(o3)
+render(o0)
+setTimeout(()=>{
+blur(o3).color(r2,r2,r2).contrast(q).blend(o0,l).out()
+},1000)

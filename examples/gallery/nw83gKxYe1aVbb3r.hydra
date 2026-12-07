@@ -1,0 +1,15 @@
+osc(18, 0.124, 0)
+	.color(2, 0.8, 2)
+	.mult(osc(29, 0.002, 0))
+	.repeat(2, 40)
+	.rotate(0.022)
+	.modulate(o1)
+	.scale(1.824, () => a.fft[0] * 1.518 + 0.84)
+	.diff(o1)
+	.out(o0);
+osc(32.385, 0.345, 0)
+	.color(3.756, 0.7, 0.045)
+	.mult(osc(54.766))
+	.modulateRotate(o0, 0.4)
+	.rotate(0.2)
+	.out(o1);

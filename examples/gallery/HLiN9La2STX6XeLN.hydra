@@ -1,0 +1,42 @@
+//by @cy2:cyWave50
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/all.js")
+await loadScript("https://unpkg.com/hydra-nodegl")
+
+setFunction({
+  name: 'rotbipolar',
+  type: 'coord',
+  inputs: [
+    {
+      type: 'float',
+      name: 'rot',
+      default: 0,
+    }
+  ],
+  glsl:
+` vec2 p=_st*2.0-1.0; float s = sin(rot),c = cos(rot); p *= mat2(c,-s,s,c)*(1.5+1.1*sin(rot*.9)); float d = .5*dot(p,p), b = .5+d;return vec2(atan(p.y, .5-d)*0.16*1.0, .5*log((b+p.x) / (b-p.x))*0.5); `
+})
+//
+osc(30,0.1,0.3).polar().scale(4).repeat(7,3.5).rotate(0.34*2.0).diff(osc(65*0.5,0.1,0.3)).color(-1).hue("time*0.3+length(st-0.5)").scale(1,1.14,1.5).rotbipolar(0.2).modulate(phasenoise(()=>time*0.3,1).swirl(2),0.05).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

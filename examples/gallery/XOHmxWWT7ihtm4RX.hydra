@@ -1,0 +1,3 @@
+s0.initCam()
+src(s0).modulate(noise(1.5,5).scroll([0,10].ease())).out()
+speed=.01

@@ -1,0 +1,7 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initVideo("https://media.giphy.com/media/MPWFF6VODZQsblVYnu/giphy.mp4")
+src(s0).out()
+s1.initVideo("https://media.giphy.com/media/V8FlG5JHRQBCllbrhx/giphy.mp4")
+src(s1).out()

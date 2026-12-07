@@ -1,0 +1,17 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+voronoi(10, 0.864, 0.416)
+	.mult(osc(51.25, 0.12, () => Math.sin(time * 1.373) * 2)
+		.kaleid(1.933)
+		.saturate(4.823))
+	.colorama(0.795)
+	.posterize(1.994, 0.6)
+	.pixelate(180, 50.747)
+	.modulate(osc(1.962, 0.08, 0.16)
+		.rotate(() => time * 0.36), 0.04)
+	.modulate(o0, 0.25)
+	.add(o0, 0.4)
+	.scrollY(-0.023)
+	.scale(1.02)
+	.luma(0.3, 0.08)
+	.out(o0);
+speed = 0.12;

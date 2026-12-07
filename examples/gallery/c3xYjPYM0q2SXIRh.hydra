@@ -1,0 +1,8 @@
+
+// by kamala
+s0.initVideo("https://media.giphy.com/media/TKmFR3rMukJQQ/giphy.mp4")
+src(s0)
+.scrollY(9,0.12)
+.diff(src(o0).rotate([-0.01,0]))
+.modulateHue(src(o0).scale(10.04),9)
+ .out()

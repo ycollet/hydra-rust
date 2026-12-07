@@ -1,0 +1,14 @@
+//Alexandre Rangel
+//www.alexandrerangel.art.br
+
+speed = 0.3
+osc(12,-.02,13)
+.contrast(5)
+.posterize(6)
+.colorama( ()=>time/222 )
+.modulateScale(
+  osc( ()=>Math.sin(time/13)*3+6 ,.004)
+  .rotate( ()=>time/3 )
+  .thresh(.7,.5)
+  , 2 )
+.out()

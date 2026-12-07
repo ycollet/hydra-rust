@@ -1,0 +1,18 @@
+//BOSQUEGRACIAS 
+"AGUAYO"
+//bosquegracias.eth
+
+
+setResolution(1920, 1080);
+shape(5, 1.95)
+	.diff(osc(6, -0.5, 8))
+	.modulateKaleid(osc(9, 0.5, 9), 1)
+	.diff(voronoi(10, 20, 3)
+		.pixelate(50, 140)
+		.rotate(20))
+.repeatY(1, 0.3)
+	
+.rotate(0.7,- 0.7)
+	.invert(.1)
+	.out(o0);
+speed = 0.04;

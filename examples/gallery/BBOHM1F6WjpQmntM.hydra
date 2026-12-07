@@ -1,0 +1,7 @@
+  // Color Vortex in B
+  // By EleKtroPeT
+  // https://www.facebook.com/elektropet/
+osc([2.3,74,8,20.98],0.01,[3,1,2].ease(89.23)).mask(shape(0.09).modulateRotate(o0,4.20,({time})=>Math.tan(time/1.1)*2.5)).out(o1)
+    src(o1).modulate(o2,0.01).blend(o2,0.4).colorama().out(o0)
+
+

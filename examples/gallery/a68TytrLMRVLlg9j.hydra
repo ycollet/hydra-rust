@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+(async() => {
+    
+ 
+osc(1,2.8,8).add(voronoi(0.823,2.03,0.4)).out()
+
+
+
+
+})().catch(err=>log(err.message,"log-error"))

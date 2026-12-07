@@ -1,0 +1,21 @@
+// Soraled
+
+noise(0.1,0.2)
+	.kaleid(15)
+	.color(( () => Math.sin(time) * 0.91 ),1.91,1,-1)
+	.contrast(0.5)
+	.rotate(0,()=>a.fft[0])
+	.modulate(o0, () => mouse.x * 0.00003)
+	.modulate(o0, () => mouse.y * -0.0003)
+	//.scale(0.01,1,1,0,0)
+	.scale(0.01)
+  	.out(o0)
+
+s0.initImage("https://pbs.twimg.com/media/E31zqQAWQAUZ3Cm.jpg")
+osc(6).modulate(src(s0),1).out(o1)
+
+src(o0)
+.modulate(o1)
+.out(o3)
+
+render(o3)

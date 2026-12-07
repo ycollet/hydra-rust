@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initCam()
+src(s0).rotate(0.111,0.1) .kaleid(2).colorama(0.107). out()
+render(o2)
+s0.initCam
+src(s0).out(o1)
+osc(1.4,1.6,2).diff(o0). out(o2)
+src(s0).blend(o2).out(o3)

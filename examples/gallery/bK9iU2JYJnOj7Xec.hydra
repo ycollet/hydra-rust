@@ -1,0 +1,11 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+ s0.initImage("https://i.ibb.co/2sZdrfT/Lago-mar-Mike.jpg")
+src(s0)
+	.modulate(osc(0.2,0.1,0.5)
+	.modulate(s0, 1, 200000)
+    .scale(({time})=>Math.sin(time*1)*0.5+1))
+		
+  .out()

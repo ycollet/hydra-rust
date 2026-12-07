@@ -1,0 +1,57 @@
+s0.initScreen();
+a.show();
+// Smooths the audio input
+a.setSmooth(0.9);
+// Adjusts overall sensitivity
+a.setScale(2);
+src(s0)
+	.modulate(osc(1, 1, 12)
+		.modulateScale(noise(1, 0.1), () => a.fft[0] * 5), () => a.fft[2] * 0.5)
+	.scale(1.2)
+	.out(o0);
+// Ripper reacts to bass frequencies
+// Distortion intensity reacts to mid/high frequencies
+// Zooms in slightly to prevent black edges when warping
+// s1.initScreen()
+a.show();
+// Smooths the audio input
+a.setSmooth(0.9);
+// Adjusts overall sensitivity
+a.setScale(2);
+src(s1)
+	.modulate(osc(2, 0.8, 10)
+		.modulateScale(noise(3, 0.1), () => a.fft[0] * 1.015), () => a.fft[2] * 0.5)
+	.scale(1.2)
+	.out(o1);
+// Ripper reacts to bass frequencies
+// Distortion intensity reacts to mid/high frequencies
+// Zooms in slightly to prevent black edges when warping
+// s2.initScreen()
+a.show();
+// Smooths the audio input
+a.setSmooth(0.9);
+// Adjusts overall sensitivity
+a.setScale(2);
+src(s2)
+	.modulate(osc(2, 0.8, 10)
+		.modulateScale(noise(3, 0.1), () => a.fft[0] * 5), () => a.fft[2] * 0.5)
+	.scale(1.2)
+	.out(o2);
+// Ripper reacts to bass frequencies
+// Distortion intensity reacts to mid/high frequencies
+// Zooms in slightly to prevent black edges when warping
+// s3.initScreen()
+a.show();
+// Smooths the audio input
+a.setSmooth(0.9);
+// Adjusts overall sensitivity
+a.setScale(2);
+src(s3)
+	.modulate(osc(9, 0.8, 10)
+		.modulateScale(noise(3, 0.1), () => a.fft[0] * 5), () => a.fft[2] * 0.5)
+	.scale(1.2)
+	.out(o3);
+// Ripper reacts to bass frequencies
+// Distortion intensity reacts to mid/high frequencies
+// Zooms in slightly to prevent black edges when warping
+render();

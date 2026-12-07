@@ -1,0 +1,10 @@
+dotgrid = (cant)=> shape(64,.25).luma().repeat(cant,cant)
+solid(.9,.9,.9)
+	.layer(dotgrid(32).color(0,0,.8))
+	.layer(dotgrid(32).color(0,0,.8).rotate(0,.1))
+	.layer(dotgrid(32).color(0,0,.8).rotate(0,-.05))
+	.out()
+speed = 1.5
+//Moiré pattern
+//https://michaelbach.de/ot/lum-moire2/index.html
+//by Ritchse

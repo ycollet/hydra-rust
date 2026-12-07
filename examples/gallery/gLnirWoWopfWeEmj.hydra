@@ -1,0 +1,9 @@
+(async() => {
+    osc(9,.01,5)
+.diff (osc (30,.01,0)). rotate (7,-0.25)
+.diff (osc (10,.01,0))
+.diff (osc (20,.01,0))
+.saturate (2,2)
+.posterize (50,10)
+.out()
+})().catch(err=>log(err.message,"log-error"))

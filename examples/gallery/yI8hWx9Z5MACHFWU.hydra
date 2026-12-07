@@ -1,0 +1,30 @@
+//Calaveras haciendo la cola del banco
+//Mahpeyker 
+
+osc(3, 0.9, 2)
+
+s0.initImage("https://64.media.tumblr.com/679b14b9aa865b66a4abbff5c34ed568/c1b578e378f4b5eb-29/s500x750/628e2f43702822c7db100e47003ebf87a1179a09.jpg")
+src(s0)
+    .modulateRotate(o0,()=>Math.sin(time) * 0.002)
+    .modulate(o0, 0.1)
+    .luma(0.4)
+    .modulate(voronoi(5))
+  .out(o0);
+src(s0)
+  .layer(
+    src(o0)
+  .scale(0.01)
+  .color(1,0)
+      .mask(
+        shape(4, 2).scale(0.01, 0.4).rotate(()=>time*1).pixelate(4,6)
+  .scrollX(0.3))
+      .scrollX(0.4))
+  .modulate(o0, 0.04)
+.blend(o0,0.5)
+.modulateScale(osc(5),0.8)
+ .add(shape(10,0.100)
+       .rotate(1,2).mult(voronoi(1000,1).luma())
+       .rotate(1.5))
+
+  .out()
+

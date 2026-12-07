@@ -1,0 +1,7 @@
+s0.initImage("https://pbs.twimg.com/profile_banners/1084664302982680576/1547440026/1500x500")
+src(s0)
+	.modulateScrollX(s0, 0.8, 0.3)
+	.modulatePixelate(noise(0.4, 0.2), 1.037)
+	.modulateRotate(s0, 0.2, 0.7)
+	.modulate(noise(.4), 0.7)
+	.out();

@@ -1,0 +1,10 @@
+//Sarx_Roms (Sarahi Aixa)
+
+voronoi(5,0.3,0.3)
+  .color(1,0,0.9)
+  .rotate(2,-2)
+  .pixelate(80,20)
+  .repeat(2,2)
+  .modulateRepeatX(osc(1,0.5))
+  .scroll(0.1,-0.3)
+  .out()

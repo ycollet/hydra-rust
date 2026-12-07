@@ -1,0 +1,16 @@
+/* En 5 minutos
+@luzefimero*/
+ 
+osc(10,.2,4)
+.hue(3)
+.modulateRotate(voronoi([10,15,20,25,19,15,9].smooth(),.2),6)
+.rotate(-.2,.2)
+.brightness(.5)
+.colorama([.3,.5,.9].smooth())
+.modulateScale(o0,3)
+.blend(o0)
+
+
+.out()
+
+speed=.2

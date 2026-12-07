@@ -1,0 +1,24 @@
+speed = 0.5 // 全局減速
+
+src(o0).scale(1.05, 1.02, 1.02)
+.diff(
+  shape(2, 0.6, 0.001)
+    .mult(osc(2, 0.05, 1.2)) // 減慢 osc 的速度
+    .modulatePixelate(noise(0.1, 0.1).pixelate(8, 4), 1) // 減少 noise 的速度
+)
+.blend(
+  shape(4, 0.05, 0.5)
+    .modulatePixelate(voronoi(4, 0.5).pixelate(2, 8), 2) // 減少 voronoi 的頻率
+)
+.modulateRepeat(osc(1, 0.25), 2) // 減少 modulateRepeat 的速度
+.mult(noise(0.1, 0.2), 0.1) // 噪聲流動變慢
+.scrollY(1, -0.5) // 調整 scroll 的速度
+.mask(
+  shape(4, 0.4, 0.4)
+    .scale([0.8, 1.4].fast(0.2).smooth(0.99), 2) // 延緩 mask 的變化速度
+    .invert(1)
+)
+.brightness(0.1)
+.contrast(1.3)
+// .saturate(1.2)
+.out()

@@ -1,0 +1,77 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// Colores que irán rotando cuando detecte graves
+const colores = [
+    "#ff6b6b",
+    "#ffd93d",
+    "#6bcb77",
+    "#4d96ff",
+    "#b983ff",
+    "#ff9de2"
+];
+
+let indiceColor = 0;
+
+function siguienteColor() {
+    indiceColor = (indiceColor + 1) % colores.length;
+    return colores[indiceColor];
+}
+
+async function iniciarMicrofono() {
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const source = audioContext.createMediaStreamSource(stream);
+
+        const analyser = audioContext.createAnalyser();
+        analyser.fftSize = 2048;
+
+        const dataArray = new Uint8Array(analyser.frequencyBinCount);
+        source.connect(analyser);
+
+        const hzPorIndice = audioContext.sampleRate / analyser.fftSize;
+
+        // Rango de graves
+        const minHz = 20;
+        const maxHz = 120;
+
+        const minIndex = Math.floor(minHz / hzPorIndice);
+        const maxIndex = Math.floor(maxHz / hzPorIndice);
+
+        document.body.style.background = "black"; // color en reposo
+
+        function analizarAudio() {
+            analyser.getByteFrequencyData(dataArray);
+
+            let suma = 0;
+            let cantidad = 0;
+
+            for (let i = minIndex; i <= maxIndex; i++) {
+                suma += dataArray[i];
+                cantidad++;
+            }
+
+            const energiaGraves = suma / cantidad / 255;
+
+            if (energiaGraves > 0.1) {
+                // Cambia color cuando hay graves
+                document.body.style.transition = "background 0.1s";
+                document.body.style.background = siguienteColor();
+            } else {
+                // Regresa a negro cuando no hay graves
+                document.body.style.background = "black";
+            }
+
+            requestAnimationFrame(analizarAudio);
+        }
+
+        analizarAudio();
+
+    } catch (err) {
+        console.error("No se pudo acceder al micrófono:", err);
+    }
+}
+
+iniciarMicrofono();

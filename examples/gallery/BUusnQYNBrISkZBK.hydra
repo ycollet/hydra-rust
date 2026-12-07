@@ -1,0 +1,6 @@
+osc(20, 0.1, 0.8).rotate(0.8).pixelate(20, 30).out(o0)
+osc(20, 0.1, 0.8).color(1,35,14,0.1).rotate(0.1).contrast( ({time}) => Math.sin(time) * 5 ).repeat(1,2,5,10).out(o1)
+voronoi(5,0.3,0.3).color(10,0,20) .saturate(.5) .pixelate(20, 99) .rotate(99, 1)  .repeatX([1,2,5,10], ({time}) => Math.sin(time)) .out(o2)
+s0.initImage("https://images.theoutbound.com/2018/08/30/23/f487deb98aa0f2c0d2b86595fdd64eb3?w=800&fit=crop&auto=compress&q=60&s=b57350df202dd18a8c12fc9835b007aa")
+src(s0).pixelate(99, 990).rotate(1, 1) .color(1,2,211,.1).modulateScrollX(osc(10),0.5,0).out(o3)
+render()

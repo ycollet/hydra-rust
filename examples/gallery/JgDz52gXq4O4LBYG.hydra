@@ -1,0 +1,7 @@
+
+ 
+ //EMO GOES VISUALS BY TERCER.MUNDISTX//
+
+speed= 9
+osc(3,4,5).add(shape(9).diff(noise(1,0.9).colorama(3))).add(voronoi().kaleid(99)).
+repeat(4.4).kaleid().diff(noise(1,1)).add(solid(0.9).repeat(9,9)).out()

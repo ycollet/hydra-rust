@@ -1,0 +1,4 @@
+voronoi(67, 2, 3).thresh(0.7, 0.2)
+.color(1, 1, 4).modulateKaleid(osc(0.5, 1,2),5)
+  .out(o0)
+

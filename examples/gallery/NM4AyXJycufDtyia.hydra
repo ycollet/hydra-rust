@@ -1,0 +1,29 @@
+s0.initImage("https://i.ibb.co/T4gJ3xd/Despliegan-operativo-para-evitar-que-trazas-de-hollin-lleguen-a-playas-de-vina-del-mar.jpg")
+s1.initVideo("https://assets.mixkit.co/videos/preview/mixkit-seabird-flying-over-water-1926-large.mp4")
+s2.initImage("https://i.ibb.co/MMv9072/Firefly-girl-skateboarding-8bit-retro-videogame-style-side-view-31055.png")
+s3.initScreen()
+
+osc().layer(src(s0).scrollY(0.275).color(0.855,0.322,0.714).scrollX(0,.25).blend(o0,.55).modulateScrollX(o0,.15)).brightness(0.15).contrast(1.5)
+  .mult(src(s1).scrollY(0.275).scrollX(0,.25).modulateScrollX(s1,.15)
+        //.modulate(osc(0.25,0.5))
+        //.blend(o0)
+        ,0.6)
+  .modulateScale(o0,0.75)
+//.blend(o0)
+  .out()
+
+src(o0).pixelate([75,100000,75],[75,100000,75])
+  .layer(src(s2).pixelate([100000,80],[100000,80]).scale(0.45,0.9).mask(shape(4,0.43).scale(1,0.65))
+         .scrollY(-0.05).scrollX(0,-0.3)
+        .modulateScale(osc(0.075,1.25)))
+  .out(o1)
+render()
+
+src(o0).layer(src(s3).scrollY(-0.025).brightness(0.25).contrast(1).mask(shape(75,0.85,0.15).scale(0.9,0.825)).color(1.2,0.2,0.55).scale(()=>a.fft[1]*2))
+  .modulateScale(o2,()=>Math.tan(time*0.25))
+  //.modulateScale(osc(0.1))
+  .out(o2)
+
+src(o1).blend(o2,[0,1,1].ease('easeInOutQuad')).out(o3)
+
+render(o3)

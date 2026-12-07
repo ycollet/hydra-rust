@@ -1,0 +1,11 @@
+
+solid(0.4,0.1,0.9)
+.add(osc(40,0.3,0.5))
+.add(shape([2,6],[0.3,0.2],[0.1,0.2]))
+.kaleid(10)
+.modulateRotate(noise(6,1))
+.repeat(7,0.3,1,1)
+.sub(shape(5,0.2,0.4))
+.out()
+
+speed = 0.3

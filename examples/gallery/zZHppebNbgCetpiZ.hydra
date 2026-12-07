@@ -1,0 +1,11 @@
+//Payande. colombia
+//
+// default
+
+
+s0.initVideo(("https://va.media.tumblr.com/tumblr_sjqdevKXl21sdg449_720.mp4"))
+src(s0).modulate(noise(3)).out(o0)
+
+osc(1,).modulate(src(s0),2).out(o0)
+
+vidRecorder.stop()

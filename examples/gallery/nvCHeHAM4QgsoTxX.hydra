@@ -1,0 +1,7 @@
+osc(2.34, 0.087, 0.53).hue().pixelate(17,2).out(o1)
+src(o1).layer(src(o1).luma(0.9,0.43).rotate(Math.PI*2))
+  .diff(src(o0).scale(0.999).rotate(2,0.111))
+  .modulate(noise(0.1),0.2)
+.modulateScale(src(o1).pixelate(3,1),-0.705)
+.modulate(src(o1).pixelate(17,2),0.75)
+  .out(o0)

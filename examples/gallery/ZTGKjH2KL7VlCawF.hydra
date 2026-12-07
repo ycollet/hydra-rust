@@ -1,0 +1,7 @@
+voronoi(10,0)
+  .add(osc(0.1, 0.742, 0.44))
+.kaleid(7)
+  .diff(src(o0)
+        .rotate(0.03,0.02)
+        .scale(0.9))
+  .out(o0)

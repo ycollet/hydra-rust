@@ -1,0 +1,12 @@
+s0.initImage("https://i.ibb.co/k5Pc1hM/Firefly-collage-with-yellow-roses-and-snakes-40480.png")
+s1.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMDA3YzU2MWQ0YzU4N2M2YWZiZDdhNGJkYjk2NjJhZjA0ZWM2ODNjZCZlcD12MV9pbnRlcm5hbF9naWZzX2dpZklkJmN0PXM/ZuOMrNqKyYt218kKq6/giphy.mp4")
+s2.initImage("https://i.ibb.co/k5QRbyq/Esc-ner-20230527.png")
+
+solid(0.35,0.71,0.8).brightness(0.3)
+  .layer(solid(0.1,0.6,0.8).mask(shape(2,0.15).repeat(100,98).color(0.5).scrollY(0,.00025)))
+  .layer(solid(0.1,0.6,0.8).mask(shape(2,0.15).repeat(100,98).color(0.5).rotate(1.57).scrollX(0,.00025)))
+.layer(src(s0).scale(0.99,0.49).repeat(10,10,0.25).scale(1.5,1.1).scrollX(0.1,0.05).modulateRotate(noise(0.5)))
+.modulate(src(s1).scale(1,1.25)).layer(src(s2).scale(1,0.5).scrollX(0.1,0.05).blend(o0,.001).modulateScale(voronoi(0.25)))
+  .out()
+
+render(o0)

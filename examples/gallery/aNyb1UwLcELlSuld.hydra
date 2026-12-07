@@ -1,0 +1,1 @@
+voronoi().modulate(o0).add(voronoi()).kaleid().hue().colorama().shift().hue().blend(o0).blend(o0).modulateScale(o0).contrast().out()

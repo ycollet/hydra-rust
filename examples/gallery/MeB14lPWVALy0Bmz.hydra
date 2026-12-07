@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// @naoto_hieda
+noise(3, 0.99, 78)
+veronoi(23,0.78,0.78)
+.rotate(0.45,0.7,0.6)
+	.out()

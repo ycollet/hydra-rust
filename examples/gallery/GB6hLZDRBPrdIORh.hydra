@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Sumet
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+osc(0.593, 1.652)
+	.mult(shape(1, 0.001)
+		.rotate(2.177))
+	.diff(gradient())
+	.add(shape(3.978, 2)
+		.blend(gradient(1)))
+	.modulate(noise()
+		.modulate(noise()
+			.scrollY(0.033, 0.0625)))
+	.blend(o0)
+	.color(0.076, -0.533, -0.75)
+	.out();

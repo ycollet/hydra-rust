@@ -1,0 +1,24 @@
+// By ludens
+// CC-BY 4.0
+
+s1.initCam();
+src(o1)
+	.scrollX()
+	.kaleid(5)
+	.color(0.4, 0.1, 0.011)
+	.diff(src(o0)
+		.scale([0.99, 1.01].smooth())
+		.blend(src(o1)
+			.thresh()
+			.mult(osc(10)
+				.kaleid(16.229, 0.1)), 0.2)
+		.color(1.4, 1, 0.9))
+	.out(o0);
+src(s1)
+	.luma(0.5)
+	.thresh(0.6, 0.25)
+	.modulateRotate(src(s1), 3.1415)
+	.out(o2);
+noise(0.318, 0.5, 1.373)
+	.scale(0.1).diff(src(o1).modulateRotate(src(s1), 3.1415))
+	.out(o1);

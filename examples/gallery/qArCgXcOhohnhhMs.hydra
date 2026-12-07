@@ -1,0 +1,12 @@
+function mathIn(f, v, m) {
+	return () => f(time * v) * m;
+}
+osc(mathIn(Math.sin, 0.1, 10), mathIn(Math.tan, 0.0001, 0.001), mathIn(Math.cos, 0.1, 300))
+	.modulatePixelate(src(o0)
+		.repeat()
+		.scroll(mathIn(Math.cos, 0.1, 1), mathIn(Math.sin, 0.1, 1)))
+	.diff(src(o0)
+		.rotate(Math.PI / 2)
+		.scale(1.01))
+	.blend(o0, .9)
+	.out()

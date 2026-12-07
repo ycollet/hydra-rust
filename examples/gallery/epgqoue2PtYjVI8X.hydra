@@ -1,0 +1,14 @@
+src(o0).modulateRepeatY(voronoi(1,0.5,1.9).rotate(() => time%540).scrollX(10,0,1).scrollY(0.5,0))
+  .scale( ()=>a.fft[1])
+   .mult(osc(10,0.5,1.9).colorama())
+  .blend(osc(-10).colorama(101))
+  .modulateKaleid(osc(1,0.5,1.9).kaleid(9))
+  .blend(o0)
+   .diff(shape(6,1.1,0.01)
+        .scale(()=>Math.sin(time)*0.05 + 0.9)
+        .kaleid(15)
+        .rotate(()=>time%360))
+  .out()
+
+   
+   .out(o0)

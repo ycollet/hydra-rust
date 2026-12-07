@@ -1,0 +1,8 @@
+
+osc(20).add(gradient(1)).out(o0)
+
+noise(30).add(osc(10)).out(o1)
+
+src(o2).modulate(voronoi()).out(o2)
+
+render()

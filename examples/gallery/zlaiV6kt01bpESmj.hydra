@@ -1,0 +1,8 @@
+// Tag & Sweep
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+osc(30,3.125,8.5)
+  .rotate(4,2.7)
+.kaleid(10)
+  .out()

@@ -1,0 +1,5 @@
+
+
+
+gradient(7).mask(voronoi(1,0.8)).invert([0,1]).blend(osc(22,-0.3,0.4).kaleid(60)
+.contrast( ()=> math.sin(time) )).out()

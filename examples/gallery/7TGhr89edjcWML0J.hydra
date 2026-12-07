@@ -1,0 +1,39 @@
+// ludens
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+osc(10, 0.3, () => Math.cos(time*0.3)*0.4+0.6)
+	.rotate()
+	.mask(shape(2.102, 0.1, 1))
+	.modulateScale(shape(2)
+		.repeatY(6))
+	.modulate(o0, .2)
+	.add(o0, () => Math.sin(time) * 0.5 + 1.5)
+	.scrollX(0.01,0.01)
+	.color(0.2, 0.4, 0.3)
+	.scrollY()
+	.modulateRotate(osc()
+		.mask(shape().modulate(voronoi(),2)
+			.scrollY()
+			.rotate(0, 0.1)))
+	.modulate(src(o0)
+		.mult(gradient()))
+.scale(0.99)
+	.out();

@@ -1,0 +1,5 @@
+// default
+s0.initCam()
+src(s0).invert(4).
+out(o0)
+

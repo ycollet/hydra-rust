@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Zach Krall
+// http://zachkrall.online/
+osc(231.031, 0.1, 2)
+gradient([1,2,4])
+// default
+osc(133,-0.1,0.5)
+  .modulateKaleid(osc(6,0.9,0),100)
+  .scale(0.7,0.8)
+  .modulate(noise(5,9.1))
+  .mult(solid(1.0,0.80))
+  .out(o0)

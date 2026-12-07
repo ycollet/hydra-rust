@@ -1,0 +1,19 @@
+/* Dolor de cabeza, cuando pensas que se esta yendo, vuelve con toda
+@lucasuait
+*/
+
+osc(50,.4,0.25)
+  .modulateScale(noise(0.1, 0.5, 0.1))
+  .kaleid(100)
+  .hue(0.5)
+  .layer(
+    osc(.5, 5, .1)
+      .rotate(0.5)
+      .mask(shape(100, 0.05, 0.2))
+  )
+  .scale(
+    1,
+    1,
+    () => window.innerWidth / window.innerHeight
+  )
+  .out();

@@ -1,0 +1,32 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initScreen()
+
+src(s0)
+// .blend(src(o3),0.1)
+.blend(src(o0).pixelate(1000,1000).kaleid(3).scrollX(0,0.02),0.9)
+.out()
+
+osc(20, 0.1, 0.6).modulateScale(src(o3).pixelate(-100,1000).repeatX(30,1,0.9).kaleid(2,8)).out(o1)
+
+render(o1)
+
+render(o0)
+
+render()
+
+src(o0)
+.kaleid(2)
+.rotate(3,1.3)
+.pixelate(70,69)
+.invert(1)
+.saturate(-5)
+.contrast(-3)
+.add(o1,11)
+.out(o2)
+
+src(o2).mult(src(o1).colorama(0.1).kaleid(3).blend(shape(4),0.25),1).out(o3)
+
+render()

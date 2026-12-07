@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+osc(1111).out(1)
+solid(1,1,1).invert([0,1]).out(o0)
+// default
+s0.initVideo("https://media.giphy.com/media/ZN5okPb395T7G/giphy.mp4")
+osc(30).modulate(src(s0),0.4).color(5,1,8).out(o0).out(o0)
+gradient(5).mask(voronoi(),3,0.5).invert([0,1]).out(o0)

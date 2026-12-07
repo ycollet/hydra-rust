@@ -1,0 +1,19 @@
+
+// "cube shuffler"
+// by
+// @zaneschaffer
+
+
+speed = .5;
+
+shape(4)
+.modulatePixelate(osc(10),100,10)
+.rotate(0.2)
+.scale(2)
+.repeat(10,10)
+.modulateRepeat(osc(10),1,1)
+.diff(o0)
+.luma()
+.colorama(1)
+
+.out(o0)

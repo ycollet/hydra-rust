@@ -1,0 +1,14 @@
+A=()=>height/width
+B=height/width
+pxl=16
+
+osc(10,.25,2).rotate(Math.PI/4).contrast(.875).saturate(.9)
+.modulate(noise(.75*1.25,.1,.1).scale(1,A).sub(gradient().pixelate(pxl/B,pxl),2),1)
+.blend(osc(10,.25*2.5,2/2.5).rotate(Math.PI/3.5).hue(.01).contrast(.5).saturate(.6)
+.modulate(noise(.75,.1*2.5,.1/2.5).scale(1,A).sub(gradient().pixelate(pxl/B,pxl)
+.mult(shape(4,-.125,1.25).modulate(noise(2,1),.25).repeat(pxl/B,pxl),.5),2),.1),.375)
+.blend(o0,.25)
+.saturate(1.25)
+.color(1.1,.9,1)
+.brightness(.05)
+.out()

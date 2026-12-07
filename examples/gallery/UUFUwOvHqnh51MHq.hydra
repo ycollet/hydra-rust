@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Cellular & Blobular
+// by Mahalia H-R
+// IG: mm_hr_
+
+speed = 0.3
+
+shape(7, 0.2, 0.5)
+	.color(1, 0, 15)
+	.kaleid(3)
+	.add(osc(5, [2, 3, 1.5, 5, 10])
+		.color(1, 0.2, .1)
+		.kaleid(7))
+	.out(o0)

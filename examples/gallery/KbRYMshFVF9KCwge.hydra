@@ -1,0 +1,9 @@
+osc(5, 0, 5).kaleid(4).out(o0)
+
+osc(5).kaleid(4).repeat(2).out(o1)
+
+osc(5).out(o2)
+
+osc(5, .5, 5).kaleid(2).out(o3)
+
+render()

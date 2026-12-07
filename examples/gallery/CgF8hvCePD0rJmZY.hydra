@@ -1,0 +1,5 @@
+// trying to get closer
+// by Ritchse
+// instagram.com/ritchse
+voronoi(.05,.05,.05).diff(o0).out(o1);
+osc(36.696, -0.0002, 0.179).diff(osc(12.858, 0.025).rotate(Math.PI / 1.301)).modulateScale(noise(1.796, 0.57).modulateScale(osc(66.6146).rotate(() => Math.sin(time / 12.061))), 0.0196).color(.9765, 2.0093, 1.313).contrast(3.888).add(src(o0).pixelate(3.078, 0.032).modulate(o0, 1.022), 0.228).invert(2.229).brightness(3.328).contrast(0.147).modulateScale(osc(10.722), -0.167).diff(o0, .077).out();

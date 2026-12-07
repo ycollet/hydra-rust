@@ -1,0 +1,23 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+src(o1)
+	.scale(1.01)
+	.rotate(() => Math.sin(time / 2) * .1)
+	.scrollX(-.01)
+	.blend(osc(10, .5, .514)
+		.mult(shape(4)), .01)
+	.color(1, 0, 1)
+	.scrollX(.01)
+	.scrollY(.01)
+	.out(o1)
+
+src(o0)
+	.scale(1.01)
+	.rotate(0,({time}) => Math.sin(time / 3) * .01)
+	.scrollX(() => Math.sin(time / 20) * 1.25)
+	.blend(osc(10, .2, .514))
+	.blend(o1, () => Math.sin(time * .023))
+.color(1,0,1).brightness(.01)
+	.modulate(noise(() => Math.sin(time / 4) + 2))
+	.out(o0)
+
+speed = .2

@@ -1,0 +1,10 @@
+(async() => {
+    //trippy cacca
+//@depalmami
+
+
+osc(30,0.4,0.7).out(o1)
+noise(3,0.3).out(o1)
+osc(30,0.4,1.8).modulate(noise(3,0.3)).kaleid(12).out(o2)
+render(o2)
+})().catch(err=>log(err.message,"log-error"))

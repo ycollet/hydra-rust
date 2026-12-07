@@ -1,0 +1,2 @@
+a.setSmooth(0.5)
+osc().modulate(noise(3),()=>a.fft[2]).diff(osc(2).rotate().modulate(noise(4), ()=>a.fft[0])).out(o0)

@@ -1,0 +1,33 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Tomandolo en serio
+//by Pablinerd
+ 
+
+s0.initCam(0)
+//s0.initStream() & pb.name()
+// pb.setName('flor')
+
+
+//s0.initStream('flor')
+//src(s0).out()
+
+s1.initCam(1)
+
+s2.initVideo('https://videos.pexels.com/video-files/1692701/1692701-hd_1280_720_30fps.mp4')
+
+s3.initImage('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/World_of_Goo_Logo.png/250px-World_of_Goo_Logo.png')
+
+render()
+
+src(s0).out(o0)
+
+src(s1).out(o1)
+
+src(s3).out(o2)
+
+src(s2).out(o3)
+
+shape().scale(()=>(a.fft[0]*.4)).out()
+
+a.show()
+a.setBins(4)

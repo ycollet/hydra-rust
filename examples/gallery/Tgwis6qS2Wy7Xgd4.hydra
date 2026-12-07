@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by coyarzun, based on Olivia Jack sketch <3
+// https://error404.cl
+
+osc(100, 0.01, 1.4)
+	.rotate(5,0)//Math.PI/2, 0)
+	.diff(
+  		osc(20, -0.1)
+  		.modulate(gradient(1,2,4), 0.1)
+  		//.modulate(osc(10).rotate(0, -0.1), 1)
+		)
+	.color(8,-0.91,0.5)
+  .out(o0)

@@ -1,0 +1,1 @@
+osc(10,1).diff(gradient(1)).color([0,0,0,1,1,1,1],[0,1,1,0,0,1,1],[1,0,1,0,1,0,1]).colorama(10).luma(0.1).kaleid([3,4,5,6,7]).mult(shape([3,4,5,6,7],0.1,0.5)).modulateRotate(noise(1)).modulatePixelate(voronoi(3,3)).modulateScrollY(osc(5).rotate(0.1,0.1).scroll(1,1).scrollX(1,1)).repeat([1,1,1,2,2,2,3,3,3,1,2,3,1,2,3,1,2,3],[1,2,3,1,2,3,1,2,3,1,1,1,2,2,2,3,3,3]).out()

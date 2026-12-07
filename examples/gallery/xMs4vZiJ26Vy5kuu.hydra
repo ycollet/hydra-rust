@@ -1,0 +1,9 @@
+// Miss Virgacs
+ 
+shape(4, .4, .1)
+  .modulate(osc(10, .1, .01))
+  .color(1.2, 0, .3)
+  .diff(src(o0), .01)
+.diff(shape(4, .02, 1)).modulateRotate(osc(10), .02, 2)
+.modulateScale(noise(2), 3, ({time})=> Math.sin(time) *1)
+.out(o0)

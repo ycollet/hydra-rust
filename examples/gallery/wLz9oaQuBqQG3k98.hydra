@@ -1,0 +1,42 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initCam()
+src(s0)
+.color(85,855,39)
+.rotate(10,9)
+.repeat(12,15)
+.kaleid(50)
+.out(o0)
+
+a.setBins(5)
+
+noise(2)
+	.modulate(o0,()=>a.fft[1]*.5) // listening to the 2nd band
+	.out(o0)
+
+a.setSmooth(.8) 
+a.setScale(10)    
+a.setCutoff(1.1) 
+a.show() 
+
+osc (03,67,.03).diff(o3,8).out(o1)
+
+src (s0) 
+.color  (350,200,560)
+.pixelate(7,24,68)
+.rotate (25,78,200)
+  .out(o2)
+
+voronoi(10,1,5).brightness(()=>Math.random()*0.15)
+  .modulatePixelate(noise(25,0.5),100)
+  .out(o3)
+
+noise(1)
+.kaleid (450)
+.repeat(5,3)
+.rotate (50,100)
+.out(o3)
+
+render (o3)

@@ -1,0 +1,38 @@
+// Galaxy Trip
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+a.show()
+
+render(o0)
+
+gradient(10, 0.3)
+  .mult(voronoi(1, 2).blend(o0).luma())
+  .color(1, 0.6, 0.7)
+  .add(
+    shape(3, 3)
+      .rotate(1, 1)
+      .mult(voronoi(1000, 1).luma())
+      .rotate(0.5)
+  )
+  .scrollX([0.1, -0.0625, 0.005, 0.00001], 0)
+  .scrollY([0.1, -0.5, 0.005, 0.00001], 0)
+  .out();
+
+  shape(4).color(0.5,0.6,0.05).scale( () => a.fft[0] *2 ).rotate (0.5).add (gradient (3,1)).pixelate(0.3,0.5).add(osc(120, 0.5, 2)).add(noise (0.5)).out()
+
+osc (function () {return 100 * Math.sin (time *
+0.1)})
+.color (0.6, 0.2, 0.02)
+.kaleid(3.0)
+.pixelate(3 ,5)
+.contrast(2)
+.scroll(8, 12)
+noise(() => a.fft[1])
+.color (0.009, 1, 1)
+.diff(osc(200))
+  . out (o0)
+
+solid (1, 1, 1)
+.out
+

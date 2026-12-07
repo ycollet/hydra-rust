@@ -1,0 +1,67 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//track: https://soundcloud.com/lebanonhanover/living-on-the-edge-ellen-1
+
+
+a.setSmooth(.9)
+a.setCutoff(2)
+a.setScale(4)
+a.hide()
+
+
+speed=5
+noise(1) // nice to make smaller
+//.pixelate(10,10)
+
+  .modulateScale(o0,2) // general
+ // .modulateScale(o0,[0,5].fast(5)) // nice strobic
+
+
+.modulateScale(gradient(),8,.1)
+.repeatX(.2)
+.repeatY(.9)
+
+//.kaleid(1) // nice for pause (without kaleid)
+
+.kaleid([1,2,3,4,1,5,2].fast(1)//.smooth(.4) // smooth - for moving between stages
+       )
+
+
+//.scrollX(1,.05)
+ // .modulateScrollX(osc(1),1,0)
+
+//.invert([1,0].fast(1).smooth(.8))
+//.invert([1,0,0,0].fast()) // invert array
+
+ // .modulateScrollY(noise(.9),0.1,0) // dizziness for the end
+
+.rotate(Math.PI / 2)  // rotation vert
+
+.repeatX(3.0, 0.0)
+//
+//.repeatX([3,1,10].fast(1)) //activate later
+
+  //.scale(1,1,.2,1)
+.out()
+
+
+
+
+s1.initVideo("https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExa2N1bDloNmFraWs2MGtsN2E4aGh2ZmRmYjY3eHpod25vaDl1aDhwNyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/kNXVfyZ6qOtU4IPE3n/giphy.mp4")
+src(s1)
+  //.invert()
+  .modulate(o0,1)
+//.modulateScale(gradient(),2,0.1)
+ // .scrollX(0.9, 0.02)
+  //.blend(o1)
+//.contrast(1.2)
+//.modulateScale(o1,.01)
+//.diff(src(o2))// o0
+.out(o2)
+
+
+
+
+render(o0) // o2 - pattern with GIF
+
+//when activated - set speed of kaleid to fit beat, then kaleid 1 and modulate scroll - for smooth move, then back to kaleid array and on drop give modulateScale with array (deactivate another) - for strobic; activate kaleid 1 (deactivat array kaleid), activate scroll or modulateScrollX; invert on drops; dacctivate scroll - activate smooth on kaleid array for movement, then repeat array; then on kaleid 1 + scroll add modulateScrollY for dizzy feel; THEN RENDER o2 - eye (can also get back to initial kaleid arrray without scroll)
+

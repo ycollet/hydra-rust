@@ -1,0 +1,43 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+a.setSmooth(0.9) 
+a.setBins(4)
+a.setScale(1) // I changed the value here to 1 according to my mic to see your orange circles and more of what is happening to the sound :)
+a.show()
+// a.hide()
+
+speed=1 // you can easily make speed of visual move faster with this command (for example value 2 for doubling the speed) - for example on 3:21 with change in track speed
+
+shape(8,0.5,0.01) // nice that you made them harsh - can be just 0 for the last value ;)
+	.repeatX(4, 0.8)
+	//.modulateRepeat(osc(10),8.0,()=>a.fft[3]*0.9) // haha they jump really nicely!! and i love that without sound reaction they are just long lines
+    .modulateRepeat(osc(10),6.0,()=>a.fft[3]*0.2) // just made value for sound reaction 0.2 - so the sapes stay as lines, and jump not so high - to my taste they were too jumpy, but it's competely up to you :) 
+	.out(o0)
+
+shape(4,0.1,0.5)
+.modulateRotate(shape(9,0.2,3))
+.modulateRotate(noise(20, 1,),()=>a.fft[0]*0.2)
+	.modulateScale(noise(1,0.2),4,0.1) // you can play here with a bigger value of noise - to make more bubbles ;) 
+.modulateScale(noise(6.5,0.25).modulateScale(osc(10).rotate(()=>Math.sin(time/2))),0.6)
+.modulateScale(o1,0.5) // added feedback touch - I think it gives cool touch on the final output ;)
+
+.out(o1) // cool that you made the complex shapes in o1!! not just noise as it is!
+
+shape(77,.7)
+.modulate(noise(6),()=>a.fft[3]*0.3) // changed the number of bin here - to make them appear more / to the vocals
+.kaleid(50)
+.color(1.5,()=>a.fft[2]*.9,()=>a.fft[2]*.3) // nice color change to sound!
+//.colorama()
+ .modulateRepeatX(osc(10)) // nice movement ;)
+	.out(o2)
+
+solid(1,1,1)
+	.diff(o0).invert() // try other blending options also! like add, mult, blend
+	.modulateScale(o1)
+.add(src(o1).saturate(3))
+.add(src(o2))
+.modulateScrollX(osc(5),[0.5,-0.5],0.1)
+//.modulate(o3)
+.out(o3)
+
+render()
+

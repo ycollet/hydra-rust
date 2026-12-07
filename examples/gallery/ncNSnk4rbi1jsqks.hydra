@@ -1,0 +1,6 @@
+//Rey 
+//hoynoestarey
+
+noise(6,.9)
+voronoi(170,0.15,5)
+.out()

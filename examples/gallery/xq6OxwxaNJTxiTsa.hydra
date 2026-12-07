@@ -1,0 +1,9 @@
+//45 v3z35 v0c3 duv1d4 d3 s1 m35m4 qu4nd0 n40 d3v3r14!!!
+
+osc(10,5,1)
+.mult(osc(20,5,20))
+.rotate(30,30,50)
+.kaleid(200)
+.blend(voronoi(10).kaleid(50).rotate(20,-2,-2).color(4,2,5).luma(0.9,0.1*Math.sin(5*time/500)))
+.repeat(5,5)
+.out()

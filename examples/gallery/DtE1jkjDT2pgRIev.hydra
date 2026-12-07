@@ -1,0 +1,36 @@
+osc(({time})=> 8.0+2*Math.sin(time*0.03),.07).
+//modulate(o1).
+modulateRepeat(o1).
+modulateScale(osc(2,.4)).
+blend(o0).
+out(o0)
+
+osc(({time})=> 7.0+3*Math.sin(time*.005),0.02).
+modulateRepeat(o0).
+rotate(({time})=> time*0.1).
+blend(o1,.25).
+out(o1)
+
+osc(0.1,.5,({time})=> 2*Math.sin(time*.11)).
+kaleid(1).
+diff(o1).
+diff(
+  	shape(3,.9)
+  ).
+mask(
+  	src(o0).
+	thresh()
+  ).
+out(o2)
+
+src(o3).
+colorama(1,.01).
+scale(({time})=> .99+ .01*Math.abs(Math.sin(time*.13))).
+modulateScale(noise(3,.08)).
+blend(0.1,o3).
+
+//invert().
+layer(o2).
+out(o3)
+speed=.1
+render(o3)

@@ -1,0 +1,22 @@
+shape(2)
+  .modulate(noise(.02))
+  .scale(.009).rotate(1.5).modulate(voronoi(2),.02).repeat(20,2).modulateScale(noise(3))
+//.shift(.2,.2,.2)
+//.add(src(o2).scrollX(2,.02),.1)
+  .colorama(.002).invert(1)//.colorama()
+.mult(o2,.9)
+.blend(o2,.8)//.luma(.9)
+  .colorama(.003).hue(2.1)
+  .modulateRotate(voronoi(()=>Math.cos(time)*.00020,.03,2).scrollX(.2,.02),.0051).modulateScale(voronoi(.2),.02)
+.scrollX(2)  //.diff(o2)
+  //.invert(1)
+  //.blend(o2,.4)
+  .out(o2)
+
+render(o2)
+
+
+
+
+
+screencap()

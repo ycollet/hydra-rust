@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Slideshow Glitch
+const aImages = ["https://upload.wikimedia.org/wikipedia/commons/0/0e/Analog_Computing_Machine_GPN-2000-000354.jpg", 	"https://upload.wikimedia.org/wikipedia/commons/6/65/%27bombe%27.jpg", "https://upload.wikimedia.org/wikipedia/commons/2/24/Women_holding_parts_of_the_first_four_Army_computers.jpg"];
+
+var i = 0;
+function changeImage() { s0.initImage(aImages[i % aImages.length]);	i++; setTimeout(changeImage, 10000);}
+changeImage();
+
+gradient([1,2,4])
+  	.layer(src(o0).luma())
+  	.modulate(noise(2)).pixelate(20,20)
+	.layer(src(o0).luma())
+	.blend(src(s0).modulate(noise(1)))
+	.scrollX(0, 0.1)
+	.out(o0);
+

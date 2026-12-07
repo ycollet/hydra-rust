@@ -1,0 +1,21 @@
+
+
+
+// Define variables
+osc(333, 2.618, 7)
+  .rotate(0.05, 8.1)
+  .scrollX(0.1, 0.1)
+  .out(o1,6);
+
+osc(111, 2.618, 8)
+  .rotate(0.5, 57)
+  .scrollY(0.1, 0.1)
+  .out(o2);
+
+src(o1).blend(o2,2).out();
+
+
+
+
+ctrl+shift+enter
+

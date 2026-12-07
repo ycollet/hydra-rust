@@ -1,0 +1,16 @@
+//corrupted screensaver by Ritchse
+//+ 0es3
+ 
+voronoi(50,0.15)
+  	.modulateScale(osc(8).rotate(Math.sin(time)),.5)
+  	.thresh(.8)
+	.modulateRotate(osc(3),.4)
+	.thresh(.7)
+  	.diff(src(o0).scale(1.5))
+	.modulateScale(osc(29).modulateRotate(o0,.74))
+	.diff(src(o0).rotate([-.012,.01,-.002,0]).scrollY(0,[-1/199800,0].fast(0.7)))
+	.brightness([-.02,-.17].smooth().fast(.5))
+	.diff(src(o0).scale(1.5))
+ 	.modulateRotate(osc(3),.4)
+	.modulateScale(osc(29).modulateRotate(o0,.74))
+  .out()

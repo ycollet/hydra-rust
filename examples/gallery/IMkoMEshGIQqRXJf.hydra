@@ -1,0 +1,6 @@
+osc(3).add(noise(1)).add(shape(4).color(-33,-10,-1))
+  .colorama(10)
+  .contrast(75)
+  .brightness(1)
+  .add(noise(33,2))
+.out()

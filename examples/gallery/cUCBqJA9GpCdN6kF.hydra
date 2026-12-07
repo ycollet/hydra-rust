@@ -1,0 +1,24 @@
+(async() => {
+    
+ s0.initCam()
+
+src(s0)
+.repeat(4,4)
+.mult(osc(4,0.1,4))
+ .layer(src(s0).scale(0.1).mask(shape(4).scrollX(-0.2,0.4)).color(2,0.8,0))
+
+.layer(src(s0).scale(0.3).mask(shape(4).scroll(0.6,0.3)))
+
+.layer(src(s0).scale(0.5).mask(shape(4).scrollY(0,0)))
+
+.layer(src(s0).scale(2).mask(shape(4).scrollY(-0.4,-0.8)).rotate(0.3,0.1).color(0.7,2,0.1))
+
+.layer(src(s0).scale(0.1).mask(shape(4).scroll(0.4,0.8)))
+
+ //.brightness(1.4)
+.contrast(0.6)
+//.colorama (0.3)
+//.hue(0.9)
+//.modulate(osc(20).rotate(0.1).repeat(4,4).scrollY(0.1,0.3))
+  .out()
+})().catch(err=>log(err.message,"log-error"))

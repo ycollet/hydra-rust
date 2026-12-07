@@ -1,0 +1,18 @@
+
+
+ // Miss Virgacs 
+//  Shell
+
+osc(20, .08, .2)
+  .blend(
+   noise(2, .03, 3)).
+modulateScale(osc(.3), .1, () =>Math.sin(time)/21-.91)
+.colorama(.1).scale(.999).rotate(.02, 0.2)
+.modulateScrollX(o0, .1)
+.mult(o0, .51).scale(1.01, 1.01)
+  .modulateRotate(osc(40), .21)
+.diff(osc(4, .2, .2)).invert(1).scale(.999, .999)
+.hue(9,.6,1.01)
+.blend(o0, .8)
+  .modulateScrollY(o0, .003)
+.out(o0)

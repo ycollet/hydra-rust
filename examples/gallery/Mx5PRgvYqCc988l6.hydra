@@ -1,0 +1,58 @@
+//Mutant Alogorithm
+//Tom Smith: http://everythingability.com
+//Simple p5js meets Hydra
+
+noise(3,0.1,7)
+.rotate(1,-1,-2).mask(shape(20))
+.colorama(0.5)
+.modulateScale(o0)
+.modulateScale(o0,1,)
+.blend(o0).blend(o0).blend(o0).blend(o0)
+.out(o1)
+
+noise(3,0.1,7)
+.rotate(1,-1,-2).mask(shape(20))
+.colorama(0.5)
+.modulateScale(o0,0.5)
+.blend(o0).blend(o0).blend(o0).blend(o0)
+.out(o0)
+
+imgEl = document.createElement('img');
+imgEl.crossOrigin = 'anonymous';
+imgEl.src = 'https://www-users.york.ac.uk/~tas509/cors/Boris_Johnson_AP.jpg'
+s1.init({src: imgEl});
+src(s1)
+.diff(o1)
+.mult(o0).scale(1.1,1)
+.modulateScale(2.3,1.1)
+.out()
+
+p1 = new P5()
+let c = p1.color(100, 0, 190);
+p1.fill(c);
+p1.noStroke();
+p1.textFont();
+p1.textSize(100);
+p1.textAlign(p1.CENTER, p1.CENTER);
+p1.clear()
+p1.stroke(p1.frameCount*256,p1.frameCount*256,p1.frameCount*256)
+p1.hide()
+ p1.draw = () => {
+    p1.background("red");   
+   p1.noStroke();
+    p1.fill("white");
+    p1.rect(p1.mouseX,p1.mouseY,300,300);
+  
+    p1.text("MUTANT ALGORITHM!",p1.mouseX-150,p1.mouseY+350);
+  };
+s0.init({src: p1.canvas})
+
+src(s0)
+.diff(s1)
+.diff(src(o1), 0.5)
+.diff(src(o0), 0.5)
+//.repeatY([1,2], ({time}) => Math.sin(time) *003)
+.modulateScrollY(osc(10),0.2,0)
+.blend(src(o0), 0.6).modulateScale(o0,1.2)
+
+  .out()

@@ -1,0 +1,13 @@
+a = 15;
+b = 1;
+c = 15;
+
+shape(a, b, b)
+  .rotate(a)
+  .add(osc(a, 0.2, c)
+       .modulatePixelate(osc(a, 0.2, 1)
+                         .kaleid(c)))
+  .mult(voronoi(a, b, () => Math.sin(time)*c))
+  .saturate()
+  .colorama(b)
+  .out()

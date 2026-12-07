@@ -1,0 +1,33 @@
+shape(0,.7)
+  .scrollY(height/3+0.1,0)
+  .scale(.9)
+  .mask(
+  	shape(1,0)
+  	.sub(shape(1,0).scrollY(-.3))
+  )
+.out(o0)
+
+src(o0)
+  .add(src(o0).rotate(3.14))
+  .add(shape(2.8,.3).scale(1,.9,.5).rotate(-1.57).scrollX(.34))
+  .add(shape(2.8,.3).scale(1,1,.5).rotate(-1.37).scrollY(-.1).scrollX(-.06))
+  .add(shape(2.8,.3).scale(1,1,.6).rotate(.9).scrollY(.15).scrollX(0))
+  .scrollX(-.1)
+.out(o1)
+
+src(o1)
+  .scale(.9)
+  .modulateScale(osc(3,1),.1)
+  .modulateScrollY(osc(2,.2),.2)
+  .scrollY(-.1)
+  .out(o2)
+
+
+voronoi(100)
+  .diff(gradient(.3))
+  .add(src(o2))
+  .modulatePixelate(noise(40,3),100)
+  .color(-2,0,-2)
+.out(o3)
+
+render(o3)

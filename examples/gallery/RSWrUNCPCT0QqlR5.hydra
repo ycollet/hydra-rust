@@ -1,0 +1,33 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+voronoi().
+mask(
+  voronoi().
+  scale(1.1)
+).
+mask(
+  voronoi().
+  scale(0.7)
+).
+mask(
+  voronoi().
+  scale(0.5)
+).
+mask(
+  voronoi().
+  scale(0.3)
+).
+mask(
+  voronoi().
+  scale(0.1)
+).
+repeat(16,16).
+modulate(
+  noise(64), 0.02
+).
+add(
+  osc(0.1,1,Math.PI/4), 0.7
+).
+out()

@@ -1,0 +1,106 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript('https://cdn.jsdelivr.net/npm/hydra-midi@latest/dist/index.js');
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js");
+//midi.show();
+await midi.start({
+	channel: '*',
+	input: '*'
+});
+note0 = midi.input('*')
+	.channel(0);
+note1 = midi.input('*')
+	.channel(1);
+vol2 = midi.input('*')
+	.channel(2);
+vol3 = midi.input('*')
+	.channel(3);
+vol4 = midi.input('*')
+	.channel(4);
+vol5 = midi.input('*')
+	.channel(5);
+hydraText.font = "serif";
+hydraText.lineWidth = "2%";
+str = " Best regards d-career omiya ! ";
+solid()
+	.add(o1, note0.note('*')
+		.velocity())
+	.add(o2, vol3.note('*')
+		.velocity())
+	.add(o3, vol5.note('*')
+		.velocity())
+	.out();
+osc(15, 0)
+	.r(3)
+	.luma(1)
+	.diff(gradient(1))
+	.modulateScale(osc(15, 0)
+		.thresh())
+	.diff(src(o1)
+		.rotate(Math.PI / 2))
+	.invert()
+	.diff(src(o1)
+		.pixelate(note0.note('*')
+			.velocity(), note0.note('*')
+			.velocity()))
+	.diff(shape(4, 0, 1)
+		.repeat(note1.note('*')
+			.velocity(), note1.note('*')
+			.velocity()))
+	.color(note0.note('*')
+		.velocity(), note0.note('*')
+		.velocity(), note0.note('*')
+		.velocity())
+	.hue(note('*'))
+	.modulate(osc(note1.note('*'), note1.note('*')
+			.velocity())
+		.modulateScrollX(osc(note0.note('*')
+			.velocity(), note0.note('*')))
+		.modulateScrollY(osc(note1.note('*')
+			.velocity(), note1.note('*'))))
+.layer(text(str).scale(note0.note('*').velocity()))
+.diff(strokeText(str).scale(note1.note('*').velocity()))
+	.blend(o1, note('*')
+		.velocity())
+	.out(o1);
+noise()
+	.color("sin(st.x-st.y)", "cos(st.y-st.x)", "atan(st.x+st.y)")
+	.modulateRotate(osc(5)
+		.modulatePixelate(shape(99, 0, 1)
+			.colorama(5)
+			.contrast(2)
+			.hue(1)
+			.saturate(4)
+			.brightness(3), vol2.note('*')
+			.velocity(), vol3.note('*')
+			.velocity()))
+	.mult(osc(vol2.note('*')
+			.velocity(), 1 / 8, vol3.note('*')
+			.velocity())
+		.kaleid(99)
+		.luma(vol5.note('*')
+			.velocity()))
+  .layer(text(str).scale(vol2.note('*').velocity()))
+.diff(strokeText(str).scale(vol3.note('*').velocity()))
+	.blend(o2, vol4.note('*')
+		.velocity())
+	.out(o2);
+voronoi(vol4.note('*')
+		.velocity(), 1, 3)
+	.mult(solid(vol4.note('*')
+			.velocity(), vol5.note('*')
+			.velocity(), vol5.note('*')
+			.velocity())
+		.colorama(vol4.note('*')
+			.velocity()))
+	.scale("st.y-st.x")
+	.brightness(.4)
+	.sub(src(o0)
+		.modulateKaleid(osc(1), "st.x")
+		.luma())
+	.hue(vol3.note('*')
+		.velocity())
+.layer(text(str).scale(vol4.note('*').velocity()))
+.diff(strokeText(str).scale(vol5.note('*').velocity()))
+	.blend(o3, vol2.note('*')
+		.velocity())
+	.out(o3);

@@ -1,0 +1,39 @@
+shape([3, 6, 4].fast(4), [0.3, 0.8, 0.3].fast(3))
+  .rotate(1, 1.3)
+  .layer(
+    src(o0).luma(0.1).scale(0.5).brightness(-0.12)
+  )
+  .scale(() => 0.4 + Math.sin(time * 1.2) * 0.1)
+  .scrollX(() => Math.sin(time * 1.2) * 0.03)
+  .modulate(noise(1, 1), 0.05)
+  .out(o0);
+osc(3, 2, 1)
+  .modulate(noise(4, 2), 1)
+  .kaleid(2)
+  .hue(() => 0.4 + Math.sin(time * 0.47) * 0.1)
+  .luma(0.5)
+  .hue(() => 0.4 + Math.sin(time * 0.9) * 0.1)
+  .blend(o1, 0.8)
+  .modulateScale(o1, 0.09)
+  .modulate(
+    o1,
+    () => Math.sin(time * 2.2) * 0.01 - 0.04
+  )
+  .contrast(1.02)
+  .saturate(1.05)
+  .out(o1);
+src(o1)
+  .layer(src(o0).luma(0.1))
+  .modulate(o1, 0.07)
+  .blend(o2, [0, 0.7])
+  .modulateScale(o2, [0, -0.1])
+  .contrast([1, 1.1])
+  .layer(
+    src(o1)
+      .scale(0.99)
+      .mult(osc(200))
+      .luma(0.3)
+      .hue(0.1)
+  )
+  .out(o2);
+render(o2);

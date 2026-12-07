@@ -1,0 +1,5 @@
+shape(4)
+.repeat(25,25)
+.scale(0.05)
+.color(0,1,1)
+.out()

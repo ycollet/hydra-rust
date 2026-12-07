@@ -1,0 +1,16 @@
+//Valentina Herrera
+//http://valentinaherrera.xyz/
+
+
+noise( Math.sin(40)+3 , 5 )
+  .add(osc(20, 1, 10))
+  .modulate(o0, 0.1)
+  .luma(Math.random(10)/2)
+  .invert(({time}) => Math.sin(time)+0.5)
+  .colorama(({time}) => Math.sin(time/5)+0.5)
+  .scale(1.01)
+  .repeatY(Math.sin(100),100)
+  .repeatX(Math.sin(100), 1)
+  .out(o0);
+
+

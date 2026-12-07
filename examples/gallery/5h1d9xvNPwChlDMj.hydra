@@ -1,0 +1,25 @@
+// Shadow Euler
+// Marcus A. Gordon
+// @magfoto // magfoto.xyz
+
+a.show()
+a.setBins(9)
+
+// x = Math.E*Math.sin(time/1000)*2*Math.PI
+x = Math.E*Math.tan(time/10)*2*Math.PI
+
+// performers
+shape().scale( 0.25 ).modulateRotate(o0, 0.4)
+  .repeat([x*1,x*2,x*3],[x*2,x*3,x*1])
+  .rotate( ()=>Math.sin(Math.PI*time*2) * (a.fft[2]) )
+  .modulateHue(osc(22,.4 * (a.fft[4]),.7), 0.3*(a.fft[0]))
+  .mult( osc(44,.7 * (a.fft[2]),.7) ).add( shape(12,0.4).scale(0.12).repeat().scrollX( ()=>Math.sin(time*(a.fft[2]))*2*Math.PI*1000 ) )  
+  
+  .out(o1)
+
+// lead
+shape()
+  .mask(o1).mult(osc(4,0,0.217))
+  .scrollX( x * (a.fft[2]) )
+  .rotate( ()=> Math.sin(60*time* (a.fft[2]))*2 )
+  .out()

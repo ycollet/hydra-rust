@@ -1,0 +1,1 @@
+shape().repeat(7,5).scrollX(0.3,-0.2).out()

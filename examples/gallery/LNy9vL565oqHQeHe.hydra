@@ -1,0 +1,26 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+function quantize(x, q){Math.floor(x*q)/q}
+
+osc(92, 0.05, 0.8).diff(gradient()).luma(0.21, 0.22).rotate(Math.PI/16).modulateScrollY(osc(4, 0.2).rotate(Math.PI/2).modulate(noise(31, 0.6, 12)), 0.3)
+  .modulateScrollY(o0)
+  //.modulateHue(noise(64))
+  .mask(shape(4, 0.3, 0.12).mult(noise(8, 0.13).pixelate(16, 16).thresh(0.23)).modulateScale(noise(3, 0.15).pixelate(7, 7).thresh(0.15)).modulateScale(noise(16, 0.2).pixelate(8, 8).thresh(0.1)))
+  .out(o0)
+
+src(o1)
+  .repeat(2, 2, 0.5)
+  .diff(src(o0))
+  .mult(noise().pixelate(16, 16).thresh(()=>0.11 + 0.41*quantize(Math.abs(Math.sin(quantize(time*0.131, 5))), 64)))
+  .scroll(0.02, 0.01)
+  .diff(src(o1).scrollY(0,-0.03).rotate(()=>0.01*(2*Math.floor(Math.sin(quantize(time*0.2,5)))+1))
+        .mult(noise(()=>5*quantize(Math.sin(time*quantize(Math.sin(quantize(0.5*time, 4)), 3)), 4)*0.125, 0.11)
+              .pixelate(64, 480).thresh(0.1)).scale(1.001))
+  //.invert(0)
+  //.luma(0.6)
+.out(o1)
+
+src(o1).add(src(o0).mask(noise().pixelate(16, 250).thresh(0.5).scrollX(0.3, 1))).out(o2)
+
+render(o2)
+
+speed = 0.5

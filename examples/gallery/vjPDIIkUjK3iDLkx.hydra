@@ -1,0 +1,33 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+osc(10,0)
+.thresh(.99)
+.luma(.65)
+.brightness(1)
+.add(
+  osc(50,-1.25,.2).rotate(()=>Math.PI/2)
+  .thresh(.98)
+  .luma(.65)
+  .brightness(1)
+)
+.modulateScale(osc(.75,0).rotate(()=>Math.PI/2),-1.495)
+.out(o1)
+
+shape(3,0.027,.002).rotate(()=>Math.PI).scrollY(-.1)
+.out(o2)
+
+
+
+solid(0,0,0)
+.layer(src(o1).mask(shape(4,.5).scale(1,2).scrollY(0.25))).scrollX(-.005)
+.layer(src(o1).rotate(()=>Math.PI).mask(shape(4,.5).scale(1,2).scrollY(-0.25)))
+.mult(shape(4,.025,.75).scale(1,10).invert(1),.95)
+.saturate(4)
+.scale(1.5,1)
+.modulateRotate(noise(.25,.25),.25)
+.modulate(noise(.25,.25),.125)
+.add(src(o0),0.4)
+.add(src(o2).modulateScale(noise(.25,.25),.25).modulateRotate(noise(.25,.25),.5).scale(2.5,3))
+
+.out(o0)
+
+

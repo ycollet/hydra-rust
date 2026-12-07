@@ -1,0 +1,2 @@
+//shape(4).scrollX(0.1,0.1).out()
+shape(4).repeat(1, 1).scrollX(0.1,0.1).out()

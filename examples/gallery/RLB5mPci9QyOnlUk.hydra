@@ -1,0 +1,8 @@
+let s = .26
+shape(64,s,.01).diff(shape(64,s+.008,.01)).scale(1,innerHeight/innerWidth)
+	.color(1,.15,.5)
+	.add(src(o0).hue(-.02),.965)
+	.scale(1.09)
+	.modulateScale(osc(10,.12).kaleid(4),-.09)
+	.saturate(1.1)
+	.out()

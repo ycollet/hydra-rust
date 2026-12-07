@@ -1,0 +1,19 @@
+//Lupita Quispe  
+
+voronoi(()=>(a.fft[0]), 0.9, 30)
+.color(2, 0., 0.8)
+.diff(
+  osc(45, 0.3, 10)
+  .luma(0.9, 0.9, 0.9)
+  .rotate(0.18)
+ ) 
+.kaleid(1)
+.colorama()
+.luma()
+.repeatX(-0.9)
+.repeatY(4)
+.modulateRotate(
+  osc(9, -0.1, 300),
+)
+.scale(2)
+.out()

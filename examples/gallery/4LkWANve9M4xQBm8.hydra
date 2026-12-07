@@ -1,0 +1,20 @@
+// @nachoal2090
+noise([25,500],4).add(solid(1).hue([0.4,0.7]))
+.layer(
+osc(15,0.1,2)
+.diff(osc(2,0.4,2).rotate(()=>time))
+.luma(0.1)
+.saturate(1.2))
+.out(o1)
+src(o0).scrollY(0,[0.000005,-0.000005]).scrollX(0,[0,0.000005,0,-0.000005])
+.modulate(noise([0.5,1],0.08),0.1)
+.layer(src(o1).mask(shape([2,2,2,4].smooth(),0.2,[0.7,0.09].smooth(0.4))))
+.modulateScale(
+  shape(2,0.1,1e-6)
+  .modulate(osc(15,0.1).pixelate([8,10,10,15,50,500].smooth(0.5)).brightness(-0.5).color(0,1),0.4).thresh(0.5)
+,()=>time/50)
+.out(o0)
+// src(o0).add(src(o0)
+// .rotate(()=>time))
+// .out(o2)
+render(o0)

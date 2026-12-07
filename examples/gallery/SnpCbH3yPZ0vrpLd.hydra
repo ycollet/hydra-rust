@@ -1,0 +1,2 @@
+// Flor de Fuego
+shape(1).scale(0.1, 0.5).color([10.5, 2].smooth(1), 0.1, 0).repeat(0.14, 2).modulateScale(osc(3, 0.5), -1).add(o0, 0.5).scale(1.732).out(10);

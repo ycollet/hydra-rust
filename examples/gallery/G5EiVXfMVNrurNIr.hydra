@@ -1,0 +1,5 @@
+osc(1.9, -2, 29)
+  .rotate(06, 2.6)
+  .mult(osc(40, 0.29).thresh(0.45))
+  .kaleid(22.9)
+  .out(o0)

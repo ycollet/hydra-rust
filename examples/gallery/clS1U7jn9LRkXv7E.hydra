@@ -1,0 +1,9 @@
+// by Cristian Leguizamón aka @pudinero
+
+osc(Math.sqrt(100), 0, 100)
+  .color(1.14, 0,1)
+  .rotate(10, .1)
+  .pixelate(Math.pow(420, 50), 100)
+  .mult(osc(255, .08).mult(osc(75, .1).rotate(15, 0)).rotate(0, 0))
+  .scale(.1)
+  .out(o0)

@@ -1,0 +1,40 @@
+
+A = ()=> height/width
+
+PR1 = 15
+PR2 = 20
+
+PPL1 = shape(4,.35).scale(.65,.2,.5).modulateScale(noise(Math.round(Math.random()*(5-3)+3),0),2)
+.layer(shape(100,.075).scale(1,A).scrollY(.1).luma().modulateScale(gradient().r()))
+.layer(shape(4,.2).scale(1,.1,.75).scrollY(-.1).scrollX(Math.random()*(.02)).luma()
+.layer(shape(4,.2).scale(1,.1,.75).scrollY(-.1).scrollX(Math.random()*(-.02)).luma())  .modulateScale(noise(Math.random()*(5-3)+3,0),.4)   )
+  .luma()     .thresh()
+.repeat(PR1,PR2)
+.mult(noise(Math.random()*(20-10)+10,0).pixelate(PR1,PR2).luma(.7).thresh().luma())
+
+PPL2 = shape(4,.35).scale(.65,.2,.5).modulateScale(noise(Math.round(Math.random()*(5-3)+3),0),2)
+.layer(shape(100,.075).scale(1,A).scrollY(.1).luma().modulateScale(gradient().r()))
+.layer(shape(4,.2).scale(1,.1,.75).scrollY(-.1).scrollX(Math.random()*(.02)).luma()
+.layer(shape(4,.2).scale(1,.1,.75).scrollY(-.1).scrollX(Math.random()*(-.02)).luma())  .modulateScale(noise(Math.random()*(5-3)+3,0),.4)   )
+  .luma()     .thresh()
+.repeat(PR1,PR2)
+.mult(noise(Math.random()*(20-10)+10,0).pixelate(PR1,PR2).luma(.7).thresh().luma())
+
+PPL3 = shape(4,.35).scale(.65,.2,.5).modulateScale(noise(Math.round(Math.random()*(5-3)+3),0),2)
+.layer(shape(100,.075).scale(1,A).scrollY(.1).luma().modulateScale(gradient().r()))
+.layer(shape(4,.2).scale(1,.1,.75).scrollY(-.1).scrollX(Math.random()*(.02)).luma()
+.layer(shape(4,.2).scale(1,.1,.75).scrollY(-.1).scrollX(Math.random()*(-.02)).luma())  .modulateScale(noise(Math.random()*(5-3)+3,0),.4)   )
+   .luma()    .thresh()
+.repeat(PR1,PR2)
+.mult(noise(Math.random()*(20-10)+10,0).pixelate(PR1,PR2).luma(.7).thresh().luma())
+
+
+
+
+
+solid(0,0,1)
+.layer(PPL1)
+.layer(PPL2)
+.layer(PPL3)
+
+.out()

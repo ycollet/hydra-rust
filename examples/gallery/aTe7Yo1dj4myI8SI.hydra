@@ -1,0 +1,44 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+// AUDIO
+// AUDIO
+// AUDIO
+// AUDIO
+// AUDIO
+a.setBins(6);
+a.setSmooth(0.8);
+a.setScale(8);
+a.setCutoff(0.12);
+a.show();
+
+// KAMERA (einfach die Standard-Webcam nehmen)
+s0.initCam();
+
+// LAYER 1 – Grundmuster (Bass = Zoom, Mid = Rotation)
+osc(14, 0.1, 0)
+  .color(
+    () => 1.2 + a.fft[2] * 0.8,
+    () => 0.3 + a.fft[0] * 0.5,
+    () => 1.6 + a.fft[4] * 1.6
+  )
+  .rotate(() => time * 0.03 + a.fft[2] * 0.6)
+  .scale(() => 1.4 + a.fft[0] * 0.8)
+  .contrast(1.15)
+  .out(o0);
+
+// LAYER 2 – Kamera (High = mehr Kacheln/Bewegung)
+src(s0)
+  .kaleid(() => 6 + Math.floor(a.fft[4] * 6))
+  .saturate(() => 1.6 + a.fft[4] * 1.2)
+  .rotate(() => time * 0.04 + a.fft[2] * 0.6)
+  .modulate(o0, () => a.fft[4] * 0.15)
+  .out(o1);
+
+// MASTER – einfache Mischung
+src(o0)
+  .blend(o1, 0.35)
+  .out(o0);
+
+
+

@@ -1,0 +1,52 @@
+a = shape(4, 0.03).scrollX();
+for (let i = 0; i < 10; i++) {
+  for (let j = 0; j < 13; j++) {
+    a = a.add(
+      shape(3, Math.random() * 0.1)
+        .rotate(Math.random() * 2 * Math.PI)
+        .scrollX(Math.random() * i)
+        .scrollY(Math.random() * j)
+        .color(
+          Math.max(0.5 + Math.sin(i * 2.3), 0),
+          Math.max(0.5 + Math.cos(i * 2.3), 0),
+          Math.max(0.5 + Math.sin(i * 4.3), 0)
+        )
+    );
+  }
+}
+a.out(o0);
+noise(3, 2)
+  .mult(o0)
+  .rotate(1, 0.1)
+  .kaleid(1)
+  .rotate(Math.PI / 2)
+  .blend(o1, 0.9)
+  .modulateScale(src(o0).kaleid(2).rotate(1, 0.3))
+  .saturate(1.1)
+  .hue(0.01)
+  .scale(1, [1.02, 1], [1, 1.02])
+  .out(o1);
+src(o1)
+  .layer(
+    src(o1)
+      .brightness(0.5)
+      .saturate(0)
+      .mask(
+        osc(20)
+          .luma(0.4)
+          .invert()
+          .kaleid(2)
+          .mult(o1, 0.2)
+      )
+  )
+  .contrast(1.2)
+  .modulate(o2, 0.01)
+  .layer(
+    src(o0)
+      .scrollX(1, 0.1)
+      .rotate(1, 0.2)
+      .mask(shape(6))
+      .luma(0.2)
+  )
+  .out(o2);
+render(o2);

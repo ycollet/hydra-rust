@@ -1,0 +1,6 @@
+src(o0).modulateScale(shape(999,0.4,.6).mult(osc(1,1)),0.04,1.01)
+  .modulateRotate(shape(999,0.3,.1).invert(),0.01).add(src(o0).scrollX(0.01),-1).layer(
+  osc(6,0,1.5).pixelate(8).modulate(
+    noise(10).sub(gradient()),1
+  ).mask(shape(4,0.15,0))
+).out()

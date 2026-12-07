@@ -1,0 +1,9 @@
+
+// Jine Marshof @nervousdata
+
+shape(48,0.5,0.3).scale(1,0.8).scrollX(() => 0.2 * Math.sin(time/4),).scrollY(() => 1.25 * Math.sin(time) * 0.25)
+                        .blend(src(o0).scrollX(0.15,0.2).color(0,0.2,0.8))
+						.add(shape(48,0.1,0.1).scrollX(() => 0.25 * Math.sin(time/2))
+                               .scrollY(() => Math.sin(time) * 0.25).color(-2,0.7,0.7))
+  .modulate(osc(5,0.5).rotate(() => Math.sin(time) * 1))
+  .diff(osc(1,2,0.8).rotate(20).saturate(2).scale(1)).out(o0)

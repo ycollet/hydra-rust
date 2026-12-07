@@ -1,0 +1,11 @@
+// cloudgrid time watch
+// @devonwho
+
+osc(2.5, 0.01, 0.5)
+	.diff(osc(2,0.1,0.1)
+    .pixelate(40,4))
+    .modulatePixelate(o0,2000)
+    .rotate(Math.PI/2)
+	.colorama([0.5,0.9,2,8].fast(0.5))
+	.modulateScale(src(o0).scale(0.99),0.8,1)
+.out()

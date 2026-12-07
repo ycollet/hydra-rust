@@ -1,0 +1,21 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//CNDSD
+//http://malitzincortes.net/
+//crazy squares
+
+shape(4, (0.01, ()=> 0.2 + a.fft[2]),1)
+.mult(osc(1, 1).modulate(osc(5).rotate(1.4,1),3))
+.color(1,2,4)
+.saturate(0.2)
+.luma(1.2,0.05, (5, ()=> 2 + a.fft[3]))
+.scale(0.6, ()=> 0.9 + a.fft[3])
+.diff(o0)// o0
+.out(o0)// o1
+s0.initImage("https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExaTBrN3I0a2VjMTQwZHlhaWJ4aXdueTVxeTU2cW9uanhlbW5vcng4eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xT9IgzoKnwFNmISR8I/giphy.gif") 
+src(s0).out(o1) // Muestra la imagen en o1
+
+s1.initCam() // Carga la cámara
+src(s1).diff(o1).out(o2) // Combina la cámara con la imagen por diferencia de color
+src(s1).modulateRotate(o1, 189).out(o3) // Modulación rotativa con la imagen
+
+render() // Renderiza todas las salidas

@@ -1,0 +1,47 @@
+//nr.1
+
+//.osc([3,6,9])
+ //noise(4,2)
+  //.color(370,1.5,7.05)
+   //.kaleid(10)
+    //.repeat(5,7)
+     //.out()
+
+//nr.2
+
+//shape([1.9,3.2,2.6])
+  //.add(noise().color(4,0,2))
+   //.add(osc().kaleid())
+    //.out()
+
+//nr.3
+
+//voronoi(50,1,5)
+  //.add(noise(2).color(2,7,4))
+  //.out()
+
+//nr.4
+
+//s0.initCam()
+
+
+//src(s0).
+  //.modulate(noise(2),0.1)
+  //.add(osc(10,0.1,2))
+  //.out()
+
+//nr.5
+
+//await loadScript('https://hydra-extensions.glitch.me/hydra-gif.js')
+
+
+//s1.initGif('https://media3.giphy.com/media/LkN7pIx62IaKm5DMOm/giphy.gif?cid=ecf05e47xrb12xxmk0ant6rfnbz2cdthuuqo8cwmue8vz173&ep=v1_gifs_search&rid=giphy.gif&ct=g')
+
+//src(s1).out()
+
+//nr.6
+
+//osc([3,6,9])
+shape([5,8,2,5,1,8].fast(8))
+  .add(noise(5,3).color(6,2,2).kaleid(8).repeat(1,1))
+       .out()

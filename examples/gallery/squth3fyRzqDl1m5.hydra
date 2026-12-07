@@ -1,0 +1,1 @@
+shape(99,0,1).modulateScale(src(o0).layer(osc(30,1/8,300).kaleid(99).sub(noise(5).mask(voronoi(5,1,5).r(3)).thresh())).luma()).out()

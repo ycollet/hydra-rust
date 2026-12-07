@@ -1,0 +1,11 @@
+// Code impro viendo el stream de https://www.twitch.tv/muphasamc
+// By @fipiaggio
+
+s0.initImage("https://cdn.leonardo.ai/users/eb85b207-6c33-4287-9d3c-1a3a73b57572/generations/0c04b1ff-cf46-48f4-b707-c2364c40ba0b/variations/Default_the_face_of_the_nebula_god_as_seen_through_the_Hubble_Telesco_1_0c04b1ff-cf46-48f4-b707-c2364c40ba0b_1.jpg")
+src(s0)
+.scale(1.2)
+.rotate(() => mouse.x * 0.005)
+.modulate(osc(4,0.1, () => mouse.x / width * 6 + mouse.y / height * 6).kaleid(20))
+.blend(o0, () => mouse.y * 0.001)
+.modulate(o0,0.03)
+.out(o0)

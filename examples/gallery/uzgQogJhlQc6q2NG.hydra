@@ -1,0 +1,76 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+A = ()=> innerHeight/innerWidth
+AA = innerHeight/innerWidth
+
+
+  
+AR1 = [.05,.1,.25]
+R1 = AR1[Math.floor(Math.random() * AR1.length)]
+
+AR2 = [50,75,25,100,5,2]
+R2 = AR2[Math.floor(Math.random() * AR2.length)]
+
+AR3 = [-.5,0]
+R3 = AR3[Math.floor(Math.random() * AR3.length)]
+
+AR4 = [1,0]
+R4 = AR4[Math.floor(Math.random() * AR4.length)]
+
+AR5 = [1,.85,2]
+R5 = AR5[Math.floor(Math.random() * AR5.length)]
+
+AR6 = [0,.5]
+R6 = AR6[Math.floor(Math.random() * AR6.length)]
+
+AR7 = [0,1,-1]
+R7 = AR7[Math.floor(Math.random() * AR7.length)]
+R8 = AR7[Math.floor(Math.random() * AR7.length)]
+R9 = AR7[Math.floor(Math.random() * AR7.length)]
+
+
+src(o0)
+.blend(shape(4,[.1,.1,.1,.75,.75,.75].ease('easeInOutQuint'),0).luma().color(1,.5,.7))
+
+  .layer(
+shape(2,R1,0).luma()
+.mult(osc(R2,.05,7).hue(-.05).color(R7,R8,R9,.5).add(solid(.9,.9,0,.5))
+      )
+     )
+
+
+
+.scale(1.075,A)
+
+
+.scrollY(.05)
+.saturate()
+.out()
+
+
+src(o0)
+ .kaleid(1)
+.scrollY(R3)
+
+.blend(src(o0),R4)
+
+ 
+
+  .scale(R5)
+
+
+.scroll(R6)
+.saturate(1.25)
+.blend(o1).blend(o1)
+
+.out(o1)
+
+src(o1)
+//.blend(o1)
+.add(noise(innerWidth/2,0),.05)
+.out(o2)
+
+render(o2)
+
+//hush()
+
+

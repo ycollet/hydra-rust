@@ -1,0 +1,6 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(10,0.1, ({time}) => Math.sin(time/10) * 100 ).rotate( () => time%360, () => Math.sin(time*0.1)*0.05 ).modulateRotate(osc(1,0.5,0).kaleid(80).scale(0.7),15,0)
+  .mult(osc(50,-0.1,8).kaleid(10)).repeat(3.0, 3.0, 0.0, 0.0).out()

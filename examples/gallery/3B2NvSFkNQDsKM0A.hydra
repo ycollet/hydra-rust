@@ -1,0 +1,6 @@
+osc(10, 0.1, 1.2)
+  .kaleid(5)
+  .rotate(() => time * 0.12)
+  .modulate(noise(3, 0.2))
+  .saturate(1.2)
+  .out()

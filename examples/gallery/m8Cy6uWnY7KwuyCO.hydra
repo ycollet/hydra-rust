@@ -1,0 +1,3 @@
+v0 = ()=> Math.abs(Math.sin(Math.tan(time))/30)
+src(o0).blend(osc(6,1,0).mask(shape(4,.4, v0)),v0).scale(1.003).colorama().modulate(o0, .005).scroll(-.003,.002).out(o0)
+

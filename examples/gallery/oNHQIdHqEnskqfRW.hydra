@@ -1,0 +1,8 @@
+shape(99,0.005,0.3)
+.modulate(noise(1,0.2))
+.scroll(
+() => -mouse.x / width +0.5, () => -mouse.y / height +0.5) 
+.kaleid(()=>6+Math.sin(time)*4)
+.color(1,0,3)
+//.mask(o2)
+.out(o0) 

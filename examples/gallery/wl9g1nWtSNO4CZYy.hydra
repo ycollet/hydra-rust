@@ -1,0 +1,19 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+speed = 1;
+hush();
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43412214/original_3c0ab9f1acce90c09a14497204c3f1e4.png?1770509873?bc=0');
+src(s0)
+	.out(o0);
+src(o0)
+	.scale(() => 1.04 + 0.02 * Math.sin(time * 0.30))
+	.rotate(() => 0.01 * Math.sin(time * 0.23))
+	.scrollX(() => 0.02 * Math.sin(time * 0.27))
+	.scrollY(() => 0.015 * Math.cos(time * 0.25))
+	.blend(src(s0), 0.25)
+	.layer(shape(2, 0.02, 0.527)
+		.scale(1, 24)
+		.scrollX(() => 0.5 * Math.sin(time * 0.10))
+		.color(1, 1, 1, 0.18))
+	.saturate(0.82)
+	.contrast(1.03)
+	.out(o0);

@@ -1,0 +1,18 @@
+//Ángel Jara
+osc(4,0.1,160)
+.modulate(noise().modulate(osc()).modulate(osc()).rotate())
+.mask(noise(5))
+.luma()
+.rotate(2,1)
+.out(o1)
+
+osc(4,0.1,50)
+.modulate(noise().modulate(osc()).modulate(osc()).rotate())
+.modulate(o1)
+.blend(o1)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+
+.out(o0)

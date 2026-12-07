@@ -1,0 +1,38 @@
+bpm = 120
+speed = 1
+
+a.setBins(6)
+a.show()
+
+noise(2, 1)
+	.modulate(
+  		shape(3).rotate(
+          () => (time / Math.PI)
+        )
+  		.scrollX(() => Math.sin(time))
+  		.modulateRotate(shape(3).modulateRepeat(noise(10)))
+	)
+	.modulate(voronoi(2).modulate(noise()))
+	.color(1, 0, 0)
+	.diff(
+  		osc(1, 0.5, 4)
+	)
+	.diff(noise(3).rotate(() => time / 2))
+	.diff(gradient(2))
+	.modulatePixelate(osc(2).rotate(() => Math.cosine(time)).scale(() => Math.sin(time) * 0.2 + 0.4))
+    .modulateScale(noise(5).scale([0.1, 0.2, 0.3, 2, 0.2].smooth()), 0.4)
+	.diff(osc(4, 0.8, 1))
+  	.modulate(o0)
+	.mult(
+  		shape(50)
+  		.scale(3, 0.5)		
+  		.modulateScale(noise(2, 0.5))
+  		.modulateRotate(noise(3, 0.2))
+  		.scale(
+          () => a.fft[0] * 1.5 + 1
+        )	
+	)
+	.diff(gradient(0.1).color([1, 0.2, 0.4].smooth(), 0.2, 0.2).colorama(10).luma(0.85))
+	.pixelate([80, 200, 1000].smooth(), 150)
+	.modulate(o0)
+	.out(o0)

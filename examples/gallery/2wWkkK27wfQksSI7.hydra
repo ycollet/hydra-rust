@@ -1,0 +1,118 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript('https://hydra-antlia-2-0.glitch.me/antlia-colors.js')
+
+setResolution(1080,1350)
+canvas = document.  getElementsByTagName('canvas')[0]
+canvas.style['imageRendering'] = 'auto'
+canvas.style['width'] = '540px'
+canvas.style['height'] = '675px'
+canvas.parentElement .style['text-align'] = 'right'
+
+o0.constructor.prototype.setMode = function(mode='nearest'){
+    this.fbos = (Array(2)).fill().map(() => this.regl.framebuffer({
+		color: this.regl.texture({
+		mag: mode,
+		min: mode,
+		width: width,
+		height: height,
+		format: 'rgba'
+		}),
+		depthStencil: false
+  	}));
+}
+
+setFunction({
+  name: 'srcNoRepeat',
+  type: 'src',
+  inputs: [
+    {
+      type: 'sampler2D',
+      name: 'tex',
+      default: NaN,
+    }
+  ],
+  glsl:
+`  vec4 c = texture2D(tex, _st);
+   vec2 bl = step(vec2(0.0001),_st);       // bottom-left
+   vec2 tr = step(vec2(0.0001),1.0-_st); // top right
+   c.a = bl.x * bl.y * tr.x * tr.y;
+   return c;`
+})
+
+setFunction({
+  name: 'modulateMirrorX',
+  type: 'combineCoord',
+  inputs: [
+    {
+      type: 'float',
+      name: 'scrollX',
+      default: 0.5,
+    },
+{
+      type: 'float',
+      name: 'speed',
+      default: 0,
+    }
+  ],
+  glsl:
+`  	float signm = sign(_st.x-0.5);
+	scrollX *= signm;
+	_st.x += _c0.r*scrollX + time*speed;
+   	return fract(_st);`
+})
+o0.setMode('linear')
+o1.setMode('nearest')
+o2.setMode('linear')
+o3.setMode('linear')
+//arr = (a=1,o=0)=> Array.from({length: 64}, () => (Math.random()*a)+o);
+s0.initImage('https://i.imgur.com/HFo7CKR.png',{min:'linear',mag:'linear'})
+s1.initImage('https://i.imgur.com/sjNFW5i.png',{min:'linear',mag:'linear'})
+s2.initImage('https://i.imgur.com/3GSLNLt.png',{min:'linear',mag:'linear'})
+src2 = (source) => srcNoRepeat(source).scale(1,()=>(source.src.width/source.src.height)*(height/width))
+a = (source=s0)=> solid(1,1,1)
+			.mask(src2(source))
+			.scale(.62,1,1).scroll(0,0.215)
+n = (...args)=> noise(...args).add(solid(1,1,1)).mult(solid(.5,.5,.5))
+src(o0)
+	//.invert()
+	.color(1,1,1.015)
+	.scale(1.07,1,1,.5,.2)
+	.modulateScale(o0,-.02)
+	.mult(n(2,.7),.08)
+	.blend(src(o0).rotate("sign(st.x+st.y-1.0)*0.39269908169").scrollY(-.01),"(1.+sin(time))*0.4+0.05")
+	.layer(a())
+	.out()
+src(o0)
+	.saturate().hue([-.3,.05].smooth().fast(.6))
+	.contrast(1.2)
+	.layer(solid(0,0,.5,.1))
+	.sub(o2,.15)
+	.modulateScrollY(o3,.5)
+	.add(o3,.3)
+	.modulateScale(a(s1),1)
+	.sub(a(s1),.7)
+	.layer(a())
+	.sub(s2,5)
+	.out(o1)
+src(o2)
+	.scale(1.015,.9)
+	.brightness(-.05).modulateScale(o1,.01)
+	.layer(a())
+	.out(o2)
+src(o3)
+	.scale(.98,1,1,.5,.75)
+	.brightness(-.05)
+	.layer(a())
+	.out(o3)
+render(o1)
+
+fps=0
+
+
+
+
+
+
+
+
+

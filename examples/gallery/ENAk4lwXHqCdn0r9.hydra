@@ -1,0 +1,18 @@
+speed = .5
+
+osc(10, .1, 7).scrollX(1, .2)
+  .mask(osc(4,.5)).modulateKaleid(src(o0), 1.5)
+  .scrollX(1, -.1)
+  .sub(src(o0).scrollX(.9, .09), .5).sub(
+    noise()
+  .pixelate(.01, .01)
+).rotate(1.57).scroll(1, 1, .2, .4).mask(shape(8, .025, .5).modulate(
+    noise(6, 1)).rotate(1, 2).repeat(3))
+    .posterize().brightness(.99).luma(.2, .5)
+  .blend(src(o0).scroll(1, 1, -.2, -.3), .7)
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+  .scroll(1, 1, .01, .01)
+.out()

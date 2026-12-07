@@ -1,0 +1,25 @@
+
+s0.initCam()
+
+
+
+src(s0)
+
+
+
+.blend(src(s0).rotate())
+.diff(src(s0).scale())
+
+.modulateScale(src(s0))
+.brightness(0.2)
+.modulateKaleid(noise(() => Math.sin(time)*0.1,0.1,10),() => Math.sin(time)*10)
+
+.hue()
+
+
+
+
+
+.out()
+
+

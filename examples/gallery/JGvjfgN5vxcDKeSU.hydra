@@ -1,0 +1,6 @@
+speed = 0.5
+s0.initImage('https://gateway.pinata.cloud/ipfs/QmbR664Bgb6kLuuQbESf9kqa6yYEjkhSZGCjjWMb4VcDYQ');
+src(s0)
+.diff(osc(8,5,5,100))
+ .mult(s0,(0.5))
+        	.out(o0)

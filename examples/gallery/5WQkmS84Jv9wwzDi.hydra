@@ -1,0 +1,9 @@
+// colorscope swirl ~ AS
+
+osc(12,-0.05,0.68).modulateHue(osc(1,1),1).color(-1.5,-1.5,-1.5).saturate(0.62).contrast(1.08).brightness(-0.01).diff(o0).rotate(-0.5, -0.2).modulate(shape(4).rotate(0.4, 0.1).scale(2).scrollX(10,0.001),1).modulateRotate(osc(0.5,.1)).out(o0)
+
+
+
+
+
+

@@ -1,0 +1,17 @@
+//Lupita Quispe
+  //@LabBonsai
+
+speed=0.0008
+
+osc(20,0.9,0.8).diff(osc(9,200,9)).scrollY(0.9,0.2,5)
+.add(shape(6,0.1,0.8).scrollX(Math.random([-300,900])).color(1,0,0.2).modulateRotate(o0,0.9).modulateRepeat(src(o0)))
+.diff(shape(9,0,8).modulateKaleid(src(o0)))
+
+.out(o0)
+
+src(o0)
+.modulatePixelate(src(o0),0.7).modulateRotate(voronoi(9,0.8).diff(src(o0)))
+
+.out(o1)
+
+render(o1)

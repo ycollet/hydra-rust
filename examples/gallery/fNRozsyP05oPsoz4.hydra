@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Flor de Fuego
+shape(267.9, 0.946, 0.141)
+	.scale(0.234, 0.577)
+	.color([1108.824, 4.234].smooth(1.783), 0.8, 0)
+	.repeat(2.757, 4.019)
+	.modulateScale(osc(1.004, 0.907), -0.2)
+	.add(o0, 0.884)
+	.scale(0.266)
+	.out();

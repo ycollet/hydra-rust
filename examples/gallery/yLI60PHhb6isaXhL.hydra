@@ -1,0 +1,18 @@
+
+ 
+solid(0,0,1)
+.add(voronoi(123,5,50))
+.mult(osc(1111,0))
+.rotate(0.3)
+.add(shape(0.55).color(0,0,1))
+.mult(shape(0.2).scale(0.99,0.5))
+.mult(shape(0.5).color(0,0,1))
+.add(shape(200,[-0.1,0.5]
+.smooth()
+.fast(0.4),1.5)
+                                                      // hay fuego en el agua
+.color(3,0.5,0)
+.scale(0.7))
+.repeat(1,1)
+.modulate(noise(0.9),
+() => 1.5 * Math.sin(0.11 * time)).out()

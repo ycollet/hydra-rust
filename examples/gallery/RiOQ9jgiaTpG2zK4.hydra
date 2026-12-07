@@ -1,0 +1,19 @@
+p1 = new P5()
+p1.clear();
+p1.textSize(100);
+p1.fill(431,218,540);
+p1.textFont('helvetica');
+p1.text('TricotA', p1.displayWidth/10, p1.displayHeight/6+50);
+p1.textSize(200);
+p1.text('trifasiKa', p1.displayWidth/10, p1.displayHeight/4+150);
+p1.textSize(70);
+p1.text('va Bien pero fixea', p1.displayWidth/10, p1.displayHeight/4+250);
+
+p1.hide();
+s0.init({src:p1.canvas})
+
+shape(2,.2).thresh(.1).rotate(Math.PI/8).repeat(()=>Math.sin(time/4)*10,3)
+.diff(
+shape(2,.2).thresh(.1).rotate(Math.PI/8).repeat(()=>Math.sin(time/-7)*10,3)
+)
+  .layer(src(s0).mult(osc(50,0.2,5).modulate(noise(()=>mouse.x*0.004,0.2))).modulate(noise(1.5,0.05))).out()

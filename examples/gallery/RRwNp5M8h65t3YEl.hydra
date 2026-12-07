@@ -1,0 +1,23 @@
+s0.initCam(2) // inicializando cámara
+
+
+osc(10,()=>a.fft[0],2)
+//.kaleid(4)
+//.blend(shape(7).kaleid(9))
+.blend(
+  noise(10,2)
+  .color(
+    [0.2,0.5,0.9].smooth(),
+    [1,0.5,1].smooth(),
+    [0.3,0.5,1].smooth()
+  )
+)
+.modulate(o1)
+.out(o0)
+
+
+src(s0)
+.saturate(0)
+.out(o1)
+
+render(o0)

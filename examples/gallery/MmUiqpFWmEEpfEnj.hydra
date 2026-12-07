@@ -1,0 +1,14 @@
+// Halloween Demonicon 3 Set w/ SurgeryHead
+// by emptyflash
+
+s1.initVideo("https://cdn.jwplayer.com/videos/WdGbAxEl-TSbqwK2e.mp4")
+s2.initVideo("https://cdn.jwplayer.com/videos/rEVW62ml-TSbqwK2e.mp4")
+
+src(o0)
+	.diff(s1)
+	.add(src(s2), .1)
+	.scale(1.01)
+	.diff(src(s2)
+		.diff(s2))
+	.modulateHue(o0, 10)
+	.out()

@@ -1,0 +1,19 @@
+shape(4, 0.2, 0.2)
+	.color(0.5, .5, 0.5)
+	.mult(osc(6.428, 0.4, 0))
+	.modulate(noise(2, .5), () => a.fft[0])
+	.add(shape(3, 0.2, 0.2))
+	.modulate(noise(-2, .5), () => a.fft[2] * 5)
+	.modulateScrollX(osc(3), 0.2, 0)
+	.modulateRepeatY(osc(0.111), 2.0)
+	.repeatY(2.0, 0.0)
+	.kaleid(.8)
+	.scale(3, .1)
+	.out(o0);
+// .modulate(o0)
+// .kaleid(()=>1.5+Math.sin(time)*.45)
+src(o0)
+	.modulateKaleid(osc(1.72, 0, 0))
+	.out(o1);
+// .invert()
+render(o1);

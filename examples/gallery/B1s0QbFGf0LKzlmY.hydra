@@ -1,0 +1,10 @@
+// Ayahuasca Eye
+// tw rukitruki
+
+osc(82.867, 0.05, 6)
+  .diff(osc(105.881, 0.05, 6))
+  .diff(noise(5, 0.3).kaleid(0.513).color(5, 1.04, 0.093))
+  .rotate(0.136, 0.045)
+  .kaleid(25).scale(0.9999)
+  
+  .out()

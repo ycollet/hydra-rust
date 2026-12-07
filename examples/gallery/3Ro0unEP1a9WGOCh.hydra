@@ -1,0 +1,8 @@
+osc(10, 0.1, 1)
+  .modulate(noise(2, 0.2), 10)
+  .rotate(5, 0.1)
+//.scrollY(1, 0.1 )
+//scrollY , speed
+.pixelate(200, 200 )
+//pixelX,pixelY
+  .out()

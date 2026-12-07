@@ -1,0 +1,12 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initImage("https://i.ibb.co/HzP3Xmy/Screen-Shot-190522-1721.png")
+src(s0)
+  .mult(osc(20, 0.1, 10).rotate(1.58))
+ .blend(s0, 94000)
+ .modulate(o0,1000000)
+ .modulateScale(osc(10, 0,3),-0.03)
+ .scale(0.8, () => (1 + 0.5 * Math.sin(0.75*time)))
+  .out()

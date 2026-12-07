@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+horses ="https://upload.wikimedia.org/wikipedia/commons/4/49/Wild_horses_2.jpg"
+albero="https://upload.wikimedia.org/wikipedia/commons/7/7b/Flooded_Albizia_Saman_%28rain_tree%29_in_the_Mekong.jpg"
+
+s0.initImage(albero)
+
+src(s0).modulate( osc(1, 0.8, 3)).out()

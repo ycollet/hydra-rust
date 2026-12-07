@@ -1,0 +1,4 @@
+src(o0)
+  .modulateHue(src(o0).scale(10.01),3)
+  .layer(osc(1,0.5,10).mask(shape(15,0.2,0.011)))
+  .out(o0)

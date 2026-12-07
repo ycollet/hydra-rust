@@ -1,0 +1,73 @@
+// brekoutthemmmattrixxs3
+// poisone444
+hush()
+
+s0.initCam()
+src(s0).out(o0)
+
+// subtle escape timing
+escape = () => smoothstep(30, 60, time)
+motion = () => Math.abs(Math.sin(time * 1.2)) * escape()
+
+// ghost memory (gentle feedback)
+src(o0)
+  .scale(() => 1.001 + escape() * 0.01)
+  .scroll(
+    () => Math.sin(time * 0.1) * 0.001 * escape(),
+    () => Math.cos(time * 0.1) * 0.001 * escape()
+  )
+  .out(o1)
+
+src(s0)
+  .contrast(2.8)
+  .brightness(0.08)
+  .saturate(1.6)
+
+  // greenish cyberpunk tone
+  .color(
+    () => 0.3 + escape() * 0.3,
+    () => 0.8,
+    () => 0.3 + escape() * 0.3
+  )
+
+  // gentle vertical drift
+  .scrollY(() => time * 0.01)
+  .repeat(1, 2)
+
+  // ghost echo
+  .add(
+    src(o1)
+      .thresh(0.4, 0.15)
+      .color(0.3, 0.8, 0.3),
+    () => 0.3 + escape() * 0.3
+  )
+
+  // mild breakout
+  .diff(
+    src(o0)
+      .scale(() => 1.005 + motion() * 0.01)
+  )
+
+  // soft melting
+  .modulateScale(
+    src(o0),
+    () => escape() * 0.08
+  )
+
+  // slow, soothing color drift
+  .color(
+    () => 0.6 + Math.sin(time * 0.5) * 0.2,
+    () => 0.6 + Math.sin(time * 0.7 + 2) * 0.2,
+    () => 0.6 + Math.sin(time * 0.9 + 4) * 0.2
+  )
+
+  // light glitch flavor
+  .posterize(
+    () => 4 - escape(),
+    0.5
+  )
+
+  // always visible camera
+  .add(src(s0), 0.25)
+
+  .out()

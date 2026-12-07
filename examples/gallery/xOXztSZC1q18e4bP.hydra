@@ -1,0 +1,45 @@
+//Aprendiendo a usar .layer
+//Eme
+
+solid(0.2, 0, 0.3)
+  .layer(
+    gradient(20)
+      .mask(
+        shape(3)
+          .scrollX(0.1)
+          .rotate([-2, 0, 0].smooth())
+          .scale([0.8, 0.5].smooth())
+      )
+      .colorama()
+  )
+  .layer(
+    gradient(10)
+      .color(3)
+      .mask(shape(20).modulate(o0, 0.02))
+      .scrollX(-0.1)
+      .pixelate(40, 20)
+  )
+  .layer(
+    solid(0, 0, 4).mask(
+      src(o0).modulateRotate(voronoi())
+    )
+  )
+  .layer(
+    src(o0)
+      .scrollX([-0.1, 0.1].smooth())
+      .hue()
+      .luma(0.6)
+      .scale([0.5, 1].fast(2))
+  )
+  .layer(
+    osc()
+      .luma(0.98)
+      .modulateKaleid(o0)
+      .hue([0, Math.random()].smooth())
+      .modulateRotate(
+        voronoi(10, 1, 2).modulate(noise()),
+        0.2
+      )
+  )
+  .mask(shape(4, 0.27, 0.05).scale(3))
+  .out(o0);

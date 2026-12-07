@@ -1,0 +1,65 @@
+let pi=Math.PI;
+let zero=(x)=>(x?x:0);
+let lerp=(v,a,b)=>((b-a)*v+a);let unlerp=(v,a,b)=>((v-b)/(a-b));
+let t=(scl,off,min,max)=>(()=>{
+  scl=(typeof(scl)==='undefined')?1:scl;off=zero(off);min=zero(min);max=zero(max);if(max<min){let tmp=min;min=max;max=tmp;}
+  let r = (time+off)*scl;
+  if (max!=min && r>max) {while(r>max) r-=(max-min);}
+  return r;
+});
+let s=(scl,off,min,max)=>(()=>{
+  scl=(typeof(scl)==='undefined')?1:scl;off=zero(off);min=zero(min);max=zero(max);if(max<min){let tmp=min;min=max;max=tmp;}
+  let r = Math.sin((time+off)*scl);
+  return (max==min)?r:lerp(unlerp(r,-1,1),min,max);
+});
+
+
+
+
+
+
+
+
+
+
+let fbk = s(1,0,.6,.99)
+voronoi()
+	.repeat(10, 10)
+	.mult(gradient().repeat(20,20).rotate(s()))
+	.rotate(t(3))
+    .modulate(osc(20,1,34).mult(solid(.3,.3,.3)))
+	.add(src(o0).mult(solid(fbk)))
+	.mult(shape(5,.2,.9).repeatY(4).rotate(t(1)).modulate(osc(10).rotate(s(1))).rotate(t(-1)))
+	.out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

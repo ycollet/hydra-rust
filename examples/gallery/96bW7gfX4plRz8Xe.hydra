@@ -1,0 +1,6 @@
+setFunction({"name":"opacity","type":"color","inputs":[{"type":"float","name":"amount","default":1}],"glsl":"   return vec4(_c0.rgb, amount);"});
+setFunction({"name":"lighten","type":"combine","inputs":[],"glsl":"   vec3 _c0a = _c0.rgb * _c0.a;\n   vec3 _c1a = _c1.rgb * _c1.a;\n   return vec4(max(_c0a,_c1a), _c0.a);"});
+
+s3.initCam(0);
+src(s3).scroll((() => (0.5 - mouse.x / 480)),(() => (0.5 - mouse.y / 480)),0,0).lighten(  src(o0).opacity(0.9)).out(o0);
+render(o0);

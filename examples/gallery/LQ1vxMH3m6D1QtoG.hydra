@@ -1,0 +1,8 @@
+//tw @flordefuego4  ig @flordefuega
+src(o0)
+.modulateScale(gradient(),-0.003)
+.blend(o0)
+.layer(noise(2).thresh().luma().mult(osc(10,0.1,1)))
+.layer(noise(3).thresh().luma().mult(osc(200)))
+.layer(src(o0).saturate(1.01).rotate(0.005).mask(noise(3).thresh(0.5)))
+.out()

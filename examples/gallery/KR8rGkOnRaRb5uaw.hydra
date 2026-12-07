@@ -1,0 +1,5 @@
+shape(99)
+.modulate(noise(5))
+.rotate(()=>time*0.05)
+.color(0,0.5,1)
+.out()

@@ -1,0 +1,2 @@
+s0.initCam()
+src(s0).saturate(0).contrast(19).color(0.8,.1,-.09).rotate((33),.19).repeat([2,3,0]).out(o0)

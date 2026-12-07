@@ -1,0 +1,7 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+speed=1
+osc(100,-0.2,0.5).kaleid(80)
+.scale(() => 1.9 + a.fft[0] * 9.1,1)
+  .out()

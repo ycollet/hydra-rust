@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Asdrúbal Gomez
+
+osc(40, .02, 1.3).scrollX(0,.1).rotate(18).kaleid(6).rotate(1000, .2).kaleid(10).rotate(0, .4).repeat(7,7).kaleid(14)
+.out(o0)
+
+render(o0)
+
+
+

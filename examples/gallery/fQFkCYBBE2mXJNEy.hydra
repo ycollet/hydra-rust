@@ -1,0 +1,22 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+shape(8).blend(
+
+shape(5)
+  .scale(0.8)
+  .scrollX(0.1, 0)
+  .rotate(({ time }) => time % 360, 0)
+
+  ).add(
+    shape(100)
+      .scale(0.6)
+      .scrollX(0.3, 0)
+      .rotate(({ time }) => time % 360, 0)
+  ).repeat().kaleid()
+  .mask(
+		osc(10,0.1,10)
+  .rotate(({ time }) => time % 90).scale(0.5)
+).mask(		osc(10,0.1,20)
+  .rotate(({ time }) => time % 90*-1).scale(0.5))
+
+  .out();

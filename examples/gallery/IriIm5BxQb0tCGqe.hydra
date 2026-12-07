@@ -1,0 +1,9 @@
+//✽ hypereikon ✽
+shape(2,0.4,1)
+.diff(shape(2,0.1,0.6).rotate(-1,0.09))
+.add(shape(2,0.1,0.4).rotate(1,0.08).kaleid(2))
+.diff(shape(2,0.01,0.5).rotate(1,0.07))
+.diff(shape(30,0.2,0.9))
+.diff(osc(10,0.1,1).rotate(1,0.0001))
+.modulateHue(noise(2).diff(o0),20)
+.out()

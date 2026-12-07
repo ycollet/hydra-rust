@@ -1,0 +1,19 @@
+
+ // musenartistx
+
+
+a.show()
+
+a.setBins(8)
+
+osc([5,100,6,4,6],5,4).out(o0)
+
+noise(() => a.fft[1]*10,[8,9,.02]).color([1,0],[0,2,1,0],[0,5,1,2,0]).out(o1)
+
+voronoi(() => a.fft[0]*1000).colorama([0.005,0.66,1.5,6,20]).kaleid(100).out(o2)
+
+shape(() => a.fft[0]*5).out(o3)
+
+gradient(.6,4).modulate(o2,3).out()
+
+render()

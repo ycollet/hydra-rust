@@ -1,0 +1,13 @@
+
+//by Will Robinson
+//IG @___wfr
+nR=a*Math.PI*2/360
+a=70 // adjust this for webcam motion phasing rotation in degrees
+
+s0.initCam()
+osc(4, 0.1, 2).rotate(nR).kaleid(3).color(10,-1,7)
+  .diff(src(s0))
+.modulate(osc(10,0.1).diff(osc(10,-0.1).rotate(nR))).scale(2)
+
+
+.out(o0)

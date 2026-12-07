@@ -1,0 +1,2 @@
+voronoi(8,0.6,0.2).add(gradient(10,10))
+ .out()

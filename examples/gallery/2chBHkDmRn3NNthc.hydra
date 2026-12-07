@@ -1,0 +1,10 @@
+
+ 
+//montañas
+// por sergio Quiroga 
+// @serrrggio
+
+noise(6).color(8).rotate(3).mask(voronoi(10))
+  .modulate(o0,2)
+
+  .out(o0)

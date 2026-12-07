@@ -1,0 +1,6 @@
+shape(()=>Math.sin(time)*2)
+  .mult(noise(10))
+  .modulateRepeat(7,9)
+  .colorama(-3)
+  .rotate(1, 0.2)
+  .out(o0)

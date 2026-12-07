@@ -1,0 +1,41 @@
+// capas de color brillantes tipo neon
+src(o0)
+  .colorama(0.002)
+  .out(o0)
+
+// Capa líquida 1 (verde)
+osc(3, 0.03, 0.8)
+  .color(0,1,0)
+  .modulateScale(noise(2,0.2), 0.5)
+  .scale(1.2)
+  .out(o1)
+
+// Capa líquida 2 (rojo)
+osc(2.2, 0.025, 0.9)
+  .color(1,0,0)
+  .rotate(0.2)
+  .modulate(noise(3,0.15), 0.4)
+  .scale(1.1)
+  .out(o2)
+
+// Capa líquida 3 (azul)
+osc(2.8, 0.03, 0.9)
+  .color(0,0,1)
+  .rotate(-0.3)
+  .modulate(noise(4,0.18), 0.6)
+  .scale(1.25)
+  .out(o3)
+
+// FUSIÓN LÍQUIDA TOTAL TIPO LÁMPARA DE LAVA
+src(o1)
+  .add(src(o2), 0.8)
+  .add(src(o3), 0.8)
+  .modulate(noise(2,0.1), 0.2)   // suaviza movimiento
+  .colorama(0.005)
+  .saturate(2)                   // neón
+  .brightness(0.15)              // elimina fondo oscuro
+  .contrast(1.2)
+  .out()
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

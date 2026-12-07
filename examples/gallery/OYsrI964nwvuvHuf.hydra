@@ -1,0 +1,19 @@
+// 1. Setup
+speed = 1.5
+a.setSmooth(0.99)
+
+// 2. The Chain
+osc(5, 0.01, 0.5)
+  .color(0.6, 0.7, 0.5) // Mossy Green
+  .modulate(noise(2, 0.1), 1.8)
+  
+  // Add the soft audio-reactive center
+  .add(shape(4, () => 0.2 + a.fft[0] * 0.1, 0.9).color(0.7, 0.8, 0.6), 0.4)
+  
+  // FEEDBACK: The 'Melt'
+  .blend(src(o0).scale(0.998), 0.97)
+
+  .color(0.8, 0.9, 0.7) // This pulls the overall tint toward "aged paper"
+  .mult(solid(1,1,1), 0.9) // This acts as a gentle master-dimmer
+  
+  .out(o0)

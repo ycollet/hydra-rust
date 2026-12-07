@@ -1,0 +1,10 @@
+s0.initImage("https://pbs.twimg.com/profile_images/1698661488578203648/vt1aAxbJ_400x400.jpg")
+
+shape(4, (0.01, .4),1.4)
+.mult(src(s0).modulate(osc(5,.2,3)))
+.color(1,2,4)
+.saturate(1.2)
+.luma(1.2,1.05, (1, ()=> Math.sin(time)))
+.scale(0.8, ()=> Math.sin(time*.3)+.1)
+.diff(src(o0).modulate(noise(.03)))
+.out(o0)// o1

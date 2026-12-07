@@ -1,0 +1,67 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await import("https://threejs.org/build/three.js")
+
+// Create a scene
+const scene = new THREE.Scene();
+
+// Create a camera
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+camera.position.z = 5;
+
+// Create a renderer
+const renderer = new THREE.WebGLRenderer();
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+// Create an array to store lines
+const lines = [];
+
+// Create a loop to generate lines
+for (let i = 0; i < 100; i++) {
+  // Create a material for the line
+  const material = new THREE.LineBasicMaterial({ color: 0xffffff });
+
+  // Create a geometry for the line with random start and end points
+  const geometry = new THREE.BufferGeometry().setFromPoints([
+    new THREE.Vector3(Math.random() * 10 - 5, Math.random() * 10 - 5, Math.random() * 10 - 5),
+    new THREE.Vector3(Math.random() * 10 - 5, Math.random() * 10 - 5, Math.random() * 10 - 5)
+  ]);
+
+  // Create the line and add it to the scene
+  const line = new THREE.Line(geometry, material);
+  scene.add(line);
+
+  // Add the line to the array
+  lines.push(line);
+}
+
+// Create an animation loop
+function animate() {
+  requestAnimationFrame(animate);
+
+  // Rotate each line
+  lines.forEach((line) => {
+    line.rotation.x += 0.0009;
+    line.rotation.y += 0.0009;
+  });
+
+  // Render the scene
+  renderer.render(scene, camera);
+}
+
+// Start the animation loop
+animate();
+
+
+s0.init({ src: renderer.domElement })
+
+src(s0)
+ .contrast(15)
+  .blend(o0, .99)
+  .add(s0)
+  .modulateHue(gradient(.3), 100)
+  .scale(1.013)
+	.mult(osc(5,1,10),.1)
+	.modulate(noise(10),.005)
+  .out()
+

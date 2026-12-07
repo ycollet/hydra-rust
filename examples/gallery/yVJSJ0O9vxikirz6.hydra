@@ -1,0 +1,7 @@
+//@leandrolimonghi based on @flordefuego4
+
+shape(4,0.8,0).diff(shape(100,0.79,0)).modulate(noise(200,0.01).pixelate([200,100].smooth(10).fast(0.1),55))
+.mult(osc(20,0.002,4))
+.add(src(o0).scale(-1).color(0.2,0.5,1).repeat(1.02,0.995),0.98)
+.blend(o0,0.6)
+.out()

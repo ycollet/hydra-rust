@@ -1,0 +1,20 @@
+//corruinator v1.3.1
+//1. attach visual data into initVideo
+//2. adjust coherence contrast for your liking
+//3. ctrl+shift+h
+//4. enjoy your MINDSCI™ certified experience
+//OPTIONAL: remove arguments in the last line to observe all channels
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-screen.js")
+
+contrastTotal = 1.2
+contrastAdditionalWhite = -0.5
+contrastAdditionalMagenta = -0.2
+contrastAdditionalCyan = 0.2
+
+s0.initVideo("https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExZG4wMDN5NW9kdDNnN3JnaWRmbWxncnIzc2RqMDYxOThzMXp1djZrcyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9dg/NlRbDyEuBg0OrJDQHs/giphy480p.mp4")
+src(s0).contrast(contrastTotal + contrastAdditionalMagenta).emboss().thresh(0.6).thresh(1).color(0.9,0,0.9).mask(src(o2).saturate(0).invert().thresh(0.94)).out(o1)
+src(s0).contrast(contrastTotal + contrastAdditionalWhite).thresh(0.8).thresh(0.85).color(1,1,1.0).out(o2)
+src(s0).contrast(contrastTotal + contrastAdditionalCyan).emboss().thresh(0.1).thresh(0.3).invert().color(0.01,0.99,0.99).out(o3)
+src(s0).contrast(contrastTotal).emboss().thresh(0.6).thresh(1).color(0.9,0,0.9).mask(src(o2).saturate(0).invert().thresh(0.94)).add(o2).add(o3).out(o0)
+render(o0)

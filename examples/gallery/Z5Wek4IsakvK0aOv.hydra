@@ -1,0 +1,1 @@
+shape(2,0,1).mult(osc(10,1/8,300).kaleid(99)).modulate(src(o0).rotate(.1,.1),1).invert([0,1].smooth()).add(src(o0).sub(src(o0).rotate(-.1,-.1),1).scale([.9,1.1].smooth().fast(1/10))).out()

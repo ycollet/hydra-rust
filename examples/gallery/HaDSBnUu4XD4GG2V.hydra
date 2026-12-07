@@ -1,0 +1,4 @@
+
+ 
+ //made by zu tief
+voronoi(.8).colorama(6, 1.458, 0.819).blend(shape(1.976).repeat(11.833, 2.406)).modulateRotate(o0, -2.315).kaleid(1.5).out()

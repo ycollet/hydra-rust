@@ -1,0 +1,15 @@
+//Red eye
+//ig: ahippiecante
+voronoi(30)
+.mult(osc(6,2,()=>Math.sin(time)*1).saturate(2).kaleid(8))
+.modulate(o0,0.1)
+.add(o0,0.1)
+.scrollY(-0.01)
+.scale(0.09)
+.out()
+
+
+speed = 0.2
+
+
+

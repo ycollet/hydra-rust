@@ -1,0 +1,13 @@
+// a... rainbow ball?
+//shape(500, 150, 100).repeat(7.07, 20).mult(osc(1000, 342, 2.5)).brightness(.00001).saturate(598).rotate(({time}) => time % 2535.483).kaleid(33.3)
+// .colorama()
+// .shift( 1, 1, 1, 1 )
+ //.scrollY(-1,-0.25)
+ //.scrollX(-1,-0.25)
+// .mult(shape(2.5, 3, 1)
+// .rotate( ({time}) => time%360 )
+// .scrollX(1,-0.25))
+// solid( .1, .1, .1, .1 ).out(o0)
+voronoi(2.5, 2.5, .24).color(1.4167, .10, 1.0).colorama(90).kaleid(12).brightness(.015).repeatX( .50, 10 )
+  .repeatY( .50, 10 ).out(o0);
+//.out(o0);

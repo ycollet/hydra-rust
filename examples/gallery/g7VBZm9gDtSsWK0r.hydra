@@ -1,0 +1,3 @@
+// by @ferdoropeza mangled by JamieF
+el = (s, b, l) => shape(4.51, s, b).modulate(gradient().pixelate(2, 2).brightness(-0.35).color(0.241, l * 1.747).layer(gradient().contrast(-0.394).color(0.162, 1.149).add(shape(2, l, 0.617)).g(0.745, 0.114)), -1).rotate(() => time);
+src(o0).modulate(gradient().r(-1).pixelate(3.153, 3.263).brightness(-.5), -0.005).layer(el(0.174, 0.095, 0.204).r().scrollX(-.1, 0.019).repeatX(0, Math.round).mult(osc(152.315, 0.01).g(1.899).thresh(0.9, 0.1)).scale([1.995, 0.8, 1.171, 0.562, 0.703].smooth().ease().fast(0.25))).out();

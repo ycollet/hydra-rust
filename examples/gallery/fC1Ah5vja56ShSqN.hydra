@@ -1,0 +1,44 @@
+
+A=()=>height/width
+rn=()=>Math.random()
+btw=(min,max)=>rn()* (max - min) + min
+bi=()=>rn()>.5?1:-1
+bl=()=>rn()>.5?1:0
+
+A=()=>height/width
+ns=(freq,vel)=>noise(freq,vel).modulate(solid(rn()*width,rn()*height),1)
+os=(freq,vel,ofst=0)=>osc(freq,vel,ofst).modulate(solid(rn()*width,rn()*height),1)
+
+fixd=(amt=1,spd=1,ofst=0)=>rn()>.5?amt:amt*Math.sin(time*spd)+ofst
+
+lindo=()=>{
+//color layer
+os(Math.PI*2,btw(.1,.25),1).color(btw(.875,1.125),btw(.875,1.125),btw(.875,1.125))
+.modulateKaleid(ns(1,btw(.02,.075))).modulate(solid(rn(),rn()),1).kaleid(2).scale(.5)
+.modulateScale(os(Math.PI,.1).kaleid(3).rotate(rn()*Math.PI*2,rn()))
+.add(os(Math.PI*2,btw(.05,.5),fixd(btw(0,Math.PI/2),btw(.25,1))).kaleid(10000),-.225)
+.saturate(btw(1,.875))
+.out(o1)
+
+//first friend layer
+shape(100,.625,.125).scale(1,A)
+.modulateScale(o1,.5)
+.mult(src(o1))
+.modulateScale(ns(btw(1.5,4),btw(.05,.25)).rotate(0,bl()*bi()*rn()/10).kaleid(1).rotate(Math.PI/2),fixd(1,btw(.25,1.5)))
+.scale(.5)
+.blend(src(o3).modulate(noise(1000,.01).color(1/width,1/height),.25),.5)
+.out(o3)
+
+//stacked friends layer
+src(o3)
+//.mask(src(o3).invert().thresh(.25,.25))
+.modulateScale(
+shape(100,.5,.25).diff(shape(100,.45,.25)).scale(1,A)
+.modulateScale(ns(btw(1.5,4),btw(.05,.25)).brightness(-.1).rotate(0,bl()*bi()*rn()/10).kaleid(1).rotate(Math.PI/-2),fixd(1,btw(.25,1.5)))
+.scale(.5)
+,fixd(bi()*btw(1,2),btw(.25,1.5)))
+.out()
+}
+
+render(o0)
+lindo()

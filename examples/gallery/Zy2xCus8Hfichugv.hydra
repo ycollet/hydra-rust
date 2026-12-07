@@ -1,0 +1,35 @@
+
+ 
+
+p1=new P5({mode:"WEBGL"})
+p1.hide()
+s0.init({src:p1.canvas})
+s1.initCam()
+src(o0)
+  .saturate(1.01)
+ .scale(.990)
+ .color(1.01,1.01,1.01)
+ .hue(.1)
+ .modulateHue(src(s1).colorama(.9).posterize(1).contrast(.1),2)
+  .layer(src(s0).modulateScale(osc(0.5,0.3),2,0.9)
+         .diff(src(s1).thresh(0.3,0.2)
+.saturate()))
+  .out()
+
+p1.draw=()=>{
+  p1.background()
+    p1.rotateY(time)
+  p1.rotateX(time/2)
+  p1.normalMaterial()
+  for(let i = 0; i < 1; i++) {
+    p1.push()
+    p1.stroke(1000)
+    p1.rotateZ(frameCount * 0.01);
+    p1.rotateX(frameCount * 0.01);
+    p1.rotateY(i/8*Math.PI);
+    p1.translate(0,0,0)
+    p1.rotateX(time*(i+1)/8)
+    p1.box(500, 500, 500);
+    p1.pop()
+  }
+}

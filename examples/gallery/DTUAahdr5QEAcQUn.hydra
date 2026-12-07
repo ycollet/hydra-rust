@@ -1,0 +1,1 @@
+osc(2,1,300,speed=0.5).diff(gradient(1,fast=0.0625)).modulate(voronoi(10,1,0.1,fps=10)).modulateScale(shape([3,4,5,6,7,8,9,10,11,12],time=5)).modulateHue(solid([0,1,0],[0,1,1],[1,0,0],[1,0,1],[1,1,0],[1,1,1],0.1)).modulateKaleid(noise(1,frame=0.01)).modulateRotate(o0,1).color([0,0,1,0,1,1,1],[0,1,0,1,0,1,1],[1,0,0,1,1,0,1].smooth=200).colorama().out()

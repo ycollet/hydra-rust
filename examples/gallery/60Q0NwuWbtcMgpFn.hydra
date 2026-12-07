@@ -1,0 +1,8 @@
+// ب
+ 
+osc(9,.1).modulate(noise(6),.22).diff(o0)
+  	.modulateScrollY(osc(6).modulate(osc(8).rotate(),.11))
+	.modulate(noise(1),.13)
+    .modulate(osc(4).rotate(),0.12)
+  .scale(.32).color(5,3,21)
+  	.out()

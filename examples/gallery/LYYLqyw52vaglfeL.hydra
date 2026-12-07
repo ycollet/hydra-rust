@@ -1,0 +1,4 @@
+//YungJul	⌒ (o ^ ▽ ^ o) ノ
+ osc(65,0.2,66).modulate(shape(150),4)
+.add(osc(65,0.1,65)).kaleid(21)
+.add(osc(67,0.1,65)).modulate(noise(1),1).out()

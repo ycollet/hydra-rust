@@ -1,0 +1,38 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://hyper-hydra.glitch.me/hydra-outputs.js")
+
+o0.setLinear 
+
+//apply a UV offset that is based off one step of 
+//a mandelbrot iteration
+setFunction({
+    name: 'mandeloffs',
+    type: 'coord',
+    inputs: [
+      { name: 'amt', type: 'float', default: 0.05 },
+      { name: 'offx', type: 'float', default: 0.00 },
+      { name: 'offy', type: 'float', default: 0.00 }
+    ],
+    glsl: `
+        vec2 scaled = _st*16.0 - vec2(8.0,8.0);
+        vec2 np = vec2(scaled.x * scaled.x - scaled.y*scaled.y, 
+                       2.0 * scaled.x * scaled.y) + vec2(offx,offy);
+        
+        vec2 diff = (np - scaled);
+        diff = diff*amt;
+        return _st + diff;
+    `
+})
+
+src(o0)
+.add(shape(4,0.3,0.01).color(0,1,0)
+.sub(shape(4,0.0,0.01))
+.hue(()=>time*0.1))
+.mandeloffs(()=>Math.cos(time*0.1)*0.05,()=>((mouse.x/width) - 0.5)*16.0, ()=>((mouse.y/height) - 0.5)*16.0)
+.brightness(-0.1)
+.hue(0.03)
+.out(o0)
+
+
+render(o0)
+

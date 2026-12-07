@@ -1,0 +1,19 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+JEBK
+
+ 
+
+s0.initCam()
+src(s0).out()
+
+
+voronoi(70,1,10).layer(osc(20,0.5,2).rotate(10,1).kaleid(8).mask(noise(7,0.1).thresh(0.4))).add(s0).out(o1)
+
+voronoi(100,1,10).layer(osc(25,0.1,2).rotate(10,1).pixelate(51,22).kaleid(6).mask(solid(360,0.5,0)).add(s0).out(o2))
+
+solid(0, 0, 0).layer(osc(50,0.2).modulate(osc(3, 1).rotate(1))).color(2,0,9).add(solid(0,5,2).layer(osc(30,0.5,200).scale(0.2).kaleid(100).mask(shape(3,0.1,0.5).scrollX(() => Math.sin(time * 0.8) * 0.4).scrollY(() => Math.cos(time * 1.2) * 0.4)))).add(s0).out(o3)
+
+render(o1)
+
+
+

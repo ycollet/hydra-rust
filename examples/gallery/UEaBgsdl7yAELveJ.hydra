@@ -1,0 +1,24 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+  osc(15,.1,1)
+  	.scrollY(10,-.100)
+	.rotate(-1.6)
+  	.mask(shape(100,0.5, 0))
+
+.add(
+  noise(1000,.001)
+  	.scrollY(10,-.100)
+  	.mask(shape(100,0.5, 0))
+    .modulate(osc(1000,.1,Math.PI*2))
+    .modulate(noise(Math.PI*2,1))
+)
+
+
+	.scale(2,.6)
+	.hue(1)
+	.saturate(1.25)
+    .out(o0) 
+
+

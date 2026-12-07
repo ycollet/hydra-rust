@@ -1,0 +1,4 @@
+// HypnoStrobe
+
+osc(25, 2, 1).kaleid().mult(osc(.02, 56, 6).rotate(1)).blend(o0, ).modulateScale(osc(1, 1),-.1).scale(.5, () => (1 + 0.1 * Math.sin(500*time))).out(o0)
+

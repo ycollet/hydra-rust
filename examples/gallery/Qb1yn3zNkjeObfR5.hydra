@@ -1,0 +1,22 @@
+speed = 1
+hush()
+
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43195767/original_68df87abf26a55cbd250d97f2159d171.png?1769974230?bc=0')
+src(s0).out(o0)
+
+src(o0)
+  // Zoom y deriva visibles (ciclos desincronizados)
+  .scale(() => 1.022 + 0.010*Math.sin(time*0.18))
+  .rotate(() => 0.002*Math.sin(time*0.12))
+  .scrollX(() => 0.008*Math.sin(time*0.23))
+  .scrollY(() => 0.008*Math.cos(time*0.20))
+  // Mantener legibilidad: siempre reinyecta la foto base
+  .blend(src(s0), 0.30)
+  // Rastro suave con feedback
+  .blend(
+    src(o0).scale(() => 1.010 + 0.005*Math.sin(time*0.16)),
+    0.34
+  )
+  .saturate(0.82)
+  .contrast(1.03)
+  .out(o0)

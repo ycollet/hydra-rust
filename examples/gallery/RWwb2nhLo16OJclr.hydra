@@ -1,0 +1,12 @@
+shape(12, 0.1, 0.5)
+  .repeat(100, 4.5, () => time * 1)
+  .diff(
+    noise(2, 0.5).color(0.3, 0.1, 0.1)
+  .add(solid(0.3, 0.1, 0.1))	//Hintergrundfarbe
+  )
+  .diff(
+    noise(2000, 0.1)
+      .color(0.1, 0.1, 0.5)
+  )
+.modulateRotate(osc(-4), 2, 4)
+  .out()

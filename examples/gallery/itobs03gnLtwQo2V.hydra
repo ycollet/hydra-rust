@@ -1,0 +1,10 @@
+s0.initCam();
+src(s0)
+	.out(o0);
+src(o0)
+	.scrollX(0.059)
+	.scale(2.4)
+	.modulate(o0, 0.001)
+	.saturate(0.1)
+	.blend(0.3)
+	.out(o0);

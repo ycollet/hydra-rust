@@ -1,0 +1,26 @@
+shape(999, .1)
+	.colorama()
+	//POS
+	.scrollX(.5)
+	.scrollY(.5)
+
+	//MOUSE
+	.scroll(
+		() => -mouse.x / width,
+		() => -mouse.y / height)
+
+	//EXT SHAPE
+	.modulate(noise(2, .1))
+.hue(()=> Math.sin(time))
+
+	.out(o0)
+
+src(o0)
+.scale(1.1)
+	.diff(o1)
+
+//.mask(shape(999,.7,.4))
+
+	.out(o1)
+
+render(o1)

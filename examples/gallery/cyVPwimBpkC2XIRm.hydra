@@ -1,0 +1,2 @@
+//@h1r010sh1
+src(o0).modulateScrollX(src(o0).scrollX(()=>Math.cos(time/10)),()=>Math.sin(time/10)).layer(shape(99).colorama(1).mult(osc()).scroll(()=>Math.sin(time/10),()=>Math.cos(time/10)).rotate(.1,.1).scale(.1).scrollY(-.1).scale(4).add(src(o0).scale([.9,1.1,.99,1.01].smooth()))).modulateRotate(osc(5).scale([2/3,3/2].smooth()),Math.PI/2).out()

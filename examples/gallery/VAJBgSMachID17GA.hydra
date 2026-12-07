@@ -1,0 +1,3 @@
+// default
+s0.initImage("https://media-hosting.imagekit.io/6e0313117f3640dc/IMG_2450.PNG?Expires=1841820197&Key-Pair-Id=K2ZIVPTIP2VGHC&Signature=dsK5LeP-i7z0gMN0TxfQyyQ5AZrDAfiZ55TnnzoZqmPb26Y5uOEV1J9cFCcMmC0PXQ001ue1aOSSGy2YT8czOyLYTaNuokO7WA2AGy~P77QBz4RklGYZEKNedNYKtFke2G8Yl5xRkAWGXcFF6Qke5X8vX59XUTTNY7cFDaft5~jFzZMDLUU2zHYcpxOn33wUmUnoHXbXQsve0RdTKCngJ11d5WFoyTu6QFU~Nv-GHMtFr2kYoGNv~TtWyiM2qGbljGJz~MBOTSsoX274bZMbEZjhQvzLhlgv-jBn-fOkZr94LRAqFs7tCIDcJPt9Qp3NkuvFXN6C5yE8D5wWu4Vwsw__")
+osc(6).modulate(src(s0),1).out(o0)

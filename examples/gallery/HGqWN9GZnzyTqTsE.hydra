@@ -1,0 +1,90 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// base: Olivia Jack — kaleid feedback
+// dmt layer: geometric entities, color flooding, infinite tunneling
+
+// ── CLOCKS ───────────────────────────────────────────────────────────────
+pulse  = () => Math.sin(time * 0.4)
+surge  = () => Math.sin(time * 0.11)                    // slow tidal color shift
+twitch = () => Math.sin(time * 2.3) * Math.cos(time * 1.7)
+breath = () => 1.05 + 0.1 * Math.sin(0.05 * time)      // original breath, kept
+
+// ── o1 — ENTITY LAYER: the beings in the geometry ────────────────────────
+// kaleid'd noise that resolves into faces then dissolves
+noise(() => 2 + Math.abs(pulse()) * 3, 0.15)
+  .kaleid(() => Math.floor(6 + Math.abs(surge()) * 6))  // symmetry shifts 6→12
+  .modulate(
+    osc(8, 0.02, 0.5).rotate(() => time * 0.08)
+  , 0.35)
+  .color(
+    () => 0.6 + surge() * 0.4,
+    () => 0.1 + Math.abs(twitch()) * 0.3,
+    () => 0.8 + pulse() * 0.2
+  )
+  .luma(0.3, 0.25)
+  .out(o1)
+
+// ── o2 — TUNNEL: the thing pulling you forward ───────────────────────────
+osc(40, 0.005, 2.8)
+  .kaleid(8)
+  .modulateScale(
+    osc(5, 0.01).kaleid(8)
+  , () => -0.06 + pulse() * 0.02)
+  .scale(() => 0.78 + surge() * 0.06)
+  .rotate(() => time * 0.015)
+  .color(
+    () => 0.1 + Math.abs(surge()) * 0.5,
+    () => 0.7 + pulse() * 0.3,
+    () => 0.4 + twitch() * 0.4
+  )
+  .diff(
+    osc(20, 0.001, 0).rotate(1.58).kaleid(8)
+  )
+  .out(o2)
+
+// ── o3 — COLOR FLOOD: the part where hue loses all meaning ───────────────
+osc(3, 0.008, 3.5)
+  .kaleid(() => Math.floor(4 + Math.abs(pulse()) * 8))
+  .modulate(
+    noise(1.5, 0.08)
+      .kaleid(12)
+  , 0.45)
+  .colorama(() => 0.04 + Math.abs(surge()) * 0.12)      // entire hue wheel cycling
+  .color(
+    () => 0.5 + twitch() * 0.5,
+    () => 0.3 + surge()  * 0.5,
+    () => 0.9 + pulse()  * 0.1
+  )
+  .out(o3)
+
+// ── o0 — EVERYTHING: Olivia's base eating the other layers ───────────────
+osc(20, 0.03, 1.7)
+  .kaleid()
+  .mult(osc(20, 0.001, 0).rotate(1.58))
+  // entity beings bleeding through the base pattern
+  .add(
+    src(o1)
+      .scale(() => 0.5 + Math.abs(surge()) * 0.3)
+      .rotate(() => time * 0.02 + pulse() * 0.1)
+      .modulate(src(o0), 0.08)
+  , () => 0.25 + Math.abs(pulse()) * 0.2)
+  // tunnel pulling center open
+  .diff(
+    src(o2)
+      .scale(() => 0.3 + Math.abs(surge()) * 0.15)
+      .modulate(src(o0), 0.06)
+  )
+  // color flooding in waves
+  .add(
+    src(o3)
+      .scale(() => 0.6 + Math.abs(pulse()) * 0.2)
+      .luma(() => 0.4 + Math.abs(surge()) * 0.2, 0.1)
+  , () => 0.15 + Math.abs(surge()) * 0.25)
+  // original feedback with color shifting underneath
+  .blend(o0, 0.94)
+  .modulateScale(osc(10, 0), -0.03)
+  .scale(0.8, breath)
+  // the colorama is the key — slow cycling makes everything feel alive
+  .colorama(() => 0.008 + Math.abs(twitch()) * 0.018)
+  .out(o0)
+
+render()

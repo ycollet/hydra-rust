@@ -1,0 +1,25 @@
+setFunction({
+  name: 'modulateKaleidAlt',
+  type: 'combineCoord',
+  inputs: [
+    {
+      type: 'float',
+      name: 'multiple',
+      default: 1,
+    },
+{
+      type: 'float',
+      name: 'offset',
+      default: 1,
+    }
+  ],
+  glsl:
+`   vec2 st = _st - 0.5;
+   float r = length(st);
+   float a = atan(st.y, st.x);
+   float pi = 2.*3.1416;
+   a = mod(a,pi/(_c0.r*multiple+offset));
+   a = abs(a-pi/(_c0.r*multiple+offset)/2.);
+   return (r)*vec2(cos(a), sin(a));`
+})
+osc(20,0.1,1.5).modulateKaleidAlt(osc(1,1),4,1).out()

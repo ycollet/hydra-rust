@@ -1,0 +1,6 @@
+// by Olivia Jack
+// https://ojack.github.io
+
+osc(60, 70, 0.8)
+  .modulateRotate(osc(20, 20).thresh(0.3, 0.6), () => 0.9 + mouse.x * 0.0002)
+  .out(o0)

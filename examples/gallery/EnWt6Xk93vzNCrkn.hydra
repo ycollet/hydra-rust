@@ -1,0 +1,6 @@
+//  @lorranameloo
+
+solid(2,0,0)
+.layer(noise(2).modulateScale(noise(5,0.05),2).color(1,0,0))
+.layer(src(o0).color(3,0,0).mask(noise(3,-0.1).rotate(1.5)).scrollX([0.1,-0.0625,0.005,0.00001],0))
+.out()

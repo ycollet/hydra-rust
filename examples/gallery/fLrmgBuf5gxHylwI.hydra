@@ -1,0 +1,39 @@
+await import("https://emptyfla.sh/bl4st/bundle-global.js")
+
+flameEngine.setConfig(
+	flame()
+	.colorful(100)
+	.mapExposure(2)
+	.addTransform(
+		transform(3)
+		.hyperbolic()
+		.rotateX()
+		.build()
+	)
+	.addTransform(
+		transform()
+		.fisheye(2)
+		.rotateY()
+		.build()
+	)
+	.addTransform(
+		transform()
+		.fisheye(2)
+		.rotateO()
+		.build()
+	)
+)
+
+flameEngine.start()
+
+s0.init({
+	src: flameEngine.canvas
+})
+
+src(o0)
+	.layer(
+		src(s0)
+		.luma())
+	.scale(1.4)
+	.modulateRotate(noise(10), .01)
+	.out()

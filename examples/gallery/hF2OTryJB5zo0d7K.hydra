@@ -1,0 +1,10 @@
+src(o0)
+  .modulateHue(src(o0).scale(1.01),1)
+  .layer(osc(Math.PI*200,0.1,2).mask(shape(4,0.3,0.0001)) .rotate(2,.2))
+.repeat(4,4)
+.modulate(osc(),.01)
+.color(1,0,1)
+.scale(4)
+.invert(0)
+
+  .out()

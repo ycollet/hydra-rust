@@ -1,0 +1,41 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Glitch River
+//Flor de Fuego
+//https://flordefuego.github.io/
+s0.initImage("https://raw.githubusercontent.com/thumun/hw02-jellyfish/main/jellyfish2.png")
+
+voronoi(2,()=>a.fft[0] * .1)
+.colorama([.9].fast(0.125))
+.kaleid(50)
+.modulate(o0, 0.9)
+.add(o0,0.8)
+.scrollX(-0.01)
+.scale(0.99)
+.modulate(voronoi(8,1),0.008)
+.blend(o0)
+.blend(o0)
+.diff(shape(4).scale(.9,Math.sin(9), 1).repeat(50,()=>a.fft[0]))
+.blend(src(s0), 0.1)
+.pixelate(50,80)
+.scrollY(50)
+//.mask(src(s0))
+.out(o0)
+
+// voronoi(2,()=>a.fft[0] * .1)
+// .colorama([.9].fast(0.125))
+// .modulate(o0, 0.9)
+// .add(o0,0.8)
+// .scrollX(-0.01)
+// .scale(0.99)
+// .modulate(voronoi(8,1),0.008)
+// .blend(o0)
+// .blend(o0)
+// .diff(shape(4).scale(.9,Math.sin(9), 1).repeat(50,()=>a.fft[0]))
+// .add(o0,0.5)
+// .out(o1)
+
+speed = 0.1
+
+
+
+

@@ -1,0 +1,13 @@
+
+ 
+ // Ángel Jara
+
+x=0
+update = () =>{
+  x += 0.01
+osc(5, 0.1,1)
+.blend(src(o0).rotate(Math.PI/2))
+.modulate(noise(3),()=>Math.sin(x)*0.3)
+  .colorama(0.05)
+.out(o0)
+}

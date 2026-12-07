@@ -1,0 +1,96 @@
+//by @cy2 :cyWave1FCS
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-color.js")
+
+
+await loadScript("https://unpkg.com/hydra-nodegl")
+
+setFunction({
+  name: "pChaosSpiral",
+  type: "src",
+  inputs: [
+    {
+      name: "branches",
+      type: "float",
+      default: 8.0,
+    },
+  ],
+  glsl: `
+    vec2 uv = _st * 2.0 - 1.0;
+    float angle = atan(uv.y, uv.x);
+    float radius = length(uv);
+    float chaos = sin(angle * branches + sin(radius * 10.0 + cos(time)) * 3.0 - sin(time)) * 0.5 + 0.5;
+    vec3 color = vec3(chaos*abs(cos(time+2.0)), chaos * 0.7*abs(cos(time+0.0)), chaos * 0.4*abs(cos(time+4.0)));
+    return vec4(_hsvToRgb(_rgbToHsv(color)+vec3(time*0.2,0,0)), 1.0);
+  `,
+});
+setFunction({
+    name: 'iSpiral',
+    type: 'src',
+    inputs: [
+            {type: 'float', name: 'freq', default: 1.0,},
+        {
+        type: 'float', name: 'a', default: 3.0,
+        },
+        { type: 'float', name: 'b', default: 1.0,},
+        
+    
+    ],
+    glsl:
+    `   
+        _st = _st*2.0 - 1.0;
+        float x = _st.x;
+        float y = _st.y;
+        float r = length(_st);
+        float theta = atan(y/x);
+        float u = r -a*exp(theta*(1.0/tan(b)));
+        u = fract(u-freq*time);
+        return vec4(u, u, u, 1.0);`
+    })
+setFunction({
+    name: 'iFermatSpiral',
+    type: 'src',
+    inputs: [
+        {
+        type: 'float', name: 'freq', default: 1.0,
+        },
+        {
+        type: 'float', name: 'a', default: 1.0,
+        },
+        { type: 'float', name: 'b', default: 1.0,},
+        
+    
+    ],
+    glsl:
+    `   
+        _st = _st*3.0 - 1.5;
+        float x = _st.x;
+        float y = _st.y;
+        float r = length(_st);
+        float theta = atan(y/x);
+        float u = r*r*cos(freq*time-theta) - a*a*theta;
+        return vec4(u, u, u, 1.0);`
+    })
+pChaosSpiral(2).diff(iSpiral(0.5,"4.5",1.5).scale(0.1).mult(iSpiral(0.5,"4.5*2.0",1.5).scale(0.3)).scale(2).swirl("-10.9").scale(0.5)).mult(osc(9,0,2).kaleid(),0.5).modulateRotate(iFermatSpiral(1,4).repeat(4,4).kaleid(10).modulateScale(shape(99,0,1),-0.99),0.01).hsvshift("time*0.1",1.5,1).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,15 @@
+(async() => {
+    // Technicolor Titles
+// By Khoparzi
+// https://khoparzi.com
+// Insta/Twitter: Khoparzi
+
+shape(() => (Math.tan(time/2) * 1.5), 0.25).scrollX(0.25)//.rotate(0, -0.5)
+  .scrollY(0, -0.125)
+  //.kaleid(9)
+  //.diff(o0, 0.1) // For detail
+  .diff(osc(1, 0.5, 1).modulateScale(src(o0)), 0.9)
+  .rotate(0, 0.125)
+  .scale(1,1,()=>window.innerWidth/window.innerHeight)
+  .out()
+})().catch(err=>log(err.message,"log-error"))

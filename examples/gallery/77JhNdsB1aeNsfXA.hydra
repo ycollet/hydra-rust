@@ -1,0 +1,4 @@
+
+noise (50).add(voronoi(97)).color(71,29,9,37). contrast(447).brightness(25).rotate(47).scale(97).out()
+
+

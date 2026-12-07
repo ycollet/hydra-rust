@@ -1,0 +1,16 @@
+(async() => {
+    
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+shape (7,() =>Math.cos(time),() =>Math.sin(time)) 
+.diff (shape (3, () =>Math.tan(time)* 2 ))
+.color (12,35,4)
+.diff (shape (-3, () =>Math.cos(time) ))
+.color (67,1,1)
+.rotate(() => Math.PI * mouse.x /390)
+.repeatX (3)
+.repeatY (3)
+.out ( )
+
+
+})().catch(err=>log(err.message,"log-error"))

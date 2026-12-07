@@ -1,0 +1,5 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// motion sickness 
+// https://github.com/smilo7
+
+s0.initCam(); src(s0).contrast(1.2).saturate(1.2).layer(src(o0).scrollX(() => Math.sin(time * 0.5) * 0.002).modulateScrollX(gradient(1), 0.001).blend(src(s0), 0.1)).modulate(o0, 0.00001).out(o0)

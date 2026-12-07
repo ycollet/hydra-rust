@@ -1,0 +1,16 @@
+// eye of infinity
+// by prieste5s
+// https://www.instagram.com/prieste5s/
+
+
+noise(5,[0.2,4].smooth(30,45,500))
+  .scrollX(0.3,3)
+  .rotate(2,0.8)
+  .kaleid(4)
+  .pixelate([30,400,800],[2.1,8,45,70.4])
+  .color(0.3,3,[5,8],0.8)
+  .out(o1)
+
+speed = 0.6
+
+render(o1)

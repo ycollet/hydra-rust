@@ -1,0 +1,8 @@
+osc(100,0.3,12)
+  .rotate(-1,-400)
+  .kaleid(30,300,20)
+  .mult(osc(700).rotate(45,2),1,10)
+  .color(1,1,32)
+  .contrast(900,9000,900)
+
+.out(o0)

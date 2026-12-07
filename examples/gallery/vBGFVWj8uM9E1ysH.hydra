@@ -1,0 +1,12 @@
+speed= 0.05
+noise(10, 0.1)
+.colorama(0, 0, 4)
+.rotate(1, 1)
+.color(4, 1, 7)
+ .modulateScrollY(osc(10),0.5,0)
+.modulateScrollX(osc(10),0.5,0)
+.modulateKaleid(osc(11,0.5,0),50)
+.rotate([-3.14,3.14].ease('easeInOutCubic'))
+.modulateScrollY(osc(10),0.5,0)
+.modulateScrollX(osc(10),0.5,0)
+  .out(o0)

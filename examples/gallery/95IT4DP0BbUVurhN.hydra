@@ -1,0 +1,27 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(10,1,([213,5,15,28,145])).add(voronoi(5,0.2,0.2))
+.add(shape([3,4,6,8],0.4,0.15))
+.repeat(2,2,1,1)
+.kaleid(2)
+.rotate(10,0.2)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.out()

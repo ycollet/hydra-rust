@@ -1,0 +1,7 @@
+s0.initCam()
+src(s0)
+osc(20,01).color(0,0,30)
+.mult(osc(200,0).rotate(1.56).modulateScrollY(osc(200,2,2).contrast(-1)))
+.diff(shape(3,0.1).repeat().rotate(1,()=>0.5+a.fft[0]*0.002)).layer(src(s0).invert().luma())
+
+.out()

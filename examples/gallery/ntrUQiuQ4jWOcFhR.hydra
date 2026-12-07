@@ -1,0 +1,51 @@
+//Phase Shift (live)
+//@Vak.ancy
+//8.11.25
+s0.initCam()
+
+// set speed to 100 until visuals start up, then to .1 as a baseline
+// Intended to be used in a dark room with a flashlight for light source, preferably bright
+speed = 100
+
+osc([5, 10, 15, 20, 25, 30, 35, 50].smooth()
+		.fast(.01), .2, 1.6)
+	.kaleid([1, 2, 3, 4, 5, 6, 7].smooth()
+		.fast(.3))
+	.modulateScale(noise())
+	.diff(src(o0))
+	.add(src(o0)
+		.sub(osc(120, .1)
+			.kaleid(12)))
+	.mult(gradient()
+		.kaleid(12)
+		.scroll(0, 0, .1, .2))
+	.colorama([.1, .2, .3, .4, .5, .6, .7, .8, .9, 1, 1.1].smooth())
+	.kaleid([2, 4, 6].smooth()
+		.fast(.3))
+	.luma([.1, .2, .4, .7, .9, .6, .4, .3, .2, .1].smooth()
+		.fast(.4))
+	.modulateScale(shape(2, .1, .05)
+		.add(shape(2, .1, .05)
+			.diff(shape(1, .1, .05)
+				.scrollX(0, 1))
+			.repeat(1, 3)
+			.rotate(0, 2)))
+	.diff(shape(2, .1, .1)
+		.rotate(0, .4)
+		.kaleid(6)
+		.scroll(0, 0, 0, 0), [.1, .19].smooth()
+		.fast(1.3))
+
+	.modulateScale(src(o0)
+		.diff(o0)
+		.scale(.3))
+	.out(o0)
+
+src(s0).scale(1,-1).out(o2)
+
+src(o2)
+	.mult(src(o0)
+		.diff(src(o2)
+			.thresh(.8)))
+	.out(o1)
+render(o1)

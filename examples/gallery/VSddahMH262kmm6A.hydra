@@ -1,0 +1,61 @@
+//  @dnlsmms
+// SURFACE E
+
+
+A=  window.innerHeight/window.innerWidth
+
+xx = 0
+yy = 0
+x=0,y=0,
+
+x = ()=> (((-mouse.x/innerWidth)+.5 )/A )/5
+y = ()=> ((-mouse.y/innerHeight)   +.5  )/5
+
+
+window.document.body.addEventListener('touchmove', function(e) {
+xx = 0,
+yy = 0,
+x=0,y=0,
+xx = (((e.touches[0].clientX/-innerWidth)+.5)/A)/5,
+yy = ((e.touches[0].clientY/-innerHeight)+.5)/5
+//console.log(xx,yy)
+  },false);
+
+
+
+
+AR1 = [1,2,3,7 ]
+AR2 = [.25,.35,.45,.6 ]
+
+              
+
+shape(400,.001,1).scale(1,A).repeat(20,20).scrollX(0,-.01)
+
+//.layer(shape(10,.1,2).rotate(0,.1).scale([.4,.45].ease('sin'),A).scroll(-.1).kaleid(10).luma())
+
+.layer(shape(2,.001,2).scale(1,1,()=>.25+Math.sin(time)/5).repeat(1,20).scrollY(.125).luma())
+
+.kaleid(50).invert().rotate(0,.025)
+
+.layer(shape(400,.0001,2).luma(.5,.75).scale(1/15).scrollX(x).scrollY(y)
+ .scrollX(()=>xx).scrollY(()=>yy)
+.scale(10,A).scale(()=>.95+Math.sin(time/2)/10)
+      
+      )
+
+
+
+.contrast(750)  
+
+
+.color(-.1,.05,-1)
+  
+  .posterize(.75)
+//.scale(.75)
+  .blend(o0).blend(o0).blend(o0).blend(o0).blend(o0).blend(o0)
+.add(noise(innerWidth*2),.15,.25)
+
+
+  .out()
+
+

@@ -1,0 +1,8 @@
+
+shape(850,[0.15,.3,0.5].smooth(.03)).repeat(9).add(o0,.4).scrollY(1,.032)
+.color(.8,.1).rotate(.2,.01).add(shape(850,[0.15,.3].smooth(.03)).scrollX(1,1)).color(.4,.7)
+.add(o0,.5).colorama(.0002,.5).invert([.09,.001,.0001,.1].ease())
+
+
+
+  .out()

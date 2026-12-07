@@ -1,0 +1,33 @@
+osc(30, 0.1)
+  .color(1, 0, 0)
+  .kaleid(2)
+  .modulate(o0, 0.03)
+  .pixelate(170, 70)
+  .modulatePixelate(o0, 10, 20)
+  .add(
+    osc(30, 0.2)
+      .color(0, 1, 0)
+      .kaleid(2)
+      .modulate(o0, 0.03)
+      .pixelate(170, 70)
+      .modulatePixelate(o0, 10, 20)
+      .rotate((2 * Math.PI) / 3)
+      .rotate(1, 0.1, 1),
+    1
+  )
+  .add(
+    osc(20, 0.3)
+      .color(0, 0, 1)
+      .kaleid(1)
+      .modulate(o0, 0.03)
+      .pixelate(170, 70)
+      .modulatePixelate(o0, 10, 20)
+      .rotate(Math.PI / 3)
+      .rotate(1, 1, 1),
+    1
+  )
+  .mult(o0, 0.9)
+  .saturate(1.2)
+  .hue(0.04)
+  .modulateScale(o0, -0.02)
+  .out();

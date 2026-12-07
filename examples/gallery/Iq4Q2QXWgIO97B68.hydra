@@ -1,0 +1,15 @@
+
+ 
+ //Overly Complicated Trippy Viduals
+// By Dj Asexual
+//ig@djasexual
+speed = 0.1
+osc(4,-.2,1).rotate(4).add(voronoi(10,0)).luma().kaleid(11).brightness(-0.7).add(noise(3)).luma(0.2,0.5)
+   .modulate(noise().pixelate(20,6)).color(6,3,9).mask(noise(25,2)).modulateScale(noise(-1,0.07)).mask(gradient(4)).luma(0.2,0.9)
+
+.diff(src(o0).scale(1.005)).rotate(0.2)
+
+
+
+
+.out()

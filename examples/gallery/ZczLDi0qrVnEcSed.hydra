@@ -1,0 +1,3 @@
+osc(20, 0.08, 0.6).modulateRotate(osc(4, 0.02)).out()
+
+

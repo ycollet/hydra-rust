@@ -1,0 +1,10 @@
+//Francisco Portilho 3812 exercício2
+
+s0.initCam()
+src(s0)
+.posterize(26)
+.saturate(13,6,10,24)
+
+.out()
+
+

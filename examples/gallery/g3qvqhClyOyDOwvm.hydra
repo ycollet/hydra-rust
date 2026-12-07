@@ -1,0 +1,32 @@
+//bruxariadigital@gmail.com // @bruxariadigital
+//Christalina - Eu sou quem eu sou e ninguém vai dizer o que sou porque eu sei o que sou e o que há in my soul.
+ 
+
+
+
+speed=.1
+
+
+
+shape(50,.5,1).sub(osc(10,.3,5))
+.kaleid( 150 ).modulateRotate(osc(-10,.3,5),.5).scale(.5)
+
+.sub(shape(3,.5,1).sub(osc(-10,.3,5))
+.kaleid( 1 ).modulateRotate(osc(10,-.3,-5),.5))
+.out(o1)
+
+
+src(o0).modulateRotate(src(o1).scale(1.06),7)
+  .sub(osc(30).hue(1e-2).scale(.02, .033))
+.layer(src(o1).luma(.2, 5e-5),.3)
+
+//.repeat()
+
+.out(o2)
+
+src(o2).modulateRotate(osc(-2,.2,2)).diff
+(src(o0).scale(1.008))
+
+.out()
+
+a.setBins(7)

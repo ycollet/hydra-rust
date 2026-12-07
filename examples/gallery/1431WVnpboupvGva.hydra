@@ -1,0 +1,5 @@
+sin=()=>Math.sin(time/10)
+cos=()=>Math.cos(time/10)
+tan=()=>Math.tan(time/10)
+synth=()=>osc(1,2,300).diff(gradient(1)).diff(solid().add(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth()).colorama([0,1].smooth().fast(1/10)),[0,1].reverse().ease('easeInOutQuint').smooth(sin()).offset(cos()).fit(1/4).fast(tan())))
+synth().diff(synth().rotate(.1,.1)).scale(.1).hue(sin(),cos(),tan()).saturate([0,5/4].smooth().fast(3/8)).brightness([0,1/2].smooth().fast(3/8)).invert().blend(o0,[0,6/7].smooth().fast(1/9)).out()

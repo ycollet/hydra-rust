@@ -1,0 +1,2 @@
+//@h1r010sh1
+shape(99).mult(shape(99).scale(1/2).mult(osc(30).diff(osc(30).rotate(Math.PI/2))).rotate(1,1).thresh()).mult(osc(60,1/8,300).diff(gradient(1))).repeat().add(src(o0).scale(1.1)).out()

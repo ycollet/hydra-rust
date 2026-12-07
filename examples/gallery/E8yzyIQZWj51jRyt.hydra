@@ -1,0 +1,28 @@
+//juguito @weingart.sabrina 
+s0.initImage("https://cdn.glitch.global/cf9463ed-164d-402a-97d4-6d04db2bb7cd/juguito.jpg?v=1709042736716")
+s1.initImage("https://cdn.glitch.global/cf9463ed-164d-402a-97d4-6d04db2bb7cd/placa%201-01.jpg?v=1709043224978")
+
+src(s0)
+//.repeat().kaleid(2)
+.rotate(1,8.8)
+.saturate()
+.out(o0)
+
+src(s1).scale(0.14,1,3).scrollX(0.01,-0.01).scrollY([0.08
+                                                    ,0.01].smooth(),-0.1)
+.blend(src(s1).scale(0.1,1,3).scrollX(0.02,0.01).scrollY([0.02,0.01].smooth(),-0.1))
+.out(o1)
+
+osc(3,0.1,9)
+.add(gradient().hue())
+.out(o2)
+
+src(o0)
+.add(src(o1).luma(60
+                 ))
+.add(src(o2))
+.layer(src(o0).luma(0.1))
+.out(o3)
+
+
+render(o3)

@@ -1,0 +1,5 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+(async() => {
+    osc(11,1.1,1.5).repeat(1,1).kaleid(11).scrollX(1.1,1.1).scrollY(1.1,1.1).out()
+
+})().catch(err=>log(err.message,"log-error"))

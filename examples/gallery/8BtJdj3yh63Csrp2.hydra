@@ -1,0 +1,18 @@
+
+ 
+ // Load ATAHUALPA CYBERPANKY
+s0.initImage("https://www.tiempoar.com.ar/wp-content/uploads/2022/05/diseno_sin_titulo_1_6.png")
+
+// Psychedelic doom kaleidoscope patch
+src(s0)
+  .color(1, -2, -22)
+  .kaleid(1)
+  .rotate(() => time * 0.05)
+  .modulate(
+    noise(-0.001, 0.025)
+      .sub(gradient()),
+    () => mouse.y * 0.00001
+  )
+  .mult(osc(50, 0.08, 0.05).saturate(25))
+  .blend(o0, 0.4)
+  .out(o0)

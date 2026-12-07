@@ -1,0 +1,28 @@
+osc(60, 2, .5)
+	.modulate(
+		src(o1))
+	//.modulateRotate(osc(60, .02)))
+	//.scale(2)
+	.scrollX(0, -2)
+	//.blend(o2,.5)
+	.layer(src(o1)
+		.diff(src(o0)
+			.modulateRotate(osc(.1, .5, 1)
+				.blend(o1, (({
+					time
+				}) => Math.sin(time*.2)))), .3))
+
+	.out(o0)
+
+osc(20, -.1, 2)
+	.modulateKaleid(osc(1, .02))
+	.rotate(0, -.2)
+	.scale(1.01)
+	.luma(0.5, .05)
+	.modulateRotate(osc(1, .2, .1))
+	.blend(o0, .4)
+	.out(o1)
+
+render(o0)
+
+speed = .81

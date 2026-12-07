@@ -1,0 +1,8 @@
+setFunction({ name: 'chaosTree', type: 'src', inputs: [], glsl: `vec2 p = _st - 0.5; float angle = atan(p.y, p.x); float radius = length(p); float chaos = sin(angle * 10.0 + time * 2.0) * 0.5 + 0.5; float tree = step(0.45, chaos * radius); return vec4(vec3(tree), 1.0);` });
+
+setFunction({ name: 'lissajous', type: 'src', inputs: [], glsl: `float x = sin(time * 2.0) * 0.5 + 0.5; float y = cos(time * 3.0) * 0.5 + 0.5; return vec4(x, y, 1.0 - x * y, 1.0);` });
+
+setFunction({ name: 'laserEffect', type: 'color', inputs: [], glsl: `vec3 laser = vec3(cos(time), sin(time), cos(time/10.0)) * sin(time * 10.0); return vec4(laser, 1.0);` });
+
+chaosTree() .layer(lissajous().modulate(chaosTree(), 0.2)) .layer(src(o0).laserEffect()).blend(chaosTree(), 0.5).out();
+

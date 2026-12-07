@@ -1,0 +1,13 @@
+
+ 
+osc(4,0.2,10)
+.kaleid (115)
+.scale (1)
+.rotate(15,0.6)
+.pixelate(45)
+.modulate (o0)
+.luma(0.2)
+.repeatX(3)
+  .out(o0)
+
+render (o0)

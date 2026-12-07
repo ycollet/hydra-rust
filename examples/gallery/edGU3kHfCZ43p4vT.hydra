@@ -1,0 +1,21 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter// Captura de pantalla externa para proyección
+
+//s0.initScreen()
+
+
+//osc(100, -0.1, 0)   
+
+//  .diff(shape(),0.5)  .out(o0)
+
+ // render
+
+osc(30, -0.1, 10)
+  .mult(shape(4)        // triángulo
+  .repeat(6, 6) // se repite 36 veces
+  )
+  .out(o0)
+
+
+

@@ -1,0 +1,14 @@
+s0.initImage('https://pbs.twimg.com/media/FeZUmLoUoAAZGGY?format=jpg&name=4096x4096');
+src(s0)
+	.saturate(2)
+	.contrast(1.9)
+	.layer(src(o0)
+                  	.modulate(o0, 0.022)
+			.mask(shape(7.813, 5.91)
+	.modulate(o0, () => mouse.x * 0.150321)
+      
+				.scale(1.288, 0.292)
+				.scrollX(0.25))
+			.scrollX(0.007))
+
+	.out(o0);

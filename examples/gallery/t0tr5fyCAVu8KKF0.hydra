@@ -1,0 +1,10 @@
+p5 = new P5()
+p5.hide()
+s0.init({src:p5.canvas})
+
+p5.clear()
+p5.textAlign(p5.CENTER,p5.CENTER)
+p5.textSize(300)
+p5.text("😹",p5.width/2,p5.height/2)
+
+osc(15,-0.1,Math.PI/2).kaleid(999).pixelate(32,32).layer(src(s0)).out()

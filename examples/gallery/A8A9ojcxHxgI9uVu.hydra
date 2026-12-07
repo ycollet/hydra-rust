@@ -1,0 +1,6 @@
+// straight lines illusion
+shape(20,1)
+  .mult(osc(5,0.25,1))
+  .modulateRepeatX(osc(10), 5.0, ({time}) => Math.sin(time) * 5)
+  .scale(10,0.5,0.05)
+  .out(o0)

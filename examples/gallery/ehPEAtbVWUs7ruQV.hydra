@@ -1,0 +1,25 @@
+//Snakeskin Psych
+//Cam Mansanarez
+//@noir_mak
+
+a.setBins(6)
+a.setScale(10)
+a.setSmooth(0.96)
+a.setCutoff(3)
+a.hide()
+
+s1.initVideo("https://videos.pexels.com/video-files/7188464/7188464-sd_640_360_30fps.mp4")
+
+shape(1.25, 0.2, 0.5)
+  .scale(() => 0.5 + a.fft[2]) // audio-reactive pulsing based on bass
+  .repeat(13, 13)
+ .rotate(1.6, 0.22)
+  .modulate(src(s1).scale(.5), () => 0.3 + a.fft[3] * 0.5) // changed scale here to 0.5
+.contrast()
+  .modulateScrollX(osc(10),0.5,.2) // modulateScroll for dynamics if the video is quite static
+.brightness(() => a.fft[4]*10) // light based on audio beat
+.color(1,0,0) // example of color use in mono-color
+.diff(gradient(2))//a way to play with gradient! leaving white space for a more structured and clean look
+  .out(o0)
+
+

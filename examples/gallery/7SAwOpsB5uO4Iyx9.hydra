@@ -1,0 +1,13 @@
+ra = ()=>Math.random()*Math.PI;
+
+bpm = 90
+
+osc(125,[.01,-.02,.02,.005])
+  .rotate([ra(),ra(),ra(),ra(),ra()])
+  .modulate(noise(3,.05).scrollX([1,5,9]),.05)
+  .thresh(.9,.05)
+  .color(.075,1,.9).invert()
+  .brightness(-.075)
+  .out(o0)
+
+render(o0)

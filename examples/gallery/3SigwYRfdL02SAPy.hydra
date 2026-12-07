@@ -1,0 +1,52 @@
+
+// 1️⃣ 小さめ文字 Canvas（横幅を広げて文字切れ防止）
+const textCanvas = document.createElement('canvas')
+textCanvas.width = 1300  // 横幅を広げて長い文字も対応
+textCanvas.height = 512
+const ctx = textCanvas.getContext('2d')
+
+// 切り替える文字リスト
+const texts = ['gx14ac', 'Shintaro Okumura']
+let currentIndex = 0  // 現在の文字インデックス
+
+function drawText() {
+  ctx.clearRect(0, 0, textCanvas.width, textCanvas.height)
+  ctx.fillStyle = 'white'
+  ctx.font = '30px sans-serif'
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  ctx.fillText(texts[currentIndex], textCanvas.width / 2, textCanvas.height / 2)
+}
+drawText()
+s0.init({src: textCanvas})
+
+// 5秒ごとに自動で文字を切り替える
+setInterval(() => {
+  currentIndex = (currentIndex + 1) % texts.length  // 交互に切り替え
+  drawText()
+}, 5000)
+
+// 2️⃣ 背景アニメーション（そのまま変更無し）
+let grid = osc(80, 0.05, 1.5)
+  .rotate(1.57)
+  .scrollY(() => time * 0.6)
+  .scale(() => 1.5 + Math.sin(time * 0.1) * 0.1)
+  .color(0.0, 0.8, 1.0)
+  .thresh(0.5)
+
+let cross = osc(60, 0.1, 2)
+  .rotate(0)
+  .scrollX(() => time * 0.3)
+  .scale(() => 1 + Math.sin(time * 0.1) * 0.1)
+
+grid
+  .blend(cross, 0.4)
+  .scale(() => 1 + a.vol * 0.05)
+  .blend(
+    src(s0)
+      .scale(0.6)
+      .rotate(() => a.fft[2] * 1.0),
+    0.9
+  )
+  .out()
+

@@ -1,0 +1,2 @@
+//@h1r010sh1
+src(o0).modulateScale(shape(99,0,1).colorama([0,5].smooth().fast(1/100)).thresh()).layer(osc(12,-1/8).r(3).kaleid(99).sub(gradient(1).g([0,4].ease('easeInOutHalf').fit(4).offset(1/8).fast(1/16)).b([0,4].reverse().ease('easeInOutHalf').fit(4).offset(1/8).fast(1/16)).colorama([0,2].smooth().fast(1/2)).luma()).invert()).out()

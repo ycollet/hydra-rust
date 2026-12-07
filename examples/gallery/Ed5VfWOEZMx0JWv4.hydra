@@ -1,0 +1,23 @@
+
+ 
+// ventanas
+// @devonwho
+
+
+
+shape(2)
+	.diff(osc(22))  
+	.blend(osc(23))
+.out(o1)
+
+noise(1)
+	.blend(o0)
+.out(o2)
+
+osc(1,0.1,1)
+	.diff(src(o1).diff(o2).rotate(Math.PI/2))
+	.modulate(o1, 0.04)
+	.mask(shape(4).invert().modulate(o1, 0.0311).luma(0.5))
+.out(o0)
+
+render(o0)

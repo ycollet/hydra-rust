@@ -1,0 +1,22 @@
+osc(3, 0.4, 2)
+  .invert(1)
+  .modulate(
+    osc(3, 0.1, 2)
+      .color(1, 4, 1)
+      .rotate((Math.PI * 2) / 3)
+      .contrast(30)
+      .kaleid(5)
+  )
+  .modulatePixelate(
+    osc(3, 0.1, 2)
+      .color(4, 1, 1)
+      .rotate(Math.PI / 3)
+      .modulate(noise(3))
+  )
+  .mask(
+    osc(3, 0.1, 2)
+      .brightness(30)
+      .modulateRepeat(5)
+  )
+  .contrast(30)
+  .out(o0);

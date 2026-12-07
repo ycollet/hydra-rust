@@ -1,0 +1,31 @@
+// montee
+a.show()
+a.setBins(2)
+src(o0)
+	.layer(
+  		shape(3).rotate(({time}) => (time%360) * .51).scale(.7)
+  		.luma(.01, .03)//, .03)
+  		.modulateScale(
+          osc(10)
+          //osc(10).add(osc(10).rotate(90, 2))
+          //.brightness(.002)
+        )
+  		//.scale(() => a.fft[1] * 2)
+  		.color(.4, .2, 0.8)
+  		.hue(({time}) => Math.sin(time * .3))
+  		.pixelate(15, 15)
+        //.modulatePixelate(noise(10, .1),1)
+  		.modulateScale(noise(2, .1).thresh(.2, .1).rotate(({time}) => (time%360) * .51))
+  		//.modulateScale(noise(20, .1).thresh(0.1, () => (a.fft[0]*-6)).rotate(({time}) => (time%360) * .51))
+  		//.kaleid(4)
+  	)
+.scrollX(({time}) => Math.cos(time + 1) * .01).scrollY(({time}) => Math.sin(time) * .01)
+.thresh(.12).colorama(.09)
+//.posterize(100)
+//.kaleid(3)
+
+.out(o0)
+
+render(o0)
+
+speed = 0.1

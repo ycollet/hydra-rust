@@ -1,0 +1,28 @@
+// ----------------------------------------------------
+// VIDEO + SOM NO HYDRA
+// ----------------------------------------------------
+
+s0.initVideo(
+  "https://glerm.github.io/hipotese/flusservideos/maquinaflusser.mp4"
+)
+
+src(s0)
+  .out(o0)
+
+render(o0)
+
+
+// ----------------------------------------------------
+// ATIVAR SOM
+// execute estas linhas DEPOIS que o vídeo carregar
+// ----------------------------------------------------
+
+setTimeout(() => {
+
+  s0.src.muted = false
+  s0.src.volume = 1
+  s0.src.loop = true
+
+  s0.src.play()
+
+}, 1500)

@@ -1,0 +1,25 @@
+
+// Glitchtober 2025 10.7.2025 — Flicker
+// Cam Mansanarez | @noir_mak
+
+a.setBins(6)
+a.setSmooth(0.7)
+a.setScale(10)
+a.setCutoff(2)
+//a.show()
+a.hide()
+
+// === Source Video ===
+s0.initImage("https://files.catbox.moe/zxranu.png")
+s1.initVideo("https://files.catbox.moe/1qchk7.mp4")
+
+src(s1)
+  //.scrollY(1)
+  .rotate(Math.PI / 2)
+
+  .modulatePixelate(noise(3).pixelate(8,8),1024,8)
+  .modulate(o1, () => a.fft[0] * 0.6)
+  .colorama( () => a.fft[1] * 0.00124)
+  //.modulateScale(osc(4,-0.5,0).scale(0.5),15,0)
+.out(o0)
+render(o0)

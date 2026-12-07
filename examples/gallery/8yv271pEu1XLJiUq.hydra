@@ -1,0 +1,13 @@
+// STRAWBERRY VITAMIN 
+// by Grotzkun
+// twitter.com/grotzkun
+
+noise(4)
+.colorama(1.1)
+.posterize(4.14, 0.2)
+.scale(0.5)
+.blend(src(o0).color(2.8,0,0))
+.modulateKaleid(osc(1, 0).thresh(0.6, 0.7), () => 0.1 + mouse.x * 0.001)
+.modulateKaleid(osc(1, 0).thresh(0.1, 0.7), () => 0.1 + mouse.y * 0.002)
+.modulateRotate(osc(3))
+  .out()

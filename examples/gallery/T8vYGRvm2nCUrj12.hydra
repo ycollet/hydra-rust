@@ -1,0 +1,3 @@
+//Work made during  a bit time
+//@HirotoshiUchida
+noise(10).colorama(.001).saturate(99).posterize(.999).layer(voronoi(20,1,10).luma()).layer(shape(360,0,1).repeat(75,75).luma()).out()

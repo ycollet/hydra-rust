@@ -1,0 +1,2 @@
+//@HirotoshiUchida 
+osc(60,1/2,300).diff(gradient(1)).diff(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth())).luma().mult(shape(2,.003,.007).rotate(1.57)).diff(src(o0).rotate(()=>(time/10000)).scale([.99,1.01].smooth().fast(1/10))).out()

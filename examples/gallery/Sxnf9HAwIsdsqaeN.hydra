@@ -1,0 +1,15 @@
+
+ 
+osc(100,-0.1,2.4).
+kaleid(3).
+rotate(25,0.2).
+kaleid(7).
+rotate(20,0.10).
+kaleid(10).
+kaleid(20).
+kaleid(30).
+kaleid(0.9).
+kaleid(0.10).
+rotate(60,0.11).
+kaleid(12).
+out()

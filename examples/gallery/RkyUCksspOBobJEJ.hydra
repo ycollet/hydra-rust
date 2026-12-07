@@ -1,0 +1,32 @@
+// Museum Quality Display of a Powerful Female Entity with Glitch Effects
+
+// Dynamic Female Entity
+osc(105)
+  .color(0.5, 0.1, 0.8)
+  .rotate(0.11, 0.1)
+  .modulate(osc(10).rotate(0.3).add(o0, 0.1))
+  .add(osc(20, 0.01, 1).color(0, 0.8, 1))
+  .mult(
+    // Glitched Voronoi Texture
+    voronoi(12, 0.8)
+      .mult(osc(12, 0.15, () => Math.sin(time) * 4).saturate(3).kaleid(300))
+      .modulate(o0, 0.6)
+      .add(o0, 1.2)
+      .scrollY(() => Math.sin(time * 0.5) * -0.02)
+      .scrollX(() => Math.cos(time * 0.3) * 0.02)
+      .rotate(() => Math.sin(time * 0.2) * 0.4)
+      .scale(() => Math.sin(time * 0.1) * 0.02 + 0.98)
+      .modulate(voronoi(12, 0.8), 0.01)
+      .luma(0.4)
+  )
+  .out(o0);
+
+// Glitched Retro Gaming Effects
+osc(50, 0.05, 0.7)
+  .color(1, 0.7, 0.5)
+  .diff(o0)
+  .modulate(o1, 0.05)
+  .out(o1);
+
+// Display
+render(o1);

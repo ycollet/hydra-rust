@@ -1,0 +1,30 @@
+// Black and white visuals with a liquid aluminum-like effect and a psychedelic blend
+// Base grainy background
+noise(3, 0.122)
+	.contrast(2)
+	.brightness(-0.3)
+	.scale(1.3)
+	.out(o0);
+// Liquid aluminum-like layer with irregular, psychedelic blending
+osc(13.324, 0.1, 1)
+	.rotate(1.57)
+	.modulate(noise(2)
+		.scale(1.5)
+		.rotate(0.3), 0.4)
+	.contrast(2)
+	.brightness(-0.5)
+	.kaleid(20)
+	.scale(1.1)
+	.luma(0.371)
+	.blend(o0, 0.6)
+	.out(o1);
+// Overlay stars with a messy, irregular pattern
+shape(4, 0.01, 0.005)
+	.repeat([10, 20.986], [10, 12])
+	.modulateRotate(noise(1, 0.2), 0.3)
+	.modulateScale(osc(5, 0.05), 0.2)
+	.layer(src(o1)
+		.contrast(1.1)
+		.brightness(-0.2))
+	.blend(o0, 0.7)
+	.out(o0);

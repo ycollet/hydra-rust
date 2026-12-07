@@ -1,0 +1,2 @@
+//osc(30,0,1).hue(0.5).out(o0)
+osc(2,2,2).modulate(noise(10,1)).hue(0.5).out(o0)

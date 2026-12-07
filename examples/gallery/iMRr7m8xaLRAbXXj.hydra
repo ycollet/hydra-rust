@@ -1,0 +1,16 @@
+//Progressive II
+
+osc(30, 0.1, 0.3)
+  .color(1, 0.2, 14)
+  .add(noise(3))
+  .blend(voronoi(3, 0.1, 1).repeat(3,3))
+  .kaleid(10)
+  .modulate(noise(3).kaleid(3))
+  .blend(
+    osc(10, 0.1, 4)
+      .modulate(
+        noise(3).modulate(noise(10).kaleid(3))
+      )
+      .color(1, 0.2, 14)
+  )
+  .out(o0);

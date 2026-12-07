@@ -1,0 +1,6 @@
+
+ 
+ //Ángel Jara
+osc()
+.modulate(osc().rotate().modulate(osc().rotate(osc())))
+.out()

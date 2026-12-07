@@ -1,0 +1,18 @@
+// Mmm...Candy
+// by @possiblepieces
+
+let noiseScale = 2.2;
+
+let p = solid(0.25)
+	.hue(0.55)
+	.blend(gradient().scale(4))
+	.saturate(1.4)
+  	.add(noise(noiseScale))
+    .modulate(noise(noiseScale))
+    .modulate(noise(noiseScale))
+    .modulate(noise(noiseScale))
+	.modulate(noise(noiseScale))
+  	.contrast(1.2)
+ 	.scale(1/noiseScale,0.5)
+	.add(src(o0).thresh(0.9),0.1)
+	.out(o0)

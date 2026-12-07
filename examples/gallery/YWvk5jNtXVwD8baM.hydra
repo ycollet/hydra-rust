@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// disco blobs
+// by JP Carrascal
+// instagram.com/jpcarrascal
+
+voronoi(3,3,1.5)
+.color(4,1,1)
+.kaleid([2,4,6,8])
+.add(voronoi(1,2,2).rotate(2,.1).color(0,0.1,2))
+  .out()
+speed = 1
+bpm=120

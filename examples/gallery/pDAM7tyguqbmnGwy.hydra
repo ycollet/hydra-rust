@@ -1,0 +1,10 @@
+//in a wormwhole
+//by Ritchse
+//instagram.com/ritchse
+voronoi(200,0,0.05).modulate(osc(2),.08).repeat(3).thresh(.85)
+	.add(shape(32,.3).modulate(noise(5)).modulateRepeat(osc(50).rotate(-.8),7).colorama(.02).hue(.7).modulate(src(o0).scale(1.2)),.6)
+  	.add(o0,.55).modulateRotate(osc(5).modulateScrollY(osc(2).rotate())).scale(.75).colorama(.05).contrast(.9).out()
+src(o0).contrast(1.1).mult(shape(2,.75).rotate(()=>Math.sin(time*2)*.05))
+	.modulateScale(osc(1),.2)
+	.out(o1)
+render(o1)

@@ -1,0 +1,13 @@
+// nervousdata
+
+o = () => osc(20,0.033,0).posterize(10).rotate(0.2)
+  .modulate(osc(8,0.1,0).posterize(10).thresh(0.5).rotate(1),0.5)
+v = () => shape(2,0.4).color(1,0.1,0.1).repeat(1,8)
+o().thresh(0.5).mult(v().scrollY(() => Math.sin(time)*0.1),1)
+   .add(o().thresh(0.5).invert(1).mult(v().rotate(1).scrollY(0.1,0.1),1))
+.modulateRotate(o().thresh(0.7).rotate(3).scrollX(0.2),5)
+.layer(src(o0).mask(o().thresh(0.5).scale(0.8,8).repeat(2,1)
+    .modulateScale(osc(4,0.4,0),2))
+  .modulate(o().scrollX(0.1),0.001),1)
+.saturate(1.2).hue(0.2)
+.out(o0);

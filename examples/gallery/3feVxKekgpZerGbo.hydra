@@ -1,0 +1,7 @@
+//Emmanuel Martínez
+//IG @eemmanuelmrtnz
+
+noise(2,1,10)
+.modulateKaleid(osc(0.2,2,1)).add(solid(1)).colorama()
+.modulateRotate(osc(8,0.1))
+.out()

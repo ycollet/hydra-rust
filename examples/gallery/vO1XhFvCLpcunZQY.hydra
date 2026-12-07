@@ -1,0 +1,11 @@
+s0.initCam(0)
+src(s0).invert(3).repeat(20,4,3).modulate(voronoi(4,3,2))
+.add(osc(25,-0.1,0.5).kaleid(1000).kaleid(1000))
+.layer(shape(4,0.9)
+  .mult(osc(4,0.25,1))
+  .modulateRepeatX(osc(10), 5.0, ({time}) => Math.sin(time) * 5)
+  .scale(1,0.5,0.05).repeat(55,6,39)
+.mask(shape(3,0.25).scrollY(1.10).scrollX(1.25)))
+.layer(noise(5,1).color(2,4,2.4).repeat(55,6,39).mask(shape(4,0.30)).scrollY(1.10).scrollX(-1.25))
+.out(o0)
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

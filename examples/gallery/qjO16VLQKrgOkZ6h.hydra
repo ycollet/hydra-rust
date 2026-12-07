@@ -1,0 +1,5 @@
+// burning ozone
+// bodie
+
+osc(40, 0, 1.2).modulate(noise(2.5)).rotate(0,.1).blend(o0,.99).modulateHue(o0,4).saturate(1.01).colorama([0,0.000001,0.0003].smooth(1)).luma([0,.1],0).modulate(o0,.002).blend(o0,.2).scale(1.001)
+  .out()

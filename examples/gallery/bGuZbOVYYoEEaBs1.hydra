@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+ shape(4, 0.6, 0.3).modulate(osc(8, 0.8, 0.8 )).color(0.4, 0.7, 0.2).kaleid(4).out()

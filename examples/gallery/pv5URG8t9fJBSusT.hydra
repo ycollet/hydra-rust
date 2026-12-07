@@ -1,0 +1,14 @@
+// by Olivia Jack
+// @_ojack_
+
+voronoi()
+  .color(9999.9,-1.79,-0.55)
+  .rotate(({time})=>(time%360)/2)
+  .modulate(osc(25,0.1,0.5)
+              .kaleid(50) .kaleid(3) .kaleid(4)
+              
+              .scale(({time})=>Math.sin(time*3)*0.5+1)
+              .modulate(noise(1.6,0.5)),
+              0.5)
+                      
+  .out(o0)

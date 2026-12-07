@@ -1,0 +1,18 @@
+//Estudio de perspectiva 1
+//theArgus
+
+//líneas horizontales
+shape(4).scale(0.01,51).scrollY(0.15).scrollX(-0.05).rotate(0.1).add(shape(4).scale(0.01,50).rotate(0.1)).add(shape(4).scale(0.01,53).scrollY(-0.1).scrollX(-0.052).rotate(0.1).add(shape(4).scale(0.01,51).scrollX(-0.0025).scrollY(-0.25).rotate(0.1)))
+
+//líneas verticales
+  .add(shape(4).scale(0.80,0.007).scrollX(0.027).scrollY(0.025).rotate(.101)).add(shape(4).scale(0.82,0.007).scrollX(-0.13).scrollY(0.025).rotate(.082)).add(shape(4).scale(0.82,0.007).scrollX(-0.077).scrollY(-0.127).rotate(.082)).add(shape(4).scale(0.82,0.007).scrollX(0.077).scrollY(-0.123).rotate(.093)).add(shape(4).scale(0.52,0.013).scrollX(-0.074).scrollY(0.102).rotate(.420)).add(shape(4).scale(0.53,0.013).scrollX(-0.157).scrollY(-0.133).rotate(.420)).add(shape(4).scale(0.515,0.013).scrollX(0.074).scrollY(0.057).rotate(.420)).add(shape(4).scale(0.5,0.013).scrollX(-0.005).scrollY(-0.177).rotate(.420))
+  
+//fondo
+ .diff(osc(1,1.5).hue(0.3).rotate(1,0.77))
+    .luma(0.5).add(shape(1,1).luma(1))
+  .modulate(osc(-1000,-1)
+            .modulate(osc().luma()))
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+  .blend(o0).out()

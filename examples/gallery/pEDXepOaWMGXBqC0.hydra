@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(4,-0.08).scale(8/10).colorama(16,24).contrast(-7,37).out()
+
+noise(5,98).rotate(34,90).colorama(66,9).out()
+
+voronoi(3).kaleid(8,99).color(77,2,10).invert(3).out()

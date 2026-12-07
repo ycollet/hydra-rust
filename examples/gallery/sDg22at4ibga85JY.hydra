@@ -1,0 +1,21 @@
+
+bpm = 85
+
+osc(10, 0.1, ()=>Math.sin(time)*.1+5).modulateRotate(noise(()=>Math.cos(time)+20),Math.atan(time)*.21)
+	.kaleid(Math.sin(time)+3).modulateRotate(noise(()=>Math.sin(time*.1)+10).modulate(voronoi(()=>Math.sin(time*.1)*10+100).modulate(o0)))
+	.color(4.00,1.9,()=>Math.cos(time)*.1+1)
+	.rotate(0, -0.1)
+	.diff(src(o0).scale(1.1).rotate(0, .2).saturate(.2).hue(()=>time*.1).modulateRotate(noise(()=>Math.cos(time*.01)*90).modulate(o0).add(src(o0).modulate(o0).color(1.2,.41,0.391).saturate(4))))
+	.modulateScale(voronoi(.1))
+  	.diff(src(o0).hue(()=>time*.01).saturate(2).contrast(1.5).brightness(-.4).scale(.99).rotate(0,.01))
+  	.modulate(o0, () => Math.cos(time)*.01).diff(noise(2.2,.1,.1).colorama(()=>time*.001)
+  	.modulateRotate(shape([3, 4, 2, 2.5, 4, 2, 5, 3, 4].fast(8)).modulate(o0).rotate(0,.1).modulate(noise(40).modulateKaleid(o0).blend(o0).modulate(noise()))))
+	.blend(o0)
+	.blend(o0)
+	.scale(1.01)
+	.out(o0)
+
+
+src(o0).hue(()=>time*.20).saturate(0.).contrast(1.4).brightness(-.5).mask(shape([3,4,2.5,3.5,4.5].fast(4)).rotate(0,-.2).modulateScale(o0).modulateScale(o1)).blend(o1).blend(o1).blend(o1).scale(1.001).out(o1)
+
+render(o1)

@@ -1,0 +1,8 @@
+//github.com/essteban
+ 
+osc(40,0.2,1)
+  .modulateScale(osc(40,0,1).kaleid(22))
+  .repeat(2,4)
+  .modulate(o0,0.55)
+  .modulateKaleid(shape(3,0.1,1))
+  .out(o0)

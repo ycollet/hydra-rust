@@ -1,0 +1,36 @@
+// Cuarentena
+// by Eme
+
+osc()
+  .mult(osc(() => Math.random() *100))
+  .mask(shape(20, 0.3, 0.02))
+  .scale(1, 0.5)
+  .modulate(o0)
+  .rotate(() => Math.random() *0.01)
+  .out(o0);
+
+src(o0)
+  .scale(2.8)
+  .repeat(2, 2, 0.5)
+  .kaleid([0.82, 0.9].smooth())
+  .scrollY(0.1, 0.0005)
+  .modulate(osc(20), 0.003)
+  .add(solid(() => Math.random() *0.5,
+             () => Math.random()*0.1,
+             () => Math.random()*0.5))
+  .out(o1);
+
+src(o1)
+  .colorama(() => Math.random())
+  .out(o2);
+
+src(o1)
+  .add(o2, 0.2)
+  .modulate(o3, 0.004)
+  .contrast(1.3)
+  .scale(0.7, 0.5)
+  .modulate(shape(4).scale(1.5, 1, 2).rotate(() => Math.random() * 0.05))
+  .luma(() => Math.random())
+  .out(o3);
+
+render(o3);

@@ -1,0 +1,14 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+// Triángulos rojos con oscilación en la opacidad
+osc(1, 1,18)
+  .color(1, 0.7, 0)
+  .modulate(
+    osc(30)
+      .thresh(4)
+      .rotate(3, 0.1)
+  )
+  .kaleid(1)
+  .out()

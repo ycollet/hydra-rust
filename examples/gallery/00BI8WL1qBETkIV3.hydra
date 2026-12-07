@@ -1,0 +1,26 @@
+p1=new P5()
+texto="I ❤"+"\n"+"SFPC"
+p1.hide()
+s0.init({src:p1.canvas})
+
+
+src(s0).mult(osc(10,0.1,()=>Math.sin(time)*3).saturate(3).kaleid(200))
+.modulate(o0,0.5)
+.add(o0,0.8)
+.scrollY(-0.01)
+.scale(0.99)
+.modulate(voronoi(8,1),0.008)
+.luma(0.2)
+.out()
+
+
+speed = 0.1
+
+p1.draw = () => {
+    p1.background(0);
+      p1.fill(255,255,255);
+      p1.textAlign(p1.CENTER);
+      p1.textSize(mouse.x);
+    p1.text(texto,p1.width/2,p1.height/2);
+}
+

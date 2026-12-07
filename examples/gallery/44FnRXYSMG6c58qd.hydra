@@ -1,0 +1,2 @@
+s0.initVideo("https://media.giphy.com/media/AS9LIFttYzkc0/giphy.mp4")
+src(s0).saturate(4).contrast(1).modulate(osc(20).rotate(1)).modulateScale(osc(10, 1),1).scale(0.8, () => (0.5 + 0.3 * Math.sin(1*time))).out(o0)

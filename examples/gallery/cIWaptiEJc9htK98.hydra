@@ -1,0 +1,2 @@
+//@h1r010sh1
+solid().layer(shape(4).modulateScrollX(solid(),0,[0,-1,0,1].smooth(1/10)).luma([0,1.1].smooth())).layer(shape(2).modulateScrollY(solid(),0,[0,-1,0,1].reverse().smooth(1/10)).luma([0,1.1].reverse().smooth())).layer(shape(2).modulateRotate(solid(),0,[0,-1,0,1].smooth(1/10)).luma([0,1.1].smooth())).layer(shape(4).modulateScale(solid(),0,[0,1].smooth()).luma([0,1.1].smooth()).invert()).repeat().invert([0,1].smooth(1/8).fast(2)).mult(gradient(1).colorama().pixelate().posterize()).out()

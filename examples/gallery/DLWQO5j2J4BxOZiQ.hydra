@@ -1,0 +1,15 @@
+//Glittersand
+// koa
+osc(9,0.2,17)
+.posterize(15,0.99)
+.kaleid(77).scale(1,1,16/9)
+.modulate(src(o0))
+.add(noise(999,0.2,12))
+     .modulateRotate(osc(9).color(0.1,0.0,0.9))
+.blend(src(o0).scrollY(0.99))
+.posterize(55,0.2)
+.blend(src(o0))
+.blend(src(o0))
+  .blend(src(o0).modulateRotate(osc(2,0.2)))
+         .blend(src(o0))
+.out(o0)

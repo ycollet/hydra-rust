@@ -1,0 +1,14 @@
+a.setBins(9) 
+
+noise(2)
+	.modulate(o0,()=>a.fft[1]*.8) 
+	.out()
+
+a.setSmooth(0.6) 
+a.setScale(8)    
+a.setCutoff(0.3)   
+
+a.show()
+// a.hide()
+
+render(o0)

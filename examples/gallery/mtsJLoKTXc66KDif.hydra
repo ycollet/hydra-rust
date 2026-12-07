@@ -1,0 +1,14 @@
+(async() => {
+    
+osc(30,.1,1.085)
+.modulate(voronoi(2))
+.pixelate(32)
+.kaleid(2)
+.scrollY(0,.15)
+.kaleid(6)
+.saturate([0,1,1.1,1].fast(4))
+.diff(src(o0).scale(1.025).rotate(Math.PI/12).posterize(1.4))
+.add(src(o0).scale(1.05), [.25,0,0,0].fast(8))
+.out()
+
+})().catch(err=>log(err.message,"log-error"))

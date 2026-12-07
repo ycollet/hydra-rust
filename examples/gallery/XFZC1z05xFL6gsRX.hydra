@@ -1,0 +1,13 @@
+
+//jaypadas || 1st sketch 
+gradient([1,2,1])
+  .mask(noise(5, 0.1).invert([0,1])
+  .pixelate(120,120)
+  .mask(noise().pixelate(20,20)))
+  .invert()
+  .color(1,0,3)
+  .layer(gradient([1,2,1])
+         .mask(noise(5, 0.1).invert([0,1]))
+         .color(0,1,3,()=>Math.sin(time*2)))
+.hue(() => Math.sin(time/10))
+  .out(o0)

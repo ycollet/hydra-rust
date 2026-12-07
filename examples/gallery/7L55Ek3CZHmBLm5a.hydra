@@ -1,0 +1,36 @@
+//by ritchse//instagram.com/ritchse
+
+await loadScript("https://hydra-extensions.glitch.me/hydra-canvas.js")
+await loadScript("https://hydra-extensions.glitch.me/hydra-mouse.js")
+
+setResolution(480, 480)
+canvas.setAlign('right')
+canvas.setRelativeSize(2)
+canvas.setLinear()
+
+s0.initCam()
+
+window.gS = osc().constructor.prototype;
+window.cloneGlslSource = function(_tex) {
+	const tex = Object.assign({}, _tex);
+	Object.setPrototypeOf(tex, gS);
+	tex.transforms = Array.from(_tex.transforms);
+	return tex;
+};
+
+gS.lumaWith = function(div, f) {
+	let clone = () => cloneGlslSource(this);
+	let tex = f(clone(), 1);
+	for (let i = 1; i < div; i++)
+		tex.layer(f(clone().luma(i / div, 0), i + 1))
+	return tex;
+}
+
+c = () => src(s0).scale(1, -1.23)
+pix = (tex, i) => tex.pixelate(3 ** i, 3 ** i)
+rot = (tex, i) => tex
+  					.rotate(() => Math.PI / 4 * i * mouse.cposx)
+					.scale(() => 1 + (i / 8 * mouse.cposy))
+c()
+	.lumaWith(5, rot) // try pix and other numbers (don't use high values)
+	.out()

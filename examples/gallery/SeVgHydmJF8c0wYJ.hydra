@@ -1,0 +1,11 @@
+
+//Pick A Dot And Stare At It
+voronoi(200, 0.15)
+  .modulateScale(
+    osc(Math.PI).rotate(Math.sin(time / time - 2)),
+    0.5
+  )
+  .thresh(0.87)
+  .modulateRotate(osc(2), Math.abs(0.2*1-time/(time+1)))
+  .brightness([-0.03, -0.17].smooth())
+  .out();

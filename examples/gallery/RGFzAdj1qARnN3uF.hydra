@@ -1,0 +1,26 @@
+osc()
+//.color([245,40,145],[20,40,80],[50,0.3,120])
+.color(4,4,3)
+.rotate((2),1)
+.scale(2)
+.contrast(4)
+//.scrollY(1, () => Math.sin(time*0.05)*0.05)
+.mult(osc(4,0.25,1))
+.modulateRepeatX(osc(20), 2.0, ({time}) => Math.sin(0.03) * 2)
+.modulateKaleid(osc(0.4,0.3,2),5)
+.modulateScale(osc(4,-0.5,0))
+//.modulateRotate(shape(9,0.3,0.5),1.57)
+.brightness(-0.8)
+.add(osc(100,0.1,0).contrast(2).luma(1.5).modulate(noise(10)))
+    
+.blend(o0)
+.scale(0.99)
+.sub(osc(100,0.1,0).contrast(3).luma(1).pixelate(192,10).modulate(noise(10).scale(0.8)))
+
+.pixelate(500,505)
+.contrast(0.3)
+//.saturate(0.7)
+//.posterize( [10, 30, 80, 330] , 2 )
+.out()
+
+speed = 0.6

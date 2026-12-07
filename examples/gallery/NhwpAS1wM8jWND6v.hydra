@@ -1,0 +1,7 @@
+
+voronoi(5,-0.1,5)
+.add(osc(1,0,1)).kaleid(21)
+.rotate(0, 1, -566)
+  .out(o0)
+
+

@@ -1,0 +1,8 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+a.setBins(10)
+noise(3,()=>a.fft[1]*0.01)
+	.color(7, 3, 3)
+	.rotate(125.904, 20)
+	.kaleid(6.884)
+	.out();

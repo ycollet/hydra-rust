@@ -1,0 +1,8 @@
+src(o0).colorama(.1)
+  .modulate(gradient().brightness(-.5).pixelate(2,2),.01)
+  .layer(
+  osc()
+  .modulateScale(
+    gradient().r().repeat(2).kaleid(4).rotate(Math.PI/4).pixelate(),.999,.001)
+  .mask(osc(40*Math.PI,0,Math.PI*.5).r().thresh(.1,0).kaleid(4).rotate(Math.PI/4)))
+  .out()

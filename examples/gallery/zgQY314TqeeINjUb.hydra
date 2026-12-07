@@ -1,0 +1,23 @@
+// Radoiz.
+// 20 december 2020
+// twitter.com/ahmetlivacengiz
+
+osc(24, 0.4, 1).add(noise(2, 0, 0).scale(0.45).rotate(0.65, 0.65))
+.brightness(0.1232 * 0.4).out(o2)
+
+shape([3, 4, 5, 6, 7, 8, 9].fast(8),0.4, 0.123)
+.scale(0.65, 0.65)
+.color([0,2].smooth(1),0.8,0.65)
+.add(o0, 0.65 * 2)
+.scale(0.6)
+.out(o1)
+
+
+osc(4, 0.8, 0)
+.contrast(0.8)
+.modulate(osc(4, 0.2), 0.65 * 2)
+.add(shape([4].fast(10), 0.8, 0.123 * 2).scrollX(0.85).rotate(() => Math.sin(time * 0.9)).scale(0.65 * 0.2).contrast(0.5))
+.out(o3)
+
+
+src(o0).blend(o2, 0.4).modulateScale(o3, -.5).out(o0)

@@ -1,0 +1,10 @@
+(async() => {
+    // by Olivia Jack
+// https://ojack.github.io
+osc(100, 92.109, 0.4)
+	.rotate(18.479, 0.1)
+	.mult(osc(12, 1.466).modulate(osc(3).rotate(10, -1.9), 4))
+	.color(1.3, 2.661, 6.7)
+	.out(o0)
+t
+})().catch(err=>log(err.message,"log-error"))

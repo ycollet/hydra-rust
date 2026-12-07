@@ -1,0 +1,20 @@
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-pattern.js")
+
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-color.js")
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Asdrúbal Gomez
+noise(40, 0.031,9000.01)
+	.rotate(0, -0.09, 0.05)
+	.mask(shape())
+	.colorama(-2.12345)
+	.modulateScale(o3)
+	.modulateScale(o3, 70, 0.09)
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.blend(o3)
+	.out();
+

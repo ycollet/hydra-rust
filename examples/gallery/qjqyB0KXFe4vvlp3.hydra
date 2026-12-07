@@ -1,0 +1,6 @@
+osc("st.x", "st.y", "st.x/st.y")
+	.diff(gradient("st.x*st.y")
+		.diff(solid("st.x", "st.y", "st.x/st.y", "st.y/st.x")))
+	.hue("cos(st.x)/sin(st.y)").saturate("st.x").brightness("st.y").invert()
+	.out()
+screencap()

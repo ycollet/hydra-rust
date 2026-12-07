@@ -1,0 +1,8 @@
+//Abigail Fuentes
+//@abby_ismo
+
+osc(6,5,4).pixelate(1,2,3).kaleid(3).out(o0)
+osc(8,4,4).pixelate(8,5,4).out(o1)
+osc(8,4,4).pixelate(8,5,4).out(o2)
+osc(6,5,4).pixelate(1,2,3).kaleid(3).out(o3)
+render()

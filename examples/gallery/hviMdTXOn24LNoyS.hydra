@@ -1,0 +1,18 @@
+// derin 
+
+let ch0 = () => a.fft[0]
+let ch1 = () => a.fft[1]
+let ch2 = () => a.fft[2]
+let ch3 = () => a.fft[3]
+
+a.show()
+a.setScale(10)
+a.setCutoff(1)
+
+
+src(o0)
+	.modulateHue(src(o0)
+		.scale(1.01), ch0)
+	.layer(osc(4, 0.5, 2)
+		.mask(shape(4, 0.5, 0.001)))
+	.out(o0)

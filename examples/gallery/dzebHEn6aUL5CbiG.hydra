@@ -1,0 +1,4 @@
+src(60)
+.scale(1, window.innerHeight/window.innerWidth)
+.out()
+

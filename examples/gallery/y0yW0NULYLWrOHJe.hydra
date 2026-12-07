@@ -1,0 +1,36 @@
+// You can either use `@latest` or load a specific version with, for example, `@0.4.0`.
+await loadScript(
+  'https://cdn.jsdelivr.net/npm/hydra-midi@latest/dist/index.js'
+)
+
+// Use midi messages from all channels of all inputs.
+await midi.start({ channel: '*', input: '*' })
+//Uncomment below to Show a small midi monitor
+//midi.show()
+
+// Use any note to control the red amount of hydra's `solid()` function.
+solid(note('*'), 0, 1).out()
+
+
+
+speed = 3			// base animation speed
+
+// Variables mapped to MIDI
+
+modAmp = cc(0).range(0.2, 3)       // modulation amount
+zoomAmt = cc(1).range(1, 5)  // camera zoom
+
+r = cc(16).range(0,1)
+g = cc(17).range(0,1)
+b = cc(18).range(0,1)
+
+s0.initCam() //webcam input
+src(s0)
+  .scale(zoomAmt)
+  .color(r, g, b) // base pink-ish
+  .modulate(noise(3).rotate(0.2).scale(0.5), modAmp)
+  .out(o0)
+
+
+// Display
+render(o0)

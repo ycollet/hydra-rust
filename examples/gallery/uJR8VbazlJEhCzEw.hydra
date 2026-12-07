@@ -1,0 +1,4 @@
+s0.initCam() //loads a camera
+
+src(s0).color(6,10,9).rotate(1,5,9).out() //camera modulated by a shape
+

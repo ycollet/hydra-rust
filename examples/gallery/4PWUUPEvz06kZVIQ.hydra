@@ -1,0 +1,18 @@
+shape(40, [0.5, 1].smooth(), [0,1].smooth())
+.repeat(5, 2.6)
+.scrollX(5, 0.2)
+.posterize(2)
+.out(o3)
+
+solid(10, 0.5, [0, 1].smooth())
+.add(osc(200).thresh())
+.modulateRotate(o3)
+.diff(o2)
+.out(o0)
+
+osc(10)
+.thresh()
+.color(0.4, [0, 1].smooth(), [1, 0].smooth())
+.out(o2)
+
+render(o0)

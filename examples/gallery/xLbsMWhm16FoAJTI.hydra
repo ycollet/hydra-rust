@@ -1,0 +1,12 @@
+// acid bus round 2
+// by Will Humphreys & H. Scott Roth
+// https://github.com/TheWispy
+
+osc(1).color(0.452, 0.08, 1.409).rotate(0.237, 0.181).modulate(osc(10.373).rotate(0.226).add(o0, 0.01)).add(osc(34.285, 0.015, 01).color(1, 0.206, 11)).out(o0);
+osc(166.281, 0, 0.748).color(8, 0.341, 10).rotate(0.759, -0.08).modulateRotate(o1, 0.578).out(o0);
+osc(3.701).rotate(1, 1.482).modulateRotate(o0, () => a.fft[0] * 1.894).out(o1);
+osc(76.451, 0.106, 0.03).color(1, 1, 1).diff(o0).modulate(o1, 0.01).out(o1);
+osc(78.062, -0.015, 0.3).diff(osc(21.461, 0.08).rotate(Math.PI / 2)).modulateScale(noise(0.263, 0.035).modulateScale(osc(18.834).rotate(() => Math.sin(time / 2))), 0.232).color(1, 0.5, 0.125).contrast(24.554).add(src(o0).modulate(o0, 0.018), 1).invert().brightness(0.1).contrast(0.156).modulateScale(osc(1), -0.248).out();
+noise(1, 0.271, 2.316).thresh(1, 0.059).diff(o3, 1).invert(({time}) => Math.sin(time) * 1).out(o2);
+
+render(o1);

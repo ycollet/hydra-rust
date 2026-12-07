@@ -1,0 +1,9 @@
+voronoi(17.62, 3.692, 2.816)
+	.mult(osc(52.853, -0.109, 1.014)
+		.kaleid(7.231)
+		.colorama(() => time * 0.277))
+	.modulate(noise(0.634, 0.175), 0.275)
+	.saturate(0.49)
+	.contrast(2.298)
+	.brightness(0.01)
+	.out(o0);

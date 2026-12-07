@@ -1,0 +1,27 @@
+
+let min = 0
+let amp = 3
+a.setSmooth(0.6)
+a.setScale(8)
+let bass = () => min + a.fft[0]* amp 
+let midLo = () => min + a.fft[1]* amp 
+let miolHi = () => min + a.fft[2]* amp
+let high = () => min + a.fft[3]* amp
+
+a.show()
+shape(3).repeat(high).scale(bass).color(1)
+.add(shape(miolHi))
+.add(gradient(2))
+.modulateKaleid(osc(10,3,1).color(midLo))
+.modulateRepeat(shape(3))
+.modulateScale(miolHi,2)
+.modulatePixelate(bass)
+
+
+
+
+
+
+
+
+.out()

@@ -1,0 +1,24 @@
+(async() => {
+    
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+noise( 1.9 , 0.3 ).mask(shape(100,10,0.2)).thresh(0.87,0.5).scale(0.1).thresh(0.5,0.1)
+  //.add(noise( 0.2 , 0.1 ).mask(shape(100,3,0.0)).thresh(0.7,0.2).scale(0.1).repeat(2,2).thresh(0.8,0.1))
+  .mask(noise( 100 , 0.1 ).scrollX(0, -0.043).contrast(5))
+  .mask(gradient(0).r().modulateScrollY(osc(0.3),10,0.05).thresh(0.45,0.02).modulateScrollY(osc(0.3),10,0.05).invert())
+  .add(gradient(0).r().modulateScrollY(osc(0.3),10,0.05).thresh(0.5,0.1).modulateScrollY(osc(0.3),10,0.05).modulatePixelate(noise(25,0.5),100).thresh(1,0.1))
+  .mask(gradient(0).r().modulateScrollY(osc(0.3),10,0.05).thresh(0.5,0.4).modulateScrollY(osc(0.3),10,0.05))
+  .mask(gradient(0).r().modulateScrollY(osc(0.3),10,0.05).thresh(0.58,0.005).modulateScrollY(osc(0.3),10,0.05).invert())
+
+
+  .rotate(-1.7)
+  .modulate(osc(5),0.05,0).modulate(osc(13),0.03,0).modulate(osc(13),0.03,-0.5).modulateScale(osc(1,-0.2,1)).scale(0.7)
+  //.layer(shape(2).luma().color(0,0,1,({time})=>0.5*Math.sin(time*-0.3)).scrollY(0.65))
+  .scrollY(20,  ({time}) => Math.sin(0.3*time) * 0.000027).scrollY(-0.2)
+  
+
+
+
+.out()
+})().catch(err=>log(err.message,"log-error"))

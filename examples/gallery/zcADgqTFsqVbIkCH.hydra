@@ -1,0 +1,9 @@
+//neon sun storm by ellie pritts
+
+osc(15, 0.2, 1.827)
+	.modulateScale(osc(23.761, 0, 4)
+		.kaleid(2))
+	.repeat(1,1)
+	.modulate(o0, 0.074)
+	.modulateKaleid(shape(2, .1, 1))
+	.out(o0);

@@ -1,0 +1,7 @@
+
+shape(4,.5,.3).color(1,1,0)
+	.mult(osc() .rotate(1,)) 
+   .diff(osc().color(0,1,1))
+	.rotate(0,0) .pixelate(600,600)
+		
+   .out()

@@ -1,0 +1,13 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+voronoi(10, 0.1, 5)
+.kaleid(200)
+.rotate(4, 5,)
+.pixelate(10, 18)
+.color(19, 3, 9)
+.out()
+a.show()
+src(12, 3, () => (a.fft[0]*4))
+.color(5, 4, 9)
+.out()

@@ -1,0 +1,5 @@
+/*nada mas que espacio
+@luzefimero*/
+
+solid([0, 0.513], 0, [1, 0.903].smooth().fast(0.3)).hue(() => a.fft[0]).layer(src(s0).mask(shape([4, 2, 4, 7, 3], 0.4).mult(voronoi(3, 2, 0.768)).repeat(3, [1.972, 1]).modulateRotate(osc(3, 0.3)).scale(2, 0.986))).modulate(osc(2, 0.3)).blend(o0).colorama(0.2).out();
+

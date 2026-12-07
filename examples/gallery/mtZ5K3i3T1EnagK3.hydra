@@ -1,0 +1,45 @@
+a.setBins(10)   //era 6
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/1/1b/2018_Gaza_border_protest_XXIII.webm")
+p1 = new P5()
+textArray = ["PEACE&LOVE", "FREE GAZA", "NO WAR", "STOP", "GENOCIDIO","Global Sumud Flotilla"]
+
+
+
+
+p1.draw = () => {
+ if (p1.mouseIsPressed){
+ p1.fill((p1.random(0),p1.random(20),p1.random(0)));
+ } else {
+  p1.fill(p1.random(255),0,0);
+  }
+  p1.clear()
+  index = Math.floor(time%textArray.length)
+  p1.textSize(180)
+  p1.stroke(0,0,0);
+  p1.strokeWeight(7.5)
+  p1.textFont('Courier');
+  p1.text(textArray[index],p1.mouseX,p1.mouseY)
+}
+
+s1.init({src: p1.canvas})
+src(s0)
+//noise(18)
+ .scale(.51)
+ 
+ .mask(shape(400, 1, 2.125))
+ .modulateScale(osc(6, 0.125, 0.05))
+  //.mult(osc(20, 0.05, 2.4))//.kaleid(50), 0.25)
+ .modulate(osc(1),()=>a.fft[3])//.colorama(1.54)
+  .modulate(noise(1),()=>a.fft[15]).color(2,1.21,.8)
+  .scale(1.75, 0.65, 0.5)
+ // .modulate(noise(0.5))
+.layer(src(s1).repeat(2,8).scrollX([-0.12,0.2]).rotate(.1,.1))
+.layer(src(s1).scrollX([-0.12,0.2].smooth(1.51)).color(5,5,5))
+ // .saturate(6)
+.add(shape(99).color(0,0,0).scale(()=>a.fft[3]))
+
+ //.posterize(40, 0.2)
+// .scale(.471)
+//.kaleid(50)
+  .out();
+

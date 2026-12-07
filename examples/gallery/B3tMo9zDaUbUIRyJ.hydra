@@ -1,0 +1,22 @@
+// Page Turner By Justin Kuhn
+
+
+p1 = new P5({mode: 'WEBGL'})
+s0.init({src: p1.canvas})
+p1.hide()
+shape(4, 0.6, 0.1)
+  .blend(osc(15,0,0.3).color(1,0.5,1), 0.3).modulateRotate(
+  osc(3,0.1, 0),[0.7, 0.8, 0.9].smooth()
+)
+  .layer(src(s0).luma(0.4), 1)
+  .out(o0)
+hc = document.querySelector('#hydra-canvas')
+hg = p1.createGraphics(hc.width, hc.height)
+p1.draw = () => {
+    p1.background(0, 0, 0, 0)
+  	ct = hg.drawingContext;
+    ct.drawImage(hc, 0, 0, hg.width, hg.height)
+    p1.texture(hg)
+    p1.rotateY(time/6)
+    p1.box(innerHeight/1.6)
+}

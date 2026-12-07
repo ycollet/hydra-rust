@@ -1,0 +1,73 @@
+
+const { datamosh } = await import("https://emptyfla.sh/hydra-datamosh/datamosh.js")
+
+
+await loadScript("https://cdn.statically.io/gh/ymaltsman/Hydra-FCS/3449358/HydraFCS.js")
+
+
+await loadScript("https://cdn.statically.io/gh/ymaltsman/Hydra-FCS/3449358/HydraFCS.js")
+
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-fractals.js")
+
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-fractals.js")
+
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-cond.js")
+
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-cond.js")
+
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-noise.js")
+
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-noise.js")
+
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-noise.js")
+
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-pattern.js")
+
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-color.js")
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-color.js")
+
+osc(3, 0.5, 1)
+	.rotate(() => -0.17 * time)
+	.colreflect(osc(12, 0.23, 1)
+		.rotate(() => 0.1 * time), 0.3)
+	.out(o0)
+render(o0)
+s0.initImage("https://i.postimg.cc/TPb625Sd/Untitled27-20260623143811.jpg")
+
+src(s0)
+  .contrast(2.1)
+  .saturate(3.2)
+  .brightness(0.05)
+  .color(1.4,0.8,1.9)
+  .modulate(noise(10,0.08),0.03)
+  .modulateRotate(noise(3),0.02)
+  .blend(
+    src(s0)
+      .scrollX(0.002)
+      .color(0.8,1.2,1.8),
+    0.25
+  )
+  .colorama(0.02)
+  .out()
+
+
+
+
+
+
+
+
+
+
+

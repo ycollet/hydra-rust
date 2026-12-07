@@ -1,0 +1,8 @@
+
+ 
+osc(8)
+  .modulate(noise(6), 0.05)
+  .modulateRepeat(osc(2).modulate(osc().rotate()))
+  .diff(o0)
+  .brightness(() => 0.1 + 0.8 * a.fft[3])
+  .out()

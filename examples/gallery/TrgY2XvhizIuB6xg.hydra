@@ -1,0 +1,15 @@
+
+//@ferdoropeza 
+
+osc([2],0.5,3)
+.repeat(20,20)
+.modulateRotate(solid())
+.diff(osc(2,0.1,2.1).pixelate(8,8).scrollY(0.002,0.02).scrollX(-0.01,0.01))
+.kaleid(3)
+.scale([1.01,0.4].smooth())
+.luma()
+.scrollX(-0.001)
+.modulate(o0,0.009)
+.blend(o0,0.6)
+.add(o0,0.03)
+.out()

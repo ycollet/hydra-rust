@@ -1,0 +1,17 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Travel
+
+shape(3,.2,0).rotate(47.646).scale(1,.75,.75)
+.scrollX(0,1).modulateScrollY(osc(4),-0.6).scale(.1)
+.layer(shape(3,.2,0,0.3).rotate(47.646).scale(1,.75,.75)
+      .mask(noise(99,0.9).kaleid(5)
+            .color((()=>Math.sin(time/1)+3),(()=>Math.sin(time/2)+3),(()=>Math.sin(time/3)+3))
+            .mult(o0,0.3))
+      .invert(.59).posterize(8,4).luma(0.25).thresh(0.5).colorama(0.00625)
+      .scrollX(0,1).modulateScrollY(osc(4),-0.6).scale(.1)
+      .mult(o0,0.2).add(o0,0.4))
+.color((()=>Math.sin(time/1)+3),(()=>Math.sin(time/2)+3),(()=>Math.sin(time/3)+3))
+.pixelate(256,256)
+.blend(o0)
+.rotate(0,0.05)
+.out()

@@ -1,0 +1,34 @@
+
+ 
+// activar audio
+a.show()
+a.setBins(4)
+a.setSmooth(0.85)
+
+noise(10,0.1)
+  .pixelate(
+    () => 200 + a.fft[3]*800,   // graves → tamaño de pixel
+    () => 50 + a.fft[1]*800     // medios → distorsión vertical
+  )
+  .color(
+    () => 0.5 + a.fft[2]*1.5,   // agudos → color
+    () => 1 + a.fft[1]*50,
+    () => 5 + a.fft[0]*10
+  )
+  .modulateKaleid(
+    osc(11,0.1,0.1),
+    () => 10 + a.fft[1]*100     // agudos → fragmentación
+  )
+  .modulate(
+    noise(5,0.5),
+    () => a.fft[1]*0.5          // medios → interferencia
+  )
+  .mult(
+    solid(
+      () => 1,
+      () => 1 - a.fft[0]*0.5,
+      () => 0.5 + a.fft[2]
+    )
+  )
+  .scale(() => 1 + a.fft[0]*0.2) // pulso general
+  .out()

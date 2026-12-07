@@ -1,0 +1,17 @@
+//@ursocelta
+//cloudy dream_*+.
+
+solid(0.3,0.7,1)
+
+.add(noise(3).modulateScale(shape(60).repeatX(2).repeatY(osc).modulateScale(voronoi(20)).scrollX(0, .015)
+.scrollY(0, .012).pixelate(300,300).scale(2)
+)
+     .mult(
+voronoi([1,2,3]).pixelate(300,300))
+)
+
+  .posterize(67,.2).pixelate(100,200)
+
+//~
+
+.out(o0)

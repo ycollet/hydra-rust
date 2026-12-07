@@ -1,0 +1,7 @@
+shape(4,0.9)
+  .mult(osc(20,0.5,1))
+  .modulatePixelate(osc(10), 100).colorama().rotate(2,2)
+  .out(o0)
+
+voronoi(3,5).colorama().layer(shape(3).modulatePixelate(5).mult(o0).out(o1))
+render(o1)

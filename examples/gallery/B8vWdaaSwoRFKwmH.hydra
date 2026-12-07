@@ -1,0 +1,13 @@
+// Monochrome Sea
+// by Jonathan Wohl
+
+voronoi(400,1)
+  .luma(0.6).add(shape(5,1).luma(6))
+  .modulate(osc(-600,2).modulate(osc(-100,0).luma(50)))
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+  .out()

@@ -1,0 +1,33 @@
+await loadScript("https://cdn.jsdelivr.net/npm/p5.glitch@latest/p5.glitch.js") //loads p5glitch library in Hydra
+
+//generate a variable for glitch 
+let glitch;
+
+p = new P5() //load p5 in Hydra
+glitch = new Glitch(p); //loads glitch lib. It's important to link p5's variable here (p).
+//load any URL's image here
+p.loadImage('https://th.bing.com/th?id=OIF.srELlvgQtUCg0f9sZ%2bs9fA&w=293&h=180&c=7&r=0&o=5&pid=1.7', function(im) {
+glitch.loadImage(im);
+});
+
+//this should be load before p5's draw function
+glitch.loadType('jpg'); //define type of glitch file
+glitch.loadQuality(10); //define glitch quality, the less quality, more glitches
+p.imageMode(p.CENTER);
+
+p.draw = () => {
+	p.clear();
+	glitch.resetBytes(); 
+	glitch.replaceBytes(1, 1); 
+	glitch.randomBytes(50);
+	glitch.limitBytes(0.1);
+	glitch.buildImage();
+	p.image(glitch.image, p.width/50,p.height/1000000)
+}
+//hide p5's canvas
+p.hide();
+
+//load p5 source to use it in Hydra
+s0.init({src: p.canvas}) 
+
+osc(10).layer(src(s0).modulate(noise(1000000))).out()

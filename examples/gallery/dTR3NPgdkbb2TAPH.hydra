@@ -1,0 +1,18 @@
+(async() => {
+    
+ 
+ // Color Delusion
+ //@parraga_felipe
+
+
+osc(2).blend(osc(1)).rotate(3)
+.color(4,7)
+.colorama(0.9)
+.saturate(4)
+.scale(1.2)
+.modulatePixelate(noise(200,0.5),0.4)
+.modulateKaleid(osc(4,0.2,0),5)
+.brightness(0.04)
+.contrast(1.2)
+.out()
+})().catch(err=>log(err.message,"log-error"))

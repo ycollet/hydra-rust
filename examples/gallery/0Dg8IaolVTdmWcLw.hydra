@@ -1,0 +1,24 @@
+//Fantastic Planet
+b = ()=>a.fft[0]
+m = ()=>a.fft[2]
+h = ()=>a.fft[3]
+osc(24,0)
+  .rotate(1.6)
+  .modulateScrollY(osc(6.25),b,b)
+  .out(o0)
+osc(48,0)
+  .rotate(1.6)
+  .modulateScrollY(osc(24),h,m)
+  .color(1,1,1)
+  .luma(0.8)
+  .out(o1)
+shape(100,0.5,0.0001)
+  .color(0.9,0.9,1)
+  .mult(o1,0.9)
+  .luma(0)
+  .out(o2)
+noise(200)
+  .mask(o0)
+  .layer(o2)
+  .out(o3)
+render(o3)

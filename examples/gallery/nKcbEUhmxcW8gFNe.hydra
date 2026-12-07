@@ -1,0 +1,29 @@
+
+ 
+p1 = new P5()
+
+p1.frameRate(2	);
+
+textArray= ["quien desea","pero no obra","engendra", "peste",
+"el sueño de la razón", "engendra", "monstruos", "engendro",
+"engendro"]
+textFontArray= ['verdana', 'courier', 'arial']
+p1.draw = () =>{
+p1.fill(p1.random(120),p1.random(255),p1.random(255));
+p1.textSize(180);
+p1.stroke(p1.random(255),p1.random(255),p1.random(255))
+p1.strokeWeight(5)
+index = Math.floor(0,05*time%textFontArray.length/20)
+p1.textFont(textFontArray[index]);
+index = Math.floor((p1.random*0,5)*time%textArray.length)
+p1.clear()
+p1.text(textArray[index], p1.mouseY, p1.mouseX);
+
+}
+
+p1.hide()
+
+s0.init({src:p1.canvas})
+
+
+src(s0).add(src(o0).scrollY(10).scale(10),0.9).out()

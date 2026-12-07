@@ -1,0 +1,7 @@
+
+osc([2,24,99].fast(.25), .1, [0,5].fast(.5).smooth())
+.pixelate(8)
+.diff(src(o0).scrollX(.3))
+.rotate(0,.08)
+.kaleid([4,8,2,16])
+.out()

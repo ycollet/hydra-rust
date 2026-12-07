@@ -1,0 +1,20 @@
+slider=n=>solid(1,1,1)
+  .layer(solid(0).mask(shape(4,0.2).scale(1,.02,.9).scrollY(-.3)))
+  .layer(shape(4,0.1,0.1).scale(1,.5,0.2).mask(shape(4,0.2).scale(1,.5,0.2)).scrollY(()=>(-Y[n]-.5)*ymax+ymin))
+  .mask(shape(4).scale(1,.5).scroll(0,-0.3))
+solid().add(shape(999).modulate(osc(1,3).color(()=>Y[0]+.5,0),1)
+           .modulate(osc(2,3).color(0,()=>Y[1]+.5),1))
+  .repeat(()=>(Y[2]+.5)*3+1,()=>(Y[3]+.5)*3+1)
+  .modulateRotate(shape(999,0.1,0.7).mult(osc(1,3).brightness(-.5)),()=>(Y[4]+.5)*6)
+  .layer(slider(0).scrollX(.4)).layer(slider(1).scrollX(.2))
+  .layer(slider(2).scrollX(0))
+  .layer(slider(3).scrollX(-.2)).layer(slider(4).scrollX(-.4))
+  .out()
+
+Y=[-.5,-.5,-.5,-.5,-.5];ymax=-.2;ymin=-.4;moving=undefined;
+XY=e=>[e.clientX/window.innerWidth,e.clientY/window.innerHeight]
+window.addEventListener('mousedown', e => {[xx,yy]=XY(e);if(0.5-yy<ymax&&0.5-yy>ymin){
+  moving=Math.floor(xx*5);if(moving>=0){x=xx;y=yy;Y[moving]=-((Math.max(Math.min(0.5-y,ymax),ymin)-ymin)/ymax+.5)}}});
+window.addEventListener('mousemove', e => {if (moving>=0) {[x,y]=XY(e);
+              Y[moving]=-((Math.max(Math.min(0.5-y,ymax),ymin)-ymin)/ymax+.5)}});
+window.addEventListener('mouseup', e => { moving = undefined });

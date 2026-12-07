@@ -1,0 +1,16 @@
+(async() => {
+    
+
+//lucasysucomputadora
+//polydimentional
+//lucasysucomputadora.github.io/lysuc-web/
+
+osc(60,0.0,2).kaleid(6)
+  .brightness([-1,1].smooth().fast(0.06))
+	.contrast(2)
+	.mask(osc(30,-0.0,0.5).contrast(12).kaleid(6))
+	.mask(shape(3,0.75,0.001).repeat())
+	.layer(gradient(0).luma(0.4).rotate().hue(0.5).pixelate())
+	.blend(src(o0).scale(0.9).repeat(),0.75).scale(1)
+  .out()
+})().catch(err=>log(err.message,"log-error"))

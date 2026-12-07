@@ -1,0 +1,4 @@
+osc(10,0.2,1.5)
+.pixelate(100,7).modulate(voronoi(10,3,4))
+.kaleid(24).modulate(osc(4,.5,0))
+.rotate(1,.2).out()

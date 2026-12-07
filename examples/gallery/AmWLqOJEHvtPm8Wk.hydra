@@ -1,0 +1,4 @@
+voronoi()
+  .add(noise(0.5,0.5)
+        .blend(gradient(0.5)))
+  .scale(0.1).rotate(0.5,0.05).color(0.8,0,0.4).out(o0);

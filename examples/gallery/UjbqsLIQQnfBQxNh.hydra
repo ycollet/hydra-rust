@@ -1,0 +1,6 @@
+s0.initCam();
+src(s0)
+	.kaleid(1.091)
+	.posterize([1, 5.536, 5.99, 50.966], 0.5)
+	.out(o0)
+	.out();

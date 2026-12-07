@@ -1,0 +1,23 @@
+//This is supposed to be a star. Mom I'm drunk, I don't know what I'm doing
+
+
+osc(1, 2, 30)
+.brightness(4)
+.contrast()
+.mask(shape(2))
+.scale(()=>Math.cos(time))
+.kaleid(0.9).kaleid(5)
+.modulateRotate(src(o0),2,()=>(time))
+.modulateRepeat(osc(1))
+.mask(noise(10))
+.pixelate(300,300)
+.kaleid(50)
+.rotate(1,0.1)
+  .out()
+
+
+
+
+
+
+

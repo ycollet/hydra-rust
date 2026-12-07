@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initImage(NaN);
+src(s0)
+	.scrollX([0.078, -0.06, 0.203, 0.0035].fast(1)
+		.smooth(), 0.124)
+	.sub(o0)
+	.scale(0.956, .999)
+	.out(o0);

@@ -1,0 +1,16 @@
+
+hush()
+
+osc(10,0.1, () => Math.sin(time/10))
+.kaleid(60)
+.scale(1,window.innerHeight/window.innerWidth)
+.modulateScale(voronoi(25,0.4,5).scale(40))
+.diff(shape(3).modulateRotate(noise(0.25,2)))
+.mult(solid([0.7,0].smooth().fast(0.3),0,[0,1].smooth()))
+.layer(shape(3).luma(0.2).mult(osc(10,0.1, () => Math.sin(time/10))
+.kaleid(60)
+.scale(1,window.innerHeight/window.innerWidth)
+.modulateScale(voronoi(25,0.4,5).mult(solid([1,0].smooth().fast(0.3),-1,[0,1].smooth())).scale(40))).modulateRotate(noise(0.25,2)))
+.blend(src(o0), 0.99)
+.modulateScale(src(o0),0.03)
+.out()

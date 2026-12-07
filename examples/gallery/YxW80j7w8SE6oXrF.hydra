@@ -1,0 +1,19 @@
+(async() => {
+    //ChromaTempus
+
+speed=1.2
+shape(99,.15,.5).color(0,1,2)
+
+.diff( shape(240,5,0).scrollX(.5).rotate( ()=>time/1 ).color(1,0,.75) )
+.diff( shape(99,4,.002).scrollX(.10).rotate( ()=>time/2.3 ).color(1,0,.75) )
+.diff( shape(99,3,.002).scrollX(.15).rotate( ()=>time/3.2 ).color(1,0,.75) )
+.diff( shape(99,.42,.002).scrollX(.20).rotate( ()=>time/2 ).color(1,0,.75) )
+.diff( shape(99,.31,.002).scrollX(.25).rotate( ()=>time/1.2 ).color(1,0,.75) )
+
+.modulateScale(
+  shape(240,.5,0).scrollX(.05).rotate( ()=>time/1 )
+  , ()=>(Math.sin(time/3)*.25)+.32 )
+
+.scale(1.6,.6,1)
+.out()
+})().catch(err=>log(err.message,"log-error"))

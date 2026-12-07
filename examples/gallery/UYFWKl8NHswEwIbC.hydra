@@ -1,0 +1,21 @@
+// 5) Sorting vertical (bandas) + descomposición espacial (animado, controlado)
+function InitImage(url){ s0.initImage(url) }
+InitImage('https://d2w9rnfcy7mm78.cloudfront.net/43130395/original_e311d63682392bb69c427ec5fdb5f5af.png?1769737491?bc=0')
+
+src(s0)
+.modulate(
+  src(s0)
+    .luma(() => 0.5 + 0.06*Math.sin(time*0.11))
+    .thresh(() => 0.6 + 0.04*Math.cos(time*0.17), 0.18)
+    .pixelate(
+      () => 5 + 3*(0.5+0.5*Math.sin(time*0.2)),
+      () => 180 + 90*(0.5+0.5*Math.cos(time*0.18))
+    ),
+  () => 0.01 + 0.008*(0.5+0.5*Math.sin(time*0.16))
+)
+.scrollY(() => 0.0003 + 0.0005*Math.sin(time*0.25))
+.blend(src(o0).scale(() => 1.003 + 0.002*Math.cos(time*0.2)), () => 0.08 + 0.06*(0.5+0.5*Math.sin(time*0.22)))
+.colorama(() => 0.004 + 0.003*(0.5+0.5*Math.sin(time*0.13)))
+.out(o0)
+
+

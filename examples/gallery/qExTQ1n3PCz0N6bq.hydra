@@ -1,0 +1,22 @@
+//@plantasia111
+noise(2)
+  .color(0.1, 0.9, 0.3)
+  .hue(0.33)
+  .add(noise(3)
+      .color(0.3, 0.3, 0.9)
+      .brightness(0.7)
+      .modulateRotate(osc(2)
+                      .scale(0.1)))
+  .rotate(0.3)
+  .out(o0)
+
+src(o0)
+  .repeat([3, 4, 2].smooth(0.9))
+  .pixelate(200, 100)
+  .scrollY(() => Math.sin((time / 16) * 6.28))
+  .modulateScale(src(o0)
+                 .thresh(0.3, 0.4))
+  .thresh(0.7, 0.9)
+  .out(o1)
+
+render(o1);

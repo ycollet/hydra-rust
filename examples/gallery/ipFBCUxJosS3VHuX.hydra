@@ -1,0 +1,16 @@
+
+ 
+osc(60, 0.1, () => Math.sin(time) * 39)
+      .saturate(3)
+      .kaleid(100)
+  
+  .modulate(o0, 0.5)
+  .add(o0, 01)
+  .scrollY(-0.01)
+  .scale(0.99)
+.color(4,0.4,0.9)
+  .modulate(voronoi(8, 1), 0.02)
+  .luma(0.6)
+  .out(o0)
+
+speed = 0.1

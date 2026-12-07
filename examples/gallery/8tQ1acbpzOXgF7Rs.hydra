@@ -1,0 +1,4 @@
+
+voronoi(0.20,0.90,0.80)//voronoi es una de las muchas fuentes que se pueden usar en hydra 
+  .color(0)//la funcion color determina el color de la fuente segun el valor de RGB que significa red, green y blue
+  .out()

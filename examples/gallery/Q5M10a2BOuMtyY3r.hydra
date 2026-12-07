@@ -1,0 +1,27 @@
+noise(2, 0.2, 5)
+  .rotate(5, () => time * 0.00002)
+  .modulate(noise(1, 0.09),0.9999)
+  .scale(1, 2, 6)
+.color(0.2, 0.5, 1.0)
+  .contrast(1.5)
+  .brightness(0.1)
+.luma(0, 0)       
+  .invert()
+.out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

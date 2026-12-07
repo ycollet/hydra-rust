@@ -1,0 +1,92 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// --- STEP 1: ENABLE AUDIO & TEXTURE ---
+a.show()
+a.setBins(6)
+a.setSmooth(0.85) // Slightly faster reaction for the glitch effects
+// Create the Text Texture
+p1 = document.createElement('canvas')
+p1.width = 1024
+p1.height = 256
+ctx = p1.getContext('2d')
+ctx.fillStyle = "black" 
+ctx.fillRect(0, 0, 1024, 256)
+ctx.fillStyle = "white" 
+ctx.font = "bold 48px Arial" 
+ctx.textAlign = "center"
+ctx.textBaseline = "middle"
+ctx.fillText("NIMAŠ IZBIRE", 512, 128) 
+s1.init({src: p1, dynamic: false}) 
+// --- STEP 2: INITIALIZE CAMERA ---
+s0.initCam()
+// --- STEP 3: DEFINE THE "K" ---
+setFunction({
+  name: 'drawK',
+  type: 'src',
+  inputs: [],
+  glsl: `
+    vec2 uv = _st - 0.5;
+    float stem = step(abs(uv.x + 0.15), 0.06) * step(abs(uv.y), 0.35);
+    float arm1 = step(abs(uv.x - uv.y + 0.1), 0.06) * step(0.0, uv.y) * step(uv.x, 0.25) * step(-0.1, uv.x);
+    float arm2 = step(abs(uv.x + uv.y + 0.1), 0.06) * step(uv.y, 0.0) * step(uv.x, 0.25) * step(-0.1, uv.x);
+    float k = stem + arm1 + arm2;
+    return vec4(vec3(k), k); 
+  `
+})
+// --- STEP 4: BACKGROUND BUFFER (o1) ---
+src(s0)
+  .saturate(2)
+  // AUDIO EFFECT 1: LIQUID DISTORTION
+  // The noise amount is controlled by audio (a.fft[0]). 
+  // 0.05 is the base wobble, adding (a.fft[0]*0.5) makes it MELT when loud.
+  .modulate(noise(3), () => 0.05 + (a.fft[0] * 0.5)) 
+  .blend(o1, 0.9)
+  // Removed the brightness flash, kept stable brightness
+  .brightness(0.0) 
+  .out(o1)
+// --- STEP 5: FINAL COMPOSITION (o0) ---
+src(o1) 
+  // --- ADDING GRAPHICS ---
+  .add(
+    // THE RED K (Audio Glitch)
+    drawK()
+      .color(1, 0, 0, 0.6) 
+      // AUDIO EFFECT 2: SHREDDING
+      // When loud, this modulators shreds the pixels of the K horizontally
+      .modulateScale(noise(50, 0), () => a.fft[0] * 0.5) 
+      // It also pulses in size slightly
+      .scale(() => 1 + (a.fft[0] * 0.2)) 
+  )
+  .add(
+    // SHOOTING TARGETS
+    shape(100, 0.15, 0.01)
+      .add(shape(100, 0.08, 0.01))
+      .add(shape(4, 0.25, 0.01))
+      .add(shape(4, 0.25, 0.01).rotate(Math.PI/2))
+      .color(1, 0, 0, 0.4) 
+      .repeat(3, 3)
+      .modulate(noise(5), 0.1)
+      .scroll(() => time * 0.05, () => time * 0.02)
+  )
+  .add(
+    // GHOSTS
+    shape(100, 0.2, 0.2)
+      .modulate(noise(4, 0.5), 0.4)
+      .color(1, 0, 0, 0.3) 
+      .scroll(() => time * -0.03, () => time * 0.04)
+  )
+  // --- LAYER THE TEXT STRIP ---
+  .layer(
+    src(s1)
+       .luma(0.45, 0.12) 
+       .color(1, 0, 0, 0.5) 
+       .scrollX(() => (time * 0.15) % 1) 
+       .scale(0.8) 
+       .mask(shape(4, 1, 0).scale(1, 20, 0.15)) 
+       .add(
+          shape(4, 1, 0).scale(1, 20, 0.15).color(0,0,0, 0.7)
+       )
+       .scrollY(() => Math.floor(time * 0.5) * 0.5 - 0.25)
+  )
+  .out(o0)

@@ -1,0 +1,6 @@
+
+osc(5,-.59,-25)
+.rotate(60)
+.modulateScale(noise(3,-.23))
+
+.out()

@@ -1,0 +1,10 @@
+// liquid show @Eph3mme
+
+osc(10, 0.01, 1.4)
+	.rotate(0, 0.1)
+	.mult(osc(10, 0.1).modulate(osc(10).rotate(0, -0.1), 1))
+.color(1.04,0, -1.1)
+ .modulate(osc(0.2,5,1))
+  .modulateScale(osc(100))
+  .modulateKaleid(osc(50),1,1)
+  .out(o0)//

@@ -1,0 +1,18 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+//Another safe space
+//mórbido
+//Based on
+// Aqautic blubs
+// By Khoparzi
+
+osc(2,3,7).colorama()
+.diff(noise(30), ()=>Math.sin(time+1))
+.modulateRotate(src(o0).rotate(1, -0.52), 0.2)
+.mult(shape(01), 0.9)
+.repeat(5,5,30,4).mult(shape(6).invert([0,1]).scale(()=>Math.sin(time+2)), 0.75).rotate(1, 0.2)
+.add(src(o0).rotate(1, -0.2), 0.2)
+.out()

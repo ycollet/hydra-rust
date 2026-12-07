@@ -1,0 +1,5 @@
+//xas abra
+
+noise(() => (a.fft[0]*10),0.1)
+  .modulateKaleid(osc(0.1,0.1,0.1))
+  .out(o0)

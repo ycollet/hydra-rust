@@ -1,0 +1,11 @@
+setResolution(window.innerWidth/2,window.innerHeight/2)
+
+src(o0)
+.modulate(solid()
+.layer(gradient().brightness(-.5).rotate(Math.PI/2))
+.layer(gradient().brightness(-.5).rotate(Math.PI/-2).mask(shape(4,1,0)).scale(.5))
+.layer(gradient().brightness(-.5).rotate(Math.PI/2).mask(shape(4,1,0)).scale(.25))
+.layer(gradient().brightness(-.5).rotate(Math.PI/-2).mask(shape(4,1,0)).scale(.125))
+.color(1/width,1/height),2)
+.layer(shape(4,1,0).scale(.25,1,1,0,0).repeat(width/4,height/4).mask(noise(3,.1).thresh(.5,0)))
+.out()

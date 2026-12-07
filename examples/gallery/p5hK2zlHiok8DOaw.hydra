@@ -1,0 +1,30 @@
+//discord icon visualizer
+
+setFunction({
+  name:'rounded', //rounded square function
+  type:'src',
+  inputs: [{name:'sz',type:'float',default:.2}, //size
+           {name:'rd',type:'float',default:0}, //rounding
+           {name:'smooth',type:'float',default:0}], //smoothness
+  glsl:`
+  	sz /= 2.; rd *= sz; rd += 0.000001; smooth += 0.000001;
+    vec2 size = vec2(sz);
+    float sq = length(max(abs(_st-0.5)-sz+rd,0.0))-rd;
+    return vec4(vec3(smoothstep(0.,-smooth,sq)),1.);`
+}) // u can ignore this ↑↑↑
+
+//your sketch goes here, just don't use o3!
+osc(20)
+	.out()
+
+//icon simulator:
+iconsz = 1/4 //try your icon in different sizes
+solid(.13,.13,.15)
+	.layer(
+  		src(o0).scale(iconsz)
+  		.mask(rounded(iconsz,[.6,.6,.6,1,1,1].smooth().fast(2),.005))
+  	)
+  	.out(o3)
+render(o3)
+
+//sketch an icon ! -ritchse

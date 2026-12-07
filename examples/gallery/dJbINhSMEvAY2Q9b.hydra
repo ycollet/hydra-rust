@@ -1,0 +1,55 @@
+// Pulso cósmico - muy sensible al volumen
+osc(10, 0.1, 1)
+  .color(0.6 + a.fft[1]*0.8, 0.2 + a.fft[2]*0.8, 0.8 - a.fft[3]*0.6)
+  .modulate(noise(3, 0.2 + a.fft[0]*2), 0.4 + a.fft[1]*1.5)
+  .rotate( time * 0.1 + a.fft[2]*0.5 )
+  .scale(1 + a.fft[0]*0.8)
+  .out(o1)
+
+// Flores fractales - formas que florecen con la voz
+shape(6, 0.4 + a.fft[1]*0.6)
+  .repeat(3,3)
+  .modulate(osc(20, 0.05 + a.fft[2]*0.2), 0.2 + a.fft[0]*1.2)
+  .color( a.fft[1]*1.2, 0.7 - a.fft[2]*0.6, 1 - a.fft[0]*0.8 )
+  .rotate(0.2 * time + a.fft[1]*0.6)
+  .out(o2)
+
+// Ríos neon - líneas que fluyen y saltan con los graves
+voronoi(10 + a.fft[0]*80, 0.4)
+  .thresh(0.45 + a.fft[1]*0.3)
+  .diff(osc(30, 0.1))
+  .color( 1 - a.fft[2], 0.2 + a.fft[0]*1.5, 0.1 + a.fft[1]*0.9 )
+  .modulate(noise(2, 0.15 + a.fft[3]*0.8), 0.6)
+  .out(o3)
+
+a.setBins(5) // amount of bins (bands) to separate the audio spectrum
+
+noise(2)
+	.modulate(o0,()=>a.fft[1]*.5) // listening to the 2nd band
+	.out()
+
+a.setSmooth(.8) // audio reactivity smoothness from 0 to 1, uses linear interpolation
+a.setScale(8)    // loudness upper limit (maps to 0)
+a.setCutoff(0.1)   // loudness from which to start listening to (maps to 0)
+
+a.show() 
+
+render(o0)
+
+a.setSmooth(.8) 
+a.setScale(10)    
+a.setCutoff(1.1) 
+a.show() 
+
+osc (03,67,.03).diff(o3,8).out(o1)
+
+voronoi(10,1,5).brightness(()=>Math.random()*0.15)
+  .modulatePixelate(noise(25,0.5),100)
+  .out(o3)
+
+noise(1)
+.kaleid (450)
+.repeat(5,3)
+.rotate (50,100)
+.out(o3)
+render (o3)

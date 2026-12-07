@@ -1,0 +1,55 @@
+
+ 
+ // brekoutthemmmattrixxs
+ // poisone444
+hush()
+
+s0.initCam()
+src(s0).out(o0)
+
+// memory ghost (delayed self)
+src(o0)
+  .scale(1.01)
+  .scroll(0, () => Math.sin(time * 0.2) * 0.002)
+  .out(o1)
+
+src(s0)
+  // cyberpunk contrast
+  .contrast(3.4)
+  .brightness(0.08)
+  .saturate(2.2)
+
+  // MATRIX GREEN WASH
+  .color(
+    0.2,
+    () => 0.8 + Math.sin(time * 0.5) * 0.2,
+    0.2
+  )
+
+  // digital code drift
+  .scrollY(() => time * 0.03)
+  .repeat(1, 2)
+
+  // ghost echo (you leaving your shell)
+  .add(
+    src(o1).color(0.2, 1, 0.2),
+    0.6
+  )
+
+  // shell cracking (edges emerge)
+  .thresh(0.4, 0.2)
+  .diff(src(o0).scale(1.02))
+
+  // BREAKOUT MELT
+  .modulateScale(
+    src(o0),
+    () => 0.12 + Math.sin(time * 0.4) * 0.08
+  )
+
+  // glitch hardening
+  .posterize(3, 0.7)
+
+  // keep body visible
+  .add(src(s0), 0.25)
+
+  .out()

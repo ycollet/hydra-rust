@@ -1,0 +1,14 @@
+s0.initImage("https://bild.glitches.me/images/2022/11/10/2022-11-05-IMG_4442.md.jpg")
+src(o1).colorama(.002)
+  .modulate(
+  osc(Math.PI*2,0,Math.PI/2).modulate(solid(1),.123)
+  .pixelate(4).brightness(-.5)
+  .mask(osc(Math.PI*8,0,Math.PI/2).r().thresh(.3,0))
+  .modulate(noise(5,.1).pixelate(32,32).sub(gradient()),1)
+  ,.05)
+.layer(src(s0).scale(.35,1,1.35).rotate(Math.PI/4+.05).mask(shape(4,.25,0)))
+.out(o1)
+
+solid().layer(
+  src(o1)).out()
+

@@ -1,0 +1,6 @@
+// Danza de fuego
+// by chigüire
+// https://instagram.com/chigui.re
+
+noise().modulate(osc()).kaleid(6).rotate(()=>(time*0.25)).out(o1)
+osc(30, 0.2, 2).modulate(noise(10, 0.1).kaleid()).modulate(o1).mult(o1).modulate(o0, 0.015).add(o0,0.5).modulate(noise(0.1).modulate(osc(20))).out()

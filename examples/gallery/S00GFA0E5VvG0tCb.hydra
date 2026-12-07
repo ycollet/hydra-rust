@@ -1,0 +1,11 @@
+p1 = new P5()
+p1.clear();
+p1.textSize(400);
+p1.fill(231,98,240);
+p1.textFont('helvetica');
+p1.text('LÍQUIDO', p1.displayWidth/10, p1.displayHeight/4+350);
+p1.hide();
+s0.init({src:p1.canvas})
+
+noise(1,0.02).color(94,237,88).blend(noise(2,0.08).contrast(80).rotate(90)).color(94,237,88).modulate(noise(1,0.02))
+  .layer(src(s0).mult(osc(50,0.2,5).modulate(noise(()=>mouse.x*0.004,0.2))).modulate(noise(1.5,0.05))).out()

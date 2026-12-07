@@ -1,0 +1,7 @@
+HydraVertex = await import('https://cdn.jsdelivr.net/npm/@jamiefaye/hydra-synth-vertex/dist/hydra-synth.es.js')
+
+console.log(HydraVertex)
+
+h = new HydraVertex.Hydra({ canvas: hydraSynth.canvas })
+
+osc(20).out()

@@ -1,0 +1,19 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initCam();
+
+
+src(s0)
+  //.modulateRotate(o1)
+  .modulateScale(
+  noise(4)
+  .scale(5)
+  , -1)
+//  .kaleid()
+//  .repeat(2)
+//.colorama()
+.color(-1,1)
+  .contrast(2)
+  .out()

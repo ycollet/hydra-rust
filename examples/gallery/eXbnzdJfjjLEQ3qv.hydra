@@ -1,0 +1,5 @@
+a.setCutoff(6)
+m = a.fft[0]
+
+osc(10, -0.5, 1).modulate(noise(7, -0.2),0.2).pixelate().kaleid(20).rotate(()=>Math.sin(time)).out(o0)
+src(o0).modulate(voronoi(12,3,m*10)).out()

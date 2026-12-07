@@ -1,0 +1,55 @@
+await loadScript("https://unpkg.com/three@0.97.0/build/three.js") 
+
+scene = new THREE.Scene()
+camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000)
+
+renderer = new THREE.WebGLRenderer()
+renderer.setSize(width, height)
+geometry = new THREE.BoxGeometry()
+material = new THREE.MeshBasicMaterial({color: 0x00ff00})
+material2 = new THREE.MeshBasicMaterial({color: 0x0000ff})
+cube = new THREE.Mesh(geometry, material);
+var groups = []
+for(let j = -5; j < 5; j+=Math.random()*3){
+for(var i = -10; i < 10; i += 0.1){
+    material = new THREE.MeshBasicMaterial({color:new THREE.Color( Math.random(), 0.8, 0 )})
+    material2 = new THREE.MeshBasicMaterial({color: new THREE.Color( Math.random(), Math.random(), 0.7 )})
+	var c = new THREE.Mesh(geometry, material);
+  	let d = new THREE.Mesh(geometry, material2);
+  	c.scale.set(0.1,0.1,0.1)
+  	c.position.set(i+j,Math.sin(i)+Math.random()*0.8,Math.cos(i))
+  	c.rotation.y+= j*5*10
+  	d.rotation.z += j*5*10
+  	d.scale.set(0.1,0.1,0.1)
+  	d.position.set(i+j,Math.cos(i),Math.sin(i))
+  	var group = new THREE.Group()
+  	group.add(c)
+  	group.add(d)
+  	groups.push(group);
+}
+  groups.forEach((e,i)=>{
+  	scene.add(e)
+  })
+
+
+
+}
+
+//scene.add(cube)
+camera.position.z = 3
+
+// 'update' is a reserved function that will be run every time the main hydra rendering context is updated
+update = () => {
+  //cube.rotation.x += 0.01;
+  //cube.rotation.y += 0.01;
+  groups.forEach((e,i)=>{
+  	e.rotation.x += 0.00001*i;
+  
+  })
+  
+  renderer.render( scene, camera );
+}
+
+s0.init({ src: renderer.domElement })
+
+src(s0).modulate(noise(1.3)).out()

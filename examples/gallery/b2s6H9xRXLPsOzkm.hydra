@@ -1,0 +1,6 @@
+gradient([1,2,4])
+  .out(o0) // el out es lo que utilizamos para mostrar una imagen  
+osc(10,0,1) // son variacio0nes de  un medio o sistema en un periodo de tiempo 
+  .saturate( () => Math.sin(time) * 10 ) // es la saturacion de un matiz especifico 
+  .out(o0) // el out es lo que utilizamos para mostrar una imagen  
+

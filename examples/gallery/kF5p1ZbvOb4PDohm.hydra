@@ -1,0 +1,14 @@
+(async() => {
+    // by Kavita Gonsalves
+// http://www.kavitagonsalves.com
+
+s0.initCam()
+src(s0)
+  .kaleid()
+.rotate(1,1)
+  .colorama(0.1)
+.pixelate(1000,1000)
+  .out(o0)
+
+
+})().catch(err=>log(err.message,"log-error"))

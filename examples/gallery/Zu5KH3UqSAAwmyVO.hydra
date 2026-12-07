@@ -1,0 +1,5 @@
+// by Ivo Barin 
+// https://github.com/ivobarin
+osc().kaleid(50).thresh().blend(o0,0.5)
+  .layer(osc(30,0.1,2).mask(shape(4))).rotate( ({time}) => time%360 )
+  .out(o0)

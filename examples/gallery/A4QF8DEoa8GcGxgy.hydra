@@ -1,0 +1,13 @@
+await loadScript("https://nodegl.glitch.me/function-list.js");
+src(o0)
+	.shift("st.x*cos(time)", "cos(st.x*time)*sin(st.y*time)", "st.y*sin(time)")
+	.oil()
+	.modulatePixelate(src(o0)
+		.scale(1.01), 3, 3)
+	.layer(osc(60, 1 / 8, 300)
+		.modulateSpiral(solid(), 10)
+		.mask(chaos(16)))
+	.invert()
+	.hue("pow(cos(time), 2.0)", "cos(time)*sin(time)", "pow(sin(time), 2.0)")
+	.blend(o0, 19 / 20)
+	.out()

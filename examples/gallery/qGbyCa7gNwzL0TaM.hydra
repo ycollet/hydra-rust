@@ -1,0 +1,12 @@
+
+s0.initCam()
+
+      var a = 1
+      var b = a +0.5
+      var c = a - 0.8
+
+     light= ()=> solid(0,[a,c].smooth(),[a,b,c].fast(0.3).smooth())
+     cam = ()=> src(s0).thresh(0.1)
+
+
+      cam().blend(light()).out(o0)

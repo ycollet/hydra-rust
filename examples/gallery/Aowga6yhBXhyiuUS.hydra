@@ -1,0 +1,15 @@
+
+circle = (base) => base.kaleid(100).mask(shape(100, 0.8)).scale(1, () => innerHeight/innerWidth)
+
+circle(osc(4, 0.08, 0.8)).repeat(3, 3)
+  .diff(circle(osc(1, -0.01, 0.4)).repeat(2, 2).scrollX(0, 0.02).scale(1))
+   .diff(circle(osc(1, -0.01, 0.4)).repeat(2, 2).scrollX(0, -0.02).scale(1))
+  .out()
+
+
+src(o1).scale(1, () => 1.01 - 0.1*mouse.x/innerWidth).diff(o0).mask(shape(4, 0.9)).out(o1)
+
+
+render(o1)
+
+//render(o0)

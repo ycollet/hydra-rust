@@ -1,0 +1,16 @@
+a.show();
+a.setBins(6);
+a.setSmooth(0.5);
+render(o0);
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/f/f9/Governor_of_Florida_Jeb_Bush_at_Southern_Republican_Leadership_Conference%2C_May_2015_by_Michael_Vadon_02.jpg");
+s1.initVideo("https://upload.wikimedia.org/wikipedia/commons/2/29/Liquid_light_show_version_2.webm");
+src(s1)
+.scale([1, 1.5, 1.75, 2, 2.25, 2, 1.75, 1.5].smooth(), 1, 1)
+.rotate(() => time % 10)
+.invert()
+.color(() => a.fft[(0, 1)], () => a.fft[(2, 3)], () => a.fft[(4, 5)])
+.blend(src(s0)
+.scale([0.5, 1, 2, 3, 2, 1].smooth())
+.kaleid([2, 3, 4].smooth())
+.rotate(() => time * -0.5), [0.1, 0.3, 0.5, 0.3, 0.1].smooth())
+.out(o0);

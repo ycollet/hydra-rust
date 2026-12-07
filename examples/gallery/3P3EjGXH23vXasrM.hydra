@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by SERIES
+// IG: https://www.instagram.com/seriesgenerativeworks/
+// X: https://x.com/53I2I35 
+// Mastodon/TOPLAP: https://social.toplap.org/@series
+noise(5, () => a.fft[1] / time)
+  .color(.2,2,() => a.fft[2] * time / 180)
+  .modulate(osc(30).scrollY( () => time))
+  .add(osc(100).scale(() => a.fft[1] * .8))
+  .rotate(90)
+  .out(o0)

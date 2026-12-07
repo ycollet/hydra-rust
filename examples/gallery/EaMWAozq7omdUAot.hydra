@@ -1,0 +1,11 @@
+speed= .35
+
+noise(3,0.1,7)
+.rotate(1,-.1,-.2).mask(shape(7).modulate(osc(2,.2,2),.4).modulateScale(voronoi(2)),.5)
+.scale(.7).repeatX(3,.02).modulate(noise(.2,.2,.2)).modulateRepeatY(src(o0)).rotate(2,.72)
+.modulate(osc(2,.02))
+.add(o0,.3).scrollX(2,.002)
+.blend(o0,.7).shift(.971).colorama(.1)
+.blend(o0,.9)
+.blend(o0)
+  .out(o0)

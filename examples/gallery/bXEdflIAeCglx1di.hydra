@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://thechanceidea.com/hydra.js");
+
+osc(11,.5, 1)
+  .rotate(t(1))
+  .mult(gradient())
+  .modulateScale(voronoi(33).modulateScale(src(o0)))
+  .out()
+

@@ -1,0 +1,9 @@
+(async() => {
+    shape()
+  .modulate(osc()
+            .luma())
+  .invert(({time})=>Math.sin(time*3))
+  .modulatePixelate(shape())
+  .diff(shape(4, 0.2, 0.4))
+  .out()
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,1 @@
+osc(3,0.01,1).hue(0).diff(osc(20,0.01,0.1)).hue(0.6).kaleid(4).repeat(4,4).modulateKaleid(noise().pixelate(4,4)).out()

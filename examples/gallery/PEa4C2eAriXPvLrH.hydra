@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Cellular & Blobular
+// by Mahalia H-R
+// IG: mm_hr_
+
+speed = 0.10
+
+shape(20,0.2,0.3)
+.color(0.10,0.8,50)
+  .rotate(1,2)
+.colarama (0.10, 0.8 , 10)
+.out(o0)
+. diff (voronoi (20))
+. out ()
+

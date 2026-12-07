@@ -1,0 +1,8 @@
+// Psychedelic Vortex
+// Josef Häusel
+// Instagram: jhaeusel
+
+
+time = 1
+osc(5, 1, () =>Math.sin(2)).scrollX(() => mouse.y*0.003,() => mouse.x*0.000001).modulate(noise(2,1).luma(0.1,0.5)).kaleid(() => Math.PI*0.7+ Math.sin(time)).scale(() => 0.5+mouse.x*0.001-Math.sin(time)/3).modulateRotate(noise(() => Math.sin(time)*4, 1)).rotate(100,1).modulate(noise(1,1)).scale(()=>Math.sin(0.5)-.1).out()
+

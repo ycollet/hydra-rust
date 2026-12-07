@@ -1,0 +1,3 @@
+shape(20, .05,1).repeatY(45)
+.modulateRotate(osc(2,.05,0),2)
+.out()

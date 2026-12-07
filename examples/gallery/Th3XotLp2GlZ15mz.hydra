@@ -1,0 +1,10 @@
+src(s0)
+.diff(src(s1))
+
+
+
+.modulate(src(s1),()=>Math.sin(time)*.02)
+.blend(o0)
+  .out(o0)
+
+

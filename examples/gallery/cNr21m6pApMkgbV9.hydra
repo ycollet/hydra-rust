@@ -1,0 +1,84 @@
+var name = 'jiro'
+var age = 65
+var gender = 0
+var country = 1
+var fx = 'art'
+var value = 1
+var perform = 1
+var stain = 'wish'
+setFunction({
+  name: name,
+  type: 'src',
+  inputs: [
+    {
+      name: 'age',
+      type: 'float',
+      default: age
+  },
+    {
+      name: 'gender',
+      type: 'float',
+      default: 0 //0:male,1:female
+    },
+    {
+      name: 'country',
+      type: 'float',
+      default: country //0:Abroad,1:Japan
+    }
+  ],
+      glsl: `
+      vec2 st = _st;
+      float r = sin(st.x+cos(age))+cos(st.y-sin(gender))-tan(country);
+      float g = acos(age+asin(st.y))-asin(gender-acos(st.x))+atan(country);
+      float b = pow(tan(age)*st.x,atan(gender)*st.y)+country;
+      return vec4(r,g,b,1.0);
+      `
+})
+setFunction({
+	name: fx,
+	type: 'coord',
+	inputs: [{
+			name: 'kind',
+			type: 'float',
+			default: value
+		},
+		{
+			name: 'act',
+			type: 'float',
+			default: perform
+		}
+	],
+	glsl: `
+   vec2 xy = _st - vec2(_st.x*_st.y);
+   float fulfill = pow(sin(_st.x+kind),cos(_st.y+act));
+   xy = mat2(sin(fulfill),cos(fulfill), tan(fulfill),pow(asin(fulfill*_st.x+xy-kind),acos(fulfill*_st.y-xy+kind)))*xy;
+   xy += 0.5;
+   return vec2(xy);
+  `
+})
+setFunction({
+  name: stain,
+  type: 'color',
+  inputs: [{
+        name: 'vivid',
+        type: 'float',
+        default: 1
+      },
+      {
+        name: 'charm',
+        type: 'float',
+        default: 1
+      }
+    ],
+  glsl: `
+  vec4 c2 = sin(_c0+vivid*cos(_c0+charm));
+  c2 += acos(c2)/asin(c2);
+  c2 = floor(c2);
+  c2 *= fract(sin(c2-vec4(charm))+cos(c2-vec4(vivid)));
+  c2 -= asin(vec4(vivid))+acos(vec4(charm));
+  c2 /= vec4(vivid*charm);
+  c2 = sqrt(c2+vivid*charm);
+  return vec4(c2.xyz,_c0.rgba);
+  `
+})
+jiro([1,10].smooth().fast(1/10),[1,10].smooth().fast(1/10),"pow(sin(st.x),cos(st.y))*tan(st.x/st.y)").rotate("sin(st.x)","cos(st.y)").scale("st.y/st.x",.1).invert("st.x").invert("st.y").diff(src(o0).art("exp(st.y)/log(st.x)*pow(sin(st.x),cos(st.y))*atan(st.x,st.y)")).scale(2,3,1).wish(3/10,1/5).blend(o0,19/20).out()

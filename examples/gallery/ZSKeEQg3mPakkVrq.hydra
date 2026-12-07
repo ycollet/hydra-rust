@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//trying to get closer
+//by Ritchse
+//instagram.com/ritchse
+ 
+osc(60,0.1,0.1)
+  .diff(noise(7, 0.1))
+  .thresh(0.5, 0.1)
+  .modulateKaleid(osc(20, 0.1, 0.1), 4)
+  .invert(1)
+  .modulatePixelate(noise(5,0.5),50)
+  .modulateRepeatY(osc(5, 2, 0.5), ()=> Math.random() * 0.2, 0.5)
+  .color(1, 0, 0)
+  .out()

@@ -1,0 +1,13 @@
+
+//@ferdoropeza
+
+
+shape(100,0.3,0.5)
+.layer(shape(100,0,1).color(0.9,-0.3,[-0.8,-0.8].smooth(2)).modulate(noise(150,0,1),1).luma(0.1,0.9))
+.rotate(0.5)
+.modulateScale(osc(1),-1,2)
+.colorama(-0.001).scrollY(-0.002)
+.diff(noise(20,0.1))
+.scrollX(-0.002,0.002)
+.modulateScale(o0,0.8)
+.out()

@@ -1,0 +1,3 @@
+// instagr.am/dnlsmm.studio
+s0.initImage(NaN);
+src(s0).scale(0.812, 0.051, 1.952).mult(shape(2.406, 1.027, 0.444).scale(1.339, 0.479, 1.193)).modulateScale(src(o0), 0.307).modulateRotate(src(s0), 0.218).mult(src(s0), 0.708).invert().modulateScale(gradient()).modulate(noise(0.082)).contrast(1.224).brightness(0.036).mult(shape(4, 0.555, 0.005).scale(1, 0.424, 1.168)).diff(src(o0).scrollX(0.001)).blend(src(o0)).out();

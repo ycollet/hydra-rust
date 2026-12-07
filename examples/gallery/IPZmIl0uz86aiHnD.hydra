@@ -1,0 +1,23 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+a.setSmooth(.9)
+//s0.initScreen()
+src(o0)
+	.blend(src(s0)
+		.modulate(osc(2,.3))
+		.scale(.88)
+		.mult(o0), .8)
+	.blend(osc(10,.4)
+		.color(6.1, 6.4, 9), .01)
+	.scale(1.0011)
+	.blend(
+		shape([3, 8].smooth(), () => a.fft[1] + .95, 1e-6)
+		.mult(osc(15, .2, 2)
+			.color(1.1, .4, 9)
+			.luma(-.4)
+			.kaleid(40)
+		)
+		//.repeat()
+		, .1)
+	.out(o0)
+
+speed = .6

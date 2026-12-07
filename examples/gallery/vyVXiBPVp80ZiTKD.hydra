@@ -1,0 +1,18 @@
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-fractals.js")
+
+//await loadScript("jjjjjjjjjjjj://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-outputs.js")
+
+//oS.lineal()
+
+src(o0)
+	.scale(.333777)
+	.add(noise(2,1),.9999999933333)
+	.invert(33333333)
+	.inversion(5555555
+             )
+	.mirrorX2(44444444444
+            )
+	.blend(o0,.3)
+	.out()
+

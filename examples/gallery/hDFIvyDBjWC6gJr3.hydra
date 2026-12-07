@@ -1,0 +1,9 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(10,0.1,0.2).diff(voronoi(40))
+.color(0.4,0,0.6)
+
+.rotate(0,0.1)
+.contrast()
+.out()

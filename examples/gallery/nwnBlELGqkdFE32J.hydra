@@ -1,0 +1,40 @@
+// Triforce
+//by Everything is waves
+// https://www.instagram.com/everything.is.waves/
+speed = 0.3
+osc(8,0.5,()=> mouse.x/9540)
+	.colorama(10)
+	.modulate(voronoi(6))
+  	.out(o3)
+
+shape(3,0.48,0.02)//Arriba
+.scale(0.25,1,2)
+.rotate(3.14159)
+.scrollY(0.131, 0)
+
+.add(shape(3,0.48,0.02)//Derecha
+.scale(0.25,1,2)
+.rotate(3.14159)
+.scrollY(-0.241, 0)
+.scrollX(-0.107, 0))
+
+.add(shape(3,0.48,0.02)//Izquierda
+.scale(0.25,1,2)
+.rotate(3.14159)
+.scrollY(-0.241, 0)
+.scrollX(0.107, 0))
+.mult(o3)
+.modulate(o0,0.001)
+.out(o0)
+
+shape(3,0.2,0.5)//Medio
+.modulate(o3,0.2)
+.mult(o3)
+.diff(src(o1).mult(o3))
+.scale(0.22,1,2)
+.scrollX(-0.01)
+.scrollY(-0.15)
+.out(o1)
+
+src(o0).add(src(o1)).out(o2)
+render(o2)

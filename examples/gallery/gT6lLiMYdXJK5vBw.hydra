@@ -1,0 +1,11 @@
+// For the video
+s0.initVideo("https://cdn.glitch.global/45027673-ed63-4151-9c24-b2679f7bea69/videoplayback.mp4?v=1736254251218");
+osc(6, 0.1, 0.84)
+	.layer(src(s0)
+		.luma())
+	.rotate(1.250, 0.75)
+	.scrollX(0.725, 0.125)
+	.scale(2)
+	.saturate(25)
+	.color(1, 1, -1)
+	.out();

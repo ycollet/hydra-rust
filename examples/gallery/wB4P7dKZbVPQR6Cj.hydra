@@ -1,0 +1,10 @@
+//Hirotoshi Uchida
+s0.initCam()
+moon=()=>shape(99,0,1).mult(solid(1,1,0)).scale(1/4,1/2).scroll(2/5,1/3)
+ground=()=>shape(4,.2,.3).scale(1/4,20).scrollY(.555).color(1/2,1/4,0)
+tree=()=>shape(99,0,1).scale(1/2,9/10).color(0,1/2,0)//.mult(src(s0).scale(2/3,4/3).brightness(1))
+trunk=()=>shape(4,0,1).scale(7/20,1/5).scrollY(-1/3).color(1/2,1/3,0)
+branch=(i,j,k)=>shape(4,0,1).scale(1/4,1/8).rotate(i).scroll(j,k).color(1/2,1/3,0)
+forest=()=>tree().add(trunk()).add(branch(5/5,-1/12,-1/5)).add(branch(-5/4,1/12,-1/4))
+solid().add(moon()).add(ground()).add(o1).out()
+solid().add(forest().repeatX()).out(o1)

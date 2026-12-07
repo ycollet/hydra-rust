@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initCam();
+src(s0).colorama(0.2).kaleid(29).repeat(2,2).modulateRotate(osc(2,0.5),0.2).pixelate(500,500).modulatePixelate(voronoi(60,0.1,0.2),100).saturate(2).out(o2)
+render(o2)

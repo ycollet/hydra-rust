@@ -1,0 +1,1 @@
+osc(18,1/8,300).modulatePixelate(gradient(.1).hue(()=>Math.sin(time/10),()=>Math.cos(time/10),()=>Math.tan(time/10)).colorama(.1).shift(1)).invert().sub(o0,[0,1].smooth(1/2).fast(1/10)).out()

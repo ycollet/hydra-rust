@@ -1,0 +1,9 @@
+//arbeit nr. 22
+shape(4,0.5).scale(1,0.2,2).repeatX(30).modulate(osc(11)).color(1,0,0)
+.add(
+ shape(4,0.5).scale(1,0.2,2).repeatX(30).modulate(osc(10)).color(1,0,1)
+)
+.add(
+ shape(4,0.5).scale(1,0.2,2).repeatX(50).modulate(osc(6)).color(1,1,0)
+)
+.out()

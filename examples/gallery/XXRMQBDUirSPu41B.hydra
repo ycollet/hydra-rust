@@ -1,0 +1,26 @@
+
+//old noisy crap
+// @estepar_ia
+// www.instagram.com/border.sollie
+solid(()=> Math.sin(time*.2),0,()=> Math.sin(time*.5)).posterize(10,.2)
+
+.modulateRotate(osc(100)).pixelate(300,300)
+.mult(
+  osc(200,.2,1)
+	.modulateKaleid(noise(()=>Math.sin(time)),.2).saturate(.7).brightness(1).posterize(100).contrast(1)
+)
+.blend(
+   osc(200,.2,1)
+ 	.modulateKaleid(noise(()=>Math.sin(time)),.2).saturate(.7).posterize(100)
+)
+.modulateScale(osc(()=>Math.sin(time*0.0004),.2))
+.modulateRotate(osc(()=>0.02*Math.sin(time)%60))
+.mult(
+  osc(500,.2,1)
+	.modulateRepeat(osc(()=>Math.sin(time*100),.0002)).saturate(.7).brightness(1).posterize(100).contrast(1)
+)
+.scrollX(()=>Math.sin(time)*0.0002)
+
+  
+
+.out()

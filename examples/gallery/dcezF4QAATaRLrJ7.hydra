@@ -1,0 +1,37 @@
+time=0.0000001
+speed=0.3
+
+s0.initCam()
+src(o0)
+.scrollY(0.003)
+.scrollX(-0.001)
+.modulate(o0,0.001)
+.hue(0.001)
+.saturate(1.05)
+.layer(src(s0)
+.thresh(0.5,0.5)).out()
+
+shape(3, () =>
+  Math.sin((2 + ((time * 1) % 10))/15)
+)
+  .rotate(({ time }) => time % 360)
+  .modulatePixelate(o1, 1, 10)
+  .out(o1);
+
+src(o2)
+  .layer(src(o2).mask(src(o0).luma(0.03).invert().luma(0.3)
+).diff(src(o3)))
+  .scrollX([0.001, 0])
+  .scrollY([0, 0.001])
+  .modulateScale(osc(1), 0.02, 0.99)
+  .contrast(1.0)
+  .out(o2);
+
+osc(30,0,2)
+.rotate(0,0.1)
+.pixelate(10,10)
+.scrollY(0.01)
+.mask(src(o1))
+.out(o3)
+
+render(o2)

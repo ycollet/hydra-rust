@@ -1,0 +1,101 @@
+// star matrix static  --@cymatiste
+
+sides=()=>16
+shape(3,()=>0.15+0.05*Math.sin(time*0.1),0.01)
+.scale(1,0.3,()=>2+1*Math.sin(time*0.02))
+.scrollX(0.5).scrollY(0.5)
+.kaleid(1)
+.rotate(Math.PI/2)
+.scrollX(0.5).scrollY(0.5)
+.kaleid(()=>sides())
+.scale(1.5,0.7,1)
+  .out(o0)
+//
+shape(3,()=>0.15+0.05*Math.cos(time*0.05),0.01)
+.scale(1,0.3,()=>2+1*Math.cos(time*0.05))
+.scrollX(0.5).scrollY(0.5)
+.kaleid(1)
+.rotate(Math.PI/2)
+.scrollX(0.5).scrollY(0.5)
+.kaleid(()=>sides())
+.rotate(()=>Math.PI/sides() + Math.PI*2/(sides()))
+.scale(1.5,0.7,1)
+  .out(o1)
+//
+src(o3)
+  .add(src(o0).rotate(()=>time*0.1),0.7)
+  .add(src(o1).rotate(()=>-time*0.1),0.7)
+  .modulate(noise(0.8))
+.blend(o2,0.99)
+.repeat(()=>10 + 8*Math.sin(time*0.035),()=>10 + 8*Math.cos(100 + time*0.025))
+.rotate(()=>time*0.001)
+.modulate(noise(2))
+.kaleid(()=>8 + 4*Math.sin(time*0.1))
+.rotate(Math.PI/2)
+.scale(2,0.6,1)
+.blend(osc(5,0.1,8).rotate(()=>time*0.1),0.2)
+.modulate(noise(0.1))
+  .out(o2)
+//
+src(o2)
+.modulate(noise(2).scale(1,10,0.0001))
+.out(o3)
+
+render(o3)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

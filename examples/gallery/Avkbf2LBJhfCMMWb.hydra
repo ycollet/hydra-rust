@@ -1,0 +1,26 @@
+
+//jamro -sunfunny4
+src(o0).scrollX(0.0016).blend(src(o0).scrollX(-0.0016),0.3).blend(src(o0).scrollY(0.0016),0.3).blend(src(o0).scrollY(-0.0016),0.3).scale(0.98).rotate(()=>a.fft[1]*0.1).modulate(osc(20).rotate(1.55).color(1,0,0).add(osc(20).color(0,1,0)).scale(0.5,1,1,0.5,()=>a.fft[3]).mult(shape(4,0.5,0.1).invert()),0.009).modulate(gradient().scale(1).layer(gradient().scale(0.03).scale(/**/0.15)/*no symbol )*/.scale(0.9).scroll("sin(time)*0.1","cos(time*1.25)*0.1").rotate(1.5).mask(shape(4,0.5,0.1).color(0.05,0.05,0.05))).add(gradient(),-1),1).layer(shape(4,0.975).color(-1,"sin(time*2.0)-0.5").hue("time*0.2").mask(shape(4,0.96,0.0).invert())).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,21 @@
+
+
+// Boreal
+// por Pablo Guchuvo
+
+shape(3).color(0,0.9).modulate(osc().brightness(6).color(0,1),-0.03)
+  
+.add(shape(3).color(3.5,0.1,0.7).modulate(osc().brightness(0).color(0,1),-0.03))
+
+.add(shape(3).color(0,0.4,.6).modulate(osc().brightness(-6).color(0,1),-0.03))
+
+.add(shape(3).scrollY().rotate(3,0.9,4,).color(0,0.8).modulate(osc().brightness(-1).color(1,0),-100))
+
+.modulate(noise(300),0.4)
+
+.modulateScale(noise(5).rotate(Math.sin(time)),0.1)
+
+.modulateScale(osc(9).rotate(Math.sin(time)),0.1)
+
+
+.out()

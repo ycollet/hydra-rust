@@ -1,0 +1,16 @@
+s0.initCam()
+osc(50,0.1,()=>Math.sin(time/27)*.01222+9.89).modulate(src(s0).scale(0.95,-0.62).scrollX(0.95))
+  .blend(o0,.95).modulate(o0,.001)
+  .colorama([0.001,0.01,0.001].ease('easeInOutCubic').fast(0.05))
+.modulateScrollY(s0,.0025).mask(shape(250,0.85,0).scale(1,0.65))
+  .out(o0)
+
+osc(50,0.1,()=>Math.sin(time/27)*.01222+9.89).modulate(src(o1)).scale(1.5,-0.625).scrollX(0.95)
+  .blend(o1,.95).modulate(o1,.001).colorama([0.001,0.01,0.001].ease('easeInOutCubic').fast(0.05)).saturate(0.95)
+  .modulate(noise(1))
+  //.saturate(()=>a.fft[1]/10*9)
+  .layer(src(o0).modulateScale(osc(()=>a.fft[1]/1000)
+                               ,0.1
+                              )).out(o1)
+
+render(o1)

@@ -1,0 +1,13 @@
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43194963/original_34a27d3772a4c376334e6c0e6a40ffca.png?1769972577?bc=0')
+
+src(s0)
+  .scale(() => 1.01 + 0.004 * Math.sin(time * 0.18))
+  .blend(
+    src(o0)
+      .scale(() => 1.06 + 0.02 * Math.sin(time * 0.16))
+      .brightness(-0.01),
+    0.42
+  )
+  .saturate(0.86)
+  .contrast(1.03)
+  .out(o0)

@@ -1,0 +1,9 @@
+//by giorgia silvestrini
+
+
+osc(5, 6, 0) 
+osc(9, 9) .rotate(8, 9)
+.modulate (osc(6,20,8)) 
+.modulate (noise(9)) 
+.color(10,1,464)
+ .out(o0)

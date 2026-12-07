@@ -1,0 +1,1 @@
+osc(20).contrast( ({time}) => Math.sin(time) * 5 ).out(o0)

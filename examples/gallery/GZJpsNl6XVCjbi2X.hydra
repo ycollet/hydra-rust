@@ -1,0 +1,52 @@
+// Erstelle eine Wellenbewegung mit mehreren Blautönen und Rauschen
+osc(10, 0.05, 1)
+  .color(0.1, 0.3, 1)
+  .rotate(0, 0.1)
+  .modulate(osc(5, 0.02).rotate(0, 0.05))
+  .modulateScale(osc(3, 0.02))
+  .add(noise(3, 0.2).color(0.1, 0.3, 1).modulate(osc(4), 0.2))
+  .out(o0)
+
+// Zweite Ebene mit mehreren Blautönen und Rauschen
+osc(15, 0.03, 1)
+  .color(0.2, 0.4, 1)
+  .rotate(0, 0.05)
+  .modulate(osc(7, 0.02).rotate(0, 0.05))
+  .modulateScale(osc(4, 0.02))
+  .add(noise(2, 0.2).color(0.2, 0.4, 1).modulate(osc(3), 0.2))
+  .out(o1)
+
+// Kombiniere beide Ebenen für den finalen Effekt mit mehreren Blautönen und Rauschen
+src(o0)
+  .blend(o1, 0.5)
+  .modulate(osc(2, 0.1).rotate(0, 0.1))
+  .color(0.1, 0.2, 1)
+  .out(o0)
+
+// Reduziere visuelles Rauschen und verstärke die monochrome blaue Optik
+src(o0)
+  .contrast(23.2)
+  .saturate(2.5)
+  .colorama(1.2)
+  .out()
+
+// Zusätzliche Ebene für dynamische Bewegungen mit mehreren Blautönen und Rauschen
+osc(0.1, 0.1, 1)
+  .color(4.03, 1.03,1.03)
+  .modulate(osc(3, 0.02).rotate(0, 0.02))
+  .modulateScale(osc(2, 0.02))
+  .add(noise(1.5, 0.2).color(0.1, 0.3, 1).modulate(osc(2), 0.2))
+  .blend(o0, 0.3)
+  .out(o2)
+
+// Endgültige Ausgabe mit dynamischer Modulation und mehreren Blautönen und Rauschen
+src(o2)
+  .contrast(0.02)
+  .saturate(1.05)
+  .colorama(1.03)
+  .out()
+
+
+
+
+

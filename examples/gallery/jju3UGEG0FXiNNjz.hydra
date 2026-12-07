@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Happy Mandala
+// By Abhinay Khoparzi
+// twitter/github/instagram: @khoparzi
+voronoi(56,58,5).add(osc(1,0,1)).kaleid(67).scale(0.7,4,6).diff(noise(0.6,0.7,0.4)).out()
+
+

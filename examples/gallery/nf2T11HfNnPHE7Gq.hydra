@@ -1,0 +1,17 @@
+//Pineapple
+//Ivana D.
+//IG:ivana.deric
+
+osc (5,0.01,0.5)
+.scale( 2, 0.1, 0.5)
+.kaleid(4)
+.rotate(0.5,-0.1) 
+//.pixelate(6,6) //(x,y)
+.pixelate([5,6,40])
+.repeat (4,2,6,0.5)
+.scrollX (0.1,0.2)
+.color (40,5900,2)
+//.brightness(({time}) => Math.sin(time))
+//.contrast(8.2)
+//.colorama(0.5)
+.out() 

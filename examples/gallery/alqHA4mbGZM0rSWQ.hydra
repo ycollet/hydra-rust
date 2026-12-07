@@ -1,0 +1,15 @@
+elTexto = "error error error\nerror terror error\nerror temor error\n"
+p5 = new P5()
+p5.hide()
+s0.init({src:p5.canvas})
+solid(1,1,1).layer(src(s0).modulateScale(src(s0).modulate(osc())))
+  .scale([1,1.05].smooth())
+  .modulate(src(o0).scale([1,1.2].smooth()))
+  .out()
+p5.draw = () => {
+  p5.background(0,0,0);
+  p5.textAlign(p5.CENTER)
+  p5.textSize(80);
+  p5.fill(200);
+  p5.text(elTexto,p5.width/2,(p5.height/2)-85);
+}

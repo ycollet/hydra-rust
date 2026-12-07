@@ -1,0 +1,4 @@
+src(o0).modulate(
+  osc(8,0,1.5).brightness(-.5).modulate(osc().sub(gradient()),1),.002).layer(
+  osc(60,0.1,1.5)
+  .mask(shape(2,0.1,0))).out()

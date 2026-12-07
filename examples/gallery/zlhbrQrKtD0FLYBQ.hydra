@@ -1,0 +1,16 @@
+// activar cámara
+s0.initCam()
+
+src(s0)
+.thresh(.4)
+.invert(0)
+.mult(osc(20, .05, 28).modulate(src(o0),.1).blend(o0,.8))//.blend(s0,-.8)
+.modulate(src(o0),.01)
+.contrast(1)
+.add(src(o0).scrollX(.001).scrollY(.001),.9)
+.diff(s0,.4) //o0
+.contrast(1)
+.out()
+
+
+

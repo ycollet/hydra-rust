@@ -1,0 +1,11 @@
+osc(8,.05,11).color(5,.8,0).
+	modulatePixelate(
+	voronoi(20,.01,.9).
+	pixelate(12).
+	saturate(.01).
+	color(20,.2,.5)).
+	sub(
+  		osc(4,.3,10).
+  			color(-5,1,0).
+  			rotate(45,.9).pixelate(5),.2)
+.out()

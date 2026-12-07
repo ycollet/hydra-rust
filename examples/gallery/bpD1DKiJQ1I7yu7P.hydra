@@ -1,0 +1,11 @@
+
+
+
+
+noise(0.1, 0.1)
+  .colorama(() => time / 1000)
+  .kaleid(8)
+  .scale(0.01)
+  .out(o0)
+
+pb.setName ("capo")

@@ -1,0 +1,17 @@
+
+
+//DROPS
+//Hyperbolico
+//@hyperbolico_0
+
+
+osc(30,.2,7)
+.pixelate(100,200)
+.rotate(45).mask(shape(4,.6,.2))
+.out(o1)
+
+src(o0)
+.scale([.9,.8,.7,.6,.5,.4,.3].fast(10))
+.rotate(0.1)
+.diff(o1,0.2)
+.out()

@@ -1,0 +1,24 @@
+
+
+osc(1, 2, 300).rotate(()=>time/-2)
+  .sub(gradient(1).shift())
+  .luma()
+  .scale(-1 / 10)
+  .color(157 / 256, 204 / 256, 224 / 256)
+  .hue(0.1)
+.diff(osc(1, 2, 300).rotate(()=>time/2)
+  .sub(gradient(1).shift())
+  .luma(0.1)
+  .scale(1 / 10)
+  .color(157 / 256, 204 / 256, 224 / 256)
+  .hue(0.5))
+.scrollY(0.0,-0.05)
+.color(1.3,1.1).contrast(1.8).brightness(0.1)
+.repeat(1,1)
+.scale(2)
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+  .out();
+
+render(o0)

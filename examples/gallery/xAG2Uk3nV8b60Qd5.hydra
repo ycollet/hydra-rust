@@ -1,0 +1,4 @@
+osc(30,0.01,1).colorama(0.01).rotate(0, 0.1)
+.pixelate(100, 100)
+.kaleid(10)
+.out(o0)

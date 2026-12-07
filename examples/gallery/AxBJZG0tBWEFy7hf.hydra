@@ -1,0 +1,9 @@
+//the shackles of man
+osc(66, 0.1, 2)
+.rotate(1, 1)
+.mult(osc(10,0.1).kaleid(20))
+.modulate(o0, 0.12)
+.add(o0, 0.4)
+.scale(0.9)
+.luma(0.2)
+.out()

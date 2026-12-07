@@ -1,0 +1,40 @@
+(async() => {
+    s0.initScreen()
+a.setBins(2);
+a.show();
+src(s0)
+
+.scrollX(0, ({time}) => Math.sin(time*0.02)*0.05 )
+// .layer(osc(1,1,6).mask(shape(3)))
+// FLUID
+// .modulateKaleid(osc(12,0.05,0),1)
+// .luma (0.94)
+//.rotate(4, 0.1,0)
+// FLUID noise
+//.modulate(noise(6),.22)
+//  	.modulateScrollY(osc(2).modulate(osc().rotate(),.11))
+//	.scale(.2)
+// wavy screens
+// .modulateRepeat(osc(2),1, 2, 4, 3)
+//.blend(s0)
+// screen kaleid
+//.modulateKaleid(voronoi(() => Math.sin(time)*1,1,1),() => Math.sin(time)*1)
+//.scale(() => Math.sin(time)*2)
+// voronoi(1,-1,10)
+  //.add(osc(1,0,1)).kaleid(50)
+  //.scale(20,10,2)
+// intensify
+  //.repeat(()  => a.fft[0]*2)
+  //.scale(()=> a.fft[1]*1)
+// crazyKALEID
+// .scale(0.5).rotate(1,1).kaleid(50)
+// FLUID blobs
+//.mask( noise(0.2,0.5).colorama(2).luma(0.25).thresh(0.5))
+// ending — increase voronoi
+// .mask(
+// voronoi(3, 6).modulateScale(osc(10), .5).thresh(.7)
+// )
+// simple line
+// shape(2,0.01).modulate(solid(1).add(osc()))
+.out()
+})().catch(err=>log(err.message,"log-error"))

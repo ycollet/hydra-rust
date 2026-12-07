@@ -1,0 +1,8 @@
+shape(5,scale=0.2)
+.modulateRotate(osc())
+.color(-1,1,1)
+.diff(
+  	shape(3,scale=0.5).modulateRotate(osc())).diff(gradient()
+                                                  )
+.modulateHue(osc())
+  .out()

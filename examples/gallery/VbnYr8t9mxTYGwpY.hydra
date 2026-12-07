@@ -1,0 +1,7 @@
+solid(1,2.5,.5)
+.mult( osc(23, 2.3,2.5).mask(noise(24, .3,.98)).scale(3.25))
+  .modulateScale( osc(.23))
+  .modulateHue( voronoi(44.26))
+  .modulate(o0)
+  .saturate()
+  .out()

@@ -1,0 +1,12 @@
+//librenau
+//lluvia hermosa de ayer
+
+osc(80,0,2)
+  .modulatePixelate(noise(10,0)
+  .pixelate(2,160),24,6)
+  .scrollX(1,0.05)
+  .rotate(-2)
+  .modulate(o0,0.03)
+  .blend(o0)
+  .out()
+

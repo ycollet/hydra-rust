@@ -1,0 +1,4 @@
+osc(4,0.9,0.8).rotate(3).kaleid(6)
+	.add(shape([3,7,5,9,4],0.3,0.2))
+	.add(noise(4,7).pixelate(23,9))
+  .out()

@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Puertas III
+// por celeste y verde clarito
+// https://github.com/essteban
+ 
+osc(5,1,1)
+  .modulateScale(osc(2,0,1).kaleid(2.5))
+  .repeat(1,10)
+  .modulate(o0,0.05)
+  .modulateKaleid(shape(3,0.25,1))
+  .out(o0)

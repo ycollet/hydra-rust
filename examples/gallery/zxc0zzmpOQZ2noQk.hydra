@@ -1,0 +1,118 @@
+// --- AUDIO CONTEXT ---
+let ctx = new (window.AudioContext||window.webkitAudioContext)()
+let analyser = ctx.createAnalyser()
+let master = ctx.createGain()
+master.gain.value=0.6
+master.connect(analyser)
+analyser.connect(ctx.destination)
+
+// --- DRUM SYNTHS ---
+function makeKick(){
+  let len = ctx.sampleRate*0.5, buf = ctx.createBuffer(1,len,ctx.sampleRate), d = buf.getChannelData(0)
+  for(let i=0;i<len;i++) d[i]=Math.sin(2*Math.PI*60*i/ctx.sampleRate)*Math.exp(-4*i/ctx.sampleRate)
+  return buf
+}
+function makeSnare(){
+  let len = ctx.sampleRate*0.25, buf = ctx.createBuffer(1,len,ctx.sampleRate), d = buf.getChannelData(0)
+  for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.exp(-12*i/ctx.sampleRate)
+  return buf
+}
+function makeHat(){
+  let len = ctx.sampleRate*0.05, buf = ctx.createBuffer(1,len,ctx.sampleRate), d = buf.getChannelData(0)
+  for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.exp(-80*i/ctx.sampleRate)
+  return buf
+}
+let kick=makeKick(), snare=makeSnare(), hat=makeHat()
+
+// --- BROKEN BEAT PATTERN (16 steps) ---
+// K = Kick, S = Snare, h = Hat, . = rest
+// Offbeat snares + syncopated kicks
+let pattern=[
+  'K', 'h',  , 'S', 
+   ,  'h','K','h', 
+  'K', 'h','S','h', 
+   ,  'K','h','h'
+]
+let step=0
+function playDrums(){
+  let p=pattern[step]
+  if(p==='K'){let s=ctx.createBufferSource();s.buffer=kick;s.connect(master);s.start()}
+  if(p==='S'){let s=ctx.createBufferSource();s.buffer=snare;s.connect(master);s.start()}
+  if(p==='h'){let s=ctx.createBufferSource();s.buffer=hat;s.connect(master);s.start()}
+  step=(step+1)%pattern.length
+}
+setInterval(playDrums,(60000/124)/4) // 16th at 124 BPM
+
+// --- SIMPLE JAZZY CHORD LOOP ---
+let chords=[[261.63,329.63,392],[293.66,369.99,440]] // Cmaj & Dm7-ish
+let chordIndex=0
+function playChord(){
+  let freqs=chords[chordIndex]
+  freqs.forEach(f=>{
+    let o=ctx.createOscillator()
+    let g=ctx.createGain()
+    o.type='triangle'; o.frequency.value=f
+    g.gain.setValueAtTime(0.15,ctx.currentTime)
+    g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+1.8)
+    o.connect(g).connect(master)
+    o.start(); o.stop(ctx.currentTime+2)
+  })
+  chordIndex=(chordIndex+1)%chords.length
+}
+setInterval(playChord,2000)
+
+// --- FUNKY BASSLINE ---
+function playBass(){
+  let seq=[261.63,261.63,293.66,261.63, 261.63,293.66,261.63,220]
+  let i=0
+  let loop=setInterval(()=>{
+    let f=seq[i%seq.length]
+    let o=ctx.createOscillator()
+    let g=ctx.createGain()
+    o.type='sawtooth'; o.frequency.value=f/2
+    g.gain.setValueAtTime(0.2,ctx.currentTime)
+    g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.4)
+    o.connect(g).connect(master)
+    o.start(); o.stop(ctx.currentTime+0.5)
+    i++
+  },(60000/124)/2) // 8th notes
+}
+playBass()
+
+// --- PLUCKY ARPEGGIO ---
+function playArp(){
+  let scale=[261.63,293.66,329.63,392,440,523.25] // extended C scale
+  let burstCount = Math.random() < 0.3 ? 3 : 1 // sometimes stutter 3 notes fast
+
+  for(let i=0;i<burstCount;i++){
+    let f=scale[Math.floor(Math.random()*scale.length)]
+    
+    // occasional octave jump
+    if(Math.random()<0.25) f*=2
+
+    let o=ctx.createOscillator()
+    let g=ctx.createGain()
+    o.type='sawtooth'
+    o.frequency.value=f
+
+    // dynamic gain
+    let vol = 0.05 + Math.random()*0.2
+    g.gain.setValueAtTime(vol,ctx.currentTime+i*0.05)
+    g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+i*0.05+0.25)
+
+    o.connect(g).connect(master)
+    o.start(ctx.currentTime+i*0.05)
+    o.stop(ctx.currentTime+i*0.05+0.3)
+  }
+}
+
+playArp()
+
+// --- VISUALIZER ---
+let waveform=new Uint8Array(analyser.fftSize)
+function level(){analyser.getByteTimeDomainData(waveform);return waveform[Math.floor(Math.random()*waveform.length)]/255}
+osc(40,0.05,0)
+  .kaleid(5)
+  .color(()=>1-level(),()=>level(),()=>0.5+level()*0.5)
+  .modulate(noise(3,0.2))
+  .out()

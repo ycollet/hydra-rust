@@ -1,0 +1,23 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by INSANITY
+// https://twitter.com/1nsanity88
+osc(215, 0.1, 2)
+	.modulate(osc(2, -0.3, 100)
+		.rotate(15))
+	.mult(osc(215, -0.002, 2)
+		.pixelate(50, 50))
+	.color(0.9, 0.0, 0.9)
+	.modulate(osc(6, -0.19)
+		.rotate(9))
+	.add(osc(10, -0.9, 1054.385)
+		.color(0.566, 0.887, 1))
+	.mult(shape(900, 0.099, 1)
+		.luma()
+		.repeatX(2)
+		.repeatY(2)
+		.colorama(1.893))
+	.modulate(osc(9, -0.3, 1283.303)
+		.rotate(11.718))
+	.add(osc(8, 1, 26.086)
+		.color(0.2, 0.655, 1))
+	.out();

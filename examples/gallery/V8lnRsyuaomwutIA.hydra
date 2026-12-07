@@ -1,0 +1,13 @@
+// Perpetual elevator buttons
+// By Khoparzi
+// http://khoparzi.com
+
+shape(400).add(osc(1,0.5,1), 5)
+	.add(o1, () => (Math.tan(time/2) * 0.7 + 0.1))
+	.repeat(5)
+  	.scale(()=> Math.cos(time / 16)).rotate(89, -0.1)
+	.out(o1)
+
+src(o1)
+  .rotate(4,-0.6)
+  .out()

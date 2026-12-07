@@ -1,0 +1,15 @@
+var sqSize = 0.5
+
+var baseSquare = () => osc(60,1/30,0).thresh(sqSize).rotate(Math.PI/4).mult(solid(0.75,1,0))
+.mult(
+osc(60,0,0).thresh(sqSize).rotate(Math.PI/-4)
+)
+
+
+solid(0,0,0).layer(
+baseSquare().scrollY(-0.035).luma().brightness(-0.9)
+).layer(
+baseSquare().luma())
+.modulateScale(gradient(0).g(),3,0.2)
+.blend(src(o0), 0.5)
+  .out()

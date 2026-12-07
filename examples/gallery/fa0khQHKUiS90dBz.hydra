@@ -1,0 +1,6 @@
+
+solid().layer(osc(300,0.01).thresh(0.9)
+.add(osc(100,0.01).rotate(11).modulateScale(osc(3,0).rotate(1)).thresh(0.95,0))
+.luma().mult(osc(10,0,10).rotate(11).posterize(5,1)).saturate(5)).add(src(o0).saturate(2).scale(0.8),0.5).hue(0.5)
+  .modulate(noise(),0.01)
+  .out()

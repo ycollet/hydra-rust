@@ -1,0 +1,1 @@
+noise().colorama("st.x/st.y").shift([0,1].smooth()).r("st.y/st.x").modulateScale(src(o0).modulateRotate(src(o0).thresh(),()=>Math.sin(time)),()=>Math.cos(time).thresh()).out()

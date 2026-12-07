@@ -1,0 +1,12 @@
+//Virtual Flower by @JustCasta
+//Move your mouse
+//square window for better experience
+
+bpm = 60
+gradient(2).add(
+voronoi([4,2,3,5],0.3,3).scroll(
+  () => -mouse.x / width,
+  () => -mouse.y / height))
+  .kaleid([6,8,5,4]).diff(
+shape(99,0.2,0))
+.out()

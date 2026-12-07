@@ -1,0 +1,18 @@
+a.setBins(8)
+a.setSmooth(0.92)
+
+osc(
+  () => 3 + a.fft[1] * 6,
+  0.02,
+  () => 0.4 + a.fft[2] * 0.6
+)
+.modulate(
+  noise(2, 0.1),
+  0.1
+)
+.color(
+  0.8,
+  0.7,
+  0.9
+)
+.out()

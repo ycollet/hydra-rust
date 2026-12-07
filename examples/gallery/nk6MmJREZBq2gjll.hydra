@@ -1,0 +1,14 @@
+p  = new P5();
+
+
+p.fill(255, 255, 255)
+p.textSize(80)
+p.textAlign("center")
+p.text("please standby", 500,500)
+
+c = document.querySelector("canvas");
+s0.init({src: p.canvas});
+
+src(s0).modulateScrollX(noise(2,2), 0.5).out(o0)
+
+render(o0)

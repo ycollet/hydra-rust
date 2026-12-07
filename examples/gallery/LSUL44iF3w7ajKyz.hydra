@@ -1,0 +1,33 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+//osc(freq,sync,offset) 
+//kaleid
+//noise(dense,speed of noise) --maybe
+
+//voronoi(density,maybe speed - to generate a voronoi diagram
+
+//shape(sides,radius,smoothing)
+
+//repeat(columns,rows)
+
+shape(6)
+  .scale(0.5)
+  .rotate(30)
+  .out()
+
+
+shape(2,0.0025,0.001).out(o0)
+
+shape(2).scale(0.01).out(o0)
+
+
+n=4
+
+a = () => shape(4,0.5,0.4).repeat(n,n+1)
+
+a().add(a()).out()
+
+
+shape(4,0.8).diff(src(o0).scale(20)).out(o0)

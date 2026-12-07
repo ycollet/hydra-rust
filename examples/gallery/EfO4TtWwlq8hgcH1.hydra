@@ -1,0 +1,15 @@
+osc(40, 0.01, 0.15)
+  .kaleid(7)
+  .modulateRotate(
+    osc(8, 0.2, 1),
+    2
+  )
+  .scale(() => 1 + 2.4 * Math.sin(time * 0.1))
+  .rotate(() => Math.sin(time) * 0.4)
+  .modulateScale(
+    noise(2, 0.2),
+    0.3
+  )
+  .out(o0)
+
+render(o0)

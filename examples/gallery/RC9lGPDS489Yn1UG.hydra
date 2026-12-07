@@ -1,0 +1,10 @@
+// by SERIES
+// IG: https://www.instagram.com/seriesgenerativeworks/
+// X: https://x.com/53I2I35 
+// Mastodon/TOPLAP: https://social.toplap.org/@series
+noise()
+  .modulate(noise(4),()=>a.fft[0])
+  .kaleid(6).scrollX(5,.25)
+  .blend(gradient(1))
+  .rotate(({time})=>(time%360)/2)
+  .out(o0)

@@ -1,0 +1,6 @@
+osc(10,0.1,1.5).modulateRotate(noise(3,.003).pixelate(4,4).thresh(.5,0),Math.PI/2)
+  .modulateScale(
+  noise(20,.01).pixelate(64,64).modulatePixelate(
+    noise(10,.01).pixelate(16,16).thresh(),2000,8).modulatePixelate(
+    noise(5,.01).pixelate(4,4).thresh(),2000,2),2,.01)
+  .scale(1,()=>innerHeight/innerWidth).out()

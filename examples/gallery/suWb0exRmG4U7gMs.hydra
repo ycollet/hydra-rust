@@ -1,0 +1,6 @@
+s0.initCam() // initialize a webcam in source buffer s0
+src(s0).out() // render source buffer s0
+osc(10)
+  .rotate(0.5)
+  .diff(osc(200))
+  .out()

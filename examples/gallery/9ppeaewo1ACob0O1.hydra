@@ -1,0 +1,13 @@
+
+ 
+ //Ángel Jara
+osc(30,0.2,1.5)
+  .modulate(osc())
+.mask(shape([2,3,4].smooth(1)))
+.repeat()
+  .out(o1)
+
+src(o0)
+.layer(o1)
+//.modulate(noise(),0.3)
+.out()

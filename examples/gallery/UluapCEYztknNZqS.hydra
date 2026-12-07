@@ -1,0 +1,13 @@
+
+osc(17,.1,[.36,.9].ease('sin'))
+.rotate(0,.2)
+.modulate(osc(13),.2)
+.pixelate()
+.modulate(noise(2))
+.rotate(0,-.1)
+.modulate(osc(10,-.05).pixelate(4).rotate(),.2)
+.kaleid(8)
+// .kaleid(999)
+.add(src(o0).hue(.04).saturate(.24).scale(1.1),.3)
+.diff(src(o0).hue(.02).kaleid(2).repeat(3,3).posterize(8))
+.out()

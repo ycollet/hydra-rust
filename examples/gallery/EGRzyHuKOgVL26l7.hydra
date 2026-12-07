@@ -1,0 +1,6 @@
+//osc().color(2,3,[0,6]).out()
+bpm= 60
+shape([3,4].smooth(4))
+  .color(2,3,[0, 3])
+  .scale(2)
+  .out()

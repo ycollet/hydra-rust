@@ -1,0 +1,11 @@
+// Audio
+a.setBins(3)
+a.setSmooth(0.8)
+a.setScale(6)
+
+// Forma: un cuadrado que rota, cambia de color y late con la música
+shape(4, () => 0.3 + a.fft[0] * 0.4, 0.01)
+  .color(() => a.fft[0] * 2, () => a.fft[1] * 2, 1)
+  .hue(() => time * 0.1)
+  .rotate(() => time * 0.5)
+  .out(o0)

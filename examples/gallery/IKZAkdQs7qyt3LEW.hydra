@@ -1,0 +1,13 @@
+osc(20, 1.112)
+.add(shape(99, 4, 1))
+	.add(shape(4, 0.277, 1)
+		.color(10, 0, 10.339, 1)
+		.repeat(50, 50))
+	.mask(shape(0.5, 0.306, 0.1))
+	.repeat(110, 3)
+.rotate(1,1)
+.add(noise(10,10))
+	.out(o0);
+//
+speed= 0.5
+

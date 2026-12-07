@@ -1,0 +1,4 @@
+noise(0).pixelate(1,1).out()
+osc(20,0.9,100000).rotate(9.441, -40000).out()
+Gradient([1, 6, 6.657, 5, 5]).out();
+Solid(2, 2, 2).out();

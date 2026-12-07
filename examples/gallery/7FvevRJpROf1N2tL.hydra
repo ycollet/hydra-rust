@@ -1,0 +1,8 @@
+
+
+//@changodragon
+osc(10,0.3)
+    .modulate(noise(3),4)
+.color(0.8,0.3,0.8)
+.diff(osc(20).kaleid(7))
+  .out()

@@ -1,0 +1,27 @@
+// S1gnalGEM
+// By PLN
+// me.plnech.fr/hydra
+
+shape(42)
+  	.scale(0.8,0.6)
+  	.modulate(osc([13300,2021].fast(1/4),0.0001))
+	.scrollX(() => (Math.random() * [0.00001].fast(2)))
+  	.out(o1)
+
+src(o1)
+	.scrollX(-0.081)
+	.scrollY(-0.02)
+	.rotate(() => 1 - Math.sin(time / 100))
+	.scale(2.2)
+	.blend(src(o2).scale(2).rotate(-1), () => 0.1 + 0.1 * Math.sin(time/20)) // N01SE
+	.out(o2)
+
+src(o2)
+	.modulate(src(o2)
+            .scale(() => (time % 100 / 5) * 0.2 + 0.05 * Math.cos(time/200))
+            .rotate(() => Math.sin(0.05 * (time % 24)))
+           )
+	.colorama(0) // MISSILES
+  	.out(o3)
+
+render(o3)

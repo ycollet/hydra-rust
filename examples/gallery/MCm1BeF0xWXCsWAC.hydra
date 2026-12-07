@@ -1,0 +1,44 @@
+//Water/Fall
+// by Andrei Slach
+//@HypnagogiaTV
+//ig: @hypnagogic_states
+
+fall = ()=>osc(100,0.02).color(1.0,0.7542,0.5512)
+.layer(o2)
+.blend(o0,0.82)
+.scrollY(0.1)
+
+fall()
+.rotate(1.57)
+.add(osc(10,-0.2,1.9).modulate(osc(10,0.003).rotate(1.57)),1)
+.rotate( ({time}) => time%360/5)
+.blend(o2,0.6)
+.mult(o1,0.8)
+.modulate(o0,-0.1)
+.blend(o0,0.9)
+.scrollY(-0.005)
+.contrast(1.01)
+.out(o0)
+
+
+noise(5,0.2)
+.diff(shape(30,()=>Math.sin(time)/10).scale(10).color(0.8,0.1).scroll(0.2,0.2))
+.modulate(osc(15,0.001).rotate(1.57))
+.color(1.2,0.93211,2.1)
+.modulate(o2,0.1)
+.blend(o2,0.2)
+.modulateScale(osc(1,0.3,1))
+.modulate(osc(10,0.2).kaleid(2))
+.modulate(o0,0.9)
+.blend(o1,0.8)
+.out(o1)
+
+
+osc(20,0.01,-0.8)
+.modulate(o0,0.8)
+.blend(o0,0.2)
+.blend(o1,0.2)
+.diff(osc(4,0.1).modulateRotate(osc(20,0.01).modulate(osc(20,0.1).rotate(1.57)).rotate(0.2,0.3)))
+.out(o2)
+
+render(o2)// or o0

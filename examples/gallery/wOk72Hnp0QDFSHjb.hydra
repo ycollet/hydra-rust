@@ -1,0 +1,9 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+//hecho por fran y jeanine mexico cdmx enpeg 2025 :)
+noise(1)
+.rotate(1)
+.kaleid(3)
+.colorama(7.7)
+.out()

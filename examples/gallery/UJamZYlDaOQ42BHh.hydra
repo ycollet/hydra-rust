@@ -1,0 +1,16 @@
+src(s0)
+	.modulate(osc([3, 1, 1.5, 1.358, 4].fast(77), 3))
+	.pixelate([1808.512, , 99.23, 66, 66666].fast(14))
+	.out();
+s0.initVideo('https://upload.wikimedia.org/wikipedia/commons/1/1e/May_Irwin_Kiss.webm');
+src(s0)
+	.modulateKaleid(voronoi(3, 5))
+	.colorama([1.02, 434, 4.543, 232].fast(6))
+	.out(o1);
+voronoi(2, 0.5, 0.386)
+	.out(o2);
+render();
+src(s0)
+	.modulateKaleid(o2)
+	.repeat(3, 5, 7, 0.388)
+	.out(o3);

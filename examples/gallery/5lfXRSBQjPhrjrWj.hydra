@@ -1,0 +1,64 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+
+//by @cy2:cWaves12
+
+setFunction({
+  name: 'iSpiralWave',
+  type: 'src',
+  inputs: [
+    {
+      type: 'float',
+      name: 'speed',
+      default: 0,
+    }
+  ],
+  glsl:
+` vec2 uv2=_st;
+ highp vec2 p=_st*5.0-2.5;
+ float i2=time*speed;
+ float r=sin(length(p)+i2);
+ p*=mat2(cos(r),sin(r),-sin(r),cos(r)); 
+highp float i=time*speed; 
+highp vec3 c = vec3(1.0);
+highp float d = length(p)*20.0+500.0;
+highp float a = atan(p.y,p.x);
+p *= mat2(cos(d*sin(a*.01)),sin(-d*cos(a*.2)+i),-sin(d+tan(a*.01)+i),sin(i-d+a*5.0+cos(i+p.x*3.0*a)));
+c.gb = p;
+c.r = length(p);
+c.rgb = mod(c.rgb*.1,vec3(1.0));
+c = normalize(c);
+ return vec4(_hsvToRgb(_rgbToHsv(c)+vec3(fract(i*0.09*speed),0.3,0.0))*0.7+0.3,1);`
+})
+//
+osc(4,0,0.2).hue("time*0.05").modulate(iSpiralWave(0).add(gradient (),-10)).layer(iSpiralWave(0).luma().color(1,0,0)).scale(9).hue("time*0.05").modulateScale(gradient().scale(0.5).kaleid(9),0.99).kaleid().scrollX("asin(sin(time*0.2))").modulateRotate(gradient().kaleid(200),8).scale("pow(abs(length(st-0.5)),-0.1)").modulate(noise(20,1).scale(3,299),0.05).modulateScale(shape(99,0,2),-0.9).modulateRotate(osc(3,0.4).kaleid(360)).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

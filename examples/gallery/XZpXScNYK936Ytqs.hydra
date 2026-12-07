@@ -1,0 +1,39 @@
+//@ferdoropeza + @hscottroth Retweak
+ 
+osc(30,0.03)
+
+.rotate()
+pattern = () => osc(150, 0).kaleid(200).scale(25, 222)
+//
+pattern()
+  .scrollX(.01,.05)
+  .mult(pattern())
+.modulateScale(osc(22,1))
+.scale(.35)
+.contrast(4)
+.blend(o0,0.7)
+.diff(o0)
+  	.modulateScrollY(osc(.2).modulate(osc().rotate(),3))
+	.scale(.2).color(1.7,1.014,1)
+.mask(shape(4,0.9).scale(1,0.6).layer(
+    shape(4, 0.85, 0.19)
+      .scale(1, 0.6)
+      .r()
+      .mult(
+        noise(0.2, 0.03)
+          .brightness(2.5)
+          .mult(
+            osc(
+              9,
+              0.09,
+              () => 0.2 * Math.sin(time * 3) + 0.5
+            ).color(-0.5, 0.4, 1)
+          )
+      )
+  ))
+
+.diff(shape(4,0.90,0.7).scale(1,1).invert().mult(noise(2).color(1,0,4).saturate(.6)))
+  .mask(shape(1, 0.2,0.99).scale(3, 2))
+
+
+ .out()

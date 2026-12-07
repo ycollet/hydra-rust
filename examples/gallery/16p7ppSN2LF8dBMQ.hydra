@@ -1,0 +1,12 @@
+// Ángel Jara
+osc(10,0.5,12)
+.modulate(osc(10).rotate(),4)
+.scale(()=> a.fft[0]*100)
+.repeatX(()=> a.fft[0]*40)
+.modulate(shape(4).scale(1.7))
+.diff(shape(4).scale(3))
+.mask(shape(4).scale(2))
+.modulate(noise(2),()=> a.fft[0]*0.8)
+.kaleid(5)
+.scale(0.5)
+.out()

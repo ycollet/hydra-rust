@@ -1,0 +1,14 @@
+
+ 
+ // ALIEN00 
+
+osc ([45,.4,80,23],4,12).diff(o1).out(o0)
+
+noise (30,.3).colorama([46,.8,65]).out(o1)
+
+voronoi (1,1,2).kaleid(10,20).colorama(9).out(o2)
+
+shape(21,.2,0.5).rotate(80,0.50).colorama(92)
+  .out(o3)
+
+render()

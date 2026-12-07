@@ -1,0 +1,6 @@
+s0.initCam();
+src(s0)
+  .modulateScrollX(osc(4),0.5)
+  .colorama(0.5)
+  .invert()
+  .out();

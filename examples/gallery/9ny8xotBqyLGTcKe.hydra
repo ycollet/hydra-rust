@@ -1,0 +1,19 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by ludens@tilde.zone
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+s1.initCam()
+
+src(s1).hue(0.3).diff(src(o0).shift(0.2,0.4,0.5)).rotate(0.001).blend(src(o0).mask(shape(3,.3,1).rotate(1,1))).modulate(osc(),0.01).saturate().scrollX(0.01).out()

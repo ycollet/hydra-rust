@@ -1,0 +1,13 @@
+// tutorial
+s0.initCam();
+src(s0)
+.modulate(osc(3,0.3,0.3),0.4)
+.modulatePixelate(noise(5,0.1,0.1),10)
+ // .colorama(0.8)
+//.pixelate(225,225)
+//.rotate(1,0.1)
+//.scrollX(1,0.02)
+//.repeat(6,6)
+  .out(o2)
+render(o2)
+

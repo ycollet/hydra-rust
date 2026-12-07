@@ -1,0 +1,37 @@
+A = ()=> window.innerHeight/window.innerWidth
+window.click = 0;
+window.document.body.addEventListener('mousedown', function(){ click = 1; }, true);
+window.document.body.addEventListener('mouseup', function(){ click = 0 }, true);
+
+shape(60,.15,0)
+.scale(()=>Math.sin(time)+2)
+
+.scrollY(0,.1)
+.diff(shape(300,.05,.25)
+.scale(()=>Math.sin(time/2)+2).contrast().luma())
+
+.diff(shape(300,.05,0)
+.scale(()=>Math.sin(time/5)+2).contrast().luma())
+
+.add(osc(2,.5,2).kaleid(10))
+.pixelate()
+.add(noise(400,.1),.2)
+.scale(1,A,1)
+.blend(src(o1).scale([1,5].ease('sin').fast(.25)))
+
+.mult(shape(4,.975))
+.out(o1)
+
+
+src(o1).r(.9).out(o2)
+
+solid(0,0,0)
+.layer(src(o2))
+.add(src(o1),()=>click)
+
+
+
+.out(o0)
+
+
+

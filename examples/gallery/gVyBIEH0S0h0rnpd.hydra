@@ -1,0 +1,29 @@
+ shape(200,0.5).scale(0.8,0.25).modulate(noise(-1,0))
+ .add(shape(200,0.5).scale(0.8,0.25).modulate(noise(-1,0)).scrollY(-0.05).scrollX(-0.01))  
+.add(shape(200,0.4).scale(0.8,0.09).modulate(noise(1,0)).scrollX(-0.01).rotate(-0.4).modulateRotate(osc(10,0),0.5))
+.add(shape(200,0.4).scale(0.75,0.09).modulate(noise(1,0)).scrollX(-0.15).rotate(0.3).modulateRotate(osc(10,0),-0.5))
+.add(shape(4).scrollY(-0.2),-3).modulate(noise(3,0),-0.01) 
+   .out(o1)
+
+
+solid(0,0.5,1)
+.add(src(o1).scale(1.01,1.003).scrollY(-0.101),-1)
+.layer(src(o1).scrollY(-0.1).luma().color(1,0.5,0.8))
+.add(shape(200,0.02).scale(0.5,0.5).thresh().scrollX(-0.04),-1)
+.add(shape(200,0.02).scale(0.5,0.5).thresh().scrollX(-0.01),-1)
+.add(shape(4,0.008,0).scale(1,2.5).scrollX(-0.025).scrollY(-0.03),-1)
+.layer(src(o2).scrollX(-0.1).luma().color(1,1,0))
+.layer(osc().mask(shape(4)).scale(0.5,0.5).scrollX(-0.2).scrollY(0.2))
+.scale(1.1).scrollY(-0.1)
+.out()
+
+
+shape(200,0.5)
+.scale(0.5,0.5)
+.scrollX(-0.1)
+.scrollY(0.2)
+.add(shape(3,0.03).scale(1,2).rotate(-0.9)
+.modulateRotate(osc(10,0),-10).scrollX(-0.05).scrollY(0.09))
+.out(o2)
+
+render(o0)

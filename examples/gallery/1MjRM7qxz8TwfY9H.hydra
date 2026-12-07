@@ -1,0 +1,4 @@
+shape(30,0.3,0.1)
+.color(5,3)
+.modulate(noise(5,0.4,0.3))
+.out()

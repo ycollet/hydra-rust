@@ -1,0 +1,20 @@
+osc(4,2,14)
+. rotate(2,3)
+    .kaleid(5)
+    .out(o0)
+
+osc(5,2,14)
+. rotate(2,3)
+    .kaleid(5)
+    .out(o1)
+
+osc(5,2,14)
+. rotate(2,3)
+    .kaleid(5)
+    .out(o2)
+
+osc(4,2,14)
+. rotate(2,3)
+    .kaleid(5)
+    .out(o3)
+render();

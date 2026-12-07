@@ -1,0 +1,29 @@
+//ieva viksne
+//ievaviksne.com
+
+render(o2)
+
+osc(70,1,0.1)
+  .diff(s0, 0.5)
+  .modulate(o0, 0.01)
+  .saturate(1.01)
+.modulateScale(osc(1,0.5,0),5)
+  .scale(0.5)
+  .out(o0)
+
+
+osc(5,1,1)
+.diff(noise(100,1))
+.modulateRepeatX(osc(5,0.1,0.1), 5.0, ({time}) => Math.sin(time) * 9)
+.scale(15,0.5,0.05)
+.diff(s0,1)
+.out(o1)
+
+voronoi(300,0.1,1)
+.scale(0.1)
+ .repeat(2,2)
+ .mult(osc(5,1,2))
+ .rotate( ({time}) => time%360 )
+.diff(o1,1)
+.out(o2)
+

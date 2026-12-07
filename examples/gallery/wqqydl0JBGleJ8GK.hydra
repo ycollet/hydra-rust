@@ -1,0 +1,9 @@
+// Alexandre Rangel
+// https://twitter.com/AlexandreRangel
+// https://www.instagram.com/quasecinema
+
+osc(70,-0.0131,2)
+.diff( osc(2,-0.0113,3) )
+.diff( osc(3,-0.0212,1) )
+.rotate( ()=>time/123 )
+.out()

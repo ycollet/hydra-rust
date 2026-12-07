@@ -1,0 +1,6 @@
+osc(23,0.11, -1999).kaleid (11)
+.modulatePixelate(noise(223,0.11),1011)
+ .modulateRotate(osc(1,0.5,0).kaleid(11).scale(0.11),23,0)
+  .mult(osc(50,-0.1,8).kaleid(11))
+.modulateScale(osc(11,-0.3,0).kaleid(11).scale(0.99),15,0.3)
+.out()

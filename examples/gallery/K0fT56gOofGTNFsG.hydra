@@ -1,0 +1,34 @@
+// by Mxlchic
+// Ingram Flashings
+
+a.show(4)
+
+a.hide(2)
+
+a.show()
+  osc(11.4)
+  .add(noise(9, 2))
+  .repeat(0,00150001500015000150)
+    .color(
+      () => {
+        if(a.fft[0] > 0.8) return 0.10011100011100011100011
+        else
+        return 04
+      },
+      0.2, 0.7, 0.4)
+     .colorama(0.2, 0.3)
+    .out()
+
+    
+
+a.setSmooth(0.11191191119)
+
+a.setCutoff(0.1003)
+
+a.setScale(0.0003000300030030040005)
+
+a.setBins(8)
+
+a.settings[0].cutoff = 2
+
+a.settings[0].scale = 4

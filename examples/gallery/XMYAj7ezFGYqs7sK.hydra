@@ -1,0 +1,56 @@
+// Fonction pour calculer une orbite circulaire avec du bruit
+function orbitWithNoise(radius, speed, noiseScale) {
+  return [
+    Math.sin(time * speed) * radius + noise(1).scale(noiseScale).read()[0],
+    Math.cos(time * speed) * radius + noise(1.2).scale(noiseScale).read()[1]
+  ];
+}
+
+// Paramètres pour l'orbite
+const radius = 0.5; // Rayon de l'orbite
+const speed = 0.1;  // Vitesse de rotation
+const noiseScale = 0.23; // Amplitude du bruit
+
+// Patch principal avec trajectoire du centre de kaléidoscope
+shape(20, 0.2, 0.01)
+  .scale(() => Math.sin(time) * 3)
+  .repeat(() => Math.sin(time) * 10)
+  .modulateRotate(o0)
+  .scale(() => Math.sin(time) * 2)
+  .modulate(noise(2, 0))
+  .rotate(0.1, 0.9)
+  .color(
+    () => Math.abs(Math.sin(time * 0.5)), // Rouge dynamique
+    () => Math.abs(Math.sin(time * 0.7)), // Vert dynamique
+    () => Math.abs(Math.sin(time * 0.9))  // Bleu dynamique
+  )
+  .out(o0);
+
+src(o0)
+  .modulate(osc(500, () => Math.abs(Math.sin(time * 0.5) * (200-0.5)), 0))
+  .color(
+    () => Math.abs(Math.sin(time * 2)), // Rouge
+    () => Math.abs(Math.cos(time * 3)), // Vert
+    () => Math.abs(Math.sin(time * 0.5))  // Bleu
+  )
+  .out(o1);
+
+src(o1)
+  .modulateKaleid(
+    voronoi(() => Math.sin(time) * 3, 0.1, 
+            () => 0.01 + (Math.sin(time * 0.05) * 0.5 + 0.5) * (11 - 0.01)),
+    () => {
+      const [x, y] = orbitWithNoise(radius, speed, noiseScale); // Calcul de l'orbite
+      return Math.sqrt(x * x + y * y + 0); // Distance dynamique avec bruit
+    }
+  )
+  .scale(() => Math.sin(time * 0.8) * 3)
+  .color(
+    () => Math.abs(Math.sin(time * 10.8)), // Rouge
+    () => Math.abs(Math.sin(time * 0.6)), // Vert
+    () => Math.abs(Math.cos(time * 5.4))  // Bleu
+  )
+  .out(o2);
+
+// Rendu final
+render(o2);

@@ -1,0 +1,20 @@
+s0.initCam()
+fx = () => osc()
+	.contrast(() => (a.fft[0] * 2 + 1))
+timbre = () => shape(2, .01)
+	.modulate(fx())
+synth = () => timbre()
+
+function modulator(func0, s, func1, t) {
+	name0 = (s) => func0(time / s);
+	name1 = (t) => func1(time / t);
+	return () => name0(s) * name1(t);
+}
+synth()
+	.mult(s0)
+	.scale("st.x")
+	.rotate("st.x+st.y")
+	.repeat(modulator(Math.sin, 10, Math.cos, 5), modulator(Math.cos, 10, Math.sin, 5))
+	.scroll(() => mouse.x / -1000 + 1 / 2, () => mouse.y / -1000 + 1 / 2)
+	.scale("st.y")
+	.out()

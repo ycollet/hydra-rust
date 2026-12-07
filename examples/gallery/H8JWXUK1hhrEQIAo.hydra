@@ -1,0 +1,12 @@
+(async() => {
+    // Cool stuff =)
+osc(10, 0.1, 1)
+.rotate(0.8, 0.1)
+.pixelate(20,100)
+.modulate(noise(10,0.4))
+//.modulatePixelate(noise(6,0))
+.modulate(osc(1,1,2))
+.color(0.9,0.1, -2)
+//.kaleid(2)
+  .out()
+})().catch(err=>log(err.message,"log-error"))

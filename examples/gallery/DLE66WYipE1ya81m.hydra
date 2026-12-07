@@ -1,0 +1,12 @@
+//edits by me
+//twitter @literalmeaning1
+
+// by Nelson Vera
+// twitter: @nel_sonologia
+
+osc(3,-0.5, 6.6, 3).color( 1,5,-1.5).blend(o0).rotate(-0.5, -0.5).modulate(shape(4).rotate(1,0.5, 0.5).scale(1).repeatX(1, 2).modulate(o0, () => mouse.x * 0.005).repeatY(1, 5.7)).out(o0)
+
+
+
+
+

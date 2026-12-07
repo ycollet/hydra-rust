@@ -1,0 +1,9 @@
+
+voronoi(30)
+  .color(0.5, 0.5, 0.2)
+  .colorama()
+  .kaleid(2)
+.kaleid(3)
+.rotate(() => time%360 / 10)
+.pixelate(256,256)
+  .out()

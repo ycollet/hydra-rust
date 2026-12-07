@@ -1,0 +1,4 @@
+// glerm - simple cam
+// glerm.net
+s0.initCam();
+src(s0).color(0.333, 0.111, 3).colorama(0.666).out();

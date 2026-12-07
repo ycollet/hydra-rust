@@ -1,0 +1,24 @@
+
+pb.setName('caro')
+s2.initStream('cym')
+s0.initCam(1)
+
+src(s0).layer(o1).layer(src(s2).mask(shape(4))).out()
+src(o1).scrollY(-0,001).layer(src(s1).invert([1,0].fast(2))).hue(0.01).blend(o1,0.2).out(o1)
+
+
+p1 = new P5()
+p1.textSize(100);
+p1.fill(252, 57, 3); 
+p1.stroke('blue');
+p1.textFont('Courier');
+p1.text('hydra', (p1.displayWidth/4)+100, (p1.displayHeight/4)+5);
+p1.textSize(50);
+p1.fill('yellow');
+p1.stroke('black');
+p1.strokeWeight(5);
+p1.textFont('helvetica');
+p1.text('el pibe', (p1.displayWidth/4)+100, (p1.displayHeight/4)+150);
+
+p1.hide()
+s1.init({src: p1.canvas})

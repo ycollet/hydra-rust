@@ -1,0 +1,33 @@
+
+ 
+shape([3, 3, 4, 5, 15, 45].smooth().fast(0.2), 0.51)
+  .rotate(()=>Math.sin(time/50))
+  .scrollX(()=>Math.sin(time/10))
+
+.mult(
+  voronoi(2, 0.3, 1)
+  .modulate(o0, 30)
+  .thresh(0.2)
+  )
+//.mult(voronoi(2, 0.3, 1).modulate(o0, 30).thresh(0.2).colorama([1.1, 1.2, 3.3, 2.4, 1.1].smooth()))
+//.scale(()=>Math.sin(time)+2)
+//.rotate(mouseX*0.0001)
+
+.blend(
+  shape([3, 3, 4, 5, 15, 45]
+  .smooth()
+  .fast(0.2), 0.51)
+  .rotate(()=>Math.sin(time/50))
+
+.mult(
+  voronoi(2, 0.3, 1)
+  .modulate(o0, 30)
+  .thresh(0.2)
+  .colorama([1.1, 1.2, 3.3, 2.4, 1.1].smooth()))
+  .scale(2)  
+  )
+//.modulateScale(osc(2, 0.5), 0.91)
+//.pixelate(()=>Math.sin(time)*30)
+ .contrast(4)
+
+.out()

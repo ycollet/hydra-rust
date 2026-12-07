@@ -1,0 +1,29 @@
+//s0.initCam()
+
+
+
+/*=osc(10,0,6)
+.rotate(1,2,3)
+.scrollX(3.3,.2,1)
+.color(4,1,2)
+ .modulateRotate(shape(9,0.4,1))
+.pixelate(1000.1000)
+*/
+gradient(1,4)
+.pixelate(1000.1000)
+.rotate(1,2,3)
+.scrollX(3,0.1)
+//.blend(src(s0),3)
+
+/*
+  .kaleid()
+  .mask(shape(4,0.3,1))
+ 
+  .modulateRotate(shape(4,0.1,0.9))
+  .modulateRotate(shape(4,0.1,0.8))
+  .scale(0.3)
+  .add(shape(4,0.2,1).color(0.3,1,1,0.5))
+  .rotate(()=>time)
+*/
+
+  .out()

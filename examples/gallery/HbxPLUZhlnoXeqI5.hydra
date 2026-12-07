@@ -1,0 +1,10 @@
+
+
+noise(5, 0.05)
+  .modulate(osc(5, 0.1), 0.2)
+  .thresh(() => 0.2 + Math.sin(time * 0.5) * 0.2)
+  .kaleid(1)
+ .rotate(3.14+1.57,0)
+  .invert()
+  .scale(1.5)
+  .out()

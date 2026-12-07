@@ -1,0 +1,19 @@
+noise(3)
+  .modulateRepeat(noise(1.5, 0.3))
+  .add(shape(3).invert().rotate(45))
+  //invert().
+  .diff(
+    src(o0).modulateScale(
+      noise(
+        ({ time }) => 3 * Math.sin(time * 0.005),
+        0.1)
+      .modulate(noise(1, 0.5)),1)
+  )
+.color(()=> a.fft[1] + 0.5,()=> a.fft[0] + 0.5,()=> a.fft[2] + 0.5)
+  .invert()
+  .blend(o0, 0.98)
+
+  .out();
+a.setBins(3)
+
+speed = 0.5;

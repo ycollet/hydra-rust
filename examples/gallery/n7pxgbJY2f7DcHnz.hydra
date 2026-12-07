@@ -1,0 +1,7 @@
+
+
+shape(5).rotate(-6,4).mult(osc(10,10).color(8,0,0).pixelate(40)).blend(voronoi(4,2).pixelate(80,4000).color(2,1,-7)).out()
+
+
+
+

@@ -1,0 +1,23 @@
+osc().constructor.prototype.x = function(l=5){
+  for(let i=1;i<=l;i++)
+    this.modulateRotate(osc(5*i))
+  return this
+}
+osc(60,.1,.2).rotate()
+	.x(5)
+	.shift(.94).saturate()
+	.repeat(2,1).scrollX(1/4)
+	.modulateScale(o0,-8)
+	.modulatePixelate(o0,128)
+	.saturate(3)
+	.color(1.5)
+	.luma(.7)
+	.modulateScrollY(gradient(0))
+  	.out()
+src(o0)
+	.mult(src(o0).saturate(0).contrast(1.2).scale(4))
+	.out(o1)
+render(o1)
+speed=0.4
+fps=15
+//ritchse

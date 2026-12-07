@@ -1,0 +1,6 @@
+//Femidc
+osc(8.28)
+	.blend(noise(1, 0.163))
+	.color(0.742, 0.421, 3.73)
+	.colorama(0.075)
+	.out();

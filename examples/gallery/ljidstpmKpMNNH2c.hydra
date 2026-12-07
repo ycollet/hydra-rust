@@ -1,0 +1,5 @@
+osc(100)
+	.rotate(50)
+	.kaleid(12.50)
+	.color(0, 5, 0.5)
+	.out();

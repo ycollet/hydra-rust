@@ -1,0 +1,8 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(92.647, 0.018)
+	.kaleid(37.278)
+	.modulate(noise(6.871), 0.377)
+	.colorama(1.787)
+	.rotate(() => time * 0.097)
+	.scale(() => 0.893 + 0.048 * Math.sin(time))
+	.out();

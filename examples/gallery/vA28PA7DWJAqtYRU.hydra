@@ -1,0 +1,19 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// acid bus seat
+// by Will Humphreys
+// https://github.com/TheWispy
+osc(8.105)
+	.color(0.119, 0.105, 0.903)
+	.rotate(0.211, 0.085)
+	.modulate(osc(6.479)
+		.rotate(0.285)
+		.add(o0, 0.109))
+	.add(osc(39.215, 0.01, 1.351)
+		.color(0.959, 0.609, 0.376))
+	.out(o0);
+osc(89.214, 0.014, 0.623)
+	.color(1.294, 0.626, 0.181)
+	.diff(o0)
+	.modulate(o1, 0.066)
+	.out(o1);
+render(o1);

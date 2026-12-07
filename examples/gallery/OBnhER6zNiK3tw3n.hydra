@@ -1,0 +1,7 @@
+osc(64,-.02,0)
+.diff(
+  osc(64,.02,0).rotate( 3.14/2 ).thresh( ()=>Math.sin(time/10) )
+)
+.colorama( ()=>time/60 )
+.modulate( noise( ()=>Math.sin(time/1)+1 ,.015) )
+.out()

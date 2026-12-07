@@ -1,0 +1,20 @@
+//@dnlsmm
+
+
+A = window.innerHeight/window.innerWidth
+
+shape(300,.001,2).scale(.5).scrollX((()=>Math.sin(time)/3+.3))
+.add(shape(300,.001,2).scale(.5).scrollX((()=>Math.sin(time)/-3-.3)))
+.add(shape(300,.001,2).scale(.5).scrollY((()=>Math.sin(time)/-3-.3)))
+.add(shape(300,.001,2).scale(.5).scrollY((()=>Math.sin(time)/3+.3)))
+.contrast(200).rotate(()=>(time)).scale(.4,A,1)
+.diff(src(o0).scale(.9)).thresh(50)
+.add(solid(0,0,1))
+.diff(shape(4,1).scrollY(.5).thresh().color(1,1,0))
+.repeat(2,2).scrollX(1,.1)
+.diff(src(o0).hue([.15,.9].ease('sin').fast(.2)).scale(.5).contrast())
+.modulate(shape(300,1).scale(1,A,1).invert().scrollX(()=>Math.sin(time/2)/2))
+.hue(.1).thresh()
+.add(shape(300,1).scale(1,A,1).scrollX(()=>Math.sin(time/2.25)/2.25).color(0,0,1))
+.mult(shape(4,.95).contrast(10))
+.out()

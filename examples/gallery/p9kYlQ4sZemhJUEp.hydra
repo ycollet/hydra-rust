@@ -1,0 +1,15 @@
+var func=Math.sin;
+let yPos=[];
+let f = (x) => {
+    const y = func(x);
+    return y;
+};
+function fx(j){
+    for (i=0; i<=j; i++){
+     yPos.push(f(i));
+    };
+    return yPos;
+};
+solid().add(o1,[0,1].smooth()).add(o2,[0,1].reverse().smooth()).out()
+shape().scrollX(fx(100).smooth().offset(1/4)).scale(fx(10).ease("easeInOutCubic").fit(1/5)).blend(o1,"acos(st.x)").out(o1)
+shape().scrollX(fx(100).smooth().offset(1/4)).scale(fx(10).ease("easeInOutCubic").fit(1/5)).blend(o2,"asin(st.y)").out(o2)

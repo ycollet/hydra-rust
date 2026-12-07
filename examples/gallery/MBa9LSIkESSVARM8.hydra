@@ -1,0 +1,13 @@
+
+
+osc([10, 20, 50], 0.1, 1)
+  .mult(osc([1, 2, 5].fast(0.5), 0.5, 0.9))
+  .posterize()
+  .modulateScrollX(osc(0.1, 1, 0.2))
+  .kaleid(3)
+  .scrollY()
+  .modulateRotate(noise(), 0.1)
+  .modulate(src(o0).rotate())
+  .kaleid(2)
+  .saturate(5)
+  .out()

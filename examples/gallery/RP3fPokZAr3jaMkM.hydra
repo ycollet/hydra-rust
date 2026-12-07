@@ -1,0 +1,6 @@
+voronoi(5,0.3,0.3).repeat(3.0, 3.0, 2.0, 4.0)
+.blend(osc([100,150]).color(34,4,184).rotate(23,8))
+osc(4,3).pixelate(100,100).thresh(0.8,0.04).color(226,47,254).kaleid(50).blend(gradient([1,2,4])).repeat(3.0, 3.0, 0.0, 0.0).kaleid(5).mult(osc(13,0.5,5))
+.modulateRepeat(osc(10), 3.0, 3.0, 0.5, 0.5).kaleid(2)
+.modulateKaleid(osc(11,0.5,0),50)
+.blend(solid(0,0,0)).invert([0,1]).out(o0)

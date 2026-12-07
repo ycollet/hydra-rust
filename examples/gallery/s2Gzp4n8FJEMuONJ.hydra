@@ -1,0 +1,4 @@
+voronoi(8.079, 0.431, 9.978)
+	.brightness(() => Math.random() * 0.227).color(1,2,2)
+	.modulatePixelate(noise(48.797, 0.47), 172.798)
+	.out(o0);

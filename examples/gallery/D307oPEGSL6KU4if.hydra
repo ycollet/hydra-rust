@@ -1,0 +1,8 @@
+osc(1,0.2,10)
+	.repeat(3,3)
+	.rotate(2)
+	.pixelate(10,5)
+	.brightness(0.5)
+	.kaleid(1)
+	.modulate(voronoi(6))
+.out()

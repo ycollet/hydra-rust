@@ -1,0 +1,29 @@
+//trying to get closer
+//by Ritchse
+//instagram.com/ritchse
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+s0.initCam() // initialize a webcam in source buffer s0
+src(s0).out(o0) // set the source of o0 to render the buffer containing the webcam
+osc(60,-0.015,0.3).diff(osc(60,0.08).rotate(Math.PI/2))
+	.modulateScale(noise(0.5,0.25).modulateScale(osc(15).rotate(()=>Math.sin(time/2))),0.6)
+	.color(1,0.5,0.4).contrast(1.2)
+	.add(src(o0).modulate(o0,.07),.16)
+	.invert().brightness(0.1).contrast(1.2)
+	.modulateScale(osc(2),-0.2)
+ .diff(o0).out(o1) // initialize a gradient in output buffer o1, composite with the contents of o0
+render(o1) // render o1 to the screen

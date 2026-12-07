@@ -1,0 +1,8 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(35.273, 0.222, 0.195)
+	.blend(noise(0.947))
+	.kaleid(0.719)
+	.diff(shape(2.071, 0.001)
+		.rotate(0.342, 0.221))
+	.kaleid(0.895)
+	.out();

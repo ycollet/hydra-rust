@@ -1,0 +1,6 @@
+pb.setName('bab')
+	s2.initStream('tob')
+shape(2,0.001).scrollY(-0.45)
+.modulateScrollY(s2,2)
+.diff(src(o0).scale(1.01))
+.out()

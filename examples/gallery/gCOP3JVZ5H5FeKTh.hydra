@@ -1,0 +1,7 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+shape(4)
+	.rotate(1.248, 0.17)
+	.repeat(5, 5)
+	.scrollX(1,0.071)
+	.rotate(0.1,0.1)
+	.out();

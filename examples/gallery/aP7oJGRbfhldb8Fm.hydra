@@ -1,0 +1,7 @@
+shape(6, 0.5, 0.2).modulate(
+	noise().add(noise(20), 0.5).add(noise(40), 0.25).add(noise(300), 0.2)
+)
+.diff(shape(6, 0.2, 0.15).modulate(
+  noise().add(noise(300), 0.2)
+))
+.colorama(1.4).out()

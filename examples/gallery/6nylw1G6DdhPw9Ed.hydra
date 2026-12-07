@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Rodrigo Velasco
+// https://yecto.github.io/
+
+s0.initCam()
+
+src(s0)
+  .pixelate(60, 60)
+  .contrast(1.5)
+  .saturate(1.5)
+  .out()

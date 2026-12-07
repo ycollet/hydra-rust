@@ -1,0 +1,2 @@
+// rotación constante
+osc(50).rotate( () => time%30 ).out(o0)

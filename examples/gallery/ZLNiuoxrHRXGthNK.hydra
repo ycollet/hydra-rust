@@ -1,0 +1,33 @@
+gradient(0.365)
+  .add(noise(), () => Math.cos(time))
+  .modulateRotate(
+    src(o0)
+      .rotate(0.447, -0.099),
+    0.2
+  )
+  .mult(shape(360), 0.278)
+  .repeat(9.522, 4.609)
+  .mult(
+    shape(69.101)
+      .scale(() => Math.sin(time)),
+    0.643
+  )
+  .rotate(0.019, 0.15)
+  .diff(
+    src(o0)
+      .rotate(0.85, -0.104),
+    0.2
+  )
+  
+  .layer(
+    shape(100, 0.3)
+      .scale(() => 0.2 + 0.15 * Math.sin(time * 3))
+      .color(() => 0.5 + 0.5 * Math.sin(time * 2), 0.7, 1)
+      .repeat(5, 5)
+      .modulate(
+        noise(3, 0.1), 0.1
+      )
+  )
+  
+  .out()
+

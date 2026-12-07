@@ -1,0 +1,2 @@
+//mai_clear
+ osc(1,1,3).repeat().kaleid().repeat().out()

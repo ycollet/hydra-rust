@@ -1,0 +1,71 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+// set TERCER MUNDO CLUB
+
+s0.initCam()
+
+//PRIMERA SALIDA 
+noise(1,0.2,7)
+.rotate(3.6,-1,-3,()=>a.fft[0])
+//.colorama(14,()=>a.fft[0])
+.modulateScale(o0)
+.modulateScale(o0,()=>a.fft[0])
+//.blend(o0)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+//.kaleid(0.22,()=>a.fft[0])
+.out(o0)
+
+//SEGUNDA SALIDA
+src(s0)
+//.add(o0,0.5)
+//.add(o1,0.4)
+//.colorama(()=>a.fft[0])
+.posterize(2)
+.modulate(noise(() => a.fft[0]+0))
+.color(2,3,8)
+.modulate(noise(() => a.fft[0]*10))
+src(s0)
+//.add(o0,0.5)
+//.add(o1,0.4)
+//.colorama(()=>a.fft[5])
+//.posterize(2,1)
+.modulate(noise(() => a.fft[0]+0))
+.colorama(5)
+
+
+.out(o1)
+
+
+//TERCERA SALIDA 
+src(s0)
+//.add(o0,0.5)
+//.add(o1,0.4)
+.colorama(()=>a.fft[0])
+//.posterize()
+//.modulate(noise(() => a.fft[0]+0))
+.color(1,0,0)
+
+.out(o2)
+
+//CUARTA SALIDA
+voronoi(350,0.15)
+  	//.modulateScale(osc(8).rotate(Math.sin(time)),.5)
+  	//.thresh(.8)
+	//.modulateRotate(osc(7),.4)
+	//.thresh(.7)
+  	//.diff(src(o0).scale(1.8))
+	.modulateScale(osc(2).modulateRotate(o0,.74))
+	.diff(src(o0).rotate([-.012,.01,-.002,0]).scrollY(0,[-1/199800,0].fast(0.7)))
+	.brightness([-.02,-.17].smooth().fast(.5))
+
+.out(o3)
+
+               //TOMBOY
+               //
+render(o2)

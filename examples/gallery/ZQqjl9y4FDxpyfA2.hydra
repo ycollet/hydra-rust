@@ -1,0 +1,36 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-color.js")
+
+osc(3, 0.5, 1)
+	.rotate(() => -0.17 * time)
+	.colreflect(osc(18, 0.25, 1)
+		.rotate(() => 0.1 * time), 0.3)
+	.out(o0)
+render(o0)// Paleta (hex → 0 a 1)
+// 2d211c → 0.176, 0.129, 0.110   (fondo)
+// 500e24 → 0.314, 0.055, 0.141   (puntos grandes de atrás)
+// d45421 → 0.831, 0.329, 0.129
+// 87aab2 → 0.529, 0.667, 0.698
+// 82896a → 0.510, 0.537, 0.416
+
+let nx = 24                          // cantidad de puntos en horizontal
+let ny = nx * innerHeight / innerWidth  // mantiene los puntos redondos
+
+// Grilla de puntos cuyo tamaño sigue una ola
+let ola = (freq, vel, ang) => shape(100, 0.5, 0.5)
+  .repeat(nx, ny)
+  .sub(osc(freq, vel, 0).rotate(ang).pixelate(nx, ny))
+  .thresh(0.02, 0.01)
+
+solid(0.176, 0.129, 0.110)
+  // capa de atrás: puntos vino (500e24)
+  .layer(solid(0.314, 0.055, 0.141).mask(ola(2, 0.06, 0.3)))
+  // capa de adelante: puntos que cambian entre naranja, celeste y verde
+  .layer(
+    solid(
+      [0.831, 0.529, 0.510].fast(0.3).smooth(),
+      [0.329, 0.667, 0.537].fast(0.3).smooth(),
+      [0.129, 0.698, 0.416].fast(0.3).smooth()
+    ).mask(ola(3, 0.1, 0.8))
+  )
+  .out()

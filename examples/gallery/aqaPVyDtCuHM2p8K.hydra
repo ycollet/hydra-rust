@@ -1,0 +1,10 @@
+
+
+//source (parameters) + out
+//source (parameters) + functionChain + out
+//source(parameters)+functionChain+operator(source(parameters)+functionChain)+...
+
+osc().kaleid().add(shape(4,0.2,0.5).rotate(Math.PI/4).invert()).diff(osc().kaleid(8)).mask(shape(4,0.1,0.4).rotate(Math.PI/4)).invert().out()
+
+//osc().kaleid().out()
+

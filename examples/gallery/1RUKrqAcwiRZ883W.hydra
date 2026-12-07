@@ -1,0 +1,18 @@
+//Estrella Feedback
+estrella = () =>shape(3).scale(1, 0.5).rotate(0.5).scale(1, 1.5).add(shape(3).scale(1, 0.5).rotate(-0.5).scale(1, 1.5)).add(shape(3, 0.33).scale(1, 1.1, 0.4).scrollY(0.02)).add(shape(3, 0.25).scale(1, 0.5).rotate(Math.PI).scrollY(0.1))	.sub(shape(5).scale(1.1).rotate(0.615).scrollY(0.257).scrollX(0.208).scale(1, 0.9))	.sub(shape(5).scale(1.1).rotate(0.615).scrollY(0.257).scrollX(-0.208).scale(1, 0.9)).sub(shape(5).scale(1.1).rotate(0.615).scrollY(0.256).scrollX(0.2099).scale(1, 0.9)).sub(shape(5).scale(1.1).rotate(0.615).scrollY(0.256).scrollX(-0.2099).scale(1, 0.9)).scale(1, 0.5).mask(shape(5,0.6)	.rotate(Math.PI).scale(1, 0.9)).sub(shape(5,0.5).scale(1,0.5).scrollX(0.135).scrollY(-0.35).rotate(Math.PI)).sub(shape(5,0.5).scale(1,0.5).scrollX(-0.135).scrollY(-0.35).rotate(Math.PI)).luma(0.5)
+
+
+osc(25,0.1,1.5).modulate(src(o0))
+  .blend(o0,.5)
+.modulateKaleid(osc(()=>Math.sin(time)*0.001))
+  .layer(src(o1).scale(()=>a.fft[3]))
+.modulateRotate(src(o1))
+.layer(src(o0).rotate(()=>mouse.x/innerWidth).mask(shape(4,0.9).invert()))
+	.out(o0)
+
+estrella().luma().mult(gradient().colorama(()=>Math.cos(time)/0.9).modulate(noise(50,0.1,0.5)).pixelate(200,200).color(1,0.1,0.5)).out(o1)
+render(o0)
+
+a.show()
+a.setCutoff(0)
+a.setScale(4)

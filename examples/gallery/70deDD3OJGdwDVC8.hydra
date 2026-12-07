@@ -1,0 +1,4 @@
+voronoi().modulate(
+  gradient().repeat(18,18).color(1/17,1/17)
+  ,-1)
+  .out(o0)

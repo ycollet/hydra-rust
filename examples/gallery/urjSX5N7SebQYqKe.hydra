@@ -1,0 +1,10 @@
+// s0.initImage("https://www.khm.de/~n.hieda/font2.png")
+// s0.tex = s0.regl.texture({ data: s0.src, min: 'linear', mag: 'linear' })
+sdf=(a,x)=>src(s0).b().luma(0.5,0.2).modulate(src(s0).add(solid(1,1),-1).mult(x.color(0.002,0.002)),1).scroll(-(119.5-a.charCodeAt(0))/16,-(7.5-Math.floor(a.charCodeAt(0)/16))/16).mask(shape(4,1/16,0.001)).scale(4)
+
+osc(30,0.1,2).mask(sdf("H",osc(600,0.01)).scrollX(2/8)
+                .add(sdf("y",osc(600,0.01)).scrollX(1/8),1)
+                .add(sdf("d",osc(600,0.01)).scrollX(0),1)
+                .add(sdf("r",osc(600,0.01)).scrollX(-1/8),1)
+                .add(sdf("a",osc(600,0.01)).scrollX(-2/8),1))
+  .scale(1,1,1.5).out()

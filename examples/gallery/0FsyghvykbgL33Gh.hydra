@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+shape(4, 0.3, 1).modulate(noise(20, 0.2)).add(osc(20, 0.1, 2), 0.75).kaleid(5).rotate(60, 0.5).out(o0)

@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//t
+//instagram.com/ritchse
+ 
+osc(12.0255,0-54,9)
+  .out(03,9.2)

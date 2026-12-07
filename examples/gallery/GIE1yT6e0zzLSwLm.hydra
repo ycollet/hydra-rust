@@ -1,0 +1,8 @@
+//Player with visualized Beethoven
+//@HirotoshiUchida
+var music = new Audio("https://upload.wikimedia.org/wikipedia/commons/5/5b/Ludwig_van_Beethoven_-_Symphonie_5_c-moll_-_1._Allegro_con_brio.ogg");
+music.play();
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/2/22/FuenfteDeckblatt.png")
+s1.initImage("https://upload.wikimedia.org/wikipedia/commons/a/a3/H%C3%B6rner_in_Es.png")
+s2.initImage("https://upload.wikimedia.org/wikipedia/commons/6/6f/Beethoven.jpg")
+src(s0).scale(3/4).scrollX(()=>(time/4)).blend(src(s1).scale(3/4).scrollY(()=>(time/-4)),[0,1].smooth()).modulateScale(osc(3)).add(src(s2).rotate(1,1).scale([1/2,1].smooth())).diff(osc(10,0.5,300).diff(gradient(1)).diff(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth())).invert().hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).saturate([0,10].smooth()).brightness([0,1].smooth()).contrast([0,1].smooth()).layer(voronoi(20,1,5).luma().modulate(noise(()=>Math.PI).thresh()))).scale(()=>(a.fft[1]*0.5+1)).out()

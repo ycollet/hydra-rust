@@ -1,0 +1,8 @@
+src(o0).layer(
+  solid(()=>(time/Math.PI/2/10)%1)
+  .mask(
+shape(2,.003,0).mask(shape(1,0,0).rotate(Math.PI/2)).rotate(0,.1))).out()
+
+osc(30,0,1.5).mult(shape(999,.5,0))
+  .modulateScale(src(o0).brightness(-.5).r(),2,1).out(o1)
+render(o1)

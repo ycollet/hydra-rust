@@ -1,0 +1,8 @@
+
+
+// Shihpin Lin     Taipei City       May 6, 2020
+
+
+voronoi(2,0.3,0.2).colorama(-3.992).saturate(0.1)
+  .modulate(noise(5).modulatePixelate(osc(1,0.6,0.01),1,10).modulate(o0,10),0.6).contrast(16)
+  .posterize(13,0.99).mult(o0,0.941).out()

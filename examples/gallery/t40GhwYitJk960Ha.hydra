@@ -1,0 +1,7 @@
+s0.initImage("https://static01.nyt.com/images/2019/09/08/magazine/08mag-talk-ramdass--04/08mag-talk-ramdass--04-jumbo.jpg")
+
+osc(11,.12).thresh(.02,0.4).rotate(1.07).modulate(src(s0).sub(gradient()),.8).out(o1)
+
+src(o0).color(1,.2,3).modulate(osc(2,0,.8).brightness(1.5).modulate(noise(7).
+                                                                    sub(gradient()),1),.2).layer(src(s0).mask(o1).scale(1.2,.8)).out(o0)
+

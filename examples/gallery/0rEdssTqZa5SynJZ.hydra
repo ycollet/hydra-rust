@@ -1,0 +1,20 @@
+// sandstorm
+// @mokitzo
+
+//voronoi (escala,velocidad,blending)
+//.voronoi(4,0.5,3)
+
+//osc( frequency = 60, sync = 0.1, offset )
+	//- freq -multiplic es mas lento
+osc(6,0.2, ({time}) => Math.sin(time/10) * 10 )
+//kaleid( nSides = 4 )
+.kaleid(30)
+.kaleid(4)
+
+//repeat( repeatX = 3, repeatY = 3, offsetX, offsetY )
+.repeat(3.0, 3.0, 3.0, 3.0)
+.color(0.8,1,1)
+
+
+.modulate(o0, () => time* 0.0003)
+  	.out(o0)

@@ -1,0 +1,14 @@
+//Mandala tunnel
+//Rubbing your eyes really hard be like:
+//ඞP
+ osc(1,1,1).kaleid(10)
+ .mask(shape([4,5,6].fast(0.1).smooth(1),0.001,[0.2,0.7].smooth())
+   .scrollX([-0.3,0.5].smooth())
+   .modulate(osc())
+   .repeatY(10)
+   .modulateRepeat(noise(10,0.5))
+   .modulateScale(osc(7,0.3))
+   .kaleid(19)
+   )
+   .scale([2,1].smooth())
+   .out()

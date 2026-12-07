@@ -1,0 +1,22 @@
+//Ángel Jara
+
+p5 = new P5()
+p5.hide()
+s0.init({src:p5.canvas})
+elTexto = "seguir respirando"
+
+solid([0,0.5,1].smooth(),[0.5,0,1].smooth(),[1,0,0.5].smooth())
+  .add(src(s0))
+.modulate(voronoi([2,5,6,8,10,20,35].smooth(),1,0.0001))
+
+.repeat(2,2)
+.modulateScale(src(o0),[-0.1,0.1].smooth())
+  .out()
+
+p5.draw = () => {
+  p5.fill(255);
+  p5.textAlign(p5.CENTER);
+  p5.textSize(150);
+ p5.background(0,0,0);
+p5.text(elTexto,width/2,height/2);
+}

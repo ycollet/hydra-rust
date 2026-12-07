@@ -1,0 +1,7 @@
+osc(2.142, 0.025, 0.538)
+	.diff(noise(2.626, 0.063))
+	.saturate(0.745)
+	.contrast(1.5)
+	.add(noise(5.335, 0.069)
+		.mult(0.2))
+	.out();

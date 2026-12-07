@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(2).colorama(3.6).color(-0.6,-0.01,-0.9)
+.modulate(noise(16))
+.modulateScale(osc(2.7))
+.modulateRotate(osc(3.2,0.02))
+.modulateScale(osc(5,0.1))
+.modulateRotate(osc(4,0.01))
+.out(o0)

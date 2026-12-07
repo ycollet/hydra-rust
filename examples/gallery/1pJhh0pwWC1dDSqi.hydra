@@ -1,0 +1,5 @@
+// by Débora Falleiros Gonzales
+// https://www.gonzalesdebora.com/
+
+s0.initStream("PAKICAM")
+src(s0).out()

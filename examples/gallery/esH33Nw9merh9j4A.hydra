@@ -1,0 +1,48 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-pattern.js")
+await loadScript("https://hyper-hydra.glitch.me/hydra-fractals.js")
+//('░░░░░░░░░░░░░░░░░░┌┐░░┌─┬┐░░┌─┐░░░░░░┌┐░░┌┐░░░░░░░┌┐░░░░░░░░░░░░░░░
+//'(░░░░░░░░░░░░░┌─┬─┬┤└┬┬┤─┼┼─┐│─┼──┬─┐┌┘├─┐│└┬─┬┬┬──┼┼─┬─┐░░░░░░░░░░░
+//'(░░░░░░░░░░░░░│┴┤│││┌┤│├─││┼└┼─││││┼││┼│┴┤│││┼│┌┤││││┼│┼└┐░░░░░░░░░░
+//('░░░░░░░░░░░░░└─┴┴─┴─┴─┴─┴┴──┴─┴┴┴┴─┘└─┴─┘└┴┴─┴┘└┴┴┴┼┐├──┘░░░░░░░░░░
+//')░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░└─┘░░░░░░░░░░░░░) ('
+//("https://soundcloud.com/mmmmmmmmmmnemo/entusiasmo-de-hormiga-2")
+noise(1)
+  .posterize(-25)
+  
+  .mask(
+    shape(25, -0.25).modulateRepeat(
+      noise(400.5, 0.5)
+    )
+  )
+s0.initVideo("https://va.media.tumblr.com/tumblr_strmwngIed1aytrdx_720.mp4")
+
+src(s0)
+
+a = () => 0.137 * time;
+spiral(.50, 999, 0.3).rotate(() => -2.0 * a())
+.scale(.75)
+	.add(noise(2,1),.4)
+	.invert(3)
+	.inversion(.7)
+	.mirrorX2(5)
+	.blend(o0,.3) 
+//.modulate(voronoi(.5).layer(gradient(3,5),1),1)
+.mult(s0, 1.35) .color(-7.50,-12.0,35)
+  .mask(shape(400, 0.1, 125))
+  .modulateScale(osc(1, 0.125, 0.25).kaleid(10))
+  //.modulateRotate(osc(6, 0.125, 0.05).kaleid(50))
+  //.mult(osc(-20, -0.05, 2.4).kaleid(2.0), 0.25)
+  .scale(1.75, 0.65, 0.5)
+  .modulate(noise(1.01))
+  .saturate(
+5.75)
+  .posterize(144, 0.2)
+  .scale(1.16)
+.brightness([.15,])
+  .out();
+//bpm=140
+speed=5.0
+
+
+

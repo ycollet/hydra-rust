@@ -1,0 +1,3 @@
+
+ osc(10,1,1000).rotate(7).kaleid(12,900,90).out()
+ // Type some code on a new line (such as "osc().out0.()"), and press CTRL+shift+enter

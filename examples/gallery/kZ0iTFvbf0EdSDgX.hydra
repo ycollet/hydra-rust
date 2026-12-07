@@ -1,0 +1,16 @@
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-softpattern.js")
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+smoothsun(0.2, .1, 0.5).color(1.1,.2,0.1).blend(blobs(.1, .8, 0.9).scale(.5)
+.colorama(()=> Math.cos(time) * .01 + 0.9))
+.modulate(noise(() => Math.sin(time*.1)+5))
+.diff(shape(3).scale(2.5).rotate(0,.2).modulate(blobs(.12,.515,12.)).repeatX(5,()=>Math.cos(time)*.001+.5).modulateScale(osc(.1)).kaleid(4).mult(src(o1)))
+.layer(src(o1).modulate(voronoi()).modulate(noise().modulate(noise())).color(1,1,1,()=>Math.cos(time)*.2))
+.blend(o0).blend(o0).blend(o0)
+.out();
+
+
+osc(.5,.4,-.1).diff(voronoi().modulate(noise().modulate(o1))).blend(o1,.9).colorama(() => Math.tan(time*.01)*.001).blend(o0).blend(o0).out(o1)
+
+render(o0)

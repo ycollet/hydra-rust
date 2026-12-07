@@ -1,0 +1,7 @@
+
+s1.initImage("https://64.media.tumblr.com/4383bd3a86f2592dc3a55c70ea465d6f/tumblr_pjic8l48Bx1rhduwuo1_1280.jpg")
+src(s1)
+.scrollY(0.2,-0.1)
+.modulate(o0,0.9)
+
+.out()

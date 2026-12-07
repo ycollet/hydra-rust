@@ -1,0 +1,13 @@
+s0.initCam()
+
+src(s0)
+  .pixelate(
+    () => 80 + Math.sin(time * 2) * 60,
+    () => 50 + Math.cos(time * 1.5) * 40
+  )
+  .modulate(noise(25, 0.4), 0.35)
+  .modulate(osc(18, 0.05, 1.2), 0.08)
+  .posterize(4)
+  .contrast(1.6)
+  .saturate(2)
+  .out(o0)

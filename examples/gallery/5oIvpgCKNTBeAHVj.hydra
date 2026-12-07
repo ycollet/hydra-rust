@@ -1,0 +1,48 @@
+// Architects of the Void — Brutalist Interdimensional Geometry (CC BY-NC-SA 4.0)
+s0.initCam()
+a.setSmooth(0.9)
+a.setBins(4)
+a.show()
+
+// geometría base: estructura del vacío
+shape(1, 0.7, 0.001)
+  .rotate(0, 0.03)
+  .modulateScale(osc(0.3, 0.05, 0.2).kaleid(3), 0.4)
+  .color(0.6, 0.65, 0.7)
+  .contrast(2)
+  .brightness(-0.2)
+  .out(o0)
+
+// cámara como interferencia dimensional
+src(s0)
+  .contrast(0.25)
+  .saturate(0)
+  .brightness(-0.2)
+  .pixelate(50, 100)
+  .modulate(noise(2, 0.15), 0.3)
+  .scrollX(0.002 * Math.sin(time * 0.2))
+  .scrollY(0.002 * Math.cos(time * 0.25))
+  .luma(0.4)
+  .out(o2)
+
+// campos energéticos: pulsos fracturados
+osc(15, 0.02, 0.8)
+  .color(0.8, 0.85, 1)
+  .modulateRotate(osc(2, 0.1, 0).thresh(0.4), 0.3)
+  .luma(0.5)
+  .posterize(3)
+  .out(o3)
+
+// fusión brutalista: estructura viva
+src(o0)
+  .mask(shape(3, 0.9, 0.2).rotate(0.2))
+  .mult(osc(1, 0.01, 0.3).color(0.4, 0.5, 0.6))
+  .blend(o2, 0.1)
+  .add(o3, 0.05 + 0.05 * a.fft[0])
+  .modulate(o2, 0.1)
+  .contrast(1.5 + 0.3 * a.fft[1])
+  .brightness(-0.05 + 0.05 * a.fft[2])
+  .saturate(0.3)
+  .out(o1)
+
+render(o1)

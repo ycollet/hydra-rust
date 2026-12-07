@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-color.js")
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-softpattern.js")
+// see: https://gitlab.com/metagrowing/extra-shaders-for-hydra
+
+sdfmove().rotate(1.57).modulate(noise(1.6, 0.5)).grarose(0.7).out(o0)
+render(o0)

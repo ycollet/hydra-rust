@@ -1,0 +1,7 @@
+//by @ritchse
+voronoi(5,1,0).scale(1,.6).colorama(.8).hue(.2)
+		.modulate(shape(4,.7,0.06).modulateRepeat(o0))
+		.modulateScale(o0,-.6)
+		.add(shape(3,.63).kaleid(6).luma(),-1)
+		.scale(.95)
+	.out()

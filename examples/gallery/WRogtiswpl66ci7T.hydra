@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//toKaia
+//rizoma-invisivel.github.io/rizoma-invisivel/
+
+voronoi (500,1)
+.blend(noise(200,0.5))
+.brightness(()=>Math.random()*0.15)
+.diff(noise(200,0.5))
+.thresh(0.8,0.2)
+.pixelate(200,()=>400+Math.sin(time)*2)
+.scroll(() => time%360 * 0.5 )
+.modulateScale(voronoi(10,-0.5,()=>a.fft[2]))
+.out()
+
+speed = 0.1
+
+
+
+
+

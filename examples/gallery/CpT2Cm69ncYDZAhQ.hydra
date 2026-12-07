@@ -1,0 +1,43 @@
+
+a.setSmooth(.89)
+a.setCutoff(8) // try out different values from 1 to 10 to see which makes a better difference for the beat - so that the visual changes to invert on beat and doesn't stay always on inverted + doesn't blink very often. With higher value the frequency will have to jump higher to trigger the visual = blinks will happen more rarely
+
+
+osc(20, 0.5, 5.6)
+.add(osc(10,1,6))
+  .kaleid(12)
+  .diff(osc(3, 0.001, 0))
+  .rotate(12)
+  .modulateRepeatX(osc(10), 5.0,8) // nice effect! you can also try out array for the frequency of the osc, for example: [1, 5, 10, 5, 1].smooth().fast(.07) - instead of 10, to make the frequency change and make the visual more dynamic
+  .mult(o1,.5)
+  .rotate(() => time%360)
+  .invert(()=>a.fft[3]*6) // i recommend to switch this invert on drops and then switch off - that way it will feel more special at the live performance - to highlight a moment in the track :) if it's always on it starts to lack it's special feeling
+
+// some further geometric experiments you can try out (switch on each line separately and then try out different combinations also for yourself):
+
+//.modulateScale(osc(4,-0.5,0).kaleid(50).scale(0.5),1,0) // play with values to find new variations :)
+
+  .modulateScale(noise(1,-0.2,0).kaleid(50).scale(0.5),1,0) // noise here in texture workes super cool. to make faster - change second value in noise()
+
+//.modulateHue(src(o0).scale(1.01),50) // nice grainy effect on your waves 
+
+                   .out(o0)
+a.hide()
+
+
+
+// I recommend to make this visual in buffer o1 less blinky - so it doesn't irritate the eye when mixed with o0:
+
+noise(3,10) // to make it less blinky you can make the speed lower here (on very slow moments like on 1:27 you can even make it as low as 1 or 3) - and make it back to 100 on the drop - and then again make lower, again to only highlight special moment in the track and not be too annoying with the blinks all the time :)
+  .color(1,1,0)
+  .add(osc(20,0.01,3)) // for a more intense colorful effect you can use diff instead of add
+  .scale(10)
+ // .contrast(100) // you can also deactivate this line to just have blinks on your visual on buffer o0
+.out(o1)
+
+speed = .2
+
+render(o0)
+
+
+a.show()

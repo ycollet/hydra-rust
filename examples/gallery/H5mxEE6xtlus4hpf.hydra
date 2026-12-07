@@ -1,0 +1,16 @@
+s0.initImage("https://cdn.glitch.global/d9ae595f-b6ff-4998-b817-cbf30b0d3985/Captura%20de%20pantalla%202025-03-19%20a%20la(s)%204.38.14%E2%80%AFp.m..png?v=1747859597469")
+src(s0)
+.modulate(shape(()=> a.fft[2]*6+2))
+.modulateScale(osc(7).add(noise(0.1, 0.2)))
+.colorama(0.004)
+.out()
+a.setCutoff(8)
+
+ç
+
+
+
+
+
+
+

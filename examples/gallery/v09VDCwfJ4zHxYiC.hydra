@@ -1,0 +1,3 @@
+osc(35,0.8,5)
+  .pixelate(1,3)
+  .mult(osc(100)).kaleid(99).out()

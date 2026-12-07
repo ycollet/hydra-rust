@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Flor de Fuego
+// https://flordefuego.github.io/
+osc(11.199, 0.01, 1.799)
+	.mult(osc(84.239, -0.121, 1)
+		.modulate(noise(1.55, 1))
+		.rotate(56.7))
+	.posterize([8, 45, 12].fast(100.5)
+               .levels(10.56)
+		.smooth(100))
+	.modulateRotate(o0, () => mouse.x * 0.004)
+.inbalance(5.65)
+.ligma(7.77)
+.getfucked(4.20)
+	.out();

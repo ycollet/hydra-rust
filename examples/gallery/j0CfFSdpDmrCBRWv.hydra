@@ -1,0 +1,6 @@
+// @harrympharrison
+osc(60,0.013,0.005)
+  .pixelate(29)
+  .scrollX(({time}) => time/76)
+  .add(osc(61,0.01,0.004).pixelate(15).scrollX(({time}) => -time/50).colorama(-0.0001))
+  .out(o0)

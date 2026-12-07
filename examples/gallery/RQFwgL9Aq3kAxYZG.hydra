@@ -1,0 +1,11 @@
+//Frente a frente
+//VisforVioleta_ (INCONEXO_LAB)
+
+setResolution(1920,1080)
+
+s0.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZzNvMDl6ZjNubDFqdTdkOTRvcDZnbTRueHY2enUzOTJoMXJsc2ZpcSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/23cSjkcDp3dSOxrA3p/giphy.mp4")
+src(s0).modulateScale(osc(0.1),0.1).diff(o0).scale(1.01).rotate(0.005).add(s0,0.75).modulateScale(noise(0.09),0.1).layer(src(s0).mask(shape(4,0.75,0.2).invert())).modulateRotate(osc(1),0.025).blend(o0,.5).colorama(()=>a.fft[0]/20).out(o0)
+
+
+speed = 0.25
+//hush()

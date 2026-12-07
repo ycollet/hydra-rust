@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+//  MAGIC CARDS, experimenting with a square and feedback
+ // @simonenligne 
+
+osc(0.5,0.2, 0.01).rotate(0.7).pixelate(15,14).out(o1)
+src(o0).blend(o1, 0.010).blend(o2, 0.06)
+
+.diff(shape(4,0.30,0.008)).scrollX(0.01,0.000001)
+  .scrollY(-0.012,0.0000011).modulate(noise(0.000001,0.07))
+.scale(1).hue(0.36)
+                             
+    .out(o0)
+
+solid(1,2).out(o2)
+

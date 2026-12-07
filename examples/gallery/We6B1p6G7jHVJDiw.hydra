@@ -1,0 +1,13 @@
+ // Monocanal
+ // Hi world!
+ // this is me!
+s0.initCam()
+src(s0)	.pixelate(50)
+	.kaleid(() => Math.sin(time / 8) * 9 + 3)
+	.rotate(0, 0.125)
+	.modulateRotate(shape(3)
+		.scale(() => Math.cos(time) * 2)
+		.rotate(0, -0.25))
+	.diff(src(s0)
+		.brightness(0.593))
+	.out();

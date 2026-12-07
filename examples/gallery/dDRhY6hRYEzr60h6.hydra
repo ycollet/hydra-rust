@@ -1,0 +1,19 @@
+// ungodly hour by genesis rogue
+// @supernaturalbxh
+
+shape(100,0.01,1)
+.color(5)
+
+.blend(o0)
+.invert(()=> Math.sin(time) % 1.009)
+.posterize(2)
+.modulate(noise(0.5,1,2))
+  .color(7)
+  .mult(osc(1,.9,1.05))
+.saturate(3)
+//.kaleid([2,3].fast(1))
+.modulateRotate(o0)
+.color([1,0,1,0],[0,2,0,3,0,1],[0,0,1,1,0])
+.colorama([1.05,0.33,1.0].fast(0.125))
+
+.out()

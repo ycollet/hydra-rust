@@ -1,0 +1,9 @@
+
+ 
+osc(50,0.1,4)
+  .modulate( osc(30,0.2,5) )
+  .kaleid(5)
+  .modulateScale( osc(30,0.1,5) )
+src(o0)
+  .modulateHue(src(o0).scale(30.0,1),3)
+  .out(o0)

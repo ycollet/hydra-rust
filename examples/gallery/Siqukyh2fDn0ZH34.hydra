@@ -1,0 +1,25 @@
+speed=0.5
+frame=200
+time=0.5
+fps=20
+smooth=5
+linear=10
+offset=2
+p1 = new P5({mode:'WEBGL'})
+p1.draw = () => {
+  p1.cone(500,500)
+  p1.translate(p1.frameCount/10,p1.frameCount/10,p1.frameCount/10)
+  p1.rotate(p1.millis()/10000)
+}
+//p1.clear()
+function differ(){
+  if (mouseX - mouseY > 0){
+    mouseX - mouseY
+  } else if (mouseX - mouseY < 0){
+    mouseY - mouseX
+  }
+}
+p1.stroke(p1.mouseX,p1.mouseY,p1.differ)
+p1.hide()
+s0.init({src: p1.canvas})
+osc(5,0.375,300).diff(gradient(1)).color([0,0,0,1,1,1,1].smooth().offset(),[0,1,1,0,0,1,1].smooth().offset(),[1,0,1,0,1,0,1].smooth().offset()).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).invert().contrast(3).diff(noise(1.5).thresh().diff(shape([3,360].smooth(),[0.1,0.5].smooth(),[0.5,0.1].smooth()),0.0625)).blend(voronoi(1).diff(voronoi(2)).diff(voronoi(3)).diff(voronoi(4)).diff(voronoi(5)).contrast(1),[0,1].smooth().fit()).diff(voronoi(20,1,[0.5,5].ease()).invert([0,1].smooth().fast(1/10)),[0,1].ease()).diff(src(s0)).blend(o0,0.75).blend(o0,0.75).out()

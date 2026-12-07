@@ -1,0 +1,27 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-blend.js")
+await loadScript("https://hydra-antlia-2-0.glitch.me/antlia-maths.js")
+await loadScript("https://hydra-antlia-2-0.glitch.me/antlia-shapes.js")
+
+p = 1000
+src(o0)
+	.layer(
+		circle()
+		.modulate(noise(100000, 10)
+			.invert()
+			.mask(circle()), .1)
+		.scale(3))
+	.blend(src(o0)
+		.invert()
+		.pixelate(p, p)
+		.luma(0.99), 0.2)
+	.saturate(0)
+	.posterize(-20)
+	.contrast(1.05)
+	.out()
+
+src(o1)
+	.layer(src(o0))
+	.softLight(gradient()
+		.hue(0.5))
+	.out(o1)
+render(o1)

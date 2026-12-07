@@ -1,0 +1,86 @@
+await loadScript("https://hydra-extensions.glitch.me/hydra-canvas.js")
+await loadScript("https://hydra-extensions.glitch.me/hydra-colorspaces.js")
+await loadScript("https://hydra-extensions.glitch.me/hydra-arithmetics.js")
+await loadScript("https://hydra-extensions.glitch.me/hydra-outputs.js")
+await loadScript("https://hydra-extensions.glitch.me/hydra-fractals.js")
+await loadScript("https://hydra-extensions.glitch.me/hydra-wrap.js")
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-noise.js")
+
+setFunction({
+    name: 'sharpen',
+    type: 'src',
+    inputs: [
+        { name: '_tex0', type: 'sampler2D', default: o0},
+      	{ name: 'sharpen', type: 'float', default: 1 },
+        { name: 'jump', type: 'int', default: '1'},
+        { name: 'bias', type: 'float', default: 0 }
+    ],
+    glsl: `
+    vec3 outputColor; _st = fract(_st); _st *= resolution.xy;
+    outputColor  = (1.0 + (4.0*sharpen)) * texture2D(_tex0, _st/resolution.xy, bias).rgb;
+    outputColor -= sharpen * texture2D(_tex0, (_st + vec2(0, jump))/resolution.xy, bias).rgb;
+    outputColor -= sharpen * texture2D(_tex0, (_st + vec2(0-jump, 0))/resolution.xy, bias).rgb;
+    outputColor -= sharpen * texture2D(_tex0, (_st + vec2(jump, 0))/resolution.xy, bias).rgb;
+    outputColor -= sharpen * texture2D(_tex0, (_st + vec2(0, 0-jump))/resolution.xy, bias).rgb;
+    return vec4(outputColor, texture2D(_tex0, _st).a);
+`})
+
+setFunction({
+  name: 'blur',
+  type: 'src',
+  inputs: [
+      { name: '_tex0', type: 'sampler2D', default: o0},
+      { name: 'jump', type: 'int', default: '1'},
+      { name: 'bias', type: 'float', default: 0 }
+  ],
+  glsl: `
+  vec3 outputColor; _st = fract(_st); _st *= resolution.xy;
+	outputColor  = 0.077847 * texture2D(_tex0, (_st + vec2(-jump,  jump))/resolution.xy, bias).rgb;
+	outputColor += 0.123317 * texture2D(_tex0, (_st + vec2( 0,  jump))/resolution.xy, bias).rgb;
+	outputColor += 0.077847 * texture2D(_tex0, (_st + vec2( jump,  jump))/resolution.xy, bias).rgb;
+	outputColor += 0.123317 * texture2D(_tex0, (_st + vec2(-jump,  0))/resolution.xy, bias).rgb;
+	outputColor += 0.195346 * texture2D(_tex0, (_st)/resolution.xy, bias).rgb;
+	outputColor += 0.123317 * texture2D(_tex0, (_st + vec2( jump,  0))/resolution.xy, bias).rgb;
+	outputColor += 0.077847 * texture2D(_tex0, (_st + vec2(-jump, -jump))/resolution.xy, bias).rgb;
+	outputColor += 0.123317 * texture2D(_tex0, (_st + vec2( 0, -jump))/resolution.xy, bias).rgb;
+	outputColor += 0.077847 * texture2D(_tex0, (_st + vec2( jump, -jump))/resolution.xy, bias).rgb;
+  	return vec4(outputColor, texture2D(_tex0, _st/resolution.xy).a);
+`})
+
+setFunction({
+  name: 'emboss',
+  type: 'src',
+  inputs: [
+    	{ name: '_tex0', type: 'sampler2D', default: o0},
+      	{ name: 'sharpen', type: 'float', default: 1 },
+        { name: 'jump', type: 'int', default: '1'},
+        { name: 'bias', type: 'float', default: 0 }
+  ],
+  glsl: `
+  	vec3 outputColor; _st = fract(_st); _st *= resolution.xy;
+	outputColor  = -2.0 * sharpen * texture2D(_tex0, (_st + vec2(-jump, jump))/resolution.xy, bias).rgb;
+	outputColor += - sharpen * texture2D(_tex0, (_st + vec2(0, jump))/resolution.xy, bias).rgb;
+	outputColor += - sharpen * texture2D(_tex0, (_st + vec2(-jump, 0))/resolution.xy, bias).rgb;
+	outputColor +=  sharpen * texture2D(_tex0, _st/resolution.xy, bias).rgb;
+	outputColor +=  sharpen * texture2D(_tex0, (_st + vec2(jump, 0))/resolution.xy, bias).rgb;
+	outputColor +=  sharpen * texture2D(_tex0, (_st + vec2(0, -jump))/resolution.xy, bias).rgb;
+	outputColor +=  2.0 * sharpen * texture2D(_tex0, (_st + vec2(jump, -jump))/resolution.xy, bias).rgb;
+  	return vec4(outputColor, texture2D(_tex0, _st).a);
+`})
+
+oS.setLinear()
+
+emboss(o0,1.1,-2)
+	.blend(src(o0),.6)
+	.yuv(.9,-2.1,1).hue(.07).saturate(.8)
+	.scale(1.012)
+	.blend(blur(o0),.5)
+	.add(colornoise(1,1).bipolar(),.03)
+  	.out()
+src(o0)
+	.rotate(-.8).scrollY(-.05).scale(1.5,1,2)
+	.color(1.1,1,1.1)
+	.out(o1)
+render(o1)
+
+//ritchse

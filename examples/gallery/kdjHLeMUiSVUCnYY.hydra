@@ -1,0 +1,9 @@
+//Glitch Waves
+//by Marto
+//https://www.instagram.com/marto.___/
+
+osc(5,0.07,2).diff(osc(17,-0.2).rotate(0.001,0.1))
+  .modulate(o0,0.25)
+  .modulateHue(src(o0).scale(1),2)
+.contrast()
+  .out()

@@ -1,0 +1,11 @@
+
+//osc(3,2,-7)
+noise(7)
+.color(-2,-3)
+.rotate(()=>time)
+.colorama()
+.pixelate(70,70)
+//.kaleid(4)
+//.repeat(2)
+
+.out()

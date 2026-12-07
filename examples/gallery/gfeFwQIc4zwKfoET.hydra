@@ -1,0 +1,35 @@
+
+ 
+//desintegración bit
+
+s0.initCam()
+src(s0)
+.diff(osc(0.1,0.1,2))
+.modulate(noise(100)
+          .modulatePixelate(osc(1).thresh(0.5,0.1),40,70),
+          -0.2)
+.contrast()
+.luma(0.4)
+.add(solid(1,-1,1))
+.mask(src(s0).color(-1,-1,1))
+.shift(0.5)
+.out();
+
+p1 = new P5()
+
+p1.textSize(290);
+p1.fill(252, 57, 3);
+p1.stroke('blue');
+p1.strokeWeight(5);
+p1.textFont('Courier');
+p1.text('bit', (p1.displayWidth/10)+100, (p1.displayHeight/2)+100);
+
+p1.hide()
+
+s1.init({src: p1.canvas})
+
+src(s1).repeat(16,16).scrollY(0,0.1).out(o1)
+
+src(o0).diff(src(o1)).out(o2)
+
+render(o2)

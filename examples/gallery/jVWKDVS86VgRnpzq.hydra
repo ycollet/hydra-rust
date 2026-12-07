@@ -1,0 +1,22 @@
+//reactive_audio_geometry
+//@grnvh
+
+shape(2,.01)
+  .scrollY(0,-1)
+  .repeat()
+.add(shape([2,4,6,8,99],.3,.01)
+     .scale(() => a.fft[0])
+     .repeat(5,5)
+     .rotate(0,-.1)
+     .mult(osc(3,1,1)))
+.scrollY(0,.1)
+  .diff(o0)
+  .rotate(0,-.0001)
+  .scale(.99)
+.colorama(() => a.fft[0]/500)
+.blend(o0)
+  .out()
+
+a.show()
+a.setSmooth(.4)
+a.setBins(2)

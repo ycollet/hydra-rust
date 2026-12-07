@@ -1,0 +1,8 @@
+
+
+src(o0).modulate(src(o0).brightness(-0.2),0.02).layer(
+osc(30,0.1,2).rotate(0.3)
+  .mask(shape(8,0.3,0).scrollX(-.25)).modulateScale(gradient().r().color(0,1)))
+  .layer(
+osc(30,0.1,2).rotate(0.3)
+  .mask(shape(8,0.3,0).scrollX(.25)).modulateScale(gradient().invert().r().color(0,1))).out()

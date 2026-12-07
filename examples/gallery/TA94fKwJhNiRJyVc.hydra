@@ -1,0 +1,37 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+let ary = [];
+
+function echo(tone, i, j, k, l, m) {
+	for (let h = 0; h < m; h++) {
+		ary.push(h);
+	}
+	synth = () => tone(i, j, k)
+		.mult(shape(4, ary.smooth(1 / l)
+			.fit(l)
+			.offset(1 / l)
+			.fast(1 / l)))
+		.blend(o0)
+		.scale([m / 2, m * 3 / 2].reverse()
+			.smooth(l)
+			.fit(1 / l)
+			.offset(l)
+			.fast(1 / l))
+	return synth();
+};
+
+src(o0)
+	.hue(.9)
+	.saturate(1.01)
+	.brightness(.99)
+	.contrast(1.1)
+	.shift(1 / 2)
+	.modulatePixelate(osc(15)
+		.scale(1.01), "st.x-st.y")
+	.layer(osc(15)
+		.mask(echo(osc, 15, 1 / 8, 300, 4, 3)
+			.rotate(Math.PI / 2)
+			.scale("st.y+st.y")))
+	.diff(voronoi(1))
+	.sub(gradient(1)
+		.luma(1))
+	.out();

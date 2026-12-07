@@ -1,0 +1,4 @@
+voronoi(5, 0.4, 0.3)
+.kaleid(22)
+.colorama(31)
+.out()

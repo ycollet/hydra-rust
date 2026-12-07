@@ -1,0 +1,19 @@
+s0.initCam() //loads a camera
+
+src(s0).modulate(shape(6, 0.6).rotate(0, 0.2)).out(o1) //camera modulated by a shape
+
+osc(10).blend(noise(3)).diff(o1).out(o2)
+
+a.setBins(5) // amount of bins (bands) to separate the audio spectrum
+
+noise(2)
+	.modulate(o0,()=>a.fft[1]*.5) // listening to the 2nd band
+	.blend(o2).out()
+
+a.setSmooth(.8) // audio reactivity smoothness from 0 to 1, uses linear interpolation
+a.setScale(8)    // loudness upper limit (maps to 0)
+a.setCutoff(0.1)   // loudness from which to start listening to (maps to 0)
+
+a.show() // show what hydra's listening to
+// a.hide()
+render(o0)

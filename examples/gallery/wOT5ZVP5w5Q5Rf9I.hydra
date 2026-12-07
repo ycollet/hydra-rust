@@ -1,0 +1,44 @@
+//by @cy2:cyWaves test
+await loadScript("https://unpkg.com/hydra-nodegl")
+
+setFunction({
+  name: 'hue2',
+  type: 'color',
+  inputs: [
+    {
+      type: 'float',
+      name: 'hues',
+      default: 0.4,
+    }
+  ],
+  glsl:
+`   const vec3 k = vec3(0.57735, 0.57735, 0.57735);
+    float cosAngle = cos(hues);
+    return vec4(_c0.rgb * cosAngle + cross(k, _c0.rgb) * sin(hues) + k * dot(k, _c0.rgb) * (1.0 - cosAngle),1);
+ `
+})
+osc(29,0,0.3).mult(gradient ().rotate(0.0,0.2)).color(2,2,2).add(osc(5,1,2),0.1).scale(0.6,1,1,-0.2,-0.5).modulate(osc(30,0.02).rotate(0.213).polar().add(osc(19*3.0).rotate(Math.PI/2).polar(),0.5).add(gradient (),-10)).hue2("time").scale(0.3).swirl(()=>Math.sin(time*0.2)*10.0).scale(0.5).modulateScale(gradient ().r().kaleid(99),4).color(0.8,0.8,0.8).add(osc(20).modulate(osc(34).kaleid(360)).kaleid().repeat(1,2).scrollX(0,0.1).kaleid(6).scale("dot(st-0.5,st-0.5)*20.0").color(-1,1,-1),0.9).color(0.5,0.5,0.9).hue2("time").swirl().out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

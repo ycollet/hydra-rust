@@ -1,0 +1,11 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initImage("https://i.ibb.co/4gYz58Vh/01.jpg")
+s1.initImage("https://i.ibb.co/jkYjzQm1/02.jpg")
+
+osc(1,0.3,4)
+.diff(src(s0))
+.sub(src(s1).modulateScrollY(osc(10,0.1, ({time}) => Math.sin(time/10) * 100 )))
+.out()

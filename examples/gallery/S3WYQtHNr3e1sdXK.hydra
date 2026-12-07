@@ -1,0 +1,10 @@
+s0.initImage("https://pbs.twimg.com/media/G-4qlN1W8AEfT-T.jpg")
+speed = 0
+src(s0)
+  .modulateKaleid(osc(0.1,0.5,0),4)
+  .scale(1,1)
+  .modulate(noise(0,0))
+  .mult(solid(0.1,1,1))
+.contrast(1.4)
+.saturate(0)
+  .out(o0)

@@ -1,0 +1,11 @@
+s0.initScreen()
+
+src(s0).colorama([0.005,0.33,0.66,1.0].fast(2)).rotate(20,0.5).scale(0.5,1,1)
+.add(voronoi().blend(src(s0),1,2) .rotate(20,0.5))
+.add(gradient(1).colorama().kaleid().kaleid().scale([1,4].reverse().ease('easeInOutQuart').fast(1/4).fit(4).offset(1/4),[1,4].smooth(1/4).fast(4).fit(1/4).offset(4)).repeat([1,4].smooth(1/4).fast(4).fit(1/4).offset(4),[1,4].reverse().ease('easeInOutQuart').fast(1/4).fit(4).offset(1/4)).modulate(src(o0).diff(src(o0).rotate(Math.PI/2)).thresh()).add(src(o0).scale([.9,.99].smooth().fast(1/2).offset(1/2))).sub(src(o0).scale([1.01,1.1].reverse().smooth().fit(2))),0.5)
+
+
+//.kaleid(0.4))
+
+
+.out()

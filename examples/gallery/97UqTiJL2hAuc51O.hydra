@@ -1,0 +1,14 @@
+
+//Ángel Jara
+//Basado en un dato/sketch de Flor de Fuego
+imgEl = document.createElement('img');
+imgEl.crossOrigin = 'anonymous';
+imgEl.src = 'https://live.staticflickr.com/4407/35997175644_77689860ba_k.jpg'
+
+s0.init({src: imgEl});
+
+src(s0)
+.modulate(osc())
+  .kaleid(3)
+  .repeat(2,2)
+  .out()

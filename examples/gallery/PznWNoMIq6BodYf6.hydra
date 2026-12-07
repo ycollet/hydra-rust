@@ -1,0 +1,1 @@
+osc(90).contrast( ({time}) => Math.sin(time) * 97 ).out(o0)

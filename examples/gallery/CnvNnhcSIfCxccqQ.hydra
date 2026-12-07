@@ -1,0 +1,16 @@
+
+osc(80, 0.03,2).kaleid(999).mask(shape(100).scale(3)).scale(1, innerHeight/innerWidth)
+.diff(o0)
+.scale([.8,.3].smooth(.1))
+// .scrollX(0,.1)
+.contrast(1.1)
+.mask(shape(2))
+.kaleid(2).kaleid(2)
+  .modulateScrollX(noise(50).pixelate(10))
+// .scale(1.2)
+// .scale(1.11111)
+// .scale(1, innerHeight/innerWidth)
+.out()
+speed=.0
+
+

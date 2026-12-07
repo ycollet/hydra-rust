@@ -1,0 +1,5 @@
+osc(3.2,4,10)
+.pixelate(40)  .color(0.9, 0.9, 0.9)
+.colorama(0.4)
+.mult( shape(10,.99,.21).scale(.8,.6,1) )
+.out()

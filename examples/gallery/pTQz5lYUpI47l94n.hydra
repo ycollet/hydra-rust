@@ -1,0 +1,29 @@
+/*watch it with the music of your preference
+@luzefimero*/
+ 
+ osc(3,()=>a.fft[0],()=>mouse.x*.01)
+.diff(voronoi(10,.3,3))
+.modulateKaleid(src(o0))
+.modulateRotate(osc(2,-.1))
+
+   
+
+.out()
+
+solid(1,0,.8)
+.diff(o0)
+.layer(
+  src(o0)
+  .modulate(osc(1,.3))
+  .mask(osc(30,-.2).luma(0.05))
+  .modulateRotate(osc(()=>a.fft[0]).rotate(0,0.2),2)
+    .modulate(noise(2,.06))
+  
+  )
+.modulate(noise(4,.3,.3))
+.blend(o0)
+
+
+.out(o1)
+
+render(o1)

@@ -1,0 +1,52 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Cam Mansanarez
+//@noir_mak
+//"Matrix Movement for Mobile"
+
+//Audio Configuration
+a.setScale(6)
+a.setSmooth(.85)
+a.setCutoff(4)
+a.hide()
+
+//Base Video
+s1.initVideo("https://videos.pexels.com/video-files/10264384/10264384-uhd_2732_1440_25fps.mp4")
+src(s1)
+	.saturate(0)
+	.contrast(2)
+  .out(o0)
+
+//Glitch Layer
+osc(5,0.1)
+	.modulate(noise(6),.22)
+	.diff(o0)
+	.modulate(noise(1,.1).modulate(noise(1,0.2)).scroll(()=>time/2,1).pixelate(100),.5) // modulation with pixelated noise
+	.add(src(s1), 0.8)
+	.contrast(2)
+  .out(o1)
+
+//Pixel Bars 
+solid(0, 1, 0)
+	.add(src(s1), 1)
+	.pixelate([1, 2, 3],[5, 6, 7].fast())
+	.modulate(shape(2, 1, 0), () => 0.1 + a.fft[0] * 5)
+	//.scrollX([0, 0.25, 0.5, 0.75, 1].smooth(),0)
+	.brightness(() => 0 + a.fft[3] * 0.5)
+	.colorama(() => 0 + a.fft[1] * 0.025)
+	//.color(.15,.15,.0) //optional color palette change
+
+//Dynamic Lines:
+	.repeatY([1,2,5], ({time}) => Math.sin(time))
+	.repeatX([1,2,5,10], ({time}) => Math.sin(time)*1.5)
+  .out(o2)
+
+//Final Mix
+src(o1)
+	.diff(o2)
+	.add(o0)
+	.saturate(() => a.fft[3] * 5).contrast()
+	.rotate(Math.PI / 2)
+	.scale(1,1,2,1)
+  .out(o3)
+
+render(o3)

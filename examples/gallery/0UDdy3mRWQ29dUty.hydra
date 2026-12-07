@@ -1,0 +1,9 @@
+
+ 
+ // LUI'S CODE
+osc([2,4,-0.5].fast(0.5),-0.6,45).out(o0)
+noise(4,0.5).colorama([600,23,4]).out(o1)
+voronoi(4,2,0.7).kaleid(4,2).out(o2)
+shape(7,0.4,0.2).rotate(13,2).diff(o0).out(o3)
+
+render()

@@ -1,0 +1,39 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//loto
+
+
+
+shape(100,0.2,2)
+.scale(.3,0.4)
+.color([1,2])
+.repeat(1,2)
+.modulateScale(osc(2,0.5),-1)
+.scale(1)
+.out(o0)
+
+osc(-3,2,1)
+.kaleid(4)
+.color(12)
+.rotate(45,2)
+.modulate(o1, () => mouse.x * 0.0003)
+.scale(.3)
+.out(o1)
+
+noise(3,0.2).modulate(voronoi(),()=> mouse.y,0.002)
+.colorama([9,2,-3])
+.out(o2)
+
+
+voronoi(11,1,-3)
+  .kaleid(2,32)
+  .colorama([1.2,-3,4])
+  .add(o1/.001)
+  .blend(o2)
+  .out(o3)
+
+
+
+
+render()
+
+hush()

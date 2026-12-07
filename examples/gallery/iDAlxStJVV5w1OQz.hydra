@@ -1,0 +1,10 @@
+//party set #4
+
+s0.initCam()
+
+src(o0)
+.layer(src(s0)
+.mask(shape(200).scale(9).brightness(0.8)).scale(0.3).color(0.3,0.1,0.3).pixelate(500,500).modulateScale(noise().pixelate().modulate(o0,0.001)))
+
+.out()
+

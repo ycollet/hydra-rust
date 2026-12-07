@@ -1,0 +1,12 @@
+
+
+
+
+
+
+noise(20,0.2)
+.scrollX([0.1, -0.1])
+.modulatePixelate(osc(4,0.8).thresh(0.2))
+.modulate(osc(10))
+  .kaleid(3)
+  .out(o0)

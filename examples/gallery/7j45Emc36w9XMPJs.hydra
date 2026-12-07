@@ -1,0 +1,23 @@
+/* "tides1" simple background hydra patch :)
+    patch by cash (@isthiscash, https://beacons.ai/isthiscash)
+*/ 
+
+voronoi(14, 1)
+	.luma(0.6)
+	.add(shape(26, 10)
+		.luma(56))
+	.modulate(osc(-10000, -0.06)
+              //modulate osc values (toggle between 10 and 10000)
+		.modulate(osc()
+			.luma()))
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+    .blend(o0)
+    //.modulatePixelate(src(o0).scale(1.01),10000)
+    //uncomment for pixelation
+    .color(1,0.9,1)
+    //.modulateHue(src(o0).scale(1.01),12)
+    //uncomment for hue movement
+	.out();

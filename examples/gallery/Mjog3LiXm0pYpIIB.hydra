@@ -1,0 +1,15 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// PRUEBA QR – HYDRA
+// Código autónomo, sin inputs externos
+osc(9, 0.08, 1.2)
+  .rotate(() => time * 0.05)
+  .kaleid(5)
+  .color(
+    () => 0.5 + 0.5 * Math.sin(time * 0.3),
+    () => 0.5 + 0.5 * Math.sin(time * 0.2 + 2),
+    () => 0.5 + 0.5 * Math.sin(time * 0.4 + 4)
+  )
+  .modulate(noise(2, 0.3), 0.2)
+  .out()

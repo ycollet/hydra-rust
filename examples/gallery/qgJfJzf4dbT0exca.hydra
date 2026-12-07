@@ -1,0 +1,10 @@
+
+s0.initImage('https://ia902303.us.archive.org/25/items/0101_20250127/0101.jpg')
+
+ src(s0)
+.scale(0.7,0.7)
+.scrollX(0.1,-0.1)
+.rotate(5)
+.hue(()=>mouse.x/1000)
+.mask(shape(5,()=>mouse.y/90,0.9))
+.out()

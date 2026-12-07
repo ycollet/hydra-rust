@@ -1,0 +1,6 @@
+s0.initVideo("https://s3.amazonaws.com/p5resellerp/072612147.mp4")
+s1.initImage("https://lh3.googleusercontent.com/TI-x2awxtF8E66W8G9G2etqJI-Sh0i3VR_FKNUfCITonT687HKtUCsDoMMRC_siP3Eah9F6STTh0Hamn_ncYUBj9_na0q70GdUlf9bA=s660")
+src(s0).rotate(()=>(time/5)).add(src(s1).scroll(()=>(time),()=>(time))).diff(osc(10,1).kaleid().diff(osc(10,1).rotate(1,1)).diff(osc(10,1).scale(()=>Math.tan(time))).diff(osc(10,1).repeat([0,5].smooth(),[0,5].smooth())).diff(osc(10,1).scroll(()=>Math.sin(time),()=>Math.cos(time))).diff(osc(10,1).pixelate(()=>(time),()=>(time))).diff(osc(10,1)).mult(osc(10,0.5,300).diff(gradient(1)).diff(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth())).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).saturate([0,5].smooth()).brightness([0,1].smooth()).contrast([1,2].smooth())).diff(o1).diff(o2).diff(o3).invert()).out(o0)
+noise(1).thresh().blend(o1,[0,2].smooth()).out(o1)
+shape(360,0.5,0.1).scale(()=>Math.tan(time)).blend(o2,[0,2].smooth()).out(o2)
+voronoi(5,1,5).modulate(o3,[0,2].smooth()).out(o3)

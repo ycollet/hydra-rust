@@ -1,0 +1,9 @@
+
+src(o1).modulate(
+  osc(100,.1,1.5).brightness(-.5)
+  .modulateScale(noise(3).add(solid(1)).color(.5).pixelate(8,8),-.95,1)
+  .modulateRotate(
+    noise().add(solid(1)).color(.5).posterize(8,1).pixelate(8,8),6.28),0.01).layer(
+  osc(50,.02,1.5).mask(shape(4,.3,0))).out(o1)
+
+solid().layer(o1).out()

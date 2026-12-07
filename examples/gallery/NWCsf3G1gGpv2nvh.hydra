@@ -1,0 +1,1 @@
+osc(10, 0.1, 1.5).diff(osc(20, 0.05).rotate(0.5)).modulate(noise(3)).out()

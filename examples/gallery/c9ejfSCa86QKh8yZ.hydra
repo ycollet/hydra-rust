@@ -1,0 +1,13 @@
+osc(20, 0.03, 1.7)
+  .kaleid()
+  .mult(osc(20, 0.001, 0)
+  .color(0.7,0.4,0.4)
+  .rotate(18))
+  .blend(o0, 0.94)
+  .modulateScale(osc(10, 0),() => (time/100000))
+  .scale(0.9, () => (1.05 + 0.1 * Math.sin(0.5*time)))
+    .brightness(0.01)
+  .rotate(() => Math.sin(time/20))
+  .modulate(o0,0.05)
+
+ .out(o0)

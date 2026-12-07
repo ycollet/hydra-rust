@@ -1,0 +1,14 @@
+// based on https://twitter.com/notargs/status/1250468645030858753
+setFunction({
+  name: 'notargsGlsl',
+  type: 'src',
+  inputs: [],
+  glsl: `
+vec3 d=.5-vec3(_st.xy*1000.0,1.0)/time,p;
+for(int i=0;i<32;i++){vec3 q=p;
+q.z-=time*10.0;float a=q.z*.1;q.xy *= mat2(cos(a),sin(a),-sin(a),cos(a)); q= vec3(.1-length(cos(q.xy)+sin(q.yz)));
+p+=q*d;}
+return vec4((vec3(sin(p))+vec3(2.0,5.0,9.0))/length(p),1.0);
+`})
+
+notargsGlsl().out()

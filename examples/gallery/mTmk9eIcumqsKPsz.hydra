@@ -1,0 +1,10 @@
+
+noise(5, 0.01, 1.1)
+	.posterize(2)
+	//.kaleid(({time}) => Math.sin(time/8))
+	.color(({time}) => Math.tan(time/4),({time}) => Math.cos(time/4),({time}) => Math.sin(time/4))
+	.rotate(0, 0.1)
+	.modulate(o0, ({time}) => Math.sin(time/4))
+	.scale(1.01)
+	.modulate(noise(({time}) => Math.cos(time/4)), ({time}) => Math.tan(time/4))
+  	.out(o0)

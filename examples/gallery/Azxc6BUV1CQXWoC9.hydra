@@ -1,0 +1,39 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// hellocatfood
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-wave.js")
+
+screenRatio = () => innerWidth/innerHeight
+
+shape(4)
+.rotate(Math.PI/180*45)
+.modulateScale(
+  osc(50,-0.2)
+  .modulateScale(
+    osc(10,0)
+    .rotate(Math.PI/180*90)
+    )
+)
+.scale(0.6)
+.out(o1)
+
+osc(100,0,0)
+.modulate(
+  shape(4,0.3,0.5)
+  .repeat(20,20)
+  .modulate(
+    gradient()
+    .scrollX(0,1)
+    )
+  )
+.color(()=> Math.sin(time*1.2),0.2,()=> Math.sin(time))
+.layer(src(o1)
+       .scale(0.4)
+       .color(0,0.2,1)
+       .mult(tri(40,0.1))
+       .hue(()=>Math.sin(time))
+       .mask(src(o1).scale(0.4))
+       )
+.mask(src(o1))
+.scale(1,1,screenRatio)
+.out(o0)

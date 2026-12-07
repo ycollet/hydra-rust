@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+shape(5, 0.6, 0.1).caleid(4).out()
+noise(1, 0.1).out()
+voronoi(10, 4, 9).out()
+osc(2, 0.2, 0.6).rotate(17).out()
+gradient(1).out()
+solid(0.1, 0.5, 0.3, 1).add(noise(3, 0.2)).add(osc(10)).add(solid(0,0,0,1)).posterize(10, 1).invert(0.8).add(shape(3).rotate(1, 1)).out()

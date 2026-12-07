@@ -1,0 +1,41 @@
+// No War 1
+// by Cam Mansanarez 
+// @noir_mak
+
+//Modulation w Audioreactivity
+
+a.setBins(4)
+a.setCutoff(3)
+a.setSmooth(0.8)
+
+osc(100, 0.01, 1.4)
+	.rotate(0, 0.1)
+	.mult(osc(10, 0.1).modulate(osc(10).rotate(0, -0.1), 1))
+	.color(() => a.fft[0]*3, () => a.fft[1]*.5, () => a.fft[3]*.5)
+.out(o0)
+
+//Base Video Layer
+s1.initVideo("https://videos.pexels.com/video-files/4646259/4646259-uhd_2732_1440_25fps.mp4")
+src(s1)
+	.saturate(0)
+	.contrast(1.5)
+	.brightness(() => a.fft[2] * .3)
+.out(o1)
+
+//Text Layer
+//s2.initVideo("https://files.catbox.moe/9z0kwa.mp4")
+//src(s2)
+	//.rotate(Math.PI / 2)
+	//.invert()
+//.out(o2)
+
+//Video Mix
+src(o0)
+	.add(src(o1),() => a.fft[0] * 2.5)
+	.rotate(Math.PI / 2)
+	.scale(1,1,2,1)
+	//.add(src(o2))
+ .out(o3)
+
+a.hide()
+render(o3)

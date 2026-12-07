@@ -1,0 +1,93 @@
+/// 1
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Tiles_inside_the_Jame_Mosque_of_Yazd_01.JPG/1200px-Tiles_inside_the_Jame_Mosque_of_Yazd_01.JPG?20151007145318")
+
+
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9e/Life_In_Qom%2C_Free_Video_License_Creative_Commons_-_IRAN_08.ogv/Life_In_Qom%2C_Free_Video_License_Creative_Commons_-_IRAN_08.ogv.1080p.vp9.webm?download")
+
+s1.initVideo("https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ac/Waves_off_of_dock_at_Boston_harbor._1080P_60fps._No_Audio.ogg/Waves_off_of_dock_at_Boston_harbor._1080P_60fps._No_Audio.ogg.720p.vp9.webm?download")
+M = (min=0, max=1, speed=0.5) =>
+  () => min + (Math.sin(time*speed)*0.5+0.5)*(max-min)
+R = (min=0, max=1, speed=2) =>
+  () => min + (Math.sin(time * speed) * .5 + .5) * (max - min)
+a.setBins(8)
+a.setSmooth(0.9)
+env = ()=> {
+  let v = (a.fft[0] + a.fft[0] + a.fft[7]) / 3
+  return v*v*16}
+
+hush()
+
+
+src(o0)
+.modulate(o1)
+.layer(src(s0).scale(0.99).mask(shape(4,0.9).scale(0.9)))
+ .blend(src(s1).scale(0.9),0.7)
+.mult(osc(1, 1.5).modulate(osc(()=>a.fft[7]*0.01+0.1).rotate(0.1,(env,1,0)),100))
+.color(2,2,2)
+.saturate(0.2)
+.luma(1.2,0.05, (2, ()=> 1 + a.fft[0]))
+// .luma(1,0.5, (1, ()=> 0 + a.fft[7]*1+0))
+// .scale(0.99, ()=> 1 + a.fft[0])
+// .blend(solid(),()=>+1)
+// .modulate(src(o1),(R(1,1,0.01,(env,0,0))))
+  .out()
+
+
+
+speed=(1)
+
+// --- Precompute oscillators (they stay the same visually) ---
+const oscMask = osc(4, 0.4, 1)
+//   .contrast(0.8)
+//   .pixelate(16)
+  .brightness(-0.5)
+  .color(1,1)
+const oscLayer = osc(2, 0.1, 4).color(1,0)
+const oscBlend = osc(2, 0.9, -0.2)
+const oscFast = osc(80.8, 1)
+// --- optimized main patch ---
+src(s0)
+  .scale(1)
+  .scrollX(() => Math.cos(time) / 64)
+  .scrollY(() => Math.cos(time) / -32)
+  .mask(
+    shape(4, 0.2)
+      .scale(2)
+      .modulateScrollY(
+        oscMask.layer(src(o0).diff(oscLayer))
+      )
+  )
+  .mult(
+    src(o0)
+      .diff(oscFast)
+      .scale(0.15)
+  )
+  .rotate(0, 4)
+  .kaleid([1, 2, 3])
+  .add(src(o1).mult(oscBlend))
+  .kaleid(4)
+  .out(o0)
+
+hush()
+
+// precompute heavy modulation source (keeps pipeline cleaner)
+const modSrc = osc(4, 0.004, 0.5)
+  .modulateScale(
+    noise(2, 0.5)        // noise(scale, speed)
+      .color(1, 1, 1)    // explicit RGB
+      .pixelate(40, 40), // explicit xy
+    0.2                  // amount for modulateScale
+  );
+src(o1)
+  // main modulation: rotate modulated by modSrc, amount controlled by audio FFT
+  .modulateRotate(
+    modSrc,
+    () => a.fft[0] * 0.9 + 0.1
+  )
+  // tidy mask: shape scale arguments explicit
+  .mask(
+    shape(4, 0.4)
+//       .scale(1, 4)   // was scale(2/2,4/1) => scale(1,4)
+  )
+  .out(o0)
+

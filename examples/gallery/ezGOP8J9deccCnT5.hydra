@@ -1,0 +1,33 @@
+await loadScript("https://nodegl.glitch.me/function-list.js");
+await loadScript('https://cdn.jsdelivr.net/npm/hydra-midi@latest/dist/index.js');
+await midi.start({
+	channel: '*',
+	input: '*'
+});
+midi.show();
+solid()
+	.add(voronoi("atan(sin(st.x),cos(st.y))", cc(6), cc(2))
+		.rotate(cc(0), cc(1))
+		.pixelate(cc(2))
+		.color(cc(3), cc(4), cc(5)), [1, 0, 0].smooth(1 / 3))
+	.add(gradient("sin(cos(tan(st.x*st.y)-asin(st.y)*acos(st.x)))")
+		.colorama(cc(2))
+		.rotate(cc(0), cc(1))
+		.saturate(cc(2))
+		.color(cc(4), cc(5), cc(3)), [0, 1, 0].smooth(1 / 3))
+	.add(o1, [1, 0, 0].reverse()
+		.smooth(1 / 3))
+	.blend(o0, 2 / 5)
+	.out();
+solid()
+	.add(zebra(src(o2), cc(0), cc(1), Math.sin, 0.1))
+	.sub(gradient(cc(2))
+		.colorama("atan(sin(st.y),cos(st.x))*2.0")
+		.blend(rainbow(3)))
+	.contrast(cc(5))
+	.invert(cc(6))
+	.out(o1);
+form(4, 2, 0, 1, 15, 1 / 8, 0)
+	.repeat(cc(3), cc(4))
+	.diff(pad(10, o2, 4, 0, 1, .99))
+	.out(o2);

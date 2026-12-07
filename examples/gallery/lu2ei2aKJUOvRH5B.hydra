@@ -1,0 +1,6 @@
+osc(10, 0.09, 2.34)
+	.rotate(2.45, 0.8)
+	.kaleid([5, 1, 0.2, 1.4, 7])
+	.out();
+noise(3) 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter8

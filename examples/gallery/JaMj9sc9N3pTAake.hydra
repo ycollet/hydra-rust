@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(10, 0.4, 0.9).out(o0)
+noise(2).out(o1)
+rotate(7).out(o2)
+voronoi(23).out(o3)
+
+render()

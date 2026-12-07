@@ -1,0 +1,9 @@
+// 
+osc(4,0, ({time}) => Math.sin(time/10)%8 )
+  .pixelate(30)
+  .rotate(({time})=>(time%45)/2)
+  .kaleid(2)
+  .modulateScale(osc(10,-0.5,0).kaleid(4).scale(1.2),2,0)
+  .modulateHue(src(o0).scale(0.99),1)
+  .hue(() => Math.sin(time*0.2))
+  .out(o0)

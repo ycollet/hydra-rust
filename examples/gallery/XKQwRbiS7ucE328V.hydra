@@ -1,0 +1,17 @@
+
+hush()
+s0.initCam()
+
+// 1. Fondo psicodélico de caleidoscopio en magenta y feedback
+src(o0)
+  .scale(0.96)
+  .rotate(0.01)
+  .blend(src(s0).kaleid(4).color(2, 0, 2), 0.3)
+
+  // 2. Colocamos tu rostro real encima dentro de un círculo para que no se pierda
+  .layer(
+    src(s0)
+      .mask(shape(50, 0.4, 0.05)) // Máscara circular para centrar tu cara
+  )
+  
+  .out()

@@ -1,0 +1,56 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// CGA Dreams
+// @_marcos_vgb
+
+var audio = new Audio('https://filebin.net/laf2h5umgo7t4x06/8bit-music-for-game-68698.mp3');
+audio.play();
+
+fps = 5
+speed = 0.5
+
+noise(18)
+	.scale(1)
+	.pixelate(200,200)
+	.thresh(.5)
+	.luma(.9)
+	.color(0.4588235294117647, 0.9490196078431372, 0.9450980392156862)
+	.out(o0)
+
+voronoi(10,.1)
+	.scroll(1.1)
+	.pixelate(200,200)
+	.thresh(.5)
+	.luma(.9)
+	.color(0.9019607843137255, 0.30196078431372547, 0.9254901960784314)
+	.out(o1)
+
+osc(120,.1)
+	.rotate(-1.56)
+	.pixelate(200,200)
+	.thresh(.5)
+	.luma(.9)
+	.color(1, 1, 1)
+	.mask(shape(2).scrollY(.65))
+	.out(o2)
+solid(0,0,0)
+  .layer(o0)
+  .layer(o1)
+  .layer(
+  	shape(99)
+  	.scale([1,1.1].smooth())
+  	.scrollY(() => time/16)
+  	.pixelate(200,200)
+  	.luma(.9)
+  	.color(0.4588235294117647, 0.9490196078431372, 0.9450980392156862)
+ )
+  .layer(
+  	solid(0,0,0)
+  	.mask(
+      shape(2)
+      .scrollY(.65)
+    )
+  )
+  .layer(o2)
+.out(o3)
+
+render(o3)

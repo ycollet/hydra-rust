@@ -1,0 +1,11 @@
+
+
+ // absys
+// por sergio Quiroga 
+// @serrrggio
+
+voronoi(1000,5).color(5)
+  	.modulateScale(osc(1).rotate(Math.sin(time)),30)
+  	.thresh(0.60,0.7)
+	.modulateRotate(osc(700),0.8,3)
+    .out()	

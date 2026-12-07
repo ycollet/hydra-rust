@@ -1,0 +1,14 @@
+// backrooms
+// MDN @markdenardo 2026
+
+bpm = 2
+shape(3)
+	.modulate(o0)
+	.diff(shape([1, 100].smooth(Math.PI)))
+	.diff(osc(1, 1, 1)
+		.scale(100, 1))
+	.pixelate([30, 50].smooth(), 30)
+	.scale([1, 2, 3, 4], [1, 2, 3])
+	.diff(o0)
+	.out(o0)
+render(o0)

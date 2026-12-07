@@ -1,0 +1,20 @@
+s0.initImage('https://d1nz104zbf64va.cloudfront.net/dt/a/o/bombing-on-syria-pros-and-cons-of-a-likely-war-scenario.jpg')
+ab = () => src(s0).scale(1,1)
+ab()
+  		.modulateRotate(
+  			src(o0).mult(
+              	shape(1,.1,.1).rotate(Math.PI/2)
+              	.invert()))
+	.modulateRotate(ab(),4.5)
+	.mult(solid(.2,1,.4).diff(ab().posterize(1)))
+	.add(ab().luma(.70,.1),.82)
+	.add(o0,-.2)
+	.contrast(1.1)
+.diff(ab().thresh(.6)
+	.color(2,0,5))
+	.blend(src(o0).scale(4.01),.3)
+	.out()
+solid().add(o0)
+	.out(o1)
+render(o1)
+//by ritchse

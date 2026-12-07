@@ -1,0 +1,32 @@
+//_luiszayas
+// <3
+// 20201120
+
+a.setSmooth(0.9);
+
+p1 = new P5()
+p1.textSize(50);
+p1.textAlign(p1.CENTER, p1.CENTER)
+p1.fill(255);
+p1.textFont('monospace')
+p1.text('<3', p1.width/2, p1.height/2);
+
+p1.hide()
+
+s0.init({src:p1.canvas})
+
+noise(window.innerHeight, 1)
+  .modulateRepeatX(noise(1, 0.1))
+
+  .blend(o0, 0.2)
+  .out();
+
+
+solid(1,0,0)
+  .brightness(-0.33)
+  .mask(src(s0).scale(()=>a.fft[0]*5+1))
+  .modulateScale(o0,0.5)
+  .out(o1)
+
+src(o0).layer(src(o1)).out(o2)
+render(o2)

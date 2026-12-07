@@ -1,0 +1,14 @@
+//Mariana Salamanca
+//InitCam ejercicio
+//https://www.youtube.com/watch?v=yKNxeF4KMsY
+
+s0.initScreen()
+src(s0)
+.rotate(1,-1,-2)
+  .mask(shape(0,3,6))
+.color(3,6,2,7)
+.colorama(200)
+.kaleid(12)
+.modulateScale(1)
+.luma(0.5,0.1)
+.out(o0)

@@ -1,0 +1,9 @@
+
+
+shape(100,0.1,0.5).out(o0)
+osc(20,0.1,1).hue(-0.9).modulate(osc(5,0.2,1),0.5).modulateRotate(osc(2,0.05).kaleid(100),20).out(o1)
+src(o2).modulateHue(o1,50).blend(o0,0.2).out(o2)
+src(o2).mult(src(o1)).out(o3)
+
+render(o3)
+

@@ -1,0 +1,5 @@
+solid(Math.sin(time)*2, Math.sin(time)*.4, .8)
+.mult( shape(20, 0.2, 0.1))
+.diff(src(o0).modulateRotate(noise(.34)))
+.out(o0)
+            

@@ -1,0 +1,9 @@
+(async() => {
+    solid(1,0,2,)
+.add(voronoi(5,0.3,6))
+.add(shape(6).rotate(90,90))
+  .diff(shape(6))
+  .add(shape(100))
+  .diff(shape(3).scroll(1,0,1,0).rotate(90,90)).out()
+
+})().catch(err=>log(err.message,"log-error"))

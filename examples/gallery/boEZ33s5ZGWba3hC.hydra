@@ -1,0 +1,22 @@
+
+s0.initCam()
+
+s1.initVideo("https://64.media.tumblr.com/efd6c35abe606d91f69741a68273d53a/40d248c50454fcf8-cd/s1280x1920/948773f79517e2639b6e513fca75ace662460cd3.gifv")
+
+src(s1)
+	.scale(() => 10*cc[6])
+	.out(o0)
+
+src(o0)
+  .scale(() => cc[7])
+  .luma(() => cc[4])
+  .mask(shape(4,() =>cc[8],0.01))
+  .out(o1)
+
+
+src(s0)
+	.saturate(()=>cc[1]*5)
+	.add(o1, () => 1 - cc[5])
+    .out(o2)
+
+render(o2)

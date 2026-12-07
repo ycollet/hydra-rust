@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+
+
+
+osc(16,0.03,2).mult(shape(5).rotate(20,0.5).modulateScale(noise(6.01,0.1))).out(o1)
+src(o0).modulateHue(src(o0).scale(10.03),2)
+  .layer(src(o1).luma(0.3,1e-6).rotate(2,0.5)).out()
+
+
+
+
+
+
+
+

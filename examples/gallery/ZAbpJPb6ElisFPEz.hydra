@@ -1,0 +1,14 @@
+(async() => {
+    s0.initImage("https://steamuserimages-a.akamaihd.net/ugc/159153022663797649/092BDE82651DCBE895E6DCD1781712BE42BE711E/")
+
+osc( ({time}) => Math.sin(time/300) * 100 )
+.repeatY([3,2,0.8,0.3], ({time}) => Math.sin(time))
+.color([0.5,2].smooth(1),0.3,0)
+  .diff(src(s0).saturate(2))
+.modulateScale(osc(10, 0.125, 0.05).kaleid(200))
+ .scale(() => Math.PI/6)
+.out()
+
+
+
+})().catch(err=>log(err.message,"log-error"))

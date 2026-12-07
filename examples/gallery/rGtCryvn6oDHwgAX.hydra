@@ -1,0 +1,12 @@
+var b = 0;
+setTimeout(function(){b=1;},200)
+osc().rotate().blend(osc(120).rotate().luma(.5,0))
+	.add(osc().rotate().invert(),.1)
+  	.contrast(1.2)
+	.out(o1)
+osc(60,0,2).luma(.6,-.01)
+	.modulate(src(o1),.07)
+	.blend(src(o0).scale(1.002),()=>b)
+	.out()
+speed = 0
+//by Ritchse

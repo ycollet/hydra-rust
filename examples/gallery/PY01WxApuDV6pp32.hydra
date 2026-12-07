@@ -1,0 +1,22 @@
+//@changodragon
+//IG @dragonpoi
+
+src(o0)
+.modulate(o0,-0.2)
+.scrollY(-0.03)
+.scale([1.001,1.01,1.005,10.998].fast(0.3))
+.layer(noise(4,1)
+.thresh(0.1,1)
+.luma()
+.mult(osc(9,1,2)
+  .modulateKaleid(osc(11,0.5,10),50)
+  .scale(5.1,0.3)
+  .modulate(noise(5,8.1))
+  .mult(solid(1,1,2.3))
+  .modulateKaleid(osc(11,0.5,2),100)
+  .scale(11.1,0.3)
+  .modulate(noise(5,2.1))
+  .mult(solid(6,1,0.3))))
+.out()
+
+speed = 0.1

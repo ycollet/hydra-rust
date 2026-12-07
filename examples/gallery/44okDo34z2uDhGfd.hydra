@@ -1,0 +1,7 @@
+osc(10)
+  .rotate(2.5)
+  .diff(osc(200))
+.modulate(o1)
+  
+  
+  .out()

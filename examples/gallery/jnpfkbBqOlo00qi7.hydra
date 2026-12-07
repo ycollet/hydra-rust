@@ -1,0 +1,13 @@
+// by Pedro @deepdeepdot
+
+s0.initCam()
+
+src(s0)
+  .scale(1, -1)
+  .modulateRotate(noise(.75, .25))
+  .blend(noise(), 0.25)
+  .diff(noise(.35))
+  .mask(osc(4, 0.6, 1))
+  .out(o1)
+
+render(o1)

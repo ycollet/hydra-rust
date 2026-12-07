@@ -1,0 +1,10 @@
+//Utiliza distintos tipos de blend para crear diferentes cisualizaciones.
+//Use different blend types to create different visualizations.
+osc(20,0.5,0.2)
+  .diff(voronoi(100,0.3,1.5))
+  .add(gradient(4,5,6,7))
+  .kaleid(50)
+  .modulateKaleid(shape(4,0.1,1))
+  .pixelate(1000,100)
+  .rotate( () => time%360 )
+  .out()

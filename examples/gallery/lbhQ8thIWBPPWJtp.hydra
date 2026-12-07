@@ -1,0 +1,56 @@
+
+
+
+// ------- sources (fontes de sinais)-------
+
+// shape(3, .1, .3).rotate(2, .5)  // Forma: o básico do básico ---- expressões: shape(forma, tamanho, bordas) + .rotate(ângulo, velocidade)
+
+// osc(20, .05, 5) // Oscilador --- osc(frequência, velocidade, matiz)
+
+ // noise(8, .8).color(1, 2, 3) // Ruído --- noise(frequência, velocidade) + .color(vermelho, verde, azul) 
+
+ // gradient(2).color(4, 0, 5).hue(.8) // Gradiente   --- gradient(velocidade de transição) + .color() + .hue(escala de matiz entre 0 e 1)
+
+//voronoi(20, 2, 3).color(4, 0, 5).hue(.2) /// --- O efeito Voronoi é uma técnica de computação gráfica que divide um plano ou superfície 3D em regiões poligonais, onde cada região contém pontos mais próximos a um ponto central específico do que a qualquer outro ponto   ---- .voronoi(quantidade, velocidade, suavizar)
+
+// Criar sinais de fontes externas initCam() - initScreen() - initVideo() - initImage() + src()
+
+// s0.initCam() //só precisa chamar uma vez
+
+//src(s0).scrollX(2, .2).scrollY(2, .2).modulate(osc(10, 3, 4))
+
+//------modificadores --- rotação: .rotate() - deslizar horizontal: .scrollX(posição, velocidade) - deslizar vertical: .scrollY(posição, velocidade) - caleidoscópio: .kaleid(numero de divisões) - inverter as cores: .invert()
+
+//----------combinar camadas/composições ----
+ /* 'add()' soma as cores de uma textura a outra, assim combinando duas ou mais camadas;
+ a textura a ser adicionada é uma fonte indicada no primeiro parâmetro;
+ 
+
+  /* 'blend()' é uma composição simples que sobrepõe camadas
+ o primeiro parâmetro indica a nova textura e o segundo a intensidade da combinação
+
+- .mask() - cria uma relação de máscara entre as camadas
+- .mult() - multiplica os valores de cor de cada pixel, o que geralmente resulta em tons mais escuros
+
+- .diff() - 
+
+ /* 'sub()' retira cores de uma fonte com base nas propriedades de outra
+ o primeiro parâmetro indica a textura usada para subtrair e o segundo controla a
+ intensidade
+
+
+ */
+
+src(s0).scrollX(2, .2).scrollY(2, .2).modulate(osc(10, 3, 4))
+
+
+.add(gradient(2), .5).add(solid(1)).invert() 
+
+
+
+
+
+.out()
+
+render(o0)
+

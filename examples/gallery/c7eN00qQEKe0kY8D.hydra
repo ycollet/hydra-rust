@@ -1,0 +1,13 @@
+
+
+//ig: @vfracto
+
+shape(4, 0.8)
+  .scroll()
+  .color(0.5,1,0)
+  //.invert()
+.modulateRotate(osc(10), 1)
+.diff(shape(4, [0.4, 0.8, 0.8, 0.8].smooth().fast(0.5)).mask(osc(3, 0.4,0)))
+.modulate(o0, 0.1)
+//.repeat(3,3)
+.out()

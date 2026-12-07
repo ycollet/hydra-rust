@@ -1,0 +1,3 @@
+//Edgar Samin Mena Castillo
+osc(20,0.1,1.2)
+.out()

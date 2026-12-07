@@ -1,0 +1,7 @@
+voronoi(4,2).color(1, 0 ,1, 1).shift(() => time).rotate(() => time % 360).modulate(osc(10)).kaleid(() => time % 50).modulateScale(osc(4,0.1,0), 2, 0).out()
+
+speed = 1
+
+
+
+

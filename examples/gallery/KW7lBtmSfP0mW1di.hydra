@@ -1,0 +1,2 @@
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/transcoded/8/87/Rotoscope_of_Eadweard_Muybridge%27s_%27Horse_in_Motion%27_engraved_into_twenty_metal_discs_and_photographed_in_sequence.ogv/Rotoscope_of_Eadweard_Muybridge%27s_%27Horse_in_Motion%27_engraved_into_twenty_metal_discs_and_photographed_in_sequence.ogv.480p.webm")
+noise(() => Math.sin(time)).layer(src(s0).thresh().invert().mask(src(s0).modulateScale(o0, ()=>Math.cbrt(time)).thresh().scrollX(()=>Math.log(time))).color(.6,.2,.3)).scrollX(()=>Math.sin(time/5)).out(o0)

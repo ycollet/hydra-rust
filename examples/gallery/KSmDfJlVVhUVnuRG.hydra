@@ -1,0 +1,5 @@
+speed = 2.5
+noise()
+.modulate(noise())
+.color(1,0,2.5)
+.out();

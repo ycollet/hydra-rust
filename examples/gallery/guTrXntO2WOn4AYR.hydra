@@ -1,0 +1,30 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+s0.initCam()
+
+setFunction({
+    name: 'layer', // layer A over B
+    type: 'combine',
+    inputs: [
+      {
+        type: 'float',
+        name: 'amount',
+        default: 1,
+      }
+    ],
+    glsl:
+        ` 
+        _c1.a *= amount;
+        float a = _c1.a + (_c0.a*(1.0-_c1.a));
+        vec3 color = (_c1.rgb*_c1.a)+(_c0.rbg*_c0.a*(1.0-_c1.a));
+        color /= a;
+        return vec4(color,a);
+        `
+})
+
+solid(1,0,1)
+	//.layer(solid(0, 0, 0, 0))
+	//.layer(solid(1,1,1,.5))
+	.layer(solid(0,0,0,0).layer(src(s0).mask(shape(4, 0.4, 0.2))))
+	.out()
+

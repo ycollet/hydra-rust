@@ -1,0 +1,24 @@
+s0.initCam();
+
+const num = {
+  count: 1,
+  get() {
+    const interval = setInterval(() => {
+      this.count += 1;
+    }, 3000);
+    if (this.count > 10) {
+      this.count = 1;
+      clearInterval(interval);
+    }
+    return this.count;
+  },
+};
+
+shape(() => num.get())
+  .rotate(() => time % 360)
+  .mask(src(s0).pixelate(50, 50))
+  .diff(src(o0))
+  .modulate(src(o0), 0.5)
+  .luma([0, 0.2].smooth())
+  .contrast([0.8, 2].smooth().fast(18))
+  .out(o0);

@@ -1,0 +1,50 @@
+
+
+//imagen
+speed =200
+osc(30,0.1,1.5 * speed, 0.5,1).out(o0)
+noise(8).out(o1)
+solid(1).out(o2)
+gradient().out(o0)
+render()
+
+
+//camara
+
+s1.initCam()
+src(s1).invert()
+	.add(noise(2,1),.4)
+ .blend(o1,.3)
+.diff(osc(13,0.5,5))
+.thresh(0.5,0.04)
+
+.saturate(2).contrast(1.3).layer(src(o0).mask(shape(4,2).scale(0.5,0.7).scrollX(0.25)).scrollX(0.001)).modulate(o0,0.001)
+
+  .out(o1)
+
+//kali
+
+s2.initVideo("https://media.giphy.com/media/DaGyvkdNOUe9q/giphy.mp4")
+src(s2).modulate(noise(3))
+.color(2, 1, 5)
+  .modulatePixelate(noise(0.5,1),100)
+  .out(o2)
+
+//Pantalla
+
+
+s3.initScreen()
+speed= 120
+src(s3).colorama(0.9,8,3).out(o3)
+osc(30,0.1,1.5 * speed, 3,1).out(o0)
+osc().modulate(noise(7),()=>a.fft[0]).out(o0)
+render()
+voronoi()
+  .color(7,77,9)
+  .rotate(({time})=>(time%500)/2)
+  .modulate(osc(25,0.1,0.5)
+              .kaleid(120)
+              .scale(({time})=>Math.sin(time*1)*0.5+1)
+              .modulate(noise(2,3)),
+              0.5)
+  .out(o0)

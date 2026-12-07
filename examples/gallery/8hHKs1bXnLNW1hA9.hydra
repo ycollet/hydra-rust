@@ -1,0 +1,17 @@
+
+// @holofrenia 
+// Derivative Mix. Original Code: Celeste Betancur & Olivia Jack 
+
+osc(3,0,1)
+  .modulate(osc(21,0.25,0))
+  .modulateHue(osc(34))
+  .modulateKaleid(osc(11,0.5,0),50)
+  .scale(0.1,0.3)
+  .modulate(noise(5,0.1))
+  .mult(solid(1,1,0.3))
+  .modulateHue(osc(20, 120).thresh(3, 6), () => 1 + mouse.x * 0.002)
+  .modulatePixelate(osc(20, 0).thresh(0.03, 0.6), () => 1 + mouse.x * 0.002)
+  .mult(osc(10,0.25,1))
+  .scrollY(1,0.25)
+  .diff(src(o0).rotate([-0.05,0.05].fast(0.125)))
+  .out()

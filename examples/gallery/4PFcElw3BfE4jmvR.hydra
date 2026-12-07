@@ -1,0 +1,19 @@
+//@ferdoropeza
+
+solid(1,1,1)
+shape(4, 0.8, 0)
+  .invert()
+.add(shape(100, 0.4, 0.8)
+      .color(1,0,1)
+      .scale([1,0.5].smooth(), 0.6, 1)
+      .scrollX([-0.3,0.1,-0.5].fast(.25).smooth(),0.1))
+  .diff(
+    shape(100, 0.7)
+      .color(-1, 2, 2)
+      .scale(1, 0.6)
+      .repeat(20, 20)
+      .modulateScale(osc(2).modulateKaleid(osc(2), 1, 0.5))
+  .mult(shape(4,.95).repeat(10,10).scale([.8,.8].fast(.25),0.6,1))
+      .mask(shape(4, 0.795))
+  )
+  .out();

@@ -1,0 +1,28 @@
+p1 = new P5()
+
+p1.draw = ()=> {
+p1.clear()
+p1.fill(255,255,255)
+p1.textSize(75)
+p1.text('SALVAME',p1.displayWidth/2,p1.displayHeight/2)
+}
+
+p1.hide()
+
+let dia = 1.4
+let noche = 0.2
+
+osc(4,0.5,[noche,dia].fast(1).smooth()).rotate(()=>time*0.5).scale(()=>Math.sin(time))
+.out(o0)
+
+s0.initVideo("https://media.istockphoto.com/videos/scary-monster-shadow-in-fire-background-video-id1026559304")
+src(s0).add(src(o0)).mask(shape(70,0.75,.15)).modulate(src(o0)).out(o1)
+
+s1.init({src:p1.canvas})
+src(s1).modulate(noise(1,0.25)).scrollX(()=>Math.cos(time*3)).scrollY(()=>Math.cos(time*2)).add(o2).out(o2)
+
+src(o1).diff(o2).out(o3)
+
+render(o3)
+
+

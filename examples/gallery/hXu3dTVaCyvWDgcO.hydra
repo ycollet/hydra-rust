@@ -1,0 +1,4 @@
+voronoi(10 ,2)
+. rotate(10 , 0.2)
+. kaleid(10)
+  .out()

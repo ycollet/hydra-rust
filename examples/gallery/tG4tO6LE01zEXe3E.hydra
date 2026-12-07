@@ -1,0 +1,11 @@
+// by CRWSH
+// @CRWSHmusic
+n = 200
+
+a = () =>shape(3,0.1,0).repeat(n,n).luma(0.5,0)
+a().layer(a()
+         .rotate(1,0.01)
+       // .scrollY(1,0.01)
+       //  .scrollX(1,0.01)
+          )
+  .out()

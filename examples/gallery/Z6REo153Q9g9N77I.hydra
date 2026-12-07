@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Metablobs, a.k.a. blobby objects
+// by bikemule
+
+bpm = 120/4
+new Array(10).fill().reduce(
+  (a,b,i)=>a.layer(gradient(i%3).diff(noise(i/2,bpm/4).thresh(i/20,.01))),
+  osc(300,.1,20)).out()

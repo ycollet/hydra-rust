@@ -1,0 +1,20 @@
+
+ 
+/// Cosmic stigmata
+/// edelmanja@gmail.com
+
+
+gradient(0.2)
+  .colorama(1)
+// 	.add(gradient(1).scale(0.5))
+//   	.add(src(o0).scale(1.1))
+	.add(voronoi(5).rotate(1,0.2).modulate(noise()))
+	.mask(voronoi(5).repeat().rotate())
+	.blend(src(o0).scale(()=>2+Math.sin(time/16)))
+	.modulateScale(noise())
+	.kaleid(()=>33+(Math.sin(time/8)+Math.sin(time/3))*1)
+// 	.modulateRotate(o0)
+// 	.modulateHue(o0)
+//  	.modulateScale(noise())
+// 	.scale(0.25)
+.out()

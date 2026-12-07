@@ -1,0 +1,10 @@
+//flor de fuego
+
+src(o0)
+.scrollX(0.001)
+.scrollY(-0.001)
+.colorama(-0.001)
+.layer(osc(100,0.1).thresh().kaleid(4).rotate(0.8).scale(1,0.5).mask(shape(4,0.9).scale(0.5,0.5)).scrollX(-0.3).color(1,0,0).mult(osc(10,0)))
+.layer(osc(100,0.1).thresh().kaleid(200).rotate(0.8).scale(1,0.5).mask(shape(400,0.9).scale(0.5,0.5)).scrollX(-0.1).color(0,0,1).mult(osc(10,0)))
+.layer(osc(100,0.1).thresh().kaleid(3).rotate(-0.5).scale(1,0.5).mask(shape(3,0.6).scale(0.5,0.5)).scrollX(0.1).color(0,1,0).mult(osc(20,0)))
+.out()

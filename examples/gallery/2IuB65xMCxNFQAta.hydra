@@ -1,0 +1,6 @@
+shape(2, 0.2, 0.2)
+.color(0.2, 1, 2)
+.modulateRotate(noise(1))
+.modulateScale(noise(1))
+.scale(1.1)
+.out(o0)

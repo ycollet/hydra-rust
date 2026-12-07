@@ -1,0 +1,49 @@
+//Based on ChatGPT
+//Hirotoshi Uchida
+
+let gradientEffect = gradient(1)
+	.repeat("cos(st.x * 3)")
+	.scale("st.y * 2")
+
+
+let sinEffect = osc(10, 0.1)
+	.color(1, 0.5, 0.2)
+	.modulate(noise(2), 0.5)
+	.scale("st.y")
+
+let tanEffect = osc(15, 0.2)
+	.color(0.2, 0.8, 1)
+	.modulate(noise(1), 0.3)
+	.scale("st.x")
+
+let logEffect = osc(30, 0.1)
+	.color("st.x * 0.5", "st.y * 0.5", 1)
+	.scale("sin(st.x * 5)")
+
+let complexMovement = src(o0)
+	.posterize(2, 2)
+	.hue("st.x+st.y")
+	.shift("cos(st.x/10.0)/sin(time/10.0)", "sin(st.y/10.0)/cos(time/10.0)")
+	.modulatePixelate(src(o1)
+		.scale(1.01), 2, 2)
+	.layer(osc(20, 0.1)
+		.color("sin(st.x * 0.5)", "cos(st.y * 0.5)", "sin(st.x * st.y)")
+		.modulate(sinEffect, 0.2)
+		.scale("st.y")
+		.mask(src(o2)
+			.sub(o3)))
+	.blend(o0)
+	.out(o0);
+
+gradientEffect
+	.color(0.5, 0.3, 0.7)
+	.modulate(tanEffect, 0.2)
+	.out(o1);
+
+sinEffect
+	.scale("sin(st.x * 0.3)")
+	.out(o2);
+
+tanEffect
+	.scale("cos(st.y * 0.3)")
+	.out(o3);

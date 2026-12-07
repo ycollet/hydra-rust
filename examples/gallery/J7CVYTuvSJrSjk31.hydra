@@ -1,0 +1,50 @@
+//by @cy2 :cyWaves1kFCS
+setFunction({
+  name: 'sPsyWave',
+  type: 'src',
+  inputs: [
+    {
+      type: 'float',
+      name: 'rep',
+      default: 1,
+    }
+  ],
+  glsl:
+` 	vec2 v = _st*6.0*vec2(2,rep*0.175);v=vec2(cos(v.y)*v.x,v.x*sin(v.y));float col = 0.0;float col2 = 0.0;for (float i = 0.0; i < 6.0; i++) {float a = 0.2*time + i * (6.14159/6.0);vec2 w;	w.x = 3.0 + v.x*cos(a) - v.y*sin(a);w.y = 1.0 + v.y*cos(a) + v.x*sin(a);col += cos(cos(time)+w.x * (sin(time*0.3)+w.y) + time);col2 += cos(1.4*sin(time*0.7)-w.x - (cos(time*0.2)-w.y) + 0.6*time);}float l = 3.0+2.0*cos(col2);col /= 3.0;col = abs(col);vec3 FCStest = vec3(0);FCStest =((0.1/(col+0.1)*vec3(cos(time+col*0.2+vec3(0,2,4))))+normalize(vec3(l*col*sin(time*0.83-col),l*col*cos(time*0.93),l*col*cos(col+time))));  return vec4(_hsvToRgb(_rgbToHsv(abs(clamp(FCStest,0.0,1.0)-col*0.01).gbr)+vec3(time*0.3,0,0)), 1.0);`
+})
+setFunction({
+  name: "cPolar",
+  type: "coord",
+  inputs: [],
+  glsl: `
+    vec2 uv = _st - 0.5;
+    float r = length(uv);
+    float a = atan(uv.y, uv.x);
+    return vec2(r, a / 6.2831 + 0.5);
+  `,
+})
+
+sPsyWave(6).cPolar().out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

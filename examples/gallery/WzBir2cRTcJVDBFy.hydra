@@ -1,0 +1,9 @@
+
+//@ferdoropeza
+
+A = window.innerHeight/window.innerWidth
+B =.12; C=-.25; D=.34; E=.19; F=-.41; EASE= 'easeInOutCubic'; FST= .25; G =-.2; H=-.5; I=.14; J=.9; K=-.11; L= 0;
+
+gradient().hue(0.7)
+.mult(shape(4,.95).repeat(15,15).scale([.8,.8].fast(.25),0.6,1).modulateScale(gradient().g(5).modulate(osc(4))))
+.add(shape(3,0.25,0).scale(1.4,0.5,1).scroll(0.2,0.11).rotate(2.2).mult(solid(-1,-1,-1).contrast(10000).mult(noise(250))))

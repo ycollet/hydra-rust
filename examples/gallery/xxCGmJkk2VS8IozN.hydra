@@ -1,0 +1,20 @@
+gradient(0.2, 0.1)
+	.modulateRotate(o1)
+	.colorama(2)
+	.out(o0)
+
+shape(2, 1)
+	.pixelate(20,20)
+	.rotate(0, 0.2)
+	.scrollX(0,-0.2)
+	.rotate(0, -0.2)
+	.kaleid(5)
+	.blend(o2)
+	.out(o1);
+
+noise(30)
+	.colorama(20, 20)
+	.repeat(3, 3, 0, 2)
+	.scrollX(0, -0.01)
+	.kaleid(5)
+	.out(o2)

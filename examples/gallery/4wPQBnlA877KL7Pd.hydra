@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+ voronoi(3).modulate(osc(4, 0.4, 0.6)).color(3, 0.5, 0.4).kaleid(8).repeat(4) .out()

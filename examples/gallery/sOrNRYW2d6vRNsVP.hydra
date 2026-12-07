@@ -1,0 +1,3 @@
+//Light ball blur and white puddles that are inside and outside the overlapping frame
+//@HirotoshiUchida
+shape(4,.8,.2).colorama(3).luma().sub(osc().kaleid(4).rotate(1.57/2).luma()).layer(voronoi(5,1,5).luma().diff(noise(1).thresh().luma())).add(src(o0).scale([1/2,2/3,3/4,4/5,5/6,6/7,7/8,8/9,9/10].smooth())).out()

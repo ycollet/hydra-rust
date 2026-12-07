@@ -1,0 +1,36 @@
+//"Whitney Pulse"
+//Cam Mansanarez | @noir_mak
+
+//a.show()
+a.hide()
+a.setScale(5)
+
+//Base Video Layer w/ Circular Masking
+s0.initVideo("https://videos.pexels.com/video-files/29109378/12575277_2560_1440_30fps.mp4")
+src(s0)
+	.mask(shape(999, 0.3, 0.5).modulateScrollX(osc(10),0.5,0).scrollY(0, () => Math.sin(time*0.005)*0.05))
+  .out(o0)
+
+//Color Overlay Layer
+osc(1, [0.1, 0.5, 1].smooth, 1.5)
+	.rotate(0.1, 0.25)
+	.blend(gradient(1), 0.2)
+  .out(o1)
+
+// Audio-reactive modulation
+noise(10, 0.1)
+	.modulateScale(osc(4, -0.5, 0)
+	.kaleid(() => 20 + a.fft[1] * 50)    // dynamic kaleidoscope segments
+	.scale(() => 0.3 + a.fft[2] * 0.25),  // scale in/out based on audio
+    () => 10 + a.fft[3] * 30, 0)              // modulation intensity
+	.brightness(()=> a.fft[0]*0.15)
+	.color(0.5, 0.5, 0.02)
+  .out(o2)
+
+// Composite Layer/Video Mix
+src(o1)
+	.mult(o0, 0.8)
+	.blend(src(o2), 0.5) // luma mask to apply soft glow
+	.saturate(0.75)
+  .out(o3)
+render(o3)

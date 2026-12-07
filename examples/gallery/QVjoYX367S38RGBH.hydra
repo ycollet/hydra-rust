@@ -1,0 +1,7 @@
+// pop rocks
+// @devonwho - inspired by example
+
+voronoi(0.34,1,233).brightness(()=>Math.random())
+  .modulatePixelate(noise(24,0.5),10)
+	.scale(0.01).blend(o0).modulateScale(osc(0.001, 6)).blend(gradient(0.1)).diff(src(o0).rotate(123, 0.45)).invert()
+  .out(o0)

@@ -1,0 +1,12 @@
+(async() => {
+    // @nicolas___venegas
+
+src(o0)
+  .scale(1.01)
+  .blend(osc(Math.PI*2,0.1,5).mult(shape(4,0.5,1e-6)),0.03)
+  .modulateHue(src(o0).scale(1.01),10)
+  .blend(osc(Math.PI*2,0.1,2).mask(shape(4,0.5,1e-6))
+  .modulateRotate(src(o0).scale(()=>Math.sin(time/2)).saturate(10))
+  .color(1,1,1,[0,1]),0.02)
+.out()
+})().catch(err=>log(err.message,"log-error"))

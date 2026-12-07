@@ -1,0 +1,10 @@
+(async() => {
+    
+
+// lucas y su computadora 
+// practicing loop
+
+
+src(o0).blend(osc(12,0.1,0.3).hue(0.42).kaleid(8).pixelate(8).mask(shape(6,0.5)),0.2
+).scale([3,1].smooth().fast(0.1)).repeat(2,2).out()
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,10 @@
+p1 = new P5()
+p1.clear();
+p1.textSize(400);
+p1.fill(231,98,240);
+p1.textFont('helvetica');
+p1.text('Dream', p1.displayWidth/10, p1.displayHeight/4+250);
+p1.hide();
+s0.init({src:p1.canvas})
+
+osc(20,0.2,1.0).modulate(src(s0)).modulate(noise(1,0.3,2)).thresh(0.6).out()

@@ -1,0 +1,7 @@
+(async() => {
+    s0.initCam(0)
+osc(4,0.2,2)
+  .modulate(src(s0).saturate(0).add(gradient(),-1),1)
+  .layer(osc(6,0,2).mask(noise(3).thresh(0.2,1e-6)))
+  .out()
+})().catch(err=>log(err.message,"log-error"))

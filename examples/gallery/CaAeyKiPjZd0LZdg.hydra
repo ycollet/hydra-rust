@@ -1,0 +1,27 @@
+// preened core collapse
+// @cediorio @tsc67 2021-05-08
+
+shape(2, 0.001, 1)
+  .color(0.1, 0.11, 1)
+  .saturate(4)
+  .colorama(0.4)
+  .rotate(Math.PI / 2)
+  .modulateScale(osc(14, 0.02))
+  .kaleid([12, 64, 164].ease("sin"))
+  .scale(
+    1,
+    1,
+    window.innerWidth / window.innerHeight
+  )
+  .out(o1);
+
+shape(2, 0.1, 0.1)
+  .color(0.079835, 0.0427, 0.237489)
+  .brightness(0.2)
+  .contrast([0.8, 1.5].ease("sin").fast(0.2))
+  .saturate(5)
+  .repeat(6, 6)
+  .blend(o0)
+  .modulatePixelate(src(o1))
+  .diff(o1)
+  .out();

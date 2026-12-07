@@ -1,0 +1,6 @@
+voronoi(7,0.7,0)
+ .color(3,0,2).brightness(-0.4)  .pixelate(300,200)
+.scrollX(0, ({time}) => Math.sin(time*0.05)*0.05 )
+.modulateKaleid(osc(5,0.5,2),50)
+.rotate( ({time}) => time%360, ({time}) => Math.sin(time*0.1)*0.05 )
+  .out(o0)

@@ -1,0 +1,13 @@
+// Ghostly Egg
+// my first Hydra patch
+
+shape(5, 0.5, 0.3)
+	.color(0.1, 0.3, 0.5)
+	.rotate(0, 0.1)
+	.modulate(noise(7, 0.1))
+	.blend(shape(100, 0.5, 0.1)
+           .color(0.3,0.5,0.9,1)
+           .modulate(noise(()=>2 + Math.sin(time/8) * 2, 0.1)))
+	.brightness(0.1)
+	.out(o0)
+

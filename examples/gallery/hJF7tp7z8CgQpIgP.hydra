@@ -1,0 +1,12 @@
+bpm=100
+
+noise(5,1)
+.repeat(10,2)
+.thresh()
+.scrollX(0,-0.2)
+.kaleid(6)
+//.add(shape(3,0.3))
+
+.scale(1,0.5)
+//.invert([-1,1])
+.out()

@@ -1,0 +1,5 @@
+//Trippy: activa tu camara
+
+s0.initCam()
+osc(10,0.1,[0.5,1.5].smooth()).modulate(src(s0).scale(0.75,-9/12)).modulate(o0,0.01).modulate(src(o0).rotate(Math.PI/2),0.01).add(src(s0).scale(1.01,9/12)).blend(o0,.5).modulateScale(voronoi(0.5))
+  .layer(src(o0).mask(shape(400,0.5).scale(1,1/3).invert()).scale(1.01).colorama(0.0025).rotate(0.01)).blend(o0,.1).out()

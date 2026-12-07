@@ -1,0 +1,51 @@
+// number of balls
+n = 20
+
+balls = Array.from({length:n}, () => ({
+  x: Math.random(),
+  y: Math.random(),
+  vx: (Math.random()-0.5)*0.02,
+  vy: (Math.random()-0.5)*0.02,
+  r: Math.random(),
+  g: Math.random(),
+  b: Math.random()
+}))
+
+update = () => {
+  balls.forEach(ball => {
+    ball.x += ball.vx
+    ball.y += ball.vy
+
+    if (ball.x < 0 || ball.x > 1) {
+      ball.vx *= -1
+      ball.r = Math.random()
+      ball.g = Math.random()
+      ball.b = Math.random()
+    }
+
+    if (ball.y < 0 || ball.y > 1) {
+      ball.vy *= -1
+      ball.r = Math.random()
+      ball.g = Math.random()
+      ball.b = Math.random()
+    }
+  })
+}
+
+render = () => {
+  update()
+
+  let scene = solid(0,0,0)
+
+  balls.forEach(ball => {
+    scene = scene.add(
+      shape(99,0.03)
+        .color(ball.r, ball.g, ball.b)
+        .scroll(ball.x-0.5, ball.y-0.5)
+    )
+  })
+
+  scene.out()
+}
+
+setInterval(render, 30)

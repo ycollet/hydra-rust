@@ -1,0 +1,10 @@
+(async() => {
+    // Blood and Nerves
+// By Axcolotl
+
+src(o0).hue(()=>a.fft[0]*2).scrollY(-0.01).modulate(voronoi(5).modulateScale(noise(), 0.1), 0.008).luma(0.2).layer(noise(100).luma().color(1, 0.2 , 0.5)).out()
+
+a.show()
+a.setCutoff(5.5)
+speed=1
+})().catch(err=>log(err.message,"log-error"))

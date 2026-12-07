@@ -1,0 +1,23 @@
+(async() => {
+    // Dreamy Diamond
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+osc(6, -0.189)
+	.add(noise(1,2)) .color(3, 3, 1) .colorama(0.4)
+	.modulate(noise(4))
+	.modulate(voronoi(0.999))
+	.diff(voronoi(0.21)
+		.mult(gradient(-0.009)
+			.luma(0.003)))
+	.luma(0.169)
+	.add(shape(0.806, 0.124)
+		.mult(voronoi(17.296, 1.892)
+			.blend(o0)
+			.diff(gradient(1.337))
+			.modulate(voronoi())))
+	.scrollY(-0.068)
+	.scrollX(0.049)
+	.blend(o0)
+	.blend(o0)
+	.out();
+})().catch(err=>log(err.message,"log-error"))

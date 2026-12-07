@@ -1,0 +1,60 @@
+speed = 0.8
+
+src(s0)
+  .modulate(
+    noise(4, 0.15)
+      .rotate(0, 0.1)
+      .pixelate(32, 24),
+    0.03
+  )
+  .blend(
+    osc(18, 0.04, 1.2)
+      .kaleid(5)
+      .rotate(0, 0.12)
+      .modulateScale(
+        noise(3, 0.2),
+        0.25
+      )
+      .color(1, 0.2, 0.4),
+    0.35
+  )
+  .add(
+    shape(99, 0.4, 0.01)
+      .scale(() => 1 + Math.sin(time * 0.7) * 0.08)
+      .modulateRotate(
+        osc(6, 0.02, 0.5),
+        0.2
+      )
+      .luma(0.4, 0.2),
+    0.25
+  )
+  .contrast(1.4)
+  .saturate(1.6)
+  .posterize(5)
+  .out()
+
+osc(30, 0.01, 0.8)
+  .thresh(0.7)
+  .rotate(0, -0.08)
+  .modulate(
+    voronoi(8, 0.3, 0.6),
+    0.08
+  )
+  .color(1, 1, 1)
+  .mult(
+    noise(2, 0.08)
+  )
+  .blend(o0, 0.8)
+  .out(o1)
+
+src(o1)
+  .scrollX(() => Math.sin(time * 0.3) * 0.01)
+  .scrollY(() => Math.cos(time * 0.2) * 0.01)
+  .modulate(
+    noise(2, 0.1),
+    0.02
+  )
+  .blend(src(o0), 0.6)
+  .out(o0)
+
+render(o0)

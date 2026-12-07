@@ -1,0 +1,15 @@
+
+ // Puertas II
+// por Celeste Betancur
+// https://github.com/essteban
+
+osc(12,0,1)
+  .kaleid()
+  .mask(shape(4,0.3,1))
+  .modulateRotate(shape(5,0.1,25))
+  .modulateRotate(shape(5,0.1,0.25))
+  .modulateRotate(shape(5,0.1,0.8))
+  .scale(0.3)
+  .add(shape(17,0.2,1).color(0.3,1,1,0.5))
+  .rotate(()=>time)
+  .out()

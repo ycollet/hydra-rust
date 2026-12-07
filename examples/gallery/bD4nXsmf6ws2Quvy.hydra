@@ -1,0 +1,2 @@
+//@HirotoshiUchida
+solid().layer(noise(1/10).add(osc(1,2,300).diff(gradient(1)).sub(shape(2,.9,1).modulateScale(osc(5)),[-1,1].smooth().fast(1/2)),1/2).invert().luma().scale(1/10)).out()

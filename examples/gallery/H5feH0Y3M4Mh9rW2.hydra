@@ -1,0 +1,5 @@
+
+a.show()
+a.setBins(4)
+osc(5,1,2).scale(() =>  3*(a.fft[0])).kaleid(3).blend(o0, 0.3).modulate(o0, 0.1).out()
+//osc(10,0.1,1).scale(() => 1 + a.fft[0]).kaleid(4).out()

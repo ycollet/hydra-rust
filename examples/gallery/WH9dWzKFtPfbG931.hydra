@@ -1,0 +1,5 @@
+// Regular Tripout
+// By Abhinay Khoparzi
+// twitter/github/instagram: @khoparzi
+
+osc(20,0.1,1).rotate(10,0.6).pixelate(20,20).modulateKaleid(  voronoi(5,0.3,0.3),4).out(o0);

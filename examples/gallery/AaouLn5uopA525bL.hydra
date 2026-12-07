@@ -1,0 +1,9 @@
+// rhythm 1 
+// @harrympharrison
+
+osc(30,0.03,0)
+  .diff(osc(4,0.2,0))
+  .brightness(0.6)
+  .posterize(2)
+  .contrast(5)
+  .out(o0)

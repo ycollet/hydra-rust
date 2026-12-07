@@ -1,0 +1,35 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//const script by Torin Blankensmith - Example by Flor de Fuego
+const {
+	sculptToHydraRenderer
+} = await import("https://unpkg.com/shader-park-core/dist/shader-park-core.esm.js")
+
+sculptToHydraRenderer(() => {
+		let duration = time / 100 * TWO_PI;
+let animationLoop = abs(sin(duration));
+let oscillation = clamp(abs(sin(duration)) - .6, 0.0, 1.0);
+setStepSize(.3);
+rotateX(animationLoop);
+metal(0.2)
+shine(.1)
+let glo = max(1.3-2.0*dot(-1.0*normal,getRayDirection()),1.);
+let s = getSpace();
+let n = noise(s*15.2*sin(duration)+cos(duration));
+n = sin(n+1000000);
+let col = 1-pow(n, .4);
+let grain = noise(s*100000)*.3;
+color(vec3(0,1, 5)*col);
+
+sphere(0.631 + abs(n)*0.15+(grain*.02*col));
+})
+	.out(o0)
+
+src(o1)
+	.layer(src(o0)
+		.luma(0, 0)
+		.saturate(0)
+		.mult(osc(1, 3, [0,0,1].smooth())
+		.modulate(src(o0))))
+	.out(o1)
+
+render(o1)

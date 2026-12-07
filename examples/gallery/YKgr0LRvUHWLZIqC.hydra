@@ -1,0 +1,14 @@
+
+//@ferdoropeza
+
+
+osc(40,0,1.2)
+.scrollX(0,0.01)
+.blend(o0,0.99)
+.modulateHue(o0,4)
+.modulate(shape(4,0.5).color(-1,-1,-1))
+.saturate(1.01)
+.colorama(0.0003)
+//.contrast(1.01)
+.scale(1.001)
+.out()

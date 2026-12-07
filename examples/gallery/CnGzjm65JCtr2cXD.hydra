@@ -1,0 +1,19 @@
+a.setSmooth(.9)
+s0.initImage("https://nyc3.digitaloceanspaces.com/rilfun-lidlen/rilfun-lidlen/2023.9.16..11.41.19-Tabloid%20-%202.svg")
+src(o0)
+	.blend(src(s0).scale(.9).mult(o0),.8)
+	.blend(osc(30, .2)
+		.color(1.1, .4, 9), .01)
+	.scale(1.0011)
+	.blend(
+  		shape([3, 8].smooth(), () => a.fft[1] + .65,1e-6)
+		.mult(osc(10, .1, 2)
+			.color(1.1, .4, 9)
+			.luma(-.4)
+			.kaleid(40)
+		)
+		//.repeat()
+		, .017)
+	.out(o0)
+
+speed = .5

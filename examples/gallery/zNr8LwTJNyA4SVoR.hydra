@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+
+a.show() // shows audio levels in corner
+a.setBins(4) // set number of frequency bands
+
+
+osc(8, 0, 10)
+  .color(() => 0.8 + a.fft[1], () => 0.8 + a.fft[2], () => 0.8 + a.fft[2])
+  .rotate(0.42, 0.8)
+  .pixelate(10, 15)
+  .mult(osc(40, 0.03).thresh(0.4).rotate(3, -0.02))
+  .modulateRotate(osc(2, 0).thresh(0.3, 0.6), () => 3 + 0.5 * a.fft[0])
+  .modulateRotate(osc(10, 0).thresh(0.3, 0.6), () => 3 + 0.5 * a.fft[1])
+
+
+
+  .out(o0)

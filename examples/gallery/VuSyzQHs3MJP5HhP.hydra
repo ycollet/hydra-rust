@@ -1,0 +1,8 @@
+s0.
+initVideo("https://media.giphy.com/media/433zddNXhGZAQ/giphy.mp4")
+src(s0).
+modulatePixelate(osc(60,1,2),10).
+modulate(s0).
+mult(s0).
+modulate(voronoi(30,6,1),0.03).
+out(o0)

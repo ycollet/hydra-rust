@@ -1,0 +1,25 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+s0.initImage ("https://upload.wikimedia.org/wikipedia/commons/3/3e/Cremona_-_Museo_del_Violino_2.JPG")
+
+
+src(s0).out(o2)
+shape(6, 0.01, 0.5).out(o1)
+src(s0).modulate(shape(6, 0.01, 0.5))
+.out(o3)
+render()

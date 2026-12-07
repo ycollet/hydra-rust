@@ -1,0 +1,9 @@
+//Ángel Jara
+osc(60,0.22,1)
+.rotate(0,0.1)
+.kaleid(5)
+.repeat()
+.modulate(noise())
+.kaleid(5)
+.repeat(3)  
+  .out()

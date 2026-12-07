@@ -1,0 +1,74 @@
+//Ember
+// Cam Mansanarez | @noir_mak
+
+a.setBins(5)
+a.setSmooth(0.7)
+a.setScale(6)
+a.setCutoff(3)
+//a.show()
+a.hide()
+
+// === Source Video ===
+s0.initVideo("https://files.catbox.moe/yyxra2.mp4")
+
+// === Swamp Color Palette ===
+let swampTone = [
+  [0.1, 0.3, 0.15], // dark moss
+  [0.3, 0.6, 0.4],  // algae green
+  [0.2, 0.8, 0.6],  // bio-neon teal
+  [0.8, 1.0, 0.3]   // toxic yellow-green
+]
+
+const ci = () => Math.floor((time * 0.25) % swampTone.length)
+
+// === Murky base layer ===
+noise(3, 4)
+  .color(
+    () => swampTone[ci()][3],
+    () => swampTone[ci()][1],
+    () => swampTone[ci()][2]
+  )
+  .brightness(0.1)
+  .contrast(2)
+  .out(o0)
+
+// === Creature + ripple modulation ===
+src(o0).rotate(Math.PI/2)
+  .modulate(o1, () => a.fft[3] * 0.3)
+  .modulate(noise(4, 0.3).scrollY(0.01), 0.1) // watery motion
+  .blend(o0, 0.5)
+  //.brightness( () => a.fft[1])
+  .contrast(1.3)
+  .out(o1)
+
+// === Final composite with datamosh-style glitch ===
+src(o1)
+  // feedback & diff create datamosh tearing
+  .diff(src(o1).scale(1.01).rotate(0.001, 0.01))    //darker version, can be used optionally  
+  .blend(src(o1).scrollX(0.02).scrollY(-0.001), [0, 0.75].fast(2).smooth(0.4))
+
+  // light audio-reactive movement and tint
+  .scale(() => 1.2 + a.fft[0]* Math.sin(time * 0.2))
+
+  // drifting slow spin (feels like sinking)
+  .rotate(0, 0.02)
+  .modulate(o2, () => a.fft[3] * 0.4)
+
+  // final tone balancing
+  .contrast(1.4)
+  .saturate(1.2)
+  .out(o2)
+
+// === Artifact Layering
+src(o2)
+  .modulate(src(s0).luma().scale(1.2).rotate(Math.PI/2), [0, 2].fast(5).smooth(1)) //always on
+  //.blend(src(s0).scale(() => 1 + a.fft[0]* Math.sin(time * 0.2)).saturate(0).contrast(2).color(1, 1, 1, 1).luma(0).rotate(Math.PI/2), [0, 1.1].smooth(1).fast(2.5)) 
+  //.add(src(s0).saturate(0).color(1, 1, 1, 1).contrast(2).luma(0).rotate(Math.PI/2).mult(noise(80, 5).brightness(1).contrast(2), [0, 1].fast(2).smooth(1)))
+
+
+  //.repeat(3)
+  //.scrollY(0, [-1, 1])
+  .out(o3)
+ speed = 1
+
+render(o3)

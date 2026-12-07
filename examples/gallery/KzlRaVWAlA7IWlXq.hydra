@@ -1,0 +1,12 @@
+
+s0.initCam();
+src(s0)
+	.saturate(-0)
+	.contrast(0.526)
+	.layer(src(o0)
+		.mask(shape(19.637)
+			.scale(0.6, 10)
+			.scrollX(0.02))
+		.scrollX(0.001))
+	.modulate(o0, 0.098)
+	.out(o0);

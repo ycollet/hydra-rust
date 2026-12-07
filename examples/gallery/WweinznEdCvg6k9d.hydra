@@ -1,0 +1,1 @@
+osc(200).layer(osc(120).rotate(1.56, 0.1).luma(0.3)).blend(noise(1)).colorama(0.1).diff(o0) .invert(1).out(o0)

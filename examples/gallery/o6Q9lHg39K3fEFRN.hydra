@@ -1,0 +1,8 @@
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-arithmetics.js")
+
+osc(109,.1,456)
+	.mod(gradient(46).asin(1).cos())
+	.step(noise(2).unipolar(55).div(o0))
+	.blend(o0,.2)
+	.out()

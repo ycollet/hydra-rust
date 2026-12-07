@@ -1,0 +1,31 @@
+shape(3.5,0.001,.9)
+  .repeat(8,19)
+  .scale(2.7,2.1)
+.scroll(2.2,.3,-.4,.4)
+.scroll(
+  () => -mouse.x * width + 4,
+  () => -mouse.y / height * 2)
+  .out(o0)
+
+
+src(o1)
+  .modulate(osc(12.3),.3)
+  //.blend(shape(3.5,.01,.9),.08,1.9) 
+  .diff(shape([30,.002,1],[1.2,0,30],[2.4,.005,27]))
+  .modulateRepeat(noise([-2,.002,-1],[-1.2,-.002,3],[2.4,-.005,-20]))
+  .invert()
+  .out(o1)
+
+
+solid(0.3,.2,1)
+ .blend(o1)
+ .out(o2)
+
+solid(1,1,1)
+ .layer(o0)
+ .diff(o1).invert(.2)
+ .blend(o0)
+.out(o3)
+
+
+render(o3)

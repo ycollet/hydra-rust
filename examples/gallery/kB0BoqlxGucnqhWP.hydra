@@ -1,0 +1,6 @@
+//J.
+//https://itisj.github.io/digitalvoid/
+
+osc(8,0.2,0.8).blend(osc(6,-0.2,1)).rotate(0, 0.6)
+.modulate(osc(5).rotate(0, -0.2), 0.5)
+.out()

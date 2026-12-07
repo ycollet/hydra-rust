@@ -1,0 +1,11 @@
+
+osc(10, 0.1, 1)
+  .mult(osc(10, 0, 1).rotate(1.57))
+  .contrast(2)
+  .modulate(
+    noise(3, 0.5)
+      .scale(1.5)
+  )
+  .luma(0.5)
+  .rotate(()=>time * 0.1)
+  .out(o0)

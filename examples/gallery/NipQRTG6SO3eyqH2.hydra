@@ -1,0 +1,5 @@
+
+
+
+
+shape(4,1,.09).scrollY(-1,.15).colorama(.05).invert(()=>Math.sin(time)*2).scrollX((()=>Math.sin(time))).layer(osc(9).luma()).colorama(.055).contrast().scale(()=>Math.sin(time/2)+1.5).saturate(0).diff(osc(9).rotate(1.5).contrast(4)).pixelate(505,100).invert().rotate(1.8).out();

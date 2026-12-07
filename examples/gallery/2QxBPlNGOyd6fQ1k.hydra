@@ -1,0 +1,8 @@
+
+//ANA G 
+voronoi(7,0.4,3)
+  .color(0.1,0,6)
+  .saturate(1)
+//src(o0)
+ .diff(src(o0))
+  .out()

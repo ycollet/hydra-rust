@@ -1,0 +1,55 @@
+//by TREPS
+//VILNIS KALEID
+
+osc(7, .01, 2)
+	.pixelate(40, 20)
+	.modulate(osc(-7, -.1, 2), .3)
+	.rotate(1.57)
+	.modulateScale(osc(7, -.01, 2), 1.5, 1.5)
+.kaleid()
+	.invert()
+	.out(o0)
+
+osc(-7, -.01, 2)
+	.pixelate(80, 40)
+	.modulate(osc(7, -.02, 2), .3)
+	.rotate(1.57)
+	.modulateScale(osc(7, -.03, 2), 1.5, 2.5)
+	.modulate(src(o0), 0)
+	.kaleid(8)
+	.repeat()
+	.invert()
+
+	.out(o3)
+
+osc(-7, -.01, 2)
+	.pixelate(80, 40)
+	.modulate(osc(7, .01, 2), .3)
+	.rotate(1.57)
+	.modulateScale(osc(7, -.1, 2), 1.5, 2.5)
+	.modulate(src(o0), 0)
+	.kaleid(2)
+	.repeat(1)
+	.invert()
+
+	.out(o2)
+
+//src(o0)
+osc(7, .01, 2)
+	.pixelate(40, 20)
+	.modulate(osc(-7, -.01, 2), .3)
+	.rotate(1.57)
+	.modulateScale(osc(7, -.01, 2), 1.5, 1.5)
+.kaleid()
+	.invert()
+	.modulate(src(o2), .3)
+	.rotate(1.57)
+	.modulateScale(osc(7, -.1, 2), 1.5, .5)
+	.kaleid(2)
+	.repeat(1, 1)
+	.scale(.6)
+	.invert()
+
+	.out(o1)
+
+render()

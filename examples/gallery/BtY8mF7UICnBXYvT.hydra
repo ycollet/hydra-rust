@@ -1,0 +1,5 @@
+//@sofips__
+
+osc(5,1,10).
+diff(noise(10,1).scale(() => Math.sin(time))*0.5).
+out()

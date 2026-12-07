@@ -1,0 +1,2 @@
+gradient(4).brightness( ({time}) => Math.sin(time)).out(o0)
+

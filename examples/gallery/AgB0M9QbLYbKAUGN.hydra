@@ -1,0 +1,7 @@
+s0.initCam()
+src(s0)
+.saturate(0).contrast(2).brightness(0.2)
+.layer(src(s0).scale(1).thresh(0.2).invert().luma(0.5).invert().color(10).modulate(noise(10,0.5)).mult(osc(1,1,2)))
+.scale(0.9)
+
+.out()

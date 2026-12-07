@@ -1,0 +1,57 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//by @cy2:cyWaveAngel
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-color.js")
+
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-arithmetics.js")
+
+
+
+setFunction({
+    name: 'angel',
+    type: 'coord',
+    inputs: [
+      { name: 'speed', type: 'float', default: 1 },
+      { name: 'mult', type: 'float', default: 1 }
+    ],
+    glsl: `
+  _st=_st*2.0-1.0;
+  highp float r=length(_st),a=sin(atan(_st.x,_st.y)+1.57);a=sin(a*4.0+sin(r*2.0+fract(time*0.2*speed)*6.0)*2.0)*0.9*mult+a;
+_st=vec2(sin(a),cos(a))/r*0.3;
+_st+=sin(_st.yx*4.0)*0.2;
+return (_st);
+    `
+})
+osc(30).rotate().mult(osc(30)).diff(osc(0.7,1,2)).diff(osc(30).color(1,0,0).hsvshift(()=>Math.sin(time)*0.01).rotate().mult(osc(30))).angel().mult(gradient ().r().kaleid(99).clamp().scale(0.7)).out()/*no number 1*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,10 @@
+//Bubble cristals
+// ig: lupa_the_cyberspace_plant 
+osc(30,0.6,9)
+.modulateScale(o0)
+.mult(voronoi(6,9,4))
+.modulateRotate(o0)
+.diff(voronoi(5,0.7,9))
+//.modulate(voronoi(2,0.5,4))
+  .diff(gradient(4,0.6,8))
+.out()

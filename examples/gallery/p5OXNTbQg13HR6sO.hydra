@@ -1,0 +1,19 @@
+bpm   = 60
+speed = 1
+
+e_halo_size = 0.5
+e_halo_0 = shape(64, e_halo_size).scale(1, 0.5).diff(shape(64, e_halo_size-0.01).scale(1, 0.5))
+e_halo_1 = shape(64, e_halo_size).scale(1, 0.5).diff(shape(64, e_halo_size-0.01).scale(1, 0.5)).rotate(Math.PI/3)
+e_halo_2 = shape(64, e_halo_size).scale(1, 0.5).diff(shape(64, e_halo_size-0.01).scale(1, 0.5)).rotate(Math.PI/3*2)
+shape(64, .1).color(0,0.5,1)
+  .add(e_halo_0.scale([1.2,   1, 0.9].smooth(),            [  1, 0.9, 1.2, 1.27, 0.7].smooth(), ))
+  .add(e_halo_1.scale([  1, 1.1, 0.9, 0.95].smooth(),      [1.2,   1, 0.9].smooth(), ))
+  .add(e_halo_2.scale([  1, 0.9, 1.2, 1.27, 0.7].smooth(), [  1, 1.1, 0.9, 0.95].smooth() ))
+.rotate(0, 0.2)
+  .scale(1, innerHeight/innerWidth)
+  .scale([0.5, 1, 1.2, 0.7].smooth(0.8).fast(0.3))
+  .out()
+
+
+
+

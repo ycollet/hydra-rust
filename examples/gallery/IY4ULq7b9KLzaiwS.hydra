@@ -1,0 +1,9 @@
+//holodream II
+//_____aili
+pattern = () => osc(9,0.3,4.5).blend(o0,0.7) .modulate(noise(5,0.5,5),0.2)
+//
+
+pattern()
+.blend(o0,0.7) .blend(o0,0.02) .rotate(-0.5) 
+
+.out(o0)

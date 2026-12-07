@@ -1,0 +1,19 @@
+
+await loadScript("https://hydra-extensions.glitch.me/hydra-text.js")
+hydraText.font = "helvetica"
+hydraText.fontStyle = "bold"
+hydraText.fontSize = "%300"
+//str = "p  O p    l o c k"
+str = "פופ לו ק"
+
+
+
+s0.initImage("https://imgix.bustle.com/uploads/image/2022/1/24/69076dc8-0821-48e5-b3cc-b1dc3c748ec9-wm202201nine.jpg")
+//s0.initImage("https://i.ibb.co/xJykQxV/il-1588x-N-3744612133-2bv4.jpg")
+
+solid(1,1,1)
+.layer(src(s0).repeat(3).kaleid([2,3,4,10].smooth(.7)).scrollX(-.1).scrollY(6,.1)
+
+  .mask(text(str).scale(1,.9,1).modulate(noise(-.6,0).modulate(noise(9,0),.11))))
+.out(o0)
+

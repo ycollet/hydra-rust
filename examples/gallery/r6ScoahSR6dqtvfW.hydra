@@ -1,0 +1,57 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+a.setSmooth(0.2)
+
+
+solid(0.96,0.56,0,13,1)
+.layer(
+  osc(33,-0.012,0)
+  .thresh()
+  .kaleid(2)
+  .rotate(1.68)
+  .luma()
+  .color(0.49,0,1)
+  .blend(osc(20,-0.12,0).kaleid(2).rotate(1.68).invert(),0.5)
+  .pixelate(100,10)
+)
+
+.modulate(src(o0))
+.kaleid(()=>2.3+a.fft[0]*0.38)
+//.scale(1.5,1,0.2)
+  .out(o0)
+// ---------------------------------------
+src(o0)
+.mask(shape(4,1,0.001).scale(1,()=>0.18+a.fft[0]*2.2,0.5))//.rotate(1.587)
+.modulate(voronoi(6,0).repeat()).repeat(1,20)
+.modulate(src(o0)
+         //.rotate(1.587)
+          ).rotate(1.587)
+.repeat(2,1)
+.blend(o1,0.9)
+.modulate(src(o0),0.0015)
+.modulateHue(src(o1).scale(200),5)
+.modulateScrollY(src(o1),0.0019,0.000001)
+
+
+.out(o1)
+//-------------------------------------------------------------
+src(o0)
+.mask(shape(4,1,0.001).scale(1,()=>0.18+a.fft[0]*2.2,0.5)).rotate(1.587)
+.modulate(voronoi(6,0).repeat()).repeat(1,20)
+.modulate(src(o0)
+         .rotate(1.587)
+          )
+
+.blend(o2,0.9)
+.modulate(src(o2),0.0015)
+.modulateHue(src(o2).scale(200),5)
+.modulateScrollY(src(o1),0.0019,0.000001)
+.kaleid(3)
+.kaleid(2)//talky god but as well sound reaction in chaos
+//.rotate(1.58)//sure not sure
+
+.out(o2)
+
+render(o2)

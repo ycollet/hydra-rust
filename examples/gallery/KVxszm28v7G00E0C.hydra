@@ -1,0 +1,13 @@
+
+noise(3,0.2).color(2,2,2.6).out(o0)
+
+osc(4.2,0.25,0.95).rotate(0.95).out(o1)
+
+voronoi(-15,2,25).color(1.2,2,4).out(o2)
+
+osc(10, 0.2, 0.3).color(0.3,0.1,-1.2).rotate(-0.40, 1).pixelate(20, 5).modulate(noise(7.0), () => 1.1 * Math.sin(0.4 * time)).out(o1)
+
+shape(900,0.3,0.9).color(1,[1.1,0.6,0.2].fast(3).smooth(1)).add(o1).add(o2).mult(o0,1).blend(osc(0.5,3,0.9),0.2).out(o0)
+
+render(o3)
+

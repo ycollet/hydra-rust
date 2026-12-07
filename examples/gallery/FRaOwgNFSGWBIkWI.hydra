@@ -1,0 +1,6 @@
+
+ 
+ // Experimentation with feedback based on a youtube tutorial by Naoto Hieda 
+
+src(o0).modulateHue(src(o0).scale(1.03),2)
+.layer(osc(1,0.3,0.6).mask(shape(2.4, 0.1, 1e-5)),.07).out()

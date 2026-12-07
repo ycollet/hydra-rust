@@ -1,0 +1,3 @@
+//Electric scoreboard and square smoke
+//@HirotoshiUchida
+shape(360,0,1).repeat(64,64).add(voronoi(20,1,5)).mask(osc(10,0.5).add(osc(10,0.5).rotate(1.57))).mult(osc(10,0.5,300).diff(gradient(1)).diff(solid([0,0,0,0,1,1,1,1].smooth(),[0,0,1,1,0,0,1,1].smooth(),[0,1,0,1,0,1,0,1].smooth())).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).saturate([0,2].ease('sin')).brightness([0,1].smooth()).contrast([1,3].smooth())).out()

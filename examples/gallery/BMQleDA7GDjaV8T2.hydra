@@ -1,0 +1,7 @@
+//miscbill was here
+voronoi()
+  .modulate(noise().scrollY(()=>-0.3*time), 0.5)
+  .modulateScale(gradient().g().scale(1,1,0.4))
+  .blend(solid(0.1,0.15,0.2))
+  .out(o2)
+render(o2)

@@ -1,0 +1,3 @@
+// ANA G
+s0.initCam();
+src(s0).modulateRepeat(o0, 0.895, 1.149).scale(0.009).out(o0);

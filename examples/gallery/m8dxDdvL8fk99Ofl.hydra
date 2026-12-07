@@ -1,0 +1,7 @@
+//小創作
+  shape(100000).repeat(20,10)
+  .rotate (0.8)
+  .diff(osc(1,0.8,1))
+  .kaleid(60)
+  .layer(gradient().r())
+  .out()

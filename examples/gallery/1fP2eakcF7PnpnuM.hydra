@@ -1,0 +1,23 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Sandro_Botticelli_-_La_Carte_de_l%27Enfer.jpg/1280px-Sandro_Botticelli_-_La_Carte_de_l%27Enfer.jpg")
+osc(2.005,0.905,0.9540).modulate(src(s0),6)
+  .out(o0)
+
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Sandro_Botticelli_-_La_Carte_de_l%27Enfer.jpg/1280px-Sandro_Botticelli_-_La_Carte_de_l%27Enfer.jpg")
+osc(2.005,-0.905,0.9540).modulate(src(s0),6)
+.kaleid(6)
+  .rotate( () => time%90000 )
+  .out(o3)
+
+shape(3,0.5,0.1)
+.mult(osc(2.005,0.905,0.9540))
+.invert([1,1])
+.rotate( () => time%360 )
+.scale(5,0.5,5)
+  .out(o1)
+
+shape(3,0.1,0.3)
+.mult(osc(2.005,-0.905,0.9540))
+  .out(o2)
+
+render()

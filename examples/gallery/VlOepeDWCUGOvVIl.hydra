@@ -1,0 +1,4 @@
+(async() => {
+    
+gradient(10,0.5).out()
+})().catch(err=>log(err.message,"log-error"))

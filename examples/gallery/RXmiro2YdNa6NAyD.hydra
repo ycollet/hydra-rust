@@ -1,0 +1,7 @@
+// default
+s0.initCam()
+src(s0)
+	.pixelate(100,100)
+	.scale(()=>a.fft[0] * 7)
+	.posterize( 3, [0.5, 1.0, 2.0] )
+  	.out(o0)

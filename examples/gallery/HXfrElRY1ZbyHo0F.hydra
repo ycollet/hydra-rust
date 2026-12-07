@@ -1,0 +1,7 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+voronoi(8.494, 1.525, 0.431)
+	.color(0.986, 0.051, 3.342)
+	.kaleid()
+	.out();
+vidRecorder.star(1.046);
+vidRecroder.stop(3.623);

@@ -1,0 +1,25 @@
+// night drive
+// by Clara
+
+A = window.innerHeight/window.innerWidth
+B =.12; C=-.25; D=.34; E=.19; F=-.41; EASE= 'easeInOutCubic'; FST= .25; G =-.2; H=-.5; I=.14; J=.9; K=-.11; L= 0;
+
+osc(16, 0)
+.modulateScale(
+  gradient().g(4)
+)
+.blend(
+  noise(300, 1), 0.1
+)
+.color(2, 0.9, 0.7)
+.repeat(1, 2)
+.add(shape(1, 0).color(0.01, 0.1, 0.2).scrollY(0.5).repeat(4,4).hue(0.3).scrollY(1,0.01))
+.add(shape(3, 0.4).rotate(3.1416).color(1, 1, 0).hue(0.9).contrast(1.9).scrollY(0.9))
+.diff(shape(3, 0.3).scale(0.6,1).rotate(90.069).color(1, 0, 1).hue(0.1).contrast(1.2).scroll(0.7,0.1))
+.diff(shape(3, 0.3).scale(0.6,1).rotate(90.069).color(0, 1, 1).hue(0.7).contrast(1.2).scroll(-0.7,0.1))
+.diff(shape(1, 0).color(0.1, -0.1, 0.2).rotate(11).repeat(2,2).scroll(0.001,-0.01))
+.layer(osc(150,0).thresh().rotate(()=>(time/50)).modulate(noise(4,0)).mask(shape(300,.5).scale(1,A,1))
+     .scrollX([G,J,D,B].ease(EASE).fast(FST/3))
+       .scrollY([C,L,D].ease(EASE).fast(FST/3))    
+      )
+.out()

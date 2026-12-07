@@ -1,0 +1,33 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Microesfera
+// Detecta Audio
+
+shape()
+  .scale(()=>(a.fft[1]+0.5)) 
+  .rotate(0,0.9)
+  .pixelate()
+  .kaleid()
+  .repeat()
+  .color(1,5,4)
+  .out(o0)
+
+osc()
+  .pixelate()
+  .color(2,2,5)
+  .modulate(o0, 0.01)
+  .contrast()
+.out(o1)
+
+src(o0)
+  .blend(01, 1)
+  .repeat(5)
+  .pixelate()
+.out(o2)
+
+render(o2)
+
+a.show()
+a.setBins(2)
+a.setCutoff(1)
+a.setScale(2)
+a.setSmooth(0.8)

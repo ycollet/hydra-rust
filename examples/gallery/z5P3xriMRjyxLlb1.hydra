@@ -1,0 +1,11 @@
+s0.initCam()
+
+src(s0)
+  .contrast(1)
+  .saturate(8)
+  // efecto estroboscópico: brillo que parpadea según el tiempo
+  .mult(osc(-0,100, 100).thresh(0.50).scale(10))
+  // leve movimiento y brillo general
+  .scrollY(() => Math.sin(time * 100000) * 10.02)
+  .brightness(() => Math.sin(time * 50) * 1.4)
+  .out()

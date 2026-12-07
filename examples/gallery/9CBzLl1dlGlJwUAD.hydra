@@ -1,0 +1,22 @@
+// control + enter para ejecutar, y shift+control+enter para guardarlo todo
+//EFECTOS)
+//.mult()
+//.blend()
+//.add()
+//.layer()
+//.diff()
+
+hush() // para borrar
+
+osc (300,0.35,300).repeat(100,2,0.5).out(o2)
+
+osc (10,12,100).rotate(0.45).color(1, 0,1).kaleid().rotate(1, 0.5).scrollY(1,1).out(o0) // el segundo es la velocidad de la frecuencia, y el 3o el color
+
+shape(3).scale(0.5,1).scale(1).scrollX(0.9,1).repeat(100,1).add(o1).modulate(o1,0.01).scrollY(10,0.5).diff(o1).modulatePixelate(o2,0.02).out(o1)  //forma de 100 lados
+
+voronoi(400,2,1).add(o0).out(o3)
+
+//noise(10).out(o3)
+
+render(o1)
+

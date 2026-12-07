@@ -1,0 +1,11 @@
+s0.initCam()
+
+src(s0)
+
+.diff(osc(0.5,2.5,1))
+
+.modulate(src(o0),0.125)
+
+.blend(src(o0))
+
+.out()

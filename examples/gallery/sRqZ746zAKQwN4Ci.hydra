@@ -1,0 +1,42 @@
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/all.js")
+
+osc(40,.03,1.5)
+	.modulate(tri(5).rotate(1.4))
+	.luma()
+	.mult(osc(50,.03).thresh().rotate())
+	.hue( ()=> Math.sin(time))
+.mask(shape(4,))
+
+.add(
+
+
+
+// First Pass
+osc(25,.02,1.4)
+	.modulate(tri(5).rotate(1.5))
+	.hue( ()=> Math.sin(time))
+	.luma()
+  .mask(shape(4,.8).modulate(shape(500)),.4)
+ .mult(tri(30,.01).rotate().thresh()) 
+  	.modulate(src(o0),.01)
+  
+
+// Layer
+  .layer(
+
+  
+// Second Pass
+osc(100,.001,2)
+  	.hue( ()=> Math.sin(time))
+.modulate(osc(30,.003))
+	.luma()
+    .thresh()
+    	.modulate(src(o0),.1)
+.mult(
+
+tri(30,.01).thresh().rotate())
+
+.mask(shape(4,.6).modulateScale(noise()))
+))
+  
+  .out()

@@ -1,0 +1,5 @@
+//midi controller required - @salyaku_ai
+
+osc(4,0.01,()=>cc[16]*10).rotate(-200,0.).blend(osc(3,0.3,()=>cc[17]*10),2).add(shape(600,0.5).rotate(-1700,0.4)).diff(shape(3,0.1).rotate(-170,()=>cc[18]*10)).scale(()=>cc[19]*10).blend((noise(()=>cc[20]*10)).rotate(170,0.2)).colorama(0.5,3).out()
+
+

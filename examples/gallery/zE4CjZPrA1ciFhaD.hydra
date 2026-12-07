@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+src(o1).modulatePixelate(
+  osc(6,0,3.14).r().thresh(.4,0).color(1,0,0).add(
+    osc(6,0,3.14).g().thresh(.4,0).color(0,1,0))
+  .modulate(voronoi(2,.01).sub(gradient()),1),1024,64)
+  .modulate(
+  osc(Math.PI*2,0,1.5).pixelate(4).scale(.1/4).brightness(-.5).modulate(voronoi(2,.01).sub(gradient())
+  ,1),.003)
+  .layer(
+  osc(5,0.1,1.5)
+  .mask(
+    shape(4,.3,0))
+)
+  .out(o1)
+
+solid().layer(o1).out()
+
+

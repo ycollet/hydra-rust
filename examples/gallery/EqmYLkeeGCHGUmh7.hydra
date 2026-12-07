@@ -1,0 +1,36 @@
+//@HirotoshiUchida 
+p5=new P5();
+s0.init({src:p5.canvas})
+p5.draw = function () {
+  p5.clear();
+  p5.fill(255);
+  p5.scale(2);
+ p5.translate(p5.millis()/5000);
+  p5.rotate(p5.millis()/5000);
+  p5.text("s",50,50);
+ p5.translate(p5.millis()/4000);
+  p5.rotate(p5.millis()/4000);
+  p5.text("p",60,50);
+ p5.translate(p5.millis()/3000);
+  p5.rotate(p5.millis()/3000);
+  p5.text("i",70,50);
+ p5.translate(p5.millis()/2000);
+  p5.rotate(p5.millis()/2000);
+  p5.text("n",80,50);
+ p5.translate(p5.millis()/1000);
+  p5.rotate(p5.millis()/1000);
+  p5.text("s",90,50);
+   p5.translate(p5.millis()/900);
+  p5.rotate(p5.millis()/5000);
+  p5.text("h",100,50);
+ p5.translate(p5.millis()/800);
+  p5.rotate(p5.millis()/4000);
+  p5.text("a",110,50);
+ p5.translate(p5.millis()/700);
+  p5.rotate(p5.millis()/3000);
+  p5.text("r",120,50);
+ p5.translate(p5.millis()/600);
+  p5.rotate(p5.millis()/2000);
+  p5.text("e",130,50);
+  }
+solid(0,0,0).layer(src(s0)).scroll(1/2,-1/2).out()

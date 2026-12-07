@@ -1,0 +1,39 @@
+(async() => {
+    // ee_3 //LINES
+// e_e // @eerie_ear
+//
+// based on
+// @naoto_hieda
+// https://naotohieda.com/blog/hydra-book/
+//
+n = 2.562
+a = () =>
+	shape(4, 0.25, 0.009)
+		.rotate(() => time / -20)
+		.repeat(n, n)
+a()
+	.add(
+		a()
+			.scrollX(0.078 / n)
+			.scrollY(0.591 / n),
+		1
+	)
+	.modulate(o1, 0.1)
+	.modulate(
+		src(o1)
+			.color(10, 15.957)
+			.add(solid(-14, -20))
+			.rotate(() => time / 90),
+		0.005
+	)
+	.add(src(o1).scrollY(0.004, 0.02), 0.452)
+	.out(o1)
+src(o1)
+	.colorama(10.2)
+	.posterize(4.296)
+	.saturate(1.688)
+	.contrast(1)
+	.mult(solid(), 0.15)
+	.out(o0)
+
+})().catch(err=>log(err.message,"log-error"))

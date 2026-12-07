@@ -1,0 +1,11 @@
+
+//Daniel Oropeza 
+//@ferdoropeza
+
+shape(100,0.3,0.3)
+  .add(o0,1.1)
+  .mult(shape(2,0.001,0.8).color(1,0.3,0.2).rotate(2.8,0.9)
+        .modulateKaleid(osc(1,0.10,.65)
+                        .modulateScale(noise(10,0.1),1),2)
+)
+  .out()

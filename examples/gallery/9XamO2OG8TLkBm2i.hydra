@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//
+// Rainbow Cauldron
+
+voronoi().modulateRotate(osc().pixelate(2000,2000)).color(2,.5,.75).modulate(noise(10,0.001)).brightness(0.1)
+  .layer(osc(2,0.5).color(0.3,.2,.8,.5).brightness(0.5)).diff(osc(0.3,0.5,0.3)).contrast(5).out()

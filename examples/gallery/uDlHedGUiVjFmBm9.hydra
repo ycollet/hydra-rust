@@ -1,0 +1,17 @@
+
+shape(6)
+	.scale(2)
+   	.modulateScrollX(osc(.1),0.5,.1)
+	.color(.4, 0, .3)
+	.modulateRepeat(osc(2, 1, .3))
+	.modulate(noise(5))
+	.scrollX(0, .2)
+	.scrollY(0, .2)
+	.modulateKaleid(noise(2))
+	.mask(shape(9, .6))
+	.rotate(0, .6)
+	.scrollY(0, .3)
+	.scrollX(0, .1)
+    .out(o1)
+
+render(o1)

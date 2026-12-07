@@ -1,0 +1,6 @@
+gradient(1, 6, 1)
+  .kaleid()
+  .kaleid()
+  .mult(osc(100, 1))
+  .modulateScale(noise( () => -mouse.x *0.2 ))
+            .out()

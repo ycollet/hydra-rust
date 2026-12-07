@@ -1,0 +1,12 @@
+//Hirotoshi Uchida
+p5=new P5()
+p5.hide()
+p5.draw=()=>{
+  p5.background(0,0,0);
+  p5.fill(255);
+  p5.text('hydra',p5.width/2,p5.height/2);
+}
+s0.init({src:p5.canvas})
+synth=()=>osc(1,2,300).diff(gradient(1)).scale(.1).invert(0)
+billboard=(corner,amount)=>src(s0).scale(15).scrollX(window.innerWidth/4).mult(synth().modulatePixelate(shape(corner,0,1).scale(1/2).colorama().posterize().luma(1).repeat(amount,amount),amount,amount))
+solid().add(billboard(3,40)).out()

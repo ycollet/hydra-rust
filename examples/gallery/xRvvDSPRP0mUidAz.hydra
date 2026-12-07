@@ -1,0 +1,5 @@
+osc(20, 0.5, 1)// Oscilador con frecuencia 10, velocidad 0.1, brillo 1
+.color(0.2,0.7,0.5)
+.rotate(20)
+.modulate(noise(3),0.5)
+  .out()         // Envía la salida a la pantalla

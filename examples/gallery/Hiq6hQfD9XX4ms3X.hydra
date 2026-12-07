@@ -1,0 +1,9 @@
+// Hecho por Saris inspirada en las canciones Crystal Ball y A Bad Dream de Keane. estubo vien difisil pero c logró,no ce komo le hise, yeiiii. Quería algo suavecito y lo logré con el gradient. También creo que llegué a la velocidad que quería pero me faltó encontrar la manera de cambiar las formasss, no supe :((((
+speed=3
+osc(40,0.2,1)
+  .modulateScale(osc(5,9,10).kaleid(6))
+  .repeat(1,3)
+  .modulate(o0,7)
+  gradient (1) 
+  .modulateKaleid(shape(4,0.1,1))
+  .out(o0)

@@ -1,0 +1,3 @@
+//Flashing breath
+//@HirotoshiUchida 
+shape([3,7].smooth().fast(1/4)).colorama().blend(src(o0).scale(.9)).blend(src(o0).scale(.9)).diff(shape([3,7].smooth().fast(1/4),.4,.6).colorama([0,10].smooth().fast(1/100)).luma()).blend(osc(10,1/2).kaleid([3,7].smooth().fast(1/4))).blend(src(o0).scale(.9)).blend(src(o0).scale(.9)).out()

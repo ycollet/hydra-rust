@@ -1,0 +1,15 @@
+(async() => {
+    
+ 
+ //by dead_marcelo
+
+osc(2.94). 
+repeat(11).
+rotate(1, 1).
+pixelate(45, 45).
+repeat(1, 4).
+
+
+
+out()
+})().catch(err=>log(err.message,"log-error"))

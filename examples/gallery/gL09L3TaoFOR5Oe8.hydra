@@ -1,0 +1,1 @@
+osc(10, .1, 1.5).add(src(o0).scale(.9).mask(shape(3).rotate(0,.1)).rotate(-.05)).out()

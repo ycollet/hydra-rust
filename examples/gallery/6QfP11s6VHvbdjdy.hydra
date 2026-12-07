@@ -1,0 +1,53 @@
+//Delirios fálicos
+//Eme
+
+shape(200)
+  .color(
+    1,
+    [0, 0.5].smooth().fast(0.1),
+    [0, 0.5].smooth()
+  )
+  .mult(
+    gradient(0)
+      .luma()
+      .contrast(2)
+      .rotate(Math.PI / 2),
+    0.4
+  )
+  .modulate(noise(2))
+  .modulateRotate(voronoi())
+  .scale(0.5, 0.5)
+  .out();
+
+src(o0)
+  .scrollX([0, 0.1, 0.2, 0, 0.1, -0.2].smooth())
+  .scrollY([0, 0.3, 0.3, 0, 0.3, -0.3].smooth())
+  .scale(0.5)
+  .diff(src(o1).scrollX(0.001, 0.00001))
+  .add(src(o1).scrollX(0.001, 0.00001))
+  .modulate(o1, 0.001)
+  .layer(
+    solid(0)
+      .add(
+        src(o0)
+          .scale(2)
+          .pixelate(23, 35)
+          .diff(shape(200).scale(0.5, 0.5))
+          .add(
+            shape(3)
+              .scale(0.1)
+              .rotate([-2, 2].smooth())
+              .modulateRotate(noise())
+          )
+          .scale(2)
+          .modulateRepeat(osc(), 0.1)
+          .scrollY(0.1, 0.1)
+          .hue()
+          .modulate(o1, 0.01)
+          .luma()
+      )
+      .luma([1, -1])
+  )
+  .out(o1);
+
+render(o1);

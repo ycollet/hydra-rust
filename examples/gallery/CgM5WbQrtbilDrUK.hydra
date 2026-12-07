@@ -1,0 +1,11 @@
+(async() => {
+    // by Olivia Jack
+// https://ojack.github.io
+osc(4.337, 0.1, 0.86)
+	.color(1.04, 0.475, -1.032)
+	.rotate(0.3, 0.1)
+	.pixelate(0.356, 17.195)
+	.modulate(noise(2.014), () => 2.807 * Math.sin(0.08 * time))
+	.out(o0)
+
+})().catch(err=>log(err.message,"log-error"))

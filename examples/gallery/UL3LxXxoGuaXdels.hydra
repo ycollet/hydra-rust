@@ -1,0 +1,6 @@
+
+ 
+ // by Massimo Landa Bruno colegio Avantgard
+osc (230,1.3,2.3)
+.rotate(31,1.1)
+.out()

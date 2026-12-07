@@ -1,0 +1,50 @@
+
+//bw with green
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+a.setScale(1) 
+a.setCutoff(5) 
+a.setSmooth(0.9) 
+//
+speed = 0.6
+ noise(0.8,0.1)
+.add(osc(6,0.3,6))
+.contrast(1)
+//.kaleid(1)
+.kaleid(()=>7+Math.sin(time)*4)
+//.add(shape(1,0.1,9))
+.rotate( () => time%360 )
+.out()
+//
+//
+voronoi(3,0.5,1)
+.colorama(0.1)
+.color(5,2,1.5)
+.modulate(osc(60))
+.modulate(noise(2,0.5))
+.kaleid(4)
+.contrast(2)
+.brightness(-1) 
+.rotate( () => time%360 )
+.color(()=>(a.fft[3]),4,2,6) 
+.modulateScrollY(osc(5),0.5,0)
+//.modulateScrollY(noise(1),0.5,0)
+.out(o1)
+//
+//
+src(o1)
+.modulate(o0,1)
+//.modulate(o0,()=>Math.sin(time/10)*10) 
+//.colorama(()=>Math.sin(time/10)*1) 
+.colorama(-0.867)
+//
+.luma() // intensifies black in the visual
+//
+// 
+.layer(src(o2).mask(shape(4,2).scale(0.7,0.7).scrollX(0.25,[-.8,.8].fast(1))).scrollX(0.001)).modulate(o0,()=>(a.fft[3]*0.006)) // 
+//
+.out(o2)
+a.hide()
+ render(o2)
+a.show()
+a.hide()

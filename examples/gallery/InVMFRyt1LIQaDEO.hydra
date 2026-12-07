@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+//clouds of passage
+//by Nesso
+//www.nesso.xyz
+s0.initCam()
+src(s0).color(-1,1).out()

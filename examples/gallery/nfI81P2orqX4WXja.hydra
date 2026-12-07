@@ -1,0 +1,4 @@
+
+ 
+osc(100,0.2,3).modulate(osc(50).rotate(0.5).modulate(osc(25,0.05,3)))
+  .out()

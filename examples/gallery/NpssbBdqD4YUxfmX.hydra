@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//combina los comandos que has aprendido para generar una nueva visualización
+//combine the commands you have learned to generate a new visualization
+shape(5).repeat(1000,3,5,4).add(osc(30,0.3)).add(osc(1,0,0.5)).add(noise(1)).
+kaleid (4).out()
+

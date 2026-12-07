@@ -1,0 +1,106 @@
+smoothed_range = (range, speed) => {
+	return range.fast(speed).smooth().ease('easeInOutCubic');
+}
+
+
+let tri_grid1 = shape(3, 1)
+	.sub(shape(3, smoothed_range([.56, .9], .17)).rotate(smoothed_range([0, 2 * Math.PI], 0.4)), .99)
+	.scale(.5)
+	.rotate(smoothed_range([0, Math.PI], .5))
+	.scroll(
+    	smoothed_range([-.08, .005], .21),
+      	smoothed_range([-.06, .008], .18)
+    )
+	.repeat(
+      	smoothed_range([15, 17], .3),
+      	smoothed_range([12, 14], .23)
+	)
+	.modulate(noise(1.2), .05);
+
+let tri_grid2 = shape(3, 1)
+	.sub(shape(3, smoothed_range([.67, .85], .07)).rotate(smoothed_range([0, Math.PI], .07)), .99)
+	.scale(.5)
+	.rotate(smoothed_range([0, Math.PI], 0.6))
+	.scroll(
+      	smoothed_range([.45, .55], 0.14),
+     	smoothed_range([.34, .39], 0.21)
+    )
+    .repeat(
+      	smoothed_range([19, 22], .05),
+      	smoothed_range([13, 8], .09)
+     )
+	.modulate(voronoi(25));
+
+let tri_grid3 = shape(3, 1)
+	.sub(shape(3, smoothed_range([.6, .8], .04)), .99)
+	.scale(.5)
+	.scroll(.7, .17)
+    .repeat(20, 50)
+	.rotate(Math.PI / 2)
+	.scroll(
+      	smoothed_range([-.01, .01], .07),
+      	smoothed_range([-.03, .02], .03)
+    )
+	.modulate(voronoi(30));
+
+let tri_grid4 = shape(3, 1)
+	.sub(shape(3, smoothed_range([.8, .9], .03)).rotate(smoothed_range([-Math.PI, Math.PI], .06)), .99)
+	.scale(.5)
+	.rotate(smoothed_range([Math.PI / 2, -Math.PI / 2]), .03)
+	.scroll(
+      	smoothed_range([.4, .5], .04),
+      	smoothed_range([.31, .46], .09)
+    )
+    .repeat(40, 35)
+	.scroll(
+      	smoothed_range([-.01, .01], .04),
+      	smoothed_range([-.03, .02], .09)
+    )
+	.modulate(voronoi(29))
+
+tri_grid1
+	.color(
+    	smoothed_range([.3, .8], .06),
+      	smoothed_range([.1, .12], 1.3),
+      	smoothed_range([.1, .4], 0.8)
+    )
+ 	.mult(noise(.9, .3).invert(), 1)
+	.mult(noise(17, .2).invert(), 1)
+
+	.blend(tri_grid2
+            .color(
+                smoothed_range([.2, .4], .12),
+                smoothed_range([.07, .1], .06),
+                smoothed_range([.1, .8], 0.56)
+			)
+            .mult(noise(1.3).invert(), 1),
+           	smoothed_range([.3, .7], 0.6)
+    )
+
+	.blend(tri_grid3
+          	.color(
+  				smoothed_range([.2, .6], .8),
+  				smoothed_range([.14, .18], .6),
+ 				smoothed_range([.5, .9], .12)
+ 			)
+         	.modulateHue(noise(20), .3)
+         	.mult(noise(5.6, .4), .8),
+		smoothed_range([.3, .8], .4)
+	)
+
+	.add(tri_grid4
+			.color(
+  				smoothed_range([.1, .2], 2.3),
+  				smoothed_range([.1, .2], 1.8),
+  				smoothed_range([.7, .9], 0.9)
+      		)
+           	.mult(noise(1.7).invert(), 1),
+         smoothed_range([.1, .3], .6)
+    )
+
+  	.brightness(.36)
+	.contrast(3.7)
+	.blend(o0, smoothed_range([.9, .96], .8))
+	.out(o0);
+
+render(o0);

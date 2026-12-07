@@ -1,0 +1,21 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by nervousdata
+// shader / custom GLSL / 1-bit pattern
+// bit(gr, mo, oo)
+
+setFunction({
+  name: 'bit',
+  type: 'src',
+  inputs: [
+    {name: 'gr',   type: 'float', default: 80.0},
+    {name: 'mo',   type: 'float', default: 4.0},
+    {name: 'oo',   type: 'float', default: 10.0},
+  ],
+  glsl: `
+  vec2 a = floor(gr * _st);
+  float b = mod(mod(floor(oo) * a.x, a.y), mo);
+  return vec4(b, b, b, 1);
+`})
+
+bit(120,4.0,[10.0,20.0].smooth(1))
+.out(o0);

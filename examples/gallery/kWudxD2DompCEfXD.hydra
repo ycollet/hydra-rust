@@ -1,0 +1,3 @@
+//Reemplaza los textos "texture" por dos comportamientos distintos para combinarlos.
+//Replace the "texture" texts with two different behaviors to blend them.
+osc(1,1,1).add(noise(1,5)).add(voronoi(10,20,0.4)).out()

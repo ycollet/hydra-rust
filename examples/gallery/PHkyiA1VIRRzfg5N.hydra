@@ -1,0 +1,23 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+osc(30,0.1,1.5).out(o0) 
+
+s0.initVideo("https://media.giphy.com/media/Yh0qLwfpAogL9vVxhL/giphy.mp4") 
+src(s0).invert([0,1]).modulate(voronoi().add(gradient(),-1),1).modulate(noise(3),()=>a.fft[1]).out(o0) 
+
+s1.initCam() 
+src(s1).modulateRepeat(osc(10), 3.0, 3.0, 0.5, 0.5).rotate( () => time%360 ).luma(0.5,0.1).layer(gradient().g()).diff(osc(13,0.5,5)).out(o1) 
+
+s2.initImage("https://cdn.pixabay.com/photo/2015/12/23/22/36/minecraft-1106252_1280.jpg") 
+osc(10,0,1).kaleid(50).saturate( () => Math.sin(time) * 10 ).modulateKaleid(osc(11,0.5,0),50)
+  .scale(0.1,0.3)
+  .modulate(noise(5,0.1)).out(o2)
+
+s3.initVideo("https://media.giphy.com/media/3tESFSfqJbJJL2WEyv/giphy.mp4")
+src(s3).color([1,0.1,0.5,1,0.5],[0.2,1,0.2,1,0.5],[0.5,0.5,1,1,0.5])
+  .colorama([0.005,0.33,0.66,1.0].fast(0.125)).mult(osc(10,0.25,1))
+  .scrollY(1,0.25)
+  .pixelate([100,40,20,70].fast(0.25))
+  .modulateRotate(src(o3).scale(0.5),0.125)
+  .diff(src(o3).rotate([-0.05,0.05].fast(0.125))).out(o3) 
+
+render()

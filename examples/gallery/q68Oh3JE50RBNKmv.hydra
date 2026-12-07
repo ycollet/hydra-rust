@@ -1,0 +1,3 @@
+//Clock
+//@HirotoshiUchida 
+osc(6,1/10,300).luma().kaleid(360).sub(shape(2,.01,.02).rotate(()=>(time/10)).add(shape(2,.02,.04).rotate(()=>(time/600))).rotate(Math.PI/2)).blend(src(o0),.99).out()

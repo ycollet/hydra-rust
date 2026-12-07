@@ -1,0 +1,10 @@
+(async() => {
+    //Digital Colored Stained Glass
+//kpocius.bandcamp.ca
+
+osc(12,0.3,2).mask(noise(12,0.2).pixelate(16,16)).diff(o0).kaleid(3).out(o0)
+src(o0).modulate(noise(2,0.2).mask(o0).pixelate(16,16).luma()).diff(src(o0).scale(0.9,0.9).rotate(-1,0).modulate(noise(1.8,0.2).pixelate(180,180))).out(o1)
+render(o1)
+//src(o1).modulatePixelate(o0,120).out(o2)
+//render(o2)
+})().catch(err=>log(err.message,"log-error"))

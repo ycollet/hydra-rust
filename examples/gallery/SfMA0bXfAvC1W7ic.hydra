@@ -1,0 +1,8 @@
+
+ 
+s0.initScreen()
+src(s0)
+.scale([1.1])
+.diff(osc(5,0.1,0.98).add(gradient(1)).blend(s0,0.7).modulateKaleid(voronoi(2),1),0.9)
+.modulateRotate(noise(1),2)
+.out()

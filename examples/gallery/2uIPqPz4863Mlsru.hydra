@@ -1,0 +1,63 @@
+
+await loadScript("https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js")
+
+
+if(window.miCanvasP5) window.miCanvasP5.remove()
+
+const sketch = (p) => {
+  let particles = [];
+  let numParticles = 400; 
+  let palette;
+
+  p.setup = () => {
+    let c = p.createCanvas(p.windowWidth, p.windowHeight);
+    c.hide(); 
+    window.miCanvasP5 = c; 
+    
+    palette = [p.color("#C1A648"), p.color("#049DBF"), p.color("#F25E5E")];
+    
+    for (let i = 0; i < numParticles; i++) {
+      particles.push({
+        x: p.random(p.width), y: p.random(p.height),
+        t: p.random(10), color: p.random(palette)
+      });
+    }
+  }
+
+  p.draw = () => {
+    p.background(16, 16, 16, 30);
+    
+    for (let i = 0; i < particles.length; i++) {
+      let pt = particles[i];
+      pt.x += p.map(p.noise(pt.t), 0, 1, -2, 2);
+      pt.y += p.map(p.noise(pt.t + 10), 0, 1, -2, 2);
+      pt.t += 0.005;
+      
+      if(pt.x < 0) pt.x = p.width; if(pt.x > p.width) pt.x = 0;
+      if(pt.y < 0) pt.y = p.height; if(pt.y > p.height) pt.y = 0;
+
+      p.fill(pt.color);
+      p.noStroke();
+      p.ellipse(pt.x, pt.y, 10, 10);
+
+      for (let j = i + 1; j < particles.length; j++) {
+        let d = p.dist(pt.x, pt.y, particles[j].x, particles[j].y);
+        if (d < 80) {
+          p.stroke(pt.color);
+          p.strokeWeight(0.5);
+          p.line(pt.x, pt.y, particles[j].x, particles[j].y);
+        }
+      }
+    }
+  }
+};
+
+new p5(sketch);
+
+setTimeout(() => {
+  s0.init({ src: window.miCanvasP5.elt });
+  
+  src(s0)
+    .modulate(noise(10, 10), 2) 
+    .out();
+}, 500);

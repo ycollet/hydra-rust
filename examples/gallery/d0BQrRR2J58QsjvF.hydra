@@ -1,0 +1,15 @@
+
+//Flowing
+// by dr_kah
+// motivated by the meetup I did play around a little bit
+// twitter/instagram: @gluggergames/ @khoparzi
+// a variation on 
+//Happy Mandala
+// By Abhinay Khoparzi
+// twitter/github/instagram: @khoparzi
+noise(5,-0.1,-5).colorama(0.4)
+.add(osc(0.1,1,0)).posterize()
+.scale(1,8,1).modulate(noise(10,0)).out(o1)
+src(o1).add(src(s0), -0.5)
+  .out(o0)
+

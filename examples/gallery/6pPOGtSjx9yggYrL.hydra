@@ -1,0 +1,16 @@
+// yet another in july
+// https://basilandember.bandcamp.com/releases
+
+gradient([0.5])
+	.saturate(() => a.fft[2])
+	.diff(noise(0.1, () => a.fft[0] * 0.00001))
+	//.mask(shape(4, 0.75, 0.5).color(1, 1, 1))
+	.add(shape(4, 0.3, 0.0001)
+         .rotate(({time}) => time * 0.15).pixelate(200,200))
+	.add(shape(4, 0.5, 0.0001).color(0.1, 0.1, 1)
+         .rotate(({time}) => time * 0.1).pixelate(200,200))
+  	.out(o1)
+
+render(o1)
+
+a.setBins(3)

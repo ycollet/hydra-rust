@@ -1,0 +1,6 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// default
+s0.initImage("https://de.wikipedia.org/wiki/Fraktal#/media/Datei:Romanesco_broccoli_(Brassica_oleracea).jpg")
+osc(6).modulate(src(s0),1).out(o0)

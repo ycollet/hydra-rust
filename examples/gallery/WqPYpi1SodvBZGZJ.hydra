@@ -1,0 +1,49 @@
+// Total Serialism - a toolbox full of methods for procedurally generating and transforming arrays
+// by Timo Hoogland, www.timohoogland.com, @tmhglnd
+// Example 3 : Total Serialism with P5
+
+await loadScript("https://cdn.jsdelivr.net/npm/total-serialism@latest/build/ts.es5.min.js")
+// visit https://tmhglnd.github.io/total-serialism for documentation and examples
+
+// include the TotalSerialism Library in the ts namespace
+const ts = TotalSerialism;
+Object.assign(ts, ts.Generative, ts.Stochastic, ts.Transform, ts.Utility);
+
+// Initialize a new p5 instance It is only necessary to call this once
+p5 = new P5() // comment this after evaluating
+p5.hide()
+
+// The number of circles
+num = 100
+// Generate the range in which the circles move
+range = p5.width/4
+// Generate some random sizes for all circles
+sizes = ts.random(num, 30, 200)
+
+// The P5 draw loop
+p5.draw = () => {
+  	p5.background(0)
+  	p5.stroke('white')
+  	p5.strokeWeight(2)
+	p5.colorMode(p5.HSB)
+    p5.translate(p5.width/2, p5.height/2)
+  
+  	// a sinewave for Xposition of every circle, moving the phase with the framecount
+	posX = ts.sineF(num, 1.31, -range, range, p5.frameCount/123)
+    // a cosinewave for Y-position of every circle, also moving the phase at a different speed
+  	posY = ts.cosineF(num, 0.73, -range, range, p5.frameCount/213)
+    // the colors are hue values 0-num, slowly incrementing at framerate, wrapped between 0-360
+  	hue = ts.wrap(ts.add(ts.spread(num), p5.frameCount), 0, 360)
+  	
+  	// for loop to iterate over all the array values and draw
+  	for (let i in posX){
+      p5.fill(hue[i], 150, 150)
+      p5.circle(posX[i], posY[i], sizes[i])
+    }
+}
+
+// To use P5 as an input to hydra, simply use the canvas as a source:
+s0.init({src: p5.canvas})
+
+// Then render the canvas
+src(s0).modulateRepeat(noise(1, 0.2), 2, 1).out()

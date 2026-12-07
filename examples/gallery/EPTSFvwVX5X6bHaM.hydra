@@ -1,0 +1,22 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+speed = 0.37031
+s0.initCam()
+a.setBins(8)
+
+src(s0).blend(o1,0.56).modulateRepeat(solid(),4,3, 0.1,0.5)
+  .modulateScrollX(shape([3,5,7,8].smooth()).rotate(()=>Math.sin(time*0.5)+a.fft[3]), Math.random(), ()=>Math.atan(time/36000))
+.scale(()=>1+a.fft[0]*[0.946].smooth())
+.add(src(s0))
+// .kaleid(3.5).kaleid(4.5)
+// .modulateRotate(solid(), 2, ()=>Math.tan(time*0.06)+ 0.5)
+  .out(o0)
+
+noise(250,0.376).colorama(0.71).saturate(0.21)
+.luma(0.42,0.468).brightness([0,0.012,0.023,-0.603].fast(8.045320921).smooth())
+.shift(()=>Math.sin([time/4* [Math.E].smooth()]),0,0.8)
+  .out(o1)
+
+render(o0)

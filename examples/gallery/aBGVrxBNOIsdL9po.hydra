@@ -1,0 +1,1 @@
+osc().thresh().modulate(shape(2,0,1).posterize(2,1).repeatY(2)).add(osc().thresh().rotate(Math.PI/2),[-1,1].smooth().fast(1/4)).out()

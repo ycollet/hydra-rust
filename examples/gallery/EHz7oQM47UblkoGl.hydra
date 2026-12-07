@@ -1,0 +1,2 @@
+//@h1r010sh1
+osc(1/10,1/8,300).mult(src(o0).rotate(Math.PI/2),1/2).saturate(5).posterize(10).colorama(5).out()

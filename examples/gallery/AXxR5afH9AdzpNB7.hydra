@@ -1,0 +1,52 @@
+//like virJem★
+noise(8,1) //.brightness(.3)
+s2.initVideo ("https://va.media.tumblr.com/tumblr_t9r7ktOLZs1aytrdx_720.mp4")
+src(s2) 
+.blend(noise(10,0.1,()=>Math.sin(time)/10).colorama(3.00).kaleid(.200000) .scale(.5,6))
+.diff(shape(-30,0.5,1.00).colorama(.50,1.0,0))
+.modulate(o2,0.5)
+.sub(o2,10.8) 
+.scrollY(-0.01) .scrollX(-1)
+.scale(-01) .contrast (1)
+.modulate(noise(8,1),0.008)
+.luma(.03) //.posterize(30)
+ .saturate(3) .modulatePixelate(voronoi(.200,0.5),2150)
+  //.rotate(-5) 
+//.invert(25)
+.scale(-1)
+.color(1,0,1,5)
+
+.out(o2)
+//setResolution (3840,2160)
+
+
+shape(()=>Math.sin(time)+1*3, .5,.01)
+.repeat(5,3, ()=>a.fft[0]*2, ()=>a.fft[1]*2)
+.scrollY(.5,0.1)
+.blend(
+  src(o1)
+  .mask(o0)
+  .luma(.01, .1)
+  .invert(.2)
+)
+.modulate(o2,.02)
+.out(o1)
+
+s0.initCam()
+src(s0)
+//(noise(3))
+.colorama(.99,5)
+.luma(0.5)
+.modulate(shape(3.10).rotate(1, 0.5))
+.modulate(o2)
+//.rotate(1, 0.2)
+
+.out(o0)
+
+
+
+render(o0)
+speed = -2.5
+
+
+

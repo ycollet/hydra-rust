@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+
+
+osc(25,0.25,1.25).rotate().out(o0)
+noise(100).pixelate(100,10).out(o1)
+shape(4).repeat(7,5).scrollX(0.3,-0.2).out(o2)
+osc(20,0.1,1.2).rotate(10,0.3).kaleid([1,1,1,1,1]).out(o3)
+
+render()
+
+
+

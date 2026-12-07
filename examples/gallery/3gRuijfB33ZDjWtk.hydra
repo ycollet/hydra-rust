@@ -1,0 +1,62 @@
+
+await loadScript("https://atfornes.github.io/noise-room/addIframe.js")
+
+
+null
+
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-softpattern.js")
+
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-screen.js")
+
+// Función para cambiar escenas cada 30 segundos
+let escena = 0
+setInterval(()=>{
+  escena = (escena+1)%4
+  if(escena==0){
+    // 🌊 Escena 1: pulsación tribal turquesa
+    osc(10, 0.1, 1.2)
+      .color(0.1,0.8,1)
+      .rotate(0,0.1)
+      .modulateScale(osc(4).kaleid(3), ()=>0.6+0.4*Math.sin(time*2))
+      .out()
+  }
+  if(escena==1){
+    // 🌀 Escena 2: máscara digital futurista
+    osc(8,0.2,2)
+      .color(1,0.2,0.6)
+      .kaleid(7)
+      .modulate(noise(3,0.5).rotate(0.3))
+      .out()
+  }
+  if(escena==2){
+    // 🥁 Escena 3: conga metálica dorada
+    shape(3,0.5,0.001)
+      .repeat(6,3)
+      .scale(()=>1+0.2*Math.sin(time*4))
+      .color(1,0.8,0)
+      .rotate(0,0.1)
+      .out()
+  }
+  if(escena==3){
+    // 🌌 Escena 4: fondo psicodélico
+    voronoi(4,0.3,0.8)
+      .color(0.2,0.6,1,0.7)
+      .blend(osc(20,0.1,2).color(1,0,0.4),0.3)
+      .modulate(noise(5,0.2))
+      .out()
+  }
+},30000) // cambia cada 30 segundos
+
+// Inicia con la primera escena
+osc(10, 0.1, 1.2)
+  .color(0.1,0.8,1)
+  .rotate(0,0.1)
+  .modulateScale(osc(4).kaleid(3), ()=>0.6+0.4*Math.sin(time*2))
+  .out()
+
+
+
+
+

@@ -1,0 +1,5 @@
+osc(10,-0.1,0.6)
+  .kaleid(10)
+  .pixelate(10, 20)
+  .modulate(noise(5), 0.1)
+  .out();

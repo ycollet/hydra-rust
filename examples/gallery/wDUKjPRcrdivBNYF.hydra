@@ -1,0 +1,9 @@
+//comprimidopurpura
+
+s0.initCam()
+src(s0)
+  .modulate(voronoi())
+  .diff(o0,8)
+  .scale(-4)
+  .color(3.09,-.389,-6.237)
+  .out()

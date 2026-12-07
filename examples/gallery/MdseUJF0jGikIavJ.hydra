@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Lucas Jaramillo
+// instagram = picturebones
+speed = 0.76
+
+osc(5,0.2)
+	.color(0,0,2)
+	.add(noise(5, 0.3))
+	.color(0, 0, 3)
+	.colorama(0.4)
+	.modulateRotate(noise(10),0.1)
+	.kaleid(10)
+	.posterize(20,4)
+	.luma(0.4,0.2)
+
+	.out()

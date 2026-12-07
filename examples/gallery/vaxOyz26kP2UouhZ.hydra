@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Samuel Kuchta
+// https://ojack.github.io
+
+osc(6, 0, 0.8)
+  .color(1.1, 0.9,.75)
+  .rotate(0.2, 0.35)
+  .pixelate(2, 10)
+  .mult(osc(7, 0.03).thresh(0.4).rotate(0, -0.02))
+  .modulateRotate(osc(200, 0).thresh(0.3, 0.9), () => 0.8 + mouse.x * 0.002)
+  .out(o0)

@@ -1,0 +1,23 @@
+
+s0.initScreen()
+
+g = src(s0)
+
+circle = (x=3, y=3) => src(s0).scrollY(0, 0.01).modulateScale(noise(2, 0.2), 1.5, 2).mask(shape(100, 0.8, 0.01).scale(1, () => innerHeight/innerWidth).repeat(x, y))
+//
+circle(3, 3)
+  .diff(circle(2, 2).scrollX(0, 0.02).scale(1))
+  // .diff(circle(osc(1, -0.01, 0.4)).repeat(2, 2).scrollX(0, -0.02).scale(1))
+  .out()
+
+
+src(o1).scale(1, () => 1.01 - 0.1*mouse.x/innerWidth,1 , [0.1, 0.8].smooth().fast(0.1)).diff(o0).mask(shape(4, 0.9)).out(o1)
+
+
+render(o2)
+
+src(s0).layer(src(o1).brightness(0.15)).out(o2)
+
+//render(o0)
+
+setResolution(innerWidth*2, innerHeight*2)

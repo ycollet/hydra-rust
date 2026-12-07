@@ -1,0 +1,20 @@
+// 
+//
+
+
+s1.initImage("https://ia800700.us.archive.org/24/items/ge_16901/tungurahua_ast_2006289.jpg")
+
+
+src(s1).mult(gradient(0.9,0.5,0.4))
+.modulate(noise(4,0.4)).modulate(o0,0.02).modulateHue(gradient(4,0.4).modulate(noise(0.4)))
+  .out(o0)
+
+src(o0)
+.add(shape(8).color(1,0,0).modulateScale(o1,50).scale(0.4).scrollX(()=>math.sin(time*3)).modulateRotate(o1,-9))
+.out(o1)
+
+
+src(o0).mult(o1,0.9).modulate(o1,1.5).modulateRotate(o0,0.004)
+
+.out(o2)
+render(o1)

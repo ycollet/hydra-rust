@@ -1,0 +1,14 @@
+
+
+
+
+// ()=>a.fft[0]
+
+
+s0.initCam()
+
+
+shape(3).rotate(()=>a.fft[2]).modulate(s0).out()
+
+a.show()
+a.setBins(4)

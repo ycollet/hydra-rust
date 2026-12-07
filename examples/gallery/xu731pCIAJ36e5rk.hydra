@@ -1,0 +1,9 @@
+// Disturbing Waves
+// @estepar_ia
+// www.instagram.com/border.sollie
+
+ osc(2,.2,5).pixelate().rotate(Math.PI*2.5).color(.1,.4,1).contrast(3)
+.blend(voronoi(200,()=>Math.sin(0.01),20).scrollY(3,.02).rotate(Math.PI)).saturate(100)
+.modulatePixelate(noise())
+.pixelate(1000,200).modulateRotate(osc(2,.2))
+.out()

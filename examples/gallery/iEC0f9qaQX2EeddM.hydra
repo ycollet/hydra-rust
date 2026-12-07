@@ -1,0 +1,20 @@
+(async() => {
+    //onirism gradiën
+//onirisis
+//_____aili
+
+osc(5,0.1,5)
+.hue(1)
+//.luma(0.5,0.1)
+.mult(osc(2,0.01,1) .hue(12))
+.modulate(noise(4,0.1))
+.colorama([0.55])
+.blend(o0).blend(o0).blend(o0).blend(o0)
+.modulate(o0,0.002)
+.modulateRotate(o0,0.005)
+//.modulate(o0,0.0005)
+//.mult(shape(111,0.5) .modulate(voronoi(5,1)))
+//.modulate(o0)
+.blend(o0) .blend(o0).blend(o0)
+.out(o0)
+})().catch(err=>log(err.message,"log-error"))

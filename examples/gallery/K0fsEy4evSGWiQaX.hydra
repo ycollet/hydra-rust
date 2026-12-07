@@ -1,0 +1,1 @@
+src(o0).modulateScrollX(src(o0).scrollY().scale(1.01)).layer(noise().colorama("atan(cos(st.x),sin(st.y))").hue("atan(cos(st.y),sin(st.x))").posterize("st.y+10.0","st.x-150.0").saturate("pow(st.y,st.x)").contrast(Math.PI).pixelate("pow(2.0,2.0)","pow(2.0,2.0)").mask(shape(4,0,1))).out()

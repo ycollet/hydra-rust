@@ -1,0 +1,6 @@
+visual_1 = () => osc(200,0.5,0.2).diff(voronoi(100,0.3,1.5))
+noise(100,10).mult(gradient([81,3,5]))
+shape(5).mask(osc(150,1.5,1.5))
+noise(200,100).layer(osc(20,1.5,81.5))
+
+visual_1().out()

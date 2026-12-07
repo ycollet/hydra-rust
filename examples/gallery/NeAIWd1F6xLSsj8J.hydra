@@ -1,0 +1,14 @@
+// c ya cyan
+// @devonwho
+
+speed=0.4
+osc(1, 1, 0.1)
+  .rotate()
+  .modulatePixelate(osc(10, 0.1, 10), 200)
+  .rotate(Math.PI / 2)
+  .modulate(o0,6)
+.diff(o0).scale(1.0001).luma(0.45)
+.diff(osc(5,0.1,1)).rotate(Math.PI/2)
+.mask(shape(2).scale(2.5))
+.rotate(0,0.05).scrollY(4.1, 0.2).modulateScrollY(shape(2).rotate(0, 1))
+  .out();

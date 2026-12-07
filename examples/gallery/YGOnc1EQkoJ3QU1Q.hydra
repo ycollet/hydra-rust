@@ -1,0 +1,132 @@
+//by @cy2
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-outputs.js")
+
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-noise.js")
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Doing analog looking stuff on Hydra
+// by ritchse
+// instagram.com/ritchse
+// you can find a commented version of this sketch on the hydra discord server
+
+/*await loadScript("https://hydra-extensions.glitch.me/hydra-canvas.js")
+await loadScript("https://hydra-extensions.glitch.me/hydra-outputs.js")
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-noise.js")*/
+
+//setResolution(720/4*3,480)
+//canvas.setLinear()
+oS.setLinear()
+//canvas.setRelativeSize(2)
+//canvas.setAlign('right')
+
+setFunction({
+    name: 'bipolar',
+    type: 'color',
+    inputs: [],
+    glsl: `return (_c0  * 2.0) - 1.0;`
+})
+setFunction({
+    name: 'amp',
+    type: 'color',
+    inputs: [{name: 'amp', type: 'float', default: 1}],
+    glsl: `return _c0 * amp;`
+})
+setFunction({
+    name: 'offset',
+    type: 'color',
+    inputs: [{name: 'offset', type: 'float', default: 1}],
+    glsl: `return _c0 * offset;`
+})
+setFunction({
+    name: 'yuv',
+    type: 'color',
+    inputs: [
+      {name: 'y', type: 'float', default: 1},
+      {name: 'u', type: 'float', default: 1},
+      {name: 'v', type: 'float', default: 1}
+            ],
+    glsl: `
+          vec3 yuv = mat3(
+              0.299,   0.587,   0.114,
+             -0.14713, -0.28886, 0.436,
+              0.615,  -0.51499, -0.10001
+          ) * _c0.rgb;
+          yuv.x *= y; yuv.y *= u; yuv.z *= v;
+          vec3 rgb = mat3(
+              1, 0,       1.13983,
+              1, -0.39465, -0.58060,
+              1, 2.03211,  0
+          ) * yuv;
+          return vec4(rgb, _c0.a);`
+})
+setFunction({
+    name: 'sharpen',
+    type: 'src',
+    inputs: [
+        { name: '_tex0', type: 'sampler2D', default: o0},
+      	{ name: 'sharpen', type: 'float', default: 1 },
+        { name: 'jump', type: 'int', default: '1'},
+        { name: 'bias', type: 'float', default: 0 }
+    ],
+    glsl: `
+    vec3 outputColor; _st = fract(_st); _st *= resolution.xy;
+    outputColor  = (1.0 + (4.0*sharpen)) * texture2D(_tex0, _st/resolution.xy, bias).rgb;
+    outputColor -= sharpen * texture2D(_tex0, (_st + vec2(0, jump))/resolution.xy, bias).rgb;
+    outputColor -= sharpen * texture2D(_tex0, (_st + vec2(0-jump, 0))/resolution.xy, bias).rgb;
+    outputColor -= sharpen * texture2D(_tex0, (_st + vec2(jump, 0))/resolution.xy, bias).rgb;
+    outputColor -= sharpen * texture2D(_tex0, (_st + vec2(0, 0-jump))/resolution.xy, bias).rgb;
+    return vec4(outputColor, texture2D(_tex0, _st).a);
+`})
+
+window.gS = osc().constructor.prototype
+
+gS.scannoise = function(mod=0.001,add=0){
+	return this.modulateScrollX(whitenoise(2,1).pixelate(1,height).bipolar(),mod,add);
+}
+gS.scalemask = function(size=.9){
+  	return this.scale(size).mask(shape(4,size,.001))
+}
+gS.tvglass = function(amp=.2){
+  	return this.modulateScale(shape(64,0,2.25).offset(-.6),0-amp)
+}
+
+sharpen(o0,.1,2,.7)
+	.scannoise(()=>Math.sin(time)*.0015)
+	.yuv(1.01,1.16,1).contrast(.95).amp(.95)
+	.rotate(Math.PI)
+	.scalemask([.99,1.01,1.02].smooth())
+	.blend(o0,.4)
+	.tvglass(.02)
+	.add(colornoise(2,1).bipolar(),.04)
+	.rotate([.01,-.01,.02,-.02,-.1].smooth())
+	.out()
+
+bpm = 7
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,31 @@
+//Dualydrity
+//Eme
+//ig: @em3_c2
+
+solid(0.2)
+  .add(
+    shape(30, 0.3, 0.05)
+      .modulateRepeat(noise(1), 100)
+      .modulateKaleid(voronoi(1))
+      .modulateRotate(osc(), 0.5)
+      .modulateRotate(noise())
+      .kaleid()
+      .scale([2, 3].smooth().fast(0.1))
+      .scrollX(0.1, 0.01)
+      .scrollY(
+        [Math.random(), 0.1].smooth().fast(0.5)
+      )
+      .thresh(0.05)
+  )
+  .invert(0.1)
+  .hue(() => mouse.x * 0.00037)
+  .out(o0);
+
+shape(4)
+  .modulateScrollY(o0, 0.45)
+  .scrollY(-0.3)
+  .mask(shape(3).scrollY(0.04))
+  .modulate(o1, 0.01)
+  .out(o1);
+
+render(o1);

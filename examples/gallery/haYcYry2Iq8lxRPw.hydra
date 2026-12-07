@@ -1,0 +1,10 @@
+// by Computational Mama
+// https://computationalmama.xyz
+
+osc(100, 0.01, 100)
+.repeat(4,4,0.4)
+.kaleid(100)
+.modulatePixelate(osc(10,0),20,20)
+.mask(shape(30).scale(2))
+.saturate(0)
+.out()

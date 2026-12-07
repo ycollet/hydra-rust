@@ -1,0 +1,16 @@
+s0.initImage("https://gateway.pinata.cloud/ipfs/QmcfrfLrNJb2zetPpo6LshjURXXBLyYZaBr9bYC6G9VbgQ");
+src(s0)
+	.saturate(1.453)
+	.contrast(1.682)
+	.layer(src(o0)
+		.mask(shape(0.734, 0.9)
+			.scale(0.039, 1.099)
+			.scrollX(0.7))
+		.scrollX(0.023))
+	.modulate(o0, 0)
+	.modulate(o0, 0.001)
+	.scale(1.408)
+	.modulate(voronoi(1, 15.387), 0.0001)
+	.luma(0.45)
+
+	.out(o0);

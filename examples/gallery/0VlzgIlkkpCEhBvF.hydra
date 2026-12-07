@@ -1,0 +1,4 @@
+//Emmanuel Martínez
+//IG @eemmanuelmrtnz
+
+voronoi(0.3,1,10).modulateScale(osc(0.1,2,1)).add(solid(2)).colorama().out()

@@ -1,0 +1,40 @@
+// camera + your patch (fixed + integrated)
+
+s0.initCam()
+
+// Camera as a texture source you can reuse
+cam = () =>
+  src(s0)
+    .contrast(1.1)
+    .saturate(1.2)
+    .hue(() => Math.sin(time / 4) * 0.02)
+
+// Your patch, but with camera blended + used for modulation
+osc(60, -0.015, 0.3)
+  .diff(
+    osc(60, 0.08).rotate(Math.PI / 2)
+  )
+  .modulateScale(
+    noise(3.5, 0.25).modulateScale(
+      osc(15).rotate(() => Math.sin(time / 2)),
+      0.6
+    ),
+    0.6
+  )
+  .color(1, 0.5, 0.4)
+  .contrast(1.4)
+
+  // feedback layer (kept from your patch)
+  .add(src(o0).modulate(o0, 0.04), 0.6)
+
+  // ✅ camera input integrated:
+  .blend(cam(), 0.35)                 // visible camera
+  .modulate(cam(), 0.06)              // camera-driven warping
+
+  .invert()
+  .brightness(0.1)
+  .contrast(1.2)
+  .modulateScale(osc(2), -0.2)
+  .out(o0)
+
+render(o0)

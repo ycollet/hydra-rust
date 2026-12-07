@@ -1,0 +1,10 @@
+
+osc(10,0,1)
+.modulateKaleid(osc(16).kaleid(77),1).color(.7,.7,.7).saturate( ()=> math.sin (time)*10)
+.modulate(shape(99).scale(4))
+  .modulate(shape(99).scale(3))
+  .modulate(shape(99).scale(2))
+.modulate(shape(3).scale(.4).rotate(1))
+.modulate(shape(3).scale(.2))
+
+.out(o0)

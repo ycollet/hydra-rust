@@ -1,0 +1,9 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+noise(10,10,0.5).out(o0)
+voronoi(5,10,20).out(o1)
+solid(20,0.1,0.8).out(o2)
+shape(200,0.1,0.8).out(o3)
+
+render()

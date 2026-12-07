@@ -1,0 +1,13 @@
+//Ángel Jara
+
+
+shape(30,0.8)
+.diff(shape(30,0.5)
+      .diff(shape(4,0.5).kaleid(6).scale(0.4)).diff(shape(4,0.5).kaleid(8).scale(0.4)))  
+.scrollX(0.1,-0.1)
+  .out(o1)
+
+solid(1)
+.diff(src(o1).repeat(4))
+.modulate(src(o0).scrollX(0.1,0.1))
+  .out()

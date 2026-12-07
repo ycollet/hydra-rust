@@ -1,0 +1,15 @@
+//Name: SHARINGAN
+//Instagram: @julian_viru_
+
+
+
+
+
+voronoi(8,3,0.2).color(1,2,1)
+.blend(shape(5).mask(osc(1,0,0)))
+.rotate ( () => time%180)
+.diff(shape(2).mask(osc(3,6,6)).scale(0.5,0.5))
+.scale(2,2)
+.kaleid(3).color(1.200,0,0)
+.modulateRotate(osc(1,0.5,0).kaleid(9).scale(1),15,0)
+.out(o0)

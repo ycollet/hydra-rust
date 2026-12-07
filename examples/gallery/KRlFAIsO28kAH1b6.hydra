@@ -1,0 +1,2 @@
+
+osc(1,7,4).add(shape(4,0.3,0.5).color(2,4,79).repeat(2,2,1)).out()

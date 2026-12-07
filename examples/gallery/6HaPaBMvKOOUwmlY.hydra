@@ -1,0 +1,34 @@
+// Recursive interferences
+// By Flávio Amieiro
+
+// Uncomment some modulations to get different results
+get_random_transform = () => {
+  var possible_transformations = [
+      "modulate",
+      // "modulateHue",
+      // "modulateKaleid",
+      // "modulatePixelate",
+      // "modulateRepeat",
+      // "modulateRepeatX",
+      // "modulateRepeatY",
+      "modulateRotate",
+      "modulateScale",
+      // "modulateScrollY",
+  ]
+  var random_i = Math.floor(Math.random() * possible_transformations.length)
+  return possible_transformations[random_i]
+}
+
+interferences = (s, freq, speed) => {
+  var transform = get_random_transform();
+  var f = s[transform](osc(freq, speed).posterize());
+  if (speed >= 0.1) {
+    return f;
+  } else {
+    return interferences(f, freq, speed + 0.01);
+  }
+}
+
+// Every time you run this you will get a different set of interferences
+interferences(osc(40, 0), 40, 0.01)
+.out()

@@ -1,0 +1,9 @@
+
+osc(10,0.1,1.2)
+  .kaleid(7)
+  .rotate(()=>time/10)
+  .modulate(noise(3,0.5))
+  .colorama(0.3)
+  .out()
+
+

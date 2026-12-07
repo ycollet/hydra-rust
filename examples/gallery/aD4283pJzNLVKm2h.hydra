@@ -1,0 +1,29 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+x = 0
+
+noise(x + 1).
+kaleid(x + 1).
+rotate(() => Math.PI * time * 0.1).
+modulate(
+  noise(x + 3).
+  kaleid(x + 3).
+  rotate(() => Math.PI * time * -0.1).
+  modulate(
+    noise(x + 5).
+    kaleid(x + 5).
+    rotate(() => Math.PI * time * 0.1).
+    modulate(
+      noise(x + 7).
+      kaleid(x + 7).
+      rotate(() => Math.PI * time * -0.1).
+      modulate(
+        noise(x + 11).
+        kaleid(x + 11).
+        rotate(() => Math.PI * time * 0.1)
+)))).
+add(
+  osc(3,0.3,()=> Math.PI * time / 2)).
+out()

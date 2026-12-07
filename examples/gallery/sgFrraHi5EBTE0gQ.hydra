@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Mahalia H-R
+// IG: @mm_hr_
+osc(-1,0.8,0.9)
+.add(shape(89,0.45,0.3)).repeat(3,0.9)
+.brightness(-1)
+.scrollY(1,0.1)
+.rotate(4,0.1,0.6)
+ .out(o0)

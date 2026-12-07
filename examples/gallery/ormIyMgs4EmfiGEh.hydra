@@ -1,0 +1,63 @@
+ // "Layers on Layers" - avlnch.pro
+
+ // o0 = Color 1 Layers
+ // o0 Outer
+ shape(6, 0.9, 0.2)
+ 	.invert()
+ 	.mult(osc(80, 0.02, 4)
+ 		.luma(0.4)
+ 		.contrast(5)
+ 		.hue()
+ 		.kaleid(6)
+ 		.rotate(2, 0.1)
+ 		.modulate(noise(2)))
+ 	// o0 Inner
+ 	.add(shape(6, 0.3, 0.2)
+ 		.mult(osc(80, 0.02, 4)
+ 			.luma(0.4)
+ 			.hue()
+ 			.contrast(15)
+ 			.kaleid(6)
+ 			.rotate(2, 0.1)
+ 			.modulate(noise(2)))
+ 		.mult(shape(6, 0.28, 0.2)
+ 			.invert()))
+ 	.out(o0)
+
+ // o1 = Color 2 Layers
+ // o1 Outer
+ shape(6, 0.65, 0.2)
+ 	.mult(osc(50, 0.02, 1)
+ 		.luma(0.4)
+ 		.hue()
+ 		.contrast(5)
+ 		.kaleid()
+ 		.repeat()
+ 		.rotate(2, -0.1)
+ 		.modulate(noise(2)))
+ 	.mult(shape(6, 0.55, 0.2)
+ 		.invert())
+ 	// o1 Inner
+ 	.add(shape(6, 0.05, 0.2)
+ 		.mult(osc(50, 0.02, 1)
+ 			.luma(0.4)
+ 			.hue()
+ 			.contrast(2)
+ 			.kaleid()
+ 			.repeat()
+ 			.rotate(2, -0.1)
+ 			.modulate(noise(2))))
+ 	.out(o1)
+
+ // o2 = Combine Layers
+ src(o0)
+ 	.add(o1)
+ 	.out(o2)
+
+ // o3 = Global FX
+ src(o2)
+ 	.modulate(noise(1, 0.1)
+ 		.rotate(2, 0.2))
+ 	.out(o3)
+
+ render(o2)

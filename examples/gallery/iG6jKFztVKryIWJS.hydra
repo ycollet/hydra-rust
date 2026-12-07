@@ -1,0 +1,13 @@
+
+ 
+s0.initCam()
+
+src(s0).rotate(0.1).color(1, -0.3, 0).out(o0)
+
+src(s0).rotate(-0.1).color(-0.1, 0.6, 2).out(o1)
+
+src(o0).layer(src(o1).layer(src(o3).layer(src(o0).diff(src(s0))))).out(o2)
+
+src(s0).rotate(-0.1).color(1, 0.6, -2).out(o3)
+
+render(o2)

@@ -1,0 +1,7 @@
+shape(30).scale(2,1,[0.5, 0].smooth()) 
+.mask(shape(30).scale(0.6).invert())
+.repeat(6,4)
+.modulateScale(osc(20),0.08)
+.mult(src(o0).invert().scrollY(1,-0.05).modulate(noise(10)))
+
+.out()

@@ -1,0 +1,59 @@
+(async() => {
+    //Talesu
+//by Buer & bbiol
+//ig: @_biole
+//ig: @ignacio.franco.92
+
+s0.initCam()
+
+osc(10,.1,700)
+.modulate(noise(300,.001))
+.modulateScale(osc(300,.001))
+.modulateScale(shape(.5,.01,3))
+.modulate(noise(150,2))
+.out(o1)
+
+shape(8,.35,.5)
+.color(.6,.2,.4)
+.modulateScale(noise(3,.15))
+  .out(o2)
+
+src(o2).colorama(0.5)
+.modulate(s0)
+  .modulateHue(osc(150,.02,5),8)
+.rotate(160)
+  .blend(o1,.5)
+.out(o3) 
+
+src(o3)
+  .modulate(s0)
+  .modulate(noise(30).sub(gradient(),1).brightness(-1.5)
+  ,0.003)
+  .layer(osc(Math.PI*1,.002,2)
+         .rotate(120).mask(o3))
+  .modulate(o2)
+  .modulate(noise(30).sub(gradient(),1).brightness(-1.5)
+  ,0.003)
+  .layer(osc(Math.PI*1,.002,2)
+         .rotate(120).mask(o3)).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+})().catch(err=>log(err.message,"log-error"))

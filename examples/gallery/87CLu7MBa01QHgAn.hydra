@@ -1,0 +1,6 @@
+s0.initCam()
+src(s0)
+ .mult(osc(7,0,6))
+ .rotate(1,0.5)
+ .modulateRepeat(voronoi(() => (a.fft[0]*5)))
+ .out()

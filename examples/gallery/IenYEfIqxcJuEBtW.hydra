@@ -1,0 +1,57 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+await loadScript("https://hydra-extensions.glitch.me/hydra-outputs.js")
+height=window.innerHeight
+width=window.innerWidth
+setResolution(width/2,height/2)
+oS.setNearest()
+function rn(x=1) {return Math.random()*x;}
+function btw(min, max, x=1) {return (rn()**x) * (max - min) + min;};
+function intgr(min, max, x=1) {min = Math.ceil(min);max = Math.floor(max);return Math.floor((rn()**x) * (max - min + 1)) + min;};
+function chc(x,y=1){return x[Math.floor(btw(0, x.length * 0.99, y))];};
+function bi(x=.5) {return rn()>x?1:-1};
+function dbl(x=.5) {return rn()>x?1:2};
+function hlf(x=.5) {return rn()>x?1:.5};
+function bl(x=.5) {return rn()>x?1:0};
+
+
+fps=60
+speed=1
+
+A=()=>height/width
+B=height/width
+
+hush()
+
+solid().layer(o0)
+.diff(noise(30,.1).scale(10,A,1,rn(),rn()).thresh(.75,0).pixelate(7/B,7)
+.mask(shape(400,.8,0).mask(shape(400,.8-20/height,0).invert()).repeat(7/B,7).mask(noise(5,4).pixelate(7/B,7).thresh(0,0)))
+//.mult(osc(1,1,.5).pixelate(1,1))
+)
+.modulateHue(src(o1).brightness(-.5),10)
+.modulate(solid()
+.add(noise(6,.25).scale(10,A,1,rn(),rn()).color(1,0))
+.add(noise(7,.25).scale(10,A,1,rn(),rn()).color(0,1))
+.add(noise(8,.25).scale(10,A,1,rn(),rn()).color(1,0))
+.add(noise(9,.25).scale(10,A,1,rn(),rn()).color(0,1))
+.color(1/width,1/height)
+,10)
+.modulateScale(solid()
+.add(noise(12,.125).scale(10,A,1,rn(),rn()).color(1,0))
+.add(noise(12,.125).scale(10,A,1,rn(),rn()).color(0,1))
+.color(1/width,1/height)
+,5)
+.modulateScrollY(osc(80,.015,1).scale(10,A,1,rn(),rn()).rotate(rn()*Math.PI*2).brightness(-.5)
+.color(1/width,1/height)
+,10)
+.modulateScrollX(osc(80,.015,1).scale(10,A,1,rn(),rn()).rotate(rn()*Math.PI*2).brightness(-.5)
+.color(1/width,1/height)
+,10)
+.out()
+
+solid()
+.add(src(o0).r().color(1,0,0).scroll(rn()*5/width,rn()*5/height))
+.add(src(o0).g().color(0,1,0).scroll(rn()*5/width,rn()*5/height))
+.add(src(o0).b().color(0,0,1).scroll(rn()*5/width,rn()*5/height))
+.out(o1)
+render(o0)

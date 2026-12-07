@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+noise(10,0.1) .scale() .color(1,0.7, -0.3) .rotate(1, () => mouse.x*0.00003) .pixelate(40, 20) .modulate(o0, () => mouse.y * 0.0003).add(osc(20,0.1).scale().color(-1.04,1.5 , 1.1).rotate(0,() => mouse.y * 0.00003).pixelate(2, 20)).out(o0)

@@ -1,0 +1,16 @@
+// --- SURGAWI KEBANGKITAN (Heavenly Resurrection) ---
+// Modifikasi dari base Ritchse
+
+voronoi(8, 0.1, 2)
+  .modulateScale(osc(3, 0.05).rotate(() => Math.sin(time) * 0.3), 0.2)
+  .color(1, 0.9, 0.5) // Cahaya emas/kuning suci
+  .add(osc(5, 0.05, 2).color(0.2, 0.7, 1), 0.5) // Aura biru langit (heavenly aura)
+  .blend(
+    src(o0)
+      .scale(1.02) // Cahaya memancar keluar perlahan
+      .scrollY(-0.008), // Gerakan mengambang/naik ke atas secara konstan
+    0.85
+  )
+  .modulateRotate(osc(2, 0.01), 0.05) // Pusaran halus di tengah
+  .brightness(0.1) // Biar makin terang benderang
+  .out()

@@ -1,0 +1,3 @@
+s0.initImage("https://i.ibb.co/mDhtvRR/Esc-ner-20210830.jpg")
+s1.initVideo("https://c.tenor.com/U47YaH321DkAAAPo/pink-petals-pink.mp4")
+src(s0).modulateScale(osc(2)).layer(src(s1).luma(0.575,0.1)).add(osc(350),0.15).out()

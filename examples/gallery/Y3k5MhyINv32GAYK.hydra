@@ -1,0 +1,35 @@
+//http://hydra-meetup-3.glitch.me/
+// @un1crom riffing
+
+p1= new P5()
+
+p1.draw = () =>{
+p1.clear();
+p1.textSize(100);
+p1.textFont('impact')
+p1.stroke(0);
+p1.strokeWeight(5);  
+p1.fill(255);
+p1.text('does writing have a future?'
+,p1.displayWidth/4,p1.displayHeight/3);
+ 
+  p1.textSize(500);
+  p1.text('V. Flusser asks.' ,p1.displayWidth/2,p1.displayHeight/2);
+}
+
+
+
+p1.hide();
+
+s0.init({src:p1.canvas})
+
+src(o0).blend(solid(1),0.001)
+.modulate(gradient(2),0.01).scrollY(-0.001)
+.layer(src(s0).mult(osc(10,0.1,10))).out(o0)
+
+s1.initCam(1)
+src(s1).out(o1)
+
+src(s1).blend(osc(13, 0.5, 5)).rotate(({time}) => time % 360).diff(o0).rotate(({time}) => time % 360).diff(o1).out(o2);
+render(o0)
+render(o2)

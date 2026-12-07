@@ -1,0 +1,2 @@
+//by byakta:pinwheel
+osc(100).mult(osc(1,1,2).color(-1)).kaleid(4).rotate(0,1).scale(0.5,1,1,0.3,0.3).rotate("-atan(st.y-0.5,st.x-0.5)*4.0").out()

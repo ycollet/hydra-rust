@@ -1,0 +1,6 @@
+//colour exploration
+//lucas y su computadora
+s0.initImage("https://ia601701.us.archive.org/26/items/dibujoyz/buendiaalas4.png");
+src(s0).out();
+src(s0).modulate(osc(18,0.01).kaleid(88),0.02)
+  .diff(osc(2,-0.41,1).kaleid()).hue(({time})=>time*0.1).out(o0);

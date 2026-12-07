@@ -1,0 +1,44 @@
+// https://richardnias.com/squares
+// https://twitter.com/InertialObservr/status/1240008000078614528
+
+/*rect(3, 2, 0.5, 0.02, 0)
+  .add(
+  rect(3, 2, 0.5, 0.02, theta(1))
+  .add(
+    rect(3, 2, 0.5, 0.02, theta(2))
+    .add(
+      rect(3, 2, 0.5, 0.02, theta(3)).scale(1, scaleFactor, scaleFactor)
+    ).scale(1, scaleFactor, scaleFactor)
+  ).scale(1, scaleFactor, scaleFactor)
+).out()*/
+
+function rect(width, height, scale, thickness, theta) {
+  return shape(4, 1, 0)
+  	.rotate(theta)
+    .scale(scale, window.innerHeight/window.innerWidth * width/height, 1)
+    .diff(
+    	shape(4, 1 - thickness, 0).rotate(theta)
+    	  .scale(scale, window.innerHeight/window.innerWidth * width/height, 1)
+    
+  	)
+}
+
+pi = Math.PI
+
+render(o3)
+
+scaleFactor = (theta) => 1/(Math.sqrt(2) * Math.sin(pi / 4 + theta % (pi / 2)))
+
+function squares(width, height, scale, thickness, speedFactor, nSquares, _n=0) {
+  let output = rect(width, height, scale, thickness, () => time * speedFactor * _n);
+  if (nSquares - _n - 1 === 0) {
+    return output.scale(() => scaleFactor(time * speedFactor));
+  } else {
+    return output.add(
+      squares(width, height, scale, thickness, speedFactor, nSquares, _n + 1)
+    ).scale(() => scaleFactor(time * speedFactor * (_n ? 1 : 0)));
+  }
+}
+
+squares(3, 3, 0.5, 0.01, 1/7, 20)
+  .out(o3)

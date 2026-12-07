@@ -1,0 +1,6 @@
+voronoi(30)
+.rotate(()=>time)
+.scale(()=>time)
+.scale(()=>1+0.5*Math.sin(time))
+.color(1,1,1)
+.out()

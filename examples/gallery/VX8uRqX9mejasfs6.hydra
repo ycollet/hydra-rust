@@ -1,0 +1,7 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initCam() // initialize a webcam in source buffer s0
+src(s0).out(o0) // set the source of o0 to render the buffer contaning the webcam
+osc(4, 1).modulate(o0).diff(o1).out(o1) // initialize a gradiente in output buffer o1, composite with the contents of o0
+render(o1) // render o1 to the screen

@@ -1,0 +1,14 @@
+//access mic
+//Sonic Pi kick and snare
+a.show()
+
+//lowpass on audio input
+a.setSmooth(0.7)
+
+//2nd arg to shape = size
+//use fft bin[0](kick) = size
+shape(3, () => a.fft[0] * 1.5)
+  .repeat(2, 2)
+//blue chan mapped to snare
+  .color(0.5, 0.1, () => a.fft[2], 0.75)
+  .out()

@@ -1,0 +1,4 @@
+// Tie die
+// @flavioamieiro
+
+osc(10, 0.1, 10).blend(noise(10)).kaleid(1).modulateScrollY(osc(10, 0.1)).kaleid(50).out()

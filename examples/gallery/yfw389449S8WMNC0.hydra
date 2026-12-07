@@ -1,0 +1,15 @@
+noise(50).layer(src(o0)).scale([0.999, 0.997, 0.998])
+    .rotate([0, -0.003, 0.001])
+    .luma(() => (0.45+(0.3 * Math.sin(time * 0.5))))
+    .out(o0)
+
+gradient(0)
+    .color(0, 0, 0)
+    .add(src(o0))
+    .modulate(o3)
+    .out(o1)
+shape(4)
+    .modulate(noise(5))
+    .out(o3)
+
+render(o1)

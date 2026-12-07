@@ -1,0 +1,13 @@
+// dunknown.user
+
+s2.initVideo("https://media.giphy.com/media/RhHHTsjhLvfWw/giphy.mp4")
+
+
+src(s2).out()
+
+pb.setName("Dun")
+
+
+voronoi(85,0.3).colorama(0.3).out()
+
+

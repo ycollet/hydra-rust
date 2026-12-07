@@ -1,0 +1,1 @@
+osc(9,2,4).modulate(osc(2,0.13,3)).modulateScale(osc(1)).modulateKaleid(osc(12),0.2,2).color(2,3,4).out()

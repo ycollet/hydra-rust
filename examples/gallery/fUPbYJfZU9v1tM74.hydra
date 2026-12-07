@@ -1,0 +1,9 @@
+(async() => {
+    
+ 
+textura1.add(textura2).out()
+
+
+
+
+})().catch(err=>log(err.message,"log-error"))

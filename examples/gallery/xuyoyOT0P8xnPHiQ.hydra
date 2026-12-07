@@ -1,0 +1,2 @@
+// by Olivia Jack
+osc(17,1,5).kaleid(5).rotate( ({time}) => time%360, ({time}) => Math.sin(time*0.2)*0.03 ).scale(1,0.25,0.23) .out(o0)

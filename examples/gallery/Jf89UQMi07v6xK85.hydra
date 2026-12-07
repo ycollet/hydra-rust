@@ -1,0 +1,10 @@
+//9x9  фидбек курсор
+
+s0.initImage("https://sun9-35.userapi.com/impg/2F_TqeHFao8HdezhaMMA5BPRGu-1CYKQFAHvUg/JbXddLMqPKg.jpg?size=2122x2032&quality=95&sign=5655e5ef8bead34f7c9e3b9084aeb882&type=album")
+src(o0)
+  .scale(1.2) // для размерности картинки
+  .layer(src(s0).mask(shape(4)))
+  .scroll(()=>-mouse.x/width+0.5,()=>-mouse.y/height+0.5, // тут можно менять вместо 0.5 тоже для реакции курсора
+          0,0.01)
+  .scale(-0.9)
+  .out()

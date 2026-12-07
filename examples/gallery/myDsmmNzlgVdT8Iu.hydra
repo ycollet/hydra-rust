@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/1/1c/Octopus_superciliosus.jpg")
+noise(0.11, 0.01)
+ .modulate(src(s0),12)
+.diff(src(s0), 8)
+.kaleid(2).kaleid(2)
+//.color(11,30,93)
+ .colorama(0.100)
+
+.out(o0)

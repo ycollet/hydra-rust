@@ -1,0 +1,4 @@
+osc(()=>time * 5,0.1,0.1)
+  .diff(o0)
+  .rotate(Math.PI / 2)
+  .out();

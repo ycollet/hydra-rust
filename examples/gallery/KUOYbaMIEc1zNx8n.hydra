@@ -1,0 +1,5 @@
+
+ a = "https://upload.wikimedia.org/wikipedia/commons/1/1f/Beloeil_castel_1_Luc_Viatour.jpg"
+s0.initImage(a)
+gradient(2).mask(src(s0).modulate( osc(10))).out()
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

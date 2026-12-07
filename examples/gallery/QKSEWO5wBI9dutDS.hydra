@@ -1,0 +1,35 @@
+a.show();
+a.setBins(4);
+
+// Main visual
+// osc(9, 0.05, 0.8)
+//   .color(0.6, 0.2, 0.8) // Introspective purple
+//   .rotate(0.02, 0.2)
+//   .modulate(osc(15, 0.1).kaleid(15).color(0.8, 0.1, 0.1), () => a.fft[0] * 0.5 + 0.2)
+//   .add(osc(8, 0.2).color(.9, 0.9, 0.6), () => a.fft[2] * 0.5 + 0.5)
+//   .out(o0);
+osc(1,.2,3)
+.modulate(src(o0).scale(1.01),1)
+.layer(osc(10,0.2,2).mask(osc(4,0.9)))
+.blend(src(s0)).scale(0.8,0.6).modulateScrollX(osc(1.2),0.2,0.1).modulateRotate(gradient(.3).mask(voronoi(2)).kaleid(60).scale([1,1.8,1,.8,.6,.3,.4,.5,.6,.7,.8,.9].smooth()),200)
+.color(.38,.1,.28,20)
+.contrast([2.3,2.35,2.4,2.35].smooth())
+.brightness(.648)//less bright better more contrast
+.luma(.2)
+.hue(1.1)
+  .blend(o0)
+  .out(o0)
+
+
+// video input
+s0.initVideo('https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZXU4M2d0bTh5MHdtcDh3ajcyNTVrYWtnNjJ0anlxY2F5c2d4cWJleiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/hOO552C42eQuWmZp5K/giphy.mp4');
+s0.init({src: s0, dynamic: true});
+src(s0).out(o1);
+
+// Blend main visual with video
+src(o0)
+  .blend(src(o1), 0.3)
+	.brightness(-.17)
+  .out(o2);
+
+render(o0);

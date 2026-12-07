@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Impostazioni iniziali
+s0.init({ src: () => solid(0, 0, 0) });
+
+// Creazione delle linee strette, lunghe e bianche
+shape(5)
+  .repeat(5, 5)
+  .rotate(() => Math.sin(time % 3) * 0.1) // Ondulazione ogni 3 secondi
+  .scrollX(() => Math.sin(time % 3) * 0.5) // Ondulazione ogni 3 secondi
+  .scale(1, 0.05) // Regola l'altezza delle linee
+  .color(1)
+  .out(o0);

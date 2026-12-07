@@ -1,0 +1,12 @@
+
+ 
+ //Ángel Jara
+osc(12,0.3,1)
+.kaleid(5)
+.modulate(osc())
+.kaleid(5)
+.modulate(osc())
+.rotate(()=>time*0.1)
+.scrollY(()=>time*0.01)
+.diff(o0)
+.out()

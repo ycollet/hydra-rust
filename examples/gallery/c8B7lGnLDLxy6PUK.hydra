@@ -1,0 +1,3 @@
+
+ 
+new Array(1).fill().reduce((a,b)=>a.colorama(.7).diff(shape(4,.8).repeat(2)),gradient(.1)).out()

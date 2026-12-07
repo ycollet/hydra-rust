@@ -1,0 +1,13 @@
+//Polygon Flakes
+//by Hegel Pedroza
+//hepedroza.com
+
+new Array(15)
+	.fill()
+	.reduce((acc, _, i) => acc.layer(osc((Math.random() * 10), Math.random() * 4 - 2, Math.random() * 100)
+		.colorama(1e-6)
+		.luma(0.5, 1)
+		.mask(shape(i, Math.random() * 0.5, 1e-6)
+			.scroll(Math.random() * width, Math.random() * height))), voronoi(300, 1, 10))
+	.scrollY(1e-6, -1e-1)
+	.out();

@@ -1,0 +1,21 @@
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-outputs.js")
+
+
+
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// 1. 调用摄像头作为素材源
+s0.initCam()
+
+// 2. 读取摄像头画面，开始做效果
+src(s0)
+  .scale(0.9, 0.8)      // 缩放画面，让它居中好看
+  .scrollX(0.01)        // 画面轻微左右滚动，制造动态感
+  .scrollY(0.01)        // 画面轻微上下滚动
+  .modulate(osc(10, 0, 0.1), 0.1) // 用波形扭曲画面，产生流动感
+  .mult(osc(13, 0.5, 5)) // 叠加彩色纹理，让颜色更丰富
+  .kaleid(8)            // 关键！8重对称万花筒效果
+  .colorama(0.3)        // 给画面加上彩虹色滤镜
+  .out()                // 把效果输出到屏幕上

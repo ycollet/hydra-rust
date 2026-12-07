@@ -1,0 +1,1 @@
+osc(9, 88, 9999).rotate(99).repeat(9).out()

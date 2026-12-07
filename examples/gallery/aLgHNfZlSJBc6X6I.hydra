@@ -1,0 +1,5 @@
+osc(40,0.60,0.9).diff(osc(100,0.05).rotate(Math.PI/6))
+	.modulateScale(noise(3.5,0.25).modulateScale(osc(15).rotate(()=>Math.sin(time/2))),0.6)
+	.color(1,0.5,0.4).contrast(2.5)
+	.invert().brightness(0.1).contrast(1.2)
+  .out()

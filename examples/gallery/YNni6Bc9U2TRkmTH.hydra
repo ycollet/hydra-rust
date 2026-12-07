@@ -1,0 +1,5 @@
+noise().pixelate()
+  .diff(shape().rotate(1,1).modulateRotate(noise()))
+  .diff(shape(3,.5).rotate(1,-1).pixelate())
+    .mult(shape(4,.8).rotate(1,-1).colorama(.8).modulateScale(noise(3,3,3)))
+  .out(o0)

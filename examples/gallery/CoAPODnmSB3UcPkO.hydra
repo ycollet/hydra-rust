@@ -1,0 +1,8 @@
+pe(5).add(osc(1,0.4,1), 1)
+	.add(o1, () => (Math.sin(time/8) * 089 + 0.81))
+	//.repeat(33)
+  	.scale(()=>Math.sin(time / 19996)).rotate(0, 0.89)
+	.out(o1)
+
+src(o1)
+  

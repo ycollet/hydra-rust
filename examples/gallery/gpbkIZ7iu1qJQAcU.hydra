@@ -1,0 +1,39 @@
+// ===================================
+// AUDIO – TU VOZ
+// ===================================
+a.show()
+a.setBins(6)
+a.setSmooth(0.85)
+
+// ===================================
+// VISUAL INMERSIVO FULL SCREEN (MÓVIL)
+// ===================================
+osc(
+  () => 8 + a.fft[0] * 40,          // densidad cambia con la voz
+  () => 0.02 + a.fft[1] * 0.2,
+  () => a.fft[2] * 2
+)
+  .modulate(
+    osc(
+      4,
+      0.01,
+      () => a.fft[0] * 3
+    ),
+    () => a.fft[1] * 0.6
+  )
+  .scale(
+    () => 1 + a.fft[0] * 0.6        // respiración visual
+  )
+  .rotate(
+    () => time * 0.05 + a.fft[2]    // rotación viva
+  )
+  .color(
+    () => 0.3 + a.fft[2] * 3,       // color vocal
+    () => 0.2 + a.fft[1] * 2,
+    () => 0.5 + a.fft[0] * 2
+  )
+  .colorama(
+    () => a.fft.reduce((a,b)=>a+b) * 0.3
+  )
+  .contrast(1.4)
+  .out()

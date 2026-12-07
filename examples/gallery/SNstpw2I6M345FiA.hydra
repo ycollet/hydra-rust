@@ -1,0 +1,36 @@
+osc(30, 0.6, 0.7)
+  .kaleid(2)
+  .rotate(Math.PI / 2)
+  .luma(0.1)
+  .modulate(o0, 0.3)
+  .add(o0, 0.8)
+  .hue(0.1)
+  .modulate(voronoi(8, 2).kaleid(2), 0.006)
+  .modulateScale(o0, -0.008)
+  .luma(0.7)
+  .hue(0.4)
+  .brightness(-0.1)
+  .saturate(1.2)
+  .out();
+
+src(o0)
+  .layer(
+    src(o0)
+      .blend(o1, 0.9)
+      .luma(0.4)
+      .modulateScrollX(
+        noise(10, 2).pixelate(20, 20),
+        0.001
+      )
+  )
+  .color(1, 0.8, 0.6)
+  .diff(
+    noise(10, 2)
+      .add(noise(60), 0.2)
+      .mult(shape(4, 0.6).diff(shape(3,0.2)).repeat(4, 4))
+      .scrollX(0, 1)
+      .kaleid(4)
+      .color(1, 1.1, 1.4)
+  )
+  .out(o1);
+render(o1);

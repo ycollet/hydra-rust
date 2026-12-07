@@ -1,0 +1,22 @@
+
+osc(1,1)
+.color(1,0,0)
+
+.add(osc(1,1,2).color(0,0.5,1))
+
+//.diff(
+//   noise(1)
+//    .color(0,0,1)
+//	.scrollX(2.5,0.1)
+//	.scrollY(0.5,-0.1))
+
+//.diff(
+//   noise(1)
+//    .color(0,1,0)
+//	.scrollX(2.5,0.1)
+//	.scrollY(09.5,0.1))
+
+
+.modulatePixelate(osc(0.5,1).rotate(360,1).modulate(noise(2)))
+.modulate(noise(2))
+.out()

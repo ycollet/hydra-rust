@@ -1,0 +1,5 @@
+   
+s0.initcam();
+src(s0)
+.out(o2)
+render(o2)

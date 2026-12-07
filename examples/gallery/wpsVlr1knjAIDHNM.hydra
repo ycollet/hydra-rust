@@ -1,0 +1,5 @@
+osc(32, 45 ,12)
+. rotate(4  , 5)
+. kaleid(5)
+
+  .out()

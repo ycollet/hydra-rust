@@ -1,0 +1,17 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(8,20).diff(shape(8,1).rotate(({time})=>time%360),2)
+.color(0.2,0.3,0.5)
+//.repeat(20,20).rotate(({time})=>sin(time)+10)
+ .scroll(50)
+.modulate(osc(0.1,20,20))
+//.add(gradient(2,3,1))
+.mask(noise(2))
+.brightness(0.8)
+.blend(o0,0.6)
+.luma(0.3,0.5).modulateRepeat(noise(2))
+
+  
+  
+  .out()

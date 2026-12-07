@@ -1,0 +1,7 @@
+
+osc(30,0.3,1.9).
+mult(voronoi(100,0.3,0.9)).
+rotate(10,0.3).
+scale(1.5,1,1.2,1.1,3).
+diff(noise(110,5)).
+mult(shape(3,0.3,0.1)).repeat(5,3,0.2,0.2).out()

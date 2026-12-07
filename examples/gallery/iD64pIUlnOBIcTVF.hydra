@@ -1,0 +1,74 @@
+// Mirror Fractal with Mouse
+// by Cameron Alexander (emptyfla.sh)
+
+await loadScript("https://livecode.emptyfla.sh/hydra/all.js")
+updateTextureParams(o0, {
+	wrap: ["mirror", "mirror"]
+})
+
+setFunction({
+	name: 'scrollX2',
+	type: 'coord',
+	inputs: [{
+			type: 'float',
+			name: 'scrollX',
+			default: 0.5,
+		},
+		{
+			type: 'float',
+			name: 'speed',
+			default: 0,
+		}
+	],
+	glsl: `   _st.x += scrollX + time*speed;
+   return _st;`
+});
+
+setFunction({
+	name: 'scrollY2',
+	type: 'coord',
+	inputs: [{
+			type: 'float',
+			name: 'scrollY_',
+			default: 0.5,
+		},
+		{
+			type: 'float',
+			name: 'speed',
+			default: 0,
+		}
+	],
+	glsl: `   _st.y += scrollY_ + time*speed;
+   return _st;`
+});
+
+
+src2(o0)
+	.scrollX2(() => {
+		let val = 2*mouse.x/width;
+		console.log("ScrollX", val)
+		return val;
+	}, 0)
+	.scrollY2(() => {
+		let val = 2*mouse.y/height;
+		console.log("scrollY", val)
+		return val;
+	}, 0)
+// 	.scrollX2(284, 0)
+// 	.scrollY2(210, 0)
+// 	.scrollX2(257, 0)
+// 	.scrollY2(168, 0)
+	// .scrollX2(3.758, 0)
+// 	.scrollX2(3.2, 0)
+// 	.scrollY2(3.48, 0)
+	.blend(osc(5, 0, 1), 0.09)
+	.scale(1.2)
+	.rotate(() => {
+		let val = time * 0.1
+		console.log("time", val)
+		return val
+	}, 0)
+// 	.rotate(6269.5, 0)
+// 	.rotate(()=>839.93 + 0.01 * Math.sin(time), 0)
+// 	.rotate(()=>839.93 + 0.01 * Math.sin(time), 0)
+	.out()

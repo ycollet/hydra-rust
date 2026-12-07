@@ -1,0 +1,5 @@
+A=height/width
+shape(4,1,0).scale(1/128).repeat(10/A,10)
+.modulate(voronoi(15,1).color(A,0).add(voronoi(15,-1).color(0,1)).pixelate(10/A,10),.05)
+.add(o0)
+.out()

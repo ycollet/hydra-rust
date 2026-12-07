@@ -1,0 +1,13 @@
+ar = window.innerHeight / window.innerWidth
+
+noise(3, 0.2,0.1)
+	.modulateScale(osc(10))
+	.color(1.8, 0.2, 0.2)
+	.hue(0.15)
+	.add(o0, 0.7)
+	.hue(-0.15)
+	.scale(0.25)
+	.rotate(0.2,0.081)
+	.kaleid(7)
+	.scale(1,ar)
+	.out(o0)

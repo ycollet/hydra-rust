@@ -1,0 +1,38 @@
+// Marcus A. Gordon
+// @magfoto
+
+a.show();
+a.setBins(12);
+
+n = ((time / 2) * 0.0001) / 2 / 2.25;
+r = ({ time }) => Math.sin(time / 5) * 0.5;
+s = ({ time }) => Math.cos(time / 5) * 0.5;
+
+// geometry
+shape(3, 0.3)
+  .color(0.2, 0.1, () => Math.sin(a.fft[1]))
+  .rotate(() => Math.sin(a.fft[1]))
+  .add(
+    osc(2, 0.3, 1.2).mult(voronoi(0.2, 0.3, 2))
+  )
+  .scale(r)
+
+  .out(o0);
+
+shape(3, 0.3)
+  .color(
+    () => Math.tan(a.fft[4]),
+    0.1,
+    () => Math.sin(a.fft[1])
+  )
+  .scrollX(0.85)
+  .rotate(() => Math.sin(a.fft[8]))
+  .add(
+    osc(2, 0.3, 1.2).mult(voronoi(0.2, 0.3, 2))
+  )
+  .scale(s)
+  .add(o0)
+
+  .out(o1);
+
+render(o1);

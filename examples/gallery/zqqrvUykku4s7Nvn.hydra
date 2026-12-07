@@ -1,0 +1,7 @@
+//Green marbles
+//by Nishioka Diddley
+osc(5,.2).color(.9,.6,0).add(osc(5,.2).color(-1,-1,0)).rotate(1.57)
+.layer(shape(20,.3).scale(2,1.2).luma()
+       .mult(osc(40).color(0,.8,.7).modulate(noise(2,.5)))
+       .repeat().scrollX(.01,.001).modulate(osc(30,.03)).pixelate(150,200))
+.out()

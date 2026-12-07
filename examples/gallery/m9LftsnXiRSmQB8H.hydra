@@ -1,0 +1,7 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+shape(10,0.9,0.1).add(osc(20,1,10))
+.kaleid(10)
+.color(2)
+.out()

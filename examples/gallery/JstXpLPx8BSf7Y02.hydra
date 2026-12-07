@@ -1,0 +1,19 @@
+function r(min=0,max=1) { return Math.random()*(max-min)+min; }
+osc(6.489, .1)
+    .modulate(noise(6.035), 0.329)
+    .diff(o0)
+    .modulateScrollY(osc(2.11)
+        .modulate(osc()
+            .rotate(), 0.115))
+    .scale(.72)
+    .color(0.5, 0.7, 0.12)
+ 
+      .diff(shape([4,4,3,5].smooth().fast(.5),r(0.6,0.93),.09).repeat(75,15))
+    .modulateScale(osc(8).rotate(r(-.5,.5)),.52)
+    .add(
+          src(o0).scale(1.5).rotate(.02*(Math.round(r(-2,1))))
+        .modulateRotate(o0,r(0.15,5))
+          ,.2)
+
+    .out();
+

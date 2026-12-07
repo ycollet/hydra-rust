@@ -1,0 +1,2 @@
+osc(3,0,2).modulate(solid(2)).brightness(.1).colorama(0.0).modulate(noise(99),0.003)
+  .modulate(voronoi(10,0.1,0.4).sub(gradient()).modulate(noise(88).color(0,1),0.003),1).out()

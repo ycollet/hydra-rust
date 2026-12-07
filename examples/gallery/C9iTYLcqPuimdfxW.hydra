@@ -1,0 +1,10 @@
+
+
+
+noise(2).colorama(0.8).mult(
+osc([20, 30, 40, 30].smooth().fast(0.02), 0.01).thresh()
+.kaleid()
+.rotate(Math.PI/4)
+.diff(osc(20, -0.05).thresh()))
+.modulate(src(o0).modulate(o0, 0.1))
+.out()

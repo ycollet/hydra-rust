@@ -1,0 +1,18 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+a.setBins(2) // amount of bins (bands) to separate the audio spectrum
+
+noise(() => a.fft[1] * Math.sin(a.fft[1]))
+	.colorama(amount = 0.005)
+	.kaleid(6)
+	.modulate(o0,()=>a.fft[1]*0.1)
+	.out()
+
+// a.setSmooth(.8) // audio reactivity smoothness from 0 to 1, uses linear interpolation
+// a.setScale(8)    // loudness upper limit (maps to 0)
+// a.setCutoff(0.1)   // loudness from which to start listening to (maps to 0)
+
+// a.show() // show what hydra's listening to
+// a.hide()
+

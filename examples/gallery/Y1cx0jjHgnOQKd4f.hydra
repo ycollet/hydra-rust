@@ -1,0 +1,56 @@
+//Simulation from each perspective of a blood vessel expressed in 2D that looks like 3D
+//by @HirotoshiUchida
+speed=0.125
+p1=new P5()
+p2=new P5()
+p3=new P5()
+p4=new P5()
+let a = p1.color(p1.frameCount*256,p1.frameCount*256,p1.frameCount*256);
+p1.fill(a);
+p1.noStroke();
+p1.textFont();
+p1.textSize(width / 5);
+p1.textAlign(p1.CENTER,p1.CENTER);
+p1.text('1',500,500);
+//p1.clear()
+p1.stroke(p1.frameCount*256,p1.frameCount*256,p1.frameCount*256);
+p1.hide();
+s0.init({src: p1.canvas})
+let b = p2.color(p2.frameCount*256,p2.frameCount*256,p2.frameCount*256);
+p2.fill(b);
+p2.noStroke();
+p2.textFont();
+p2.textSize(width / 5);
+p2.textAlign(p2.CENTER,p2.CENTER);
+p2.text('2',500,500);
+//p2.clear()
+p2.stroke(p2.frameCount*256,p2.frameCount*256,p2.frameCount*256);
+p2.hide();
+s1.init({src: p2.canvas})
+let c = p3.color(p3.frameCount*256,p3.frameCount*256,p3.frameCount*256);
+p3.fill(c);
+p3.noStroke();
+p3.textFont();
+p3.textSize(width / 5);
+p3.textAlign(p3.CENTER,p3.CENTER);
+p3.text('3',500,500);
+//p3.clear()
+p3.stroke(p3.frameCount*256,p3.frameCount*256,p3.frameCount*256);
+p3.hide();
+s2.init({src: p3.canvas})
+let d = p4.color(p4.frameCount*256,p4.frameCount*256,p4.frameCount*256);
+p4.fill(d);
+p4.noStroke();
+p4.textFont();
+p4.textSize(width / 5);
+p4.textAlign(p4.CENTER,p4.CENTER);
+p4.text('4',500,500);
+//p4.clear()
+p4.stroke(p4.frameCount*256,p4.frameCount*256,p4.frameCount*256);
+p4.hide();
+s3.init({src: p4.canvas})
+voronoi(10).repeat(()=>Math.sin(time),()=>Math.cos(time)).scroll(()=>Math.cos(time),()=>Math.sin(time)).rotate(()=>Math.tan(time)).layer(shape(2,[0,0.05].smooth(),[0,0.25].smooth()).mult(solid([0,1].smooth(),0,0)).modulate(noise([0,10].ease('sin')).mult(noise([0,5].ease('easeInOut')))).modulateScale(osc(3)).scale(1)).blend(src(s0)).out(o0)
+voronoi(10).repeat(()=>Math.sin(time),()=>Math.cos(time)).scroll(()=>Math.cos(time),()=>Math.sin(time)).rotate(()=>Math.tan(time)).layer(shape(2,[0,0.05].smooth(),[0,0.25].smooth()).mult(solid([0,1].smooth(),0,0)).modulate(noise([0,10].ease('sin')).mult(noise([0,5].ease('easeInOut')))).modulateScale(osc(3)).scale(1)).rotate(()=>Math.sin(time)).blend(src(s1)).out(o1)
+voronoi(10).repeat(()=>Math.sin(time),()=>Math.cos(time)).scroll(()=>Math.cos(time),()=>Math.sin(time)).rotate(()=>Math.tan(time)).layer(shape(2,[0,0.05].smooth(),[0,0.25].smooth()).mult(solid([0,1].smooth(),0,0)).modulate(noise([0,10].ease('sin')).mult(noise([0,5].ease('easeInOut')))).modulateScale(osc(3)).scale(1)).rotate(()=>Math.cos(time)).blend(src(s2)).out(o2)
+voronoi(10).repeat(()=>Math.sin(time),()=>Math.cos(time)).scroll(()=>Math.cos(time),()=>Math.sin(time)).rotate(()=>Math.tan(time)).layer(shape(2,[0,0.05].smooth(),[0,0.25].smooth()).mult(solid([0,1].smooth(),0,0)).modulate(noise([0,10].ease('sin')).mult(noise([0,5].ease('easeInOut')))).modulateScale(osc(3)).scale(1)).rotate(1,1).blend(src(s3)).out(o3)
+render()

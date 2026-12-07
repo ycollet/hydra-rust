@@ -1,0 +1,58 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Glitchtober 2025 10.13.2025 - Obedience
+//Cam Mansanarez | @noir_mak
+ 
+a.setBins(6)
+a.setSmooth(0.7)
+a.setScale(10)
+a.setCutoff(2)
+a.show()
+//a.hide()
+
+//Source Media
+s0.initVideo("https://files.catbox.moe/ws57uu.mp4") //Chain
+s1.initVideo("https://files.catbox.moe/1wxyto.mp4") //Obedient
+
+//Oscilating Snakeskin Base 
+osc(10, 0.9, 300)
+  .diff(osc(45, 0.3, 100).rotate(0.18).pixelate(120).kaleid())
+  .scrollX(10)
+  .luma()
+  .repeatX(2)
+  .modulate(osc(1, -0.9, 300))
+  .saturate(0)
+  .modulateScrollX(noise(1, () => Math.sin(time/2)/200)).rotate(5, 0.5)
+  .contrast(2)
+  .add(src(o0).modulate(o0, .04), .7)
+  .invert()
+  .brightness(0.4)
+  .contrast(1.8)
+  .modulateScale(osc(2), -0.2)
+  .blend(src(s0).contrast(1.2).scrollX(0.3).rotate(Math.PI/2), 0.4)
+  .scrollX(() => (a.fft[1] + a.fft[2]) * 0.02 * Math.sin(time * 50))
+  .scrollY(() => (a.fft[0] + a.fft[3]) * 0.02 * Math.cos(time * 40))
+  .out(o0)
+
+//Obedient Man
+src(s1)
+  .brightness(0.08)
+  .saturate(0)
+  .contrast(1.5)
+  .rotate(Math.PI/2)
+  .layer(src(s1).rotate(Math.PI/2).pixelate(120, 120).saturate(0).thresh(0.1, 0.1).contrast(1.2).mask(shape(4, 0.35, 0)))
+  .out(o1)
+
+//Chain
+src(s0)
+  .thresh(0.5, 0.1)
+  .rotate(Math.PI/2)
+  .out(o2)
+
+//Final Mix
+src(o0)
+  .mask(src(o2).rotate(Math.PI/2).scale(.2).scrollY(() => (a.fft[1] + a.fft[2]) * 0.02 * Math.sin(time * 50)))
+  .layer(src(o1).mask(shape(4, 0.7, 0)))
+  .contrast(1.2)
+  .brightness(0.05)
+  .out(o3)
+render(o3)

@@ -1,0 +1,19 @@
+//xas abra
+
+p5 = new P5({mode: 'WEBGL'})
+p5.hide()
+
+s0.init({ src: p5.canvas } )
+
+src(o0).layer(s0)
+  .modulateKaleid(voronoi(() => (a.fft[0]*1)),0.02)
+  .modulateScale(noise(() => (a.fft[0]*1)),0.02)
+  .out()
+
+p5.draw = () => {
+  p5.background(0,0,0,1);
+  p5.rotateX(time * 0.5);
+  p5.rotateY(time * 0.5);
+  p5.box(180, 180);
+  p5.fill('cyan');
+}

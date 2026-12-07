@@ -1,0 +1,24 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+a.show()
+a.setBins(8)
+a.setSmooth(0.8)
+
+osc()
+  .color(0.5,0.9,[0.1,0.8,0.5])
+  .rotate(2.5)
+  .modulateRotate(osc(10))
+  .diff(o0)
+  .modulateScale(osc(()=>a.bins[7]*3).modulate(noise(3),()=>a.bins[0]))
+  .rotate(()=>Math.cos(time)).diff(o1)
+  .out(o0)
+
+osc([5,10,5,10],0.7)
+  .contrast(()=>Math.sin(time)*5)
+  .rotate(()=>time%360,()=>Math.sin(time*0.1)*0.005)
+  .modulateScale(osc(5,0.5).kaleid(6).scale(1,5),5,0.5)
+  .out(o1)
+
+render(o0)

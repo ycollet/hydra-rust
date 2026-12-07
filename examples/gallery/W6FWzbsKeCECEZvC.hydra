@@ -1,0 +1,4 @@
+voronoi(100,5)
+	.modulateKaleid(voronoi(75,0.001,0),500).rotate(-5, .1)
+	.diff(osc(30,.02,30)).rotate(-5, .1)
+	.out()

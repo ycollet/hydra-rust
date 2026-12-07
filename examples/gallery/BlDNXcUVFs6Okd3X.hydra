@@ -1,0 +1,17 @@
+shape(2).scale(.002)
+.rotate(1.55).modulate(noise(3))
+.add(src(o2).modulateScrollX(osc(20),.02),.405)
+.modulateScale(noise(2,.002))//.repeat()
+.add(o2,.41).add(o2,.15).scrollX(2)
+.modulateScale(o2)
+.add(o2,.008151)
+.blend(src(o2).colorama(.0051))
+.invert(1.2).scrollY(2,.2).modulateRotate(osc(.2,.002,1))
+  .out(o2)
+
+
+render(o2)
+
+
+
+a.show()

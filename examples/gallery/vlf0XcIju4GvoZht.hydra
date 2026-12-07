@@ -1,0 +1,8 @@
+
+ noise(1, 10)
+	.colorama(2)
+	.color(1, 4, 5)
+	.invert()
+	.blend(osc(40, .1))
+	.saturate(100).colorama(.5)
+	.out()

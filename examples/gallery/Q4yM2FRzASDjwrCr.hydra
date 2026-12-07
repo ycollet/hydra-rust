@@ -1,0 +1,44 @@
+A = window.innerHeight / window.innerWidth;
+
+src(o0)
+  .layer(
+    shape(100, 0.6, 0)
+      .scale(1, A, 1)
+      .invert([1, 1].smooth())
+  )
+  .layer(
+    osc(Math.PI * 2, 0.1, 2).modulate(
+      shape(100, 0.4, 0.15)
+        .scale(1, A, 1)
+        .color(0.5, 0.5, 0.5)
+        .add(gradient(), -1),
+      1
+    )
+  )
+  .diff(
+    shape(100, 0.19, 0.29)
+      .scale(1.1, 0.6)
+      .r()
+      .mult(
+        noise(5, 0.03)
+          .brightness(3)
+          .mult(
+            osc(
+              9,
+              0.09,
+              () => 0.2 * Math.sin(time * 3) + 0.5
+            ).color(-0.5, 0.5, 0.5)
+          )
+      )
+  )
+  .modulateScale(
+    shape(240, 0.9, 0)
+      .scrollX(0.05)
+      .rotate(() => time / 10),
+    () => Math.sin(time / 3) * 0.2 + 0.2
+  )
+  .mask(shape(100, 0.6, 1).scale(1.1, 0.6))
+
+  .out();
+
+render(o0);

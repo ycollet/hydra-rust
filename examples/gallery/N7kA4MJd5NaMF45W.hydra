@@ -1,0 +1,5 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+noise(69,01).color(0.3,0,0.5).kaleid(77).//noise sería el ruido visual. Color es lo que cambia el color. Kaleid viene de la palabra caleidoscopio que hace que dos o tres espejos inclinados y en un extremo dos láminas de vidrio, entre las cuales hay varios objetos de forma irregular, cuyas imágenes se ven multiplicadas simétricamente
+add(voronoi(77,0.7,0.7).color(0,0,0.9)).rotate(77,-45).//add es la funcion que añade una fuente. Voronoi es una funcion que hace que haya polígonos en toda la pantalla. color es la funcion que cambia el color. Rotate es una funcion que hace que las formas o fuentes giren
+sub(osc(77)).//define un fragmento de texto que se debe mostrar, por razones tipográficas, más bajo, y generalmente más pequeño, que el tramo principal del texto. osc es la funcion que oscila la fuente
+mult(voronoi(7,0.5,5)).out()//mult es la fucion que hace que el control del formulario acepte uno o mas valores. voronoi es una funcion que hace que haya polígonos en toda la pantalla. out es la funcion que hace que termine todo lo puesto.

@@ -1,0 +1,8 @@
+osc(100,0,10)
+	.rotate(60, Math.PI/75, 1)
+	.kaleid(2)
+	.pixelate(100,100)
+	.diff(src(o0).scale(0.8))
+	.mult(shape())
+	.rotate(60, Math.PI/60,0.01)
+.out()

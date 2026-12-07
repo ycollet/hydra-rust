@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+shape(3,0.3,0.1)
+  .color(50,49)
+.rotate (13,50)
+  .out()
+

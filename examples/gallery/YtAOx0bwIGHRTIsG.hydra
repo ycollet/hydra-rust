@@ -1,0 +1,10 @@
+//@vaglib
+//greentide
+
+s0.initCam()
+  src(s0).modulate(noise(0.5),.7).diff(o0)
+	.modulate (voronoi (0.1, 0.1))
+  	.modulateScrollY(osc(0.1).modulate(osc().rotate(),0.5))
+	.scale(.67).color(0.2,1.3,0.1)
+
+  	.out()

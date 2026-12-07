@@ -1,0 +1,25 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Mahalia H-R
+// IG: mm_hr_
+
+shape(()=>Math.sin(time)+1*5, .6,10.1)
+.repeat(5,3, ()=>a.fft[0]*2, ()=>a.fft[52]*7)
+.scrollY(.7,0.1)
+.layer(
+  src(o1)
+  .mask(o0)
+  .luma(.08, .1)
+  .invert(.6)
+)
+.modulate(o1,.2)
+.out(o0)
+
+osc(30, 0.09, 0.8)
+.color(.9,0,5)
+.modulate(osc(10).rotate(5, 0.15))
+.rotate(1, 0.2)
+.out(o1)
+
+render(o0)
+
+

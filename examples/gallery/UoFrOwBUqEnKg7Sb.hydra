@@ -1,0 +1,14 @@
+shape(100,0.01,1).invert(()=>Math.sin(time*7)*4)
+.out(o0)
+
+osc().diff(shape(100,0.01,1).invert(()=>Math.sin(time*7)*4)).invert()
+.out(o1)
+
+
+osc().mult(shape(100,0.01,1).invert(()=>Math.sin(time*7)*4)).invert()
+.out(o2)
+
+osc().mask(shape(100,0.01,1).invert(()=>Math.sin(time*7)*4)).invert()
+.out(o3)
+
+render()

@@ -1,0 +1,24 @@
+s0.initImage(
+  "https://scontent.fpac2-1.fna.fbcdn.net/v/t1.0-9/11017705_863140677065911_5567736984127192616_n.jpg?_nc_cat=103&ccb=2&_nc_sid=730e14&_nc_eui2=AeFGUBwbnBSArTHl9p6MnYwT5nMlXTR4iXrmcyVdNHiJem2STyJMnCwx2otC09hekrGiPURstkSwai8xHEAutAdK&_nc_ohc=wM1xpOyKisEAX_ihqHl&_nc_ht=scontent.fpac2-1.fna&oh=619032fc30cbf054a0a532a9f0bcf662&oe=5FE18D1C"
+);
+
+s1.initImage(
+  "https://scontent.fpac2-1.fna.fbcdn.net/v/t1.0-9/11052878_863140690399243_665188558399030994_n.jpg?_nc_cat=109&ccb=2&_nc_sid=730e14&_nc_eui2=AeFjmaRbIlWDn-HRU3qTbLXTlEV2SnKZOAmURXZKcpk4CSw-5Cya0qdWUvTe6-yI-Az7GDrTQxiP-33hhOjZPdS-&_nc_ohc=PUtWdU_kKVIAX8Ct7nY&_nc_ht=scontent.fpac2-1.fna&oh=fda6e64b66d11ad60b7203a7f410826f&oe=5FDF368D"
+);
+
+src(s0)
+  .scrollX(0.001, 0.05)
+  .contrast(1.09)
+  .color(0.01, 0.25)
+  .saturate(-1.3)
+  .diff(
+    src(s1)
+      .scrollY(-0.001, -0.07)
+      .contrast(2.01)
+      .color(0.75, 0.01, 0.32)
+      .saturate(1.3)
+      .scale([1.09, 0.8,1.1,0.9,1.02].smooth())
+  )
+  .modulateRotate(osc(0.22,0.3))
+  .modulateScale(solid(), 4)
+  .out();

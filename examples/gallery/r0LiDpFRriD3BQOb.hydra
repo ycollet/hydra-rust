@@ -1,0 +1,30 @@
+
+//Leónidas
+//@ferdoropeza
+
+
+p5 = new P5();
+p5.hide();
+s0.init({src: p5.canvas});
+
+p5.draw = ()=> {
+p5.background(0,100);
+p5.randomSeed(p5.random(1));
+  let randomBurner = p5.random(1);
+ 
+  let lc = 100;
+  for(let i=0; i < lc; i++){
+    
+    p5.fill(p5.random(0,255));
+    var r = p5.map(i, 0, lc, 0, p5.frameCount*0.005);
+    let x = p5.random(width);
+    let y = p5.map(i, 0, lc-1, 0, height);
+    p5.translate(Math.sin(p5.frameCount *0.05)*200, Math.cos(p5.frameCount *0.01)*200);
+    p5.rotate(Math.abs(Math.sin(p5.frameCount*.0001))*height/r);
+    p5.ellipse(x,y, p5.random(50,150));
+  }
+}
+
+src(o0).layer(o0).layer(src(s0).add(o0,0.8).luma(0.25,0.15).colorama(0.04).hue(0.04)).modulate(osc(2),0.004).out()
+
+speed=0.3

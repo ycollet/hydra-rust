@@ -1,0 +1,7 @@
+// inspired by flor de fuego
+// by bodie
+
+
+shape(99, .4).mult(osc(Math.PI,.1,2)).scale(1,innerHeight/innerWidth).blend(o0).rotate(0,.1).modulate(o0,.8)
+  // .rotate(0,[0,.0001,.001,.0001,0].smooth(1)).modulate(o0) // enable for feedback geometry!
+  .blend(o0,.8).blend(o0,.8).scale(1.01).out()

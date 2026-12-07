@@ -1,0 +1,17 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//El Bee
+
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/5/53/Garden_oracle_1_score_1.jpg")
+osc(8)
+	.modulate(src(s0), 0.255)
+	.out(o0)
+
+src(s1)
+	.diff(osc([2,4].fast(0.5), 0.1, 0.5))
+	.layer(src(s0).repeat([2,-2]).rotate([1.75,-0.75].smooth(10))
+	.luma(() => Math.sin(time*Math.PI) * 0.0755 + 0.155))
+	.invert()
+	.luma(0.125)
+	.blend(s0).rotate([1.75,-1.75].smooth(20))
+  	.luma(() => Math.sin(time*Math.PI/2) *  0.0755 + 0.155)
+  	.out()

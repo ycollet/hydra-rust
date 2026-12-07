@@ -1,0 +1,7 @@
+//author: @the_jamesoneill
+//
+
+noise(1,0.1).colorama().pixelate(12,12)
+  .modulateRotate( osc(0.4,0.05,0).kaleid(50), 20, 20 )
+  .kaleid(2)
+  .out(o0)

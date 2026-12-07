@@ -1,0 +1,6 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initCam()
+src(s0).mask(shape(4, 9)).scale(()=>a.fft[0], 0.9).scrollX(0.1, 0.1).rotate().out(o0)

@@ -1,0 +1,11 @@
+//lucas y su computadora en el Encon
+ 
+
+osc(21, 0.09, 0.5)
+  //.pixelate(20,20)
+  .kaleid(9)
+  .repeat(2,2)
+  //.pixelate(140,160)
+  .diff(src(o0).scale(1).rotate(2))
+  //.pixelate()
+  .out()

@@ -1,0 +1,21 @@
+await loadScript("https://unpkg.com/hydra-nodegl");
+setResolution(1600,1600);
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/0/08/Leonardo_da_Vinci_%281452-1519%29_-_The_Last_Supper_%281495-1498%29.jpg");
+synth = (amount) => osc(amount, 1/8, 300)
+                .kaleid(99)
+                .diff(gradient(1)
+                        .polar())
+                .diff(visual()
+                        .swirl(10));
+synth(60)
+                .posterize(20, 2)
+                .ringModulate()
+                .modulateRingModulator(o0)
+                .pixelate(window.innerWidth, window.innerHeight)
+                .jigsawPauseShift(o0, 64, 1, 1, 1, 1)
+                .chaosDistort(o0, 0, 0, 0, 1, () => Math.sin(time), 1)
+                .totalVisualChaos(o0, 64, 1, 1, 1, 1)
+        .blend(src(o0)
+                .echo()
+                .chorus(), 1 / 10)
+        .out();

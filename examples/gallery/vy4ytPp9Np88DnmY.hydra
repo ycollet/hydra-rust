@@ -1,0 +1,12 @@
+
+
+// @title Waves
+// @by .duckattack 2025
+// @unlicense
+
+osc(30,0.1,1.2).rotate(-3.14/2)
+.modulate(noise(1))
+.diff(noise(2))
+.luma(0.2, 0.1)
+.invert(1)
+.out()

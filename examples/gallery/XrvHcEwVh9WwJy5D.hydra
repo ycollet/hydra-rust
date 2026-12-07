@@ -1,0 +1,44 @@
+
+await loadScript("https://atfornes.github.io/noise-room/addIframe.js")
+
+
+const { sculptToHydraRenderer } = await import("https://unpkg.com/shader-park-core/dist/shader-park-core.esm.js")
+
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-wrap.js")
+
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-screen.js")
+
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-pattern.js")
+
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-pattern.js")
+
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-pattern.js")
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Dreamy Diamond
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+osc(7,-0.455).modulate(voronoi(0.000000011)).diff(voronoi(666).mult(gradient(-1).luma(0.125)))
+  .luma(0.195)
+  .add(shape(7, 0.5)
+       .mult(voronoi(100000
+                    ).blend(o0).diff(gradient(1000)).modulate(voronoi())))
+  .scrollY(-0.1)
+  .scrollX(0.125)
+  .blend(o0)
+  .blend(o0)
+  .out()
+
+
+
+
+
+
+
+

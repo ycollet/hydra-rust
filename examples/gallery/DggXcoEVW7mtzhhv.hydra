@@ -1,0 +1,27 @@
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-noise.js")
+
+
+A= innerHeight/innerWidth
+setResolution(1344,768)
+
+//element sq
+osc(10,-.125).rotate([Math.PI/4,0].ease('easeInOutQuint'))
+.kaleid ([1,2,4,100,4,2,1])
+.mult(shape(4,.95,0))
+.repeat(17,17)
+.mult(shape(4,.25,0).luma())  .rotate(0,.1)
+.scale([1.1,2].ease('easeInOutQuint'),A)
+.luma()
+.out(o1)
+
+
+
+src(o0)
+.layer(src(o1).thresh(.8).mult(osc(20,.2,4).modulate(cwarp(150)).kaleid(4).rotate(Math.PI/4,1).scrollX(0).scale(1,A)))
+
+.scale([1.1,1.05].ease('easeInOutCubic'))
+.out()
+
+
+speed=1

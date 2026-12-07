@@ -1,0 +1,24 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// "pumpy pup" - this visual licensed under VPL, viva lasogette and long live the karmic grid B) - luki
+
+await s0.initImage("https://karmicgrid.com/sprites/Flux_00084_.png");
+await s1.initImage("https://karmicgrid.com/sprites/bitty_smile.png");
+a.setBins(5)
+a.setSmooth(0.97)
+
+src(s0)
+  .scale(()=>a.fft[4]*16,2,1)
+  .sub(s1,()=>a.fft[2]*0.777)
+  .scale(()=>a.fft[0]*8,0.15,0.3) 
+.colorama(()=>a.fft[2]*0.01)
+.modulateHue(src(s0).scale(1.01),()=>a.fft[0]*777)
+.colorama(()=>a.fft[1])
+.saturate(()=>Math.sin(time)*7)
+.posterize(()=>a.fft[1]*30)
+.sub(s1,1)
+  .scale(()=>a.fft[0]*16,0.15,0.3) 
+.rotate(0.1)
+.modulateScale(noise(0.5,0.25))
+  .out()
+
+speed = 0.330

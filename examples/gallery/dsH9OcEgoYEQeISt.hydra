@@ -1,0 +1,6 @@
+solid()
+  .add(shape(2,.01).modulate(osc(()=>(a.fft[0]*440))).scrollY(2/4))
+.add(shape(2,.01).modulate(osc(()=>(a.fft[1]*440))).scrollY(3/4))
+.add(shape(2,.01).modulate(osc(()=>(a.fft[2]*440))))
+.add(shape(2,.01).modulate(osc(()=>(a.fft[3]*440))).scrollY(1/4))
+  .out()

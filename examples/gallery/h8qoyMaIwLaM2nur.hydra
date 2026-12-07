@@ -1,0 +1,4 @@
+
+
+s0.initScreen()
+src(s0).colorama([1.2,1.1,1.2,1.1].fast(7)).out()

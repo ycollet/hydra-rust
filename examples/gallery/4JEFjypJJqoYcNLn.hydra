@@ -1,0 +1,12 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+noise (0.4, 2.56)
+.blend(osc(3,0.5,0.9))
+
+.rotate(1)
+.color(1,0.4,0.7)
+.kaleid(2)
+.repeat(9.3)
+.saturate(7)
+.out()

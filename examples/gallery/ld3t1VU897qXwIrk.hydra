@@ -1,0 +1,15 @@
+// @nervousdata
+
+u = () => shape(50,0.5,0).scale(1)
+n = () => u().rotate(() => Math.sin(time/2)*2).repeat(7,6)
+  .modulateRotate(gradient(1,0.1,1).saturate(0).rotate(() => time).repeat(4).pixelate(7,6),0.09)
+  .modulateScale(gradient(1,1,1).saturate(0).rotate(() => time/2).repeat(4).pixelate(7,6),0.09)
+n().mult(osc(4,0,0.9).scrollX(-0.5,0).brightness(0.5).hue([0.2,0].smooth(1)).saturate(4)
+     .modulateRotate(gradient(1,0.1,0).rotate(() => time),2))
+.blend(n().scrollY(0.003,0).color([1,0.8].smooth(1),0.7,1).saturate(8),2)
+.blend(src(o0).scrollX(0.01,0).modulateScrollY(osc(24,0.1,0),0.01).hue(0.2),0.75)
+.out(o0);
+
+solid([0.4,0.8].smooth(1),0,0).blend(src(o0),0.65).out(o1);
+
+render(o1);

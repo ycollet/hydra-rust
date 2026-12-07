@@ -1,0 +1,3 @@
+// by Nelson Vera
+// twitter: @nel_sonologia
+osc(15.992, -0.467, 0.963).color(-1.9, -1.347, -1.629).blend(o0).rotate(-0.392, -0.696).modulate(shape(0.088).rotate(0.126, 0.734).scale(0.167).repeatX(2.569, 3.698).modulate(o0, () => mouse.x * 0).repeatY(1.292, 1.091)).out(o0);

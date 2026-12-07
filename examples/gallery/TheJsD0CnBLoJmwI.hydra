@@ -1,0 +1,14 @@
+
+voronoi(20,4,13).kaleid(4).add(osc(1,[6,7,1,2,5],3))
+.repeat(3,5,1,2)
+.mult(shape([3,5,4,6],0.1,0.4))
+.rotate(10,1)
+.add(osc(3,1,4))
+.add(gradient(1,211,45))
+
+
+
+
+
+
+.out()

@@ -1,0 +1,7 @@
+
+osc(()=>Math.sin(time/10)*mouse.y*.5, .5, () => mouse.x * 0.003)
+  .layer(osc(()=>Math.sin(time/10)*mouse.x*.5,.5,0).modulateScale( o0, () => mouse.x * 0.003))
+  .modulate(o0, () => mouse.x * 0.003)
+  .diff(shape(999,1, .1).add(noise(5, 1)))
+.out(o0)
+

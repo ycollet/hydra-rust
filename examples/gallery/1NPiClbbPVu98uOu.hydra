@@ -1,0 +1,18 @@
+// Carlos Macheratti
+// https://github.com/caalma/
+
+let cp = hydraSynth.height / hydraSynth.width,
+	n = 37;
+
+speed = 0.9
+
+osc(n, 0.01, 1).diff(
+	osc(n, 0.01, 0.1)
+		.rotate(Math.PI / 2))
+	.scale(0.2)
+	.rotate(0, 0.03)
+	.modulateScale(
+  		shape(n, 0.1, 0.8)
+			.scale(1, cp),
+		() => Math.sin(time / 8) * n * n)
+	.out()

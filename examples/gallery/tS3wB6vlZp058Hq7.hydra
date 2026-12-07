@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+voronoi(10).kaleid(30).thresh(()=>mouse.x*0.001, 0.0001, 0.0001).out()
+
+
+
+
+

@@ -1,0 +1,8 @@
+// disintegration
+// by Ritchse
+// instagram.com/ritchse
+ 
+osc(3,.1).modulate(noise(60),.4).diff(o0)
+  	.modulateScrollY(osc(2).modulate(osc().rotate(),.25))
+	.scale(.7).color(0.99,1.014,10)
+  	.out()

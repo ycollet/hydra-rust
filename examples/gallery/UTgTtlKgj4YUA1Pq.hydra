@@ -1,0 +1,11 @@
+solid(0).layer(src(o0).shift(0.01).colorama(0.01).diff(
+shape(6, 1)
+  .scale(1, innerHeight/innerWidth)
+.rotate(()=>time)
+.repeat(1, 1, 0.5, 0)
+.modulate(gradient(1).g(0.1), 1)
+.mult(osc(10, 0.01, 2).rotate(()=>-time/10))
+.scrollY(0.1, 0.1)))
+.brightness(-0.25)
+.saturate(1.2)
+.out()

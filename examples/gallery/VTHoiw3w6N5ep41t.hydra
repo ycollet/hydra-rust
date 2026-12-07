@@ -1,0 +1,4 @@
+noise(0, time%2, 1).out(o0)
+noise(100, 1, 10).modulateKaleid(src(o0)).modulateScale(o2).scroll( () => mouse.x / width, () => mouse.y / height).out(o2)
+osc().kaleid(100).modulateHue(o3).modulateRepeat(o3).modulate(o2).scroll(0.1, 0.3, 0.1, 0.1).shift([0.3, 0.6, 0.5, 0.8].ease('linear').fast(0.5)).out(o3)
+render(o3)

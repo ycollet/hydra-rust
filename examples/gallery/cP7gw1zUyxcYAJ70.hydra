@@ -1,0 +1,27 @@
+src(o1)
+  .modulate(
+  osc(6,0,1.5).modulate(
+    noise(3,0.03)
+    .sub(gradient()),1).brightness(-.5),.003
+).layer(
+src(o1).colorama(.03)
+  .modulate(
+  osc(12,0,1.5).modulate(
+    noise(3,0.03).add(solid(1,1)).color(.5,.5).posterize(9,1)
+    .sub(gradient()),1).brightness(-.5),.03)
+  .mask(
+  noise(20,0).pixelate(8,8).thresh(0.4,0))
+)
+  .layer(
+  shape(2,.03,0).r()
+  .repeat(8,8)
+  .layer(
+    shape(2,.03,0).r().rotate(Math.PI/2)
+    .repeat(8,8).mask(noise(30,0).pixelate(16,16).thresh(0.5,0))
+  )
+  .modulateRotate(
+    noise(100,0).pixelate(16,16).add(solid(1)).color(.5).posterize(4,1),Math.PI)
+  .mult(osc(12,0,1.5))
+).out(o1)
+
+src(o1).out()

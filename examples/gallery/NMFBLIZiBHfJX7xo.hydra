@@ -1,0 +1,24 @@
+// Plasma Fractal Recursivo
+// Un sistema de 3 buffers interconectados
+
+noise(5, 0.1)
+  .modulateSource(src(o1), () => Math.sin(time * 0.2))
+  .colorama(0.01)
+  .contrast(1.5)
+  .out(o1)
+
+src(o0)
+  .modulate(src(o0), 0.1)
+  .modulateScale(osc(8, 0.1, 1.5).kaleid(50))
+  .blend(src(o1), 0.55)
+  .scrollX(0.005)
+  .rotate(0.001)
+  .scale(1.001)
+  .out(o0)
+
+src(o0)
+  .posterize(4) 
+  .mult(osc(10, 0.1, 2).modulate(noise(2, 0.1)))
+  .out(o2)
+
+render(o10) 

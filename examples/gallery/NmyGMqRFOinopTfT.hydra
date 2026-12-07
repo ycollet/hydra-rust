@@ -1,0 +1,8 @@
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-softpattern.js")
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-noise.js")
+setResolution(3840, 2160)
+sdfmove(0.15, 0.22, 0.63).color(0.7, 0, 0.4)
+.modulateRepeatY(osc(10, 0.5, 2).rotate(0.15, 0.8), 10, 0.1)
+.diff(blobs(0.1, 0.2, 0.1), 1).color(0.7, 0, 2).rotate(25).modulateRepeatX(o0, 1, [1, -1])
+.add(colornoise(0.01,0.0001).thresh(0.98, 0.1).pixelate(2,2).modulateScale(o0, 5, -0.5))
+.out(o0)

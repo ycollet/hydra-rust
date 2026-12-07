@@ -1,0 +1,17 @@
+s1.initCam(0)
+
+osc(10,0.4)
+.luma()
+.add(osc(8,0.6).luma()
+.rotate(0.2,0.3))
+.scale(0.8)
+.luma()
+.thresh().
+mask(shape(()=>a.fft[2]*4)
+.diff(src(o0).scale(0.9))
+  .add(shape(1000).color(0.9,0,0.7)
+       .scale(()=>a.fft[2]*4).diff(shape(4).
+             modulate(src(s1)))))
+.invert(1)
+  .blend(src(o0))
+.out()

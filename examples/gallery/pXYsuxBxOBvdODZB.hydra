@@ -1,0 +1,29 @@
+
+//Daniel Oropeza
+//https://ferdoropeza.wixsite.com/danieloropeza
+//IG: @ferdoropeza
+
+
+shape(4,0.6,0.02)
+.color(0.42,-0.20,0.4)
+.hue(0.6)
+.add(o0,0.8)
+.repeat(2,2)
+.rotate(({time}) => time%360*0.1)
+.luma(0.2)
+.out(o2)
+
+osc([1,2,3,4,5],0.01,[1,2,3,4,5])
+.modulate(voronoi(1.5,1),0)
+.mask(voronoi(1.5,1))
+.scrollY(0.5,0.001)
+.rotate()
+.modulate(voronoi(1,1),0)
+.out(o1)
+
+src(o0)
+.layer(o1,0.5)
+.scrollY(0.05*time/0.15)
+.out()
+
+render(o2)

@@ -1,0 +1,21 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by /*Vagné L. 230323*/
+// @MMutantti - www.muziekmutantticom.br - @muziekmutantti
+voronoi(2.3, 3, 23)
+	.modulate(osc(2.3, 0.3, .23))
+	.pixelate(4, 20)
+	.hue(() => Math.sin(time))
+	.modulate(osc(() => (23.03 * Math.sin(time * .23)), 3, .23))
+	.thresh(.3, 0.03)
+	.kaleid(() => (0.023 * Math.sin(time * .03)))
+	.color(2.3, 0.3, 0.23)
+	.rotate(.3, () => (0.03 * Math.sin(time * .23)))
+	.out(o0)
+
+gradient([-23, .3, 2.3])
+	.mult(shape(() => -mouse.x / width, .23))
+	.diff(o1)
+	.rotate(2.3, .3)
+	.blend(o0)
+	.out(o1)
+render(o1)

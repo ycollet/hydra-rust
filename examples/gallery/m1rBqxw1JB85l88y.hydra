@@ -1,0 +1,6 @@
+a.show()
+a.setBins(6)
+
+voronoi(1,0.1).color(1,0.2,4).diff(osc().colorama(3).modulatePixelate(osc([10]).colorama(3).kaleid(2))).kaleid(2).diff(shape(()=>a.fft[2]*-10).modulatePixelate(o0)).out()
+
+

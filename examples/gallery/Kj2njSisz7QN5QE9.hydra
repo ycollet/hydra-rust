@@ -1,0 +1,13 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+src(o0)
+  .luma(0.5)
+  .mult(gradient(1,1,0))
+  .saturate(2)
+  .color(1,0,0)
+  
+  .modulate(noise(3), 0.3)
+  .out()
+
+

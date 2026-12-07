@@ -1,0 +1,5 @@
+
+ 
+ // primi passi
+osc(20, 0.5, 8).rotate(5 , 0.2).kaleid().repeat(1).colorama()
+  .out()

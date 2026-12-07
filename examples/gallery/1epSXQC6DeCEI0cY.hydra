@@ -1,0 +1,28 @@
+// coolio coolio?
+
+src(o0)
+	.scale(1.01)
+	.thresh(0.5, 1)
+	.add(noise(1000, 1), 0.15)
+	.blend(
+		osc(1300, 0.001)
+		.thresh()
+		.mask(
+			noise(25, 0.075)
+			.scale(1.5)
+			.kaleid(6)
+			.thresh()
+			.diff(
+				noise(15, -0.2)
+				.scale(1.5)
+				.kaleid(4)
+				.thresh()
+				.diff(
+					noise(10, 0.2)
+					.scale(1.5)
+					.kaleid(10)
+					.thresh()))))
+	.color(1, 0, 0)
+	.hue(() => time / 64)
+	.saturate()
+	.out(o0)

@@ -1,0 +1,51 @@
+// Razzle Dazzle
+// dance like there's someone watching
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Ryan Murphy
+// modifying code by @naoto_hieda
+
+s0.initCam()
+s1.initImage("https://raw.githubusercontent.com/ryanmichaelmurphy/hydra/main/Razzle%20Dazzle%20Eye.jpg")
+
+solid(1,1,1)
+.layer(osc(20,0)
+	.thresh(0.5)
+	.luma()
+	.modulate(osc(2.9,1).rotate(1),0.05).color(0,0,0))
+.layer(osc(20,0)
+	.thresh(0.5)
+	.luma()
+	.modulate(osc(3,1).rotate(1),0.1))
+.layer(osc(20,0)
+	.thresh(0.5)
+	.luma()
+	.modulate(osc(3.1,1).rotate(1),0.15).color(0,0,0))
+.modulate(src(s0).posterize(2,1),1)
+.modulate(src(s1).posterize(2,1).scale(1,1,0.5),1)
+.out()

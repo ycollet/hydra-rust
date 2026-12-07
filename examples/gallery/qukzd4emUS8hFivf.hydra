@@ -1,0 +1,5 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//combina los comandos que has aprendido para generar una nueva visualización
+//combine the commands you have learned to generate a new visualization
+osc(25,3,5).rotate(5,18).add (shape(9,6,2).scale([0.5,0.6,0.7,0.8,0.5].fast(100),1,1,5,18))	
+	.out()

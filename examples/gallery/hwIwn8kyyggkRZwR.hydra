@@ -1,0 +1,2 @@
+s0.initCam()
+src(s0).modulateRotate(osc(2),9).modulate(noise(3,0).add(gradient().modulateRotate(src(s0),9),-1.0),1.0).out()

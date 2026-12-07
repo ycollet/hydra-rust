@@ -1,0 +1,3 @@
+//Either make it look like a split screen or represent it as a single video
+//@HirotoshiUchida 
+osc(60,1/8,300).luma().diff(osc(60,1/8,300).thresh()).blend(src(o0).rotate(Math.PI/2)).mult(shape(4,.4,.9).scroll(()=>Math.sin(time),()=>Math.cos(time)).repeat(2,2).scale([1/2,2].smooth().fast(1/2))).scale([1/2,2].reverse().smooth().fast(1/2)).modulateRotate(osc(5),()=>(time/100)).modulateScale(osc(Math.PI),3/4).scroll([0,.5],[0,.5]).out()

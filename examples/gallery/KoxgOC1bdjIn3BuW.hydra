@@ -1,0 +1,56 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Enzzo Callegari 
+//IG zoen_calega
+
+//s0.initCam(1)
+s1.initCam(2)
+
+
+noise(2,0.4)
+.repeat(0.2,2)
+.kaleid(2)
+//.brightness(0.5)
+//modulateKaleid(shape(11,0.5,0),5)
+//.color(1,0,5)
+//.color(1)
+//.hue(() => Math.sin(time))
+  .scale(() => Math.sin(time * 0.05) * 0.3 + 0.1)
+//.modulateRepeat(osc(20), 10, 2, 0.5, 0.5)
+
+
+.sub(
+ shape()
+      .thresh(0.5,0.04)
+  .modulateRotate(osc(30, 0.05, 10))
+ .modulateScale(osc(9, 0.7,10))
+	//.invert()
+  .repeat(5, 2)
+  //.modulate(noise(10, 0.1, 0.1))
+  .color(2,3)
+
+  //.kaleid(1.4)
+   .rotate([0.1,0.2].ease('easeInOutCubic'))
+//.scale([0.6,1.5].ease('easeInOutCubic'))
+  .scale(()=>1,2+Math.sin(time)*0.4)
+//.scale(()=>5+Math.sin(time)*1)
+//.kaleid([0.5,2].ease('easeInOutCubic'))
+
+ )
+
+
+.out(o0)
+
+shape(1).out(o1)
+src(s0).out(o2)
+src(s1)
+  .diff(o2)
+  .add(o0)
+.color(5,2)
+.invert()
+  .out(o3)
+
+shape(4,0.9,0.01)
+ .color(1,0,3)
+ .out(o2)
+render(o3)
+

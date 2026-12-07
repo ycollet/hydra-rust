@@ -1,0 +1,5 @@
+noise(10, 0.9)
+. rotate(10  , 0.9)
+. kaleid(5 )
+.out(o0)
+

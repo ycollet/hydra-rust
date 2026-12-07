@@ -1,0 +1,11 @@
+src(o0)
+  .layer(src(o0).hue(.01).mask(voronoi(3,.3,0).thresh(.7,0)))
+  .layer(src(o0).saturate(.9).mask(voronoi(3,.3,0).thresh(.1,0).invert()))
+  .layer(src(o0).colorama(.01).mask(voronoi(2,.3,0).thresh(.8,0)))
+  .modulate(
+  osc(6,0,1.5).pixelate(3).brightness(-.5).modulate(noise(2).sub(gradient()),1),.003
+).layer(
+  osc(6,0.1,1.5).mask(shape(4,1,0)).scale(.5).repeat(4,4)
+  .mask(noise().pixelate(4,4).thresh(.5,0))
+).out()
+

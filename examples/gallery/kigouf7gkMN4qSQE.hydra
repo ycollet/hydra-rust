@@ -1,0 +1,19 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by SERIES
+// IG: https://www.instagram.com/seriesgenerativeworks/
+// X: https://x.com/53I2I35 
+// Mastodon/TOPLAP: https://social.toplap.org/@series
+// the smaller the scale is, the bigger the output is
+a.setScale(100)
+//osc()
+voronoi(10,0.5,.5)
+	//.color(() => a.fft[0] * 50,() => a.fft[0] * 25, 2.5)
+  	.modulate(noise(100), () => a.fft[0])
+	.modulateScale(gradient(4).kaleid(1),.5,() => a.fft[0] * 1.25)
+	.scale(1.2, () => Math.sin(time/5))
+	//.scrollX(0, .25)
+	.diff(osc(13,0.5,5).colorama(-0.3).rotate(({time})=>(time%360)/2))
+	.rotate(15)
+  .out(o0)
+
+

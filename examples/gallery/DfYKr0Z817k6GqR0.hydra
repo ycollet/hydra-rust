@@ -1,0 +1,50 @@
+//Falling
+//Eme
+
+osc(10, 0.2, 1)
+  .modulate(
+    osc()
+      .rotate(Math.PI / 1.01)
+      .add(osc().kaleid(5)),
+    2
+  )
+  .mult(
+    osc(15, 1, 1)
+      .rotate(Math.PI / 1.01)
+      .add(osc(10, 1, 0).kaleid(5))
+  )
+  .diff(
+    src(o0)
+      .pixelate(500, 500)
+      .scrollX(0.002)
+      .scrollY(0.1)
+  )
+  .mask(
+    shape(100, 0.3, 0.05).modulate(
+      src(o0)
+        .scrollY([2, -2].smooth().fast(2))
+        .scrollX([2, -2].smooth().fast(2))
+        .rotate([-2, 2].smooth())
+        .modulate(o0)
+    )
+  )
+  .layer(
+    src(o0).mask(
+      shape(3, 0.1, 0.05)
+        .add(
+          shape(3, 0.1, 0.05).rotate(Math.PI / 3)
+        )
+        .diff(
+          shape(30, 3)
+            .scale([0, 1].smooth())
+            .rotate([-2, 2].smooth())
+            .scrollX(0.04)
+        )
+    )
+  )
+  .diff(
+    src(o0)
+      .scrollX(0.05)
+      .scrollY([0.1, -0.1].smooth().fast(0.5))
+  )
+  .out();

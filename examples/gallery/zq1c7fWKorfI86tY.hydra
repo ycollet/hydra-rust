@@ -1,0 +1,14 @@
+
+osc(100, 0.1, 0.9)
+  .rotate(() => Math.sin(0.01 * time) * 4)
+  .saturate(() => 1 + Math.sin(0.001 * time) * 3)
+  .modulate(osc(0.01, 0.1).rotate(() => 10 * Math.sin(0.01 * time)))
+  .modulate(noise(() => Math.sin(0.001 * time) * 2 + 1))
+  .add(shape(3).rotate(Math.PI))
+  .out(o0)
+
+osc(0.001, 900, 0.8).diff(o0).modulate(o1, 0.1).out(o1)
+
+render(o1)
+
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

@@ -1,0 +1,5 @@
+// corrupted screensaver meets video source
+// by Ritchse, first, then @un1crom
+// instagram.com/un1crom
+s0.initVideo("https://hydra.ojack.xyz/?sketch_id=cr4Jpv5NdBQCxpNS");
+voronoi(167.888, 0.083).modulateScale(osc(8).rotate(Math.sin(time)), 0.506).thresh(.8).modulateRotate(osc(7), 0.54).thresh(.7).diff(src(o0).scale(1.8)).modulateScale(osc(2).modulateRotate(o0, .74)).diff(src(o0).rotate([-.012, .01, -.002, 0]).scrollY(0, [-1 / 199800, 0].fast(0.7))).brightness([-.02, -0.015].smooth().fast(.5)).layer(src(s0).color(0,1,0,({time})=>Math.sin(time*2))).out();

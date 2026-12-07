@@ -1,0 +1,90 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-color.js")
+
+// FARBTROPFEN–PARTITUR
+// visuelle Live-Kunst – ohne Sound
+// Touch / Klick = neuer Tropfen
+// CC BY-NC-SA 4.0
+
+// ---------- FARBCODES (CMYK → RGB angenähert) ----------
+const palette = [
+  [230, 40, 60],    // Pantone 199 C
+  [245, 150, 40],   // Pantone 137 C
+  [255, 240, 80],   // Pantone 803 C
+  [200, 230, 100],  // Pantone 603 C
+  [0, 170, 150],    // Pantone 3282 C
+  [120, 110, 200],  // Pantone 272 C
+  [240, 90, 170],   // Pantone 212 C
+  [220, 110, 50],   // Pantone 166 C
+  [255, 210, 90],   // Pantone 123 C
+  [160, 220, 130],  // Pantone 366 C
+  [120, 170, 230],  // Pantone 659 C
+  [180, 90, 160]    // Pantone 674 C
+]
+
+// ---------- PARAMETER ----------
+let drops = []
+let currentColor = 0
+let maxDropsPerColor = 13
+
+// ---------- TOUCH / KLICK ----------
+document.body.onclick = (e) => {
+  if (drops.filter(d => d.c === currentColor).length < maxDropsPerColor) {
+    drops.push({
+      x: Math.random(),
+      y: Math.random(),
+      r: 0.03 + Math.random() * 0.05,
+      c: currentColor,
+      s: Math.random() * 0.002 + 0.001
+    })
+  }
+}
+
+// ---------- FARBWECHSEL ----------
+document.body.oncontextmenu = (e) => {
+  e.preventDefault()
+  currentColor = (currentColor + 1) % palette.length
+}
+
+// ---------- VISUELLES SYSTEM ----------
+src(o0)
+  .modulate(noise(3, 0.2), 0.02)
+  .out(o0)
+
+solid(0,0,0,1)
+  .add(
+    shape(100, () => 0.4, 0)
+      .mult(
+        osc(1,0,0)
+          .color(
+            () => palette[currentColor][0]/255,
+            () => palette[currentColor][1]/255,
+            () => palette[currentColor][2]/255
+          )
+      ),
+    0.1
+  )
+  .out(o1)
+
+// ---------- TROPFEN RENDERN ----------
+render(o0)
+
+update = () => {
+  solid(0,0,0,0.15).out(o0)
+
+  drops.forEach(d => {
+    shape(100, d.r, 0.4)
+      .color(
+        palette[d.c][0]/255,
+        palette[d.c][1]/255,
+        palette[d.c][2]/255
+      )
+      .translate(d.x-0.5, d.y-0.5)
+      .rotate(() => time * 0.1)
+      .out(o0)
+
+    d.y += d.s
+    if (d.y > 1.2) d.y = -0.2
+  })
+}
+

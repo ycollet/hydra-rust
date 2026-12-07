@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//The Traitor's tartan
+//El Bee out of malitzincortes
+
+voronoi(3, 0.1, 0.1).mult(osc(2, 0.75, 0.5).modulate(osc(2).rotate([4,2].smooth(0.01),1), 10))
+.color(()=> 2.7 + a.fft[2],2.4,0.4)
+.saturate(0.4)
+.luma(1,0.1, (4, ()=> 1 + a.fft[3]))
+.scrollX(0.15,0.2, ()=> 0.7 + a.fft[2])
+.diff(o0)// o0
+.out(o0)// o1
+
+a.show()

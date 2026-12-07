@@ -1,0 +1,4 @@
+//@ahippiecante
+//https://github.com/vgiraldos
+s0.initImage('https://upload.wikimedia.org/wikipedia/commons/5/5f/Protest_for_palestine_Tunis_Kassba_17-05-2021_By_Brahim_Guedich-4098.jpg')
+src(s0).saturate(2).contrast(1).layer(src(o0).mask(shape(0.1,2,0.0007).scale(0.5,7).scrollX(0.025)).scrollX(0.0001)).modulate(o0,0.001).out(o0)

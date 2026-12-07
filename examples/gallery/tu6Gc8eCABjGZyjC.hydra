@@ -1,0 +1,1 @@
+voronoi (165,93,73).diff(voronoi(10,0.3,0.3)).add(shape(16,0.9,17)).layer(osc(17,98,4)).out()

@@ -1,0 +1,60 @@
+(async() => {
+    //zxcvbs
+//
+// funcion adaptada de https://github.com/aferriss/p5jsShaderExamples/tree/gh-pages/4_image-effects/4-9_single-pass-blur
+
+setFunction({
+ name: 'blur', // name that will be used to access function as well as within glsl
+ type: 'src', // can be src: vec4(vec2 _st), coord: vec2(vec2 _st), color: vec4(vec4 _c0), combine: vec4(vec4 _c0, vec4 _c1), combineCoord: vec2(vec2 _st, vec4 _c0)
+ inputs: [
+   {
+     name: 'tex0',
+     type: 'sampler2D' // 'float'   //, 'texture', 'vec4'
+   },
+   {
+   name: 'warp',
+     type: 'float',
+     default: '0.1'
+   }
+      
+ ],    glsl: `
+    vec2 uv = gl_FragCoord.yx/resolution.xy;
+    uv = _st;
+    vec2 texelSize = vec2(1.0/resolution.x,1.0/resolution.y);
+    
+    float spread = 40.0 * warp;
+    
+    vec2 offset = texelSize * spread;
+    
+    
+    
+    vec4 tex = texture2D(tex0,uv);
+    tex += texture2D(tex0, uv + vec2(-offset.x, -offset.y));
+    tex += texture2D(tex0, uv + vec2(0.0, -offset.y)); 
+    tex += texture2D(tex0, uv + vec2(offset.x, -offset.y)); 
+
+  tex += texture2D(tex0, uv + vec2(-offset.x, 0.0));
+  tex += texture2D(tex0, uv + vec2(offset.x, 0.0)); 
+
+  tex += texture2D(tex0, uv + vec2(-offset.x, offset.y)); 
+  tex += texture2D(tex0, uv + vec2(0.0, offset.y)); 
+  tex += texture2D(tex0, uv + vec2(offset.x, offset.y));
+   tex /= 10.0; 
+    
+    
+    
+    
+    
+     
+    return tex;
+
+
+    
+
+  `})
+
+
+osc(30,0,1).thresh(0.1).out(o1)
+blur(o1, ()=> Math.sin(time)).out()
+
+})().catch(err=>log(err.message,"log-error"))

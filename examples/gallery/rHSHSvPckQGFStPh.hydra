@@ -1,0 +1,23 @@
+
+ //modulación, glitch, scan
+//@luzefimero
+ osc(10,.4,5)
+.color(2,1,6)
+.mult(osc(2,-.3,1).rotate(.7,.3))
+.modulate(o0,.07)
+.rotate(.3,.1)
+//.pixelate(3,3)
+.layer(
+   src(o0)
+   .mask(
+     shape(40,2)//
+     .modulate(osc(10,.8))
+     //.rotate(4,.4)
+     .scale(.5,.7).scrollX(.25,.1)
+     )
+   .scrollX(.001)
+   )
+.modulate(o0,.01)
+.luma(.3)
+.out()
+speed=.4

@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Kaleid6 by @dangpzanco
+voronoi(10,-0.5,10)
+.add(osc(1,1,0.5)).kaleid(6)
+.scale(1,1,2).colorama().out(o1)
+src(o1).out(o0)

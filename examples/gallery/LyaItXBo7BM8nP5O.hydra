@@ -1,0 +1,30 @@
+osc(52)
+.thresh(.9,[.6,.8].ease('sin').fast(.02))
+.kaleid([2.20,2.22].smooth().fast(.01))
+.scrollX(0,.2)
+.kaleid(2)
+.modulate(osc(10, [.01,.02].ease('sin').fast(.01)), .4)
+.kaleid(2)
+//.color(1,.2,.3)
+//.add(src(o0).hue(), .2)
+.brightness(-.4)
+.add(src(o0), .042)
+.out()
+
+solid()
+.add(src(o0).color(1,.1,0).modulate(noise(4,16),.01))
+.add(src(o0).color(0,.91,.2))
+.kaleid(88)
+.add(src(o0).color(.1,0,1).modulate(osc(20,.8), [-.004,.006].fast(.2).ease('sin')), 1.1)
+.add(src(o1).hue(.03).scale(.99),.45)
+.add(src(o1).hue(.33).scale(.94),.15)
+.add(src(o1).hue(.23).scale(1.01),.15)
+.add(src(o1).hue(.41).scale(1.019),.15)
+.modulateScale(noise(2).kaleid(2), .1)
+.out(o1)
+
+render(o1)
+
+speed= .4
+
+setResolution(1024*4,1024)

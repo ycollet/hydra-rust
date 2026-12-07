@@ -1,0 +1,13 @@
+// Swimming in the Shiny Gel
+
+// Returns a different pseudo-random number every x seconds.
+// Even works with x < 1. 0.5 is 120bpm!
+function every_x_seconds(x) {
+  var y = Math.sin(Math.floor(time / x)) * 10000
+  return y - Math.floor(y)
+}
+
+s0.initCam(1);
+src(s0).blend(o0, () => 0.9 + every_x_seconds(4.5)/100).modulate(o0, () => every_x_seconds(5)/100)
+.blend(o0, () => -0.1 + every_x_seconds(0.5)/100).modulate(o0, () => every_x_seconds(1)/100)
+.out();

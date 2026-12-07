@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Rodrigo Velasco
+// https://yecto.github.io/
+
+osc(107, 0, 0.7).color(1, 0, 1,0.5).rotate(0, -0.08).modulateRotate(o1, 0.4).out(o0)
+osc(33).rotate(2, 0.8).modulateRotate(o0, () => Math.tan(time/10)).add(voronoi(500,10)).add(shape(4).color(3,0,3).rotate(time*5,time/1000).pixelate(64,64))
+//.repeat(4)
+
+  .out(o1)
+

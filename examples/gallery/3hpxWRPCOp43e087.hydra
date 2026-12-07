@@ -1,0 +1,32 @@
+// by Zach Krall
+// http://zachkrall.online/
+osc( 215, 0.1, 2 )
+.modulate(
+  osc(-1, -0.3, 1)
+  .rotate(5)
+)
+.color( 0.9, 3.0, 0.1 )
+.modulate(
+  osc( 29, -0.01 )
+  .rotate( 9 )
+)
+.add(
+  osc( 1, 0.9, 900 )
+  .color(1,0,1)
+)
+.mult(
+  shape(9, 0.2, 10)
+  .luma(0.9)
+  .repeatX(10)
+  .repeatY(80)
+  .colorama(0.6)
+)
+.modulate(
+  osc( 8, 0.3, 0.1 )
+  .rotate( 9 )
+)
+.add(
+  osc(4, 1, 90)
+  .color(0.2,0,1)
+)
+.out()

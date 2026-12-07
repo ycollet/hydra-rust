@@ -1,0 +1,6 @@
+
+ 
+ // by Fernanda Guerra colegio AVANTGARD
+osc (30,4.2,1.5)
+.rotate(20,0.9)
+.out()

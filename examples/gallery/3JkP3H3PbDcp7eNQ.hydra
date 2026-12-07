@@ -1,0 +1,6 @@
+
+ 
+noise(10,10)
+.kaleid()
+.colorama(1,1,1)
+  .out()

@@ -1,0 +1,9 @@
+//dramatic
+solid(0,0,0.2).add(shape(200,0.01,1).scale(0.5,2).scrollY(-0.3).color(1,0,1)).add(noise(150,1),0.05)
+.layer(shape(4,0.3,0.01).scale(1,[0.8,2.5].smooth()).modulate(osc(12,0).thresh()).luma().mult(osc(100,0.1).thresh().scrollY(0,-0.3).modulate(osc(12,0).thresh())))
+.layer(shape(4,0.3,0.01).scrollY(-0.2).scrollX(0.2).scale(1,0.5).modulate(osc(-8,0).thresh()).luma().mult(osc(50,-0.1).modulate(osc(-8,0).thresh()).color(1,0,0)))
+.layer(shape(4).scale(1,0.3).modulateScale(osc(10,0).rotate(11).thresh(0.1),-0.5).luma().mult(osc(-18,0).color(0,3,0)).scrollY(-0.2).scrollX(-0.05))
+.layer(shape(4,0.7,0.01).scale(0.5,[0.6,3].smooth()).modulate(osc(7,0).thresh()).scrollX(0.25).scrollY(-0.32).luma().mult(gradient().colorama(0.1).repeat(4,4).modulate(osc(10,0.3).thresh())))
+.add(shape(4,0.001,1).scale(2,0.15).color(0,0,1).rotate(-0.2).scrollX(0.2))
+.add(shape(4,0.001,1).scale(2,0.15).color(1,0,0).rotate(0.2).scrollX(-0.25))
+.out()

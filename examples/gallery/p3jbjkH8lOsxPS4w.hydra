@@ -1,0 +1,27 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//"Circle of Lies by Machiavelli"
+//Cam Mansanarez
+//@noir_mak
+speed =.15
+
+osc(10, 0.9, 300)
+.diff(
+  osc(45, 0.3, 100)
+  .rotate(0.18)
+  .pixelate(120)
+  .kaleid()
+)
+.scrollX(10)
+.luma()
+.repeatX(2)
+.modulate(osc(1, -0.9, 300))
+.modulateScrollX(noise(1, () => Math.sin(time/2)/200)).rotate(5, 0.5)
+.hue([0, 0.1, 0.2, 0.3, 0.4].fast(2))
+.contrast(2)
+.modulateScale(osc([1, 2, 5].fast(2),0.5),1,0.4)
+.kaleid([1,2,4].smooth().fast(2))
+.modulateRepeatY(osc(3), 1.0, ({time}) => Math.sin(time/10) * 6)
+ .layer(src(o1).mask(shape(99, 3).scale([-.6,.2,0.3].smooth().fast(1.5),0.9).scrollX(0.2,[-.9,.9].fast(2))))
+  .scrollX(0.005)
+  .out(o1)
+render(o1)

@@ -1,0 +1,14 @@
+solid(0).out(o0)
+render(o0)
+
+solid(0).out(o1)
+render(o1)
+
+
+
+
+osc(100,0.1).out(o1)
+
+
+
+

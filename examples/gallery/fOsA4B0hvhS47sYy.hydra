@@ -1,0 +1,31 @@
+//  Bolsa de plástico atrapada por el viento
+// by Eme
+
+speed = 1.5
+osc(7, 1,0.01)
+  .rotate([-1.8, 1.8].smooth())
+  .add(osc(7, 1).rotate([1.8, -1.8].smooth()))
+  .modulate(o0)
+  .out(o0);
+
+shape(4)
+  .diff(
+    shape(4, 0.1)
+      .rotate(1.571)
+      .scrollX(0.01)
+      .scrollY(-0.1)
+  )
+	.rotate([2.8,3.2].smooth(0.1))
+	.modulateRotate(osc(10,1),0.1)
+  .scrollY(-0.2)
+  .scrollX(-0.3)
+  .scale(0.5, 0.5)
+  .modulate(o0, 0.1)
+  .rotate(0.7)
+  .add(osc(1.2, 0, 0.5))
+  .modulateRotate(o0, 0.5)
+  .modulateRotate(osc(), 0.01)
+  .scale(2)
+  .out(o1);
+
+render(o1);

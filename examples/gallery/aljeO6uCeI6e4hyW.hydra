@@ -1,0 +1,7 @@
+osc(10, .08,0.7).modulateRotate(osc(30, .07),2).invert().out(o1)
+src(o0).diff(o1).colorama(.01).rotate(0.1).modulateHue(o1,200).contrast(1.01)
+  .modulate(o1)
+  .blend(o0,0.3)
+  .blend(src(o0).scrollX(({time}) => 0.071 * Math.sin(time * .025)))
+  .out(o0)
+// **//

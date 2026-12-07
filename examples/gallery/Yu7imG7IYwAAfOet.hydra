@@ -1,0 +1,4 @@
+
+
+
+osc(40,0.1,2).pixelate(40).kaleid(3).modulate(noise(),0.03).out()

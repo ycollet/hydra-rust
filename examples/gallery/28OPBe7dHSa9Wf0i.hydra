@@ -1,0 +1,26 @@
+// 1. tus imágenes (edita)
+const repo = "https://raw.githubusercontent.com/saralunarm-cpu/hydra-fotos-videos/main/"
+const imagenes = [
+  repo + "plantas/plantas-01.jpg",
+  repo + "tecnologia/tecnologia-01.jpg",
+  repo + "micro-universe/formas-marinas-01.jpg"
+]
+
+// 2. segundos por imagen (edita)
+const segundos = 4
+
+// 3. código patrón (cópialo igual)
+let actual = -1
+update = () => {                                         // corre en cada cuadro
+  const n = Math.floor(time / segundos) % imagenes.length   // qué imagen toca
+  if (n !== actual) {                                    // solo cuando cambia
+    actual = n
+    s0.initImage(imagenes[n])                            // la carga en s0
+  }
+}
+
+// 4. tu efecto (edita)
+src(s0)
+  .modulate(osc(10, 0.1), 0.2)
+  .kaleid(4)
+  .out()

@@ -1,0 +1,9 @@
+
+ osc(3, 1, 0.6)
+   .rotate(15)
+   .pixelate(10, 90)
+   .kaleid(8)
+   .saturate(3)
+   .hue(15)
+   .out()
+

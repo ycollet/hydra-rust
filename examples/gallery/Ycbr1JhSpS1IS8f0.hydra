@@ -1,0 +1,7 @@
+(async() => {
+    shape(500, 0.0, 0.5 )
+.color( ()=>Math.random(), ()=>Math.random(), 0.6 )
+.modulateScale(osc(6, 1), 1.5)
+
+.out()
+})().catch(err=>log(err.message,"log-error"))

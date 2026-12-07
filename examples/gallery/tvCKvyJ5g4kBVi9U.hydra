@@ -1,0 +1,11 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+noise(.8, .5)
+	.color(.4, .8, .1)
+	.layer(osc(2, .5, .8)
+		.rotate(2)
+		.colorama(2444)
+		.color(.2, .2, .4, 2.4))
+	.repeat(() => Math.cos(time * 0.2) * 2, () => Math.cos(time * 0.2) * 2)
+	.rotate(() => Math.sin(time * 0.3) * 2)
+	.kaleid(1)
+	.out()

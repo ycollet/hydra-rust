@@ -1,0 +1,6 @@
+//Striped warp
+//@HirotoshiUchida 
+solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth()).add(src(o1).luma()).add(src(o2)).layer(src(o3).luma()).invert([0,1].smooth().fast(1/16)).out()
+shape(360,[0,1].smooth(),[0,1].reverse().smooth()).diff(src(o1).scale(10/11)).out(o1)
+noise(1).thresh().diff(src(o2).scale(10/11)).out(o2)
+voronoi(10,1,5).add(src(o3).scale(10/11).luma()).out(o3)

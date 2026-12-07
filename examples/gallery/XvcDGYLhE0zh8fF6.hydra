@@ -1,0 +1,16 @@
+
+ 
+ //  some code on a new line (such as "osc().out()"), and press +shift+enter
+
+solid(1,1,1)
+.mask(shape(4,.9))
+.scrollX(1.1)
+.mult(src(o0))
+.scale([.5,.99].smooth())
+.rotate(0,[.01,-.01].fast(.02).smooth())
+.scrollX(()=>Math.sin(time)/10)
+.scrollY(()=>Math.cos(time)/12)
+.invert()
+.color(1,.8,1)
+.kaleid(3)
+.out(o0)

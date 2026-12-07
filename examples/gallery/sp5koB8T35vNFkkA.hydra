@@ -1,0 +1,5 @@
+voronoi(40, .1, 0.25)
+.modulateHue(noise(10, 0, .5).luma(3).hue([0.2, 0.7, 0.9]))
+.diff(osc(1, .1, () => Math.sin(time)).rotate(()=> Math.sin(time)).pixelate(200, 0.5))
+.modulate(src(o0).add(solid(1,1),0.5), .25).blend(o0, .5)
+.out()

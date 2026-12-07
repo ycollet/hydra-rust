@@ -1,0 +1,29 @@
+// Addie
+
+const depthMap = shape(100, 0.5, 50).scale(
+  0.01,
+  1,
+  1.6
+);
+const circleMask = shape(100).scale(1.3, 1, 1.7);
+
+const basePattern = noise(6, 0.4)
+  .add(osc(9, 0.2))
+  .mult(
+    noise(9, 0.03)
+      .brightness(2)
+      .mult(
+        osc(
+          9,
+          0.3,
+          () => 0.2 * Math.sin(time * 3) + 0.5
+        ).color(0, 0.5, 0.5)
+      )
+  )
+  .scale(0.5);
+
+basePattern
+  .modulateScale(depthMap, 5)
+  .mask(circleMask)
+  //.brightness(0.15).contrast(1.5)
+  .out();

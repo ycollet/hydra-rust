@@ -1,0 +1,22 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+// Türen
+// evolved by Nebel
+
+
+//Credits of original:
+ // Puertas
+// por Celeste Betancur
+// https://github.com/essteban
+
+osc(13,0,2.4)
+  .modulate(osc(21,0.25,0))
+  .modulateScale(osc(34))
+  .modulateKaleid(osc(20),0.1,1)
+  .modulate(osc(10,0.15,0))
+
+	.modulateRotate(osc(5,.2).rotate(0,0.1))
+	.add(osc(50,.2,2).modulateRotate(osc(5,.2).rotate(0,0.1))
+        .modulate(osc(21,0.25,0))
+        )
+  .out()

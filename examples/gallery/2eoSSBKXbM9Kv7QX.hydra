@@ -1,0 +1,3 @@
+s0.initVideo("https://archive.org/download/acid-trip/acid-trip.mp4")
+src(s0).out()
+

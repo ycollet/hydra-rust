@@ -1,0 +1,22 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// chromacam feedback
+// made by castix
+//Yael Remix
+s0.initCam(s0);
+src(o0)
+  .saturate(1.01)
+	.scale(.99999)
+	.color(1.01, 1.01, 1.01)
+	.hue(0.005)
+	.modulateHue(src(o1)
+		.hue(.3)
+		.posterize(-0.389)
+		.contrast(9), 0.1)
+	.layer(src(s0)
+		.luma()
+		.mult(gradient(1)
+			.saturate()))
+	.out(o0);
+
+render(o0);
+

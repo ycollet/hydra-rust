@@ -1,0 +1,9 @@
+a.show()
+a.setBins(6)
+a.setCutoff(4)
+
+shape(100,0.4,() => a.fft[2]*5 * 0.7 + 0.2).out(o0)
+osc(30,0.1,1).hue(() => a.fft[4]*5).modulate(noise(1,2),0.15).modulateRotate(osc(15,0).kaleid(200),() => a.fft[0]*1).out(o1)
+src(o2).modulateHue(o1,15).blend(o0,0.1).out(o2)
+src(o2).mult(src(o1)).out(o3)
+render(o3)

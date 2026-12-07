@@ -1,0 +1,7 @@
+noise(10, 0.1).out(o0)
+shape().repeatY(3.0, 0.0).out()
+noise( ({time}) => Math.sin(time/10)*50 , ({time}) => Math.sin(time/2)/500 )
+.out(o0)
+
+noise( ({time}) => Math.sin(time/10)*50 , ({time}) => Math.sin(time/2)/500 )
+.out(o0)

@@ -1,0 +1,7 @@
+osc(13, 0.1, 0.5)
+  .rotate(90, 1)
+  .colorama(9)
+.modulate(noise(7,1))
+.out(o0)
+
+render(o0)

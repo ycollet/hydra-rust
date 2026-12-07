@@ -1,0 +1,17 @@
+(async() => {
+    
+setInterval( function(){
+
+R1 = Math.random()*(6-3)+3
+
+  },500);
+
+
+shape(()=>R1)
+  .scrollX(.25)
+  
+.layer(shape([4,6].fast(4))
+  .scrollX(-.25).luma()
+  )
+  .out()
+})().catch(err=>log(err.message,"log-error"))

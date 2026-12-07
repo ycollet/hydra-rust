@@ -1,0 +1,54 @@
+//by @Khoparzi,cy2:flowerswavesK0
+await loadScript("https://unpkg.com/hydra-nodegl")
+
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-arithmetics.js")
+
+setFunction({
+  name: 'glslsandbox',
+  type: 'src',
+  inputs: [
+    {
+      type: 'float',
+      name: 'frequency',
+      default: 1,
+    },
+{
+      type: 'float',
+      name: 'sync',
+      default: 0.01,
+    },
+{
+      type: 'float',
+      name: 'offset',
+      default: 1,
+    }
+  ],
+  glsl:
+`           vec2 position=_st;float color = 0.0;color += sin( position.x*frequency * cos( time / 15.0 ) * 80.0 ) + cos( position.y * cos( time / 15.0 ) * 10.0 );color += sin( position.y *frequency* sin( time / 10.0 ) * 40.0 ) + cos( position.x*frequency * sin( time / 25.0 ) * 40.0 );color += sin( position.x * sin( time / 5.0 ) * 10.0 ) + sin( position.y*frequency * sin( time / 35.0 ) * 80.0 );color *= sin( time / 10.0+sync ) * 0.5; vec3 sandbox=vec3(color,color*0.5,sin(color+time/3.0*offset)*0.75);
+   return vec4(vec3(sandbox), 1.0);`
+})
+glslsandbox().modulateKaleid(chaos(2),2).blend(glslsandbox().modulate(chaos(2),1),0.5).clamp().hue(-0.4).diff(chaos(2).color(1,1,0)).hue(0.1).layer(chaos(2).color(1,1,0).luma()).modulateScale(shape(9,0,1).mult(chaos(10)),-0.9).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

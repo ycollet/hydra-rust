@@ -1,0 +1,10 @@
+// works well with minimal techno
+a.setBins(5);
+a.setCutoff(0.9);
+a.setScale(9);
+a.show();
+a.setSmooth(0.9);
+voronoi(() => a.fft[1] * 8 + 4, .2, () => Math.sin(time) + 1).rotate(() => time * .1).modulateScale(o1).diff(src(o0).shift(.1, .2, .1).hue(() => time).scale(0.99)).out(o0);
+osc(3., 1.1, () => a.fft[4] * 2).modulate(osc(() => a.fft[2] + 5, 1.1).rotate(Math.PI / 2)).colorama(Math.random()).modulate(voronoi(999).modulateRotate(o1)).modulate(shape().rotate(0, .4)).modulateRotate(src(o0).hue(() => time)).out(o1);
+render(o2);
+src(o0).blend(src(o2).hue(() => time + 4).scale(() => Math.sin(time) + 1.268)).blend(o2).mask(shape().scale(2.9).rotate(0, .2).modulate(noise(() => a.fft[0] * 20000, 949, 939.8).scrollX(0, () => a.fft[1]))).blend(src(o2).saturate(3).hue(() => time), () => a.fft[4] * 1.5).blend(o2).blend(o2).out(o2);

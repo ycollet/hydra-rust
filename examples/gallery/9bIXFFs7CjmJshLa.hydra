@@ -1,0 +1,4 @@
+gradient(.02)
+.colorama(50)
+.modulate(osc(100,.02))
+.out(o0)

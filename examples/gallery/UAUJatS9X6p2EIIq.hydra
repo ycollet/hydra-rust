@@ -1,0 +1,11 @@
+osc(6.141, 0, 1)
+	.kaleid()
+	.mask(shape(2.012, 0.3, 1))
+	.modulateRotate(shape(8, 0.1, 1.796))
+	.modulateRotate(shape(20, 0.073, 0.9))
+	.modulateRotate(shape(4, 0.1, 0.8))
+	.scale(0.3)
+	.add(shape(10, 0.352, 1.182)
+		.color(0.628, 0, 1, 0.5))
+	.rotate(() => time*6).modulate(noise(3),()=>a.fft[1])
+	.out();

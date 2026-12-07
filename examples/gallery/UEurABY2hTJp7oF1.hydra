@@ -1,0 +1,18 @@
+(async() => {
+    osc(37.394, 0.049, 0.9)
+	.mult(osc(15.947, 0.044, () => Math.sin(time) * 2.148)
+	.saturate(3.842)
+	.repeatY(319.154)
+	.modulate(o0, () => Math.sin(time) * 1.685))
+	.add(o0, 0.022)
+	.scrollY(-0.019)
+	.scale(1.04)
+	.modulateHue(noise(6.07, 1.679), 0.003)
+	.luma(0.166)
+	.pixelate([50.689, 6.494, 26.194, 5.214])
+	.diff(osc(13,0.5,5))
+	.out()
+	
+speed = 0.003
+
+})().catch(err=>log(err.message,"log-error"))

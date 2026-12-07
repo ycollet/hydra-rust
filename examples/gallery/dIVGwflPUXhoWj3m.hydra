@@ -1,0 +1,13 @@
+
+ 
+ //Eduardo Mendoza
+//Ig: @Memory_b_o_y
+
+osc(50, 0.1,1.5).hue(0.8)
+.kaleid(19)
+.modulate(noise(200,0.2).colorama([0.34,0.39,0.45,0.55].fast(0.2) ))
+.modulate(noise(5,0.8).colorama([0.95,0.90,0.85,0.10].fast(0.5) ))
+.out(o0)
+
+
+

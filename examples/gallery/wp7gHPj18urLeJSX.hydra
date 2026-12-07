@@ -1,0 +1,18 @@
+await loadScript("https://unpkg.com/hydra-nodegl");
+src(o0)
+	.posterize(2, 2)
+	.shift("cos(st.x+time)", "sin(st.y+time)", "sin(st.x+time)", "cos(st.y+time)")
+	.modulateSpiral(o0, 5)
+	.layer(
+		osc(1, 2, 300)
+		.kaleid(99)
+		.diff(gradient(1)
+			.polar())
+		.diff(visual()
+			.swirl(10))
+		.mask(shape(99, 0, 1)
+			.colorama(Math.PI))
+		.scale(1, 1 / 2)
+		.invert()
+		.mult(sphere()))
+	.out()

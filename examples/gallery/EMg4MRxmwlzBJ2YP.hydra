@@ -1,0 +1,7 @@
+// default
+
+noise(() =>mouse.x * 0.1)
+.scale(3.0,1,1)
+.kaleid(11).scale(0.3,1,1)
+  .color(1,-1,1).hue(0.1)
+ .saturate(0.7) .out(o0)

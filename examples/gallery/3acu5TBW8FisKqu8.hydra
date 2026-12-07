@@ -1,0 +1,11 @@
+
+gradient()
+.invert()
+.rotate(0,1)
+.modulate(osc(10),0.5)
+.modulateRotate(noise(1.5,0.1),5)
+.out()
+
+//https://codeberg.org/blazp/ZivoPisabaGlasbaDelavnica/src/branch/main/delavnica.js
+//https://hydra.ojack.xyz
+//https://hydra.ojack.xyz/api

@@ -1,0 +1,19 @@
+sin = (amp=1,ph=0,freq=1) => Math.sin(time*freq+ph)*amp
+l = (s=1,a=0,ph=0,x=0) => 
+	shape(4,s,0).scale(1,.1).scroll(x,()=>sin(a,ph))
+s = solid(0,0,0,0)
+q = 50 //changethis
+step = 1/q
+size = .3
+for(i=0;i<q;i++){
+  s=s.add(l(.1,.25,step*i*Math.PI*3,-.5+(step*i)))
+}
+s = s.scrollX(.01).luma().color(1,0,0)
+solid(.9,.9,.9)
+	.layer(s)
+.out()
+
+setResolution(innerWidth/2,innerHeight/2)
+
+//fake sine
+//by Ritchse

@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(20,0.3,1).kaleid(122).repeat(10,10).diff(shape(6,0.7,1).rotate(1,1).scale(0.7, ()=> 0.7 + a.fft[3])).out(o0)
+src(o0).pixelate(100,200).out(o1)
+s0.initCam()
+src(s0).scrollY(1,0.1,1).kaleid(4).scale(0.7, ()=> 0.7 + a.fft[1]).out(o3)
+src(o1).modulateScale(o3).out(o2)
+
+render(o2)

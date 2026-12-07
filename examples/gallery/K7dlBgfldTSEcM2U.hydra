@@ -1,0 +1,29 @@
+//Esto lo hizo JPBilowus, dicen...
+
+osc(4, 0.1, 0.8)
+	.color(1, 0, 1)
+	.pixelate(2, 20)
+	.modulate(noise(4), 10)	
+.out(o0)
+
+voronoi(500,3,5).color(3,2,1).contrast(.5)
+  .modulateRotate(osc(1,0.5).scale(5),.2,1)
+  .add(src(s0).contrast(2.8).brightness(.5))
+.scale(5,1,1)
+.out(o1)
+
+s0.initCam()
+src(s0).contrast(2.8).brightness(1)
+  .out(o2)
+
+voronoi(500,3,5).color(3,2,1).contrast(.5)
+  .modulateRotate(voronoi(500,3,5).scale(5),.2,1)
+  .add(src(s0).contrast(2.8).brightness(.5))
+.scale(10,1,1).scroll(
+  () => -mouse.x * width,
+  () => -mouse.y * height)
+  .out(o3)
+
+//src(o0).add(src(o2),1)
+
+render(o3)

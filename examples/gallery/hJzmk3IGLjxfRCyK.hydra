@@ -1,0 +1,21 @@
+//Mirror
+
+osc(30, 0.1, 1)
+  .color(3, 0.5, 2)
+  .modulate(noise(3).kaleid(7).modulate(osc()))
+  .blend(
+    noise(4)
+      .repeat(3, 3)
+      .add(noise(3))
+      .kaleid(7)
+      .color(0.2, 0.5, 2)
+  )
+  .scroll(3)
+  .blend(
+    noise(4)
+      .add(noise(3))
+      .kaleid(7)
+      .color(0.1, 1.5, 0.4)
+      .kaleid(13)
+  )
+  .out(o0);

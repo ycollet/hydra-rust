@@ -1,0 +1,18 @@
+
+
+speed=0.3
+
+osc(5).add(noise(5, 2)).color(0, 0, 3)
+  .colorama(0.4)
+.hue(0.5)
+.mask(shape(222))
+
+.scrollX(()=>Math.sin(time))
+  .modulate(o0)
+.scale(3)
+.repeat(5)
+.blend(o0)
+  .out()
+
+
+

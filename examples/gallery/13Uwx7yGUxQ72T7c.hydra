@@ -1,0 +1,13 @@
+//Lupita Quispe
+//@LabBonsai
+
+
+
+speed= 0.3
+voronoi(12,0.9,6)
+  .modulateScale(o0,[25,3,9,0.8])
+.scale([0.6,0.9,3,9,4,0.1].smooth())
+.rotate(8)
+  .color([1,0.2],1,[0,1,0.3])
+
+  .out()

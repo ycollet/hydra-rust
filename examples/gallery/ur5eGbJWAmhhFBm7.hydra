@@ -1,0 +1,10 @@
+
+
+shape(3).repeat(6).modulateScale(osc(9,-0.3,3)).add(src(o0),2)
+.add(src(o0).scrollX(28).scrollY(13).color(1,2,0).hue(0.1),-1)
+.blend(osc().colorama(9,3,.5))
+.diff(noise(3), () => 1.5 * Math.sin(0.08 * time))
+.blend(osc(10,.2,2).mult(shape(4,.4,0)))
+
+
+  .out()

@@ -1,0 +1,26 @@
+
+//Marlenewave
+//mimonstruopop.tumblr.com
+
+s0.initImage('https://64.media.tumblr.com/5f8e42de0ce52391e2fa99e71fcbeb28/tumblr_pjn0o82vVX1xa77d4o1_640.jpg?resize=640%2C360&ssl=1')
+ab = () => src(s0).scale(1.6,.78)
+ab().invert()
+  		.modulateRotate(
+  			src(o0).mult(
+              	shape(3,.44,.33).rotate(Math.PI/7)
+              	.invert()))
+	.modulateRotate(ab(),2.5)
+	.mult(solid(.2,1,.4).diff(ab().posterize(2)))
+	.add(ab().luma(.1,.12),.82)
+	.add(o0,-.2)
+	.contrast(1.1)
+	.diff(ab().thresh(.34).color(1,0,1))
+	.blend(src(o0).scale(1.01),.3)
+	.out()
+solid(0,0,0).add(o0)
+	.out(o1)
+render(o1)
+src(o0)
+.modulateRotate(osc(222, 10, .12), ()=> Math.sin(time) * 0.0)
+.hue(0.1)
+.out(o0)

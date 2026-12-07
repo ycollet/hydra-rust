@@ -1,0 +1,14 @@
+//CNDSD
+//http://malitzincortes.net/
+// sand spirals
+
+osc(112, 0.02, 0.4)
+.color(1.1,4.3,2.3)
+.saturate(0.4)
+.modulateRepeat(osc(21),1, 12, 41, 13)
+.modulateKaleid(osc(12,0.05,0),1)
+.luma (0.4)
+.rotate(12, 2.1,0)
+.modulate(o0, () => mouse.y *0.0002 )
+.scale(11).diff(o1)
+.out(o0)

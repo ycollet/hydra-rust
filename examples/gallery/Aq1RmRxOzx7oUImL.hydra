@@ -1,0 +1,29 @@
+
+
+res = await fetch('https://cdn.jsdelivr.net/npm/marching@latest/dist/index.js')
+txt = await res.text()
+eval( txt )
+
+canvas        = document.createElement('canvas')
+canvas.width  = window.width
+canvas.height = window.height
+
+Marching.init(   canvas )
+Marching.export( window )
+
+march( 
+  j=Julia().scale(3) 
+)
+.render('fractal.med')
+
+count = 0
+onframe = ()=> {
+  count += .005
+  j.fold = Math.sin(count) * 5
+}
+
+s0.init({src:canvas})
+src(s0)
+  .kaleid(3)
+  .rotate( ()=>(time/4)%360 )
+  .out(o0)

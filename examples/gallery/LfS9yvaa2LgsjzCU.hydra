@@ -1,0 +1,12 @@
+noise (3) 
+.mask(shape(300, 2.125))
+  .modulateScale(osc(6, 0.125, 0.5).kaleid(50))
+  .mult(osc(10, 0.4, 2.4).kaleid(50), 0.25)
+  .scale(1.60, 0.15, 0.5)
+  .modulate(noise(0.5))
+  .saturate(5)
+  .posterize(4, 0.3)
+  .scale(1)
+  .out();
+
+

@@ -1,0 +1,1 @@
+gradient("st.x").diff(osc(50,0,300)).out()

@@ -1,0 +1,8 @@
+//heaven portal, made by Sabrina Sims (starlybri) - insta: starlyartstudio
+
+osc(12, 0.1, 2)
+  .pixelate(200,200)
+  .modulateScale(noise(2, 0.005))
+  .diff(noise(3, 0.02))
+  .kaleid(4)
+  .out()

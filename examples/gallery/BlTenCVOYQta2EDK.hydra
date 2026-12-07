@@ -1,0 +1,7 @@
+voronoi(2, 0.3, 0.2)
+	.color(0.2, 0.4, 0.3)
+	.pixelate(10, 10)
+	.modulate(osc())
+	.modulateKaleid(voronoi(4, -0.3, 0.2)
+		.modulateRepeat(osc(), 3, 1), 10)
+	.out()

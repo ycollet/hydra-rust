@@ -1,0 +1,10 @@
+voronoi(105)
+  .color(0.5, 0.14, 0.8)
+  //.rotate(0.215, 0.1)
+  .modulate(osc(10, .1)
+  //.rotate(0.3)
+  .add(o0, .0125))
+  .add(shape(4, .2, 1))
+  .out(o0);
+osc(12.219, 0.065, 0.7).color(1, 0.25, 0.5).diff(o0).modulate(o1, 0.5).out(o1);
+render(o1);

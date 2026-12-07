@@ -1,0 +1,11 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(2,.7,4)
+	.rotate(5,.3)
+	.repeat(5,2)
+	//.rotate(5,.3)
+	.scrollY(9,90)
+	.modulate(noise(3))
+  .out()

@@ -1,0 +1,41 @@
+// 1. KANVAS ÉS SZÖVEG LÉTREHOZÁSA
+let txtCanvas = document.createElement("canvas")
+txtCanvas.width = 1024
+txtCanvas.height = 512
+let ctx = txtCanvas.getContext("2d")
+
+// Szöveg megrajzolása
+ctx.fillStyle = "white"
+ctx.font = "bold 110px sans-serif"
+ctx.textAlign = "center"
+ctx.textBaseline = "middle"
+ctx.fillText("BIGHTOR", txtCanvas.width / 2, txtCanvas.height / 2)
+
+// A szöveg csatornázása a Hydra s1 forrásába
+s1.init({ src: txtCanvas })
+textTexture = src(s1)
+
+// 2. KAMERA ÉS AUDIO
+s0.initCam()
+a.show()
+a.setBins(4)
+a.setSmooth(0.8)
+a.setScale(5) // Felerősíti a zenei jelet
+
+speed = 0.4
+cam = src(s0)
+
+// 3. VIZUÁL + SZÖVEG ÖSSZEKAPCSOLÁSA
+visual = osc(() => 15 + a.fft[0] * 60, 0.05, 1.5)
+  .color(() => 0.2 + a.fft[0], 0.6, 1)
+  .rotate(() => time * 0.05)
+  .modulate(noise(3, 0.2), () => 0.2 + a.fft[0])
+  .kaleid(6)
+  .saturate(2)
+  .contrast(1.3)
+  .layer(textTexture) // <-- Rátesszük a BIGHTOR szöveget a vizuál tetejére!
+
+// 4. KIADÁS (Ütemre vált a kamera és a [Vizuál + Szöveg] között)
+cam
+  .blend(visual, () => a.fft[0] * 2)
+  .out(o0)

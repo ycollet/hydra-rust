@@ -1,0 +1,14 @@
+//by ivobarin
+// IG: @ivobarin
+noise(({time}) => Math.sin(time/10)*50 , ({time}) => Math.sin(time/2)/500 )
+.thresh()
+.add(o2)
+.out(o0)
+
+osc(20,0,2)
+  .kaleid(40)
+  .layer(osc(15).rotate(1).luma())
+  .rotate(({time})=>time % 360)
+  .out(o2)
+    
+render(o0)

@@ -1,0 +1,11 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+voronoi(5,0.1,1).
+diff(
+  gradient(0.1)).
+modulate(
+  osc(53,0.1)).
+modulate(noise().kaleid(), 0.03).
+out()

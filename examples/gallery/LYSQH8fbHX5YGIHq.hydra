@@ -1,0 +1,6 @@
+
+ 
+// iniciar webcam en buffer s0
+s0.initCam()
+//  webcam --> kaleid --> out
+src(s0).kaleid([4,6,20,50]).out()

@@ -1,0 +1,21 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+shape(999, 1)
+  .sub(shape(3,.5,.01)).color(time, 0, 0) 
+  .modulateRotate(osc(20), 1)
+	.modulateScale(src(o0))
+	.rotate(time)
+	.add(shape(999,1).diff(src(o0).scale(.99)))
+	.add(shape(2.5,.5,.01))
+  	.color(time, 0, time/1000) 
+  	.modulateRotate(osc(20), 1)
+	.modulateScale(src(o0))
+	.rotate(time)
+	.blend(osc(time /4 , time).modulateScale(o0))
+  .saturate( () => Math.sin(time) * 10 )
+.scale(.75)
+.modulateHue(o0)
+.modulateRepeat(noise(2).rotate(time), 4, 4)
+  .out(o0)

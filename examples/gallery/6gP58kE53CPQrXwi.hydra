@@ -1,0 +1,36 @@
+//turn on music
+s0.initVideo("https://media.giphy.com/media/9VAMvrzt9dsGkxulAo/giphy.mp4")
+src(s0).out(o2)
+s1.initVideo("https://media.giphy.com/media/ws4Epmx3ceOkM/giphy.mp4")
+src(s1).out(o3)
+
+a.show()
+
+osc(10,0.9,() => (a.fft[3]*1)).out(o1)
+
+noise(1,0.6,4)
+ //.scroll((a.fft[3]*1))
+.pixelate(2,() => (a.fft[3]*0.2),-9)
+ .out(o1)
+
+src(o2)
+  .modulate(o1,() => (a.fft[3]*1))
+.invert(() => (a.fft[3]*1))
+//.invert()
+.contrast(90)
+//.add(osc(0.1,() => (a.fft[1]*1,9)))
+//.mask(osc(0.1,0.5,9))
+//.kaleid(2)
+.mask(o3)
+//.add(gradient(2,() => (a.fft[3]*1),10))
+.contrast(1)
+//.invert()
+//.add(gradient(2,2,10))
+//.add(solid(0,1,0))
+//.repeat()
+.out()
+
+//osc(10,0.2,0.3).out(o3)
+//src(o2).modulate(o3,() => (a.fft[2]*1))
+  //.invert() .contrast(3).out()
+render(o0)

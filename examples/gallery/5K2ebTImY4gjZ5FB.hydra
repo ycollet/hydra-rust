@@ -1,0 +1,11 @@
+//Emmanuel Martínez
+
+osc(30,5,()=>Math.tan(time)*0.01).color(0.3,0.4,0.4)
+.layer(shape(4).rotate(0,5).repeat(2).luma())
+.layer(shape(3).color(0.5,0.8,0.9).luma().rotate(2,2)
+.repeat(1,()=>Math.sin(time)*2)).scale(0.1)
+.modulate(o1,0.2)
+
+.out(o0)
+
+voronoi(0.1,12).add(noise(2)).out(o1)

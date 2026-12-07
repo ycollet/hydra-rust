@@ -1,0 +1,8 @@
+osc(9,0.1,2)
+  .mult(shape(10000))
+  .out(o1)
+src(o0)
+  .modulate(src(o0)
+  .scale(1.8),0.008)
+  .blend(o1, 0.01)
+.out()

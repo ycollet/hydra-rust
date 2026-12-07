@@ -1,0 +1,7 @@
+shape(6, 0.3, 0.001)
+  .repeat(4, 4)
+  .scrollX(0.2, 0.01)
+  .scrollY(0.1, -0.02)
+  .color(1.5, 0.3, 1.2)
+  .modulate(noise(5, 0.3), 0.4)
+  .out()

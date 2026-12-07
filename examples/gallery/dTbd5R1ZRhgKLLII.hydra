@@ -1,0 +1,9 @@
+//s0.initScreen(0)
+s1.initCam(0)
+src(s0).scale(1.01).rotate(()=>time/20).modulateScale(noise([0.5,1,1.5,2,3,4].smooth(),0.8).thresh())
+.layer(
+  osc(15,0.1,1.5).blend(
+  src(s1))
+  .mask(shape(2,0.8,1e-6).modulate(osc(4,0.2).pixelate(200).brightness(-0.5).color(0,1),2))
+)
+.out()

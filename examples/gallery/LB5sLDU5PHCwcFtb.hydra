@@ -1,0 +1,109 @@
+
+
+s0.initCam()
+
+
+src(s0)
+  .contrast(1.8)  
+  .saturate(1.2)  
+  .brightness(0.1)
+  .luma(0.4, 0.15) 
+  .out(o1) 
+
+s0.initCam()  
+
+
+src(s0)
+  .contrast(2.0)  // Enhance silhouette contrast
+  .saturate(1.4)  
+  .brightness(0.1)
+  .luma(0.35, 0.2) 
+  .out(o1)  
+
+noise(6, .05)
+  .mult(osc(9, 0, () => Math.sin(time / 1.5) + 42))  
+  .mult(
+	noise(9, .03).brightness(0.2).contrast(2)
+	.mult(osc(9, 0, () => Math.sin(time / 3) + 13))
+  )
+  .diff(
+	noise(0.15, .04).brightness(2.2).contrast(0.3)
+	.mult(osc(9, 0, () => Math.sin(time / 5) + 13))
+	.rotate(() => time / 3 + a.fft[2] * 0.3)  // Rotation reacts to mids
+  )
+  .scale(() => Math.sin(time / 6.2) * 0.12 + 0.15 + a.fft[0] * 0.05)  // Bass affects scale
+  .modulateScale(
+	osc(3, 0, 0).mult(osc(3, 0, 0).rotate(3.14 / 2))
+	.rotate(() => time / 25 + a.fft[1] * 0.2)  // Subtle motion distortions on mids
+	.scale(0.39).scale(1, 0.6, 1).invert(),
+	() => Math.sin(time / 5.3) * 1.5 + 3 + a.fft[3] * 0.5  // Highs affect warping
+  )
+  .rotate(() => time / 22 + a.fft[1] * 0.1)  // Mids cause slight twisting
+  .mult(shape(100, 0.9, 0.01).scale(31, 33.6, 21))
+  .blend(o1, 0.5)  // Mix with camera input dynamically
+  .out(o2)  // Store main visual output
+
+// **STEP 3: Add Camera Feedback & Warping**
+src(o2)
+  .scale(() => 1 + a.fft[0] * 0.1)  // Bass causes zoom-in effect
+  .modulate(o1, 0.5 + a.fft[2] * 0.3)  // Mid frequencies increase flow motion
+  .blend(o2, 0.7)  // Smooth blending of visuals
+  .out(o3)  // Store for later processing
+
+// **STEP 4: Audio-Reactive Glow Effect for Motion**
+osc(10, 0.1, 1)
+  .color(0.5 + a.fft[4] * 0.3, 1 - a.fft[3] * 0.2, 0.9 + a.fft[2] * 0.2)  // Color shifts dynamically
+  .modulate(o3, 0.6 + a.fft[1] * 0.2)  // Warping reacts to mids
+  .scale(() => 1 + a.fft[0] * 1.1)  // Stronger sound-reactive pulsing
+  .blend(o3, 0.75)  // Merge with silhouette & trails
+  .out(o3)  // Store glow effect
+
+// **STEP 5: Enhanced Motion Trails & Feedback Persistence**
+src(o3)
+  .scale(() => 1.02 + a.fft[0] * 0.05)  // Bass expands & contracts trails
+  .modulate(o1, 0.3 + a.fft[2] * 0.2)  // Mids increase flow effect
+  .blend(o3, 0.8)  // Strengthen persistence
+  .modulateRotate(osc(10, 0.05, 0.2), 0.3 + a.fft[1] * 0.2)  // Rotates on mid frequencies
+  .modulateScale(noise(3), 0.2)  // Add a subtle motion blur
+  .layer(
+	src(o2)  // First ghost layer
+  	.scale(1.05)
+  	.modulate(o1, 0.2)  // Warping tied to body movement
+  	.blend(o3, 0.6)  
+  )
+  .layer(
+	src(o3)  // Second ghost layer
+  	.scale(0.95)
+  	.rotate(() => time * 0.1 + a.fft[2] * 0.5)  // Rotation controlled by mids
+  	.blend(o2, 0.4)  
+  )
+  .blend(o3, 0.9)  // Keep persistent trails
+  .out()  // Final output
+
+// Audio-reactive glow
+osc(10, 0.1, 1)
+  .color(0.5, 1, 0.8)
+  .modulate(o2, 0.5) // Camera feedback warps the noise dynamically
+  .scale(() => 1 + a.fft[0] * 0.82) // Sound-reactive size pulsing
+  .blend(o2, 0.6) // Merge with moving silhouette
+  .out(o3) // Store glow effect
+noise(-4.6,.05)
+.mult( osc(9,0, ()=>Math.sin(time/1.5)+42 ) )
+.mult(
+	noise(9,.03).brightness(0.2).contrast(2)
+	.mult( osc(9,0, ()=>Math.sin(time/3)+13 ) )
+)
+.diff(
+	noise(3.15,.04).brightness(2.2).contrast(0.3)
+	.mult( osc(.9,0, ()=>Math.sin(time/5)+13 ) )
+	.rotate( ()=>time/3 )
+)
+.scale( ()=>Math.sin(time/6.2)*.12+.15 )
+.modulateScale(
+	osc(3,0,0).mult( osc(3,0,0).rotate(3.14/2) )
+	.rotate( ()=>time/25 ).scale(.39).scale(1,.6,1).invert()
+	, ()=>Math.sin(time/5.3)*1.5+3  )
+.rotate( ()=>time/22 )
+.mult( shape(100,.9,.01).scale(31,33.6,21) )
+.out(o1)
+

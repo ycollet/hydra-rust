@@ -1,0 +1,5 @@
+
+ 
+JEBK
+
+voronoi(100,1,10).color(osc(20,0.5,2).rotate(10,1).kaleid(8).out())

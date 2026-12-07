@@ -1,0 +1,60 @@
+//by @ritchse (with JS help from JuanFdS)
+// this code and more cool stuff in my Hydra library: https://github.com/ritchse/hydra-antlia
+// use your arrow keys and see what happens!
+//ARROW KEYS
+//vars
+window.key = { x:0, y:0, sensibility:0.02}; // storing values of x and y axis + sensibility (how much does pressing an arrow key affects them)
+window.keyIsDown = { up: false, down: false, left: false, right: false }; // 'keyIsDown' means 'key is being pressed'
+//funcs
+window.incrementKeys = function() { // this will execute repeteadly, checking if the keys are being pressed, then changing an axis' value
+  if(window.keyIsDown.up) { window.key.y += key.sensibility}
+  if(window.keyIsDown.left) { window.key.x += key.sensibility}
+  if(window.keyIsDown.right) { window.key.x -= key.sensibility}
+  if(window.keyIsDown.down) { window.key.y -= key.sensibility}
+}
+//adding Listeners
+//axis
+window.document.body.addEventListener('keydown', event => {
+  switch(event.keyCode){
+    case 38: //up
+      keyIsDown.up=true; break;
+    case 40: //down
+      keyIsDown.down=true; break;
+    case 37: //left
+      keyIsDown.left=true; break;
+    case 39: //right
+      keyIsDown.right=true; break;
+  }
+});
+window.document.body.addEventListener('keyup', event => {
+  switch(event.keyCode){
+    case 38: //up
+      keyIsDown.up=false; break;
+    case 40: //down
+      keyIsDown.down=false; break;
+    case 37: //left
+      keyIsDown.left=false; break;
+    case 39: //right
+      keyIsDown.right=false; break;
+  }
+});
+window.initKeyControl = function() {
+setInterval(incrementKeys, 25)
+};
+key.x = 0; key.y = 0; // restarting the values to 0
+solid().layer(
+osc(50,0.07,2).luma(.4)
+    .hue(()=>key.y)
+    .modulateRotate(o0,()=>-key.x)
+    .rotate(()=>-key.x)
+  	)
+    .out(o0)
+
+
+// IMPORTANT:
+initKeyControl() // only let this evaluate once; if not, it will start to check for keys being pressed twice, doubling the effect and the processing
+
+
+
+
+

@@ -1,0 +1,17 @@
+s0.initImage("https://pbs.twimg.com/media/F3qof4BWAAAyMN0?format=jpg&name=4096x4096")
+src(s0)
+	.scale(.4)
+	.mask(shape(4, .4))
+	.out(o1)
+
+shape(4, .8)
+	.modulateKaleid(src(s0))
+	.mask(src(o1)
+		.modulateScale(osc(9)))
+	.color(()=>Math.sin(time*10.2),2,-.1)
+	.brightness(.1)
+	.blend(src(o1).scale(1.01)
+		.modulateScale(osc(()=>Math.sin(time/200), 1.05)),2)
+	.out(o0)
+
+render(o0)

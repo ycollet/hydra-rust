@@ -1,0 +1,19 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Axel White
+// Try messing with the speed and sub parameters
+
+speed = 0.3
+
+osc(1).add(noise(() => Math.sin(1), 2)).color(1,0,1).colorama(0.4)
+	.kaleid(12)
+	.brightness(0.3)
+	.diff(osc(1,2,3))
+	.hue(() => Math.sin(time))
+	.modulatePixelate(voronoi())
+	.blend(osc(1,0,1).kaleid(4).modulateScale(voronoi()))
+	.sub(osc(0,1,0))
+  .out()
+
+
+
+

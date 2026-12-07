@@ -1,0 +1,10 @@
+//
+//___ copia da qui ___
+
+// nome: 
+voronoi() //scegli una texture iniziale
+.pixelate(100, 200) //applica una trasformazione geometrica
+.colorama(2)  //applica una trasformazione cromatica 
+.out()
+
+//___a qui___ 

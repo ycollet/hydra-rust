@@ -1,0 +1,6 @@
+voronoi().invert([1,0]).rotate(()=>Math.sin(time*0.5)*2.0).out(o0)
+src(o2)
+  .scale(0.91).rotate(()=>0.015*Math.sin(time*0.11))
+  .blend(src(o0)).thresh(0.5)
+  .out(o2)
+render(o2)

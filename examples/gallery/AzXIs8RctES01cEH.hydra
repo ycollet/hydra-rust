@@ -1,0 +1,2 @@
+// @naoto_hieda
+solid(0,0,1).layer(osc(50.4,0).thresh(0.9).luma().modulate(osc(1000,1).rotate(5),0.1).color(1,1,1)).layer(osc(100,1).thresh(0.9).luma().modulate(osc(50,1).rotate(100),0.9)).out()

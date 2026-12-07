@@ -1,0 +1,3 @@
+//Ring modulation
+//@HirotoshiUchida 
+shape(360,.4,.9).colorama([2,6].smooth()).luma(.8).contrast([1/64,2].smooth()).scroll(()=>Math.sin(time),()=>Math.cos(time)).diff(src(o0).rotate(()=>(time/1000)).scale([1/2,2].smooth(),[1/2,2].reverse().smooth())).out(),speed=.1

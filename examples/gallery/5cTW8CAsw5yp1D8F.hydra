@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Really Love
+// by Abhinay Khoparzi
+// http://khoparzi.com
+osc(100).diff(shape(3, 0.5, 0.01).repeat(10, 10, 0, 0).scroll(0.5, 0.5, 0.3, 0.1).rotate([10, 20].smooth().fast(0.1), 0.01)).add(osc(13,0.5,({time}) => 0.5*Math.sin(time/10) * 100 )).blend(shape(3, 0.3, 0.01).repeat(10, 10, 0, 0).scroll(0.5, 0.5, -0.3, 0.5).rotate(5, 0.15), 0.3).modulate(osc(25,0.1,0.5)
+              .kaleid(50)
+              .scale(({time})=>Math.sin(time*1)*0.5+1)
+              .modulate(noise(0.6,0.5)),
+              0.5)
+  .out()

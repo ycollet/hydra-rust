@@ -1,0 +1,25 @@
+//@kingunknown on xbox 
+//@ninjacpw on insta
+
+
+shape(999,0.4)
+ .kaleid(3)
+.color(120,3)
+.rotate(25,0.3)
+.blend((voronoi(2,0.5,0.5)))
+.color(0,0.2)
+.modulateKaleid(shape(92,0.4),6)
+.add(shape(999,0.4)).kaleid(3)
+.rotate(25,0.3)
+.blend(osc(1,1,1) .kaleid(9))
+.blend(noise(1,.1).thresh(0.5,0.3))
+.add(shape(999,0.4)
+ .kaleid(3)
+.color(120,3)
+.rotate(25,0.3)
+.blend((voronoi(2,0.5,0.5)))
+.color(1,.2,0)
+.modulateKaleid(shape(92,0.4),6) .repeat(1,1,9,9) .rotate(360,0.4))
+
+  .out()
+speed=2

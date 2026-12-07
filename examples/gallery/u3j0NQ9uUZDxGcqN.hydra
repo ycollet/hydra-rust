@@ -1,0 +1,23 @@
+src(s0)
+.out()
+
+src(s0)
+.luma(.2)
+.thresh(.1)
+.out(o1)
+
+src(s0)
+.mult(o1)
+.hue(()=>time*4).saturate(8)
+.mult(noise(4,6).luma(.2).pixelate(1,1))
+.out(o2)
+
+src(s0)
+.saturate(.25)
+.mult(src(o1), 2)
+.add(src(o2).luma(.4).modulateScrollX(noise(4,18).posterize(4).pixelate(2,4), .1), 1.)
+.add(src(o2).modulateScrollX(noise(2,13).posterize(8).pixelate(1,12), .1).hue(.33), .8)
+.blend(src(o3).scrollY(-0.002).modulateScale(noise(3, .03, .2), .0043).scale(1.002).saturate(1.0088).colorama(-.00001).hue(.008).blend(src(o3).hue(.08), .05), [0,0,.5,1,1,1,1].smooth().fast(1.2))
+.out(o3)
+
+render(o3)

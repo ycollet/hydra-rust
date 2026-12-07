@@ -1,0 +1,22 @@
+s0.initCam()
+src(s0)
+  .invert(1)
+  .contrast(2)
+//desde aca empieza particulas
+ .modulate( shape(3,0.5,0.01)
+   .rotate(1)
+  .scale(() => Math.sin(time)*0.3)
+           //Particles Size
+  .repeat(() => Math.sin(time)*100)//Cantidad de particulas y tamano (0.1 0 100)
+  .modulateRotate(o0)
+  .scale(() => Math.sin(time)*0.5)
+  .modulate(noise(()=>a.fft[1],10))
+  .rotate(0.1, 0.9)
+  .modulateKaleid(voronoi(() => a.fft[0],1,10),() => Math.sin(time)*3)
+.scale(() => Math.sin(time)*0.5))
+.luma(0.1)
+.out(o1)
+
+render(o1)
+
+

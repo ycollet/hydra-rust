@@ -1,0 +1,33 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+shape(100,0.6,0.001)
+.add( // camada 1
+  osc(1000, 0.01, 1.4)
+)
+ .rotate(0, 0.1)
+.mult( // camada 2
+   osc(10, 0.1)
+   .modulate( osc(10).rotate(0, -0.1), 1 )
+)
+.color(1,0.3,10)
+.add( // camada 3
+  noise()
+)
+.modulate(
+  noise(2) .add( noise(6),0.3 )
+  , 1 )
+
+.scale( ()=>Math.sin(time/9)*3+4 )
+.rotate( ()=>time )
+
+.mult( shape(28,0.95,0.01) ) // máscara
+.scale(1,()=>innerHeight/innerWidth,1)
+
+.blend(
+  src(o0)
+  .scale(1.01)
+)
+
+.out()
+

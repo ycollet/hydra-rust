@@ -1,0 +1,6 @@
+//por glendab.sousa
+
+s0.initVideo("https://media.giphy.com/media/Z9nyDUIvUPNKg/giphy.mp4")
+src(s0).repeat(3.0,3.0, 0.3, 0.3).out(o0)
+gradient(10).mask(invert([0,1])).blend(o0).out(o1)
+render(o1)

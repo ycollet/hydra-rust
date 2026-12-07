@@ -1,0 +1,1 @@
+osc(60,0).luma(1.01).add(osc(36,0).luma(1.01).rotate(Math.PI/2)).diff(shape(4,0,1).mult(osc(1,2,300).diff(gradient(1)).kaleid(4).rotate(Math.PI/4).scale(.1)).scale(1,2/3)).modulateScale(osc(Math.PI*Math.E)).blend(o0,.975).out()

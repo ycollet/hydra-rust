@@ -1,0 +1,7 @@
+
+ 
+ noise(50,0.5).
+color(0,0,2).
+ pixelate(10,10).
+ rotate(100,0.2).
+ out()

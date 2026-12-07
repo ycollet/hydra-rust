@@ -1,0 +1,53 @@
+
+ 
+//FEEDBACKS -- MARIACHI
+
+osc(34,0.6,2).mult(shape(9)).out()
+src(o0).rotate(0.05).out()
+
+//FEEDBACK 1
+
+noise(3,0.1,2)
+.mult(shape([5,53,77].fast(7)))
+.colorama([0.62,0.9,0.22])
+.scale(()=>a.fft[0]*2)	
+.out(o1)
+
+src(o0)
+.modulate(o0,0.01)
+.blend(o1,0.1)
+.out()
+//FEEDBACKS 3
+
+osc(3,0.03,2)
+.mult(shape([33,26,8.1].fast(10)))
+.scale(()=>a.fft[0]*2)	
+.out(o1)
+
+src(o0)
+.modulateHue(src(o0).scale(1.02),3)
+.layer(src(o1)
+.luma(0.1,1e-6))
+.out()
+
+//FEEDBACKS 4
+
+osc(77,0.03,2)
+.mult(shape(4))
+.out(o1)
+
+src(o0)
+.modulateHue(src(o0)
+.scale(1.02),3)
+.blend(o1,0.01)
+.colorama(0.003)
+.out()
+
+//FEEBACK MARIACHI
+
+osc(77,0.3,24)
+.modulateKaleid(osc(27),34,2)
+.colorama([0.21,34,71])
+.modulateRotate(o3,()=>mouse.x)
+.scale(()=>a.fft[0]*2)
+.out()

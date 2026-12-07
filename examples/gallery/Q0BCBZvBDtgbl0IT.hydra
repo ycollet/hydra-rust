@@ -1,0 +1,15 @@
+setFunction({
+  name: 'myOsc',
+  type: 'src',
+  inputs: [
+    {
+      name: 'freq',
+      type: 'float',
+      default: 20
+    }
+    ],
+  glsl: `
+return vec4(sin((_st.x+time*vec3(0.1, -0.1, 0.1))*freq), 1.0);
+`})
+
+myOsc(2).out()

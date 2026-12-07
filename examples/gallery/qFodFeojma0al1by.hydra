@@ -1,0 +1,12 @@
+//flipper
+//chromaseer
+s0.initVideo("https://i.giphy.com/media/AZcYQr9FMKypW/giphy.mp4")
+osc(7.7,.07,777)
+.modulate(src(s0),1)
+.rotate(.7,.07)
+.saturate(.17)
+.add(osc(7.7,.07,0).color(0,0,5).rotate(.7,.07).saturate(()=>a.fft[1]*.77))
+.modulateScale(osc(.7,0.27,0),.77,.47)
+.layer(src(s0).modulateScale(osc(1.77,0.27,0),.77,.27).rotate(.7,.07).luma(.27,.37))
+.hue(()=>a.fft[0]*.077)
+.out(o0)

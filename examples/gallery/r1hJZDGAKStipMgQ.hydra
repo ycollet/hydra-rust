@@ -1,0 +1,6 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+osc(100,0.1,0.1).rotate(1,-0.25).scale(5,0.2,16,30).color(3,2,2).mask(voronoi(0.93,3,3)).out()

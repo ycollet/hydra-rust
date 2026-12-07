@@ -1,0 +1,2 @@
+
+noise(4,0).color(0.9,1,0.6).colorama(1).hue("time*0.3-_noise(vec3(st*4.0+0.01,0.0))*0.3").rotate(1,0.2).rotate("atan(st.y-0.5,st.x-0.5)").repeat(2,1).scale(2).rotate("atan(st.y-0.5,st.x-0.5)*4.0+length(st-0.5)*30.0*cos(time*0.5)+sin(st.x*50.0+time)*0.3").scale("dot(st-0.5,st-0.5)*2.0+0.3").out()

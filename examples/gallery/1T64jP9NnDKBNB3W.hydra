@@ -1,0 +1,17 @@
+//color_waves
+//@grnvh
+ 
+shape(99,.05)
+.color([1,0,0],[0,1,0],[0,0,1]).colorama()
+.repeatX(10)
+.scrollX(0,.01)
+ .scrollY(()=>Math.sin(time)/3)
+.diff(shape(99,.05)
+.color([1,0,0],[0,1,0],[0,0,1]).colorama()
+.repeatX(10)
+.scrollX(0,.01)
+ .scrollY(()=>Math.sin(time)/-3)
+.diff(o0))
+.add(shape(99,.005).mult(osc(10,1,1))
+     .scrollX(0,-.1))
+.out()

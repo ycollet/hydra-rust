@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Euthymia
+// by Rehab Hazgui
+// IG: rehabhazgui
+ 
+
+s0.initCam();
+src(s0).saturate(1.908).contrast(2.082).layer(src(o0).diff(shape(9.298, 4.201)
+.scale(2.026,0.039).color(1.101,3.071,1.847).scrollX(0.148)).scrollX(-0.001)).modulate(o0,-0.001)
+.out(o0);

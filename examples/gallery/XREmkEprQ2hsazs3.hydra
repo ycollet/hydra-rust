@@ -1,0 +1,8 @@
+
+ 
+ // Ángel Jara
+osc(4,0)
+.luma(()=> a.fft[0]*10)
+.pixelate(6,6)
+.colorama()
+.out()

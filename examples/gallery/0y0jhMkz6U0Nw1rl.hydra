@@ -1,0 +1,73 @@
+//hydrawater
+// e_e // @eerie_ear //@sebzabs
+s= ()=>
+solid()
+.add(
+shape(4,1.2)
+.scale(1.2,0.0125)
+)
+.add(
+shape(4,1.2)
+.scale(1.2,0.0125)
+.scrollX(0.1,0.07)
+)
+.add(
+shape(4,1.2)
+.scale(1.2,0.0125)
+.scrollY(-0.09,0.05)
+)
+.modulate(noise(3,0.16))
+.rotate(()=> time/20)
+.modulateScale(osc([4,2].fast(0.04).smooth(0.5),0.02))
+.repeat(6,6)
+.kaleid(0.4)
+.rotate(1.57)
+.scrollY(0.2,0.02)
+//
+sMult=()=>
+s().repeat(2,2).scrollX(0.1,0.01)
+par=()=>
+Math.sin(time/100)
+//
+n= ()=>
+  noise(2,0.0125)
+  	.diff(noise(2,0.02).scale(()=>par())
+  	.diff(noise(4,0.03).scale(()=>par()/1.75))
+  	.diff(noise(1,0.05).scale(()=>par()/0.25))
+         ).posterize(2,8).thresh(0.5)
+sq= ()=> n()
+//
+solid(1,1,1)
+.mask(solid()
+//   s())
+.diff(s().repeat(4,4).rotate(1.57))
+.diff(s().repeat(2,2).scale(0.5).rotate(()=>Math.random().smooth(0.9)))
+.diff(s().repeat(2,2).scale(0.25))
+.diff(sMult().repeat(2))
+.diff(sMult().rotate(()=>time/40))
+.diff(sMult().rotate(()=>time/23))
+// .invert()
+      )
+// .diff(sq())
+.blend(sq(),0.05)
+.mult((sq()).rotate(()=>time/20),0.35)
+// .diff(sq().scale(()=>time()/4))
+.blend(src(o0),0.2)
+.add(src(o0),0.2).scale(1.02)
+.color(0,0.4,0.45)
+.add(solid(0,[0.5,0.6].smooth(0.9).fast(0.05),[0.4,0.4].smooth(0.9).fast(0.05)),0.4)
+.rotate(()=>time/60*-1)
+.contrast(1.2)
+.mult(solid(),0.25)
+.out()
+//
+speed= 1
+
+
+
+
+
+
+
+
+//

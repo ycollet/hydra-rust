@@ -1,0 +1,7 @@
+src(o0)
+	.scale(0.223)
+	.layer(noise(0.83, 0.095)
+		.kaleid(2.776)
+		.modulate(src(o0), 2.59))
+	.scale(0.245)
+	.out(o0);

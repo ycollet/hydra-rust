@@ -1,0 +1,17 @@
+(async() => {
+    // var upAndDown = math.sin(time / 1.845);
+var value = 17.696;
+
+osc(10, 0.2, 5)
+	.rotate(6.14)
+	.color(1, 1, 5)
+	.diff(osc(100, 0.1, 0))
+	.diff(shape(100, 0.5, 0.01))
+	.diff(shape(value, 0.1, 0.01)
+		.rotate(3.14))
+	.diff(shape(value-12, 0.5, 0.01)
+		.color(0.5, 1, 1)
+		.rotate(({time}) => Math.sin(time)))
+	.sub(osc(100, 0.1, 0.5))
+	.out();
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Monochrome Memoar
+// by SANTIAGO OYOLA OYOLA 
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+voronoi(50,1).add(gradient(12,10))
+  .out()

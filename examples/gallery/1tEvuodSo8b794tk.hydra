@@ -1,0 +1,10 @@
+
+ 
+s0.initImage("https://d2w9rnfcy7mm78.cloudfront.net/43511077/original_297f6441d32a7bb58a01454f86d4d982.png?1770781816?bc=0")
+
+src(o0)
+  .scale(1.015)
+  .rotate(0.02)
+  .hue(0.01)
+  .layer(src(s0).scale(0.5).luma(0.5, 0.05))   // solo las zonas claras se estampan
+  .out(o0)

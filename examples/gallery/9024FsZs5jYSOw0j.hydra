@@ -1,0 +1,15 @@
+s0.initScreen()
+
+osc(1,1,0.1,1)
+//.diff(gradient())
+.blend(src(s0).scale(0.8))
+.rotate(1,0.1)
+.mask(shape(4,[0.1,1].smooth().fast(0.1),0.1))
+.out()
+
+
+
+
+
+
+

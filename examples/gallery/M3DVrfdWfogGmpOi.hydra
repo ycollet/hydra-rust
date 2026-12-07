@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Mahalia H-R
+// IG: @mm_hr_
+
+noise(666).
+color(0.3, 0, 0.7).
+add(osc(1.5, 1, 0.2).
+   color(04, 0.4, 0.4).
+   kaleid(6)).
+mask(shape(3).
+    repeat(10, 10)).
+out()
+// trabajo de pablo y sebastian

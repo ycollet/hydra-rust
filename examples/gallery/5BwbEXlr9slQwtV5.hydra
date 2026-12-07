@@ -1,0 +1,26 @@
+//by Ritchse, remake of "Wild Seas" by Moses Hamilton
+window.wr = innerHeight/innerWidth
+window.star = (s,v,smooth)=> 
+	solid(1,1,1).mask(shape(1,-1,smooth).rotate(Math.PI/8*7).kaleid(v).rotate(Math.PI*(v/2)).scale(s,wr))
+solid(.05,.12,.35)
+	.add(noise(4,.01).luma(.02),-.12)
+	.add(voronoi(128,0).scale(1,wr).thresh(.8),.8)
+	.add(
+  		osc(128,0).color(.5,.2,1).add(osc(128,0).scrollX(.01),.6)
+  		.mult(noise(3,0).luma(.02))
+  		.modulateRotate(noise(2,0),1)
+  		.modulate(src(o0).scale(1.02),.02).colorama(.02)
+  	,.8)
+	.add(star(.06,8,1).modulateRepeat(noise(5,0),2,4,.5),.9)
+.out()
+
+
+fps=10
+
+
+
+
+
+
+
+ 

@@ -1,0 +1,26 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//filet mignon
+// AFALFL
+// instagram/a_f_alfl 
+
+
+
+
+let halo = shape(100, 0.6, 0.3)
+  .color(1, 0.4, 0)
+  .modulate(osc(8, 0.1, 0.3))
+  .luma(0.3)
+  .brightness(0.3)
+
+let planeta = shape(100, 0.03, 0.9)   // más pequeño (antes 0.05)
+  .color(0.2, 0.8, 1)
+  .brightness(0.3)                   // menos brillo (antes 0.8)
+  .scrollX(() => 0.4 * Math.sin(time * 1.1))
+  .scrollY(() => 0.4 * Math.cos(time * 1.1))
+  .rotate(() => time * 1.1)
+
+
+halo
+
+  .add(planeta, 1)
+  .out()

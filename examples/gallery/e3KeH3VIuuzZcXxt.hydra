@@ -1,0 +1,27 @@
+p5 = new P5({
+	mode: 'WEBGL'
+})
+p5.hide()
+s0.init({
+	src: p5.canvas
+})
+p5.draw = () => {
+	p5.background(255, 255, 255);
+	for (i = 0; i < 10; i++) {
+		p5.rotateX(p5.frameCount / 10);
+		p5.rotateY(p5.frameCount / 20);
+		p5.rotateZ(p5.frameCount / 30);
+		p5.fill(i, i);
+		p5.sphere(40 + i);
+		p5noStroke();
+		for (j = 0; j < 16; j++) {
+			p5.fill(j, j + 16);
+		}
+		p5.translate(i, i, i);
+		p5.scale(1.125);
+	}
+}
+src(s0)
+	.rotate(5, 5)
+	.scale(2, 2)
+	.out()

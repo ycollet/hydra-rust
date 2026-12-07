@@ -1,0 +1,42 @@
+// FORZADO DE AUDIO MULTI-MÉTODO
+hush()
+
+// Intentar inicializar el audio de tres formas distintas
+const initAudio = () => {
+  try {
+    // Método 1: Estándar moderno
+    a.init({ bitrate: 2048, windowSize: 512 })
+    a.setScale(50)
+    a.setSmooth(0.7)
+    console.log("Audio iniciado con éxito")
+  } catch (e) {
+    try {
+      // Método 2: Versiones antiguas
+      s0.initAudio()
+      console.log("Audio iniciado con s0")
+    } catch (err) {
+      console.log("El navegador aún bloquea el audio. ¡Haz clic en la pantalla!")
+    }
+  }
+}
+
+// Llamar a la función al ejecutar
+initAudio()
+
+// VISUAL: Oscilaciones de Cristal Roto Hiper-Sensibles
+osc(20, 0.01, 1.1)
+  .kaleid(5)
+  // Oscilación por sonido (con protección por si falla el audio)
+  .scrollX(0, () => (window.a && a.fft) ? a.fft[0] * 2 : 0)
+  .scrollY(0, () => (window.a && a.fft) ? a.fft[1] * -2 : 0)
+  .color(0.5, 0.2, 1)
+  // Modulación de frecuencia (las ondas vibran con el micro)
+  .modulateScale(osc(() => 10 + (window.a && a.fft ? a.fft[0] * 80 : 0), 0.1), 0.4)
+  .modulate(noise(3, 0.05).contrast(3), () => (window.a && a.fft) ? a.fft[0] * 5 : 0.5)
+  .pixelate(250, 250)
+  .colorama(() => (window.a && a.fft) ? a.fft[3] * 0.2 : 0.01)
+  .blend(src(o0).scale(1.01).rotate(0.002), 0.95)
+  .out(o0)
+
+// Si el audio funciona, muestra las barras
+if(window.a) a.show()

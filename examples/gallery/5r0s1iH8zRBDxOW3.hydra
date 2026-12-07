@@ -1,0 +1,31 @@
+// lofi hacker visual by bundy / @hpunq
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-blend.js")
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/all.js")
+await loadScript ("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-convolutions.js")
+
+starPat = "https://raw.githubusercontent.com/hpunq/viz/main/soft-star-correct.png"
+//tiling this pattern gives a glitchy pixel effect
+
+s0.initCam()
+s1.initImage(starPat)
+
+const hacker = src(s0)
+  .saturate(0) 
+  .pixelate(60,35)
+  .contrast(1.3) // change to suit lighting
+  .hardMix(src(s1)
+           .color(0,1,0)
+           .repeat(60,35) // repeat has to match pixelate
+           )
+  .modulateScale(src(o0), [0, 0, .2 , 0]) // adds glitchiness, but you can
+  .modulate(src(o0), [.01, .01, .02, .01]) // comment out these lines for a cleaner viz
+  .hue(.015)
+  .blend(whitenoise(.1, 0.001), .1) // adding a lil grain
+  .saturate(.8)
+  .out(o0)
+
+lineBlur(o0)
+  .out(o1)
+
+render(o1) // render o0 to view without blur

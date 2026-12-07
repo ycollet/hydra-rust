@@ -1,0 +1,28 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// port
+// by Marianne Teixido
+// https://marianneteixido.github.io/
+
+
+
+// moire
+osc(300, 0, 1)
+	.kaleid(99)
+	.mask(shape(99, 1, 0.3))
+	.scrollX(() => b)
+	.scrollY(() => a)
+	.color(1, 0, 5.386)
+	.scrollX(() => b * 0.1)
+	.scrollY(() => a * 0.1)
+	.rotate(0, 0.2)
+	.color(1, 0, 1)
+	.blend(osc(300, 0, 1)
+		.kaleid(99)
+		.mask(shape(99, 1, 0.3))
+		.scrollX(() => -b)
+		.scrollY(() => -a)
+		.rotate(0, -0.6)
+		.color(1, 1, 0))
+	.out(o0);
+// Blend with another oscillating layer
+render(o0);

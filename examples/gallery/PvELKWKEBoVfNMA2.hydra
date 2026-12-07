@@ -1,0 +1,32 @@
+
+
+
+solid(0).out(o0)
+render(o0)
+
+solid(0).out(o1)
+render(o1)
+
+
+
+
+
+
+
+
+
+
+osc(10, 0.1).out(o0)
+
+
+shape(2)
+  .blend(o0)
+  .modulateScale(o0)
+  .out(o1)
+
+
+
+
+
+
+

@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+shape(99, 0.5, 0)
+  .mult(noise(2, 0).color(
+    () => Math.abs(Math.cos(time * 0.7) * 8), 
+    () => Math.abs(Math.sin(time * 1.1) * 8), 
+    () => Math.abs(Math.sin(time * 1.3) * 8)
+  ).kaleid(100))
+  .modulate(osc(8), () => Math.sin(time) * 0.9, () => Math.cos(time) * 4)
+  .pixelate(48, 27) 
+  .out(o0)
+
+render(o0)

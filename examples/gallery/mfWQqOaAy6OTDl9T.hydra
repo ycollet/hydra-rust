@@ -1,0 +1,24 @@
+// Mouse Interactivity by Ritchse
+//These functions come from the Antlia library: https://github.com/ritchse/hydra-antlia/
+//Interact
+//MOUSE
+//const : Tweak these to whatever values fit your screen
+window.mouseXOffset = -.0135
+window.mouseYOffset = -.0253
+//vars : you'll have to ()=> it to use it.
+window.click = 0;
+//adding Listeners
+window.document.body.addEventListener('mousedown', function(){ click = 1; }, true);
+window.document.body.addEventListener('mouseup', function(){ click = 0 }, true);
+//funcs : you won't have to ()=> them, unless you want to operate with them
+window.mouseX = () => ((-mouse.x/window.innerWidth)+.5+mouseXOffset);
+window.mouseY = () => ((-mouse.y/window.innerHeight)+.5+mouseYOffset);
+//
+solid()
+	.layer(shape(64,.01,.005).scroll(mouseX,mouseY).brightness(()=>-1+click).luma())
+	.add(src(o0),1)
+	.out()
+
+//if it doesn't work at opening, try doing this:
+//hush()
+//and then evaluate the code above again

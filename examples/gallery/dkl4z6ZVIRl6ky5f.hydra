@@ -1,0 +1,30 @@
+// 1. On active le MIDI dans Hydra (indispensable pour créer 'midi')
+await midi.start()
+
+// 2. On crée des variables qui vont réagir aux canaux 1 et 2 de Strudel
+let melIntensity = 0
+let drumIntensity = 0
+
+// On écoute le canal 1 (ta mélodie)
+midi.channel(1).on('note', (v) => {
+  melIntensity = 1
+})
+
+// On écoute le canal 2 (tes drums)
+midi.channel(2).on('note', (v) => {
+  drumIntensity = 1
+})
+
+// 3. Ton code visuel Hydra qui utilise ces variables
+osc(10, 0.05, 1.5)
+  .color(0.98, 0.82, 0.73)
+  .rotate(() => melIntensity * 0.5) // La rotation s'active sur la mélodie
+  .scale(() => 1 + drumIntensity * 0.3) // Le zoom pulse avec tes drums
+  .pixelate(40, 40)
+  .out()
+
+// Boucle d'animation pour faire redescendre l'intensité doucement (effet "smooth")
+update = () => {
+  melIntensity *= 0.9
+  drumIntensity *= 0.8
+}

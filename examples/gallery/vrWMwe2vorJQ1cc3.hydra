@@ -1,0 +1,6 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(20,.2,1).rotate(10,1).kaleid(99).repeat(3,3,.2,.4).pixelate(100,90).rotate(10,.2)
+.hue(.3).contrast(1.5).kalied(3).out()

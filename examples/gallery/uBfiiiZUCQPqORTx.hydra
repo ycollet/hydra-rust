@@ -1,0 +1,15 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(20,.2,.6)
+.rotate()
+.kaleid()
+.hue()
+.color(2,.3,.004)
+.out()
+
+s0.initCam()
+src(s0)
+.kaleid(3)
+.hue(() => mouse.x / 2000)
+.out()

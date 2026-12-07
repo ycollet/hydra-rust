@@ -1,0 +1,10 @@
+//Buer
+//ig: @ignacio.franco.92
+
+osc(200,0.001).kaleid(800).thresh()
+.modulate(osc(1,0.003).rotate(60))
+.modulate(noise(1,0.003).rotate(300,0.003))
+.color(0.65,0.4,0.1)
+.rotate(180,0.002)
+.modulateScale(osc(-4,0.002))
+  .out()

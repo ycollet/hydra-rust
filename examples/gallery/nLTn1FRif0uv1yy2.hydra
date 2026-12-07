@@ -1,0 +1,39 @@
+// JPG
+// by Clara
+// who is very into the concept of what we consider 'retro'
+// twitter.com/clarabellum
+
+s0.initImage('https://i.imgur.com/qDDMAZv.jpg') // Windows 95 is a vibe.
+
+// Red channel
+src(s0).r()
+.add(
+  noise(400, 3).thresh(0.3, 0)
+, 0.1)
+.mult(
+	solid(1, 0, 0)
+).out(o0)
+
+// Green channel
+src(s0).g()
+.pixelate([100, 110, 115, 120].fast(8), [95, 100, 110].fast(5))
+.mult(
+	solid(0, 1, 0)
+).out(o1)
+
+// Blue channel
+src(s0).b()
+.modulate(src(o0), 0.1)
+.pixelate([80, 70, 90], [100, 85])
+.mult(noise(400, 3).thresh(0.3, 0), 0.1)
+.mult(
+	solid(0, 0, 1)
+)
+.out(o2)
+
+src(o0)
+.add(src(o1), 1)
+.add(src(o2), 1.15)
+.out(o3)
+
+render(o3)

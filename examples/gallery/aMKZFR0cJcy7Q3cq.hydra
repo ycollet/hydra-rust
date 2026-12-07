@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(1,2,255).blend(o0).out(o1)
+
+osc(2.5, 2, 222).out(o0)
+
+render(o1)
+

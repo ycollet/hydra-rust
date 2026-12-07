@@ -1,0 +1,10 @@
+//Balderas Vargas Yazmin
+voronoi(25,0)
+.modulateScrollX(osc(4),4,78)
+osc(88,.2, 0)
+.color(237,67,2)
+.out(o0)
+shape()
+.scale(0.5)
+.blend(osc(13,0.5,5))
+.out()

@@ -1,0 +1,5 @@
+
+ 
+ // diego
+
+osc(20,3,1444).colorama([0,25,15]).modulate(noise(),[0.2,10,0.2,500,35].fast(7)).out()

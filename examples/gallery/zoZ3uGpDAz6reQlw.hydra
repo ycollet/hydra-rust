@@ -1,0 +1,7 @@
+noise(0.11,).color(-4.0,1.0,0.6).colorama().rotate(-1.72,0.1)
+.blend(noise(0.1).color(0,-1.0,1.0))
+.colorama()
+.brightness(0.1).kaleid(13)
+.brightness(0.1)
+  .sub(o0).rotate(1.72)
+ .out(o0)

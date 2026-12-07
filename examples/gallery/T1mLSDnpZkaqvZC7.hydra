@@ -1,0 +1,1 @@
+noise(4, 0.2).color([3,2,1].smooth(),[2,3,4].smooth(),[0,2,1].smooth()).posterize(4).pixelate(100,100).out(o0)

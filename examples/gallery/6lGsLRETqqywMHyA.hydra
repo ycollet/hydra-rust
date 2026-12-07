@@ -1,0 +1,7 @@
+
+osc(30,0.1,0).kaleid(100).out(o2)
+src(o2).modulate(src(o2).mult(o2)).out(o1)
+
+
+osc(30,0.1,2).kaleid(100).out(o3)
+src(o3).colorama(-0.2).modulate(src(o3).colorama(-0.2)).mult(o1).out()

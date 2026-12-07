@@ -1,0 +1,3 @@
+voronoi(10,1,5).color(1,2,4,1)
+.diff(voronoi(2,1,5).color(1,3,0,1))
+.out();

@@ -1,0 +1,14 @@
+(async() => {
+    
+ 
+ osc(30,0.1,3)
+.modulate(osc(2,0.2,3) )
+.color(1,0.1,2)
+.contrast(8)
+.kaleid(20)
+.mult(osc(60,0.1) ) 
+  .out()
+
+
+
+})().catch(err=>log(err.message,"log-error"))

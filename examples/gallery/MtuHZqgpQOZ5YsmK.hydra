@@ -1,0 +1,1 @@
+osc(15,1/16,300).diff(gradient(1)).kaleid(99).luma().modulateScale(shape(99,0,1).modulatePixelate(osc(30,1/8).kaleid(99).luma()).colorama(3).thresh()).out()

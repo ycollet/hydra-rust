@@ -1,0 +1,9 @@
+// @holofrenia
+
+osc(25,-0.1,0.5).kaleid(50).color(20,13,3).pixelate(40,20).out(o3)
+noise( ({time}) => Math.sin(time/10)*5 , ({time}) => Math.sin(time/2)/50 ).kaleid(3,5).color(10,0,3).pixelate(30,20)
+.diff(o2).diff(o3).mult(o3).out(o0)
+shape(25,2,10).color(1,1,0).diff(o0).blend(o2).mult(o3).out(o1)
+gradient([1,2,4]).blend(o1).blend(o2).out(o2)
+
+render(o0)

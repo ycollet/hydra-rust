@@ -1,0 +1,25 @@
+A = window.innerHeight/window.innerWidth
+s1.initImage("https://live.staticflickr.com/4141/4929557626_4d95b2e3f3_o.jpg")
+R= .05
+
+src(s1).rotate(()=>time/20).scale(2,A,1).modulateRotate(src(s1).scrollX(0,.01),.25)
+
+//.modulate(noise(10),[.01,.10].ease('sin').fast(.125))
+  .out(o1)
+
+
+
+src(s1).rotate(()=>-time/20)
+.mult(shape(4)
+.modulateScale(src(o1),.1).scale(1.5,A,1))
+.out(o2)
+
+src(o1)
+.layer(shape(300,.1).luma().invert().repeat(20,20*A).scrollY(-.06))
+.layer(src(o2).luma(.2).color(1,.2,.3))
+.mult(shape(4,.99).repeat(4,4*A).scrollY(-.06))
+
+.out()
+
+render(o0)
+

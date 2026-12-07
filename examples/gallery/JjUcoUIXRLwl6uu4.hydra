@@ -1,0 +1,17 @@
+//flor de fuego
+
+pattern = () => osc(100).diff(osc(20).rotate(0.3))
+
+pattern()
+.modulate(noise(2))
+.thresh()
+.diff(pattern().scale(0.97).modulate(noise(2)).thresh())
+.luma(0.5)
+.color(1,1,0)
+.add(pattern().thresh().color(0,0,1))
+.modulateScale(osc(10),0.5)
+.add(pattern().modulate(osc(3).rotate(11)).thresh().color(1,0,0))
+.add(pattern().thresh().modulate(noise(1)).rotate(0.2).color(1,0,1))
+.modulate(noise(1))
+.blend(src(o0).scrollX(-0.001),0.5)
+.out()

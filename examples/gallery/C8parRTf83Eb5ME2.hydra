@@ -1,0 +1,7 @@
+
+//Robert B. Lisek
+
+src(o0).modulateScale(noise(1,0.07),0.09999).modulateScale(noise(1,0.07),-0.19999)
+.rotate(0.02,0.001)
+  .out(o0)
+

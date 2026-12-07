@@ -1,0 +1,14 @@
+
+ 
+ // jenny
+
+noise(1,2)
+.rotate(-1,1,2,4).mask(noise (9))
+.colorama(0.01).contrast()
+.modulateScale(o0)
+.modulateScale(o0,40).luma(0.01).blend(o0)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.out(o0)
+speed=0.5

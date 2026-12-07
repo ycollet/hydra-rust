@@ -1,0 +1,32 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(9,0.5,2.0).modulateRotate(shape(1,0.0).modulateRotate(shape(300,0.05,3).scale(0.2).scrollX(0.5).scrollY(0.25).kaleid(999).scale(4.0),()=>Math.sin(time*0.3)*200.0)).color(1,0.9,0.3).hue(()=>time*0.3).color(3,0.9).hue(()=>time*0.4).modulateKaleid(shape(3),3.0).modulateScale(shape(3).scrollX(0.3)).modulateRotate(noise(5,1),2).modulateScale(noise(1),2.0). out(o0) 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

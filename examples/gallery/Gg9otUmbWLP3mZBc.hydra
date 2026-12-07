@@ -1,0 +1,3 @@
+//combina distintos comportamientos para lograr crear una textura unica.
+//combines different behaviors to create a unique texture.
+osc(9,0.0001,0.5).rotate(5,0.5).scale(0.5).repeatY(10,1).pixelate(6.8).kaleid(0.50).scroll(10).out()

@@ -1,0 +1,5 @@
+s0.initCam() //use webcam
+osc(40,.5,.7) //freq, speed, color
+  .rotate(0, .7) //offset, speed
+  .modulate(src(s0))
+  .out()

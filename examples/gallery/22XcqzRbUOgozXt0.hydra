@@ -1,0 +1,21 @@
+a.setSmooth(.7)
+
+osc(50,0.1,1)
+	.rotate(0.1, 0.05)
+	.color(()=>a.fft[0],.5,({time}) => Math.sin(time/4))
+	.modulate(noise(3),()=>a.fft[0]*0.4)
+	.modulate(
+  		osc(({time}) => Math.sin(time/10)*.1,0.1,1)
+  		.rotate(0.2, 0.07)
+  	)
+  	.luma(()=>a.fft[0]*0.2,0)
+	.blend(
+  		shape(4)
+  		.sub(shape(4).scale(.85))
+  		.add(shape(4).scale(.6).sub(shape(4).scale(.45)).rotate(0,-.2))
+		.scale(1.5)
+  		.modulate(noise(()=>a.fft[0]*.1))
+  		.rotate(0,0.1)
+  		.scale(({time}) => Math.sin(time/10)*.4	+1)
+  	,({time}) => Math.sin(time/20)*.8+.1)
+.out()

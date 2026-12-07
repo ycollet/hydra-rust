@@ -1,0 +1,7 @@
+osc()
+	.diff(o0)
+	.add(o0)
+	.kaleid()
+	.diff(o0)
+	.color(1.46, 0.154, 11.235)
+	.out(o0);

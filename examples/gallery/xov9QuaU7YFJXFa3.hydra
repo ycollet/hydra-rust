@@ -1,0 +1,8 @@
+
+ 
+osc(20, 0.1, 1)
+  .modulateScale(osc(3), 0.5)
+  .colorama(2)
+  .modulatePixelate(noise(5, 0.1), 50)
+  .mult(osc(10, 0.05, 0.5).rotate(1, 0.2))
+  .out(o0);

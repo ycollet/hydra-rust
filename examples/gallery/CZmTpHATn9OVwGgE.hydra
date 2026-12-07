@@ -1,0 +1,27 @@
+(async() => {
+    //Space
+//@carltesta
+//http://carltesta.net
+
+setResolution(window.screen.width*2,window.screen.height*2);
+
+var rate = 0.05;
+noise(1000)
+  .luma(0.9,0.1)
+.out(o3)
+//Sun
+  shape(100,0.14,0.1).color(0,1,0,0)
+  .add(shape(100,0.16,0.11).color(1,0,0))
+  .add(shape(100,0.14,0.1).color(1,0.8,0,0.2),1).scrollX(-0.3,0.1*rate).scrollY(0.3,0.2*rate)
+.out(o2)
+//Blue Star
+ shape(100,0.035,0.1).color(0,1,0,1)
+  .add(shape(100,0.035,0.12).color(1,0,1))
+  .add(shape(100,0.035,0.1).color(0,0.9,0.5)).scrollX(0.2,0.2*rate).scrollY(-0.1,0.13*rate)
+.out(o1)
+src(o3).add(src(o2),1).add(src(o1),1)
+.scale(1.45)
+.out(o0)
+
+
+})().catch(err=>log(err.message,"log-error"))

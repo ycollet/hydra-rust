@@ -1,0 +1,8 @@
+s0.initVideo("https://static.videezy.com/system/resources/previews/000/045/105/original/stockfootage0685.mp4")
+s1.initImage("https://s31.third.earth/tichus-holnet/tichus-holnet/2023.9.15..16.01.53-Screenshot%202023-09-15%20at%2017.59.13.png")
+
+src(o0)
+src(s0)
+	.mult(src(s1)
+		.scale(.94))
+	.out(o0)

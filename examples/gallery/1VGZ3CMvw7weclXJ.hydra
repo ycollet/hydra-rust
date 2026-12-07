@@ -1,0 +1,18 @@
+//_king_grump_
+//WIZARDWAYS
+
+
+speed=0.8
+
+osc(5)
+	.modulateScale(osc(4), 2, .3)
+	.colorama([.0005, .02].smooth())
+	.modulateScale(osc(5, 0.1), 2, .7)
+	.posterize(5, .75)
+	.modulateKaleid(osc(2), 2)
+	.mult(voronoi(1, .3, .3), 1)
+	.modulatePixelate(osc(15),8, [500, 1000, 250].smooth())
+	.modulate(osc(2), 0.3)
+	.diff(osc(2), .5)
+
+.out(o0)

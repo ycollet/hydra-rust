@@ -1,0 +1,27 @@
+// Configuración de ritmo a 115 BPM exactos
+const bpm = 115;
+const pulse = time * (bpm / 60);
+
+// Generador de pulso para el bombo y golpes secos
+const kick = () => Math.pow(Math.sin(pulse * Math.PI), 6);
+
+// Creamos una textura base con ruido y ondas para que los bloques varíen de tamaño
+noise(25, 0.15)
+  .modulate(osc(8, 0.1).rotate(Math.PI / 4), () => 0.2 + kick() * 0.4)
+  
+  // Transformamos la textura en una grilla de cuadrados estilo píxel gigante (8 bits)
+  .pixelate(16, 16)
+  
+  // Asignamos colores distintos e intensos a cada canal, reaccionando al pulso y al tiempo
+  .color(
+    () => 0.2 + kick() * 0.8 + Math.sin(pulse * 0.5) * 0.3,  // Canal Rojo (golpes fuertes)
+    () => 0.1 + Math.cos(pulse * 0.75) * 0.6,                 // Canal Verde (texturas medias)
+    () => 0.4 + Math.sin(pulse * 0.25) * 0.5                  // Canal Azul (atmósfera)
+  )
+  
+  // Efecto de parpadeo y zoom rítmico que acompaña el beat industrial
+  .modulateScale(osc(2), () => 0.05 + kick() * 0.2)
+  
+  // Contraste duro para que parezca una pantalla de píxeles reales (sin grises medios)
+  .thresh(0.45, 0.05)
+  .out()

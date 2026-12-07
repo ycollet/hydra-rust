@@ -1,0 +1,17 @@
+//"Oscillating Fractal"
+//Cam Mansanarez
+//@noir_mak
+
+s1.initVideo("https://videos.pexels.com/video-files/8303104/8303104-sd_640_360_24fps.mp4")
+gradient(1)
+.colorama(0.3)
+.colorama(0.8)
+.colorama(0.1)
+
+.modulate(noise(1,()=>a.fft[3]))
+.mult(src(s1)
+     .scale(
+  		()=>a.fft[0]), 
+  		0.85)
+.add(gradient(3),0.25)
+.out()

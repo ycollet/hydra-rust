@@ -1,0 +1,19 @@
+//by Andrei Slach
+
+////// Modified by @wispeh_
+
+//twitter: @HypnagogiaTV
+
+//instagram: @hypnagogic_states
+
+
+
+osc(15,4,1.1)
+.modulate(o0).blend(o0,1).scale(1.02).brightness(0.026).out(o1)
+
+shape(9,0.052, 0)
+.repeat(5).color(2.9,0.695,0.3)
+.scale(()=>Math.sin(time)).pixelate(66,66.6).rotate(1,0.2).kaleid(2).scale(0.99).modulateScale(o1,()=>Math.cos(time)).rotate(0.03).blend(o0,1.1)
+.diff(o1,1).brightness(-0.01).contrast(1.02).saturate(1.02).hue(0.01).modulateScale(noise(3,0.3).pixelate(9,18),-0.08).rotate(0.001).scale(1.04).out(o0)
+
+

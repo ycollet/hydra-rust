@@ -1,0 +1,6 @@
+(async() => {
+    
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(8,0.10,4).kaleid(3).rotate(1,2).repeat(3).pixelate(1000).add(noise(9)).out()
+})().catch(err=>log(err.message,"log-error"))

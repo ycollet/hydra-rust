@@ -1,0 +1,24 @@
+// Party Set 1
+// by Lupita Quispe
+// twitter: @LabBonsai
+ 
+
+//s0.initScreen()
+
+src(s0)
+.modulate(o0,0.3).mult(s0).modulate(noise(0,0.9,0.6).rotate(0.2,0.09))
+
+.out(o0)
+
+s1.initCam()
+src(s1)
+.modulateRotate(o1)
+.add(o0)
+.modulateScale(o0,0.7)
+.out(o1)
+
+noise(9,0.5).diff(noise(2,0.7,0.4).diff(s0).diff(voronoi(90,0.7).luma(0.8))).diff(s1).rotate(0,0.5).modulatePixelate(o0)
+.out(o2)
+
+
+render()

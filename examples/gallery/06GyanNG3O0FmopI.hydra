@@ -1,0 +1,9 @@
+pi=Math.PI
+random=Math.random()
+speed=1/pi*2*random
+fps=30*random
+frame=100*random
+time=random
+linear=200*random
+smooth=10*random
+shape(2,0.01,0.05).modulate(noise([0,2].smooth())).mult(osc(10,0.5,300).diff(gradient(1)).diff(solid([0,0,0,0,1,1,1,1].smooth(),[0,0,1,1,0,0,1,1].smooth(),[0,1,0,1,0,1,0,1].smooth())).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).invert([0,1].smooth().fast(pi))).modulate(shape([3,7].smooth(),[0,1].smooth(),[1,0].smooth()).colorama([0,10].smooth().fast(1/128))).modulate(voronoi([0,3].smooth().fast(1/128))).modulateRepeat(osc(1).scroll(()=>Math.cos(time),()=>Math.sin(time)),()=>Math.cos(time),()=>Math.sin(time)).rotate(()=>Math.sin(time/pi)).modulateScale(osc([0,5].smooth().fast(1/32))).scale(()=>Math.cos(time/pi)).out()

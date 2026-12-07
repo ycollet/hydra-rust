@@ -1,0 +1,62 @@
+// .___        __  .__  _____            .___       
+// |   | _____/  |_|__|/ ____\____     __| _/____   
+// |   |/    \   __\  \   __\\__  \   / __ |\__  \  
+// |   |   |  \  | |  ||  |   / __ \_/ /_/ | / __ \_
+// |___|___|  /__| |__||__|  (____  /\____ |(____  /
+//          \/                    \/      \/     \/ 
+
+// Kadallah (A9C-388) - kadallah.com
+
+
+solid(1,1,1)
+	//color
+// 	.brightness(.5)
+
+	//lines
+	.layer(osc(50, .05)
+       	.thresh(.9, 0)
+        .modulateScale(osc(5, .5), .1)
+  		.rotate(.5, 0)
+        .luma()
+        .color(1,0,0)
+  	)
+	.layer(osc(50, .05)
+       	.thresh(.99, 0)
+        .modulateScale(osc(5, .5), .1)
+  		.rotate(-.5, 0)
+        .luma()
+        .color(0,1,0).brightness(-.3)
+
+  	)
+
+	//kaleid
+	.kaleid(3).kaleid(8)
+
+	.repeat(4, 4)
+
+	.layer(o1)
+
+	.scale(1,1,()=>window.innerWidth/window.innerHeight)
+	.out(o0)
+
+osc(100, .01)
+	.thresh(.9, 0)
+//         .modulateScale(osc(5, .5), 1)
+  	.rotate(.5, 0)
+    .luma()
+// 	.invert()
+	.color(0,0,0).brightness(-.3)
+	.layer(osc(50, 0)
+         .thresh(.99, 0)
+//         .modulateScale(osc(5, .5), 1)
+  		.rotate(-.5, 0)
+        .luma()
+//         .invert()
+        .color(1,0,0)
+  	)
+	.rotate(1, .1)
+	.kaleid(3).kaleid(8)
+	.out(o1)
+
+
+

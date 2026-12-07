@@ -1,0 +1,84 @@
+const width = window.innerWidth;
+const height = window.innerHeight;
+var a = 900;
+var b = 1600;
+let w = width / b;
+let h = height / a;
+
+delta = (l, m) => gradient(l)
+	.diff(solid("st.x", "st.y", () => Math.sin(time * m)))
+
+synth = (i, j, k, l, m) => osc(i, j, k)
+	.diff(delta(l, m))
+
+function form(f, g, i, j, k, l, m, n) {
+	if (n % 2 === 1) {
+		return shape(n, "st.y+st.y", f)
+			.mult(synth(i, j, k, l, m)
+				.kaleid(n)
+				.rotate(Math.PI / 2))
+			.scale(1 / 2 + f)
+			.rotate(1 / 10, 1 / 10)
+			.scale(g);
+	} else if (n % 2 === 0) {
+		if (n % 4 === 0) {
+			return shape(n, "st.y+st.y", f)
+				.mult(synth(i, j, k, l, m)
+					.kaleid(n)
+					.rotate(Math.PI / n))
+				.scale(1 / 2 + f)
+				.rotate(1 / 10, 1 / 10)
+				.scale(g);
+		} else {
+			return shape(n, "st.y+st.y", f)
+				.mult(synth(i, j, k, l, m)
+					.kaleid(n)
+					.rotate(Math.PI / (n / 2)))
+				.scale(1 / 2 + f)
+				.rotate(1 / 10, 1 / 10)
+				.scale(g);
+		}
+	}
+}
+
+function axis(f, g, h, i, j, k, l, m, n, o, v, w) {
+	if (v === "x0") {
+		return form(f, g, i, j, k, l, m, n)
+			.scrollX(() => (time / o))
+			.scale("st.x+st.x")
+			.scale(h, width / height, w);
+	} else if (v === "x1") {
+		return form(f, g, i, j, k, l, m, n)
+			.scrollX(() => (time / o))
+			.scale("st.x*st.x")
+			.scale(h, width / height, w);
+	} else if (v === "y0") {
+		return form(f, g, i, j, k, l, m, n)
+			.scrollY(() => (time / o))
+			.scale("st.y+st.y")
+			.scale(h, width / height, w);
+	} else if (v === "y1") {
+		return form(f, g, i, j, k, l, m, n)
+			.scrollY(() => (time / o))
+			.scale("st.y*st.y")
+			.scale(h, width / height, w);
+	} else if (v === "z0") {
+		return form(f, g, i, j, k, l, m, n)
+			.scroll(() => (time / o), () => (time / o))
+			.scale("st.x+st.y")
+			.scale(h, width / height, w);
+	} else if (v === "z1") {
+		return form(f, g, i, j, k, l, m, n)
+			.scroll(() => (time / o), () => (time / o))
+			.scale("st.x*st.y")
+			.scale(h, width / height, w);
+	};
+};
+
+axis(1 / 4, 1 / 2, a, 15, 1 / 16, 300, 1 / 2, 1, 4, 10, "y1", b)
+	.scale(1 / 500)
+	.diff(gradient(2)
+		.luma())
+	.modulateScale(osc(Math.PI + Math.E))
+	.blend(o0, 9 / 10)
+	.out()

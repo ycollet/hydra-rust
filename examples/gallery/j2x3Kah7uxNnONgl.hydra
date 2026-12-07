@@ -1,0 +1,17 @@
+//barrido cerebral
+// ig: Lupa_the_cyberspace_plant
+
+ 
+osc(2,0.2)
+  .luma()
+
+.add(shape(4,0.9).repeat(30,50). rotate(0,0.3).diff(src(o0)))
+
+.invert()
+
+//.modulateKaleid(o0,.9)
+
+
+
+
+.out()

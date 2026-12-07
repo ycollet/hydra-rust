@@ -1,0 +1,7 @@
+osc(10,0,5)
+.add(shape(2,200,0.01))
+.modulatePixelate(noise(5,0.08))
+.scale(10)
+//.pixelate(200,200)
+.out()
+

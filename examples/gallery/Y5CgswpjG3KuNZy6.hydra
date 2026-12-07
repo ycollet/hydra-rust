@@ -1,0 +1,17 @@
+imgEl = document.createElement('img');
+imgEl.crossOrigin = 'anonymous';
+imgEl.src = 'https://i.ibb.co/vJjngnY/IMG-20220305-152911-844.jpg';
+s0.init({
+	src: imgEl
+});
+src(s0)
+	.diff(osc(1.122, 1.2))
+	.out(o0);
+render(o0);
+src(o0)
+	.layer(src(s0)
+		.modulate(noise(0.73)))
+	.hue(0.93)
+	.mult(s0, [0.001, 0.004, 0.204].ease(NaN))
+	.scale([0.095, 1.47, 0.9986].ease(NaN))
+	.out();

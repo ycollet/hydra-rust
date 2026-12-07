@@ -1,0 +1,18 @@
+//Avada kedavra By: Animagus Codes
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+s0.initVideo("https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExOGl6OHhpdHcxb2VscnFyZHVhODFneTQ5bGo5dWJ0YXd2ZHJlb3FnOSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Wrd8QwEkxh5Re/giphy.mp4")
+
+hydraText.font = " helvetica "
+hydraText.lineWidth = "2%"
+str = " Avada Kedavra "
+osc(1, .2)
+	.blend(src(o0)
+		.scale(1.02)
+		.colorama(.02))
+	.layer(text(str))
+	.blend(s0)
+	.diff(src(o0)
+		.scale([1, 2, 3], [1, 2, 3, 4]), 0.9)
+	.diff(strokeText(str)
+		.modulateScale(noise(1, 1), .4), 0.9)
+	.out()

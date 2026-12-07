@@ -1,0 +1,7 @@
+
+ 
+ // Emmanuel Martínez
+
+shape().repeat(40).modulate(voronoi(10,3),0.3)
+.modulateScale(osc(2)).mult(osc(1,1,0.5))
+.out()

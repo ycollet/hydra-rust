@@ -1,0 +1,7 @@
+// Rock'n Roll - Daft Punk
+(
+  noise(() => Math.sin(time/10) * 20 + 50)
+  .rotate(0, () => (Math.sin(time/0.56) * 0.005))
+  .pixelate(70, 70)
+  .color(() => (Math.sin(time/1.75)), () => (Math.sin(time/3.2) * 0.1), () => (Math.sin(time/5)))
+).out()

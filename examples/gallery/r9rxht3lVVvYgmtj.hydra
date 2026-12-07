@@ -1,0 +1,5 @@
+noise(7,0.2)
+  .colorama(1)
+  .kaleid(21)
+.saturate(1)
+  .out()

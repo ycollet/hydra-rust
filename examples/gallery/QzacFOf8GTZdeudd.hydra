@@ -1,0 +1,22 @@
+
+ 
+//@ferdoropeza
+
+solid(1,0.7,0.7)
+  .add(
+    shape(100, 0.95, 0.0)
+      .scale(1, 0.6,1)
+      .repeat(15, 15)
+  ).scale(()=> mouse.x * 0.1)
+.invert()
+ .blend(shape(100,0.9).scale(1,0.6).color(-1,1,0).scrollY(0,0.1).invert())
+  .add(
+    shape(()=> mouse.y / 1 , 0.7, 0.0)
+      .scale(1, 0.6)
+      .repeat(15, 15)
+      .color(1,1,-1)
+      .scrollY(0.5, 0.03)
+      .scrollX(0.009)
+  )
+.hue(()=>time*0.1)
+  .out();

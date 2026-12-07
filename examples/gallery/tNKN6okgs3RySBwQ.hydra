@@ -1,0 +1,40 @@
+//Hypno
+//Eme (@Em3_c2)
+
+const lightred = [0.88, 0.41, 0.43];
+const lightgreen = [0.51, 078, 0.68];
+
+const random = () => Math.random() * 2.3;
+
+solid(...lightred)
+  .mask(
+    shape([4,random(),2.5,4,3,10,random()].smooth(1.5), 0.4, 0)
+      .modulateRotate(osc(1))
+      .modulate(src(o0).modulate(noise()))
+      .diff(
+        shape(4)
+          .colorama()
+          .rotate(random())
+          .modulateScrollY(
+            voronoi(10, random(), 1)
+          )
+      )
+  )
+  .add(
+    src(o0).rotate(Math.PI / 2 + random()),
+    0.4
+  )
+  .modulateScale(src(o1), 0.5)
+  .modulateRotate(o0)
+  .scale([0.5, random()].smooth())
+  .out();
+
+solid(...lightgreen)
+  .diff(src(o0).thresh(0.5).luma())
+  .invert()
+  .scale(2)
+  .pixelate()
+  .colorama()
+  .out(o1);
+
+render(o0);

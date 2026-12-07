@@ -1,0 +1,15 @@
+
+ 
+s0.initImage("https://pbs.twimg.com/media/EnIladsXEAAeW-6?format=jpg&name=medium")
+src(s0)
+.diff(osc(0.1,0.1,2))
+.modulate(noise(100)
+          .modulatePixelate(osc(1).thresh(0.5,0.4),10,70),
+          -0.1)
+.contrast()
+.luma(0.2)
+.add(solid(1,1,1))
+.mult(src(s0).color(-1,-1,1))
+.shift(0.5)
+.blend(o0,0.5)
+.out()

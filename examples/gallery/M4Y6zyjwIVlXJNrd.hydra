@@ -1,0 +1,1 @@
+voronoi(5, 1, 0.1).thresh(0.5, 0.8).invert([0,1]).out(o0)

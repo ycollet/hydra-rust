@@ -1,0 +1,27 @@
+// 🔊 Iniciar micrófono y análisis de audio
+a.show()            // Opcional: muestra barra de niveles de audio
+a.setSmooth(0.8)    // Suaviza la entrada de audio para evitar jitter
+
+// 🎲 Función random
+function r(min=0, max=1) { return Math.random() * (max - min) + min; }
+
+// 🎨 Visual principal con reacción al ritmo
+solid(1, 1, 1)
+  .diff(
+    shape([4, 4, 4, 24].smooth().fast(0.5), r(0.6, 0.93), 0.09)
+      .repeat(20, 10)
+  )
+  .modulateScale(
+    osc(8).rotate(r(-0.5, 0.5)),
+    () => 0.3 + a.fft[0] * 1.5   // 💥 escala influenciada por bajos
+  )
+  .add(
+    src(o0)
+      .scale(() => 0.965 + a.fft[0] * 0.05)               // zoom in/out con el ritmo
+      .rotate(() => 0.012 * r(-2, 1) + a.fft[1] * 0.2)     // rotación con medios
+      .color(r(1), r(0), r(1))
+      .modulateRotate(o0, () => r(0, 0.5) + a.fft[2] * 0.3) // modulación con agudos
+      .brightness(0.15),
+    0.7
+  )
+  .out()

@@ -1,0 +1,31 @@
+// GLSL
+setFunction({
+  name: 'bit',
+  type: 'src',
+  inputs: [
+    {name: 'gr', type: 'float', default: 80.0},
+    {name: 'mo', type: 'float', default: 4.0},
+    {name: 'oo', type: 'float', default: 10.0},
+  ],
+  glsl: `
+  vec2 a = floor(gr * _st);
+  float b = mod(mod(floor(oo) * a.x, a.y) - mod(a.x, mo), mo);
+  return vec4(b, b, b, 1);
+`})
+
+s0.initImage("https://raw.githubusercontent.com/nervousdata/load/main/datamation_1974_breaks_.png");
+
+fps=10
+
+src(o0)
+.modulatePixelate(bit(10.0,2.0,12.0),1000,100)
+.modulateScrollX(bit(10.0,2.0,12.0),-0.01)
+.layer(src(s0)
+       .scale(1,innerHeight/innerWidth)
+       .color(0.1,0,0.6)
+       .mask(bit(12.0,2.0,[10.0,20.0].smooth(0.5))
+         .scrollX(0.1,[0.05,-0.05]))
+   )
+.saturate(()=>0.2*Math.sin(time*10)+1.5).hue(-0.01)
+.out(o0);
+

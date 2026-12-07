@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Vudufa session
+// CC-By Pablo Ramirez
+// @By MonoCanal~
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+hydraText.font = "sans-serif"
+hydraText.lineWidth = "10%"
+str = " Vudufa "
+
+
+
+osc(2, .1, 2)
+.layer(noise(1, 1))
+.diff(solid(5, 0, 1))
+.colorama(1)
+.repeat(2.0, 2.0, 0.0, 0.0)
+.modulateKaleid(osc(5).kaleid(4), 4)
+.diff(strokeText(str) .scale(.7, () => a.fft[0] * 0.1 + 1.1).modulateScale(noise(2,1), .9))
+.out()

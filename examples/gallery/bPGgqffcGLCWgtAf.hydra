@@ -1,0 +1,5 @@
+osc().mask(voronoi(2.79)).out(o0);
+shape(15).diff(shape(12)).out(o1);
+noise(18,56).diff(shape(15)).out(o2);
+shape(26,2).diff(osc(3,3)).out(o3);
+render();

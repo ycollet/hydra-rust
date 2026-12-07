@@ -1,0 +1,12 @@
+visual_1 = () =>osc(15,0.1,5).repeat(10,40).kaleid(5).scrollY(0.5,0.1).scrollX(0.1,0.5).out()
+visual_2= () =>osc(5,0.2,0.3).add(noise(2,2)).add(voronoi(4)).out()
+visual_3= () =>solid(2,2).rotate(4,5).add(pixelate(5,5)).out()
+visual_4= () =>noise(20,20).layer(osc(20,20,20)).rotate(2,2).out()
+
+visual_1().add(src(o2)).mult(src(o1)).diff(src(o3)).out(o3)
+visual_4().mult(src(o3)).add(src(o4)).out(o1)
+visual_3().mult(src(o0)).add(src(o3)).out(o2)
+visual_1().add(src(o2)).mult(src(o1).diff(o3)).out(o3)
+
+
+render()

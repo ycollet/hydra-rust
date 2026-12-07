@@ -1,0 +1,19 @@
+s0.initCam();
+src(s0)
+	.pixelate(634.637, 58.061)
+	.posterize(5.625)
+	.modulate(osc(10.864, 0.186, 1)
+		.rotate(0.492), 0.131)
+	.colorama(0.993)
+	.blend(o0, 0.949)
+	.out(o0);
+src(s0)
+	.contrast(2)
+	.brightness(-0.1)
+	.thresh(0.198)
+	.pixelate(270.955, 200)
+	.out(o1);
+src(o0)
+	.mult(o1)
+	.out(o2);
+render(o2);

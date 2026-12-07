@@ -1,0 +1,12 @@
+// @fipiaggio
+noise(2, 0.1)
+.blend(osc(10, 0.1, [0.8,1,2,3].fast(0.5)))
+.rotate(0, 0.05)
+.modulate(o0, 1)
+.blend(o0)
+.rotate(0, 0.0001)
+.blend(o0, 0.01)
+.scale([1.1, 1.2, 1, 0.8])
+.mask(shape(25).scale([1,2,3].fast(0.5)).modulate(osc(10).modulate(noise(10)))).rotate(0,0.1)
+.blend(gradient(1, 2).blend(o0).rotate(0,0.1), 0.2)
+.out()

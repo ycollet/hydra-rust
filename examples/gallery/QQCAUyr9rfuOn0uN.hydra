@@ -1,0 +1,52 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+a.setSmooth(0.9) // smoothens the reaction of the visual to the sound => less jumpy. Try different values from 0.1 to 0.99
+a.setScale(7) // intensifies the amount of reaction if you give smaller values below 4. 4 is around the default of the reaction. you can try any values from 0.01 up to 100+. the smaller the value - the bigger the reaction of the values having the sound reaction will be, in your case - modulation intensifies
+a.setCutoff(4) // with this command you can set the level which the frequency should reach in order to trigger the visual. if the freuqency doesn't come high enough the visual will not be triggered. it's good to have it for a more precise moments on which you want your visual to react. you can try amounts from 0.1 up to 10 - higher normally doesn't make sense as it's too high for the frequency
+
+
+
+s0.initVideo("https://media.giphy.com/media/kdWwrlvdEYf2smHdNJ/giphy.mp4")
+src(s0).out(o0)
+
+render()
+
+osc(30 ,0.1, 0) // for a changed tried a smaller number of lines (30 instead of 80) so they are wider and visual has a new feeling
+.rotate( () => time%90)
+.modulate(noise(3),()=>a.fft[0])
+ .out(o1)
+
+src(s0)
+  .modulate(o1)
+.out(o2)
+
+src(o1)
+.modulate(s0)
+
+//some updates you can try out:
+
+//update 1:
+//.diff(o2) // try out blending on its own or on other buffers you use :)
+
+//update 2:
+.colorama(.2) // changed the value to show you anothe look of colorama effect 
+.hue(()=>time/10) // hue changes the color scheme of the visual if it has color initially, so colorama above helped to give some color to the visual first and hue changed the scheme + time function changes hue all the time :)
+.contrast() // contrast to make the colors even more prominent
+
+//update 3:
+
+// i took one line from api link: https://hydra.ojack.xyz/api/#functions/modulateScale/0
+// from section .modulateScale - and changed a bit: instead of osc I tried noise and changed the values a bit :)
+// you can try more codes from api and also look through the codes of hydra community (just when you open hydra webpage - to get inspo and uses piece of codes to try to play with)
+
+.modulateScale(
+  noise(2,0.1).kaleid(2).scale(0.9) // this is all the "texture" inside of the modulateScale command
+               ,7,0) // these are "multiple" and "offset" covalues inside of modulateScale command - try changing them to see what effect they have :) 
+
+.out(o3)
+
+render(o3)
+
+
+
+
+a.show()

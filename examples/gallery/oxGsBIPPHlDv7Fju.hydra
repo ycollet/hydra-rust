@@ -1,0 +1,13 @@
+b = () => noise(0.8,0.9).add(gradient(1,0.4)).colorama(8)
+u = () => voronoi(2,0.9,0.6).colorama(8).add(noise(0.9,0.2,0.8))
+ll = () => shape(1,0.8,0.4).modulateKaleid(noise(1,0.9),40).colorama(5)
+i = () => gradient(2,0.7,0.2).diff(shape(4,0.3)).kaleid(5).repeat(3.0,3.0,0.8).rotate( ({time}) => time%500 )
+t = () => osc(1,0.8,0.9).kaleid(58).thresh(0.10,0.9).colorama(4)
+o = () => shape(6,0.2,0.6).colorama(4).rotate( ({time}) => time%360).add(gradient(1,0.5,0.6))
+
+().out()
+
+
+
+
+

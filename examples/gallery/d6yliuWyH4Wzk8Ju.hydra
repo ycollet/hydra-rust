@@ -1,0 +1,14 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+noise(()=>(a.fft[0]*4),5)
+.posterize(5)
+.mask(shape(30,()=>(a.fft [2] *4))
+.modulateScale( noise(400.5, 1)    ))
+  
+ 
+
+
+
+
+.out()

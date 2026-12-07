@@ -1,0 +1,6 @@
+shape(4).repeat().diff(osc(15,0,1.3).contrast([0.3,0.1].smooth())).modulate(noise(3),0.3)
+.blend(o0,0.88)
+.modulateHue(o0,10)
+.contrast(1.02)
+.saturate(1.12)
+.out()

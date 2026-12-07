@@ -1,0 +1,8 @@
+osc(13, 1, 29).rotate(0.9).pixelate(5,5).out()
+// default
+noise(500).color(231,3,4).pixelate(50,50).out()
+// default
+noise(3,0.4).color(10,4,10,900).invert([0.3]).out(o0)
+osc(8,4,5).out()
+// default
+voronoi(12,3,.1).color(4,18,7).out(o0).out(o0)

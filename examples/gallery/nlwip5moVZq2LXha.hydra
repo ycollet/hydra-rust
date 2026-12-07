@@ -1,0 +1,19 @@
+// acid bus seat
+// by Will Humphreys
+// https://github.com/TheWispy
+
+shape(3)
+	.kaleid(13)
+	.color(3.83,0.20,0.39)
+	.rotate(1, 10)
+	.modulate(o0, () => mouse.x * 0.003)
+	.scale(.50)
+  	.out(o0)
+
+shape(3)
+	.kaleid(3)
+	.color(3.83,0.20,0.39)
+	.rotate(1, 1)
+	.modulate(o0, () => mouse.x * 0.0003)
+	.scale(.40)
+  	.out(o0)

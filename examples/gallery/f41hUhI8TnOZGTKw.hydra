@@ -1,0 +1,17 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// 3.3
+// by ΔNDR0M3DΔ
+// https://www.instagram.com/androm3_da/
+
+s0.initCam()
+src(s0)
+.colorama([0.7,0.03,0.66,0.1])
+.modulateKaleid(osc(1,0.25,1,))
+.brightness(0.4)
+.saturate(5)
+.color(4,1,7,0.5)
+.pixelate(100,150)
+
+
+  
+  .out()

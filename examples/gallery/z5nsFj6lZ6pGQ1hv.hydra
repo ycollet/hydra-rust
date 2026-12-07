@@ -1,0 +1,17 @@
+(async() => {
+    //Abys_trull 
+//@parraga_felipe
+
+
+(osc(1,0.3,8).mult(shape(3,0.2)))
+.repeat(300,3)
+.modulateRepeat(noise(1))
+.kaleid(8)
+.scrollX(0.5, ({time}) => Math.sin(time*0.00005)*0.5 )
+.scrollY(0.5, ({time}) => Math.sin(time*0.00005)*0.5)
+.saturate(9)
+.blend(o0,0.4)
+.brightness(0.1)
+.modulateScale(o0,2,0.3)
+.out()
+})().catch(err=>log(err.message,"log-error"))

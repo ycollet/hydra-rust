@@ -1,0 +1,20 @@
+// by zabojeb. <3
+// zabojeb.github.io
+
+noise()
+	.scroll(
+		() => -mouse.x / width,
+		() => -mouse.y / height)
+	.colorama(1.225)
+	.modulate(noise(), () => Math.log(time) / 100)
+	.diff(shape(3)
+
+		.modulate(noise(() => Math.cos(time)))
+		.rotate(({
+			time
+		}) => (time % 360) / 2)
+		.scroll(
+			() => mouse.x / width / 8,
+			() => mouse.y / height / 8))
+	.modulate(o0, () => Math.sin(time) / 12.5)
+	.out()

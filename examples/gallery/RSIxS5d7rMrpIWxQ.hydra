@@ -1,0 +1,4 @@
+new Array(30).fill().reduce((a,v,i)=>a.colorama(.1),gradient()).out()
+
+src(o1).modulateHue(src(o0),2).layer(osc(3,0.1,2).mask(shape(99,0.3,0.001).repeat(16,16))).out(o1)
+render(o1)

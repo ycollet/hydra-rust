@@ -1,0 +1,5 @@
+//@HirotoshiUchida
+//Subtle change
+osc()
+//.luma().diff(src(o0).thresh().colorama())
+  .out()

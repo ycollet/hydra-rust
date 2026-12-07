@@ -1,0 +1,14 @@
+
+ 
+osc(10,0.01,1)
+.diff(noise(1,0.01))
+.mask(shape(300,0.8),0.7)
+.modulateRotate(osc(() => time * 0.01,0.1))
+.mult(osc(3,0.1,()=>Math.round(time)*3).saturate(3).kaleid(20))
+.modulate(o0,0.5)
+.diff(o0,0.9)
+.scrollX(-0.001)
+.scale(0.99,0.5,0.9)
+.modulate(voronoi(4,1),0.008)
+.luma(0.3)
+.out()

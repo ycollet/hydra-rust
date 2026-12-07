@@ -1,0 +1,10 @@
+osc(250,-0.015)
+.rotate([Math.PI/3,Math.PI/3.5,Math.PI/4,Math.PI/4.5,Math.PI/5].smooth(1).fast(0.2))
+.modulate(osc(10,0.015))
+.modulateRotate(osc(10,-0.01),0.75)
+.thresh(0.4)
+.out(o0)
+
+gradient(0.2).hue(0.3).diff(o0).mask(o0).out(o1)
+
+render(o1)

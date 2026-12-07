@@ -1,0 +1,47 @@
+
+s0.initVideo("https://media.giphy.com/media/8n7sf23nY0GFox6c4U/giphy.mp4")
+src(s0)
+.repeatY(3)
+.scrollY(4,0.2)
+.modulateScale(osc(4,-0.5))
+.add(src(s0).scrollX(() => -mouse.x / width))
+.modulate(osc([1,2,4]),()=>a.fft[0])
+.saturate(2)
+  .out(o0)
+
+
+
+hush()
+
+
+s1.initVideo("https://media.giphy.com/media/SyY6L8zrom1zQEmZlb/giphy.mp4")
+src(s1)
+.add(osc(0.1))
+  .modulate(noise(3),0.008).diff(o0)
+.modulateScrollY(osc(0.01).modulate(osc().rotate(),1))
+.colorama(0.0001)
+.scale(0.72).color(0.9,1.01,1)
+  .out(o1)
+
+
+s2.initVideo("https://media.giphy.com/media/62wmlUM8Sm5ZOpJFlX/giphy.mp4")
+src(s2)
+.colorama(0.006)
+.modulateScale(o0)
+.modulateScale(o0,1)
+.blend(noise(150))
+.saturate(9)
+.out(o2)
+
+s3.initVideo("https://media.giphy.com/media/62wmlUM8Sm5ZOpJFlX/giphy-downsized-large.gif")
+src(s3)
+  .rotate(3)
+  .diff(osc(2, 0.3, 2))
+  .repeat(5,5,0.3)
+  .kaleid(4)
+.color(1.0, 0.2, -1)
+  .scrollX(0.1,-0.1)
+  .diff(src(s0).hue(0.1))
+  .out(o3)
+
+render()

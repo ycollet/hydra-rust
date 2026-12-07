@@ -1,0 +1,11 @@
+
+ 
+osc(200,0.01,1.2).mask(
+shape(999,0.7)
+.modulate(src(o0).scale(1.01).rotate(()=>time/5), 0.2))
+//.modulateScrollX(osc(3), 2))
+.brightness(-0.6)
+.saturate(5)
+.scale(1.1)
+.out()
+

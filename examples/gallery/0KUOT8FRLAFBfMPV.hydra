@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initCam()
+shape(3).rotate(()=>a.fft[2]).mult(s0).out()
+
+a.show()
+a.setBins(4)

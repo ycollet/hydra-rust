@@ -1,0 +1,11 @@
+s0.initScreen()
+
+src(s0)
+  .scale(()=>1.5*mouse.y/height)
+  .scrollX(0,0.01)
+  .scrollY(0,-0.02)
+  .color(1,0.9,1)
+  .modulate(noise(2,0.04,0.1),0.01)
+  .add(src(o0), ()=>0.7*mouse.x/width)
+  .out()
+

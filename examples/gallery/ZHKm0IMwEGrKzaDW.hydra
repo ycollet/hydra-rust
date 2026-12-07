@@ -1,0 +1,12 @@
+s0.initImage("https://i.imgur.com/fQg7DAd.png")
+src(s0)
+.layer(shape(2,.1))
+.saturate(1)
+
+
+//shape(4,0.9)
+//.colorama(255, 5, 2)
+.modulateScrollX(osc(10), .2, ({time}) => Math.sin(time) * 2)
+.modulateScrollY(src(s0),-0.5, 0.05)
+.modulatePixelate(src(s0),10)
+  .out()

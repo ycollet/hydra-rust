@@ -1,0 +1,28 @@
+bpm = 81
+a.show()  
+var ar = () => window.innerWidth / window.innerHeight
+
+shape([1, 10, 5, 100, 2], 0.6, 0)
+	.scale(1, 1, ar)
+	.diff(src(o1)
+		.scale(0.9)
+		.mask(shape([1, 10, 5, 100], 0.9, 0.0))
+		.rotate(() =>
+			(Math.floor(time / (60 / bpm)) % 2 === 0) ? // seconds per beat
+			time * -0.1 :
+			time * 0.1
+		)
+	)
+	.out(o1)
+
+src(o1)
+	.mask(shape([4], 0.8, 0.001)
+		.modulate(noise(2, 1))
+		.modulate(noise(1000, 10))
+		.rotate(() => time * 0.1)
+		.scale(() => Math.sin(time+Math.sin(time))*.5+1.)
+	)
+	.scale(1, 1, ar)
+	.out(o0)
+
+render(o0)

@@ -1,0 +1,8 @@
+voronoi(3,1,4)
+  .pixelate(100,10)
+  .colorama(0.1)
+  .scrollX(0.1,0.1)
+  .saturate(2)
+  .out(o0)
+
+

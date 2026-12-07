@@ -1,0 +1,9 @@
+shape(4,.75,0).repeat(1,1).mult(osc(1,0,1.5))
+  .modulateRotate(
+  noise(4).pixelate(8,8)
+  .add(solid(1,1)).color(.5,.5).posterize(2,1),3.14)
+  .modulateScale(
+  noise(5).modulatePixelate(
+    noise(3).pixelate(8,8).add(solid(1,1)).color(.5,.5).posterize(4,1),8,2)
+  .add(solid(1,1)).color(.5,.5).posterize(4,1),-1.25,1)
+.out(o0)

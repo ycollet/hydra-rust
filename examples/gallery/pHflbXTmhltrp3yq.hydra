@@ -1,0 +1,15 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initCam()
+
+src(s0).out(o0) // render the webcam to output o0
+
+osc(1, 5, 1).contrast(.5).out(o1) // render an oscillator to output o1
+
+src(o0).blend(o1).posterize().mask(o3).out(o2) // start with o0, mix it with o1, and send it out to o2
+
+shape(4).scrollX([-0.2,0.2].smooth()).out(o3) // render array to o3
+
+render() // render all four outputs at once

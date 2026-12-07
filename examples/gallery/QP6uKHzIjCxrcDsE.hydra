@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//pixelflor
+
+osc(20, 0.2, 0.001)
+  //.diff(osc(2,0.5,1))
+
+   
+.color(0.7, .1)
+ .colorama(0.4)
+
+.modulateRepeatX(osc(10), 7.0, ({time}) => Math.sin(time) * 5)
+// .modulateKaleid(osc(16).kaleid(3),1)
+.modulate(noise(5,0.1))
+// .kaleid([4,2,5,3])
+.pixelate(400,60)
+.modulate(noise(5,0.1))
+ 
+    .out(o0)

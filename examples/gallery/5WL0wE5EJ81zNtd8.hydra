@@ -1,0 +1,32 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+s0.initCam() // initialize a webcam in source buffer s0
+src(s0).out(o0) // set the source of o0 to render the buffer containing the webcam
+ 
+function r(min=0,max=1) { return Math.random()*(max-min)+min; }
+ 
+solid(12,0.1,0.9)
+  	.diff(shape([0.8,11,64,2664].smooth().fast(9.5),r(7.69,0.93),.09).repeat(20,10))
+	.modulateScale(osc(8).rotate(r(-.5,.5)),.52)
+	.add(
+  		src(o0).scale(0.5).rotate(.8*(Math.round(r(-9,12))))
+  		.color(r(),r(),r())
+    	.modulateRotate(o0,r(0,0.5))
+  		.brightness(.15)
+  		,.7).diff(o0).out(o1) // initialize a gradient in output buffer o1, composite with the contents of o0
+render(o1) // render o1 to the screen

@@ -1,0 +1,44 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// corrupted screensaver - Propuesta 2 (Bandera LGBT horizontal nítida)
+
+const start = time;
+
+// 1. Capa base: La bandera LGBT horizontal y estable (a partir de los 12 segundos se fija)
+const banderaLgbt = gradient(2)
+  .hue(() => {
+    let t = time - start;
+    return t < 12 ? time * 0.15 : 0.25; // Dinámica al inicio, fija y horizontal después de 12s
+  })
+  .rotate(0.25) // Orientación horizontal
+  .contrast(2.0); // Colores más saturados y definidos
+
+// 2. Capa de glitch de Ritchse en blanco y negro (para usar como textura/máscara)
+voronoi(350,0.15)
+ 	.modulateScale(osc(8).rotate(Math.sin(time)),.5)
+ 	.thresh(.8)
+	.modulateRotate(osc(7),.4)
+	.thresh(.7)
+ 	.diff(src(o1).scale(1.8))
+	.modulateScale(osc(2).modulateRotate(o1,.74))
+	.diff(src(o1).rotate([-.012,.01,-.002,0]).scrollY(0,[-1/199800,0].fast(0.7)))
+	.brightness([-.02,-.17].smooth().fast(.5))
+  .luma(0.1) // Asegura alto contraste para que el glitch recorte bien la bandera
+	.out(o1);
+
+// 3. Composición en o2: Tomamos la bandera y le superponemos el glitch texturizado
+banderaLgbt
+  .blend(src(o1), 0.6) // Mezcla el glitch sobre la bandera para que se conserven las franjas de fondo
+  .out(o2);
+
+// 4. Salida final (o0): Arranca en blanco y negro puro los primeros 2s, 
+// y luego hace la transición hacia la bandera con el glitch integrado
+src(o1).color(0,0,0) // Prepara base oscura o usa el B&W original
+  .blend(
+    src(o2),
+    () => {
+      let transcurrido = time - start;
+      if (transcurrido < 2) return 0; // Primeros 2s: B&W original de Ritchse
+      return Math.min(1, (transcurrido - 2) / 1); // Transición de entrada
+    }
+  )
+  .out(o0);

@@ -1,0 +1,35 @@
+src(o2)
+  .diff(o0)
+  .blend(o0, 0.01)
+  .scale(3)
+  .add(shape(200).scrollY(0.25)
+      .colorama(0.02)
+      .luma()
+       .posterize(-0.91)
+       .brightness(0.1)
+      .modulateRotate(noise(1)))
+  .repeatY([1, 2, 3, 7].smooth(0.9))
+  .repeatX([1, 2, 3, 7].smooth(0.9))
+  .out(o0);
+
+src(o0)
+  .add(o0)
+  .scale(0.9, 0.9)
+  .blend(o0, 0.02)
+  .scale(2)
+  .thresh(0.3)
+  .rotate(() => Math.sin((time / 24) * 10)
+      .add(shape(200, 2)
+           .rotate(() =>Math.sin((time/8)*2)))
+      .color(0, 1, 0.9)
+      .scrollY(0.3))
+  .diff(src(o2).hue(0.3).saturate(5))
+  .out(o1);
+
+src(o0)
+  .invert(0.8)
+  .luma(0.2)
+  .mask(o1)
+  .out(o2);
+
+render(o1);

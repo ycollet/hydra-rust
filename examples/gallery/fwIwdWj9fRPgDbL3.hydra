@@ -1,0 +1,68 @@
+
+
+// MIDI setup
+await loadScript('https://cdn.jsdelivr.net/npm/hydra-midi@latest/dist/index.js')
+await midi.start({ channel: '*', input: '*' })
+midi.show()
+
+// BPM
+bpm = 100
+
+// Camera
+s0.initCam(2)
+
+// Image
+s1.initImage("https://picsum.photos/1000/1000")
+
+// CC
+ccc = midi.input(0).channel('*')
+ccc.onCC("*", ({ index, value, channel }) => { 
+  src(s0)
+    //.pixelate(value, value)
+    .blend(noise(value))
+    .saturate( () => Math.sin(time) * 10 )
+    .repeat(value / 10, value / 10)
+    .rotate(value).out(o0)
+});
+
+// Note
+nc = midi.input(1).channel('*')
+
+scene1 =
+  (note) =>
+    osc(note, -0.1, 0.5)
+      .modulateScrollX(osc(note), note)
+      .modulateScrollY(osc(note), note)
+      .out()
+
+scene2 =
+  (note) =>
+    gradient(note)
+      .posterize( [1, 5, 15, note] , 0.5 )
+      .thresh(note / 100, 0.04)
+      .out()
+
+scene3 =
+  (note) =>
+    gradient(note)
+      .blend(shape(note / 50))
+      .thresh(note / 100, 0.04)
+      .out()
+
+scene4 =
+  (note) =>
+    src(s1)
+      .blend(noise(1))
+      .thresh(note / 100, 0.04)
+      .rotate(note)
+      .out()
+
+nc.onNote('*', ({ note, velocity, channel }) => {
+  console.log(note)
+  switch (note % 4) {
+    case 0: { scene1(note); break; }
+    case 1: { scene2(note); break; }
+    case 2: { scene3(note); break; }
+    case 3: { scene4(note); break; }
+  }
+})

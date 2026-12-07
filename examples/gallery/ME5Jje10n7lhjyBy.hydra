@@ -1,0 +1,3 @@
+// by Zach Krall
+// http://zachkrall.online/
+osc(7.718, 0.9, 542.916).color(0.371, 0.91, 0.8).diff(osc(18.249, 0.3, 100).color(1.356, 0.9, 0.9).rotate(0.18).pixelate(5.488).kaleid()).scrollX(14.388).colorama().luma().repeatX(4).repeatY(4).modulate(osc(0.886, -0.9, 254.824)).scale(2).out();

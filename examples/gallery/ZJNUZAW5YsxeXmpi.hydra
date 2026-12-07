@@ -1,0 +1,9 @@
+//Recorder
+//Hirotoshi Uchida
+n=3
+t=100
+a.setBins(n)
+freq2=(t)=>shape(99,()=>(a.fft[2]*1/t)).scale(()=>(a.fft[2]+.5)).scrollX(()=>(time/-t)).scrollY(1/(n+1))
+freq1=(t)=>shape(99,()=>(a.fft[1]*1/t)).scale(()=>(a.fft[1]+.5)).scrollX(()=>(time/-t)).scrollY(0)
+freq0=(t)=>shape(99,()=>(a.fft[0]*1/t)).scale(()=>(a.fft[0]+.5)).scrollX(()=>(time/-t)).scrollY(-1/(n+1))
+solid().add(freq2(t),()=>(a.fft[2])).add(freq1(t),()=>(a.fft[1])).add(freq0(t),()=>(a.fft[0])).add(o0).out()

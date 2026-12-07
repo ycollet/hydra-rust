@@ -1,0 +1,4 @@
+
+ 
+osc(1,1) .color(0.45,-6,12).add(noise(1)).invert(6).colorama(6).rotate(-0.8, -0.0007)
+.modulate(o0, () => mouse.x *(0.00000009)).out(o0)

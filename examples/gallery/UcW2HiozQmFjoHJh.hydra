@@ -1,0 +1,3 @@
+s0.initCam(0)
+
+src(s0).modulate(o0, ()=>a.fft[1]*0.25).pixelate(100,100).diff(o0).color(-2,0.2,-1).modulate(o0).out()

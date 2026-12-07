@@ -1,0 +1,43 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+p5 = new P5({mode: 'WEBGL'})
+
+p2 = new P5
+
+
+p2.draw = () => {
+p2.background(0,0,0,);
+    p2.cursor(CROSS);
+}
+
+
+s0.init({ src: p5.canvas } )
+
+src(s0).out()
+
+p5.draw = () => {
+  p5.background(0,0,0,0);
+  p5.rotateX(time * 0.4);
+  p5.rotateY(time * 0.4);
+  p5.torus(40, 70);
+ 
+}
+
+noise(3,0.1,1)
+ .rotate(1,-1,-5)
+ .mask(shape(20))
+ .colorama(1)
+ .modulateScale(o0)
+ .modulateScale(o0,1,11)
+ .blend(o0).blend(o0).blend(o0).blend(o0)
+.out(o0)
+
+s1.initVideo("https://media.giphy.com/media/xUPGcxkltip545hjMc/giphy.mp4")
+
+src(s1).out()
+
+src(o0).add(s1,0.1).colorama(0.001).modulate(src(o0).colorama(1).scale(1),0.005).blend(s0,0.1).out()
+
+

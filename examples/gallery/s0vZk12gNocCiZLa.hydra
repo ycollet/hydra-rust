@@ -1,0 +1,7 @@
+(async() => {
+    ;(async () => {
+	shape
+})().catch(err => log(err.message, "log-error"))
+shape(0.38, 2, 3)
+
+})().catch(err=>log(err.message,"log-error"))

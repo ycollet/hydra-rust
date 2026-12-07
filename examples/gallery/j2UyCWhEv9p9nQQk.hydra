@@ -1,0 +1,16 @@
+(async() => {
+    //Master Blaster
+//Elijah melanson @elmelanson
+//
+
+osc(100,.5,1).luma(.4)
+.modulate(noise(.9))
+.blend(src(o0).rotate(.01,-.1).modulateScale(o0,1.11))
+.blend(src(o0).rotate(.01,-.1).modulateScale(o0,1.11))
+
+
+
+
+.out(o0)
+
+})().catch(err=>log(err.message,"log-error"))

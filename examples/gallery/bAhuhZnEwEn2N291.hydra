@@ -1,0 +1,11 @@
+//CNDSD
+//http://layyyla
+//fuego
+
+osc(25, 0.05, 0.7).mult(osc(1, -0.8).modulate(osc(2).rotate(4,1), 20))
+.color(7,8.9,9)
+.saturate(999999999999.45678)
+.luma(1,0.7, (9, ()=>7 + a.fft[80]))
+.scale(0.7, ()=> 0.7 + a.fft[96])
+.diff(o0)// o657
+.out(o0)// o999998765

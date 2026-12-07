@@ -1,0 +1,8 @@
+
+ 
+ // Holofrenia  
+// instagram.com/holofrenia
+
+osc(17,0.05,1).rotate(27, 0.5).kaleid(333).diff(shape(3,0.3,0.3)).modulate(osc(200,0.025,6)).modulateScale(osc(3).posterize(366,166))
+  .modulateKaleid(osc(666).kaleid(144))
+  .out()

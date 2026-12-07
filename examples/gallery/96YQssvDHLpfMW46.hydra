@@ -1,0 +1,25 @@
+// Buanzox variation of Ben Roth / terribleben
+
+osc(Math.random(({ time }) => Math.sin(time)), 0.03, 40)
+  .rotate(
+  	({ time }) => time & 0x116E211
+  )
+  .mult(
+  	osc([2,16,33], 0.01, 0)
+  )
+  .kaleid(Math.random(16))
+  .color(
+    ({time}) => Math.random(Math.sin(time)*Math.sin(Math.random(0.5))),
+    ({time}) => Math.random(Math.sin(time)*Math.sin(Math.random(0.5))),
+    ({time}) => Math.random(Math.sin(time)*Math.sin(Math.random(0.5)))
+  )
+  .pixelate(
+  	({ time }) => (Math.sin(time / 3)) + 200,
+    Math.random(time)
+  )
+  .scale( ({time})=>Math.sin(time/5)*0.5 )
+  .rotate(
+  	({time}) => Math.sin(time)
+  )
+
+  .out(o0)

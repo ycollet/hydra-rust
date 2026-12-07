@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// disintegration
+// by Ritchse
+// instagram.com/ritchse
+//greenpurple wavey remix by elsa flohr 
+ 
+osc(5,.1).modulate(noise(6),.42).diff(o0)
+  	.modulateScrollY(osc(2).modulate(osc().rotate(),.11))
+	.scale(.72).color(0.99,11.014,1)
+  	.out()

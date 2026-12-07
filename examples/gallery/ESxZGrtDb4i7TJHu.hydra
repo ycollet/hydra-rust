@@ -1,0 +1,17 @@
+osc(20,0,2)
+.modulateKaleid(osc(10,0,2))
+.out(o0)
+
+src(o0)
+.r()
+.brightness(-0.1)
+.mult(osc(100).thresh().modulateKaleid(osc(20,0,2),3))
+.luma()
+.out(o1)
+
+src(o0)
+.layer(src(o1))
+.out(o2)
+
+
+render(o2)

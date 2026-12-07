@@ -1,0 +1,29 @@
+
+//ANA G 
+osc(4, 0.001,0)
+  .color(11.1,3.6,6.2)
+//.saturate(0)
+  .modulateKaleid(osc(22,0.05,111),1)
+//.luma (0.1)
+.rotate(11, 0.11,0)
+.scale(0.8)
+.modulateRotate(o0,0.5)
+//.contrast(7)
+
+.out(o0)
+
+s0.initScreen()
+src(s0)
+.modulateRepeat(s0)
+//.modulate(s0)
+.modulateKaleid(o0)
+.mask(o2,0.01)
+.invert()
+.out(o1)
+
+
+shape(111)
+.scale(5)
+.out(o2)
+
+render(o0)

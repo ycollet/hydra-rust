@@ -1,0 +1,12 @@
+// select a window
+s0.initScreen();
+src(s0)
+	.modulateHue(o0, 14.206)
+	.scrollX(({
+		time
+	}) => Math.sin(time * 2.534) * 0.06, 0.00)
+	.saturate(4.2)
+	.kaleid(3)
+	.hue(1.01)
+	.scale(0.7, () => 0.7 + a.fft[3])
+	.out(o0);

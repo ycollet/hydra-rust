@@ -1,0 +1,14 @@
+// Visualización 1
+visual1 = osc(10, 0.1, 1.5).diff(voronoi(5)).out(o0)
+
+// Visualización 2
+visual2 = noise(3).mult(gradient()).out(o1)
+
+// Visualización 3
+visual3 = shape(6).mask(osc(8)).out(o2)
+
+// Visualización 4
+visual4 = noise(5).layer(osc(2)).out(o3)
+
+render()
+src(o0).rotate(0.5).layer(shape(4)).out(o0)

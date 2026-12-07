@@ -1,0 +1,7 @@
+osc(5,0.1,0.9)
+	.colorama()
+	.pixelate()
+ 	.rotate(0.2,0.2)
+	.kaleid()
+	.repeat(2,1)
+   .out()

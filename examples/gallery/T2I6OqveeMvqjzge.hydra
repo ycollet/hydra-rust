@@ -1,0 +1,3 @@
+osc(10,-0.1,2).mult(shape(4)).out(o1)
+osc(10,0.1,1).add(o1).out(o2)
+src(o0).scale(0.5).rotate(50).blend(o2,0.3).pixelate(200,200).out()

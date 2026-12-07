@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Puertas III
+// por Celeste Betancur
+// https://github.com/essteban
+ 
+osc(25,0.2,2)
+  .modulateScale(osc(13,0,1).kaleid(1))
+  .repeat(4,8)
+  .modulate(o0,0.02)
+  .modulateKaleid(shape(3,0.2,1))
+  .out()

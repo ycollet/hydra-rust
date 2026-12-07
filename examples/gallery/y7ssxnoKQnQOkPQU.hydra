@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+ente
+osc(2,1,10).color(0.1,0.1,0.1).rotate(1,1,0.1).modulateScale(osc(10,10,1)).out(o0)
+osc(1,0,0.5).diff(o0).diff(osc(1,1,1).repeat(1,10)).out(o1)
+s0.initCam()
+src(s0).modulateScale(osc(2,60,10)).diff(o1).out()
+render(o1)

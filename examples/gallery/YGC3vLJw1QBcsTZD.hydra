@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Tag & Sweep
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+osc(7.403, 0.222)
+	.colorama(1)
+	.luma(0.235)
+	.add(shape(1.082, 0)
+		.luma(1.959)
+		.diff(gradient(1.6)))
+	.diff(osc(-0.278, -0.25))
+	.blend(o0)
+	.color(0.153, 0.5, 50)
+	.out();

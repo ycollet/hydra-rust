@@ -1,0 +1,17 @@
+//El Bee via ex zee ex (https://www.youtube.com/watch?v=fVQxY-OUglI)
+// V yummy
+
+osc(5.7, 0.11, ({
+		time
+	}) => 0.79 * Math.abs(Math.sin(0.11 * time)))
+	.diff(shape(4, ({
+		time
+	}) => 0.51 * Math.abs(Math.sin(0.11 * time)), 0.59))
+	.rotate(() => 0.33*time%360)
+	.diff(shape(4, ({
+		time
+	}) => 0.253 * Math.abs(Math.sin(0.37 * time)), 0.37))
+	.rotate(() => -0.77*time%360).
+out(o0)
+
+speed=0.75

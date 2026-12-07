@@ -1,0 +1,28 @@
+(async() => {
+    //BeautifulFlower
+//Eduardo Cervantes 
+
+
+gradient()
+.modulateKaleid(gradient())
+ .diff(voronoi(3,.1,1))
+.colorama(.0001).blend(solid(),.01)
+.modulateRepeat(shape(4).rotate(2,.1).scrollY(.2,.02))
+
+.out(o1)
+
+src(o0)
+
+.diff(solid())
+//.repeat(7,-.001)
+  .scale(1.001)
+  //.modulateScale(osc(4,0.1),0.1)
+  .scrollX(-0.001)
+.modulateHue(shape(3).blend(.1),.02)
+  .layer(src(o1).luma(.2,.1))
+
+//.layer(src(s1).luma(.3,.3))
+  .out( )
+
+//s1.initCam()
+})().catch(err=>log(err.message,"log-error"))

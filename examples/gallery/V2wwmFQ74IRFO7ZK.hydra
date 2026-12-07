@@ -1,0 +1,15 @@
+
+//nickJuanjoss
+osc(120, -0.005, 0.2)
+  .rotate(0.1, 0.03)
+  .scale(0.8, 1.1)
+  .scrollX(0.01)
+  .modulate(noise(4, 0.05), 0.1)
+  .invert()
+  .brightness(0.0003, 2)
+  .contrast(0.5, 1.5, 0.1, 2)
+  .hue(0.9)
+  .saturate(2.5)
+  .color(1, 0.3, 1.5)
+  .add(o0, 0.75)
+  .out()

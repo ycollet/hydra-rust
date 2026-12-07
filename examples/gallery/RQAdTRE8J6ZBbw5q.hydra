@@ -1,0 +1,7 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+noise(10, 0.1).out(o0)
+osc(20, 0.1, 0.8).out()
+osc(20, 0.1, 0.8).rotate(0.8).out()
+osc(20, 0.1, 0.8).rotate(0.8).pixelate(20, 30).out()

@@ -1,0 +1,46 @@
+(async() => {
+    (async() => {
+    (async() => {
+    (async() => {
+
+voronoi(8,1)
+.mult(osc(10,0.1,()=>Math.sin(time)*3).saturate(3).kaleid(200))
+.modulate(o0,0.5)
+.add(o0,0.8)
+.scrollY(-0.01)
+.scale(0.99)
+.modulate(voronoi(8,1),0.008)
+.luma(0.3)
+.out()
+
+
+speed = 0.1
+
+p1 = new P5()
+//write your own poem here
+textArray = ["el código es el pensamiento", "código abierto y colectivo", "pixelear el futuro", "imagina que estás dentro del cuadro surrealista", "eres el sonido desbordándose en la pista de baile", "sácalx a bailar", "imagina que te fragmentas", "dibuja mapas sonoros", "escucha el sonido del mar latiendo con las rocas", "sumérgete al mundo de los animales marítimos", "recibe el amor interespecie", "ingresa al campo áurico", "come esos hongos que aguardan tus visiones", "disuelve el lenguaje", "quiero ver tu sotfware", "todxs somos programadorxs", "Donna Haraway y Mark Fisher están aquí", "estás en el cyberverso", "imagina otros mundos posibles", "despierta la consciencia psicodélica", "vuelve al origen despierta a tu ser del futuro", "vuela e imagina seres fluidxs en un ritual sideral", "la fiesta es el trance al despertar colectivo", "es fácil imaginar el fin el fin del mundo", "que el fin del capitalismo", "organicémonos en células cybernética y territorialmente", "okupemos los espacios públicos", "y las herramientas tecnológicas", "posibilitemos la redistribución de los medios de producción", "y la democratización tecnológica", "sin minerales no hay tecnología", "a los extractivistas no les quedará otro mundo", "donde explotar los recursos naturales", "los cyborgs revolucionarios exigen el agua y la tierra", "las prácticas comunitarias son horizontales", "cooperativas y solidarias", "el conocimiento ancestral tiene tecnología visionaria", "para la liberación", "recibe los rayos del tayta inti", "de la mama killa", "y de la energía inmanente de los apus", "en nuestros sonkos", "ritualizamos el inicio de la era ácida", "la disolución de la autoría", "programemos juntxs", "una escritura hipervincular y comunitaria", "desapropia y expande"]
+
+
+p1.draw = () => {
+ if (p1.mouseIsPressed){
+ p1.fill(p1.random(255),p1.random(255),p1.random(255));
+ } else {
+  p1.fill(p1.random(255),p1.random(255),p1.random(255));
+  }
+  p1.clear()
+  index = Math.floor(time%textArray.length)
+  p1.textSize(40)
+  p1.stroke(p1.random(255),p1.random(255),p1.random(255));
+  p1.strokeWeight(15)
+  p1.textFont('Courier');
+  p1.text(textArray[index],p1.mouseX,p1.mouseY)
+}
+
+s0.init({src: p1.canvas})
+
+
+
+})().catch(err=>log(err.message,"log-error"))
+})().catch(err=>log(err.message,"log-error"))
+})().catch(err=>log(err.message,"log-error"))
+})().catch(err=>log(err.message,"log-error"))

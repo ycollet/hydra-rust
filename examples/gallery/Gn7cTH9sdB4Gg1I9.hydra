@@ -1,0 +1,6 @@
+osc(2, .1, 2)
+.layer(solid(5, 0, 1).posterize(100, .60)).saturate(1)
+.rotate(10, 1)
+.mask(shape(50, .50))
+.modulateScale(osc(-5,-1,8))
+.out()

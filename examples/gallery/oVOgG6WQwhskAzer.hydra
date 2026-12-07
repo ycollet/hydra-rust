@@ -1,0 +1,24 @@
+
+/*
+#JUSTICEFORGEORGEFLOYD
+#BLACKLIVESMATTER
+image: https://twitter.com/kylejmcfadden/status/1267269852923932672/photo/1
+*/
+
+
+
+src(s0).mask(src(s0).thresh(0.6, 0.1).invert()).contrast().scale(1.2).out()
+
+
+src(s0)
+  .scale(1.2)
+  .blend(o1, [0.4, 0.4])
+  .modulate(o1, 0.01)
+  .scale(1.07)
+  .saturate()
+  .modulate(osc(2, 0.2))
+ .layer(o0)
+  .out(o1)
+
+
+render(o1)

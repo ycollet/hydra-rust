@@ -1,0 +1,49 @@
+// Definición de la función
+// Acepta el índice del bin (0 a 9) y un multiplicador
+var THRESHOLD = 0.1
+const createBeat = (binIndex, amplification) => {
+    // Usamos el THRESHOLD definido globalmente (ej. 0.1)
+    return () => (a.fft[binIndex] >= THRESHOLD) ? a.fft[binIndex] * amplification : 0;
+};
+a.setBins(5)
+a.show()
+a.setSmooth(0.2)
+a.setCutoff(3.5)
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-text.js")
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+hydraText.font = "Montserrat"
+hydraText.lineWidth = "200%"
+str = " Neonlicht"
+str2 = "Kraftwerk"
+str3 = "Autobahn"
+
+
+// Bin vars
+beat = createBeat(0,20)
+beat2 = createBeat(3,200)
+hi = createBeat(4,100)
+mid = createBeat(2,50)
+
+
+
+osc([10,100,1000],0.2)
+.color(1,0,0)
+.saturate(hi)
+.modulate(
+  noise(()=>beat()*5)
+  )
+.rotate(2,0.5)
+.kaleid([2,4,8])
+//.invert((createBeat([0,1,2,3,4]),20))
+.layer(
+  text(str2)
+  .scale(1,1)
+   .pixelate(100,100)
+  .modulate(osc(0.2,0.5))
+  .repeat([(1,1),(2,2),(4,4)])
+  .scroll(1,1,hi,0.06)
+)
+
+.out()
+

@@ -1,0 +1,22 @@
+voronoi(0.7,1).mult(shape(3,0.003))
+ .diff(gradient())
+ .add(shape(2,10).blend(gradient(1)))
+
+ .modulate(noise()) 
+   .modulate(noise().scrollY(10,0.03))
+ .blend(o0)
+ .color(0,0.6,10)
+ .modulate(src(o2).add(solid(10,2.25),-0.3),0.3)
+ .blend(o0,0.09)
+ .modulateScrollY(osc(20),0.0025,0)
+ .out(o0)
+
+s0.initCam()
+
+src(s0).out(o1)
+
+src(s0).blend(o0).out(o2)
+
+src(o0).blend(o2).out(o3)
+
+render()

@@ -1,0 +1,7 @@
+
+s0.initImage("anime.jpeg")
+
+// 3. Renderiza a imagem na tela com um efeito de caleidoscópio para testar o motor
+src(s0)
+  .kaleid(4)
+  .out()

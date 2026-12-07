@@ -1,0 +1,1 @@
+solid(0.92,0.88,0.85).layer(solid(0.8,0.4,0.14).mask(shape(100).scale(2.5,0.5,2,1).repeat(12,8).modulateRotate(voronoi(10,0.5).add(noise(0.5,0.1)))).kaleid(12)).out()

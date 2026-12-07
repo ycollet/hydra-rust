@@ -1,0 +1,11 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+a.show()
+a.setBins(4)
+
+osc(5, -0.126, () => 0.514 + a.fft[0]*0.7)
+  .modulate(noise(() => a.fft[0]*6))
+  .out()

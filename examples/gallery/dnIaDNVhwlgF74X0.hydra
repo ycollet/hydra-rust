@@ -1,0 +1,13 @@
+//shinless - audioWomb
+
+
+osc(10,.1,0)
+	.mult(shape(300,[.2,.5].smooth(),.3))
+	.out(o1)
+
+src(o0)
+	.layer(src(o1).luma(()=>a.fft[0]*.1))
+	.scale(1.01)
+	.modulateRotate(osc(()=>a.fft[0]*50,.1))
+	.modulate(osc(()=>a.fft[0],.1).kaleid())
+	.out()

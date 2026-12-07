@@ -1,0 +1,8 @@
+
+ 
+ //Ángel Jara
+osc(12)
+.modulate(osc(6).rotate(.1,0.1))
+.modulateScale(o0, [-1,1].smooth(1))
+.kaleid(2)
+  .out()

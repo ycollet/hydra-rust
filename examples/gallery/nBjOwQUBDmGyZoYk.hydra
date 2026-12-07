@@ -1,0 +1,16 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+noise(4.5).color(-3,2).colorama().scrollX(0,0.02).out(o0)
+s0.initCam(0)
+
+src(s0).color(-.1,.1).rotate(.8).blend(o2).diff(o1).out(o3)
+
+s1.initCam(1)
+src(s1).out(o2)
+s2.initCam(0)
+src(s2).color(-.2,.2).out(o1)
+
+
+
+render()

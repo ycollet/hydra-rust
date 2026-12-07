@@ -1,0 +1,14 @@
+//Ig:Sur_burbio
+osc(10, 0.1, 1.2)
+	.rotate(0.2, 0.1)
+	.kaleid(3)
+	.color(1.5, 0.8, 1.2)
+	.modulateScale(osc(8, 0.842)
+		.kaleid(4.777), 0.5)
+	.blend(osc(20, 0.01, 0.5)
+		.rotate(0.3, -0.1)
+		.pixelate(20, 10), 0.4)
+	.modulate(voronoi(8.946, 0.3)
+		.modulateRotate(osc(4)
+			.rotate(1.57)), 0.05)
+	.out(o0);

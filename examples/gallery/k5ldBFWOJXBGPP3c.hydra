@@ -1,0 +1,22 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Orb of Lisa Frank
+// by hermes bird
+
+src(o1)
+  .modulateHue(src(o1).modulateScale(noise(3)),[-1.5]) // yeah
+  .add(osc(8,.1,.8).diff(noise(20)).invert())
+  .color(1,.4,1)
+  .hue([-.3,.15,-.15,.3].fast(1/4).smooth())
+  .luma(.2,.2)
+  .sub(src(o1).repeat(2,3).thresh(.2).modulateScale(noise(6),.25),.75)
+  .out(o1)
+
+src(o1).mask(shape(100).scale(2,.5))
+  // .diff(shape(100).scale(1.9,.5).sub(o1))
+  .add(src(o1).r().color(1,0,0).pixelate(200,200),.15)
+  .add(src(o1).b().color(0,0,1).scale(2).modulateRotate(osc(8)),.25)
+  .sub(src(o1).thresh().color(0,0,1),1)
+  .modulateScale(shape(100,.25,.5).scale(1.5,.5),.5)// i think this gives a fisheye effect?
+  .out(o2)
+
+render(o2)

@@ -1,0 +1,11 @@
+noise(0.73)
+	.modulateScale(o0, 2)
+	.modulateScale(gradient(), 8, .1)
+	.repeatX(.2)
+	.kaleid([1, 2, 3, 4.009, 1, 5, 3.345].fast(.5))
+	.rotate(Math.PI / 2)
+	.invert([1, 0.559].fast(2)
+		.smooth(.8))
+	.invert([1, 0.053].fast(.2))
+	.out();
+speed = 10

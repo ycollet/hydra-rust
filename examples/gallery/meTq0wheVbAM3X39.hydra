@@ -1,0 +1,37 @@
+// Base: Oscilador con distorsión y colores brillantes
+osc(20, 0.1, 0.8)
+  .color(0.9, 0.5, 0.3) // Colores cálidos
+  .modulate(noise(4), 0.2) // Añadir ruido para distorsión
+  .rotate(0.1, 0.05) // Rotación ligera para movimiento
+  .pixelate(50, 50) // Efecto pixelado para toque glitch
+  .out(o0)
+
+// Capa 2: Formas geométricas con modulación y glitches
+shape(4, 0.4, 0.3) // Forma geométrica base
+  .color(0.1, 0.9, 0.7) // Colores fríos contrastantes
+  .repeat(4, 2) // Repetición para formar patrones
+  .rotate(0.2) // Rotación para darle dinamismo
+  .modulateScrollX(noise(2), 0.3) // Desplazamiento con modulación para glitch
+  .diff(osc(10, 0.2).kaleid(3).luma()) // Añadir efecto caleidoscópico y brillo
+  .out(o1)
+
+// Capa 3: Añadir un efecto glitch con distorsión
+osc(50, 0.05, 0.9)
+  .color(0.7, 0.2, 1.0) // Colores vibrantes
+  .modulate(noise(3).rotate(0.5), 0.2) // Más modulación para distorsión
+  .blend(o1, 0.5) // Combinar con la capa geométrica
+  .pixelate(100, 50) // Glitch adicional con pixeles
+  .scrollY(0.1, -0.05) // Desplazamiento vertical
+  .out(o2)
+
+// Capa final: Mezcla de todas las capas para profundidad y efectos glitch
+solid()
+  .layer(o0)
+  .layer(o2)
+  .modulate(noise(3), 0.1) // Efecto general de ruido para glitch
+  .contrast(1.2) // Aumentar contraste para hacer los colores más intensos
+  .out(o3)
+
+// Renderizar la capa final
+render(o3)
+

@@ -1,0 +1,11 @@
+
+ 
+ //  
+ // Carlos C.
+
+osc(0.6,6,6)
+.diff(noise(66))
+.modulateRotate(osc(6,0.6,6)
+.pixelate(66).scale(0.6),66,6)
+.mult(osc(6,-0.6,6).kaleid(6))
+.out()

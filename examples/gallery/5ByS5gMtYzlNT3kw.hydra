@@ -1,0 +1,11 @@
+//sidewind
+//chromaseer
+
+noise([7],.07)
+.saturate(.07)
+.add(osc(2.7,.07,7777).shift(()=>a.fft[0]*.077,77,77,7).saturate(.27))
+.rotate(.7,.07)
+.kaleid(7)
+.repeatY(7)
+.modulatePixelate(osc(7,.07,.777),77,77)
+.out(o0)

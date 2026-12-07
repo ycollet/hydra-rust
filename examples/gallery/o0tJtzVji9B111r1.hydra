@@ -1,0 +1,20 @@
+osc(10, 0.3, 1)
+ .rotate(1, 0.1)
+ .color(1, 2, 8)
+.pixelate([30,5,10].smooth(0.2),5)
+//.blend(o1, 0,4)
+.modulate(o1, 0,5)
+ .out(o0)
+
+
+
+
+voronoi([10, 2, 2].fast(), 0.9, 0.52)
+.out(o1)
+
+
+
+
+
+render(o0)
+

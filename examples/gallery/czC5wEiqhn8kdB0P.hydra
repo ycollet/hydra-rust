@@ -1,0 +1,10 @@
+
+ 
+s0.initVideo("https://media.giphy.com/media/GdSdFRNkXpNjB6CxcT/giphy.mp4")
+src(s0)
+.repeat(5)
+.add(src(o0).modulateScale(o0,.04),.6, .9)
+.modulateScrollY(osc(0.1),-0.2, 2, 1, 0.3).modulateScrollX(noise(0.10))
+.posterize([3,10,2].fast(10).smooth(1)).colorama(50).brightness(0.09)
+.mult(src(o0).modulateRotate(o0,5),.6, .9).shift()
+  .out(o0)

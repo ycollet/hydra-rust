@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Puertas III
+// por Celeste Betancur
+// https://github.com/essteban
+ 
+osc(40, 0.2, 1) // Base oscillation
+  .modulateScale(osc(40, 0, 1).kaleid(8)) // Modulate scale with a kaleidoscope effect
+  .repeat(2, 4) // Repeat the pattern
+  .modulate(o0, 0.05) // Slight modulation with previous frame
+  .modulateKaleid(shape(4, 0.1, 1)) // Modulate with a kaleidoscopic shape
+  .scrollX(0.1) // Static scroll in X direction
+  .scrollY(() => 0.01 + a.fft[1] * 0.002, 0) // Very minimal Y-scroll modulation based on mid frequencies
+  .out(o0);
+
+

@@ -1,0 +1,6 @@
+osc(10, 0.08, 1)
+  .kaleid(100)
+  .repeat(4,600)
+  .modulateScale(osc(500).kaleid(100))
+  .diff(shape(4,0.9,0.06).repeat(10,20))
+  .out()

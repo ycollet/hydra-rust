@@ -1,0 +1,8 @@
+//giorgia silvestrini
+osc(-12, -26, -17.63);
+shape(1.928, 0.514).mult(osc(4, 0.25, 1.717)).modulateRepeatX(osc(10), 5.0, ({time}) => Math.sin(time) * 5).scale(1).color(1, 2.876, 3.9).out(o0);
+
+
+
+
+

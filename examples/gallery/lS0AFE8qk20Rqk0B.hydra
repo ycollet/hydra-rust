@@ -1,0 +1,9 @@
+
+ //Rashell Cruz
+s0.initCam()
+src(s0).kaleid( ()=>a.fft[0] ).pixelate( 63, 90 ).modulate(noise()).mult(o0)
+.out(o1)
+osc(2,0.8,01).saturate(({time}) =>Math.sin(time)).color(()=>mouse.x/width)
+  .scrollX(({time})=>Math.sin(time)).mask(noise(8,0.5,0.3),3,0.5).modulate(osc(()=>a.fft[0])).hue([0,1]).add(o0).rotate( 0.5, 0.3 )
+                                  .out(o0)
+render(o1)

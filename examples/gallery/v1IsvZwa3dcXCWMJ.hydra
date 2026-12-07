@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//POR DENTRO, POR FUERA
+// by JESY MONTECINO
+// http://khoparzi.com
+osc(50,0.2,1).pixelate(100).kaleid(()=>(Math.sin(time/8)*9+3)).rotate(10,0.2)
+.modulateRotate(shape(5).scale(()=>(Math.cos(time)*2)).rotate(1,0.1)).diff(src(o0).brightness(0.5))
+  .out()

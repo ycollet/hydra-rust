@@ -1,0 +1,66 @@
+(async() => {
+    canvas = document.getElementsByTagName('canvas')[0]
+canvas.style.height=''
+canvas.style.width=''
+setResolution(720,720)
+o0.constructor.prototype.setMode = function(mode='nearest'){
+    mode == 'nearest' ? mode :
+		(mode == 'linear' ? mode : 'nearest');
+    this.fbos = (Array(2)).fill().map(() => this.regl.framebuffer({
+		color: this.regl.texture({
+		mag: mode,
+		min: mode,
+		width: width,
+		height: height,
+		format: 'rgba'
+		}),
+		depthStencil: false
+  	}));
+}
+setFunction({
+  name: 'sharpen',
+  type: 'src',
+  inputs: [
+    {
+      type: 'sampler2D',
+      name: 'thing',
+      default: 1,
+    },
+    {
+      type: 'float',
+      name: 'amount',
+      default: 1,
+    }
+  ],
+  glsl:
+  	`	float px = 3.0/resolution.x; float py = 3.0/resolution.y;
+    	vec4 up = texture2D(thing, (_st + vec2 (0., py)));
+    	vec4 left = texture2D(thing, (_st + vec2 (0.-px, 0.)));
+    	vec4 center = texture2D(thing, _st);
+    	vec4 right = texture2D(thing, (_st + vec2 (px, 0.)));
+    	vec4 down = texture2D(thing, (_st + vec2 (0., 0.-py)));
+    
+    	// Return edge detection
+   		return (1.0 + 4.0*amount)*center -amount*(up + left + right + down);
+    `
+})
+o0.setMode('linear')
+s0.initImage('https://i.imgur.com/Q4RiHQE.png',{min:'linear',mag:'linear'})
+sol = (s=1)=> src(s0).scale(1.5*s).thresh(.5,.1).luma(.5,.1)
+src(o0).hue(.02).saturate(.9).contrast(.99)//.brightness(-.00)
+	.scale(1.03)
+	.modulateRotate(noise(4,.2),.05)
+  	.sub(src(o0).scale(.99).invert(),.05)
+	//.luma(0)
+	.add(sol().rotate(-.02).color(0,.2,.4),.5)
+	//.add(sol().rotate(.02).color(.8,0,0))
+  	//.layer(sol())
+  .out()
+solid().layer(sharpen(o0,.8)
+	.brightness(-.1)
+	.saturate(.9)
+	.hue(.9))
+	.out(o1)
+render(o1)
+
+})().catch(err=>log(err.message,"log-error"))

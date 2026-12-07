@@ -1,0 +1,14 @@
+
+ 
+// psilo cam
+// @devonwho
+
+s0.initCam()
+
+noise(500)
+  .colorama(5)
+  .diff(src(o0).scale(0.9))
+  .mask(src(s0).rotate(0, 0.1).scale(20))
+  .diff(s0).modulateScale(o0, 0.9)
+  //.color(0.9, 50, 1.1)
+  .out()

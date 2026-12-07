@@ -1,0 +1,8 @@
+
+
+osc(20, 0.1, 0.8).rotate(0.8).pixelate(20, 30).kaleid(16).out()
+
+//s0.initCam(1) // initialize a webcam in source buffer s0
+s0.initVideo("https://media.giphy.com/media/AS9LIFttYzkc0/giphy.mp4")
+src(s0).diff(o0).kaleid(7).rotate(time).out()
+

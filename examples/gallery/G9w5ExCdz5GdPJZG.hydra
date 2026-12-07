@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43511083/original_c3be0420cc650a45647e7304a7063d44.png?1770781821?bc=0')
+
+src(s0)
+  .scale(
+    () => 1 + 0.005 * Math.sin(time * 2.2) // Escala oscila entre 0.995 y 1.005
+  )
+  .modulateScale(
+    osc(4, 0.1), // Modulación suave
+    0.005 // Intensidad muy baja
+  )
+  .blend(o0, 0.2) // Suavizado temporal
+  .out(o0)

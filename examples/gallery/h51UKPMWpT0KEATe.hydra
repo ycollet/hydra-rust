@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+//Title: Temporary Mix-No.1
+//Artist:Chris Rivera
+//Created on March 25, 2023
+//
+
+s0.initCam()
+
+voronoi(12,5,8).add(src(s0))
+//noise( () => Math.sin(time/10)*50 , () => Math.sin(time/2)/500 )
+.rotate( () => time%160, () => Math.sin(time*0.01)*0.01 )
+.modulateScale(osc(1,1.5,1).rotate(160))
+.color([1,0,0,1,0],[0,1,0,1,0])
+.invert([1,0.263].fast(1.7))
+.diff(shape(10,1.0,0.01)
+        .scale(()=>Math.sin(time)*0.05 + 0.8)
+        .kaleid(10)
+        .rotate(()=>time%360))
+.out()

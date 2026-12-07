@@ -1,0 +1,6 @@
+// by Rodrigo Velasco
+// https://yecto.github.io/
+
+osc(22.3, 40.2, 1.50).pixelate(4.2, 2).color(1.2, 65, 211).modulate(o1, 0.1).diff(o1).out(o0)
+osc(() => (a.fft[0]*39), 5.2, 0).modulate(7).pixelate(14.2).color(40, 0.9, 0).rotate(1.57).out(o1)
+osc(3.90, 2, 70).out(o2)

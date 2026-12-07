@@ -1,0 +1,17 @@
+solid(0.3, ()=>(Math.sin(time*5.1)), 0.2)
+  .add( gradient(0.9))
+  .blend( osc())
+  .rotate(()=>(time*0.5))
+  .mult( shape(6, ()=>(Math.sin(time+1.2*0.5))).rotate(()=>(Math.sin(time*2.2))))
+  .modulate(o1)
+  .scale()
+  .diff(o0)
+  .modulateScrollY(noise(0.3))
+  .out()
+
+noise(12, 0.8, 2)
+  .blend( noise(0.4).rotate(()=>(Math.sin(time*122))))
+  .out(o1)
+
+
+ 

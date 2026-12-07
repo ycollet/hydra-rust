@@ -1,0 +1,2 @@
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/3/3c/Cyanotype_print_of_static_sculpture_-_cropped.jpg");
+src(s0).rotate( () => time%360 ).kaleid(5).out(o0)

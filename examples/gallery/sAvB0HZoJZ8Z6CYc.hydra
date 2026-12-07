@@ -1,0 +1,60 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+function list(n) {
+	let sin = () => Math.sin(time);
+	let cos = () => Math.cos(time);
+	let tan = () => Math.tan(time);
+	let atan = () => Math.atan(time);
+	const ary = [sin(), cos(), tan(), atan()];
+	return ary[n];
+};
+
+var easeInOut = function(k){
+  const linear = "linear";
+  const sine = "sine";
+  const easeInOut = "easeInOut";
+  const easeInOutHalf = "easeInOutHalf";
+  const easeInOutQuad = "easeInOutQuad";
+  const easeInOutCubic = "easeInOutCubic";
+  const easeInOutQuart = "easeInOutQuart";
+  const easeInOutQuint = "easeInOutQuint";
+  const easeInOutExpo = "easeInOutExpo";
+  const easeInOutCirc = "easeInOutCirc";
+  const easeInOutBack = "easeInOutBack";
+  const easeInOutElastic = "easeInOutElastic";
+  const easeInOutBounce = "easeInOutBounce";
+  const array=[];
+}
+
+src(o0)
+	.posterize()
+	.colorama("st.x*st.y")
+	.shift("st.x", "st.y")
+	.modulateHue(src(o0)
+		.scale(1.01), 2)
+	.layer(osc()
+		.kaleid()
+		.rotate(Math.PI / 4)
+		.mask(shape(4)
+			.add(shape(4, () => Math.random(time / 1000) / 10)
+				.scroll(() => Math.random(time / 1000), () => Math.random(time / 1000)), [0, 0, 0, 1].ease(list(0)))
+			.add(noise()
+				.rotate(1 / 10, 1 / 10), [0, 0, 1, 0].ease(list(1)))
+			.add(voronoi(20, 1, 5)
+				.luma(), [0, 1, 0, 0].ease(list(2)))
+			.add(gradient(1)
+				.colorama([0, 3].smooth()), [1, 0, 0, 0].ease(list(3)))
+			.blend(o0, [0, 1].reverse()
+				.ease('easeInOutQuad')
+				.fit(1 / 2)
+				.offset(1 / 3)
+				.fast(1 / 5))
+			.diff(src(o0)
+				.pixelate(10, 10)
+				.mult(shape(4, 0, 1)
+					.repeat(10, 10)
+					.invert([0, 1].smooth()))
+				.diff(src(o0)
+					.scale(.99)
+					.diff(src(o0)
+						.scale(1.01))))))
+	.out()

@@ -1,0 +1,6 @@
+osc(10, 0.1, 1.2)
+  .color(0.6, 0, 1)
+  .modulate(noise(4), 0.2)
+  .rotate(0.2, 0.1)
+  .kaleid(6)
+  .out()

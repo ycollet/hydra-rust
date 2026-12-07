@@ -1,0 +1,2 @@
+//@htud127
+osc(1,2,300).add(noise(1)).sub(gradient(1)).colorama().luma().diff(noise(2)).diff(gradient(2)).modulateScale(shape(99,[0,1].smooth(),[0,1].reverse().smooth()).colorama().thresh()).modulateRotate(shape(99,[0,1].reverse().smooth(),[0,1].smooth()).colorama().thresh(),()=>(time/10)).out()

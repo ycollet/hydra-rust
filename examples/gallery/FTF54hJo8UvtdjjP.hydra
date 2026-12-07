@@ -1,0 +1,10 @@
+// Ángel Jara
+osc(20,0.2,[0.5,0.3,0.1,0.8,1,2,3,4,5])
+.modulate(noise(),0.01)
+.kaleid(5)
+.repeat(2,2)
+.modulateScale(osc())
+.modulateScale(osc().rotate(Math.PI/2,0.1),[1,-1].smooth(1))
+.modulate(o0,0.07)
+
+  .out()

@@ -1,0 +1,5 @@
+
+hue = 0
+update = () => {hue += .005; }
+img = () => shape(5).add(shape(5).rotate(.5).color(1,0,0)).blend(shape(3,.05).color(0,1,0))
+img().rotate(0,1).repeat(5,5).blend(gradient(1).modulatePixelate(osc(5,1),10,10)).out()

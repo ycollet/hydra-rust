@@ -1,0 +1,175 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-outputs.js")
+await loadScript("https://hyper-hydra.glitch.me/hydra-canvas.js")
+await loadScript(
+  'https://cdn.jsdelivr.net/npm/hydra-midi@latest/dist/index.js'
+)
+
+// Use midi messages from all channels of all inputs.
+await midi.start({ channel: '0', input: '*' })
+setResolution(3840,2160)
+canvas.setRelativeSize(.5)//1/4.125)
+canvas.setAlign("center")
+canvas.setLinear()
+oS.setNearest()
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+fps=60
+speed=1
+
+s0.initImage("https://cdn.discordapp.com/attachments/739885917472292907/1158601382220271626/infini3.png?ex=65f9019f&is=65e68c9f&hm=82c6b8f617961f00fc3e8b2eff2de8943b0adf36629921602e15b29d9775ad47&",{min:'linear',mag:'linear'})
+//s0.initImage("https://cdn.discordapp.com/attachments/1190095489257984020/1215019057879846964/hypereikon_whimsical_data_analitics_in_nature_spaces_xray_metam_bbffb0b7-ac32-48cf-8275-a8fe73da7535.png?ex=65fb39ad&is=65e8c4ad&hm=4d1ff79d9a3c16c48cd106225f09cb63a5a47b5fc9620e81241e157f53b15b68&",{min:'linear',mag:'linear'})
+
+//9200 x 816
+rn=()=>Math.random()
+ww=width>height?height/width:1
+hh=height>width?width/height:1
+
+//src(s0).modulate(src(s0).scrollX(0,.01).modulateScale(noise(15,1).mult(s0,20),100),.01).scale(1,ww,hh).out()
+
+rat=8500/816//2416/480
+fstscrl=5
+rat2=25
+fstscrl2=25
+
+
+src(o0)
+
+
+//affines
+.blend(src(o0).hue(-1/width),()=>(Math.sin(time/4)+1))
+.scrollX(cc(18).range(20/width,-20/width))
+.scale(1,1/ww).modulateRotate(solid(1).mask(noise(.3,.1).pixelate(width,1)),Math.PI/width*0).scale(1,ww)
+//modulation
+.modulateHue(src(o1).pixelate(width/8,height/8),cc(31).range(0,10))
+//.modulateHue(src(s0).scale(1,rat,1).modulate(solid(1,0),()=>(time/fstscrl)%rat).scrollX(0,[.01,0,.005].fast(5)).scale(1,ww,hh),[5,0,3].fast(3))
+//.modulateScale(noise(1,-.1).scale(1,ww,hh,rn(),rn()).color(1/width,1/height),[5,0,3].fast(4))
+//.modulate(noise(1,.1).color(1,0).add(noise(3,.025).color(0,1)).scale(1,ww,hh,rn(),rn()).color(1/width,1/height),1)
+.modulate(solid()
+          .add(gradient().brightness(-.5).mult(noise(1,-.1).scale(1,ww,hh,rn(),rn())))
+          .add(noise(1,.1).color(1,0).add(noise(3,.025).color(0,1)).scale(1,ww,hh,rn(),rn()))
+          .add(src(s0).scale(1,rat*ww,hh).modulate(solid(1,0),()=>time/50).brightness(-.5).color(1,0))
+.color(1/width,1/height)
+       ,cc(27).range(0,5))
+
+.modulate(osc(Math.PI*2,.125).brightness(-.5).color(0,1/height).add(osc(Math.PI*2,.125/2).rotate(Math.PI/2).brightness(-.5).color(1/width,0)).pixelate(1,1),
+          cc(23).range(0,10))
+//layers
+.layer(src(o2)
+       .mask(osc(Math.PI,.125).add(noise(cc(16).range(.5,10),.1).scale(1,ww,hh)).modulateScale(noise(3,-.25).brightness(1),1)
+       .thresh(cc(17).range(.375,1.75),0).modulateScale(src(s0).scale(1,rat*ww,hh,rn()).modulate(solid(1,0),()=>time/25).thresh(.25,0)
+       .add(src(s0).scale(1,rat*ww,hh,rn()).modulate(solid(1,0),()=>time/35).thresh(.75,0))
+       .modulateScale(src(s0).scale(1,rat*ww,hh,rn()).modulate(solid(1,0),()=>time/55),-.5)
+       ,1)
+             //.mask(noise(200,1).thresh(.25,0))
+            )//.mask(noise(3,.1).thresh(-.375,0))
+      )
+.out()
+
+//screencap()
+src(o1)
+.layer(src(o0).mask(noise(1,.1).pixelate(width,1).thresh(.5,0)),.01)
+.layer(src(o0).modulateScale(noise(1,.1)).modulate(noise(2,.1))
+.modulate(src(o0),.1))
+.out(o1)
+
+
+src(s0).scale(1,rat*ww,hh,cc(19)).scale(cc(49).range(1,.25))//.scale(.125,rat*ww,hh,rn())
+.modulate(noise(7,.1).pixelate(1,8).scrollY(-.0625).color(1,0),cc(53).range(0,.5))
+//.modulateScale(noise(3,0).brightness(1).pixelate(width,1).scrollX(0,.0004).mask(noise(3,.1)),.0004)
+//.mask(noise(3,1).pixelate(10,16).thresh(0,0))
+//.modulateScale(noise(3,0).brightness(1).pixelate(width,1).scrollX(0,.0004).pixelate(1,1).mask(noise(3,1).pixelate(10,16).thresh(0,0)),4)
+       //.diff(src(o2))
+       //doble imagen
+       .modulate(src(s0).scale(1,rat*ww,hh,cc(19)).color(0,1).mult(solid(),cc(20).range(1,0)),()=>.25*Math.sin(time/2))
+       //movimiento de imagenes
+       .modulate(solid(1,0),()=>time/25)
+.out(o2)
+
+render(o2)
+
+src(o0)
+.contrast(1.25).saturate(1.05)
+  .color(1-.075,1.075,1-.05).contrast(1.5)
+.blend(o0,.25)
+  .out(o3)
+
+render(o0)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,56 @@
+
+// Videoeinbettung mit initScreen
+s0.initScreen()
+
+// Mikrofon-Setup für Audioanalyse
+a.show()
+a.setBins(8) // Mehr Bins für detaillierte Frequenzanalyse
+a.setSmooth(0.8) // Glättung der Audioeingabe für flüssigere Änderungen
+
+// Master-Audio-Sensitivitätsfaktor für Feinabstimmung
+let masterSensitivity = 0.4; 
+
+// Dynamische Berechnung der BPM basierend auf Bassfrequenz
+let bpm = () => a.fft[0] > 0.4 ? 120 : 90; 
+
+// Musikgesteuerte Effekte mit reduzierter Farbintensität
+src(s0)
+  .contrast(1.3)  // Erhöhter Kontrast für Klarheit
+  .modulate(osc(3, 0.01, 0.8), 0.2)  // Sanfte Bewegungen
+  .color(() => a.fft[2] * 0.05, 0.05, 0.05)  // Dezente Farbanpassungen durch Höhen
+  .saturate(() => 0.6 + a.fft[1] * 0.2 * masterSensitivity)  // Weniger Sättigung für dunkleren Look
+  .modulateKaleid(osc(5, 0.002, 0), 0.1)  // Minimale Kaleidoskop-Änderungen
+  .scale(() => 1 + a.fft[0] * 0.01 * masterSensitivity)  // Skalierung durch Bass
+  .diff(o0)  // Leichter Pixeleffekt für Textur
+  .out(o0)
+
+// BPM-gesteuerte Pulsation zur subtilen Beeinflussung
+src(o0)
+  .scale(() => 1 + Math.sin(time * bpm() / 60) * 0.03)  // Leichtes Pulsieren im Rhythmus
+  .contrast(1.4)
+  .invert()
+  .blend(s0, 0.4)  // Mischung mit Originalvideo
+  .out(o1)
+
+// Stärkere Reaktion auf Drops (Pixelation & Zoom)
+src(o1)
+  .modulatePixelate(osc(8, 0.05, 1), () => a.fft[0] * 30)  // Scharfe Pixelierung bei Drops
+  .scale(() => 1 + a.fft[0] * 0.08)  // Zoom-Effekt bei Drops
+  .blend(s0, 0.6)
+  .out(o2)
+
+// Break-Effekt: Plötzliche Helligkeitsänderung bei Breaks
+src(o2)
+  .modulate(osc(10, 0.02, 0.2), () => a.fft[3] * 0.2 * masterSensitivity) // Verzerrung auf Höhen
+  .brightness(() => (a.fft[0] > 0.5 ? 0.3 : 0.0)) // Helligkeitsänderung bei Breaks
+  .out(o3)
+
+// Finales Rendering mit weniger Farbintensität und mehr Struktur
+render(o3)
+
+// Zusätzliche Break-Effekte für abrupte Wechsel
+osc(15, 0.1, 0.5)
+  .mult(osc(3).modulate(o3, 0.2).rotate(0.4))
+  .blend(o3, 0.5)
+  .out(o4)
+

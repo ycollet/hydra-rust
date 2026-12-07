@@ -1,0 +1,1 @@
+shape(4,0,1).modulate(osc().kaleid().rotate(Math.PI/4).hue(.1,.2,.3).saturate(1).brightness(0).contrast(3).posterize(1,1).luma().thresh().colorama([-.8,-.9].smooth()).shift(1,1,1)).colorama(1/10).luma(3/5).posterize(2,2).scale(5/2).repeat().out()

@@ -1,0 +1,40 @@
+gradient()
+  .colorama(1.5)
+  .modulate(noise(4, 1), 0.3)
+  .modulate(noise(8, 1), -0.1)
+  .modulate(noise(16, 1), 0.03)
+  .modulate(noise(32, 0.3), 0.02)
+  .blend(o0, 0.8)
+  .hue(0.04)
+  .rotate(0.001)
+
+  .saturate(1.02)
+  .layer(shape(2, 0.05).repeat(18, 9).luma(0.3))
+  .layer(
+    shape(2, 0.05)
+      .repeat(18, 16)
+      .luma(0.3)
+      .rotate(Math.PI / 2)
+  )
+  .layer(
+    shape(4, 1)
+      .luma(0.3)
+      .invert()
+      .scale(1, 1, 1)
+      .layer(
+        shape(6, 1).scale(0.7, 1, 1).luma(0.3)
+      )
+      .scrollX(0.5)
+      .scrollY(0.5)
+      .repeat(16, 9)
+      .mult(
+        noise(0.5, 0.1)
+          .pixelate(16, 9)
+          .scrollX(1 / 32)
+          .scrollY(1 / 18),
+        1.2
+      )
+      .colorama(1.2)
+      .luma(0.5)
+  )
+  .out();

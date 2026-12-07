@@ -1,0 +1,16 @@
+//wavy world by trasher
+
+var myShape = shape(10, 0.8, 0.8).thresh(0.9);
+var modulatorR = osc(8, .2);
+
+osc(100)
+  .mult(myShape)
+  .modulateRepeat(modulatorR)
+  .modulateRotate(
+    noise(3, 0.2)
+      .mult(myShape)
+      .modulateRepeat(modulatorR)
+  )
+  .luma(.8)
+  .modulateScale(osc(.5, .9))
+  .out();

@@ -1,0 +1,6 @@
+
+ 
+ //by dairo perfecto avantgard
+osc  (12,1,10000)
+.rotate(20,0.1)
+.out()

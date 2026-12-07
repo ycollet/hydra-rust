@@ -1,0 +1,16 @@
+
+ 
+ // New skin
+ // mórbido
+
+
+noise(15)
+
+.color(0.6,0.8,0.3)
+.invert(0.8)
+.colorama(0.4,0.2)
+.rotate(1+time,0.4)
+.kaleid(3)
+.diff(osc(6,0.3).posterize(25).rotate(time))
+
+.out()

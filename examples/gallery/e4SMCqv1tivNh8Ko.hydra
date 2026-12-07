@@ -1,0 +1,5 @@
+
+noise(5,0.1).out() 
+voronoi(15,10,1).out()
+osc(10,0.9,10). kaleid(100). pixelate(100,5)
+.out()

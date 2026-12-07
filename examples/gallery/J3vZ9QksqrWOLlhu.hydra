@@ -1,0 +1,62 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// "Puse la olla para los fideos"
+//by nicoenred
+//instagram.com/nicoenred
+
+osc(1,2,1).modulate(noise(5,.5),.5)
+	.modulateScrollY(noise(-2,.5),.5)
+.out(o0)
+
+shape(100,0.4,0.3)
+	.modulateScale(voronoi(1000,1,.1),.3)
+	.blend(src(o0))
+.out(o1)
+
+render(o1)
+
+
+
+
+
+
+														// dos manchas de aceite 
+																		// se unen en el agua
+
+														// ebullir para dividir
+														// divide y reinarás
+
+														// mil manchas bailan
+														// dos burbujas e vuelven una
+
+														// los bordes de la olla 
+																		// reunen la espuma inicial
+
+														// la periferia avanza
+														// el centro expulsa
+
+														// el agua y el aceite 
+														// el vapor y el calor
+
+
+														// rebalsa tanto
+															// que se quiere escapar
+																		// tocar hornalla
+																				// el fuego sofocar
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

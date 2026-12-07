@@ -1,0 +1,41 @@
+jag = () =>
+  shape(2)
+    .scrollY(-0.2)
+    .rotate((Math.PI / 4) * 1.03)
+    .kaleid(1)
+    .rotate(Math.PI / 2);
+jag().color(0.5,0.8,1)
+  .blend(o0, 0.3)
+  .repeat(4, 4)
+  .scrollX(0, 0.1)
+  .blend(o0, 0.8)
+  .hue(0.09)
+  .modulateScale(o0, 0.02)
+  .contrast(1.14)
+  .layer(
+    jag()
+      .color(1, 0.5, 1)
+      .repeat(1, 1)
+      .scrollX(0, -0.2)
+      .mask(jag().repeat(8, 8).scrollY(0, 0.3))
+      .luma(0.2),
+    0.1
+  )
+  .add(
+    jag()
+      .luma(0.1)
+      .repeat(10, 10)
+      .rotate(1, 1)
+      .kaleid(2)
+      .mask(noise(2, 1).pixelate(9, 9)),
+    0.3
+  )
+  .modulate(o0, [-0.001, 0.001].fast(4))
+  .hue(-0.03)
+  .saturate(1.06)
+  .out();
+
+
+
+
+

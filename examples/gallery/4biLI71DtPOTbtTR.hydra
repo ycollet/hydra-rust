@@ -1,0 +1,27 @@
+
+s0.initImage("https://raw.githubusercontent.com/hojeeat/my-emg/refs/heads/main/poster.png")
+solid(1,1,1).layer(src(s0)).out(o1)
+a.setBins(8)
+speed = 0.5
+a.show()
+
+
+src(o0)
+// .scale(()=>a.fft[0]*1+1.08-2.3)
+.diff(src(o0,0.9).scrollY(-0.001).hue(0.4),0.1)
+  .layer(src(s0).mask(shape(4,()=>a.fft[0]*4+.0,0.3)
+  .modulateScrollY(noise(4,0.8,0.1).thresh(0.9))
+                                            .scale(2.2)
+.scrollY(-0.1,0.5)
+                      .modulatePixelate(noise(1,0.4),1)
+.scrollX(-0.1,0.01).modulateRotate(osc(10,4),10)
+//             .rotate(1,1)
+                     ))
+// .diff(src(o0,0.9).scrollY(-0.001).hue(0.4).luma(-0.1),0.1)
+// .scale(0.75)
+// .blend(o0,0.01)
+    .out(o0)
+
+
+
+

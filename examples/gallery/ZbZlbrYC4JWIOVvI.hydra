@@ -1,0 +1,1 @@
+noise(1).thresh().blend(shape(360,[1,0].smooth(),[0,1].smooth()),[0,1].smooth().fast(1/2)).blend(voronoi(2,1,5),[0,1].smooth().fast(1/3)).blend(osc(10,1,300).diff(gradient(1)).color([0,0,0,0,1,1,1,1].smooth(),[0,0,1,1,0,0,1,1].smooth(),[0,1,0,1,0,1,0,1].smooth()).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time))).blend(o0).out()

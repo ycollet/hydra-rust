@@ -1,0 +1,10 @@
+// Ángel Jara
+osc(10,0.5,4)
+.pixelate()
+.modulate(osc(10,0.5,4).rotate(Math.PI/2))
+.mask(shape(4).scale(2))
+//.scrollX(-0.5)
+//.scale(1,0.5)
+.modulate(noise(2),()=> a.fft[0]*0.4)
+.repeat(2,2)
+.out()

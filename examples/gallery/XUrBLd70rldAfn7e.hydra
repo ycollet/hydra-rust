@@ -1,0 +1,6 @@
+s0.initScreen();
+src(s0)
+ .mult(solid(1, 0, 0.017))
+ .modulate(noise(1, 0.30))
+ .modulatePixelate(noise(2, 0.02), 500)
+ .out(o0);

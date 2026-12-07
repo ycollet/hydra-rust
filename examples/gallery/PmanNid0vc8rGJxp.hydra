@@ -1,0 +1,11 @@
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/all.js")
+await loadScript("https://hyper-hydra.glitch.me/hydra-arithmetics.js")
+await loadScript("https://hyper-hydra.glitch.me/hydra-arrays.js")
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+await loadScript("https://hyper-hydra.glitch.me/hydra-tap.js") // ctrl + space and ctrl + ,
+
+
+s0.initVideo("https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExb2F1OGFiNzdrbWlvZG5vYWVvNGp4dHpsdWsxN3g4Z3FpdXpncG5jdiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/P4GxohAK1vaKI2yH8E/giphy.mp4")
+
+s0.src.playbackRate = 1.2
+src(s0).scale(0.1).modulateScale(warp(1,1),0.2).layer(osc(13,.1,2).mult(fillStrokeText("Test", {font:"Comic Sans MS"}))).out()

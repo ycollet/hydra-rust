@@ -1,0 +1,1 @@
+gradient(1/10).colorama("st.x-st.y").posterize(2,10).modulateRotate(osc("st.y*st.x","st.x","st.y"),()=>(time/1000)).out()

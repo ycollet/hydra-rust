@@ -1,0 +1,11 @@
+//@kingunknown on xbox 
+//@ninjacpw on insta 
+
+(osc(9,-0.1,-1).color(5,6,1).kaleid(4,7)
+.invert(-1) .rotate(390,99)
+.add(shape(3,.2,0.8) .color(5,.2,5) .rotate(90,8))
+.pixelate(94,94)
+.repeat(3,2)
+.scroll(9,1,30) .kaleid(30,19,99)) .repeat(3,5) .rotate(360,8)
+.out()
+speed=.01

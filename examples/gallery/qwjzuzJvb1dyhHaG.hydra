@@ -1,0 +1,12 @@
+pb.setName("dmtxt")
+
+a.show()
+
+osc(()=>a.fft[1]*500,.01,()=>a.fft[1]*.0000010)
+.thresh()
+.modulate(osc(66,-.0991,-.1).rotate(1).blend(o0).blend(o0).blend(o0).blend(o0))
+.rotate(.001,()=>a.fft[1]*.0005)
+.blend(o0).blend(o0).blend(o0).blend(o0)
+.modulateHue(o0,()=>a.fft[1]*.000001)
+.color(2,.99,.5)
+.out()

@@ -1,0 +1,31 @@
+p1 = new P5();
+p1.frameRate(8);
+textArray = ['estaba buscando', 'una guarida', 'un lugar', 'al resguardo', 'de este mundo hostil', 'insoportable', 'insoportablemente tibio', 'blando', 'incoherente', 'confuso', 'estaba buscando', 'una guarida', 'un refugio', 'para cambiar el cuero', 'curtido de capitalismo', 'multinacionales', 'pymes', 'estado', 'estaba', 'explotada', 'por todo tipo', 'de instituciones', 'desde las más rancias', 'hasta las más notables', 'todo tipo de violencias', 'organización frente a la violencia', 'escucha y abrazo', 'y ganas de romper todo', 'la heteronorma', 'la monogamia', 'el alquiler', 'las expensas', 'la relación de dependencia', 'el cistema', 'estaba buscando', 'una guarida', 'que no se quede quieta', 'ni callada', 'ni ajena', 'una guarida ruidosa', 'incómoda', 'desafiante', 'candente y contundente', 'disidente', 'histórica', 'popular', 'artivista', 'antifascista', 'anticapitalista', 'transfeminista', 'estaba buscando', 'una guarida', NaN, 'iba sangrando por las calles', 'leyendo las paredes', 'los gritos en las paredes', 'aerosol en las paredes', 'de pronto', 'sin tibieza', 'sin dudarlo', 'el arte ataca', 'amarillo y negro', 'el arte ataca', 'lanza una bomba', 'el arte ataca', 'directo al corazón', 'una palabra', 'una denuncia', 'algo que no podés dejar de leer', 'pará un segundo', '¿qué dice ahí?', 'reconfigurar mis códigos', 'sacar una foto', 'repostearla', 'quedarte pensando', 'estaba buscando', 'una guarida', NaN, 'como reptil mutante', 'escamas', 'caparazón', 'armadura', 'escudo', 'iba arrastrando', 'la piel vieja', 'a punto de soltarse', 'despegándose', 'acá también se puede bailar?', 'acá también se puede proyectar?', 'acá también se puede ser?', 'estaba buscando', 'una guarida', 'un refugio', 'una trinchera', 'una jauría', 'y la encontré'];
+theSize = [20];
+colors = ['#8F00FF'];
+p1.setup = () => {
+	p1.createCanvas(windowWidth, windowHeight);
+};
+p1.draw = () => {
+	p1.textSize(p1.random(theSize));
+	p1.fill(p1.random(colors));
+	p1.stroke('black');
+	p1.strokeWeight(10);
+	p1.textFont('Helvetica');
+	index = Math.floor(3 * time % textArray.length);
+	p1.clear();
+	p1.text(textArray[index], p1.random(p1.windowWidth * 0.8), p1.random(p1.windowHeight * 0.98));
+};
+s0.init({
+	src: p1.canvas
+});
+src(s0)
+	.modulate(voronoi(3, 0.3, 0.3), () => Math.sin(time) * 0.3 + 1)
+	.diff(src(o0), -0.001)
+	.modulateRotate(voronoi(1), 0.003)
+	.modulateScrollY(s0, 0.001)
+	.modulateScale(o0, -0.0007)
+	.blend(src(o0), -0.0001)
+	.layer(s0)
+	.out(o0);
+speed = 0.03;

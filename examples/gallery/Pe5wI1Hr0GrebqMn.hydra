@@ -1,0 +1,13 @@
+osc(10,.8,({time})=>2*Math.abs(Math.sin(.79*time))).
+
+diff(
+	shape(3,({time})=>.5*Math.abs(Math.sin(.11*time)),0.3).repeatY([1,2,5,10], ({time}) => Math.sin(time)).rotate(1,-0.2)
+).
+
+diff(	
+  shape(3,({time})=>.25*Math.abs(Math.sin(.37*time)),0.3).repeatY([2,1,5,9], ({time}) => Math.sin(time)).rotate(2,0.2)
+).
+
+  
+  pixelate(200,200).
+  out(o0)

@@ -1,0 +1,10 @@
+
+osc(9,0.1,1).diff(osc(13,0.5,5)).out(o0)
+
+gradient(5).mask(noise(),3,0.5).invert([0,1]).out(o1)
+
+voronoi().color(1,0.6,0.9).out(o2)
+
+shape().scale(0.5).add(shape(4),[0,0.25,0.5,0.75,1]).out(o3)
+
+render()

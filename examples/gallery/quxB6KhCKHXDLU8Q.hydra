@@ -1,0 +1,13 @@
+
+// Mothership //
+//By: gl1tch3dp4ch0_ @CRRDR_ gl1tch3dp4ch0_//
+// @MOTHERSHIP_EXE //
+
+osc(2,1,1).color(200,1,1).color(20,0.1,9).colorama(2.1).modulateScale(o1,3).modulate(o1).pixelate(200).out()
+voronoi(10,1,100).modulate(o0).contrast(20).diff(o0).rotate(({time})=>Math.sin(time)*5).out(o1)
+
+s0.initScreen()
+src(s0).kaleid(1).colorama(10).mult(o1).diff(o1).blend(o1).rotate(1,2,2).out()
+
+
+render(o0)

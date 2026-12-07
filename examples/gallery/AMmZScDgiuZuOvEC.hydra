@@ -1,0 +1,1 @@
+shape(4).color(0.1,0.1,0.9).modulate(noise(7)).scale(2).modulate(osc(2)).colorama(0.8).out()

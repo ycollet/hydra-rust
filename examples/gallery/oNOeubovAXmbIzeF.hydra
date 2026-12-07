@@ -1,0 +1,21 @@
+
+noise(8,1)
+s0.initVideo ("https://va.media.tumblr.com/tumblr_sugj7teZu41aytrdx_720.mp4")
+src(s0)
+.mask(osc(10,0.1,()=>Math.sin(time)*10).colorama(30).kaleid(200000) .repeat (.5,6))
+.mult(shape(400,0.5,100))
+.modulate(o0,0.5)
+.diff(o0,10.8)
+.scrollY(-0.01)
+.scale(0.99)
+.modulate(noise(8,1),0.008)
+.luma(.3) 
+ .saturate(-3).rotate(-5) 
+.out()
+
+
+speed = -1.5
+
+
+
+

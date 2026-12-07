@@ -1,0 +1,8 @@
+
+gradient().add(osc().mask(shape()))
+.blend(noise())
+.mult(osc(30).thresh())
+.colorama(0.3)
+.out()
+
+//osc().thresh().out()

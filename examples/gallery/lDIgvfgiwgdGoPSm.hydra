@@ -1,0 +1,1 @@
+osc(7, 0.008, 1.4).rotate(0, 0.139).mult(osc(18.988, 0.1).modulate(osc(1.492).rotate(1.552, -0.144), 174.879)).color(3.991, 0.91, 8).kaleid(420).out(o0);

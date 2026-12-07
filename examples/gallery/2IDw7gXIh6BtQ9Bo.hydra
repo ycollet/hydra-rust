@@ -1,0 +1,11 @@
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-wrap.js")
+
+hydraWrap.setMirror()
+
+src(o0)
+.scale(0.5)
+	.diff(osc(1,0.1,2).rotate().mask(shape(4,0.1,0.95).kaleid(6).rotate(Math.PI/14)))
+	.scale(1.01)
+	.blend(noise(31),.11).scale(1.03).modulateScrollX(noise(3)).posterize(8,0.6)
+	.out()

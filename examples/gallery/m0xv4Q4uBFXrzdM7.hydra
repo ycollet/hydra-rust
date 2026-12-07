@@ -1,0 +1,18 @@
+setResolution(1080, 1080)
+
+solid(.02,.02,.02)
+	.sub(
+  		shape(4)
+  			.scale(1, innerHeight/innerWidth)
+  			.modulate(noise(), 0.1)
+  			.modulate(osc(122, -.01).rotate(Math.PI/2))
+  			.scrollY(.36)
+  			.scrollX(.36)
+  			.modulate(osc(80, -.1), 0.003)
+  			.kaleid(6)
+  			.rotate(0, .1)
+	  		.luma()
+	)
+	.out()
+
+vidRecorder.stop()

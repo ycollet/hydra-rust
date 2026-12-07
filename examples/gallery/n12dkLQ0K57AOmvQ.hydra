@@ -1,0 +1,39 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-fractals.js")
+await loadScript("https://hyper-hydra.glitch.me/hydra-outputs.js")
+
+
+
+
+s0.initImage("http://localhost:2357/mano.jpg",{mag:'linear',min:'linear'})
+src(s0).out()
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-src.js")
+
+s0.initImage('http://localhost:2357/mano.jpg')
+
+src(s0).out()
+
+srcRel(s0).out()
+
+
+srcRelMask(s0)
+  .scale(2)
+  .modulateScale(o0,1,2,.1)
+  .blend(o1)
+  .mult(o1)
+  .out(o0)
+setResolution(innerWidth*1.75, innerHeight*1.75)
+
+
+src(o0)
+	.scale(.7)
+	.add(noise(4,2),.4)
+	.invert()
+	.colorama(.2,.1,.8)
+	.inversion()
+	.mirrorX2()
+	.blend(o0,.9)
+    .brightness(.3)
+	.rotate(1,.2)
+	.luma(.2)
+	.out(o1)

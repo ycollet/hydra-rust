@@ -1,0 +1,9 @@
+shape(3).add(osc(1,0.5,1), 4)
+	.add(o1, () => (Math.sin(time/4) * 0.7 + 0.3))
+	//.repeat(4)
+  	.scale(()=>Math.sin(time / 19)).rotate(1, -2.4)
+	.out(o1)
+
+src(o1)
+  .rotate(2,0.3)
+  .out()

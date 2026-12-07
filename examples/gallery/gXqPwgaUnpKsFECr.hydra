@@ -1,0 +1,5 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+noise(3,0.1).thresh(0.2,0.04)
+  .color(2,30,10).kaleid(12).out(o0)

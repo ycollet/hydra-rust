@@ -1,0 +1,16 @@
+//Bloody2
+//By Eme
+
+osc(14, 0.00001)
+  .add(osc(100).rotate(1.5), 0.5)
+  .diff(osc(10))
+  .diff(noise())
+  .modulateRotate(o0, 0.1)
+  .mult(solid(0.5))
+  .modulate(o0)
+  .kaleid(10)
+  .out(o0);
+
+src(o0).modulateKaleid(src(o0)).out(o1);
+
+render(o1);

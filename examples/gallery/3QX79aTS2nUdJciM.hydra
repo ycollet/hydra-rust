@@ -1,0 +1,14 @@
+//Start and stop
+//@HirotoshiUchida
+hush()
+stop=()=>speed=0
+start=()=>speed=1
+osc().out()
+render()
+noise().out(o1)
+render()
+gradient(1).out(o2)
+render()
+voronoi().out(o3)
+stop()
+start()

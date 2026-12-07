@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// slow journey
+// by skiffle
+
+bpm = 110
+
+noise(400, 0.5).modulate(osc(1, () => Math.sin(time*0.001)), 0.19).rotate(1, 0.1)
+  .add(src(o0).scale(0.9).rotate(1, 0.1), 0.5)
+  .diff(osc(1, 1, 1).color(9).luma(0.8))
+  .blend(
+  noise(400, 0.5).modulate(osc(1, () => Math.sin(time*0.0019)), 0.08).rotate(1, 0.15)
+  .add(src(o0).scale(0.8).rotate(1, 0.2), 0.6)
+  .diff(osc(1, 1, 0.5).color(2).luma(2)).invert([0, 1])
+).sub(shape(4, 12), 0.2).rotate(1, 0.05)
+  .sub(osc(8, -0.2).kaleid(60), 0.2)
+  .modulate(voronoi(4))
+  .sub(shape(3).scale(() => 2+Math.sin(time*0.1)-Math.cos(time*0.284)*0.5), 0.1).rotate(1, 0.02).scroll(1, 1, () => Math.sin(time*0.0000013), () => Math.cos(time*0.0000001)-1.01).modulate(voronoi(2))
+  .scale(() => 0.7+Math.sin(time*0.1)*0.5).scrollY(1, () => 0.1+Math.sin(time*0.001)*-0.0001)
+  .color([0.5, 0.8, 0.2, 0])
+  .out()

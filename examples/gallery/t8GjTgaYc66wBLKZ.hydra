@@ -1,0 +1,22 @@
+src(o0).modulate(noise(6),0.2).blend(shape(3),0.06)
+	.color(1,0,0.2)
+	.scale(1.5,[0.25,0.5,0.75,1].fast(0.5),[3,2,1])
+	.add((shape(3).color(0,0,1).rotate( () => time%360 ).scale( ()=>Math.sin(time/1)*2 )),[0.75])
+	.out(o0)
+
+voronoi(15,0.3,0.3)
+	.color(0,2,1)
+	.scrollX(2,0.5)
+	.rotate( () => time%180 )
+	.pixelate(100,200)
+	.out(o1)
+
+
+osc(50,-0.5,0.5).kaleid(90)
+  .color(1,0,1)
+	.invert([0,1])
+
+  .out(o2)
+	
+
+render()

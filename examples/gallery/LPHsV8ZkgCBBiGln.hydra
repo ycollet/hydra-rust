@@ -1,0 +1,8 @@
+//Nick System
+// Insta:Nickysystem
+osc(10)
+.colorama(3)
+.blend(o0)
+.kaleid(6)
+.pixelate(50,10)
+.out(o0)

@@ -1,0 +1,19 @@
+
+ 
+shape([8,0.4,0.9].fast(0.5))
+.color(0.6,0.2,0.5)
+.scrollX(()=>Math.sin(time*0.5))
+.kaleid(2)
+.add(
+  shape([4,5,6].fast(0.1).smooth(1),0.000001,[0.2,0.7,0.5,0.3].smooth(1))
+  .color(0, 157, 113)
+  .scrollX(()=>Math.sin(time*0.33)))
+.add(
+  shape([2,2,6].fast(0.1).smooth(1),0.01,[0.2,0.7,0.5,0.3].smooth(1))
+  .color(255,255,000)
+  .scrollX(()=>Math.sin(time*0.8)))
+
+.modulate(voronoi(8,2,0.5))
+
+
+.out()

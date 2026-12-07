@@ -1,0 +1,7 @@
+s0.initVideo("https://cdn.glitch.global/45027673-ed63-4151-9c24-b2679f7bea69/videoplayback.mp4?v=1736254251218");
+osc(6, 0.1, 1.048)
+	.layer(src(s0)
+		.luma())
+	.color(-1, 1, 1)
+	//.posterize(16)
+	.out();

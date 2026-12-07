@@ -1,0 +1,7 @@
+shape(2,0.2,0.3)
+  .diff(shape(300,0.2,0))
+.modulate(noise(2,0.2))
+.blend(src(o0).rotate(32,0)).modulateScale(osc(2,0.1).kaleid(1))
+.blend(o0,0.99)
+
+  .out()

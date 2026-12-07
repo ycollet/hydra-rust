@@ -1,0 +1,15 @@
+
+ 
+speed = 2.4
+osc(55, 0.05*speed, 2)
+  .rotate(0, 0.3*speed)
+  .color(74/255, 75/255, 1)
+  .add(
+    shape(100, 0.28, 0.5)
+      .repeat(8, 5)
+      .scrollX(0, 0.28*speed)
+      .scrollY(0, 0.2*speed)
+      .color(233/255, 75/255, 164/255),
+    0.85
+  )
+  .out(o0) // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

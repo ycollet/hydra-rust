@@ -1,0 +1,30 @@
+// Oscilador básico con colores vivos y modulación para crear patrones en movimiento
+osc(30, 0.1, 0.8)
+  .color(0.9, 0.3, 0.6) // Colores brillantes
+  .modulate(noise(3).rotate(0.2), 0.5) // Modulación con ruido para mayor complejidad
+  .add(shape(3, 0.5, 0.2).color(0.2, 0.6, 0.9).rotate(0.5)) // Añade triángulos con colores contrastantes
+  .scrollX(0.1, 0.1) // Desplazamiento horizontal para movimiento
+  .scrollY(0.2, 0.1) // Desplazamiento vertical para mayor dinamismo
+  .kaleid(5) // Efecto caleidoscopio para simetría y complejidad
+  .modulate(osc(10, 0.2).rotate(0.5), 0.3) // Modulación extra para hacer el efecto más vibrante
+  .out(o0)
+
+// Segunda capa: Anillos de colores girando
+osc(10, 0.05, 0.5)
+  .color(0.6, 0.8, 0.3)
+  .rotate(0.2)
+  .modulate(osc(8).rotate(0.1), 0.5)
+  .mult(gradient(1).colorama(0.5)) // Efecto de arcoiris para colores adicionales
+  .scale(1.2)
+  .out(o1)
+
+// Mezclar ambas capas con transparencia y movimiento
+solid()
+  .layer(o0)
+  .blend(o1, 0.6) // Mezcla las dos capas con transparencia
+  .diff(osc(5, 0.3, 1).kaleid(4)) // Añade una capa difusa para mayor profundidad
+  .out(o2)
+
+// Renderizar la capa final
+render(o2)
+

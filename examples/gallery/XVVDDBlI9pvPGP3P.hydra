@@ -1,0 +1,15 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+//In N' Out  - Emms Villasir 
+//ig:emmsvillasir
+voronoi(30,0.5,0.3)
+.color(1,0.5,1.9)  
+.colorama(-10.11)
+ .modulateKaleid(osc(1,0.5,0),5) 
+  
+  
+  
+  .out(o0)
+
+

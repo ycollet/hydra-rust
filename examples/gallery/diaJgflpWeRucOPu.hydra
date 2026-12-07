@@ -1,0 +1,21 @@
+
+
+//Catastronet ; s o m a 2 2 
+
+voronoi()
+	.color(0.3,-0.25,1.1)
+	.rotate([45,2,15,7],1)
+		.modulate(osc(25,0.2,0.6)
+	.kaleid(2)
+		.modulate(noise(0.6,0.5)),0.5)
+.out(o0)
+
+osc(()=>mouse.y*2,2,99)
+	.add(noise(0.09,.5,.08),[2,45,20,7223,10,50,8]
+	.fast(10)).out(o1)
+
+src(o0)
+		.modulate(src(o0)
+	.scale(1.02),0.02)
+	.diff(o1,0.5)
+.out()

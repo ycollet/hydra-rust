@@ -1,0 +1,8 @@
+  osc(0.2, 10, 2)
+  .blend(noise(500,2,0.1)
+        .blend(shape(2,0.3,0.01).repeat(50,50,0,0).rotate(0.01,0.1).pixelate(20,20)))
+  .out()
+
+
+
+

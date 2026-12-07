@@ -1,0 +1,13 @@
+// modified by zack krida orginal by Olivia Jack https://ojack.github.io
+
+a.show()
+a.setScale(1.4)
+a.setSmooth(0.6)
+
+osc(100, 0.01, .4)
+	.rotate(0, () => a.fft[3] * 0.4)
+	.mult(osc(10, 0.1).modulate(osc(10).rotate(4), 1))
+	.color(2.83, 0.91, () => a.fft[1])
+	.kaleid(() => a.fft[3])
+	.scale(() => time * a.fft[0] / 600)
+  .out(o0)

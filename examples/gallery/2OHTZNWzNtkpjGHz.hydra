@@ -1,0 +1,9 @@
+voronoi().brightness(({time}) => Math.sin(time)).out(o3)
+
+shape().rotate(0.5, 1).pixelate().out(o0)
+
+osc().layer(shape(5, ({time}) => Math.sin(time))).out(o2)
+
+noise().modulate(shape().add(osc())).out(o1)
+
+render()

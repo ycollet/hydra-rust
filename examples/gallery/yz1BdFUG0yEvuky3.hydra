@@ -1,0 +1,14 @@
+// Bernie! by Andrew Aaron
+s0.initImage(
+  "https://tse4.mm.bing.net/th?id=OIF.ewARXXbXOgkilf%2bJZl4Zlg&pid=Api"
+);
+
+src(s0)
+  .repeat(4, 4)
+  .blend(src(s0), 0.5)
+  .repeat(2, 2)
+  .scrollX(1, 0.05)
+  .rotate(Math.PI / 4)
+  .kaleid(4)
+  .scale(1, 0.5)
+  .out();

@@ -1,0 +1,26 @@
+(async() => {
+    //kitchen hook, line and sink
+//@joe_tuo
+noise(50, ({
+		time
+	}) => Math.sin(time / 2) / 500)
+	.blend(voronoi(5, ({
+		time
+	}) => Math.sin(time / 2) / 500, 0.3), 0.5)
+	.mult(gradient([1, 2, 4]), 10)
+	.mask(osc(({
+		time
+	}) => Math.sin(time / 10) * 100))
+	.rotate(({
+		time
+	}) => time % 180)
+	.mask(shape(100, 0.5, 0.1))
+	.repeat(2, 1)
+	.invert(1)
+	.mult(voronoi(50, .5, 3.333)
+		.color(0, .3, .2)
+		.brightness(.2))
+	.mult(osc(3, 0.5, 1))
+	.modulateRepeat(osc(10), 3.0, 3.0, 0.5, 0.5)
+	.out(o0)
+})().catch(err=>log(err.message,"log-error"))

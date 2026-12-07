@@ -1,0 +1,42 @@
+(async() => {
+    //corrupted screensaver
+//by Ritchse
+//instagram.com/ritchse
+ 
+
+voronoi(350,0.15)
+  	.modulateScale(osc(8).rotate(Math.sin(time)),.5)
+  	.thresh(.8)
+	.modulateRotate(osc(7),.4)
+	.thresh(.7)
+  	.diff(src(o0).scale(1.8))
+	.modulateScale(osc(2).modulateRotate(o0,.74))
+	.diff(src(o0).rotate([-.012,.01,-.002,0]).scrollY(0,[-1/199800,0].fast(0.7)))
+	.brightness([-.02,-.17].smooth().fast(.5))
+	.out()
+
+p1 = new P5()
+//write your own poem here
+textArray = ["Alexa ¿somos amigos?", "Alexa ¿Cuál es tu color favorito?", "Siri, consígueme una novia", "Alexa ¿Eres Feliz?", "Alexa, tengo covid19", "Alexa dime mis recordatorios", "Alexa, busca una farmacia cercana", "Alexa, ¿Cómo puedo volar?", "OK Google ¿Cómo ser más productivo?", "Oye Siri, elimina mis traumas"] 
+
+
+p1.draw = () => {
+ if (p1.mouseIsPressed){
+ p1.fill(p1.random(255),p1.random(255),p1.random(255));
+ } else {
+  p1.fill(p1.random(255),p1.random(255),p1.random(255));
+  }
+  p1.clear()
+  index = Math.floor(time%textArray.length)
+  p1.textSize(90)
+  p1.stroke(p1.random(255),p1.random(255),p1.random(255));
+  p1.strokeWeight(15)
+  p1.textFont('Courier');
+  p1.text(textArray[index],p1.mouseX,p1.mouseY)
+}
+
+s0.init({src: p1.canvas})
+
+
+
+})().catch(err=>log(err.message,"log-error"))

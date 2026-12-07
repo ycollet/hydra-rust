@@ -1,0 +1,19 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-screen.js")
+
+window.frame = 0
+render(o3)
+
+// make the kaleid monochrome
+osc(30, 0.1, 2)
+  .kaleid(3)
+  .saturate(0) // removes color
+  .out(o2)
+
+// pxsort + blend + grayscale
+src(o3)
+  .pxsort(0.1, () => { return frame++; })
+  .blend(o2, () => { return ((frame % 300) == 0) ? 1 : 0.01; })
+  .contrast(1.01)
+  .saturate(0) // ensures pxsort output stays grayscale
+  .out(o3)

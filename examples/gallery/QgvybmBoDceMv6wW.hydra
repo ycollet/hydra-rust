@@ -1,0 +1,43 @@
+//by @cy2 : pattern bipolar
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-softpattern.js")
+
+setFunction({
+    name: 'moeiral',
+    type: 'coord',
+    inputs: [
+      { name: 'spirals', type: 'float', default: 1 },
+      { name: 'speed', type: 'float', default: 0.5 }
+    ],
+    glsl: `
+    vec2 p=(_st-0.5)+vec2(0.2,0); 
+  p=(p/dot(p,p))-vec2(2,0);  p=vec2(log(length(p))*spirals*0.2+atan(p.x,p.y)*0.16,atan(p.x,p.y)*0.16*spirals)+fract(time*speed*0.4);
+   return vec2(p);
+    `
+})
+osc(20,0).kaleid().rotate(0.8).repeat().mult(osc(20,0.04,3).hue("floor(st.x*3.0)/5.0").scale(1.5).pixelate(3)).layer(blinking(9).mask(blobs(2,0.9,1.0).scale(0.5).invert().repeat())).repeat(1,1.0).moeiral(3.0).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

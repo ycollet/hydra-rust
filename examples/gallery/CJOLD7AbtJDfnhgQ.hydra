@@ -1,0 +1,8 @@
+voronoi(2.5,2,1.5).
+rotate(angle=180,2).
+modulateKaleid(osc(2.5,1,0),10).
+
+
+
+color(5,5,10)
+.out()

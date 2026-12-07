@@ -1,0 +1,22 @@
+//afalfl
+s0.initVideo("https://media.giphy.com/media/00bw0GSejSpxDhOaCT/giphy.mp4");
+src(s0)
+.invert(-1)
+.contrast( ({time}) => Math.sin(time/2.2) * 40 )
+  .blend(o0,0.88)
+  .modulate(o0, 0.0004)
+  .saturate(1.05)
+  .contrast(.41).modulate(noise(0.5))
+.colorama(0.002)
+.luma(0.07,0.13).invert(-1)
+.scrollX(-0.0005)
+.modulateScale(osc(Math.sin(time/4.2) * 8000 ),0.08)
+.scale(1.01)
+.blend(o0,0.5)
+.out(o0)
+
+solid(1,0,1).out(o1)
+
+shape(4,2).layer(src(o1).mult(o0)).luma(0.1,300).invert(-1).out(o2)
+
+render(o2)

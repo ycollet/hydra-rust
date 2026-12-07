@@ -1,0 +1,22 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// default
+const aImages = ["https://tse1.mm.bing.net/th/id/OIP.3inzcK9cDA02L4UWHyWkWgHaGh?rs=1&pid=ImgDetMain&o=7&rm=3", "https://www.vedantu.com/seo/content-images/85c7224c-6269-4a68-9206-c8c5c7347d78.png", "https://static.vecteezy.com/system/resources/previews/026/750/266/original/brain-cartoon-icon-clipart-free-png.png"];
+var i = 0;
+
+function changeImage() {
+	s0.initImage(aImages[i % aImages.length]);
+	i++;
+	setTimeout(changeImage, 10000);
+}
+changeImage();
+gradient([1, 2, 4])
+	.layer(src(o0)
+		.luma())
+	.modulate(noise(2))
+	.pixelate(20, 20)
+	.layer(src(o0)
+		.luma())
+	.blend(src(s0)
+		.modulate(noise(77777)))
+	.scrollX(0, 0.1)
+	.out(o0);

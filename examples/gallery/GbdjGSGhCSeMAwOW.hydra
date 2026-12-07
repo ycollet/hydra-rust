@@ -1,0 +1,57 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+a.show()
+a.setBins(8)
+a.setCutoff(2.7)
+a.setSmooth(0.6)
+
+osc()
+  .modulateKaleid(osc(33))
+.kaleid(3)
+  .modulateScale(noise(0.6).scroll( 
+  () => -mouse.x / width,
+  () => -mouse.y / height))
+.add(shape(3,0.5,()=>a.fft[5]*0.9+0.2).color(1,0,1).mask(voronoi()))
+.add(gradient(0.5))
+.kaleid(4)
+.blend(o0,0.9)
+.luma(()=>a.fft[6]*2.3,()=>a.fft[7]*0.7)//off the figure follow more the wave
+//.contrast(0.9).brightness(0.001).saturate(1.1)
+
+//.modulateScrollX(osc(5),0.9,0)
+.out(o0)
+
+osc(13,-0.05,0)
+.kaleid(100)
+.out(o1)
+
+src(o0).modulateScale(o1,2,1)
+//.blend(o2,0.9)//melting
+  //.kaleid()
+  //.modulateScale(o1,2,1)
+
+ .out(o2)
+
+render(o2)
+//hush()
+
+
+
+
+
+/*src(o0).rotate(0,-0.2).out(o1)
+src(o0).rotate(0,-0.2).out(o2)
+src(o0).rotate(0,0.2).out(o3)*/
+
+/*osc()
+  .modulateKaleid(osc())
+//.modulateScale(noise(0.4))
+.kaleid(3).modulateScale(noise(0.8).scroll( 
+  () => -mouse.x / width,
+  () => -mouse.y / height))
+.kaleid(4)
+.add(gradient([1]))
+  .out(o1)*/ //no need to uuse
+
+

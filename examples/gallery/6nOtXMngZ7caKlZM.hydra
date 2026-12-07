@@ -1,0 +1,11 @@
+//carmen https://www.instagram.com/ca________t/
+s0.initCam()
+
+src(s0)
+	.color(21,.22,10)
+.modulate(noise(1,.6),()=>a.fft[0])
+.modulateKaleid(osc(11,0.5,0),50)
+  //.modulate(noise(2),0.1)
+  .diff(shape(3),0.5)
+  .out(o0)
+

@@ -1,0 +1,1 @@
+shape("exp(st.x)").diff(shape(99,.1).scroll(-.1,.1)).colorama("st.x*st.y/sin(st.y)*cos(st.x)").out()

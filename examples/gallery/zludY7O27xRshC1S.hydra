@@ -1,0 +1,6 @@
+//in communication w the floor
+//airefuego
+// default
+
+s0.initImage("https://64.media.tumblr.com/498a8e9eff37a3394928cb8b0a3e1523/1ee75eff7cde1686-20/s1280x1920/2cbaec343c5f16f7ddd77950046b3d73cc852faa.jpg")
+osc(1,).modulate(src(s0),2).out(o0)

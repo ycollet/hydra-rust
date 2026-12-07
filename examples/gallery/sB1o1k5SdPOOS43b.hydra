@@ -1,0 +1,13 @@
+osc(1)
+  .color(0,3)
+  .colorama(0.555)
+  .kaleid(67)
+  .brightness(.8)
+  .diff(src(o0)
+  .scale(7.2))
+
+  .repeat(7,4)
+  .out()
+
+
+

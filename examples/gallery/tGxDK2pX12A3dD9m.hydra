@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// @_ojack_
+
+osc(1.0, 5, 6.879)
+	.kaleid(8.333334)
+	.color(2, -0.10, 0.3)
+	.rotate(4, 0.5)
+	.modulate(o1, () => mouse.x * 0.00001521)
+	.modulate(o0, () => mouse.y * 0.00959)
+	.scale(0.878)
+	.out()

@@ -1,0 +1,14 @@
+osc(30, 4, 60).modulate(noise(10, 1), 0.9).modulateRotate(noise(20, 2),2).hue(-2).mask(shape(4, 0.5, 0)).modulateRepeatX(noise(2,1),9, 0.01).modulateRotate(osc(1, 0.5),0.5).modulateScale(osc(0.5,1,0.02),30).out(o1)
+voronoi(10, 0.08, 1000).posterize(20000).invert().color(10,2,55).layer(o1).hue(0.5).out(o0)
+render(o0)
+// run this line to start recording
+// vidRecorder.stop()
+
+// stop recording
+
+
+// set the output video as a source
+// s0.init({src: vidRecorder.output})
+
+// display the source
+// src(s0).out()

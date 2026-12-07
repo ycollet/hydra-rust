@@ -1,0 +1,13 @@
+speed = 3
+var r = 20
+var b = 400
+var g = 150
+
+noise(3, .8)
+ .blend(osc(30, .2, 1), function() { return mouse.x / width })
+ .color(r, g, b)
+ .modulate(
+ noise(function() { return 1 + (mouse.y / height) * 3 }),
+ function() { return a.fft[2] }
+ )
+ .out(o0)

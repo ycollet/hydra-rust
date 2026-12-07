@@ -1,0 +1,14 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-gif.js")
+
+s0.initImage('https://i2.wp.com/hipertextual.com/wp-content/uploads/2014/03/windows_xp_bliss-wide.jpg?fit=1920%2C1200&ssl=1')
+
+src(s0).scale(1,.9)
+	.out(o0)
+
+// default
+shape(4,0.9)
+  .mult(osc(3,0.5,1))
+  .modulateRepeat(osc(10), 3.0, 3.0, 0.5, 0.5)
+  .out(o2)
+
+render(o2)

@@ -1,0 +1,25 @@
+a.show()
+ 
+//feed1
+
+osc(10,0.5,3).mult(shape(4)).out()
+src(o0).rotate(.004).out()
+
+//feed2
+
+noise(3,0.1,2).mult(shape([4,5,90].fast(8))).colorama([.9,.2,.3,.6]).scale(()=>a.fft[0]*4).out(o1)
+
+src(o0).modulate(o0,0.01).blend(o1,0.1).out()
+
+//feed3
+
+osc(10,0.5,3).mult(shape([4,5,7].fast(8))).scale(()=>a.fft[3]*4).out(o1)
+src(o0).layer(src(o1).luma(0.1,1e-6)).out()
+
+//feed4
+
+voronoi(2,0.4,2).mult(shape(4)).out(o1)
+
+src(o0).modulateHue(src(o0).scale(()=>a.fft[3]*4)) .blend(o1,0.1).colorama([0.003,-0.003]).out()
+
+hush()

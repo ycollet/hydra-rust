@@ -1,0 +1,5 @@
+// Tomás Costa 3830 exercicio1
+osc(4, 5, 6).colorama(0.1)
+.rotate(12)
+.color(10)
+.out()

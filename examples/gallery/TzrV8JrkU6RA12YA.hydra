@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Pixelscape
+//Marianne Teixido
+//https://github.com/MarianneTeixido
+
+shape(8).color(0.2,0.8,0.6).rotate(50,1).out(o0)
+shape(5).color(0.8,0.5,0.6).rotate(50,1).out(o1)
+shape(3).color(0.2,0.1,0.6).rotate(50,1).out(o2)
+shape(99).color(0.2,0.5,0.1).rotate(50,1).out(o3)
+render()
+//trabajo de pablo colque

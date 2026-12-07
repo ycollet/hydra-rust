@@ -1,0 +1,10 @@
+bpm=188
+osc([5,15,30,50,100,1000,100,50,30,15,5].smooth(),.2,.3)
+.posterize(5)
+.saturate([0,2,4,6,4,2])
+.kaleid(200)
+.modulate(voronoi(3).modulateRotate(noise(2.5)).modulateScale(src(o0),.15).diff(o0))
+.diff(osc(1,.5))
+.out()
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

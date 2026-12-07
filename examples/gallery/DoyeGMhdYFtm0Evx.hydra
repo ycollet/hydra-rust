@@ -1,0 +1,7 @@
+shape(4,.84).repeat(8,8)
+	.scale(1,innerHeight/innerWidth)
+	.invert([0,1].fast(.2))
+	.out()
+//Hermann Grid
+//by ritchse
+//https://michaelbach.de/ot/lum-herGrid/index.html

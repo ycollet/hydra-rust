@@ -1,0 +1,1 @@
+noise().pixelate(20,20).color ( ()=> mouse.y * 0.001 , 1, 1).out(o0)

@@ -1,0 +1,30 @@
+//Tempestad
+
+p1 = new P5()
+p1.frameRate(50);
+textArray = ["se sumerge", "se hunde", "se ahoga", "lo agota", "lo anhela", "se sofoca", "se asfixia", "se extingue"] 
+
+p1.draw = () =>{
+p1.fill("#005c7b");
+p1.textSize(75);
+p1.textFont("Bookman");
+index = Math.floor((p1.random*0,5)*time%textArray.length)
+p1.clear()
+p1.text(textArray[index], (p1.displayWidth/2.25), p1.displayHeight/2);
+p1.hide()
+}
+
+s0.init({src:p1.canvas})
+src(s0).modulate(voronoi(2.5,0.25)).modulate(noise(0.75)).modulateScale(osc([5]),1).out(o0)
+
+solid(0.129,0.678,0.725)
+  .layer(osc(20).color(1.,0.894,0.882).luma(0.15,1.5).rotate(0,.5).modulate(osc(10)).modulateRotate(o1,50))
+.blend(solid(0.,0.361,0.482)).mask(shape([4].smooth(),.2,1.5)).layer(src(o0).contrast(0.5))
+  .out(o1)
+
+s1.initVideo("https://media.giphy.com/media/l0K439Rb7DtTp1kSQ/giphy.mp4")
+src(s1).brightness(1.5).contrast(0.5).layer(src(o1).contrast(4.5)).out(o2)
+
+src(s1).out(o3)
+
+render()

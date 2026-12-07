@@ -1,0 +1,4 @@
+
+ 
+osc(107, 0, 13).color(1, 0, 1).rotate(0, -0.0003).modulateRotate(o1, 0.1).out(o0)
+osc(100).rotate(2, 0.8).modulateRotate(o0, () => (a.fft[0]*2)).out(o1)

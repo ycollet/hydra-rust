@@ -1,0 +1,12 @@
+// a... rainbow ball?
+shape(50,15,10).repeat(250,250)
+  .mult(osc(100,1.0,2.5))
+  .rotate( ({time}) => time%360 )
+  .kaleid(33)
+  .scrollY(1,-0.25)
+  .scrollX(1,-0.25)
+  .mult(shape(2.5, 3, 1)
+        .rotate( ({time}) => time%360 )
+        .scrollX(1,-0.25))
+  .out(o0)
+//voronoi(2.5, 2, 1.241).color(14.167, .100, 10).colorama(90).kaleid(12).brightness(.015).out(o0);

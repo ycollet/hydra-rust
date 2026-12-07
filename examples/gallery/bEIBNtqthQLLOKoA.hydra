@@ -1,0 +1,20 @@
+
+noise([10, 5, 20].ease("easeInOutCubic"), .5)
+  .rotate(0, .2)
+  // .kaleid(32)
+  .thresh(.7)
+  .mult(solid(.2, .3, 1)
+      // .hue(.4)
+        .scale(2)
+        .rotate(0, 1)
+        .brightness(.5)
+        // .scrollX(-.5)
+       )
+  .add(src(o0)
+       .scale(1.1)
+        // .contrast(-1)
+        // .brightness(-.1)
+      , .9)
+.out()
+
+

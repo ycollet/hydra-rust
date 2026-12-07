@@ -1,0 +1,12 @@
+sc = () => 1.6 + .1 * Math.sin(time)
+inner = () => shape(50).scale(.95, .95)
+outer = () => shape(50).scale(1.03, 1.03)
+nse = () => noise(200).brightness(.25)
+reds = () => voronoi(30, .3, 3).color(10, .5, .5).brightness(.2)
+
+
+shape(50, .6, 30).diff(inner())
+.add(nse()).mask(inner())
+.add(reds().mask(outer()))
+.scale(sc)
+.out()

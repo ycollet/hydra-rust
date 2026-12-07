@@ -1,0 +1,1 @@
+osc(50,0.2,7).posterize(6).modulateKaleid(voronoi(5)).modulateRepeat(osc(100)).modulateScale(voronoi(10)).modulateScrollY(noise(1)).out()

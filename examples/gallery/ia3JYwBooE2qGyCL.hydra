@@ -1,0 +1,5 @@
+
+osc(25).thresh().modulateRotate(osc(8, -0.04)).kaleid(10).color(-1, 0.5, 8)
+.out()
+
+render(o0)

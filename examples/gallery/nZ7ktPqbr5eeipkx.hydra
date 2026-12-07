@@ -1,0 +1,67 @@
+function createOBSClient(url = 'ws://127.0.0.1:4444') {
+  let ws; const queue = []; let open = false;
+  function send(obj){ const d = JSON.stringify(obj); if(open) ws.send(d); else queue.push(d) }
+  function connect(){
+    ws = new WebSocket(url);
+    ws.onopen = ()=>{ open = true; while(queue.length) ws.send(queue.shift()); console.log('[Hydra→OBS] Connected') };
+    ws.onclose = ()=>{ open = false; console.warn('[Hydra→OBS] Disconnected') };
+    ws.onerror = (e)=> console.error('[Hydra→OBS] Error', e);
+    ws.onmessage = (e)=>{ try{ const m = JSON.parse(e.data); if(!m.ok) console.warn('[Hydra→OBS]', m.error) }catch{} };
+  }
+  function setFilter(source, filter, settings, overlay){ send({op:'setFilter', source, filter, settings, overlay}) }
+  function setInputSettings(inputName, settings, overlay){ send({op:'setInputSettings', inputName, settings, overlay}) }
+  function setSceneItemTransform(sceneName, sourceName, transform){ send({op:'setSceneItemTransform', sceneName, sourceName, transform}) }
+  function batch(commands){ send({op:'batch', commands}) }
+  connect(); return { setFilter, setInputSettings, setSceneItemTransform, batch };
+}
+const obs = createOBSClient('ws://127.0.0.1:4444');
+
+// Visual
+a.setSmooth(0.8)            // smooth audio
+a.setCutoff(2)              // ignore rumble
+a.show()
+osc(10, 0.03, 1.2).kaleid(7).modulate(noise(3,0.2), 0.25)
+  .rotate( ()=> time*0.05 )
+  .saturate(1.2)
+  .out()
+
+// Mapper
+const start = Date.now()
+setInterval(()=>{
+  const t = (Date.now()-start)/1000
+  // Audio features from Hydra
+  const bass = a.fft[0] || 0
+  const mid  = a.fft[3] || 0
+  const high = a.fft[6] || 0
+  const level = Math.min(1, (bass*0.6 + mid*0.3 + high*0.2))
+
+  // Color Correction on Webcam
+  const sat   = 0.5 + 0.5*level           // 0..1
+  const gamma = 0.9 + 0.15*Math.sin(t*1.3)
+  const contrast = 0.1 + 0.2*level        // mild punch with audio
+
+  obs.setFilter('Webcam', 'Color Correction', {
+    saturation: sat,
+    gamma: gamma,
+    contrast: contrast
+  }, true)
+
+  // Move the camera in a slow figure-8, with tiny audio-reactive shake
+  const cx = 640, cy = 360        // tweak to your canvas resolution
+  const r  = 140
+  const jitter = 6*level
+  const x = cx + r*Math.sin(t*0.6) + (Math.random()-0.5)*jitter
+  const y = cy + r*Math.sin(t*0.9)*Math.cos(t*0.6) + (Math.random()-0.5)*jitter
+  const scale = 1 + 0.2*level
+  const rot = 8*Math.sin(t*0.4)
+
+  obs.setSceneItemTransform('Scene', 'Webcam', {
+    positionX: x, positionY: y,
+    scaleX: scale, scaleY: scale,
+    rotation: rot,
+    alignment: 5 // centered
+  })
+
+  // HUD text
+  obs.setInputSettings('Now Playing', { text: `LEVEL ${level.toFixed(2)}  🎛️` }, true)
+}, 66)

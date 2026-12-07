@@ -1,0 +1,12 @@
+(async() => {
+        
+// vacation of brillan.tina @brillotriplexl
+
+noise(2,.1).color(10,-5,31).rotate(()=>time*-.1).modulateScale(osc(10, .1).rotate(.9).modulate(noise(3,.01)))
+ .rotate(()=>time*.03)  .diff(o0, .85)
+
+.layer( shape(100,.3).luma(-.07).mult(osc(50,.1,9)).modulateScale(noise(3,.1)) .diff(shape(100,.6).luma(-.05).mult(osc(35,.1,9)).modulateScale(noise(3,.1))).rotate(()=>time*-.1))
+
+  .out()
+
+})().catch(err=>log(err.message,"log-error"))

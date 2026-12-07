@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-pattern.js")
+    osc(19,0.5,1.0).kaleid(1000).modulateScale(spiral(1,39.0,0.2)).out(o0) 
+/*a = () => 0.137 * time;
+spiral(2.0, 5.0, 0.3).rotate(() => -2.0 * a()).out(o0)
+spiral(2.0, 5.0, 0.3).rotate(a).diff(concentric(100.0,0.25,0.25)).out(o1)
+spiral(2.0, 5.0, 0.3).rotate(a).mult(spiral(1.0, 3.0, 0.3)).out(o2)
+spiral(1.0, 5.0, 0.1).rotate(a).diff(brick()).out(o3)
+render()*/
+
+

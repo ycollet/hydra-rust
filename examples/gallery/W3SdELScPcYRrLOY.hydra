@@ -1,0 +1,20 @@
+pb.setName('dmtxt')
+
+s0.initImage('https://raw.githubusercontent.com/arielcontini/max/refs/heads/main/20250820_1810_Hip%20Hop%20Graffiti%20Art_simple_compose_01k34n15hcf6cthwcg1vjdpaed.png')
+
+
+src(s0).scale(1.6,.6)
+.blend(noise(10000,1),.2)
+.invert()
+.add(noise(100000,1),1)
+.blend(osc(1,.1,.72))
+.blend(o0).blend(o0).blend(o0).blend(o0).blend(o0).blend(o0)
+  .modulateHue(o0,20)
+.layer(s0)
+.modulateScale(o0,-.1)
+  .out(o0)
+
+
+//setResolution(1920,1080)
+
+//screencap()

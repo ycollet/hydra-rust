@@ -1,0 +1,17 @@
+var red = solid(0.8588235294117647, 0.00392156862745098, 0.10980392156862745);
+voronoi(2023/1924).
+scale(
+  ()=> Math.sin(time) + 1.25
+).
+mult(
+  red
+).
+mask(
+  osc().
+  thresh(0.5)
+).
+kaleid(Math.sin(2023 + time)/Math.sin(1924 + time)).
+rotate(
+  ()=> time * 0.25
+).
+out()

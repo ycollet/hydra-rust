@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+src(o0)
+  .scroll(.003,.006)
+  .layer(
+  	osc(30,0.1,0)
+  	.color(1,0,0)
+  	.mask(noise(10, 1))
+  )
+  .modulateScrollY(osc(20),0.1,0)
+  .out(o0)

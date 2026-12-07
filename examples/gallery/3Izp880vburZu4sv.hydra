@@ -1,0 +1,22 @@
+osc(Math.PI*2*20,0)
+.modulate(
+osc(20,.2,10)
+)
+.color(2,[.2,.8,1,.8,.2].smooth(),6)
+.rotate([3,-3].ease('easeInOutCubic'),.2)
+.modulate(
+noise(2,5)
+ .kaleid(50)
+)
+.mask(
+shape(3,.001,[.01,5].smooth())
+  .invert(1)
+  .kaleid(3)
+)
+.modulateKaleid(
+osc([10,50].ease('easeInOutCubic'),0,20)
+)
+.modulateScrollX(
+  noise(0.5,0.01,2)
+  ,0.5,0.2)
+  .out(o0)

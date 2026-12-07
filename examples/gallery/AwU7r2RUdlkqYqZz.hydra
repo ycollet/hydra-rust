@@ -1,0 +1,23 @@
+//@julian_viru_
+//name:  "Flower DEW"
+
+
+
+setResolution(400,400)
+shape(4,0.6,0.1).mask(noise(10,0.1),3,0.5).repeat(19,19)
+.mult(osc(10,1,2))
+.rotate( ({time}) => time%180)
+.mult(shape(15,0.3,0.01)
+      .rotate( () => time%400 )
+      .rotate( ({time}) =>time%180 ))
+.rotate( () => time%180 )
+.kaleid(3.2)
+.kaleid(5)
+.rotate ( () => time%400 )
+.repeat(2,2, 0.0, 0.0)
+.rotate( ({time}) => time%180)
+.kaleid(1.5)
+.kaleid(0.03)
+
+
+.out(o0)

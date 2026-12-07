@@ -1,0 +1,26 @@
+
+ noise(8,1) .brightness(.3)
+s0.initVideo
+("https://va.media.tumblr.com/tumblr_suzziu8Yb71aytrdx_720.mp4") 
+//("https://va.media.tumblr.com/tumblr_sthfh41PxQ1aytrdx_720.mp4")
+//("https://va.media.tumblr.com/tumblr_stlcy3oXgS1aytrdx_720.mp4")
+//("https://va.media.tumblr.com/tumblr_sugj7teZu41aytrdx_720.mp4")
+src(s0) //.luma(.75)
+.mask(osc(10.0,0.1,()=>Math.sin(time)*10).colorama(30).kaleid(200000) .repeat (.5,.6))
+.mult(shape(4.00,0.5,100).color(1.50,1.0,0))
+.modulate(o0,0.5)
+.diff(o0,10.8) 
+.scrollY(-0.01) .scrollX(-10) 
+.modulate(noise(8,1),0.008)
+.luma(.3) .posterize(30)
+ .saturate(-3) .modulatePixelate(noise(200,0.5),150)
+.modulateScale(noise(.200,0.5),.150)
+  //.rotate(-.5) 
+  //.rotate(-.5) 
+//.invert(25)
+
+//.scale(.350)
+.out()
+//setResolution (3840,2160)
+bpm=80
+speed = -.1

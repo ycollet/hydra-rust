@@ -1,0 +1,13 @@
+(async() => {
+    //CNDSD
+//http://malitzincortes.net/
+//crazy squares
+
+shape(11, (0.01, ()=> 0.2 + a.fft[9]),1)
+.mult(osc(1, 1).modulate(osc(5).rotate(2,1,6),3))
+.color(6,5,4)
+.luma(1.2,0.05, (5, ()=> 2 + a.fft[11]))
+.scale(0.6, ()=> 0.9 + a.fft[3])
+.diff(o0)// o0
+.out(o0)// o1
+})().catch(err=>log(err.message,"log-error"))

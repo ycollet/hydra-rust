@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43511081/original_2136bb341833b6110e2d7445d3dfb179.png?1770781821?bc=0')
+
+src(s0)
+  .modulate(
+    noise(0.35, 0.11), 
+    0.03 // Intensidad de la refracción
+  )
+  .blend(
+    src(s0), 
+    0.5 // Mezcla con la original para recuperar nitidez
+  )
+  .contrast(1.1) 
+  .saturate(2) // Blanco y negro puro
+  .out(o0)

@@ -1,0 +1,38 @@
+
+// Rave Visual Engine: Fluid Transitions & Pure Black Background
+// Ausführen: Strg + Shift + Enter | Code ausblenden: Strg + Shift + H
+
+shape(() => Math.sin(time * 0.2) * 2 + 4, 0.2, 0.001)
+  .repeat(
+    () => Math.sin(time * 0.08) * 3 + 5, 
+    () => Math.cos(time * 0.06) * 3 + 5
+  )
+  // Flüssige Formmodulation ohne abrupte Sprünge
+  .modulateScale(
+    osc(6, 0.05, 0).kaleid(() => Math.sin(time * 0.05) * 2 + 4), 
+    () => Math.sin(time * 0.1) * 0.3 + 0.3
+  )
+  .rotate(() => time * 0.08, () => Math.sin(time * 0.04) * 0.2)
+  .scale(() => Math.sin(time * 0.15) * 0.2 + 0.9)
+  
+  // Weiche Tunnel- & Wellenverzerrung
+  .modulate(
+    voronoi(4, 0.2, 0.4)
+      .sub(gradient(0.5))
+      .mult(osc(10, 0.03, 0)),
+    () => Math.sin(time * 0.05) * 0.3 + 0.2
+  )
+
+  // Stufenlose Farbwert-Mischung für weiche Übergänge zwischen den Farbwelten
+  .color(
+    // Rot-Anteil: Fließt sanft an und ab
+    () => (Math.sin(time * 0.15) * 0.5 + 0.5) * 1.5,
+    // Grün-Anteil: Versetzt schwellend
+    () => (Math.cos(time * 0.12) * 0.5 + 0.5) * 1.2,
+    // Blau-Anteil: Tiefe Gegenwelle
+    () => (Math.sin(time * 0.09 + 2) * 0.5 + 0.5) * 1.5
+  )
+
+  // Scharfe Kanten für Objekte, hält den Hintergrund tiefschwarz
+  .contrast(3.5)
+  .out(o0)

@@ -1,0 +1,16 @@
+hush()
+
+window.mouseX = () => ((-mouse.x/window.innerWidth)+.5-.0135);
+window.mouseY = () => ((-mouse.y/window.innerHeight)+.5-.0135);
+let s = .13
+setTimeout(function(){ // ignore the timeout, i'm just making sure hydra started so it doesn't feedback too early
+shape(32,s,.01).diff(shape(32,s+.008,.01)).scale(1,innerHeight/innerWidth*.8)
+	.rotate(()=>time/16-(mouseX()*Math.PI))
+	.color(1.1,.15,.8).hue(()=>mouseX()*mouseY()*2)
+	.add(src(o0).hue(-.02).modulateScale(o0,-.05),1.1)
+	.scale(1.105)
+	.rotate(Math.PI/8)
+	.blend(src(o0).scale(()=>1.5+mouseY()),.3)
+	.out()
+},500)
+

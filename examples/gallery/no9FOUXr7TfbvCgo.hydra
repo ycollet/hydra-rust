@@ -1,0 +1,11 @@
+//			Talea			//
+//			1				//
+osc(30)
+  .rotate(0, 0.1)
+  .kaleid(3)
+  .mask(noise(666, 0.5))
+  .add(osc(1, 0.1, 0.1)
+       .color(0.3, 0, 0.7)
+       .kaleid(5))
+  .add(noise(333))
+  .out()

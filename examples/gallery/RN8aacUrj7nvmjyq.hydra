@@ -1,0 +1,1 @@
+shape().scale(() => ((time)%1+0.8),0.1,0.6).repeat(8,8).rotate(10,time,20).mult(osc(59,1,5)).mult(noise(25)).contrast(time%1+1).pixelate(256,256).blend(osc(4,() => osc(52,12,4),2),0.3).out(o0)

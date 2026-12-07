@@ -1,0 +1,13 @@
+(async() => {
+    s0.initCam();
+
+osc(10,0.01,1)
+.kaleid([5,7].fast(11))
+.modulate(src(s0).modulate(s0,[1,2,3,4,5].fast(0.1).smooth()).invert(), 0.1)
+.modulate(o0,0.1)
+// .kaleid(5).kaleid(7).kaleid(11)
+.modulate(o0,0.1)
+.invert()
+  .out();
+
+})().catch(err=>log(err.message,"log-error"))

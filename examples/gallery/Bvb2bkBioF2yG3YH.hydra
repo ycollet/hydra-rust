@@ -1,0 +1,11 @@
+// made by emi
+
+src(o0)
+	.scale(1.1)
+	.blend(noise(10, 0.25)
+		.modulate(noise(5, 0.5), 0.5)
+		.add(osc(10, 0.5, 2))
+		.kaleid(4)
+		.posterize(2)
+		.rotate(0, 0.1))
+	.out()

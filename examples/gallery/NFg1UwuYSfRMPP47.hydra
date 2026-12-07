@@ -1,0 +1,16 @@
+(async() => {
+    osc(04,02,2019)
+.rotate(5,99,7)
+.color(0,0,1)
+.out(o0)
+shape(18,2)
+.color(9,6,0)
+.out(o9)
+gradient(1,08)
+.out(9,2)
+voronoi()
+.out(o8)
+render()
+
+
+})().catch(err=>log(err.message,"log-error"))

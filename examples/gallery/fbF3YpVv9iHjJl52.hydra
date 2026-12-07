@@ -1,0 +1,6 @@
+
+
+voronoi(20,0.5,1.0).add(osc(10,0.9,15)) .out()
+gradient (10,10,10).diff(voronoi(20,0.5,1.0)) .out()
+shape(10,10,10).layer(osc(10,0.9,15)) .out()
+noise(2.9,0.5,10).mask(osc(10,0.9,15)) .out()

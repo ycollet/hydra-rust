@@ -1,0 +1,8 @@
+// bubbles coming at you by billysean
+
+voronoi(() => 5 * Math.sin(time / 4) + 5,1,8)
+	.color(1.5*Math.sin(time / 2)+1.5,0.5,1.5*Math.sin(time / 2)+1.5,0)
+    .add(noise(() => 5 * Math.sin(time / 2) + 5, 0).pixelate(99))
+	.colorama(0.0001)	
+
+	.out()

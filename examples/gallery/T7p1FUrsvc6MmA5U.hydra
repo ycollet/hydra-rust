@@ -1,0 +1,11 @@
+
+ 
+//@ferdoropeza
+
+shape(300,0.6,0)
+.scale(1,0.6)
+.diff(osc(3,0,2).blend(gradient(10),.09)
+.modulateScale(noise(2,.1))
+.modulatePixelate((noise(2,.05)),10))
+.diff(shape(4,.95).repeat(10,10).scale([.8,.8].fast(.25),0.6,1))
+.out()

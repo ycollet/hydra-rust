@@ -1,0 +1,8 @@
+shape(100, () => a.fft[0]*2)
+  .color(1, 1, 1)
+  .repeat(9, 5)
+  .modulateKaleid(osc(22, 3))
+  .out(o0);
+
+render(o0)
+a.show();

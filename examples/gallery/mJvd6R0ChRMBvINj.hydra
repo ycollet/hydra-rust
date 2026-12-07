@@ -1,0 +1,33 @@
+
+shape(99, .8)
+  .scale(1, .6)
+  // .scrollX(0,.01)
+  // .color(0,.5,1)
+.out(o0)
+
+noise(3, .01)
+  .add(noise(4, .01))
+  .scrollX(0,.1)
+  .thresh(.2)
+  .modulateRotate(noise(10), .2)
+  // .color(0,1,0)
+.out(o1)
+
+src(o1)
+  .mask(src(o0))
+.out(o2)
+
+src(o0)
+  .layer(src(o2)
+         .add(gradient(0)
+              .scale(1.5)
+             .hue(.45)
+             )
+        ,)
+  .layer(src(o2))
+  
+.out(o3)
+
+
+
+render(o3)

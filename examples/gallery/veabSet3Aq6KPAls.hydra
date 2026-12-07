@@ -1,0 +1,3 @@
+//first sketch by lee
+
+noise(3, 0.009).thresh(0.1, 0.9).color(0, 0.954, 0.366).repeat().rotate(1, 0.3).out();

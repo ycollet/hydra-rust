@@ -1,0 +1,8 @@
+(async() => {
+    
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+color(4,7,9).osc(4)
+
+      
+})().catch(err=>log(err.message,"log-error"))

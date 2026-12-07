@@ -1,0 +1,33 @@
+solid(0,1,0).layer(shape(4,1,0).scale(.3,1.5).r())
+  .layer(shape(4,.99,.01).scale(.3,1.5).r())
+  .layer(shape(4,1,0).scale(.3,1.5).scale(.99,1,.1).scrollY(.133)
+         .r().color(0,0,1))
+  .layer(osc(60,0).modulate(noise(20,0),.3).thresh(0.7).r().mask(
+  shape(4,1,0).scale(.3,1.5).scale(.99,.5,.07).mult(shape(4,.7,0).repeat(64,1)))
+         .scroll(.1,.133))
+  .layer(shape(4,1,0).scale(.3,1).scale(.9,.1,.1).scroll(-.208,.133)
+         .r().color(.6,.6,.6))
+  .layer(
+  shape(4,.8,.2).scale(.3,1,.1).scale(.9,.1,.1).rotate(Math.PI/4).scroll(-.208,.133)
+  .r().color(.1,.1,.1))
+  .layer(
+  shape(4,.8,.2).scale(.3,1,.1).scale(.9,.1,.1).rotate(-Math.PI/4).scroll(-.208,.133)
+  .r().color(.1,.1,.1))
+  .layer(solid(0,0,0).mask(shape(4,1,0))
+         .scale(.3,1.5).scale(.99,1,.89).scrollY(-.016))
+  .out(o2)
+
+osc(180,.03).mask(
+  osc(3*Math.PI*Math.sqrt(2),0,Math.PI/4).r().thresh().rotate(Math.PI/4).pixelate(3,3))
+  .mult(
+  gradient().pixelate(3,3))
+  .layer(src(o2).scale(1.75).repeat(3,3).luma(.01,0)).out(o3)
+
+src(o1).mask(shape(4,.999,0))
+  .modulate(
+  osc(12,0,1.5).brightness(-.5).modulate(voronoi(3,.3,0).sub(gradient()),1),.03)
+  .hue(.04)
+  .layer(src(o3).mask(src(o3).g().invert().diff(src(o3).r()).thresh(.01,0)))
+  .out(o1)
+
+solid().layer(o1).out()

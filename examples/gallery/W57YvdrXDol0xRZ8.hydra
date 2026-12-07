@@ -1,0 +1,19 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// Habilita la entrada de audio
+a.setBins(4) // Configura 4 bandas de frecuencia
+a.setSmooth(0.9) // Aplica suavizado
+
+// Genera triángulos que reaccionan al audio
+shape(3, 0.5) // Crea un triángulo (3 lados)
+  .scale(() => a.fft[0] * 2 + 0.5) // Escala según los bajos
+  .color(() => a.fft[0] * 1.5, // Rojo (bajos)
+         () => a.fft[2] * 1.5, // Verde (agudos)
+         () => a.fft[1] * 1.5) // Azul (medios)
+  .rotate(() => time * 0.5) // Rotación lenta para un efecto dinámico
+  .modulate(noise(() => a.fft[2] * 5), () => a.fft[3] * 0.5) // Modulación de ruido para más textura
+  .out()
+
+// Oculta los niveles de audio
+a.hide()

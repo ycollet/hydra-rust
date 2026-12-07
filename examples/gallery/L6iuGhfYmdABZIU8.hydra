@@ -1,0 +1,10 @@
+//animação
+osc(555,.01).thresh(.95,.01)
+shape(1.25,0.5,0.25)
+  .repeat(25, 15)
+  .scale(2)
+  .repeat(5, 5, ({time}) => Math.sin(time), ({time}) => Math.sin(time/15))
+noise(80).pixelate(350,100)
+.modulateRotate ( osc(2,0.5), 2 )
+.modulateScale ( osc(4,0.025), 3 )
+.out();

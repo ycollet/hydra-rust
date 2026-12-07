@@ -1,0 +1,63 @@
+ s0.initCam(0)
+
+
+src(o0).blend(s0, 3.1)
+.scale(1.01)
+.modulatePixelate(noise(235,0.5),100)
+  .modulateScale(osc(2,0.125),0.125).kaleid(.50)
+.color(.093, .90, 34)
+
+.scrollX()
+
+.out(o0)
+
+
+
+
+
+ s0.initCam(0)
+
+
+src(o0).blend(s0, 3.1)
+.scale(.19)
+.modulatePixelate(noise(235,0.5),100)
+  .modulateScale(osc(2,0.125),0.125).kaleid(.50)
+.modulateScrollY(osc(.10),0.5,0)
+.color(.3, 3, 74)
+
+.scrollX(()=>b)
+
+.out(o1)
+
+
+ s0.initCam(0)
+
+
+src(o0).blend(s0, 3.1)
+.scale(1.01)
+.blend(shape(4),[0,0.25,3.5,3,1]).modulateScale(osc(2,0.125),0.125).kaleid(.950)
+.color(.3, .90, 94)
+.mask(gradient(),3,5)
+
+
+.out(o2)
+
+ s0.initCam(0)
+
+
+src(o0).blend(s0, 3.1)
+.scale(3.01)
+.modulatePixelate(noise(235,0.5),100)
+  .modulateScale(osc(6,-0.5,2).kaleid(50))
+.color(.093, .90, 34)
+
+.scrollX()
+
+.out(o3)
+
+
+
+
+
+
+render()

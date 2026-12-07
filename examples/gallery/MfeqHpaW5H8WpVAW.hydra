@@ -1,0 +1,18 @@
+//yeon
+shape(100,.5,.05)
+.scale(1,.5)
+.sub(src(o2).modulateScale(osc(12),.2).scale(2),.5)
+.add(src(o1).modulateScale(osc(10),.5))
+.add(o2,.3)
+.out(o1)
+
+
+osc(6).diff(gradient(0.36)).repeat(1, .5)
+.add(noise([20,40,60].fast(.25)), ()=>Math.cos(time))
+.scale(5)
+.modulateRotate(src(o2),[6,1.5].ease('easeInCubic'),.5)
+     .modulateHue(src(o2).scale(2),-1.5)
+.out(o2)
+
+
+render(o1)

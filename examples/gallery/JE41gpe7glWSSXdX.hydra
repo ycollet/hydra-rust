@@ -1,0 +1,17 @@
+p1 = new P5()
+p1.clear();
+p1.textSize(25);
+p1.fill(255);
+p1.textFont('helvetica');
+p1.textAlign(p1.CENTER);
+p1.textStyle(p1.ITALIC);
+p1.text('the image of the dead, dead ends in my mind', p1.displayWidth/2, p1.displayHeight/1.65);
+p1.hide();
+s1.init({src:p1.canvas})
+
+osc(10, 0.05, 5).modulate(noise(2).colorama(2).modulateScrollY(o0,0.075,0.1)).add(shape(3,0.1).add(shape(3,0.1).rotate(1)).rotate(0,0.9).repeat(1,30).scale(1,1,30).scrollY(1,0.5).modulateRotate(o0,1)).blend(o0,.5).mask(shape(4,0.75,0.01))
+  .add(src(o1))
+.out()
+
+src(s1).modulate(noise(2).modulate(voronoi(0.2))).mask(osc(2)).out(o1)
+render(o0)

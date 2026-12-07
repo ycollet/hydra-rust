@@ -1,0 +1,14 @@
+osc(30,10,0)
+.kaleid(20)
+.out(o0)
+render()
+
+noise(12,23)
+.out(o1)
+
+voronoi(12,5,1)
+.out(o2)
+
+osc(10,13,14)
+.rotate(12,15)
+.out(o3)

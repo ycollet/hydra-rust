@@ -1,0 +1,11 @@
+
+osc(11,0.04,.8)
+  .rotate(1.6)
+  .pixelate(18,14)
+  .scale(1)
+  .modulate(osc(22,0.01).kaleid(9),0.9)
+  .kaleid(28)
+  .repeat(2,2)
+  .rotate(0.6)
+  .diff(osc(10.3,.1,2).kaleid())
+  .out(o0)

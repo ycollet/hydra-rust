@@ -1,0 +1,11 @@
+// Ángel Jara
+x= 0
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/2/25/Hydra-Foto.jpg")
+src(o0)
+.layer(s0)
+  .modulate(osc(),0.1)
+.modulate(osc().rotate(0.2,0.1).modulateRotate(osc()),0.02)
+.hue(()=>Math.sin(x+=0.001))
+.colorama(5)
+
+  .out()

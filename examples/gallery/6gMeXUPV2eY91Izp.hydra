@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+
+
+noise(6,.04)
+.thresh(.3,.1)
+//.modulateKaleid(osc,.4)
+.colorama(2)
+  .out(o0)
+
+noise(2,1)
+.blend(o0,.5)
+
+
+.out(o1)
+
+
+render(o1)

@@ -1,0 +1,9 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(10,0,-4)
+.color(5,7,9)
+.rotate(0,0.5)
+.posterize(3)
+.kaleid(10)
+.out()

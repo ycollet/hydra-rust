@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//dentro3
+//@depalmami
+
+osc(20,0.3,5)
+.modulateKaleid(osc(1,3,3))
+.modulateRotate(osc(2,0.05,2))
+.modulateRepeat(noise(12,0.5,10))
+.scale(35)
+.pixelate(1024)
+.out()
+

@@ -1,0 +1,4 @@
+osc(1,0,1.6).rotate(Math.PI/2).saturate(3).colorama(1).saturate(3).pixelate(10,10).blend(o0,0.03)
+  .modulateRotate(noise(5),0.1)
+ .modulate(osc(30,0.005).modulate(osc(2),0.2).modulate(noise(3,-0.03),0.07),0.14) .modulate(osc(5,0))
+  .saturate().out()

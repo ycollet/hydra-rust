@@ -1,0 +1,18 @@
+// Initiate the camera for recording
+s0.initCam();
+
+// Dreamy, dynamic, and powerful visual experience with camera input
+voronoi(350, 0.15)
+  .modulateScale(osc(8).rotate(() => Math.sin(time)), 0.5)
+  .thresh(0.8)
+  .modulateRotate(osc(7), 0.4)
+  .thresh(0.7)
+  .diff(src(s0).scale(1.8)) // Use camera input (s0) instead of buffer (o0)
+  .modulateScale(osc(2).modulateRotate(s0, 0.74)) // Use camera input (s0) instead of buffer (o0)
+  .diff(
+    src(s0)
+      .rotate([-0.012, 0.01, -0.002, 0])
+      .scrollY(0, [-1 / 199800, 0].fast(0.7))
+  )
+  .brightness([-0.02, -0.17].smooth().fast(0.5))
+  .out();

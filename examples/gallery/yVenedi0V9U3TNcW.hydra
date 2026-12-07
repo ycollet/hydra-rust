@@ -1,0 +1,18 @@
+(async() => {
+    // Separatio Synapsis
+//by: Temenos
+//tt: @temenosart
+
+
+osc(31,0.08,2)
+.rotate(0.2,0.01)
+.pixelate(500)
+.modulate(osc(400,0.01) .blend(o0))
+.kaleid(8)
+.modulate(noise(2.8,0.1)
+)
+
+.blend(o0)
+
+.out()
+})().catch(err=>log(err.message,"log-error"))

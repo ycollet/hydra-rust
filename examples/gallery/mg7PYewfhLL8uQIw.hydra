@@ -1,0 +1,11 @@
+//neurons
+
+voronoi(256, 0.5, 3)
+.color(0,0.5,2)
+.blend(o1)
+.out(o0)
+
+voronoi(16, 0.625, 2)
+.color(0.25,0.375,1)
+.diff(o0)
+.out(o1)

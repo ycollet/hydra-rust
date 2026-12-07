@@ -1,0 +1,50 @@
+({ datamosh } = await import("https://emptyfla.sh/hydra-datamosh/datamosh.js"))
+
+setResolution(1080, 1920)
+
+// ===== ajustes =====
+usarDatamosh = true   // pon true para que además se derrita
+p = { speed: 2 }       // fuerza del datamosh (1 suave, 4-5 bestia)
+umbral = 0.6           // glitch: 0.4 muchísimo, 0.9 casi nunca
+
+// ===== glitch a ráfagas =====
+g = (t) => Math.sin(t * 1.3) * Math.sin(t * 2.9) > umbral ? 1 : 0
+
+// ===== botón (quita el anterior si existe) =====
+document.getElementById('botonVideo')?.remove()
+inp = document.createElement('input')
+inp.id = 'botonVideo'
+inp.type = 'file'
+inp.accept = 'video/*'
+inp.style = 'position:fixed;top:10px;right:10px;z-index:99999;background:white;color:black;padding:8px'
+document.body.appendChild(inp)
+
+inp.onchange = async () => {
+  s0.initVideo(URL.createObjectURL(inp.files[0]))
+  await new Promise(r => {
+    t = setInterval(() => { if (s0.src && s0.src.videoWidth) { clearInterval(t); r() } }, 100)
+  })
+  fuente = usarDatamosh ? await datamosh(s0, p) : s0
+
+  src(fuente)
+    .scrollX(({time}) => g(time) * (Math.random() - 0.5) * 0.15)             // desgarro horizontal
+    .modulate(noise(80, 1.2), ({time}) => g(time) * 0.07)                    // ruido digital
+    .modulateScrollY(osc(30, 0, 0).thresh(0.7), ({time}) => g(time) * 0.05)  // bandas descuadradas
+    .pixelate(({time}) => g(time) ? 30 : 4000, ({time}) => g(time) ? 15 : 4000)
+    .colorama(({time}) => g(time) * 0.12)                                    // salto de color
+    .out(o0)
+}
+
+// si usas datamosh, cada 4 s la imagen se limpia
+clearInterval(window.limpieza)
+limpieza = setInterval(() => p.keyFrame = true, 4000)
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+
+
+
+
+
+

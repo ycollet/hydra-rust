@@ -1,0 +1,3 @@
+//Magnifying glass
+//@HirotoshiUchida 
+osc(60,1/8,300).luma().diff(osc(60,1/8,300).rotate(1.57).luma()).diff(gradient().thresh().rotate(()=>(time)).invert([0,1].smooth())).modulateRotate(noise(Math.PI/2).thresh(),()=>(time/-1)).modulateScale(shape(360,.4,.9).invert([0,1].smooth()).thresh().scale(1/2).scroll(()=>Math.sin(time),()=>Math.cos(time))).layer(shape(360,.4,.5).colorama(2).luma().layer(shape(4,.2,.4).scale(1,.125).scrollY(.375).scale(15/8).rotate(Math.PI/-4).luma()).scale(1/2).rotate(Math.PI).scroll(()=>Math.sin(time),()=>Math.cos(time))).out()

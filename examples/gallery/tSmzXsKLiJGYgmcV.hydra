@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(10,0.3,0.80).kaleid(5).color(()=>mouse.x*0,1,()=>mouse.y*1).repeat(4).rotate(time*0.05).out()

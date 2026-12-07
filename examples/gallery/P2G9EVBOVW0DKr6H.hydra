@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// port
+// by Marianne Teixido
+// https://marianneteixido.github.io/
+osc(8.776, 9, 0)
+	.kaleid([3, 0.041, 1, 7, 1.51, 13.728, 10].fast(0.1))
+	.color(0.387, 0.04)
+	.colorama(0.383)
+	.rotate(0.01, () => Math.sin(time) * -0.001)
+	.modulateRotate(o0, () => Math.sin(time) * 0.003)
+	.modulate(o0, 1.233)
+	.scale(0.004)
+	.out(o0);

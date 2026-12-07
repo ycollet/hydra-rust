@@ -1,0 +1,1 @@
+gradient("st.x").colorama("st.x").diff(voronoi("st.y","st.y")).blend(o0,9/10).out()

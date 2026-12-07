@@ -1,0 +1,5 @@
+voronoi(1,0,4)
+.scale(1,0.5)
+.repeat(3,3)
+.pixelate()
+.out()

@@ -1,0 +1,1 @@
+osc(40,0.2,0.8).rotate(0,0.2).kaleid().repeat().out()

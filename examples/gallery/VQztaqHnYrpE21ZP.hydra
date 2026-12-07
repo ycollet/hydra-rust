@@ -1,0 +1,29 @@
+//Tom Smith - The Twisted Little Mind of Boris
+
+
+imgEl = document.createElement('img');
+imgEl.crossOrigin = 'anonymous';
+imgEl.src = 'https://www-users.york.ac.uk/~tas509/cors/Boris_Johnson_AP.jpg'
+
+s0.init({src: imgEl});
+
+src(s0)
+//.modulate(osc())  
+
+.modulate(osc([4,3,2]).rotate(Math.PI/2))
+// .modulateScale(osc())
+ .mask(shape(3)) 
+//.saturate( ({time}) => Math.sin(time) * 10 )
+ .scale([1.2, 2.4].smooth(1))
+ .modulateScale(osc())
+ .rotate( ({time}) => time%360, ({time}) => Math.sin(time*0.1)*0.05 )
+  .out(o1)
+
+src(o0)
+.layer(o1)
+.scrollX(time/100)
+//.shift(.5,0,0,0)
+.modulate(osc([4,3,2]).rotate(Math.PI/2))
+.out()
+
+speed = 0.4

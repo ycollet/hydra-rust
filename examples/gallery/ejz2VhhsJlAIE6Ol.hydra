@@ -1,0 +1,48 @@
+osc()
+.modulate(o0,0.6)
+.out()
+
+shape(3)
+.modulate(osc(100,-0.03))
+.out()
+
+
+s0.initCam()
+
+src(s0)
+.thresh(0.3,0.1)
+.mult(gradient())
+.out(o0)
+
+
+
+src(s0)
+.modulate(o0)
+.modulate(src(o0)
+.rotate(0.01,0.05)
+          ,0.04)
+.contrast(3)
+.saturate(3)
+//.colorama(0.01)
+.scale(2)
+.pixelate(1000,100)
+.hue(0.7)
+.out(o0)
+
+s0.initVideo("https://media4.giphy.com/media/IRFQYGCokErS0/giphy.mp4")
+src (s0)
+  .rotate(0,[0.1,0.1])
+.thresh(0.9,0.1)
+.scale([1.01,0.1])
+  .out()
+render(o0)
+
+
+s0.initScreen()
+src (s0)
+.scale([1.01,0.7])
+  .rotate(0,[0.1,0.1])
+.thresh(0.9,0.1)
+  .out()
+render(o0)
+

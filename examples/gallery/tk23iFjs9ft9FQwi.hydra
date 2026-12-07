@@ -1,0 +1,2 @@
+//@h7t2u1d
+osc([6,60].smooth().fast(1/20),-1/16,300).luma([0,1/2].smooth()).kaleid(99).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).thresh([-1/1000,1/2].smooth().fast(1/10)).colorama().luma(0).sub(src(o0).scale([.9,.99,1.01,1.1].smooth().fast(1/2),[.9,.99,1.01,1.1].reverse().smooth())).out()

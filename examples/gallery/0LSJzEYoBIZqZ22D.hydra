@@ -1,0 +1,11 @@
+visual_1 = () =>noise(200,100).layer(osc(20,1.5,1.5))
+visual_2 = () =>gradient(1).pixelate(8,1).colorama(1,1)
+visual_3 = () =>osc(4, 0.1, 0.8).rotate(0.30, 0.1).pixelate(2, 20).modulate(noise(2.5))
+visual_4 = () =>voronoi(10,0.6,0.6).diff(gradient(1)).mult(osc(3.10))
+
+visual_1().out(o0)
+visual_2().add(src(o0)).out(o1)
+visual_3().add(src(o3)).mult(src(o1)).out(o2)
+visual_4().out(o3)
+
+render()

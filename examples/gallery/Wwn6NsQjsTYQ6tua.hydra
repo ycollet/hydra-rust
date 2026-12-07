@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//filet mignon
+// AFALFL
+// instagram/a_f_alfl 
+speed = 0.0001
+osc(5,0,1).rotate( () => (time*50)%360 )
+  .scrollX(0.5, () => 1+(time%5))
+  .scrollY(0.5, 0)
+  .contrast( () => Math.sin(time) + 2 )
+  .scale(0.00001)
+  .rotate( () => 0.0002 + (Math.sin(time*3)*0.00007) )
+  .modulatePixelate(noise(1, 1000),100)
+  .rotate( () => (time*50)%360 )
+  .out(o0)

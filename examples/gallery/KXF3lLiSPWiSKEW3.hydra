@@ -1,0 +1,3 @@
+
+osc(30).kaleid(100).out(o2)
+src(o2).modulate(src(o2)).out()

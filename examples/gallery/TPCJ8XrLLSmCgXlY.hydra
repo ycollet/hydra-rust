@@ -1,0 +1,10 @@
+//s0.initScreen()
+
+src(s0)
+.mask(
+  shape(4,0.5)
+)
+.modulateScale(noise(7,0.1).kaleid(1).rotate(Math.PI/2))
+.diff(s0)
+.modulateScale(osc(3,0.1).kaleid(1).rotate(Math.PI/2))
+  .out() 

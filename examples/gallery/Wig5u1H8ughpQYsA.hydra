@@ -1,0 +1,5 @@
+
+
+s0.initVideo("C:\Users\vanin\Downloads\WhatsApp Video 2026-10-24 at 19.36.08.mp4")
+src(s0).out()
+

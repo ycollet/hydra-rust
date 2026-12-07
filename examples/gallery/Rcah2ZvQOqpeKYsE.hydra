@@ -1,0 +1,13 @@
+(async() => {
+    (async() => {
+    osc( 10, 0.3, 10 )
+.modulateScale(osc(4,-0.5,0).kaleid(80).scale(3),2,0)
+.mult(
+  shape(40, 1, 0.3)
+  .repeatX(10)
+  .repeatY(1)
+)
+.out()
+
+})().catch(err=>log(err.message,"log-error"))
+})().catch(err=>log(err.message,"log-error"))

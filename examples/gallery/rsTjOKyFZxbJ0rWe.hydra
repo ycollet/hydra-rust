@@ -1,0 +1,18 @@
+//Breathing Orb
+//Bea Shakow
+
+gradient(2)
+  .out(o1)
+
+
+voronoi(15,1.5,-.7).brightness(.2).blend(o1).scale(1,1,16/9)
+  .out(o2)
+
+src(o2).scale(() => Math.sin(time+Math.PI)/1.5+1.25).invert(1).kaleid(15).mask(shape(8,.4,.4)).scale(() => Math.sin(time)+1.25)
+  .scale(1,1,16/9).out(o3)
+
+src(o2).layer(o3).colorama(-.1).blend(o0,.5)
+  .out(o0)
+
+
+render (o0)

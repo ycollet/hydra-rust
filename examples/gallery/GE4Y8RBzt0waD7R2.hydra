@@ -1,0 +1,6 @@
+(async() => {
+    // dedicated to ruby's croptop
+// sincerely, bodie
+
+osc(44,.1,0).modulate(noise(1.5,.1)).thresh().diff(osc(44,0,0).thresh().rotate(Math.PI*.5).modulate(noise(1.2,-.1))).scale(1,innerHeight/innerWidth).out()
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,18 @@
+shape(4,0.1).scale(0.5,4).scrollY(0.234).repeatX(2).scrollX(0.37,0.1)
+.add(shape(8,0.1).scale(0.5,1).rotate(0,6).scrollY(0.18,0).repeatX(2).scrollX(0.4,0.1))
+.add(shape(8,0.1).scale(0.5,1).rotate(0,6).scrollY(0.18,0).repeatX(2).scrollX(0.34,0.1))
+
+.add(shape(2,0.1).scrollY(0.4469))
+
+  .add(shape(2,0.08).scrollY(0.10))
+.add(shape(2,0.05).scrollY(0.9))
+.add(shape(4,0.1).scale(0.1,50).scrollY(0.86,0).repeatX(5).scrollX(0,0.0))
+
+.add(shape(4,0.1).scale(0.25,9).scrollY(0.78,0).repeatX(2).scrollX(0.55,-0.1))
+.add(shape(8,0.05).scale(0.5,1).rotate(0,6).scrollY(0.75,0).repeatX(2).scrollX(2,0.-0.1))
+.add(shape(8,0.05).scale(0.5,1).rotate(0,6).scrollY(0.75,0).repeatX(2).scrollX(0.1,-0.1))
+
+.add(shape(4,0.1).scale(0.1,50).scrollY(0.67,0).repeatX(5).scrollX(0,0.0))
+.add(shape(2,0.1).scrollY(0.60))
+.blend(solid(0,0,1))
+.out()

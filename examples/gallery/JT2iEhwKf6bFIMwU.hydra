@@ -1,0 +1,23 @@
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-arithmetics.js")
+
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-arithmetics.js")
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Mahalia H-R
+// IG: @mm_hr_
+shape(() => Math.sin(time) + 1 * 2)
+	.rotate(() => Math.PI * mouse.x / 800)
+	.repeatX(5)
+	.repeatY(() => Math.sin(time) * 5)
+	.scale(() => Math.PI / 2.988)
+	.blend(src(o0)
+		.color(1.163, 0, 0.946))
+
+	.modulate(osc(20, 0, 0.65))
+	.kaleid(3.442)
+	.out(o0);
+render(o0);
+
+await import("https://atfornes.github.io/noise-room/addIframe.js")

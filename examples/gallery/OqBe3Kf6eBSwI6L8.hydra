@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Débora Falleiros Gonzales
+// https://www.gonzalesdebora.com/
+osc(1,1,2)
+.rotate(0,1,20)
+.scale(1,1)
+.pixelate(100,20)
+.kaleid(1,0)
+.scrollX(2,2)
+.repeat(10,1)
+.out()

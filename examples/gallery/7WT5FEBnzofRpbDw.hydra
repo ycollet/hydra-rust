@@ -1,0 +1,11 @@
+// CURTAINS
+// By Gsus
+// https://www.instagram.com/gsus.velez/
+ 
+osc(200,0.01,5)
+.contrast(0.65)
+.pixelate(20,20)
+.add(gradient(0).invert().rotate(180,0))
+.brightness(-0.5)
+.saturate(0.7)
+.out()

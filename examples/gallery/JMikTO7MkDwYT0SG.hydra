@@ -1,0 +1,13 @@
+s0.initCam(0)
+
+// TREPS
+src(s0) 
+
+
+ .rotate(.1, .1)
+ .colorama(.35)
+ .kaleid(2) .repeat(2,1)
+ .luma(.3,.1)
+ .invert(.01)
+ .modulateRepeat(src(s0), 2, 2)
+  .out()

@@ -1,0 +1,44 @@
+// --- Jazer Giles + Jenny Holzer (glitchy geometric generative version) ---
+// base glitch texture
+osc(60, 0.1, 0.405)
+	.modulate(noise(4, 0.2))
+	.color(1.2, 0.5, 1.973)
+	.pixelate(200, 150)
+	.contrast(1.5)
+	.saturate(2)
+	.out(o0);
+// geometric planes
+shape(4, 0.4, 0.01)
+	.repeat(3, 3)
+	.rotate(0.3, 0.1)
+	.scrollX(0.2, 0.011)
+	.color(1.545, 0.008, 1.3)
+	.modulateRotate(noise(3, 0.4), 0.2)
+	.blend(o0, 0.5)
+	.out(o1);
+// glitch feedback overlay
+src(o1)
+	.modulatePixelate(osc(30.015, 0.2, 1.5), 100)
+	.add(noise(5, 0.1))
+	.colorama(0.4)
+	.contrast(1.3)
+	.out(o2);
+// text-like luminous structures (Holzer style feel)
+shape(4, 0.3, 0.01)
+	.repeat(8, 1.038)
+	.scrollY(0.25, 0.1)
+	.color(1, 1, 0.8)
+	.luma(0.3)
+	.modulate(noise(3), 0.2)
+	.blend(o2, 0.99)
+	.out(o3);
+// final composite with recursive feedback
+src(o3)
+	.diff(o0, 0.4)
+	.mult(o1)
+	.modulate(o2, 0.1)
+	.colorama(0.6)
+	.contrast(2.149)
+	.saturate(0.631)
+	.out(o4);
+render(o4);

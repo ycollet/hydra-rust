@@ -1,0 +1,14 @@
+
+//by Lorenzo Bove
+osc(1.5,()=>14+mouse.x*0.00001).scale(1.5,0.01,2)
+  .color(1,0,10).mult(src(o1),4)
+  .modulate(osc(0.1,0.1,1),1).posterize().colorama(3)
+  .modulate(o2,0.3).out(o0)
+
+
+voronoi(()=> 20*Math.sin(time*0.01)).colorama(10).out(o1)
+
+shape(()=> 10*Math.sin(time*0.07),0.3,0.4).scrollY(2,0.3)
+  .kaleid(()=> 10*Math.sin(time*0.04))
+  .out(o2)
+render(o0)

@@ -1,0 +1,46 @@
+
+ 
+// Activate Camera Input
+s0.initCam()
+
+// **STEP 1: Extract Silhouette & Enhance Glow**
+src(s0)
+  .contrast(2.2)  // Boosts contrast for clear figure
+  .saturate(1.8)  // Vibrant yet ethereal
+  .brightness(0.15)
+  .luma(0.4, 0.15) // Extracts moving bright areas (body + light objects)
+  .out(o1)  // Stores clean silhouette
+
+// **STEP 2: Create a Fluid Aura with Flowing Colors**
+osc(4, 0.02, 0.9)
+  .color(1.3, 1.1, 1.7)  // Soft spectral glow
+  .modulate(noise(3).thresh(0.3, 0.1)) // Fluid distortions
+  .rotate(() => time * 0.02) // Subtle motion
+  .blend(o1, 0.7) // Merge aura with body
+  .out(o2)  // Store aura layer
+
+// **STEP 3: Sound-Reactive Expansion & Hue Shift**
+src(o2)
+  .scale(() => 1 + a.fft[0] * 0.02) // Expands with sound
+  .hue(() => 0.1 + a.fft[1] * 0.2) // Shifting hues
+  .blend(o2, 0.65)  // Merges glow smoothly
+  .out(o3)  // Store enhanced aura
+
+// **STEP 4: Camera Feedback for Energy Trails**
+src(o3)
+  .scale(() => 2.01 + a.fft[1] * 0.03) // Soft energy pulsing
+  .modulate(o1, 0.14 + a.fft[2] * 0.2) // Silhouette warps light
+  .blend(o1, 0.8) // Merge with original
+  .scale(1.02) // Enhance fluidity
+  .modulate(o1, 0.4) // Feedback from silhouette
+  .blend(o2, 0.638) // Merge aura & feedback
+  .blend(o3, 0.86 + a.fft[2] * 0.2) // Expansion linked to sound
+  .out(o3) // Display final composition
+
+// **STEP 5: Expansion & Sufi-Like Whirling Effect**
+src(o3)
+  .scale(() => 1.01 + a.fft[1] * 0.04) // Expands with music
+  .modulateRotate(osc(3, 0.1, 0.1), 0.2 + a.fft[1] * 0.02) // Spiritual rotational flow
+  .modulate(noise(2), 0.2)  // Subtle texture pulsation
+  .blend(o3, 0.57) // Smooth motion persistence
+  .out(o2)  // Final mystical composition

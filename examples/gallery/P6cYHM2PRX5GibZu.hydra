@@ -1,0 +1,3 @@
+s0.initCam()
+src(s0).invert().modulateScale(noise(), ()=>Math.cos(time)).colorama().posterize(31
+).out()

@@ -1,0 +1,5 @@
+s0.initCam()
+src(s0)
+	.colorama(1)
+	.color(Math.random(),Math.random(),Math.random())
+	.out()

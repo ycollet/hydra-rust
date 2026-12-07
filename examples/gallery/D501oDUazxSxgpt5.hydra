@@ -1,0 +1,9 @@
+osc(Math.random() * 56.803, Math.random(), Math.random())
+	.color(Math.random(), Math.random(), Math.random())
+	.modulate(osc(Math.random() * 33.366, Math.random(), Math.random()), Math.random())
+	.rotate(Math.random() * Math.PI * 0.576)
+	.blend(voronoi(Math.random() * 3.644, Math.random() * 7.928, Math.random() * 3.134)
+		.color(Math.random(), Math.random(), Math.random())
+		.brightness(Math.random() - 0.959), Math.random())
+	.modulate(noise(Math.random() * 7.38, Math.random()), Math.random() / 3.054)
+	.out();

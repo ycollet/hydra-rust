@@ -1,0 +1,33 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Asdrúbal Gomez
+noise(0.301, 90.128, 3.509)
+	.rotate(40.688, +0.211, -0.77)
+	.mask(shape(2.16 - time + osc * noise))
+	.colorama(39.661, -37.101, 16.674)
+	.modulateScale(6.52, o0);
+src(o0);
+src(o0)
+	.modulateHue(src(o0)
+		.scale(0.641), 1.11)
+	.layer(osc(1.131, 0.495, 2)
+		.mask(shape(2.29, 0.5, 0.001)));
+src(o0)
+	.modulateHue(src(o0)
+		.scale(0.274), 1.375)
+	.layer(osc(4, 0.5, 3.014)
+		.mask(shape(5.879, 0.782, 0.002)));
+src(o0)
+	.modulateHue(src(o0)
+		.scale(1.917), 1.468)
+	.layer(osc(6.719, 0.675, 2)
+		.mask(shape(3.277, 0.504, 0.001)))
+	.modulateHue(src(o0)
+		.scale(0.954), 2.401)
+	.layer(osc(3.51, 0.742, 0.196)
+		.mask(shape(9.416, 0.048, 0.001)))
+	.modulateScale(o0, 0.107)
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.out(o0);

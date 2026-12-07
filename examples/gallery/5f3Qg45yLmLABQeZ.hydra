@@ -1,0 +1,12 @@
+// 80s flying nacho by th4
+
+osc(5, 0.1, 0.1)
+	.mult(shape(4, 0.5, ({time}) => Math.abs(Math.sin(time))/3).repeat(20, 20).scrollX(1, 0.1).color(1, 0, 1).modulate(noise(0.5, 0.1)))
+  	.color(1, 0, 2)
+  	.rotate(1.57)
+  	.kaleid(1)
+	.diff(shape(3, ({time}) => Math.abs(Math.sin(time)/4)+0.1).color(({time}) => Math.cos(time)/2+1.5, ({time}) => Math.sin(time)/2+1.5, 0).rotate(({time})=>time/1.5))
+	//.modulate(voronoi(5, 1))
+	.modulate(noise(1, 0.1))
+	.add(osc(200,0.01, 1).rotate(1.57).color(0.4, 0.2, 0.4))
+  	.out()

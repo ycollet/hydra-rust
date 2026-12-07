@@ -1,0 +1,98 @@
+// time indica los segundos transcurridos.
+// 0.55 controla la velocidad de crecimiento.
+// Math.exp() hace que la luz crezca progresivamente.
+// Math.min() detiene el crecimiento a los 16 segundos.
+const crecimiento = () => Math.exp(Math.min(time, 16) * 0.55);
+
+// Los colores comienzan después de 17 segundos.
+// 4 establece una transición de cuatro segundos.
+// Math.max() evita valores negativos.
+// Math.min() limita la intensidad máxima a 1.
+const colores = () => Math.min(1, Math.max(0, (time - 17) / 4));
+
+// 0.25 establece una velocidad cromática intermedia.
+// 1 mantiene una velocidad inicial constante.
+const velocidad = () => 1 + Math.max(0, time - 21) * 0.04;
+
+// solid() crea un fondo negro absoluto.
+// Los tres valores 0 representan negro.
+solid(0, 0, 0)
+
+// noise() genera pequeños puntos aleatorios.
+// 150 establece la densidad del ruido.
+// 0 mantiene las estrellas inmóviles.
+.add(
+  noise(150, 0)
+
+  // thresh() transforma el ruido en puntos blancos.
+  // 0.985 hace que aparezcan pocas estrellas.
+  // 0.001 define sus bordes.
+  .thresh(0.985, 0.001)
+
+  // Los tres valores 1 producen blanco puro.
+  .color(1, 1, 1)
+)
+
+// shape() crea el destello circular central.
+// 99 produce un círculo prácticamente perfecto.
+// 0.001 establece un tamaño inicial diminuto.
+// 0.0001 genera un borde definido.
+.add(
+  shape(99, 0.001, 0.0001)
+
+  // scale() aumenta continuamente el tamaño.
+  // crecimiento() determina la expansión.
+  .scale(() => crecimiento())
+
+  // color() establece blanco puro.
+  // 1, 1, 1 corresponde al blanco RGB máximo.
+  .color(1, 1, 1)
+)
+
+// layer() coloca la animación cromática encima.
+.layer(
+
+  // noise() crea patrones orgánicos.
+  // 5 establece la escala de las manchas.
+  // 0.3 controla su movimiento.
+  noise(5, 0.3)
+
+  // colorama() modifica los colores.
+  // time permite que evolucionen continuamente.
+  // 0.25 establece una velocidad intermedia.
+  .colorama(() => time * 0.25 * velocidad())
+
+  // saturate() intensifica los colores.
+  // 5 produce tonos muy saturados.
+  .saturate(5)
+
+  // contrast() aumenta el contraste.
+  // 1.8 genera diferencias intensas.
+  .contrast(1.8)
+
+  // kaleid() crea ocho divisiones simétricas.
+  .kaleid(8)
+
+  // rotate() hace girar los colores.
+  // 0.2 controla la velocidad inicial.
+  .rotate(() => time * 0.2 * velocidad())
+
+  // mask() controla cuándo aparecen los colores.
+  .mask(
+
+    // solid() genera una máscara blanca.
+    // 1, 1, 1 representa blanco.
+    solid(1, 1, 1)
+
+    // brightness() regula la máscara.
+    // colores() pasa progresivamente de 0 a 1.
+    // -1 mantiene los colores ocultos al principio.
+    .brightness(() => colores() - 1)
+  )
+)
+
+// out() envía la composición a la salida principal.
+.out(o0)
+
+// render() muestra la animación.
+render(o0)

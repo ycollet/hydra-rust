@@ -1,0 +1,33 @@
+var speed = 0.2
+var freq  = 8
+var hueShift = 1.5
+var pattern = [0.2, 0.4, 0.6, 0.8]
+var shapes  = [3, 5, 7, 9]
+osc(freq, speed, 1)
+  .rotate( ()=> pattern[Math.floor(time)%pattern.length] )
+  .kaleid( ()=> shapes[Math.floor(time*0.5)%shapes.length] )
+  .color( ()=> Math.sin(time), ()=> Math.cos(time), 1 )
+  .out(o0)
+voronoi(30, 0.2)
+  .mult(
+    shape( ()=> shapes[Math.floor(time)%shapes.length] , 0.4 )
+      .invert()
+  )
+  .modulate(noise(3), 0.2)
+  .colorama( ()=>Math.sin(time*0.3) )
+  .out(o1)
+var zoom = 1.2
+
+osc(10, ()=>speed*2, ()=>zoom)
+  .modulateRotate( o0, ()=>pattern[Math.floor(time)%4] )
+  .scale( ()=> 1 + Math.sin(time*0.5)*0.1 )
+  .color(1,0.4,0.2)
+  .out(o2)
+zoom = 2
+osc(3, 0.1, 0.8)
+  .layer(
+    voronoi(50,0.2,0.3)
+      .mask( shape(shapes, pattern).invert() )
+  )
+  .out(o3)
+render()

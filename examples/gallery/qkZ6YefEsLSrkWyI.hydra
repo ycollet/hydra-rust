@@ -1,0 +1,32 @@
+// Inizializza la webcam come sorgente
+s0.initCam() 
+
+// Effetto webcam di base
+src(s0)
+  .contrast(1.5) // Aumenta il contrasto
+  .saturate(2) // Aumenta la saturazione
+  .modulate(osc(10).rotate(0.5)) // Modula con un oscillatore rotante
+  .invert() // Inverte i colori
+  .out(o0) // Output sul primo layer
+
+// Aggiungi glitch dinamico
+osc(20, 0.1, 0.8) // Oscillatore per creare un pattern glitch
+  .modulate(src(o0), 0.5) // Combina con il layer webcam
+  .scrollX(() => Math.sin(time) * 0.1) // Movimento orizzontale dinamico
+  .scrollY(() => Math.cos(time) * 0.1) // Movimento verticale dinamico
+  .blend(o0, 0.7) // Mescola con il layer webcam originale
+  .out(o1) // Output sul secondo layer
+
+// Effetti aggiuntivi per un look più dinamico
+osc(50, 0.1) // Oscillatore veloce
+  .modulate(noise(3), 0.3) // Noise per un effetto di distorsione
+  .mult(o1) // Combina con il glitch della webcam
+  .color(1, 0, 1) // Cambia colore (puoi sperimentare)
+  .out(o0) // Torna sul primo layer per il risultato finale
+// Effetto ritmico sincronizzato con il drum & bass (simulato)
+osc(30, 0.1, 0.8) // Oscillatore per ritmo veloce
+  .modulate(noise(5).scale(() => Math.sin(time * 2) * 0.5)) // Noise dinamico
+  .blend(o0, () => Math.sin(time * 4) * 0.5 + 0.5) // Transizione ritmica
+  .out(o0) // Output finale
+
+

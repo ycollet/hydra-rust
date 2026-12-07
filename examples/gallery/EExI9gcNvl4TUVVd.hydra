@@ -1,0 +1,1 @@
+osc(88,-0.16,0.12).luma(0.023,0.056).rotate(12,0.3).kaleid(86).repeat(66).pixelate(126).out(o0)

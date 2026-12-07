@@ -1,0 +1,7 @@
+noise(3)
+	.color(4)
+	.rotate(-30)
+	.kaleid(25)
+	.kaleid(-29.12)
+	.colorama(3)
+	.out();

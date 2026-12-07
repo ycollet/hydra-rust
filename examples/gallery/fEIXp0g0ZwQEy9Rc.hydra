@@ -1,0 +1,40 @@
+// Visualización 1: voronoi con rotación lenta y diferencia con osc
+visual_1 = () =>
+  voronoi(50, 3, 2)
+    .rotate(() => time * 0.2)
+    .diff(osc(30, 0.6, 0.4))
+
+// Visualización 2: noise pixelado con gradiente y scroll horizontal
+visual_2 = () =>
+  noise(100, 0.5)
+    .pixelate(20, 20)
+    .mult(gradient([0.2, 0.6, 0.9]))
+    .scroll(() => time * 0.1, 0)
+
+// Visualización 3: shape de triángulo con máscara de osc y kaleidoscopio
+visual_3 = () =>
+  shape(3, 0.5)
+    .mask(osc(120, 1.5, 1).rotate(() => time * 0.8))
+    .kaleid(6)
+
+// Visualización 4: noise repetido con capa de osc desplazada y escala animada
+visual_4 = () =>
+  noise(50, 0.3)
+    .repeat(4, 3)
+    .layer(osc(15, 0.5, 0.3).scroll(() => time * 0.15, 0))
+    .scale(() => 1 + 0.3 * Math.sin(time))
+
+// Enviar a buffers individuales
+visual_1().out(o0)
+visual_2().out(o1)
+visual_3().out(o2)
+
+// Mezclar buffer 0 y 1 con blend add y mult para generar buffer 3
+src(o0).add(src(o1)).mult(src(o0)).out(o3)
+
+// Mezclar buffer 3 con visual 4 usando diff para el buffer 4
+src(o3).diff(visual_4()).out(o4)
+
+// Mostrar todos juntos (o0, o1, o2, o4)
+render()
+

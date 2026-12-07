@@ -1,0 +1,22 @@
+//Valentine-Chenjiayuan
+s0.initCam() 
+src(s0).out() 
+
+osc()
+	.diff(src(o1).scale(0.9))
+	.diff(src(o0).scale(0.6))
+  	.scale(1.6)
+  	.out(o0)
+
+voronoi(7,1)
+	.color(7,2.7,3)
+	.brightness(-0.01)
+  	.rotate(0,0,0)
+	.blend(o2,0)
+    .out(o1)
+
+src(o2)
+	.mult(s0)
+	.modulate(src(o1).add(solid(0.3,2.25),-0.3),0.01)
+	.blend(o1,0.25)
+  .out(o2)

@@ -1,0 +1,13 @@
+render(o3)
+s0.initImage("https://cdn.pixabay.com/photo/2015/09/14/03/51/moon-939087_1280.png")
+voronoi(5,0.2,0.5).color(10,10,10).rotate([-3.14,3.14].ease()).modulatePixelate(shape([2000,4].smooth(),1,0.2).kaleid(100)).modulateScale(noise([20,10].ease(),[1,2,3,10,50].smooth())).scrollX(0, () => Math.sin(time*0.05)*0.05 ).mask(src(s0),1)
+.out(o0)
+s1.initImage("https://cdn.pixabay.com/photo/2017/10/04/20/27/dog-2817498_1280.jpg")
+noise(10, 5.969).color(20) .brightness(0.4).kaleid(100).diff(osc(13.34, 1,0.9).
+	diff(shape(67.755,0.9).mask(src(s1),1)
+			.rotate(3.627, [0.5,-0.5])))
+	.out(o2)
+
+src(o2).blend(src(o0).contrast(0.5).repeat(2.0, 2.0,2.0,2.0).rotate(1,[2,-0.5])).
+out(o3)
+

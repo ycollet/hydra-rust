@@ -1,0 +1,14 @@
+await loadScript('https://cdn.jsdelivr.net/gh/saralunarm-cpu/HYDRA-STREAM@main/taller.js')
+
+s0.initImage("https://raw.githubusercontent.com/saralunarm-cpu/Cartografias_de_lo_comun/main/tech%20(1).jpg")
+recibir(s1, "usuario1")
+recibir(s2, "usuario2")
+recibir(s3, "usuario3")
+
+src(s0)
+  .modulate(src(s1), 0.2)
+  .blend(src(s2), 0.4)
+  .diff(src(s3))
+  .out()
+
+compartir("usuario5")

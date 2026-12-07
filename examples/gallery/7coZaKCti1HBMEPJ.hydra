@@ -1,0 +1,11 @@
+s0.initCam(0)
+
+src(s0)
+.mask(shape(2,.5, .0).scrollY(.25).rotate(Math.PI/2))
+.out()
+
+src(o0)
+.add(src(o0).scale(1,-1,1))
+.out(o1)
+
+render(o1)

@@ -1,0 +1,8 @@
+//ANA G ig @muy_mal_ana_gabriela
+s0.initCam()
+src(s0)
+	.diff(o0)
+	.saturate(1)
+.out()
+
+

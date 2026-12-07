@@ -1,0 +1,15 @@
+//Valeria Cuestas
+s0.initCam();
+src(s0)
+	.saturate(0,2)
+	.color(3, 8, 0)
+	.pixelate((a.fft[0]*200),500)
+	.repeat(3,3)
+ .out(o2)
+
+osc(20, 0.1, 0.2) 
+noise(a.fft[0]*5).thresh(0.3,0.03).diff(o2,0.3).out(o0)
+noise(a.fft[0]*5).mask(shape(30,0.5,1)).blend(o2).pixelate(50).add(osc(5,0,1).colorama(({time})=>Math.sin(time)).rotate([3,-3]))              
+  .out(o1)
+render(o1)
+a.show()

@@ -1,0 +1,26 @@
+let numSides = Math.floor(Math.random() * 10) + 1; // Número aleatorio de lados (1-10)
+let scale = Math.random() * 2; // Escala aleatoria (0-2)
+let speed = Math.random() * 2; // Velocidad aleatoria (0-2)
+let red = Math.random(); // Componente rojo aleatorio (0-1)
+let green = Math.random(); // Componente verde aleatorio (0-1)
+let blue = Math.random() * 10; // Componente azul aleatorio (0-10)
+let rotationSpeed = Math.random() * 2; // Velocidad de rotación aleatoria (0-2)
+let noiseScale = Math.floor(Math.random() * 10) + 1; // Escala de ruido aleatoria (1-10)
+let saturationLevel = Math.random() * 10; // Nivel de saturación aleatorio (0-10)
+let posterizeLevel = Math.floor(Math.random() * 10) + 1; // Nivel de posterización aleatorio (1-10)
+let brightnessLevel = Math.random() * 2; // Nivel de brillo aleatorio (0-2)
+let repeatX = Math.floor(Math.random() * 5) + 1; // Repetición horizontal aleatoria (1-5)
+let repeatY = Math.floor(Math.random() * 5) + 1; // Repetición vertical aleatoria (1-5)
+
+voronoi(numSides, scale, scale)
+  .kaleid(Math.random()) // Aplicar efecto de kaleidoscopio con un número aleatorio de lados
+  .mult(osc(speed, speed, 1)) // Multiplicar con una onda sinusoidal con velocidad aleatoria
+  .color(red, green, blue) // Cambiar el color con componentes aleatorios
+  .rotate(rotationSpeed) // Rotar la imagen con velocidad aleatoria
+  .modulate(noise(noiseScale)) // Modular con ruido con escala aleatoria
+  .saturate(saturationLevel) // Añadir saturación con nivel aleatorio
+  .posterize(posterizeLevel) // Reducir el número de colores con nivel aleatorio
+  .brightness(brightnessLevel) // Ajustar el brillo con nivel aleatorio
+  .rotate(Math.random()) // Rotar la imagen adicionalmente con un ángulo aleatorio
+  .repeat(repeatX, repeatY) // Repetir la imagen con valores aleatorios
+  .out(o0)

@@ -1,0 +1,31 @@
+
+//Glitchtober 2025 10.21.2025 - Silk
+//Cam Mansanarez | @noir_mak
+
+a.show()
+a.setBins(6)
+a.setScale(10)
+a.setCutoff(2)
+
+a.setSmooth(0.89)
+
+//Silk Line
+shape(2, 0.05, 0.3)
+  .scale(0.7)
+  .luma(0.1, 0.05)
+  .scale(0.1,0.3)
+  .modulate(noise(5,0.1))
+  .rotate( () => time * 0.5)
+.out(o0)
+
+//Modulation and Bloom
+gradient(0).r(1).repeat(36,1)
+    .modulatePixelate(noise(5, 0.5), 80) 
+	.brightness( () => a.fft[1] * 2)
+	.contrast(2)
+	.mask(src(o0))
+    .modulateScale(osc(5, -0.5, 0).kaleid(99).scale(0.5), 5, 0)
+    .out(o1)
+speed= 0.25
+
+render(o1)

@@ -1,0 +1,15 @@
+
+ 
+s0.initCam();
+src(s0).out(o0);
+
+solid().out();
+src(s0)
+  .modulate(osc())
+  .color(1.9, 1.96, -0.85)
+  .diff(o0, 3.8)
+.kaleid(0.125,0.125)
+.rotate(1.2,0.2)
+  .scale(0.79)
+ .repeat(1, 1)
+  .out();

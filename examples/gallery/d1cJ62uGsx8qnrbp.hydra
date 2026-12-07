@@ -1,0 +1,10 @@
+
+ 
+noise(100,0.2,1.5)
+.kaleid(0.5,0.5)
+.color(1,8,5)
+.scale(5,2)
+.modulateScale(voronoi(3,0.5),-0.6)
+.mult(o0,0.5)
+.scale(0.9)
+.out()

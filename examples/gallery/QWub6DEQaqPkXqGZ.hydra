@@ -1,0 +1,35 @@
+// Aktywuj mikrofon do przechwytywania dźwięku z Sonic Pi
+a.show(); // Pokaż widmo dźwięku (opcjonalne)
+
+osc(10, 0.1, () => a.fft[1]) // Oscylator reagujący na średnie częstotliwości
+  .color(1, 0.5, 0.2)
+  .rotate(() => a.fft[0] * 2) // Obrót zależny od niskich częstotliwości
+  .modulate(noise(3), 0.2) // Drobna modulacja szumem
+  .add(
+    shape(4, () => a.wave[0] * 0.2 + 0.3) // Kształt reagujący na amplitudę fali
+    .scale(() => a.fft[3] * 0.5 + 1)
+    .color(0.2, 0.8, 1)
+    .rotate(1, 0.5)
+    .modulate(voronoi(5, 0.3), 0.1)
+  )
+  .scrollX(() => Math.sin(time) * 0.1 + a.fft[2] * 0.05) // Dynamiczne przesuwanie w poziomie
+  .scrollY(() => Math.cos(time) * 0.1 - a.wave[1] * 0.05) // Dynamiczne przesuwanie w pionie
+  .out(o0);
+
+// Drugi kanał - podświetlenie rytmu
+shape(1, 1, 0.5)
+  .color(1, 0.2, 0.5)
+  .modulate(noise(2), 0.1)
+  .scale(() => a.fft[1] * 2 + 0.5) // Skalowanie zależne od średnich częstotliwości
+  .rotate(() => Math.sin(time) * a.wave[0]) // Obrót zależny od fali dźwiękowej
+  .add(
+    voronoi(10, 0.5)
+    .modulate(noise(3, 0.2), 0.3)
+    .color(() => a.fft[0], 0.5, 1)
+    .scale(() => a.wave[2] * 1.5 + 1)
+  )
+  .out(o1);
+
+// Wyświetl mieszanie dwóch kanałów
+render(o0);
+

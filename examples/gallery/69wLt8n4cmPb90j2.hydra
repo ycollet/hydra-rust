@@ -1,0 +1,8 @@
+//by Lorenzo Bove
+osc(10,0.1).modulate(noise().repeat(()=>Math.sin(time*0.2)))
+  .kaleid(()=>Math.sin(time*0.01))
+  .scrollX(()=>Math.sin(time*0.3)).colorama(()=>Math.sin(time*0.02))
+  .modulate(shape(4,0.1,0.5).rotate(2,2).scrollY(0.2)
+            .modulate(shape(4,0.1,0.6),()=>Math.sin(time))
+            .repeat(()=>2*Math.sin(time*0.07),()=>3*Math.cos(time*0.07)),0.3)
+  .out()

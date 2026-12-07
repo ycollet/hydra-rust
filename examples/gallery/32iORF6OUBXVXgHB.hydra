@@ -1,0 +1,21 @@
+//ANA G
+ s0 .initCam ()
+src(o0) 
+  .blend(s0, 0.75)  
+  .colorama(1) 
+  .out(o0)
+
+osc(2,0.1) 
+  .thresh(0.5,0.001) 
+  .diff(noise(8,1) .thresh(0.5,0.004)) 
+  .out(o3)
+
+voronoi(11,0.5,1) 
+  .diff(voronoi(9999,0.9,1)) 
+ // .color(2.3,0,3.9)  
+  .out(o2)
+
+src(o0) .mult(o3) .out(o1)
+
+
+render(o1)

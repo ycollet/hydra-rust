@@ -1,0 +1,6 @@
+shape(200,0.21).scale(0.5,1,4)
+.diff(shape(200,0.17).scale(0.5,1,4).modulate(noise(5,0),0.01))//.thresh()
+.rotate(1.7)
+.modulateScale(noise(6,0.1),1)
+.invert()
+.out()

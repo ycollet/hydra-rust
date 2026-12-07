@@ -1,0 +1,21 @@
+speed=0.3
+s0.initImage("https://image.shutterstock.com/image-vector/star-vector-icon-260nw-660000226.jpg")
+src(o0)
+	.modulateHue(src(o1).contrast(.4),1)
+ .layer(src(o1).luma(.2, .1).mult(osc(40, 100 ,11).brightness([ .8, .6, 0.2].smooth())))
+.modulate(o0, 0.01).modulateHue(o0)
+  .out(o0)
+shape(6, .5, 0).mask(src(s0).invert().scale(.6))
+  .modulate(o1, .19)
+  .rotate(-10, .9).scroll(
+  () => -mouse.x / width/1.1-0.5,
+  () => -mouse.y / height/1.1-0.5)
+.scale([height, 10, height, 0.02, 0.2, 4, 0.02, 0.2,  5, height,  0.2, 0.01, 0.1, 0.3, 0.01, 0].smooth())
+.add(shape(6, .5, 0.0).mask(src(s0).invert().scale(.6))
+  .modulate(o1, .19)
+  .rotate(10, 9).scroll(
+  () => -mouse.x / width/1.1-0.5,
+  () => -mouse.y / height/1.1-0.5)
+.scale([0.3, 1.2, 0.3, 0.1, 0.05].smooth()))
+  .out(o1)
+render(o0)

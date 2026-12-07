@@ -1,0 +1,9 @@
+//Ángel Jara
+if (s0.src == null) {
+	s0.initScreen()
+}
+src(s0)
+	.modulate(osc(), 0.051)
+	.repeat(2,2)
+	.out()
+// hush()

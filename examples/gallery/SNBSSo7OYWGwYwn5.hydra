@@ -1,0 +1,19 @@
+function visualAleatorio() {
+  let lados = Math.floor(Math.random() * 6) + 3
+  let freq = Math.random() * 2 + 0.5
+  let mod = Math.random() * 0.5 + 0.1
+  let rot = Math.random() * 0.5 + 0.05
+  shape(lados, 0.5, 0.5)
+    .add(
+      osc(freq, mod, 1.5)
+        .rotate(() => time * rot)
+        .color(Math.random(), Math.random(), Math.random()),
+      0.5
+    )
+    .scale(() => Math.sin(time / 10) * 0.5 + 1)
+    .kaleid(Math.floor(Math.random() * 6) + 3)
+    .out()
+}
+visualAleatorio()
+// Cambia cada 10 segundos
+setInterval(visualAleatorio, 10000)

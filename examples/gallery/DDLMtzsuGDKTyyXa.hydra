@@ -1,0 +1,33 @@
+//Fly Man
+//Cam Mansanarez
+//@noir_mak
+
+a.show()
+a.setSmooth(0.89)
+a.setCutoff(2)
+
+s1.initVideo("https://videos.pexels.com/video-files/17827397/uhd_30fps.mp4")
+src(s1)
+.hue([.1, .2, .3, .6])
+.contrast(2)
+.brightness()
+.invert()
+.scale([.25, .5, 1, 2].smooth())
+  .out(o1)
+
+shape(3, 0.3, 0.25)
+  .scale(() => 0.5 + a.fft[1]*1.75) 
+   .rotate(1.6, () => a.fft[0]* 0.25)
+
+  .repeat(23, 23)
+.out(o0)
+
+src(o0)
+  .modulate(src(s1).scale(.5), () => 0.3 + a.fft[3] * .25) // changed scale here
+.mult(o1)
+.contrast()
+.rotate(Math.PI / 2)
+.scale(1,1,2,1)
+  .out(o2)
+a.hide()
+render(o2)

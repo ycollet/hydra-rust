@@ -1,0 +1,1 @@
+osc(10,1).modulate(noise(1)).diff(voronoi(1)).diff(voronoi(2)).diff(voronoi(3)).diff(voronoi(4)).diff(voronoi(5)).diff(voronoi(6)).diff(voronoi(7)).diff(voronoi(8)).kaleid([3,4,5,6,7,8,9,10,11,12]).modulateRotate(shape([3,4,5,6,7,8,9,10,11,12],0.1,0.5)).mult(osc(3,1.5,300).diff(gradient(5))).blend(o0).modulate(solid([0,1,0],[0,1,1],[1,0,0],[1,0,1],[1,1,0],[1,1,1])).out()

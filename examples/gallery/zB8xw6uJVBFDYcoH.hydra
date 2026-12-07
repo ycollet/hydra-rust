@@ -1,0 +1,26 @@
+a.show();
+a.setCutoff(2);
+a.setSmooth(0.9);
+s0.initImage(
+  "https://upload.wikimedia.org/wikipedia/commons/b/bb/Banana_on_whitebackground.jpg"
+);
+s1.initImage(
+  "https://upload.wikimedia.org/wikipedia/commons/b/bb/Banana_on_whitebackground.jpg"
+);
+src(s1)
+  .rotate(2, 0.1)
+  .repeat(5.978)
+  .scale(() => a.fft[0] * 3)
+  .rotate(20, 0.3)
+  .mult(shape(80, 0.8, 0.5))
+  .out(o1);
+osc(10, () => a.fft[3] * 0.1, 2)
+  .modulate(o0)
+  .out(o2);
+src(s0)
+  .modulate(o2)
+  .diff(o1)
+  //.posterize(({ time }) => Math.sin(time) * 2)
+  .invert(1)
+  .out();
+render(o0);

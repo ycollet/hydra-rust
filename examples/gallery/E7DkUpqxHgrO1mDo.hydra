@@ -1,0 +1,2 @@
+//@h1r010sh1
+src(o0).modulate(shape(2)).layer(osc().r(3)).invert().mult(shape(2)).modulateScale(src(o0).rotate(Math.PI)).scale(2,1).out()

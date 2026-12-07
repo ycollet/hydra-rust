@@ -1,0 +1,6 @@
+(async() => {
+    //Kore
+//Constanza Cortez
+osc(50, 0.1, 0.8).invert(({time})=>Math.sin(time)*2).blend(osc(10,0.5,5)).kaleid(2
+).kaleid(3).diff(o0).kaleid(4).modulate(o1).color(2,0,1).luma(.5).out()
+})().catch(err=>log(err.message,"log-error"))

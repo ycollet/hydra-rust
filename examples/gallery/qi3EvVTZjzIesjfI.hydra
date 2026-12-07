@@ -1,0 +1,56 @@
+// UNA GEOMETRICA Y SE ROMPE TODO
+// by Pablo Baltera | @Balter_Gram | @Alter.b (yt)
+
+speed = 1 // ajustar a tempo
+//s1.initCam()
+s1.initImage('https://cdn.glitch.global/6758165c-90e3-4b40-8d31-11c7106ecec9/01_MUDA.jpg?v=1714772158451')
+
+//armamos el shape
+shape(3, 0.5, .01)
+	.scale(2.17, .35, .44)
+ 	.repeat(4, 4)
+	//.scrollX(.1, .1)
+	.scrollX(.1, ()=> Math.sin(time) * .000045)
+	//.scrollY(() => mouse.y * 0.0002)
+  	.out(o0)
+
+//UNA SUPER SHAPE
+src(o0)
+	.rotate(3.14)
+	.scrollX(.125)
+	.scrollY(-1.13)
+	//.mask(o0) //
+	.add(o0)
+	.modulateScale(osc(6, .15).thresh( .5, .4).pixelate(9, 9).rotate([0, 1.57, -3.14].fast(3)), 2.2)
+	.out(o1)
+
+//APLICA la mascara a ALGO
+//src(o0)
+	//.saturate(3)
+	//.blend(osc(4, .1, ()=> Math.sin(time) + .7))
+osc(4, .1, ()=> Math.sin(time) + .7)
+	.rotate(.1, .51)
+	.hue(()=> Math.sin(time) * .01)
+	.mask(src(o1))
+	.modulatePixelate(src(o3), 20, .01) //rompe todo 2
+	.modulate(src(o3).color([0,1,1,-1], [1,0,-1,-1], 0), .0051) // OJO rompe todo 1
+	.out(o2)
+
+src(o3)
+	.hue(()=> Math.sin(time*1.3) * .01)
+	.blend(src(o2).add(src(o2)), .0521)
+	//.modulatePixelate(src(o3), 20, .015) //OJO rompe todo 2
+	.modulate(src(o3).color([0,1,1,-1], [1,0,-1, ], 0), .0015) //OJO rompe todo 1
+.out(o3)
+
+//hush()
+
+render()
+
+
+
+
+
+
+
+

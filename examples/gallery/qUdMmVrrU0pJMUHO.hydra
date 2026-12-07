@@ -1,0 +1,11 @@
+// ISAYWELCOMETOTHEVOID
+osc(33.765, -0.016, 0.745)
+	.pixelate(33.174)
+	.kaleid(() => Math.sin(time / 13.555) * 11.119 + 3.302)
+	.rotate(0.868, 0.178)
+	.modulateRotate(shape(5.884)
+		.scale(() => Math.cos(time) * 1.373)
+		.rotate(0.254, -0.217))
+	.diff(src(o0)
+		.brightness(0.109))
+	.out();

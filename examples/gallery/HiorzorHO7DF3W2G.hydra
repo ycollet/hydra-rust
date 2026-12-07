@@ -1,0 +1,4 @@
+(async() => {
+    noise(24,0001,1).color(0,5,0).rotate(000).out()
+
+})().catch(err=>log(err.message,"log-error"))

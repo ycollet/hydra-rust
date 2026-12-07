@@ -1,0 +1,4 @@
+osc(40)
+.pixelate(20,20)
+.modulate(noise(5))
+.out()

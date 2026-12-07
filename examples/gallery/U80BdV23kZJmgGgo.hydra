@@ -1,0 +1,34 @@
+(async() => {
+    (async() => {
+    s0.initImage('https://i.imgur.com/PtJyJmD.jpg')
+s1.initImage('https://i.imgur.com/FXSwBYj.png')
+
+setResolution(512,512)
+
+as = ()=> src(s0).scale(1,0.8).scrollY(.04)
+code = ()=> src(s1).scroll(-.13,-.35).mult(shape(1,.4)).scale(1.2).thresh(.2)
+as()
+	.saturate(0)//.invert()
+	.diff(as().blend(o0,-.95).scale(1.012))
+	.posterize(2)
+	.modulate(
+  		noise().pixelate(64,64).thresh(),.01)
+  	.scrollY(.003).scale(.97)
+	.layer(src(o0).pixelate(90,128).color(0,1,0)
+           	.mask(
+  				noise(99).pixelate(320,32).thresh(.5)
+			))
+	.color(1.3,1,1)
+  	.saturate(0.5).diff(o0).blend(o0,-0.8)
+	.add(code().mask(noise(2)),-.4).diff(as())
+  .out()
+render(o0)
+
+
+speed = 4
+
+
+
+
+})().catch(err=>log(err.message,"log-error"))
+})().catch(err=>log(err.message,"log-error"))

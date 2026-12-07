@@ -1,0 +1,44 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// Melting CRT glitch — monochrome, audio-reactive
+// Paste into https://hydra.ojack.xyz/ and enable mic
+
+// Audio helper functions
+const bass = () => (a.fft && a.fft[0]) ? a.fft[0] : 0;
+const mid  = () => (a.fft && a.fft[1]) ? a.fft[1] : 0;
+const hi   = () => (a.fft && a.fft[2]) ? a.fft[2] : 0;
+
+// Base CRT-style scanlines
+osc(60, 0.02, 0.1)                          // horizontal lines
+  .modulate(noise(() => 0.8 + bass()*2), () => 0.05 + mid()*0.2) // wavy distort
+  .color(1,1,1)                              // white
+  .contrast(1.2)
+  .thresh(0.5)                               // sharp lines
+  .modulate(noise(3, 0.1), () => 0.02)       // slight jitter
+
+// Shape layer with "melting" effect
+  .blend(
+    shape(4, () => 0.3 + bass()*0.8)
+      .rotate(() => time * (0.1 + mid()*0.4))
+      .modulate(noise(2, () => 0.2 + hi()*0.8), () => 0.15 + bass()*0.4) // melting warp
+      .color(1,1,1)
+      .thresh(() => 0.3 + hi()*0.3)
+      .contrast(1.5)
+      .pixelate(() => 200 - bass()*180, () => 300 - mid()*280), // resolution melt
+    0.6
+  )
+
+// Dripping feedback
+  .diff(
+    src(o0)
+      .scrollY(() => 0.002 + bass()*0.015) // slow drip downward
+      .modulate(noise(1.5, 0.1), () => 0.03 + mid()*0.08)
+  )
+
+// Warping & extra glitching
+  .modulateScrollX(noise(3, () => 0.1 + hi()*0.4), () => bass()*0.05)
+  .modulateScrollY(noise(2, () => 0.1 + mid()*0.3), () => hi()*0.05)
+  .contrast(1.3)
+  .brightness(-0.1)
+  .out();

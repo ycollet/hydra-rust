@@ -1,0 +1,5 @@
+shape( sides = 100, radius = 0.5, smoothing = 0.27 ).repeat(100, 3, 0.0 , 0.0).modulate(osc(10)).out(o1) // na o1 zapišemo moduliran noise
+gradient([100,200,100]).brightness( () => Math.sin(time) ).invert().rotate(0,3).modulateRotate(o1,100).mask(o1).out(o2) // z o1 naredimo nov video in ga zapišemo na o2
+shape(1000,0.20).repeat(100, 25, 0.0 , 0.0).layer(o2).out(o0) // o2 uporabimo za končen video in ga zapišemo na o0
+render(o0) // prikažemo o0
+

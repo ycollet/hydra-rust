@@ -1,0 +1,45 @@
+s0.initCam();
+
+src(s0)
+.scrollX(0, -0.18)
+.out(o3);
+
+osc(0.1, () => (a.fft[0] * 0.05 + 0.01), () => (a.fft[0] * 0.02 + 0.02))
+  .color( () => (a.fft[0] * 1.5), 0.02, () => (a.fft[0] + 5) )
+	.mult(osc(30, 0.01, 0))
+  .repeat(2, 10)
+  .rotate( () => (a.fft[3] + 15) )
+  .diff(o1)
+  .out(o0)
+
+noise(() => (a.fft[3] * 200 + 2))
+  .colorama( () => (a.fft[0] * 2 + 2) )
+  .posterize( () => (a.fft[0] * 2 + 1) )
+  .kaleid( 20 )
+  .mask(
+    shape( 200, () => (a.fft[0] + 2) )
+      .modulateScale( noise(() => (a.fft[3] * 1 + 10), 0.05) )
+  )
+  .mask( shape(10, 50, 7.125) )
+  .modulateScale( osc(2, 0.125, 0.05).kaleid(3) )
+  .mult( osc(20, 0.05, 2.4).kaleid(50), 0.25 )
+  .scale(
+    () => (a.fft[0] * 2 - 10),
+    () => (a.fft[1] * 0.1 + 1),
+    () => (a.fft[1] * 0.2 - 2)
+  )
+  .modulate( noise(0.2) )
+  .saturate(10)
+  .posterize(60, 0.4)
+  .scale( () => (a.fft[3] * 0.25 + 1) )
+  .rotate( () => (a.fft[0] * 10) )
+  .diff(o0)
+  .modulate(o3)
+  .out(o1);
+
+
+src( o3 )
+.diff(o1)
+.out( o2 );
+
+render( o2 );

@@ -1,0 +1,13 @@
+s0.initCam()
+src(o0)
+   .scrollX(0.002)
+  // .scale(0.02)
+   .layer(
+       src(s0).scale(() => Math.cos(time)*1/1).repeat(1,
+  1).invert().luma().invert().mult(shape(4,0.6
+,0).modulate(shape(4,0.8).scale(() =>Math.cos(time)*2/4),999).repeat(2,2).diff(shape(4,0.6).scale(() =>Math.sin(time*0.5)*1),0.9),0.9)
+  )
+    .luma(0.1)
+    .saturate()
+   .diff(osc(10,0.1,0.25),1.9)
+       .out()

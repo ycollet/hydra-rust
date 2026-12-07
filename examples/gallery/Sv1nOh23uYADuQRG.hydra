@@ -1,0 +1,17 @@
+s0.initCam ()
+src(s0).rotate(0).scale(0.95).color(02,50).contrast(2).repeat(3,2.5).out()
+
+osc(70,1,0.3).add(noise(100,2986)).add(gradient(532,225)).color(9212).luma(1).invert().contrast(7364).rotate(76).out(o1)
+
+src(o0).modulate(o2,0.12).blend(o3,0.3).contrast(0.9).brightness(0.1).scale(2).invert().out(o2)
+
+osc(10,0, () => (a.fft[0]*3))
+  .out(o3)
+
+a.show()
+a.setBins(6)
+a.setCutoff(3.5)
+a.setSmooth(0)
+a.setScale(2.5)
+
+render (o2)

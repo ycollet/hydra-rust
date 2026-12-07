@@ -1,0 +1,16 @@
+// default
+s0.initVideo("https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExcHRwNW13amlkNm9hcDRreG5nYnVtaTU5NDNxNXNoY3Z3ZWpuNjJ1eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/tXL4FHPSnVJ0A/giphy.mp4")
+src(s0).scale(0.2).kaleid(5,2,0).rotate(3,1,1).out(02)
+
+
+src(s1).blender(o0).add(3).out(o0)
+
+s1.initVideo("https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExODVrdnc1bHhobXFxZDFscGkxYm56MDF4a2prZDNva2ZlOGg1enNhbyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ErTBKPQ6swljTNUArt/giphy.mp4")
+src(s1).scale(0.2).kaleid(5,1,0).rotate(3,1,1).pixelate(50,5).out(o2)
+
+
+s2.
+
+
+
+render()

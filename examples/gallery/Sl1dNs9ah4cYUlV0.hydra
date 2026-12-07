@@ -1,0 +1,54 @@
+// Song: FVN! - LVL1 
+// S - comments from Sof
+// V - comments from Victoria
+
+a.setBins(4)
+a.setScale(1)
+a.setCutoff(3)
+a.setSmooth(0.7)
+a.show()
+
+
+osc(2,1,0)
+   .modulatePixelate(noise(4,0.5),10)
+  //.scale(0.1,0.3) //S: activate to chage pattern - V: love it with these particles/dots!
+//.thresh(0.5,0.04) // V: the effect from previous line is also nice when this one is off
+.color(()=>(a.fft[3]*2),0.7,7,6)
+.modulateRotate(osc(0.4,5,10).scale(0.5),3) //S: play with values for movement - V: nicyyyy
+//.modulateRepeatY(osc(2,5,1))
+//.modulateHue(src(o1).scale(1.01),1)
+//.modulate(o1,5) //S: activate before drop - V: beautiful mix with o1! and cool that o1 has mouse reaction!
+//.mask(o1) //S: activate before drop and move mouse - V: well done!!
+//.brightness(({time})=>Math.sin(time*1)*0.5+0.08) //S: transision to end - V: good!
+.mult(o2).invert().invert() //S: activate on drop - V: great GIF!
+  .out(o0)
+
+// V: very cool pattern you made in o1!!
+osc(40)
+.rotate(10, 0.8)
+.modulateKaleid(osc(10,0.1))
+.modulateRotate(osc(1,1), () => 4 + mouse.x * 0.005) // V: cool mouse reaction!
+
+.modulate(o1) // interesting that same line added onto o1 in o3 creates another effect! both are beautiful!
+
+  .out(o1) 
+
+s0.initVideo("https://media.giphy.com/media/dYcX5zVGfqZ8gLaZWF/giphy.mp4") // badass gif! :)
+src(s0)
+ // .invert(0.8) // V: cool on it's own (as buffer o2 in output) with this invert!
+.saturate(6)
+.luma(0.2) // V: nice effect to make blacks more rich :)
+.brightness(0.2)
+  .out(o2) 
+
+
+src(o1)
+//.mult(shape(4).color(0,0,0),[0,0,0,1,1].fast(10))
+//.modulate(o1) // interesting observation: when same command added onto the visual in a separate buffer - theeffect is different compared to adding it in the buffer o1!
+//.mult(shape(4,1).color(0,0,0),()=>a.fft[3]*2)
+//.blend(src(o2),[1,1,0].fast(5))
+  .layer(src(o2))
+
+.out(o3)
+
+render()

@@ -1,0 +1,7 @@
+// Holofrenia
+// instagram.com/holofrenia
+
+shape(20,0.5,1.5).add(src(o0).modulate(o0,0.4),0.6).modulateScale(osc(20),-2.2).blend(osc(-5,0.5,1.7))
+.modulateScale(osc(6,0.05,1))
+.diff(src(o0).modulate(src(o0).scale(1.01),1).layer(osc(4,0.5,2).mask(shape(3,0.5,1)))).add(o0,0.5).kaleid().kaleid().blend(o0).blend(o0).blend(o0)
+.out()

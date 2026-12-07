@@ -1,0 +1,2 @@
+//@HirotoshiUchida
+noise(2).colorama([0,1].smooth().fast(1/10)).invert().layer(voronoi(5,1,2).luma().sub(shape(360,.4,.9).invert().thresh())).invert().shift([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth()).modulateRotate(shape(360,.9,.4).colorama([0,1].reverse().smooth().fast(1/10)).thresh(),()=>(time/5)).out()

@@ -1,0 +1,31 @@
+await loadScript('https://hydra-extensions.glitch.me/hydra-glsl.js')
+
+solid(1,0,0)
+	.layer(
+  		osc(8,.1,2)
+  			.mask(shape())
+	)
+	.out()
+
+solid(1,0,0)
+	.layer(
+  		osc(8,.1,2)
+  			.mask(noise(4)) // negative values in mask break it !
+	)
+	.out(o1)
+
+solid(1,0,0)
+	.layer(
+  		osc(8,.1,2)
+  			.mask(noise(4).glslColor('max(c0,0.0)'))
+	)
+	.out(o2)
+
+solid(1,0,0)
+	.layer(
+  		osc(8,.1,2)
+  			.mask(noise(4).thresh())
+	)
+	.out(o3)
+
+render()

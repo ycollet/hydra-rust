@@ -1,0 +1,8 @@
+osc(4,-.75,.5)
+.luma(.15,0.1)
+.scrollX( ()=>Math.sin(time*.9)*0.25 )
+.kaleid(400)
+.modulate(noise(.5,.5),.5)
+.add(src(o0),.75)
+.mask(shape(400,0.5,.65))
+.out()

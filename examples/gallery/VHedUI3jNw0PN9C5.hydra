@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// pixel draw render - GRID
+// by water
+
+voronoi(122.066, 0.2, 19.228)
+	.modulateScale(gradient()
+		.g(), -1.53)
+	.modulate(noise(8.811))
+	.modulatePixelate(noise(0.507)
+		.thresh(0.079, 0.168)
+		.pixelate(3.607, 9), 990, 0.15)
+	.modulateRotate(osc(2.577), .4)
+	.color(331.889, 26.553, 19.906)
+	.out();

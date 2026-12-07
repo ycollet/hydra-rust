@@ -1,0 +1,7 @@
+
+ 
+osc(-3).modulateRepeat(osc(15,0.5,0.5))
+.mult(gradient(120,0.5,()=>Math.sin(time*0.5)*120)).modulateKaleid(osc(7))
+.rotate(19,3)
+.color(100,5)
+.out()

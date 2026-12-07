@@ -1,0 +1,12 @@
+solid(255,255,255,0.2)
+	.mask(shape(3))
+	.color(0,255,255)
+	.rotate(10, 0.1)
+	.repeat(2,1)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.blend
+(o0)
+.out(o0)

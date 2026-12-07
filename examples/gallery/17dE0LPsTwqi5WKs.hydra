@@ -1,0 +1,10 @@
+
+noise()
+  .mult(noise(1,0.09).rotate(1.5))
+  .diff(gradient())
+  .add(noise(2,2).blend(noise(7)))
+  .modulate(noise(77).modulate(noise(600).scrollY(11)))
+  .blend(noise(2,2))
+  .color(1,-1,-0)
+  .out()
+

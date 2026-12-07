@@ -1,0 +1,22 @@
+// e_e +
+// Flor de Fuego  
+
+noise(40)
+// .colorama(Math.random(0,1), Math.random(0,1), Math.random(0,1))
+// .luma(0.5,0.001) 
+.saturate(10)
+.posterize(3,0.2)
+.brightness(0.4)
+// .thresh(1)
+.contrast(8)
+.posterize(8)
+.scale(0.5)
+.layer(noise(1)
+       .luma(0.1,2.3,0.4)
+//        .colorama(-0.15)
+      )
+.shift(0.5,0.42,0.7)
+.saturate(12)
+.scale(1.5)
+.posterize(4)
+.out()

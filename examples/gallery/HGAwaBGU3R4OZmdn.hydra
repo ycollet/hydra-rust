@@ -1,0 +1,30 @@
+p1 = new P5 ()
+p1.textSize(35);
+p1.fill("pink");
+p1.textFont('Georgia');
+p1.textStyle(p1.BOLDITALIC);
+p1.text('Entendí que vivir es un riesgo,', p1.displayWidth/3.5, p1.displayHeight/1.75);
+p1.text('tal vez fue la tarde primaveral.', p1.displayWidth/1.65, p1.displayHeight/1.65);
+p1.textSize(25);
+p1.text('Hoy le cambio las sábanas a mi cama que tenía puestas desde hace semanas.', p1.displayWidth/3.25, p1.displayHeight/1.575);
+
+p1.hide()
+s2.init({src:p1.canvas})
+
+noise(.50).color(0.294,0.,0.51).modulate(o0,10).add(o2).modulate(src(o0).color(1.,0.757,0.914)).brightness(0.075).out(o0)
+
+osc(10,0.075,0.5).scrollX(0,0.02).scrollY(0,0.02)
+  .kaleid(()=>time).modulate(noise(10,0.1))
+  .blend(solid(0.75,0,1))
+  .modulate(src(o1),0.2)
+  .modulateRotate(noise(5),.5)
+  .blend(src(o1),0.35)
+.mask(shape(4,0.35,0.15)
+      .modulateRotate(osc(8.5)).luma(0.75)).layer(src(s2).modulate(osc(10).modulateScale(s2))).out(o1)
+
+s1.initVideo("https://media.istockphoto.com/videos/exploding-colorful-flowers-in-4k-video-id955828676")
+src(s1).color(0.5,0,1).contrast(1).out(o2)
+
+voronoi(100,0.5,10).luma(0.5,0.1).color(0.855,0.941,0.988).add(o0).layer(o1).out(o3)
+
+render()

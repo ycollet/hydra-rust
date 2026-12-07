@@ -1,0 +1,29 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+// part 1
+noise(19)
+ .color(0, 1)
+  .colorama(-1)
+.colorama(-100)
+
+// part 2
+.scrollX(0, 0.01)
+
+// part 3
+.blend(shape(3) .color(2,-0.1) .rotate(1,0.1))
+
+// part 4
+.blend(noise(-500,-0.1, .07) .rotate(1,0.1))
+
+// part 5
+.diff(shape(-100) .rotate(1,-1))
+
+
+
+// camera: won't use for now
+
+//OUT
+  .out(o0)
+

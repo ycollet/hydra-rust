@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Flowstate @scot_cotterell_studio // Adapted from Glitch River // Flor de Fuego
+voronoi(8, 1)
+	.mult(osc(10, 1.21, () => Math.sin(time) * 73)
+		.saturate(9.712)
+		.kaleid(500))
+	.modulate(o0, 0.8)
+	.add(o0, 0.8)
+	.scrollY(-0.005)
+	.scale(0.99)
+	.modulate(voronoi(8, 1), 0.005)
+	.luma(0.3)
+	.out();
+speed = 0.05;

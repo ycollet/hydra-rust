@@ -1,0 +1,4 @@
+//Floating dolphins
+//@HirotoshiUchida
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Dolphin-logo.svg/600px-Dolphin-logo.svg.png")
+osc(1,2,300).sub(gradient(1)).luma().scale(-1/10).color(157/256,204/256,224/256).blend(o0).blend(o0).blend(o0).diff(src(s0).scale(1/2).scroll(()=>(time/10),()=>Math.sin(time/Math.PI))).out()

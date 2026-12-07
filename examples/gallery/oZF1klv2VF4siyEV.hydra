@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// "Refraction"
+// by grogspunk
+
+speed = 0.15
+osc(60,1,1).sub(osc(20)).kaleid(60,1).modulate(shape(7,0.5,0.1).rotate(() => time%360),0.5).posterize(256,1)
+  .out(o0)

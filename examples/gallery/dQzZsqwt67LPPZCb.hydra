@@ -1,0 +1,27 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// @naoto_hieda
+sides = 4
+angle = () => Math.sin(time)
+
+osc(3,1,1)
+  .kaleid(sides)
+  .rotate(angle)
+  .mask(gradient([4,2,5])).out(o0)
+
+osc(2,3,1)
+  .kaleid(sides)
+  .rotate(angle)
+  .brightness(angle).out(o1)
+
+voronoi(4,2,0.1)
+  .add(osc(3,1,1).kaleid(sides))
+  .rotate(angle).out(o2)
+
+noise(3,0.2)
+  .add(osc(3,2,1).kaleid(sides))
+  .pixelate(50,60)
+  .rotate(angle)
+  .mask(voronoi(3,2,0.1)).out(o3)
+
+
+render()

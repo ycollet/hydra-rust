@@ -1,0 +1,15 @@
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-color.js")
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// moire
+// by Olivia Jack
+// twitter: @_ojack_
+pattern = () => osc(100, 100)
+	.kaleid(100*.3)
+	.scale(0.1, 0.1);
+// 
+pattern()
+	.scrollX(0, 0)
+	.mult(pattern())
+	.out();

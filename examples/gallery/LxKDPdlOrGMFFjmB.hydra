@@ -1,0 +1,13 @@
+
+//@lorena_artesonora
+//vermillion
+osc (5,1,0.5).color(222,0,0)
+.modulateRotate (o0) .repeat(0.4)
+.scale (1)
+.out()
+
+//src(o0).kaleid(1)
+//.saturate()
+//.out(o0)
+
+

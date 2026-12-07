@@ -1,0 +1,8 @@
+// 1. nehme den Audio-Input von Strudel
+src(o0).out(o0)
+
+// 2. generiere ein pulsierendes Pattern
+osc(20, 0.1, 1)
+  .modulate(osc(10,0.2), 0.1)
+  .blend(o0, 0.7)
+  .out()

@@ -1,0 +1,14 @@
+s0.initCam(0)
+
+src(s0).scrollX(0,.1)
+.scrollY(0,.1).out()
+
+src(o0)
+.scrollX(0,.1)
+.scrollY(0,.1)
+.modulate(noise(400))
+	.blend(
+  		src(o0).mask(src(s0),.9)
+	)
+  .out()
+

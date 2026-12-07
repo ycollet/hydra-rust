@@ -1,0 +1,11 @@
+// Flor de Fuego22e233333
+
+
+shape(325.432, 0.577, 1.011)
+	.scale(0.5, 0.5)
+	.color([0.5, 2].smooth(0.988), 0.3, 0)
+	.repeat(2, 2)
+	.modulateScale(osc(3, 0.5), -0.756)
+	.add(o0, 0.083)
+	.scale(0.772)
+	.out();

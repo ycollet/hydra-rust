@@ -1,0 +1,8 @@
+osc(655,.04,2)
+.posterize(2)
+.colorama(.02)
+.saturate(1.2)
+.modulate(noise(2,.01))
+.modulateRotate(osc(2,.01,2),3)
+.modulateScale(osc(5,.011,1),2.1)
+.out()

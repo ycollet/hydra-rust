@@ -1,0 +1,18 @@
+s0.initImage('https://images.unsplash.com/photo-1490077476659-095159692ab5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2051&q=80')
+setResolution(1920,1080)
+
+noise(30).shift(() => a.fft[0], () => a.fft[1])
+.out(o1)
+
+src(s0)
+  .modulate(noise(), () => a.fft[0]/80)
+  .shift(() => a.fft[1]/2, () => a.fft[2]/2)
+.hue(() => a.fft[0]).posterize(() => a.fft[0] * 8 + 3)
+  .scale(() => a.fft[3] + 1)
+  .rotate(() => (a.fft[0] - .5)*4)
+  .modulate(voronoi(() => a.fft[3]*20))
+//   .scrollX(() => a.fft[3]).repeat(()=>a.fft[2]*10, ()=>a.fft[2]*10).modulate(voronoi(() => a.fft[3]))
+//   .add(src(s0).repeat().modulate(noise()).kaleid(5),.1)
+// .modulate(osc(.5), () => a.fft[0])
+  .out(o0)
+render(o0)

@@ -1,0 +1,9 @@
+
+s0.initCam()
+
+src(s0).repeat(4).kaleid(4).add(voronoi(2,2,8)).add(noise(2,2)).add(gradient()).rotate(3,.2).contrast().brightness().out() 
+
+osc().pixelate().kaleid(1000).add(gradient([1,233.54])).diff(noise()).saturate().out(o1)
+
+
+render()

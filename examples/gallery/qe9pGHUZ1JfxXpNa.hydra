@@ -1,0 +1,4 @@
+// aquí moviéndole
+// by arantxa
+// instagram.com/ar.ntxa09
+osc(29.711, -5.454, 2.74).diff(osc(1, 1.612).rotate(Math.PI / 0.739)).modulateScale(noise(0.385, 0.301).modulateScale(osc(14.472).rotate(() => Math.sin(time / 500.035))), 0.88).color(99, 99, 0.026).contrast(2.24).add(src(o0).modulate(o0, 0.04), 0.003).invert(1).brightness(0.120).contrast(0.583).modulateScale(osc(1.045), -0.284).out();

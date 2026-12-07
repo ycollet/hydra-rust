@@ -1,0 +1,17 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// iridescent waves
+// by bundy
+// instagram.com/hpunq 
+
+await loadScript("https://nodegl.glitch.me/function-list.js");
+
+osc(10, 0.2, 2.0)
+  .add(osc(9, 0.2, 2.0).rotate(0.0, 3.14/4))
+  .blend(src(o0).scale(1.2), 0.9)
+  .saturate(0.9)
+  .brightness(-0.02)
+  .modulate(noise(1.5, 0.3)
+    .add(noise(3, 0.5).rotate(0, -0.05))
+  .scale(glslAxis("y")) 
+           )
+  .out(o0)

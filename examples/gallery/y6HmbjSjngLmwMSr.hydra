@@ -1,0 +1,32 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Visual for splav Foundation Day - Pch. 3FBEB647
+// Farnheim
+// https://splav.cc
+await loadScript('https://splav.cc/snd/f2_lfo.js')
+
+const scaleX = lfo(0.95, 1.07, 50, 'sine')
+const scaleY = lfo(0.6, 0.8, 38, 'sine')
+const scaleOx = lfo(0.91, 1.11, 55, 'tri')
+const scaleOy = lfo(0.1, 0.3, 65, 'sine')
+const modAmt = lfo(0.1, 0.3, 120, 'tri')
+
+shape(3.7, 0.1, 1)
+.colorama(0.00501)
+	.modulatePixelate(osc(10, 0.0201, 100), modAmt)
+		.modulateRotate(src(o0), 0.1, 1)
+		.colorama(100)
+			.modulateRotate(src(o0), 0.1, 100)
+			.scale(scaleX, scaleY, scaleOx, scaleOy)
+			.pixelate(32, 512)
+			.scrollX(() => time * 0.1)
+			.out(o0)
+
+src(o0)
+	.blend(osc(20, 0.005, 1)
+	.modulateScale(src(o0), modAmt))
+	.colorama(0.00872342)
+	.posterize(64)
+	.scrollY(() => time * 0.05)
+	.out(o1)
+
+render(o1)

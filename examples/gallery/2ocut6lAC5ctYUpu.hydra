@@ -1,0 +1,45 @@
+
+
+
+
+
+
+
+
+
+
+
+/*
+					Fiesta sud0r;
+				SABADO 23 DE NOVIEMBRE
+			     22HS - ALSINA 1475
+let [] Dj;
+
+22:00hs = Dj[0].iniPerreo("decarote.ogg");
+23:30hs = Dj[1].push("JAUN.flac");		
+01:00hs = Dj[2].loadKime("Decuadro.mp3");
+02:30hs	= Dj[3].play("Mlee.mid");
+
+04:00hs = stop();
+
+let vjs =  hydra.createJam("tecladoAbierto");
+
+*/
+
+
+
+
+
+
+
+
+
+s0.initImage("https://i.ibb.co/qk9tyvq/picto.png")
+
+src(s0).out(o0)
+
+src(o1).scale(.91).scroll(.1,[.03,-0.03].smooth()).layer(src(o0).repeat(2,1)).out(o1)
+
+solid(0.3,0,0.6).layer(src(o1).modulateScale(osc(12,0.1),0.7).mask(shape(5,()=>0.1+a.fft[0]*0.33).modulateScale(noise(6,.4).rotate(0.5,0.3).modulateScrollX(noise()))).scrollY(0.5)).out(o2)
+
+render(o2)

@@ -1,0 +1,10 @@
+
+ osc(20, -.2, 1)
+.luma(.4)
+.hue(()=>time*.1)
+.pixelate(20)
+.kaleid(4)
+.layer(osc(5, .5, 1).luma(.85).pixelate(30).kaleid(60).modulate(noise(1), .09).hue(()=>time*5))
+.layer(osc(30, -.1, 1).luma(.6).hue(()=>time*-.05).pixelate(80).kaleid(5.23).rotate(Math.PI*.5).kaleid(4))
+.blend(src(o0).scale([1.1, .5].fast(.5)), .4)
+.out()

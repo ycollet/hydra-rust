@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+shape(4).add(shape(4).rotate(0.8)).modulateScale(noise(1.2, 0.3), 0.2).mult(solid(0.6,0.1,0.02)).out(o1)
+
+osc(20, 0.2, 0.9)
+.blend(osc().colorama(1.7), 0.45)
+.modulateRotate(osc(10).repeatX(4).rotate(1,0.2).modulate(osc(1,0.2)))
+.modulate(voronoi().modulate(osc(110).rotate(1.2,0.01)))
+.modulateScale(osc(10,0).rotate(0.6,0.45))
+.scale(1,0.78)
+.add(noise(2000,0.8), 0.05)
+.blend(src(o0),0.6)
+.blend(src(o0),0.6)
+.blend(src(o0),0.6)
+.add(src(o1).rotate(1,1).scale(2,0.7),0.7)
+.out(o0)

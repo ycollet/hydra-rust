@@ -1,0 +1,66 @@
+// Set the frame rate
+fps = 60;
+
+rn=()=>Math.random()
+ww=width>height?height/width:1
+hh=height>width?width/height:1
+
+//src(s0).modulate(src(s0).scrollX(0,.01).modulateScale(noise(15,1).mult(s0,20),100),.01).scale(1,ww,hh).out()
+
+rat=8500/816
+fstscrl=5
+rat2=25
+fstscrl2=25
+
+// Initialize an image from a URL
+s1.initImage("https://upload.wikimedia.org/wikipedia/commons/b/b8/El_cuadrado_del_arco_iris.png");
+
+
+// Define some variables for calculations and transformations
+rn = () => Math.random();
+ww = width > height ? height / width : 1;
+hh = height > width ? width / height : 1;
+
+// Apply a series of visual effects to the image
+src(s1)
+  // Add a hue shift effect to create color variation over time
+  .blend(src(o0).hue(-1 / width), () => (Math.sin(time / 4) + 1) / 2)
+  // Scroll the image horizontally
+  .scrollX(2 / width, 0.1)
+.modulate(solid()
+          .add(gradient().brightness(-.1).mult(noise(1,-.1).scale(1,ww,hh,rn(),rn())))
+)
+.modulateHue(o0,2.5)
+  // Output the final visual
+  .out(o0);
+
+//screencap()
+
+src(o0)
+.layer(src(o0).scale(1,rat*ww,hh,rn()).scale(.125,rat*ww,hh,rn()))
+//.modulate(src(o0), () => (Math.sin(time / 4) + 1)))
+.out(o1)
+
+
+//screencap()
+src(o2)
+.layer(src(o0).mask(noise(1,.1).pixelate(width,1).thresh(.5,0)),.01)
+.layer(src(o0).modulateScale(noise(1,.1)).modulate(noise(2,.1))
+.modulate(src(o0),.1))
+.out(o2)
+
+
+
+osc(Math.PI,.25).add(noise(1,.1).scale(1,ww,hh)).thresh(1,0).modulateScale(
+src(s0).scale(1,rat*ww,hh,rn()).modulate(solid(1,0),()=>time/25).thresh(.75,0)
+.add(src(s0).scale(1,rat*ww,hh,rn()).modulate(solid(1,0),()=>time/35).thresh(.75,0))
+.modulateScale(src(s0).scale(1,rat*ww,hh,rn()).modulate(solid(1,0),()=>time/55),-.5)
+,1)
+.mult(src(o1))
+.out(o3)
+
+
+
+
+// Render the final output to the screen
+render();

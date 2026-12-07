@@ -1,0 +1,36 @@
+
+ 
+solid()
+.add(osc(100,0.1).invert(-2).kaleid(3).modulateScale(gradient().g(7).diff(
+    shape(100, 0.29, 0.34)
+      .scale(1.1, 0.6)
+      .r()
+      .scale(1.4)
+      .kaleid(3)
+      .mult(
+        noise(5, 0.03)
+          .brightness(3)
+          .mult(
+            osc(
+              9,
+              0.09,
+              () => 0.2 * Math.sin(time * 3) + 0.5
+            ).color(-0.5, 0.5, 0.5)
+          )
+      )
+  )))
+.out()
+
+shape(400,0.79,0).scale(1,0.6).mult(solid(1,0,0))
+.out(o1)
+
+
+src(o0)
+.diff(src(o1).hue())
+.layer(src(o1).mask(src(o0).mult(src(o2))))
+  .scrollX([0.001, 0])
+  .scrollY([0, 0.001])
+  .modulateScale(osc(1), 0.02, 0.99)
+  .out(o2)
+
+render(o2)

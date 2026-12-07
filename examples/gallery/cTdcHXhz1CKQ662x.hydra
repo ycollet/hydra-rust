@@ -1,0 +1,25 @@
+s0.initImage("https://scontent.fepa14-1.fna.fbcdn.net/v/t39.30808-6/327167740_706950660902191_6691294553892255129_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=730e14&_nc_ohc=MAeB7w6XBRwAX8QPMow&_nc_ht=scontent.fepa14-1.fna&oh=00_AfCHyC8oIcA5qJgRSgZ6G-gHhWbH8ehecqLQbvOjwMapnQ&oe=63D5AAC2")
+
+s3.initImage("https://scontent.fepa8-1.fna.fbcdn.net/v/t39.30808-6/327113236_586832606593067_2537470655633092656_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=730e14&_nc_ohc=PxOb6Hw7FUQAX87RGIw&_nc_ht=scontent.fepa8-1.fna&oh=00_AfCtBx72CY19_1vkleMp4spCxvL12SYH_cge8VhMpuI2UA&oe=63D5D40B")
+
+
+
+osc(10, 0.1, 1.2)
+  .color(.2,.8,.3)
+  .blend(src(s0)).diff(shape(15, 0.6).modulate(noise(120)).modulate(osc(30)).rotate(0, 0.1))
+.invert([0,1])
+ .out(o0) 
+
+
+osc(10, 0.1, 1.2)
+  .color(.2,.8,.3)
+  .blend(src(s3)).diff(shape(15, 0.6).modulate(noise(120)).modulate(osc(100)).rotate(0, 0.1))
+
+.invert([1,0])
+  .out(o3)
+
+
+
+render()
+
+bmp = 150

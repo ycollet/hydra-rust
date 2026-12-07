@@ -1,0 +1,7 @@
+shape(9, .3)
+.scale(1,()=>window.height/window.width)
+.scrollX([.4, 0,-.1,-.4].ease('easeInOutCubic'))
+.repeat(4,5)
+.diff(src(o0).modulate(noise(1), .01).scale(.99).rotate(.02))
+.kaleid(6)
+.out()

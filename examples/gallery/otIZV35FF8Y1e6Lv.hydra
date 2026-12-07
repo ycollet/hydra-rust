@@ -1,0 +1,9 @@
+
+ 
+s0.initImage("https://d2w9rnfcy7mm78.cloudfront.net/43511084/original_52b9b609cd21bbdf73636a5b7b890981.png?1770781822?bc=0")
+src(o0)
+  .modulate(src(s0).contrast(1.5), 0.01)   // el brillo de la imagen deforma el bucle
+  .scale(0.995)
+  .saturate(1.02)
+  .blend(src(s0), 0.03)
+  .out(o0)

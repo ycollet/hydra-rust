@@ -1,0 +1,81 @@
+
+ 
+// licensed with CC BY-NC-SA 4.0 
+// https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43511081/original_2136bb341833b6110e2d7445d3dfb179.png?1770781821?bc=0')
+
+// --- AUDIO INPUT ---
+a.show()
+a.setBins(4)
+a.setSmooth(0.94)
+a.setCutoff(1)
+
+// a.fft[0] = graves
+// a.fft[1] = medios
+// a.fft[2] = agudos
+
+src(s0)
+
+  // respiración principal
+  .scale(() => 
+    1.01 
+    + 0.004 * Math.sin(time * 0.18)
+    + a.fft[0] * 0.035
+  )
+
+  // feedback reactivo
+  .blend(
+
+    src(o0)
+
+      // expansión espectral
+      .scale(() => 
+        1.06 
+        + 0.02 * Math.sin(time * 0.16)
+        + a.fft[0] * 0.08
+      )
+
+      // oscurecimiento pulsante
+      .brightness(() => 
+        -0.01 
+        - a.fft[1] * 0.04
+      )
+
+      // deriva microscópica
+      .scrollX(() => a.fft[1] * 0.004)
+
+      .scrollY(() => -a.fft[0] * 0.003)
+
+      // ligera torsión viva
+      .rotate(() => a.fft[2] * 0.01),
+
+    () => 0.42 + a.fft[0] * 0.2
+  )
+
+  // textura líquida casi imperceptible
+  .modulate(
+    noise(
+      () => 1.5 + a.fft[2] * 4,
+      () => 0.02 + a.fft[1] * 0.03
+    ),
+
+    () => 0.001 + a.fft[2] * 0.01
+  )
+
+  // respiración cromática
+  .saturate(() => 
+    0.86 + a.fft[2] * 0.16
+  )
+
+  .contrast(() => 
+    1.03 + a.fft[1] * 0.08
+  )
+
+  .color(
+    () => 1 + a.fft[0] * 0.03,
+    () => 1 + a.fft[1] * 0.02,
+    () => 1 + a.fft[2] * 0.05
+  )
+
+  .out(o0)

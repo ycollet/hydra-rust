@@ -1,0 +1,2 @@
+//@HirotoshiUchida
+noise().colorama([0,5].smooth().fast(1/5)).luma().contrast(5).kaleid(4).rotate(1.57/2).mult(shape(4,.4)).blend(src(o0).scale(3/2)).out()

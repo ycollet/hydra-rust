@@ -1,0 +1,30 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+console.log("spast",time);
+
+
+console.log(time/3600);
+for (var spast in time) {
+  console.log("GEHTZ?");
+console.log(time[spast]);
+}
+
+var rot = ({time})=>(Math.sin(time));
+var gruen = 0;
+var blau = 0;
+
+
+
+// a... rainbow ball?
+shape(1.25,0.5,0.25)
+  .repeat(3, 3)
+  .scale(2)
+  .repeat(5, 5, ({time}) => Math.sin(time), ({time}) => Math.sin(time/2)).blend(voronoi(11,.01,.01),[0,.2,0,0.5,0,07,0,1].fast(3)).blend(osc(500,0).pixelate(256,100).kaleid([4,8,16,32,64].fast(2)),[.0,.10,.30,.50,.70,1].fast(4)).blend(noise().color(rot,gruen,blau),[1,0,0,0,0,0,.2,.5,.2,.6,.7].fast(.5)).scrollX(0,0.001).scrollY(0,.002).scale(({time})=>((Math.sin(time/10))/10)+1).color([.2,.7,1,6].fast(1)).contrast().scale(10).rotate([Math.random()*30,Math.random()*30].fast(2.2)).out(o0)
+console.log("SPAST");
+
+//noise(1,1).out(o2);
+
+
+

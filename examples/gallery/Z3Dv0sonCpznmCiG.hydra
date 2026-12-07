@@ -1,0 +1,22 @@
+// by Mike Patterson
+// IG: mittnavnermike
+
+const speed = .08
+
+osc(100,speed,150)
+  .modulate(
+  	noise(5, speed)
+  )
+  .layer(
+   osc(100,speed,150)
+  )
+  .modulate(noise(3,speed)
+  .mask(shape(4, .3, .3))
+)
+.luma(.2)
+  .out(o0)
+
+
+
+
+

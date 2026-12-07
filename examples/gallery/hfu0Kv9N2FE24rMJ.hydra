@@ -1,0 +1,32 @@
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-fractals.js")
+
+
+await loadScript("https://unpkg.com/hydra-nodegl")
+huecircle().swirl(9).modulate(chaos()).crystal().mirrorWrap().scale(0.75).rotate(0,0.5).mirrorWrap().scale(0.8).rotate(0,0.5).mirrorWrap().scale(0.75).rotate(0.0,0.5).mirrorWrap().rotate(0.0,0.5).scale(0.75).mirrorWrap().scale(0.1,0.5,0.78).rotate(0.1).polar().swirl(-5).scale("(pow(length(st-0.5)*9.0,0.9)*99.0+0.003)*0.001"). out() 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

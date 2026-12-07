@@ -1,0 +1,29 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-cond.js")
+
+speed=1
+s0.initVideo("https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExa3hqaWw3eGIwZDRib29uZzF0NGl5OHJiMHZ4YzZkaW8wbnNucmJiNiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/TQmVlE6Kmg69q/giphy.mp4")
+src(s0)
+.repeatX(-1)
+
+  .contrast(2)
+
+  .modulateScale(noise().repeatX(-10).pixelate([100,50,10,3].fast(10),1),-.5,.5) 
+
+.saturate(0) // default branch (scene 1)
+
+
+//IFEVEN
+.ifeven(src(s0).diff(solid(1,0,0)).contrast(2).repeat([6,2].smooth(.5).fast(2)).kaleid([1,3,2]),
+() => time*3.5) 
+
+.layer(src(o0).mask(shape(4,2).scale(0.7,0.7).scrollX(0.25,[-.8,.1,.5,-.2,.3].fast(1))).scrollX(0.005)) // scroll feedback effect
+
+  .modulate(o0,0.0039)// FEEDBACK
+
+
+.contrast(1)
+
+  .out(o0)
+
+render(o0)

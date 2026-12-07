@@ -1,0 +1,11 @@
+//arbeit nr. 11
+osc(3, 0, 0)
+		.mult(
+			osc(3, 0, 0)
+			.rotate(Math.PI / 2)
+		)
+.scale(0.5,0.2,1)
+.mult(osc(11,0.01,0.9).modulate(noise(1,0.2)))
+.modulateScale(noise(2.1,0.02))
+.modulate(noise(2.2,0.01))
+.out()

@@ -1,0 +1,19 @@
+
+s0.initCam(1)
+
+src(o0)
+.layer(src(s0).scale(1.1,1,.9)
+.mask(shape(4,.125,0))  )
+
+.rotate(.001)
+.modulate(noise(25,.1).thresh().pixelate(5,5))
+ .scale(1.015) 
+.modulateRotate(osc(10,.5).thresh(),.01)
+
+  .out()
+
+src(o0)
+.diff(src(o0).luma())
+.out(o1)
+
+render(o1)

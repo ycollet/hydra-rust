@@ -1,0 +1,7 @@
+// Pixelscape
+// Marianne Teixido
+// https://github.com/MarianneTeixido
+src(o0).saturate(1.403).scale(0.854);
+shape(89.806, 0.755, 0.389).scale(0.864, 0.146).color([0.693, 1.354].smooth(0.843), 0.021, 0.084).repeat(2.577, 3.568).modulateScale(osc(1.563, 0.813), -0.551).add(o0, 0.569).scale(0.077).color(0.063, 0.12, 1.305).hue(0.013).modulateHue(src(o1).hue(0.038).posterize(-1.335).contrast(0.166), 2.061).layer(src(o1).luma().mult(gradient(0.111).saturate(1.466))).out(o0);
+render(o0);
+render(o0);

@@ -1,0 +1,9 @@
+
+ 
+
+ voronoi(30,10,2)
+.color(765,37,1)
+.kaleid(20)
+
+.scrollX(-1,25)
+.out(o0);

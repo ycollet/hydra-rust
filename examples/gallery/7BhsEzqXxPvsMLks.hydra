@@ -1,0 +1,18 @@
+// pies in the skies - @wispeh_
+osc(60, 0.2, 2)
+  .diff(osc(50, 0.4, 2).color(1, 0, 0))
+  .blend(o0, 0.1)
+  .modulateScale(noise(1), 0.3)
+  .kaleid(20)
+  .modulateScale(noise(2))
+  .kaleid(30)
+  .rotate(1, 0.3)
+  .kaleid(40)
+  .mult(noise(2),0.4)
+  .blend(o0, 0.7)
+.contrast(1.05)
+  .scale(1.02)
+  .hue(0.01)
+.rotate(0.01)
+  .saturate(1.2)
+  .out();

@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// 5) Sorting vertical (bandas) + descomposición espacial (animado, controlado)      
+function InitImage(url) {
+	s0.initImage(url);
+}
+InitImage(NaN);
+src(s0)
+	.modulate(src(s0)
+		.luma(() => 0.5 + 0.11 * Math.sin(time * 0.11))
+		.thresh(() => 0.027 + 0.013 * Math.cos(time * 0.17), 0.051)
+		.pixelate(() => 1.508 + 5.56 * (0.682 + 0.5 * Math.sin(time * 0.02)), () => 180 + 32.051 * (0.5 + 0.001 * Math.cos(time * 0.18))), () => 0.008 + 0.004 * (0.094 + 0.358 * Math.sin(time * 0.007)))
+	.scrollY(() => 0 + 0.837 * Math.sin(time * 0.007))
+	.blend(src(o0)
+		.scale(() => 1.003 + 0.004 * Math.cos(time * 0.164)), () => 0.061 + 0.06 * (0.424 + 0.5 * Math.sin(time * 0.386)))
+	.colorama(() => 0.007 + 0.005 * (0.5 + 0.5 * Math.sin(time * 0.13)))
+	.out(o0);

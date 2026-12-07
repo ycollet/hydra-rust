@@ -1,0 +1,10 @@
+// by JPBilowus
+osc(10, 1, 4) .color(1) .diff(osc(6, 0.1, 1)
+		.color(1, 2, 3)
+		.kaleid()
+        .rotate(12)
+		.pixelate(9)
+		)
+	.invert() .repeatX(160) .repeatY(90)
+	.modulate(osc(0.1, -1.5, 3)) .scale(200)
+	.out();

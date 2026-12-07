@@ -1,0 +1,13 @@
+osc(5000,.001).rotate(1.56)
+  .mult(noise(2500,2))
+	.add(osc(.1,.1).mult(noise(1000)))
+.modulateScale(osc(.1,-0.5,0))
+  .out(o0)
+ 
+src(o0).mask(shape(40)).invert().modulate(o0).blend(o1).out(o1)
+
+src(o0).layer(src(o1).modulate(osc(3000,.00003),[0,.02,.05,.02,.01].smooth())).out(o2)
+
+render(o2)
+
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

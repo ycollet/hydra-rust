@@ -1,0 +1,7 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initCam()
+src(s0).out()
+render()
+sr (s0).repeat(2,2).out()

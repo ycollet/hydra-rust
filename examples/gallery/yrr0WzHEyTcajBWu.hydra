@@ -1,0 +1,10 @@
+osc(1, 0.001, 1).kaleid(60).add(gradient(),-1).
+
+add(noise(10, 0.1)).
+	diff(osc(20,20,20).
+	kaleid(40)).
+	contrast(() => (Math.sin(time)-30)).
+
+modulate(voronoi(50, 3, 40,)).
+
+out()

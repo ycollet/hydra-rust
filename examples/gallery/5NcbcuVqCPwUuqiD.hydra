@@ -1,0 +1,14 @@
+
+//ig: @vfracto
+//tt: @printnaosome && @visualfracto
+//montanha russa 
+
+osc(26).diff(osc(10, -0.1)).layer(src(o0).scale(1.01).layer(osc(10, 0.1, [0,2].smooth()).mask(shape(999, [0.1, 0.6].smooth().fast(0.3))                                               .modulate(noise(), 0.01)
+        .scale(()=>1+0.25*Math.sin(time/3) 
+              )      )                                   )
+.scrollX(()=>0.1*Math.sin(time/3))
+.scrollY(()=>0.1*Math.sin(time/4)
+        ))
+.modulate(o0, 0.01)
+.contrast(1)
+.out()

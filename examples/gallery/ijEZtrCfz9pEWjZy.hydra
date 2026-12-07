@@ -1,0 +1,2 @@
+//@h1r010sh1
+shape(99).sub(shape(99).scale(.9).diff(shape(99).scale(.05).scroll(()=>Math.sin(time)/6.9,()=>Math.cos(time)/6.9))).out()

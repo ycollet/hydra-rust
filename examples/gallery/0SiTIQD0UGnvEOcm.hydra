@@ -1,0 +1,14 @@
+
+
+
+
+
+
+shape(4, .2, 0)
+	.scale(1, 0.5)
+	.modulateRotate(osc(1, 1))
+	.modulatePixelate(noise(25, 0.5), 100)
+    .colorama(0.05)
+    .out()
+
+speed = 10

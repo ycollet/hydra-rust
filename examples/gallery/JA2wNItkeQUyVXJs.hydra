@@ -1,0 +1,8 @@
+// PERMABAN ig @kaio_rama <3
+
+osc(3,0.3,33).modulateKaleid(o3,3).diff(o0).out(o2)
+src(o0,3).mult(o1,3).kaleid(1).out(o3)
+osc().modulateRotate(o0,0.3).out()
+osc(25,0.3,0.3).diff(o3,3).out(o1)
+render(o2)
+osc(2, 0.1, 0.8).color(1.04,-34, -1.1).rotate(0.30, 0.1).pixelate(.3, 20).modulate(noise(2.9), () => 1.5 * Math.sin(0.08 * time)).out(o0)

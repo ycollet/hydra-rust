@@ -1,0 +1,4 @@
+
+s0.initImage('https://i.ibb.co/98fx1nr/Cielo-24.jpg')
+
+src(s0).scrollX(2,0.2).kaleid(7).invert(0).scale(0.30).add(src(s1).mask(shape()).scrollY(0,-0.1)).out(o0)

@@ -1,0 +1,9 @@
+
+//comment
+/*
+hjgdhafg
+*/
+
+voronoi(3,0.6,0.3).kaleid(6).pixelate().out()
+
+gradient(1).colorama(0.01).invert().repeat(0.01,6).scale(0.04).rotate(2).out()

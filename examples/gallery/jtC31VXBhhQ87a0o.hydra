@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//filet mignon
+// AFALFL
+// instagram/a_f_alfl 
+
+osc(100,-0.0018,0.17).diff(osc(20,0.00008).rotate(.3))
+.modulateScale(noise(1.5,0.18).modulateScale(osc(13).rotate(()=>Math.sin(time/22))),3)
+.color(11,0.5,0.4, 60, 0.2, 20, 5, 22,  10, -20).contrast(60)
+.add(src(o0).modulate(o0,.04),.6, .9)
+  //.pixelate(5, 0.2, 0.1)
+.invert().brightness(0.0003, 2).contrast( 0.5, 2, 0.1, 2).color(80,-8,45)
+.modulateScale(osc(2),-0.2, 2, 1, 0.3)
+ .posterize(200) .rotate(1, 0.2, 0.01, 0.001)
+ .color(70, -2, 30, 0.5, 0.0001,  0.1, 0.2, 8).contrast(10, 0.3, 0.1, 0.2, 0.03, 1) . brightness(0.0001, -1, 1)
+.color( .7, .2, 0.9 )
+.modulate(
+  osc( 70, 50 )
+  .rotate( 100 )
+)
+.out()

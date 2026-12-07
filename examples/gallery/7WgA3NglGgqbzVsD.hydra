@@ -1,0 +1,8 @@
+poster = (fast) => gradient(fast)
+	.colorama("st.x*st.y")
+	.diff(voronoi(Math.PI, fast))
+	.diff(noise(Math.PI + Math.E, fast)
+		.pixelate(5, 5))
+	.posterize()
+poster("st.x/1000.0")
+	.out()

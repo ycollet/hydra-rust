@@ -1,0 +1,6 @@
+
+noise(2, ()=>a.fft[1]*0.01)
+	.color(2, 9, 8)
+	.rotate(6, 0.4)
+	.kaleid(8.259)
+	.out();

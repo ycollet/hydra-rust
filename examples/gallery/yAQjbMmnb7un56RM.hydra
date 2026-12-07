@@ -1,0 +1,18 @@
+A = window.innerHeight/window.innerWidth
+
+solid(.9,.85,.1)
+.mask(shape(300,.6,.8).scale(1,A,1).invert())
+.mask(shape(1,-.7,2).rotate(Math.PI/-2).color(.9,.85,.1),.5)
+.mask(shape(300,.8).scale(1,A,1).invert())
+
+
+.blend(src(o0).scrollX(.001),.95)
+.modulate(noise(200),.001)
+
+.saturate(1.057)
+.brightness(-.001)
+
+.modulate(shape(3,.4).rotate(Math.PI/2).scale(1,A,1),500)
+.modulate(shape(300,.2).rotate(Math.PI/6).scrollX(-.2).scale(1,A,1),500)
+
+.out()

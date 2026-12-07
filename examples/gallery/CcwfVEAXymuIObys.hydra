@@ -1,0 +1,4 @@
+voronoi(250).blend(solid(0.412,0.722,0.118)).modulateScrollX(o0,0.05,0.45).add(shape(2,0.01).scale(1).repeat(4,5)).layer(src(o1).scale(0.15).mask(shape(2,0.05).rotate(1.5725).scrollX(0.475))).out(o0)
+shape(1,0.01).scale(1.25).diff(shape(2,0.35).rotate(1.5725)).out(o1)
+
+render(o0)

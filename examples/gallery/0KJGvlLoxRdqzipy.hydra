@@ -1,0 +1,58 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// acid bus seat
+// by Will Humphreys
+// https://github.com/TheWispy
+
+// --- CREAR TEXTO COMO IMAGEN (sin fondo) ---
+let c = document.createElement("canvas");
+let ctx = c.getContext("2d");
+
+c.width = 2000;
+c.height = 200;
+
+ctx.fillStyle = "white";
+ctx.font = "bold 80px Arial";
+ctx.fillText("DRAGONES ESQUELETOS VISTOS EN MARTE   ", 20, 130); 
+// espacio extra para looping suave
+
+s0.init({src: c});
+
+// --- FONDO ESTILO NOTICIA (rojo, azul, negro) ---
+gradient = () =>
+  osc(40, 0.1, 1)
+    .color(0.1, 0.2, 1)     // azul
+    .blend(
+      osc(20, 0.1, 0.5)
+        .color(1, 0, 0),    // rojo
+      0.4
+    )
+    .blend(
+      solid(0, 0, 0),       // negro
+      0.3
+    )
+    .modulate(noise(3, 0.2));
+
+// Fondo dinámico
+gradient()
+  .rotate(0.1, 0.2)
+  .modulate(noise(4, 0.3))
+  .out(o0);
+
+
+// --- TEXTO COMO CINTA y PARPADEO ---
+src(o0)
+  .layer(
+    src(s0)
+      .scale(0.6)
+      .scrollX(({time}) => -time * 0.2) // CINTA: movimiento horizontal
+      .color(
+        ({time}) => 1,
+        ({time}) => 1,
+        ({time}) => 1,
+        ({time}) => (Math.sin(time * 5) * 0.3 + 0.7) // PARPADEO
+      )
+      .scrollY(0.35) // posición abajo
+  )
+  .out(o1);
+
+render(o1);

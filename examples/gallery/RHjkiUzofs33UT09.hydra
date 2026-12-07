@@ -1,0 +1,27 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// ElBee - Alien seascore via Rodrigo Velasco
+
+
+noise(10, 0.5, 0.2)
+	.blend(noise(() => Math.PI * mouse.x / 600), 0.5)
+	.color(1, () => Math.PI / 2 * mouse.y / 500, () => (a.fft[3] * 3.2))
+	.rotate(0.01, () => Math.PI / 8 * mouse.x / 1000)
+	.out(o0)
+
+s1.initImage("https://upload.wikimedia.org/wikipedia/commons/5/53/Garden_oracle_1_score_1.jpg")
+src(s1)
+	.blend(noise(() => Math.PI * mouse.y / 600), 0.3)
+	.out(o1)
+
+src(o1)
+	.rotate(0.2, 0.05)
+	.modulateScrollX(osc(3), 0.2, 0.02)
+	.blend(o0, 0.6)
+	.out(o2)
+
+render(o2)
+
+a.show()
+a.setBins(6)
+a.setCutoff(0.5)
+a.setScale(2)

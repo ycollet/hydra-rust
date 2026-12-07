@@ -1,0 +1,2 @@
+//@HirotoshiUchida 
+shape(1,.3,.7).colorama(5).luma().repeatY(5).scrollY(()=>(time/10)).layer(osc(30,1/8,300).luma()).kaleid([2,4,6,8].smooth(1/10).fast(1/2)).rotate(1.57/2).blend(src(o0).rotate(.0157,.0157)).out()

@@ -1,0 +1,11 @@
+osc(45, 0.12, 3.022)
+	.kaleid(51.401)
+	.rotate(0.22 * time)
+	.hue(0.35 * time)
+	.modulateKaleid(osc(8, 0.2)
+		.rotate(0.559), 16)
+	.contrast(1.9)
+	.out();
+// denser facets
+// steady twist
+// rainbow cycling

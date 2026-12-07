@@ -1,0 +1,21 @@
+glslColor = "atan(pow(sin(st.x),cos(st.y)),pow(cos(st.x),sin(st.y)))*pow(atan(sin(st.y),cos(st.x)),atan(cos(st.y),sin(st.x)))";
+beat = () => osc(1, 2, 300)
+	.hue(glslColor)
+	.diff(gradient(1)
+		.hue(glslColor))
+	.diff(solid([0, 1].smooth()
+			.fast(1 / 8), [0, 1].smooth()
+			.fast(1 / 4), [0, 1].smooth()
+			.fast(1 / 2), [0, 1].smooth())
+		.colorama([0, 1].smooth()
+			.fast(1 / 10))
+		.hue(glslColor));
+solid()
+	.add(beat()
+		.blend(o0, 9 / 10), [0, 1].smooth())
+	.add(beat()
+		.scale(1 / 10)
+		.invert()
+		.blend(o0, 9 / 10), [0, 1].reverse()
+		.smooth())
+	.out();

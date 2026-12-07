@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Oh, the Places You'll Go! by Hassan McKusick
+// https://www.instagram.com/t.h.e.r.api
+
+osc(40,0.2,2)
+  .rotate(Math.PI*3/2)
+  .modulateScale(osc(15, 0, Math.PI))
+  .out(o0)
+
+osc(40,0.2,2)
+  .diff(src(o0))
+  .out(o1)
+
+render(o1)

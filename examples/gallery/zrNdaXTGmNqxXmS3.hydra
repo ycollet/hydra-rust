@@ -1,0 +1,47 @@
+s0.initImage("https://raw.githubusercontent.com/Saralunarm1/Natalia/main/natalia%20(1).png")
+s1.initImage("https://raw.githubusercontent.com/Saralunarm1/Natalia/main/natalia%20(2).png")
+
+const cancion = "https://raw.githubusercontent.com/neurobotanicalnetwork/HYDRA/main/Soham_Shivoham.mp3"
+if (!window.f) {
+  const audio = new Audio(cancion); audio.crossOrigin = "anonymous"; audio.loop = true
+  const ctx = new AudioContext(), an = ctx.createAnalyser(); an.fftSize = 1024
+  ctx.createMediaElementSource(audio).connect(an); an.connect(ctx.destination)
+  const d = new Uint8Array(an.frequencyBinCount), prom = (x, y) => d.slice(x, y).reduce((s, v) => s + v, 0) / (y - x) / 255
+  const suave = [0, 0, 0, 0], base = [0, 0, 0, 0]
+  window.f = [0, 0, 0, 0]; window.musica = { audio, ctx }
+  setInterval(() => {
+    an.getByteFrequencyData(d)
+    ;[[1, 5], [5, 16], [16, 60], [60, 250]].forEach(([x, y], i) => {
+      suave[i] += (prom(x, y) - suave[i]) * 0.3; base[i] += (suave[i] - base[i]) * 0.01
+      f[i] = Math.max(f[i] * 0.96, Math.min(1, Math.max(0, (suave[i] - base[i]) * 8)))
+    })
+  }, 16)
+}
+musica.ctx.resume(); musica.audio.play()
+
+const paso = (v) => Math.min(1, Math.max(0, v))
+const figura = () => paso(Math.sin(time * 0.13) * 2 + 0.5)
+const cambioFigura = () => Math.sin(Math.PI * figura())
+const aparece = () => paso((f[0] - 0.15) * 2.5)
+const angosto = () => 0.75 * innerHeight / innerWidth
+
+osc(8, 0.03, 2.1)
+  .modulate(noise(() => 3 + f[1] * 1.5, () => 0.04 + f[0] * 0.25), () => 1.4 + f[1] * 0.8)
+  .modulateScale(osc(2, 0.02).rotate(0.7), () => 0.3 + f[0] * 0.4)
+  .rotate(() => Math.sin(time * 0.03) * 0.5)
+  .hue(() => time * 0.01 + f[3] * 0.15)
+  .saturate(0.65)
+  .brightness(0.1)
+  .out(o1)
+
+src(o1)
+  .layer(
+    src(s0).modulate(src(s1), () => cambioFigura() * 0.3)
+      .blend(src(s1).modulate(src(s0), () => cambioFigura() * 0.3), figura)
+      .scale(() => 0.92 - f[0] * 0.05, angosto, 1)
+      .mask(shape(4, 0.92, 0.001).scale(1, angosto, 1))
+      .modulate(src(o1), () => 0.004 + f[1] * 0.02)
+      .color(1, 1, 1, aparece)
+  )
+  .out(o0)
+render(o0)

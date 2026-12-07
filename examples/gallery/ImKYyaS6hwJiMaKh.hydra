@@ -1,0 +1,25 @@
+//ieva viksne
+//ievaviksne.com
+
+render(o2)
+
+s0.initCam()
+
+speed = 0.5
+fps = 20
+
+src(o0)
+  .blend(s0, 0.04)
+  .modulate(o0, 0.001)
+  .saturate(1.01)
+  //.contrast(1.01)
+  .colorama()
+  //.scale(1.01)
+  .out(o0)
+
+voronoi(50,0.05,0.1)
+.rotate(0.1,1)
+.modulate(o0, 1)
+.out(o1)
+
+src(o0).diff(o1,1).out(o2)

@@ -1,0 +1,31 @@
+// Escuchar con la playlist "Iranian Jazz - Qajar Jazz"@diegocarrg
+//@diegocarrg
+gradient(1)
+	.rotate(12, 0.333)
+	.pixelate(73)
+	.kaleid(7)
+	.posterize(260, 12)
+	.colorama(10)
+	.out(o0);
+gradient(1)
+	.rotate(17.537, 0.44)
+	.pixelate(73)
+	.kaleid(0.73)
+	.posterize(12, 8)
+	.colorama(3.35)
+	.out(o1);
+gradient(1.701)
+	.rotate(12, 0.125)
+	.pixelate(73)
+	.kaleid(3)
+	.posterize(18, 2)
+	.colorama(2.601)
+	.out(o2);
+gradient(1)
+	.rotate(18.338, 0.88)
+	.pixelate(56.497)
+	.kaleid(2)
+	.posterize(43, 6)
+	.colorama(1.006)
+	.out(o3);
+render();

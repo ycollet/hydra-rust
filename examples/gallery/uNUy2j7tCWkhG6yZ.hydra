@@ -1,0 +1,11 @@
+
+osc(() => mouse.x / 91.066 + 0.1, 0.529)
+	.rotate(() => time * 0.107, 0.408)
+	.colorama(34.477, 56)
+	.modulate(noise(3.375, 0.1), 0.899)
+	.diff(src(o0)
+		.scale(-0.98))
+	.rotate(0, 0.1)
+	.mult(osc(10, 0.1).modulate(osc(10).rotate(0, -0.1), 1)).kaleid(()=>(Math.sin(time/8)*9+3)).rotate(0,0.125)
+.modulateRotate(shape(3).scale(()=>(Math.cos(time)*2)).rotate(0,-0.25)).diff(src(o0).brightness(0.3))
+  .out()

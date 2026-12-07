@@ -1,0 +1,21 @@
+// Sin audio, todo con time
+osc(102, 0.1, 1.5)
+.kaleid(7)
+.scrollX(() => time * 0.05 + Math.sin(time*2)*0.1)
+.color(0.3 + Math.sin(time), 0.2, 0.3 + Math.cos(time*1.5))
+.out(o0)
+
+shape(3, 0.35, 0.02)
+.rotate(() => time * 0.1)
+.scale(() => 0.8 + Math.sin(time*3)*0.2)
+.color(0, 1, 0.5)
+.brightness(0.3)
+.out(o1)
+
+src(o1)
+.scrollX(() => Math.sin(time*5)*0.05)
+.color(0, 0.9, 0.8)
+.blend(src(o0), 0.5)
+.out(o0)
+
+render(o0)

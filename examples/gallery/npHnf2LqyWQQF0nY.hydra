@@ -1,0 +1,29 @@
+setbpm=120
+setResolution(600,600)
+
+gradient()
+  .invert()
+  .modulate(voronoi(20,1))
+  .add(shape(5).rotate(0,2).color(.6,0,.9))
+  .kaleid(2)
+  .add(osc(5, 1).rotate(1).sub(osc(30, .5)))
+  .modulate(noise(1, .2).kaleid(2))
+  .kaleid([1, 2, 3])
+.out(o1)
+
+shape(3,.4)
+  .invert()
+  .add(src(o2).scale(.8).invert().rotate(.1))
+  .rotate(0,.1)
+.out(o2)
+
+src(o2)
+  .mult(src(o1))
+  .add(src(o0))
+  .pixelate(400,400)
+  .mult(src(o2).scale(.95))
+.out(o3)
+
+src(o1).sub(src(o1).modulateScale(osc(20,.6))).out(o0)
+
+render(o3)

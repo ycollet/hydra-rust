@@ -1,0 +1,2 @@
+speed=1/4
+shape([3,7].smooth(),[0,1].smooth(),[1,0].smooth()).modulateRotate(osc(1).add(voronoi(()=>Math.PI),[0,1].ease('sin')),()=>Math.tan(time)).mask(osc([20,30].smooth().fast(1/512),[0,0.2].smooth().fast(1/256),[0,300].smooth().fast(1/512)).diff(gradient(1)).diff(solid([0,0,0,0,1,1,1,1].smooth(),[0,0,1,1,0,0,1,1].smooth(),[0,1,0,1,0,1,0,1].smooth(),[0,1].smooth())).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).color(1,1,1,[0,1].smooth())).scale([1,1.5].smooth().ease('easeInOut')).blend(o0).out()

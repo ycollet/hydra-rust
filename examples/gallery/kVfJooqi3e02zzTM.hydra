@@ -1,0 +1,52 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// @naoto_hieda
+// recording: https://www.youtube.com/watch?v=ByPc82TymAM
+
+x=(n)=>
+shape(2,.3,0).r().color(0,0,0).scrollY(.05).layer(
+  shape(2,.3,0).r()).repeat(18,18).mult(
+  osc(3,0.2,1.5).hue(.5).rotate(Math.PI/2).modulate(solid(-1/9,-1/9),n))
+  .mask(shape(1,0,0).repeat(9,9,0,.5).r())
+  .layer(
+  shape(2,.3,0).r().color(0,0,0).scrollY(.05).layer(
+  shape(2,.3,0).r()).rotate(Math.PI/2).repeat(9,18).mult(
+  osc(3,0.2,1.5).modulate(solid(1/9,-1/9),n))
+  .mask(shape(1,0,0).repeat(9,9,0,.5).invert().r()))
+  .modulate(solid(-1/9,1/9),n)
+  .scale(1)
+ 
+src(o1).modulate(
+  osc(6,0,1.5).brightness(-.5).modulate(
+    noise(3).sub(gradient()),1),-.01)
+  .layer(
+  x(0)
+//   .mult(osc(4,0.3,0))
+  .layer(x(1))
+//   .modulate(noise(3),.03)
+  )
+  .out(o1)
+src(o1).scale(1,()=>innerHeight/innerWidth,2).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// p=new P5
+// s0.init({src:p.canvas})
+
+// p.clear()
+// p.fill(255,120,10)
+// p.stroke(0)
+// p.strokeWeight(5)
+// p.textAlign(p.CENTER,p.CENTER)
+// p.textSize(104)
+// p.text("Hydra Streaming #1",p.width/2,p.height/2)

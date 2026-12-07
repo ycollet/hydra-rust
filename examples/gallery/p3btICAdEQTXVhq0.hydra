@@ -1,0 +1,2 @@
+s0.initImage("http://solarsystem.nasa.gov/multimedia/display.cfm?IM_ID=302.jpeg");
+src(s0).out();

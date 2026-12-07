@@ -1,0 +1,26 @@
+// by Sebastian Avila
+// http://www.sebastian-avila.com/
+
+a.show()
+//SOUND
+
+a.setScale (10  )
+a.setBins (6)
+//
+a.settings[0].cutoff = 6
+a.settings[1].cutoff = 0
+a.settings[2].cutoff = 5
+a.settings[3].cutoff = 6
+a.settings[1].cutoff = 8
+a.settings[1].cutoff = 9
+
+
+
+osc(3.2).color(0,1.2,33)
+.add(shape(4).color(2.1,7.2,99).scale(1.006).rotate(47.801))
+.modulate(noise(()=> a.fft[1]*1 +0.01).scale(3,9.1))
+.scale(1,1,3)
+//.scale(()=> a.fft[3]*0.1 -2)
+//.repeat(1,5)
+//.rotate(1,()=> a.fft[3]*1 +0.01)
+.out(o0)

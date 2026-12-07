@@ -1,0 +1,14 @@
+
+
+
+s0.initCam()
+
+src(s0).diff(noise(1,1).layer(osc(1,1))).out(o0)
+
+
+render(o0)
+
+
+
+
+

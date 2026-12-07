@@ -1,0 +1,8 @@
+
+ noise()
+ .color(2,0,2)
+.kaleid(10)
+ //.pixelate(1)
+ .posterize ([30,10],0.5)
+ .diff(gradient().color(3,0,0.1))
+.out()

@@ -1,0 +1,13 @@
+//flordefuego coding
+//while I listen to this album https://www.youtube.com/watch?v=ownrDFA-zL4 
+ 
+shape(3,0.5,0).scale(0.5,0.5)
+.mult(osc(300,0.01).thresh().kaleid(3).rotate(-0.5).scale(0.5,0.5))
+.mult(osc(8,1).kaleid(3).rotate(0,0.5).scale(0.5,0.5),0.3)
+.modulateRotate(noise(2.3,1),[0.1,0.5].smooth())
+.layer(gradient(2).repeat(8,8).hue(0.5).rotate(0,1).scale(0.5,0.5).mask(shape(4,0.5).rotate(0,1).scale(0.5,0.5)).scrollX(0,-0.2).scrollY(()=>Math.sin(time)*-0.3))
+.add(shape(100,0.1,0.1).scale(0.5,1).repeat(2,1).color([1,0].fast(8),0,0))
+.add(shape(3,0.8,0.1).scale(0.5,0.5).add(shape(3,0.78,0).scale(0.5,0.5),-2).luma().color(0,0,[1,0].fast(10)))
+.add(shape(4,1,0).scale(1,1.5,0.01).modulate(osc(30).modulateScale(osc(30),[2,-0.5,5].smooth())).scrollY(-0.15).modulateRotate(osc(10,0.1),[0,0,-1].ease()).color(1,1,0))
+.blend(solid(1,1,1).mult(noise(200)),0.1)
+ .out()

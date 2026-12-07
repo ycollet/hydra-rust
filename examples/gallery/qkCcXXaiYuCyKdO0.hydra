@@ -1,0 +1,2 @@
+
+osc(-10,.3,1000).rotate(10).kaleid(100).pixelate(100).scrollX(5,.1).scrollY(3,.2).posterize(100,20).out()

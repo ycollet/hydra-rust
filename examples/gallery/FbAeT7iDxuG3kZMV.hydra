@@ -1,0 +1,17 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43511086/original_46bcf29be58416594763c2a06ab16e5d.png?1770781823?bc=0')
+
+src(s0)
+  .modulateScrollX(
+    src(s0).invert().luma(), 
+    // El relieve se desplaza horizontalmente en un ciclo suave
+    () => 0.02 * Math.sin(time * 0.15) 
+  )
+  .modulateScrollY(
+    src(s0).luma(), 
+    // Desplazamiento vertical desfasado para crear un movimiento circular/elíptico
+    () => 0.02 * Math.cos(time * 0.15) 
+  )
+  .saturate(0.8)
+  .contrast(1.1)
+  .out(o0)

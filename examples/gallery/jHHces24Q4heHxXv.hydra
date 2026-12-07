@@ -1,0 +1,10 @@
+s0.initCam() 
+src(s0)
+
+.diff(src(o0)
+     .mult(src(o0).rotate(Math.PI/350).scrollX(0.001).scale(()=>1+Math.abs(Math.sin(time/7)*0.015)).luma(0.9))
+     .mult(src(s0).thresh().mult(osc(1,0.5,1))
+          .invert().modulate(noise(1),0.3).invert().diff(o0)
+          ))
+//.add(src(o0).rotate(0,-0.01).scale(1.111),0.4)
+.out()

@@ -1,0 +1,9 @@
+//Cam III
+
+s0.initCam();
+
+src(s0)
+  .modulatePixelate(src(s0), 5)
+  .blend(src(s0))
+  .blend(src(s0))
+  .out(o0);

@@ -1,0 +1,2 @@
+s0.initStream('screen1')
+src(s0).out()

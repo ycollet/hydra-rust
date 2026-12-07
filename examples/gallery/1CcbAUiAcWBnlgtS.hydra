@@ -1,0 +1,16 @@
+
+voronoi(350,0.15)
+s0.initVideo("https://va.media.tumblr.com/tumblr_ssznp9f5vl1aytrdx_720.mp4");
+src(s0)
+  	.modulateScale(osc(8).rotate(Math.sin(time)),.5)
+  	.thresh(.8)
+	.modulateRotate(osc(7),.4)
+	.thresh(.7)
+  	.diff(src(o0).scale(1.8))
+	//.modulateScale(osc(2).modulateRotate(o0,.74))
+	.diff(src(o0).rotate([-.012,.01,-.002,0]).scrollY(0,[-1/199800,0].fast(0.7)))
+	.color([30.130, -15,- 0.7].smooth(5), 29.479, -30) .invert([1,15])
+  .brightness([-.02,-.17].smooth().fast(.5))
+.add(o0, -25.50)
+
+	.out()

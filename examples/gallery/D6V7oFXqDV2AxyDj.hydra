@@ -1,0 +1,42 @@
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-wrap.js")
+
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-text.js")
+
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-screen.js")
+
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-cond.js")
+
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-arithmetics.js")
+
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-color.js")
+
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-noise.js")
+
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-noise.js")
+
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-noise.js")
+
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-pattern.js")
+
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+
+
+
+
+
+
+

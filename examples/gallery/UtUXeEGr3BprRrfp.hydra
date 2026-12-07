@@ -1,0 +1,10 @@
+// frosbs
+//la dansée
+
+osc(1.45,3.5).mult(shape(3,0.09).rotate(1.5))
+  .diff(gradient())
+  .modulate(noise()
+            .modulate(noise().scrollY(1,0.05)))
+  .blend(o0)
+  .color(1.1,0.1,-0.3)
+  .out()

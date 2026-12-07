@@ -1,0 +1,8 @@
+gradient(.5, 0.395)
+	.blend(voronoi(200)
+		.rotate(1, -.01)
+		.mask(voronoi(20)
+			.mask(osc(600, -2))
+			.rotate(-1, -.02)))
+.add(shape().mask(shape().rotate(1,.5)).mult(noise(999).rotate(1,-.1).add(noise(.9))))
+	.out()

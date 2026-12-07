@@ -1,0 +1,26 @@
+
+//Daniel Oropeza
+//Trama de rectángulos en movimiento 
+
+shape(4,0.33)
+.color(-0.4,-1,0.5)
+.repeat(20)
+.scrollY(10,0.1)
+.modulate(solid(1,0.5))
+.scale(2)
+.add(shape(4,0.7)
+     .color(0.5,0.1,0.9)
+     .repeat(20)
+     .scrollX(0.1,0.1)
+     .scrollY(0.1,0.1)
+     .modulate(solid(-1)))
+.add(shape(4,0.4)
+     .color(0,0,-1)
+     .repeat(10)
+     .scrollX(10,0.1)
+     .modulate(solid()))
+.invert(1.1)
+.kaleid([1,2,3,4,5])
+.out()
+
+speed=0.4

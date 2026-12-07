@@ -1,0 +1,7 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+ 
+noise(2).modulatePixelate(shape(15,0.6,0.5))
+.diff(osc(120,0.5,()=>Math.sin(time*0.5)*120)).modulate(gradient(7))
+.rotate(1,3)
+.kailed(1,3)
+.out()

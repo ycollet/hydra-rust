@@ -1,0 +1,4 @@
+
+ 
+ // Creado por Juan Piña - AE 7488 - Acelaración 2 - Villas del Progreso
+noise(20,1).color(2,0.5,0.5).pixelate(100,50).blend(voronoi(10,0.5,0.5).pixelate(200,100).color(1,2,3)).out()

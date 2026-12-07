@@ -1,0 +1,11 @@
+osc(20, 0.25, 6.205).kaleid(7).rotate(2, 0.1).scale(0.5).colorama(7, 3).pixelate(4, 4).scale(0.02).saturate(10).invert().modulate(noise(20).layer(osc(30).luma())).out(o0)
+
+src(o0).rotate(10, 2).out(o1)
+
+n=50
+src(o2).modulate(noise(2,0.1).modulatePixelate(noise(2,0.1).pixelate(4,4).posterize(2),32).contrast(2).thresh(0.5).color(1,0).add(solid(1,0),-0.0).add(noise(3,0.06).modulatePixelate(noise(3,0.06).pixelate(4,4).posterize(2),32).thresh(0.5).contrast(2).color(0,1).add(solid(0,1),0.5),1),0.001).colorama(-0.001).layer(src(o1).pixelate(n,n).mult(shape(100,0.01).repeat(n,n)).luma(0.1,0.1)).out(o2)
+
+src(o2).blend(o3,0.7).out(o3)
+
+//noise(2,0.1).modulatePixelate(noise(2,0.1).pixelate(4,4).posterize(2),32).contrast(2).thresh(0.5).color(1,0).add(noise(3,0.06).modulatePixelate(noise(3,0.06).pixelate(4,4).posterize(2),32).thresh(0.5).contrast(2).color(0,1).add(solid(1,1,1),-0.5),1).out(o3)
+render(o2)

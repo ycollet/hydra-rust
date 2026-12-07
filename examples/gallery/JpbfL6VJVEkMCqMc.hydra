@@ -1,0 +1,45 @@
+//some words on the process behind https://www.fxhash.xyz/article/elapse%3A-video-feedback-processes
+hush()
+rn=()=>Math.random()
+A=height/width
+noisenp=(freq,vel,scl,posx=rn(),posy=rn())=>noise(freq,vel).scale(scl,A,1,posx,posy)
+//first feedback loop
+src(o0)
+//displacement modulation
+.modulate(solid()
+.add(noisenp(25,.25,4).color(1/width,0,0)
+    .mask(noisenp(10,.5,4).thresh(.125,.125))
+    ,1)
+.add(noisenp(25,.25,4).color(0,1/height,0)
+    .mask(noisenp(10,.5,4).thresh(.375,.125))
+    ,1)
+.pixelate(12/A,12)
+,4)
+//passing texture
+.layer(shape(4,.5,0)
+.scroll(.25,.25)
+.repeat(width/2,height/2)
+.mask(noisenp(23,.25,4).thresh(.75,0).pixelate(12/A,12)))
+.out()
+
+
+
+//second feedback loop
+src(o1)
+//displacement modulation
+.modulate(solid()
+  .add(noisenp(25,.025,2,4).thresh(.05,.1).brightness(-.5))
+  .add(noisenp(25,.025,2,4,).thresh(.05,.1).brightness(-.5))
+  .color(1/width,0/height)
+  .mask(noisenp(10,.1,2,4).thresh(0,.5))
+  .pixelate(1,12)
+,-2)
+//passing texture
+.layer(src(o0).scroll(rn(),rn())
+  .mask(shape(4,1,0).scale(1,2/width,1,0)
+    .mask(noisenp(15,.025,2,4).thresh(0,0).pixelate(1,height))
+    ))
+.out(o1)
+
+//change between the two with render(o0) or render(o1)
+render(o1)

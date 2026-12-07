@@ -1,0 +1,47 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+shape(3,0.2,0.01)
+  .repeat(3,3)
+  .out()
+shape(3,0.2,0.01)
+  .repeat(5,5)
+  .rotate(()=>time*0.05)
+  .out()
+shape(3,0.2,0.01)
+  .repeat(8,8)
+  .rotate(()=>time*0.1)
+  .modulate(
+    osc(4,0.1,1),
+    0.15
+  )
+  .out()
+osc(20,0.05,1)
+  .kaleid(6)
+  .modulate(
+    osc(10,0.1,2),
+    0.2
+  )
+  .out()
+osc(30,0.03,1)
+  .kaleid(12)
+  .repeat(4,4)
+  .modulateRotate(
+    noise(2),
+    0.4
+  )
+  .out()
+osc(60,0.01,2)
+  .kaleid(20)
+  .modulate(
+    noise(10),
+    1
+  )
+  .out()
+osc(100,0.01,3)
+  .kaleid(30)
+  .modulate(noise(20),1)
+  .scale(1.5)
+  .rotate(()=>time*0.2)
+  .out()

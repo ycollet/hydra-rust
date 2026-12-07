@@ -1,0 +1,7 @@
+//Pad control
+//@HirotoshiUchida
+var n = [4,16].smooth().fast(1/16)
+pad=()=>osc(10,1/2,300).diff(osc(10,1/2,300).rotate(1.57)).pixelate(n,n).contrast(2)
+solid().layer(src(o1).mult(src(o2))).out()
+shape(4,[0,1].smooth().fast(1/16),[0,1].reverse().smooth().fast(1/16)).repeat(8,8).mult(o1,63/64).contrast(2).out(o1)
+pad().scale([1,2].reverse().smooth()).mult(o2,63/64).out(o2)

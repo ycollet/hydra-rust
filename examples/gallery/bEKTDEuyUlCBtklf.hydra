@@ -1,0 +1,7 @@
+//ANA GABRIELA
+
+
+noise(1,1) .color(224,4,45) .out(o0)
+src(s0) .color(0,-0.8,0) .out(o2)
+src(o0) .blend(o2) .out(o3)
+render(o3)

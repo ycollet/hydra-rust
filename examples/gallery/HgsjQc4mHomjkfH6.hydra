@@ -1,0 +1,16 @@
+
+
+ shape( 3,0.1,.1)
+.color(0, 1,0.5 )
+.rotate( () => a.fft[2] * 20  )
+.repeat( 2, 2)
+.contrast(1.6)
+.colorama(() => a.fft[1] * 0.1 )
+.pixelate(100,100)
+.rotate(0,1)
+.kaleid( 7 )
+.invert(2)
+.voronoi(5,1,1)
+
+.out()
+

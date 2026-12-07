@@ -1,0 +1,4 @@
+shape(0.485).color(0, 0.754, 1).rotate(180).out(o0);
+osc(1.17, 2.799, 3).diff(o0).modulateScrollX(noise(0.453, time * .0001)).out(o1);
+osc(6).colorama(4).rotate(90).diff(o1).modulateScrollX(noise(0.453, time * .0001)).out(o2);
+render(o2);

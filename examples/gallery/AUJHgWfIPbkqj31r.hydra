@@ -1,0 +1,6 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initCam()
+osc(30,0.3,1).
+layer(osc(20,0.3,1).rotate(60,0.2).luma()).diff(src(s0).modulateRotate(osc(20,0.3)).repeat(3,6).rotate(30,0.8).luma(0)).kaleid(3).out()

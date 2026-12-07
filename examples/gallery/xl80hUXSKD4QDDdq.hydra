@@ -1,0 +1,22 @@
+// manifold - @wispeh_
+gradient(1)
+  .rotate(1, 0.2)
+  .kaleid(2)
+  .colorama(0.3)
+  .mult(
+    noise(2)
+      .luma(0.2)
+      .add(o0)
+      .diff(noise(1, 0.7).contrast(1.2))
+      .luma(0.2)
+  )
+  .modulate(o0, 0.03)
+  .mult(src(o0), 0.2)
+  .luma(0.02)
+  .modulate(o0)
+  .saturate(1.08)
+  .layer(o0)
+  .luma(0.1)
+  .brightness(-0.002)
+  .modulateScale(o0, 0.1)
+  .out();

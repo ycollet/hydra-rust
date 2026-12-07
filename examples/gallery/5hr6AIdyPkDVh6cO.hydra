@@ -1,0 +1,10 @@
+
+ 
+ //Ángel Jara
+
+osc(12,0.1,2)
+.modulate(noise())
+.mask(osc())
+.kaleid(5)
+.modulate(noise(),0.05)
+.out()

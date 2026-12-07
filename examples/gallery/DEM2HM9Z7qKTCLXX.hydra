@@ -1,0 +1,15 @@
+//@by "Ángel Jara"
+s0.initImage("https://bruveping.github.io/interfazMutante_2025/aqui_hay_imagen/paleta-1920x1080%2020251120%20(3).png")
+src(s0)
+	.modulate(osc())
+	.modulate(osc()
+		.rotate(1.5))
+	.kaleid(3)
+	.scrollX(0.1, 0.1)
+	.kaleid(2)
+	.pixelate()
+.scrollX(0.1, 4)
+.modulate(src(o0).modulate(osc()))
+	.out()
+
+speed = 0.001

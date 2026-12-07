@@ -1,0 +1,6 @@
+(async() => {
+    // by Jorge Guevara
+// https://jorgeguevara.myportfolio.com/
+s1.initCam()
+noise(3).mult(src(s1)).diff(src(s1).scrollX(.1,.1).scale([1,2,3,4,.5])).out()
+})().catch(err=>log(err.message,"log-error"))

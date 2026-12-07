@@ -1,0 +1,80 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Puertas III
+// por Celeste Betancur
+// https://github.com/essteban
+osc(40, 0.2, 1)
+	.modulateScale(osc(40, 0, 1)
+		.kaleid(8))
+	.repeat(2, 2.726)
+	.modulate(o0, 0.05)
+	.modulateKaleid(shape(4, 0.1, 1))
+	.out(o0);
+// Puertas IV - Pink Dreamscape
+// by ChatGPT (based on Celeste Betancur's original)
+// CC BY-NC-SA 4.0
+// Create a soft pink-tinted oscillating background
+osc(10, 0.0125, 0.6)
+	.color(1, 0.6, 0.8)
+	.modulateScale(osc(4, 0, 0.4)
+		.kaleid(12), 0.3)
+	.rotate(0.1, 0.0125)
+	.modulateKaleid(shape(100, 0.4, 1), 0.1)
+	.blend(solid(0.05, 0.1, 0.2)
+		.diff(gradient(1)
+			.colorama(0.8))
+		.mask(shape(2.539, 0.5, 0.8)
+			.rotate(0.25)), 0.4)
+	.luma(0.15, 0.2)
+	.out(o0);
+// low frequency, slow sync (8 sec loop), subtle amplitude
+// pink base (R=1, G=0.6, B=0.8)
+// circular kaleidoscope mod
+// slow rotation (1/8 = 0.125 = 8 sec loop)
+// circular pattern with high-sided shape
+// dark blue base
+// add dark texture
+// blue-black star-like texture
+
+// Puertas V - Pink Bloom
+// Only pink tones, 4-second loop, larger circular waves
+// CC BY-NC-SA 4.0
+
+osc(5, 0.025, 0.5) // lower freq, faster sync (0.025 ≈ 4 sec loop)
+  .color(1, 0.6, 0.8) // base pink tone
+  .modulateScale(
+    osc(2, 0, 0.3).kaleid(10), 0.4 // slow modulation, more circular
+  )
+  .rotate(0.1, 0.025) // gentle rotation matching 4 sec loop
+  .modulateKaleid(
+    shape(100, 0.8, 1), 0.2 // larger circles from high-sided shape
+  )
+  .colorama(0.05) // subtle hue cycling within pinks
+  .contrast(1.2)
+  .out(o0)
+
+// Puertas VI - Psychedelic Pink Bloom
+// Psychedelic, pink-only, 4-second loop, circular, kaleidoscopic
+// CC BY-NC-SA 4.0
+
+// Base oscillator with pink tones
+osc(6, 0.025, 0.6)
+  .color(1, 0.5, 0.7) // hot pink base
+  .rotate(0.2, 0.025) // rotate every ~4 seconds
+  .modulate(
+    osc(3, 0.025)
+      .kaleid(12)
+      .rotate(0.1)
+      .color(1, 0.4, 0.6), 0.3
+  )
+  .modulateScale(
+    shape(100, 0.6, 0.9)
+      .scale(1.5)
+      .repeat(3, 3)
+      .rotate(0.15), 0.4
+  )
+  .kaleid(20) // intense symmetry
+  .colorama(0.2) // hue cycling within pink range
+  .contrast(1.4)
+  .posterize(3) // adds high-contrast, trippy color bands
+  .saturate(2) // punch the pinks
+  .out(o0)

@@ -1,0 +1,20 @@
+
+//s0.initCam()
+//src(s0)
+
+//s1.initCam(1)
+//src(s1)
+
+//osc(60,0.1,Math.PI/2)
+//.out()
+
+osc(8,0,0).color(0,1,0).pixelate(70, 70)
+.add(osc(240,0,0).color(0,0,1))
+//.diff(noise(100,1))
+//.kaleid(50)
+//.repeatX(2)
+//.hue()
+//.add(osc(480,0.1,0).color(1,0,0))
+.out()
+
+hush()

@@ -1,0 +1,12 @@
+
+noise(2,0.5)
+.add(gradient(4,.5))
+.diff(osc(3,.2,1)
+.diff(gradient(4,1))
+//.kaleid(4)
+.mask(shape(4,.4,.5))
+.repeat(20,20).rotate(1.5708/2).modulate(noise(2,0.5),.1))
+// .modulateScale(osc(20,.1).kaleid(4).rotate(1.5708/2),1,.5)
+
+
+.out(o0)

@@ -1,0 +1,3 @@
+// @flavioamieiro
+
+osc(100, 0, 5).blend(noise(), 10).modulateRotate(osc(10, 0.01)).out()

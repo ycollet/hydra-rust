@@ -1,0 +1,40 @@
+// primjer nekoliko modula:
+
+// Modul 1
+
+modul1 = () => 
+  shape(4, 0.5, 0.001)
+    .rotate( ({time}) => time * 0.1 )
+    .scale( () => 1 + 0.2 * Math.sin(time * 2) ) // sinkronizirano s beatom ~120BPM
+    .color(0.6, 0.2, 1)
+    .modulate(noise(2), 0.1)
+    .out()
+
+// Modul 2
+modul2 = () => 
+  noise(3)
+    .colorama(0.5 + 0.5 * Math.sin(time * 1.5))
+    .modulate(osc(10, 0.1), 0.2)
+    .color(1, 0.5, 0.3)
+    .out()
+
+// Modul 3
+modul3 = () =>
+  voronoi(8, 0.2)
+    .brightness(0.1)
+    .contrast(1.5)
+    .color(0.1, 0.8, 1)
+    .modulate(noise(3, 0.5), 0.3)
+    .out()
+
+
+// Automatsko prebacivanje modula svakih 20 sekundi
+sceneList = [modul1, modul2, modul3]
+
+currentScene = 0
+sceneList[currentScene]() // pokreni prvi
+
+setInterval(() => {
+  currentScene = (currentScene + 1) % sceneList.length
+  sceneList[currentScene]() // prebaci na sljedeći
+}, 20000) // svakih 20 sekundi

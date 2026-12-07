@@ -1,0 +1,42 @@
+//cosmic dance
+//by genesis c.
+
+await import("https://emptyfla.sh/bl4st/bundle-global.js")
+
+flameEngine.setConfig(
+	flame()
+  	.colorful(.5)
+  	.exposure(2.3)
+  	.addTransform(
+  		transform()
+      	.swirl()
+       	.rotateX(.55)
+    	.rotateO(5.5)
+  	)
+	.addTransform(
+    	transform()
+    	.x([.5,0])
+    	.y([0,1])
+      	.horseshoe()
+      
+  	)
+	.addTransform(
+    	transform()
+    	.diamond()
+   	)
+)
+
+flameEngine.start()
+
+s0.init({
+	src: flameEngine.canvas
+})
+
+src(o0)
+	.layer(
+		src(s0)
+  		.luma())
+	.scale(1.002)
+	.modulateRotate(noise(1), .01)
+	.modulatePixelate(noise(5,0.5),7000)
+	.out()

@@ -1,0 +1,10 @@
+// osc( frequency, speed, offset )
+// time increases forever while Hydra runs
+// Math.sin(time) oscillates smoothly between -1 and +1
+
+osc(
+  () => Math.sin(time * 0.5) * 40 + 60,   // frequency oscillates between 20 and 100
+  0.1,                                      // speed fixed
+  () => time * 0.2                          // offset increases forever — colour cycles
+)
+.out()

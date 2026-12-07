@@ -1,0 +1,6 @@
+s0.initCam() //loads a camera
+s2.initCam()
+s1.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbnpmNnU5MG4zczQ5MGwyN204bTRiYm9pNGJzMHF1bDQ5OHVqcHpnaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3YDK07DUK7GUmTqEYU/giphy.mp4")
+osc(6).modulate(src(s1),1).out(o0)
+
+src(s1).modulate(src(s2).modulate(src(s1).modulate(src(s1).modulate(src(s2)),10),0.2),[0.1,0.2,0.3,0.7].fast(15)).saturate([1,2,7].fast()).out() //shape modulated by a camera

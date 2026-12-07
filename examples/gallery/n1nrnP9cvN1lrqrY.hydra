@@ -1,0 +1,57 @@
+//NOISEFLOOR 36_Trenchfoot
+//Cam Mansanarez | @noir_mak
+
+//AUDIO SETTINGS
+a.setSmooth(.9)
+a.setCutoff(-1)
+a.setScale(10)
+a.setBins(4) 
+a.show()
+
+//CONSTANTS
+
+const T = 12
+const W = 0.25
+const reset = () => (time % T) < W ? 1 : 0
+
+speed=1
+
+//Color Noise
+noise([2, 3, 10].smooth(0.7), 0.1, 7)
+  .rotate(0.2, -0.15).mask(shape(25))
+  .colorama(0.65) //turn on/off
+  .modulateScale(o0)
+  .modulateScale(o0,1,2)
+  .blend(o0, () => reset() ? 0 : 0.75)
+  //.blend(o0) //add for grainy texture
+  .colorama(0.12)
+  .blend(o0)
+  .add(o0,0.03)
+  .rotate(time%360*0.01,0.002)
+  .blend(o0)
+
+//Audio Reactive States
+  .rotate(-0.1, () => a.fft[0] * 0.004)
+
+//Modulate Options
+  //.scale([2, 0.5, 1, 0.75, 1].smooth(0.6)) //tunnel effect
+  //.modulatePixelate(src(o0), 100, [24, 48].smooth(0.4))
+  //.modulate(src(s0).scrollX(0, [0, 0.5].fast(2)), [0.1, 1].fast(2).smooth(0.4))
+  .out(o0)
+
+//3D Artifacts
+s0.initVideo("https://files.catbox.moe/bnfzbm.mp4")
+src(s0)
+  //.saturate(time%360*0.01)
+  //.saturate(0)
+  //.scale(time%360*0.01)
+  .modulateRotate(shape([1, 4, 1, 0, 0, 1, 2].smooth(0.4).fast(2), 0.3, 0.2), [1, 2, 10].smooth(0.4))
+  .scale(() => 1.1 + a.fft[0] * 0.5 * Math.sin(time * 10))
+  //.invert()
+  .modulate(o0, 0.3)
+  .blend(o0, [0.1, 0.6].smooth(1))
+  //.modulateScrollX(osc(20),0.5,0)
+  .contrast(2)
+.out(o1)
+hush()
+render(o0)

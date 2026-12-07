@@ -1,0 +1,41 @@
+// ── mic ───────────────────────────────────────────────
+let ctx = new (window.AudioContext || window.webkitAudioContext)()
+navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+  let source = ctx.createMediaStreamSource(stream)
+  let analyserSlow = ctx.createAnalyser()
+  analyserSlow.fftSize = 256
+  analyserSlow.smoothingTimeConstant = 0.92
+  let analyserFast = ctx.createAnalyser()
+  analyserFast.fftSize = 256
+  analyserFast.smoothingTimeConstant = 0.25
+  source.connect(analyserSlow)
+  source.connect(analyserFast)
+  let dataSlow = new Uint8Array(analyserSlow.frequencyBinCount)
+  let dataFast = new Uint8Array(analyserFast.frequencyBinCount)
+  update = () => {
+    analyserSlow.getByteFrequencyData(dataSlow)
+    analyserFast.getByteFrequencyData(dataFast)
+  }
+  bassS   = () => (dataSlow[1]+dataSlow[2]+dataSlow[3]+dataSlow[4]+dataSlow[5]) / (255*5)
+  energyS = () => { let s=0; for(let i=0;i<60;i++) s+=dataSlow[i]; return s/(255*60) }
+  bassF   = () => (dataFast[1]+dataFast[2]+dataFast[3]+dataFast[4]+dataFast[5]) / (255*5)
+  energyF = () => { let s=0; for(let i=0;i<60;i++) s+=dataFast[i]; return s/(255*60) }
+  hit     = () => Math.min(1, Math.max(0, (energyF() - energyS()) * 10 + bassF() * 3))
+})
+bassS   = () => 0
+energyS = () => 0
+bassF   = () => 0
+energyF = () => 0
+hit     = () => 0
+
+// ── patch ─────────────────────────────────────────────
+voronoi(350, 0.15)
+  .modulateScale(osc(10).rotate(Math.sin(time)), () => 0.5 + bassS() * 0.15)
+  .thresh(.8)
+  .modulateRotate(osc(7), .4)
+  .thresh(.7)
+  .diff(src(o0).scale(1.8))
+  .modulateScale(osc(2).modulateRotate(o0, .74))
+  .diff(src(o0).rotate([-.012,.01,-.002,0]).scrollY(0, [-1/199800,0].fast(0.7)))
+  .brightness([-.03,-.17].smooth().fast(.5))
+  .out()

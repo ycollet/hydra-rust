@@ -1,0 +1,18 @@
+(async() => {
+    // tropical juice
+// by Ritchse
+// instagram.com/ritchse
+voronoi(2, 0.3, 0.2)
+	.shift(0.5)
+	.modulatePixelate(voronoi(4, 0.2), 32, 1.802)
+	.scale(() => 1 + Math.sin(time * 2.5) * 0.05)
+	.diff(voronoi(7).shift(1.6))
+	.diff(osc(2, 0.263, 1.1).rotate())
+	.brightness(0.1)
+	.contrast(
+              2.2)
+	.saturate(.2)
+	.out()
+speed = 1.069
+
+})().catch(err=>log(err.message,"log-error"))

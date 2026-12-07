@@ -1,0 +1,7 @@
+
+ 
+s0.initImage("https://static.wfolio.ru/file/AqiFFw_TXMM4LDwoI2TPSYAM1lHVLAGB/F3eUE25SDaD6FMDvWvOUpf8aUvTmEJ4v/_1cl55pQFp8ogA_RBkM_Jz7AaHjgOC6A/qeqo5LxDtqX6Y3bt51XkHLd73hk5-kpk/3EnaSibb4uLexU4tIxclSwF9XGVg9pgk/61-3RtUMdUs.jpg")
+
+
+src(s0).saturate(1).contrast(2.4).layer(src(o0).mask(shape(4,1).scale(0.5,0.7).scrollX(1)).scrollX(0.001)).modulate(o0,0.03).out(o0)
+

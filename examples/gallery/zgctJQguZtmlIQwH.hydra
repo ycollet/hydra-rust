@@ -1,0 +1,7 @@
+voronoi().modulateScale(osc(20, .1, .5))
+  .modulate(o0).blend(src(o0).scale(.5))
+  .out(o0)
+
+src(o0).colorama(2.2081).out(o1)
+
+render(o1)

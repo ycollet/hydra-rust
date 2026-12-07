@@ -1,0 +1,1 @@
+voronoi(15.664, 0.34).kaleid(1.577).modulateRotate(noise()).diff(osc(0.59, 0.546, 1.289).modulate(noise(11.142, 4.253).luma())).add(o0, 0.163).out();

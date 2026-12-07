@@ -1,0 +1,3 @@
+s0.initImage("https://raw.githubusercontent.com/clarissalittler/estuaryresources/main/zfest/20210531_114159.jpg")
+
+src(s0).modulate(noise(20),0.4).kaleid([10]).out(o0)

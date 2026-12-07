@@ -1,0 +1,31 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// ee_3 //LINES
+// e_e // @eerie_ear
+// 
+// based on
+// @naoto_hieda
+// https://naotohieda.com/blog/hydra-book/
+// 
+n = 8;
+a = () => shape(6.231, 0.129, 0.009)
+	.rotate(() => time / -40)
+	.repeat(n, n);
+a()
+	.add(a()
+		.scrollX(0.241 / n)
+		.scrollY(0.5 / n), 1)
+	.modulate(o1, 0.1)
+	.modulate(src(o1)
+		.color(10, 10)
+		.add(solid(-14, -12.123))
+		.rotate(() => time / 40), 0.005)
+	.add(src(o1)
+		.scrollY(0.021, 0.04), 0.111)
+	.out(o1);
+src(o1)
+	.colorama(1.537)
+	.posterize(3.453)
+	.saturate(1.085)
+	.contrast(6)
+	.mult(solid(), 0.15)
+	.out(o0);

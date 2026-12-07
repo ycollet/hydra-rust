@@ -1,0 +1,10 @@
+
+ 
+osc(20, 0.05, 1)
+  .kaleid(6)
+  .modulate(
+    noise(3, 0.1)
+  )
+  .color(0.3, 0.7, 1)
+  .rotate(() => time * 0.05)
+  .out()

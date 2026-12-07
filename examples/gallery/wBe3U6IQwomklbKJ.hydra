@@ -1,0 +1,1 @@
+noise(5,0.1).rotate( ({time}) => Math.sin(time)).scale( ({time}) => Math.sin(time*4)).modulateHue(osc()).shift( ({time}) => Math.sin(time*.1)/2, ({time}) => Math.sin(time*1)/2, ).color([.5,1],[.1,1,.3],[.6,1,1]).repeat([1,3],[1,2]).kaleid([5,10]).out()

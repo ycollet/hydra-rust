@@ -1,0 +1,16 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+
+s0.initImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRd4NUk_h97uVCgBt3AYPsysJQ0DeqnwuApNQ&s")
+src(s0).out()
+src(o0).modulate(noise(3)).kaleid(8).modulate(osc()).out()
+src(o0)
+.luma(0.3, 0.001)
+.colorama( () => time*0.01)
+.saturate(0.5)
+.out(o3)
+
+render(o3)

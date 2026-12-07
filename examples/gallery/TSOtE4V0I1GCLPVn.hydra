@@ -1,0 +1,18 @@
+p5=new P5({mode:'WEBGL'});
+p5.hide()
+s0.init({src:p5.canvas})
+p5.draw = function(){
+  p5.background(0,0,0,0);
+  p5.noStroke()
+  p5.fill(0, 255, 255)
+  p5.rotateY(p5.millis()/1000)
+  p5.box(400)
+}
+LemonIce=()=>src(s0).diff(src(s0).scale(.99))
+glitchLarge=()=>shape(4,1/8).mult(src(o0).invert()).scroll([0,1/8,2/8,3/8,4/8,5/8,6/8,7/8,8/8].ease('easeInOutQuart').fast(1/5),[0,1/8,2/8,3/8,4/8,5/8,6/8,7/8,8/8].reverse().ease('easeInOutQuint').fast(1/2))
+glitchMiddle=()=>shape(4,1/16).mult(src(o0).invert()).scroll([1/8,2/8,3/8,4/8,5/8,6/8,7/8,8/8,0].ease('easeInOutCubic').fast(1/4),[1/8,2/8,3/8,4/8,5/8,6/8,7/8,8/8,0].reverse().ease('easeInOutQuart').fast(1/5))
+glitchSmall=()=>shape(4,1/32).mult(src(o0).invert()).scroll([2/8,3/8,4/8,5/8,6/8,7/8,8/8,0,1/8].ease('easeInOutHalf').fast(1/3),[2/8,3/8,4/8,5/8,6/8,7/8,8/8,0,1/8].reverse().ease('easeInOutCubic').fast(1/4))
+solid().add(o2).sub(src(o1).luma(1)).invert(0).scale().repeat(2,2).add(o3).add(glitchLarge().repeat(2,2)).add(glitchMiddle().repeat(3,3)).add(glitchSmall().repeat(4,4)).out()
+osc(1,2,300).diff(gradient(1)).scale(.1).hue(.9).saturate(.8).brightness(.3).contrast(1.5).posterize(2,2).shift(.01,.01,.01,0).luma().modulate(src(o1).thresh()).invert().out(o1)
+osc(1,2,300).diff(gradient(1)).scale(.1).hue(.9).saturate(.8).brightness(.3).contrast(1.5).invert().out(o2)
+solid().add(LemonIce()).add(LemonIce().scale(.875)).add(LemonIce().scale(.75)).diff(src(o3).scale(.99).diff(o3).scale(1.01).diff(src(o3).pixelate())).out(o3)

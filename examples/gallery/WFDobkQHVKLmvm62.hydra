@@ -1,0 +1,74 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+a.setSmooth(0.2)
+
+p5 = new P5() // loads p5js library. Must be loaded just once, after running this line of code, it is better to comment it.
+
+//loads p5’s draw function
+  p5.draw =()=>{
+  p5.clear();
+  p5.fill(255,255,255,0.7);
+  p5.textSize(120)
+  p5.stroke(127,0,225,0.6);
+  p5.strokeWeight(2.5)
+  p5.textFont('Impact');
+  p5.text("That’s all we are",p5.windowWidth/4.6, p5.windowHeight/2.4,1000)
+}
+p5.hide(); //hide p5 canvas, to use it just as texture in Hydra
+
+s0.init({src:p5.canvas}) //load p5js as input source
+
+src(s0)
+.color(()=>a.fft[3]*1,()=>a.fft[3]*1,()=>a.fft[3]*1)
+.modulateScale(noise(1,0.1),()=>1+Math.sin(time/4))
+.blend(o0,0.9)
+  .modulate(src(o0).scale(1.01,0.02,1),0.0006,0.51)
+  
+  .out(o0)
+
+//--------------------------------------
+
+noise(10,0.5)
+.color(()=>a.fft[0]*2,0,()=>a.fft[0]*1)
+.modulateScale(
+   noise(3,0.02).rotate(1,0.04))
+ //noise(30,0.02).rotate(1,0.04))
+//noise([3,30].smooth(1).fast(0.2),0.02).rotate(1,0.04))
+ 
+.modulateRotate(osc(1,0.05,0).scale(3,7,10))
+.blend(o1,0.9)
+.brightness(0.001)
+.saturate(1.02)
+//.modulate(src(o1).scale(1.01,0.02,1),0.006,0.51)
+//.blend(o1,0.9)
+//.modulatePixelate(noise(1,0.05),1000)
+//.modulateScale(osc(1,0,0),0.02)
+  .out(o1)
+
+//-----------------Smooky-------------------------
+noise(10,0.5)
+.color(()=>a.fft[0]*2,0,()=>a.fft[0]*1)
+.modulateScale(noise([3,30].smooth(1).fast(0.25),0.02).rotate(1,0.04))
+
+.modulateRotate(osc(1,0.05,0).scale(3,7,10))
+.blend(o2,0.9)
+.brightness(0.001)
+.saturate(1.02)
+.modulate(src(o2).scale(1.01,0.02,1),0.006,0.51)
+.blend(o2,0.9)
+.brightness(0.001)
+
+.modulatePixelate(noise(1,0.05),1000)
+.modulateScale(osc(1,0,0),0.02)
+  
+  .out(o2)
+//--------------------------------------
+src(o2)
+  //.add(o0)
+.out(o3)
+//hush()
+
+render(o1)//
+//render(o3)// 

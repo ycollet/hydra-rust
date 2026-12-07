@@ -1,0 +1,17 @@
+// 1990
+// @devonwho
+
+speed=0.3
+osc(3, 0.1, 1).color(1.1,1.1).out(o1);
+noise(3.2, 0.1, 1)
+  .diff(o1)
+  .invert()
+	.scale(0.5).scale(2)
+  .mult(osc(400,0.25,1))
+.blend(osc(100,0.5,5))
+.diff(o1).scale(1.01)
+.rotate(Math.PI/2)
+.luma(0.2)
+.pixelate(160,160)
+  .out(o0);
+render(o0);

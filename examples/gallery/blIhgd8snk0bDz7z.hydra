@@ -1,0 +1,9 @@
+(async() => {
+    s0.initCam()
+src(s0).pixelate(1500)
+  .mult(voronoi(5,0.5,0.5))
+  .rotate( ({time}) => time%360)
+  .repeat(5,7)
+  .kaleid(5)
+  .out(o0)
+})().catch(err=>log(err.message,"log-error"))

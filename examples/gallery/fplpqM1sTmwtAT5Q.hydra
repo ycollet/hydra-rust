@@ -1,0 +1,11 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(6, .1, .4)
+.repeat(()=>mouse.x/1000)
+.posterize(100, .5)
+.rotate(.5)
+.pixelate(50)
+.diff(shape(5, .3, 1))
+.colorama(.5)
+  .out()

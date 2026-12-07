@@ -1,0 +1,9 @@
+//Ángel Jara
+
+s0.initCam()
+src(s0)
+.modulate(osc(12),0.1)
+.repeat(7,4)
+.kaleid([3,5,2,3,4,6].smooth(1))
+.modulateScale(osc(12),0.3)
+.out()

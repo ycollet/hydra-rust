@@ -1,0 +1,37 @@
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/2/2d/Parque_Nacional_Huerquehue.jpg")
+
+let step = 1;
+
+function updateEffect() {
+  switch (step) {
+    case 1:
+      src(s0).diff(noise(0.1, 0.1)).out();
+      break;
+    case 2:
+      src(s0).diff(noise(1, 0.1)).rotate(5, 0.1).out();
+      break;
+    case 3:
+      src(s0).diff(noise(0.1, 0.1)).rotate(5, 0.3).color(1,0,3).diff(osc(30, 0.3, 0.9)).out();
+      break;
+    case 4:
+      src(s0).diff(noise(0.1, 0.1)).rotate(5, 0.2).kaleid(1).out();
+      break;
+    case 5:
+      src(s0).diff(noise(0.1, 0.1)).rotate(5, 0.1).kaleid(5).out();
+      break;
+    case 6:
+      src(s0).diff(noise(0.1, 0.1)).rotate(5, 0.05).luma(0.001,0.1).out();
+      break;
+    case 7:
+      src(s0).diff(noise(0.1, 0.1)).out();
+      break;
+    case 8:
+      src(s0).diff(noise(10, 0.2)).out();
+      break;
+  }
+  step = step < 8 ? step + 1 : 1; 
+}
+
+setInterval(updateEffect, 8000);
+
+updateEffect();

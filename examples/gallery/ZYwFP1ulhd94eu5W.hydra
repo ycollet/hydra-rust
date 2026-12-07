@@ -1,0 +1,1 @@
+gradient(2,1).add(shape(4).diff(o2)).luma(1,1,9).diff(src(o0).scale(0.9)).out(o2)

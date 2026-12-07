@@ -1,0 +1,17 @@
+
+ 
+ //Editrl
+
+
+Hola= osc(2,2,0.05).mask(shape(6,.5,.02)).rotate(45,6).add(noise(2,2,0.2)).colorama().add(voronoi(30,1,1))
+me= 
+llamo= voronoi(2,2,0.2)
+Edith=
+y=
+tengo=
+veinte=
+años=
+  
+  
+ 
+  Hola.out()

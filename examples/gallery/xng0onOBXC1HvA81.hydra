@@ -1,0 +1,33 @@
+// poisone444
+//yoyomamarandoma2
+
+// Initialize webcam
+s0.initCam(); // webcam feed
+s1.initScreen(); // secondary source for modulation
+
+// Feedback + color shifts
+src(s0)
+  .scale(() => 1 + 0.02 * Math.sin(time))  // pulsating zoom
+  .rotate(() => time * 0.1, () => Math.sin(time*0.3))  // slow rotation
+  .hue(() => Math.sin(time*0.2) * 0.5)  // constantly shifting hue
+  .saturate(2.0)  // super saturated
+  .modulate(
+    noise(() => 3 + Math.sin(time)), 0.2 // wobbly modulation
+  )
+  .layer(
+    src(s0)
+      .invert()
+      .scale(1.01)
+      .blend(src(s1).kaleid(6), 0.4)
+  )
+  .out(o0);
+
+// Extra psychedelic noise layer
+osc(10, 0.1, 1)
+  .modulate(src(o0), 0.5)
+  .color(1.5, 0.7, 2)
+  .rotate(Math.PI/4)
+  .layer(src(o0).scrollX(0.1))
+  .out(o1);
+
+render(o0);

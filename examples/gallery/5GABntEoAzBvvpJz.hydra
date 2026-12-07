@@ -1,0 +1,12 @@
+// Noise Room based Video Generator
+// CC-By
+// Original code @By TACHA~
+// Modifications @By ARTISTSYNTH
+
+a.setSmooth(.9)
+shape((10, 0, () => a.fft[0]*4))
+	.color([-1.1, 1].smooth(), [.3,0].smooth().fast(.4), .5)
+	.scale(() => 0.3 + a.fft[0] * 3).out(o0)
+
+render(o2)
+

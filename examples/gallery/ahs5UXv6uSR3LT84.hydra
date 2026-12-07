@@ -1,0 +1,20 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// Organische, pilzartige Textur- und Wachstums-Animation
+src(o0)
+  .modulate(
+    noise(3, 0.1)
+    .scrollX(0.01)
+    .scrollY(0.01),
+    0.005
+  )
+  .blend(
+    osc(30, 0.02, 0.5)
+    .kaleid(4)
+    .color(0.6, 0.4, 0.3) // Erdige, pilzartige Farben (Braun/Beige)
+    .contrast(1.3),
+    0.1
+  )
+  .scale(1.002) // Erzeugt einen kontinuierlichen "Wachstumseffekt"
+  .out(o0)

@@ -1,0 +1,22 @@
+
+osc(5,0.3,1).color(1,1,2)
+.kaleid(6)
+.rotate(30,0.3)
+.repeat(2)
+.kaleid(3)
+.modulate(o0,()=>(a.fft[0]*0.2))
+// .modulate(o0,()=>(mouse.x * 0.0005))
+.scale(3,0.2)
+.scrollY(1,0.1)
+  .out(o0)
+
+render(o0)
+
+osc(3,0.1,4).color(1,5,0.2)
+.rotate(30,0.5)
+.kaleid(3)
+.scale(1/4,0.9)
+.scrollX(4,0.5)
+.scrollY(1,0.5)
+.add(noise(3,4))
+.modulateRotate(o1, () => (a.fft[0]*1)).out(o1)

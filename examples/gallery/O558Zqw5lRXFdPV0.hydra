@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+src(o0)
+	.shift(.01, -.03, .005)
+	.scrollX(.002)
+	.scale(.99)
+	.diff(noise(.03)
+		.scale(.2)
+		.rotate(0))
+	.blend(o0, .4)
+	.out();
+// .colorama(.004)
+// .rotate(0,1)
+speed = 0.665;

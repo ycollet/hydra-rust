@@ -1,0 +1,16 @@
+let layers = 5;
+
+let basePattern = osc(10, 0.1, 1)
+  .rotate(0.2)
+  .scale(1.2)
+  .modulateScrollX(noise(3, 0.5), 0.2);
+
+for (let i = 0; i < layers; i++) {
+  basePattern = basePattern
+    .modulateRepeatY(osc(5 + i * 2, 0.1).rotate(i * 0.1), 1.5)
+    .scale(1.05)
+    .rotate(0.1);
+}
+
+basePattern
+  .out();

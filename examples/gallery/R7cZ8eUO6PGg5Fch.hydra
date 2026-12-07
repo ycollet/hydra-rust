@@ -1,0 +1,103 @@
+// Crash//G0thic - Hydra Orchid (Jammm) - 06-08-2025
+// https://www.cg0.buzz
+// "This video synth kills fascists" 
+//
+// Made with help from https://claude.ai
+
+//
+
+// Style the canvas to maintain aspect ratio and center
+document.querySelector('canvas')
+	.style.cssText = `
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 100vw;
+  max-height: 100vh;
+  object-fit: contain;
+`;
+
+// Load hydra-midi library
+await loadScript('https://cdn.jsdelivr.net/npm/hydra-midi@latest/dist/index.js')
+
+// Start MIDI with all channels and inputs
+await midi.start({
+	channel: '*',
+	input: '*'
+})
+
+// Show MIDI monitor
+midi.show()
+
+// Track variables
+let currentNote = 60;
+let repeatSpeed = 1; // Default speed
+let reverseRepeat = false; // Track reverse state
+
+// Listen for any note played and update currentNote
+midi.input('*')
+	.channel('*')
+	.onNote('*', ({
+		note,
+		velocity
+	}) => {
+		if (velocity > 0) {
+			currentNote = note;
+			console.log('Note played:', note);
+		}
+	});
+
+// Listen for any note and check its octave
+midi.input('*')
+	.channel('*')
+	.onNote('*', ({
+		note,
+		velocity
+	}) => {
+		if (velocity > 0) {
+			const octave = Math.floor(note / 12);
+
+			// Octave 2 (C2-B2, notes 24-35) - Toggle reverse
+			if (octave === 2) {
+				reverseRepeat = !reverseRepeat; // Toggle reverse state
+				console.log('Octave 2 - Reverse toggled:', reverseRepeat ? 'ON' : 'OFF');
+			}
+
+			// Octave 3 (C3-B3, notes 36-47) - Slow down
+			else if (octave === 3) {
+				repeatSpeed *= 0.75; // Decrease speed by 25%
+				repeatSpeed = Math.max(repeatSpeed, 0.1); // Minimum 0.1x speed
+				console.log('Octave 3 - Slow down! New speed:', repeatSpeed);
+			}
+
+			// Octave 4 (C4-B4, notes 48-59) - Reset
+			else if (octave === 4) {
+				repeatSpeed = 1; // Reset to normal speed
+				console.log('Octave 4 - Speed reset to normal');
+			}
+
+			// Octave 5 (C5-B5, notes 60-71) - Speed up
+			else if (octave === 5) {
+				repeatSpeed *= 1.5; // Increase speed by 50%
+				repeatSpeed = Math.min(repeatSpeed, 10); // Cap at 10x speed
+				console.log('Octave 5 - Speed up! New speed:', repeatSpeed);
+			}
+		}
+	});
+
+// Initialize video
+// s0.initVideo('https://cdn.jsdelivr.net/gh/crashg0thic/hydra@2510a2ad2c0dfeaaf33e93de49f0f5fd23615e29/CrashG0thic-25.07-Clip.mp4')
+
+// Initialise cam
+s0.initCam()
+
+// Apply effects with speed-controlled modulateRepeat
+src(s0)
+	.pixelate(88, 88)
+	.hue(() => Math.sin(time))
+	.modulateRepeat(
+		osc(10, 0.1, () => reverseRepeat ? -repeatSpeed : repeatSpeed), // Negative speed for reverse
+		3, 3, 0.5, 0.5
+	)
+	.out()

@@ -1,0 +1,1 @@
+src(o0).modulate(gradient(1000).pixelate(100, 100).brightness(-0.5), -0.1).layer(osc(50, 0.1, 12000000).mask(shape(2, 0.2, 0))).out(o0);

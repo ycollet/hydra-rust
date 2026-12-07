@@ -1,0 +1,17 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// What da fawk
+// Lucas Jaramillo
+// instagram/picturebones
+
+speed = 0.2
+
+osc([4,7].fast(0.2),2,0.4)
+.kaleid(4)
+.modulate(osc(1))
+.color(2.83,0.85,0.39)
+.modulate(o0, 0.14)
+.modulatePixelate(noise(3),7,0.7)
+.modulate(osc(10))
+.scale(0.4).diff(o0)
+.rotate(10,0.2)
+.out()

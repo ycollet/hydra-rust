@@ -1,0 +1,13 @@
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-convolutions.js")
+
+osc([90, 16, 160, 9].fast(2), [-0.01, 0.05, -0.3, 0.3].fast(1), 0.2).contrast(10).pixelate(1000, 1000).kaleid([4, 4, 3, 3, 7, 7, 1, 1, 11, 11].fast(8).ease('easeInOutCubic')).rotate([0.5, 3].smooth()).out(o1)
+edge(o1, [10, 90, 10, 120].fast(2)).mult(voronoi(500, 90, 0).luma(0.1, 0.5), 0.5).pixelate(640, 640).out(o2)
+
+
+
+//sharpen(o2, 1, 1).out(o3)
+
+blur7(o2, [20, 0.1].ease('easeInOutCubic').fast(8), 1).out(o3)
+
+
+src(o3).blend(o1, 0.1).scale(1 + 0.1).out()

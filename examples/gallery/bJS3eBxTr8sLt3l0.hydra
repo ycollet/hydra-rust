@@ -1,0 +1,44 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// moire
+// by Olivia Jack
+// twitter: @_ojack_
+// Modded by http://servando.teks.no
+pattern = () => osc(372.961, 1).kaleid(611).scale(0.13, 1.063);
+pattern().scrollX(1, 0.61).mult(pattern()).out();

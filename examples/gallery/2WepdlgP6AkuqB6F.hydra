@@ -1,0 +1,24 @@
+osc(300,0.1, 10)
+  .mask(noise())
+  .colorama(8,6,5,5)
+
+//Triangulo
+.blend(shape(3,0.4), 3)
+  .mask(voronoi())
+  .modulate(osc(32,0.02,0.02))
+//Circulos
+.blend(shape(32,0.07,0.4)
+       .modulate(osc(6,0.07,0.76))
+       .modulateScrollY(osc(),0.8)
+       .modulate(shape(62,0.07,0.76))
+       .color(5,7,8))
+
+.blend(shape(22,0.02,4))
+  .modulate(osc(0.5,0.2))
+
+
+//Mascara
+.blend(gradient().mask(noise(),52,8), 0.19)
+.kaleid(2)
+.contrast(2)
+.out(o0)

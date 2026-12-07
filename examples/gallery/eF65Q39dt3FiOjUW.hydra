@@ -1,0 +1,10 @@
+osc(40, 0.1, 1)
+	.mask(shape(400, 0.5, 0.5))
+	.modulateScale(src(o0), 0.9)
+	.scale(0.612)
+	.rotate(0.05)
+	.out(o0);
+// Constraints the osc to a circle
+// Feeds the previous frame back in
+// Scales it up slightly every frame
+// Rotates the feedback slightly

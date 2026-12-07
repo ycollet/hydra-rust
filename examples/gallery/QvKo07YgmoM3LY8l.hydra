@@ -1,0 +1,5 @@
+// default
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/d/df/2020_State_of_the_Nation_Address_%28SONA%29_of_Rodrigo_Roa_Duterte%2C_16th_President_of_the_Republic_of_the_Philippines.webm")
+src(s0).modulate(noise(3)).out(o0)
+
+

@@ -1,0 +1,12 @@
+(async() => {
+    // Puertas III
+// por Celeste Betancur
+// https://github.com/essteban
+osc(53.517, 0.206, 0.837)
+	.modulateScale(osc(44.48, 0.783, 0.336)
+		.kaleid(3.937))
+	.repeat(1.917, 4)
+	.modulate(o0, 0.049)
+	.modulateKaleid(shape(2.608, 0.039, 0.098))
+	.out(o0);
+})().catch(err=>log(err.message,"log-error"))

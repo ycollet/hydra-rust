@@ -1,0 +1,9 @@
+osc(25,0,10).modulate(osc(10).rotate(0,1)).color(6,0.9,70).add(s1).layer(o1).out()
+osc(250,0,10).blend(o3,0.95).modulate(osc(10).rotate(0,1)).color(6,0.9,70).scale(0.5).mask(shape(13)).rotate(0,1).out(o1)
+
+s1.initVideo("https://player.vimeo.com/external/251868011.sd.mp4?s=51f4c8e2e55fe7ce3a4d18bfd5f66462e144dcdb&profile_id=164")
+src(s1).out(o2)
+s0.initImage("https://pbs.twimg.com/media/ExftXxnXIAYL9BJ?format=jpg&name=900x900")
+src(s0).scale(0.5,0.9,1.45,30).out(o3)
+                                                                                
+render(o0)

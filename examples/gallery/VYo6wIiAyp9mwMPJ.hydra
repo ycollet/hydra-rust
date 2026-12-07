@@ -1,0 +1,6 @@
+s0.initImage("https://www.starlifter.fm/vj/imgz/MagBay.jpg");
+src(s0)
+	.pixelate(32, 48)
+	.saturate(0.267)
+	.contrast(2.921)
+	.out();

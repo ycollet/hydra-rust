@@ -1,0 +1,17 @@
+
+ 
+ //Ángel Jara
+
+s0.initCam() // initialize a webcam in source buffer s0
+osc(3,0.02,12)
+.modulate(osc(30,0.2).rotate(0.1,0.1))
+.pixelate(3,60)
+.kaleid(6)
+.modulate(noise(),0.1)
+  .out(o1)
+
+
+src(s0)
+  .modulate(o1)
+  .kaleid(3)
+  .out(o0) // set the source of o0 to render the buffer containing the webcam

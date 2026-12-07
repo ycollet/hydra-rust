@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+shape(4,.94,.51).color(-32,-55,10,55).kaleid(20)
+  .blend(osc(100,.02,9002), .7)
+  .blend(noise(11111,-11,.2),.1)
+  .out()

@@ -1,0 +1,1 @@
+osc(9, 0.5, 3).kaleid(5).color(9, 3).luma(0.1, 2).invert(0.2).colorama(0.1).diff(o2).rotate(2).mask(osc(10).modulateRotate(osc(),10,0)).out()

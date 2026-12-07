@@ -1,0 +1,12 @@
+// Mittnavnermike
+// instagram.com/mittnavnermike
+
+osc(20,.1,.5).modulate(
+  shape(5)
+  .repeatX(2)
+  .modulate(src(o0))
+  .scrollX(() => time*.2)
+) 
+.modulate(noise(() => Math.sin(time * .1) * 5))
+ .modulate(src(o0).colorama(2.5))
+  .out()

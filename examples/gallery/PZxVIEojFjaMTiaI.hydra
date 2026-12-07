@@ -1,0 +1,26 @@
+//by Lorenzo Bove
+
+s0.initCam()
+src(s0)
+  .rotate(2,0.1)
+  .saturate(() => 10* Math.sin(time))
+  .out(o0)
+
+src(s0)
+  .hue(() => 4* Math.sin(time*0.01))
+  .blend(o0,() => 4* Math.sin(time*0.01))
+  .modulate(o2,0.1).out(o1)
+
+
+solid(() => 10+ Math.sin(Math.log(time +1)), () => 100* Math.sin(time),() => 100* Math.sin(time*0.1))
+  .mult(o3,7).out(o2)
+
+
+src(s0).rotate(() =>  Math.sin(time),3)
+  .blend(o1,() => 3* Math.sin(time*0.34) * Math.sign(Math.sin(time*0.3)))
+  .repeat(2,() =>  1+ Math.sin(time*0.37))
+  .out(o3)
+
+
+
+render(o1)

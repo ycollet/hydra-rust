@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enterç
+noise(80,0.8).diff(osc(60,0.1)).pixelate(100,100).out()

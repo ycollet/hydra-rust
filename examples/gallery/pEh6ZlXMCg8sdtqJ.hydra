@@ -1,0 +1,19 @@
+src(o1).modulate(
+  osc(6,0,1.5).brightness(-.5).modulate(osc(120,.03).sub(gradient()),1),.003
+).layer(
+osc(3,0,1.5).pixelate(8).modulate(solid(1),()=>time*.1).modulateScale(osc(2,.1),-.7)
+  .modulate(solid(1),-.4)
+  .mask(shape(4,.3,0))).out(o1)
+
+src(o2)
+//   .mask(shape(2,.02,0).invert().scrollY(.15).rotate(Math.PI/2))
+  .modulate(
+  osc(6,0,1.5).brightness(-.5).modulate(osc(120,.03).sub(gradient()),1),.003
+).layer(
+osc(3,0,1.5).pixelate(16).modulate(solid(1),()=>time*.1).modulateScale(osc(2,.1),-.7)
+  .modulate(solid(1),-.4)
+  .mask(shape(4,.3,0))).out(o2)
+
+// solid().layer(o1).layer(src(o2).rotate(Math.PI/2)).out()
+
+solid().layer(o1).layer(src(o2).rotate(Math.PI/2).mask(src(o2).r().sub(src(o1).r()).thresh(0,0))).out()

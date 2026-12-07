@@ -1,0 +1,9 @@
+
+//FeedbackRuleta
+//@florsoff
+s0.initScreen()
+src(s0).out()
+src(s0) 
+.repeat().kaleid(30).colorama(1).saturate(9).luma(0.5).blend(o0)    .diff(noise(3)).rotate(({time})=>time%360).blend(o0,.01)
+.modulate(o0,.001)
+.scale(.5, () =>  (a.fft[0]*0.9 + 2)).diff(o1).out(o0)

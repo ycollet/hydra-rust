@@ -1,0 +1,8 @@
+// Augusto Pelo Pasquare
+src(o0).posterize().blend(solid(25,0,0)).repeat(9,9,10,10).luma(0.5,0.5)
+.out(o1)
+osc(50,0).diff(solid(0.5,0,0.5,0.2)).mult(gradient(50,0.5)).mult(osc(5).repeatX(5))
+.modulate(noise(9,0.9)).add(src(o0),0.5)
+.out(o0)
+osc(1,0).rotate(2).modulateScale(src(o1),0.2).mask(src(o1),20)
+.out(o2)

@@ -1,0 +1,25 @@
+
+//daniel samama
+// instagram.com/dnlsmm.studio
+
+A = window.innerHeight/window.innerWidth
+
+
+gradient(1)
+
+.layer(shape(3,1).diff(shape(3,.9)).scale(1,A,1)
+  .scale( ()=> (2-(time*.75 % 2))).luma())
+
+.blend(src(o0).scale(.95))
+.modulate(noise())
+.modulateRotate(src(o0).scale(.5))
+.contrast()
+.modulate(osc(5,.1))
+.mult(shape(300,.97).repeat(3,3))
+//.add(shape(4,.1).scale(1,.4,1.2).repeat(3,3).scrollY(.5).color(1,0,0))
+//.layer(noise(2000).luma(.8))
+.brightness(.05)
+
+  .out()
+
+//hush()

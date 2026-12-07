@@ -1,0 +1,4 @@
+//lee2sman
+
+s0.initCam();
+src(s0).saturate(2).rotate(0.2, 0.409).layer(src(o0).mask(shape(0.749, 2).scale(0.388, 0.7).scrollX(1)).scrollX(0.001)).modulate(o0, 0.001).out(o0);

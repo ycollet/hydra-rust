@@ -1,0 +1,11 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(10,0.1, ({time}) => Math.sin(time/150) * 300 )
+.kaleid(0.000001) .kaleid(0.000007)  
+.modulateKaleid(osc(10),100)
+.modulate(noise(5,0.68))
+.scroll(() => -mouse.x / width, () => -mouse.y / height)
+.out(o0)
+

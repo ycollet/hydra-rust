@@ -1,0 +1,11 @@
+//RGB Response (by Diego Faucheux)
+
+osc(7.2,0.18,2)
+	.contrast(40)
+	.posterize(0.4,0.3034)
+	.pixelate(() => (a.fft[1]*36),116)
+.out(o0)
+
+a.show()
+
+render(o0)

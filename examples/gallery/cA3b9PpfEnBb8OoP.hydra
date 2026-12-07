@@ -1,0 +1,39 @@
+// inputs
+s0.initCam()
+a.show()          // shows the audio bins (remove if you like)
+a.setBins(4)
+a.setSmooth(0.85)
+a.setScale(8)
+a.setCutoff(1)
+
+// bass, low-mid, high-mid, treble
+const bass = () => a.fft[0]
+const lo   = () => a.fft[1]
+const hi   = () => a.fft[2]
+const air  = () => a.fft[3]
+
+// o0: camera + feedback loop
+src(s0)
+  .saturate(() => 1.5 + lo() * 2)
+  .color(() => 1 + bass(), 0.8, () => 1 + air())
+  .blend(
+    src(o0)                                   // previous frame
+      .rotate(() => 0.01 + bass() * 0.05)     // bass twists the tunnel
+      .scale(() => 1.005 + bass() * 0.02)     // bass pushes it outward
+      .hue(() => 0.01 + hi() * 0.05)          // highs shift the color trail
+      .modulate(osc(6, 0.1, 0.8), () => lo() * 0.02),
+    0.88                                      // feedback amount
+  )
+  .modulateScale(noise(3, 0.2), () => hi() * 0.2)
+  .out(o0)
+
+// o1: second feedback layer that reacts to motion
+src(o0)
+  .diff(src(s0).brightness(-0.1))             // camera difference = motion glow
+  .modulateRotate(src(o1), () => air() * 0.5)
+  .blend(src(o1).scale(1.01).luma(0.1), 0.6)
+  .out(o1)
+
+// final mix
+src(o0).blend(src(o1), () => 0.3 + bass() * 0.4).out(o2)
+render(o2)

@@ -1,0 +1,8 @@
+osc(52,0).thresh().kaleid(999)
+  .modulate(osc(6,0).color(1,1).contrast(.8),.8)
+  .scale(-1)
+  .modulate(solid(-.05,-.25),1)
+  .scale(.8)
+  .mask(shape(4,.5,0))
+  .scale(2,9/16)
+  .out()

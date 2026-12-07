@@ -1,0 +1,6 @@
+//Unusually shaped tree trunk forest and coloful zebra
+//@HirotoshiUchida
+setResolution(1000,1000)
+hsb=()=>osc(10,0.5,300).diff(gradient(1)).diff(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth())).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).saturate([0,10].smooth()).brightness([0,1].smooth()).contrast([1,2].smooth())
+src(o1).modulateScrollY(osc(1).scroll(()=>Math.sin(time),()=>Math.cos(time))).repeat(1,2).modulateScrollY(osc(2).scroll(()=>Math.cos(time/2),()=>Math.sin(time/2))).repeat(2,1).mult(hsb().color(()=>Math.cos(time),()=>Math.tan(time),()=>Math.sin(time)).shift([0,1].smooth(),[0,1].smooth().fast(1/2),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/8)).luma([0,1].smooth()).colorama([0,3].smooth())).blend(o0,[0,3/4].smooth()).out(o0)
+osc(10,1/4).layer(shape([3,7].smooth(),[0,1].smooth(),[0,1].reverse().smooth()).mask(noise(1).thresh())).invert([0,1].ease('sin')).modulate(voronoi(1)).modulate(voronoi(2)).posterize(1.5).scale([0,1].smooth().fast(1/4)).add(o1,[0,1].smooth()).blend(o1,[0,3/4].smooth()).out(o1)

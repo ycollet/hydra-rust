@@ -1,0 +1,7 @@
+
+
+    noise([24, 48, 102].smooth().fast(0.2), 0.2)
+  .modulate(noise())
+  .modulate(noise(2,2,2))
+  .kaleid(2)
+      .out();

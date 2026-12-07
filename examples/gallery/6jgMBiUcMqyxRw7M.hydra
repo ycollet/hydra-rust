@@ -1,0 +1,11 @@
+//Ángel Jara
+
+osc([50,2,13,120],0.1,2)
+.modulate(noise(),0.1)
+.pixelate(10,10) 
+.modulate(noise(),0.1)
+.modulate(o0)
+.modulate(o0)
+.blend(o0)
+.blend(o0)
+.out()

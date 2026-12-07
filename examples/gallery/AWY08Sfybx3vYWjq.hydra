@@ -1,0 +1,26 @@
+//Eyes
+
+
+shape(2,0.001).color(1,100,0,20)
+.scale(1).modulate(osc(0.6,4)
+    .pixelate(200,5),0.6)
+.repeatY(6).repeatX(6)
+  .modulateScale(osc(Math.PI*1,0.5,100)
+).diff(o2,1).out(o0)
+
+shape(2,0.001).color(100,20,13,20).modulateHue(osc(0.3),[0,5,0],[2,0,6],0.2)
+.scale(8).modulate(osc(0.6,4)
+    .pixelate(200,5),0.6)
+.repeatY(6).rotate(.5).repeatX(6).rotate(.5)
+  .modulateRotate(gradient(100),0.5)
+  .modulateScale(osc(Math.PI*1,0.5,100)
+).kaleid(999).out(o1)
+
+shape(99,0.4,0.1)
+.scale([0.5,0.3],1.4,4.7,[0.7,0.4],[0.4,0.6])
+.pixelate([50,200],[500,10])
+.modulate(osc( ({time}) => Math.sin(time) ),0.023)
+  .rotate(1.6).scale(0.6).mult((o1),1).repeatX(2)
+.out(o2)
+
+render(o0)

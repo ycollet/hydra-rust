@@ -1,0 +1,30 @@
+
+
+s0.initCam();
+
+src(s0)
+  .modulateRotate(noise(8), () => Math.sin(time) * 0.5)
+  .modulate(noise(4).pixelate(100, 100), 0.3)
+  .colorama(() => Math.sin(time) * 0.9) 
+  .posterize(9)
+  .invert(() => Math.sin(time * 0.5) > 0 ? 1 : 0)
+  .saturate(1.4)
+  .layer(
+    shape(4, 0.2, 0.7)
+      .rotate(() => Math.sin(time * 0.6) * Math.PI)
+      .color(4, 0.5, 0.2)
+      .scale(1.2)
+  )
+  .out();
+
+
+src(s0)
+  .modulateKaleid(osc(10, 0.3, 1).color(0.5, 0.6, 0.), 7) 
+  .mult(src(o0).rotate(0.05), 0.5) 
+  .blend(o0, 0.3) 
+  .brightness(0.1)
+  .contrast(1.4)
+  .out(o1);
+
+
+render(o1);

@@ -1,0 +1,6 @@
+s0.initImage("https://www.khm.de/~n.hieda/syouri-jouken-8.png")
+
+src(o0).hue(0.003)
+  .modulate(src(o0).brightness(-.5),0.005).layer(
+osc(6,0.2,2).modulate(src(s0).sub(gradient()),1).mask(src(s0).thresh(0.1,0))
+  .modulate(osc(10))).out()

@@ -1,0 +1,28 @@
+// Limpieza total
+hush()
+
+// Intentar iniciar audio de forma segura
+try {
+  a.init()
+  a.setSmooth(0.9)
+} catch (e) {
+  console.log("Esperando interacción para audio...")
+}
+
+// Visual base (funciona con o sin sonido)
+osc(10, 0.02, 0.5)
+  .kaleid(6)
+  .color(0.5, 0.1, 0.9)
+  // Si el audio falla, usa 0 como valor base para no dar error
+  .modulate(noise(3, 0.05), () => (typeof a !== 'undefined' && a.fft) ? a.fft[0] * 1.5 : 0.2)
+  .colorama(() => (typeof a !== 'undefined' && a.fft) ? 0.01 + a.fft[2] * 0.1 : 0.01)
+  .pixelate(200, 200)
+  .blend(
+    src(o0)
+    .scale(2.005)
+    .rotate(0.002), 
+    0.97
+  )
+  .out(o0)
+
+render(o0)

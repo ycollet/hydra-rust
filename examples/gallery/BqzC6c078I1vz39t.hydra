@@ -1,0 +1,4 @@
+//Ángel Jara 
+voronoi(30,5,6)
+.pixelate(800,1)
+.out()

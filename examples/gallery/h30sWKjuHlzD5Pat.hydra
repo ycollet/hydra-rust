@@ -1,0 +1,6 @@
+function loop(init=0,term=4){
+    for(i=init; i<=term; i++){
+        shape(term,0,1).colorama([0,term].smooth().fast(1/term)).repeat([1,term].smooth().fast(1/term),[1,term].smooth().fast(1/term)).pixelate([term,Math.pow(term,term)].smooth().fast(1/term),[term,Math.pow(term,term)].smooth().fast(1/term)).out();
+    }
+}
+loop();

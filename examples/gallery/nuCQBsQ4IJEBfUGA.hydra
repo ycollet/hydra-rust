@@ -1,0 +1,5 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//combina los comandos que has aprendido para generar una nueva visualización
+//combine the commands you have learned to generate a new visualization
+osc(3,2,30).kaleid(8).repeat(2,2,2,2).pixelate(2000,2000).add(voronoi(30,4,7)).kaleid(8).kaleid(7).kaleid(9).kaleid(15).add(voronoi(10,4))
+	.out()

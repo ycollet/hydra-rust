@@ -1,0 +1,1 @@
+shape(3).color(Math.sin(time),Math.cos(time),0).out(o0)

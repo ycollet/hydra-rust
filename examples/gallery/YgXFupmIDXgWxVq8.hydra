@@ -1,0 +1,5 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+voronoi(20,5.5,0.5).thresh(0.5,0.010).invert([0,1]).out(o0)

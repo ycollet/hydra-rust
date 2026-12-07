@@ -1,0 +1,7 @@
+SteamSchoollnabox// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Débora Falleiros GonzalesSteamSchoollnaboxebora.com/
+osc(5)
+	.add(noise(5, 2))
+	.color(0, 0, 2.995)
+	.colorama(0.4)
+	.out();

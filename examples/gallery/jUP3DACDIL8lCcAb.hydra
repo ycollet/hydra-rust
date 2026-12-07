@@ -1,0 +1,2 @@
+s0.initImage("https://i.ibb.co/nDTQgnG/osito.jpg")
+src(s0).add(src(o0).mult(osc(2,2,100).kaleid(8).rotate(1.5)).scale(0.1), 0.3).contrast(10).scrollX(-0.05).scrollY(-0.1).scale(1.4).add(osc(1,10).saturate(10).scale(20)).modulateScale(osc(1).scale(2).rotate(2,2)).out()

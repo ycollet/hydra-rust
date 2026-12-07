@@ -1,0 +1,28 @@
+speed = 0.5;
+
+s0.initScreen();
+s1.initScreen();
+
+shape([2.5, 4].smooth())
+  .modulate(noise(2))
+  .scrollX(-0.2)
+  .blend(
+    src(s0)
+      .rotate(() => time * -1)
+      .scrollX(0.1),
+    [0, 3].fast(0.01)
+  )
+  .mult(
+    gradient()
+      .kaleid()
+      .saturate([1.5, 0.5].smooth())
+  )
+  .rotate(() => time)
+  .diff(
+    src(o0)
+      .rotate(0.01)
+      .modulate(osc().kaleid(), 0.001)
+  )
+  .blend(src(s1).scale(2).scrollX(-0.2), 0.03)
+  .modulate(o0, 0.0001)
+  .out();

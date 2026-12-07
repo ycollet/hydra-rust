@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// By Greg Berger
+// insta : @uns.igned
+
+const scrollSpeed = .2
+const waveHue = 0.5
+
+noise(3,.51).scale(0.001).invert().thresh(0.7)
+.layer(
+	gradient(0).hue(waveHue).mask(
+      shape(2).scale(2.495).scrollY(0, scrollSpeed)
+    )
+	.modulateRotate(noise(10,.05),0.2)
+)  
+.mult(shape(4).modulate(src(o0).scale(.2).scrollY(-.1,-scrollSpeed*.1).hue(),0.5).scale(2.98,.87), 0.85)
+.mask(shape(4).scale(2.75))
+
+.out()

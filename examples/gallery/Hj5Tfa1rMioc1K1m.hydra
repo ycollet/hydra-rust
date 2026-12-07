@@ -1,0 +1,58 @@
+
+a = 5;
+b = 3;
+c = 6;
+
+visual11 = () =>
+solid([c,b,0],[b,0,a],[c,a,b],0)
+.mult(gradient(b))
+  .colorama([c,0.3,5,a])
+  .saturate(3)
+  .diff(voronoi(b))
+  .kaleid(c)
+  .repeat(c)
+
+visual12 = () => 
+voronoi(5,2,3)
+  .kaleid(4)
+  .thresh([0.5,0.04].fast(3))
+  .color(10,0,0)
+  .repeat(5)
+  .mult(voronoi(1))
+visual13 = () => 
+osc([1000,100,50,20,10].fast(5))
+  .modulateKaleid(osc(11,0.5,0),50)
+  .mult(solid(3))
+visual14 = () => 
+solid(1,1,1)
+visual15 = () => 
+solid(0)
+visual16 = () => 
+osc(9,1,0.1)
+  .modulateKaleid(osc(11,0.5,0),10)
+  .modulateScrollY(osc(10),0.5,0)
+  .add(solid(3))
+visual17 = () => 
+solid(3)
+visual18 = () =>
+solid([c,b,0],[b,0,a],[c,a,b],0)
+.mult(gradient(b))
+  .colorama([c,0.3,5,a])
+  .saturate(3)
+  .diff(voronoi(b))
+  .kaleid(c)
+  .repeat(c)
+  .add(solid(3))
+visual19 = () => 
+voronoi(5,2,3)
+  .kaleid(4)
+  .thresh([0.5,0.04].fast(3))
+  .color(10,0,0)
+  .repeat(5)
+ .blend(gradient(3))
+.mult(voronoi(5))
+
+
+
+visual13().out(o0)
+//14 blanco, 15 negro, 17 rojo

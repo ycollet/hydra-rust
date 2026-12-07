@@ -1,0 +1,16 @@
+// by Dominik Jancik
+// https://domj.net
+
+noise([25,5], 0.1,0.5)
+	.kaleid(4)
+	.out(o1)
+
+osc( 9, 0.1, 0.4 )
+.posterize([10,1,10,20,2].fast(5), 3)
+.modulate(src(o0).rotate([50,5]))
+.modulate(src(o0).modulate(o1))
+.rotate(({time})=>Math.sin(time * 0.1))
+
+.out(o0)
+
+// @domjancik 🧐

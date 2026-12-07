@@ -1,0 +1,32 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+src(o0)
+	a.setScale(3)
+	osc(20,0,2).modulate(noise(3),()=>a.fft[0])
+  .scale(0.9)
+  .out(o0)
+
+src(o1)
+	osc(20,0,2)
+  .brightness( () => Math.sin(time) )
+  .out(o1)
+
+src(o2)
+	bpm = 111
+	osc(80,0.1,[0,1.9]).hue(() => Math.sin(time))
+  .out(o2)
+
+src(o3)
+shape(() => Math.sin(time)+1*2)
+.rotate(() => Math.PI * mouse.x /180)
+.repeatX(3)
+.repeatY(()=>Math.sin(time)*5)
+.scale(() => Math.PI/4)
+.blend(src(o0).color(20,0,2))
+.modulate(osc(20, 0,.4))
+.kaleid(2)
+ .out(o3)
+
+render()

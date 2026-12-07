@@ -1,0 +1,34 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+// Puertas II
+// por Celeste Betancur
+// modificado para reaccionar al micrófono
+
+// Asegúrate de activar el micrófono presionando "m"
+
+osc(13, 0, () => 1 + a.fft[0] * 2) // graves afectan el tercer parámetro del osc
+  .kaleid()
+  .mask(
+    shape(4, () => 0.3 + a.fft[1] * 0.4, 1) // medios afectan tamaño de la máscara
+  )
+  .modulateRotate(
+    shape(4, () => 0.1 + a.fft[2] * 0.2, 1) // agudos afectan modulación
+  )
+  .modulateRotate(
+    shape(4, () => 0.1 + a.fft[1] * 0.2, 0.9)
+  )
+  .modulateRotate(
+    shape(4, () => 0.1 + a.fft[0] * 0.2, 0.8)
+  )
+  .scale(() => 0.3 + a.fft[0] * 0.5) // graves afectan la escala
+  .add(
+    shape(4, 0.2, 1)
+      .color(
+        () => 0.3 + a.fft[2], // agudos afectan color rojo
+        () => 1 - a.fft[1] * 0.5, // medios afectan verde
+        () => 1 - a.fft[0] * 0.5, // graves afectan azul
+        0.5
+      )
+  )
+  .rotate(() => time + a.fft[1] * 2) // medios afectan rotación extra
+  .out()

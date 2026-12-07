@@ -1,0 +1,1 @@
+osc(2.5,1.25,300).diff(gradient(5)).diff(noise(1.5)).blend(o0).modulatePixelate(voronoi(10),50,50).modulateRotate(o0,2.5).colorama(0.025).luma(0.01).saturate(1.5).posterize(3).out(o0)

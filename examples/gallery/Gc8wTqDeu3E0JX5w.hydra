@@ -1,0 +1,26 @@
+//www.twoforlarry.com
+osc(40,-.0312,1.75)
+  .mult(gradient(2).contrast(2),[.1,.9].smooth().fast(.125))
+  .kaleid(2)
+  .rotate(0,.125)
+  .sub(osc(20,.0625,.875).posterize(8,2).kaleid(12),.5)
+  .kaleid(6)
+  .add(o1,.75)
+  .repeat(2,2,0,0)
+  .kaleid(4)
+  .scroll(0,0,.125,0)
+  .rotate(0,-.125)
+  .out(o0)
+src(o1)
+  .mult(osc(30,.25,1.75),.2)
+  .add(osc(3,.125,1.8)
+       .mask(shape(6
+                   ,()=>Math.sin(time*5)*.1
+                   ,.2)
+             .scroll(()=>Math.sin(time/1000)
+                     ,.359,()=>Math.sin(time)*.001
+                     ,0)
+            )
+       ,3)
+  .kaleid(6)
+  .out(o1)

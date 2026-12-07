@@ -1,0 +1,53 @@
+//jamro -ballipolar
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-fractals.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-arithmetics.js")
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-space.js")
+
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-noise.js")
+
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-color.js")
+
+setFunction({
+  name: 'bipolars',
+  type: 'coord',
+  inputs: [],
+  glsl: `
+    vec2 st = ((_st )*2.0-1.0)-vec2(0.5,0);
+  st=st/dot(st,st)+vec2(1,0);
+  float r = log(length(st))*0.16+0.25;
+   float a = atan(st.y, st.x);
+   float pi = 2.*3.1416;
+   return vec2(r*2., a/pi);`
+})
+src(o0).scrollX(0.003).blend(src(o0).scrollX(-0.003),0.2).rotate(0.02).modulateHue(o0,-4).blend(src(o0).scrollY(0.003),0.2).rotate(-0.02).blend(src(o0).scrollY(-0.003),0.2).scrollX(-0.003).hsvshift(0.06,1.5,1.1).clamp().modulateHue(o0,6).blend(o0).scroll(0.002,0.0005).scale(1.01).rotate(()=>a.fft[1]*0.05+a.fft[0]*0.05).modulate(colornoise().scale(0.02),-0.001).layer(osc(1,1,2).pixelate(1,1).mask(shape(4,0.99).invert())).layer(osc(1,1,2).pixelate().mask(shape(360,0.07).diff(shape(360,0.06))).scale(()=>a.fft[1]+1.0-a.fft[2]))/*.layer(solid().mask(src(o0).sign().scale(1.02)))*/.out()
+src(o0).scale(1).mirrorWrap().scale(0.5).scroll(0,0,0.2).scale(1.9).inversion().scale(0.5,1,1,0.7,0.7).layer(src(o0).mirrorWrap().scale(0.5,2).scale(0.2,1,1,()=>time*0.2).bipolars().scale(0.03).centermag(0.25,0.01).scale(0.5).mask(shape(360,0.25,0)).scale(2)).color(1,-0.5,0.2).hsvshift(1,0.5,1).grarose().diff(gradient().color(0.5,0.5,0.5).diff(osc(1,1,2))).color(-1).out(o1)
+render(o1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

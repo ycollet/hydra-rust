@@ -1,0 +1,10 @@
+
+osc(5).kaleid().add(noise(10).color(0,0,3)).colorama([0.3,0.4].smooth(10)).out()
+
+render(o1)
+
+src(o1).layer(src(o0).mask(src(o0)) ).scale(0.9).modulateHue( gradient(0.01).kaleid(1) ,100).out(o1)
+
+
+
+

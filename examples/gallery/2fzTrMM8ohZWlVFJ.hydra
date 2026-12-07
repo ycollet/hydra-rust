@@ -1,0 +1,5 @@
+solid(1.2, 3.4, 1.0)
+.mult(osc(6.241, 0.1, 0.2).scale(.25))
+.modulate(o0)
+.modulateScrollX( noise(.12548))
+.out(o0)

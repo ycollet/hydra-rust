@@ -1,0 +1,11 @@
+//Buer
+
+noise(70,0.5)
+.thresh()
+.kaleid(120)
+.color(0.56,0.92,0.78)
+.modulate(shape(10,0.1).color(0.1,0.4,0.6))
+.repeat(6,6)
+.modulate(osc(80,-0.1))
+.modulateScale(voronoi(22,0.15))
+.out()

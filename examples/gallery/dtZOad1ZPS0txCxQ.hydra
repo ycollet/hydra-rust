@@ -1,0 +1,6 @@
+osc(20,0.05,1)
+  .add(noise(8,0.2))
+  .mult(gradient([1,2,3]))
+  .diff(voronoi(15,0.2,0.5))
+  .layer(shape(6))
+  .out()

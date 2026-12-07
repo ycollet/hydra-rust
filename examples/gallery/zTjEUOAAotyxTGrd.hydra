@@ -1,0 +1,20 @@
+//works best if light next to camera source
+// by ava :)))))))))))))))))))
+
+s0.initCam()
+
+src(s0)
+.contrast()
+//.pixelate()
+.kaleid(9)
+.out(o2)
+
+osc(7, -0.1, 9)
+.color(9)
+//.pixelate()
+.modulateKaleid(o2, 15)
+.modulateRotate(o2, 2)
+.contrast(1.1)
+.out(o1)
+
+render(o1)

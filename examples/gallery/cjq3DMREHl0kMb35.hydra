@@ -1,0 +1,12 @@
+// Simulación de piedra de hormigón en Hydra
+noise(3, 0.2) // Ruido fractal para la textura rugosa
+  .modulate(noise(10).mult(gradient()), 0.5) // Variaciones de textura
+  .contrast(1.5) // Aumentar contraste para resaltar detalles
+  .brightness(-0.3) // Oscurecer la imagen
+  .color(0.6, 0.6, 0.6) // Tonalidad gris cemento
+  .mult(shape(4, 0.8, 0.3)) // Forma para darle contorno a la "piedra"
+  .out(o0); // Salida
+
+// Fondo negro absoluto
+solid(0, 0, 0).out(o1);
+

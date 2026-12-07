@@ -1,0 +1,22 @@
+//daniel bravo
+
+a.setScale (10)
+a.setBins (6)
+a.setSmooth(0.8)
+a.setCutoff(0.01)
+//
+a.settings[0].cutoff = 0
+
+osc(3,0,0.7)
+	//.layer(noise(9,0,0))
+  .kaleid(3)
+	.rotate(0.001,()=>a.fft[0]*0.004)
+	.scrollX(0.01,()=>a.fft[0]*0.001)
+  .scrollY(0.01,()=>a.fft[0]*0.008)
+	.blend(o0,()=>a.fft[1]*2)
+	.modulateHue(o0,()=>a.fft[1]*2)
+	.saturate(0.31)
+		.colorama(0.6)
+		.contrast(0.8)
+	.scale(4)
+  .out()

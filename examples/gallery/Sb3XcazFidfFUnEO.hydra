@@ -1,0 +1,77 @@
+//NOISEFLOOR 36 _ 10,000 Airplanes
+//Cam Mansanarez | @noir_mak
+
+//AUDIO SETTINGS
+a.setSmooth(.9)
+a.setCutoff(2)
+a.setScale(8)
+
+//GOTHIC BASE LAYER
+speed=0.1 //start slow and add as needed to music
+noise(0.3) // start 0.1 and increase to 1 for more visual depth
+  .scale([0.2, 0.5].smooth(0.4)) //always on
+  .scrollX(0.5, 1) //always on
+  //.pixelate(10, 20)
+
+//MODULATE
+  .modulateScale(o0,2) // general
+  //.modulateScale(o0,[0,5].fast(5)) // nice strobic
+
+//ALWAYS ON
+  .modulateScale(gradient(),8,.1)
+  .repeatX(.2)
+  .repeatY(.9)
+
+//KALEID
+  //.kaleid(1) // nice for pause (without kaleid)
+  //.kaleid([1,2,3,4,1,5,2].fast(1)//.smooth(.4) // smooth - for moving between stages
+  //     ) //<<open parenth
+
+//SCROLLS
+//.scrollX(1, 0.05)
+//.scrollY(1, 0.05)
+
+//.modulateScrollX(osc(1),1,0)
+
+//.invert([1,0].fast(1).smooth(.8))
+//.invert([1,0,0,0].fast()) // invert array
+
+//MODULATE OPTIONS
+  //.modulateScrollY(noise(.9),0.1,0) // dizziness for the end
+  //.rotate(Math.PI / 2)  // rotation vert
+
+//X REPEATS
+  //.repeatX(3.0, 0.0)
+  //.repeatX([3,1,10].fast(1)) //activate later
+
+  .contrast(2) //always on
+  //.scale(1,1,.2,1) //bring down size
+  .scale(() => 1.1 + a.fft[0] * 0.1 * Math.sin(time * 10)) //sound reactive scale with bass
+.out(o0)
+
+//CHERUBS
+s1.initVideo("https://files.catbox.moe/h4ih3u.mp4") //STATIC VID
+//s2.initVideo("https://files.catbox.moe/1vqnoj.mp4") //WITH TURN
+
+src(s1) //switch between s1 and s2
+  .saturate(0)
+  //.scale(1, 1, 2, 1)
+  .scale(() => 1 + a.fft[1] * 0.15, 1, 2, 1)
+  //.scale(0.5, 0.5, 1, 0.5) //half size cherubs
+  .scale(() => 1.1 + a.fft[0] * 0.5 * Math.sin(time * 10))
+  //.invert()
+  .scrollX(0, 0.5)
+  .modulate(o0, 1)
+  .contrast(1.2)
+
+//MODULATE OPTIONS
+  //.modulateScale(o1, 0.1
+  //.diff(src(o2))// o0
+  //.modulatePixelate(noise(3, 0.5), 150, 2)
+.out(o1)
+
+hush()
+a.hide()
+render(o0) 
+
+

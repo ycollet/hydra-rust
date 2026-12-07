@@ -1,0 +1,51 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Aqautic blubs
+// By Khoparzi
+// https://khoparzi.com
+
+gradient(0.25)
+.add(noise(), ()=>Math.cos(time))
+.modulateRotate(src(o0).rotate(0, -0.52), 0.2).mult(shape(360), 0.8)
+.repeat(10,5).mult(shape(360).scale(()=>Math.sin(time)), 0.8).rotate(0, 0.2)
+.diff(src(o0).rotate(0, -0.2), 0.2)
+.out()
+osc(8, 0.08, 1.2)
+  .kaleid(6)
+  .rotate(() => time * 0.15)
+  .modulate(noise(3, 0.4), 0.4)
+  .scale(() => 1 + Math.sin(time * 2) * 0.08)
+  .color(1, 0.15, 0.7)
+  .out()
+
+
+function v1(){osc(5,.03,1.2).kaleid(8).rotate(()=>time*.15).modulate(noise(2,.3),.4).scale(()=>1+Math.sin(time*2)*.08).out()}
+function v2(){osc(7,.05,1).kaleid(6).rotate(()=>time*.25).color(1,.05,.02).modulate(noise(3,.5),.5).out()}
+function v3(){shape(4,.15,.01).repeat(8,8).scrollX(()=>Math.sin(time)*.03).scrollY(()=>Math.cos(time*.7)*.03).modulate(noise(3,.2),.2).rotate(()=>time*.05).out()}
+function v4(){osc(8,.08,1).color(.2,.5,1).modulate(noise(3,.5),1).kaleid(5).out()}
+function v5(){osc(6,.04,1).kaleid(10).modulate(noise(4,.4),.7).scale(()=>1+Math.sin(time*3)*.12).out()}
+function v6(){osc(9,.06,.8).kaleid(12).rotate(()=>time*.4).modulate(osc(2,.1,1),.8).out()}
+function v7(){noise(8,.3).pixelate(30,30).colorama(()=>Math.sin(time*2)*.2).kaleid(4).out()}
+function v8(){shape(3,.3,.01).repeat(6,6).kaleid(8).rotate(()=>time*.8).scale(()=>.8+Math.sin(time*8)*.15).out()}
+function v9(){osc(11,.03,1).kaleid(16).modulate(noise(5,.5),.8).rotate(()=>time*.2).out()}
+function v10(){osc(5,.08,1).kaleid(10).rotate(()=>time*-.3).modulate(osc(3,.2,1),1).out()}
+function v11(){noise(5,.4).contrast(2).modulate(osc(2,.1,1),.5).kaleid(4).rotate(()=>time*.15).color(1,.05,.02).out()}
+function v12(){osc(12,.1,1).kaleid(20).rotate(()=>time).modulate(noise(3,.3),.8).scale(()=>1+Math.sin(time*4)*.15).out()}
+function v13(){osc(4,.02,.5).modulate(noise(8,.2),.8).pixelate(80,45).colorama(()=>Math.sin(time*.5)*.1).out()}
+function v14(){noise(3,.5).color(1,.02,.01).modulate(osc(4,.1,1),1).kaleid(7).rotate(()=>time*.25).out()}
+function v15(){osc(3,.1,1).repeat(1,8).modulate(noise(2,.3),.5).scrollY(()=>Math.sin(time)*.2).out()}
+function v16(){osc(15,.15,1).kaleid(16).modulate(noise(4,.4),1).rotate(()=>time*1.2).scale(()=>.8+Math.sin(time*6)*.25).color(1,.1,.02).out()}
+
+const v=[v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,v12,v13,v14,v15,v16];
+let last=-1;
+
+function play(){
+  let n;
+  do{n=Math.floor(Math.random()*v.length)}while(n===last);
+  last=n;
+  v[n]();
+}
+
+play();
+const timer=setInterval(play,20000);
+setTimeout(()=>{clearInterval(timer);hush()},3600000);
+

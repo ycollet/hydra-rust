@@ -1,0 +1,16 @@
+s0.initImage("https://media.discordapp.net/attachments/810188498736513037/1014614856630018058/unknown.png?width=718&height=676");
+src(s0)
+    .brightness(0)
+    .contrast(1)
+    .saturate(1.3, 3)
+    .luma(0.14, 1e-5)
+    .out(o0);
+src(o1)
+    .scale(1.004)
+    .modulate(src(o1),0.002)
+    .saturate(1.3)
+    .modulatePixelate(noise(5).pixelate(3,160),1024,60)
+    .modulateHue(src(o1).scale(6.6),9)
+    .layer(src(o0)).out(o1);
+
+render(o1);

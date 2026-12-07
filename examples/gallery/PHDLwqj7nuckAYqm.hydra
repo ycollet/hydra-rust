@@ -1,0 +1,12 @@
+(async() => {
+    // Cracker
+// By THWOTH
+// https://thwoth.net
+
+shape(4,0.66,0.66)
+  .rotate(({time})=>(Math.cos(time/111)), ({time})=>(Math.sin(-time/1022)))
+  .scale( ({time})=>(Math.cos(time/43)), 0.2 )
+  .blend(osc(8, 0.8, 12).blend(osc(8, 0.3, 12)))
+  .out()
+
+})().catch(err=>log(err.message,"log-error"))

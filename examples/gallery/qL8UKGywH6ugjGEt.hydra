@@ -1,0 +1,12 @@
+
+//@ch8_ch8_ch8
+//VisualPoetry
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/7/7e/China_The_Roots_of_Madness_Part_3.ogv")
+src(s0)
+	.contrast()
+	.modulateScrollX(noise(1, ()=>3+afft[3]).modulate(osc(1,3).rotate(1.6))
+		.pixelate(10, 10)
+		.thresh(), 0.1)
+	.modulate(src(s0).thresh().invert().luma().invert().modulate(noise(1000),0.02), 0.01)
+
+	.out()

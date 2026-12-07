@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Aqautic blubs
+// By Khoparzi
+// https://khoparzi.com
+
+gradient(0.2)
+.add(noise(), ()=>Math.cos(tan))
+.modulateRotate(src(o0).rotate(0), 0.2).mult(shape(360), 0.8)
+.repeat(1,1,6).mult(shape(360).scale(()=>Math.sin(tan)), 0.8).rotate(50.2)
+.diff(src(o3).rotate(0, 2), 4)
+.out()

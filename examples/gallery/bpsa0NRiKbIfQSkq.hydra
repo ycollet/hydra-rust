@@ -1,0 +1,13 @@
+shape(4, 0.5, 0.01)
+	.invert()
+	.add(shape(4, 0.45, .01), 1)
+	.mult(o1,0.75)
+	.add(shape(4,.5,.01).invert())
+	.rotate(0 , .5)
+  	.scale(0.75)
+  	.out(o1)
+
+src(o1)
+	.scale(1,1,width/height)
+	.color(1.12,.33,.5)
+	.out(o0)

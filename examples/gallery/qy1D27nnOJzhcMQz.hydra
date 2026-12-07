@@ -1,0 +1,14 @@
+// Fluido
+// Ricardo Forero
+//http://ricardoforero.mex.tl/
+
+ 
+noise(1.8)
+.repeat(2)
+.rotate(3,.2)
+.color(.5,.2,.5)
+ .modulate(o0, () => mouse.y * 0.02)
+ .modulate(o0, () => mouse.y * 0.02)
+ .modulateScrollX(osc(10),0.5,0.19)
+ .modulateScrollY(osc(15),0.7,0.10)
+ .out()

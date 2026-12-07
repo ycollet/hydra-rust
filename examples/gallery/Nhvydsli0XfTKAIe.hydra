@@ -1,0 +1,21 @@
+//Carpet
+//by WhereIsChappie
+//https://www.instagram.com/whereischappie
+
+speed = .5
+
+shape(4,.25).rotate(Math.PI/2)
+.repeat(()=>Math.sin(time)+3,[4,2,5,2].fast(.05).smooth()).scrollX(1,.05).kaleid(4)
+.diff(
+src(o0).hue(.9)
+.blend(
+shape(2,.3,.4).scale([.5,.8,1.2,.8])
+.mult(osc(5,.1,.8))
+.modulatePixelate(noise(5,.1).pixelate(4,6),4)
+.diff(shape(4,[.4,.5,.6,.5].fast(2)).modulateScrollX(osc(18,-.3).brightness(-.5)))
+.scale(0.7).saturate(1.5).invert(-.1)
+)
+)
+.mult(noise(800,.1).brightness(1.1),.2)
+.mask(shape(2).scale(2.3))
+.out()

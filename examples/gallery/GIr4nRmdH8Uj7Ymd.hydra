@@ -1,0 +1,5 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-canvas.js"),setResolution(window.innerHeight,window.innerHeight),canvas.setRelativeSize(1),canvas.setAlign("center"),rn=()=>Math.random(),A=height/width
+
+shape(4,.5).repeat(width/4,height/4,1,1)
+.modulate(osc(width*2,1/width).modulate(osc(Math.PI/4,.025)).pixelate(width,1).rotate(Math.PI/4).thresh(.875,0))
+.out()

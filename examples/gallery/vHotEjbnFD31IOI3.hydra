@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// TACHA~
+a.setBins(8);
+a.setCutoff(2)
+
+s0.initVideo("https://gateway.pinata.cloud/ipfs/QmNsUvMT9C81mJZaZ6HSXaLbpqoNPWfCnJ72Ft2ecjyZSy");
+src(s0)
+	.sub(osc([10, 20, 80, 40], .1, () => a.fft[7])
+         .modulate(noise(3), () => a.fft[0] * 3.92)
+         .thresh(.41,.1)
+         .color(.51,.21,.5)
+        )
+	.out();

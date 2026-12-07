@@ -1,0 +1,10 @@
+noise(128,0).brightness(.4)
+	.modulate(noise(8,0))
+	.pixelate(128,128).thresh(.4)
+	.layer(
+		osc(53,0).blend(osc(53,0).rotate(Math.PI/2))
+			.mask(shape(64,.7,.005)))
+	.out()
+//Eye jitter
+//code by Ritchse
+//based on https://michaelbach.de/ot/mot-eyeJitter/index.html

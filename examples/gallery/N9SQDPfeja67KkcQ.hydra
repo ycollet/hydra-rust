@@ -1,0 +1,16 @@
+// Ángel jara
+solid()
+.out(o2)
+
+osc([10,2,30,10,20],0.5,[1,2,3,4,5])
+.modulate(noise([10,2,400,10,300],5,10))
+.mask(shape(2,0.01))
+.scrollY(0.5)
+.out(o1)
+
+src(o0)
+.layer(o1)
+.scrollY(0.05*time/15)
+.out()
+
+speed = 0.1

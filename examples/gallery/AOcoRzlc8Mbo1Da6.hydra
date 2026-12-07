@@ -1,0 +1,62 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+// Load upper jaw image into slot s0
+s0.initImage("https://raw.githubusercontent.com/saralunarm-cpu/Creative-Code/main/Jaw1%20Full.png")
+// Load lower jaw image into slot s1
+s1.initImage("https://raw.githubusercontent.com/saralunarm-cpu/Creative-Code/main/Jaw2%20Full.png")
+
+// Load the audio file from GitHub
+let song = new Audio("https://raw.githubusercontent.com/umpapupa/Creative-Coding-Music/main/%D0%97%D1%83%D0%B1%20(feat.%20%D0%9C.%20%D0%A4%D0%B5%D0%BD%D0%B8%D1%87%D0%B5%D0%B2).mp3")
+song.crossOrigin = "anonymous"
+song.loop = true
+
+let actx = new (window.AudioContext || window.webkitAudioContext)()
+let srcNode = actx.createMediaElementSource(song)
+let gain = actx.createGain()
+srcNode.connect(gain)
+gain.connect(actx.destination)
+
+let analyserF = actx.createAnalyser()
+analyserF.fftSize = 1024
+analyserF.smoothingTimeConstant = 0.25
+gain.connect(analyserF)
+
+let dataF = new Uint8Array(analyserF.frequencyBinCount)
+let bassF = 0
+
+update = () => {
+  analyserF.getByteFrequencyData(dataF)
+  bassF = (dataF[1] + dataF[2] + dataF[3]) / 3 / 255
+}
+
+document.addEventListener('click', () => { actx.resume(); song.play() })
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space') {
+    if (song.paused) {
+      actx.resume()
+      song.play()
+    } else {
+      song.pause()
+    }
+  }
+})
+
+// Upper jaw: moves up on each beat
+src(s0).scrollY(() =>  0.03 + bassF * 0.08).out(o0)
+// Lower jaw: moves down on each beat
+src(s1).scrollY(() => -0.05 - bassF * 0.08).out(o1)
+
+// Combine both jaws
+src(o0).mult(src(o1)).out(o2)
+
+// Oscillator that sweeps across the image slowly
+// diff() inverts colors wherever the osc stripe is bright — original colors where it is dark
+src(o2)
+  .diff(
+    osc(20, 0.08, 0)       // 4 = few wide stripes, 0.08 = slow sweep speed
+    .modulate(noise(2), 0.04) // slight organic warp so stripes aren't perfectly straight
+ //   .luma(0.4, 0.05)       // keep only the bright part of the stripe,  sharp edge
+  )
+  .out(o3) 
+
+render(o3)   

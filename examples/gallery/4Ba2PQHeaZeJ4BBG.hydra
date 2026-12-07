@@ -1,0 +1,23 @@
+//Renzo Rospigliosi (ig: @renzo_rospigliosi)
+ 
+p1 = new P5()
+
+var words = ["renzo", "cuarentena", "arte", "trabajo", "tiempo", "indefinido", "qué hacer", "me aburro"];
+let index = 0;
+
+p1.draw = () => {
+  index = index + 1;
+  if (index == words.length) {
+    index = 0
+  }
+  p1.noStroke()
+  p1.fill(p1.random(255), 0, p1.random(255));
+  p1.textSize(32);
+  p1.text(words[index],p1.random(1920),p1.random(1920))
+}
+s1.init({src: p1.canvas})
+// p1.remove()
+
+src(s1)
+  .modulateKaleid(osc())
+  .out(o0)

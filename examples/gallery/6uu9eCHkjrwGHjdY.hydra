@@ -1,0 +1,5 @@
+nose=4
+hola=3
+bay=2
+nuse=1
+osc(hola,nose,bay).repeat(5,nuse).kaleid(10).scrollX(0.5,bay).scrollY(nose,0.5).out()

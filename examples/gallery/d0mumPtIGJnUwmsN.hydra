@@ -1,0 +1,17 @@
+// Create diamond mask
+let diamondMask = shape(7, 2, 0.5).rotate(Math.PI / 4).scale(.39,.5)
+  .add(shape(3, 0.6, 0.1).rotate(-Math.PI / 4).scale(.1,.001))
+  .thresh(0.5).color(0.5, 0.6, 1);
+
+osc(30,0.01,1)
+  .mult(osc(20,-0.1,1).modulate(noise(3,1)).rotate(0.7))
+  .posterize([3,10,2].fast(0.5).smooth(1))
+  .mult(diamondMask)
+  .modulateRotate(o0)
+  .color(0.5, 0.5, 0.5)
+  .brightness(0.12)
+.scrollY(0, () => Math.sin(time*0.01)*0.018)
+.saturate(50)
+      .invert([.7])
+
+  .out();

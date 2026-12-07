@@ -1,0 +1,11 @@
+
+
+//xyzmemoriuùmu
+
+
+s0.initVideo("https://media.giphy.com/media/Kx7eZHHZEY3TKcVQxM/giphy.mp4")
+
+;
+    
+src(s0).out()
+

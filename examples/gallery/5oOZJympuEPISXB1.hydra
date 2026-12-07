@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// computational mama
+
+osc(30,0.1,10)
+// .thresh()
+ .color(0.5,-2,80)
+.modulate(osc(5,0.3).rotate(90))
+.modulate(noise(2))
+.scale(0.5)
+.scale(1,9/16)
+.mask(shape(4,0.6,-0.3).rotate(90).modulate(osc(3)).repeat(3,3).scale(1,9/16))
+.pixelate(100,100)
+  .out()

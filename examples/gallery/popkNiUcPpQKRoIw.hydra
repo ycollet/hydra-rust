@@ -1,0 +1,38 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Pixelscape
+//Marianne Teixido
+//https://github.com/MarianneTeixido
+
+src(o0)
+ .saturate(1.01)
+ .scale(.999)
+ .color(1.01,1.01,1.01)
+ .hue(.01)
+ .modulateHue(src(o1).hue(.3).posterize(-1).contrast(.7),2)
+  .layer(src(o1)
+         .luma()
+         .mult(gradient(1)
+               .saturate(.9)))
+  //.kaleid([1,2,4,1,2, 1, 4].fast(1).smooth(.4))
+  //.modulateKaleid(osc(20,0.1,1))
+//.colorama(1)
+//.pixelate(100)
+  .out(o0)
+
+noise(1, .2)
+  .rotate(2,.5)
+  .layer(src(o0)
+  .scrollX(.2))
+//.modulateRotate(shape(999,0.3,0.5),1.57).rotate(0, 0.1)
+  .kaleid([1, 2, 4, 8, 3, 1, 2, 6, 4].fast(2).smooth(.4))
+.pixelate(100)
+.modulate(src(s0).rotate(Math.PI/2), 1)
+  .out(o1)
+
+//face layer
+s0.initVideo("https://files.catbox.moe/gkbvpx.mp4")
+
+src(s0)
+ .modulate(o0, 1)
+.out(o2)
+render(o0)

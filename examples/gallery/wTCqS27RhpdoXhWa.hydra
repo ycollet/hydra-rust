@@ -1,0 +1,3 @@
+osc(20, 0.1, 0.8).out()
+src(o0).blend(o1).out()
+osc(10, 0.2, 0.8).color(1.0, 0.7, 0.3).rotate(0.5).pixelate(20, 30).out()

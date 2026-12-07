@@ -1,0 +1,32 @@
+
+ 
+//Danza de circulos
+//@ferdoropeza
+
+shape(100,0.7,0)
+  .repeat(2,2)
+.add(o0,0.5)
+.scrollX(100.0,-0.01)
+.brightness(0.19).blend(src(o0).luma(0.1), 0.4)
+.modulateRotate(noise(0.1),1,1)
+  .diff(shape(100,0.65,0).repeat(1,1).scrollX(-1.0,0.07))
+  .invert(1)
+.blend(o0,0.7)
+  .out();
+
+rep = 50
+src(o0)
+  .modulate(o1, 0.9)
+ .add(src(o1).color(1, 0, 0))
+.mult(
+shape(100, 0.6)
+  .scale(0.9, height/width).repeat(rep, rep).modulateScale(src(o1).pixelate(rep, rep), 0.6, 0.7) 
+  .luma(0.1)
+  .color(0, 0., 1)
+  .scrollY(1,0.03)
+  )
+.out(o1)
+
+
+
+render(o1)

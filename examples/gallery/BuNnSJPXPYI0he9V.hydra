@@ -1,0 +1,35 @@
+w=()=>shape(4,1,0).scale(.3,1.5).r()
+  .layer(shape(4,.99,.01).scale(.3,1.5).r())
+  .layer(shape(4,1,0).scale(.3,1.5).scale(.99,1,.1).scrollY(.133)
+         .r().color(0,0,1))
+  .layer(osc(60,0).modulate(noise(20,0),.3).thresh(0.7).r().mask(
+  shape(4,1,0).scale(.3,1.5).scale(.99,.5,.07).mult(shape(4,.7,0).repeat(64,1)))
+         .scroll(.1,.133))
+  .layer(shape(4,1,0).scale(.3,1).scale(.9,.1,.1).scroll(-.208,.133)
+         .r().color(.6,.6,.6)).layer(
+  shape(4,.8,.2).scale(.3,1,.1).scale(.9,.1,.1).rotate(Math.PI/4).scroll(-.208,.133)
+  .r().color(0,0,0)).layer(
+  shape(4,.8,.2).scale(.3,1,.1).scale(.9,.1,.1).rotate(-Math.PI/4).scroll(-.208,.133)
+  .r().color(0,0,0)).layer(solid(0,0,0).mask(shape(4,1,0))
+                              .scale(.3,1.5).scale(.99,1,.89).scrollY(-.016))
+  .layer(osc(60,.1,1.5).mask(shape(4,1,0))
+         .scale(.3,1.5).scale(.99,1,.89).scrollY(-.016))
+
+solid(.3,.3,1).add(noise(3,0).add(noise(6,0)).thresh()).layer(
+  solid(0,1,0).mult(osc(7,0).rotate(-.5),.7)
+  .mask(shape(1,0,0))).modulate(osc(3.5,0).brightness(-.5),.1)
+  .layer(
+  shape(4,.4,0).scrollY(.35).r().color(0,0,0).repeat(10,10).mask(
+    noise(19,0).thresh(0,0).pixelate(10,10)))
+  .layer(
+  osc(90,0).modulate(noise(20,0),.3).thresh(0.7,.3).r().mask(
+    shape(4,1,0).scale(1,.7,.07).repeat(10,10).mult(osc(1000,0).thresh(.3))
+    .mult(noise(19,0).thresh(0,0).pixelate(10,10))))
+  .layer(w()).out(o1)
+
+src(o3)
+  .modulate(
+  osc(12,0,1.5).brightness(-.5).modulate(voronoi(3,.3,0).sub(gradient()),1),.03)
+  .hue(.04)
+  .layer(w()).out(o3)
+src(o3).layer(src(o1).luma(.1,0)).out()

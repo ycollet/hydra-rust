@@ -1,0 +1,20 @@
+await loadScript('https://cdn.jsdelivr.net/npm/hydra-midi@latest/dist/index.js')
+await midi.start().show()
+
+
+a.setBins(8)
+
+trk1 = midi.input(0).channel('0')
+trk6 = midi.input(0).channel('5')
+
+
+bpm=132
+
+
+osc(trk1.note(60).adsr(300, 200, 1, 300).range(100, 300), 0.2, 1)
+.modulateRotate(o0,0.2)
+.color(1,0.2,0.2)
+.kaleid([2,3].fast(0.25))
+  // .mask(4,9)
+  .rotate(0,trk6.note('*'))
+  .out()

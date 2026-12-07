@@ -1,0 +1,74 @@
+const THREE = await import("https://unpkg.com/three@0.163.0/build/three.module.js");
+
+// Scene, Camera, Renderer
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(
+  75,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  1000
+);
+const renderer = new THREE.WebGLRenderer();
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+// Cube Geometry and Special Texture Material
+const cubeGeometry = new THREE.BoxGeometry();
+const textureLoader = new THREE.TextureLoader();
+const cubeTexture = textureLoader.load(
+  "https://threejsfundamentals.org/threejs/resources/images/wall.jpg",
+  () => console.log("Texture Loaded"),
+  undefined,
+  (err) => console.error("Error Loading Texture", err)
+);
+const cubeMaterial = new THREE.MeshStandardMaterial({ map: cubeTexture });
+const cube = new THREE.Mesh(cubeGeometry, cubeMaterial);
+scene.add(cube);
+camera.position.z = 1.5;
+
+const light = new THREE.PointLight(0xffffff, 3, 100);
+light.position.set(1, 1, 1);
+scene.add(light);
+
+const bgGeometry = new THREE.PlaneGeometry(10, 10);
+const bgMaterial = new THREE.ShaderMaterial({
+  uniforms: {
+    time: { value: 0.0 },
+    resolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
+  },
+  vertexShader: `
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: `
+    uniform float time;
+    varying vec2 vUv;
+    void main() {
+      vec3 color = vec3(0.5 + 0.5 * sin(time + vUv.x * 10.0),
+                        0.5 + 0.5 * sin(time + vUv.y * 10.0),
+                        0.5 + 0.5 * sin(time));
+      gl_FragColor = vec4(color, 1.0);
+    }
+  `,
+});
+const background = new THREE.Mesh(bgGeometry, bgMaterial);
+background.position.z = -1;
+scene.add(background);
+
+// Animation Loop
+function update() {
+  cube.rotation.y += 0.01;
+  cube.rotation.x += 0.005;
+
+  bgMaterial.uniforms.time.value += 0.02;
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(update);
+}
+
+// Start Animation
+update();
+

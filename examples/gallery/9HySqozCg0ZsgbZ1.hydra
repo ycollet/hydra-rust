@@ -1,0 +1,16 @@
+//acid pendleton 2
+speed = .04258;
+osc(33.8, 13.6, 846)
+	.modulate(noise(1.3,.9,3)
+		.diff(osc(.8,.3,3)), 14)
+	.modulateKaleid(osc(.51,.03), .31, .06)
+	.modulateScrollX(osc(2), .71, .3)
+	.modulateScale(osc(1.2), 7.1, 2)
+	.pixelate(4.3)
+	.modulate(osc (3,2,.2))
+	.kaleid(4)
+
+
+	.scrollY(.3, 2.7, 1)
+	.rotate(.9, 1, 9)
+	.out(o0);

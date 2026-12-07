@@ -1,0 +1,31 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//CANCER
+
+let cancer = "PUEDE SER CANCER"
+let muerte = "CAPAZ ME MUERO ACÁ"
+let miedo = "LE TENGO MIEDO AL CANCER"
+p1 = new P5
+p1.frameRate(30);
+p1.draw =()=> {
+p1.clear();
+p1.textSize(35);
+p1.fill('white');
+p1.text(cancer,p1.mouseX, p1.mouseY);
+p1.text(miedo,p1.mouseY, p1.height -300);
+p1.text(muerte,p1.width/1.7, p1.mouseX);
+}
+p1.hide()
+
+s0.init({src:p1.canvas})
+osc(80).modulate(osc(5).layer(o0).modulate(o0).rotate(.3,.5)).layer(osc(13,0,1).color([1,.8,.4,.8].smooth().fast(.1),0,0.3).contrast(2)
+  .modulate(osc(21,0.05)
+  .modulateScale(noise([0.0001,1,3,1].smooth().fast(.2)))
+  .modulateKaleid(osc(50),0.5,1)
+.modulateRotate(noise([0.1,2,4.2,5].fast(.4),.1))
+.modulate(o0)).scale(1.1).sub(s0).modulate(voronoi(7)))
+
+.out(o0)
+
+
+
+

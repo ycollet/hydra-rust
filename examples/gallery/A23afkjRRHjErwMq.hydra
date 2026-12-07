@@ -1,0 +1,33 @@
+setFunction({
+  name: 'vi',
+  type: 'src',
+  inputs: [{
+    name: 'piu',
+    type: 'float',
+    default: 5.0
+  }, {
+    name: 'rot',
+    type: 'float',
+    default: 0.0
+  }],
+  glsl:
+   `vec2 st = _st - 0.5;
+    float r = length(st)*2.0;
+    float a = atan(st.y,st.x);
+    float f = abs(cos(a*12.)*sin(a*3.)+sin(piu))*.8+.1;
+    vec3 color = vec3( 1.-smoothstep(f,f+0.02,r));
+    return vec4(color,1.);`
+});
+vi(() => time).rotate(()=>time)
+.scale(0.5,0.5)
+.color([1.8,4.5,1.2].smooth(4),0.3,0)
+.repeat(2,2)
+.modulateScale(osc(1.2,0.5),-0.16)
+.add(o0,0.40)
+.diff(o0,0.40)
+.scale(0.8)
+.rotate(()=>time/2.)
+ .out();
+
+
+

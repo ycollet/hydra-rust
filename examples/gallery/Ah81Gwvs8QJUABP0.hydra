@@ -1,0 +1,7 @@
+src(o0).modulate(
+  gradient().pixelate(2,3).brightness(-.5).scale(.25),-0.1)
+  .layer(
+  osc(6,0,1.5).modulate(noise(3).sub(gradient()),1)
+    .mask(
+      shape(4,0.2,0))
+).out()

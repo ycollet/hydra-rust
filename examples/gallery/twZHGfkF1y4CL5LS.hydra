@@ -1,0 +1,6 @@
+////locote
+epsilon = .4;
+func = () => noise(3, .9);
+solid(1,19,0).layer(func().luma(-epsilon,.8)).blend(osc(2, 2, 9).luma(7, 3))
+  .diff(src(o0).scale(.9),-1)
+  .out(o0)

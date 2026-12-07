@@ -1,0 +1,22 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// osc(500,0.1,4)//oscillator - (frequency of lines, the speed of movement, put the oscillators out of phase)//
+// .brightness(0.5) //this changes the pastelness/brightness
+// .color(1,0,0) //RGB
+// .saturate(-0.05)
+// .rotate(3.5, 0.7) //in degrees, and the speed of rotation
+// .rotate(Math.PI/180*45, -0.2)
+// .kaleid(3.5)
+// .pixelate(4060,300)
+// .rotate(50, -0.1) //in degrees, and the speed of rotation
+// noise(4,0.2) //noise has no colour
+// voronoi(4,0.2)
+osc(20, 0, 1)
+	.rotate(Math.PI / 180 * 90)
+	.rotate(Math.PI / 180 * 45, -0.2)
+	.modulate(osc(10, 0.5)
+		.pixelate(40, 40))
+	.color(1, 0.3, 0)
+	.modulate(voronoi(15, 0.3)
+		.kaleid(100)
+		.modulate(noise(7.672, 0.5)))
+	.out(o0);

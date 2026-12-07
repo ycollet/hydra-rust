@@ -1,0 +1,26 @@
+//www.twoforlarry.com
+bpm = 85
+src(o1)
+  .scale(1.05)
+  .scroll([-.1,.5]
+          .smooth()
+          .fast(.0625)
+          ,[.4,.5]
+          .smooth()
+          .fast(.0625)
+          ,0,0)
+  .kaleid(8)
+  .scroll(0,0,.0625,.0312)
+  .kaleid(8)
+  .out(o0)
+shape(4,.9,0)
+  .diff(shape(4,.85,0))
+  .add(src(o1)
+       .scale(.865)
+       .mult(shape(4,.865,0)
+             ,1)
+       .rotate([.1,-.1]
+               .ease('easeInOutCubic')
+               .fast(.125))
+       ,1)
+  .out(o1)

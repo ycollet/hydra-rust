@@ -1,0 +1,7 @@
+// @nachoal2090
+
+src(o0).scale(1.05)
+  .mask(noise(()=>a.fft[1]*15,0.01))
+.layer(osc(80,0.1,2).diff(osc(2,0.5,2)).luma(0.4).modulate(noise(1,0.2),0.1))
+.modulateScale(osc(16).thresh().modulate(noise(2,0.5)),()=>a.fft[0]*0.5)
+.out()

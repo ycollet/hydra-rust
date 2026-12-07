@@ -1,0 +1,24 @@
+
+//hommage à la couleur
+//@ferdoropeza
+
+osc(-0.5,0.5,95)
+  .posterize(6,8)
+  .modulate(src(s0),1.5)
+  .repeat(25,25)
+  .color(0.12,0.25,0.69)
+  .hue(0.8)
+  .out(o0)
+
+osc(1.5,0.5,0.45)
+.posterize(4,2)
+  .modulate(src(s0),1.5)
+  .repeat(10,10)
+  .color(0.12,0.25,0.69)
+  .hue(0.4)
+  .out(o1)
+
+src(o0).blend(o1,0.5).saturate(2).scale(() => Math.sin(time*0.3)*4).out(o2)
+
+
+render(o2)

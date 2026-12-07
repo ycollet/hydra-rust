@@ -1,0 +1,16 @@
+s0.initScreen()
+
+osc(3, () => a.fft[3], 0.4)
+	.rotate(1, () => a.fft[10])
+	.color(2.2, 1.3, () => a.fft[1])
+	.saturate(0.4)
+	.modulateRepeat(osc(2), 10, 2, 40, 3)
+	.modulateKaleid(osc(2, 0.05, 0), 1)
+	.luma(0.6)
+	.rotate(4, 0.1, 0)
+
+	.modulate(o1, () => mouse.y * 0.002) //? mouse.y
+	.add(src(s0)
+		.scale(2, 2))
+	.invert()
+	.out()

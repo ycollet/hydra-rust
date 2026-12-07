@@ -1,0 +1,21 @@
+
+
+s0.initVideo('https://wahlowss.github.io/codejam/weave2_compressed.mp4')
+s2.initVideo('https://wahlowss.github.io/codejam/weave1.mp4')
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-src.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-text.js")
+hydraText.font = "serif"
+hydraText.linewidth = "0.01%"
+str = "under      over     "
+
+s1.initCam()
+src(s0)
+  //.modulate(noise(0.1))
+  .layer(src(s2).mask(shape(4)))
+  .layer(text(str).repeatX(2,10).scrollX(0.1,0.01)).colorama(0.001)
+  //.luma(0.65,.04
+  .modulateRotate(osc(1),0.01, 0.1)
+ .add(srcAbs(s2).invert().mask(shape(4)).scrollX(0.2,0.01))
+  .out()
+

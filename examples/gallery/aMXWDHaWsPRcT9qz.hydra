@@ -1,0 +1,19 @@
+(async() => {
+    // Pixel Waterfall
+src(o0)
+	.modulateHue(src(o0).scale(1.01), 2)
+	.layer(
+		osc(Math.PI * 10, 0.5, 4)
+			.modulate(noise(2, 0.01).color(0, 0).saturate(4), -1)
+			.mask(noise(2, 0.01).color(0, 3).scrollX([0.003, -0.05]).scrollY(0.005, 0.1))
+			.mult(o0, 0)
+			.contrast(1.0)
+			.saturate(2.249)
+			.luma(0.33, 0.0)
+			.pixelate(1000, 333)
+			.scrollY(-0.0003, -0.9)
+	)
+	.hue(0.0004)
+	.out(o0)
+
+})().catch(err=>log(err.message,"log-error"))

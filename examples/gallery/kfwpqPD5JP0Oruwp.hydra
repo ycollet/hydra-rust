@@ -1,0 +1,13 @@
+osc(10,1,0.1)
+.kaleid(8)
+.modulateRotate(noise(4))
+.modulateScale(osc(200,1,1),0.001)
+.out(o1)
+
+src(o1)
+// .modulateHue(noise(1))
+.diff(osc(2)).kaleid(8)
+.rotate(0.8,0)
+// .diff(osc(20,1,12).kaleid(1))
+.luma(0.8)
+  .out()

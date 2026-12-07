@@ -1,0 +1,4 @@
+// default
+osc(20,0,2)
+  .brightness( () => Math.sin(time) )
+  .out(o0)

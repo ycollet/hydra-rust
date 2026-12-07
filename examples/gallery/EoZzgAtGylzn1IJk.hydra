@@ -1,0 +1,13 @@
+
+//opal - @kardaver2
+noise(5,0.1,2)
+.scrollX(0,.01)
+.scrollY(0,.01)
+//.rotate(2,-1,-3)
+  .mask(shape(2))
+.colorama(1.1)
+.modulate(o0)
+.modulateScale(o0,3,)
+.mask(shape(100).scale(2.5).modulate(noise(20,2,2),.01))
+.kaleid(2).kaleid(2).scale(1.1)
+.out()

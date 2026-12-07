@@ -1,0 +1,10 @@
+
+src(o0)
+	.shift(.01, -.03, .005)
+	.scrollX(.002)
+	.scale(.99)
+	.diff(noise(.03)
+		.scale(.2)
+		.rotate(0))
+	.blend(o0, .4)
+pb.setName("NEWname")

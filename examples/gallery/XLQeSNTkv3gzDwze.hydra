@@ -1,0 +1,27 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+src(o2)
+	.mult(shape(500.462, 0.268))
+
+	.modulateScale(osc(0)
+		.modulate(o1, 0.015), 0.037)
+
+	.color(() => a.fft[0] * 1.1)
+
+	.out();
+osc(105.019, -0.04, 2.445)
+	.hue(7.927)
+	.modulate(noise(() => a.fft[1] * 2)
+		.modulate(o0))
+a.setSmooth(0.7)
+	.scale(0.658)
+	.saturate(0.182)
+	.modulateRotate(noise(1.001, 0.773), 0.016, 2.929)
+	.blend(o0, () => a.fft[0])
+	.modulateKaleid(osc(1)
+		.kaleid(32), 6)
+osc(10,1,1)
+  .rotate( () => time%360, () => Math.sin(time*0.1)*0.05 )
+  .out(o2)
+
+	.out(o2);

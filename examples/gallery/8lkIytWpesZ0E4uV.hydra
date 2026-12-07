@@ -1,0 +1,13 @@
+//IG Mxlchic
+//Bidimensional neural communication
+
+let=PI=3.14159265358979323846264338327950288419716939937510582097
+let=scl=100
+    let=h=1400
+      let=w=700
+      let=eq=[scale/h*w]*100
+
+noise(-2*eq,2,2/eq).color(0.1,0.2,0.40).rotate(PI/-1.5)
+  .scrollY(0.5)
+  .scrollX(2)
+  .add(src(o0).scale(5)).out()

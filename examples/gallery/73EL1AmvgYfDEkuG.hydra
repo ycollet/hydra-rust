@@ -1,0 +1,13 @@
+
+//by Treps
+osc(7, .1, 2) 
+ .pixelate(40,20)
+  .out (o0)
+src(o0)
+ .modulateKaleid(src(o0),5)
+  .scale(1,.6)
+  .modulate(src(o0), .3)
+  .mult(solid(1,1,0.3))
+  .out(o1)
+
+render()

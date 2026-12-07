@@ -1,0 +1,25 @@
+setFunction({
+    name: 'layer2', // layer A over B
+    type: 'combine',
+    inputs: [
+      {
+        type: 'float',
+        name: 'amount',
+        default: 1,
+      }
+    ],
+    glsl:
+        ` 
+        _c1.a *= amount;
+        float a = _c1.a + (_c0.a*(1.0-_c1.a));
+        vec3 color = (_c1.rgb*_c1.a)+(_c0.rgb*_c0.a*(1.0-_c1.a));
+        color /= a + 0.0000001;
+        return vec4(color,a);
+        `
+})
+b = ()=> osc().add(noise())
+b().out()
+solid(0,0,0,0).layer(b()).out(o1)
+src(o1).diff(o0).out(o2)
+
+render()

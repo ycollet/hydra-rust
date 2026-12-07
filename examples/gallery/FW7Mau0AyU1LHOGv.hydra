@@ -1,0 +1,27 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initImage("https://plus.unsplash.com/premium_photo-1664299631876-f143dc691c4d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8ZnVubnl8ZW58MHx8MHx8fDA%3D");
+s1.initImage("https://plus.unsplash.com/premium_photo-1664299631876-f143dc691c4d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8ZnVubnl8ZW58MHx8MHx8fDA%3D");
+a.setCutoff(0.519);
+a.setBins(8);
+src(s0)
+	.saturate(() => a.fft[1] * 0.15 + 0.18)
+	.color(() => a.fft[7] * 0.759 + 1, () => a.fft[5] * .5 + 0.36, () => a.fft[3] * 0.411 + 1)
+	.modulate(voronoi(() => a.fft[5] * 32.783, 1.494, 0.926))
+	.modulateScale(noise(0.421, 0.069), () => a.fft[2] * 0.54 + 3.201, 1)
+	.blend(src(s0)
+		.saturate(0)
+		.modulate(voronoi(0.03, 1.523, 0))
+		.modulateScale(noise(.75, 0.172), () => a.fft[2] * 1 + 2, 0.449), .5)
+	.blend(src(o2), 0.006)
+	.out(o1);
+// .rotate(10, () => a.fft[0] * .001 -.11)
+// .modulate(osc(() => a.fft[1] * .001))
+src(s1)
+	.rotate(() => a.fft[2] * 0.132 + 3.134, 0.807)
+	.modulate(noise(() => a.fft[5] * 0.382, 0.362))
+	.modulateScale(osc(0.101, 0.286, 0.356)
+		.kaleid(100)
+		.scale(0.082), 13.285, 0)
+	.posterize(15.556, 1.878)
+	.out(o2);
+render(o1);

@@ -1,0 +1,3 @@
+//Underwater
+//@HirotoshiUchida
+osc(60,0,300).luma().diff(osc(60,0,300).luma().rotate(1.57)).diff(shape(2).thresh().repeatY(10)).diff(shape(2).rotate(1.57).thresh().repeatX(10)).diff(shape(4).thresh().repeat(10,10)).diff(gradient(1)).scroll(()=>Math.sin(time/10),()=>Math.cos(time/10)).rotate(.1,.1).scale([1/2,2].smooth(3/4).fast(1/2)).modulate(noise(2).thresh()).modulate(shape(360,.2,.3).thresh().scale([1/2,3/2].smooth(),[1/2,3/2].reverse().smooth()).scroll(()=>Math.cos(time/10),()=>Math.sin(time/10)).repeat(2,2)).modulate(voronoi(5,1,5).luma()).out()

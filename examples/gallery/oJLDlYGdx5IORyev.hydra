@@ -1,0 +1,13 @@
+//Adriático creations
+
+noise(5,0.5).add(gradient()).kaleid(5).mult(osc(.001,0.2)).colorama(2,0.85).scrollX(5,()=>Math.sin(time)/9900).
+scrollY(0.1,()=>Math.cos(time)*0.0001).repeat(4,4).rotate(-1,()=>Math.sin(time)/5990).scale(2).out(o1)
+
+voronoi(10,0.1).colorama(()=> Math.sin(time/2)).rotate(()=>time).mult(noise(2,1).colorama(50))
+.out(o2)
+
+noise(()=>Math.sin(time,5),()=>Math.cos(time)/1000).pixelate(30,20).sub(osc(10,0.09,8)).colorama(0.87).mult(voronoi(4)).kaleid(6).rotate(()=>time*0.2).scale(()=>Math.cos(time)/2).out(o3)
+
+
+
+render()

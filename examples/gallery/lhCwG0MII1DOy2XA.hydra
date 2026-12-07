@@ -1,0 +1,24 @@
+//Digital Diamond Mine
+//@Vak.ancy
+//8.13.25
+ 
+
+// Start at a higher speed, then return to .022
+speed = .022
+shape(4, .2, .02)
+	.modulateScale(noise())
+	.rotate(1.2)
+	.mult(osc(24, .2, 1.2))
+	.repeat(5, 5)
+	.diff(src(o0)
+		.scale(.99))
+	.scroll(() => time, () => time)
+	.luma(.6)
+	.colorama()
+	.diff(shape(2, .09, .04).kaleid(2).rotate(0,4.5).modulateScale(osc(2,.9).rotate(0,4).kaleid(2))
+		.sub(shape(4, .1)
+			.rotate(0, 3.5)))
+.pixelate([40,2000].smooth(),[40,2000].smooth())
+	.out(o0)
+
+render(o0)

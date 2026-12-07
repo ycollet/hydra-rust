@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+voronoi(10,1,25).brightness(()=>Math.random()*0.15).modulatePixelate(noise(25,0.5),100).color(0,0,1).out(o0)

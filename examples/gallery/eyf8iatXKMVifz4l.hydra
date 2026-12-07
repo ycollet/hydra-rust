@@ -1,0 +1,22 @@
+// Mahalia H-R
+// IG: @mm_hr_
+
+shape(10,0.1,0.01)
+  .scale(() => Math.sin(time)*4)
+  .repeat(() => Math.sin(time)*10.336)
+  .modulateRotate(o0)
+  .scale(() => Math.sin(time)*2)
+  .modulate(noise(4,2))
+  .rotate(7.1, 6.9)
+.out(o0)
+
+src(o0)
+.modulate(osc(500,0,0))
+.out(o1)
+
+src(o1)
+.modulateKaleid(voronoi(() => Math.sin(time)*4,2.1,4.01),() => Math.sin(time)*44)
+.scale(() => Math.sin(time)*99)
+.out(o2)
+
+render(o2)

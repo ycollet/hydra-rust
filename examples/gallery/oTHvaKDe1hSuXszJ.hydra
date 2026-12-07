@@ -1,0 +1,5 @@
+
+ s0.initCam(1)
+src(s0).diff(o1).out(o0)
+noise().pixelate(90,550).out(o1)
+render(o0)

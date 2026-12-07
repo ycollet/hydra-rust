@@ -1,0 +1,12 @@
+//Nishioka Diddley
+//Bouncing Ball
+
+osc(50,.05,2).rotate(Math.PI/4).color(1,.5,1).modulate(osc(40,0))
+  .layer(shape(200,.2)
+         .mult(voronoi(1.13,0,8).scale(1,.9).brightness().mult(solid(1,1,1)
+         .layer(osc(100,.03).thresh().color(1,0,0)
+         .diff(osc(100,0).thresh().color(1,0,0).rotate(Math.PI/2)).luma(.1))))
+         .scale(1,.6).scrollY(()=>-.3+Math.abs(Math.sin(time)/2.5))
+  .luma(.001,.0001))
+.out(o0)
+

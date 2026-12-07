@@ -1,0 +1,18 @@
+
+ 
+
+speed = 0.8
+
+osc(5)
+  .diff(noise(2))
+  .out()
+
+gradient(1)
+  .diff(osc(5).rotate(1.56))
+  .out(o1)
+
+src(o0).diff(src(o1)).out(o2)
+
+src(o2).diff(osc().rotate(1.56).blend(osc())).rotate(.758).scale(1.5).out(o3)
+
+render(o2)

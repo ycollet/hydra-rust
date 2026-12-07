@@ -1,0 +1,7 @@
+await loadScript('https://cdn.jsdelivr.net/gh/saralunarm-cpu/HYDRA-STREAM@main/taller.js')
+
+noise(3, 0.2)
+  .color(0.5, 0.5, 1.2)
+  .out()
+
+compartir("usuario3")

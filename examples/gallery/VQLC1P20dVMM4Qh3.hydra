@@ -1,0 +1,8 @@
+osc(40,0.2,()=>cc[5])
+  	.modulate(noise(3),()=>a.fft[0])
+	.modulateScale(osc(40,0,.5).kaleid(()=>cc[4]))
+	.repeat(()=>cc[2],()=>cc[3])
+	.modulate(o0,0.05)
+	.modulateKaleid(shape(()=>cc[6],()=>cc[17],2))
+	.out(o0)
+

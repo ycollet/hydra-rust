@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+// Inicia una oscilación básica con color y modulación
+osc(10, 0.1, 1.5)
+  .color(1, 0.5, 0.8)
+  .rotate(0.1, 0.1)
+  .modulate(osc(4).rotate(1.57).kaleid(5), 0.3)
+  .out()

@@ -1,0 +1,32 @@
+// the shift
+//
+// @devonwho
+//
+
+speed = 0.34;
+osc(6, 0.1, 0.1)
+  .rotate(Math.PI / 2, 1.1)
+  .modulate(osc(3, 0.23, 3).colorama(34))
+  .out(o1);
+
+src(o1)
+  .diff(
+    src(o1)
+      .kaleid()
+      .rotate(Math.PI / 2, 1.1)
+  )
+  .modulateScale(osc(23))
+  .scale(3)
+  .mask(shape(4).scale(3))
+  .diff(o1)
+  .out(o2);
+
+voronoi(90, 0.3, 2.3)
+  .modulateRotate(osc(20), 34, 20)
+  .diff(src(o2))
+  .scale(0.2)
+  .out(o3);
+
+src(o3)
+  .diff(src(o2).rotate(Math.PI / 2))
+  .out();

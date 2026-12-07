@@ -1,0 +1,13 @@
+osc(50,0.1,3).modulate(osc(10.))
+.add(noise(5,1))
+.brightness(-1)
+.add(solid(1,1,1000))
+.luma()
+.kaleid(2)
+.scrollY(2)
+.add(osc(4,0.5,1)).modulateScale(osc(10))
+.add(solid(0,0,500))
+
+
+.out()
+

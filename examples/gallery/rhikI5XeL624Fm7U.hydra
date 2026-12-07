@@ -1,0 +1,17 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://cdn.statically.io/gh/ymaltsman/Hydra-FCS/3449358/HydraFCS.js")
+
+iCardioid(1, .2) //implicit curves are source texture, 
+	.pNephroid( //parametric curves take implicit curves as input and modulate existing textures 
+  			iDFolium(2, .2, 3),
+  .2)
+	.psquare
+(
+  		iAstroid()
+  )
+	.color( //implicit curves generate black/white textures, but you can map to any other color
+  	[.7, .2], 
+    [.3, 1, .5],
+  	[.2, 1, 1, .2])
+.out()
+

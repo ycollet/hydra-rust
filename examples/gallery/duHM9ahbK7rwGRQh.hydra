@@ -1,0 +1,34 @@
+
+//// pixelame como puedas 
+//// by Pablo Baltera | @balter_gram | @alter.b
+
+s0.initCam()
+src(s0)
+.saturate(5)
+.blend(osc(10, 0, () => Math.sin(time*.5)*2))
+
+//osc(10, 0 , () => Math.sin(time*.5)*1.6)
+.rotate([0, .5, 1, 1.5])
+.pixelate(20, 12)
+.out(o0)
+
+osc(12, .08)
+.invert()
+.rotate(.5, .1)
+.pixelate([40, 20, 10, 5].fast(2), [24,12, 6, 3].fast(2))
+.out(o1)
+
+src(o0)
+.rotate([0, -1].fast(4))
+.scrollX(.1,-.05)
+.modulateScrollY(src(o1).thresh(.5, .2), -1)
+.mask(src(o0).thresh(.5, .05).invert())
+.out(o2)
+
+src(o3)
+.blend(src(s0).hue(() => Math.sin(time * .5)*2).saturate(10), .05)
+.modulate(src(o2).saturate(5).color([1,0,1],[0,1,1],0), .05)
+.out(o3)
+
+render(o3)
+//hush()

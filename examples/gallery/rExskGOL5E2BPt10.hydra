@@ -1,0 +1,20 @@
+(async() => {
+    
+
+shape (100, .1, .8)
+  .repeat(5, 5)
+  .add(
+	shape (100, .3, .5)
+    .repeat(2, 7)
+  .add(osc(5,0,10).luma(0.5,0.1))
+ 
+)
+.colorama(({time})=>Math.sin(time/15))
+.saturate(.9
+         )
+.brightness(.01)
+.contrast(.5)
+
+
+  .out()
+})().catch(err=>log(err.message,"log-error"))

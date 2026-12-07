@@ -1,0 +1,21 @@
+
+
+//Natty
+
+osc(10, 0, 1).luma([1, 0, 0.5].fast()).out(o0);
+
+osc([10, 20, 30, 20].fast(0.2), 0.2, 2)
+  .luma(0.3)
+  .modulate(
+    osc(20, 0.2)
+      .rotate(
+        () => 3.15 / 2 + 3 * Math.sin(time / 5)
+      )
+      .color(0.5, 0.2)
+  )
+  .rotate(0,0.2)
+  .colorama(1)
+  .kaleid([4,6,8,10].fast(0.2))
+  .out(o3);
+
+render(o3);

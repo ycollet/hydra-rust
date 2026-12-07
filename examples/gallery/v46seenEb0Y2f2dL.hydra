@@ -1,0 +1,14 @@
+// Breakcore Hydra
+// glitchy, chaotic, fast-paced visuals
+
+// base fast oscillating shapes
+osc(40, 0.8, 0.7)
+  .rotate(() => Math.sin(time*5)*3)  // jittery rotation
+  .kaleid(4)                          // multiply pattern
+  .color(() => Math.sin(time*15)+1.5, 0.5, () => Math.cos(time*7)+1.5) // rapid color shifts
+  .add(noise(10).contrast(2).modulate(osc(50,0.05), 0.5), 0.6) // crunchy noise layer
+  .pixelate(50 + Math.sin(time*20)*30, 50 + Math.cos(time*25)*30) // pixel glitch
+  .modulate(osc(30, 0.15).rotate(0.5), 0.4) // chaos motion
+  .blend(src(o0).scale(1.02).scrollX(() => Math.sin(time*3)*0.05), 0.7) // feedback loop
+  .contrast(2.5)
+  .out(o0)

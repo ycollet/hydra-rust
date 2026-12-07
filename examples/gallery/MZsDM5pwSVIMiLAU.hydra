@@ -1,0 +1,8 @@
+
+//osc(10,0,1).saturate( () => Math.sin(time) * 10 ).out(o0)
+//gradient(0).posterize( [1, 5, 15, 30] , 0.5 ).out(o0)
+//a.setSmooth(0.8)
+//osc().modulate(noise(3),()=>a.fft[0]).out(o0)
+voronoi(10,1,5).brightness(()=>Math.random()*0.3)
+  .modulatePixelate(noise(25,0.5),50)
+  .out(o0)

@@ -1,0 +1,11 @@
+fps=12
+osc(3,0.2,1).rotate(2,0.1)
+.kaleid(0.5)
+.diff(src(o0).modulate(osc(2,0.1).thresh()))
+.kaleid(2)
+.out(o1)
+shape(2,0.01,0.1)
+.modulateRepeat(noise(3,0.4).kaleid(2))
+.out(o2)
+osc(6,0.2).kaleid(2).rotate(Math.PI/2).mult(o1)
+  .out()

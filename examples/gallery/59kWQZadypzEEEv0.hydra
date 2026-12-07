@@ -1,0 +1,5 @@
+voronoi(15)
+.rotate(()=>time*0.1)
+.colorama(4)
+.modulateRotate(noise(2))
+.out()

@@ -1,0 +1,12 @@
+//Ángel Jara
+osc(10,0.1)
+.modulate(osc(30,0.1)
+.rotate(1))
+.modulate(voronoi())
+//.scale(0.8,0.5)
+.modulate(src(o0)
+.rotate(1))
+.modulate(o0,0.15)
+.colorama(()=>Math.sin(time*0.001))
+.kaleid(2)
+.out()

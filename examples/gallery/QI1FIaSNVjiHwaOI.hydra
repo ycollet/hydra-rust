@@ -1,0 +1,20 @@
+p5 = new P5();
+c1 = () => p5.fill(0, 255, 0);
+c2 = () => p5.fill(255, 0, 255);
+let gs = 55
+for (let x = 0; x < window.innerWidth; x++) {
+  for (let y = 0; y < window.innerHeight; y++) {
+    if (
+      (x % 2 == 0 && y % 2 == 1) ||
+      (x % 2 == 1 && y % 2 == 0)
+    ) {
+      c1();
+    } else {
+      c2();
+    }
+    p5.rect(x * gs, y * gs, gs, gs);
+  }
+}
+s0.init({src: p5.canvas})
+p5.remove()
+src(s0).modulate(noise(2)).out()

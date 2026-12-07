@@ -1,0 +1,30 @@
+
+ 
+// 1. Configuración inicial
+solid(0, 0, 0).out(); // Fondo negro
+
+// 2. Creación de ramas con efectos internos
+shape(3, 0.1) // Triángulos como ramas (ajusta el número de lados)
+  .rotate(time * 0.1) // Rotación lenta
+  .color(0.3, 0.8, 0.4) // Verde
+  .pixelate(20, 20) // Efecto de píxeles dentro de las ramas
+  .modulate(noise(2, 0.3), 0.2) // Distorsión sutil
+  .scale(() => 1 + time * 0.1) // Crecimiento progresivo
+  .out();
+
+// 3. Texto "nacer" (aparece y desaparece)
+// --- Opción A (si la función text está disponible) ---
+text("nacer", 0.5, 0.5, 0.3) // Texto en el centro, tamaño 0.3
+  .color(1, 1, 1) // Blanco
+  .fade(() => Math.sin(time * 0.5) * 0.5 + 0.5) // Parpadeo
+  .out(o1);
+// --- Opción B (simulación con formas) ---
+// (Si el texto no funciona, usaremos rectángulos/elipses que lo "simulen")
+
+// 4. Transición: Más ramas después de 5 segundos
+if (time > 5) {
+  shape(4, 0.2)
+    .color(0.2, 0.7, 0.3)
+    .repeat(3, 3)
+    .out(o2);
+}

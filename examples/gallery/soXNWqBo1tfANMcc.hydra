@@ -1,0 +1,46 @@
+// ——— Seed o0 with a dark-but-visible base ———
+solid(0.2, 0.1, 0.1).out(o0)
+
+// ——— Main VHS/CRT glitch loop ———
+src(o0)
+
+  // 1) Grainy color noise layer
+  .layer(
+    noise(5, 0.3)                          // Perlin grain
+      .color(0.8, 0.2, 0.1)                // deep red tint
+      .modulate(                           // warp it
+        noise(3, 0.5).rotate(time * 0.1),
+        0.3
+      )
+  , 0.5)
+
+  // 2) Fast oscillating color bars
+  .layer(
+    osc(20, 0.2, 1)                        // mid-freq waves
+      .color(0.1, 0.8, 0.5)                // teal bars
+      .rotate(time * 0.2)                  // slow sweep
+      .modulate(noise(4, 0.3), 0.2)        // jitter
+  , 0.4)
+
+  // 3) Big flicker/pixel-bleed
+  .layer(
+    osc(2, 0.1, 1)                        // slow flicker
+      .thresh(0.4)                        // keep soft blocks
+      .invert()                           // invert for white flashes
+      .color(1, 1, 1)
+      .pixelate(640, 480)                 // low-res bleed
+  , 0.2)
+
+  // 4) Overall pixelation & warp
+  .pixelate(320, 240)
+  .modulate(noise(2, 0.1), 0.05)
+
+  // 5) Contrast, saturation, and feedback
+  .contrast(1.3)
+  .saturate(1.5)
+  .blend(src(o0), 0.6)
+
+  // 6) Write back and render
+  .out(o0)
+
+render(o0)

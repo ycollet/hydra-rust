@@ -1,0 +1,22 @@
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// lava lamp
+// paul henri
+
+//osc(6,0,Math.PI/2).mask(
+shape(99,0.5,0.00004).mask(
+  shape(4,0.5,0.0001).scale(1,1,2)
+  .sub(
+    shape(99,0.4,0.1)
+    .mult(
+      osc(20,0.1,Math.PI/4)
+      .modulateScale(shape(99,0.2,0.2),4)
+      .luma(0.2,1)
+    )
+    )
+)
+.sub(shape(99,0.5,0.1).mult(osc(6,0.1,0).luma()))
+.colorama(0.4)
+//.colorama(0.24)
+.out()
+

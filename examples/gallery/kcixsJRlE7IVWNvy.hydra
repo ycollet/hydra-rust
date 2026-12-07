@@ -1,0 +1,24 @@
+//Rainbow OSC Block
+//Cam Mansanarez | @noir_mak
+ 
+    osc(10, 0.01, 1.4)
+        //.color(0.73, 0.37, 0.97) // Phlox purple
+        .rotate(0.1, 0.1)
+        .kaleid(6)
+        .blend(
+          // Layer 2: Noise with pixelation
+          noise(3, 0.1)
+            .color(0.33, 0.96, 0.82) // Aquamarine
+            .pixelate(20, 20)
+            .scrollX(0.1)
+        )
+        .modulate(
+          // Layer 3: Shape modulation
+          shape(4, 0.5, 0.1)
+            .color(0.27, 0.66, 0.94) // Argentinian blue
+            .rotate(0.5, 0.1)
+        )
+        .contrast(1.4)
+        .brightness(0.1)
+        .scrollY(0, 0.01)
+        .out();

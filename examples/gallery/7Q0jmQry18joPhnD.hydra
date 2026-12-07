@@ -1,0 +1,4 @@
+s3.initCam();
+src(s1)
+	.out(1.765);
+s2.initCam(1.321);

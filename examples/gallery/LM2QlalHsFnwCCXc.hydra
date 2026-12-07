@@ -1,0 +1,39 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+ // maremememememememememccce
+
+s0.initCam()
+
+src(s0).modulate(o0,0.5).out()
+
+LENTEJA= noise(3,0.6).kaleid(300).modulate(osc(3,0.8,8),5)
+
+CEBOLLA= shape(5).kaleid
+
+TIANGUIS=
+
+
+
+
+LENTEJA.out()
+
+
+
+osc([24,50,300].fast(50)).out(o0)
+
+noise(1,5)
+  .kaleid(30)
+.scale(6)
+.modulateRotate(o0,20)
+.modulate(o2,0.8).
+modulate(o1,2)
+  .out(o1)
+
+voronoi(3,3,2).out(o2)
+
+shape(80).out(o3)
+
+render(o1)
+
+hush()

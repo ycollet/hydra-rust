@@ -1,0 +1,19 @@
+//Addie
+
+const background = osc(10, 0.1, 0.4).rotate(() => -time).saturate(1)
+const hexSin = () => 0.3*Math.sin(4*time) + 2.5
+
+const shapeMask = shape(6)
+  .scale(hexSin)
+  .rotate(() => time)
+  .repeat(10, 6, 4.6)
+
+s0.initCam()
+const shapedFace = osc(10, 0.1, 0.4)
+  .rotate(() => time)
+  .diff(src(s0).contrast(1.5))
+  .mask(shapeMask)
+
+background.layer(shapedFace).out(o0)
+
+render(o0);

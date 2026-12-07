@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+ s0.initCam();
+      
+src(o0).blend(s0,0.025).add(o1, () => a.fft[0]+2).colorama(0.001).scrollX(0.0009).scale(1.001).saturate(1.01).out(o0)
+
+noise(100).kaleid(1000,5).modulateScale(noise( () => a.fft[0]*4+3).scale(Math.sin(time*5)),.5).thresh(.8).modulateRotate(osc(5),0.2).out(o1)

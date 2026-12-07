@@ -1,0 +1,11 @@
+
+
+s0.initCam()
+
+src(o0)
+.layer(osc()
+.rotate(0.0, [0.000004,0.0,-0.000004].ease('sin')).layer(src(o0))
+)
+.layer(osc(30,0.1,2).mask(shape(4,0.8,0.0).mask(src(s0).luma(0.5).invert().luma())))
+.modulateHue(src(o0).scale(1.01),3)
+.out(o0)

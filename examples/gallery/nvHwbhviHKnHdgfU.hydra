@@ -1,0 +1,29 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+p5 = new P5() // loads p5js library. Must be loaded just once, after running this line of code, it is better to comment it.
+
+//loads p5’s draw function
+p5.draw =()=>{
+  p5.clear();
+  p5.fill(0,0,0);
+  p5.textSize(120)
+  p5.stroke(255,0,0,0.9);
+  p5.strokeWeight(4.5)
+  p5.textFont('Brush Script MT');
+  p5.text("Cause you're mine",p5.windowWidth/3.6, p5.windowHeight/2.5,1000)
+}
+p5.hide(); //hide p5 canvas, to use it just as texture in Hydra
+
+s0.init({src:p5.canvas}) //load p5js as input source
+
+src(s0)
+.color(()=>a.fft[0]*2,0,0)
+.modulateScale(noise(1,0.1),()=>1+Math.sin(time/4))
+.blend(o0,0.9)
+  .modulate(src(o0).scale(1.01,0.02,1),0.0006,0.51)
+   .blend(o0,0.69)
+	
+  //.modulateScale(osc(10,2,0),0.02)
+  .out(o0)

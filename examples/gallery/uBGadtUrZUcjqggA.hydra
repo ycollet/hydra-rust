@@ -1,0 +1,6 @@
+rainbow = () => gradient("st.y*st.x")
+	.diff(solid("st.x", "st.y"))
+	.hue("st.x")
+	.invert("st.y")
+rainbow()
+	.out()

@@ -1,0 +1,87 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+
+// SRCS
+// noise(scale, offset)
+// voronoi(scale, speed, blending)
+// osc(frequency, sync, offset)
+// shape(sides, radius, smoothing)
+// gradient(speed) 
+// src(tex)
+
+// GEOM
+// rotate(angle, speed)
+// scale(amount, xMult, yMult, offsetX, offsetY)
+// pixelate(pixelX, PixelY)
+// repeat(repeatX, repeatY, offsetX, offsetY)
+// repeatX(reps, offset)
+// repeatY(reps, offset)
+// kaleid(nsides)
+// scroll(scrollX, scrollY, speedX, speedY)
+// scrollX(scrollX, speed)
+// scrollY(scrollY, speed)
+
+// COLOR
+
+// posterize(bins, gamma)
+// shift(r, g, b, a)
+// invertamount)
+// contrast(amount)
+// brigthness(amount)
+// luma(threshold, tolerance)
+// thresh(threshold, tolerance)
+// color(r, g, b, a)
+// saturate(amount)
+// hue(hue)
+// colorama(amount)
+// sum(scale)
+
+//BLEND
+// add(tex, amount) shape().add(shape(4)
+// sub(tex, amount) osc().sub(osc(6))
+// layer(tex) solid(1,0,0,1).layer(shape(4)
+// blend(tex, amount) shape().add(shape(4), [0, 0.25, 5])
+// mult(tex, amount) osc(10).mult(osc(5))
+// diff(tex) osc(10).diff(osc(3))
+// mask (texture) gradient(5).mask(osc(10))
+
+//MODULATE
+// modulate(tex, amount) voronoi().modulate(osc(10))
+// modulateRepeat(tex, repeatX, repeatY, offsetX, offsetY)
+// modulateRepeatX(tex, reps, offset)
+// modulateRepeatY(tex, reps, offset)
+// modulateKaleid(tex, nsides)
+// modulateScrollX(tex, scrollx, speed)
+// modulateScrollY(tex, scrolly, speed)
+// modulateScale(tex, multiple, offset)
+// modulatePixelate(tex, multiple, offset)
+// modulatePixelate(tex, multiple, offset)
+// modulateRotate(tex, multiple, offset)
+// modulateRotate(tex, amount)
+
+
+
+
+
+
+
+
+
+bpm = 
+
+
+osc(5).color(8, 7, 1, 4).out(o0)
+
+
+noise(1).modulateRotate(o3,4).pixelate().scrollX(0,-1).out(o1)
+
+
+osc(6).modulatePixelate(o0, 5).out(o2)
+
+
+src(o0).modulateKaleid(o2,1).diff(o1, 0.6).blend(o2, 0.6).out(o3)
+
+// src(o1).blend(o1, 0.1).blend(o2, 0.1).diff(o2).out(o3)
+
+
+render()

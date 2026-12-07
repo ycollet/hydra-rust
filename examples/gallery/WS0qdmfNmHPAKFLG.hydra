@@ -1,0 +1,2 @@
+osc(30,0.1,2).thresh(0.5,0.01).kaleid(100).mult(osc(30,0.1,2).kaleid(100)).out(o3)
+src(o3).colorama(-0.2).modulate(src(o3).colorama(-0.2).thresh(0.5,0.01).mult(src(o3))).out()

@@ -1,0 +1,8 @@
+
+ 
+shape(4).repeat(5, 5, [0, 0.5].fast(2), [0, 0.5].fast(5)).modulateScrollX(noise().pixelate())
+.mult(shape(4).repeat(15, 15, [0, 0.5].fast(3), [0, 0.5].fast(1))
+     .color(1,0,0)
+     )
+.diff(noise(5, 0.1).pixelate().thresh(0.2).color(1,0,[1,2].smooth()))
+.out() 

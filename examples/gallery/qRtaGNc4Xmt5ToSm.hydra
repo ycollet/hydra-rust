@@ -1,0 +1,58 @@
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-cond.js")
+
+
+
+
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-noise.js")
+
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-color.js")
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-color.js")
+
+s0.initVideo("https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExdGhhaGRhYjNsa252a2Rud3VpcDl2Ym42OHBuc2FvY2RkbmhnaWhvdSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/kjEu4fOmN8G7GfN6wq/giphy.mp4")
+
+
+
+speed=1
+
+
+
+src(s0)
+//.diff(solid(0,1,0)).mult(gradient())
+.ifeven(src(s0).modulateScale(osc(10,2)).repeat().kaleid([4,2,0.5].fast(2)), // alternate branch, only when condidition is met
+         () => time*5) // change value for time* here to fit the beat // make smaller in contrast to 2nd evenif
+
+
+
+//.ifeven(src(s0).repeat([6,2].smooth(.9).fast(2)).kaleid([3,4,2].smooth(.2)), // alternate branch, only when condidition is met
+//        () => time*9) // change time here to fit the beat / can make faster for craziness
+
+.contrast(1.1)
+
+//.invert([0,1].fast(20)) // strobe
+
+//.invert()// nice
+
+
+
+ // .modulateScrollX(osc(10),0.5,0) // for dynamic
+
+
+
+
+	.out(o0)
+render(o0) 
+
+// when you started - change value in time* in .ifeven() to fit beat there
+// activate .diff() for a bit
+// then activate modulateScroll() for a while
+// then deactivemodulate scroll and activate second evenif (2 lines) - good with .diff() activated
+// then play with time - make faster on drops + strobe activate (invert())
+
+
+
+

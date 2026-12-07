@@ -1,0 +1,26 @@
+s0.initCam()
+synth = () => osc(10, 1 / 8, 300)
+	.luma()
+
+function convert(geo) {
+	if (geo === "x0") {
+		return "st.x+st.x";
+	} else if (geo === "x1") {
+		return "st.x*st.x";
+	} else if (geo === "y0") {
+		return "st.y+st.y";
+	} else if (geo === "y1") {
+		return "st.y*st.y";
+	} else if (geo === "z0") {
+		return "st.x+st.y";
+	} else if (geo === "z1") {
+		return "st.x*st.y";
+	};
+};
+
+synth()
+	.rotate(convert("x0"))
+	.diff(synth()
+		.kaleid(99))
+	.scale(convert("y0"), 1 / 2)
+	.out()

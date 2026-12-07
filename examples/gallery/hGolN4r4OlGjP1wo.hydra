@@ -1,0 +1,4 @@
+//
+a = "https://upload.wikimedia.org/wikipedia/commons/5/5f/Catania_-_Chiesa_della_Badia_di_Sant%27Agata_-_panoramio_%281%29.jpg"
+s0.initImage(a)
+src(s0).modulate(noise(4, 0.2), 0.05).out()

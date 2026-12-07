@@ -1,0 +1,3 @@
+voronoi(15,0.1,5).color(0,2,1).modulatePixelate(noise(40,0.1),100).kaleid(8).rotate(10,0.02).out(o0)  // DMT HORRORTRIP + 3 TEQUILA
+//DMT HORRORTRIP + 3 TEQUILA by: k0ba.eth / @k0ba_eth
+

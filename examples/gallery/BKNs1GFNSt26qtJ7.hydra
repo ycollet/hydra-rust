@@ -1,0 +1,51 @@
+
+let c = document.createElement("canvas");
+let ctx = c.getContext("2d");
+
+c.width = 2000;
+c.height = 200;
+
+ctx.fillStyle = "white";
+ctx.font = "bold 75px Arial";
+ctx.fillText("IA CHINA ANALIZA DATOS DE VOTANTES CHILENOS   ", 80, 120);
+
+s0.init({ src: c });
+
+s1.initImage("https://imgs.search.brave.com/lqr_78uKo2D5nq2yixbgrqYjb6iVOLiR5u3bc_JaBIw/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9lbGVt/ZW50cy1yZXNpemVk/LmVudmF0b3VzZXJj/b250ZW50LmNvbS9l/bGVtZW50cy12aWRl/by1jb3Zlci1pbWFn/ZXMvYzY1Mjc2OWMt/MWEzMS00NDZkLThj/YjktOTc1NWJkZjcx/NDgyL3ZpZGVvX3By/ZXZpZXcvdmlkZW9f/cHJldmlld18wMDAw/LmpwZz93PTUwMCZj/Zl9maXQ9Y292ZXIm/cT04NSZmb3JtYXQ9/YXV0byZzPTZlYzU2/Y2JmZTE4Y2Q0OTgw/ZjExYjBkZGVlZWU5/ZGVmMTgxZWNmYzhm/ODRhMmQ4ZDM2ODMz/ZTVkOWExMWFmZWM");
+
+let gradient = () =>
+  osc(50, 0.1, 1)
+    .color(0.1, 0.2, 1)
+    .blend(
+      osc(20, 0.1, 0.5)
+        .color(1, 0, 0),
+      0.4
+    )
+    .blend(
+      solid(0, 0, 0),
+      0.3
+    )
+    .modulate(noise(3, 0.2));
+
+gradient()
+  .rotate(0.1, 0.2)
+  .modulate(noise(4, 0.3))
+  .out(o0);
+
+src(o0)
+  .layer(
+    src(s1)
+      .scale(0.5)
+      .scroll(0.3, 0.2)
+      .blend(o0, 0.6)
+  )
+  .layer(
+    src(s0)
+      .scale(0.5)
+      .scrollX(({time}) => -time * 0.1)
+      .color(1, 1, 1, ({time}) => (Math.sin(time * 5) * 0.3 + 0.7))
+      .scrollY(0.30)
+  )
+  .out(o0);
+
+render(o0);

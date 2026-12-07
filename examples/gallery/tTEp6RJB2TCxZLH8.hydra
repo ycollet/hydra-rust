@@ -1,0 +1,10 @@
+// by Rodrigo Velasco
+// https://yecto.github.io/
+
+
+
+osc(15, 0.1, 0).color(3, 2, 4)
+.mult(osc(50, 0.01, 0)).repeat(0.5,55 ).rotate().modulate(o1)
+.scale(1, () =>  (a.fft[0]*3+ 4)).diff(o1).out(o0)
+osc(33, 0.2, 0).color(7, 4, 5).mult(osc(40)).modulateRotate(o0, 0.4)
+.rotate(0.5).out(o1)

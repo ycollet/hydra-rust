@@ -1,0 +1,6 @@
+osc(10)
+  .color(1.,1.1,1.2)
+  .rotate(0.15, .3)
+  .modulate(osc(10).rotate(10).add(o0, 10.1))
+  .add(osc(0,0.01,1).color(0.0,0.8,1))
+  .out()

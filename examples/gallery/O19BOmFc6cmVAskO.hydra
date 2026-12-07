@@ -1,0 +1,36 @@
+baseline = () => gradient(1);
+
+synth = (channel = "a", rate = 1) => {
+	let src = baseline();
+	switch (channel) {
+		case "r":
+			src = src.r(rate);
+			break;
+		case "g":
+			src = src.g(rate);
+			break;
+		case "b":
+			src = src.b(rate);
+			break;
+		case "a":
+			src = src.a(rate);
+			break;
+		default:
+			src = src.a(rate);
+	}
+	return src.diff(baseline())
+		.scale(0.1)
+		.invert();
+}
+
+diff = (elem1 = "a", rate1 = 1, elem2 = "b", rate2 = 1) => synth(elem1, rate1)
+	.diff(synth(elem2, rate2))
+	.invert();
+
+solid()
+	.diff(diff("r", 1, "g", 1)
+		.rotate(1, 1))
+	.diff(diff("b", 1, "a", 1)
+		.rotate(-1, -1))
+	.invert()
+	.out();

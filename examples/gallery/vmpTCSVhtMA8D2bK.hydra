@@ -1,0 +1,6 @@
+
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc().rotate(1,1)
+.diff(o0).modulateRotate(o0).diff(voronoi()).colorama(0.01).mask(osc()).repeat(10,10).add(o0).diff(osc())
+.color(1.5,7,5).kaleid(100).diff(o0).invert().modulateHue(noise()).add(o0).kaleid()
+.out(o0)

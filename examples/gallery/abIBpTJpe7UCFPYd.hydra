@@ -1,0 +1,8 @@
+
+// by lucas jaramillo 
+// follow picturebones on instagram for more
+voronoi(5,0.3,0.3).rotate( () => time%10 ).scale(.5).blend(osc(13,0.5,5))
+.blend(osc(25,.5,.1)).sub(osc(15,.5,1.5,[-15,-.5,-1.5].fast(0.25))).kaleid(10).add(osc(300,.1,10))
+
+
+  .out()

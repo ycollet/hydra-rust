@@ -1,0 +1,2 @@
+s0.initImage('https://i.ibb.co/LdnQNgY/Cat.png')
+src(s0).scrollX(0,0.1).kaleid(4).invert(1).scale(1).add(shape().scrollY(0,-0.1)).color(2,.1,2).kaleid().scrollY(0.5).out(o0)

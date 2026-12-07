@@ -1,0 +1,7 @@
+s0.initImage("https://i.imgur.com/U0CbfOT.jpg")
+
+src(s0)
+  .scale(1.2)       // agranda un poco la imagen
+  .rotate(0.1, 0.05)// rotación suave
+  .posterize(3)     // efecto de posterización
+  .out()

@@ -1,0 +1,8 @@
+//ANA G 
+solid(1,0,2).layer(
+  osc(50)
+  .sub(osc(520).modulateScale(osc(501), 15).modulateRotate(osc(550).brightness(70),14))
+  .luma(0,0.5)
+  .mult(osc(300,50,500)))
+  .modulate(noise(3,0.01))
+  .out()

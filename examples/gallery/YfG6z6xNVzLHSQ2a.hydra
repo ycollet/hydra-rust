@@ -1,0 +1,8 @@
+gradient(9,9,9)
+  .rotate(20,10)
+  .scale(7.8,5)
+  .kaleid(6)
+  .pixelate(8,9)
+  .diff(osc(1,1,1)).kaleid(2).rotate(8,10.8)
+  .mask(voronoi(1,8,2)).scroll(19)
+.out()

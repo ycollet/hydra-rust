@@ -1,0 +1,3 @@
+osc(15, 0.4, () => (a.fft[0]*4))
+  .modulateKaleid(osc(15).kaleid(1000),4)
+  .out(o0)

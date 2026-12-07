@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+
+osc(50, 0.01, 1.4).blend(gradient([1,2,4])).diff(osc(25,-.02,.5).rotate(0,.1).kaleid(50)).mult(osc(1,.5,4)).out(o0)
+

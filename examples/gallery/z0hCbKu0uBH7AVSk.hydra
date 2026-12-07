@@ -1,0 +1,19 @@
+//"Tango electrónico"
+//by n4w1  
+//IG: @n.a.w.i.t.o
+
+
+
+osc(50,-.1,.3).diff(osc(25,-.2,.1).rotate(4/2))
+
+.modulateScale(osc(3).rotate(7))
+.color(1,2.5,3.9)
+.modulate(o0,.04)
+.invert().brightness(.1)
+.modulateScale(osc(.1),-.5)
+.posterize(20,0.5)
+
+
+
+
+  .out()

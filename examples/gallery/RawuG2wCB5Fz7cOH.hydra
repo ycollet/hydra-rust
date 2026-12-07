@@ -1,0 +1,15 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(19, 0.521)
+	.mult(osc(22, 0.01, 0.9))
+	.color(0.9, 0.01, 0.008, 0.5)
+	.repeat(2, 20)
+	.rotate(0, 0.15)
+	.modulate(o1)
+	.diff(o1)
+	.out();
+osc(20, 0.2, 0.384)
+	.color(2, 0.258, 0.1)
+	.mult(osc(50))
+	.modulateRotate(o0, 0.2)
+	.rotate(0.2)
+	.out(o1);

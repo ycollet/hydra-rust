@@ -1,0 +1,5 @@
+
+
+await loadScript("https://cdn.jsdelivr.net/gh/ritchse/hydra-antlia/antlia-colors.js")
+
+solid(...lime).out()

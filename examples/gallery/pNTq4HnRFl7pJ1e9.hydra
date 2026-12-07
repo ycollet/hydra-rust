@@ -1,0 +1,8 @@
+// giacomo's camera and sound test
+
+s0.initCam()
+src(s0)
+  .saturate(5)
+  .modulate(o0,  0.2 )
+  .modulate(noise(3), () => a.fft[0] + 0.4 * Math.sin(0.9))
+ .out(o0)

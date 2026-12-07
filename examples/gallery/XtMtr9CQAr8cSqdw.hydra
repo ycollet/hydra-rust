@@ -1,0 +1,25 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+//SARA
+
+
+/// add()
+// diff()
+// blend()
+
+
+s0.initCam()
+
+a.show()
+
+//src(s0).colorama(()=>a.fft[0]).modulate(o0,0.5).out()
+
+osc(8,1,1.5).modulatePixelate(noise(25,2,80)).out()
+
+//noise(2,5).modulate(osc(4),2).out()
+
+//shape([3,8,5,1,10].fast(90),0.2,0.6).out()
+
+hush()

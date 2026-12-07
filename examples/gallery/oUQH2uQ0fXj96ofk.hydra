@@ -1,0 +1,10 @@
+
+  a.show()
+s0.initCam(0)
+src(s0).modulate(o3,0.1,0.1,0.1).saturate(5).out(o0)
+ noise(() => a.fft[1] *6.8).modulateScale(voronoi(2.2,2.3)).colorama(0.5,0.7,9).out(o1)
+s2.initScreen()
+src(s2).saturate(4).contrast(2,3).out(o2)
+src(o0).add(src(o1)).add(src(o2)).out(o3)
+
+render(o3)

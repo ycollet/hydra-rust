@@ -1,0 +1,25 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//CNDSD
+//http://malitzincortes.net/
+//ameba
+
+osc(15, 0.01, 0.1).mult(osc(1, -0.1).modulate(osc(2).rotate(4,1), 20))
+.color(0,2.4,5)
+.saturate(0.4)
+.luma(1,0.1, (6, ()=> 1 + a.fft[3]))
+.scale(0.7, ()=> 0.7 + a.fft[3])
+.diff(o0)// o0
+.out(o0)// o1
+
+
+s0.initCam() // inicializa la cámara
+src(s0)
+  .scale(1.2) // aumenta ligeramente el tamaño
+  .rotate(0.1, () => Math.sin(time) * 0.02) // rota suavemente
+  .modulate(osc(10, 0.05, 0.8), 0.3) // añade oscilación como distorsión
+  .modulate(noise(3, 0.1), 0.3) // añade ruido para más textura
+  .blend(o0, 0.7) // mezcla con la señal anterior para efecto de retroalimentación
+  .color(1.2, 0.8, 1.5) // cambia los colores para un tono más vibrante
+  .contrast(1.1) // aumenta el contraste
+  .brightness(0.1) // ajusta la luminosidad
+  .out(o0) // muestra la salida

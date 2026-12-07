@@ -1,0 +1,12 @@
+shape(() => Math.sin(time)+1*2)
+.repeatX(3)
+.repeatY(()=>Math.sin(time)*5)
+.scale(() => Math.PI/4)
+.blend(src(o0).color(1,0,0))
+.modulate(osc(20, 0,.4))
+.kaleid(2)
+.luma()
+.color(2,0,0)
+ .out(o0)
+
+render(o0)

@@ -1,0 +1,5 @@
+// i wanna do this for a living
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by MOIKAL
+// https://soundcloud.com/michael-routhieaux-661472088?scrlybrkr=4fb3af85
+osc().rotate(.01,1).colorama(1.01).modulate(voronoi(20)).colorama(3).colorama(1.01).kaleid().out()

@@ -1,0 +1,8 @@
+
+// by joaomanuel
+// instagram.com/joaomanuelmatos
+ 
+osc(3,.8).modulate(noise(2),.22).diff(o2)
+  	.modulateScrollY(osc(8).modulate(osc().rotate(),.11))
+	.scale(.12).color(2.99,8.014,1)
+  	.out()

@@ -1,0 +1,23 @@
+vid = document.createElement('video');
+vid.crossOrigin = 'anonymous';
+vid.autoplay = true;
+vid.loop = true;
+vid.src = 'https://media.giphy.com/media/JYqaN3o8lQanm/giphy.mp4'
+
+s1.init({src: vid});
+
+src(s1)
+
+  .out(o0)
+
+
+speed=0.8
+osc(4,0.7,90)
+.repeat(4)
+.modulateKaleid(o0,[Math.random([2,9])],0.5). modulateRotate(o0,0.7,[9,6,3,4,7,6]).add(voronoi(30).modulateScale(src(o0),9))
+.mult(voronoi(()=>a.fft(),0.7,7))
+  .out(o1)
+
+src(o0).diff(o1)
+.out(o2)
+render(o2)

@@ -1,0 +1,6 @@
+osc(10, 0.1, 1.5)
+  .kaleid(5)
+  .rotate(0.3)
+  .out()
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

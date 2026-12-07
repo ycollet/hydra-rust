@@ -1,0 +1,6 @@
+
+noise(10, 6.10).out(o0)
+osc(3).sub(osc(9)).out(o0)
+src(o0).modulate(noise(5),0.1009).blend(shape(2),0.101).out(o0)
+
+

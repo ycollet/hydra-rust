@@ -1,0 +1,22 @@
+// ¿Jugamos a las caras?
+// febrero 2024
+// ionsolo
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/3/3f/Playing_face_by_Rasheedhrasheed.jpg")
+myNoise = noise(1,.2)
+myOsc = osc(20,.1,1)
+  	.luma(.1)
+	.modulate(s0,.6)
+  	.modulateRotate(myNoise,3)
+
+
+
+
+
+
+
+
+
+
+
+myOsc.out(o1)
+render(o1)

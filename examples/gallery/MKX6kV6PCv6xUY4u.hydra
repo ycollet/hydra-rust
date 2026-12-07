@@ -1,0 +1,10 @@
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-wrap.js")
+
+hydraWrap.setMirror()
+
+src(o0)
+	.layer(osc().rotate().mask(shape(4,3,0)))
+	.scale(.5)
+	.blend(noise(),.2)
+	.out()

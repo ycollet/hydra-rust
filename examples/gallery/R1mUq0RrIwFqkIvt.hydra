@@ -1,0 +1,12 @@
+
+
+
+
+
+// wobble tooth
+shape(3).repeat(3,3)
+  .modulate(noise(.2))
+  .rotate(() => time / 50)
+  .pixelate(10000)
+  .out()
+

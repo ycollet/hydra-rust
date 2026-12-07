@@ -1,0 +1,34 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Cellular & Blobular
+// by Mahalia H-R
+// IG: mm_hr_
+// http://zachkrall.online/
+
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+hydraText.font = "sans-serif"
+hydraText.lineWidth = "10%"
+str = " Los Destellos "
+
+
+
+speed = 0.3
+
+shape(20,0.2,0.3)
+  .color(() => a.fft[0] * 1, () => a.fft[1] * 2, () => a.fft[2] * 2)
+
+  .scale(() => Math.sin(time)+1*2)
+	.diff(strokeText(str) .scale(.7, () => a.fft[0] * 0.1 + 1.1).modulateScale(noise(2,1), .9))
+
+  .repeat(() => Math.sin(time)*10)
+  .modulateRotate(o0)
+
+  .scale(() => Math.sin(time)+1 *1.5)
+	.diff(strokeText(str) .scale(0.7, () => a.fft[0] * 0.1 + 1.1).modulateScale(noise(2,1), .9))
+
+  .modulate(noise(2,2))
+  .rotate(1, .2)
+   .invert(2.4)
+.out(o0)
+

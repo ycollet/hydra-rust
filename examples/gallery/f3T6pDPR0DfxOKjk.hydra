@@ -1,0 +1,20 @@
+
+//instagram.com/dnlsmm.studio
+
+A = window.innerHeight/window.innerWidth
+
+
+noise(2,.1)
+.diff(noise(1,.05)) 
+.scrollY(0,.02)
+  .layer(shape(300,.3,2).luma().scrollX(()=>Math.sin(time/1.5)))
+.colorama(10)
+.thresh()
+//.mult(solid(1,0,0))
+//.add((shape(300,.3,2).luma(.9).color(.2,0,.7).scrollX(()=>Math.sin(time/1.5))))
+.add(shape(300,.35).color(1,1,1).luma().scrollX(()=>Math.sin(time/1.5)).scrollX(()=>Math.sin(time/1.5)/-7).scrollY(.15))
+//.blend(noise(200,2),.05)
+.scale(1,A,1)
+.out()
+
+//hush()

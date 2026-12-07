@@ -1,0 +1,14 @@
+(async() => {
+    //floop
+solid(1, 0 , 0).luma(0.2, 1).mult(noise())
+
+  .blend(voronoi(10,0.3,0.1)
+         .thresh(.5, .4)
+         .diff(gradient([1,4,1,5]))
+         .mask(shape(4, 0.5).scale(1))
+         .rotate(15, 1)
+         .modulateRepeat(osc(10), 3.0, 3.0, 0.5, 0.5)
+         .kaleid(5)
+        ) 
+	.out(o0)
+})().catch(err=>log(err.message,"log-error"))

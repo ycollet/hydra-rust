@@ -1,0 +1,1 @@
+solid(.9,.3,.99).add(shape(2,.05).rotate(.1,.1)).modulate(osc(4)).add(shape(400).color(.7,.2,.1).scrollX(3,0.1).rotate(0.1,1).modulate(o0,.5).scrollY(1,.1)).kaleid(5).blend(o0,.95).colorama(0.0000001).out()

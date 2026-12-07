@@ -1,0 +1,5 @@
+shape(4)
+	.repeat("st.x+st.x", "st.y+st.y", () => Math.sin(time), () => Math.cos(time))
+	.scale("st.x", "st.y")
+	.rotate(() => Math.sin(time / window.innerWidth), () => Math.cos(time / window.innerHeight))
+	.out()

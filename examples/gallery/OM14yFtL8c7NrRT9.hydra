@@ -1,0 +1,61 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+function flash(q, r) {
+	return src(o0)
+		.posterize(q, q)
+		.shift()
+		.colorama([0, r].smooth()
+			.fast(1 / r));
+}
+
+function delta(s, t) {
+	spectrum = (t) => solid("st.x", "st.y", () => Math.sin(time * t));
+	return gradient(s)
+		.diff(spectrum(t));
+};
+
+function modulator(name0, u, name1, v) {
+	func0 = (u) => name0(time / u);
+	func1 = (v) => name1(time / v);
+	return () => func0(u) * func1(v);
+};
+
+function hsb(a, b, c, d, e) {
+	return src(o0)
+		.hue(() => Math.sin(time / a), () => Math.cos(time / b), () => Math.tan(time / c))
+		.saturate([0, d].smooth()
+			.fast(1 / d))
+		.brightness([-e, e].smooth()
+			.fast(1 / e, 2));
+};
+
+function rgba(f, g, h, i) {
+	return src(o0)
+		.r([0, f].smooth()
+			.fast(1 / f))
+		.g([0, g].smooth()
+			.fast(1 / g))
+		.b([0, h].smooth()
+			.fast(1 / h))
+		.a([0, i].smooth()
+			.fast(1 / i));
+};
+flash(2, Math.PI)
+	.diff(
+		osc(1, 2, 300)
+		.diff(delta(modulator(Math.sin, 2, Math.tan, 4), 1))
+		.scale(.1)
+	)
+	.modulatePixelate(src(o0)
+		.diff(delta(2, 2))
+		.thresh(), modulator(Math.cos, 8, Math.sqrt, 4), modulator(Math.cbrt, 8, Math.sin, 4))
+	.modulateScale(osc(Math.PI + Math.E)
+		.shift(modulator(Math.sin, 4, Math.cos, 4))
+		.colorama(modulator(Math.log, 8, Math.cos, 4)))
+	.layer(shape(4, 0, 1)
+		.rotate(.1, .1)
+		.sub(osc(60, 1 / 8, 300)
+			.diff(hsb(10, 10, 10, 10, 1))
+			.mask(voronoi()
+				.diff(rgba(Math.PI, Math.E, 2, 3))))
+		.blend(o0, 9 / 10))
+	.out()

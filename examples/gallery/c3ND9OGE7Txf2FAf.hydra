@@ -1,0 +1,16 @@
+// VERSIÓN 2: ESTRELLAS 8 PUNTAS
+shape(8, 0.3, 0.5)
+	.color([0.8, 1.5].smooth(), [0.1, 0.8].smooth()
+		.fast(0.272), [0.3, 1.2].smooth())
+	.scale(() => 0.4 + a.fft[1] * 2.5)
+	.out(o0);
+src(o0)
+	.modulate(src(o0)
+		.diff(src(o0)
+			.repeat([-2, 4].smooth())))
+	.out(o1);
+src(o1)
+	.diff(src(o1)
+		.scale(.8))
+	.out(o2);
+render(o2);

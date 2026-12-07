@@ -1,0 +1,5 @@
+(async() => {
+    osc(150).modulate(shape(4,.6).repeat(4,4).scrollX(1,-.1),1).mult(noise(8,1).blend(o0,.6).modulateScale(o0,.5).contrast(1.2),.75).modulate(shape(4,.6).repeat(4,4).scrollX(1,-.1),.9).colorama(-0.0001).out(o0)
+src(o0).colorama(3.666).layer(src(o0).luma(0.08)).layer(src(o0).colorama(2.33).hue(0.1).luma(0.58).hue(0.1)).blend(o1,.2).modulate(noise(5,.1),.01).modulateScale(o1,-0.05).contrast(1).layer(src(o0).luma(0.9).kaleid(2)).hue([0,0.4,0.8,0.2].smooth(0.3)).luma([0.5,0.1]).blend(o1,[0,0.9].fast(.5).smooth(0.5)).modulateScale(o1,[0,-0.01,0,0.01].fast(1).smooth(0.1)).saturate([1,1.25].fast(1).smooth(0.1)).out(o1)
+render(o1)
+})().catch(err=>log(err.message,"log-error"))

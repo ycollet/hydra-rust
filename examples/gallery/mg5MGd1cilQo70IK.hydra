@@ -1,0 +1,31 @@
+//glsl injection
+//ritchse
+
+setResolution(1080/2,1080/2)
+canvas = document.  getElementsByTagName('canvas')[0]
+canvas.style['imageRendering'] = 'auto'
+canvas.style['width'] = '540px'
+canvas.style['height'] = '540px'
+canvas.parentElement .style['text-align'] = 'right'
+
+src(o0)
+	.scale(1.02)
+	.scrollX("-sign(st.x-0.5)*0.01")
+	.rotate("sin(st.x*(-st.y*2.))*0.1")
+	.modulate(o0,"(st.x*0.05)-(sin(st.y*16.)*0.04)")
+	.layer(noise(5,2).mask(shape(64,.5)).contrast().luma(.2).color(1,0,.5))
+	.out()
+
+solid(1).diff(noise(5,0.2).thresh(0))
+	.hue("0.85+mod(st.x-st.y*sin(st.y*8.+time),0.3)")
+	.out(o1)
+
+noise("16.-(distance(st,vec2(0.5))*16.)",1.5)
+	.brightness("fract(-st.x*5.)")
+	.modulateScale(o2,.4)
+	.out(o2)
+
+render(o0)
+
+
+

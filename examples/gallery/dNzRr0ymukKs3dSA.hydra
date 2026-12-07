@@ -1,0 +1,6 @@
+osc(20, .2, 1)
+	.repeat(3, 2)
+	.invert(10)
+	.color(1, .2, .2)
+	.modulate(s0)
+	.out()

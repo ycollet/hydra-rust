@@ -1,0 +1,21 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Gelombang warna berulang dan berputar
+// Lapisan 1: Osilator dasar dengan rotasi dan warna
+// Osilator dasar
+o0 = osc(20, 0.1, 0.8)
+  .rotate(() => time * 0.05)
+  .color(0.9, 0.2, 0.5);
+
+// Osilator modulator yang bergerak cepat
+o1 = osc(5, 0.05, 0)
+  .pixelate(30, 30)
+  .modulate(noise(2, 0.1)); // Osilator ini sendiri dimodulasi oleh noise
+
+// Modulasi utama: o0 dimodulasi oleh o1. Lalu hasilnya dimodulasi lagi!
+o0.modulate(o1, 0.3)
+  .modulate(
+    osc(3, 0.02, 0.9) // Modulator ketiga untuk efek berdenyut
+      .scale(() => 0.5 + Math.sin(time * 0.2) * 0.2),
+    0.1
+  )
+  .out();

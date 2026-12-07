@@ -1,0 +1,15 @@
+// by Roni Fialkow @wrongg
+
+s0.initCam()
+src(s0).invert().out(o1)
+
+noise(8.437, 0.0517, 277)
+	.mask(shape(1))
+	.colorama(.5)
+	.modulateScale(o0)
+.mult(src(o1).scale(2),2)
+.modulateRotate(voronoi(100000),.9)
+	.modulatePixelate(o0,50000)
+	.modulateScale(o0, 1.844)
+.modulateHue(src(o0).scale(1.1),.1)
+	.out(o0);

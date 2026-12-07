@@ -1,0 +1,10 @@
+
+s0.initVideo("https://media.giphy.com/media/nIlgTxY29wJuU/giphy.mp4")
+
+src(s0).out(o1)
+osc(30, 0.01, 0)
+  .repeat(2,2).scrollY(0,0.1).modulate(o1, 0).blend(o1,1).modulatePixelate(o1,1,10)
+  
+  .add(src(s0).repeat([3,1],1))
+  
+  .out(o0)

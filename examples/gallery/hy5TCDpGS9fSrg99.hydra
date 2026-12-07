@@ -1,0 +1,32 @@
+//Entropic Cloudscape
+//@Vak.ancy
+//9.2.25
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/9/94/Cirrus_clouds_mar08.jpg")
+
+voronoi(.9, .6, 1)
+	.modulate(osc())
+	.out(o0)
+
+osc(45, .05, 1.9)
+	.sub(osc(22.5, .05))
+	.mult(o0)
+	.sub(src(o1)
+		.scroll(0, .25))
+	.add(o0)
+	.mult(src(s0)
+		.scroll(() => Math.sin(time)/4 * mouse.y / height, () => Math.sin(time)/4 * mouse.x / width)
+		.thresh()
+		.luma()
+		.kaleid(2))
+	.add(src(o1)
+		.scale(.99))
+	.mask(shape(6, .25, .1)
+
+		.scroll(() => mouse.x / width + -.5, () => mouse.y / height + -.5)
+		.modulateScale(src(s0)
+			.rotate(0, .15)))
+	.diff(src(o1)
+		.scale(1.001))
+	.out(o1)
+
+render(o1)

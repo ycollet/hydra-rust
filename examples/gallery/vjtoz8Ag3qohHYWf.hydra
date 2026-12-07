@@ -1,0 +1,6 @@
+// TIME
+// e_e // eerie_ear // @sebzabs
+osc((time/16) * 1, (time/1000) * 0.2  )
+	.mult(osc((time/8) * 1, (time/1006) * 0.2  ).rotate(1.57))
+		.modulate((shape(106,0.9,0.05)))
+.out()

@@ -1,0 +1,3 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/ // @microesfera@mastodon.social
+
+solid(0.5,0.7,0.10).layer(osc(31.4,0).thresh(0.5).luma().modulate(osc(0.5,4,1).rotate(5),0.2).color(0,0,0)).layer(osc(39.5,0).thresh(0.5).luma().modulate(osc(4,1).rotate(1),0.1)).out()

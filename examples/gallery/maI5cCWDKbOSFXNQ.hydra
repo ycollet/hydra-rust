@@ -1,0 +1,33 @@
+// Thunder and Rain by Meta is Dope 
+shape([4, 5, 6].fast(0.1).smooth(1), 0.000001, [0.1, 0.6].smooth(1)) // Smoother cloud shapes
+  .color(0.2, 0.4, 0.3)
+  .scrollX(() => Math.sin(time * 0.5) * 0.1) // Vertical rain movement with increased frequency
+  .add(
+    shape([4, 5, 6].fast(0.1).smooth(1), 0.000001, [0.1, 0.6, 0.3, 0.2].smooth(1))
+      .color(0.6, 0.2, 0.5)
+      .scrollY(() => Math.sin(time * 0.7) * 0.3) // Cloud effect with dynamic vertical scrolling
+      .scrollX(() => Math.sin(time * 0.33) * 0.2) // Horizontal cloud movement
+  )
+  .add(
+    shape([4, 5, 6].fast(0.1).smooth(1), 0.000001, [0.1, 0.6, 0.2].smooth(1))
+      .color(0.2, 0.4, 0.6)
+      .scrollY(() => Math.sin(time * 0.6) * 0.35) // Cloud effect with dynamic vertical scrolling
+      .scrollX(() => Math.sin(time * 0.41) * -0.1) // Reverse horizontal cloud movement
+  )
+  .add(
+    src(o0)
+      .shift(() => Math.sin(time * 0.2) * 0.001, () => Math.sin(time * 0.2) * 0.01, 0.001)
+      .scrollX([0.05, -0.05].fast(0.1).smooth(1))
+      .scale(
+        [1.05, 0.9].fast(0.3).smooth(1),
+        [1.05, 0.9, 1].fast(0.29).smooth(1)
+      )
+      .saturate(2) // Increase saturation for more vivid colors
+      .colorama(0.3) // Colorama effect for additional color variation
+      .scrollY(() => Math.sin(time * 0.4) * 0.1) // Wavy distortion effect
+    , 0.85
+  )
+  .modulate(voronoi(15, 2, 2)) // Adjusted voronoi modulation
+  .out();
+
+

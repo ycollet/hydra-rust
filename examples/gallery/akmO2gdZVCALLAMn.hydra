@@ -1,0 +1,26 @@
+(async() => {
+    // "eye of the beholder"
+// Alexandre Rangel
+// www.alexandrerangel.art.br/hydra.html
+
+osc()
+	.diff(noise())
+	.add(gradient(0.2))
+
+	.rotate(({ time }) => (time * Math.PI) / 50)
+
+	.modulateScale(
+		shape(({ time }) => time / Math.PI),
+		0,
+		0.2
+	)
+	.modulateKaleid(shape(({ time }) => time / Math.PI))
+	.add(shape(55, 0.4, 0.4))
+	.diff(osc())
+	.pixelate(50, 50)
+.scale(({ time }) => 0.1)
+.hue(0.3,0.4)
+
+	.out(o0)
+
+})().catch(err=>log(err.message,"log-error"))

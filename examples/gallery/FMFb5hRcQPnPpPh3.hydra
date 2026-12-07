@@ -1,0 +1,22 @@
+speed = 0.3
+src(o0)
+ .scale(1.05)
+  .scrollX([0.001, -0.001].smooth())
+  .scrollY(0.001)
+  .modulateRotate(osc(2,0).kaleid(50), 0.02)
+ .layer(
+  osc(50, 0.1, 1.5).kaleid(16)
+      .color(0.5, 0.8, 4) 
+      .brightness(-0.15) 
+      .mult(osc(10, 0.1, () => (Math.sin(time)*5)).saturate(3).kaleid(20)) 
+      .modulateScale(osc(4, 0.2), 0.5) 
+      .rotate(() => time * 5.000000002) 
+      .kaleid(12) 
+      .mask(shape(50, 0.1, 0.01).scale(0.5).invert()) 
+      .luma(0.00001) 
+      .color(2, 0.5, 5) 
+  )
+  
+  .saturate(1.2) 
+  .modulate(noise(2), 0.005) 
+  .out()

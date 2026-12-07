@@ -1,0 +1,61 @@
+
+ 
+ // FEEDBACKS -- PACO
+
+osskjdklasdjaskldjaklsdjklajsdklajskldja
+
+
+
+
+
+a.show()
+   
+//feed1
+    osc(10,0.5,3).mult(shape(4)).out()
+
+    src(o0).rotate(0.004).out()
+
+ //feed2
+noise(6,0.1,2)
+.mult(shape([3,4,90].fast(8)))
+.colorama([0.9,0.2,3,0.6])
+.scale(()=>a.fft[0]*6)
+//.diff(noise())
+.out(o1)
+
+src(o0)
+.modulate(o0,0.01)
+.blend(o1,0.2)
+.out()
+
+ //feed3
+
+osc(3,0.03,2)
+.mult(shape([3,4,90].fast(10)))
+.scale(()=>a.fft[0]*2)
+.out(o1)
+
+src(o0)
+.modulateHue(src(o0).scale(1.02),4)
+.layer(src(o1)
+.luma(0.1,1e-6))
+.out()
+
+// feed 4
+
+voronoi(2,0.03,2)
+.mult(shape(4))
+.out(o1)
+
+src(o0)
+.modulateHue(src(o0)
+.scale(1.02),3)
+.blend(o1,0.01)
+.colorama([0.003,-0.003])
+.out()
+
+
+ ///feed propio
+
+
+    hush()

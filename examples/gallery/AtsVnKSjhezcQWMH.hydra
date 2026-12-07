@@ -1,0 +1,6 @@
+noise(10, 0.1).
+color(3,6,9,).
+rotate(15,2).
+kaleid(3).
+out(o0)
+//Hebe Kim y Mili Lascorts :)

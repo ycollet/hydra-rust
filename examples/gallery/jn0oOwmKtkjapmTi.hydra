@@ -1,0 +1,59 @@
+// treeeeeeeee
+voronoi(500,10,1)
+.add(
+shape(3)
+  .rotate(Math.PI)
+  .scrollY(-0.1, 0)
+  .add(shape(3).rotate(3.14).scale(0.8))
+  .scrollY(-0.1, 0)
+  .add(shape(3).rotate(3.14).scale(0.6))
+  .scrollY(-0.1, 0)
+  .add(shape(3).rotate(3.14).scale(0.4))
+  .color(0, 0.7, 0)
+  .add(shape(3, 0.05).color(1, 1, 0).scrollY(0.1))
+  .add(
+    shape(3, 0.05)
+      .color(1, 1, 0)
+      .scrollY(-0.1)
+      .rotate(3.14)
+  )
+  .add(
+    shape(100, 0.035)
+      .color(1, 0, 0)
+      .scrollX(0.1)
+      .scrollY(-0.07)
+  )
+  .add(
+    shape(100, 0.035)
+      .color(0, 0, 1)
+      .scrollX(-0.1)
+      .scrollY(-0.07)
+  )
+  .add(
+    shape(100, 0.05)
+      .color(0, 0, 1)
+      .scrollX(0.15)
+      .scrollY(-0.19)
+  )
+  .add(
+    shape(100, 0.05)
+      .color(1, 0, 0)
+      .scrollX(-0.15)
+      .scrollY(-0.19)
+  )
+  .add(
+    shape(100, 0.07)
+      .color(1, 0, 0)
+      .scrollX(0.2)
+      .scrollY(-0.32)
+  )
+  .add(
+    shape(100, 0.07)
+      .color(0, 0, 1)
+      .scrollX(-0.2)
+      .scrollY(-0.32)
+  ))
+  .modulate(o1)
+  .out(o0);
+
+noise(2, 0.05).out(o1);

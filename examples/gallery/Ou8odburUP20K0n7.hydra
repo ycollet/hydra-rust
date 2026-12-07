@@ -1,0 +1,20 @@
+src(s0)
+
+.diff(noise(7,0.3).color(1,1,0).modulate(noise(3).color(0,1,1))
+      .posterize(10,1)
+
+    .scroll( () => -mouse.x / width,
+           () => -mouse.y / height
+            )
+       .scrollX(1,0.05)
+      .scrollY(1,0.05)
+      
+      .mask(shape(40,0.35,0.2).scale(1,1.2,1)))
+.modulateScale(src(o0))
+
+.scale(1.01)
+
+ //.diff(shape(4).scale(1,4,0.5))
+
+
+  .out() 

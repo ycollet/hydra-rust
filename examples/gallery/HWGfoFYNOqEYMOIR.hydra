@@ -1,0 +1,16 @@
+
+//Minneapolis en llamas
+//by Daniel Oropeza
+
+initImg(s0,'https://pbs.twimg.com/media/EZs-k7sWoAAd8Nk?format=jpg&name=medium')
+src(s0).correctScale(s0)
+	.out()
+src(s0).mask(src(s0).thresh(0.7, 0.1).invert()).contrast().scale(0.5)
+  .out()
+src(o0)
+.modulate(noise(7,0,0).rotate(Math.PI/9))
+.modulateScrollY(osc(8,0).thresh(.1 ,0).rotate(Math.PI/2),.3,.02)
+.modulateScale(osc(9,0.1).thresh(.5,0).rotate(Math.PI/2),1.5)
+.out(o1)
+
+render(o1);

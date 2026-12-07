@@ -1,0 +1,14 @@
+//Fusion Flow
+//@Vak.ancy
+
+osc(13,.15,.9)
+.kaleid(4)
+.modulateRotate(shape(4,.2,.7))
+.modulateRotate(shape(4,.1,.7))
+.modulateRotate(shape(4,.1,.5))
+.modulateRotate(shape(4,.1,.3))
+.rotate(() => time)
+.sub(src(o0).scale(.9))
+.modulateRotate(osc(15).kaleid(4).scale(() => Math.sin(time/3)+1.2))
+
+.out(o0)

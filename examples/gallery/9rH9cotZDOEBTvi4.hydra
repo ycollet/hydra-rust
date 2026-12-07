@@ -1,0 +1,16 @@
+//Cam II
+
+s0.initCam();
+
+src(s0)
+  .modulate(noise(2, 0.1))
+  .add(src(s0))
+  .invert(1)
+  .modulate(src(s0))
+  .color(4, 1, 4)
+  .invert(1)
+  .add(src(s0))
+  .invert(1.2)
+  .diff(src(s0))
+  .invert(1)
+  .out(o0);

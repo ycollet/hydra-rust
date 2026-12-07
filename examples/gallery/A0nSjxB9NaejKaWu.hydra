@@ -1,0 +1,14 @@
+imgEl = document.createElement('img');
+imgEl.crossOrigin = 'anonymous';
+imgEl.src = 'https://www-users.york.ac.uk/~tas509/cors/sheeps_eye.jpg'
+
+s0.init({src: imgEl});
+
+src(s0)
+  .modulate(osc(5))
+  .kaleid(3)
+  .repeat(2,2)
+  .kaleid(6)
+  
+  
+  .out()

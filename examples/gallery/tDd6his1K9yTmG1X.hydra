@@ -1,0 +1,22 @@
+// Basic animation example in the style of Holly Herndon
+
+// Initialize a canvas
+osc(10, 0.1, 0.8)
+  .modulate(noise(5))
+  .mult(osc(15))
+  .rotate(() => Math.sin(time * 0.1))
+  .out();
+
+// Add glitch effects
+voronoi(3, 0.5, 0.1)
+  .modulate(osc(10))
+  .scrollX(0.1)
+  .scrollY(() => Math.sin(time * 0.5) * 0.1)
+  .modulateRotate(osc(5, 0.1), 0.1)
+  .out();
+
+// Overlay text
+text("Holly Herndon", 0.2, 0.5)
+  .colorama(2)
+  .scale(2)
+  .out();

@@ -1,0 +1,12 @@
+//osc(5, 0.9, 0)
+noise(0.5, 0.3)
+	.color(10, 10, 10)
+	.colorama()
+	//.kaleid()
+	.pixelate(500)
+	.blend(osc(5, 0.8, 0.5))
+	.diff(osc(50, 0.2, 0.5))
+	//.pixelate(400)
+.out(o0)
+
+render(o0)

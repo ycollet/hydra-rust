@@ -1,0 +1,18 @@
+//villaso
+
+voronoi(6,0.3,0.5)
+.rotate(({time})=>(time%360)/2)
+.kaleid([40,70,20])
+.color([1,0],0.5,[0.5,1])
+.modulateRotate(osc([0.2,1],0.5,0)
+                .kaleid(50)
+              .scale(0.5),15,0)
+  .mult(osc(50,-0.1,8).kaleid(10))
+
+.blend(osc(20, 0.01, 1.1)
+	.kaleid(5)
+	.color(1,0.5,[0.39,0])
+	.rotate(0, 0.1)
+	.modulate(o0, ()=>a.fft[3]) //() => mouse.x * 0.0003)
+	.scale(1.01))
+  	.out(o0)

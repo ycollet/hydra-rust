@@ -1,0 +1,1 @@
+shape(3,[0,1].smooth(),[0,1].reverse().smooth()).mult(shape(4,[0,1].smooth(),[0,1].reverse().smooth())).rotate(1,1).add(o0,1).modulateRotate(o0,1).invert([0,1].smooth().fast(1/16)).modulateScrollY(osc(1).scroll(()=>Math.sin(time),()=>Math.cos(time)).repeat(2,2)).modulateScrollY(osc(2).scroll(()=>Math.cos(time)/2,()=>Math.sin(time)).repeat(3,3)).scale(1/4).repeat(2,2).out()

@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+ // HXLX MXNDX x @TERCER.MUNDISTA //
+/////// l0nxv2x22 ////////// 
+
+speed=121
+voronoi(1,1).blend(gradient(6,4))
+.mask(shape(35).scrollX(() => -mouse.x / width).scale(1).repeat(5,5).rotate(-0.1,0.1).add(solid(-4,5,-034).colorama()))
+.out(o0)
+
+
+
+

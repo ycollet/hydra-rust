@@ -1,0 +1,9 @@
+solid(0.416, 0.294, 1.000)
+shape(9)
+
+noise()
+.color(0.416,0.294,1)
+.pixelate(50,50)
+.modulate(noise(33))
+
+  .out()

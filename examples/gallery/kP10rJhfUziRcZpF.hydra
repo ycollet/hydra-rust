@@ -1,0 +1,17 @@
+
+/* fractal 
+@ferdoropeza
+www.ferdoropeza.wixsite.com/danieloropeza
+*/ 
+
+
+shape ()
+.scrollX(0.06,0.001)
+.modulateScale(osc(10),0.6)
+.add(o0,0.9)
+.rotate(110)
+.color(0.5,0.3,0.99)
+.scale(0.90,0.9)
+.modulateRotate(osc(1),0.1,0.3)
+.scroll(0.001,0.0001)
+.out()

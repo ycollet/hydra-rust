@@ -1,0 +1,16 @@
+
+ 
+
+
+s0.initImage("https://www.lavanguardia.com/uploads/2023/01/12/63c02d39a45b2.jpeg")
+voronoi(100,10)
+.modulate(o0,-2)
+.mult(solid(0,0,1))
+.add(o2)
+.scrollY(1,0.1).scrollX(1,0.02)
+.out()
+
+src(s0).pixelate(50,10).modulate(o0,-1).out(o2)
+
+
+render(o0)

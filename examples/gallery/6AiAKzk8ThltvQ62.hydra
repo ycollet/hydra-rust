@@ -1,0 +1,14 @@
+// Dance Party III
+// by Dinefining
+
+shape([3,10,99], 0.01, 0.25)
+.mult(osc(10,0.005,0.01))
+.color([9,9,5],[9,20,10,12],[1,200,99])
+.repeat(4,2)
+.rotate(5, 0.1)
+.modulatePixelate(osc(2,0.005).pixelate(300,150),9)
+.scale(0.35)
+.kaleid()
+.pixelate(50)
+.modulate(noise(9999),0.0012)
+.out(o0)

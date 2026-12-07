@@ -1,0 +1,33 @@
+speed = .6
+
+
+shape(2, .15, .1)
+	.rotate(2 * time % 240)
+	.scroll(.2, .1, () => Math.tan(-.0005 * time), () => Math.sin(.0005 * time) * 1.5)
+	.mult(osc(36, .2, 2))
+	.modulateRepeat(o0, .4, .4, .5, .5)
+	.kaleid(4)
+	.mult(noise(10, .1, .4), .1)
+	.blend(o0, .1)
+	.scale(.2)
+	.saturate(.7)
+	.contrast(1)
+	.sub(src(o0).repeat(2,2,0,0),.2)
+	
+	//.scrollX(() => Math.sin(.02*time),.2)
+	.modulateRotate(osc(.4),() => Math.cos(.02*time),.1)
+	.add(o1)
+	.out(o0)
+
+osc(20,.7,1.200).scale(() => .2*time % 4,.25,1,0)
+.mask(shape(2,.2,.1,0).rotate(() => Math.sin(3.14/4)))
+.kaleid(7)
+.rotate(0,() => Math.sin(time/200))
+.modulate(noise(2,.1,.1))	
+.scroll(() => Math.sin(.05*-time), () => Math.cos(.15*time), 0, 0)
+.out(o1)
+
+render(o0)
+
+//-Jawn 20.2.25, 
+	//Starry Plight

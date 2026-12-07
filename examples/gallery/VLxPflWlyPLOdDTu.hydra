@@ -1,0 +1,22 @@
+//"Am I Pretty, Yet?"
+//Cam Mansanarez
+//@noir_mak
+
+s1.initVideo("https://videos.pexels.com/video-files/4788142/4788142-sd_960_506_25fps.mp4")
+
+noise(
+  () => a.fft[3],
+  10,
+  0.5
+)
+voronoi(400, () => a.fft[0], 0)
+.mult(src(s1).scale(1), 0.9)
+//.modulate(noise(3, 0.1), () => a.fft[1] * 0.3)
+.scrollX(() => Math.sin(time * 0.1) * 2)
+.scrollY(() => Math.sin(time * 0.15) * 0.2)
+//.rotate(() => a.fft[2] * 0.2)
+.colorama(() => a.fft[2] * 0.5)
+.add(gradient(4),0.25)
+.scale(() => 1 + a.fft[0] * 0.2)
+//.brightness(() => 0.4 + a.fft[3] * 0.6)
+.out()

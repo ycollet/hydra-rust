@@ -1,0 +1,18 @@
+
+//Ángel Jara
+osc(30,0.3,1)
+.modulateScale(osc(12).modulateScale(osc(100).rotate(Math.PI/2)))
+.modulateScale(osc(100).rotate(Math.PI/2))
+.modulate(noise())
+.pixelate([15,20,30,100,60].smooth(1),6)
+.mask(shape(3))
+.kaleid(5)
+.rotate([2,1,0.5,3,1].smooth(1),0.1,2)
+.scale(()=>a.fft[0])
+.out(o1)
+
+src(o0)
+.layer(o1)
+
+
+.out()

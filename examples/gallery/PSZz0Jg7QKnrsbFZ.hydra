@@ -1,0 +1,14 @@
+//floredefuego inspired by Zach Lieberman
+pattern= ()=>shape(200,0.001,1).scale(0.5,0.5).modulate(osc(10).thresh(0.1,0.5)).modulate(osc(10).thresh(0.1,0.5).rotate(11))
+.modulateRepeat(osc(10).thresh(0.1,0.5),2,2)
+ 
+src(o0)
+.scale(1.001)
+.blend(gradient().hue(0.4),0.1)
+.modulate(o0,0.005)
+.add(o0,0.3)
+.blend(pattern().rotate(11).luma(0.2,0).mult(osc(10,0.1,0.5).hue(0.8)),0.2)
+.blend(pattern().luma(0.2,0).mult(osc(10,0.1,0.5).hue(0.5)).repeat(2,2),0.2)
+.add(pattern().luma(0.2,0).rotate(0.3).mult(osc(10,0.1,0.5).hue(0.2)),0.1)
+.saturate(1.25).hue(0.01).rotate(-0.005).scrollX(0.001)
+  .out()

@@ -1,0 +1,5 @@
+
+//Hastur-Pruido
+
+s0.initScreen()
+src(s0).colorama(0.5).repeat(1,1, 0.1, 0.1).diff(noise(2,2,5)).pixelate(5000,500).out(o0)

@@ -1,0 +1,6 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(7, -.7, -5)
+	.modulate(noise(-7.7))
+	.kaleid(7)
+	.rotate(1.6, 1)
+	.out()

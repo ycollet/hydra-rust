@@ -1,0 +1,42 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+speed=0.035
+
+osc(200,0.01,2).rotate(1).layer(osc(33,0.01,1).luma(0.5,0.01)).rotate(1.57).color(0.8,0.8,0.2)
+  .kaleid(2)
+.blend(o1,0.29)
+.colorama()
+.shift(0.65,0,0.7)
+.brightness(0.1)
+.contrast(2)
+.modulateScale(noise(33,0.03))
+.modulateScrollX(osc(33,0.005,0))
+.luma(0.99,0.4)
+
+.modulateRepeat(osc(3), 3.0, 3.0, 0.05, 0.5)
+.modulateScrollX(osc(7),0.05,0)
+.modulateScale(noise(1,0.002),250,0.005)
+.blend(o0,0.9)
+.modulateScale(osc(4).modulateScale(noise(15,0.1).rotate(0.78,0.02)))
+  .out(o0)
+
+//------------------------------------------------------------------------
+
+osc(200,0.01,2).rotate(1).layer(osc(33,0.01,1).luma(0.5,0.01)).rotate(1.57).color(0.8,0.8,0.2)
+  .kaleid(2)
+.blend(o1,0.29)
+.colorama()
+.shift(0.65,0,0.7)
+.brightness(0.1)
+.contrast(2)
+.modulateScale(noise(33,0.03))
+.modulateScrollX(osc(33,0.005,0))
+.luma(0.99,0.4)
+
+.modulateRepeat(osc(3), 3.0, 3.0, 0.05, 0.5)
+.modulateScrollX(osc(7),0.05,0)
+.modulateScale(noise(1,0.002),250,0.005)
+  .out(o1)
+
+render()

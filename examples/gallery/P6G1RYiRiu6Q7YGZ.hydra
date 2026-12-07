@@ -1,0 +1,5 @@
+osc(3.962)
+	.add(noise(3, 0))
+	.color(0, 0.041, 2, 1)
+	.colorama(0)
+	.out();

@@ -1,0 +1,10 @@
+// Cameron Alexander (emptyflash)
+// Organic Triangles
+
+src(o0)
+	.diff(osc(10,.01,127))
+	.scale(0.9)
+	.scrollX(0.1,0.1)
+	.rotate(Math.PI/3,.01)
+	.kaleid(1.5)
+	.out()

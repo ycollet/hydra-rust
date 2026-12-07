@@ -1,0 +1,26 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+render(o0);
+setResolution(1252.923, 790.068);
+s0.initCam();
+// Cámara para morfología
+// movimiento sutil
+let camMorph = src(s0)
+	.saturate(0)
+	.contrast(0.39)
+	.luma(0.476)
+	.scale(1)
+	.rotate(0.009);
+// Voronoi chill
+voronoi(360.868, 0.193)
+	.modulateScale(osc(6.27)
+		.rotate(Math.sin(time / 5.04)), 0.345)
+	.thresh(0.832)
+	.modulateRotate(osc(0.183), 0.487)
+	.thresh(0.418)
+	.diff(src(o0)
+		.scale(1.052), 0.067)
+	.modulateScale(camMorph, 0.068)
+	.diff(camMorph, 0.114)
+	.brightness([-0.048, -0.285].smooth()
+		.fast(0.079))
+	.out(o0);

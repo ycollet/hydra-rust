@@ -1,0 +1,10 @@
+noise(10, .01)
+  .rotate(() => time * 0.2)  
+  .repeat(3, 3, .4)
+  .out(o0)
+
+
+
+
+
+

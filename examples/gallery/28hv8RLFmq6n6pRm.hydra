@@ -1,0 +1,31 @@
+
+// MADE BU: nostalgic_future
+// CYBERCORE LIQUID METAL. <33
+
+speed = 0.5
+
+osc(20, 0.2, 3.1)
+  .modulateScale(
+    noise(3, 0.1).scrollX(0.5), 
+    0.5
+  )
+  .diff(
+    osc(10, 0.1, 8)
+    .kaleid(3)
+    .rotate(0, 0.1)
+  )
+  .color(0.5, 0.8, 1.0) 
+  .brightness(-0.2)
+  .contrast(1.5)
+  .layer(
+    osc(30, 0.1, 2)
+    .mask(noise(2, 0.2).thresh(0.5, 0.1))
+    .color(0, 0.6, 1.0)
+    .luma(0.4, 0.05)
+    .modulate(noise(3), 0.1)
+  )
+  .modulate(
+    osc(5, 0.1).rotate(1.5), 
+    0.2
+  )
+  .out()

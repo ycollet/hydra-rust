@@ -1,0 +1,59 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+  // register WebMIDI
+navigator.requestMIDIAccess()
+    .then(onMIDISuccess, onMIDIFailure);
+
+function onMIDISuccess(midiAccess) {
+    console.log(midiAccess);
+    var inputs = midiAccess.inputs;
+    var outputs = midiAccess.outputs;
+    for (var input of midiAccess.inputs.values()){
+        input.onmidimessage = getMIDIMessage;
+    }
+}
+
+function onMIDIFailure() {
+    console.log('Could not access your MIDI devices.');
+}
+
+//create an array to hold our cc values and init to a normalized value
+var cc=Array(128).fill(0.5)
+
+getMIDIMessage = function(midiMessage) {
+    var arr = midiMessage.data    
+    var index = arr[1]
+    //console.log('Midi received on cc#' + index + ' value:' + arr[2])    // uncomment to monitor incoming Midi
+    var val = (arr[2]+1)/128.0  // normalize CC values to 0.0 - 1.0
+    cc[index]=val
+}
+setResolution(window.innerWidth/4,window.innerHeight/4)
+A=()=>height/width
+fps=0
+
+speed=.75
+shape(4,.5).luma(.5,[-.01,.01,-.1,-.1].fast(4))
+.scale(()=>cc[62]/2+.5)//[1,1,1,.75,1,1,.5].fast(2))
+.repeat([1,2,1,1,1],[1,1,1,2])
+//.mult(shape(4,.8))
+//.scale(.85)
+.scale([1,.9,1,1,.75,1,.8,1]).repeat([1,2,1,2,1,2
+                                     ],[1,1,2,2,1,1,1])
+//.mult(shape(4,.8))
+//.scale(.85)
+.rotate([Math.PI/4,0,0,0])
+.repeat([1,1,1,1,1,1,1,2],[1,1,2,1,1,2,1,1,2]).scale(1,A,1)
+.scale([1,1,1,1,1.125,1,1,.875]).repeat([1,1,1,1,1,1,1,2].offset(.5),[1,1,2,1,1,2,1,1,2].offset(.5))
+.diff(src(o0).scale(1.001)
+      
+.modulate(noise(800,0),()=>cc[19]*.01)
+.modulate(noise(500,0),()=>cc[23]*.01)
+.thresh(.3,.01).repeat([1,2,1,2,1,2,1,1,1],[1,1,2,1,1,1,2,1,2,1,1,2]))
+.modulateRotate(noise(1,.6).thresh(.5,.2).mult(noise(3,.3).thresh(.5,.2)).pixelate(12,12).scale(1,A,1),()=>cc[27]*Math.PI)
+.modulateScrollX(noise(2.5,.375).thresh(.5,.375).rotate(Math.PI/2).pixelate(16,16).rotate(-Math.PI/2).scale(1,A,1),()=>(cc[31]-.5)*.25)
+.modulateScrollY(noise(3,.375).thresh(.5,.375).rotate(Math.PI/2).pixelate(24,24).rotate(-Math.PI/2).scale(1,A,1),()=>(cc[49]-.5)*.25)
+.scale(()=>1+cc[61]/2,[1,2,1],[2,1,1])
+.scroll(()=>(cc[53]-.5)*.025,()=>(cc[57]-.5)*.025)
+.mult(shape(4,.975,0))
+.out()
+
+

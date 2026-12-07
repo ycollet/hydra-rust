@@ -1,0 +1,23 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by sabrina sims (starlybri), rainbowInit x ezm - v1 10.26.22 v2 01.17.23
+// starlyart.studio
+// built for manipulating drawings in electric zine maker (or another drawing program) in real time
+// buy ezm at https://alienmelon.itch.io/electric-zine-maker
+s0.initScreen();
+let manipulated = osc(1, 0.5, 1)
+	.add(src(s0))
+	.colorama([0.0001, 0.0004])
+	.modulateScrollX(osc(10.849), 0.005, 0.003)
+	.modulate(noise(0.05, 0.004))
+	.modulate(noise(0.002, 0.001))
+	.modulateScale(osc(0.05), 0.5)
+	.color(1, 3, 3);
+manipulated.out(o0);
+manipulated.out(o1);
+// plain ezm
+src(s0)
+	.out(o2);
+// plain ezm
+src(s0)
+	.out(o3);
+render();

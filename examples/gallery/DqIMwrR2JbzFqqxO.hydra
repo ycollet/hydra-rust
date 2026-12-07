@@ -1,0 +1,67 @@
+// 1. Pulizia totale
+s0.init({src: undefined}) 
+
+// 2. Crea il canvas e scrivi (tutto in un blocco)
+c = document.createElement('canvas')
+c.width = 1024
+c.height = 1024
+ctx = c.getContext('2d')
+ctx.fillStyle = "white"
+ctx.font = "bold 200px monospace"
+ctx.textAlign = "center"
+ctx.fillText("DAJE", 512, 512)
+
+
+parole = ["DIO", "PORCO", "CAN", "DI", "JESUS"]
+
+// 2. Assicuriamoci che il canvas esista (se non l'hai già creato prima)
+if(!window.c) {
+  c = document.createElement('canvas')
+  c.width = 1024
+  c.height = 1024
+  ctx = c.getContext('2d')
+}
+
+ctx.fillStyle = "red"
+
+// 3. La funzione aggiornata con il sorteggio casuale
+aggiornaTesto = function() {
+  // Pesca un indice a caso tra 0 e la lunghezza dell'array
+  const indice = Math.floor(Math.random() * parole.length)
+  const scelta = parole[indice]
+  
+// --- COLORA LO SFONDO QUI ---
+  ctx.fillStyle = "#ff00ff" // Metti il colore che vuoi (es. Magenta)
+  ctx.fillRect(0, 0, 1024, 1024) 
+  // ----------------------------  
+  
+  // Pulizia e disegno
+  ctx.clearRect(0, 0, 1024, 1024) 
+  ctx.fillStyle = "white"
+  ctx.font = "bold 150px Arial"
+  ctx.textAlign = "center"
+  ctx.textBaseline = "middle"
+  ctx.fillText(scelta, 512, 512)
+  
+  // Notifica in console per vedere se "pulsa"
+  console.log("Parola estratta: " + scelta)
+  
+  // Carica il canvas nel buffer s0
+  s0.init({ src: c })
+}
+
+// 2. Puliamo eventuali timer vecchi per evitare sovrapposizioni moleste
+if(window.intervallo) clearInterval(window.intervallo)
+
+// 3. Settiamo il nuovo timer
+window.intervallo = setInterval(aggiornaTesto, 50)
+
+
+// 3. Carica e mostra
+s0.init({src: c})
+
+src(s0)
+  .scrollX(0, 0.05) // Lo fa muovere così capiamo se vive
+  .modulate(noise(3, 0.1))
+//  .colorama(1)	
+  .out()

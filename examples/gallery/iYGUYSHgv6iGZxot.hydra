@@ -1,0 +1,8 @@
+(async() => {
+    // La saturación del color se modifica con "saturate()"
+noise().color(1, 0, 0).saturate(0.5).out(o0)
+noise().color(1, 0, 0).saturate(10).out(o1)
+noise().color(1, 0, 0).saturate(1).out(o2)
+noise().color(1, 0, 0).saturate(40).out(o3)
+render()
+})().catch(err=>log(err.message,"log-error"))

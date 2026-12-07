@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+noise()//es una fuente de imagen de hydra
+.modulateScale
+(shape(5)//es una funcion
+.repeat(7,7))//
+.color(.2,.3,.1)//
+.rotate(.1,.2)//
+.out()//
+// trabajo de pablo y sebastian

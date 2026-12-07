@@ -1,0 +1,10 @@
+(async() => {
+    // Con "repeat()" podemos repetir la fuente. El primer valor es la cantidad de repeticiones HORIZONTALES
+// el segundo valor es la cantidad de repeticiones VERTICALES
+shape().repeat(4, 4).out(o0)
+shape().repeat(1,2).out(o1)
+shape().repeat(3, 3).out(o2)
+shape().repeat().out(o3) // Al no poner nada dentro del paréntesis, el valor será igual a repeat(3, 3)
+render()
+// repeat(cantidadHorizontal, cantidadVertical
+})().catch(err=>log(err.message,"log-error"))

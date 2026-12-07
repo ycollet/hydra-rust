@@ -1,0 +1,12 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(0.4,0,90).color(1,2).posterize( [1, 5, 12, 3] ,5 )
+
+  .mult(shape(5).repeat(23,2).rotate(2,1).pixelate(200)
+       )
+.diff(shape(7).repeat(23,33).colorama(22).rotate(1,8)
+      )
+.modulateScale(osc(2,0.5,0).kaleid(500).scale(0.3),15,-5)
+  .out()

@@ -1,0 +1,12 @@
+
+await loadScript("https://cdn.statically.io/gh/ymaltsman/Hydra-FCS/3449358/HydraFCS.js")
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+osc(4.272, 0.1, 0.8)
+	.color(1.826, 0, -1.1)
+	.rotate(0.30, 0.1)
+	.pixelate(3.228, 11.235)
+	.modulate(noise(2.5), () => 1.5 * Math.sin(0.08 * time))
+	.out(o0);

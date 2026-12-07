@@ -1,0 +1,13 @@
+//@magdaarques
+//"parlem de pau"
+a.setSmooth(.8) // audio reactivity smoothness from 0 to 1, uses linear interpolation
+a.setScale(7)    // loudness upper limit (maps to 0)
+a.setCutoff(0.02)   // loudness from which to start listening to (maps to 0)
+a.show()
+a.set
+s0.initImage('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Noordam-delegates-1915.jpg/600px-Noordam-delegates-1915.jpg')
+src(s0).thresh(()=>a.fft[0]).out(o0)
+src(o0).modulateRepeat(o1,2.1,2.1).scrollX(1,-.1).out(o1)
+src(o1).diff(src(o0),.8,.1).modulate(o2,.9,()=>a.fft[1]).layer(src(o0).scale(.5).scrollY(-.35).mask(shape(4)).invert([0,1])).out(o2)
+osc(1.01,1.2,10.001).pixelate(2,2).brightness(.2).diff(o2).r(1).modulateScale(o3,.8,2.9).out(o3)
+render()

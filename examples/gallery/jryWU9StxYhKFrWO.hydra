@@ -1,0 +1,4 @@
+//Reemplaza los textos "texture" por dos comportamientos distintos para combinarlos.
+//Replace the "texture" texts with two different behaviors to blend them.
+osc(22,1.5,0.5).add(noise(100,0.5))
+.out()

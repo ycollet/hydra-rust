@@ -1,0 +1,10 @@
+s0.initCam()
+
+src(s0).out(o0)
+
+src(o0)
+  .layer(
+    src(s0).luma().mult(osc(10, -0.1, 0.8))
+)
+//  .luma(0.2)
+  .out()

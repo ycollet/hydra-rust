@@ -1,0 +1,19 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initImage("https://i.scdn.co/image/ab6761610000e5eb8df9565fe18e75169846e4d6")
+
+src(s0)
+  .scale(() => 1.12 + Math.sin(time * 1.2) * 0.12)
+  .rotate(() => Math.sin(time * 0.7) * 0.18)
+  .modulate(
+    noise(3, 0.3)
+      .scale(() => 1.5 + Math.sin(time) * 0.5)
+      .rotate(() => time * 0.4),
+    0.25
+  )
+  .modulate(
+    osc(5, 0.1, 1).rotate(() => time * 0.3),
+    0.12
+  )
+  .out()

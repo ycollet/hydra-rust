@@ -1,0 +1,17 @@
+
+//@ferdoropeza
+
+osc(500,.01,0)
+.saturate(1)
+.contrast()
+.rotate(1.9,0.03)
+.modulateScale(gradient().g(7))
+.modulateScale(
+    shape(400, () => Math.sin(time * 1), 1)
+      .scale(1, 0.6)
+      .g(),
+    1,
+    1,
+    () => (time * 1) % 2
+  )
+.out()

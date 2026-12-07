@@ -1,0 +1,22 @@
+(async() => {
+    
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Ida-Veldhuyzen-van-Zanten.jpg/800px-Ida-Veldhuyzen-van-Zanten.jpg")
+src(s0)
+  .rotate(() => Math.sin(time * 0.1))
+  .repeat(
+    () => 3 + (Math.sin(time) * 5), 
+    () => 3 + (Math.cos(time) * 5)
+  )
+  .rotate(() => (Math.sin(time * 0.2) * 10))
+  .scrollX(0.5, 0.1)
+  .scrollY(0.5, -0.2)
+  .add(noise(5,2))
+  .color(1,0.5,0.2)
+  .luma(0.5, 0.8)
+  .diff(osc())
+  .out()
+
+speed = 0.1
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,12 @@
+// cellular notomata B/W
+// Dophei
+
+noise(10, 1)
+	.thresh(0.005)
+	.pixelate(64, 5)
+	.invert()
+	.add(noise(7, 2)
+		.thresh(0.005)
+		.pixelate(64, 5)
+		.rotate(Math.PI / 2))
+	.out()

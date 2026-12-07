@@ -1,0 +1,4 @@
+
+ 
+ // Este efecto visual es propiedad de Sebastián Zelada 
+osc(40,0.1,1.2).out()

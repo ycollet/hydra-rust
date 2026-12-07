@@ -1,0 +1,4 @@
+osc(12.945, 0.01, 0.032)
+	.rotate(53.641)
+	.modulatePixelate(osc(12.31, 2.93), 83.047)
+	.out();

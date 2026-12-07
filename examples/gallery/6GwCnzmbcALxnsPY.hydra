@@ -1,0 +1,21 @@
+//porygon/porygon
+//by lastni
+osc(5, 0.9, 0.001)
+    .modulate([2,9,1].fast(2))
+    .color(2, 0.3,33,222)
+    .color(0.4,22)
+    .rotate(0.009,()=>Math.sin(time)* -.0000000000001 )
+    .modulate(o1, 2)
+    .scale(0.9)
+	.out(o0)
+osc(3,2,2,2,2)
+	.color(4,2,9,7)
+	.pixelate(22)
+	.out(o1)
+osc(2.33333,222222222222,2222222222222222,222222222222,22222)
+	.modulate(1,1,1,1,1,0,1,1,1,1,1,1,0,1)
+	.out(o3)
+voronoi(2,0.3,0.2).shift(0.5)
+
+	.out()
+speed = 0.8

@@ -1,0 +1,25 @@
+(async() => {
+    //Example of different magnification filters on the same image
+//https://github.com/ojack/hydra-synth/pull/102
+
+s0.constructor.prototype.initImage = function (url = '', params) {
+    const img = document.createElement('img')
+    img.crossOrigin = 'anonymous'
+    img.src = url
+    img.onload = () => {
+      this.src = img
+      this.dynamic = false
+      this.tex = this.regl.texture({ data: this.src, ...params})
+    }
+  }
+
+s0.initImage('https://i.imgur.com/Nlp8XO2.jpeg',{ mag: 'nearest'})
+s1.initImage('https://i.imgur.com/Nlp8XO2.jpeg',{ mag: 'linear'})
+a = (s)=> src(s).scroll(-.35,-.1).scale(4,innerHeight/innerWidth/1.2).thresh()
+a(s0).out()
+a(s1).out(o1)
+src(o0).diff(o1).out(o2)
+a(s1).scale(3).out(o3)
+render()
+fps=1
+})().catch(err=>log(err.message,"log-error"))

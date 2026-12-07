@@ -1,0 +1,17 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Septième
+//https://www.instagram.com/theseptieme/
+//The Peak is Coming
+
+osc(50,0.00070,0)
+  .diff(osc(7,0,001,700)
+       .rotate(Math.PI/0.07))
+  .modulateScale(noise(50,0.4)
+                 .modulateScale(osc(10)
+                                .rotate(()=>Math.sin(time)),3))
+  .color(2,1,1)
+  .contrast(74)
+  .modulateScale(osc(10,25),-0.2, 2, 1, 0.3)
+  .rotate( () => time%360 *0.5)
+  .out(o0)
+

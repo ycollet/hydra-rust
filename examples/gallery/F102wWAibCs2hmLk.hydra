@@ -1,0 +1,6 @@
+
+ 
+ // by LEONARDO ESPINOA CASTILLO colegio avantgard
+osc  (94,12,0.2)
+.rotate(2330,0.9)
+.out()

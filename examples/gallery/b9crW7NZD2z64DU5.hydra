@@ -1,0 +1,10 @@
+// obanmarcos
+// noise(21.926)
+	gradient(0.136)
+		.mask(shape(13.17, 0.824))
+			.modulatePixelate(voronoi(29, 0.2))
+	.add(gradient(10)
+		.mask(shape(13.25, () => Math.sin(1 * time))
+			.rotate(() => time + 0.082))
+		.modulatePixelate(noise(9)))
+	.out(o0);

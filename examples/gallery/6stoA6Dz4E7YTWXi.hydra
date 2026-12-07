@@ -1,0 +1,10 @@
+
+ 
+ // Made by FluxusDee aka ZuTief
+shape(3, .2, .3)
+  .repeat(4,4)
+  .thresh(0,2,1).mask(shape(4,2,0)).diff(src(o0).scale(0.9))
+  .modulate(o0)
+  .mult(osc(1,.6,3).color(.8,0,0))
+  .colorama(12,2,.8)
+  .out()

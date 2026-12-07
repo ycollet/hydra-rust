@@ -1,0 +1,12 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+//EN HYDRA HAY 5 CATEGORIAS DE INSTRUCCIONES, GENERADORES DE SEÑAL, GEOMETRIA, COLOR, FUSION, MODIFICADORES
+//@Ttttorresm
+
+noise(1)//, PERTENECEN A LOS GENERADORES DE SEÑAL: osc (oscilador), shape, noise, gradient, voronoi, solid.
+.colorama(9,8,9)//PERTENECE A LA CATEGORIA COLOR:     shift, posterize, pixelate, scroll, repeat, pixelate, kaleid, colorama
+.rotate(5)// PERTENECE A LA CATEGORIA GEOMETRIA:   INSTRUCCION PARA ROTAR
+
+
+.out() 

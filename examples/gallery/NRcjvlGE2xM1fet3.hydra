@@ -1,0 +1,8 @@
+a=4
+b=1
+c=5
+d=8
+e=3
+solid().add(o1,[0,1].ease('easeInOutQuad')).add(o2,[0,1].reverse().ease('easeInOutQuad')).mult(shape(4,0,1).colorama(Math.PI*Math.E).luma().modulatePixelate(osc(2^3).colorama().shift([0,1].smooth().fit(3).offset(1/5).fast(1/8)))).mult(shape(2,.1).repeat([0,5].ease('easeInOutQuart').fast(1/3)).scrollY(0),[0,1].ease('easeInOutQuint').fast(1/4)).blend(o0,.9).out()
+solid().modulateHue(src(o1).scale(1.01),2).layer(voronoi(a,b,c).sub(noise(Math.E*2).mask(osc(a,b/d,a*c*e).r(e)).thresh(0)).colorama(Math.PI/10).luma(.9)).out(o1)
+solid().layer(voronoi(a,b,c).colorama(Math.PI/10).luma(.9).mask(noise(Math.E*2).thresh(0))).modulate(osc(a,b/d,a*c*e).luma(.9)).out(o2)

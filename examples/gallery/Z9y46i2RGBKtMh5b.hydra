@@ -1,0 +1,6 @@
+//Try with a chill house song
+//by: Hastur Mora
+
+a.setCutoff(0.5)
+
+noise(()=>2+a.fft[0]*3).modulate(noise(10)).color(2,4,5).blend(src(o0).modulate(osc(()=>a.fft[0]*0.5)).mult(osc(2000))).add(noise(200,3).colorama(()=>2+a.fft[3]*2)).brightness(()=>a.fft[0]*0.5).modulateRotate(osc(3)).scale(()=>mouse.x*0.01).out()

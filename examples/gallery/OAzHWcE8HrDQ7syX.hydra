@@ -1,0 +1,1 @@
+osc(2,1,2).modulateScale(noise(2,0.3),10).modulate(o0,0.3).out()

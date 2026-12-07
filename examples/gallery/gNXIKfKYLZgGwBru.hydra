@@ -1,0 +1,22 @@
+osc(30,-0.015,0.5)
+// 	.rotate(() => time / -17)
+	.diff(
+		osc(30, [0.1, 0.1001].smooth(), 0).rotate(() => Math.PI / 2 + Math.sin(time/5)*Math.PI/2)
+	)
+	.diff(
+		osc(5, [0.3, 0.3001].smooth(), [0,0.6].smooth()).rotate(() => time / 5)
+	)
+	.modulate(
+		osc(30, [0.2, 0.1999].smooth(), 0).rotate(() => time / -2.5),
+  		0.05
+	)
+// 	.modulate(
+// 		osc(30, [0.2, 0.1999].smooth(), 0.9).rotate(() => -time / 2.5),
+//   		0.02
+// 	)
+// 	.thresh()
+	.hue(() => Math.sin(time))
+	.pixelate(100, 100)
+	.posterize(2,1)
+	.modulate(o0)
+	.out(o0)

@@ -1,0 +1,6 @@
+
+osc().modulateRotate(o0,0.3).out()
+osc(55,0.4,0.4).diff(o3,3).out(o1)
+osc(3,0.3,33).modulateKaleid(o3,3).diff(o0).out(o2)
+src(o0,4).mult(o1,89).kaleid(500).out(o3)
+render(o2)

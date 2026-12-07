@@ -1,0 +1,5 @@
+s0.initVideo("https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExb2h4c3c4cHg0Ynl0emZkM2gyNWo2YWE1NXB4aDE0cTZja3NoajYwcSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/x6nMTZu97k1Gw/giphy.mp4")
+osc(100).rotate(-.15)
+.layer(src(s0).mask(osc(15).rotate(.15))).posterize(5).colorama(100)
+.out(o0)
+render(o0)

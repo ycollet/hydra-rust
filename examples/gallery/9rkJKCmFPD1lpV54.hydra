@@ -1,0 +1,30 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//joaquin't
+bpm = 129
+fps = 10
+s0.initCam(0)
+
+
+osc(.01)
+	.layer(src(s0)
+           .luma(.6))
+
+
+//	.color(() => -mouse.x / width * 1, () => -mouse.y / height, () => -mouse.y / height)
+
+//	.pixelate(() => -mouse.x / width * 230, () => -mouse.y / height * 500)
+
+//	.colorama(() => -mouse.x / width*1)
+
+//	.posterize(() => -mouse.y / height * 10)
+//	.hue(() => Math.sin(time))
+
+//	.invert()
+//	.diff(src(o1),.1)
+//	.contrast(1.1)
+//	.saturate(.9)
+.scale(.9)
+
+
+	.out(o1)
+render(o1)

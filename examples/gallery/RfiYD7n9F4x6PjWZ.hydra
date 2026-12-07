@@ -1,0 +1,10 @@
+(async() => {
+    osc(2,.02,.1)//.thresh(.01)
+  .hue(1.4)
+  .blend(osc(2,.02,.1)).saturate(1.5).rotate(.2,.02).modulate(osc(5,.02)).add(o2,.04)
+  .blend(src(o2).modulate(src(o2),.0020),.9)
+//  .add(o2,.002).blend(o2,.2)
+  .out(o2)
+
+render(o2)
+})().catch(err=>log(err.message,"log-error"))

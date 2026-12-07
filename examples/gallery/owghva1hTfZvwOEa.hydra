@@ -1,0 +1,22 @@
+
+//twitter @changodragon
+//ig @dragonpoi
+p1 = new P5()
+p1.clear();
+p1.textSize(100);
+p1.fill(1000,1000,1000);
+p1.textFont('helvetica');
+p1.text('paren', p1.displayWidth/5, p1.displayHeight/4+50);
+p1.text('el', p1.displayWidth/3, p1.displayHeight/4+150);
+p1.text('mundo', p1.displayWidth/3, p1.displayHeight/4+220);
+p1.hide();
+s1.init({src:p1.canvas})
+s0.initImage('https://i.ibb.co/C2B2q11/192663761-499305994640347-1251514468463853636-n.jpg')
+A = window.innerHeight/window.innerWidth
+src(s0)
+.modulate(noise(2,.3)) 
+.layer(src(s1).mult(osc(0.1,0.1,0.1).modulate(noise(()=>mouse.x*0.004,0.3))).modulate(noise(1.5,0.05).brightness(200)))
+.modulateScale(shape(300,.2,.0125).scrollX(-.5).rotate(()=>time/1).scale(1.2,A,1.2),-.75)
+.modulateScale(shape(30,.2,.0125).scrollX(-.5).rotate(()=>time/10).scale(1,A,1),-.75)
+.modulateScale(shape(30,.2,.0125).scrollX(-.5).rotate(()=>time/5).scale(.8,A,.8),-.75)
+.out()

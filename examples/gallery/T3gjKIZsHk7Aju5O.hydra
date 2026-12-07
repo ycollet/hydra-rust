@@ -1,0 +1,18 @@
+//Glitch River
+//Flor de Fuego
+//https://flordefuego.github.io/
+voronoi(80,1)
+.mult(osc(15,0.1,()=>Math.sin(time)*3).saturate(3).kaleid(200))
+.modulate(o0,0.5)
+.add(o0,0.8)
+.scrollY(-0.01)
+.scale(0.76)
+.modulate(voronoi(1,1),0.08)
+.luma(0.6)
+.out()
+
+
+speed = 0.1
+
+
+

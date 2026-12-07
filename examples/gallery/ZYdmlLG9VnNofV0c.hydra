@@ -1,0 +1,10 @@
+
+src(o0)
+  .scale(1.21)
+  .layer(
+    noise(2,4).blend(src(s0).thresh(.5).colorama())
+    .mask(shape(2).rotate(1,.1))
+  ).color(.7,.7,.5)
+  .out()
+
+s0.initCam()

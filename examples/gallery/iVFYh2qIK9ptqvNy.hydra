@@ -1,0 +1,7 @@
+//Intenta replicar las cuatro visualizaciones de la imágen
+//Tries to replicate all four image views
+
+s0.initCam()
+
+src(s0).out()
+

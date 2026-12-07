@@ -1,0 +1,33 @@
+a.show() //
+a.setBins(8) // set number of frequency bands
+a.setSmooth(0)   // 0–1, higher = smoother (default is 0.4)
+a.setCutoff(3)     // ignore quiet signal below this level
+a.setScale(3.5)      // lower = more sensitive, higher = less
+
+s0.initImage("https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Claude_Monet_-_The_Water_Lilies_-_The_Clouds_-_Google_Art_Project.jpg/3840px-Claude_Monet_-_The_Water_Lilies_-_The_Clouds_-_Google_Art_Project.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail")
+
+clamp = (x, lo, hi) => Math.min(Math.max(x, lo), hi)
+
+// envelope: instant rise, gradual decay
+env = 0
+beat = (x, decay = 0.8, thresh = 0.3) =>
+  (env = Math.max(x > thresh ? clamp(x, 0, 1) : 0, env * decay))
+
+src(s0)
+//  .color(1,0,-1)
+	.scale(0.5, 2, 1)
+//	.rotate(90*Math.PI/180, 0.0)
+//	.colorama(0.1)
+//	.scale(2, 1, 1)
+//    .scrollX(()=>time*0.25 + smooth(clamp(a.fft[0], 0, 0.5), 0.1))
+  .scroll(0.25, 0)
+  .scrollX(() => time * 0.01 + beat(a.fft[0]) * 0.1)
+//  .brightness(() => env * 0.2)              // flash along with it
+
+	.out(o1)
+
+src(o1)
+//  .modulateKaleid(shape(4,0.1,1))
+//    .modulate(noise(1))
+	.out()
+

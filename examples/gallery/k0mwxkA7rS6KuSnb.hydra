@@ -1,0 +1,21 @@
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-gif.js")
+
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-cond.js")
+
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-softpattern.js")
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+osc(100, 0.01, 1.4)
+	.rotate(0, 0.096)
+	.mult(osc(4.29, 0.1)
+		.modulate(osc(10)
+			.rotate(0, -0.037), 1))
+	.color(2.83, 0.91, 0.39)
+	.out(o0);
+
+

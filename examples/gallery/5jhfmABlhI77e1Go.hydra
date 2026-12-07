@@ -1,0 +1,6 @@
+// Dancefloor
+// Janet Liu
+voronoi(20,5,10)
+  .add(osc(5,0.5,8))
+  .kaleid(10)
+  .out(o0)

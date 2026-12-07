@@ -1,0 +1,10 @@
+
+ 
+shape(4).out(o0)
+src(o1).blend(o0)
+  .repeat([3,4,6].fast(.7),[2,4,5].fast(.4))
+  .diff(gradient(1).brightness(.2))
+.kaleid(6)
+.rotate(0,.1)
+  .out(o1)
+render(o1)

@@ -1,0 +1,10 @@
+src(o0)
+  .layer(
+  	src(o0).mask(
+      noise(2).thresh(.05,0.1)
+      .modulate(solid(0,1),()=>time*.03))
+  .colorama(.003))
+  .layer(
+  osc(10).mask(noise(2).thresh(.0,0).sub(noise(2).thresh(.05,0)).thresh(.01,0))
+  .modulate(solid(0,1),()=>time*.03))
+  .out()

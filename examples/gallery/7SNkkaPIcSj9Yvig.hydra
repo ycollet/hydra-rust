@@ -1,0 +1,21 @@
+solid(0, 0, 0)
+	.layer(osc(5, 1, 1.333)
+		.luma()
+		.rotate(1, .333))
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.rotate(-0.00001, -.000001)
+	.colorama([.01101,.01102].ease())
+	.rotate(.00333, .00001)
+	.modulateScale(o0,.0333)
+	.out(o0)
+
+
+
+speed=1
+
+screencap()
+
+

@@ -1,0 +1,8 @@
+s0.initImage("https://media.giphy.com/media/3ohhwFlAxfdpPwFmve/giphy.gif")
+
+osc(60,0.1,1.5).rotate(() => Math.sin(time))
+.layer(osc().mult(voronoi(0.2,0.3,0).luma()))
+  .diff(s0)
+  .layer(noise(250).luma().rotate(()=>time%360))
+  .brightness(0.6)
+.out()

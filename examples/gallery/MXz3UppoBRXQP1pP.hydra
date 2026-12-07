@@ -1,0 +1,6 @@
+osc(10,0.1,1.236)
+	.posterize()
+.kaleid(4)
+.hue()
+.modulate(osc(12,0.265,456))
+	.out();

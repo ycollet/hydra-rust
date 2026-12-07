@@ -1,0 +1,31 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Débora Falleiros Gonzales
+// https://www.gonzalesdebora.com/
+
+//s0.initCam();
+
+//src(s0).color(-1, 1).kaleid().out(o0);
+
+
+myCanvas = document.createElement('canvas')
+ctx = myCanvas.getContext('2d')
+ctx.font = "30px Arial"
+ctx.fillStyle = "red";
+ctx.fillText("Tootsie Yeonas", 50, 80) ;
+
+s0.init({ src: myCanvas, dynamic: true });
+
+//src(s0).diff(osc(2, 0.1, 1.2)).out()
+
+//osc(6).add(noise(5, 0.3)).color(0, 0, 4).colorama(0.1).out(o1);
+gradient(5).mask(voronoi(),3,0.5).invert([0,1].fast(2)).out(o1);
+
+src(s0).diff(o1).out(o2);
+render(o2)
+
+
+
+
+
+
+

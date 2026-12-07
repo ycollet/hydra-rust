@@ -1,0 +1,79 @@
+function transform(axis) {
+	if (axis === "x") {
+		return "st.x";
+	}
+	if (axis === "x0") {
+		return "st.x+st.x";
+	}
+	if (axis === "x1") {
+		return "st.x-st.x";
+	}
+	if (axis === "x2") {
+		return "st.x*st.x";
+	}
+	if (axis === "x3") {
+		return "st.x/st.x";
+	}
+	if (axis === "y") {
+		return "st.y";
+	}
+	if (axis === "y0") {
+		return "st.y+st.y";
+	}
+	if (axis === "y1") {
+		return "st.y-st.y";
+	}
+	if (axis === "y2") {
+		return "st.y*st.y";
+	}
+	if (axis === "y3") {
+		return "st.y/st.y";
+	}
+	if (axis === "sum") {
+		return "st.x+st.y";
+	}
+	if (axis === "product") {
+		return "st.x*st.y";
+	}
+	if (axis === "delta") {
+		return "st.x-st.y";
+	}
+	if (axis === "deltaRev") {
+		return "st.y-st.x";
+	}
+	if (axis === "quotient") {
+		return "st.x/st.y";
+	}
+	if (axis === "quotientRev") {
+		return "st.y/st.x";
+	};
+}
+synth = () => osc([1 / 10, 1 / 1000].smooth(), 1 / 8, [0, 300].smooth()
+	.fast(1 / 30))
+solid()
+	.add(synth()
+		.rotate(transform("x"), transform("x0"))
+		.scale(transform("x"))
+		.scale(transform("x0"))
+		//.scale(transform("x1"))
+		.rotate(transform("x2"), transform("x3"))
+		.scale(transform("x2"))
+		.scale(transform("x3"))
+		.rotate(transform("y"), transform("y0"))
+		.scale(transform("y"))
+		.scale(transform("y0"))
+		//.scale(transform("y1"))
+		.rotate(transform("y2"), transform("y3"))
+		.scale(transform("y2"))
+		.scale(transform("y3"))
+		.rotate(transform("sum"), transform("product"))
+		.scale(transform("sum"))
+		.scale(transform("product"))
+		.rotate(transform("delta"), transform("deltaRev"))
+		.scale(transform("delta"))
+		.scale(transform("deltaRev"))
+		.rotate(transform("quotient"), transform("quotientRev"))
+		.scale(transform("quotient"))
+		.scale(transform("quotientRev"))
+	)
+	.out()

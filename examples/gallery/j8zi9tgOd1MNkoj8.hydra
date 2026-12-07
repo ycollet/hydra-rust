@@ -1,0 +1,18 @@
+s1.initCam();
+src(s1)
+	.modulate(shape(3.333)
+		.sub(shape(osc(33.888) * 4.743)
+			.rotate(() => {
+				return 55.332 * Math.sin(time * 0.017);
+			})))
+	.modulate(voronoi(1.555)
+		.rotate(() => Math.sin(time * 14.103) * 4.322)
+		.repeat(time * 6.229 % 24.615))
+	.out(o1);
+src(o1)
+	.blend(src(o1)
+		.modulate(shape(4.451)
+			.rotate(() => time % 499.819))
+		.blend(shape(6.841)
+			.rotate(() => time % 77.336)))
+	.out();

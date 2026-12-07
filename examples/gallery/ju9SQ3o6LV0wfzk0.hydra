@@ -1,0 +1,7 @@
+// by SOKi
+
+
+osc(1, 0.02, 0.8).modulate(noise(500000,0.2,30).colorama(2)
+.add(shape(2).color(2,0,2))                          .add(noise(200000,0.02).scrollX(2,0.002).scrollY(()=>Math.sin(time/2)))).colorama(0.6)
+.mask(shape(7).scale(()=>Math.sin(time/9)+1,1,2).modulate(noise(800,0.2)))
+.out(o0)

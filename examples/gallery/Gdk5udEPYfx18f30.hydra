@@ -1,0 +1,21 @@
+// Northern Lights
+// by
+// @zaneschaffer
+
+
+noise(1)
+.modulate(shape(4),10)
+.diff(o1)
+.out(o0)
+
+
+
+noise(1)
+.modulate(o0)
+.rotate()
+.layer(o0)
+.modulate(noise(1000))
+.colorama(10)
+.out(o1)
+
+render(o0)

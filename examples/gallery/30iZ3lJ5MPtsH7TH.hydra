@@ -1,0 +1,34 @@
+
+noise(8,0.05)
+  .colorama(3)
+  .posterize()
+  .kaleid()
+  .mask(
+    shape(30, 0.25).modulateScale(
+      noise(40.5, 0.1)
+    )
+    )
+   .rotate(()=> (9*Math.sin(time*0.01)))
+  .mask(shape(400, 1, 2.125))
+  .modulateScale(osc(2, 0.029, 0.05).kaleid(12))
+  .mult(osc(1, 0.03, 0.5).kaleid(50), 0.25)
+  .scale(1.4, 0.8, 0.7)
+  .modulate((noise(0.7)))
+  .saturate(2)
+//   .posterize(4, 0.2)
+  .color(1.2,0.6,0.9)
+//   .kaleid()
+  .repeat()
+  .scale(2.4,1.9,3)
+  .scrollY(2,(()=> (0.0002*Math.sin(time*0.01))))
+  .scrollX(1,(()=> (0.001*Math.sin(time*0.01))))
+  .out();
+
+src(o0)
+  .rotate(1.57)
+  .diff(o0,0.9)
+  .blend(o1,0.49)
+  .color(0.9,0.1,1.93)
+  .out(o1)
+
+render(o1)

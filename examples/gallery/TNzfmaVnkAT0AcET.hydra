@@ -1,0 +1,12 @@
+// IG: vvccami
+
+
+setResolution(1920,1080)
+bpm = 60
+a.hide()
+osc([20,22,44,22,48].fast(4))
+.modulateRotate(osc([-20,-22,-44,-22,-48].fast(.1)))
+.diff(o0)
+.brightness(.02)
+.out(o0)
+

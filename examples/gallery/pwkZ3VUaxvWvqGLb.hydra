@@ -1,0 +1,28 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+//CHEMOTROPHS FUNNY HEXAGON! :D 
+//SHOUTOUT TO TEKLIFE.
+//IM KINDA PROUD OF JUST MAKING A COOL SPINNY HEXAGON
+//HELL YEA LETS GO. RESPONDS GOOD TO FUN MUSIC. DONT USE ANYHTING BORING
+
+
+
+
+//HEXOID
+osc(4, 0.5, 2)
+	.mask(shape(6, .25))
+	.sub(shape(6, .23))
+	.rotate(() => (time / 2) % 360)
+	.scale(() => a.fft[0] + 1, () => 2 * Math.sin(time / 4 + 5 * a.fft[3]))
+	.add(src(o0)
+		//DIAL THE FEEDBCK AT THE END OF THE FOLLOWING LINE. THIS IS GOOD FOR LIKE SOME SPECIFIC VOLUME LEVEL FOR MY TESTING. 
+		//4 IS THE NUMBER YOU MIGHT WANNA CHANGE.
+		//i LIKE TO SET IT SUCH THAT THE SCREEN BURSTS WHITE WHEN THE MUSIC IS LOUD.
+		.scale(1.05), () => a.fft[0] * 3)
+	//ADD IN THE TRIANGLE SCAPE
+	.add(shape(3, .1)
+		.scrollX(.1, 2 * Math.sin(time / 20))
+		.rotate(() => 3 * Math.sin(time / 40))
+		.scale(() => a.fft[3]*14 + .05, () => 2 * Math.sin(time / 6 + 5 * a.fft[3])), () => a.fft[0]+(time)/3)
+	//SEND IT
+	.out(o0)

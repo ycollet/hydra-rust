@@ -1,0 +1,9 @@
+//@area.metropolitana //Eduardo R
+
+gradient(0.2,0.1)
+
+  .modulateKaleid(osc(2,0.9,0.8).diff(o1))
+  .modulateScale(noise(2,0.1,0.9).contrast(6).kaleid(3))
+.modulateRotate(noise().diff(o1))
+  .out(o1)
+render(o1)

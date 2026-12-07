@@ -1,0 +1,25 @@
+p5 = new P5({mode: 'WEBGL'})
+p5.hide()
+
+mano = p5.loadModel('https://cdn.glitch.global/fe4d1a17-c9db-41c5-af95-a458680391b0/14619_Hand_Pushing_Bookend.obj', true);
+
+s0.init({ src: p5.canvas } )
+
+p5.draw = () => {
+  p5.background(0, 0, 0, 0);
+  p5.scale(4);
+  p5.rotateX(time * 0.1);
+  p5.rotateY(time * 0.1);
+  p5.rotateZ(time * 0.1);
+  p5.ambientLight(270);
+  p5.directionalLight(255,255,0);
+  p5.specularMaterial(255,0,255);
+  p5.translate(50,10,0);
+  p5.model(mano);
+}
+
+osc(3,0.1,0.1).rotate(0.01,1).modulateKaleid(osc(5).rotate(0.2,1).blend(o0,[0.5,1].ease()))
+.modulateRotate(osc(9)
+     .scrollX(0.1,0.1).scrollY(0.1,0.1).rotate(0.1,0.1).kaleid(4)).modulate(src(s0),.9).mult(src(s0),.25).blend(o0,.65)
+  //.modulate(o0,.001)
+  .out(o0)

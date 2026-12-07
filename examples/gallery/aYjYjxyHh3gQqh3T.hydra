@@ -1,0 +1,26 @@
+shape(10)
+  .color(0.02, 0.01, 1.2)
+  .diff(voronoi(120 * 120, 0.1), 2)
+  .modulate(noise(10, 0.2))
+  .rotate(() => (time % 1) * 0.01)
+  .modulateScale(osc(20), 8.62)
+  .diff(
+    shape(120).modulateKaleid(
+      noise(20).color(0.8, 0.76),
+      0.2
+    )
+  )
+  .mask(
+    noise(10, 0.2)
+      .modulatePixelate(
+        voronoi(120, 0.2, 0.5).modulateRotate(
+          osc(10).color(1, 0)
+        )
+      )
+      .color(0.2, 0.8),
+    0.23,
+    0.6
+  )
+  .modulate(src(o0).color(0.4), 41.8)
+  .modulateScale(shape(2), 10)
+  .out(o0);

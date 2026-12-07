@@ -1,0 +1,22 @@
+shape(4, 0.1, 0.6)
+  .repeat(4, 4)
+  .mult(osc(10, 1, 2))
+  .rotate(() => 100*Math.sin(0.01*time))
+  .blend(
+    shape(16, 0.3, 0.5)
+      .repeat(9)
+      .mult(osc(5, 1, 2))
+      .rotate(() => -100*Math.sin(0.01*time))
+      .kaleid(8)
+    ,
+    0.2
+  )
+  .blend(
+    shape(32)
+      .mult(osc(15, 1, 2))
+      .kaleid(4)
+      .repeat(8)
+      .rotate(() => -300*Math.sin(0.001*time)),
+    0.7
+  )
+  .out()

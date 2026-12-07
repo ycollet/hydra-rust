@@ -1,0 +1,9 @@
+// @mandarinagalactica
+
+voronoi(30,2,0,5).color(1.7,3,2).brightness(-0.5)
+.kaleid(1)
+.rotate(0.1,0.2,0.5)
+.scale( ({time})=>Math.sin(time/5)*0.4)
+.luma([0.1,0.25,0.75,1].fast(0.25),0.2)                      
+  
+  .out(o0)

@@ -1,0 +1,2 @@
+//@htud127
+noise(3/2).add(voronoi(2,1,5)).sub(shape(99,[0,1].smooth(),[0,1].reverse().smooth()).colorama([0,1].smooth()).invert([0,1].smooth().fast(1/2))).diff(src(o0).rotate(.1).scale(1.01)).invert().out()

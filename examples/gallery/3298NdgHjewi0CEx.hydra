@@ -1,0 +1,7 @@
+shape(6)
+.scale(()=>Math.sin(time*2)*0.4+1)
+.color(0,1,1)
+.out()
+
+
+

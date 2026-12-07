@@ -1,0 +1,7 @@
+
+osc(4,.13,4).modulate(voronoi(2,-.8),3).luma(-.1).brightness(.41).out(o1)
+src(o0)
+.modulate(noise(1).color([Math.random(-.5,.5)],[Math.random(1,-1)]),.01)
+.layer(src(o1).mask(shape(3,.7,0.001).rotate(2,.5)).scale(.75,1,()=>window.innerWidth/window.innerHeight)).out()
+
+

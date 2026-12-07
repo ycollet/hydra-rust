@@ -1,0 +1,7 @@
+osc(4, 3.9, 1000)
+.rotate(()=>Math.sin(time*3)+2)
+.color(0.99, 0.7, 0.8)
+.diff(shape(3,-0.9,3))
+.diff(shape(20,0.8,.8))
+.out()
+

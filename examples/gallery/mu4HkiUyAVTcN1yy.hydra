@@ -1,0 +1,13 @@
+//Edits by me
+//twitter @literalmeaning1
+
+// by Olivia Jack
+// https://ojack.github.io
+
+osc(4, 1, 0.98)
+  .color(1, 1,1)
+  .rotate(9, 0.3)
+  .pixelate(20, 10)
+  .mult(osc(40, 0.03).thresh(0.4).rotate(0, -0.02))
+  .modulateRotate(osc(1.90, 0).thresh(0.79, 0.6), () => 0.1 + mouse.x * 10000.402)
+  .out(o0)

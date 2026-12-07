@@ -1,0 +1,19 @@
+(async() => {
+     //8-Bit Winter
+
+//by gandenda1231
+
+
+voronoi(5,1)
+  .rotate(1,0.2)
+  .kaleid()
+  .repeat()
+  .kaleid()
+  .rotate(1,0.2)
+  .color(1,2,3)
+  .pixelate(200,100,0.2)
+  .out(o0)
+
+
+
+})().catch(err=>log(err.message,"log-error"))

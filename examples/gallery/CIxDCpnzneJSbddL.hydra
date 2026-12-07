@@ -1,0 +1,5 @@
+s0.init({
+	src: canvas
+});
+src(s0)
+	.out();

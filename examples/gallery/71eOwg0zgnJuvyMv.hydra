@@ -1,0 +1,3 @@
+// default
+s0.initImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR89gv6PFvtZ0Qa5_vdfAviGqQdsNv33BGHfg&s")
+osc(446).blend(src(s0),0.8).colorama(0.18).out(o0)

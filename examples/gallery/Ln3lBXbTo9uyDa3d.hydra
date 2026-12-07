@@ -1,0 +1,10 @@
+(async() => {
+    //Jime Aldana
+//jime-aldana-
+
+s0.initVideo("https://va.media.tumblr.com/tumblr_r325mkNCiz1rtgtxv_720.mp4")
+src(s0).repeat(3, 3)
+  .scale(3)
+  .repeat(5, 4, ({time}) => Math.sin(time), ({time}) => Math.sin(time/5))
+  .out(o0)
+})().catch(err=>log(err.message,"log-error"))

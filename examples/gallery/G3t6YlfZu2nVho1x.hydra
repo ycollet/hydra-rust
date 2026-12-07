@@ -1,0 +1,31 @@
+(async() => {
+    // Velvet Pool
+// by Mahalia H-R
+// IG: mm_hr_
+noise()
+	.color(() => a.fft[2] * 11.407, 0, 1.6)
+	.modulate(noise(() => a.fft[2] * 20))
+	.scale(() => a.fft[2] * 15)
+	.layer(src(o0)
+		.mask(osc(3)
+			.modulateRotate(osc(), 90, 0))
+		.scale(() => a.fft[0] * 12)
+		.luma(0.2, 0.557))
+	.blend(o0)
+	.out(o0);
+osc()
+	.modulate(noise(() => a.fft[1] + 5))
+	.color(1, 2, 0.374)
+	.out(o1);
+src(o0)
+	.modulate(o1)
+	.layer(src(o1)
+		.mask(o1)
+		.saturate(0.1))
+	.modulateRotate(o1)
+	.rotate(({
+		time
+	}) => time % 11 * 0.05)
+	.out(o2);
+render(o2);
+})().catch(err=>log(err.message,"log-error"))

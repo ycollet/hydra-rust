@@ -1,0 +1,9 @@
+
+ 
+//@ferdoropeza
+
+shape(100,()=> Math.sin(time)*0.5)
+.repeat(16,16)
+.add(shape(100,0.5).repeat(16,16).scrollY(()=>Math.sin(time)*0.1).color(1,0,0))
+.add(shape(100,0.5).repeat(16,16).scrollX(()=>Math.cos(time)*0.01).color(0,0,1))
+.out()

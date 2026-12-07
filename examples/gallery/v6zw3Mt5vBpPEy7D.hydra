@@ -1,0 +1,4 @@
+voronoi(30)
+.colorama(5)
+.modulateScale(noise(5))
+.out()

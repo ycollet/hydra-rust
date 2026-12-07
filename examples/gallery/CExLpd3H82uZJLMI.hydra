@@ -1,0 +1,13 @@
+//3rd day in HYDRA
+//thx gmeliesdepravedclub
+//by Martina Kerosene xoxo<3<3<3
+ 
+osc(10)
+.modulate(noise(50,1))
+.repeat(6,4,1,1)
+.rotate(19)
+.luma([1,1,0.01].smooth(),[0.1,1].smooth())
+.diff(gradient(1,10).rotate(1,4))
+.modulateScale(noise([1,10,20,10].smooth(),2))
+.kaleid(5)
+.out()

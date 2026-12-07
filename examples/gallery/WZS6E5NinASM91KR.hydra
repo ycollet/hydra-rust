@@ -1,0 +1,3 @@
+
+shape(()=>(a.fft[0]*5),.2,50).repeat(5,5).color(7,-2.3,1).shift(100).colorama(67).out(o0)
+

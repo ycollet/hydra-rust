@@ -1,0 +1,2 @@
+n=10
+osc(1,2,300).diff(noise([n,n*2].smooth(1/8).fast(1/2)).diff(voronoi([n,n*2].smooth(1/8).fast(1/2)))).pixelate([n/2,n].smooth(1/8).fast(1/2),[n/2,n].smooth(1/8).fast(1/2)).luma().diff(src(o0).scale(.99)).out()

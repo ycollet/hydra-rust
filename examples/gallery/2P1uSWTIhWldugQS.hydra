@@ -1,0 +1,8 @@
+osc(20,0)
+.rotate(0, Math.PI/4)
+  .kaleid(2)
+  .pixelate(600,100)
+  .diff(src(o0).scale([0.95,0.98,1,1.1].smooth().fast(0.1)))
+  .thresh()
+.scale(1.1)
+  .out()

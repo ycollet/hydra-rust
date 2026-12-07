@@ -1,0 +1,19 @@
+//Bro von mir hat mal Mathearbeit auf 2,5g Pilzen geschrieben
+//by Nebel
+
+speed = .3
+
+osc(50,.1,2).rotate(0,.9)
+
+.diff (osc(50,.1,2).rotate(0,-.2))
+.modulatePixelate(noise(3,.5).thresh(1,.8),30,15)
+
+
+//.modulateRotate(noise(1,.7))
+
+//.modulate(noise(2))
+//.modulateKaleid(osc(10),6)
+
+
+.scale(1,1,2)
+.out()

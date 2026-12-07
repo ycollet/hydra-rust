@@ -1,0 +1,9 @@
+
+src(o1).modulate(noise(3).add(gradient(),-1),1).out()
+
+shape(4,0.2,0.001).scrollX(0.4).color(1,0,0)
+  .add(shape(4,0.2,0.001).scrollX(0.2).color(1,1,0))
+  .add(shape(4,0.2,0.001).scrollX(0.0).color(0,1,1))
+  .add(shape(4,0.2,0.001).scrollX(-0.2).color(0,0,1))
+  .add(shape(4,0.2,0.001).scrollX(-0.4).color(1,0,1))
+  .repeat(1,1).scale(1,1,100).out(o1)

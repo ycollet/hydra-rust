@@ -1,0 +1,11 @@
+voronoi(90, 0.8, 2)
+	.rotate(3)
+	.thresh(.6)
+	.diff(src(o0)
+		.scale(1.8))
+	.blend(noise(3))
+	.diff(shape(4, 0.6)
+		.rotate(0.399, 0.1))
+	.modulateScale(osc(2)
+		.modulateRotate(o0, 0.447))
+	.out();

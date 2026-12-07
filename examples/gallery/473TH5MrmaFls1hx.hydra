@@ -1,0 +1,5 @@
+s0.initCam()
+src(s0).out()
+osc(7, 0.1, 20).pixelate(5).diff(o1).rotate(1).modulate(o1).out(o0)
+osc(50, 0.1, ()=>[o0]).modulate(o0).rotate(8).out(o1)
+render(o0)

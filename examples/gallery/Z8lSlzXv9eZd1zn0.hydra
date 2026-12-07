@@ -1,0 +1,11 @@
+(async() => {
+    noise(400,33).blend(osc(),5).scale(300,100).out(o1)
+osc(22,.03,3).color(-.2,.1,-3).blend(o3).rotate(-.3,-.2).modulate(shape(4).rotate(.5,.5)).scale(3).repeatX(2,2).repeatY(4,4).modulate(o0,() => mouse.y*0.006).repeatY(.4,.4).modulate(o0, () => mouse.x*.00005).diff([.1,.2,.2]).modulatePixelate(noise(75,1),100).out()
+
+
+
+
+
+
+
+})().catch(err=>log(err.message,"log-error"))

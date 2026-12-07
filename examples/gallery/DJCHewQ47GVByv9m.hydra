@@ -1,0 +1,8 @@
+//WIP DIGITAL - PRIMER CLASE - FLOR DE FUEGO
+solid([0,0.8],0,0).add(o1).mult(osc([10,20,30].fast(0.1))).out()
+osc(10,0.5,2)
+.add(shape(4,1).scale(0.1,2),1)
+.add(shape(4,1).scale(0.5,0.1)).add(voronoi()).out(o1)
+//voronoi().out(o1)
+
+render(o0)

@@ -1,0 +1,14 @@
+//Mitosis
+//by Buer
+//ig: @ignacio.franco.92
+//ig: @mitosis.mitosis
+
+
+noise(80,0.5).thresh()
+.kaleid(80)
+.color(0.2,0.5,0.6)
+.modulate(voronoi(80,0.3))
+.modulateScale(noise(8,0.02))
+  .rotate(60,0.01)
+.blend(o0).blend(o0).blend(o0).blend(o0)
+  .out()

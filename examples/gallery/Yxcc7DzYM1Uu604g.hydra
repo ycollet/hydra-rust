@@ -1,0 +1,10 @@
+el=(s,b,l)=>shape(99,s,b)
+  .modulate(
+  gradient().pixelate(2,2)
+  .brightness(-.5).color(0,l*2)
+  .layer(
+  gradient().brightness(-.5)
+  .color(0,1).mask(shape(2,l,0))),-1)
+
+src(o0).modulate(gradient().pixelate(2,2).brightness(-.5),-.003)
+  .layer(el(.0,0.01,.4).r().scrollX(-.1).rotate(0,Math.PI*3)).out()

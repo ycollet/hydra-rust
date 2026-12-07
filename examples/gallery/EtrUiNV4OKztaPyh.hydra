@@ -1,0 +1,9 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initImage("https://i.ibb.co/txq65Py/kimbo-artillero.jpg")
+src(s0)
+ .scale(({time})=>Math.sin(time*0.1)*0.09+1)
+              .modulate(noise(1.6,0.5).scale(0.5),1)
+  .out()

@@ -1,0 +1,6 @@
+(async() => {
+    lfo = () => (Math.sin(time*Math.PI) * 0.5 + 0.5) * 4 + 4
+osc(10,0,1).pixelate(lfo,lfo).out(o0)
+
+
+})().catch(err=>log(err.message,"log-error"))

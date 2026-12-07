@@ -1,0 +1,3 @@
+
+ 
+osc(5, -0.126, 0.514).rotate(0,0.2).kaleid().pixelate().repeat().out()

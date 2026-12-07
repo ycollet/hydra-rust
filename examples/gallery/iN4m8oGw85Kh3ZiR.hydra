@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+shape(3,0.4,0.4)
+.kaleid(7)
+.scale(0.5,0.5)
+.color([1,0.9],2, 9)
+.modulateScale(osc(2),-0.4)
+.mult(o0,0.9)
+.add(o0,0.35)
+.mult(src(o0).modulate(o0,.08),.16)
+.repeat(4,6.5, 8)
+.rotate((osc(0.65,0.5),-0.2), 0.1)
+.modulate(noise(0.08,0.16).modulateScale(osc(16).rotate(()=>Math.sin(time/1))),0.6)
+.saturate(1.01)
+.modulateScale(osc(2,0.8), -0.6)
+.pixelate(512,512)
+.blend(o0)
+.out()

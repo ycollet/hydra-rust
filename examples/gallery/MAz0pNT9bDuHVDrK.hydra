@@ -1,0 +1,52 @@
+// Modificá los parámetros de la función para cambiar las trayectorias
+// Para ejecutar apreta (Ctrl + Shift + Enter)
+
+myFunc = (x)=> Math.cos(x)/10  // controla el haz blanco
+
+myFunc2 = (x)=> Math.cos(x)/10 + 0.1  // controla el haz amarillo
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+src(o0)
+ .mult(solid(),.05)
+ .add(
+  shape(32,.02)   .color(1,2,0)
+   .scroll(0, ()=>0.+myFunc(time), -.1))
+  .add(
+    shape(32,.02)
+    .scroll(0, ()=>0.+myFunc2(time), -.1))
+.out()
+

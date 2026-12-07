@@ -1,0 +1,7 @@
+//Hirotoshi Uchida
+chroma=(i,j)=>osc(j,i,j*300).diff(gradient(j).diff(solid([0,j].smooth().fast(j/i^3),[0,j].smooth().fast(j/i^2),[0,j].smooth().fast(j/i),[0,1].smooth()).colorama([0,j].smooth().fast(1/10)))).hue(sin(10),cos(10),tan(10)).scale(j/i/5).invert()
+sin=(k)=>Math.sin(time/k)
+cos=(l)=>Math.cos(time/l)
+tan=(m)=>Math.tan(time/m)
+flower=(n)=>voronoi(3).thresh().modulateKaleid(shape(n,0,1),n)
+flower(5).rotate(.1,.1).mult(chroma(2,1)).blend(o0,.99).out()

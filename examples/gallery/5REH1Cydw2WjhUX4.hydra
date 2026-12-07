@@ -1,0 +1,27 @@
+// You can either use `@latest` or load a specific version with, for example, `@0.4.0`.
+await loadScript('https://cdn.jsdelivr.net/npm/hydra-midi@latest/dist/index.js')
+
+// Use midi messages from all channels of all inputs.
+await midi.start({ channel: '*', input: '*' })
+// Show a small midi monitor (similar to hydra's `a.show()`).
+midi.show()
+
+myController = midi.input(0)
+
+mutes = new Array(8).fill(0)
+for(let i = 0; i < 8; i += 1){
+      let n = 1+(i*3);
+    myController.onNote(n, ()=> mutes[i] ^= 1)
+}
+recs = new Array(8).fill(0)
+for(let i = 0; i < 8; i += 1){
+      let n = 3+(i*3);
+    myController.onNote(n, ()=> recs[i] ^= 1)
+}
+
+src(o0)
+    .scale(()=>1+(recs[0]*.05))
+    .layer(noise().luma(.1,.01))
+      .out()
+
+

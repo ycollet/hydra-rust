@@ -1,0 +1,3 @@
+
+src(o0).modulateScale(src(o0).color(0,0,1).thresh(0.1).scale(1.01)).modulateScale(src(o0).thresh(), 0.1).layer(osc(Math.PI*2,0.1,2).modulate(voronoi(5,0).add(gradient(),-1),1).mask(shape(4,0.4,0.001))).out()
+render(o0)

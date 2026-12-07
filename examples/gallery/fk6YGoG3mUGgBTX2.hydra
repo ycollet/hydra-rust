@@ -1,0 +1,6 @@
+s0.initVideo("https://media.giphy.com/media/1RjHE921kf3sMEs5bN/giphy.mp4?cid=ecf05e47tss4ibhijdoz65pqypbal1f809p5u8rya7gkocz7&rid=giphy.mp4&ct=s")
+s1.initCam()
+solid(1.,0.4,0.671).add(osc(20,0.1).modulateRotate(src(s0).scale(0.4,0.7),1.3),0.55)
+.modulate(o0,0.01).contrast(0.85).modulateScrollY(src(s1),0.5)
+  .blend(o0,0.925)
+.out()

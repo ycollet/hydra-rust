@@ -1,0 +1,8 @@
+//instagram: @flaviogfonseca
+//twitter: @Fl4vioGoncalves
+
+s0.initCam(1)
+src(s0)
+.mult(shape(2))
+.colorama(()=>Math.random()/.9)
+.out()

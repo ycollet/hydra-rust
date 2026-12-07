@@ -1,0 +1,7 @@
+//stop spilling milk bergman
+
+shape(99,0.5,0)
+.modulateScale(noise([1,16].smooth().fast(1/16)),1)
+.modulate(src(o0).luma(1,0),0.125)
+.blend(o0,0.25)
+.out()

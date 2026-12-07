@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Puertas III
+// por Celeste Betancur
+// https://github.com/essteban
+// default
+noise(10, 0.1).rotate( () => time%360 ).color(1,0,3).modulate(noise(3),()=>a.fft[0]).out(o0)
+

@@ -1,0 +1,6 @@
+osc(2, 2, 2)
+  .repeat(() => 2 + 3 * a.fft[0], () => 2 + 3 * a.fft[1], 1.5, 1.5)
+  .saturate(() => a.fft[3] / 2.0)
+  .modulatePixelate(noise(25,0.5), multiple = 1, offset = 70)
+  .rotate(() => time*0.01 % 360)
+  .out(o0)

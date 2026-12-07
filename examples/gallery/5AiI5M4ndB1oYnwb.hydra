@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Sketch from night session with schnuffi and mcmelon
+
+voronoi(5,0.3,0.3)
+	.add(noise(1,0).color(0,0,7))
+	.rotate( () => time/4)
+	.add(noise(100).color(0,0,1))
+	.pixelate(1000, 100)
+	//.modulateRepeat(osc(4, 0.2), 4.0, 4.0, -1, 2)
+	.modulateScrollY(osc(10),0.5,0)
+	//.kaleid(7)
+	.pixelate(100,10000)
+	.scrollX(9,0.02)
+	//.rotate( () => Math.sine(time)/4 )
+	//.modulateScale(osc(4,-0.5,0).kaleid(50).scale(0.5),15,0)
+.out()

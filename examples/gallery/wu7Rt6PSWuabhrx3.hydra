@@ -1,0 +1,7 @@
+osc(2, .1, 2)
+.layer(noise(1, 1))
+.diff(solid(5, 0, 1))
+.colorama(1)
+.repeat(2.0, 2.0, 0.0, 0.0)
+.modulateKaleid(osc(5).kaleid(4), 4)
+.out()

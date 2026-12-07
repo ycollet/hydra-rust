@@ -1,0 +1,10 @@
+m=()=>shape(1,-0.6).rotate(-.05).invert()
+osc(142,0).rotate(Math.PI/4).thresh().pixelate(32,32)
+  .modulateScale(
+  osc(6,0.01,3.14).modulate(noise(9,0).sub(gradient()),1)
+  .mult(m())
+  .pixelate(16,16),1,.1)
+  .mult(
+  noise(18,0).mult(m()).thresh(-.7,0).pixelate(16,16))
+  .scale(1,9/16).out()
+

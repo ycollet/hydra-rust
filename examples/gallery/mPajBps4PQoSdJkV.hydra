@@ -1,0 +1,27 @@
+
+ 
+await loadScript("https://hyper-hydra.glitch.me/hydra-fractals.js")
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-gif.js")
+
+
+src(o0)
+	.scale(.75)
+	.add(noise(0.5,1),1.4)
+	.invert()
+	.inversion()
+	.mirrorX2()
+	.blend(o0,.6)
+	.out()
+
+s0.initGif('https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZnNqaWE2NDN1NDl3YmRxNDY5bTBlOXZweDN4OXMwZTc5NjVncncxNSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/tdUPSjBOLu2Pu/giphy.gif')
+
+src(s0).scale(1,.6)
+	.out(o1)
+
+osc(1,1,1)
+	.add(o0)
+	.diff(s0)
+.out(o2)
+
+render(o2)

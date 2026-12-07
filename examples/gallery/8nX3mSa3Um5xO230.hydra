@@ -1,0 +1,10 @@
+//FANTASMAGORIA FROSBICA _ GOLDERN TARTOISE BEETLE
+
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/b/b8/Golden_Tortoise_Beetle_-_Flickr_-_treegrow_%281%29.jpg")
+noise(0.2, 0.2)
+.diff(src(s0), 0.01)
+.kaleid(0.01).kaleid(0.1)
+//.color(11,32,93).colorama(0.47)
+.shift(0.1,0.9,0.3)
+
+.out(o0)

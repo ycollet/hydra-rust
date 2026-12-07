@@ -1,0 +1,11 @@
+(async() => {
+    s0.initImage("https://sun9-57.userapi.com/impg/UXUX0n7vND9IawxKHMr593bPV9C78D4WXbTqlA/UlOAGsdrR1Y.jpg?size=1648x984&quality=96&sign=9b5868513d652ede2799b372cefde3d5&type=album")
+//osc( ({time}) => Math.sin(time/300) * 100 )
+//.modulateScale(osc(10, 0.125, 0.05).kaleid(20))
+osc(2,0.45)
+	.mult(src(s0))
+    .colorama( ()=> Math.sin(4.34)* 0.017 + 9.9)
+    .diff(src(s0).saturate(-10))
+
+    .out()
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,7 @@
+noise(2,0.2)
+  .posterize(6)
+  .colorama(0.6)
+  .contrast(3)
+  .scale(() => 1 + Math.sin(time * 0.2) * 0.05)
+  .pixelate(180, 90)
+  .out()

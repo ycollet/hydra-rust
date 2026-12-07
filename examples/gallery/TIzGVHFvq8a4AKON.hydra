@@ -1,0 +1,7 @@
+//By Lehomar2vinci
+// Itch.io : https://lehomar2vinci.itch.io/
+
+osc(80, 0.2, 0.5).rotate(0.8).out()
+osc(15, 0.1, 0.8).rotate(0.4).pixelate(45, 3).out()
+s0.initCam() /
+src(s0).kaleid(4).out() 

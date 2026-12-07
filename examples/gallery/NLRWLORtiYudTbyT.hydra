@@ -1,0 +1,20 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+s0.initCam() // initialize a webcam in source buffer s0
+src(s0).out(o0) // set the source of o0 to render the buffer containing the webcam
+osc(105).color(990.5,20.1,0.8).rotate(0.11, 0.1).modulate(osc(100).rotate(20.3).add(o0, 0.1)).add(osc(770,0.01,1).color(770,08.8,1)).out(o1)
+osc(50,0.05, 0.7).color(1,0.7,0.5).diff(o0).rotate(9).modulate(o1,0.05).out(o1) // initialize a gradient in output buffer o1, composite with the contents of o0
+render(o1) // render o1 to the screen

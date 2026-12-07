@@ -1,0 +1,12 @@
+const { sculptToHydraRenderer } = await import("https://unpkg.com/shader-park-core/dist/shader-park-core.esm.js")
+
+sculptToHydraRenderer(() => {
+		rotateX(time / -10)
+		rotateZ(time / -8)
+		displace(sin(time), 8, 2)
+		mirrorN(3, 2)
+		torus(0.6, 0.38 + 0.1 * sin(time))
+	})
+	.out(o0)
+
+render(o0)

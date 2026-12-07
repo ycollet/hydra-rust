@@ -1,0 +1,13 @@
+
+ voronoi(20,2,10)
+  .scale(1,1,16/9)
+  .color(10,15,30)
+  .brightness(()=>Math.random()*0.15)
+  .rotate( () => time%360 )
+  .modulateRotate(osc(1,0.5,0).kaleid(18).scale(2),15,0)
+  .mult(osc(50,-0.1,8).kaleid(2))
+  .blend(osc(8,0.1))
+  .add(osc(11,0.5,5))
+  .mult(osc(3,0.5,1))
+  .modulateRepeat(osc(10), 3.0, 3.0, 0.5, 0.5)
+  .out()

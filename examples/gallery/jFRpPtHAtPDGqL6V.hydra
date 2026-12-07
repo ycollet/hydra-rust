@@ -1,0 +1,2 @@
+//@h1r010sh1
+osc(60,1/10).luma([0,1/2]).diff(osc(60,-1/10,[0,300].smooth().fast(1/10)).luma([0,1/2])).diff(shape(2,1/2).repeatY(10)).scale(5).diff(shape(4,0,1).repeat(4,5)).out()

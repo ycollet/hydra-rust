@@ -1,0 +1,38 @@
+p1 = new P5()
+
+a = 10
+p1.rect (0,0,2220,2220) 
+
+p1.draw =()=> {
+
+for (var a = 10; a < 200; a+=20){
+
+  p1.noFill()
+  p1.ellipse (p1.mouseX,p1.mouseY, a, 100)
+  p1.ellipse (p1.mouseY,p1.mouseX, 100, a)
+
+  }
+}
+
+s0.init({src: p1.canvas})
+
+
+src(s0)
+.modulateKaleid(s0)
+.diff(o1)
+  .out(o0)
+gradient(2)
+  .mult(o0)
+.diff(o1)
+
+.out(o1)
+voronoi(10)
+.modulatePixelate(o1)
+.kaleid()
+.blend(gradient(1))
+.add(o1)
+.hue(10)
+.out(o2)
+render(o2)
+
+

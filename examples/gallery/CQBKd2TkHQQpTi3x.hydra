@@ -1,0 +1,18 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+hydraText.font = "MS Mincho"
+hydraText.lineWidth = "100%"
+
+src(o0)
+	.modulateScale(src(o0), 0.5)
+	.modulateScrollX(osc(5, 0.5), 0.05)
+	.add(noise(5, 0.1), 0.5)
+	.posterize()
+	.blend(
+		text('火')
+		.repeat(30, 30))
+	.modulateScrollY(osc(10), 0.2, 0.1)
+	.colorama()
+	.saturate(4)
+	.color(1, 0.3, 0)
+	.out(o0)

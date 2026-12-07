@@ -1,0 +1,18 @@
+//by Lorenzo Bove
+osc(()=>5000*Math.sin(time*2))
+   .rotate(2,0.0001).mult(voronoi(500)
+   .modulate(osc(40))).modulate(noise(),0.3)
+   .diff(osc(20)).out(o0)
+
+
+shape(()=>5+(4*Math.sin(time)),0.5,0.4)
+  .colorama(5).kaleid(()=>Math.sin(time*0.001))
+  .scrollX(10,()=> (-1000+Math.sin(time*0.001)*Math.sign(Math.sin(time*0.007))))
+  .colorama(2)
+  .modulate(osc(1),10).out(o1)
+
+src(o0).modulate(o1,0.4).rotate(2,0.1)
+  .kaleid(()=>0.5+(2*Math.sin(time*0.00001))).scrollY(2,()=> 0.1*Math.sin(time*0.0007))
+  .out(o2)
+
+render(o2)

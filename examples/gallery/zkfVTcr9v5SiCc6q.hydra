@@ -1,0 +1,11 @@
+//Lisandro Peralta IG: @lisandro.peralta
+//trying to make something that resembles fire
+src(o0).scrollY(0.0035).brightness(-0.005)
+  .layer(
+    osc(15, 0.02, 0.5)
+    .rotate(90 * Math.PI / 180)
+    .modulate(noise(8, 0.5))
+    .mask(shape(2, .05, 0.001))
+    .scrollY(-0.5, 0)
+  )
+  .out(o0);

@@ -1,0 +1,64 @@
+visual_1 = () => 
+  osc(20,0.1,1)
+    .rotate(0.5)
+    .add(
+      noise(5,0.2)
+    )
+
+visual_2 = () => 
+  voronoi(15,0.2,0.5)
+    .scale(1.2)
+    .pixelate(50,50)
+
+visual_3 = () => 
+  shape(6)
+    .repeat(4,4)
+    .scrollX(0.1,0.05)
+
+visual_4 = () => 
+  gradient(1)
+    .kaleid(8)
+    .mult(
+      osc(30,0.05,1)
+    )
+
+visual_5 = () => 
+  noise(10,0.1)
+    .rotate(1,1)
+    .diff(
+      shape(4)
+    )
+
+visual_6 = () => 
+  solid(1,0,1)
+    .layer(
+      voronoi(20,0.3,0.5)
+        .pixelate(30,30)
+    )
+
+visual_7 = () => 
+  osc(40,0.2,2)
+    .repeat(3,3)
+    .kaleid(10)
+    .mask(
+      shape(8)
+    )
+
+visual_8 = () => 
+  shape(5)
+    .scale(1.5)
+    .rotate(0.2)
+    .add(
+      gradient(0.5)
+    )
+
+// ACTIVAR VISUAL
+visual_1().out()
+
+// visual_2().out()
+// visual_3().out()
+// visual_4().out()
+// visual_5().out()
+// visual_6().out()
+// visual_7().out()
+// visual_8().out()

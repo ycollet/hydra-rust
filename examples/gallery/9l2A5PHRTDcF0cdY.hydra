@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+osc(21, .66)
+  	.kaleid(62.1)
+	.rotate([0.5, 0.03].ease('easeInOutCubic'))
+	.repeat(5, 7)
+	.modulatePixelate(noise(45),()=>a.fft[0], 30)
+ 	.color(.4, 2, 1)
+	.diff(shape(12))
+	.modulateScale(osc(2, .14, 1))
+  	.out()

@@ -1,0 +1,19 @@
+
+// by Harry Harrison @harrympharrison
+// 2020-03-14
+// choco mountain
+
+osc(10,-0.1,0.6)
+  .modulatePixelate(o1,0.4)
+  .out(o1)
+
+src(o1)
+  .modulateHue(osc(20,0.3,1).rotate(0,0.2))
+  .modulate(noise(7).rotate(0,0.3),0.025).rotate(({time}) => Math.sin(time/6),-0.05)
+  .out(o2)
+
+src(o2)
+  .blend(src(o0)
+              .rotate(0.08), 0.6)
+  .colorama(-0.06)
+  .out(o0)

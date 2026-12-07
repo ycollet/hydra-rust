@@ -1,0 +1,17 @@
+//@dnlsmm
+
+A = window.innerHeight/window.innerWidth
+
+
+shape(300,.7,.075).color(1,0.4,0.1)
+.mult(noise(20,1),.1)
+.add(noise(10,.2).mask(shape(300,.7,.075)),.2)
+.modulateScale(noise(.1,.2),.05)
+// .add(shape(300,.3,.1).color(1,0.2,0).hue(()=>time/-100)
+//   .scale(()=>(Math.sin(time)+1.5)/1.5)
+//   .scrollX(()=>Math.cos(time)/2))
+// .add(shape(300,.3,.1).color(0,0.2,1).hue(()=>time/-100)
+//   .scale(()=>(Math.sin(time+1)+1.5)/1.5)
+//   .scrollX(()=>Math.cos(time+1)/2))
+
+.scale(1,A,1).out()

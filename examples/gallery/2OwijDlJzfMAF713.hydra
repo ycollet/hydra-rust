@@ -1,0 +1,5 @@
+s0.initVideo("https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExZHQ3aGhncXBjZHc0eWZrdzlydnExMXlvMm5yOW85ZjNlZ3g2anhxMyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/LP5f2QW2lErxXWOb8v/giphy.mp4")
+src(s0).repeat(4,2).out(o0)
+
+osc(20,1,10).rotate(0.1,1).kaleid(1).pixelate(10,18).diff(o0).out(o1)
+render(o1)

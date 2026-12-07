@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// genbs
+// https://instagram.com/genbs, https://github.com/genbs
+// corrupted party lights
+
+osc(10, .1, 2)
+	.saturate([1, 2, 0.5, 10].fast(10))
+	.mask(shape(200,.2, .3).scrollX(() => -time  * 2))
+	.modulateScale(gradient().r(), 2)
+	.repeat(1, [1, 10, 3].fast(3))
+	.modulate(noise(.2, .5), 1)
+	.add(src(o0)
+		.scale(.1)
+		.mask(noise([0.1, 2, 4].fast(19), 2)
+			.thresh(.4, 0)
+			.pixelate([1, 8, 4].fast(2), [1, 8, 6].fast(2))), 1)
+	.out()
+
+
+update = () => speed = 1 + Math.cos(time * 10) * 0.38

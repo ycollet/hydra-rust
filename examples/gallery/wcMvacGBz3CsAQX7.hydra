@@ -1,0 +1,18 @@
+a.show()
+a.setBins(4)
+a.setSmooth(0.85)
+a.setCutoff(0.15)
+a.setScale(8)
+
+osc(10, 0, 0)
+  .modulate(
+    noise(3, 0),
+    () => a.fft[0] * 8
+  )
+  .scale(
+    () => 1 + a.fft[0] * 0.8
+  )
+  .rotate(
+    () => a.fft[0] * 2
+  )
+  .out()

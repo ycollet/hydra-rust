@@ -1,0 +1,26 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initVideo("https://media.giphy.com/media/b92ZAJIBvu2By/giphy.mp4")
+gradient([4, 1, 10])
+  .rotate( ({time}) => time%360 )
+  .scrollX(0, ({time}) => Math.sin(time*0.01)*0.1 )
+  .scrollY(0, ({time}) => Math.sin(time*0.01)*0.05 )
+  .scale(0.3,1,1)
+  .modulate(noise(3,0.001))
+  .rotate(({time}) => time*0.01%360)
+  .out(o1)
+
+src(s0).modulateRepeatY(o1, 1.0, ({time}) => Math.sin(time) * 0.1).out(o2)
+
+s1.initVideo("https://media.giphy.com/media/xT9IgtLbSAF7U2oXio/giphy.mp4")
+src(s1).scale(0.5, 1, 1).out(o3)
+
+src(s0).scale(0.5, 1, 1).out(o1)
+
+src(s0)
+  .add(o2)
+  .modulateScale(osc(2,-0.5,10).kaleid(50).scale(0.5),15,0)
+  .diff(o3)
+  .out(o0)

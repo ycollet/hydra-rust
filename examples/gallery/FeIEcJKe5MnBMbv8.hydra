@@ -1,0 +1,22 @@
+// by @goulvenpop
+// B9p1ySSh5E2@ig
+
+
+voronoi(20,-4)
+	.thresh(0.5,0.4).brightness(0.001)
+	.color(1,0,0).pixelate(66,66)
+	.out(o1)
+
+osc(30,-0.1,1.5)
+	.rotate(1,0.1)
+	.brightness(0.25).luma(1)
+	.modulateScale(o1).pixelate(66,66)
+	.diff(o1)
+	.kaleid(2)
+	.out(o0)
+
+
+
+
+
+

@@ -1,0 +1,25 @@
+//cloudy
+
+voronoi(256, 0.75, 3)
+.color(0,0.5,2)
+.blend(o1)
+.blend(o2)
+.blend(o3)
+.out(o0)
+
+noise(12, 0.625)
+.color(0.25,0.375,1)
+.diff(o0)
+.out(o1)
+
+voronoi(12, 0.5, 2)
+.color(0.25,0.375,1)
+.diff(o0)
+.out(o2)
+
+noise(3, 0.375)
+.color(0.25,0.375,1)
+.diff(o0)
+.out(o3)
+
+render(o3)

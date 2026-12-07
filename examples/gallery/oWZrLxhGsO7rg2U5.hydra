@@ -1,0 +1,23 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+var img = document.createElement('img');
+
+img.crossOrigin = "anonymous";
+img.src = 'https://cdn.glitch.global/ba8e58a1-ef8e-4e16-be0d-36335d503f78/importedImage21112_header.jpg?v=1699891471885';
+img.onload = function() {
+  // use dynamic: true for videos
+  s0.init({ src: img, dynamic: false });
+
+  src(s0)
+    .scrollX(0, 0.1)
+    //.kaleid([2,3,4,5,6].fast(2))
+  	//.brightness(0.1)
+  	//.saturate(10)
+  	//.diff(osc(13,0.5,5))
+    .diff(noise(1, 1))
+  	
+  	.repeat()
+    .out();
+};

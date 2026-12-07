@@ -1,0 +1,14 @@
+
+// default
+s0.initImage("https://whitehouseofmusic.com/wp-content/uploads/White-House-Our-Team-Don-Hausen.jpg")
+osc(6, 0.9, 8).modulate(src(s0),3).rotate(-0).pixelate(2000, 1550)
+.out(o0)
+
+
+s1.initImage("https://ae01.alicdn.com/kf/HTB1PC5YKFXXXXbBXpXXq6xXFXXX5/Free-Shipping-best-New-Bach-Trumpet-TR-500-Genuine-limited-edition-Bach-trumpet-in-B-flat.jpg")
+osc(5, 0.5, 8).modulate(src(s1),2).rotate(-0).pixelate(2000, 1550)  
+.out(o1)
+
+src(o0).blend(o1),() => Math.sin(time*Math.PI) * 0.05 + 0.5.out(o2) 
+
+render(o2)

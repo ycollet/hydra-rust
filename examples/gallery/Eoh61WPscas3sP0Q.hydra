@@ -1,0 +1,16 @@
+//Space Molecules (by Diego Faucheux)
+
+voronoi(200,0.12,2.6)
+	.rotate(4,0.04)
+	.invert(0.05)
+	.contrast(0.4)
+.out(o0)
+
+src(o0)
+shape(100,0.7,1.8)
+	.modulate(o0,80)
+	.kaleid(1)
+	.modulateKaleid(noise(0.93,0.02))
+.out(o1)
+
+render(o1)

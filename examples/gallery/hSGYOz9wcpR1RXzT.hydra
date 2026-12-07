@@ -1,0 +1,19 @@
+//santi
+ //@elsonidodelascosas
+
+// src(o0).blend(noise().modulate(src(o0)),0.009).modulateScale(voronoi(),0.01).out()
+
+// s0.initImage("https://upload.wikimedia.org/wikipedia/commons/2/25/Hydra-Foto.jpg")
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/b/bb/Hieronymus_Bosch_055.jpg")
+// src(o1).blend(src(s0).modulate(src(o0),0.5),0.1).out(o1)
+// src(o2).blend(src(o3),0.01).out(o2)
+
+src(o1).blend(src(o2).saturate(1.95).contrast(1.5),0.017).out(o1)
+
+
+src(o3).scrollX(()=>mouse.x*0.003).scrollY(()=>mouse.y*0.003).scale(3.5).out(o2)
+
+src(s0)
+  //.modulate(voronoi(5,0.5,2).pixelate(160,90).modulateHue(src(o3),1000,10),.05)
+  .modulateHue(src(o3).scale(1.1).rotate(()=>Math.random()*0.5),100).out(o3)
+render(o1)

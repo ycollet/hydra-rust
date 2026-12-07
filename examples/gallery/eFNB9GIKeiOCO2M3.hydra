@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//CNDSD
+//http://malitzincortes.net/
+// sand spirals
+
+voronoi(20,1,10)
+.color(0,0.2,1)
+.saturate(0.3)
+.kaleid(600)
+.rotate(2, 0.1,0)
+.scale(8).diff(o1)
+.out(o0)

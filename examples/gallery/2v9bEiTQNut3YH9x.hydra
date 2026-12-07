@@ -1,0 +1,1 @@
+shape(400, 0.286).repeat(40, 40).modulate(osc(60, 0).modulateScale(osc(3.715, 0.759)).kaleid(400), 0.02).out(o0);

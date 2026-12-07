@@ -1,0 +1,13 @@
+rn=()=>Math.random()
+//(.3687,.2235,.7373)
+//(.1451,.1451,.1451)
+solid(.3687,.2235,.7373)
+.layer(solid(.1451,.1451,.1451)
+.mask(shape(400,1,.005).mask(shape(400,.975,.0025).scale(1,1.1,.95).invert().modulate(solid(1,0),-.1))
+.scale(.5,1.5,1,1)
+.layer(solid(1,1,1).mask(shape(400,.011,.0025).diff(shape(400,.0025,.0025))).modulate(solid(rn(),rn()).brightness(-.5),.5))
+))
+.modulate(noise(3,0).modulate(solid(rn(),rn()),10).color(1/width,1/height).modulateScale(noise(3,0).modulate(solid(rn(),rn()),10),.25),25)
+.out()
+
+//screencap()

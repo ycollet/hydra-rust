@@ -1,0 +1,4 @@
+(async() => {
+    shape(2000).out()
+
+})().catch(err=>log(err.message,"log-error"))

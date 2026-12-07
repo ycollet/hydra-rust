@@ -1,0 +1,6 @@
+gradient(5)
+  .kaleid(8)
+  .colorama (50.10)
+  .rotate(3.10)
+.modulateScale(osc())
+  .out()

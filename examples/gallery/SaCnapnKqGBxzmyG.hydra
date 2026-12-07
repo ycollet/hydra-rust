@@ -1,0 +1,9 @@
+(async() => {
+// Cosmic Origin
+// by Daniel Ariño
+
+voronoi(48,1.5,-1).color(0.3,0.3,0.7).brightness(0.1).saturate(2).kaleid(8).layer(shape(8,0.0001,0.08).color(0.3,0.3,0.7,({time})=>Math.sin(time*1))).out()
+
+
+
+})()

@@ -1,0 +1,4 @@
+// Grainy Filter Cam
+s0.initCam();
+src(s0).colorama(amount => 15 * Math.cos(time * 0.1)).modulate(shape(4).rotate(45, time => 120 * Math.sin(time * 0.003))).modulate(voronoi(time => 20 * Math.sin(time * 0.1)).diff(osc(0.125)), 0.106).out();
+// .rotate([15,30,45,90,45,30,15])

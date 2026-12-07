@@ -1,0 +1,6 @@
+
+ 
+ // by keysi jarely , avantgard
+osc   (98,76,0.8)
+.rotate(7668,0.6)
+.out()

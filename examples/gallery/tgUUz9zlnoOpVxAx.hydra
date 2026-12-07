@@ -1,0 +1,8 @@
+s0.initImage("https://i.pinimg.com/564x/13/a3/b9/13a3b9e367d03820eb71aeb7dd7bcf26.jpg").out(o0)
+
+shape(4,0.9)
+  .mult(osc(2,4,2))
+  .modulateRepeat(osc(20), 10.0, 10.0, 0.5, 0.5)
+  .out(o1)
+
+render()

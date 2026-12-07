@@ -1,0 +1,43 @@
+let i=[1,1/2,1/4,1/8]
+let j=[30,30/2,30/4,30/8,30/16]
+let k=[1/7,2/7,3/7,4/7,5/7,6/7]
+  let count = 0;
+  const countUp = () =>{
+    count++;
+  }
+  const intervalId = setInterval(() =>{
+    countUp();
+    if(count%i.length==0 ){　
+      speed=i[0];
+    }else if(count%i.length==1){
+      speed=i[1];
+    }else if(count%i.length==2){
+      speed=i[2];
+    }else if(count%i.length==3){
+      speed=i[3];
+    }else if(count%j.length==0){
+      fps=j[0];
+    }else if(count%j.length==1){
+      fps=j[1];
+    }else if(count%j.length==2){
+      fps=j[2];
+    }else if(count%j.length==3){
+      fps=j[3];
+    }else if(count%j.length==4){
+      fps=j[4];
+    }else if(count%k.length==0){
+      k=k[0];
+    }else if(count%k.length==1){
+      k=k[1];
+    }else if(count%k.length==2){
+      k=k[2];
+    }else if(count%k.length==3){
+      k=k[3];
+    }else if(count%k.length==4){
+      k=k[4];
+    }else if(count%k.length==5){
+      k=k[5];
+    }else if(count%k.length==6){
+      k=k[6];
+  }}, 1000);
+src(o0).hue(()=>Math.sin(time/Math.LOG10E),()=>Math.cos(time/Math.LOG10E),()=>Math.tan(time/Math.LOG10E)).saturate([0,10].ease('easeInOutElastic').fast(1/i)).brightness([-1,1].reverse().smooth().fit(fps).offset(speed)).modulatePixelate(o0,k).layer(gradient(speed).sub(shape(99,0,1).colorama([0,5].smooth().fast(Math.pow(speed,Math.E))).posterize(Math.E,Math.E).saturate([0,10].smooth().fast(fps)).luma(k).mask(osc().kaleid(99).thresh()))).blend(o0,k).out()

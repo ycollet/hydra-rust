@@ -1,0 +1,23 @@
+s0.initCam();
+src(s0)
+	.contrast(1.5)
+	.luma(0.5, 0.01)
+	.color(1, 0, 0)
+	.layer(src(o0)
+		.scrollX([0.01, -0.01, 0.02].fast(0.5))
+		.scale(1.005)
+		.mask(src(s0)
+			.luma(0.4)))
+	.modulate(osc(10)
+		.kaleid(10), 0.03)
+	.modulatePixelate(noise(3, 0.1), [100, 500, 200].fast(0.5))
+	.modulateScale(noise(2, 0.5), 0.05)
+	.modulate(src(s0)
+		.thresh()
+		.scrollX(0.162), 0.02)
+	.brightness(-0.1)
+	.contrast(2)
+	.out(o0);
+// 3. TREMOR DE CÂMERA (Faz a imagem dar uns "pulos" sutis)
+// 4. CORTE HORIZONTAL (Fatia a imagem como interferência de rádio)
+// --- AJUSTES FINAIS DE COR ---

@@ -1,0 +1,9 @@
+//s0.initScreen()
+
+
+solid(0,0,0)
+.layer(src(s0).scale(1,.85))
+.modulate(o0,.001).modulateScrollX(o0,.01)
+.colorama(.01)
+.blend(noise(10000,1),.05)
+.out(o0)

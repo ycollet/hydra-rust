@@ -1,0 +1,27 @@
+osc().out()
+
+// Create a circle mask
+voronoi()
+  .color(0, 0, 0)
+  .kaleid(3)
+  .out()
+
+// Create a light orb in the middle
+solid(1, 0, 0)
+  .luma(0.5)
+  .modulate(
+    osc(10, 0.1, 0)
+      .kaleid(5)
+      .brightness(0.8)
+      .saturate(0.5)
+  )
+  .mask(shape(4))
+  .out(o1)
+
+// Combine the circle mask and the light orb
+src(o1)
+  .blend(o0, 0.8)
+  .out()
+
+// Apply feedback effect
+src().diff(o0).out()

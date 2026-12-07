@@ -1,0 +1,13 @@
+// by Olivia Jack
+// https://ojack.github.io
+bins=8
+
+a.show()
+a.setBins(bins)
+a.setScale(10)
+reduce = ( ) => { var sum=a.fft.reduce( (a,v,i)=> { if(i<4) return 0; return a+v; } ); return sum / bins; }
+voronoi(()=>{ var voro = Math.round( reduce()*bins*6  ); return voro  },1,()=>{return Math.sqrt(reduce())*2;  })
+  .modulate( osc( reduce ,()=>(a.fft[3]/80), ()=>(a.fft[5] * 2 )) )
+.kaleid(() => { return Math.round( a.fft[2] * bins) * 2 } )
+.color(()=>{return a.fft[2]*7  },() => { return Math.sin(a.fft[7]*2)},() => { return Math.cos(a.fft[7])})
+.out()

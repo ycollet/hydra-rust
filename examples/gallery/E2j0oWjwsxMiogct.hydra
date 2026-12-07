@@ -1,0 +1,121 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+s0.initScreen()
+
+s3.initCam(1)
+
+bpm = 200
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+src(s3)
+//  .add(osc(20,0.2,1).pixelate().rotate(Math.PI/2),1) .brightness(()=>(mouse.y/height) - 0.5)
+ .add(src(o0).modulate(noise(2),-0.1,1).scale(() => (mouse.x/width)*2), ()=>(mouse.y/height)*1.4)
+  .color([1,0],[1,1,0],[0,1,1])
+ //add(src(o0).modulate(osc(10),0.1).scale(() => (mouse.x/width)*2), ()=>(mouse.y/height)*1.4).color(1,0,0)
+// .add(src(o0).modulate(osc(10),0.1).scale(() => (mouse.x/width)*2), ()=>(mouse.y/height)*1.4).color(1,0,0)
+ // .blend(src(s0),0.1)
+   .rotate(0,-1)
+   .kaleid()
+  .contrast(3)
+//  .posterize(10)
+  .add(src(s0).scale(1.01),0.6)
+  .scale(1.2).out()
+
+bpm = 100
+
+s0.initCam(1)
+
+s1.initScreen()
+
+//osc(50,[0.1].fast(0.25))
+//.color([0,1, 0.5],0,[1,0,1])
+//src(s0)
+
+//osc()
+src(s0).color(1, 0, 0).scale(1.2)
+
+osc(40,-.2,1)
+  .brightness(-0.3)
+  .modulate(noise(2), 0.1)
+  .scale(1,-1)
+  //.rotate(0,0.5, 0.2)
+  .add(src(s1).scale(()=>(mouse.y/height)*2),()=>(mouse.x/width)*2)
+ // .blend(src(o0),0.5)
+ //.saturate([0,1])
+//  .pixelate([10,1000].fast(4),[2,1000].fast(4))
+// .color([0,1, 0.5],0,[1,0,1])
+//  .brightness([-0.5,0.5])
+//  .add(src(o0).scale(1.1),0.4)
+.modulate(s0)
+  .out()
+
+
+
+
+s0.initScreen()
+
+
+s1.initCam(1)
+
+src(s0)
+  .scrollY(-0.0)
+//  .scale(1.05, 1.002, 1.04)
+  .scale(0.999, 1.002, 1.04)
+  .rotate(0,() => Math.sin(time*0.2)*0.0001 * Math.cos(time*0.2)*0.0001)
+  .modulate(noise(4,0.02), 0.002)
+ .add(src(o0).scale(1.001), ()=>(0.5 - Math.abs(0.5 - (mouse.y/height))))
+  .blend(src(o0),() => 1 - (Math.abs(1 - (mouse.x/width)))*2)
+  .modulate(src(o0), 0.001)
+  .color(1,0.9,1)
+  .brightness(-0.05)
+//  .contrast(2)X
+  .out()	
+
+src(o0)
+//	.add(s1, 0.3
+	.scale(1,-1)
+//    .invert(1)
+  	.rotate(0,0.1)
+   .out(o1)
+
+H
+
+render(o0)

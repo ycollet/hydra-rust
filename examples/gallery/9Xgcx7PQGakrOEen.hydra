@@ -1,0 +1,17 @@
+// green orange pixel spiral
+
+osc(1,-0.1,time*20)
+.kaleid(2)
+
+.out(o1)
+
+src(o1)
+.modulateRotate(shape(999,0.7,0.3),2)
+.modulate(noise(4),0.02).blend(shape(4),0.0001)
+.posterize(15)
+.rotate(4.3)
+.pixelate(128,128)
+.colorama(0.5)
+.brightness(-0.2)
+.color(1,0.7,0)
+.out(o0)

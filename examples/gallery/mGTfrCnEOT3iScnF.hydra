@@ -1,0 +1,4 @@
+//desde el celu
+osc(2,1,1).color(1,.1,1)
+.diff(osc(4,.1,1).rotate(2).modulate(shape(3).modulate(o0,.3)))
+  .out()

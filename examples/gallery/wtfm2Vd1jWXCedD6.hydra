@@ -1,0 +1,9 @@
+osc(100,0.01).thresh().kaleid(999)//.mask(shape(999,.25))
+  .modulate(
+  gradient().pixelate(2,2).brightness(-.5),-.5)
+  .modulate(
+  gradient().pixelate(2,2).brightness(-.5),-.25)
+  .modulate(
+  gradient().pixelate(2,2).brightness(-.5),-.5)
+  .diff(gradient().r().diff(gradient().g()).pixelate(4,4).thresh(.3))
+  .out()

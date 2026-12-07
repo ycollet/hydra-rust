@@ -1,0 +1,9 @@
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/3/3c/Shaki_waterfall.jpg")
+
+src(s0)
+.kaleid(6)
+.rotate(0.1)
+.scale(1.01)
+.color(1.5,0.7,2)
+.modulate(o0,0.3)
+.out(o0)

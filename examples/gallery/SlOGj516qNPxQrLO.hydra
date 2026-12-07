@@ -1,0 +1,7 @@
+osc(10, 0.1, 0.4)
+  .rotate(0.1, 0.3)
+  .pixelate(30, 50)
+  .repeat(4, 4)
+  .kaleid()
+  .pixelate(50, 50)
+  .out();

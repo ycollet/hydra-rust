@@ -1,0 +1,24 @@
+
+//Triangles
+//@ferdoropeza
+
+shape(3,0.5)
+  .repeat(3,2)
+  .scroll(-0.1,1)
+.add(o0,0.9)
+.thresh(0.9,0.8)
+.modulateRotate(shape(4,1),[1,0.19].smooth().ease())
+  .out()
+
+shape(3,0.5)
+  .repeat(3,4)
+  .scroll(-0.1,1)
+.thresh(0.1,0.9)
+.invert()
+.add(o0,0.9)
+.modulateRotate(shape(4,1),[-1,1.19].smooth())
+  .out(o1)
+
+src(o0).add(o1,0.5).contrast(1.5).out(o2)
+
+render(o2)

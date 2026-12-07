@@ -1,0 +1,43 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initImage("https://wallpapercave.com/wp/wp3703030.jpg")
+s0.initCam()
+
+s1.initImage("https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Sculptor_Galaxy_by_VISTA.jpg/1920px-Sculptor_Galaxy_by_VISTA.jpg")
+
+
+
+
+
+
+src(s1)
+    .scale(1)
+    .contrast(1)
+    .brightness(-0.1)
+  	.out(o0)
+
+src(o0)
+//  .modulate(osc(100,0.03))
+  .scale(() => 1.2 + 0.2 * Math.sin(time / 13.12))
+  .out(o1)
+
+src(o1)
+  .add(
+  src(o1)
+   .add(
+    src(o1).scale(1/4)
+   )
+   .kaleid(() => 9 + 3 * Math.sin(time / 13))
+  )
+  .out(o2)
+
+src(o2)
+  .rotate(() => (( - time / 10) % 360))
+  .scale(() => 1.2)
+  .out(o3)
+
+// TRAVAIL
+render(o2)
+
+// FINALE
+// render(o3)

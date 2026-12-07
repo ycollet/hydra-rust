@@ -1,0 +1,28 @@
+s0.initCam(4)
+
+a.show()
+a.setBins(5)
+a.setScale(4)
+a.setSmooth(.2)
+a.setCutoff(.5)
+
+src(s0)
+.scroll(.1, .0)
+.scale(1.2)
+.brightness(.01)
+.out(o0)
+
+src(o0)
+.color(1,.85,.98)
+.contrast(1.1)
+.saturate(()=>1.5 + a.fft[0] * .42)
+.hue(()=>a.fft[0] * .12)
+.modulateScale(noise(()=>1.8 + a.fft[3] * .1, .05), ()=> a.fft[4] * .25)
+.blend(src(o1).hue(.01).saturate(()=>a.fft[0] * .82), ()=> a.fft[1] * .635)
+.blend(src(o1).scale(.97).hue(()=>a.fft[1] * .3).saturate(1.12), ()=> a.fft[2] * .431)
+.out(o1)
+
+render(o1)
+
+setResolution(1024*2,1024*2)
+

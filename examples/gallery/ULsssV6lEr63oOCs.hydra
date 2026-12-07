@@ -1,0 +1,39 @@
+hush();
+s0.initCam();
+src(s0)
+	.out(o0);
+src(s0);
+osc()
+	.modulate(noise(() => a.fft[1] + 2000))
+	.color(10, 0.938, 0.455)
+	.out(o1);
+src(o0)
+	.modulate(o1)
+	.layer(src(o1)
+		.mask(o2)
+		.saturate(10.417))
+	.rotate(({
+		time
+	}) => time % 550 * 0.00)
+	.out(o2);
+render(o2);
+osc(100, -0.0018, 0.329)
+	.diff(osc(20, 0.00008)
+		.rotate(Math.PI / 0.00000))
+	.modulateScale(noise(1.5, 0.18)
+		.modulateScale(osc(13)
+			.rotate(() => Math.sin(time / 0))), 3)
+	.color(11, 0.5, 0.674, 1.545, 0.2, 0.011, 5, 22, 0.5, -1.651)
+	.contrast(1.4)
+	.add(src(o0)
+		.modulate(o0, 0.017), .6, 0.705)
+	.invert()
+	.brightness(0.0003, 2)
+	.contrast(0.5, 0.375, 0.1, 2)
+	.color(6.681, -0.024, 0.1)
+	.modulateScale(osc(3.695), -0.2, 2, 1, 0.263)
+	.posterize(100.213)
+	.rotate(1, 0.389, 0.019, 0.002)
+	.color(22, -1.959, 0.48, 0.653, 0, 0.1, 0.2, 8)
+	.contrast(0.126, 0.3, 0.1, 0.2, 0.03, 1.773)
+	.brightness(0.0001, -1, 16.41);

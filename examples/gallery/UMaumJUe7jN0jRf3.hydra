@@ -1,0 +1,21 @@
+speed = 0.7
+
+shape(30)
+.repeat(4, 4)
+.rotate(0, 0.1)
+.modulate(noise())
+.out(o1)
+
+src(s0)
+.modulate(noise().scale(5))
+.diff(voronoi())
+.rotate(3.14 / 6)
+.diff(osc(10))
+.mult(osc(1, 1, 5).modulate(noise().scale(5)))
+.add(
+  src(o1)
+  .scrollX(0, 0.1)
+  .scrollY(0, 0.2)
+  .diff(o1)
+)
+.out()

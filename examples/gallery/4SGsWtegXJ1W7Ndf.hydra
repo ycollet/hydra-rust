@@ -1,0 +1,8 @@
+
+s0.initScreen()
+src(s0).add( shape(-2).color(1,2,1).scale( () => a.fft[0] *2 )).out(o0)
+shape(1,0.3,0.09).scrollX(1).color(1,0.3,2).rotate( () => a.fft[0] *2 ).out(o1)
+s2.initCam()
+src(s2).saturate(2).colorama(0.2).out(o2)
+src(o2).saturate(1).add(o1).add(o0).out(o3)
+render()

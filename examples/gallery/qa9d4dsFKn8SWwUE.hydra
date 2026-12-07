@@ -1,0 +1,24 @@
+(async() => {
+    
+ // Puertas II
+// por Celeste Betancur
+// https://github.com/essteban
+
+osc(13,0,1)
+  .luma(.5, .1)
+  .kaleid(5)
+  .modulateRotate(osc(1.4, 3, 1))
+  .modulatePixelate(noise(2), ()=>Math.sin(time/20)*3)
+  .hue(()=>Math.sin(time/30))
+  .thresh(.8)
+  .out(o1)
+
+src(o1)
+  .rotate(1, .1)
+  .saturate(3)
+  .color(1, 0, 3)
+  .blend(src(o2).scroll(()=>Math.sin(time/50), .1), ()=>Math.sin(time/2)*.9)
+  .out(o2)
+
+render(o2)
+})().catch(err=>log(err.message,"log-error"))

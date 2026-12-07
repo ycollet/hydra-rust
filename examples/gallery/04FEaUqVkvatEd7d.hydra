@@ -1,0 +1,21 @@
+
+a.show()
+a.setBins(4)
+
+/*
+osc().colorama(()=> a.fft[0])
+ .rotate(()=> a.fft[3])
+ .out()
+*/
+
+noise(3,0.1,7)
+.rotate(()=> a.fft[0],-1,-2).mask(shape(20))
+.colorama(0.5)
+.modulateScale(o0)
+.modulateScale(o0,1,)
+.blend(o0,()=> a.fft[0])
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.out(o0)
+

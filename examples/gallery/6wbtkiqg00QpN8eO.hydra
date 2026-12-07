@@ -1,0 +1,143 @@
+(async() => {
+    function random(min, max) {
+  let rand = Math.random();
+  if (typeof min === "undefined") {
+    return rand;
+  } else if (typeof max === "undefined") {
+    if (min instanceof Array) {
+      return min[Math.floor(rand * min.length)];
+    } else {
+      return rand * min;
+    }
+  } else {
+    if (min > max) {
+      const tmp = min;
+      min = max;
+      max = tmp;
+    }
+
+    return rand * (max - min) + min;
+  }
+}
+
+function map(current, in_min, in_max, out_min, out_max) {
+  return (current - in_min) * (out_max - out_min) / (in_max - in_min) + out_min;
+}
+
+speed = 0.1;
+
+window.addEventListener('click', resetVars);
+
+let rStart = random(10);
+let gStart = random(10);
+let bStart = random(10);
+
+let rRangeEnd = random(0.5, 1);
+let rRangeStart = random(0, 0.5);
+let gRangeEnd = random(0.5, 1);
+let gRangeStart = random(0, 0.5);
+let bRangeEnd = random(0.5, 1);
+let bRangeStart = random(0, 0.5);
+
+let mainOscFreq = random(100, 200);
+let mainOscSync = random(0.5);
+let mainOscOff = random(10);
+
+let mainRotate = random(Math.PI);
+
+let modOscFreq = random(5, 15);
+let modOscSync = random(0.5);
+let modOscOff = random(10);
+
+let shapeSize = random(0.1, 0.5);
+
+let maskRotate = random(Math.PI);
+
+let modOffset = random(1, 2);
+let modMult = random(1, 2);
+
+function resetVars() {
+  console.log("resetVars");
+  rStart = random(10);
+  gStart = random(10);
+  bStart = random(10);
+
+  rRangeEnd = random(0.5, 1);
+  rRangeStart = random(0, 0.5);
+  gRangeEnd = random(0.5, 1);
+  gRangeStart = random(0, 0.5);
+  bRangeEnd = random(0.5, 1);
+  bRangeStart = random(0, 0.5);
+
+  mainOscFreq = random(100, 200);
+  mainOscSync = random(0.5);
+  mainOscOff = random(10);
+
+  mainRotate = random(Math.PI);
+
+  modOscFreq = random(5, 15);
+  modOscSync = random(0.5);
+  modOscOff = random(10);
+  
+  shapeSize = random(0.1, 0.5);
+
+  maskRotate = random(Math.PI);
+
+  modOffset = random(1, 2);
+  modMult = random(1, 2);
+}
+
+osc(() => modOscFreq, () => modOscSync, () => modOscOff)
+  .modulateRotate(
+    noise(random(2, 5), random(0.2, 0.8), random())
+      .modulate(osc(random(), random()))
+  )
+  .scale(0.5)
+  .scale(
+    ({ time }) => map(Math.sin(time * 0.1), -1, 1, 1, 10),
+    ({ time }) => map(Math.cos(time * 0.1), -1, 1, 1, 10)
+  )
+  .mask(
+    shape(2, () => shapeSize, 1)
+      .rotate(() => maskRotate)
+      .scale(0.5)
+      .rotate(({ time }) => map(Math.sin(Math.cos(time * 0.5)), -1, 1, 0.1, 1))
+  )
+  .out(o2)
+
+osc(() => mainOscFreq, () => mainOscSync, () => mainOscOff)
+  .color(
+    ({ time }) => map(Math.abs(Math.sin(Math.sin(time * 0.1) * Math.PI + rStart)), 0, 0.3, rRangeStart, rRangeEnd),
+    ({ time }) => map(Math.abs(Math.cos(Math.sin(time * 0.2) * Math.PI + gStart)), 0, 0.3, gRangeStart, gRangeEnd),
+    ({ time }) => map(Math.abs(Math.tan(Math.sin(time * 0.3) * Math.PI + bStart)), 0, 0.3, bRangeStart, bRangeEnd)
+  )
+  .rotate(() => mainRotate)
+  .modulateRotate(
+    src(o2)
+    ,
+    () => modOffset
+    ,
+    () => modMult
+  )
+  .modulate(o1, 0.01)
+  .blend(o1, 0.9)
+  .out(o1)
+
+shape(4, 1)
+  .color(0, 0, 0)
+  .layer(o1)
+  .diff(
+    src(o1)
+      .invert()
+      .hue(() => map(mouse.x, 0, window.innerWidth, 0, 1))
+    ,
+    0.9
+  )
+  .invert()
+  .out(o0)
+
+
+
+
+
+})().catch(err=>log(err.message,"log-error"))

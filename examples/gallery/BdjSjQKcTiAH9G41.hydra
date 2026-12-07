@@ -1,0 +1,21 @@
+//flor de fuego
+
+shape(4,1,0)
+.modulate(noise(500,0.1).pixelate(250,150).scrollY(0,-0.1),0.8)
+.modulateScale(noise(1),6,5)
+.color(0,-1,1)
+.modulateScale(gradient().r(8),()=>Math.sin(time*0.1)/10)
+.rotate(()=>Math.abs(time)*0.,0.01)
+.modulateScale(osc(1,0).thresh(0.4,0.5),1.5)
+.add(src(o0).scrollY(-0.01).color(1,0,1),-0.95)
+.luma(0.4,0.4)
+.shift(0.9,.3,0.7)
+.out()
+
+
+src(o0).color(1,1,1).luma(0.3,0.5).out(o2)
+
+src(o0).modulate(src(o2).add(gradient(),-1),1).layer(osc(6,0).hue().luma(0.9,0.9).modulate(src(o2).add(gradient(),1),1).mask(src(o2).thresh())).out(o1)
+
+
+render(o1)

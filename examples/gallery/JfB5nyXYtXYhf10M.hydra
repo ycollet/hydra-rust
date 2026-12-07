@@ -1,0 +1,13 @@
+// Perpetual elevator buttons
+// By Khoparzi
+// http://khoparzi.com
+
+shape(3).add(osc(1,0.9,1), 1)
+	.add(o1, () => (Math.sin(time/4) * 0.5 + 0.10))
+	//.repeat(5)
+  	.scale(()=>Math.sin(time / 36)).rotate(0, -0.1)
+	.out(o1)
+
+src(o1)
+  .rotate(0,0.1)
+  .out()

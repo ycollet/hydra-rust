@@ -1,0 +1,11 @@
+(async() => {
+    
+// Dreamy/drunk demo-scene inspired zoom blur, by teadrinker
+
+s0.initCam()
+src(o0)
+  .blend(s0,0.05)
+  .scale( ({time}) => 1.002 + 0.005 * (1+Math.sin(time*1.3)) )
+  .rotate( ({time}) => Math.sin(time*1.93+Math.sin(time*2.2)*0.5)*0.003 )
+    .out()
+})().catch(err=>log(err.message,"log-error"))

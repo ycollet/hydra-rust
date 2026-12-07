@@ -1,0 +1,21 @@
+
+ 
+//by @ferdoropeza
+
+
+osc(40,0.2)
+.kaleid(4)
+.rotate(0, 0.01)
+.colorama(-0.02)
+.diff(osc(5,0.01).rotate(0,-0.1).modulateScale(osc(5),1))
+.modulate(noise(1,0.1).rotate(0,0.9))
+.color(2.84,1.19,-1.9)
+.luma()
+.layer(src(o0).scale(1.01).luma(0.15,0.5))
+.blend(o0,0.1)
+.brightness(-0.01)
+.contrast(1.05)
+.luma()
+.scale(1.01)
+.blend(o0,0.2)
+.out(o0)

@@ -1,0 +1,20 @@
+vid = document.createElement('video');
+vid.crossOrigin = 'anonymous';
+vid.autoplay = true;
+vid.loop = true;
+vid.src = 'https://media.giphy.com/media/S9v0pVIDuErH3FWT8n/giphy.mp4';
+vid.playbackRate = 0.3;
+s1.init({src: vid});
+speed=0.1
+
+src(s1).luma(1).scrollX(0,-0.8)
+.modulate(noise(2.1),0-.07)
+.blend(o0,0.7)
+.scale(1.03)
+.modulateHue(src(o0).scale(1.2),300).scale(1.4,1,1).repeat(1.3,1).scrollX(-0.3).scale(0.9)
+.modulateRotate(s1,0.2)
+.modulateScale(noise(7),0.1)
+.modulateRotate(src(o0).rotate(Math.PI/-2).scale(1,1.1,1),-0.3)
+  .out(o0)
+
+render(o0)

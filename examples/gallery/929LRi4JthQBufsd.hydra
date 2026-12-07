@@ -1,0 +1,47 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Infinitum 
+// by genesis cabrera
+
+await import("https://emptyfla.sh/bl4st/bundle-global.js")
+
+flameEngine.setConfig(
+	flame()
+	.colorful(15)
+	.mapExposure(2)
+	.addTransform(
+  		transform()
+      	.rotateX()
+      	.build()
+      )
+      
+	.addTransform(
+		transform()
+      	.julia()
+		.rotateY()
+		.build()
+	)
+	.addTransform(
+		transform()
+      	.swirl()
+		.build()
+		
+	)
+
+  )
+
+flameEngine.start()
+
+s0.init({
+	src: flameEngine.canvas
+})
+
+src(o0)
+	.layer(
+		src(s0)
+		.luma(.04))
+	.scale(.20)
+	.modulateRotate(noise(1), .07)
+	.out()
+
+
+

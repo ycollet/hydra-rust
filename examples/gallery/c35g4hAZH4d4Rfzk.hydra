@@ -1,0 +1,15 @@
+el=(s,b,l)=>shape(99,b,s)
+  .modulate(
+  gradient().pixelate(2,2)
+  .brightness(-.5).color(0,b*2)
+  .layer(
+  gradient().brightness(-.5)
+  .color(.01,1).mask(shape(2,l,0))),-1)
+
+src(o0).mask(shape(4,1,0)).scale(1.2).modulateRotate(noise(2))
+  .modulate(voronoi(40).brightness(-.15),-.01)
+  .layer(
+  el(.0,0.01,.2).r().mult(gradient().hue(.64).saturate(3).colorama(0.5))
+  .rotate(0,Math.PI)
+)
+  .out()

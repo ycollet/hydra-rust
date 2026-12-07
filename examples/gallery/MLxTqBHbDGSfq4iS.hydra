@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Blue Blob or Square?
+// McMelon
+// I hope you're okay.
+
+shape(4,0.3,0.0001)
+	.modulate(noise(8)
+		.scrollX(time * 2), () => mouse.x / 6000)
+	.mult(osc(20, 0.5)
+		.color(1, 0.1, 2)
+		.rotate()
+		.pixelate(100, 10))
+	.color(1, 0.1, 4.0)
+	.mask(noise(1000)
+		.pixelate(2000, 20))
+	.out();

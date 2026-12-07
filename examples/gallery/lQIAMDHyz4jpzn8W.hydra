@@ -1,0 +1,5 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+solid(0, 0, 0).layer(osc(50,0.2).modulate(osc(3, 1).rotate(1))).color(2,0,9).add(solid(0,5,2).layer(osc(30,0.5,200).scale(0.2).kaleid(100).mask(shape(3,0.1,0.1)))).out()
+

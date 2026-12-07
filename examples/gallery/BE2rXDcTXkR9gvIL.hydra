@@ -1,0 +1,10 @@
+// Alexandre Rangel
+// www.alexandrerangel.art.br
+
+s0.initCam()
+osc(52,-.1).thresh(.7,.9)
+.shift(.5,.5,.5,.5)
+.modulate( src(s0).scale(1,-1,1) )
+.modulateScrollY( o0, .05, .1 )
+.brightness(.1).contrast(1.2)
+.out()

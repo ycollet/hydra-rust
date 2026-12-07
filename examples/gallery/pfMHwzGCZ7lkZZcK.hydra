@@ -1,0 +1,8 @@
+// Colores Santos //
+// tw rikitrukis
+// Visual inspirado en el maestro Carlos Cruz-Diez, siempre vivirá en mi memoria.
+
+osc(15, -0.0955, 5).kaleid()
+  .modulateScale(osc(50, 0.008, 8).kaleid())
+.repeat(1,45)
+.out(o0)

@@ -1,0 +1,28 @@
+// speed paternizable
+
+getValue = (arr = []) => () => {
+    let speed = arr._speed ? arr._speed : 1
+    let smooth = arr._smooth ? arr._smooth : 0
+    let index = time * speed * (bpm / 60) + (arr._offset || 0)
+    if (smooth!==0) {
+      let ease = arr._ease ? arr._ease : (t) => t
+      let _index = index - (smooth / 2)
+      let currValue = arr[Math.floor(_index % (arr.length))]
+      let nextValue = arr[Math.floor((_index + 1) % (arr.length))]
+      let t = Math.min((_index%1)/smooth,1)
+      return ease(t) * (nextValue - currValue) + currValue
+    }
+    else {
+      return arr[Math.floor(index % (arr.length))]
+    }
+} // source https://github.com/hydra-synth/hydra-synth/blob/main/src/lib/array-utils.js#L57
+update = (dt)=> {
+	speed = getValue([1, 0.3, 4].smooth(1))()
+} // la función 'update' es una función en hydra que corre cada frame
+
+osc().modulate(noise(6,.8),.1).out()
+
+render(o0)
+
+
+

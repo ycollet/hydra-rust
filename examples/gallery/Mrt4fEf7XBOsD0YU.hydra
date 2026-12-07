@@ -1,0 +1,13 @@
+
+
+solid(.2,.9,.4)
+.layer(solid(1,.9,0).mask(shape(100,.7).repeat(1,1,.1,.1)))
+.layer(solid(0,0,0).mask(shape(100,.1).repeatX(2)))
+.layer(solid(1,1,1).mask(shape(100,.05).repeatX(2).scroll([.01,0,-.01].smooth(),0)))
+.layer(solid(0,0,0).mask(shape(4,.05,.01).scrollY(-.2)))
+.modulateRotate(osc(10).kaleid(10),()=>a.fft[3]*(Math.random()-.5))
+.scale(.3)
+.modulateScale(shape(100),()=>a.fft[1])
+.pixelate(150,150)
+  .out()
+

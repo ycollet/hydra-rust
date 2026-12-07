@@ -1,0 +1,10 @@
+ELECTROFEEDBACK . HABB_
+
+osc(1.5,1.25).mult(shape(1.5).rotate(3.5))
+  .diff(gradient(.5))
+  .add(shape(2,2).blend(gradient(1.9)))
+  .modulate(noise()
+            .modulate(noise(1.5).scrollY(1,1.0825)))
+  .blend(o0)
+  .color(3,-0.9,-4.75)
+  .out()

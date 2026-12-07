@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Sailor X
+// by ig: @_._tch
+
+s0.initImage("https://hips.hearstapps.com/hmg-prod.s3.amazonaws.com/images/sailor-moon-1534851774.png?resize=640:*")
+
+osc(0.5,1.25)
+  .modulate(src(s0),1)
+  .color(0.5, 0.3, 1)
+  .colorama(0.25)
+  .modulate(osc(9), 0.9)
+  .out()

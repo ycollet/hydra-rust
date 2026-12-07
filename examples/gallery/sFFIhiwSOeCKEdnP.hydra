@@ -1,0 +1,19 @@
+// night drive
+// by Clara
+
+
+osc(16, 0)
+.modulateScale(
+  gradient().g(4)
+)
+.blend(
+  noise(300, 1), 0.1
+)
+.color(2, 0.9, 0.7)
+.repeat(1, 2)
+.mult(gradient().g(1).scale(1, 1, 0.5).scrollY(-0))
+.add(shape(1, 0).color(0.01, 0.1, 0.2).scrollY(0.5))
+.add(shape(99, 0.1).scale(1, 0.4, 0.2).scrollY(0.3).rotate(() => Math.cos(time)))
+.diff(shape(4, 0.2, 0).scale(1, 1, 0.5).scrollY(0.05))
+// .r(3)
+.out()

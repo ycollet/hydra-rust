@@ -1,0 +1,5 @@
+shape(8)
+.repeat(6,1)
+.rotate(()=>time*0.2)
+.color(1,0,1)
+.out()

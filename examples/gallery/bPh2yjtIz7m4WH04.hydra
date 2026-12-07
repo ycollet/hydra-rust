@@ -1,0 +1,26 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+
+
+voronoi(5,-0.1,5)
+.add(osc(1,0,1)).kaleid(21)
+.scale(1,1,2).colorama().out(o2)
+src(o2).mult(src(s0).modulateRotate(o2,100), -0.5)
+  .out(o1)
+
+shape(4,0.7)
+.invert()
+  .mult(o1)
+.kaleid(() => (Math.floor(Math.abs(Math.sin(time*0.8))*6) + 2) * 4 )
+  .repeat(3)
+  .out(o3)
+
+src(o3).invert().mult(o1).out(o3)
+
+src(o3)
+.add(o4)
+  .out()
+
+
+
+

@@ -1,0 +1,88 @@
+// Creazione di un effetto caleidoscopico dinamico
+osc(30, 0.05, 0.8) // Oscillatore di base
+  .color(1.2, 0.5, 0.7) // Cambia i colori
+  .kaleid(10) // Aggiunge un effetto caleidoscopico
+  .modulate(noise(3, 0.2)) // Modula con un pattern di rumore
+  .rotate(7, 0.02) // Aggiunge una leggera rotazione
+  .out()
+
+// Sovrapposizione di un secondo livello per profondità
+osc(100, 1.1, 1.5)
+  .colorama(0.2)
+  .blend(o0, 0.3) // Combina con il livello precedente
+  .modulateScale(osc(6).rotate(0.3), 0.5) // Modula la scala
+  .out(o1)
+
+// Output combinato con effetto finale
+src(o1)
+  .blend(o0, 0.6)
+  .scale(0.9)
+  .pixelate(200, 15) // Effetto pixel per un tocco retrò
+  .out()
+
+s0.initScreen()
+
+src(s0)
+  .modulate(osc(10, 0.1).rotate(0.3))
+  .kaleid(6)
+  .out()
+
+
+src(s0)
+  .modulate(osc(100, 0.1).rotate(0.3))
+  .kaleid(10)
+  .out()
+
+src(s0)
+  .blend(o0, 0.5) // Combina con l'output precedente
+  .rotate(0.0)
+  .scale(0.9)
+  .out()
+
+osc(20,0.2, 1)
+
+src(o0).rotate(0.5).scale (1.1)
+
+
+s0.initCam()
+src(s0).out()
+
+src(s0)
+  .modulateScale(osc(100, 3.2), 0.5) // Scala dinamica basata su un oscillatore
+  .scale(() => Math.sin(time) * 0.5 + 1) // Cambia la scala in funzione del tempo
+  .out()
+
+
+src(s0)
+  .color(1, 0.5, 0.8) // Tinte iniziali
+  .modulate(osc(5, 0.2).rotate(0.1)) // Modula i colori
+  .out()
+
+src(s0)
+  .color(1, 4.5, 0.8) // Tinte iniziali
+  .modulate(osc(5, 0.2).rotate(0.0)) // Modula i colori
+  .out()
+src(s0)
+  .modulateScale(osc(10, 0.2), 0.5)
+  .color(() => Math.sin(time), () => Math.cos(time), 1)
+  .blend(o0, 0.4) // Combina con altri livelli (se presenti)
+  .out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

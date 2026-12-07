@@ -1,0 +1,21 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Avada kedavra By: Animagus Codes
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+s0.initVideo("https://cdn.pixabay.com/video/2021/02/02/63885-508273140_large.mp4")
+
+hydraText.font = " helvetica "
+hydraText.lineWidth = "12%"
+str = " FERKUMBIASTAR "
+osc(1, .2)
+	.blend(src(o0)
+
+             .color(() => a.fft[0] * 1, () => a.fft[1] * 2, () => a.fft[2] * 2)
+
+		.colorama(.02))
+	.layer(text(str))
+	.blend(s0)
+	.diff(src(o0)
+		.scale([1, 2, 3], [1, 2, 3, 4]), 0.9)
+	.diff(strokeText(str)
+		.modulateScale(noise(.51, .2), .9), 0.1)
+	.out()

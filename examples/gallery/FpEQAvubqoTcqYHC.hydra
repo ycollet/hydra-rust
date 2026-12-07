@@ -1,0 +1,16 @@
+shape(32, 0.6, 0.4)
+  .color(0.3, 0.4, 0.7)
+  .saturate([0.3, 7].ease("sin"))
+  .repeat([1, 8].ease("sin").fast(0.14))
+  .scale(
+    1,
+    window.innerWidth / window.innerHeight,
+    1
+  )
+  .modulate(
+    osc(184).diff(src(o0).rotate(() => time / 14))
+  )
+  .modulatePixelate(voronoi(90))
+  .kaleid(4)
+  .rotate(() => time / 12)
+  .out();

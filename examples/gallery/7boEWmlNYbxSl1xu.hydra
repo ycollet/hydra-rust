@@ -1,0 +1,19 @@
+//Second patch made by me, TW @LisandroPeralta
+//						   IG @lisandro.peralta
+
+voronoi(1,0.1,10).kaleid(4)
+  .mult(
+  osc(8,-0.2,0.01)
+  .kaleid( 4 )
+     )
+.mult( 
+  voronoi(6,0.1,100)
+)
+  .modulate(src(o0),0.1)
+  .scale(0.999)
+  .invert()
+.mult(
+  osc(10,0.1,0.9)
+  .kaleid(90)
+)
+  .out(o0)

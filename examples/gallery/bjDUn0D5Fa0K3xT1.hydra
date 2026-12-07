@@ -1,0 +1,25 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Tomás Trotti
+// @bbbeltrannn
+
+s0.initImage("https://www.calligo.io/wp-content/uploads/fly-images/551/data-architecture-1-292x292-cc.png")
+src(s0)
+	.rotate(0, 0.1)
+	.out(o1)
+
+osc(2, 1)
+	.modulateScale(src(o1), 100)
+	.kaleid(12)
+	.modulate(osc(0.2, 2)
+		.modulate(src(o1)))
+	.mult(shape(2))
+	.repeat(3)
+	.kaleid(3)
+	.scroll(0,0, 0.1, -0.1)
+	.modulate(osc(-70, 20))
+	.pixelate([200, 200, 200, 2000].smooth(), [200, 200, 200, 2000].smooth())
+	.scale(0.3)
+	.scale([2, 1, 0.5, 0.3, 0.3].smooth())
+	.out(o2)
+
+render(o2)

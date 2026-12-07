@@ -1,0 +1,33 @@
+try {
+	setResolution(3840, 2160);
+} catch (e) {}
+// 5-point mandala symmetry
+let N = 2.255;
+// ultra slow morph
+let spd = 0.025;
+// hide kaleid seam between petals
+let seam = Math.PI / (N * 2.353) + 0.002;
+gradient(1.842)
+	.modulate(noise(9, 1.77, 0.22 * spd)
+		.add(noise(0.6, 0.074 * spd)
+			.rotate(0.056 * spd * time), 0.107), 0.966)
+	.kaleid(N)
+	.rotate(seam, 0.03 * spd * time)
+	.modulateRotate(noise(0.075, 0.10 * spd), 0.15)
+	.modulateScale(noise(0.8, 0.068 * spd)
+		.rotate(0.12 * spd * time), 0.26)
+	.scrollY(0.04 * spd * time, 0.001)
+	.hue(0.087 + 0.055 * Math.sin(time * 0.08 * spd))
+	.saturate(58.761 + 0.064 * Math.sin(time * 0.15 * spd))
+	.colorama(0.809 + 0.003 * Math.sin(time * 0.034 * spd))
+	.posterize(26, 0.985)
+	.contrast(2.348)
+	.add(solid(0.147, 0.129, 0.182), 0.378)
+	.out(o0);
+// fluid texture base (no lines, just soft flow)
+// gentle spiral spin
+// slow breathing & twisting depth
+// slight forward drift
+// very subtle color drift (never flashes)
+// base tone & anti-blackout
+render(o0);

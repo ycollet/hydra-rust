@@ -1,0 +1,10 @@
+solid(2,6,9).layer(osc(8,0).thresh(0.7).luma(0).modulate(osc(4,1).rotate(1),0.05).color(0,0,2)).layer(osc(31.4,0).thresh(0.7).luma().modulate(osc(4,1).rotate(1),0.1)).out()
+
+osc(10, 0.1, 0).color(0, 1, 4).rotate(1.57/2).out(o1)
+osc(60, 0.01, 0).color(1, 0, 1).modulate(o1, 0).add(o1,1).modulatePixelate(o1,1,10).out(o0)
+
+
+
+
+
+

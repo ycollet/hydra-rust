@@ -1,0 +1,2 @@
+s0.initCam()
+src(s0).layer(src(s0).rotate(() => time * 0.5).mask(shape(4, 0.5, 0.05).invert())).add(o0, 0.3).out()

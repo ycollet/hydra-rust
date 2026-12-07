@@ -1,0 +1,6 @@
+noise(6, 0.1)
+	.color(255,223,0)
+	.rotate(0, 4)
+	.modulate(o0, () => mouse.x * 0.00005)
+	.scale(0.051)
+  .out(o0)

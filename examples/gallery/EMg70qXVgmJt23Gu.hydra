@@ -1,0 +1,9 @@
+// 3.3
+// by ΔNDR0M3DΔ
+// https://www.instagram.com/androm3_da/
+
+osc().modulateRotate(o0,1.3).out()
+osc(3,0.3,0.3).diff(o1,3).out(o1)
+osc(3,0.3,33).modulateKaleid(o1,3).diff(o0).out(o2)
+src(o0,3).mult(o1,3).kaleid(1).out(o3)
+render(o2)

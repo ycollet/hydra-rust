@@ -1,0 +1,22 @@
+await
+import("https://livecode.emptyfla.sh/hydra/all.js")
+
+speed=2
+
+bpm=300
+
+//setResolution(1990,1990)
+
+
+
+src(o0)
+  .blend(osc(10,0.1,1//[0,1,2,3,4,5,6,7,8,9,10]
+            )//.mask(shape(3,.8,0)
+//.luma())
+  .rotate(0,.2),.2)
+  .scroll(0,0,-.1,0)
+  .repeat(2,2).kaleid(2).rotate(()=>Math.PI/2)
+//.modulate(shape(4,.5,.5),.1)
+//.hue(()=>0.1*time%1)
+  .out(o0)
+render(o0)

@@ -1,0 +1,6 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initImage("https://www.moldpres.md/eng/tourism/discover-moldova-with-moldpres-naslavcea-the-country-s-northern-pole-one-of-the-most-beautiful-views-of-dniester-river")
+
+src(o0).out()

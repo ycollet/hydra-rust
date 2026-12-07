@@ -1,0 +1,13 @@
+
+ 
+shape(90).
+modulate(osc(7)).
+diff(osc(100).rotate(10)).
+modulate(noise()).
+pixelate().
+ blend(o0).
+ blend(o0).
+add(osc(8)).
+luma().
+color(90,0.8,0).
+rotate(10).out()

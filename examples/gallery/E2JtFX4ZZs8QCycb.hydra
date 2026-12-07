@@ -1,0 +1,13 @@
+s0.initImage("https://bloximages.newyork1.vip.townnews.com/roanoke.com/content/tncms/assets/v3/editorial/4/d4/4d4438ec-0958-56b9-8832-ac1486cda4f8/5bd738d346d4f.image.jpg?crop=1609%2C905%2C0%2C190&resize=1120%2C630&order=crop%2Cresize")
+screenratio = window.innerHeight/window.innerWidth
+correctScale = function(source){
+  return src(source).scale(1,source.src.width/source.src.height*screenratio)
+}
+correctScale(s0).saturate(0).contrast(.8)
+	.blend(osc(150,[-.3,.3].fast(5)),.9)
+	.out(o0)
+speed = 1.2
+//Grid Masking
+//hidden something
+//by Ritchse
+//https://michaelbach.de/ot/lum-gridMasking/index.html

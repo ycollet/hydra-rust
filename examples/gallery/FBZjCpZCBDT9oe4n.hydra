@@ -1,0 +1,10 @@
+amt = 20
+s = solid();
+for(i=0;i<amt;i++){
+	step = 1/amt;
+  	s = s.layer(shape(4,1-(step*i),0).luma().color(0,0,.8).brightness(step*i))
+}
+s.out()
+//Pyramid Illusion
+//by Ritchse
+//https://michaelbach.de/ot/lum-pyramid/index.html

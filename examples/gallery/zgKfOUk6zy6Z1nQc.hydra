@@ -1,0 +1,8 @@
+//Ángel Jara
+
+osc(75,0.1,2)
+  .modulateScale(osc().rotate(()=>time))
+.diff(o0)
+
+.kaleid(5)
+.out()

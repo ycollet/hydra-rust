@@ -1,0 +1,13 @@
+// Alexandre Rangel
+// www.alexandrerangel.art.br
+
+speed=.5
+noise(1).pixelate(8).color(1,1,1)
+.diff(
+noise(2,.1).invert().pixelate(10).color(.7,0,0)
+)
+.colorama(-.2)
+.rotate( ()=> time/30 )
+.modulateScrollY(noise(3,.05),2)
+.modulateScrollY(noise(.5,.025),1)
+.out()

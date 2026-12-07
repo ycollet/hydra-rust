@@ -1,0 +1,13 @@
+// Shinless___ // Sandbrain
+
+osc(20,0.1,[0,2].smooth()).rotate(0,Math.sin(time)*5).kaleid()
+	.modulate(osc(10,.5).rotate(0,Math.sin(time)*5))
+	.mult(shape(40,[0,1.1].smooth(),1))
+	.out(o1)
+
+src(o0)
+	.layer(src(o1).luma(.5).contrast(5))
+	.scale(.99)
+	.modulateRotate(osc(1,.1),.5)
+	.out()
+

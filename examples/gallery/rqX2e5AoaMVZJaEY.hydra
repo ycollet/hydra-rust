@@ -1,0 +1,12 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+function r(min=0,max=1) { return Math.random()*(max-min)+min; }
+
+solid(1,27,9)
+
+
+
+
+
+

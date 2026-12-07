@@ -1,0 +1,9 @@
+//Array o lista de valores= [1,2,3,4,0]
+
+
+s0.initCam(2)
+
+src(s0)
+
+  .saturate(5)
+.out(o0)

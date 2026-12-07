@@ -1,0 +1,2 @@
+solid(0,1,0).add(shape(5,0.8)).color(1,0.8,0.8).rotate(0,0.1).diff(o0).scale(0.99).scrollX([0.01, -0.01].fast(2)).hue([0.3,0.2,0.4,-0.1].fast(4)).modulateScrollX(noise(2,1).pixelate(10,10),0.03).modulate(o0,0.01).diff(shape(5,0.1).scrollY(0.4).scrollX(0.3).kaleid(5).rotate(1,0.2)).saturate(1.03).mult(noise(3,1),0.4).modulateScrollY(noise(2,1).pixelate(20,20),0.05).diff(o0).add(o0,0.3).modulateScale(noise(1,1),0.03).hue(0.01).out(o0)
+render(o0)

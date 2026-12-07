@@ -1,0 +1,11 @@
+
+ a.show()
+
+shape([3,300]).mult(osc(2,2,2).diff(noise(2,2,2)))
+.scale(1,.6,1).repeat(5,5).scale([50,.5].smooth(1))
+.diff(shape(300).scale(()=>a.fft[1]))
+.modulateScale(osc(1,.1))
+.diff(shape(4).scale(()=>a.fft[0]))
+.diff(src(o0)).scrollX(.9999,)
+.add(shape([3,4,300]).scale(()=>a.fft[2]).scale(1,.58,1))
+.out()

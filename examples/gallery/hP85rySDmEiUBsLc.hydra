@@ -1,0 +1,7 @@
+osc()
+.brightness(0.2)
+    .rotate(.1,.1)
+.layer(shape(3).modulate(noise(3))).diff(o0)
+.add(osc(2,0.5,5).luma(0.35))
+.rotate(5)
+    .out(o0)

@@ -1,0 +1,4 @@
+noise().out()
+osc().kaleid(50).color(45, 23, 67).out(o0)
+
+

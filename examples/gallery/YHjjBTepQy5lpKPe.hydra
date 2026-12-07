@@ -1,0 +1,32 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+//for Troye Sivan lol 
+//by 9thi
+
+noise(2,.02,.2)
+
+
+.color(() => a.fft[1]*4,.5,2.8)
+.kaleid(5)
+.modulate(o0, () => mouse.x*.001)
+.modulate(o0, () => mouse.y*.001)
+.modulateScale (o0,() => a.fft[3])
+
+.mask(shape(2))
+.rotate(() =>time/4)
+  .repeat(3)
+.scale(.9,3.73)
+//.repeat(4,4)
+
+//.scrollY(()=>time*.2)
+.scrollX(()=>time*.03)
+.rotate(() => time *.003)
+
+.modulate(o0, () => mouse.x*.001)
+.modulate(o0, () => mouse.y*.1)
+
+.modulateScale (o0,() => a.fft[3]*.4)
+
+.brightness(.5)
+.out(o0)

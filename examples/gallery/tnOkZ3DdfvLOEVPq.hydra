@@ -1,0 +1,25 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//ig: @vfracto
+//tt: @printnaosome || @visualfracto
+//'falhas 2.0'
+
+
+let r = 20
+let forma = 4
+let tforma = 0.6
+
+shape(forma, tforma)
+	.repeat(r, r)
+	.scrollY(0, -0.008)
+	.modulateScrollY(o0, 0.02)
+	.diff(shape(forma, tforma)
+		.repeat(r, r)
+		.rotate(Math.PI / 2)
+		.scrollX(0, 0.001)
+		.modulateScrollX(o0, ()=>0.002*Math.sin(time))
+	)
+
+	.mult(solid(() => Math.sin(time / 2), 1, () => Math.sin(time / 3)))
+	.modulatePixelate(noise(1), 5000, 1)
+	.scale(2)
+	.out()

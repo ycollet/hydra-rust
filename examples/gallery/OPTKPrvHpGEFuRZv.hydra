@@ -1,0 +1,29 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Glitch River
+//Flor de Fuego
+//https://flordefuego.github.io/
+voronoi(8,1)
+.mult(osc(10,0.1,()=>Math.sin(time)*3).saturate(3).kaleid(200))
+.modulate(o0,0.5)
+.add(o0,0.8)
+.scrollY(-0.01)
+.scale(0.99)
+.modulate(voronoi(8,1),0.008)
+.luma(0.3)
+.out()
+
+// VHS 90s - Los Corruptos / Indie Tape
+osc(10, 0.1, 0.8)
+  .color(0.9, 0.2, 0.4)
+  .rotate(0.2, 0.1)
+  .modulate(noise(3, 0.5), 0.2)
+  .add(src(o0).modulate(o0, 0.05), 0.6)
+  .scrollX(0.02, () => Math.sin(time*0.5)*0.01)
+  .add(osc(100, 0.1).thresh(0.8).luma(), 0.1)
+  .out(o0)
+
+speed = 0.1
+
+
+
+

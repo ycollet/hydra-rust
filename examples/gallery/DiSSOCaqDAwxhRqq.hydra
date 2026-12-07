@@ -1,0 +1,21 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// crazy for your love
+// lucas jaramillo
+
+s1.initImage("https://i0.wp.com/waytoomany.games/wp-content/uploads/2020/07/Carrion-Title.jpg?fit=1920%2C1080&ssl=1")
+
+noise(1,0.1,8)
+.modulateKaleid(noise(4).blend(s1),4)
+.rotate(1,-1,-2).mask(shape(20).add(s1))
+.modulate(noise(5).add(s1).rotate(0.2,0.2))
+.colorama(0.2)
+.modulatePixelate(voronoi(20),1000)
+.modulateScale(src(o0))
+.modulateScale(src(o0).kaleid().blend(o0),0.6)
+.colorama(2)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+//.kaleid(3)
+.out(o0)
+

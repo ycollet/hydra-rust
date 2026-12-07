@@ -1,0 +1,11 @@
+//la tigre è ancora viva e sta benissimo
+osc([9],[50],[19])
+.modulate(noise(40,66,7), ()=>a.fft[2])
+.mask(shape(3))
+.rotate(4,100)
+.modulateScrollX(noise(1,20), ()=>a.fft[5])
+.modulateScrollY(noise(4,100))
+.rotate(10).modulateScale(osc(2,100)).color([0.9],[3],[8])
+
+
+.out()

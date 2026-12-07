@@ -1,0 +1,11 @@
+shape(4,0.2,0.3)
+.rotate(0.1,0.1)
+.mult(src(o1))
+.out()
+
+//noise(2,0.1,4)
+osc(100,0,100)
+.blend(src(o1).rotate(Math.PI/2),[0,1].smooth().fast(0.1))
+.colorama([0,0.5].smooth().fast(0.2))
+.color([0,1].smooth(), 0, 1)
+.out(o1)

@@ -1,0 +1,5 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+osc(1.702, 1, 10)
+	.scrollX(0.8, 0.1)
+	.scrollY(0.14, 0.5)
+	.out();

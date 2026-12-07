@@ -1,0 +1,8 @@
+
+ 
+// default
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/e/e8/Capullo.webm")
+s1.initVideo("https://upload.wikimedia.org/wikipedia/commons/c/cb/Bus_quemado.webm")
+s2.initVideo("https://upload.wikimedia.org/wikipedia/commons/4/4c/Tarde_bogota.webm")
+src(s0).brightness(()=>Math.random()*0.1).add(src(s1)).add(src(s2)).out()
+

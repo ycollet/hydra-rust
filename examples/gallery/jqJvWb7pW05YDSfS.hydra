@@ -1,0 +1,13 @@
+// Title: Code Writer Flashero - By Jean Phillippe - jeanphillippe.com @jeanphilb
+s0.initScreen()
+src(s0).out(o0)
+
+
+s1.initVideo("https://media.giphy.com/media/AS9LIFttYzkc0/giphy.mp4")
+
+src(s0).out(o3)
+
+src(s1).modulate(o0,.3).out(o1)
+
+gradient([0,0,0],[1,2,1]).rotate(180).add(o0).blend(o1).out(o2)
+render(o2)

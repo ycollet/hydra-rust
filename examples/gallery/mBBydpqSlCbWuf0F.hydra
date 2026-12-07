@@ -1,0 +1,9 @@
+// initialize webcam as external source 's0'
+s0.initCam();
+src(s0)
+	.out(osc(7.297, 0.1, 0.8)
+		.color(1.04, 0, -1.1)
+		.rotate(0.30, 0.064)
+		.pixelate(2, 20)
+		.modulate(noise(2.5), () => 1.5 * Math.sin(0.142 * time))
+		.out(o0));

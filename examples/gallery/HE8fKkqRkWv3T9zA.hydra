@@ -1,0 +1,8 @@
+osc(12, -0.2, Math.PI/3)
+	.rotate(Math.PI/3)
+ 	.mult(osc(25, 0.01))
+	.modulate(voronoi(14, 1, .5).rotate(Math.PI/2))
+	.modulate(osc(22).rotate(Math.PI/3))
+    .kaleid(2.3)
+	.color(0.99, 0.94, 0.4)
+	.out()

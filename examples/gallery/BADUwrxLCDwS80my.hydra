@@ -1,0 +1,11 @@
+(async() => {
+    //H Y D R A   I S   A M A Z I N G : 
+//[this is my first 2 hours at home, playing with https://ojack.xyz/hydra-functions/  ]
+
+//voronoi(8,0.1,0).color(3,1,0).pixelate(20,100).kaleid(4).out(o0)  // digital dmt fire
+//voronoi(20,0.5,0).color(0,2,1).modulatePixelate(noise(25,0.1),100).kaleid(8).out(o0)  // DMT AGAIN
+//voronoi(20,0.5,5).color(0,2,1).modulatePixelate(noise(50,0.1),100).kaleid(8).out(o0)  // DMT HORRORTRIP
+voronoi(15,0.1,5).color(0,2,1).modulatePixelate(noise(40,0.1),100).kaleid(8).rotate(10,0.02).out(o0)  // DMT HORRORTRIP + 3 TEQUILA
+
+// by: k0ba.eth / @k0ba_eth
+})().catch(err=>log(err.message,"log-error"))

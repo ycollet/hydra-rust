@@ -1,0 +1,14 @@
+
+
+
+
+
+
+
+voronoi(50, 1)
+	.kaleid(999)
+	.color(1, 0, 0)
+	.mask(noise(100, 0.1).brightness(0.75))
+	.rotate(0, 0.75)
+	.modulate(o0)
+	.out()

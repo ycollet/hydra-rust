@@ -1,0 +1,4 @@
+//glitchy cam
+//twitter.com/hydra_patterns
+s0.initCam();
+src(s0).colorama(0.25).add(o1, 0.512).modulatePixelate(o1, 1.385, 163.881).add(noise(0.002, 26946.407)).diff(src(o0).scale(3.395)).out();

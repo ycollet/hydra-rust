@@ -1,0 +1,5 @@
+
+ 
+ // Tovar
+
+osc(40,0.5,-80).colorama(0.75).modulate(noise(),[0.5,-10,89,100].fast(80)).out()

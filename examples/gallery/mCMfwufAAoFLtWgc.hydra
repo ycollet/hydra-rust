@@ -1,0 +1,24 @@
+s0.initCam()
+
+s1.initImage("https://freelanceinfos.fr/wp-content/uploads/2021/03/Pessi-lionel-messi-595x375.jpg")
+
+s2.initScreen()
+
+s3.initVideo("https://media1.giphy.com/media/Xloippe8QWmivjhWnz/giphy360p.mp4?cid=ecf05e47idbrjvx5d92dtent065woetkc7il975qu7id4kn1&rid=giphy360p.mp4&ct=v&cc=en")
+
+render()
+
+src(s0)
+.modulate(src(s3), 0.5)
+.out(o0)
+
+src(s1)
+.modulate(src(s3), 1)
+.out(o1)
+
+src(s2)
+.modulate(src(s3), 0.5)
+.out(o2)
+
+src(s3)
+.out(o3)

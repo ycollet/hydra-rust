@@ -1,0 +1,26 @@
+// Warm glowing base — like a CB sunset sky
+osc(4, 0.05, 1.2)
+  .color(1.0, 0.5, 0.2)        // warm orange sunset
+  .rotate(0.3, 0.01)            // slowly rotating
+
+  // Layer ocean wave shimmer on top
+  .add(
+    osc(8, 0.03, 0.8)
+      .color(0.1, 0.6, 0.8)    // ocean blue
+      .modulate(noise(2, 0.1))  // gentle wave distortion
+      .scrollY(0.1, 0.005)      // slowly drifting downward
+  , 0.5)
+
+  // Soft jungle green glow underneath
+  .add(
+    osc(3, 0.02, 0.5)
+      .color(0.1, 0.7, 0.3)    // jungle green
+      .rotate(-0.2, 0.005)
+      .modulate(noise(1.5, 0.05))
+  , 0.25)
+
+  // Gentle blur and kaleidoscope — dreamy feel
+  .kaleid(3)                    // 3-way mirror like jungle leaves
+  .modulate(noise(1, 0.05))     // very soft wobble
+  .scale(1.2)
+  .out()

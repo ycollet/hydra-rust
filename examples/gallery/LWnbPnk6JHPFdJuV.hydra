@@ -1,0 +1,6 @@
+s0.initCam(0)
+src(s0)
+    .color(0.2, 0.1)
+    .colorama(0.4)
+    .out(o0)
+

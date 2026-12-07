@@ -1,0 +1,2 @@
+//flor de fuego
+osc(80,0.1,2).kaleid(200).modulate(osc(50).modulateRotate(osc(10).kaleid(200).scale(0.5,0.5),1)).modulate(noise(2)).blend(src(o0).scrollX(0.001),0.9).luma([0.2,0.1].smooth(1)).out()

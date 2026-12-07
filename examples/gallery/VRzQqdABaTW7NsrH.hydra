@@ -1,0 +1,26 @@
+//@gus_hc
+s0.initVideo("https://media.giphy.com/media/xUA7aW1ddSxtVT5zzi/giphy.mp4  ")
+src(s0).out()
+
+
+
+
+
+
+src(s0).rotate( ({time}) => time%360 ).mask (shape (150,0.2,0)) .scale(1,1,2) 
+
+
+//Repeat: (delete "//" to see what happens)
+//.repeat(12, 12, ({time}) => Math.sin(time), ({time}) => Math.sin(time/1)) 
+
+
+.blend(o0)
+.out()
+
+
+
+
+
+
+
+render(o0)

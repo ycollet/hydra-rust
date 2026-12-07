@@ -1,0 +1,3 @@
+//Icicle
+//@HirotoshiUchida 
+osc().luma().sub(shape(2,.9,.1)).add(src(o0).scale(.9)).out()

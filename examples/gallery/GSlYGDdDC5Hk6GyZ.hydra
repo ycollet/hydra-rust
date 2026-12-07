@@ -1,0 +1,13 @@
+
+// @karajarak
+
+osc(0.3).add(noise(10,0)).color(1,1,1,3).colorama(25.80).kaleid(8).out(o0)
+
+
+
+
+
+
+
+
+

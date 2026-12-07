@@ -1,0 +1,6 @@
+a.show()
+a.setSmooth(0.5)
+s0.initCam()
+src(o0).scale(1.01).layer(src(s0).repeat(1,1).modulateScale(noise(100), () => a.fft[0]*0.1).luma().modulateRotate(noise(2), () => a.fft[0])).diff(shape(4, ()=> a.fft[0]*2).modulate(src(s0))).thresh(0.8).out(o0)
+render(o0)
+hush()

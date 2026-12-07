@@ -1,0 +1,13 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+//emiliano huele mal
+//static mess by @ghostcandoit on instagram
+
+osc(44,1,7) 
+.rotate(4,10)
+.color (-3,10,12)
+.kaleid(3)
+.pixelate(10)
+.repeat(14)
+.out()

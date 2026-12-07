@@ -1,0 +1,17 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(2,2,2)
+  .blend(shape(()=>3 + Math.sin(time/1)*4),0.25).scale(0.5).repeatX(5).repeatY(5)
+  .modulate(o0, ()=>Math.sin(time/4)/2,100,0)
+  .kaleid(()=>5 + Math.sin(time/8))
+  .blend(osc(0.01,5,5))
+  .modulate(o0, 0.5,5)
+  .blend(voronoi(100,0.2,100).modulateHue(osc(0.1,10,10)).rotate(2,0.2),0.09,100)
+  .colorama(0.001)
+  .luma(0.5)
+  .out()
+
+
+

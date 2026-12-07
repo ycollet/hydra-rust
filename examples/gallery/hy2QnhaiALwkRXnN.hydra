@@ -1,0 +1,7 @@
+src(o0)
+.modulateRotate(osc(2, 0, .321), ()=> Math.sin(time) * 0.5)
+.hue(0.04)
+//.kaleid(() => Math.sin(time) * .5 )
+.layer(shape(2, 0.05).luma(.1).color(.7, 1, .95))
+.modulateScale(osc())
+.out(o0)

@@ -1,0 +1,20 @@
+// estudo 2
+// glerm
+s0.initCam()
+src(s0)
+
+
+webcam = ()=>
+src(s0)
+
+
+
+webcam().diff(osc(8)).modulate(o0).blend(o0,0.9).out()
+
+
+
+
+
+
+
+

@@ -1,0 +1,13 @@
+
+noise(18)
+  
+.kaleid([30,35,45,55])
+  .add(shape(25, 0.25)
+        )
+  .mask(shape(400, 1, 2.125))
+  .add(osc(20, 0.05, 2.4).kaleid(50))
+  .scale(1.75, 0.65, 0.5)
+  .diff(noise(0.5))
+  .scale(1.5)
+  .out()
+

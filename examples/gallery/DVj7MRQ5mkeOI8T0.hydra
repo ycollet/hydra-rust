@@ -1,0 +1,21 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+function gradation() {
+	return solid()
+		.colorama("sin(st.y)*cos(st.x)")
+		.hue("tan(st.x/st.y)");
+}
+solid()
+	.add(gradation()
+		.color("st.x+st.y", "st.x-st.y", "st.y-st.x"), [1, 0, 0, 0, 0, 0].smooth())
+	.add(gradation()
+		.color("sin(st.x+st.y)", "cos(st.x-st.y)", "tan(st.y-st.x)"), [0, 1, 0, 0, 0, 0].smooth())
+	.add(gradation()
+		.color("asin(st.x+st.y)", "acos(st.x-st.y)", "atan(st.y-st.x)"), [0, 0, 1, 0, 0, 0].smooth())
+	.add(gradation()
+		.color("st.x*st.y", "st.x/st.y", "st.y/st.x"), [0, 0, 0, 1, 0, 0].smooth())
+	.add(gradation()
+		.color("sin(st.x*st.y)", "cos(st.x/st.y)", "tan(st.y/st.x)"), [0, 0, 0, 0, 1, 0].smooth())
+	.add(gradation()
+		.color("asin(st.x*st.y)", "acos(st.x/st.y)", "atan(st.y/st.x)"), [0, 0, 0, 0, 0, 1].smooth())
+	.out()
+//screencap()

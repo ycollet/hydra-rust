@@ -1,0 +1,40 @@
+// flyer_glitch 1.29.24
+// by Genesis Rogue
+// insta = @supernaturalbxh
+
+var img = document.createElement('img');
+img.crossOrigin = "anonymous";
+img.onload = function() {
+	s0.init({ src: img, dynamic: false });
+
+src(s0)
+
+  .kaleid([2,6].fast(1)) 
+//.rotate(()=>time/2)
+  .rotate (() => 0.05)
+  .kaleid(2,6).add(noise(0.7))
+  .color(4,(time) => 0.3)
+
+	//.scrollX()
+	//.scrollY(()=> Math.cos(time)/2)
+	//.contrast()
+	//.add(noise(0.7))
+
+//.blend(o0)
+  .modulateRotate(o0)
+  .saturate(2)
+
+//.mult(osc(1,2,3))
+//.scale(.8)
+
+    .out();
+};
+
+// event_flyer
+img.src = 'https://i.imgur.com/MMRx44J.jpg';
+
+// Note: experiment!
+// turn effects on + off 
+// by adding or deleting " // "
+// b4 functions inside of "src(o0)" and ".out();"
+

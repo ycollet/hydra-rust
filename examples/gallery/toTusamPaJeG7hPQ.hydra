@@ -1,0 +1,26 @@
+c=document.createElement("canvas")
+c.width=window.innerWidth
+c.height=window.innerHeight
+
+s0.init({src:c})
+
+cx = c.getContext('2d');
+
+cx.clearRect(0, 0, c.width, c.height)
+cx.fillStyle = 'gold';
+cx.fillRect(20, 10, 250, 200);
+cx.fillStyle = 'plum';
+cx.font = 'bold italic 100px sans-serif';
+cx.fillText('Hi', 200, 250);
+cx.fillStyle = 'salmon';
+cx.font = 'italic 200px serif';
+cx.fillText('Hydra', 400, 350);
+cx.fillStyle = 'blue';
+cx.font = '100px monospace';
+cx.fillText('canvas on hydra', 200, 550);
+cx.font = '50px monospace';
+cx.fillText('*I am not p5.js', 200, 610);
+
+osc(40,0.1).kaleid(4).thresh().mult(osc(3,0,2).rotate(1)).brightness(.5)
+  .layer(src(s0).scroll(-.01,-.01).color(0,0,0).modulate(noise(9999,0),0.01))
+  .layer(src(s0)).out()

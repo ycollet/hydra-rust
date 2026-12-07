@@ -1,0 +1,10 @@
+//Estudio de perspectiva 3
+//theArgus
+
+//Intentando obtener el efecto de obturación de Harris
+
+s0.initVideo("https://media.giphy.com/media/19ijzMia1BaMg/giphy.mp4")
+src(s0).color(0,0,1).scrollX(0.03,0.1).add(src(s0).color(0,1,0)).add(src(s0).color(1,0,0).scrollX(-0.03,0.3)).out()
+
+
+

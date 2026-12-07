@@ -1,0 +1,9 @@
+
+// By Beryann Parker 
+//linktr.ee/beryann.parker
+
+voronoi(10)
+.colorama(()=>Math.sin(time)*20)
+.luma(0.5)
+.modulateScale(src(o0))
+.out()

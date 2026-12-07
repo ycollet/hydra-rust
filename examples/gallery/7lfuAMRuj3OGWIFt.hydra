@@ -1,0 +1,1 @@
+src(o0).modulateHue(src(o0).blend(o0,.9).diff(src(o0).rotate(-.1).scale(.9).diff(src(o0).rotate(.1).scale(1.1))).rotate(-.1).scale(1.01),2).layer(gradient().colorama(1).posterize(Math.E,Math.E).saturate(10).modulatePixelate(voronoi(Math.E),Math.PI,Math.PI).sub(noise(Math.E).shift().luma().mask(osc(15).thresh()))).out()

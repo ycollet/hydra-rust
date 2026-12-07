@@ -1,0 +1,34 @@
+
+ 
+
+//@ferdoropeza
+
+p5 = new P5();
+p5.hide();
+s0.init({src: p5.canvas});
+
+p5.rectMode(p5.CENTER);
+
+p5.mouseMoved=()=>{
+var s = 2;
+
+  for (var y = 100; y < 10000; y = y + width/8.5) {
+    for (var x = 100; x < 10000; x = x + height/5) {
+      for (var w = 200; w > 0; w = w - s) {
+        s = p5.random(2,40);
+        var r = p5.random(255);
+        var g = p5.random(255);
+        var b = p5.random(255);
+        p5.fill(r,g,b)
+        p5.rect(x,y,w,w);
+      }
+    }
+  }
+}
+
+p5.daw = ()=> {
+  p5.background(0);
+}
+
+
+src(s0).out()

@@ -1,0 +1,11 @@
+s0.initCam()
+
+src(o1)
+//   .modulate(noise(3),() => Math.sin(time/2)*0.02)
+  .modulate(noise(3,2),()=>a.fft[0]*0.2)
+  .blend(src(s0).saturate(0),0.1)
+  .blend(o1)
+  .mask(shape(4,0.8))
+  .out(o1)
+
+render(o1)

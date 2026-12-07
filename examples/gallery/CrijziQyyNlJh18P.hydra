@@ -1,0 +1,12 @@
+//arbeit nr.6
+gradient(.6)
+.mult(gradient(.66).rotate(0.6,0.06))
+.diff(osc(.6,.6,0.06))
+.mask(
+	voronoi(66.6,.6,66.66)
+  .brightness([.6,6.0].smooth().fast(0.06))
+  .modulate(noise(.666,0.06))
+)
+.modulatePixelate(noise(.6,0.06),66)
+.luma(0.66)
+.out()

@@ -1,0 +1,11 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-canvas.js"),await loadScript("https://hyper-hydra.glitch.me/hydra-convolutions.js"),setResolution(window.innerHeight,window.innerHeight),canvas.setRelativeSize(1),canvas.setAlign("center"),canvas.setLinear(),rn=()=>Math.random(),A=height/width,ns=(f,q,ofstx=rn(),ofsty=rn())=>noise(f,q).modulate(solid(ofstx*width,ofsty*height),1)
+
+src(o0).scroll(-1/width,0)
+.layer(ns(.25,2,0,0)
+.modulateScale(ns(.25,1,0,0).scale(1,1.25),1)
+.mask(shape(4,1,0).scale(1,1/width,1,0,1))
+.mask(shape(4,1,0).scale(.25,1,1,0,0).repeat(width/4,height/4).scrollY(0,.23875/height))
+      )
+//.modulate(ns(1,.5,0,0).color(1/width,0),10)
+//.modulate(ns(1,.5,.025,0).color(0,1/height),10)
+.out()

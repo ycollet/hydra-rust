@@ -1,0 +1,19 @@
+let a= shape(3,0.03).rotate(0.5)
+let b= shape(3,0.03).rotate(-0.5)
+shape(3,0.03).add(a,1).add(b,1).add(shape(3,0.03).rotate(1)).scale(2).out(o1)
+
+
+
+src(o1)
+.repeat(4,4)
+.layer(src(o1)
+.scale(0.5)
+.repeat(2,2).luma())
+.scrollY(0,-0.2)
+.rotate(()=>time*0.1)
+.modulateRotate(osc(5).rotate(0,0.2),2)
+.add(src(o0).color(0.6,0,1).scrollY(-0.001),0.98)
+.out()
+
+
+speed= 0.3

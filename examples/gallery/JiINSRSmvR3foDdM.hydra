@@ -1,0 +1,22 @@
+    noise(2.9, .92)
+      // .thresh(.2, .04)
+      .out(o1)
+
+    osc(11, .5, 3)
+      .kaleid(4)
+      .kaleid(16)
+      .kaleid(32)
+      .out(o2)
+
+    osc(1, 0.1, .95)
+      .mask(o2)
+      .out(o3)
+
+    s0.initCam(1) // initialize a webcam in source buffer s0
+    src(s0).mult(o2, .8)
+      .modulateScale(o3, .9, 1)
+      .modulateRepeatY(o1, .9, .5)
+      .diff(o1)
+      .out(o0)
+
+    render(o0)

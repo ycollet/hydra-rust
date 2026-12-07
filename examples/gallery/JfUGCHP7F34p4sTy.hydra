@@ -1,0 +1,52 @@
+//CUBOIDE
+//AUDIOREACTIVE
+//BY RITCHSE
+//INSTAGRAM.COM/RITCHSE
+
+rand = (min=0,max=1) => Math.random()*(max-min)+min;
+xc = (i)=> ()=> {
+ 	return a.fft[i%4]*-.2;
+}
+c = function(q){
+  x = solid(0,0,0,0); step = 1/q;
+  for(i=0;i<q;i++){
+    x = x.layer(
+      shape(4,()=>.01+(a.fft[1]/28),.03).luma()
+      	.scroll(xc(i),.5-(step*i))
+      	.color(rand(),rand(),1)
+    )
+  }
+  return x;
+}
+d = .999
+src(o0).luma(.41,-.17).rotate(.01).color(d,d,d)
+	.layer(c(32).contrast(1.2).scrollX(-.6).kaleid(4))
+	.scale(1.005)
+	.out()
+
+a.setBins(4)
+a.setScale(10)
+a.setCutoff(2.5)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

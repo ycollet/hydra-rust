@@ -1,0 +1,21 @@
+
+
+osc(1, 0.1, 1)
+.color(0.1, 0.8, 0.8)
+.diff(
+  osc(10, 0.003, 10)
+  .color(0.9, 0.9, 0.9)
+  .rotate(1.5)
+  .pixelate(0.4)
+  .scale(0.5)
+  //.kaleid()
+)
+.scrollX(10)
+.colorama(0.01)
+.luma()
+.repeatX(1)
+.repeatY(4)
+.scale(2)
+.out()
+
+//voronoi(30, 1, 50).blend(o1, () => mouse.y/height).out(o0)

@@ -1,0 +1,14 @@
+pi = Math.PI
+sr = innerHeight/innerWidth
+r = [4,8].smooth()
+c = (rep=1)=> shape(64,1,.01).scale(1,sr).repeat(rep,rep)
+c(8)
+	.sub(src(o0).saturate(0).rotate(pi/6),.4)
+  	.pixelate(2**8,2**8).diff(c(4))
+	.diff(osc(pi*16,.05,.3).pixelate(2**7))
+	.modulateScale(osc(pi*4,.1),-.2)
+  	.hue(.45)
+	.add(noise(64).thresh(.2,.5).modulateScrollY(o0).pixelate(2**9,2**9),.15)
+	.out()
+//ritchse
+//github.com/ritchse

@@ -1,0 +1,16 @@
+a.setBins(4);
+a.setSmooth(0.82);
+a.hide();
+noise(2.4, 0.06)
+	.modulate(noise(0.8, 0.008), 0.6)
+	.color(0.18, 0.52, 0.72)
+	.brightness(-0.15)
+	.add(osc(9, 0.04, 2.214)
+		.color(1.0, 0.683, 0.62)
+		.rotate(0.729, 0.02)
+		.modulateRotate(noise(0.351, 0.015), 0.5), 0.45)
+	.scale(() => 1.493 + a.fft[0] * 0.177)
+	.brightness(() => a.fft[0] * 0.22)
+	.modulate(noise(1.6), () => 0.216 + a.fft[3] * 0.25)
+	.contrast(1.25)
+	.out(o0);

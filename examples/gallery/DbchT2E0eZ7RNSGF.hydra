@@ -1,0 +1,27 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// noise pollution
+// by Lucas Jaramillo
+// http://instagram/picturebones
+
+s0.initCam()
+
+osc(10,.1,.2)
+.modulate(voronoi(3,1.2,10).add(s0))
+.shift(.02)
+
+.out(o0)
+voronoi(60,2,0.2)
+.modulateRepeat(osc(15).diff(s0))
+.kaleid(20).modulate(src(s0),0.5)
+.color(.8,.8,.8)
+.shift(0.2)
+.out(o1)
+
+src(s0).modulateKaleid(noise(10))
+
+src(o0).rotate(90).modulate(src(s0).rotate(180)).add(src(o1)).diff(src(s0))
+.out(o2)
+
+src(s0).out
+
+render(o2)

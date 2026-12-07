@@ -1,0 +1,18 @@
+(async() => {
+    
+
+
+osc(15, 0.018, 1.871)
+	.color(0.0486, .0080, .70)
+	.modulate(noise(5, 0.1, 1), 0.196, 0.1)
+	.saturate(20)
+	.luma(.06,.01)
+	.contrast(.8)
+	//.modulateScale(gradient(0, .4, 3).kaleid(7), 0.2, 0.002)
+	.repeat(6,.7,2)
+	.modulateRotate(osc(3,.2,1).repeat(50,1,1),.2,.01)
+	.layer(src(s0).luma(.4,.1))
+	
+	.out()
+
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,36 @@
+// initialise camera in variable s0
+s0.initCam()
+
+
+src(s0).color(1,0.5,1).invert(()=>Math.sin(time)*2).modulateKaleid(osc(200).kaleid(999),2).modulateScale(osc(4,-0.5,0).kaleid(50).scale(0.5),15,0).repeat(1, 4.0, 0.0, 0.0)
+.rotate( () => time%30 ).out()
+
+render()
+
+src(s0).out(o2)
+
+osc(60,-0.015,1).diff(osc(60,0.08).rotate(Math.PI/2))
+	.modulateScale(noise(3.5,0.25).modulateScale(osc(15).rotate(()=>Math.sin(time/2))),0.6)
+	.color(-1,0.5,0.8).contrast(1.4)
+	.add(src(o0).modulate(o0,.04),.6)
+	.invert().brightness(0.1).contrast(1.2)
+	.modulateScale(osc(2),-0.2)
+  .out(o1)
+
+
+src(s0).diff(o1).out(o2)
+
+src(o3)
+	.blend(s0, 0.04)
+	//.scale(1.01)
+	.modulate(o1, 0.001)
+	.contrast(1.02)
+	.out(o3)
+
+
+// voronoi(10,0.1,25).thresh(1,4).modulate(o0,0.1).color(10,0.2,1).brightness(()=>Math.random()*0.15)
+ // .modulatePixelate(noise(25,0.5),100)
+ // .out(o3)
+
+//osc(10, 0.3, 10).rotate(0.9, 0.01).kaleid().repeat().out()
+

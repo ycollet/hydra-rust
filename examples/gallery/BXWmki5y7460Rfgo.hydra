@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+a.setCutoff(2)
+
+speed = 0.2
+shape(8.7,0.2,0.9)
+.color(.5,4.3,.6)
+  .scale(.9)
+  .repeat(() => Math.sin(time)*9)
+  .modulateScale(o0)
+  .invert(0.)
+  .modulateScale(noise(2))
+  .scale(() => Math.sin(time)+1 *2.5)
+  .modulate(noise(2,2))
+  .modulateRepeatY(osc(1),()=>a.fft[0]*0.1)
+.out(o0)
+
+

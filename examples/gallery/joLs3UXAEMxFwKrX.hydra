@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+
+osc(4, 0.1,[6,6,12,12,5,5].smooth(0.5).fast(0.1))
+	.rotate(0.30, 0.1)
+	.pixelate(2, 20)
+	.modulate(noise(2.5), () => 2 * Math.sin(0.08 * time))
+	.modulateRotate(osc(5).kaleid(2))
+	.repeatX(2)
+	.modulate(o0,0.005)
+	.kaleid([1,2,3].ease('easeInOutCubic').fast(0.1)).kaleid().kaleid([3,10].ease('easeInOutCubic').fast(0.1)).modulateRotate(o0,0.5)
+	//.colorama(0.1)
+	.modulateScale(o0,0.001)
+
+	.out(o0)

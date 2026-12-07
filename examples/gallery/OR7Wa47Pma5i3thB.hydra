@@ -1,0 +1,7 @@
+solid(1, 1, 1)
+	.color(0, 0, 0)
+	.add(shape(100, 6, 1.5)
+		.scale(0.05, 2, 4)
+		.sub(osc(6, 0.2, 1))
+		.modulate(osc(200, 0.06, 0)))
+	.out(o0);

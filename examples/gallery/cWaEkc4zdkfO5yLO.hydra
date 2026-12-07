@@ -1,0 +1,15 @@
+s0.initImage("https://64.media.tumblr.com/2521877a704f07b1ea9ba4ca616d73af/6583db99c59c5b56-91/s1280x1920/a968745420b4cff6e4a98c9bf04c4d9dfd125500.jpg")
+src(s0)
+	.layer(noise(555, 0, 0.001)
+		.luma(971))
+	//.posterize([3.00, 4, 5, 7, 8, 9, 10].fast(0.1))
+	//.color(0.5, 0.8)
+	.color(0.4)
+	//.colorama(0.609, () => Math.sin(time) * 0.031)
+	.modulateRotate(o0, () => Math.sin(time) * 0.853)
+	//.modulate(o0, 0.9)
+
+	.scale(.95)
+	.invert(-.3)
+
+	.out(o0)

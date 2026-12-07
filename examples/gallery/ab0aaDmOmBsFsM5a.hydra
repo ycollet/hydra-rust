@@ -1,0 +1,6 @@
+s0.initCam()
+src(s0).out()
+s1.initCam()
+src(s1).diff(o1).rotate(.9).out(o3)
+osc(6.5,[.2,1,-.5],10).diff(o0).kaleid().scrollX(1,-.1).out(o1)
+render(o1)

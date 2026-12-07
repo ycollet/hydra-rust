@@ -1,0 +1,29 @@
+//08/12
+//Alexandra
+
+voronoi(90, 0)
+  .thresh(0.9)
+  .modulate(o0, 1)
+  .add(src(o0).scrollX(0.2))
+  .out(o0);
+
+solid(0.7, 0.3, 0)
+  .blend(
+    noise(5, 0.1, 1).blend(solid(0.8, 0.4, 0)),
+    0.8
+  )
+  .mask(shape(100, 0.4, 0.01))
+  .modulate(noise(2))
+  .scrollX(0.5)
+  .scrollY([0.7, 0.3].fast(0.1).smooth())
+  .kaleid(1)
+  .rotate(Math.PI / 2)
+  .out(o1);
+
+solid(0.5, 0.4, 0)
+  .blend(voronoi(100, 0))
+  .add(src(o0).modulate(voronoi()),0.4)
+  .add(src(o1).contrast(2),1)
+  .out(o2);
+
+render(o2);

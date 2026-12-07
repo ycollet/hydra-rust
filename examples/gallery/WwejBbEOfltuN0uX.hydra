@@ -1,0 +1,10 @@
+let change = 0
+shape(2,.1).thresh()
+	.rotate(0,Math.PI)
+	.layer(solid(()=>change%2).mask(shape(64,.1)))
+	.out()
+setInterval(function(){
+  change++
+}
+,1000)
+//ritchse

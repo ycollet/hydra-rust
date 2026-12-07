@@ -1,0 +1,12 @@
+
+let strudel = await import('https://cdn.skypack.dev/@strudel.cycles/core'); 
+let {mini} = await import('https://cdn.skypack.dev/@strudel.cycles/mini');
+
+strudel.Pattern.prototype['value'] = function () {return this.query(new strudel.State(new strudel.TimeSpan(window.time,window.time)))[0].value};
+
+shape(1,1)
+  .mult(shape(mini("<[3 5] [3 7 6]>"),0.3).value().color(0,0.1,0).add(o0))
+  .rotate(0.1)
+  .scrollX(0.01,0.01)
+  .scrollY(0.001,0.001)
+  .out()

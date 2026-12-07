@@ -1,0 +1,8 @@
+
+ 
+///// MERA AMSIOSA/////
+///// by: @tercer.mundistx ///////
+////// 24/10/23 /////////////////////
+
+
+osc(9,2,79).diff(noise(1.2)).add(osc()).kaleid().kaleid().diff(noise(2)).kaleid().kaleid().repeat(9.9).color(-8).blend(shape(9).add(noise(8).repeat(9.9))).mask(voronoi(1).color(-8)).out()

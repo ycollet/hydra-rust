@@ -1,0 +1,2 @@
+s0.initCam()
+src(s0).modulatePixelate(osc(2,20,4),28,()=>a.fft[0]).out(o0)

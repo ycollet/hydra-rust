@@ -1,0 +1,9 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+//function(atribut).out()
+
+// default
+ 
+osc(10,-5.1,0.30).kaleid(10).color(15).out(o0)

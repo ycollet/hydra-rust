@@ -1,0 +1,26 @@
+a.setBins(5)
+a.setSmooth(0.6)
+// speed = 0.25
+
+osc(20, 0, 2)
+  .scale(() => 0.2 + a.fft[0]*9)
+  .pixelate(100).pixelate(() => 2 + a.fft[4]*9)
+  .modulate(noise(() =>0.9 + a.fft[3]*20), 0.2,)
+  .diff(o0)
+  .out(o0)
+
+noise(3, 0,2)
+  .add(osc(1, 2, 0.4))
+  .diff(o1).add(o0)
+  .rotate(() => 0.4 + a.fft[1])
+  .scale(() => 0.2 + a.fft[0])
+  .out(o1)
+
+src(o1)
+  .mask(o0)
+  .modulateScale(osc(-1, 0.2, 0).kaleid(2))
+  .diff(o0)
+  .thresh(0.4, () => -0.4 + a.fft[0])
+  .out(o2)
+
+render(o2)

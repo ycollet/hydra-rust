@@ -1,0 +1,10 @@
+src(o0)
+  .modulateRotate(noise(2,0),0.5)
+  .hue(0.01)
+  .layer(shape(2,0.01, 0.001).modulate(noise(11,0.1))
+  .luma().color(0,0,1))
+  .rotate(0.1,0.5)
+.scale(0.9,1)
+
+
+.scale(1,1, () => window.innerWidth/window.innerHeight).out()

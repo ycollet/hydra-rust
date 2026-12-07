@@ -1,0 +1,11 @@
+s1.initVideo("https://videos.pexels.com/video-files/3564979/3564979-sd_640_360_25fps.mp4")
+ 
+shape(1.25,.2,.5)
+.add(o2,0.5)
+.repeat(13, 7)
+.rotate(1.6, .22)
+.blend(gradient([1,2,4]).color(1,0.5, 0), 0.6)
+.blend(noise(200, 0.1), 0.2)
+.modulate(src(s1).scale(1), 0.4)
+//.color(0.5, 1, 0.3)
+  .out(o0)

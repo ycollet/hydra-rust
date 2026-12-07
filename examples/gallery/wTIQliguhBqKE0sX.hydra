@@ -1,0 +1,12 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+a.show (0)
+noise(.9,0.3).thresh(0.9,0.4)
+  	.rotate(  )
+	.color (.2,.8,.2)
+  
+  
+  
+  .out(o0)

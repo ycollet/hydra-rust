@@ -1,0 +1,10 @@
+//Liquorice allsorts by TheBee
+ 
+osc(0.5,4,5)
+.kaleid(2)
+.blend(noise(14,2))
+.color(0.2,0.1,1)
+.pixelate(4,40)
+.kaleid(2)
+
+.out(o0)

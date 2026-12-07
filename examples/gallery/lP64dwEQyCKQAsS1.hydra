@@ -1,0 +1,10 @@
+
+ 
+ // Microphone Stars
+ // by TardisKun CreaXR
+voronoi(1, 200, 4) 
+  .mask(osc(100, 50, () => a.fft[0] * 8))
+  .rotate(10, 0.450)
+  .color(90, 20, 40)
+  .kaleid().repeat()
+  .out()

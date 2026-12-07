@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+// ランダムな白い粒（雪）を作る
+noise(100)
+  .thresh(0.7)                // 明暗で粒の形をはっきりさせる
+  .color(1, 1, 1)             // 白色
+  .scrollY(() => time * -1)  // ゆっくり下に流す（降る感じ）
+  .out()

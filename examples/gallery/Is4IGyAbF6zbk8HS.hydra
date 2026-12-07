@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+n=()=>noise(15,.5).thresh(.01,.2)
+osc(15,2,10).pixelate(10).modulate(n().sub(gradient()),2).layer(
+  osc(5,2,1.57).pixelate(10).hue(.8).modulate(n().sub(gradient()),1).mask(
+    shape(9999,.5,0).repeat(1,1,.5,0).modulateScale(n().color(1,1),1,-1.01))
+  ).out()
+
+
+

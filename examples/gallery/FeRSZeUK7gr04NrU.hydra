@@ -1,0 +1,20 @@
+// ^} "psychedelic blood" 
+
+let a = osc(1000,.1,1)
+let b = shape(3,.4,.1).rotate(-1,-1).scale(1,.7,.5).add(shape(3,.2,.1).rotate(1,1))
+solid()
+.add(a,1)
+.modulate(a,10)
+.mult(b)
+.diff(b,.1)
+.repeat(1)
+.scrollX(1,1)
+.modulateKaleid(a)
+.rotate(1,.1)
+.mult(voronoi(4,2,2).rotate(1,.1))
+.colorama(.1)
+.color([.01,.02,.08].ease(),0,[.01,.02,.05].smooth())
+ .contrast(()=>math.cos(time)*5)
+ .saturate(80)
+ .out()
+speed=.1

@@ -1,0 +1,23 @@
+(async() => {
+    // ParadoXx
+// by glxtchghost
+
+lfo = () => osc(Math.PI * 5, 0.005, 1).scale(0.75)
+voronoi(8.5, 0, 1)
+	.add(osc(2, 0.2, 1),1)
+	.modulate(noise(22.935))
+	.mult(voronoi(Math.sin(time)*99).saturate(0.3))
+	.modulateScale(noise(1, 0.2, 0).blend([0.1, 0.4], 0))
+	.luma()
+	.pixelate(622)
+	.scale(1.5)
+	.mult(lfo()
+    .modulate(o0,0.5)
+     .posterize(2.2)
+    .hue(-1))                
+    .rotate(1,0.025,0)
+	.diff(src(o0))
+	.out()
+
+
+})().catch(err=>log(err.message,"log-error"))

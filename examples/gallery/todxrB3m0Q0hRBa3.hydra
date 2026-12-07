@@ -1,0 +1,9 @@
+s0.initCam(1);
+noise(5 , 5)
+.modulate(src(s0), 1)
+.kaleid(2).kaleid(5)
+.rotate(5, 5)
+.colorama(0.6) .colorama(0.2)
+.modulate(o0, () => mouse.y * 0.00005)	
+.rotate (() => mouse.x * 0.001)
+.out(o0)

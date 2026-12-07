@@ -1,0 +1,26 @@
+//Hydra Glitchy Slit Scan (by) Flor de Fuego
+//https:flordefuego.github.io/
+
+s0.initCam()
+src(s0)
+  .saturate(2)
+//.pixelate(300, 3)//minimalist spatial effect
+  .contrast(1.3)
+  .layer(src(o0)
+  .mask(shape(4,2)
+  .scale(0.5,0.7).modulate(o0,0.001)
+        //these two, in unison
+        //scroll everything left-right(X) or
+        //up-down (Y)
+  .scrollX(0.25))
+  .scrollX(0.001))
+  .modulate(o0,0.001)
+  .out(o0)
+render(o0)
+
+//fixed.
+
+
+
+
+

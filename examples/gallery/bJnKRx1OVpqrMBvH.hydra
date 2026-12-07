@@ -1,0 +1,16 @@
+
+
+
+
+
+osc(30, 0.06, 0.477)
+	.blend(osc(7.569, 0.432, () => time), [0,1])
+	.posterize()
+	.brightness(0.2)
+	.contrast()
+.mask(osc(()=> Math.random(), 0.236, 1.236))
+.saturate()
+.scrollX()
+	.out()
+
+speed = 0.1

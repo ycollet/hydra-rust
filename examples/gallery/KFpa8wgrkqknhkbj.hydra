@@ -1,0 +1,47 @@
+//by @cy2 :droste trippy
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-color.js")
+
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-arithmetics.js")
+
+setFunction({
+    name: 'noispiral',
+    type: 'src',
+    inputs: [
+      { name: 'spiralrep', type: 'float', default: 1 },
+      { name: 'speed', type: 'float', default: 1 }
+    ],
+    glsl: `
+ vec2 st=_st-0.5;
+ float r=length(st),a=atan(st.x,st.y);
+ st=vec2(cos(a),sin(a))*exp(fract(log(r)*2.0*spiralrep+fract(time*speed)+a*0.16)*((2.0-0.5)-spiralrep))*0.1*spiralrep;
+return vec4(vec3(_noise(vec3(st*9.0,time*speed))*0.5+0.5)*((1.0-clamp((abs(length(st)-0.13)*30.0)-0.0,0.0,1.0)))*clamp(r*4.0,0.0,1.0),1);
+    `
+})
+osc(5,0.5,"st.x*9.0").hue("st.x*1.0+time*0.02").kaleid(99).modulateScale(noispiral(1,-0.5),2).add(noispiral(1,-0.5).hsvshift(0,0,19).sin(),0.5).mult(noispiral(1,-0.5),0.9).color(1.5,1.5,1.5).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

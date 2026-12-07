@@ -1,0 +1,12 @@
+
+//@ferdoropeza 
+
+solid(1,1,0)
+.mask(shape(5).modulateScale(osc(250).kaleid(3).scrollX(0.0001,[0,0]),2,-0.1))
+.modulateRotate(voronoi(4,0,1))
+.modulate(shape(1,0,0).rotate(11,1),2)
+.mult(shape(5,0.9))
+.hue(()=> Math.random(time))
+.scale([1.1,0.8,1.5,0.6,1,0.4].ease())
+.blend(o0,0.5)
+.out()

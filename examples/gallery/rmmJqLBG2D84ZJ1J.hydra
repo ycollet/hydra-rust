@@ -1,0 +1,8 @@
+// xas abra
+
+voronoi()
+.color(1,4,4)
+.modulate(noise(1))
+.modulateRotate(noise(1))
+.modulateScale(noise(1))
+.out()

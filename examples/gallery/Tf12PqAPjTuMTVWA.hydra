@@ -1,0 +1,74 @@
+// ✒️ OCCULT SKETCHBOOK / INK FILIGREE by ar.plvi
+
+// 1. Coretan Tulisan Tangan (Cursive Script Noise)
+var scribbles = osc(120, 0.02, 0)
+  .modulate(noise(4, 0.1), 0.7)
+  .thresh(0.85, 0.01)
+  .scrollX(0.05)
+
+// 2. Garis Konstruksi Geometris (Sumbu Salib / Crosshairs)
+// Membuat garis tipis vertikal dan horizontal khas sketsa arsitektur/occult
+var axis = shape(4, 0.003).scale(1, 100) // Vertikal
+  .add(shape(4, 0.003).scale(100, 1).scrollY(-0.1)) // Horizontal
+  
+// 3. Lingkaran Konstruksi (Thin Rings)
+var rings = shape(100, 0.3, 0.01).diff(shape(100, 0.28, 0.01))
+  .add(shape(100, 0.15, 0.01).diff(shape(100, 0.13, 0.01)).scroll(-0.15, -0.2))
+
+// 4. Swirls & Rambut Tinta (Organic Curves & Hatching)
+var swirls = osc(15, 0.01, 0.5)
+  .modulate(noise(3, 0.05), 1.2)
+  .modulateScale(osc(5, 0.02), 0.6)
+  .thresh(0.5, 0.05)
+  // Menambahkan efek arsiran pena (cross-hatching) ke dalam lengkungan
+  .mult(osc(80, 0, 0).thresh(0.4).rotate(0.5)) 
+
+// 5. Menggabungkan Semua Elemen Sketsa
+swirls
+  .add(scribbles, 0.4) // Tambah tulisan
+  .add(axis, 0.7)      // Tambah garis tajam
+  .add(rings, 0.6)     // Tambah lingkaran sketsa
+  // Tambahkan cipratan bintik tinta halus (Ink stipple/grain)
+  .add(noise(150, 0.8).thresh(0.7), 0.15)
+  .invert() // Balik warna jadi Tinta Hitam di atas Kertas Putih
+  .invert()
+.color(0.95, 0.9, 0.8) // Warna off-white / perkamen
+.out(o0)
+ // Warna off-white / perkamen
+.out(o0)
+// ✒️ OCCULT SKETCHBOOK + IMAGE LAYER ✒️
+
+// 1. Inisialisasi Gambar dari Google Drive (Direct Link)
+// ID diekstrak dari: 1XyrA5a0lgU9o9RBQq58SkINhWnNt0UOM
+s0.initImage("https://drive.google.com/uc?export=view&id=1XyrA5a0lgU9o9RBQq58SkINhWnNt0UOM")
+
+// 2. Elemen Background (Scribbles, Axis, Rings, Swirls)
+var scribbles = osc(120, 0.02, 0)
+  .modulate(noise(4, 0.1), 0.7)
+  .thresh(0.85, 0.01)
+  .scrollX(0.05)
+
+var axis = shape(4, 0.003).scale(1, 100) 
+  .add(shape(4, 0.003).scale(100, 1).scrollY(-0.1)) 
+  
+var rings = shape(100, 0.3, 0.01).diff(shape(100, 0.28, 0.01))
+  .add(shape(100, 0.15, 0.01).diff(shape(100, 0.13, 0.01)).scroll(-0.15, -0.2))
+
+var swirls = osc(15, 0.01, 0.5)
+  .modulate(noise(3, 0.05), 1.2)
+  .modulateScale(osc(5, 0.02), 0.6)
+  .thresh(0.5, 0.05)
+  .mult(osc(80, 0, 0).thresh(0.4).rotate(0.5)) 
+
+// 3. Gabungkan Elemen Sketsa & Blend Gambar
+swirls
+  .add(scribbles, 0.4) 
+  .add(axis, 0.7)      
+  .add(rings, 0.6)     
+  .add(noise(150, 0.8).thresh(0.7), 0.15)
+  .invert() // Jadikan hitam putih (tinta di atas kertas)
+  // Nge-blend s0 (gambar lu) ke atas visual, angka 0.8 bisa lu ubah (0.1 - 1.0)
+  .blend(src(s0), 0.8) 
+  .out(o0)
+
+

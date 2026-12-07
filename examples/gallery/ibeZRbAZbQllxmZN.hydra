@@ -1,0 +1,4 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// default
+voronoi(20,1,0.5).color(3,3,50).brightness(0,5).out(o0)
+//trabajo n.2 Hebe Kim - Milagros Lascorts.

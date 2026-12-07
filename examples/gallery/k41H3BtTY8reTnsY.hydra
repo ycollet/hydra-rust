@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by domj
+// https://domj.net/
+
+osc([100,10,10,10].fast(20)).modulateScale(noise(1))
+  .colorama(() => time/1000)
+.rotate(() => time/8)
+.mult(shape(4, () => Math.sin(time) * 0.4 + 0.4, () => time*2%0.2).rotate(() => time/10))
+  .out()
+

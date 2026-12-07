@@ -1,0 +1,1 @@
+shape([3,4,5,6,7],0.1,0.5).modulate(voronoi(2,0.75)).mult(osc(10,1).kaleid([3,4,5,6,7]).diff(gradient(1)).modulate(voronoi(2,0.75))).color([0,0,0,1,1,1,1],[0,1,1,0,0,1,1],[1,0,1,0,1,0,1]).modulateRepeat(osc(1).scroll(1,1).scrollX(1,1).scrollY(1,1)).modulateRotate(noise([0.25,0.5,0.75,1])).rotate(0.1,0.1).scroll(1,1).out()

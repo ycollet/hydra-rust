@@ -1,0 +1,11 @@
+//Ig: Sur_burbio
+gradient(1)
+  .repeat(4, 2)
+  .modulateKaleid(osc(20, 0.05, 0),2)
+  .pixelate(100, 50)
+  .modulatePixelate(noise(5),100)
+  .color(2.5, 2.9, 1)
+  .blend(src(o0)
+      .saturate(1.1)
+      )
+  .out()

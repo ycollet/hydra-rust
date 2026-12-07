@@ -1,0 +1,1 @@
+osc(50,0.2,1.5).modulate(noise(4,0.5)).mult(shape(()=>Math.sin(time/15)*4,0.1).modulateRotate(src(o0).scale(0.9))).out(o0)

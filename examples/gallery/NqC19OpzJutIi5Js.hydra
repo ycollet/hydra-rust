@@ -1,0 +1,7 @@
+solid("pow(sin(st.y),asin(st.x))", "pow(cos(st.x),acos(st.y))", "pow(tan(st.y/st.x),atan(st.x/st.y))", "pow(st.x/st.y,st.y/st.x)")
+	.colorama("log(st.x)*sqrt(st.y)")
+	.hue("sin(st.y)+cos(st.x)+tan(st.y/st.x)-asin(st.x)-acos(st.y)-atan(st.x/st.y)")
+	.saturate("log(st.y)*sqrt(st.x)")
+	.brightness("sqrt(st.x)/log(st.y)")
+	.invert("log(st.y)/sqrt(st.x)")
+	.out()

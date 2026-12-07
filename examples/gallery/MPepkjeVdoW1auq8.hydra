@@ -1,0 +1,52 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// astro-boi + textmode
+// by bundy, ig: @hpunq
+
+await import('https://www.fentonia.com/hydra-extensions/vertex/index.js')
+  .then(m=>m.install(window.hydraSynth))
+
+let a = 'https://raw.githubusercontent.com/hpunq/viz/main/cannnn.glb'
+let b = 'https://raw.githubusercontent.com/jamiefaye/hydra-models/main/AnimalKit/Cat.glb'
+let c = 'https://raw.githubusercontent.com/google/model-viewer/master/packages/shared-assets/models/Astronaut.glb'
+let d = 'https://raw.githubusercontent.com/hpunq/viz/main/tonii-text2.glb'
+
+await loadScript('https://cdn.jsdelivr.net/npm/textmode.js@0.1.0/dist/textmode.umd.min.js')
+
+window.textmodifier = window.textmodifier || await textmode.create(document.querySelector("canvas#hydra-canvas"));
+window.brightnessConverter = textmodifier.converter('brightness');
+
+// Update textmodifier options
+textmodifier.fontSize(10);
+
+// Update brightness converter options
+brightnessConverter.characters("-.:=+*%#");
+brightnessConverter.characterColor(255, 255, 255, 255);
+brightnessConverter.characterColorMode("sampled");
+brightnessConverter.cellColor(0, 0, 0, 255);
+brightnessConverter.cellColorMode("fixed");
+brightnessConverter.invert(false);
+brightnessConverter.rotation(0);
+brightnessConverter.flipHorizontally(false);
+brightnessConverter.flipVertically(false);
+
+loadGlb(c)
+  .then((model) => { osc(3, 1, 2)
+  .out(o0, model.rotateX(() => time).rotateY(() => -time/2).perspective(40))})
+
+shape(20,0.1,0.01)
+  .scale(.2)
+  .modulate(noise(1, 3))
+  .modulateRepeat(noise(9, .05), 100, 100)
+.out(o1)
+
+src(o0)
+.modulate(noise(1, .2))
+.mult(src(o3).diff(noise(999, 3)), 1)
+.diff(src(o3).mult(noise(999, 3)), .5)
+.modulate(noise(() => Math.sin(time/2), 0))
+.saturate(2)
+.add(o1)
+.brightness(.1)
+.out(o3)
+
+render(o3)

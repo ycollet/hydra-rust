@@ -1,0 +1,20 @@
+s0.initImage("https://instagram.faep14-2.fna.fbcdn.net/v/t51.2885-15/sh0.08/e35/s640x640/118209080_193265325508511_2967811301672637102_n.jpg?_nc_ht=instagram.faep14-2.fna.fbcdn.net&_nc_cat=111&_nc_ohc=d91U92G9btsAX9wv6ts&tp=1&oh=e216a6f3f30ac9594904f95234211878&oe=60494996");
+
+s1.initImage("")
+
+src(s0)
+  .color(
+  	[1, 0.75, 0.5,],
+  	[1, 0.1, 0.1,],
+  	[1, 0.5, 0.75,]
+	)
+  .modulate(
+  	voronoi(9999, 0.25, .19).pixelate(() => - mouse.x * 0.025, () => - mouse.y * 0.05, 0.5)
+  ,-0.15)
+  .layer(
+    src(s0).scale(.3).mask(shape(20,0.3,1e-6))
+    .scale(1.25, .55)
+  )
+  .out(o0)
+
+

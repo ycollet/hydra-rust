@@ -1,0 +1,21 @@
+//Alexandre Rangel
+//www.instagram.com/quasecinema
+
+osc(400,.015).thresh(.8,.01)
+.mult( voronoi(5,.02,0).pixelate(16).thresh(.3,0) )
+.color(1,0,0)
+
+.diff(
+osc(500,-.005).thresh(.9,.01).rotate(3.14/2)
+.mult( voronoi(5,.02,0).thresh(.3,0).invert() )
+.color(0,0,1)
+)
+
+.rotate( ()=>time/222 )
+
+.scale(.15)
+.modulateScale(
+  shape(1,.01,0).rotate(3.14/-2).scrollX(.13)
+  , 6)
+
+.out()

@@ -1,0 +1,9 @@
+osc(99.822, 0, 1.324)
+	.color(1, 0.704, 1)
+	.rotate(0.358, -0.18)
+	.modulateRotate(o1, 0.003)
+	.out(o0);
+osc(40.696)
+	.rotate(2, 0.146)
+	.modulateRotate(o0, () => a.fft[0] * 1)
+	.out(o1);

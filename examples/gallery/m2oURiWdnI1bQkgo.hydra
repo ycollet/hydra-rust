@@ -1,0 +1,24 @@
+let TWO_PI = 6.2831853072
+let scale = 0.0004
+osc(1,1,1).
+  diff(
+  	shape(100,0.1,0.1).
+  	scroll(0.1,0.1).
+  	rotate(TWO_PI/4*0,()=>Math.sin(time)*scale)
+    ).
+ diff(
+  	shape(100,0.1,0.1).
+  	scroll(0.1,0.1).
+  	rotate(TWO_PI/4*1,()=>Math.sin(time+0.25)*scale)
+    ).
+ diff(
+  	shape(100,0.1,0.1).
+  	scroll(0.1,0.1).
+  	rotate(TWO_PI/4*2,()=>Math.sin(time+0.5)*scale)
+    ).
+ diff(
+  	shape(100,0.1,0.1).
+  	scroll(0.1,0.1).
+  	rotate(TWO_PI/4*3,()=>Math.sin(time+0.75)*scale)
+    ).
+out(o0)

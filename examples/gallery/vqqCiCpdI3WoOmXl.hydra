@@ -1,0 +1,9 @@
+a.setBins(8)
+a.show()
+s0.initCam() // initialize a webcam in source buffer s0
+src(s0).mult(shape(12,0.1,1)).pixelate(200,100).out(o0)
+osc(21, 0, () => (a.fft[6]*4)).kaleid(6).rotate(Math.round(a.fft[6]),15).out(o1)
+osc(40, a.fft[5]).rotate(1.55).diff(o1).modulate(o0)
+.out(o2)
+render(o2)
+

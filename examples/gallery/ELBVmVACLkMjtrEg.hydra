@@ -1,0 +1,12 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+noise(5,1)
+.posterize(10,1)
+.kaleid(10)
+.shift(1,0.5,2.5,4.8)
+.rotate(1,-40)
+.repeat(1,() => Math.sin(time)* 10)
+.luma(0,3)
+.out()

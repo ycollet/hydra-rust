@@ -1,0 +1,6 @@
+
+ 
+ // GOTAS DE LLUVIA // @TERCER.MUNDISTX
+
+speed= 0.5
+src(o0).modulate(noise()).blend(shape(99).repeat(9,9)).out(o0)

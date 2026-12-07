@@ -1,0 +1,53 @@
+// e_e @eerie_ear @sebzabs
+// based on 
+//
+//Holly //Eme
+//bit.ly/2ZjD3N3
+//
+speed = 0.5;
+shape(30, 0.3, 0.05)
+  .diff(
+    shape(3, 0.2, 0.3)
+      .scale(0.123)
+      .color(0.5, 0.5, 0)
+      .rotate([Math.random() * 1.5, 3].smooth(0.9))
+      .modulate(noise(12), 0.02)
+  )
+  .scale(1, 1.2, 0.5)
+  .repeat(4, 3)
+  .out(o0);
+gradient(1)
+  .hue([Math.random(), 0].smooth(0.9).fast(0.05))
+  .pixelate(4).posterize([4,12,3],2)
+  .saturate([Math.random() * 2.3,1.5].smooth(0.9).fast(0.25))
+  .colorama(() => time * 0.0005)
+  .add(
+    src(o0)
+      .scrollY(0.03)
+      .scrollX([0, 0.12].smooth())
+  )
+  .add(
+    src(o0)
+      .scrollY(0,-0.2)
+      .scrollX([0, 0.12, 0, 0.5].smooth(0.9))
+  )
+  .add(
+    src(o0)
+      .scrollY(-0.8)
+      .scrollX(
+        [0, 0.12, 0, 0.25, 0, 0.5].smooth(0.9)
+      )
+  )
+  .scrollY([10, -10].smooth().fast(0.05))
+  .modulate(o1, 0.125)
+	.saturate(0.2)
+	.contrast(1.2)
+// 	.modulate(noise(0.2,-0.02),0.125)
+	.blend(src(o1).scale(0.99,0.95))
+	.modulate(src(o1).scale(0.99,0.95),0.24)
+	.modulateScale(gradient(12).kaleid(0.05).rotate(()=> time/16))
+  .out(o1);
+//
+render(o1);
+
+

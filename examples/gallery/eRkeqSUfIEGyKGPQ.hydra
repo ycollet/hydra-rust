@@ -1,0 +1,19 @@
+osc()
+    .mask(shape(.9))
+    .mask(shape(4,.9))
+    .thresh(.6)
+    .color([1,1.2,4,.8,.9].smooth(.5), [0,0,0,0,0,1,1.2,4,.8,.9].smooth(.5), 0)
+    .modulate(noise(2.5))
+    .modulate(o0, () => .1 + Math.sin(time) * .04)
+    .blend(src(o0).scrollY(() => Math.sin(time) * 1e-4), 
+        () => .8 + Math.sin(time * .1) * .1)
+    .modulate(o0)
+    .blend(o0)
+    .modulateScale(
+        shape(4).scrollX(
+            [0,-.2,0,0,.3,-.1,0,0,0]), 
+            [-.2, -.1, -.1, -.1, -.5, -.4 ].fast(.33)
+        .smooth(1))
+    .pixelate([20, width,width,width], [20, height,height,height])
+    .blend(src(o0).scrollY(.1).blend(o0,.9).modulate(o0,.3),.1)
+  .out()

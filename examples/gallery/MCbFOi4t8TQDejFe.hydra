@@ -1,0 +1,53 @@
+voronoi(12,0.08,6).luma(1,[1,500,10,200,1,1000]).color([6,0,1,2].fast(0.33),[1,2,0,5,2].fast(0.05),[0,0,15].fast(0.1))
+.scrollY(({time}) => 0.01 * time)
+.rotate(({time}) =>  Math.sin(time *0.051+Math.random()*0.01) * 3.14*2)
+.contrast(0.5)
+.diff(src(o1).modulateScale(osc(0.01,0.1,0.01),({time}) =>
+0.1*Math.sin(time) ))
+.add(src(o2).diff(osc(0.01,0.2,10).luma(0.3,0.3)),0.8)
+  .diff(src(o1).scroll(({time}) => 0.01*Math.sin(time*0.01)),0.4)
+.posterize()
+.diff(src(o1).scrollY(({time}) => 0.01 * time))
+
+.out(o1)
+
+src(o1)
+  .modulatePixelate(src(o1).luma(0.3,0.1),10,() => 1000 * Math.sin(time *1),10)
+  .mult(shape(3)).out(o2)
+src(o2)
+  .modulateRotate(noise(0.01))
+  .modulateScale(gradient(0.1,9)
+                 .modulatePixelate(
+  osc(10)
+  .rotate(({time}) => 3.14 * 5 * Math.cos(time*0.1)))
+                )
+  .out(o0)
+render(o0)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

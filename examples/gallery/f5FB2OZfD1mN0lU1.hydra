@@ -1,0 +1,15 @@
+
+voronoi(8,1)
+.mult(osc(9,0.9,()=>Math.sin(time)*3).saturate(4).kaleid(2))
+.modulate(o0,0.9)
+.scale(()=>0.9+a.fft[0])
+.layer(noise(4,5).luma().mult(osc(10,0.1,9)).scale(2))
+  .luma(0.3)
+.out()
+
+
+speed = 0.01
+
+
+
+

@@ -1,0 +1,12 @@
+//Lupita Quispe
+//delimitación del mar de maíz
+
+imgEl = document.createElement("img");
+imgEl.crossOrigin = "anonymous";
+imgEl.src =
+  "https://archive.org/download/geoid_gra_2003/geoid_gra_2003.jpg";
+s1.init({ src: imgEl });
+src(s1)
+.modulate(osc(90,0.5,9).mult(voronoi(13,0.6,8)))
+
+  .out(o0)

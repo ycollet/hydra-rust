@@ -1,0 +1,8 @@
+//liquid DR3AM
+// ____aili
+osc(8, 0.2, 15).modulateRotate(osc(1, 0.534, 0).kaleid(50).scale(0.5), 15, 0).add(solid([0.3, 0, 0.405], [0, 0.55, 0.33], [0, 0.66, 0.99], 0.98)).modulate(osc(9, 0.5)).out(o0);
+s0.initCam(1);
+src(s0).blend(o0, 0.9).modulate(o2, 0.1).invert(0.25).kaleid(45).modulateRepeat(o2, 2, 2, 0.2, 0.33).add(o0, 0.99).mask(o2, 99, 56).modulate(osc(9).blend(o1, 0.44)).blend(o2, 0.15).out(o1);
+osc(9, 0, 12).blend(o0, 1).mask(shape(105).scale(1.9, 1)).blend(o2, 0.2).modulateRotate(o2, 12, 0.3).blend(o2, 0.88).out(o2);
+solid([0, 0.2, 0.33]).blend(o0).out(o3);
+render(o1);

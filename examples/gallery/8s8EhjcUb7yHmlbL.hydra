@@ -1,0 +1,14 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+
+s0.initImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShnosAQhdrFSULbg9S3v_nEDm7PNCIopqnt_iQjcCNR5jRYGcK6sFDOsc&s=10")
+s1.initImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQK-jRLjuAtBYsYF4GnHSxTpM4Nxgg83MGOcWsNGFvgGDLbxhssBb7YwMA&s=10")
+
+let valore = 3
+const soglia = 3
+
+src(s0)
+  .blend(src(s1), () => valore > soglia ? 1 : 0).modulate(noise(1)).out()

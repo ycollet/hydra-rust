@@ -1,0 +1,3 @@
+setResolution(2560, 1440)
+bpm = 65
+osc([5, 10, 1.5, 25].fast(0.01), 0.1).thresh(0.5, 0.01).modulateRepeatY(osc(10), 5.0, ({time}) => Math.sin(time) * 0.5).modulate(noise()).sub(osc(17).thresh(0.5, 0.01).rotate( () => time%180 ).modulate(noise())).out()

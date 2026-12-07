@@ -1,0 +1,10 @@
+
+osc(5,0.5,1).
+
+modulate(voronoi(6),0.5). diff(o0).
+modulateScrollY(noise(2).modulate(osc(0.1,0.1)).rotate(),0.5).
+scale(0.5).
+kaleid(2).
+
+
+out()

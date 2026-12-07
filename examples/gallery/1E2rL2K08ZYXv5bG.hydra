@@ -1,0 +1,40 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+//osc(10,0.1,2)
+//noise(100,1)
+//shape(10)
+
+setResolution(1000,1000)
+
+b = 0
+
+update = () => b += 0.000001 * time + 0.01 * Math.sin(time)
+
+s0.initCam() //initialize webcam as external source 's0'
+src(s0) // use external source 's0' inside Hydra
+  .rotate(0,0)
+  //.scrollX(()=>b)
+  //.zoom(1.1)
+  //.kaleid(5)
+  //.repeat()
+  //.pixelate(500,500)
+  //.colorama()
+  .color(() => mouse.x / width)
+.out(o0)
+//noise(100)
+//.out(o2)
+
+osc(() => 10,.5,2)
+.out(o1)
+//noise(100,1)
+//shape(10)
+
+src(o0).blend(o1).out(o2) // start with o0, mix it with o1, and send it out to o2
+
+src(o0).diff(o1).out(o3) // combine different signals by color difference (dark portions become inverted).
+
+src(o0).modulate(o1).blend(o1).modulateRotate(o1, 2).out(o3) // use source o1 to distort source o0, lighter areas are distorted more
+
+render() // render all four outputs at once

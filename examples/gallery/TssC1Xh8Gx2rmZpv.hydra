@@ -1,0 +1,38 @@
+
+p1=new P5()
+texto00=" "
+texto01="Ñando, se fosse ñando"
+texto02="Ente combras de veia de canto"
+texto03="Frañando"
+texto04="em lulas amarelas"
+texto05="Seus olhos amarañando"
+texto06="minhas ñambas"
+texto07="E a lua na ñarda"
+texto08="entre custas"
+texto09="Brincando como se fosse um tilo"
+texto10="de verda"
+texto11="Unhada de células atoladradas"
+texto12="fragmentos de"
+texto13="v"
+texto14="e"
+texto15="nnn"
+texto16="t"
+texto17="o"
+texto18="o"
+p1.hide()
+s0.init({src:p1.canvas})
+src(s0).scrollY(0.1,0.1)
+.blend(src(o0).rotate(0.1,0.1).modulate(osc(),0.01),0.37)
+//.blend(src(s0).scrollX(0.1,0.1) .blend(src(s1).scrollY(0.1,0.1)).rotate(0.3,0.1).modulate(osc(),0.01))
+	.out()
+p1.draw = () => {
+	p1.background(0);
+  	p1.fill(255,0,0);
+  	p1.textAlign(p1.CENTER);
+  	p1.textSize(80);
+    p1.text(texto00,p1.width/2,p1.height/2);
+  	//p1.text(texto01+"\n"+texto02+"\n"+texto03+"\n"+texto04+"\n"+texto05+"\n"+texto06,p1.width/2,p1.height/2);
+  	//p1.text(texto07+"\n"+texto08+"\n"+texto09+"\n"+texto10+"\n"+texto11+"\n"+texto12,p1.width/2,p1.height/2);
+  	p1.text(texto13+"\n"+" "+" "+texto14+"\n"+" "+" "+" "+" "+" "+" "+texto15+"\n"+" "+" "+" "+" "+" "+" "+" "+" "+" "+" "+texto16+"\n"+" "+" "+" "+" "+" "+" "+" "+" "+" "+" "+" "+" "+texto17+"\n"+" "+" "+" "+" "+" "+" "+texto18,p1.width/2,p1.height/2);
+  	//p1.text(texto18+"\n"+" "+" "+texto18+"\n"+" "+" "+" "+" "+" "+" "+texto18+"\n"+" "+" "+" "+" "+" "+" "+" "+" "+" "+" "+texto18+"\n"+" "+" "+" "+" "+" "+" "+" "+" "+" "+" "+" "+" "+texto18+"\n"+" "+" "+" "+" "+" "+" "+texto18,p1.width/2,p1.height/2);
+}

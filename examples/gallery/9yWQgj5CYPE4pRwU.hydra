@@ -1,0 +1,10 @@
+// ✨ Cosmic Wave Bloom — lightweight version
+osc(6.797, 0.165, 1)
+	.rotate(() => time * 0.161)
+	.color(0.984, 0.8, 1.629)
+	.modulate(noise(3.172, 0.256))
+	.kaleid(4.84)
+	.saturate(1.204)
+	.contrast(0.578)
+	.brightness(0.066)
+	.out(o0);

@@ -1,0 +1,6 @@
+//abzynt
+
+s0.initScreen()
+
+src(s0).repeat(2,2).kaleid(3).rotate(0, -0.08).modulateRotate(o1, 0.4).out(o0)
+osc(33).rotate(2, 0.8).modulateRotate(o0, () => (a.fft[0]*2)).out(o1)

@@ -1,0 +1,8 @@
+//s0.initScreen()
+src(s0)
+.modulateScrollX(src(o0).modulate(osc(2,0.1)).mult(shape(4,0.45).invert()))
+.modulateScrollY(src(o0).modulate(noise(2,0.1).modulateScrollX(noise(1,0.1)))
+               .mult(shape(4,0.45).invert())
+              )
+.modulateRotate(osc(1,0.001).kaleid(2).mult(shape(4,0.45).invert()))
+.out()

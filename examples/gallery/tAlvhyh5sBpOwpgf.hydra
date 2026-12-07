@@ -1,0 +1,15 @@
+//You are another me//
+//tw rukitruki
+
+
+noise(0.5,0.1)
+.out(o1)
+
+osc(15, -0.2, 1).kaleid()
+  .scale()
+  .modulateScale(osc(50, -0.2, 1).kaleid())
+  .repeat(5, 4)
+  .modulate(o1, 3)
+  .modulateKaleid(shape(6, 0.04, 0.6))
+  
+  .out(o0);

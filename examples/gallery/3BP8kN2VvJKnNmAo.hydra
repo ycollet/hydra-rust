@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Débora Falleiros Gonzales
+// https://www.gonzalesdebora.com/
+// Slow Pizza Edition
+
+osc(1).add(noise(6, 0.1)).color(0.1, 0.3,0.001).colorama(0.1).out()
+
+
+
+

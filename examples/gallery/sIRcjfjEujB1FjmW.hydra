@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Arte Silenciosa
+// https://lnk.bio/artesilenciosa
+osc(() => mouse.x)
+	.mult(osc(() => mouse.x / 500, -6, 1)
+		.fast(0.632)
+		.modulate(noise(3, 0.099))
+		.rotate(360))
+	.posterize([0.3, 0.419, 2.223].fast(0.05)
+		.smooth(11))
+	.modulateRotate(o0, () => mouse.x * 0.003)
+	.out();

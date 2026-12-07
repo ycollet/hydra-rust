@@ -1,0 +1,36 @@
+
+osc(20, 0.03, 1.7)
+	.kaleid()
+  /*.mult(osc(20, 0.001, 0)
+		.rotate(1.58))
+	.blend(o0, 0.94)
+	.modulateScale(osc(10, 0),-0.03)
+	.scale(0.8, () => (1.05 + 0.1
+    	   * Math.sin(0.05*time)))
+ .out(o0)
+ render()*/
+	.brightness(-0.1)
+	.contrast(-9)
+	.color(0.8,0.1,0.3)
+	.diff(osc(20,0.001,0)
+		.rotate(50)
+        .diff(shape(9,20).scale(5))
+    .blend(osc(9,0.5,0.2)))
+	.blend(o0,0.94)
+	.modulateScale(osc(10,0),-0.03)
+	.scale(0.8, () =>(1.05+0.1
+           *Math.sin(0.05*time)))
+	.scrollX(-50,0.05)
+    .scrollY(2)
+    .mask(shape(4,0.5)
+		.rotate(-35,0.5)
+		.posterize(9,10))
+	.colorama(0.9)
+    .add(osc(-10,0.2,30))
+  .out(o2)
+voronoi(2.5, 1.8, 2).out(o1)
+src(o2).modulate(o1)
+.modulate(o2) //<<foszlódik
+//src(o2).scrollX(-50,0).out(o2) //<<egy helyben csepeg
+  .out(o3)
+render(o3)

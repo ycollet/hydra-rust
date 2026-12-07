@@ -1,0 +1,15 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+//gmastaflex
+var lfo1 = () => Math.sin(time/10000)*50
+var lfo2 = () => Math.abs(Math.sin(time/1000)*.75)
+solid(2,4,2).mask(shape(2,.01).modulateScale(osc(30,()=>Math.sin(time/1000)))).
+
+add(voronoi(10,.5,1).modulate(o0,lfo2).colorama(1.5).scrollY(-.1,-.1).mask(shape(2,.49,0).scroll(0,-.249))).
+add(noise(6,.5).modulate(o0,lfo2).colorama(.75).scrollY(.1,.1).mask(shape(2,.49,0).scroll(0,.249))).
+add(gradient(5).hue(lfo1).mask(shape(50,[.075,.75].ease().fast(.26)).modulate(noise(5)))).
+mult(osc(.4,0.5,1),.5).
+  
+
+out()

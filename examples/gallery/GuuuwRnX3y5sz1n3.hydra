@@ -1,0 +1,67 @@
+
+ 
+//ELLIAN.K.M.R
+
+a.show()
+
+osc(40,0.2,0.7)
+.modulateScale(osc(20,0,1).kaleid(8))
+.modulate(o0,0.05)
+//.modulateKaleid(shape(7,0.1,1))
+//.scale(()=> a.fft[3])
+.out(o0)
+
+
+
+
+gradient(-9)
+.add(osc(), ()=>Math.cos(time))
+.mult(shape(4).pixelate(()=>Math.sin(time)),2)
+.rotate(0, 0.2)
+.diff(src(o0).rotate(1,0.2), 0.2)
+.modulatePixelate(src(o0).mult(shape(6)))
+.repeat()
+.out()
+
+
+
+osc(100,3,5)
+.modulateRotate(osc(1,0.4,0)
+.kaleid(4).scale(0.8),50,5)
+.mult(osc(100,-0.9,8).kaleid(9))
+.scale(()=> a.fft[1]*2)
+.out(o0) 
+.out()
+
+
+
+
+
+
+
+
+hush()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

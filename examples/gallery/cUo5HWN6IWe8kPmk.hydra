@@ -1,0 +1,17 @@
+
+ 
+ //Ángel Jara
+shape(4)
+.modulate(noise(30))
+.scale(2.5)
+.mult(osc(4,0.1,4))
+.kaleid(50)
+.blend(o0)
+.blend(o0)
+.scale(()=>a.fft[0]+1)
+
+
+
+
+  
+  .out()

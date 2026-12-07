@@ -1,0 +1,6 @@
+osc(20, 0.1, 0.2)
+  .rotate(0.8)
+  .pixelate(20, 50)
+  .out(o0)
+osc(21, 0).modulate(o0).out(o1)
+render(o1)

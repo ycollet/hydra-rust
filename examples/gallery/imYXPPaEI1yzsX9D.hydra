@@ -1,0 +1,12 @@
+//ig: lupa_the_cyberspace_plant
+
+shape(3,0.3).rotate(()=>time*0.006)
+.add(o0,0.4)
+  .rotate(()=>time*0.05).modulate(src(o0).scrollX(0.01),0.08).scrollY(()=>time/3)
+.modulateScale(o0,0.04)
+.color(1,0,1.4)
+.modulate(o0,0.4)
+.mask(shape(999).scale(3).scrollX(()=>time/3))
+//.repeat(2)
+.modulate(noise(300,0.9).pixelate(6,3).kaleid(4))
+          .out()

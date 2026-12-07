@@ -1,0 +1,36 @@
+voronoi([10,40,10,4],0.5)
+.color(0.3,1,0.5)
+.colorama(1)
+.modulate(noise(3))
+.out(o1)
+
+solid(0)
+	.add(
+  		src(o1)
+  		.mask(
+          	shape(100,0.4)
+        )
+  	.scrollX(10,[0.1,0.3,0.5])
+  	.scrollY(10,[0.5,0.4,0.1])
+	)
+	.add(
+  		src(o1)
+  		.mask(
+          	shape(100,0.6)
+        )
+  	.scrollX(-10,[0.8,-0.1])
+  	.scrollY(10,[0.2,0.3])
+	)
+	.add(
+  		src(o1)
+  		.mask(
+          	shape(100,0.2)
+        )
+  	.scrollX(1,[0.3,0.4])
+  	.scrollY(1,[0.1,1])
+	)
+.out(o2)
+
+solid(0.8,0,0.4)
+.add(src(o2))
+.out(o0)

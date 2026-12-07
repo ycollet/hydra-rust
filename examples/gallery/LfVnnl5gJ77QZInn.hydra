@@ -1,0 +1,11 @@
+// school of fish – cc teddavis.org
+s0.initImage('https://upload.wikimedia.org/wikipedia/commons/6/6b/Lutjanus_kasmira_school.jpg')
+
+src(s0)
+	.diff(src(s0).scrollX(.5))
+	.diff(src(s0).scrollY(.5))
+	.scrollX(0, -.15)
+	.modulate(osc(20, .2).rotate(1, .2), .012)
+	.modulate(osc(2, .24, .95), .25)
+	.modulate(noise(()=>mouse.x*.005, .3), .03)
+	.out()

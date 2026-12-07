@@ -1,0 +1,3 @@
+osc(150.77777,2.354,1).kaleid(8.876).add(gradient(6.765)).mult(noise(34,7).rotate(2,4,4).scale(1.567,1))
+  .mask(solid(4,8).mask(shape(2).rotate(2,2,2))).scale(1.6,2.9).mask(voronoi(3,3)).repeat(1,1)
+.out()

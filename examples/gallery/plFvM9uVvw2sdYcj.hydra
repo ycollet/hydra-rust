@@ -1,0 +1,98 @@
+// Licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+// Fondo psicodélico con colores dinámicos
+voronoi(8, 1)
+  .mult(osc(10, 0.1, () => Math.sin(time) * 3).saturate(3).kaleid(200))
+  .modulate(o0, 0.5)
+  .add(o0, 0.8)
+  .scrollY(-0.01)
+  .scale(0.99)
+  .modulate(voronoi(8, 1), 0.008)
+  .luma(0.3)
+  .hue(() => Math.sin(time * 0.1) * 0.2 + 0.5) // Colores cambiantes
+  .out();
+
+// Velocidad de la animación
+speed = 0.1;
+
+// Crear una instancia de P5.js
+p1 = new P5();
+
+// Poema a mostrar
+textArray = [
+  "le code est la pensée", 
+  "code ouvert et collectif", 
+  "pixeliser le futur", 
+  "imagine que tu es à l'intérieur du tableau surréaliste", 
+  "tu es le son qui déborde sur la piste de danse", 
+  "invite quelqu'un à danser", 
+  "imagine que tu te fragmentes", 
+  "dessine des cartes sonores", 
+  "écoute le son de la mer battant contre les rochers", 
+  "plonge dans le monde des animaux marins", 
+  "reçois l'amour interespèce", 
+  "entre dans le champ aurique", 
+  "mange ces champignons qui attendent tes visions", 
+  "dissous le langage", 
+  "je veux voir ton logiciel", 
+  "nous sommes tou·te·s des programmeur·se·s", 
+  "Donna Haraway et Mark Fisher sont ici", 
+  "tu es dans le cybervers", 
+  "imagine d'autres mondes possibles", 
+  "réveille la conscience psychédélique", 
+  "retourne à l'origine, réveille ton être du futur", 
+  "vole et imagine des êtres fluides dans un rituel sidéral", 
+  "la fête est la transe du réveil collectif", 
+  "il est facile d'imaginer la fin du monde", 
+  "que la fin du capitalisme", 
+  "organisons-nous en cellules cybernétiques et territoriales", 
+  "réapproprions-nous les espaces publics", 
+  "et les outils technologiques", 
+  "permettons la redistribution des moyens de production", 
+  "et la démocratisation technologique", 
+  "sans minerais, il n'y a pas de technologie", 
+  "les extractivistes n'auront plus d'autre monde", 
+  "où exploiter les ressources naturelles", 
+  "les cyborgs révolutionnaires exigent l'eau et la terre", 
+  "les pratiques communautaires sont horizontales", 
+  "coopératives et solidaires", 
+  "le savoir ancestral possède une technologie visionnaire", 
+  "pour la libération", 
+  "reçois les rayons du Tayta Inti", 
+  "de la Mama Killa", 
+  "et de l'énergie immanente des Apus", 
+  "dans nos cœurs", 
+  "nous ritualisons le début de l'ère acide", 
+  "la dissolution de l'autorité", 
+  "programmons ensemble", 
+  "une écriture hypertextuelle et communautaire", 
+  "désapproprie et étends"
+];
+
+p1.setup = () => {
+  p1.createCanvas(window.innerWidth, window.innerHeight);
+  p1.textAlign(p1.CENTER, p1.CENTER);
+};
+
+p1.draw = () => {
+  p1.clear();
+  
+  let index = Math.floor(time % textArray.length);
+  
+  p1.textSize(40);
+  p1.fill(p1.random(255), p1.random(255), p1.random(255));
+  p1.stroke(p1.random(255), p1.random(255), p1.random(255));
+  p1.strokeWeight(15);
+  p1.textFont('Courier');
+  
+  // Movimiento fluido del texto alrededor de la posición del ratón
+  let xOffset = Math.sin(time * 0.5) * 50;
+  let yOffset = Math.cos(time * 0.5) * 50;
+
+  // Mostrar el texto en el lienzo con el movimiento alrededor del ratón
+  p1.text(textArray[index], p1.mouseX + xOffset, p1.mouseY + yOffset);
+};
+
+// Inicializar Hydra con el canvas de P5.js
+s0.init({src: p1.canvas});
+src(s0).out();

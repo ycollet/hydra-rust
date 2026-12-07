@@ -1,0 +1,8 @@
+// by LeodemDJ
+// non sto capendo
+
+gradient(0.5,1,0.1) //gradiente
+  .layer(voronoi(10)) //tassellatura
+  .mask(shape(1000)) // maschera di livello come cerchio
+  .colorama(0.1) // cambio colore
+.out() //output

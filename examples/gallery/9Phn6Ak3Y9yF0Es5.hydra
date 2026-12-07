@@ -1,0 +1,13 @@
+
+
+
+
+
+voronoi(5,0.1,2)
+  .modulateRotate(osc(-0.3,0.5,2)
+     .kaleid(-7)
+     .scale(8),1.5,0)
+     .mult(voronoi(15,0.1,1),4)
+  .add(osc(-3,0.3,0.7),3)
+  .kaleid(4)
+  .out(o0)

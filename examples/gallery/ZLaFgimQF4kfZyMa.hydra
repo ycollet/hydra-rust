@@ -1,0 +1,75 @@
+hush()
+
+// inputs
+s0.initCam(1)
+a.show(0.4)
+a.setBins(4)
+a.setScale(8)
+a.setSmooth(0.5)
+
+speed = 0.5
+
+// live controls
+BLOCK = 30
+FEEDBACK = 0.08
+EDGE_MIX = 0.18
+SCAN_MIX = 0.12
+DRIFT = 0.003
+
+ROWS = Math.max(1, Math.floor(BLOCK * 0.5))
+
+// stage 1: readable camera base
+src(s0)
+  .contrast(0.50)
+  .saturate(0.05)
+  .brightness(0.05)
+  .out(o1)
+
+// reusable layers
+cam = src(o1)
+
+edges = src(o1)
+  .diff(src(o1).scrollX(0.002))
+  .diff(src(o1).scrollY(0.002))
+  .contrast(() => 1.4 + a.fft[2] * 1.2)
+  .thresh(0.12, 0.02)
+  .pixelate(() => BLOCK + Math.floor(a.fft[0] * 8), () => Math.max(1, Math.floor((BLOCK + a.fft[0] * 8) * 0.72)))
+
+scan = osc(240, 0, 0)
+  .rotate(Math.PI / 2)
+  .thresh(0.86, 0)
+  .brightness(0.18)
+
+// stage 2: pixel / pseudo-ascii translation
+src(o1)
+  .pixelate(
+    () => BLOCK + Math.floor(a.fft[0] * 10),
+    () => Math.max(1, Math.floor((BLOCK + a.fft[0] * 10) * 0.72))
+  )
+  .posterize(() => 3 + Math.floor(a.fft[1] * 2))
+  .thresh(() => 0.38 + a.fft[1] * 0.12, 0.04)
+  .brightness(0.05)
+  .out(o2)
+
+// stage 3: final composite
+src(o2)
+  .blend(cam, 0.200)
+  .add(edges.color(0.250, 0.750, 6.15), () => EDGE_MIX + a.fft[2] * 0.18)
+  .mult(scan, () => SCAN_MIX + a.fft[1] * 0.08)
+  .modulate(noise(2, 0.03), () => DRIFT + a.fft[3] * 0.01)
+  .blend(
+    src(o0)
+      .scale(() => 1.001 + a.fft[0] * 0.004)
+      .brightness(-0.008),
+    () => FEEDBACK + a.fft[0] * 0.08
+  )
+  .color(
+    () => 0.25 + a.fft[0] * 0.60,
+    () => 0.77 + a.fft[1] * 0.120,
+    () => 0.65 + a.fft[3] * 0.256
+  )
+  .contrast(() => 1.08 + a.fft[1] * 0.18)
+  .brightness(0.06)
+  .out(o0)
+
+render(o0)

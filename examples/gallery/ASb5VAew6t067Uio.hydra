@@ -1,0 +1,33 @@
+// Iniciar cámara
+s0.initCam()
+
+// Espera un poco para asegurar que cargue la cámara
+src(s0).out(o0)
+
+// Cámara 1: normal
+src(o0).out(o1)
+
+// Cámara 2: color
+src(o0)
+  .color(1.5, 0.5, 2)
+  .out(o2)
+
+// Cámara 3: caleidoscopio
+src(o0)
+  .kaleid(5)
+  .out(o3)
+
+// Cámara 4: glitch/error
+src(o0)
+  .modulate(osc(10, 0.1, 1))
+  .pixelate(25, 25)
+  .out(o4)
+
+// Composición final (las 4 pantallas)
+src(o1)
+  .scale(0.5, 0.5)
+  .scroll(-0.25, 0.25)
+  .add(src(o2).scale(0.5, 0.5).scroll(0.25, 0.25))
+  .add(src(o3).scale(0.5, 0.5).scroll(-0.25, -0.25))
+  .add(src(o4).scale(0.5, 0.5).scroll(0.25, -0.25))
+  .out()

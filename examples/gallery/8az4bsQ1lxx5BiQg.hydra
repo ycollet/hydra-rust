@@ -1,0 +1,4 @@
+osc(9,0,1.5).mult(osc(40,0).thresh(.5))
+  .modulate(noise(1,.01).sub(gradient()),1)
+  .scale(1,9/16)
+  .out()

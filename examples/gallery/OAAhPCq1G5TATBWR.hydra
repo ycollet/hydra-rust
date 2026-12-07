@@ -1,0 +1,20 @@
+// by arolt
+// https://instagram.com//arolt__
+
+s0.initScreen(0);
+src(s0)
+	.modulate(o0)
+	.add(shape(2, 0.006, 0.1)
+		.modulate(shape(2, 0.009, 0.5))
+		.rotate(() => a.fft[1] * 2, () => a.fft[1] * 2))
+	.modulate(voronoi(() => a.fft[2] * 200, 4, () => a.fft[0] * 2))
+	//.invert()
+	.modulateRotate(osc(() => mouse.x * 0.003, () => mouse.y * 0.003), 2)
+	.blend(s0)
+	.add(src(s0,),[0.1,2,1,0.5,0.2,0,6])
+	//.scrollX()
+
+	//.blend(o0)
+	//.scrollY()
+
+	.out();

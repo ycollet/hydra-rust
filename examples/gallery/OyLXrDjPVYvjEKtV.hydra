@@ -1,0 +1,3 @@
+// by Mórbido 
+
+osc(4, 0.01, 0.8).color(7.04,0, -1.1).diff(3).repeat(6).rotate(0.30, 0.1).pixelate(12, 20).modulate(noise(7.5), () => 1.5 * Math.sin(0.08 * time)).out(o0)

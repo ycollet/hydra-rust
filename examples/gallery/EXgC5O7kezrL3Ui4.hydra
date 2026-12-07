@@ -1,0 +1,1 @@
+voronoi(2,1).diff(src(o0).scale(0.9)).kaleid().out(o0)

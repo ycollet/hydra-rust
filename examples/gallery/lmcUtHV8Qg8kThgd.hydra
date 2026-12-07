@@ -1,0 +1,20 @@
+// factory reset
+//
+//@zaneschaffer
+
+osc(10, 0.2, 100)
+  .mask(shape(3, 0.3, 1))
+  .modulateRotate(shape(3, 0.1, 0.9))
+  .modulateRotate(shape(3, 0.1, 0.8))
+  .color(
+    () => (Math.tan(time) * time * 0.04) / 10,
+    0.9,
+    0,
+    0.1
+  )
+  .scale(0.3)
+  .add(shape(4, 0.2, 1).color(0, 0.4, 1, 0.8))
+  .rotate(
+    () => (Math.tan(time) * time * 0.04) / 2000
+  )
+  .out();

@@ -1,0 +1,8 @@
+shape(2).scale(.1).rotate(Math.PI/2)
+  .add(shape(3).scale(.2).rotate(Math.PI/4).rotate(()=>time*2))
+  .add(shape(2,.3,0).scale(.2).rotate(Math.PI/4).rotate(()=>-time))
+  .repeat(15,15)
+  .modulateScale(osc(5,.1))
+  .color([.2,.1,.2],[.3,.8,()=>Math.random()],[.2,.5,()=>Math.random()])
+  .add(src(o0).blend(o0),.99)
+  .out()

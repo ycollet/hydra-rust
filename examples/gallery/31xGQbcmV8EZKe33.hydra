@@ -1,0 +1,10 @@
+(async() => {
+    
+pb.setName("KAG")
+osc(40, 0.2, 1)
+	.modulateScale(osc(10, 0, 1).kaleid(10))
+	.repeat(2, 4)
+	.modulateKaleid(shape(10, 0.117, 1))
+	.out(o0)
+
+})().catch(err=>log(err.message,"log-error"))

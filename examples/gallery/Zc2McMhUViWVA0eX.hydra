@@ -1,0 +1,9 @@
+voronoi(1,0.7,()=>Math.sin(time*0.1)*100).rotate(50).
+modulateRepeat(noise(9,0.6,0.5))
+  .mult(osc(8,7.7,()=>Math.sin(time*0.1)*20)).colorama(5)
+       .out()
+
+
+
+
+

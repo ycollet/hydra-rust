@@ -1,0 +1,16 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+speed = Math.sin(Math.PI * time) * 0.3
+gradient(0).
+hue(() => Math.sin(Math.PI * time) * 0.5).
+modulate(osc(() =>  Math.sin(time % 10) * 100,0),0.9).
+modulate(osc(() =>  Math.sin(time % 10) * 100,0).
+         rotate(Math.PI / 2)).
+kaleid(
+  () => (Math.sin(Math.PI * time) * 11) / (Math.sin(Math.PI * time) * 11) + 3).
+  rotate(() => Math.sin(Math.PI * time) * 0.67).
+sub(
+  solid(1,1,1)).
+out()

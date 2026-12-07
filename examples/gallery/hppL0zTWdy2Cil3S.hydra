@@ -1,0 +1,27 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+hydraText.fontSize = "50%"
+hydraText.font = "serif"
+hydraText.lineWidth = "1%"
+str = " Merry Christmas! /n Nadja & "
+solid(1,.2)
+      .layer(text(str,hydraText))
+      .out(o0)
+
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/2/2a/Arbol_Navidad_01.jpg")
+
+ osc(7, 0.01, 1.1)
+  .kaleid(-2)
+  .color(3,1,7)
+  .rotate(0,0.1)
+  .modulate(o0, () => mouse.x * 0.0009)
+  .scale(1.05)
+  .add(src(s0)).out(o1)
+
+src(o1).add(src(o0)).out(o3)
+
+render(o1)

@@ -1,0 +1,10 @@
+// ig alexamcphee
+// the mitochondria is the powerhouse of the cell
+speed = .2 / 8;
+osc(6.271, 2, 2.273)
+	.add(noise(3, 1))
+	.color(1, 4, 9)
+	.colorama(0.2)
+	.kaleid(30)
+	.scale(.4)
+	.out();

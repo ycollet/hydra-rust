@@ -1,0 +1,2 @@
+s0.initCam()
+osc().color(1,.5,1).modulate(noise(2)).modulate(src(s0)).modulate(o0,.01).out()

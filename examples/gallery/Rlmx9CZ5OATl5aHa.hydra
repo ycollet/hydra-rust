@@ -1,0 +1,28 @@
+p5 = new P5({mode: 'WEBGL'})
+p5.hide()
+
+s0.init({ src: p5.canvas } )
+noise(300,0.5).mask(shape(5, ()=> 0.5 + a.fft[2]).rotate(0,0.5)).colorama(() => mouse.x*5).modulateKaleid(o0,5).rotate(0,0.005).brightness(0.4).luma(0.1).diff(src(s0).color(1).scale(()=> 1 + a.fft[2]))
+.out()
+
+s0.init({src:p5.canvas})
+p5.draw = () => {
+  p5.rotateX(time*0.5);
+  p5.rotateY(time*0.5);
+  p5.box(150,150)
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//thanks @_ojack_ !!!

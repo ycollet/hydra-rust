@@ -1,0 +1,28 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+ // MIXTZIN
+
+mixtzin=noise(5,2,10).modulate(osc(1),1).colorama(7)
+
+mixtzin.out()
+
+a.show()
+
+a.setBins(10)
+
+osc([5,3,10],3,1) .out()
+
+noise(()=>a.fft[2]*5,3).colorama(2).invert([2,1]).out()
+
+voronoi(200,5,5).colorama(10).invert([2,1]).out()
+
+shape(5,.2,.5).out()
+
+gradient(2).modulate(o2,10).out()
+
+render(o0)
+
+
+hush()

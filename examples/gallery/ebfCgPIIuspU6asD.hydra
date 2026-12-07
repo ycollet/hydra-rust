@@ -1,0 +1,5 @@
+s0.initCam()
+
+osc(100, 0.1,  () => a.fft[0]*4).kaleid(20).kaleid(20).kaleid(20).pixelate(100,100)
+.diff(s0)// o0
+.out()// o1

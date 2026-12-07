@@ -1,0 +1,18 @@
+el=(s,b,l)=>shape(99,s,b)
+  .modulate(
+  gradient().pixelate(2,2)
+  .brightness(-.5).color(0,l*2)
+  .layer(
+  gradient().brightness(-.5)
+  .color(0,1).mask(shape(2,l,0))),-1)
+
+el(0.3,0,0.5).color(1,.8,.5)
+  .layer(el(0.1,0,0.7).r().color(.8,.4,0))
+  .layer(
+  el(0.01,0.01,0.7).r().color(.8,.5,0).modulate(
+    osc(60,0).brightness(-.5).modulate(solid(8,0))
+    .rotate(Math.PI/2).color(.5,0)))
+  .layer(
+  el(0.01,0.01,0.7).r().color(.8,0,0).modulate(
+    osc(60,0).brightness(-.5).rotate(Math.PI/2).color(.5,0)))
+  .out()

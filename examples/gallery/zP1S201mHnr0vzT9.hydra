@@ -1,0 +1,12 @@
+//variaciones 2.0
+s0.initCam();
+src(s0).mult(
+  shape( 245,0.78)
+  .scale(0.48, 0.621)
+  .color(0.3)
+  .repeat(3, 9)
+  .modulateScale(
+    osc(23, 9))
+  .scale(0.3,-0.655))
+  .kaleid(1)
+  .out();

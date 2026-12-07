@@ -1,0 +1,28 @@
+// by renatasofia / @sofiacamussi ig
+// All rights reserved CC. chaotic frame
+// parámetros Lorenz-like
+let σ = 10
+let ρ = 28
+let β = 8/3
+
+// x,y,z variables actualizadas en cada frame
+let x=0.1, y=0, z=0
+function lorenzStep(dt=0.0002){
+  let dx = σ*(y-x)
+  let dy = ρ*x - y - x*z
+  let dz = x*y - β*z
+  x += dx*dt
+  y += dy*dt
+  z += dz*dt
+}
+setInterval(()=>lorenzStep(), 16) // integrar a ~60fps
+
+// mapear x,y,z a Hydra
+osc(()=>10+3*x, ()=>0.1+0.01*y, ()=>1+0.2*z)
+  .rotate(()=>x*0.2, ()=>0.05*y)
+  .modulate(noise(()=>3+z, ()=>0.1+x*0.01), ()=>0.2+0.05*y)
+  .color(()=>0.5+0.5*Math.sin(x), ()=>0.5+0.5*Math.sin(y), ()=>0.5+0.5*Math.sin(z))
+  .out(o0)
+
+
+

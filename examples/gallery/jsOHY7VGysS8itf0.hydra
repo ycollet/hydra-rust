@@ -1,0 +1,7 @@
+//waving topographies
+//by Francisco Vitola
+
+src(o0).diff(osc(2,0.1,0.2))
+.modulate(noise(1,1)
+.kaleid(5))
+.out(o0)

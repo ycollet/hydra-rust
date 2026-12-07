@@ -1,0 +1,6 @@
+osc(33, 0.20, 0.1).color(7, 6.5, 4.01)
+.mult(osc(21, 0.06, 0)).repeat(2, 11).rotate(0.009).modulate(o1)
+.scale(4, () => (a.fft[0]*0.7, + 3)).diff(o1).out(o0)
+osc(31, 0.8, 0).color(1.6, 1, 0.9).mult(osc(41)).modulateRotate(o0, 0.2)
+.rotate(0.5).out(o1)
+

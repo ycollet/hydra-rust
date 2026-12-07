@@ -1,0 +1,20 @@
+src(o0)
+	.blend(shape(4, 0, [.3, 1].ease()
+		// .fast(50)
+	))
+	.repeat(2, 20)
+	.scrollY(0, .2)
+	.diff(o0) //off it's cripser
+	.diff(shape(4))
+	// .modulateScale(shape(4,1.2))
+// 	.repeat(2, 2)
+// .pixelate(100,200)
+// .modulateRotate(voronoi(5)) //SWIRLWIND
+// .kaleid() //trance
+// .modulatePixelate(osc(()=>a.fft[1]/2))
+ // .colorama()
+// .sub(osc(()=>a.fft[2]*15))
+// .blend(osc(()=>a.fft[2]*50))
+ .out()
+ render(o0)
+// hush()

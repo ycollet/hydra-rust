@@ -1,0 +1,22 @@
+const deep = 25;
+const x = [].smooth().fast(0.3);
+const y = [].smooth().fast(0.3);
+
+const generateRandomCoordenates = () => {
+  for (let i = 0; i < deep; i++) {
+    x.push(Math.random() * deep);
+    y.push(Math.random() * deep);
+  }
+};
+
+generateRandomCoordenates();
+
+osc(5,10,2)
+.luma()
+  .mask(shape(90))
+  .scrollX(x)
+  .scrollY(y)
+  .modulate(src(o0).rotate(() => time/360))
+  .add(o0)
+  .modulate(o0, 0.03)
+  .out();

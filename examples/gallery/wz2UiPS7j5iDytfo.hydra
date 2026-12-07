@@ -1,0 +1,28 @@
+// Alexandre Rangel
+// www.alexandrerangel.art.br
+
+speed=.5
+
+osc(444,0).thresh(.98,.03)//lines v
+.mult( osc(32,-.02).thresh(.5,0) )
+
+.add( //lines h
+  osc(333,0).thresh(.975,.01).rotate(Math.PI/2)//lines
+  .mult( osc(34,.8).thresh(.5,0).rotate(Math.PI/2) )
+  .mult( noise(6,.12).pixelate(30).thresh(.26,0) )//pixel mask
+)
+
+.diff( //dots 1
+  osc(3,-1.5,0).pixelate(20)
+  .mult( noise(2,.25).rotate( ()=>Math.cos(time/-9) )
+        .pixelate( ()=>Math.sin(time/13)*10+15)
+        .thresh(.4,0) )//pixel mask
+)
+
+.diff( //dots 2
+  osc(3,-1.5,0).pixelate(20)
+  .mult( noise(12,.25).rotate( ()=>Math.sin(time/-9) )
+        .pixelate( ()=>Math.sin(time/13)*10+25)
+        .thresh(.7,0) )//pixel mask
+)
+.out()

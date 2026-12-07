@@ -1,0 +1,19 @@
+(async() => {
+    
+osc(3)
+  .color(0.75, a.fft[0]*1.01, 10)
+  .rotate(0, a.fft[0]*.4)
+  .modulateRotate(o1, 1)
+.out(o1)
+
+osc(21)
+  .rotate(.2, 0.1)
+  .modulateRotate(o2, () => (a.fft[0]*1000))
+  .out(o3)
+
+osc(333)
+  .rotate(.2, 0.1)
+  .modulateRotate(o3, () => (a.fft[0]*1000))
+  .out(o3)
+
+})().catch(err=>log(err.message,"log-error"))

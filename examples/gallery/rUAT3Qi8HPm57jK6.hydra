@@ -1,0 +1,195 @@
+
+ 
+// ARRAYS (PATTERNS) Y FUNCTIONS EN HYDRA
+// En Hydra muchos parametros no tienen que ser valores fijos.
+// Tambien pueden cambiar en el tiempo usando patrones (arrays)
+// o funciones.
+
+// ------------------------------------------------------------
+// ARRAYS (PATTERNS)
+
+// En Hydra podemos usar arrays para definir secuencias de valores
+// que cambian en el tiempo.
+
+// Por ejemplo, el numero de lados de una figura puede seguir un patron.
+
+shape(3)
+  .out()
+
+shape([3,8,4])
+.out()
+
+// En este ejemplo Hydra va recorriendo el array:
+// 3 lados (triangulo)
+// 8 lados
+// 4 lados (cuadrado)
+// y luego vuelve a empezar.
+
+// Cada numero del array dura por defecto un "beat"
+// (pulso temporal del sistema).
+
+
+// VELOCIDAD DE LOS PATRONES
+
+// Por defecto Hydra usa un tempo de 60 beats por minuto.
+// Podemos cambiar la velocidad del patron usando fast().
+
+// acelerar el patron
+
+shape([3,8,4].fast(8))
+  .out()
+
+// ralentizar el patron
+
+shape([3,8,4,5].fast(8),smooth(1))
+  .out()
+
+
+// COMBINAR VARIOS PATRONES AL MISMO TIEMPO
+
+// Diferentes parametros pueden tener sus propios patrones.
+// Cada uno puede tener velocidades distintas.
+
+shape([3,8,4])
+  .color(
+    [-1,1,-0.5].fast(0.5).smooth(),
+    0.4,
+    [-1,-0.6,-0.8].fast(0.4).smooth()
+  )
+  .repeat([10,100,2,3].fast(0.6).smooth(),3)
+  .out()
+
+// En este ejemplo:
+//
+// - el numero de lados sigue un patron
+// - el color sigue otro patron
+// - la repeticion espacial sigue otro patron
+//
+// Cada uno tiene su propio ritmo visual.
+
+
+// CONTROL GLOBAL DEL TIEMPO
+
+// Tambien podemos modificar la velocidad global del sistema.
+
+speed = 5
+
+// o modificar el tempo
+
+bpm = 120
+
+
+// speed acelera o ralentiza todo Hydra.
+// bpm define los beats por minuto del sistema.
+
+
+// ------------------------------------------------------------
+// FUNCTIONS
+
+// En Hydra cualquier parametro numerico puede definirse
+// como una funcion en lugar de un numero fijo.
+
+// Esto permite que el valor cambie continuamente
+// dependiendo del tiempo, el mouse u otras variables.
+
+
+// CONTROLAR PARAMETROS CON EL MOUSE
+
+// En este ejemplo la frecuencia del oscilador depende
+// de la posicion horizontal del mouse.
+
+osc(()=> mouse.x)
+  .out()
+
+
+// La expresion ()=> es una forma corta de escribir funciones
+// en JavaScript.
+
+// El ejemplo anterior es equivalente a escribir:
+
+osc(
+  function(){
+    return mouse.x
+  }
+)
+.out()
+
+
+// CONTROLAR DOS PARAMETROS DIFERENTES
+
+// En este caso usamos mouse.x y mouse.y
+// para controlar dos osciladores distintos.
+
+osc(()=> mouse.x)
+  .rotate(0.5)
+  .modulate(
+    osc(()=> mouse.y)
+  )
+  .out()
+
+
+// USAR EL TIEMPO COMO VARIABLE
+
+// Hydra tiene una variable global llamada time.
+// Podemos usarla para generar cambios continuos.
+
+gradient()
+  .repeat(
+    ()=> 10*Math.sin(time*0.6)
+  )
+  .out()
+
+
+// FUNCIONES COMO VARIABLES
+
+// Tambien podemos guardar funciones en variables
+// y reutilizarlas.
+
+lados = () => Math.floor(10*Math.sin(time*0.6))
+
+
+shape(lados)
+  .diff(
+    shape(lados,0.1)
+  )
+  .out()
+
+
+// Aqui la variable lados genera dinamicamente
+// el numero de lados de la figura.
+
+
+// FUNCIONES QUE DEVUELVEN FUNCIONES
+
+// Tambien podemos crear funciones mas complejas
+// que generan otras funciones.
+// Esto permite crear funciones parametrizables,
+// algo parecido a pequenas "plantillas" de comportamiento.
+
+lados = (cantidad,velocidad) =>
+  () => Math.floor(cantidad*Math.sin(time*velocidad))
+
+
+// Ahora podemos usar la misma funcion
+// con diferentes parametros o atributos.
+
+shape(lados(8,0.25))
+  .diff(
+    shape(lados(5,0.5),0.1)
+  )
+  .out()
+
+
+// IDEA CLAVE
+
+// Los arrays permiten crear patrones ritmicos de valores.
+// Las funciones permiten que los parametros cambien dinamicamente.
+//
+// Combinando arrays y funciones podemos construir
+// comportamientos visuales complejos y sistemas generativos
+// dentro de Hydra.
+
+// Experimenten cambiando:
+// - velocidades
+// - patrones
+// - funciones basadas en time o mouse.

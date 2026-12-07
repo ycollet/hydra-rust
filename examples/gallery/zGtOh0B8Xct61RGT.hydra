@@ -1,0 +1,10 @@
+osc(3)
+  .colorama(3)
+  .modulateScale(noise(30, 0.1))
+  .color(0.3, 1, 54)
+  .modulate(o0)
+  .mask(noise(3, -0.1).kaleid(30).color(0.3, 1, 54))
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+  .out(o0);

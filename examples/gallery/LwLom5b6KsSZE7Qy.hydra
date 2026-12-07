@@ -1,0 +1,8 @@
+
+shape(4).modulate(noise()).mask(
+osc(70,0.1,0.1)
+  .modulate(noise(10, 0))
+  .modulate(osc(20,0.1,0.02))
+  .modulateKaleid(noise(0.01,0.01),3))
+  .out(o0)
+

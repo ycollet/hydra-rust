@@ -1,0 +1,34 @@
+// ok this is QUITE LITERALLY my brand
+// by Clara
+// twitter.com/clarabellum
+
+solid(0, 0, 0)
+.add(shape(4, 0.5, 0).color(0.02, 0.27, 0.34, 1.00).scrollX(0.25).scrollY(0.25))
+.add(shape(4, 0.5, 0).color(0.92, 0.37, 0.35, 1.00).scrollX(0.25).scrollY(-0.25))
+.add(shape(4, 0.5, 0).color(0.48, 0.80, 0.84, 1.00).scrollX(-0.25).scrollY(-0.25))
+.add(shape(4, 0.5, 0).color(0.97, 0.63, 0.54, 1.00).scrollX(-0.25).scrollY(0.25))
+.rotate(0.3, 0.2)
+.modulateScrollX(noise(1, 0.1))
+.modulateScrollY(noise(1, 0.21))
+.modulateRotate(src(o3).rotate(0.2))
+.blend(o0).blend(o0).blend(o0).blend(o0).blend(o0).blend(o0)
+  .out(o0);
+
+// hit the bars 
+noise(10, 0.5).scale(1, 1000, 1).rotate(Math.PI/2).out(o3)
+
+// wobble it 
+src(o0)
+.add(noise(1000, 2), 0.05)
+.modulateScrollY(
+  osc(12, 0).mult(solid(0.5, 0.5, 0.5), (() => Math.sin(time) + 0.2))
+)
+.modulateScrollY(src(o3).thresh(0.5, 0.003))
+.out(o1)
+
+src(o1).thresh(0.1)
+.out(o2)
+
+speed = 0.7
+
+render(o1)

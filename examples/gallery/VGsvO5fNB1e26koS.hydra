@@ -1,0 +1,5 @@
+shape(4,0.7,0).blend(osc(12,0.01,-2.031))
+.modulateRotate(voronoi(1,0.2),2.6).mask(src(o0).diff(shape(4,0.2,1.6).scale(0.99)))
+.modulateScale(voronoi(0.3,0.2),0.62)
+.modulateHue(voronoi(3,0.2,0.3).colorama(15),200)
+.out()

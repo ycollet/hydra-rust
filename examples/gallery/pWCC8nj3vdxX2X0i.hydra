@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+osc(100,.1,1)
+.rotate(1,.1)
+.modulate(osc(10))
+.blend(o0).blend(o0).blend(o0).blend(o0)
+.modulateHue(o0,10)
+// .pixelate(50,10,10)
+  .out(o0)
+
+
+
+setResolution(1280,720)
+
+speed=1
+

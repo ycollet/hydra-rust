@@ -1,0 +1,15 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+a.show()
+a.setBins(8)  // Keeping 8 bins for good frequency resolution
+
+osc(5, -0.126, () => 0.514 + a.fft[0]*0.5)
+  .rotate(() => time * 0.1 + a.fft[1] * 0.05, 0.01)
+  .modulate(
+    noise(() => (a.fft[0]) * 30)  // Using bin 0 for modulation
+      .color(() => a.fft[7]*2, () => a.fft[6]*2, () => a.fft[5]*2)  // Color affected by higher frequencies (pitch)
+  )
+  .out()

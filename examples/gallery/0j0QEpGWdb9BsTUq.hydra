@@ -1,0 +1,50 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//by @cy2:cyWaveK1933
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-arithmetics.js")
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-pattern.js")
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-softpattern.js")
+
+setFunction({
+    name: 'moeiral',
+    type: 'coord',
+    inputs: [
+      { name: 'spirals', type: 'float', default: 1 },
+      { name: 'speed', type: 'float', default: 0.5 }
+    ],
+    glsl: `
+    vec2 p=(_st-0.5)+vec2(0.25,0); 
+  p=(p/dot(p,p))-vec2(2,0);  p=vec2(log(length(p))*spirals*0.2+atan(p.x,p.y)*0.16,atan(p.x,p.y)*0.16*spirals)+fract(time*speed*0.4);
+   return vec2(p);
+    `
+})
+osc(12.5,0).color(0.25,0.25,0.25).add(solid(1,1,1),0.1).repeat().mult(osc(12.2,0,1).rotate(1.55).color(1.9,1.9,1.9),1).clamp().add(shape(4,0.5).scale(1,1,9).repeat().modulate(osc(19).rotate(1.59),0.2).color(1,0,0).hue(()=>Math.sin(time)),0.5).mult(checker(6),0.5).diff(shape(4,()=>(Math.sin(time)*0.2+Math.sin(time*3.0)*0.2+0.5)*0.9).repeat(3,3,0.0).color(0,1,0.5).hue(()=>Math.sin(time*0.3))).moeiral(2.0).rotate(()=>Math.sin(time*0.9),0.5).scale(()=>Math.sin(time)*0.3+0.8).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

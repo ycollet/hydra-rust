@@ -1,0 +1,13 @@
+s0.initImage("https://sfo2.digitaloceanspaces.com/poldec-tonteg-content/poldec-tonteg/2023.9.18..20.17.11-signal-2023-07-29-045112_002.jpeg")
+
+
+src(o0)
+.blend(noise(2, .2, 2)
+	.color(1.8, 0, 4)
+	.add(shape(4, .7, 1e-6)
+		.mask(src(s0)
+			.scale(.7)
+			.modulate(noise(1,.2))), .8)
+       ,.91)
+.modulateScale(src(s0).scale(.1).modulate(osc(10,.02)),.4)
+	.out(o0)

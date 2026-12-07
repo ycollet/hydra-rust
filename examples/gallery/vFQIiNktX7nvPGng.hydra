@@ -1,0 +1,9 @@
+(async() => {
+    shape(4,0.9)
+  .mult(osc(3,0.5,1))
+  .modulateRepeat(osc(10), 3.0, 3.0, 0.5, 0.5)
+.kaleid(2)
+.mult(solid(100,4,0.3))
+  .mult(osc(10,1,2))
+  .out(o0)
+})().catch(err=>log(err.message,"log-error"))

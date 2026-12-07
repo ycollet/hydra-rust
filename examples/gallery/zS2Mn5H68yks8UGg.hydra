@@ -1,0 +1,25 @@
+loadScript("https://hyper-hydra.glitch.me/hydra-arrays.js")
+var img = document.createElement('img');
+img.crossOrigin = "anonymous";
+let img_url = 'http://94.124.210.59:8083/jpg/1/image.jpg'
+// run through a reverse proxy to bypass cors errors
+img.src = `https://wsrv.nl/?url=${img_url}`;
+
+img.onload = function() {
+  // use dynamic: true for videos
+  s0.init({ src: img, dynamic: true });
+
+  speed = 0.5
+
+  src(s0)
+    .color(0.5,0.53,Array.random(3, 1, 1.2).smooth(0.5))
+    .modulate(o1,[0, 0, 0, 0.2, 0, -0.1].zfill(64, 0)
+        .smooth(0.3).fast(0.25))
+    .pixelate(
+    [20, 100].zfill(8, width).fast(0.25).smooth(0.8),
+    [20, 200, 400].zfill(8, height).smooth(0.1)
+    )
+    .modulate(noise(2), .01)
+    // .kaleid(Array.random(2, 1, 1).zfill(8, 0).smooth(0.2).fast(0.25))
+    .out();
+};

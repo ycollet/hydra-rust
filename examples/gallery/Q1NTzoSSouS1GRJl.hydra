@@ -1,0 +1,31 @@
+shape(2, .43, 0.01)
+	.color(2.4,.8,0.3)//orange-yellow line
+	.color([3,.8,0.3].smooth()) //add secquence for change
+ 	 .scale(.48, () => (a.fft[2] + 0.5), 0.1) // Adjust scale for thinner/ thicker line
+ 	 .rotate(1.57, 0.5) 
+ 	 .modulate(osc(25, 0.28).rotate(() => Math.sin(a.fft[3] * Math.PI)), () => a.fft[0] * 0.15 + 0.1)
+ 	 //.blend(src(o0), 0.79) // Blend with own output for slomo effect
+	//.blend(src(o0), 0.99) // Blend with own output for burning fire-like effect:D 
+  .out(o0)
+render()
+//
+shape(2, .43, 0.01)
+	.color(2.4,.8,0.3)//orange-yellow line
+	.color([3,.8,0.3].smooth()) //add secquence for change
+ 	 .scale(.48, () => (a.fft[2] + 0.5), 0.1) // Adjust scale for thinner/ thicker line
+ 	 .rotate(1.57, 0.5) 
+ 	 .modulate(osc(25, 0.28).rotate(() => Math.sin(a.fft[3] * Math.PI)), () => a.fft[0] * 0.15 + 0.1)
+ 	 //.blend(src(o0), 0.79) // Blend with own output for slomo effect
+	.blend(src(o1), 0.99) // Blend with own output for burning fire-like effect:D 
+  .out(o1)
+//
+shape(2, .43, 0.01)
+	.color(2.4,.8,0.3)//orange-yellow line
+	.color([3,.8,0.3].smooth()) //add secquence for change
+ 	 .scale(.48, () => (a.fft[2] + 0.5), 0.1) // Adjust scale for thinner/ thicker line
+ 	 .rotate(1.57, 0.5) 
+ 	 .modulate(osc(25, 0.28).rotate(() => Math.sin(a.fft[3] * Math.PI)), () => a.fft[0] * 0.15 + 0.1)
+ 	 .blend(src(o2), 0.79) // Blend with own output for slomo effect
+// 	.blend(src(o0), 0.99) // Blend with own output for burning fire-like effect:D 
+  .out(o2)
+render(o1)

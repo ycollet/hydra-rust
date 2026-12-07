@@ -1,0 +1,10 @@
+voronoi()
+  .modulate(osc(25,0.1,0.5)
+  .color(3.5,1,2)
+//.luma(0.1,1)
+.rotate(1.575)
+.brightness(0.15)
+.layer(solid(0.55,0.15,0.295,0.25))
+
+.kaleid(6)
+  .out());

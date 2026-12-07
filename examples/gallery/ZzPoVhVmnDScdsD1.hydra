@@ -1,0 +1,25 @@
+//3rd hydra sketch
+//@buttermeltingspringtimetimpani on ig
+
+noise(5, 1)
+	.rotate( ({time}) => time%360 )
+	.kaleid(6)
+	.modulateKaleid(noise(3,1), 100)
+	.modulate(osc(20, .1, .5))
+	.mask(shape(4, 0.5, .1).rotate( ({time}) => time%360 ).repeat(6))
+	.modulate(osc(10, 0.05))
+
+.out(o0)
+
+gradient(1)
+.color(.99, 0.8, 0.75)
+.diff(osc(4, -0.5, 0.5).mult(noise(5, 2, 1)))
+.modulate(o1, 0.5)
+.layer(o0)
+.modulate(o0)
+.diff(o1)
+.out(o1)
+
+render(o1)
+
+

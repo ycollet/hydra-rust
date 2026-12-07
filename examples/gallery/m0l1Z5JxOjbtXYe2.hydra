@@ -1,0 +1,13 @@
+// Breno Collins - Kaleidoceta
+// 2021.08.15
+
+osc(40, 0.01,) 
+  .thresh(0.4, 0)
+  .rotate(0, 0.2)
+  .repeat(2,2,2,2)
+
+  .rotate(0,0.02)
+  .modulateKaleid(osc(8,0.002,0),42)
+  .modulateKaleid(osc(0.2,0.008,0),4)
+
+  .out()

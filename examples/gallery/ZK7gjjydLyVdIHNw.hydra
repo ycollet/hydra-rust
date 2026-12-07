@@ -1,0 +1,4 @@
+osc(6, 0.1, 2)
+  //.brightness( 0 )
+  .contrast( 0.5 ).mult(noise(2), 0.5).scale(1)
+  .out(o0)

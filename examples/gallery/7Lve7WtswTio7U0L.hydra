@@ -1,0 +1,6 @@
+//dominic loretti
+//noiseglitch 
+noise(10, 1).colorama(10).modulate(osc(1, 1, 1), 0.5).out(o0);
+gradient(3, 8, 3.426).add(o0).out;
+s0.initCam();
+src(s0).diff(o0).out();

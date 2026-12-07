@@ -1,0 +1,4 @@
+solid().out()
+
+src(o0).scale(0.5).color(0.8,0.8,0.8).add(shape(4,0.7,0.001).rotate(Math.PI/4).scrollX(-0.5).scrollY(-0.5)).out()
+

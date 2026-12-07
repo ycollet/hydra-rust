@@ -1,0 +1,6 @@
+osc([40, 44].ease(),.125,[.478, 1.2].smooth())
+.modulateScale(noise(.2, .46), .025)
+.rotate(()=> Math.sin(time*.6) * .125 + Math.PI * .25)
+.scrollX(0, .1)
+.kaleid([26, 18].smooth())
+.out()

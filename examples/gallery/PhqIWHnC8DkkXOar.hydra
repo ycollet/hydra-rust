@@ -1,0 +1,4 @@
+//@h1r010sh1
+s=2
+t=6
+shape(4).mult(osc(60,1/8,300).kaleid().rotate(Math.PI/4)).modulate(osc(s*t).luma().diff(shape(2,1/2).repeatY(s).scrollY(()=>(time/8)))).diff(src(o0).scale([1,1.005].smooth().fit(1.01).fast(100))).out()

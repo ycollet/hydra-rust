@@ -1,0 +1,11 @@
+voronoi(10,2,0.3)
+
+  .blend(gradient().invert())
+  .saturate(1.6)
+
+  .modulateKaleid(noise(), 1)
+.rotate(() => Math.PI * mouse.x /360)
+  .blend(o0)
+
+  .color(1,-0.5,-0.75)
+  .out(o0)

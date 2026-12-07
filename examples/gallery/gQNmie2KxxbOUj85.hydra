@@ -1,0 +1,2 @@
+
+osc(100,0.1,4).color(0,0,04,05).modulate(noise(4)).out()

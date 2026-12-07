@@ -1,0 +1,3 @@
+// @naoto_hieda
+osc(20, 0.5, 0).color(6, 1, 2).rotate(1.20/50)
+osc(10, 0.11, 15).color(8, 0.7, 1).modulate(o1, 86).add(o1,0.1).modulatePixelate(o1,8,75).out(o0)

@@ -1,0 +1,15 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(1,1,2)
+
+shape(5,.05,.5)
+	.rotate(2,-.5)
+	.scrollX(.5,.19)
+	.modulate(osc(5,4,2))
+	.modulateKaleid(osc(.5,2,1))
+	.modulateScale(osc(.2))
+	.modulate(noise(.2,1))	
+
+
+.out()

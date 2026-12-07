@@ -1,0 +1,9 @@
+// by Harry Harrison 2020-03-23
+// @harrympharrison
+
+osc(12, -0.05, 0)
+  .color(15,() => 5 * Math.tan(time * 0.15), () => 2 * Math.tan(time * 0.1))
+  .modulateRotate(osc(() => 4 + 3 * Math.sin(time / 200), 0.05))
+  .colorama(() => -0.004 + (-0.002 * Math.sin(time * 0.06)))
+  .mult(src(o0).scrollY(() => 0.003 + 0.01 * Math.sin(time * 0.08)), () => 0.9 + 0.05 * Math.sin(time * 0.4))
+  .out(o0)

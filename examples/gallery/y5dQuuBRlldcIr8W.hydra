@@ -1,0 +1,10 @@
+// ANA G
+shape(17.109, () => a.fft[0] * 1)
+  .modulatePixelate(osc(0.4, 0.1,1))
+  .colorama(0.554+11+1)
+  .repeat(9, 1)
+  .out(o0)
+
+
+
+a.show();

@@ -1,0 +1,7 @@
+
+voronoi(20,1,11)
+.pixelate(800,1)
+.add(noise(1,0.2).color(1,0,0))
+.add(noise(1.21).color(0,1,0))
+.add(noise(1,0.22).color(0,0,1))
+.out()

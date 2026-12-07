@@ -1,0 +1,11 @@
+// 80's Sneaker Colorway
+// Abhinay Khoparzi
+// https://khoparzi.com
+// IG: @khoparzi
+a.setScale(2)
+osc(Math.PI * 2, -0.0125,1)
+	.posterize(3, 1)
+	.modulateRotate(o1)
+  .out(o1)
+src(o1)
+  .scale(1,1,()=>window.width/window.height).out()

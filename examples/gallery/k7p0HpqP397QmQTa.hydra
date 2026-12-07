@@ -1,0 +1,3 @@
+
+ 
+ osc(19.491, 4, 0.196).diff(o0).rotate(-0.093).add(osc(30, 0.25, 3).modulateRotate(shape(0.985).repeatY(2.308)).kaleid().mult(shape(8)).scale(4.25).diff(o0, 0.274).add(src(o0).scale(2.5), 0.191), 0.292).out();

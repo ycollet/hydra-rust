@@ -1,0 +1,25 @@
+// by Nelson Vera
+// twitter: @nel_sonologia
+speed=.75
+s0.initCam()
+
+src(o0).color(-1.5, -1.5, 1.5).blend(o0).rotate(-0.5, -0.5).modulate(shape(4).rotate(0.5, 0.5).scale(.5).repeatX(4, 2).modulateScale(o0, () => mouse.x * 0.05).repeatY(2, 2))
+//.modulateRotate(o0, () => mouse.y * 0.005)
+.layer(osc(Math.PI*8,0.1,2).mask(shape(4,0.8,0.0001)))
+.modulatePixelate(o0, () => mouse.x * 124)
+//.diff(src(s0),() => mouse.x * 0.05)
+.luma()
+.brightness(Math.PI*.02/(()=> mouse.x))
+//.blend(shape(4).thresh(.83).scrollY(() => mouse.y * -.005).scrollX(() => mouse.x * 0.005))
+//.modulateKaleid(noise(.2,.3))
+//.contrast(.83)
+.scrollX(2,.02)
+//.modulateHue(noise(()=> mouse.y * (-0.3),2).rotate(1,.5))
+.layer(src(o0),Math.PI)
+
+  .out(o0)
+
+
+
+
+

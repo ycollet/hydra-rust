@@ -1,0 +1,40 @@
+//DMV 1.18.2026 TITLE SEQUENCE
+//Cam Mansanarez | @noir_mak
+
+a.setScale(10)
+a.setCutoff(2)
+//vid
+s1.initVideo("https://videos.pexels.com/video-files/25744119/11904072_2560_1440_30fps.mp4")
+
+//text
+s2.initImage("https://files.catbox.moe/jkpk51.png") //DMV
+s3.initImage("https://files.catbox.moe/k0o8uq.png") //noir mak
+
+//vid layer
+src(s1)
+  .hue([.1, .2, .3, .6].fast())
+  .contrast(2)
+  .brightness([-0.2, 0.2].smooth())
+  .invert()
+  .scale([1, 2, 3, 5].smooth())
+.out(o0)
+
+//pattern overlay
+shape(1.25, 0.3, 0.25)
+  .scale(() => 0.5 + a.fft[1]*5) 
+  .repeat(13, 13)
+  .rotate(1.6, () => a.fft[0]* 0.125)
+.out(o1)
+
+//mix
+src(s1)
+  .modulate(src(o1), 0.1)
+  .mult(o0, 1)
+.out(o2)
+
+//text layer
+src(o2)
+  .layer(src(s2).invert().modulate(src(o3), [0.01, -0.02].fast(2).smooth(0.4)))
+.out(o3)
+render(o3)
+

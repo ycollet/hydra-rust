@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//filet mignon
+// AFALFL
+// instagram/a_f_alfl 
+
+osc(10,1.8,17).rotate(10,3,20).add(solid(0.1,30,0.2)).mult(shape(8,3.6)).mult(voronoi(3,2,1.4))
+	.out()

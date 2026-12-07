@@ -1,0 +1,11 @@
+//perlado
+//Daniel Oropeza
+//@ferdoropeza
+
+s0.initCam()
+src(s0)
+.diff(noise(1).scale(2),0)
+.modulate(src(s0).modulate(s0))
+.diff(osc(4,0.1).rotate(() => Math.random(time)*0.001+7)).colorama(0.5)
+.blend(o0,0.9)
+.out()

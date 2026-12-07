@@ -1,0 +1,17 @@
+let n = 1
+let m = n/4
+let mod = ()=>Math.sin(time/2)*1
+
+shape(3)
+	.repeatX(n)
+	.repeatX(n)
+.thresh(0.2)
+.out(o1)
+
+src(o0).scroll(.0001,.01)
+  	.modulateScrollX(osc(1,0.001,1),0.0001,0.01)
+	//.modulateScrollY(osc(1,0.001,1),0.0001,0.01)
+  	.layer(osc(2,-0.1,[0,1,2,1,0]).modulate(osc(1)).hue(mod).mask(src(o1)))
+.luma(0.000001)
+.brightness(0.0001)
+.out(o0)

@@ -1,0 +1,12 @@
+osc(2.302, 0.646, 0.691)
+	.color(0.002, 0.198, 0.767)
+	.modulate(osc(7.271, 0.007)
+		.thresh(1.663, 0.014)
+		.color(0.757, 0.579, 1.09), 0.078)
+	.rotate(3.844)
+	.blend(voronoi(1.833, 1.872, 9.838)
+		.color(2.368, 2.148, 0.595)
+		.brightness(0.021)
+		.modulate(noise(3, 0.027), 0.02), 0.147)
+	.blend(noise(0.185, 0.1).colorama())
+	.out();

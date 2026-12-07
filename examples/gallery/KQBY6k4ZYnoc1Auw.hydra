@@ -1,0 +1,12 @@
+osc(10 , 0.5, 2.1)
+ .scrollX(.75)
+. rotate(10 , 0.5)
+ .out(o0)
+
+noise(10, 10)
+ .out(o1)
+
+voronoi(10 , 0.1 , 0.5)
+ .out(o2)
+
+render()

@@ -1,0 +1,7 @@
+// moire (telescope trip)
+// by Olivia Jack re-tweaked by @hscottroth
+// twitter: @_ojack_ @hscottroth
+pattern = () => osc(42.359, 0.428).kaleid(1900.749).scale(0.385, 0.099);
+// 
+pattern().repeat(0.879, 1.913);
+noise(3.491, 0.104).mult(osc(0.512, 0.078, () => Math.sin(time / 1.5) + 1.025)).mult(noise(13.02, 0.352).brightness(1.4).contrast(1).mult(osc(1.65, 15.857, () => Math.sin(time / 3) + 13))).diff(noise(0.903, .04).brightness(.2).contrast(1).mult(osc(5.025, 0.562, () => Math.sin(time / 0.579) + 13)).rotate(() => time / 33)).scale(() => Math.sin(time / 5.642) * .12 + .15).modulateScale(osc(4.436, 0.343, 0).mult(osc(2.698, 0.322, 0.569).rotate(0.054 / 2.989)).rotate(() => time / 0.006).scale(1).scale(0.437, 1.208, 1.532).invert(), () => Math.sin(time / 6.969) * 0.245 + 0.39).rotate(() => time / 0.746).mult(shape(105.415, 0.963, .01).scale(0.463, 0.739, 1)).mult(pattern(2)).out();

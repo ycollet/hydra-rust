@@ -1,0 +1,26 @@
+// --- Audio Setup ---
+// Initialize audio input and show the analyzer
+a.show()
+// Configure audio analysis (optional, adjust as needed)
+a.setBins(8)      // Use 8 frequency bins for more detail
+a.setCutoff(0.1)  // Reduce reaction to background noise
+a.setScale(5)     // Increase sensitivity
+a.setSmooth(0.9)  // Smoother transitions
+
+// --- Your Pattern Modified for Audio Reactivity ---
+shape(200, 0.5, 1.5)
+  .scale(0.5, 0.5)
+  // Modulate Green component with mid-frequencies (a.fft[2])
+  // Base green is 0.1, increases up to 0.9 based on sound level
+  .color([0.5, 2].smooth(1), () => 0.1 + a.fft[2] * 0.8, 0)
+  .repeat(2, 2)
+  // Modulate the 'amount' parameter with bass frequencies (a.fft[0])
+  // Amount ranges from -0.2 (quiet) down to -0.8 (loud bass)
+  .modulateScale(osc(3, 0.5), () => -0.2 - a.fft[0] * 0.6)
+  // Modulate the feedback amount with high frequencies (a.fft[5])
+  // Feedback ranges from 0.2 (quiet) up to 0.8 (loud highs)
+  .add(o0, () => 0.2 + a.fft[5] * 0.6)
+  // Modulate the final scale slightly with low-mid frequencies (a.fft[1])
+  // Scale ranges from 0.8(quiet) up to 1.0 (loud)
+  .scale(() => 0.8 + a.fft[1] * 0.2)
+  .out()

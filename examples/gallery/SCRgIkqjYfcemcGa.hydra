@@ -1,0 +1,23 @@
+function colorize(synth) {
+	return synth
+		.colorama("cos(st.x)+sin(st.y)")
+		.hue("sin(st.x)-cos(st.y)")
+		.saturate("sin(st.y)-cos(st.x)")
+		.brightness("cos(st.x)-sin(st.y)")
+		.luma("cos(st.y)-sin(st.x)");
+}
+colorize(src(o0))
+	.modulatePixelate(src(o0)
+		.rotate(1 / 100)
+		.scale(101 / 100), 75, 75)
+	.layer(osc(1, 2, 300)
+		.mask(shape(4, 1 / Math.pow(10, 4))))
+	.diff(shape(4, 1 / Math.pow(10, 4))
+		.mult(osc(1, 2, 300)))
+	.blend(o0, [1 / 10, 9 / 10].reverse()
+		.smooth(1 / 2)
+		.ease('easeInOutCubic')
+		.fit(1 / 5)
+		.offset(1 / 7)
+		.fast(1 / 11))
+	.out()

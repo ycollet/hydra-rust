@@ -1,0 +1,18 @@
+// "puphex" - this visual licensed under VPL, viva lasogette and long live the karmic grid B) - luki
+
+await s0.initImage("https://karmicgrid.com/sprites/puphexface.png");
+a.setBins(5)
+a.setSmooth(0.9)
+
+src(s0)
+  .scale(()=>a.fft[4]*3,0.777,1)
+  .sub(s0,()=>a.fft[2]*0.777)
+  .scale(()=>a.fft[0]*8,0.777,1) 
+.colorama(()=>a.fft[2]*0.01)
+.modulateHue(src(s0).scale(1.01),()=>a.fft[0]*777)
+.colorama(()=>a.fft[1]*0.5)
+.saturate(()=>Math.sin(time)*77)
+.posterize(()=>a.fft[1]*30)
+  .out()
+
+speed = 0.330

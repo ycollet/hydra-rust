@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+ // SANGGAMSAM Artcode prototype 001
+
+s0.initCam();
+src(s0)  
+  .saturate(20)
+  .kaleid(9)
+  .repeat(4,3)
+  .rotate(1,0.5)
+  .scrollX(1, 0,3)
+  .out(o2)
+render(o2)

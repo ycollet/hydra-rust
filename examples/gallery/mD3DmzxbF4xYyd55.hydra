@@ -1,0 +1,10 @@
+// initialize a webcam in source buffer s0
+s0.initCam();
+// render the webcam to a kaleidoscope
+src(s0)
+	.kaleid(0.237)
+	.out();
+osc(14.719)
+	.rotate(0.5)
+	.diff(osc(135.881))
+	.out();

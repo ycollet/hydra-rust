@@ -1,0 +1,11 @@
+
+
+osc().color(1,0,0).mult(noise(30)).out(o0)
+
+//shape(3,0.3) HOLA ESTO ES WIP y shape son formas que se generan a partir de cantidad de caras
+//noise(30)
+
+noise(30).color(1,0,0).mult(shape(3,0.3)).out(o1)
+
+
+render(o0)

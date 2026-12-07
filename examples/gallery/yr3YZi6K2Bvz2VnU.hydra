@@ -1,0 +1,14 @@
+src(o0)
+
+osc(4,.7,8)
+	.kaleid(44)
+	.pixelate()
+	.repeatY(4,.0,0.0)
+	.colorama([.007,.24,.5,1.5].fast(.200))
+	
+	
+
+
+  
+  
+  .out(o0)

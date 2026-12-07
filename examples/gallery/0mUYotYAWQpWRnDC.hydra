@@ -1,0 +1,7 @@
+osc(107, 0, 0.7).rotate(0, 0.08).kaleid(5)
+.add(noise(1,0.5,0.2).pixelate(10,10))
+.add(voronoi(8,0.3,0.6))
+.add(solid(0.6,0.3,1))
+.add(gradient(2,7,4))
+.brightness(-1.5)
+  .out(o0)

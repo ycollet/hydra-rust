@@ -1,0 +1,5 @@
+rn=()=>Math.random(),A=height/width,btw=(min,max)=>rn() * (max - min) + min;
+
+shape(4,1,0).scale(.5,1,1,0,0).repeat(width/2,height/2)//.scrollY(0,()=>time*1/width)
+.diff(shape(4,1,0).scale(.5,1,1,1,0).rotate(0,rn()*1).repeat(width/2,btw(1.25,1-.25)*height/2))
+.out()

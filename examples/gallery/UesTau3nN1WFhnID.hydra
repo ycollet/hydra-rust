@@ -1,0 +1,14 @@
+s0.initScreen(0)
+src(s0)
+
+.colorama(7)
+  .out(o0)
+
+s1.initCam()
+src(s1).blend(o1,0.9) .modulate(o1,0.001)
+  .out(o1)
+
+src(o0).modulate(o1,0.2).out(o2)
+
+render(o2)
+

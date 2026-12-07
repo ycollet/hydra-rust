@@ -1,0 +1,10 @@
+//speed = 0.2
+
+osc (10,0.1,1.2)
+	.rotate (45,0.001)
+	.pixelate (20,20)
+	.kaleid()
+	.repeat (10)
+	.color (30,(255,0,20),30)
+	.scrollX(10,0)
+	.out()

@@ -1,0 +1,21 @@
+speed=3
+noise()
+.pixelate(10,10)
+  .modulateScale(o0,2)
+//.modulate(o1)
+//.modulateScale(gradient(),2,0.1)
+.repeatX(0.2)
+.out()
+
+
+s0.initCam()
+src(s0)
+  .invert()
+  .modulate(o0)
+//.modulateScale(gradient(),2,0.1)
+  //.scrollX(0.9, 0.02)
+ // .blend(o1)
+.contrast(1.2)
+.out(o1)
+
+render(o1)

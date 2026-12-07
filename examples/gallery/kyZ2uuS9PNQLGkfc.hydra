@@ -1,0 +1,15 @@
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-wrap.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-src.js")
+
+s0.initVideo("https://media.giphy.com/media/AS9LIFttYzkc0/giphy.mp4")
+
+//hydraWrap.setMirror()
+//hydraWrap.setWrap()
+//hydraWrap.setNoWrap()
+hydraWrap.setVoid()
+
+src(o0)
+	.layer(srcAbs(s0)) // renders video in original size. note: use 'srcRel' to render in aspect ratio but not actual size
+	//.scrollX(0, -0.2) --> this makes the video disappear
+	.out()

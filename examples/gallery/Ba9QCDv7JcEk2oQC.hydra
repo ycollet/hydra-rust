@@ -1,0 +1,47 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+function rn() {return Math.random()}
+function btw(min, max) {return rn() * (max - min) + min;};
+function intgr(min, max) {min = Math.ceil(min);max = Math.floor(max);return Math.floor(rn() * (max - min + 1)) + min;};
+function chc(x){return x[Math.floor(btw(0, x.length * 0.99))];};
+function bi(x=.5) {return rn()>x?1:-1};
+function dbl(x=.5) {return rn()>x?1:2};
+function hlf(x=.5) {return rn()>x?1:.5};
+function bl(x=.5) {return rn()>x?1:0};
+A=height/width
+s1.initImage("https://scontent.cdninstagram.com/v/t51.39111-15/316847809_1278582686313643_7880934021819223837_n.jpg?stp=dst-jpg_p843x403&_nc_cat=102&ccb=1-7&_nc_sid=5a057b&_nc_ohc=sF_9-6yNPYoAX-pUTlm&_nc_ad=z-m&_nc_cid=0&_nc_ht=scontent.cdninstagram.com&oh=02_AVBkdWzxZuMalcdd1ew1b9lhB-gEW2w7OGQq9qjb9hWv0A&oe=639B19E0",{ min: 'linear', mag: 'linear' })
+src(s1).scale(1.2,A).modulate(noise(3,.1),.025).out(o0)
+speed=.75
+src(o0)
+.modulateScale(noise(4,.1).mult(osc(3,.25).pixelate(1,1).mult(noise(6,.25).thresh(0,0))).scale(1,A).pixelate(5/A,5).mult(shape(4,.25,.75).repeat(5/A,5)),Array.from({length: 10},()=>bi()*bl(.9)*rn()*.075).fast(4).ease())
+.scroll(Array.from({length: 8},()=>bl()*rn()*-.001).fast(.25),Array.from({length: 8},()=>bl()*rn()*-.001).fast(.25))
+.modulateHue(src(o0).invert(Array.from({length: 4},()=>bl()).fast(.125))//.brightness(-.5)
+.scroll(rn(),rn())
+.pixelate(Array.from({length: 10},()=>width/intgr(1,4)),Array.from({length: 10},()=>height/intgr(1,2)))
+.saturate(Array.from({length: 10},()=>btw(2,4)).fast(.1))
+.hue(rn()*.125*bl()*bi())
+//.mult(noise(1,.25).thresh(0,0))
+//.rotate(0,1)
+)//,()=>Math.sin(time/5)*-.5)
+//.modulateScale(s1,Array.from({length: 10},()=>rn()*bl()*bi()*.0025))
+//.layer(noise(1,.25).thresh(0,0))
+//,.001)
+.layer(src(s1)/*.scroll(0,0,Array.from({length: 8},()=>bl()*rn()*-.1).fast(.25),Array.from({length: 8},()=>bl()*rn()*-.1).fast(.25))*/.mask(shape(2,.9825,.0375).rotate(chc([Math.PI/2,Math.PI/4,Math.PI/1])).pixelate(1,1)).scale(.2,1,1,0,0).modulateScrollY(noise(2*Math.PI,.025).pixelate(width,1)/*.brightness(-.5)*/.pixelate(5,5)).mask(noise(1,.01).pixelate(5,1).thresh(.5,0)).scroll(0,0,.01,-.025).scale(1,A))
+.layer(src(s1).scale(1.2,A).mask(osc(3,1).thresh(.5,0)).modulate(noise(3,.1),.025).mask(noise(2.5,.75).thresh(.25,0).mult(solid(),[0,0,0,0,...Array.from({length: 45},()=>1)].fast(10))).mult(solid(1,1,1).mult(solid(),[0,0,0,0,...Array.from({length: 45},()=>1)].fast(10))))
+.modulate(noise(5/4,.1).mask(noise(5/4,.05).thresh(0,0)).scale(2,1,1,bl(),bl()).pixelate(5,5).color(Array.from({length: 8},()=>bl(.1)*bi(.01)).fast(8),Array.from({length: 8},()=>bl(.1)*bi(.01)).fast(8)),Array.from({length: 10},()=>rn()*.005).ease())
+  .out()
+
+src(o0)
+.contrast(1+rn()*.25).saturate(1+rn()*.75).hue(rn()*.0125)
+//.layer(src(s1).mask(shape(chc([2,2]),.9825,.0375).rotate(chc([Math.PI/2,Math.PI/4,Math.PI/1])).pixelate(1,1)).scale(.125,A,1,0,0).modulateScrollY(noise(2*Math.PI,.025).pixelate(width,1)/*.brightness(-.5)*/.pixelate(8,8)).mask(noise(4,.01).scale(4,1,1,rn(),rn()).pixelate(8,1).thresh(.5,0)).scroll(0,0,.01,-.025))
+//.scale(1,A)
+//.layer(noise(4,.1).mult(osc(3,.25).pixelate(1,1).mult(noise(6,.25).thresh(0,0))).scale(1,A).pixelate(6/A,6).mult(shape(4,0,1).repeat(6/A,6)),Array.from({length: 10},()=>bi()*bl()*rn()*.025).fast(4))
+  .out(o1)
+render(o1)
+
+src(s1).scale(1,A)
+.modulate(o1,10)
+.scroll(1.01,1,1,bl(),bl())
+  .out(o2)
+//render(o2)
+
+setResolution(window.innerWidth/1,window.innerHeight/1)

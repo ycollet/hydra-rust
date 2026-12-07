@@ -1,0 +1,37 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-screen.js")
+
+window.frame = 0
+window.startTime = time // Initialize the time tracking for resets
+
+s0.initCam()
+
+// Function to reset the feed every 4 seconds (approximately)
+function resetFeed() {
+  if (time - startTime >= 4) {
+    startTime = time; // Reset the start time
+    frame = 0; // Reset the frame count for pixel sorting
+  }
+}
+
+// Render the processed feed
+render(o3)
+
+// Create a luminance mask to detect dark pixels
+src(s0)
+  .luma(0.5, 0.0) // Luminance threshold for dark pixels (0.2), with a smooth transition (0.1)
+  .invert() // Invert to target dark areas
+  .out(o1)
+
+// Main loop: apply pixel sorting selectively to dark pixels using the luminance mask
+src(o3)
+  .layer(src(o1).pxsort(0.1, () => frame++)) // Apply pxsort only where the luminance mask allows (dark pixels)
+  .blend(o2, () => ((frame % 300) == 0) ? 1 : 0.01) // Blend with the kaleidoscope effect
+  .contrast(0.999)
+  .out(o3)
+
+
+// Reset the feed every 4 seconds
+setInterval(() => {
+  resetFeed()
+}, 100) // Check every 100ms for reset condition

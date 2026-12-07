@@ -1,0 +1,44 @@
+// HA-OM-A
+// medicinalium.observationum
+
+// s0
+s0.initCam();
+
+// o0
+src(s0)
+  .scale(1.1)
+  .modulate(s0)
+  .out(o0);
+
+// o1
+src(s0)
+  .blend(s0)
+  .scale(1.1)
+  .modulate(s0, 0.6)
+  .out(o1);
+
+// o2
+src(o1)
+.rotate( ({time}) => time%720)
+//.modulateKaleid(noise(0.001, -0.0001), 7)
+.modulateKaleid(noise([-0.0001, -0.001, -0.01, -0.1], [-0.001, -0.002, -0.003]), [1,3,5,7])
+.luma(0.1)
+.invert()
+.invert()
+.colorama(0.7)
+.hue(0.1)
+  .out(o2)
+
+// o3
+
+
+render(o2);
+
+
+
+
+
+
+
+
+

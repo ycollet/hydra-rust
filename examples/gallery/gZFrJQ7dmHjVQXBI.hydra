@@ -1,0 +1,21 @@
+k=()=>10
+d=()=>Math.PI/20/k()
+
+src(o1).rotate(.01).colorama(.001)
+  .modulate(gradient().brightness(-.5).pixelate(2,2),.003)
+  .modulate(
+  osc(6,0,1.5).brightness(-.5).modulate(noise().sub(gradient()),1),.003)
+  .layer(
+  osc(4,0,1.5)
+  .pixelate(5)
+  .scrollX(.3)
+  .scale(1,1.25)
+  .mask(
+  shape(2,()=>d(),0)).scrollY(()=>d()/2).rotate(()=>Math.atan2(d(),1))
+  .scrollY(()=>-d()/2-.5)
+  .kaleid(()=>k()).scale(.5)
+  .mask(shape(999,1,0))
+)
+  .out(o1)
+
+solid().layer(o1).out()

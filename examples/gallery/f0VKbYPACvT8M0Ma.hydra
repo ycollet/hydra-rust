@@ -1,0 +1,21 @@
+
+
+
+
+
+
+
+
+noise(1000, 0.1)
+.brightness(-0.5)
+.mask(
+	osc(90, 0.1, 1)
+	.rotate(0.5)
+)  
+.layer(
+	shape(999, 0.5)
+	.color(2, 0.25, 0.25)
+	.modulate(osc(1000, 0.1))
+	.mult(noise(1000, 0.1).mask(shape(999, 0.5)))
+)
+	.out()

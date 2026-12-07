@@ -1,0 +1,24 @@
+ //@luzefimero
+
+
+ osc(4,.07,5)
+.rotate(4,.4)
+.repeatX(4,.3)
+
+/*LABORATORIA DE EXPERIMENTACIÓN AUDIOVISUAL*/
+
+.scrollX(2,.01).scale(6,.5,2)
+
+/*ARTE SONORO + LIVE CODING + LIVE CINEMA
+IMPARTE PUZZ AMATIZTA + PAMELA LIMÓN ROSS + ALINA SÁNCHEZ*/
+
+.colorama(.9)
+
+/*INICIA 1 DE MAYO
+8 SESIONES POR CURSO
+INFO EN hola.laboratoria@gmail.com
+CHICAS 50% DE DESCUENTO AL TOMAR EL MÓDULO COMPLETO*/
+
+.modulate(o0,.2)
+
+.out()

@@ -1,0 +1,22 @@
+// Steven Yi
+// A variation on ojack sketch
+
+osc(100, 0.01, 1.4)
+	.rotate(0, 0.1)
+	.mult(osc(10, 0.1).modulate(osc(10).rotate(0, -0.1), 1))
+	.color(2.83,0.91,0.39)
+  .out(o1)
+
+src(o1).scale(.25).rotate(0, -.14535)
+    .add(src(o0), 0.45)
+  .out(o2)
+
+src(o2).scale(1.03, .3).rotate(0, .1)
+  .add(src(o1), 0.4)
+  .mult(solid(() => Math.sin(time) * 1 + 1, 0.8, 0.5))
+  .kaleid(8)
+  .rotate(0, () => [.01234, -.01234][t * 3 % 3])
+  .luma()
+  .posterize()
+  .pixelate(() => [5, 30, 80,1100, 500][Math.floor(Math.pow(time / 4, time / 6 % 2) % 5)], 500)
+  .out()

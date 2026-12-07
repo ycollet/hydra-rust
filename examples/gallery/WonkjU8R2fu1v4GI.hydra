@@ -1,0 +1,9 @@
+
+ 
+s0.initCam()
+
+src(s0)
+//.kaleid()
+.modulate(o2, 0.5)
+
+render(o2)

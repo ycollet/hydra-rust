@@ -1,0 +1,10 @@
+noise(15,1)
+.diff(
+    voronoi(100,2,300)  
+    .mult( osc(15,5, ()=>Math.sin(time/5)+13 ) )
+    .rotate( ()=>time/3 )
+)
+.scale( ()=>Math.sin(time/10)*.102+.15 )
+.mult( shape(50,.20,.900).scale(1,.6,1) )
+
+.out()

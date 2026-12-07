@@ -1,0 +1,9 @@
+src.initImage
+s0.initImage("https://i.ibb.co/TqK1tKX/Mar-a-Auxiliadora-Entera.jpg")
+s1.initImage("https://i.ibb.co/QnDbNrQ/jesus.png")
+src(s0).modulate(osc(5,0.1,2)).modulate(noise(1))
+.colorama([.001,.01,.1].ease("easeInQuint"))
+    .scrollY(1, -0.075)
+.blend(o0,0.25).scale(0.8,0.5).modulateRotate(o0,0.15)
+.layer(src(s1).pixelate(225,225).hue(({time}) => Math.cos(time/10)).scrollY(1,0.075))
+    .out()

@@ -1,0 +1,8 @@
+//by Matias Vilaplana
+//@matvilap
+
+osc(80,0.01,0.1).thresh().rotate(Math.PI*2,0.2).modulate(osc(20,0.1,0.1).kaleid(200),0.2).out(o0)
+src(o0).modulatePixelate(osc(5,0.2,0.1).color(0,1,0),3,5).out(o1)
+src(o1).mult(o0).out(o2)
+src(o2).diff(o0).out(o3)
+render(o3)

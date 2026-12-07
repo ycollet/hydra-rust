@@ -1,0 +1,19 @@
+voronoi(5,0.3,0.3).thresh(0.5,0.04)
+
+  .colorama([5,0.33,0.66,1.0].fast(5))
+.add(shape(20))
+.kaleid(15)
+.add(shape(50))
+ .colorama([5,0.33,0.66,1.0].fast(5))
+.hue(({time}) => Math.sin(time))
+.modulateScale(osc(4,-0.5,0))
+.modulate(osc(25,0.1,0.5)
+              .kaleid(50)
+              .scale(({time})=>Math.sin(time*1)*0.5+1)
+              .modulate(noise(0.6,0.5)),
+              0.5)
+.modulatePixelate(noise(25,0.5),100)
+
+
+
+.out()

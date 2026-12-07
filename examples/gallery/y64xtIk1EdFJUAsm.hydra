@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//tropical juice
+//by Ritchse
+//instagram.com/ritchse
+ 
+voronoi(5,0.3,0.3)
+.modulateKaleid(osc(4,0.2),10)
+.scale(()=>1+(Math.sin(time*2.5)*0.3))
+.diff(voronoi(10, 2, 10).shift([0.1, 0.4, 0.8]))
+.brightness(0.1).saturate(0.8).hue(0.2).colorama(0.5 * Math.sin(time*2.5))
+	.out()
+speed = 0.8

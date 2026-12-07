@@ -1,0 +1,13 @@
+//Ángel Jara
+osc(4,0.1,20)
+.out(o1)
+shape(()=> a.fft[0]*90,0.1,0.1) 
+.mask(noise(3,1.2,133)) 
+.diff(o0)
+.modulate(noise(30,1.2,120).modulate(osc(30)).modulate(noise(5)).modulate(osc(30,0.1,23)).modulate(noise(5)))
+.rotate(0.1, 0.1) 
+.modulateScale(o0)
+.blend(o1)
+.blend(o0)
+.blend(o0)
+.out(o0)

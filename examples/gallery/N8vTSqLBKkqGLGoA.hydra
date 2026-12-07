@@ -1,0 +1,8 @@
+
+attern = () => osc(171.149, 0.583)
+	.kaleid(30.482)
+	.scale(1.681, 0.637);
+pattern()
+	.scrollX(0.017, 0.018)
+	.mult(pattern())
+	.out();

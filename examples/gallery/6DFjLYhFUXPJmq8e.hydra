@@ -1,0 +1,9 @@
+//Rayador de queso by Mxlchic
+ 
+osc(60,-0.015,0.3).diff(osc(50,0.2,0.04).rotate(Math.PI/4))
+	.modulateScale(noise(3.5,0.25).modulateScale(osc(15).rotate(()=>Math.sin(time/1))),0.006)
+	.color(2,-1.5,0.5).contrast(1.4)
+	.add(src(o0).modulate(o0,0.04),0.6)
+	.invert().brightness(0.1).contrast(1.002)
+	.modulateScale(osc(1.8),-0.2)
+  .out()

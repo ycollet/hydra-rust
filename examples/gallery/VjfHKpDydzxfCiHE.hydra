@@ -1,0 +1,3 @@
+noise(10,1).add(voronoi(1,3,3)).add(voronoi(34.22,9)).add(noise(1,10)).out()
+osc(20,-1,1).out()
+gradient([10,2,4,50,90]).out()

@@ -1,0 +1,13 @@
+
+ 
+ //Augusto Pelo Pasquare @augustopelo
+
+osc(100,0).modulateScale(osc(10))
+.out(o1)
+
+
+osc(100,0,2).modulate(noise(10,0.2))
+.diff(o1)
+.diff(shape(200,3,0.2).scrollX(0.25).color(1,1,0))
+
+  .out(o0)

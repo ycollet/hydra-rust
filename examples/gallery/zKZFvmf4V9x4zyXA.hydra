@@ -1,0 +1,12 @@
+// Galaxy Trip
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+shape(50,8)
+  .mult(voronoi(1000,2)
+  .blend(o0).luma())
+  .add(shape(3,0.500)
+       .rotate(1000,1).mult(voronoi(1030,1).luma())
+       .rotate(50.5)).scrollX([0.1,-60.0300,0.005,0.00020],0)
+  .scrollY([0.8,-0.0625,0.050,0.0010],2)
+  .out()

@@ -1,0 +1,29 @@
+W=400
+H=400
+p1=new P5({width:W,height:H,mode:'P2D'})
+s0.init({src:p1.canvas})
+p1.hide()
+p1.draw = () => {
+	p1.clear()
+    let ellipses=5+(p1.second()^7)%5
+    let bars=5+(p1.second()^9)%5
+    for(let i=0; i<bars; i++) {
+      let h=Math.sin(p1.millis()*.001+i/bars*Math.PI)*H
+      p1.fill(i/bars*255,Math.sin(p1.millis()*.001)*255,(1-i/10)*255)
+      p1.stroke(i/bars*255,Math.sin(p1.millis()*.001)*255,(1-i/10)*255)
+      p1.rect(i*W/bars,H/2-h/2,W/bars,h)
+    }
+    for(let i=0; i<ellipses; i++) {
+      let h=Math.sin(p1.millis()*.0015+i/ellipses*Math.PI)*H
+      p1.fill(i/ellipses*255,Math.sin(p1.millis()*.001)*255,(1-i/10)*255)
+      p1.stroke(i/ellipses*255,Math.sin(p1.millis()*.001)*255,(1-i/10)*255)      
+      p1.ellipse(H/2,(.5+i)*W/bars,h,W/bars)
+    }
+}
+
+//src(s0).out()
+rot=.1
+src(s0).rotate(0,-rot)
+  	.kaleid(()=>1+(p1.second()^5)%10)
+	.repeat(() =>2+(p1.second()^7)%5, ()=>2+(p1.second()^9/3)%4)
+	.rotate(0,rot).blend(s0).out()

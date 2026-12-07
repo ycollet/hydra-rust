@@ -1,0 +1,4 @@
+
+osc(50).rotate( () => time%360 ). color(0.2,0.5,1).out(o0)
+
+

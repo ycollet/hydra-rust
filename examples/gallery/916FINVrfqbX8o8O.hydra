@@ -1,0 +1,32 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+form = (n) => shape(22, 0, 1)
+	.repeat(n, n)
+	.modulate(noise(n))
+	.add(voronoi(n, 2, 4)
+		.luma())
+
+function synth() {
+	return osc(.1, 1 / 3, "st.x+st.y")
+		.diff(gradient(1))
+		.luma(1)
+		.scale("st.x-st.y")
+		.modulateRotate(osc(1), 20)
+		.kaleid(401)
+		.invert();
+}
+
+var feedback = function() {
+	return src(o0)
+		.saturate(1.01)
+		.brightness("st.x")
+		.contrast("st.y")
+		.posterize("st.x+st.y", "st.x+st.y")
+		.shift("st.x+st.y", "st.x-st.y", "st.y-st.x")
+		.modulateHue(src(o0)
+			.scale(1.01), () => Math.pow(Math.sin(time), 2) + Math.cos(time))
+}
+
+feedback()
+	.layer(synth()
+		.mask(form(5)))
+	.out()

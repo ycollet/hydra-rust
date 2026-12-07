@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+audio = await loadAudio("captura.mp3")  
+audio.play()
+osc(10, 0, () => a.fft[0] * 5)
+  .color(1, () => a.fft[20] * 0.5, 3)
+  .out()

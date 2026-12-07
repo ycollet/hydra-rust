@@ -1,0 +1,17 @@
+
+
+solid()
+.add(shape(200,[0.001,0].smooth(),[0.05,0].smooth())
+.scale(0.5,0.5)
+ .color(1,0,0))
+.scrollY([0,0.3,-0.3].smooth().fast(0.1))
+.scrollX(()=>Math.sin(time*2)*0.05)
+.scrollX([0,0.1,0,0,0].smooth())
+.scrollY([0,-0.1,0.1,0].smooth())
+.modulate(noise(2).modulate(osc()),0.1)
+ .add(o0,1)
+  .out()
+
+
+
+

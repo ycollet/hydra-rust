@@ -1,0 +1,6 @@
+osc(25,0.6,0.2).rotate(2,5).kaleid(43)
+.mask(shape())
+.add(noise(13,6).pixelate(34,7))
+.mask(voronoi(1,0.7,0.9))
+.add(solid(1,0.4,0.2))
+.out()

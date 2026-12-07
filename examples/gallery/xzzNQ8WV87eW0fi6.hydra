@@ -1,0 +1,23 @@
+
+// Configuração inicial
+osc(() => Math.sin(time * 0.3) * 20, 0.1, 1)
+  .colorama(0.5)
+  .out(o0)
+// Função principal que cria as ondas roxas e pretas
+shape(3, () => 0.1 + Math.sin(time * 0.5) * 0.05)
+  .scrollX(() => Math.sin(time * 0.2) * 0.1)
+  .scrollY(() => Math.cos(time * 0.3) * 0.1)
+  .rotate(() => time * 0.05)
+  .kaleid(4)
+  .color(1, 0.5, 2)
+  .modulateScale(o0, () => 0.5 + Math.sin(time * 0.2) * 0.3)
+  .modulateRotate(o0, () => Math.sin(time * 0.1) * 0.5)
+  .pixelate(50, 50)
+  .out(o1)
+// Adicionando reatividade ao áudio
+s0.initSound()
+src(s0)
+  .color(1, 0.2, 2)
+  .modulate(o1, () => a.fft[0] * 2)
+  .scale(() => 1 + a.fft[0] * 0.5)
+  .out()

@@ -1,0 +1,1 @@
+osc().modulate(noise()).thresh(0.1,2).color(2.0,0.5,0.5).kaleid(6).out()

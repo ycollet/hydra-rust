@@ -1,0 +1,24 @@
+
+setFunction({
+  name: 'srcNoRepeat',
+  type: 'src',
+  inputs: [
+    {
+      type: 'sampler2D',
+      name: 'tex',
+      default: NaN,
+    }
+  ],
+  glsl:
+`  vec4 c = texture2D(tex, _st);
+   vec2 bl = step(vec2(0.0001),_st);       // bottom-left
+   vec2 tr = step(vec2(0.0001),1.0-_st); // top right
+   c.a = bl.x * bl.y * tr.x * tr.y;
+   return c;`
+})
+
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/2/25/Hydra-Foto.jpg")
+src2 = (source) => srcNoRepeat(source).scale(0.6,()=>(source.src.width/source.src.height)*(innerHeight/innerWidth))
+src2(s0)
+	.out()
+

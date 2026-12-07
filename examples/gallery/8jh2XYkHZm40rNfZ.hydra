@@ -1,0 +1,18 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(125, 0.05)
+	.rotate(10)
+	.color(1, 0.25, 0.25)
+	.diff(
+  		noise(1, 1)
+  			.color(1, 0.25, 0.25))
+	.blend(
+  		shape(99, 0.1, 0).repeat(50, 25))
+	.out()
+
+
+//src(o0).pixelate(50, 50).out()
+
+//screencap()

@@ -1,0 +1,26 @@
+pat = () =>
+  solid()
+    .layer(solid().diff(
+      osc((time / 25) * 2, (time / 900) * 0.4)
+        .mult(osc((time / 3) * 2.5, (time / 500) * 0.3).rotate(3))
+        .modulate(shape(3, 0.5, 0.5))
+        .mult(shape(200, 0.5, 0.1))
+    ))
+    .modulateScale(osc(3, 0.5), 0.8)
+//
+solid()
+  .layer(solid(1, 0.5, 0.5)
+    .mult(pat()
+    .diff(src(o0).scale(1.5).mult(solid(), [1, 0.3, 0.2, 0.1]).kaleid(5).saturate(2))
+  )
+  .layer(solid(1, 0.2, 0.8)
+    .mask(
+      noise(5, 0.3)
+      .invert().colorama(4).posterize(8, 8).luma(0.6).thresh(0.4)
+      .modulateRotate(osc(3, 0.2))
+    )
+    .mult(gradient(2).kaleid(3).colorama(3).saturate(3).contrast(3).mult(solid(), 1))
+  ))
+  .out()
+//
+speed = 1.5

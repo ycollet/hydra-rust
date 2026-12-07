@@ -1,0 +1,1 @@
+osc(100.781, -0.009, 0.985).thresh().diff(osc(117.442, -0.012, 5.419).rotate(() => time / 12)).diff(osc(57.983, -0.01, 4.872).rotate(() => time / -14.316)).saturate(1.5).out();

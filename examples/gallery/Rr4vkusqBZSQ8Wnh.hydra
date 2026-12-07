@@ -1,0 +1,12 @@
+(async() => {
+    osc(34,0.1,0.7)
+  .diff(osc(1000,1,1).rotate(Math.PI/4))
+  .modulate(osc(4).rotate(Math.PI/2))
+  .modulate(noise(1).mult(osc(22,0.1,1)))
+  .modulate(osc(2).rotate(Math.PI/2))
+  .mult(shape(4).scale(2.5)).mult(osc(20))
+  
+  .thresh(0.4)
+  .out()
+
+})().catch(err=>log(err.message,"log-error"))

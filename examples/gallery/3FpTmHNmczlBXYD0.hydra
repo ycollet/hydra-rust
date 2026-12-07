@@ -1,0 +1,40 @@
+//Glitchtober 2025 10.21.2025 - Feint
+//Cam Mansanarez | @noir_mak
+ 
+a.setBins(6)
+a.setSmooth(0.7)
+a.setScale(6)
+a.setCutoff(2)
+//a.show()
+a.hide()
+
+//Video Sources
+s0.initVideo("https://litter.catbox.moe/5xodtllb6tbw0ws0.mov") //Pixel Glitch
+s1.initVideo("https://litter.catbox.moe/buidnhljvnlpa4u0.mp4") //Feint Body/Hologram
+s2.initImage("https://litter.catbox.moe/k3uh8h4k8l63l43z.png") //Poster Shift
+
+//Pixel Glitch
+src(s0)
+  // fade between o0 and o2 using a sin wave
+  .blend(src(s2).rotate(Math.PI/2), () => 0.5 + 0.5 * Math.sin(time * 2))
+  .pixelate(() => 150 + a.fft[1] * 100 * Math.sin(time * 5), () => 150 + a.fft[1] * 100 * Math.cos(time * 5))
+  .modulate(o0, 0.5)
+  .contrast(1.25)
+  .out(o0)
+
+//Androgynous Video Layer
+src(s1)
+  .rotate(Math.PI/2)
+  .modulate(o0, 0.5)
+  .contrast(1.2)
+  .out(o1)
+
+//Final Video Mix  
+src(o0)
+  .add(src(o1).luma(0.1, 0.4),0.4)
+  .scale(() => 1 + a.fft[0] * 0.2)
+
+  .out(o2)
+
+render(o2)
+

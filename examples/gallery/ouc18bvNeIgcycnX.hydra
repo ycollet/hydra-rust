@@ -1,0 +1,10 @@
+osc()
+.mult(voronoi().modulate(osc().rotate(2))).luma().color(1,0,1)
+.add(src(o0),0.1).colorama().hue(.9)
+//.diff(noise())
+.modulateScale(o0,0.2)
+.contrast(2)
+
+.add(shape(6).layer(voronoi()).kaleid([3,6,9,13,56,200].smooth()).hue(0.9)).scale(0.8)
+
+.out()

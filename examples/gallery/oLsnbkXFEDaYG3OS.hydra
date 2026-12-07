@@ -1,0 +1,37 @@
+
+
+// Creamos una base de ondas de neón en movimiento
+osc(18, 0.08, 1.4)
+
+// Convertimos las ondas en una espiral caleidoscópica
+  .kaleid(8)
+
+// Movemos y deformamos la imagen con ruido animado
+  .modulate(noise(3, 0.2, 0.4).scrollX(0.3, -0.2), 0.8)
+
+// Añadimos una segunda capa de ondas
+  .add(
+    osc(12, -0.06, 2)
+      .rotate(() => time * 0.4)
+      .kaleid(6)
+      .color(0.2, 0.8, 1),
+    0.5
+  )
+
+// Añadimos un anillo brillante que gira
+  .add(
+    shape(100, 0.35, 0.08)
+      .scale(() => 1 + Math.sin(time * 2) * 0.15)
+      .rotate(() => time * -0.7)
+      .color(1, 0.1, 0.8),
+    0.7
+  )
+
+// Cambiamos el color y el contraste
+  .colorama(() => 0.4 + Math.sin(time * 0.5) * 0.3)
+
+// Hacemos que todo tenga un movimiento más intenso
+  .modulateRotate(osc(5, 0.1, 1), 0.4)
+
+// Mostramos el resultado
+  .out()

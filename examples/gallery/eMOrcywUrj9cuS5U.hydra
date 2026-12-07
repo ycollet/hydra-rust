@@ -1,0 +1,7 @@
+
+osc(40,0.2,1)
+.posterize( [1, 2, 3, 10] , 1 )
+.rotate(20)
+.pixelate(100)
+.modulateRepeatX(osc(.1), 0, ({time}) => Math.sin(time) * -1)
+.out()

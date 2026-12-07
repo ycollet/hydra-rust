@@ -1,0 +1,11 @@
+shape(100, 0.4) // Circular mask
+  .color(1, 0.5, 0.2) // Warm colors inside
+  .modulate(noise(() => Math.sin(time/10)*50, 0.2), 0.3) // Moving texture for the circle
+  .mult(shape(100, 0.4)) // Constrain the texture to the circle
+  .layer(
+    noise(() => Math.sin(time/5)*50, 0.2) // Black-and-white texture outside
+      .luma(0.1) // Convert to black-and-white
+      .invert() // Invert for contrast
+      .mask(shape(100, 0.4).invert()) // Mask outside the circle
+  )
+  .out(o0)

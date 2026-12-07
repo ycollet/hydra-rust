@@ -1,0 +1,63 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+// Audio analysis setup
+//a.show()
+a.setBins(4)
+a.setScale(10)
+a.setSmooth(0.89)
+a.hide()
+
+// Custom coord function: sphere
+setFunction({
+  name: 'sphere', type: 'coord',
+  inputs: [
+    { name: 'radius', type: 'float', default: 4.0 },
+    { name: 'rot', type: 'float', default: 0.0 },
+  ],
+  glsl: `
+  vec2 pos = _st - 0.5;
+  vec3 rpos = vec3(0.0, 0.0, -10.0);
+  vec3 rdir = normalize(vec3(pos * 3.0, 1.0));
+  float d = 0.0;
+  for (int i = 0; i < 16; ++i) {
+    d = length(rpos) - radius;
+    rpos += d * rdir;
+    if (abs(d) < 0.001) break;
+  }
+  return vec2(atan(rpos.z, rpos.x) + rot, atan(length(rpos.xz), rpos.y));
+`})
+
+// Write masked sphere content into o0
+osc(10, 0, 1.5)
+  .sphere(6.0)
+  .out(o0)
+
+// Base layer into o0
+osc(-20, 0.15, 1.5)
+  .mult(voronoi([50, 100].smooth().fast(0.125), 0.3, 0).contrast(2), 2)
+  .mask(shape(99, 0.75, 0).scale(0.5, 0.7)) //use a offset ratio on scale to adjust the oval to a circle
+.out(o1)
+
+// Composite: layer a masked o1 over o0
+src(o1)
+  .add(
+    osc(-20, -0.15, [0, 2].smooth().fast(0.14))
+      .add(voronoi(50, 0.3, 0).contrast(1))
+      .mask( src(o0).mask( shape(99, 0.5, 0.3) ) )
+  )
+  .scale([0.5, 1, 2, 0.5].smooth().fast(.2))
+  //.rotate(-0.3, 0.5)
+  //.pixelate(80, 80)
+  .out(o2)
+
+noise([10, 100].smooth().fast(0.25), 0, 1)
+  //.modulateScale(osc(4,-0.5,1.5).kaleid(4).rotate(0.3, 0.5).scale(0.5),15,0)
+
+  .layer(o2)
+.modulateScale(voronoi(1, -0.5, 0).scale(0.5),5,.1)
+//.modulatePixelate(src(o0), 50, 1)
+//.rotate(5, 0.5)
+//.scrollX([0, 1, 0, -1].smooth().fast(0.25))
+  .out(o3)
+render(o3)

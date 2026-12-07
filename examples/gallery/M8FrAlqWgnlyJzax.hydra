@@ -1,0 +1,8 @@
+// by SERIES
+// https://www.instagram.com/seriesgenerativeworks/
+noise()
+  .modulate(noise(4),()=>a.fft[0])
+  .kaleid(6).scrollX(5,.25)
+  .blend(gradient(1))
+  .rotate(({time})=>(time%360)/2)
+  .out(o0)

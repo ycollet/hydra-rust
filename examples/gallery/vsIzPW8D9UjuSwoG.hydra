@@ -1,0 +1,26 @@
+killme=(freq,hue,nois)=>{
+  killme=osc(freq,-.05,hue);
+  step=1
+  for(r=step;r<6;r+=step)
+  killme.modulateRotate(noise(nois))
+  return killme;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+killme(4,10,4).kaleid([2,4,8,16,32,64,32,16,8,4].fast(0.2).smooth()).contrast().out()

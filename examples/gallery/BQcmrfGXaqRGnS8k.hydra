@@ -1,0 +1,15 @@
+
+ 
+ //codigo ninel
+
+osc(33,55,888).kaleid(9).out(o0)
+
+noise(1024,2).pixelate(22,600).modulate(src(o2)).out(o1)
+
+osc(15,55,33).repeat(22,33,11).out(o2)
+
+voronoi(1024,55,0.025).scale([10,55,22,33].fast(3)).out(o3)
+
+render()
+
+hush()

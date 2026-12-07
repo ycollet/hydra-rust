@@ -1,0 +1,10 @@
+// Ukraine
+// https://linktr.ee/demiurgo
+shape(2,0.02).color(7)
+  .add(
+shape(4, 0.2).color(100,10,2)
+  .hue([0.5,0.2].smooth(5))
+)
+  .modulateRotate(osc(20))
+.mask(solid(1))
+	.out();

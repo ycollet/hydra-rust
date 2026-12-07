@@ -1,0 +1,5 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+noise( scale = 10, offset = 0.1 )
+	.pixelate( pixelX = 20, pixelY = 20 )
+		.colorama(amount = 100,35,100)
+	.out();

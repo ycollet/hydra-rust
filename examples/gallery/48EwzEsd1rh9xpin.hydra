@@ -1,0 +1,6 @@
+s0.initImage('https://gateway.pinata.cloud/ipfs/QmNUyeWAWxv5474JmAd4rd3XZf1vaCwrVbPWNU7BjKxUJ6');
+src(s0)
+.scrollX([0.1,-0.06,0.115,0.0035].fast(1).smooth(),0)
+.sub(o0).scale(.99,.999)
+.out(o0)
+

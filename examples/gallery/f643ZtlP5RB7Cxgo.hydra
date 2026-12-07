@@ -1,0 +1,7 @@
+voronoi(20,1,1).color(1,2,1).colorama(0.6)
+.modulate(voronoi(16,1,1))
+.modulate(noise(10))
+.pixelate(54,20)
+.modulate(o0).modulateScrollY(osc(20,0.06),0.05)
+.modulateScrollY(src(o0),0.005)
+.out()

@@ -1,0 +1,22 @@
+A = window.innerHeight/window.innerWidth
+
+solid(.9,.85,.1)
+.mask(shape(300,.6,.8).scale(1,A,1).invert())
+.mask(shape(1,-.7,2).rotate(Math.PI/-2).color(.9,.85,.1),.5)
+.mask(shape(300,.8).scale(1,A,1).invert())
+
+
+.blend(src(o0).scrollX(.001),.95)
+.modulate(noise(200),.001)
+
+.saturate(1.057)
+.brightness(-.001)
+
+.layer(shape(300,.4).scale(1,A,1).luma().color(0,0,1))
+.modulate(shape(3,.4).rotate(Math.PI/2).scale(1,A,1),500)
+
+
+ // .layer(shape(300).scale(.2,A,1).repeat(20,20).luma().invert().scrollY([.02,-.02].ease('sin').fast(5)))
+//.shift(.002,.002)
+     
+.out()

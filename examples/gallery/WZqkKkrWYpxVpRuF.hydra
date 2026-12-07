@@ -1,0 +1,6 @@
+gradient(5, 0.3)
+  .add(noise(10, 10))
+  .color(0, 0, 1)
+  .add(noise(5, 3))
+  .add(osc(2, 25, 0.9))
+  .out()

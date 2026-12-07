@@ -1,0 +1,8 @@
+s0.initCam(o0);
+src(s0).out(o0)
+
+src(o0).blend(s0,0.1).out(o1)
+
+src(s0).diff(o1).out(o2)
+
+render(o2)

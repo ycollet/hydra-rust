@@ -1,0 +1,31 @@
+//by @cy2:cyWave499
+await loadScript("https://unpkg.com/hydra-nodegl")
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/all.js")
+osc(8,0.3,2.7).color(-1).rotate(0.0).mult(osc(80,0,2).color(-1).hsvshift(0.0,1).modulate(osc(20).rotate(2.0),0.03).rotate(0.08),0.7).polar().swirl(-40).scale(1.5).diff(spiral(2,-10.5,0.3).color(-1,-1.0,1.0).hue(0.5)).hue(()=>time*0.2).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

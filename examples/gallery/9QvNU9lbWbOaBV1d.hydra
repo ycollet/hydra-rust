@@ -1,0 +1,13 @@
+//Filtro che sovrappone i colori delle due sorgenti
+voronoi(8, 0.4, 0.6).blend(gradient(2)).out(0)
+
+//Filtro che somma i colori delle due sorgenti
+voronoi(8, 0.4, 0.6).add(noise(2)).out(o1)
+
+//Fitro che ritaglia i colori (effetto "trasparenza"
+voronoi(8, 0.4, 0.6).mask(shape(2)).out(o2)
+
+//Filtro che sottrae i colori con effetto "negativo"
+voronoi(8, 0.4, 0.6).diff(solid(1.5)).out(o3)
+
+render()

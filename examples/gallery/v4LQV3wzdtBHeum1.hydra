@@ -1,0 +1,1 @@
+osc(20, 0.031, 0.8).rotate(9.8).pixelate(20, 300).scale(({time}) => Math.sin(time / 5) * 0.5).out();

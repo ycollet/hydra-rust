@@ -1,0 +1,14 @@
+
+ 
+// psi cam
+// @devonwho
+
+s0.initCam()
+
+noise(2)
+  .colorama(1.1)
+  .diff(src(o0).scale(0.9))
+  .mask(src(s0).rotate(0, 0.1).scale(2))
+  .diff(s0).modulateScale(o0, 0.9)
+  //.color(0.9, 2, 1.1)
+  .out()

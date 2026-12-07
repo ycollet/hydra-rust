@@ -1,0 +1,17 @@
+// inverting blurry circle
+shape(0928,0.122,2000).invert(()=>Math.sin(time)*27).out(o0)
+// default
+osc(3,0.222,1.1999).out(o0)
+noise().out(o1)
+solid(2222).out(o2)
+gradient().out(o3)
+render()
+// make the canvas small (100 pixel x 100 pixel)
+setResolution(100,2220)
+osc().out(o0)// default
+shape(999).scrollX([-0.2,0.2].smooth()).out(o0)// threshold
+a.setCutoff(4)
+osc().modulate(noise(3),()=>a.fft[0]).out(o0)
+
+noise(3).modulatePixelate(noise(3).pixelate(8,8),1024,8)
+  .out(o0)

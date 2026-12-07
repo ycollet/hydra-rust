@@ -1,0 +1,21 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-fractals.js")
+
+
+noise(4, 0.35)
+.brightness(.85)
+.contrast(10)
+.luma(.7)
+.mirrorX2()
+.scale([1.5,2.9].smooth(.5).fast(.2))
+.add(solid(.2,0,0))
+.blend(solid(.4,0,0))
+.invert()
+.inversion()
+.hue(() => Math.sin(time*.25))
+.add(src(o0).scale(1.05), .9)
+.modulateKaleid(noise(.65), 150)
+//.kaleid([2,4,8,4,6,2,6].smooth(.25).fast(.25))
+//.rotate([3.14,1.57,0,3.14,0,1.57,0].smooth(.25).fast(.25))
+.out(o0)
+
+

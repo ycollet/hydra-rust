@@ -1,0 +1,125 @@
+ // COLOSO DEL 4TO REINO
+// Fondo rojo psicodélico y pulsaciones intensas.
+
+var reinoCanvas = document.createElement("canvas");
+reinoCanvas.width = 1280;
+reinoCanvas.height = 720;
+
+var reinoCtx = reinoCanvas.getContext("2d");
+var reinoInicio = performance.now();
+
+update = () => {
+  var t = (performance.now() - reinoInicio) / 1000;
+  var c = reinoCtx;
+
+  // Fondo rojo profundo.
+  c.fillStyle = "#480009";
+  c.fillRect(0, 0, 1280, 720);
+
+  // Ondas psicodélicas que se expanden y giran.
+  c.save();
+  c.translate(640, 360);
+  c.rotate(t * 0.12);
+
+  for (var i = 22; i > 0; i--) {
+    var radio = i * 44 + 22 * Math.sin(t * 2 - i * 0.6);
+    c.beginPath();
+
+    for (var j = 0; j <= 120; j++) {
+      var a = j / 120 * Math.PI * 2;
+      var r = radio + 26 * Math.sin(a * 8 + t * 2 + i);
+      var x = Math.cos(a) * r;
+      var y = Math.sin(a) * r;
+
+      if (j === 0) {
+        c.moveTo(x, y);
+      } else {
+        c.lineTo(x, y);
+      }
+    }
+
+    c.closePath();
+    c.fillStyle = i % 2 === 0 ? "#ee1237" : "#850019";
+    c.fill();
+  }
+
+  c.restore();
+
+  // Velocidad e intensidad del pulso.
+  var pulso = (1 + Math.sin(t * 7)) / 2;
+  var golpe = Math.pow(pulso, 3);
+
+  // COLOSO: zoom, vibración y estelas.
+  c.save();
+
+  c.translate(
+    640 + Math.sin(t * 32) * golpe * 12,
+    285 + Math.cos(t * 27) * golpe * 8
+  );
+
+  c.rotate(0.025 * Math.sin(t * 4));
+  c.scale(0.94 + golpe * 0.20, 0.94 + golpe * 0.26);
+  c.transform(1, 0, -0.12, 1, 0, 0);
+
+  c.textAlign = "center";
+  c.textBaseline = "middle";
+  c.lineJoin = "round";
+  c.font = '900 170px Impact, "Arial Black", sans-serif';
+
+  for (var k = 7; k > 0; k--) {
+    c.globalAlpha = 0.08 + golpe * 0.12;
+    c.fillStyle = k % 2 === 0 ? "#ff9bd0" : "#ff4020";
+
+    c.fillText(
+      "COLOSO",
+      Math.sin(t * 4 - k * 0.4) * k * 9,
+      Math.cos(t * 3 - k * 0.4) * k * 5,
+      1000
+    );
+  }
+
+  c.globalAlpha = 0.65 + pulso * 0.35;
+  c.strokeStyle = "#000000";
+  c.lineWidth = 18;
+  c.strokeText("COLOSO", 0, 0, 1000);
+
+  c.shadowColor = "#ffffff";
+  c.shadowBlur = 5 + golpe * 45;
+  c.fillStyle = "#ffffff";
+  c.fillText("COLOSO", 0, 0, 1000);
+
+  c.restore();
+
+  // DEL 4TO REINO: pulsación sincronizada.
+  c.save();
+
+  c.translate(
+    640 + Math.sin(t * 29) * golpe * 8,
+    465 + Math.cos(t * 25) * golpe * 6
+  );
+
+  c.scale(0.94 + golpe * 0.20, 0.94 + golpe * 0.24);
+
+  c.textAlign = "center";
+  c.textBaseline = "middle";
+  c.lineJoin = "round";
+  c.font = '900 94px Impact, "Arial Black", sans-serif';
+
+  c.globalAlpha = 0.65 + pulso * 0.35;
+  c.strokeStyle = "#000000";
+  c.lineWidth = 14;
+  c.strokeText("DEL 4TO REINO", 0, 0, 1000);
+
+  c.shadowColor = "#ffffff";
+  c.shadowBlur = 5 + golpe * 40;
+  c.fillStyle = "#ffffff";
+  c.fillText("DEL 4TO REINO", 0, 0, 1000);
+
+  c.restore();
+};
+
+// Enviar la animación a Hydra.
+update();
+s0.init({ src: reinoCanvas });
+src(s0).out(o0);
+render(o0);

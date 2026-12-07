@@ -1,0 +1,20 @@
+p1 = new P5()
+
+p1.textSize(100);
+p1.fill('magenta');
+p1.stroke('blue');
+p1.strokeWeight(5);
+p1.textFont('Courier');
+p1.text('a bailar', (p1.displayWidth/4)+100, (p1.displayHeight/4)+50);
+p1.textSize(50);
+p1.fill('yellow');
+p1.stroke('black');
+p1.strokeWeight(5);
+p1.textFont('helvetica');
+p1.text('fosforito bailable', (p1.displayWidth/4)+100, (p1.displayHeight/4)+150);
+
+p1.hide()
+
+s1.init({src: p1.canvas})
+
+src(o0).scale(1.01).layer(src(s1).scale([1,2,0.5]).repeat(2,4).invert([1,0].fast(0.1))).out()

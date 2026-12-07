@@ -1,0 +1,1 @@
+osc(10,0.5,12).diff(voronoi(100,0.3,1.5)).add(noise(12,0.9,12)).mask(gradient(12,12)).out()

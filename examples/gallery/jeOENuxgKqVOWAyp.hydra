@@ -1,0 +1,5 @@
+//Silvio Pereira
+osc(10,0.05,3)
+  .rotate(0.5)
+  .diff(osc(20))
+  .out()

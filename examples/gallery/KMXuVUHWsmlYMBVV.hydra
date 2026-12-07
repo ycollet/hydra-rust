@@ -1,0 +1,1 @@
+osc(53.017, 0.01, Math.PI / 2.152).add(noise(10)).modulate(src(o0).kaleid(10).rotate(5.0), 0.04).out(o0);

@@ -1,0 +1,21 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+pb.setName("bamba")
+osc(200, -0.01, 1)
+	.rotate(0.5, 0.1)
+	.kaleid(1)
+	.kaleid(2)
+	.kaleid(3)
+	.kaleid(5)
+	.kaleid(8)
+	//.repeat(3).repeat()
+	.pixelate(20)
+	//.noise(1)
+	.diff(
+  		osc(20, -0.01, 1)
+        .rotate(200, 0.1)
+        .kaleid(1)
+        //.repeat(3).repeat()
+        .pixelate(20))
+	.out()

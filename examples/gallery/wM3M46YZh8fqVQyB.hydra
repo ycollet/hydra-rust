@@ -1,0 +1,26 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+var synth = function(n = 10) {
+	return voronoi(n, 1, n / 4)
+		.mult(osc()
+			.kaleid(99)
+			.diff(osc(n * 3))
+			.diff(osc(n * 3)
+				.rotate(Math.PI / 2)));
+};
+
+src(o0)
+	.modulateRotate(src(o0)
+		.thresh([0, 1].smooth()
+			.fast(1 / 10))
+		.shift([1 / 100, 1 / 10].smooth())
+		.modulateScale(synth()))
+	.layer(synth()
+		.thresh("st.x+st.y")
+		.mask(synth()))
+	.blend(o0, [0, 1].reverse()
+		.smooth(1 / 2)
+		.ease('easeInOutCubic')
+		.fit(1 / 4)
+		.offset(1 / 5)
+		.fast(1 / 6))
+	.out();

@@ -1,0 +1,5 @@
+osc(10,1,1).mult(shape(4).rotate(.75)).out()
+setTimeout(numero2, 3000)
+function numero2(){
+src(o0).invert(0.003).scale(1.004).rotate(0.004).out()
+}

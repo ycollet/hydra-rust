@@ -1,0 +1,25 @@
+
+//@ferdoropeza
+
+s2.initCam();
+
+src(s2)
+  .thresh(0.5, 0.7)
+  .modulateHue(src(o2).scale(1.01), 80)
+  .layer(
+    src(s2)
+      .mult(
+        osc(10, 0.1, () => Math.sin(time) * 3)
+          .saturate(3.129)
+          .kaleid(47.452)
+      )
+      .modulateScale(o2, 2)
+      .diff(o2, 0.141)
+      .scrollY(-0.01)
+      .scale(0.99)
+      .modulate(voronoi(3.974, 1), 0.008)
+      .luma(0.137)
+  )
+  .out(o2);
+
+render(o2);

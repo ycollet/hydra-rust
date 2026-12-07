@@ -1,0 +1,18 @@
+//Based on...
+//Escapism/Duality
+// by SouthLander
+// IG: flynnbattles
+
+noise(100)
+  .colorama(2)
+  .posterize(100)
+  .mask(
+    shape(3, 0.5).modulateScale(
+      noise(200, 0)))
+  .mask(shape(10, 0, -1))
+  .modulateScale(osc(6, 0.125, 0.05).kaleid(2))
+  .mult(osc(20, 0.09, 0).kaleid(5), 0.08)
+  .scale(4, 0.5, 0.5)
+  .modulate(noise(20))
+.blend(osc(2,1,0).rotate(({time})=>time%360))
+  .out()

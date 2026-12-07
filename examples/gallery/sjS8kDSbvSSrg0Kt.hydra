@@ -1,0 +1,7 @@
+
+
+s0.initImage("https://64.media.tumblr.caaom/194b0f45ae9cd68573ec8d565c1d2322/ec250fc22440f97f-5e/s1280x1920/ba5b2e26f66f630dba2497b75c0d8706f4c90646.jpg")
+osc(10,-0.6, 0.129) .rotate (6,-0.5) .modulate(src(s0),5) 
+  .sub(s0,0.5)
+  .out(o0)
+speed=8

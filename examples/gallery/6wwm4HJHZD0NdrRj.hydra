@@ -1,0 +1,2 @@
+s0.initVideo('https://commons.wikimedia.org/w/index.php?search=hyena&title=Special:MediaSearch&type=video')
+src(s0).repeat(2,2).out()

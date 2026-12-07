@@ -1,0 +1,27 @@
+/*¿Qué haces Arturo?
+@luzefimero*/
+ 
+ osc(9,.2,1)
+.color(.9,.9,1)
+.colorama(.9)
+.modulate(
+   osc(7,.4)
+   .pixelate(7,0)
+   .rotate(()=>mouse.y*.02,.07)
+   
+   )
+.modulate(o0,()=>mouse.x*.0004)
+.modulate(
+  src(o0)
+   .add(noise(4,.1))
+   .scrollX(-2,-.1)
+   )
+.modulateScale(osc(3,.6))
+.blend(o0)
+.modulate(
+   shape(2,.9)
+   .modulate(noise(4,.1))
+   .rotate(3,.1)
+   )
+   .out()
+render(o0)

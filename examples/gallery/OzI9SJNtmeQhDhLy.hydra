@@ -1,0 +1,3 @@
+//instagram.com/whatsthetill
+ 
+osc(5,.7).modulate(noise(5),.88).diff(o0).modulateScrollX(osc(2).modulate(osc().rotate(),.11).scale(0.1).color(1.0,1,1)).out()

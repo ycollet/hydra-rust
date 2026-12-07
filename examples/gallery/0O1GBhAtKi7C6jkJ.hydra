@@ -1,0 +1,24 @@
+//Set Sail #2
+//
+//@zaneschaffer
+
+speed = 2;
+
+shape(3)
+.add(o0)
+.blend(o0)
+.thresh()
+.diff(osc(1).rotate((Math.PI*1.5)))
+.thresh()
+.add(o1)
+.scale(0.8)
+.colorama(220)
+.luma(0.4)
+.out(o0)
+
+shape(4)
+.scale(2)
+.mask(src(o0).mask(src(o0).colorama(240)))
+.out(o1)
+
+render(o0)

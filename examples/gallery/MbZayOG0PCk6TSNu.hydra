@@ -1,0 +1,11 @@
+// by WILCRAK BADYOS
+// https://www.instagram.com/wil.craak
+// LA MATANZA_glitched
+
+s0.initVideo('https://media.giphy.com/media/dCvmOxdOPd8IFFycLM/giphy.mp4?cid=790b76113c2ecf01936aa6721b498f5efffc4cafb841b249&rid=giphy.mp4&ct=g')
+
+src(s0).modulatePixelate(voronoi(1,2)).modulateHue(src(s0).scale(1.01),1)
+  .layer(osc(4,0.5,2).mask(shape(4,0.5,0.001))).diff(s0).add(s0)
+
+
+.out()

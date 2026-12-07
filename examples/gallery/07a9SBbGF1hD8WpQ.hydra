@@ -1,0 +1,7 @@
+
+
+initCam()
+
+
+src(s0).colorama(0.8).color(4,0,7)
+out(o0)

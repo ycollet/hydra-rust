@@ -1,0 +1,11 @@
+//ANA G 
+s0 .initScreen()
+src(s0) 
+  .modulate(noise(1000000000,1,1)) 
+  .invert() 
+  .colorama(-0.001)
+  .saturate(-2) 
+  .scale(1.1)
+
+
+  .out(o0)

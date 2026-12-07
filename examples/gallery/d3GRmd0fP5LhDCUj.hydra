@@ -1,0 +1,2 @@
+//@HirotoshiUchida 
+noise(Math.PI).thresh().colorama([0,1].smooth().fast(1/10)).diff(src(o0).scale(.99)).luma().diff(src(o0).scale(1.01)).luma().out()

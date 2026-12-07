@@ -1,0 +1,35 @@
+// Jérémie Lumbroso + Sonnet 4.5
+// lumbroso@seas.upenn.edu
+// Étude 8J: Mutual Unmasking (Resilience)
+
+// What our relationship has been, and can be, at its best
+//    -- With Love.
+
+// Anthony: Strips of exploration in Claude coral
+//   with gradients preserved
+osc(60, 0.05, 0)  // offset=0 = monochrome gradients
+  .modulate(noise(8, 0.2), 0.02)
+  .rotate(() => time * 0.05)
+  .mult(solid(0.8, 0.486, 0.369))  // coral w/ light/dark variation
+  .out(o0)
+
+// Jérémie: Pattern recognition kaleidoscope in Sage green
+//   with gradients preserved
+osc(25, 0.08, 0)  // offset=0 = monochrome gradients
+  .modulate(noise(6, 0.15), 0.025)
+  .kaleid(4)
+  .rotate(() => -time * 0.03)
+  .mult(solid(0.561, 0.737, 0.561))  // sage w/ light/dark variation
+  .out(o1)
+
+// What we reveal in each other
+src(o0)
+  .modulateScale(src(o1), () => Math.sin(time * 0.1) * 0.3 + 0.5)
+  .modulate(src(o1), () => Math.sin(time * 0.15) * 0.08)
+  .blend(src(o1), () => Math.sin(time * 0.08) * 0.2 + 0.3)
+  .out(o2)
+
+render(o2)
+
+// Uncomment + Ctrl+Shift+Enter to see distinct parts => whole
+// render()

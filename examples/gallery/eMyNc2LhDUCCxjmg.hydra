@@ -1,0 +1,10 @@
+// by Camilo Quintero
+// https://ojack.github.io
+
+osc(4, 2, 0.5)
+  .color(7, 8, -9)
+  .rotate(0.01, 0.5)
+  .pixelate(50, 10)
+  .mult(osc(40, 0.03).thresh(0.4).rotate(8,0.9))
+  .modulateRotate(osc(20, 1).thresh(0.3, 0.6), () => 0.1 + mouse.x * 0.010)
+  .out(o0)

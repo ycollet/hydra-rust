@@ -1,0 +1,8 @@
+osc(30, 0.3, 0.5)
+	.modulateScale(osc(40, 0, 1.474)
+		.kaleid(5.807))
+	.repeat(2, 2.9)
+	.modulate(o0, 0.065)
+	.modulateKaleid(shape(5, 0.04, 1.265))
+	.saturate( () => Math.sin(time) * 10 )
+	.out(o0);

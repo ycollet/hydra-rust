@@ -1,0 +1,60 @@
+//Lemoussu Adeline
+//https://www.instagram.com/modiart.lab
+
+
+await loadScript("https://threejs.org/build/three.js")
+
+scene = new THREE.Scene()
+camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000)
+
+renderer = new THREE.WebGLRenderer()
+renderer.setSize(width, height)
+geometry = new THREE.BoxGeometry(window.innerWidth,1.5,1.5)
+material = new THREE.MeshBasicMaterial({
+	side: THREE.DoubleSide,
+	vertexColors: true
+})
+_color = new THREE.Color();
+normals = [];
+colors = [];
+vertices = [];
+size = 20;
+segments = 10;
+halfSize = size / 2;
+segmentSize = size / segments;
+
+// generate vertices, normals and color data for a simple grid geometry
+
+for (i = 0; i <= segments; i++) {
+	y = (i * segmentSize) - halfSize;
+	for (j = 0; j <= segments; j++) {
+		x = (j * segmentSize) - halfSize;
+		vertices.push(x, -y, 0);
+		normals.push(0, 0, 1);
+		r = (x / size) + 0.5;
+		g = (y / size) + 0.5;
+		_color.setRGB(r, g, 1, THREE.SRGBColorSpace);
+		colors.push(_color.r, _color.g, _color.b);
+	}
+
+}
+geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+cube = new THREE.Mesh(geometry, material);
+scene.add(cube)
+camera.position.z = 1.5
+
+// 'update' is a reserved function that will be run every time the main hydra rendering context is updated
+update = () => {
+	cube.rotation.x += 0.01;
+	cube.rotation.y += 0.01;
+	renderer.render(scene, camera);
+}
+
+s0.init({
+	src: renderer.domElement
+})
+
+src(s0)
+  .modulate(osc(25, 0.1, 0.5))
+  .add(noise(1,1,0).colorama())
+  .out()

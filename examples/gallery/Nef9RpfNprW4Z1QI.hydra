@@ -1,0 +1,14 @@
+//Mountains
+ 
+voronoi(30,.2)
+
+.mask(osc(100,.19,.1).rotate(12,.002))
+.color(.977,0,2)
+.blend(noise(4,.09).color(0,.321,1.9).scale(-1.209),.812991)
+.modulate(src(o0),.59111)
+.saturate(1.432)
+.out()
+
+
+
+speed = .09

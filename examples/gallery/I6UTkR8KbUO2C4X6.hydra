@@ -1,0 +1,9 @@
+fps = 60
+osc(10,0.2)
+  .color(1,2,4).saturate(2)
+  .pixelate(8)
+  .kaleid(4)
+  .repeat()
+  .rotate(0,0.2)
+  .diff(shape(10).scale(2.5).repeat(100,100).modulateScale(osc(-10)).rotate(0,-0.1))
+  .out()

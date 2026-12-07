@@ -1,0 +1,5 @@
+osc(60, 0.1, 0.8)
+  .add(osc(60, -0.1, 0.8))
+  .saturate()
+  .modulateScale(voronoi(5, 0.3, ()=>Math.sin(time)*10))
+  .out()

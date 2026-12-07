@@ -1,0 +1,16 @@
+noise(20).color(-1,1,6).colorama().pixelate(2000).out(); 
+
+s0.initVideo("https://ia600604.us.archive.org/28/items/1918465-uhd-3840-2160-24fps/1918465-uhd_3840_2160_24fps.mp4")
+src(s0).modulate(gradient()).add(shape(1,0.9)
+  .mult(osc(2,5.25,1))
+  .modulateRepeatX(osc(1), 124.5, ({time}) => Math.sin(time) * 5342)
+  .scale(3,0.4,0.6)). kaleid (4).diff (shape(4, 0.5, 0.3)
+  .scale(() => Math.sin(time) * 0.5 + 1)  // Cambios dinámicos de tamaño
+  .rotate(() => Math.sin(time * 0.2))  // Rotación dinámica
+  .color(0.1, 0.6, 0.9)
+  .modulateScale(osc(1), 0.2)  // Cambios de escala para simular profundidad
+  .rotate(() => time * 0.2)).out();
+
+
+
+

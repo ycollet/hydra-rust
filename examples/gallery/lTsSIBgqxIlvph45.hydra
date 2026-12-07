@@ -1,0 +1,27 @@
+//humo-poema 
+//@bellatenebrosa6
+
+ s0 .initCam ()
+src(o0) 
+.diff(shape(99).mult(osc().luma().kaleid(99)).scale(1/2,1))
+      .layer(src(s1).mask(src(s0).luma().saturate(1.21).mult(src(s0).luma(0.5, 0).rotate(0)).rotate(0)
+  .modulate(osc(Math.PI,.2,Math.PI/2).color(1,0).add(osc(Math.PI,.2).color(0,1)).brightness(-.5),.5)).shift())
+  .modulate(osc(2), 0.002)
+  .modulateScale(voronoi(10, .1), 0.01)
+  .modulateRotate(osc(5, .01), .001, .004)
+  .modulate(o0, 0.001)
+  .hue(0.010)
+.invert(-1)
+
+  .out(o0)
+
+                                                                                                                                               // todos los días golpean a mi puerta
+                                                                                                                                               //los nombres de los proyectos que abandoné
+                                                                                                                                               //y me disparan
+                                                                                                                                               //me ejecutan en la plaza pública de mi incosciente
+                                                                                                                                               //solo queda el humo saliendo de la pistola
+                                                                                                                                                //y mi cuerpo mecánicamente abre una hoja de word
+                                                                                                                                                //y escribe introducción
+                                                                                                                                                //y mi cuerpo responde a la llamada de mi jefe
+                                                                                                                                                //a las 3 de la mañana 
+                                                                                                                                                //a las 3 de la mañana

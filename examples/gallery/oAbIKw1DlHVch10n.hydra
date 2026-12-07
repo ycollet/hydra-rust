@@ -1,0 +1,3 @@
+s0.initVideo("https://media.giphy.com/media/3QMp8xhtsMY7MI8n2i/giphy.mp4")
+src(s0).modulate(noise(0),3.7).blend(shape(4),0.01).out(o0)
+// src(o0).modulateHue(src(s0).scale(4.01),270).layer(osc(1.2,3.5,3).mask(shape(0.7,0.002,0.01))).out(o0)

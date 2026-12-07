@@ -1,0 +1,25 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+// Crear una forma circular que se asemeje a una flor
+shape(100, 0.3, 0.5)
+  .color(1, 0.7, 0.5)
+  .modulate(
+    osc(10, 0.1, 0.8)
+      .modulate(noise(3, 0.5))
+      .rotate(({time}) => time % 360)
+      .kaleid(6)
+  )
+  .scale(() => (a.fft[0] * 1.5) + 0.5)
+  .out(o0)
+
+// Añadir un fondo dinámico que reaccione al sonido
+noise(3, 0.2)
+  .colorama(() => a.fft[1] * 2)
+  .scale(() => (a.fft[2] * 1.5) + 0.8)
+  .out(o1)
+
+// Mezclar las capas
+render(o0)
+

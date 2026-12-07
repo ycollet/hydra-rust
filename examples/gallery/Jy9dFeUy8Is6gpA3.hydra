@@ -1,0 +1,1 @@
+osc(10,0,1).invert([3,2].fast(10)).out(o0)

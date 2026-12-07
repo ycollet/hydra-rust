@@ -1,0 +1,11 @@
+//_luiszayas
+// la televisión es nutritiva
+// 20201202
+
+osc(15, 0.1, 0.33)
+  .colorama(0.05)
+  .kaleid([2,10].smooth(1))
+  .modulatePixelate(osc(1).add(noise(0.1, 0.1)))
+  .modulate(src(o0).add(noise(0.2)),()=>Math.sin(time*2)*0.02)
+  .blend(src(o0),0.75)
+  .out();

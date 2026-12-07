@@ -1,0 +1,7 @@
+
+ 
+ // RECORDARME NO PENSAR EN VOS // 
+// BY:  tercer.mundistx //
+
+
+solid(23).add(noise(6.5), -9).diff(voronoi(2.5), 66).kaleid().kaleid().colorama(2.2, 5).kaleid().kaleid().diff(osc(1,2,3)).out()

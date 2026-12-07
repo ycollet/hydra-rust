@@ -1,0 +1,53 @@
+a.setBins(6)   //era 6
+s2.initVideo("https://upload.wikimedia.org/wikipedia/commons/b/b0/Mexico_City_Cycling.webm")
+
+p1 = new P5()
+textArray =textArray = ["BUON", "COMPLEANNO", "ROSARIO", "SUPERSTAR" 
+                        ]//["OgGITANI", "SERGIO", "FOLK MUSIC", "POESIA"]
+
+p1.draw = () => {
+ if (p1.mouseIsPressed){
+ p1.fill(p1.random(255),0,0);
+ } else {
+  p1.fill(0,0,p1.random(255));
+  }
+  p1.clear()
+  index = Math.floor(time%textArray.length)
+  p1.textSize(250)
+  p1.stroke(p1.random(0),p1.random(0),p1.random(0));
+  p1.strokeWeight(7.5)
+  p1.textFont("Sigmar One");
+  
+
+  p1.text(textArray[index],p1.mouseX,p1.mouseY)
+}
+s1.init({src: p1.canvas})
+osc(11,0.5,1.5)
+
+.diff(src(s2).scale(()=>1-cos(time/4)/200), .4)
+.modulateScale(src(s1).scale(()=>1+sin(time/4)/200), .8)
+.modulateRotate(noise(5),0,  .0003)
+//.rotate(()=>Math.sin(time(time/22)),.0003)//(noise(frameCount*.0051)*width, noise(frameCount*.005)*height)
+.blend(src(s1),.19)
+
+
+. modulate((s0),1)//.color(1,0,1)//.colorama(1)
+.modulate(noise(2),()=>a.fft[2].colorama(1.13))
+ .modulate (noise(3),()=>a.fft[10]) 
+.layer((s1),.5)
+//.modulate(src(s0),1).modulate(src(s1),1).rotate(Math.PI/2) //.diff(osc(60,0.08)
+//.modulate(noise(2),()=>a.fft[2]*5).colorama(1)
+ //.modulate (noise(1),()=>a.fft[1]) 
+   //.modulate(shape(6,1,0.05))
+  //  .mult(shape(1,1,0.05))
+//.scale(0.5,0.5)
+//.color(0.5,.2,0.9)
+//.repeat(2,2)
+//.modulateScale(osc(3,0.5),-0.6)
+
+//.thresh(.1).luma(.5)
+//.scale(0.9)
+//.repeat(2, 2, () => Math.sin(time), () => Math.sin(time/2))
+//.modulate(src(s1).layer(s1))
+.out()
+

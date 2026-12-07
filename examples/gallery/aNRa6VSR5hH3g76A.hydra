@@ -1,0 +1,14 @@
+
+
+
+
+osc(20,0.1,8.2).rotate(10,0.3).kaleid([1,1,1,1,1]).out(o0)
+shape(3).diff(o0).pixelate(7,7).out(o1)
+shape(2).rotate(7).add(shape(2).rotate(-7)).add(o0).out(o2)
+
+osc(10,0.3).modulateHue(o2,50).out(o3)
+
+render()
+
+
+

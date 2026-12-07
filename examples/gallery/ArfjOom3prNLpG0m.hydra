@@ -1,0 +1,18 @@
+//alaina
+//@303f10
+//triforce
+speed=-.34
+shape(3,.25).rotate(1.05).scrollY(0.151,0)
+.add(shape(3,.25).rotate(1.05).scrollY(-.23,0).scrollX(.22)
+.add(shape(3,.25).rotate(1.05).scrollY(-.23,0).scrollX(-.217)))
+.color(.5,.45,0)
+  //.modulateKaleid(osc(-.82,-.27).scale(1.26))
+.brightness(.224)
+.blend(osc(.0025,.97)).contrast(1.99)
+//.add(src(o0),.03)
+.rotate(.3,.3).repeat(.92,1.2)
+.modulateScrollX(osc(2,.3),2).invert(-1.22)
+.mult(src(o0),.952)
+.scrollX(-.012)
+.scale(()=>Math.tan(time/(time*3.14))*2.65)
+  .out()

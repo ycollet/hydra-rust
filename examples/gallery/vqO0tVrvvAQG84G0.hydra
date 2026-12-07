@@ -1,0 +1,35 @@
+
+ 
+// Ivan Damian
+
+a.show()
+
+pb.setName("Ivan")
+
+s0.initCam()
+
+s1.initScreen()
+
+s2.initVideo("https://media.giphy.com/media/uk3kYRDxfwQO4/giphy.mp4")
+
+a.setBins(10)
+
+a.setSmooth(0.9)
+
+a.setScale(5)
+
+a.setCutoff(0.4)
+
+osc(() => a.fft[0]*20,1,9).out()
+
+osc(() => mouse.x,0.5,()=>mouse.y/4).out()
+
+noise(2,0.5).modulate(voronoi(),()=>mouse.x/4).out()
+
+src(s0).modulate(voronoi(20).colorama([1,2,3,2]).add(noise(4))).out()
+
+src(s1).colorama(.009).kaleid(3).rotate(4,2).out()
+
+src(s2).colorama(.002).kaleid(3).rotate(3,.90).out()
+
+hush()

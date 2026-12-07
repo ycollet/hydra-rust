@@ -1,0 +1,22 @@
+// mardi gras
+// montee
+
+sq = (color, shift) => osc(100)
+  .add(osc(1, 3))
+  .modulateScale(osc(5, 1).rotate(1))
+  .scrollY(.5, -.2)
+  .thresh(.99, .1)
+  .invert()
+  .color(.2, .3, color)
+  .mask(osc(10, -.1, shift * 20).rotate(4.1).thresh(.8, .1))
+  .scrollX(() => (mouse.x - 500) / 1000)
+  .scrollY(osc(1), 0.7)
+
+sq(.8, 0)
+  .add(sq(.4, 100).scrollY(.2, -1))
+  .add(sq(.3, 100).scrollY(0, -1))
+  .add(sq(.1, 10).scrollY(.4))
+  .colorama(3)
+  .out(o0)
+
+render(o0)

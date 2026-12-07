@@ -1,0 +1,13 @@
+function func(name0,name1,a,b,c,d,e){
+  func0=(a)=>name0(time/a);
+  func1=(e)=>name1(time%e);
+  func2=(a,b,c,d,e)=>func0(a)**b>c?d:-func1(e);
+  return func2(a,b,c,d,e);
+}
+function cosin(){
+  return "pow(sin(st.x),cos(st.y))";
+}
+function colour(){
+  return "tan(st.y/st.x)";
+}
+osc(1,cosin(),colour()).contrast(()=>func(Math.sin,Math.tan,10,10,1,2,2)).blend(o0,9/10).out()

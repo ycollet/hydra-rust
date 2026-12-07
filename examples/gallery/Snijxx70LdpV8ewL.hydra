@@ -1,0 +1,15 @@
+(async() => {
+    osc(47.248, 0.1, 1.746)
+	.kaleid(0.1)
+	.rotate(0.1)
+	.rotate(0.1, 0.1)
+	.scrollX(0.1, 0.1)
+	.blend(o0, 0.1)
+	.modulateHue(o0, 0.1)
+	.saturate(1.853)
+	.contrast(0.712)
+	.scale(2)
+	 .layer(osc(30,0.1,2).mask(shape(4)))
+	.out()
+
+})().catch(err=>log(err.message,"log-error"))

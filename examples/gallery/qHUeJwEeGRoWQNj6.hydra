@@ -1,0 +1,2 @@
+osc(10,0.1,2).modulateKaleid(osc(16).kaleid(999),1)
+  .out(o0)

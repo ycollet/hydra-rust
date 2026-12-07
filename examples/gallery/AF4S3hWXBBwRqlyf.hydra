@@ -1,0 +1,5 @@
+//wwwksr
+s0.initImage("https://pbs.twimg.com/media/ExRkG93WUAM0kuO?format=jpg&name=large")
+src(s0).out()
+src(s0).kaleid(20).scale(0.15).rotate(0.95,1,1).hue(0.9)
+.out(o0)

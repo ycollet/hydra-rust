@@ -1,0 +1,6 @@
+
+
+
+shape(3,0.02,0.3).scale(1.2).add(src(o1),0.88).repeat().modulate(osc(20, 0.02)).out(o1)
+
+render(o1)

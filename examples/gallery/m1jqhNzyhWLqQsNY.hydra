@@ -1,0 +1,14 @@
+// pmc03@verizon.net, 2026-02-16
+
+noise(2,0.1)  							//scale, offset
+	.color( ()=>Math.sin(time * 0.25), ()=>Math.sin(time *0.5), ()=>Math.sin(time * 0.75) )
+	.rotate(30,-0.5)					//angle and speed
+	.colorama(5)						//amount (def=0.005)
+	.modulateScale(src(o1),0.25,10)		//multiple, offset
+	//.pixelate(999)
+	.saturate(1.1)
+	.blend(src(o1),0.8)					//amount. calm some flickering by blending on self
+	.blend(src(o1),0.4)					//each of 3 blends layers on top
+.out(o1)
+
+render(o1)

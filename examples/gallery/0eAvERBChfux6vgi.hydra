@@ -1,0 +1,2 @@
+osc(2800,0.1,2)
+  .modulate(osc(16,0.25,2)).rotate(1.54).out(o0)

@@ -1,0 +1,19 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+a.setBins(6)
+a.setSmooth(0.8)
+
+osc(
+  () => 8 + a.fft[0] * 30,
+  0.03,
+  0
+)
+.kaleid(() => 2 + Math.floor(a.fft[1] * 6))
+.pixelate(
+  () => 30 + a.fft[2] * 100,
+  () => 30 + a.fft[3] * 100
+)
+.thresh(0.5)
+.contrast(5)
+.out()

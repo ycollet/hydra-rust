@@ -1,0 +1,18 @@
+//flor de fuego
+solid()
+.layer(
+shape(4,1,0))
+.diff(src(o0).scale(0.9999))
+.repeat(1,1.008)
+.blend(src(o0),0.5)
+.add(src(o0).scrollY(-0.001),0.3)
+.modulate(voronoi(50,1,10).thresh(),0.001)
+.modulate(noise(2,0).thresh(),0.003)
+.luma(0.5)
+.modulate(o0,0.003)
+.color(1,0.4,0)
+.saturate([0.6,1].smooth().fast(0.1))
+.blend(src(o0).scrollY(0.001),0.2)
+.modulateScale(osc(10,0.1).thresh(0.1,0.5),0.005)
+.scrollY(-0.001)
+.out()

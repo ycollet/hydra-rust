@@ -1,0 +1,12 @@
+setResolution(1600,900);
+mozaic = (rate) => shape(2, 0, 1)
+        .repeatY(rate)
+        .modulatePixelate(src(o0)
+                .repeat(10, 10)
+                .hue(() => time)
+                .shift(() => time, () => time));
+gradient(1)
+        .pixelate()
+        .blend(mozaic(1))
+        .out();
+screencap();

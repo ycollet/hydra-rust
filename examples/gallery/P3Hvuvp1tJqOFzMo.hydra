@@ -1,0 +1,8 @@
+// port
+// by Vladislav Bykov
+// https://yetbykov.netlify.app/
+osc(1,25,65)
+  .colorama(0.01)
+  .scale(0.01)
+  .out(o0) 
+

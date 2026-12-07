@@ -1,0 +1,17 @@
+a.show()
+a.setBins(8)  
+a.setSmooth(0.7)  
+
+osc(107, 0, () => 0.7 + a.fft[0]*0.5)
+  .color(1, 0, 1)
+  .rotate(0, () => -0.08 + a.fft[1]*0.3)  
+  .scale(() => 1 + a.fft[0]*0.3) 
+  .modulateRotate(o1, () => 0.4 + a.fft[2]*0.6)
+  .out(o0)
+
+
+osc(33, () => 0.05 + a.fft[3]*0.2)  
+  .rotate(2, () => 0.8 + a.fft[1]*2)  
+  .modulateRotate(o0, () => a.fft[0]*3) 
+  .brightness(() => 0.8 + a.fft[4]*0.4)
+  .out(o1)

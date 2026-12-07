@@ -1,0 +1,5 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(200, 0.1).kaleid(3).rotate(Math.PI/2).posterize(2, 1).brightness(0.3).mask(shape(3)).scale(3.2).kaleid(8).out()

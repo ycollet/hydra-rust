@@ -1,0 +1,10 @@
+// by Olivia Jack
+// @_ojack_
+
+osc(26, 0.014, 21.1)
+	.kaleid(3)
+	.color(1.83,0.91,0.19)
+	.rotate(6, 1.1)
+	.modulate(o0, () => mouse.x * 0.0003)
+	.scale(1.01)
+  	.out(o0)

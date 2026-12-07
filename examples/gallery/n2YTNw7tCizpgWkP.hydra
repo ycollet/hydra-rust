@@ -1,0 +1,5 @@
+// feedback
+src(o0)
+	.modulate(noise(2.883), 0.002)
+	.blend(shape(1.21), 0.015)
+	.out(o0);

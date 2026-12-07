@@ -1,0 +1,4 @@
+
+
+osc(Math.PI*0.903*23, 0.01, 0.08).hue(0.08).rotate(0.83).diff(osc(0.37,0.962,0.7)).modulate(noise(2.2,0.04)).luma(0.26,0.23).add(osc(10,0.01,0.7777),-1).pixelate(700,550).out()
+

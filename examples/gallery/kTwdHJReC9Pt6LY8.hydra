@@ -1,0 +1,42 @@
+vel = [1,3].ease("easeInOutCubic")
+speed = 0.2
+solid()
+.diff(shape(4).scale(0.1
+
+,vel,0.2).rotate(1,1))
+.diff(shape(4).scale(0.2,0.2,vel).rotate(1,1).scrollY(0.2,0.1).scrollX(0.2,0.1))
+
+.diff(shape(4).scale(1.2,2,1).scrollY(0.2,0.3)
+      .mask(osc(80))
+     )
+.modulateScale(osc(10,0.01))
+.diff(osc(10,0.1).rotate())
+
+
+.diff(o0)
+.diff(shape(99).color(1,1,10))
+//.rotate(1,0.1)
+
+//.scrollX(0.2)
+.color(1,0,0).sub(noise(3,0.11).modulate(osc(30)).rotate().modulate(osc(2)))
+
+  .diff(shape(99).diff(osc(10,0.1).rotate()).scale(2).color(1,1,10).modulateScale(osc(10,0.1).scale(0.6))).modulateRotate(osc(10,0.1)).scale(0.6)
+  .color(0.8,0.6,0.9).color(0.9,0.9,0.6).color(0.9,0.9,0.1)
+.diff(osc(10,0.1).rotate()).modulateScale(osc(10,0.1)).add(shape(4,0.3,0.1).diff(osc(14,0.1).rotate()).rotate(90).rotate().scrollX(1,0.1,1))
+.modulate(osc(10,0.1))
+
+
+
+
+
+
+
+
+.mask(shape(4).scale(1.8).scrollX(0.2).scrollY(0.2).scrollX(0.2,0.2))
+.layer(osc(20).mask(shape([3,4].smooth()).scrollX(-0.2,-0.2).scrollY(-0.3)                 ))
+
+.diff(noise([3,4,5],5).color(0.2,0,0).modulate(o0,2).modulateScale(noise(0.2)))
+.color(1.1,0.8,1.1)
+.diff(osc(10,0.1).rotate(90))
+
+.out()

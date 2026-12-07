@@ -1,0 +1,19 @@
+osc(5.636, -0.21)
+	.diff(voronoi(1.589)
+		.mult(gradient(-7.793)
+			.luma(0.859)))
+	.luma(0.215)
+	.add(shape(7, 0.784)
+		.mult(voronoi(8.507, 1.994)
+			.blend(o0)
+			.diff(gradient(0.624))
+			.modulate(voronoi())))
+	.scrollX(0.125)
+	.blend(o0)
+	.out(6.204);
+noise(scale = 16.429, offset = 0.1);
+gradient()
+	.colorama([-1, 0.065].fast(0.044)
+		.smooth())
+	.out();
+kaleid(6);

@@ -1,0 +1,33 @@
+// by @laguirrepop
+ar = (window.innerHeight / window.innerWidth)
+sides = 200
+offset = 0.8
+tr = 0.18
+speed = 2.5
+planet = () => shape(sides,0.3,0.01)
+  .scale(1,ar)
+comet = () => shape(sides,0.02,0.02)
+  .scale(1,ar)
+  .color(1,0,0)
+  .scrollX(()=>Math.sin(time*speed)*tr*ar)
+    .scrollY(()=>-Math.cos(offset+time*speed)*tr)
+  .add(o1,0.9)
+  .hue(-0.015)
+  .color(1,0,1)
+comet()
+  .out(o1)
+solid(0.03,0,0.01)
+  .add(planet().color(0,0.4,0.5),1)
+  .mult(comet().color(-1,-1,-1).thresh(0.9),1)
+  .add(comet(),1)
+  .layer(solid(0,0.4,0.5).mask(planet().mult(
+    shape(4,0.3,0)
+      .scrollX(0.17)
+      .rotate(-0.85)
+      .scale(1,ar)
+  )))
+  .mult(osc(10,0.1,1),0.3)
+  .add(o0,0.2)
+  .scale(1.01)
+  .add(noise(2000,2),0.021)
+  .out(o0)

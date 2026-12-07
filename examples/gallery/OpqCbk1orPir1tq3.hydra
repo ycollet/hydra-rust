@@ -1,0 +1,23 @@
+
+ 
+ //Ángel Jara
+
+x = 0
+
+update = () =>{
+x= Math.floor(Math.random()*1000);  
+  y = x % 60;
+  switch(y)
+  {
+    case 0:
+    osc(10).modulate(o0).out()
+    break
+    
+        case 20:
+    osc(15,0.3,3).modulate(o0).out()
+    break
+    
+            case 30:
+    osc(25).modulate(o0).out()
+    break
+  }}

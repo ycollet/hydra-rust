@@ -1,0 +1,4 @@
+
+//BREKE
+noise(100,0.2).kaleid(2).thresh(.5).diff(shape(4,0.1),0.01).color(1,0,0).rotate([1.7,0,3],0.5)
+.out()

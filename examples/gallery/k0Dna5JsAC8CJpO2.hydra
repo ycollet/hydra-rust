@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//corrupted screensaver
+//by Ritchse
+//instagram.com/ritchse
+ 
+visual_1=()=> voronoi(350,0.15).add(osc(20,0.9,5.0)).mult(shape(5))
+visual_2=()=> noise(30,0.5,5) .add(voronoi(20,20,50)).out()
+
+visual_1().out()
+//visual_2().out()
+
+
+
+

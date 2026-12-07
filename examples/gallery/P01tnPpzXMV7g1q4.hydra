@@ -1,0 +1,1 @@
+osc(10,0.2,0.4).add(gradient(67,10)).out()

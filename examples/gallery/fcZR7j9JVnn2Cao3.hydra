@@ -1,0 +1,76 @@
+await loadScript("https://nodegl.glitch.me/function-list.js");
+
+function setloop(speed0, speed1, speed2, speed3, ms) {
+	let count = 0;
+	let sf = [speed0, speed1, speed2, speed3];
+	let o = [o0, o1, o2, o3];
+	const countUp = () => {
+		count++;
+	};
+	const intervalId = setInterval(() => {
+		countUp();
+		for (let i = 0; i < o.length; i++) {
+			if (count % o.length == i) {
+				speed = sf[i];
+				render(o[i]);
+			}
+		}
+	}, ms);
+}
+setloop(2, 1 / 4, 1 / 2, 4, 1000);
+osc(10)
+	.modulateRotate(gradient()
+		.colorama(.01), glslAxis("st.x/10.0"), glslAxis("st.y/10.0"))
+	.modulateRepeat(gradient()
+		.colorama(.01)
+		.modulateScrollX(gradient()
+			.colorama(.01), glslAxis("st.x/5.0"))
+		.modulateScrollY(gradient()
+			.colorama(.01), glslAxis("st.y/5.0")), glslAxis("st.x/5.0"), glslAxis("st.y/5.0"))
+	.modulatePixelate(gradient()
+		.colorama(.01), glslAxis("st.x/2.0"), glslAxis("st.y/2.0"))
+	.modulateScale(gradient()
+		.colorama(.01), glslAxis("st.x/2.0"), glslAxis("st.y/2.0"))
+	.out();
+osc(10)
+	.modulateRepeat(gradient()
+		.colorama(.01)
+		.modulateScrollX(gradient()
+			.colorama(.01), glslAxis("st.x/5.0"))
+		.modulateScrollY(gradient()
+			.colorama(.01), glslAxis("st.y/5.0")), glslAxis("st.x/5.0"), glslAxis("st.y/5.0"))
+	.modulatePixelate(gradient()
+		.colorama(.01), glslAxis("st.x/2.0"), glslAxis("st.y/2.0"))
+	.modulateScale(gradient()
+		.colorama(.01), glslAxis("st.x/2.0"), glslAxis("st.y/2.0"))
+	.modulateRotate(gradient()
+		.colorama(.01), glslAxis("st.x/10.0"), glslAxis("st.y/10.0"))
+	.out(o1);
+osc(10)
+	.modulatePixelate(gradient()
+		.colorama(.01), glslAxis("st.x/2.0"), glslAxis("st.y/2.0"))
+	.modulateScale(gradient()
+		.colorama(.01), glslAxis("st.x/2.0"), glslAxis("st.y/2.0"))
+	.modulateRotate(gradient()
+		.colorama(.01), glslAxis("st.x/10.0"), glslAxis("st.y/10.0"))
+	.modulateRepeat(gradient()
+		.colorama(.01)
+		.modulateScrollX(gradient()
+			.colorama(.01), glslAxis("st.x/5.0"))
+		.modulateScrollY(gradient()
+			.colorama(.01), glslAxis("st.y/5.0")), glslAxis("st.x/5.0"), glslAxis("st.y/5.0"))
+	.out(o2);
+osc(10)
+	.modulateScale(gradient()
+		.colorama(.01), glslAxis("st.x/2.0"), glslAxis("st.y/2.0"))
+	.modulateRotate(gradient()
+		.colorama(.01), glslAxis("st.x/10.0"), glslAxis("st.y/10.0"))
+	.modulateRepeat(gradient()
+		.colorama(.01)
+		.modulateScrollX(gradient()
+			.colorama(.01), glslAxis("st.x/5.0"))
+		.modulateScrollY(gradient()
+			.colorama(.01), glslAxis("st.y/5.0")), glslAxis("st.x/5.0"), glslAxis("st.y/5.0"))
+	.modulatePixelate(gradient()
+		.colorama(.01), glslAxis("st.x/2.0"), glslAxis("st.y/2.0"))
+	.out(o3);

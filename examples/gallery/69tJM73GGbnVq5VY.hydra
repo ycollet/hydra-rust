@@ -1,0 +1,23 @@
+// disco geometry by Claro Fix in Portland, Oregon
+// https://www.instagram.com/chaos_quantumfly/
+
+setResolution(innerWidth*2, innerHeight*2);
+const slower = 1;
+
+// base layer of red triangle grid
+shape(3).rotate($=>Math.abs(Math.abs(0.33*Math.tan(time/(5*slower))))).repeat(3,3).out(o3)
+
+// moving circle
+gradient(1).sub(gradient(1).color(1,$=>Math.sin(time/slower),0)).add(shape([4, 6,99].fast(1/4)).scrollX($=>innerWidth * (Math.tan(time/(5000*slower) -  (2 * Math.sin(time/13000*slower))))).scrollY($=>innerHeight * Math.tan(time/(7000 * slower)) + 10 * Math.cos(time/13000*slower))).out(o2)
+
+// magnifyer
+src(o2).scale($ => Math.pow(2,Math.sin(time/slower))).out(o1)
+
+
+src(o3).color($ => 0.5 + 0.5*Math.sin(time/3*slower),
+              $ => 0.25 * Math.abs(Math.sin((time/3*slower)+(Math.PI/4))),
+              $ => 0.25 * Math.abs(Math.sin((time/3*slower)+(3*Math.PI/4)))
+              )
+  .saturate(1).mult(
+	src(o2).mask(o3)
+  ).blend(src(o1).colorama().saturate(),0.05).saturate().contrast().saturate().out()

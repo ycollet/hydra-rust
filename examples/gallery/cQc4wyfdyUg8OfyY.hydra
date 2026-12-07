@@ -1,0 +1,30 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+shape(999, .1, .1)
+	.scroll(
+		() => -mouse.x / width,
+		() => -mouse.y / height)
+	.repeat(18, 9)
+	.modulate(noise(100)
+		.hue(() => time))
+
+	.sub(shape(2, .2)
+
+		.diff(shape(2, .15))
+		.modulate(osc(4, .5))
+		.repeat(2)
+		.modulate(voronoi(11, .4, 3))
+		.scale(.12)
+		.sub(osc(8, .5, 2))
+		.sub(src(o1))
+		.mult(noise(.6, .2)))
+	.saturate(.7)
+	.out()
+
+shape(2, .3, .9)
+	.diff(shape(2.3, .2, .2))
+	.modulate(osc(14, .1)
+		.modulate(noise(2)))
+	.out(o1)
+
+fps = 17
+speed = .8

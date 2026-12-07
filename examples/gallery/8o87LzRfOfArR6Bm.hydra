@@ -1,0 +1,3 @@
+s0.initVideo("https://ak.picdn.net/shutterstock/videos/1023922945/preview/stock-footage-the-shower-turns-on-the-water-flows-to-the-camera.webm")
+s1.initImage("https://live.staticflickr.com/7172/6514664985_8bf6c67966_b.jpg")
+src(s0).modulate(s1,0.35).scrollY(0.895).scale(0.95,0.95).out()

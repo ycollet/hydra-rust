@@ -1,0 +1,26 @@
+a.show()
+bpm=120
+speed=0.2
+
+joe=()=>a.fft[0]+1
+idk=()=>a.fft[0.2]
+a.setSmooth(0.8)
+
+a.setSmooth(0.8)
+osc().modulate(noise(3),()=>a.fft[0]).out(o0)
+
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/9/98/Luigi_Mangione.jpg")
+s1.initImage("https://upload.wikimedia.org/wikipedia/commons/0/05/Mario_Series_Logo.svg")
+
+src(s1)
+	.rotate(2,2)
+	.modulate(shape(3).rotate(3))
+	.rotate(1,idk)
+	.repeat(2,2)
+	.modulate(o1)
+	.brightness(.5)
+	.sub(s0).scale(joe)
+ .out(o0)
+
+render(o0)
+

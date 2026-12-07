@@ -1,0 +1,59 @@
+// art.ellelm.com
+// @elle.f.l
+// made for music <3
+
+bpm = 70
+
+const now = time
+
+a.setSmooth(0.8)
+
+osc(10, 0, () => 0.3 + a.fft[1] * 0.1)
+	.hue(() => Math.sin(time / 10))
+	.scrollX(() => Math.sin(time / 8) * 2)
+	.kaleid(40)
+	// 	.rotate(() => Math.sin(time / 2) * Math.PI / 2)
+	.out(o3)
+
+src(o3)
+	.add(src(o0)
+		.scrollX(0.5)
+		.scale(1.1), () => a.fft[2] *
+		0.5 +
+		0.01)
+	.blend(src(o1)
+		.scale(1 / 1.1))
+	.modulateScale(src(o0), () => 0)
+	// 	.brightness(() => -a.fft[2] *
+	// 		0.5 +
+	// 		0.01)
+	// 	.scrollY(0, 1)
+	// 	.modulateRotate(src(o0), () => a.fft[2] * Math.sin(time / 2) * 0.5 + 0.1)
+	.modulateHue(src(o0), () => Math.sin(time / 4) * 10 + 0.1)
+	.kaleid(2)
+	.scrollX(0, 0.1)
+	.contrast(() => a.fft[3] + 1)
+	.out(o0)
+
+src(o0)
+	.modulateScale(gradient()
+		.color(0, () => 1 + Math.sin(time) / 10, 0)
+		.rotate(() => time / 4), () => Math.sin(time / 10) * 4 - 5)
+	// 	.scale(1.5)
+	.out(o1)
+
+render(o1)
+
+// src(s0).out(o1)
+
+// osc(10, 0.3, () => 0.8 + a.vol / 100).modulate(src(s0), 3).out(o2)
+
+// src(o2)
+// 	.blend(src(s0).scale(1.1), () => a.vol / 100 * 2 + 0.9)
+// 	.add(src(o2).scale(1.1), () => a.vol / 100 + 0.05)
+// 	.modulateScale(src(o2), () => a.fft[0] + 0.1)
+// 	.modulateRotate(src(o2), () => a.fft[2] * Math.sin(time / 2) * 0.5 + 0.1)
+// 	.modulateHue(src(o2), () => Math.sin(time / 4) * 10 + 0.1)
+// 	.out(o3)
+
+// render(o0)

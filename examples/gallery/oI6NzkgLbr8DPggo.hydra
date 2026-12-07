@@ -1,0 +1,11 @@
+voronoi(100,1,7).color(.1,13,7).brightness(0.105).modulateRepeatX(osc(100),15).out(o0)
+
+
+
+
+
+// 						BUONANOTTE!
+//						(sei mai stato sveglio?)
+
+
+

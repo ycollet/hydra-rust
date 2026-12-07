@@ -1,0 +1,17 @@
+//PRIDE
+var summer = osc(107,0,() => (a.fft[0]*2)).rotate(0, -0.08).modulateRotate(noise(7,1),() => (a.fft[0]*2)).kaleid(11).colorama(0.5)
+elTexto = "PRIDE"
+p5 = new P5()
+p5.hide()
+s0.init({src:p5.canvas})
+solid().diff(summer).add(src(s0).modulateScale(src(s0).modulate(osc())))
+.scale([1,1.05].smooth())
+.modulate(src(o0).scale([1,1.2].smooth())).out()
+
+p5.draw = () => {
+p5.background(0,0,0);
+p5.textAlign(p5.CENTER)
+p5.textSize(300);
+p5.fill();
+p5.text(elTexto,p5.width/2,(p5.height/2)+85);
+}

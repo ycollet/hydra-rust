@@ -1,0 +1,27 @@
+// s0.initCam()
+// osc(10, 0, () => a.fft[0]*4)
+//   .out()
+// src(s0).color(-1, 1).out()
+
+// // default
+// voronoi(25,0,0)
+//   .modulateScrollX(osc(10, 0, () => a.fft[0]),0.5,0)
+//   .out(o0)
+
+
+// Voronoi that reacts with sounds
+// voronoi(10,1,() => a.fft[0])
+//   .modulatePixelate(noise(20,0.5),20)
+//   .out(o0)
+
+
+// morphing grid
+shape(4,0.9)
+  .mult(osc(4,0.25,1))
+  .modulateRepeatY(osc(1), 5.0, ({time}) => Math.sin(time) * 10)
+//   .modulateRepeatY(osc(10), 5.0, ({time}) => Math.sin(time) * 5)
+  .scale(1,0.5,0.05)
+  .out(o0)
+// src(s0).color(-1,1).out()
+
+

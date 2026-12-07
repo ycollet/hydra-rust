@@ -1,0 +1,9 @@
+//@vaglib
+
+s0.initCam()
+
+
+src(s0).rotate(7).pixelate(700,90).scale(( ({time}) => time%360, ({time}) => Math.sin(time*0.1)*0.05 )).invert(1) .kaleid(0.01) .modulate(noise(7,0.5).posterize(7))
+ 
+  .out()
+

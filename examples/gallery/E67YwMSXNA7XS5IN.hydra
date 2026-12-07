@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+noise([5, 0.5,20,2],[3,0.5,0.1,1]).rotate(0, 0.2).color([2,2]).colorama([0.1,0.02,0.07]).out()

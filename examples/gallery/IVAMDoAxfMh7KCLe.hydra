@@ -1,0 +1,17 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initImage("https://64.media.tumblr.com/2a902d980df65f3f50851ebdd99d91b5/80ac118dcf4ff1da-47/s1280x1920/c1e4daecf3a3b0c219e60fcf517a4d7a255b9729.pnj")
+
+//s0.initImage("https://64.media.tumblr.com/0c3d9d4584f4ddf9b0b578c52ecf4171/30d35e935787a606-b0/s1280x1920/34894b4369c37478e6db716e158366e25b54a5bf.pnj")
+src(s0)
+.modulateScale(osc(1.50),2.5,0)
+.modulateRotate(noise(1.0),-0.5,0)
+.blend(
+osc(5).add(noise(1500, 2)).color(0, 0, 3).kaleid(9.39).colorama(0.4),79 )
+.scale(1.3,0.2,.3)
+//.invert(3).luma(.3333).saturate(55)
+  .out()
+
+
+
+
+

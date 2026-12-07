@@ -480,7 +480,9 @@ The gallery uses your current language mode for `.hydra` files.
 Files ending in `.js` or `.mjs` select JavaScript mode.
 Choose **Refresh** after adding scripts, or **Choose folder** to browse another gallery.
 The default directory is `examples/gallery`.
-Downloaded community scripts stay outside Git and are not bundled with the executable.
+The repository includes community scripts and metadata, but the executable does not embed them.
+Their original licenses remain separate from the project's license.
+See [gallery notices](examples/gallery/README.md) before reusing scripts.
 
 ```bash
 python3 scripts/fetch_corpus.py
@@ -1699,10 +1701,10 @@ directory of `.hydra` files and evaluates each one directly through
 sketches check in seconds. It buckets failures by cause (missing function,
 syntax error, etc.) and writes the full per-file failure list to JSON.
 
-The sketches themselves are **not** part of this repository (they're
-third-party, user-submitted, CC BY-NC-SA-licensed content — see
-`examples/gallery/` in `.gitignore`). Fetch a fresh copy of the public
-[hydra-synth](https://hydra.ojack.xyz/) sketch database instead:
+The repository includes third-party sketches in `examples/gallery`.
+Preserve their original author and license notices.
+See [gallery notices](examples/gallery/README.md) for provenance and licensing guidance.
+Refresh the gallery from the public [Hydra sketch database](https://api.hydrasynth.xyz/sketches):
 
 ```bash
 python3 scripts/fetch_corpus.py          # downloads into ./examples/gallery
@@ -1719,6 +1721,7 @@ cargo run --release --features webcam,audio,image_url,midi,osc,video,stream --ex
 This prints an ok/failed count and the top failure buckets, and writes
 `check_corpus_failures.json` (path, error message per failing file) for
 deeper digging.
+The tracked `examples/sketches_failures.json` contains a historical report with original `sketches/` paths.
 
 ### Known-broken sketches: buffers beyond `o0`-`o3`
 

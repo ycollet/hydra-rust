@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+//osc().out()
+//hush()
+
+//solid().out()//0,0,0>RGB
+osc(7,7,7).hue(()=>time/20).modulate(shape(8),1).repeat(3,3).out()
+
+

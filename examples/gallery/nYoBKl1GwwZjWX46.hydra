@@ -1,0 +1,24 @@
+//e_e //eerie_ear //@sebzabs
+//
+s=()=>
+shape(300,0.5,0.5)
+.colorama([0.03,0.04].smooth(0.9)).saturate(0.15)
+.modulateScale(osc(2).mult(osc(6).rotate(1.57)))
+.diff(shape(300,0.08,0.1))
+.modulateScale(osc(4.5).mult(osc(4).rotate(1.57)))
+.diff(shape(300,0.08,0.6))
+.modulateScale(osc(0.125,0.05).add(noise(1,-0.25).rotate(1.57)))
+//
+s()
+.mult(s().invert().scale([0.3,0.2,0.6,0.8].smooth(0.99).fast(0.15)))
+.mult(s().scale([0.3,0.2,0.5,0.9].smooth(0.99).fast(0.16)))
+.add(s().scale([0.3,0.2,0.6,0.8].smooth(0.99).fast(0.25)))
+.rotate(()=>time/8)
+.posterize(14,16)
+// .contrast(1.4)
+.saturate(164)
+.mult(solid(),0.6)
+.scale(0.7)
+.out()
+//
+speed = 0.25

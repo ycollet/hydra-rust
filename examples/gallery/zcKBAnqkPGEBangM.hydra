@@ -1,0 +1,60 @@
+/*
+︵˚ɞ・ethereal data circuits tutorial・ʚ˚︵
+image file in infinite mutability and transformation, pixel is a elastic space of light
+<- algorithmic time-space match of @aster1ai @lilcode_ under the flux of @hypereikon ->
+‿︵‿︵ʚ˚̣̣̣ɞ・❉・ʚ˚̣̣̣ɞ︵‿︵‿
+santiago, chile <2022>
+*/
+
+//load parametrization functions, all based of Math.random()
+function rn(x=1) {return Math.random()*x;}
+function btw(min, max, x=1) {return (rn()**x) * (max - min) + min;};
+function intgr(min, max, x=1) {min = Math.ceil(min);max = Math.floor(max);return Math.floor((rn()**x) * (max - min + 1)) + min;};
+function bi(x=.5) {return rn()>x?1:-1};
+function dbl(x=.5) {return rn()>x?1:2};
+function hlf(x=.5) {return rn()>x?1:.5};
+function bl(x=.5) {return rn()>x?1:0};
+
+
+//load an image file, for this exploration we used images synthetized through artificial imagination
+//exploring the latent space looking for ethereal data circuits
+//actual prompt was 'ethereal data circuits computational future minimal magic big data artificial intelligence ai neuronal network ' in midjourney --v 4
+init = 'https://instagram.fscl20-1.fna.fbcdn.net/v/t51.2885-15/314658202_176422648364568_8910346569726841939_n.jpg?stp=dst-jpg_e15&_nc_ht=instagram.fscl20-1.fna.fbcdn.net&_nc_cat=100&_nc_ohc=sZQ6yrjAddoAX-HPsmB&edm=ABJHkxYAAAAA&ccb=7-5&ig_cache_key=Mjk2NjMzNzY0MDE0NTE4MzQ5Ng%3D%3D.2-ccb7-5&oh=00_AfCw_cMbuAvXPg1Eto3-__CRr5Qid6hJKJ4HtYhPmK2e2g&oe=636D43EC&_nc_sid=fa978c'
+
+
+//randomize the interpolation mode for the loaded image file, 'linear' smooths the zoomed in pixels, 'nearest' doesnt smooths, it makes the pixels chunky
+//rn()>.25 sets the probability
+if (rn()>.25){
+  s0.initImage(init,{ min: 'linear', mag: 'linear' })
+}else {
+  s0.initImage(init,{ min: 'nearest', mag: 'nearest' })
+}
+
+//some functions for easy parametrization and canvas ratio correction
+pxl=()=>intgr(4,9)
+cntrst=()=>btw(.75,1.5)
+B = rn()>.25?1:height/width
+speed=.05
+
+
+//start of the patch, we first load the image file
+src(s0)
+//then we parametrize some modulation functions, and scale into one random eighth of the image
+//in .scale(4,1,1,rn(),rn()) the second and third argument are the scale in x and y separately, and the fourth and fifth argument are the position after this scale, kinda like scroll() but optimized for this purpose
+.modulate(noise(btw(20,30),btw(1,4),btw(.125,.25)).scale(6,B,1,rn(),rn()))
+.scale(8,B,1,rn(),rn())
+.modulateScale(noise(1,btw(.125,.35),6.25).pixelate(pxl(),pxl()).thresh(thrsh=btw(0,.375/2),thrsh*2),btw(.5,2))
+//then we modulate separately in x and then in y, using .color(1,0) for x and .color(0,1)
+//for modulation we use the same image file, scaled a lot and moved in circles across the canvas with .scale(x,1,1,()=>Math.sin(time),()=>Math.cos(time)), but with random offsets and speeds
+//there are randomized color functions after .color(0,1) for more fun :) 
+//src(s0) only takes one argument but we can create fake ones for defining variables for the randomized circular movement
+.modulate(src(s0,tm1a=btw(8,15),tm5a=btw(4,9),tm1b=btw(8,15),tm5b=btw(4,9),bi1=bi(),bi5=bi(),offset1a=btw(0,Math.PI*2),offset2a=btw(0,Math.PI*2),offset1b=btw(0,Math.PI*2),offset2b=btw(0,Math.PI*2))
+.color(1,0).contrast(cntrst(),rn1=rn()).hue(()=>rn1>.125?0:time/4%1).saturate(cntrst())
+.scale(16*dbl()*hlf(),B,1,()=>bi1*(Math.sin(offset1a+time/tm1a/2)/2+.5)*.75+(Math.sin(offset2a+time/tm5a/2)/2+.5)*.25,()=>bi5*(Math.cos(offset1b+time/tm1b/2)/2+.5)*.75+(Math.cos(offset2b+time/tm5b/2)/2+.5)*.25),1)
+//we repeat the same kind of randomized modulation but for the y axis now
+.modulate(src(s0,tm2a=btw(8,15),tm6a=btw(4,9),tm2b=btw(8,15),tm6b=btw(4,9),bi2=bi(),bi6=bi(),offset3a=btw(0,Math.PI*2),offset4a=btw(0,Math.PI*2),offset3b=btw(0,Math.PI*2),offset4b=btw(0,Math.PI*2))
+.color(0,1).contrast(cntrst(),rn2=rn()).hue(()=>rn2>.125?0:time/4%1.125).saturate(cntrst())
+.scale(16*dbl()*hlf(),B,1,()=>bi2*(Math.cos(offset3a+time/tm2a/2)/2+.5)*.75+(Math.cos(offset4a+time/tm6a/2)/2+.5)*.25,()=>bi6*(Math.sin(offset3b+time/tm2b/2)/2+.5)*.75+(Math.sin(offset4b+time/tm6b/2)/2+.5)*.25),1)
+//after all the modulation, a high ammount .blend(), which will smooth a little the texture and create a little feedback effect. color functions after to spice a little the feedback created 
+.blend(o0,.75).contrast(btw(1,1.025)).saturate(btw(1,1.05)).hue(btw(0,.025)).color(btw(1,1.075),btw(1,1.075),btw(1,1.075))
+.out()

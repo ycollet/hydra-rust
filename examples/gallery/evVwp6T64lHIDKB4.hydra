@@ -1,0 +1,25 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// falafel
+// Lucas jaramillo
+// instagram/picturebones
+
+s0.initImage("https://images.steamusercontent.com/ugc/1660102715505401305/278973FFE806FD532093723577E0A62DD1AFEC47/?imw=637&imh=358&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true")
+s2.initScreen()
+
+voronoi(10,2,2)
+
+	.modulate(s0)	
+  	.modulateKaleid(s2,100)
+	.kaleid(2)
+	.diff(osc(15))
+
+	.modulateRotate(osc(5),0.4)
+	.color(0.2,0.3,0.7)
+	.posterize(30,0.1).add(s0)
+	.modulateKaleid(s1,6)
+	.diff(s1)
+
+	.modulateScale(osc(2,0.2,0.6).add(src(s0).scale(0.8),3).modulate(osc(5)).modulateRotate(voronoi(12,0.2,0.6)).rotate(2,0.3),0.2,0.2, ({time}) => Math.sin(time) * 0.5,2)
+	
+  
+  .out()

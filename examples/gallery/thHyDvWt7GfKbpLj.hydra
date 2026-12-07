@@ -1,0 +1,2 @@
+//@HirotoshiUchida 
+noise(1).thresh().colorama().modulateScrollX(gradient(1).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time))).modulateScrollY(osc(1).luma().scroll(()=>Math.sin(time),()=>Math.cos(time))).modulateScale(osc(3).luma(),-.6).rotate(()=>(time/10)).out()

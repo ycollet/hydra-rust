@@ -1,0 +1,38 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Asdrúbal Gomez
+
+a.hide()
+a.setSmooth(0.99)
+a.setScale(5)
+a.setCutoff(3)
+
+voronoi(3,0.1,1.4)
+.blend(o1)
+.blend(o1)
+.blend(o1)
+.colorama()
+.modulate(osc(7).modulate(o0))
+.kaleid(3)
+.rotate(1,()=>a.fft[3]*0.02)
+.modulateScale(voronoi(3).modulateRotate(noise(3)))
+.posterize(35,0.5)
+//.modulatePixelate(o1)
+.modulateRepeat(noise(()=>a.fft[3]*2+2))
+.color(1,2,4)
+.mask(o1)
+.out(o0)
+
+
+osc(4, 0.1,[6,6,12,12,5,5].smooth(0.5).fast(0.1))
+	.rotate(0.30, 0.1)
+	.modulate(noise(2.5), () => 2 * Math.sin(0.08 * time))
+	.modulateRotate(osc(()=>a.fft[1]*0.5).kaleid(2))
+	.repeatX(2)
+	.modulate(o1,0.005)
+	.kaleid([1,2,3].ease('easeInOutCubic').fast(0.1))
+  	.kaleid([3,10].ease('easeInOutCubic').fast(0.1))
+	//.colorama(0.2)
+	.modulateScale(o1,0.001)
+
+	.out(o1)
+

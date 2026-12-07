@@ -1,0 +1,3 @@
+//Simple but complex animation
+//@HirotoshiUchida
+noise(1).thresh().diff(noise(2).thresh()).layer(noise(3).thresh()).modulate(noise(4).thresh()).add(voronoi(5,1,5).luma().diff(voronoi(6,1,6).luma()).layer(voronoi(7,1,7).luma()).modulate(voronoi(8,1,8).luma())).blend(shape(360,[0,1].smooth(),[0,1].reverse().smooth()).colorama(1).diff(shape(360,[0,1].reverse().smooth(),[0,1].smooth()).colorama(2)).layer(shape(360,[0,1].smooth(),[0,1].reverse().smooth()).colorama(3)).modulate(shape(360,[0,1].reverse().smooth(),[0,1].smooth()).colorama(4))).out()

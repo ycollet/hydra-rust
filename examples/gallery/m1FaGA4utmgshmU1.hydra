@@ -1,0 +1,18 @@
+// hydra exploration #2 Ngakan Anandhya
+
+a.setBins(5)
+a.setSmooth(0.6)
+speed = 0.25
+
+src(o0)
+  .modulatePixelate(src(o0).scale(1.01), 10)
+  .layer(osc(4,0.5,2)
+         .scale(()=>10 + a.fft[0]*9)
+         .mask(shape(()=>4 + a.fft[0]*10,0.2,0.2)
+               .scale(()=>7 + a.fft[1]*9)
+               .modulateScale(osc(()=>1 + a.fft[1]*2),0.1,0.2)
+              ))
+.modulateRotate(osc(1,0.2,1).kaleid(20).scale(0.5),5,1)
+  .invert(()=>a.fft[0]*20)
+
+  .out(o0)

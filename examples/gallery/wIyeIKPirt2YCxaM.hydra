@@ -1,0 +1,40 @@
+
+speed = 0.1
+
+osc()
+  .kaleid(8)
+  .mult(osc(2, 2, 2))
+  .blend(
+    osc(2, 2, 2)
+  )
+  .out()
+
+noise(() => (Math.sin(time) * 2) + 7)
+  .scrollX(-0.5)
+  .scrollX(-0.5)
+  .rotate(() => time * 2)
+  .out(o1)
+
+src(o0)
+  .modulate(src(o1))
+  .out(o3)
+
+src(o3)
+  .modulate(src(o3).rotate(() => time))
+  .scale(1.5)
+  .rotate(() => time * 2)
+  .out(o2)
+
+
+render(o2)
+
+
+
+
+
+
+
+
+
+
+

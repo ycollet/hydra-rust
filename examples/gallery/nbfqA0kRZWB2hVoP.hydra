@@ -1,0 +1,8 @@
+//@estepar_ia
+osc(10,0.2,15)
+  .diff(shape(2,.5,.1).scrollY(.001,.01))
+  .modulate(o0,.4).scrollY(.001,-.1)
+.blend(src(o0))
+  .out()
+
+speed = 0.2

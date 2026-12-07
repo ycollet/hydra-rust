@@ -1,0 +1,18 @@
+//Ángel Jara
+
+pb.setName("esto")
+
+s0.initStream("este02")
+
+src(s0).modulate(osc()).out(o1)
+
+
+
+osc(20,0.1)
+
+.modulateScale(osc(10).rotate(Math.PI/2),2).thresh()
+.diff(osc().modulateScale(osc(10).rotate(Math.PI/2),2).thresh().rotate(Math.PI/2))
+.blend(o1)
+.out()
+
+speed = 0.2

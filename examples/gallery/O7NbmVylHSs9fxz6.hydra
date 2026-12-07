@@ -1,0 +1,9 @@
+solid(1,1,1).layer(
+  gradient().colorama(3).posterize(4).saturate(15)
+  .luma(.36,0)
+  .repeat(2,2)
+  .modulateScale(noise(4,0.2).pixelate(2,2).thresh(0,1))
+  .modulateRotate(noise(9,0.01).pixelate(9,12),Math.PI*2)
+).scale(1,9/16).out()
+
+

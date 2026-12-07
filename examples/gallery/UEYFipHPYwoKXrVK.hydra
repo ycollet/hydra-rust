@@ -1,0 +1,31 @@
+//Saqsay (Diego Faucheux aka Árbol)
+s0.initImage("https://i.ibb.co/smtYJHZ/incendiocusco.jpg")
+
+src(s0)
+	.mult(gradient(() => (a.fft[3]*2))
+         )
+	.mult(noise(20000,() => (a.fft[1]*6))
+         .brightness(2.8)
+         )
+
+.out(o1)
+
+src(o1)
+	.modulateScale(src(o1),() => (a.fft[1]*0.05)
+                  )
+	.modulate(noise(0.02,0.02)
+              .luma(2,0.05)
+         )
+
+.out(o2)
+
+src(o2)
+	.mult(solid(() => (a.fft[2]*4),0.4,0.10)
+         .brightness(() => (a.fft[2]*8.2))
+         )
+
+.out(o3)
+
+a.hide()
+
+render(o3)

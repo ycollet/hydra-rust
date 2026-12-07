@@ -1,0 +1,9 @@
+
+ //Dimension
+ //@ferdoropeza
+
+solid(1,1,1)
+.diff(shape(4,0.9,0.2).repeat(5,5).add(o0,0.5).modulateRotate(osc(1.5,0.1),1.1,0.1).scale([0.2,1.5].smooth().fast(0.35)))
+.color(-0.1,0.9,0.77)
+.modulate(noise(1.5))
+.out()

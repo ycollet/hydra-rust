@@ -1,0 +1,8 @@
+
+ osc(6,1,9).diff(gradient(2,6,1,1)).add(voronoi(6,4,7,2)).kaleid(3)
+.scale(1,1,1).mult(shape(2,3,4,2)).mask(solid(2,3,2,6)).add(noise(6,9,3,6))
+
+.out()
+
+
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

@@ -1,0 +1,13 @@
+//all code is free use.
+//author: MineTrap
+
+kaleid_amount = 50;
+layers = 500;
+
+voronoi(layers, 3)
+	.kaleid(kaleid_amount)
+	.mult(osc(5, -0.25, 2)
+		.kaleid(kaleid_amount))
+	.rotate(1, -0.25)
+	.luma(0.125)
+  	.out();

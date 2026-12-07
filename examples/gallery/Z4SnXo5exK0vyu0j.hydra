@@ -1,0 +1,30 @@
+
+//Inspirado en Victor Vasarely
+//@ferdoropeza 
+
+var wave = ({time}) => Math.sin(time)*0.5
+shape(200,0.6,0)
+.rotate(Math.PI/3)
+.repeat(30,20)
+.modulate(shape(200,0.1,0.6)
+          .scrollX(wave,-0.00001).modulateScale(osc(0.1),0.5)
+.modulateRotate(noise(0.3),() =>Math.sin(time*0.1-1),() =>Math.cos(time*0.1+1)))
+.modulate(shape(200,0.1,0.4)
+          .scrollY(wave,-0.00001).modulateScale(osc(0.1),0.5))
+.out()
+
+shape(2).scale(0.1).scrollY(0,0.3)
+.add(shape(2).rotate(11).scale(0.1)).repeat(20,20)
+.modulateScale(osc(2,0.1).rotate(11))
+.modulateScale(osc(2,0.2)).scale(0.5)
+.scrollX(0,[0.1,-0.1,0.2,-0.2].fast(0.2))
+.scrollY(0,0.1)
+.modulateRotate(osc(5,0.2))
+.modulateScale(osc(2,0.3),-0.5)
+.blend(src(o1),0.85)
+.add(src(o1),0.01)
+.add(o0,1)
+.luma(0.1,0.9)
+.out(o1)
+
+render(o1)

@@ -1,0 +1,4 @@
+// osc(1.5, -0.5, 10).kaleid(17).repeat(4,15).out()
+//noise(4).color(-2, 1).colorama().out()
+//shape(7).repeat(10, 2).scrollX(3, 0.2).out()
+osc(6, 0.4, 30).blend(noise(4)).kaleid().diff(shape(10, .5).rotate(0, 0.5)).out()

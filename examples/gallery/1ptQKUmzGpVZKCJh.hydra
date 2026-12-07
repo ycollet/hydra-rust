@@ -1,0 +1,20 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+//Opus3_Logs
+//try to find yourself
+
+s0.initCam(1)
+
+src(s0).modulateScrollX(o0,.003,.2)
+.blend(noise(8,.3))
+.diff(osc(40,.1,.5),.6).hue(0.5)
+.modulateRepeat(s0,4,4,() => Math.sin(time)+1)
+.add(shape(4,.6,.005),.3).modulateRepeat(shape(4,.6,.005),2,4,() => -mouse.x / width)
+.repeat(() => mouse.x/width,() => mouse.y/height)
+.modulateScale(o0,() => mouse.x/720,1.5)
+.out(o0)
+
+//vidRecorder.start() // run this to start recording
+
+//vidRecorder.stop()  // run this to stop recording and download video

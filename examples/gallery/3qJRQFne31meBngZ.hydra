@@ -1,0 +1,4 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// LiveCoding by JPBilowus
+
+src(o0).modulate(src(o0).brightness(-0.8), 0.2).layer(osc(8, 0.8, 8).rotate(0.3).mask(shape(8, 0.1, 0).scrollX(-.025)).modulateScale(gradient().r().color(0, 8))).layer(osc(8, 0.1, 2).rotate(0.8).mask(shape(8, 0.3, 0).scrollX(.25)).modulateScale(gradient().invert().r().color(0, 1))).out();

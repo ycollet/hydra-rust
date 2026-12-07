@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+voronoi(7) //Es una fuente matematica en donde se encarga de dividir planos en distintos sectores del espacio.
+  .add(osc(777).kaleid(7).color(2,0,9)). //La fusion de add es agregar otras fuentes. El osc es una fuente en el cual produce lineas en todo el margen, dependiendo de las medidas que apareceran varias o menos y la velocidad en la que se produce.El kaleid es una geometria que modifica todo la imagen que se haya hecho ya en el momento, sabemos que este cambia la direccion o la forma en donde inicia, dandonos una perspectiva de caida o vacio. El color que permite elegir los colores de nuestro diseño, se compone de R=Red G=Green B=Blue en el cual podremos elegir la cantidad de cuanto en cada uno. 
+add(noise(27))//El add es una fusion que hace agregar o superponer otra fuente en el diseño. Noise es una fuente de ruido en si que hace en el diseño.
+  .out() //Out es el que nos dice cuando termina el diseño de ser editado y dejar de poner otras fuentes. 
+

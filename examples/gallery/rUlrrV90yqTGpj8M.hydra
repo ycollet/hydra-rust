@@ -1,0 +1,2 @@
+s0.initImage("https://i.ibb.co/Pt3Nmrm/images.jpg")
+src(s0).rotate(7,0.5).blend(noise(4)).out()

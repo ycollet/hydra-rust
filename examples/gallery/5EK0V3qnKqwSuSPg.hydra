@@ -1,0 +1,11 @@
+//dnlsmm 
+//instagram.com/dnlsmm.studio
+
+
+A = window.innerHeight/window.innerWidth
+
+shape(5).rotate(()=>time/15).scale(1,A,1)
+.add(noise(500,2),.5)
+.blend(o0).scale(()=>Math.sin(time)+2)
+  .thresh(.5)
+  .out()

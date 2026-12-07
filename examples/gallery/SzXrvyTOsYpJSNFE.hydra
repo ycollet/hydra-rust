@@ -1,0 +1,58 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+a.setSmooth(0.9) 
+a.setBins(4)
+a.setScale(1) // I changed the value here to 1 according to my mic to see your orange circles and more of what is happening to the sound :)
+a.show()
+// a.hide()
+
+speed=1 // you can easily make speed of visual move faster with this command (for example value 2 for doubling the speed) - for example on 3:21 with change in track speed
+
+shape(8,0.5,0.01) // nice that you made them harsh - can be just 0 for the last value ;)
+	.repeatX(4, 0.8)
+	//.modulateRepeat(osc(10),8.0,()=>a.fft[3]*0.9) // haha they jump really nicely!! and i love that without sound reaction they are just long lines
+    .modulateRepeat(osc(10),6.0,()=>a.fft[3]*0.2) // just made value for sound reaction 0.2 - so the sapes stay as lines, and jump not so high - to my taste they were too jumpy, but it's competely up to you :) 
+	.out(o0)
+
+shape(4,0.1,0.5)
+.modulateRotate(shape(9,0.2,3))
+.modulateRotate(noise(20, 1,),()=>a.fft[0]*0.2)
+	.modulateScale(noise(1,0.2),4,0.1) // you can play here with a bigger value of noise - to make more bubbles ;) 
+.modulateScale(noise(6.5,0.25).modulateScale(osc(10).rotate(()=>Math.sin(time/2))),0.6)
+
+ // .modulateScale(o1,0.5) // added feedback touch - I think it gives cool touch on the final output ;)
+
+.out(o1) // cool that you made the complex shapes in o1!! not just noise as it is!
+
+shape(77,.7)
+.modulate(noise(6),()=>a.fft[2]*0.3) // changed the number of bin here - to make them appear more / to the vocals
+.kaleid(50)
+.color(1.5,()=>a.fft[2]*.9,()=>a.fft[2]*.3) // nice color change to sound!
+//.colorama()
+ .modulateRepeatX(osc(10)) // nice movement ;)
+	.out(o2)
+
+solid(1,1,1)
+	.diff(o0).invert() // try other blending options also! like add, mult, blend
+	.modulateScale(o1) // this makes it look 3D!! great!
+   .modulate(o1, .5) // gives more reflections on bubbles
+.add(src(o1).saturate(3))
+.invert() // put invert before adding yellow circles - so they are not inverted
+.add(src(o2)	.modulateScale(o1)) // modulateScle with o1 here makes your circles also "react" to the bubbles' surface
+.modulateScrollX(osc(5),[0.5,-0.5].fast(1),0.1) // you can change value in fast(1) to change speed of array - and your changes in cuts scrolling/ i recommend to make this change fit the track :) read below about bpm
+//.modulate(o3)
+
+//.invert([0,1].fast(10)) // strobo (only for short period, but can be cool on drops)
+//.invert([0,1].fast(1.6)) // slower flash - to the beat. you can change its speed in fast(). audio reaction command wasn't working here too well so it's an alternative when audio reaction is too much and you need a better control over it ;)
+
+//.invert() // invert on its own is also impressive!
+
+    //.modulateRotate(o1,()=>Math.sin(time) * 0.003)
+ 
+
+.out(o3)
+
+bpm = 90  // if you know the bpm of the track - you can give it here and the speed of arrays [] will work accord to it. command fast(1) will mean the speed of bpm and if you double it - it'll be doubled
+// haha when you don't write any value here it'll give a glitch in visual (just lines)
+
+render(o3)
+

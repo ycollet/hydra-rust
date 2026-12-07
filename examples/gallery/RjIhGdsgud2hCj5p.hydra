@@ -1,0 +1,31 @@
+await loadScript("https://cdn.jsdelivr.net/npm/p5.glitch@latest/p5.glitch.js")
+
+let glitch;
+
+p5 = new P5();
+glitch = new Glitch(p5);
+
+p5.loadImage('https://idtxs3.imgix.net/si/00/0A/78.jpg', function(img) {
+glitch.loadImage(img);
+});
+
+// p5glitch class specific
+glitch.loadType('jpg');
+glitch.loadQuality(0.5);
+p5.imageMode(p5.CENTER);
+
+p5.draw = () => {
+	p5.clear();
+	glitch.resetBytes();
+	glitch.replaceBytes(100, 104);
+	glitch.randomBytes(100);
+	glitch.limitBytes(0.5);
+	glitch.buildImage();
+	p5.image(glitch.image, p5.width/2, p5.height/2)
+}
+
+p5.hide();
+
+s0.init({src: p5.canvas});
+
+src(s0).out();

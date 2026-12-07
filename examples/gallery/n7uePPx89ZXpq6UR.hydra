@@ -1,0 +1,18 @@
+
+//I really enjoy this Hydra thing
+// Lupita Quispe
+
+osc(2,1,1)
+.contrast(9)
+.repeat(5, 0.0, 98)
+.color(2,1,6)
+.pixelate(4,5)
+.rotate(6,7)
+.kaleid(0.9)
+.color(1,0,1)
+.repeat(2,2)
+.add(shape(47,4))
+.rotate(34,3)
+.out(o0)
+
+

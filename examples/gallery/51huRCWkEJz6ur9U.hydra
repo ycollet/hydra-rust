@@ -1,0 +1,4 @@
+osc().modulateHue(osc(3), 0.3)
+  .color(0,3,0).modulateRepeatY(osc(3), 2, 0.2)
+.mult(osc(150, 0.03).thresh(0.4))
+  .out()

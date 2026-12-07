@@ -1,0 +1,27 @@
+
+ 
+
+// === INIT CAMERA & AUDIO ===
+s0.initCam()
+a.show()
+a.setSmooth(0.9)
+
+// === TEAL, SOUND-REACTIVE CAMERA + CROPPED ASPECT RATIO ===
+src(s0)
+  .contrast(() => 1.1 + a.fft[1] * 0.2)
+  .saturate(() => 1.4 + a.fft[2] * 0.6)
+  .color(
+    () => 0.3 + a.fft[1] * 0.2,      // red shifts
+    () => 0.8 + a.fft[0] * 0.2,      // green base
+    () => 1.0 - a.fft[1] * 0.3       // blue for cyan/teal
+  )
+  .modulateScrollY(osc(1, 0.01), () => a.fft[0] * 0.01)
+  .modulateScrollX(osc(0.5, 0.02), () => a.fft[2] * 0.01)
+  .scale(1, 0.6)  // ← simulate 2.35:1 aspect ratio by cropping top/bottom
+  .out(o0)
+
+
+// === ADD SUBTLE GRAIN (NOW SAFELY BLENDED) ===
+src(o1)
+  .blend(noise(10, 0.2).brightness(-0.3).contrast(2), 0.05)
+  .out(o2)

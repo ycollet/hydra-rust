@@ -1,0 +1,15 @@
+
+ 
+ //Ángel Jara
+osc(8,0.1,1.5)
+.mask(shape(4,0.7).repeat(6,6))
+  .out(o1)
+
+src(o0)
+.layer(o1)
+.modulate(osc().modulate(noise().modulate(voronoi())),0.081)
+.mult(src(o0).rotate(Math.PI/2))
+
+.saturate(0.6)
+.colorama(0.1)
+  .out()

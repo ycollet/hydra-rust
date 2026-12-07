@@ -1,0 +1,2 @@
+
+ osc(10,0.1,Math.PI/4).blend(o0,0.6).modulate(src(o0).rotate(0,0.3),0.5).out(o0)

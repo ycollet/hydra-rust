@@ -1,0 +1,9 @@
+// Capa base: ramas con forma simple repetida
+shape(3, 0.05)
+  .scale(() => 0.5 + Math.sin(time * 0.2) * 0.2)
+  .rotate(() => time * 0.1)
+  .repeat(() => 2 + Math.sin(time * 0.3) * 3, 1.5)
+  .modulateScale(osc(5, 0.1, 1.2).rotate(1.5))
+  .color(0.1, 0.6, 0.2)
+  .luma(0.5)
+  .out(o0)

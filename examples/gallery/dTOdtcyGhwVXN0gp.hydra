@@ -1,0 +1,16 @@
+await loadScript("https://thechanceidea.com/hydra.js");
+
+src(o1)
+  .thresh(0.8)
+  .out(o0)
+
+
+noise(7, 1, 3)
+  .scale(5, 0.1, 1)
+  .modulateRotate(o2)
+  .out(o1)
+
+noise()
+  .out(o2)
+
+render(o0)

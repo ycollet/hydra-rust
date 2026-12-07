@@ -1,0 +1,7 @@
+await loadScript('https://cdn.jsdelivr.net/npm/hydra-midi@latest/dist/index.js')
+await midi.start({ channel: '*', input: '*' })
+midi.show()
+ch=midi.input(1).channel('*')
+func=(n)=>osc(n*10,1/8,n*30).modulateKaleid(shape(4,0,1).pixelate(n*10,n*10).colorama(n).rotate(Math.PI/4)).rotate(Math.PI/4).modulatePixelate(shape(4,0,1).colorama(n).thresh());
+osc('asin(st.x)+acos(st.y)',note('*')).thresh(ch.cc('*')).diff(gradient(note('*')).mult(func(10),ch.cc('*'))).modulateRotate(func(10),note('*')).blend(o0,ch.cc('*'))
+  .out()

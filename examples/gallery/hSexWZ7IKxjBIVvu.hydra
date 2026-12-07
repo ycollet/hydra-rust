@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+//k 
+osc(19,0.4,3).color(11.5,0.5,1.0).rotate(0,0.5).pixelate(19).hue(()=>time).kaleid(5). modulateScrollX(osc(19).rotate(1.56)).modulateScrollY(osc(5)).modulateRotate(o0,0.2). out(o0) 

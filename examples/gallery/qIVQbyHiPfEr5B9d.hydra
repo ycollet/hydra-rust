@@ -1,0 +1,27 @@
+// STARS
+noise(80, 0.001)
+  .thresh(0.85)
+  .color(0.6, 0.7, 1.0)
+  .out(o1)
+
+// AURORA
+osc(12, 0.015, 0) 
+  .rotate(1.57)
+  .modulate(noise(1.5, 0.01), 0.4)
+  .color(0.2, 0.8, 0.6) 
+  .add(
+    osc(8, 0.02, 0)
+      .rotate(1.57)
+      .modulate(noise(2.5, 0.02), 0.4)
+      .color(0.5, 0.2, 0.8), 
+    0.4
+  )
+  .blend(src(o0).scrollY(-0.004), 0.85) 
+  .out(o0)
+
+// ALL
+src(o1)
+  .add(src(o0))
+  .out(o2)
+
+render(o2)

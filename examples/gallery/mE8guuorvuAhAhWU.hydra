@@ -1,0 +1,15 @@
+
+ 
+// This Space That Holds Me Close
+// by @troels_a
+
+s0.initCam()
+
+src(s0)
+.brightness(.4)
+.saturate(0)
+.contrast(49)
+.diff(noise(0.01,0.1))
+.thresh(1.9)
+.blend(o0,0.9)
+.out()

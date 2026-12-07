@@ -1,0 +1,8 @@
+// eye
+// @devonwho
+
+osc(30, 0.001, 0.1)
+  .mult(osc(time/4), 3).diff(src(o0).rotate(1, 0.01)).luma()
+  .modulateScale(src(o0), 0.02)
+  .out()
+

@@ -1,0 +1,25 @@
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43201914/original_37f8508925ec75234f82617360ed8abf.png?1769986583?bc=0')
+
+// Máscara dinámica en o1 (bandas oscilantes recortadas)
+osc(6, 0.08)
+  .thresh(0.12, 0)
+  .modulate(src(s0), 0.6)
+  .out(o1)
+
+// Composición principal en o0
+src(s0)
+  .saturate(1.08)
+  .modulate(
+    osc(6, 0, 1.2)
+      .brightness(-0.4)
+      .modulate(noise(3).sub(gradient()), 0.6),
+    0.002
+  )
+  .layer(
+    src(s0).mask(o1).scale(1.05, 9/16)
+  )
+  .out(o0)
+
+
+
+

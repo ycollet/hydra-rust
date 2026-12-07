@@ -1,0 +1,33 @@
+//arbeit nr. 33
+n = () => (noise(4, 0.06)
+	.modulate(osc(8)
+		.rotate(0.1, 0.04)
+		.mult(noise(3.7, 0.0083), 0.4))
+)
+//
+th = 0.02
+diff = 0.19
+//
+n()
+	.thresh(th)
+	.diff(n()
+		.thresh(th + diff))
+	.mult(n()
+		.brightness(0.3))
+	.mult(osc(22, 0.022, 0.7)
+		.color(1.2, 0.5, 0.3)
+		.modulateScale(noise(4.5, 0.1), 0.5))
+	.saturate(2.5)
+	.add(
+		osc(213, 0.002, 0.94)
+		.mult(osc(111, 0.003)
+			.rotate(0.79, 0.023))
+		.color(0.3, 0.1, 0.9)
+  .modulate(noise(2.3,0.0034))
+		.mask(n()
+			.thresh(th)), 0.5
+	)
+	.modulateHue(src(o0)
+		.scale(1.04).scrollX(0.02), 800)
+.scale(1.01)
+	.out()

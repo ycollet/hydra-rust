@@ -1,0 +1,9 @@
+shape([1.0, 1.0, 1.0, 3.0].smooth())
+  .modulateKaleid(osc(11),2)
+  .rotate(10, 1)
+  .repeat([3.0, 5.0].smooth(), [3.0, 5.0].smooth())
+  .scroll(0.0, 0.0, 0.1, 0.1)
+  .mult(gradient(15).posterize( [15, 30].smooth() , 0.5 ))
+  .out(o0)
+
+render(o0)

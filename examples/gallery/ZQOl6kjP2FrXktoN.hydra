@@ -1,0 +1,6 @@
+s0.initCam(1)
+
+src(s0)
+   .blend(o0,0.9)
+   .modulate(o0, () => a.fft[0]*0.01)
+   .out()

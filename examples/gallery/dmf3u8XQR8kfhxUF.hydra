@@ -1,0 +1,75 @@
+speed = 1
+var lfo = () => osc(Math.PI*1,1,0).pixelate(1,1)
+solid(0,0,[0.01,0.03].ease("easeInOutCubic"))
+
+      
+
+
+
+           
+//.modulateRotate(osc().kaleid(2))
+//circulo verde
+.diff((o1))
+.diff((o2))
+//.diff((o3))
+.out()
+
+
+
+
+
+c=document.createElement("canvas")
+c.width=c.height=400
+s1.init({src:c})
+c=c.getContext("2d")
+c.fillStyle="white"
+//c.fillRect(0,0,0,100)
+c.fillStyle="white"
+c.font="50px BLACK"
+c.textAlign="center"
+c.fillText("DESINTELIGENCIA", 200, 200);
+
+src(s1).color(0.7,0.7,0).scroll(
+          () => -mouse.y / height*2).scrollY(-0.3).modulate(noise(1)).out(o1)
+
+//ARRANCA ZORB
+
+c=document.createElement("canvas")
+c.width=c.height=400
+s2.init({src:c})
+c=c.getContext("2d")
+c.fillStyle="white"
+//c.fillRect(2,2,100,100)
+c.fillStyle="white"
+c.font="40px serif"
+c.textAlign="center"
+
+c.fillText("ARTIFICIAL", 200, 200);
+src(s2).color(0.8,0.8,0).scroll(
+          () => -mouse.x / width*2).scrollY(0.17).modulate(noise(1.5)).out(o2)
+
+
+
+// To use P5 as an input to hydra, simply use the canvas as a source:
+s3.init({src: p5.canvas})
+
+// Then render the canvas
+c=document.createElement("canvas")
+c.width=c.height=400
+s3.init({src:c})
+c=c.getContext("2d")
+c.fillStyle="white"
+c.fillRect(2,2,100,100)
+c.fillStyle="white"
+c.font="120px serif"
+c.textAlign="center"
+
+//c.fillText("ZORB", 200, 200);
+src(s3).color(0.8,0.8,0).scroll(
+          () => -mouse.x / width*2).scrollY(0.2).modulate(noise(1.5)).out(o3)
+
+
+
+
+
+render(o0)

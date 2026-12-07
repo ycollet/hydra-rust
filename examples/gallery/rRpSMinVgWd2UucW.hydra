@@ -1,0 +1,17 @@
+// orange/blue sketch by melody loveless
+// melodyloveless.com
+// insta: @melodycodes
+// v(=∩_∩=)ﾌ  
+
+osc(20,0.0001,3)
+	.hue(0.05)
+	.modulate(noise(2,1).scrollY(0,0.4),0.01)
+	.modulate(src(o0).scale(0.9))
+	.colorama(0.0001)
+	.modulate(voronoi(2,0.3).scrollY(0,-0.01).rotate(2,0.01), 0.3)
+	.rotate(0,-0.04)
+	.hue(0.2)
+	.modulateHue(src(o0).scale(0.9),0.3)
+	.contrast(2)
+	.scrollY(0,0.01)
+  .out(o0)

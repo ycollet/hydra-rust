@@ -1,0 +1,25 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+osc(18, -0.1, 0)
+.color(1, 0.1, 2)
+.modulateRotate(noise(1.5),0.8)
+.mult(
+	osc(20, 0.01, 0).modulateRotate(noise(1),0.8)
+    .modulate(o1,0.05)
+)
+.modulate(o1,0.07)
+.scale(1.04)
+.modulate(noise(2),0.01)
+.diff(o1)
+.scale(0.98)
+.out(o0)
+
+osc(20, 0.2, 0)
+.color(1.5, 0.5, 0.1)
+.modulateRotate(noise(0.5),0.8)
+.mult(
+	osc(4).modulateRotate(noise(1,-0.2),0.8)
+)
+.modulateRotate(o0, 0.04)
+.add(strokeFillText("SREČANJE TOPLAP.SI\n/// 07MAJ2025 1700 \\\\\\\nStudio103/EMANAT Ljubljana" , "mono"))
+.out(o1)

@@ -1,0 +1,37 @@
+shape(6, 0.6)
+  .repeat(2, 2)
+  .scrollX(0, 0.2)
+  .rotate(Math.PI / 6)
+  .layer(
+    src(o0)
+      .luma(0.9)
+      .color(0.7, 0, 0)
+      .rotate(0.4)
+      .scrollY(0.2)
+  )
+.layer(
+    src(o0)
+      .scale(1.04)
+      .luma(0.9)
+      .color(0.1, 0, 0.7)
+      .rotate(-0.1)
+      .scrollY(.1)
+  )
+.layer(
+    src(o0)
+      .scale(1.04)
+      .luma(0.9)
+      .color(0.1, 0.9, 0.1)
+      .rotate(2.9)
+      .scrollY(.1)
+  )
+.blend(o0,0.6)
+.hue(-0.02)
+.layer(noise(5,1).colorama(2.024).color(1,0.5,0).diff(shape(2,0.05)).modulate(o0,-0.05).colorama(0.1).mask(shape(6,0.5)))
+  .out();
+
+
+
+
+
+

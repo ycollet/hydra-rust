@@ -1,0 +1,10 @@
+
+osc(10,.15,100)
+.luma(.24)
+.rotate(.75,.20)
+.kaleid(4)
+.modulate(osc(.75,-.30,23))
+.modulateScale(osc(34))
+
+.mult(voronoi(37,3,.023))
+.out()

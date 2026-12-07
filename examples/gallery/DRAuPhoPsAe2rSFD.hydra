@@ -1,0 +1,48 @@
+speed=.7
+
+a.setSmooth(0.9)
+a.setScale(8)
+a.setCutoff(5)
+
+osc(50,0.3,1)
+.modulate(noise(3),()=>a.fft[0])
+.modulateRotate(noise(0.5,0),[5,10].smooth().fast(0.6))
+.modulateScale(noise(1,0.2),[5,10,-5].smooth().fast(0.1))
+.color(0,1,0)
+.hue([0.1,0.3,0.8,2].fast(0.2).smooth())
+.contrast()
+.out(o0)
+noise(1,0.3)
+.contrast(5)
+.add(osc(0.01,0.7,() => (a.fft[0]*3)))
+.hue(0.2)
+      .rotate(() =>time/3)
+.out(o1)
+src(o1)
+  .blend(o0,() => (a.fft[3]*4))
+.modulate(o1,1)
+.colorama()
+.diff(o1,1)
+.color(1,0,1)
+.hue(() =>time/5)
+
+
+
+.luma(.3)
+//.colorama()
+
+// !!! cool effect from Flor's visual that you can try out on other visuals of yours! link to Flor's visual in my message to you, i also modified it here so it moves - compare with her line of code to see difference and learn from it. i recommend to play with all values in this code to see what effect they have - you'll enjoy the results!!
+.layer(src(o3).mask(shape(4,2).scale(0.5,0.7).scrollX(0.1,[-.8,.8].fast(1))).scrollX(0.001)).modulate(o0,()=>(a.fft[3]*0.02))
+.modulateScale(o0,0.01) // you of course can go on with adding more commands onto this visual! for example this modulateScale onto itself (o2) to have feedback again ;)
+
+.modulateScale(o3,0.08) // this option onto o0 makes the rushing inside effect
+
+//.saturate(0)
+//.invert(()=>Math.sin(time*100))
+
+
+
+  .out(o3)
+  render(o3)
+  a.show()
+a.hide()

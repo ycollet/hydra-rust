@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initCam()
+src(s0)
+	.invert()
+	.out(o0)
+
+s1.initImage("https://upload.wikimedia.org/wikipedia/commons/5/53/Garden_oracle_1_score_1.jpg");
+src(s1).rotate(({time}) => time % 360 / 7)
+	.modulate(osc(10, 0.01, 0.5))
+	.blend(o0, 0.6)
+  .out(o1)
+render(o1)

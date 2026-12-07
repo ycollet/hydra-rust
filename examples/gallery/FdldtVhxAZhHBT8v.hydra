@@ -1,0 +1,142 @@
+hush();
+speed = 1;
+setResolution(640, 480);
+
+// *******************************************************************/
+// Square with feedback
+// feedback
+ src(o0).modulate(noise(2),0.005).blend(shape(4),0.02).out(o0)
+
+// *******************************************************************/
+// Modulate hue
+// feedback
+src(o0)
+	.modulate(noise(2), 0.001)
+	.blend(shape(4), 0.02)
+	.out(o0);
+src(o0)
+	.modulateHue(src(o0)
+		.scale(.98), 1)
+	.layer(osc(4, 0.5, 2)
+		.mask(shape(3, 0.5, 0.001)))
+	.out(o0);
+
+// *******************************************************************/
+// Zigzags - ascending neon blocks
+hush();
+osc(() => cc[getKnob(1,3)] * 10, () => cc[getKnob(1,4)], 300)
+	.color(0.9, 0.7, 0.8)
+	.diff(osc(45, 0.3, 100)
+		.color(0.9, 0.9, 0.9)
+		.rotate(0.18)
+		.pixelate(12))
+	.scrollX(() => cc[getKnob(1,1)] * 10)
+	.luma(() => cc[getKnob(1,5)])
+	.modulate(osc(() => cc[getKnob(1,2)], -0.9, 00))
+	.out();
+
+// .kaleid()
+// .colorama()
+// .repeatX(4)
+// .repeatY(4)
+// .scale(2)
+speed = .5;
+
+// *******************************************************************/
+// Mahalia
+/*
+shape(() => cc[getKnob(1,1)] * 20,0.1,0.01)
+.scale(() => Math.sin(time)*3)
+.repeat(() => Math.sin(time)*10)
+.modulateRotate(o0)
+.scale(() => Math.sin(time)*2)
+.modulate(noise(3,0))
+.rotate(0.1, 0.9)
+.out(o0)
+
+src(o0)
+.modulate(osc(300,1,0))
+.out(o1)
+
+src(o1)
+.modulateKaleid(voronoi(() => Math.sin(time)*3,0.1,0.01),() => Math.sin(time)*4)
+.scale(() => Math.sin(time)*3)
+.out(o2)
+
+render(o2)
+
+//speed = .8
+
+// *******************************************************************/
+// Glitch River
+/*
+hush()
+
+voronoi(() => cc[getKnob(1,1)] * 10,1)
+.mult(osc(7,0.1,()=>Math.cos(time)*3).saturate(2).kaleid(100))
+.modulate(o0,0.4)
+.add(o0,0.8)
+.scrollY(-0.01)
+.scale(0.98)
+.modulate(voronoi(8,1),0.016)
+.luma(0.2)
+.out()
+
+
+speed = 1;// () => cc[getKnob(1,5)] * .1
+*/
+
+speed = 1;
+
+render(o0);
+
+// utility functions to map to midi controller
+
+function getKnob(row, col) {
+  if (row === 1) {
+    return col + 12;
+  } else if (row === 2) {
+    return col + 28;
+  } else if (row === 3) {
+    return col + 48;
+  }
+}
+
+function getSlider(col) {
+  return col + 76;
+}
+
+console.log(cc);
+
+/*
+// Run this in the console once at the beginning
+
+// register WebMIDI
+navigator.requestMIDIAccess().then(onMIDISuccess, onMIDIFailure);
+
+//create an array to hold our cc values and init to a normalized value
+var cc = Array(128).fill(0.5);
+// can we get the current values from midi? we always reset to 0.5
+
+getMIDIMessage = function (midiMessage) {
+  var arr = midiMessage.data;
+  var index = arr[1];
+  //console.log('Midi received on cc#' + index + ' value:' + arr[2])    // uncomment to monitor incoming Midi
+  var val = (arr[2] + 1) / 128.0; // normalize CC values to 0.0 - 1.0
+  cc[index] = val;
+};
+
+function onMIDISuccess(midiAccess) {
+  console.log(midiAccess);
+  var inputs = midiAccess.inputs;
+  var outputs = midiAccess.outputs;
+  for (var input of midiAccess.inputs.values()) {
+    input.onmidimessage = getMIDIMessage;
+  }
+}
+
+function onMIDIFailure() {
+  console.log("Could not access your MIDI devices.");
+}
+  
+*/

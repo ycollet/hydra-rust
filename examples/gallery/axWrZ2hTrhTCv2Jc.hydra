@@ -1,0 +1,29 @@
+solid(1,1,1)
+.layer(src(o1).modulateRepeat(noise(2000,2)))
+.layer(src(o1).luma(.1).mask(shape(300).luma(0.1).modulate(noise(2,.25))))
+.scale(2,.54,1)
+.hue([.2,0].smooth(1))
+.add(src(o0).scale(.99).luma([1,1,1,1,1,0.2,1,1,1,1,1,1].smooth(.9)))
+.out()
+
+shape(300,0,2).color(1,.2,0).scale(.2)
+  .scrollX([-.2,0.1,-.15,.15,0.6,.2].smooth(1).fast(.2))
+.scrollY([-.14,.05,-.11,0.05,.12,.18,-.03].smooth(1).fast(.3)).luma(0.1)
+//
+.layer(shape(300,0.2,2).color(.2,.8,.3).scale(.28)
+  .scrollX([0.1,.052,-.12,.19,-.13].smooth(1).fast(.12))
+.scrollY([.12,.07,-.1,0.15,.1,.09,-.033].smooth(1).fast(.21)).luma(0.1))
+//
+.layer(shape(300,0.2,2).color(.2,.2,.6).scale(.15)
+  .scrollX([0.01,-.15,.11,.2,-.2].smooth(1).fast(.25))
+.scrollY([-.14,.2,-.13,0.3,.1,.17,-.01].smooth(1).fast(.21)).luma(0.1))
+//
+.layer(shape(300,0.2,2).color(.5,.1,.2).scale(.18)
+  .scrollX([0.12,-.05,.1,.18,-.13].smooth(1).fast(.22))
+.scrollY([-.12,.18,-.1,0.1,-.1,.11,.033].smooth(1).fast(.18)).luma(0.1))
+//
+.add(shape(300,0.2,2).color(.9,.8,.7).scale(.1)
+  .scrollX([-0.15,-.052,.12,.19,.13].smooth(1).fast(.24))
+.scrollY([-.12,-.07,-.1,0.15,.1,.075,-.033].smooth(1).fast(.1)).luma(0.1),.4)
+//
+.out(o1)

@@ -1,0 +1,48 @@
+// Genuary, Day 14 - Everything fits perfectly (compatibility arc)
+// C Mansanarez | @noir_mak
+
+speed = 0.7
+
+// fit: 0..1..0 (imperfect -> aligned -> imperfect), slow
+fit = () => 0.5 + 0.5 * Math.sin(time * 0.10)
+
+// chaos: inverse of fit (more chaos when not fitting)
+chaos = () => 1 - fit()
+
+shape([3, 4, 5, 6], 0.1, 0.3)
+  // scale starts larger and wobblier, settles toward a shared scale
+  .scale(() => 1.2 + 1.0 * chaos() + 0.15 * Math.sin(time * 0.6))
+
+  // warm base color, gently stabilizes
+  .color(0.9, 0.9, 0.8)
+
+  // keep your texture layer, but reduce its aggression as things "fit"
+  .mult(
+    osc(3, 1.1, 0.4)
+      .contrast(() => 1.2 + 1.0 * chaos())
+  )
+
+  // rotation chaos eases down as fit increases
+  .modulateRotate(
+    noise(1.2, 0.2),
+    () => 12 * chaos()
+  )
+
+  // saturation swings calm down into a stable palette
+  .saturate(() => 0.8 + 6.5 * chaos() * (0.5 + 0.5 * Math.sin(time)))
+
+  // background wobble also fades as fit increases
+  .modulate(
+    noise(2, 0.5),
+    () => 0.25 * chaos()
+  )
+
+  // final stabilizer
+  .saturate(0.85)
+
+  // slow drift that remains even in “aligned” state
+  .rotate(() => 0.06 * chaos() * Math.sin(time * 0.4), 0.04)
+
+  .out(o0)
+
+render(o0)

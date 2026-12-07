@@ -1,0 +1,8 @@
+osc(20,-0.05).modulate(voronoi(2)).diff(voronoi(2).mult(gradient(-3).luma(0.7)))
+  .luma(0.05)
+  .scrollY(-0.1)
+  .scrollX(0.5)
+  .blend(o0)
+  .blend(o0)
+  .out()
+

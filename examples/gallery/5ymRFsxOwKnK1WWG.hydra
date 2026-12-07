@@ -1,0 +1,20 @@
+//@h1r010sh1
+function sin(min=0,max=1){return ()=>Math.sin(time)*(max-min);}
+function cos(min=0,max=1){return ()=>Math.cos(time)*(max-min);}
+function pi(min=0,max=1){return ()=>Math.PI*(max-min);}
+p5=new P5({mode: 'WEBGL'})
+p5.hide()
+s0.init({src:p5.canvas})
+p5.draw=()=>{
+  p5.background(0,0,0,0)
+  p5.rotateX(time/10)
+  p5.rotateY(time/10)
+  p5.rotateZ(time/10)
+  p5.push();
+  p5.torus(innerWidth/5,innerHeight/5,99,99)
+  p5.pop();
+}
+for(i=0;i<5;i++){
+  shape(99,[0,1].smooth(),[0,1].reverse().smooth()).rotate(.1,.1).repeat(i,i).diff(src(o1).rotate(-.1,-.1).scale(99/100)).diff(gradient(1)).modulateRotate(shape(99,[0,1].reverse().smooth(),[0,1].smooth()).thresh().scale(1/pi()+sin(),1/pi()+cos())).out(o1)
+}
+src(o0).layer(src(s0).luma().mult(osc(60,1/8,300).luma().kaleid(99).rotate(.1,.1).add(o1).diff(src(o0).scale(1.01)).diff(osc(1,2,300)).diff(osc(2,1,300)).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).saturate([0,1].smooth()).brightness([-1,1].smooth().fast(1/2)).contrast([0,2].smooth().fast(1/4)))).diff(src(o0).scale(1.01)).out()

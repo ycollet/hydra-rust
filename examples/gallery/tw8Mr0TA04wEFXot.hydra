@@ -1,0 +1,26 @@
+
+//Dust
+//flordefuego
+
+solid()
+	.layer(src(o0)
+		.scale(0.99)
+		.mask(shape(4, 1, 0)))
+	.layer(shape(4, 0.5, 0)
+		.scale(1, 0.8)
+		.luma()
+		.color(0.8, 0.5, 0)
+		.repeat([10, 1, 0], [2, 1]))
+	.layer(shape(4, 0.3, 0)
+		.scale(1, [2, 0].ease(), [0, 1].ease())
+		.luma()
+		.color(1, 0.3, 2)
+		.rotate(() => time * 0.5)
+	)
+	.diff(src(o0)
+		.scrollY([0.005, 0.001, -0.003])
+		.repeat([0.99, 1], 1)
+		.mask(shape(4, 0.5, 0)))
+	.out()
+
+speed = 0.3

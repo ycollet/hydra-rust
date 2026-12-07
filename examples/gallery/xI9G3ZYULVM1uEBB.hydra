@@ -1,0 +1,12 @@
+// Mike Patterson
+// instagram.com/mittnavnermike
+
+osc(10,.2,1.3)
+  .modulate(
+	  noise(2,.5)
+  		.pixelate(20,50)
+	)
+//	.saturate( ({time}) => Math.sin(time)*1.5 )
+.saturate( -1.2 )
+.modulatePixelate(noise(20,.2),200)
+  .out()

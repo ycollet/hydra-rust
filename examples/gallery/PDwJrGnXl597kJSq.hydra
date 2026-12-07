@@ -1,0 +1,14 @@
+// A.V.SUALS EXPERIMENTATION//
+s0.initImage("https://i.imgur.com/lcpGPs4.png");
+src(s0)
+	.out(s0);
+osc(0.732, 0.558, 0.4)
+	.mult(osc(9.294, 0.1, () => Math.sin(time) * 0.1)
+		.kaleid(0.975))
+	.modulate(o0, 0.9)
+	.add(s0, 0.8)
+	.scrollY(-0.01)
+	.scale(0.98)
+	.modulate(noise(1, .4), 0.06)
+	.thresh(0.4, 0.2)
+	.out();

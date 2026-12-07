@@ -1,0 +1,1 @@
+osc(1,"st.y*st.x","st.y/st.x").diff(osc(1,"st.y*st.x","st.x/st.y").diff(gradient("st.x*st.y").diff(solid("st.x","st.y","st.y/st.x").hue("st.x*st.y").saturate("st.x*st.y").brightness("st.x*st.y")))).invert().out()

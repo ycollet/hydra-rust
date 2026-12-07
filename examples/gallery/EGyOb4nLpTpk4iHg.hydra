@@ -1,0 +1,19 @@
+//test: rendering every other frame to reduce strobe
+//ritchse
+
+setResolution(720,720)
+
+src(o0)
+	.invert()
+	.diff(noise(8,1).luma(.2))	
+	.contrast(1.3)
+	.out()
+
+toggle = 0
+src(o0)
+	.blend(o1,()=>toggle = toggle ^ 1)
+	.out(o1) // evaluating this block can either make it render even or odd frames, there could be a way to select which to render
+
+render()
+
+fps = 48

@@ -1,0 +1,20 @@
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by MICROESFERA
+// https://mastodon.social/@microesfera
+
+gradient([0.3,0.3,3]).diff(o0).blend(o1).out(o3)
+
+osc(1,1,-5)
+  .modulate(o0,0.2)
+  .pixelate(30,60)
+  .scale(0.2,0.2,2)
+  .modulateScale(osc(50,0,1).kaleid(8))
+  .scrollY(-0.2)
+  .repeat(10,5)
+  .scale(0.99)
+  .modulate(voronoi(8,1),0.008)
+  .add(noise(2,1,0.5))
+  .rotate(0, 0.1)
+
+.out()

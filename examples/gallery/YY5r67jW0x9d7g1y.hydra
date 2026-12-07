@@ -1,0 +1,40 @@
+
+s0.initImage('https://pbs.twimg.com/media/Fd9QR_IUAAABuqr?format=jpg&name=medium');
+src(s0)
+
+  .modulateHue(src(o0).scale(0.01),1)
+
+        .diff(src(o0)
+              	.modulate(o0, () => mouse.x * 0.000011)
+
+		.scale(0.97))
+	.out(o0);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

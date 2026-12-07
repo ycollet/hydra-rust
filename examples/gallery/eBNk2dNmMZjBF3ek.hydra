@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+function voronoise(q, r, s) {
+	n = (o, p) => noise(o, p)
+	k = (l, m, n) => osc(l, m, n)
+	return n(14, 1.9)
+		.layer(k(15.0, 2.9, 9.0)
+			.mask(voronoi(q, r, s)));
+}
+voronoise(15.0, 1.0, 10.0)
+	.out()

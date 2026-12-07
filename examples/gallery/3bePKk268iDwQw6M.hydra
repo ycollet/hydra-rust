@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+//by Treps
+osc(7, .1, 2) 
+ .pixelate(80,40)
+  .out (o0)
+src(o0)
+ .modulateKaleid(src(o0),5)
+.blend(src(o0))
+  .scale(1,.6)
+  .modulate(src(o0), .3)
+  .mult(solid(1,1,0.3))
+.saturate()
+.invert()
+.luma(.02, .01)
+.diff(src(o1))
+//.invert()
+  .out(o1)
+
+render(o1)

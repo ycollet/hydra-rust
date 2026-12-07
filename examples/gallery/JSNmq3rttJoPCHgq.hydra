@@ -1,0 +1,8 @@
+ osc(x, b, a)
+   .blend(gradient(b)
+          .invert()
+          .saturate(a)
+          .colorama(a))
+   .kaleid([a, b, x, 3, x, 60, b, a, 4, 3, 2]
+           .smooth())
+   .out()

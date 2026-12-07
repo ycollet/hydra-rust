@@ -1,0 +1,31 @@
+(async() => {
+    //@_____aili
+//梦
+
+osc(1,0.2,0)
+.layer(shape(222,0.9) .scale(1,0.5))
+  .mask(noise(1111,0.5)
+     .modulateRotate(osc(5,0.5)))
+    .add(solid([0.4],[0.2],[1],0))
+.blend(o0) 
+.modulateScale(osc(2,0.2))
+.rotate(({time}) => time%360*0.05)
+.layer(shape(443,0.35)
+       .modulate(noise(5,0.5,() => (a.fft[1]*0.5)))
+      .mask(osc(99,0.02)
+           .modulateScale(o1)
+           .modulate(osc(1,0.2))))
+.blend(o0)
+.out(o0)
+
+osc(12,0.2,10)
+.layer(shape(442,0.09) .scale(1,0.5))
+  .mask(noise(1111,0.5)
+     .modulateRotate(osc(1,0.5)))
+    .add(solid([0.5],[0],[1],0.5))
+//    .add(solid([0.4],[0.8],[0.9],0))
+.blend(o0)  .blend(o1)
+.modulateScale(o1)
+
+.out(o1)
+})().catch(err=>log(err.message,"log-error"))

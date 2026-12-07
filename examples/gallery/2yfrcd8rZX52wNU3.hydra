@@ -1,0 +1,8 @@
+s0.initImage("https://i.ibb.co/pywhPrh/Eqen5-Gp-XAAAk8-XH.jpg")
+
+src(o0).modulate(
+  gradient().pixelate(2,2).brightness(-0.5)
+  .mult(osc(8,0).rotate(1).pixelate(2,2).color(1,1).brightness(.5)),-0.1)
+  .layer(
+  src(s0).scale(.3).mask(shape(4,0.3,1e-6)).scale(1,.6)
+  ).out()

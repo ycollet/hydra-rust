@@ -1,0 +1,34 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+
+hydraText.font = "sans-serif"
+hydraText.lineWidth = "11%"
+fillStyle: "white"
+str = " GatxNegro b2b Jho"
+
+
+s0.initVideo('https://cdn.pixabay.com/video/2022/09/11/130873-748406281_large.mp4')
+src(s0)
+
+  .repeat(2,2,0,0)
+
+  .kaleid(1)
+  .scroll(0,0,-.0078,-.0978)
+  .rotate(0,-.0078)
+  .kaleid(2)
+  .scroll(0,0,.0078,.0078)
+  .rotate(0,.0078)
+  .kaleid(8)
+  .scroll(0,0,.0312,.0312)
+  .rotate(0,.0312)
+.scale(() => 0.8 + a.fft[0] * 1).out(o0)
+
+src(o0).modulate(src(o0).diff(src(o0)))
+	.out(o1)
+
+src(o1).diff(strokeText(str).modulateScale(noise(2,2), .4))
+.out(o2)
+
+render(o2)

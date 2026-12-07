@@ -1,0 +1,71 @@
+(async() => {
+    
+//Noé Huerta Macías
+//@theArgus7
+
+//Gracias Ceci hasta donde estés!
+
+shape(4,0.13,0.43).scale(1,4,0.7,0.5,0.5).mult(voronoi(77,0.7,-0.3).modulate(noise()).brightness(({time}) => Math.sin(time)*0.5)
+  .modulateScrollY(osc(10),0.2,0)).color(0,0,0.83).scrollY(-0.33).scrollY([-0.01,-0.016,-0.013])
+  .diff(shape(99,0.27,0.1).scale(0.33).scrollX(-.3).scrollY(0.3))
+  .out(o0)
+
+shape(4,0.7,0.43).scale(1,4,0.7,0.5).scrollY(0.17).mult(voronoi(133,2,10).color(1,1,0).brightness(0.25)).out(o1)
+
+src(o0).add(o1).add(o3).out(o2)
+
+shape(99,0.001,0.027).scrollX(0.5,0.19).scrollX(0.91).scrollY(0.5,0.19).rotate(-1.33).scrollY(1).blend(o3,0.3).blend(o3,0.7).out(o3)
+
+render(o2)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+})().catch(err=>log(err.message,"log-error"))

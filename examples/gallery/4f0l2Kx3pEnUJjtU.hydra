@@ -1,0 +1,4 @@
+osc(12, 3.00, 7) 
+  .modulate(noise(4, 0.08), 0.27) 
+  .out() 
+vidRecorder.start()

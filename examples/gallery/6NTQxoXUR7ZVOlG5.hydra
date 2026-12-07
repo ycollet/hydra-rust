@@ -1,0 +1,2 @@
+//by byakta:bwavesM2
+osc(6,0.3).add(osc(1,1,2)).scale(0.5).brightness(-0.8).color(1,-1).rotate("-atan(st.y-0.5,st.x-0.5)*5.0+sin(length(st-0.5)*200.0+time)*2.0+sin(length(st-0.5)*4.0+time)*8.0").out()

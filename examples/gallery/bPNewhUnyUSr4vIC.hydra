@@ -1,0 +1,22 @@
+tex=()=>shape(999,0.1,0.9).repeat(10,10)
+  .mask(shape(999,0.5,0.1))
+  .rotate(0,.1)
+//   .scrollX(0,.01)
+  .modulate(
+  osc(1,1).brightness(-0.5).color(1,0),0.3)
+  .modulate(
+  osc(1,.5).brightness(-0.5).color(0,1),0.3)
+//   .modulateRotate(osc(3,.05),3)
+
+tex().out(o1)
+
+tex().add(src(o1).scrollX(.001),-1).saturate(0).color(1,0,0)
+  .add(
+  src(o1).add(tex().scrollY(.001),-1).saturate(0).color(0,1,0)).brightness(0.5)
+                 .blend(o2,0.5).out(o2)
+
+src(o0).modulate(
+  src(o2).brightness(-0.5).pixelate(80,80),0.1)
+  .layer(osc(20,0.1,2).modulate(noise(3)).mask(osc(1,.5).thresh(0.98,1e-6)
+        ))
+  .out()

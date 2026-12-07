@@ -1,0 +1,34 @@
+//tropical juice
+//by Ritchse
+//instagram.com/ritchse
+
+p1 = new P5()
+//write your own poem here
+textArray = ["volveremos por", "la revolución", "ácida"]
+
+
+p1.draw = () => {
+ if (p1.mouseIsPressed){
+ p1.fill(p1.random(255),p1.random(255),p1.random(255));
+ } else {
+  p1.fill(p1.random(255),p1.random(255),p1.random(255));
+  }
+  p1.clear()
+  index = Math.floor(time%textArray.length)
+  p1.textSize(80)
+  p1.stroke(p1.random(255),p1.random(255),p1.random(255));
+  p1.strokeWeight(7.5)
+  p1.textFont('Courier');
+  p1.text(textArray[index],p1.mouseX,p1.mouseY)
+}
+
+s0.init({src: p1.canvas})
+
+voronoi(2,0.3,0.2).shift(0.5)
+.modulatePixelate(voronoi(4,0.2),32,2)
+.scale(()=>1+(Math.sin(time*2.5)*0.05))
+.diff(voronoi(3).shift(0.6))
+.diff(osc(2,0.15,1.1).rotate())
+.brightness(0.1).contrast(1.2).saturate(1.2)
+	.out()
+speed = 0.8

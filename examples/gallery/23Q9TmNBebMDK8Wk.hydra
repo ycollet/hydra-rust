@@ -1,0 +1,16 @@
+//El_Børgø
+
+
+osc(120, 0, () => (a.fft[1]*50))
+ .mult(osc(20,-0.1,1).modulate(noise(3,1)).rotate(0.7))	
+  .rotate(0, 2.4)
+	.modulateScale(osc(70, 0, () => (a.fft[1]*50)))  
+  	.modulateKaleid(osc(30),2,0.1)
+  	
+	.color(0.85,0.4,1.2)
+  .out(o0)
+
+
+ 
+
+

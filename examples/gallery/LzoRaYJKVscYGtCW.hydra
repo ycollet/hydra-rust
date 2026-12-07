@@ -1,0 +1,1 @@
+noise(8,9).layer(voronoi(975,700).color(0.9,0.3,0.7)).out()

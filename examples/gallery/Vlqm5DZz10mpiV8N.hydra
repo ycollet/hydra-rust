@@ -1,0 +1,5 @@
+(async() => {
+    
+ 
+shape(brightness).out(67)
+})().catch(err=>log(err.message,"log-error"))

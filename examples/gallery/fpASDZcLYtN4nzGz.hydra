@@ -1,0 +1,13 @@
+//Tri-Force
+//Lucieal_Universe~@luciealuniverse~@commonslc
+
+osc(21,.00001,1.2)
+.modulateKaleid(osc(21).kaleid(777),1).color(.77,.77,.77).saturate( ()=> math.sin (time)*10)
+  .modulate(shape(777).scale(4))
+  .modulate(shape(777).scale(3))
+  .modulate(shape(777).scale(2))
+  .modulate(shape(3).scale(.4).rotate(1))
+  .modulate(shape(3).scale(.2))
+  .blend(shape(3).color(1,1,1).scale(.1895).brightness(.57).invert([1]))
+
+.out(o0)

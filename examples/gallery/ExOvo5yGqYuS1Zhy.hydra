@@ -1,0 +1,47 @@
+//Three.js Basic Example by mr.doob and Flor de Fuego
+//CORRUPTED BY CHEMOTROPH
+//GO TO A FREE NOISE SHOW
+//PLAY AT A FREE NOISE SHOW
+//PROJECT EXPERIMENTAL VIDEO IN PUBLIC
+//CORRUPT YOUR BRAIN
+//PLAY RAVE MUSIC AT A NOISE SHOW
+//CORRUPT THE NOISE SHOW WITH RAVE MUSIC
+//DISRUPT ALL CULTURE
+//LISTEN TO MY MUSIC
+//https://splifffingers.bandcamp.com/album/3-1-5-2-4-3-7-5-2-4
+const THREE = await import("https://unpkg.com/three@0.163.0/build/three.module.js")
+
+scene = new THREE.Scene()
+camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000)
+
+renderer = new THREE.WebGLRenderer({alpha:true}) //Three.js background transparent
+renderer.setSize(width, height)
+geometry = new THREE.IcosahedronGeometry();
+material = new THREE.MeshNormalMaterial()
+icosahedron = new THREE.Mesh(geometry, material);
+scene.add(icosahedron)
+camera.position.z = 2
+
+// 'update' is a reserved function that will be run every time the main hydra rendering context is updated
+update = () => {
+	
+	icosahedron.rotation.x += 0.01;
+	icosahedron.rotation.y += 0.01;
+  	icosahedron.scale.set(mouse.x/innerWidth,mouse.y/innerHeight,1) //resize x & y with Hydra mouse.x and mouse.y function
+	renderer.render(scene, camera);
+}
+
+s0.init({
+	src: renderer.domElement
+})
+
+//THIS IS THE ONLY BLOCK OF CODE THAT HAS BEEN CHAGED FROM THE THREE.JS DEMO.
+//THE ICOSAHEDRON IS MYTHICAL
+//THE FEEBACK, VILE
+src(o0).scale(1.005).luma(.1,.023).rotate(.01)
+	.sub(src(s0).contrast( () => Math.sin(time)/5+2.8 ).hue(()=>a.fft[1]).rotate(-.05),.07)
+	.diff(src(o0))
+  .sub(noise(5,2).thresh(0.1,0.04),()=>a.fft[2]/2+.06)
+  .out()
+
+

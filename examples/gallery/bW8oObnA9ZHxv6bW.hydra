@@ -1,0 +1,5 @@
+gradient( 70 ).pixelate(15).rotate(1,0.725)
+.modulate(noise(7,0.5))
+.color(2.0,1.1,1.0)
+ .kaleid(5)
+ .out()

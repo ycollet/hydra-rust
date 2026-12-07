@@ -1,0 +1,57 @@
+// RBL
+
+// Create organic base shapes
+shape(99, 0.3, 0.001) // Use high number of sides for smoother, organic look
+  .scale(() => 1 + Math.sin(time/8) * 0.2) // Gentle breathing motion
+  .blend(
+    shape(99, 0.4, 0.3)
+      .rotate(() => Math.sin(time/7) * 0.2) // Slow, natural rotation
+      .scale(() => 1 + Math.sin(time/6) * 0.3),
+    0.8
+  )
+  // Add flowing movement
+  .modulateScale(
+    noise(2, 0.3)
+      .rotate(() => time/10), // Slow rotation for natural flow
+    () => Math.sin(time/5) * 0.2 + 0.3
+  )
+  .out(o0)
+
+// Create organic motion layer
+src(o0)
+  .scale(1.01)
+  .rotate(() => Math.sin(time/8) * 0.1) // Gentle swaying
+  .color(0.9, 0.8, 0.7) // Warm, natural tones
+  // Add organic distortion
+  .modulate(
+    noise(3, 0.2)
+      .scale(() => 1 + Math.sin(time/7) * 0.3), 
+    0.15
+  )
+  .blend(
+    shape(8, 0.3, 0.01) // Softer overlay shape
+      .scale(() => 1 + Math.sin(time/6) * 0.2)
+      .rotate(() => time/20),
+    0.3
+  )
+  .out(o1)
+
+// Final composition with organic blending
+src(o0)
+  .layer(src(o1).blend(o0, 0.5))
+  // Add subtle flowing movement
+  .modulate(
+    noise(2, 0.1)
+      .scale(() => 1 + Math.sin(time/10) * 0.2),
+    0.1
+  )
+  // Soft color variations
+  .colorama(() => Math.sin(time/8) * 0.1)
+  .scale(0.9)
+  // Smooth everything out
+  .modulateScale(
+    noise(2, 0.1)
+      .rotate(() => time/15),
+    () => Math.sin(time/7) * 0.1
+  )
+  .out()

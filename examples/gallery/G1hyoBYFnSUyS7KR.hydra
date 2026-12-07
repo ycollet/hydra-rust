@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter// Activa la cámara del celular
+s0.initCam()
+
+src(s0)
+  .color(1, 0.8, 1.2)
+  .modulate(osc(() => mouse.x / 50, 0.1))
+  .kaleid(() => Math.floor((mouse.y / height) * 8) + 1)
+  .out()

@@ -1,0 +1,5 @@
+// default
+a.setScale(75)
+a.setCutoff(5)
+a.setSmooth(0.8)
+osc(100).modulate(noise(3),()=>a.fft[0]*3).rotate( () => time%360 / 4).out(o0)

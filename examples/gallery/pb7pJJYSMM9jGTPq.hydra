@@ -1,0 +1,28 @@
+// @EILSEQ 2022
+// eilseq.github.io
+
+const img = document.createElement('img');
+img.crossOrigin = "anonymous";
+img.src = 'https://source.unsplash.com/random';
+img.onload = function() {
+  s0.init({ src: img, dynamic: false });
+  src(s0)
+    .scale(1.1)
+    .rotate(1, 0.1)
+    .diff(
+      src(s0)
+        .scale(1.1)
+        .rotate(-1, -0.2)
+    )
+    .diff(
+      src(s0)
+        .scale(1.1)
+        .rotate(-1, 0.3)
+    )
+    .diff(
+      src(s0)
+        .scale(10.1)
+        .rotate(1, -0.8)
+    )
+    .out()
+};

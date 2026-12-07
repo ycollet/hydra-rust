@@ -1,0 +1,1 @@
+osc(1,.5,()=>Math.sin(time)).saturate(4).layer(src(o0).mask(shape(100,.4).scale(()=>Math.sin(time)).invert().luma().scrollX(1,.5).scrollY(()=>Math.sin(time))).brightness(0.01)).out(o0)

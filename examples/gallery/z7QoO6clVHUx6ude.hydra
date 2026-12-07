@@ -1,0 +1,7 @@
+s1.initCam(0)
+
+src(s1).out()
+src(o0)
+
+.colorama(10,10,10).mult(shape(4,0.5,0.2).scrollX(-0.2)).mask(shape(4,0.5).scrollX(-0.2))
+.out()

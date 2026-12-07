@@ -1,0 +1,6 @@
+noise(1, 1).diff(voronoi().diff(voronoi(20, 2)))
+  .color(2).r().colorama(1.86).modulate(o0, .2)
+  .modulateScrollY(noise().pixelate(10, 1))
+  .out(o0)
+
+render(o0)

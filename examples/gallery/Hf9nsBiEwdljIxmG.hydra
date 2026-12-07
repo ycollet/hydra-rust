@@ -1,0 +1,7 @@
+(async() => {
+    src(o0).blend(osc(60,0.01,1.5).hue([0,1].smooth().fast(0.1)).kaleid(8)
+      		.modulateHue(osc(60,-0.01,3).kaleid(32),200)
+               .mask(shape(44,[0.01,2].smooth().fast(0.1),0.0001).diff(noise(2).thresh())),0.01).rotate(0.004)
+	
+               .out()
+})().catch(err=>log(err.message,"log-error"))

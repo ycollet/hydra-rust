@@ -1,0 +1,14 @@
+// this is a live coding session
+// sit tight and relax
+
+time=0.3
+
+shape(7, 0.2, 0.5)
+	.color(1, 0, 15)
+	.repeat(2,20)
+	.add(noise(2, 1)
+		.mult(osc(10, 2)
+			.pixelate(10, 40)))
+	.mask(osc(5, 4)
+		.kaleid(4))
+	.add(voronoi(2,0.2,.3)).brightness( ({time}) => Math.sin(time) ).out(o0)

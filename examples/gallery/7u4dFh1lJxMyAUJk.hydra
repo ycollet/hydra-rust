@@ -1,0 +1,2 @@
+// OPENING
+shape(334.161, 0.999, 0.127).scale(0.358, 0.228).diff(osc(31.769, 0.11).rotate(Math.PI / 3.342)).invert().brightness(0.056).contrast(1.892).modulateScale(osc(0.953, 0.796), -0.464).add(o0, 0.899).modulateScale(noise(0.996, 0.269).modulateScale(osc(17.443).rotate(() => Math.sin(time / 1.368))), 0.365).scale(1.825).color(0.489, 0.449, 0.718).out();

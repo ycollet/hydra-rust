@@ -1,0 +1,58 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//CNDSD
+//http://malitzincortes.net/
+//ameba
+
+await loadScript("https://cdn.jsdelivr.net/gh/Saralunarm1/Hydra@main/audio-setup.js")
+//s0.initVideo("https://media.giphy.com/media/AS9LIFttYzkc0/giphy.mp4")
+
+loadSong("https://raw.githubusercontent.com/martinbonilla94/Martin-Bonilla/main/Sun%20Kist.mp3")
+
+// space switch (only for this): Ctrl+Shift+H, then Space turns the sound off / on
+await loadScript("https://cdn.jsdelivr.net/gh/Saralunarm1/Hydra@main/keys-setup.js")
+listen = () => on.Space ? 0 : 1
+
+a.setBins(4)
+a.setSmooth(0.8)
+a.setCutoff(2)
+
+osc(0.4, 0.01, 0.1)
+.mult(
+osc(1, -0.1)
+.modulate(osc(0.5).rotate(-4, 1), 30)
+)
+.rotate(() => a.fft[0] * 0.15)
+.modulate(
+noise(
+() => 2 + a.fft[3] * 3,
+() => 0.15 + a.fft[2] * 0.05
+),
+() => a.fft[0] * 0.25
+)
+.modulate(
+osc(30, 0.1, 0.8)
+.rotate(() => -a.fft[0] * 1),
+() => a.fft[0] * 0.15
+)
+.scale(() => 1.0 - a.fft[0] * 0.035)
+.color(1.4, 0.5, 1.8)
+.blend(
+osc(-1, 0.03, 0.7)
+.modulate(
+noise(2, 0.2),
+() => a.fft[0] * 0.7
+)
+.colorama(() => a.fft[0] * 2.0)
+.color(
+() => 0.8 + a.fft[1] * 0.5,
+() => 0.5 + a.fft[0] * 5,
+1.5
+),
+0.3
+)
+.color(0, 2.4, 5)
+.saturate(0.1)
+.luma(1, 0.1, () => 1 + a.fft[3])
+.scale(0.7, () => 0.7 + a.fft[3])
+.diff(o0)
+.out(o0)

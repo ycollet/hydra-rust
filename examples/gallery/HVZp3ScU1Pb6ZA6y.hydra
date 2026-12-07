@@ -1,0 +1,5 @@
+osc(2,0.6,4).color(1,0,3).colorama(0.4).rotate(4.7).modulate(noise(300,0.1,5)).out()
+
+
+
+

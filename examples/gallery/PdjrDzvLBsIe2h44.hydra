@@ -1,0 +1,13 @@
+speed = .058;
+osc(3.8, 4.6, 2.846)
+	.modulate(noise(.13)
+		.sub(gradient(.38)), 4)
+	.modulateKaleid(noise(1.8), 0.31, 6)
+	.modulateScrollY(osc(2), 0.71, 2.3)
+	.modulateScale(osc(.2), .71, 2)
+	.saturate(9)
+	.modulate(shape(3))
+	.rotate(9, 1, 9)
+	.kaleid(8)
+	.scroll(3, .7, 1)
+	.out(o0);

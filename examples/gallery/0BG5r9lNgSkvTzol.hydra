@@ -1,0 +1,36 @@
+
+ 
+osc(10, 0.1, 0.8).out()
+a.show()
+
+osc(
+  12,
+  0.05,
+  () => 0.6 + a.fft[1]
+)
+  .rotate(1.57)
+  .modulate(
+    osc(
+      4,
+      0.03,
+      () => 0.3 + a.fft[2]
+    )
+      .rotate(() => time*0.25),
+    () => 0.8 + a.fft[3]
+  )
+  .modulate(
+    noise(2, 0.4),
+    0.25
+  )
+  .color(
+    1.4,   // blanco fuerte
+    0.15,
+    1.6    // violeta más marcado
+  )
+  .saturate(0.45)
+  .contrast(1.8)
+  .luma(
+    0.2,
+    () => 0.35 + a.fft[3]
+  )
+  .out()

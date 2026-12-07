@@ -1,0 +1,92 @@
+solid().out()
+
+//o1 
+myOsc().out(o1)
+//o2 : rotate o1
+//o3 : diff between o1 and o2
+//o0 : diff between o2 and o3
+
+
+spiral = () => gradient().diff(src(o1).scale(0.9).rotate(0.2)).blend(src(o1),0.9).out(o1)
+
+
+myOsc([10,20,30].fast(140/60),0.1).modulate(osc(2,0.01)).luma(0.5).modulate(o1,0.5).blend(o1,0.9).out(o1)
+
+src(o1).rotate(1.57).colorama(0.1).out(o2)
+
+
+src(o1).diff(o3).out(o0)
+
+myOsc(10)
+  .diff(src(o1).scale(0.9).rotate(0.2))
+  .rotate(()=>-Math.sin(time/5)/10)
+  .scale(1.002)
+  .blend(o1,0.9)
+  .out(o1)
+
+src(o1)
+  .mask(shape(4,0.8)).saturate(()=>Math.abs(Math.sin(time/4)))
+  .luma(0.2,0.2)
+  .scrollX(0.01)
+  .modulate(o0,0.2)
+  .blend(o0,0.9).scale(()=>Math.sin(time/2)/100+1).out()
+
+
+render(o0)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+setFunction({
+  name: 'myOsc',
+  type: 'src',
+  inputs: [
+    {
+      type: 'float',
+      name: 'frequency',
+      default: 60,
+    },
+{
+      type: 'float',
+      name: 'sync',
+      default: 0.1,
+    },
+{
+      type: 'float',
+      name: 'offset',
+      default: 0,
+    }
+  ],
+  glsl:
+`   vec2 st = _st;
+   float r = sin((st.y-offset/frequency+time*sync)*frequency)*0.25  + 1.1;
+   float g = cos((st.y+time*sync)*frequency)*0.5 + 0.5;
+   float b = sin((st.y+offset/frequency+time*sync)*frequency)*1.23 + 0.5;
+   return vec4(r, g, b, 1.0);`
+})
+
+
+
+render()

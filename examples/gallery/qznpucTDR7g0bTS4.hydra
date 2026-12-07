@@ -1,0 +1,135 @@
+//// reset
+
+solid().out()
+
+
+/////////////
+
+
+/// SOURCE
+
+// noise - scale, offset
+noise(10, 0.1).out()
+
+// voronoi - scale, speed, blending
+voronoi(5, 0.3, 0.3).out()
+
+// oscillator - freq, scroll speed, offset
+osc(100, 0.1, 1).out()
+
+// shape - sides, radius, smoothing
+shape(3, 0.5, 0.001).out()
+
+// gradient - speed
+gradient(0.0).out()
+
+// source - output
+src(o0).blend(noise(10, 0.1),0.01).out(o0)
+
+// solid - r, g, b, a
+solid(1, 0, 0).out()
+
+
+/////////////
+
+
+/// GEOMETRY
+
+// rotate - angle, speed
+osc(100, 0.1, 1).rotate(45, 1).out()
+
+// scale - amount, xmult, ymult, offsetx, offsety
+shape(3, 0.5, 0.001).scale(1, 1, 1).out()
+
+// pixelate - pixelx, pixely
+noise(10, 0.1).pixelate(20, 20).out()
+
+// repeat - repeatx, repeaty, offsetx, offsety
+shape(3, 0.5, 0.001).repeat(3, 3, 0, 0).out()
+
+// kaleid - nsides
+osc(100, 0.1, 1).kaleid(2).out()
+
+// scroll - scrollx, scrolly, speedx, speedy
+shape(3, 0.5, 0.001).scroll(0.0, 0.0, 0.0, 0.0).out()
+
+
+/////////////
+
+
+// COLOR
+
+// posterize - bins, gamma
+gradient().posterize(15, 1).out()
+
+// shift - r, g, b, a
+osc(100, 0.1, 1).shift(0.0, 0.0, 0.0).out()
+
+// invert - amount
+gradient().invert(0.0).out()
+
+// contrast - amount
+osc(100, 0.1, 1).contrast(1.0).out()
+
+// brightness - amount
+osc(100, 0.1, 1).brightness(0.0).out()
+
+// luma - threshold, tolerance
+osc(100, 0.1, 1).luma(0.0, 0.0).out()
+
+// thresh - threshold, tolerance
+noise(10, 0.1).thresh(0.5, 0.04).out()
+
+// color - r, g, b, a
+osc(100, 0.1, 1).color(1.0, 0.0, 0.0).out()
+
+// saturate - amount
+osc(100, 0.1, 1).saturate(1.0).out()
+
+// hue - hue
+osc(100, 0.1, 1).hue(0.0).out()
+
+
+/////////////
+
+
+/// BLEND
+
+// add - texture, amount
+shape(3, 0.3, 0.001).color(1, 0, 0).add(shape(4, 0.5, 0.001).color(0, 1, 0), 0.0).out()
+
+// sub - texture, amount
+shape(3, 0.3, 0.001).color(1, 0, 0).sub(shape(4, 0.5, 0.001).color(1, 0, 0), 0.0).out()
+
+// blend - texture, amount
+shape(3, 0.3, 0.001).color(1, 0, 0).blend(shape(4, 0.5, 0.001).color(0, 1, 0), 0.0).out()
+
+// mult - texture, amount
+shape(3, 0.3, 0.001).color(1, 1, 0).mult(shape(4, 0.5, 0.001).color(1, 0, 1), 0.0).out()
+
+
+/////////////
+
+
+/// MODULATE
+
+// modulate - texture, amount
+noise(10, 0.1).modulate(osc(100, 0.1, 1)).out()
+osc(100, 0.1, 1).modulate(noise(10, 0.1)).out()
+
+
+/////////////
+
+/// EXTERNAL SOURCES: e.g. initCam, initImage, initVideo, initScreen
+
+/// SYNTH SETTINGS: e.g. setResolution
+
+/// ARRAY: e.g. having a sequence of parameter values
+
+/// AUDIO: e.g. fft, setSmooth, setCutoff
+
+
+/////////////
+
+
+/// visit https://hydra-book.glitch.me/#/?id=hydra-book and https://naotohieda.com/hydra-functions/ for more information.

@@ -1,0 +1,4 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+osc(15, () => (a.fft[0]*0.0001), () => (a.fft[0]*2), () => (a.fft[0]*1))
+  .modulateKaleid(osc(15).kaleid(() => (a.fft[0]*1000)),() => (a.fft[0]*200000))
+  .out(o0)

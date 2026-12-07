@@ -1,0 +1,18 @@
+
+ 
+//Ángel Jara
+p5 = new P5()
+p5.hide()
+s0.init({ src: p5.canvas } )
+solid(1,0,0)
+  .blend(s0)
+.modulate(osc())
+  .out()
+p5.draw = () => {
+  p5.background(0,0,0,0)
+  p5.fill(0,255,0);
+  p5.textSize(120);
+  p5.text("hola mundo",500,150);
+  
+  p5.text('hola mundo',150,250);
+}

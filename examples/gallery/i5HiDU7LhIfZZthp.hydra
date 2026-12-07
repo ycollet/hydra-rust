@@ -1,0 +1,5 @@
+// author: James O'Neill
+// based on: radoiz — triangle with wind
+
+osc().color(9, 80, 49).repeat(10,1).kaleid(2).modulateRotate(noise(2, 0,9).rotate(0.8, 0.4).kaleid(90), 0.60).out(o2)  
+render(o2)

@@ -1,0 +1,28 @@
+// reptiles
+// poisone444
+hush()
+
+s0.initCam()
+src(s0).out(o0)
+
+// camera silhouette mask
+camMask = src(s0)
+  .luma(0.5, 0.2)   // only bright parts of camera
+  .invert()          // silhouette effect
+  .scale(1)
+  
+// code rain
+codeRain = shape(3, 0.5)     // triangle for “falling code”
+  .repeat(60, 40)            // vertical strips
+  .scrollY(() => time * 0.3) // falling
+  .modulateScrollY(
+    noise(3, 0.1),            // randomness
+    0.1
+  )
+  .color(0.1, 1, 0.1)        // green code
+  .brightness(0.8)
+
+// combine code with silhouette
+codeRain
+  .mask(camMask)              // camera silhouettes show code inside
+  .out()

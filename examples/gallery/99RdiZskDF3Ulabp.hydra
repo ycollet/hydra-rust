@@ -1,0 +1,14 @@
+gradient(3)
+.modulateRotate(noise(.2))
+
+  .contrast(2).colorama(.007)
+
+
+.modulateKaleid(shape(()=> a.fft[10]))
+
+
+.modulateRotate(src(o0).scale(7))
+.scale(()=> a.fft[0])
+.blend(src(o0))
+
+.out(o0)

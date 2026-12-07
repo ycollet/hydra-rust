@@ -1,0 +1,3 @@
+
+ 
+ osc(8787).modulateScale(voronoi(778),.7).add(src(s0).rotate(88,.77)).mult(noise(8)).modulatePixelate(noise(7787)).out()

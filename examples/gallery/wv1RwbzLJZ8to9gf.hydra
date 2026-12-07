@@ -1,0 +1,5 @@
+shape(2, 0.01, 0).repeatY(10).scrollY(1, 0.1).add(shape(2, 0.01, 0).rotate(3.14/2).repeatX(18).scrollX(1, 0.1)).color(0, 1, 0).mult(o1).out(o0)
+noise(1, time%1 - 1).blend(noise(4, time%1.5).modulateKaleid(o1).modulate(o1)).brightness(0.3).out(o1)
+noise(10, 0.1, 1).pixelate().modulate(o1).modulate(noise(1, 0.1, 1)).color(0.4, 0.8, 0.1).contrast(2).hue(() => Math.sin(time%360/ 8)).add(solid(1, 1, 1)).add(o2).out(o3)
+src(o1).color(1, 0.8, 0.4).hue(() => Math.sin(time%360 / 10)).add(solid(0.8, 0.4, 0.1).hue(() => Math.sin(time%360/ 8))).mask(o0).modulate(noise(1, 0.1, 1)).out(o2)
+render(o3)

@@ -1,0 +1,6 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(9.571)
+	.blend(noise(4.547), 0.183)
+	.rotate(2.764 / 1.473, 0.967)
+	.color(13, 1.693, 0.048)
+	.out();

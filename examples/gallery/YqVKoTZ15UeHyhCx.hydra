@@ -1,0 +1,5 @@
+gradient(0)
+  .rotate(Math.PI / 2)
+  .modulate(osc(3, 0.08, 0).rotate(Math.PI / 2),0.06)
+  .color(1,() => 0.15 + 0.55 * ((Math.sin(time * 0.03) + 1) / 2),0.05)
+  .out()

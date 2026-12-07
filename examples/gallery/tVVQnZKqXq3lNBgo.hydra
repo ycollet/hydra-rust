@@ -1,0 +1,9 @@
+// recreate colorful flowing GIF art with Hydra
+osc(20, 0.1, 0.5)       // base oscillator waves
+  .color(1.2, 0.3, 0.8) // vibrant magenta-purple tones
+  .rotate(0, 0.2)       // slow rotation
+  .modulate(noise(3, 0.3)) // organic flowing distortion
+  .kaleid(5)            // kaleidoscope symmetry
+  .modulateScrollY(osc(10).rotate(0.5), 0.3) // adds liquid vertical movement
+  .blend(o0, 0.6)       // feedback loop for trippy trails
+  .out(o0)

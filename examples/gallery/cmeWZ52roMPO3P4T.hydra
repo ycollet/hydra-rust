@@ -1,0 +1,11 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+//gradient([1,1,1])
+osc(10,0.1,1)
+  .add(noise(4, 0.2))
+.kaleid(20)
+.rotate(0,0.1)
+  .pixelate(200,10)
+  .out(o0)

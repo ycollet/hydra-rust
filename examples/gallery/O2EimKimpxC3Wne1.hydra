@@ -1,0 +1,5 @@
+
+ 
+solid(1,1,1)
+.layer(shape(99).scale(1, innerWidth/innerHeight, 0.6, 0.1).luma())
+.out()

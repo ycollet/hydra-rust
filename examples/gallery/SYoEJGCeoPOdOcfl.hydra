@@ -1,0 +1,7 @@
+//Glitch universe 
+//theArgus
+//@theArgus7
+
+ball = () => shape(90,()=>a.fft[0]*0.7,0.1).modulate(voronoi().luma(3)).scrollX(({time})=>Math.cos(time)*time*0.07).scrollY(({time})=>Math.sin(time))
+
+solid(({time})=>Math.sin(time)*0.0001,()=>a.fft[1]*0.01,({time})=>Math.cos(time)*0.03).diff(ball().modulateScale(noise(3)).diff(src(o0))).blend(src(o0),0.07).out()

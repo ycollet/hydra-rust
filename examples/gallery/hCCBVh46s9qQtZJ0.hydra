@@ -1,0 +1,14 @@
+osc(200, 0)
+.modulateScale(osc(Math.PI*2, 0))
+.thresh()
+.rotate(Math.PI/2)
+.mask(shape(50, 1).scale(.8, 1/1.9, 1))
+.mult(shape(4).scale(2, 1, 1).scroll(0, -.25))
+.modulateRotate(
+  shape(100, .05, .8).scale(.8, 9/16, 1).scroll(
+    [-.02, .01, .02].smooth().ease('easeInOutCubic'), [-.02, 0, .05].smooth().ease('easeInOutCubic')
+  ),
+  [3.2, -3.2].smooth().fast(.4).ease('easeInOutSine')
+)
+.add(solid(196/255, 1/255, 123/255))
+  .out()

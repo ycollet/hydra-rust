@@ -1,0 +1,4 @@
+(async() => {
+    
+noise(10,0.3,0.5).color(0.99,0.10,0.80).pixelate(110,55).rotate(50,0.2).add(osc(9,0.6,0.8).pixelate(100,50)).out()
+})().catch(err=>log(err.message,"log-error"))

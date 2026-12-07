@@ -1,0 +1,14 @@
+// Ectoplasmic glitch ghostly cubism by Meta is Dope 
+osc(8, 0.9, 0.009)
+  .color(0.1, 0.9)
+  .colorama(() => Math.sin(time) * 0.4 + 0.5)
+  .modulateRotate(osc(20), () => Math.sin(time) * 0.025) // Use an oscillator for rotation modulation
+  .kaleid([3, 5, 7, 9, 11, 13, 15].fast(0.1))
+  .modulate(osc(10), () => Math.sin(time * 90) * 0.2 + 0.9) // Use an oscillator for modulation
+  .rotate(() => Math.sin(time) * 0.02) // Ectoplasmic glitch rotation
+  .repeat(3, 3) // Cubism-style repetition
+  .scale(() => Math.sin(time * 0.2) * 0.8 + 9.5)
+  .out();
+
+
+

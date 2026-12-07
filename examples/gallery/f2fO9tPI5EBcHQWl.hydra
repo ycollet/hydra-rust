@@ -1,0 +1,10 @@
+(async() => {
+    // by Débora Falleiros Gonzales
+// https://www.gonzalesdebora.com/
+
+osc(2).add(noise(0.094, 0.094)).color(1, 2, 3).colorama(12).out(-2)
+
+
+
+
+})().catch(err=>log(err.message,"log-error"))

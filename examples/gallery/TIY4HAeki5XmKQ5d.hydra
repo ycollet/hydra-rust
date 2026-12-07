@@ -1,0 +1,19 @@
+(async() => {
+    //Babosa colorida
+//by LIL LISE
+//instagram.com/lil.lise.mp4
+ 
+voronoi(350,0.15)
+  	.modulateScale(osc(8).rotate(Math.sin(time)),.33)
+  	.thresh(.8)
+	.modulateRotate(osc(7),.4)
+	.thresh(.7)
+  	.diff(src(o0).scale(1.8))
+	.modulateScale(osc(2).modulateRotate(o0,.74))
+	.diff(src(o0).rotate([-.012,.01,-.002,0]).scrollY(0,[-1/199800,0].fast(5.7)))
+	.brightness([-.02,-.17].smooth(9).fast(.5))
+noise(3,0.1).colorama( ({time}) => Math.sin(time/5) )
+  .out()
+
+
+})().catch(err=>log(err.message,"log-error"))

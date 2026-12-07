@@ -1,0 +1,48 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+a.setSmooth(0.9) 
+a.setBins(6) 
+a.show()
+
+
+s0.initVideo("https://media.giphy.com/media/3o7TPKTxCc3POpjcR2/giphy.mp4") 
+src(s0)//.contrast(1.2)
+  .out(o0)
+
+noise(1.2, 0.15)
+.color(0.6, 0.5, 1) 
+  .brightness(-0.3) 
+  .contrast(2)
+.pixelate(30, 40) 
+  .modulate(noise(2), 0.05) 
+  .out(o1)
+
+osc(80, 0.02, 1.5)
+.rotate(0.02)
+.color(0.4, 0.6, 1) 
+  .modulate(noise(3, 0.1), 0.05) 
+  .brightness(-0.2) 
+  .contrast(1.5)
+.out(o2)
+
+gradient(0.5)
+.rotate(1.57)
+.luma(0.4)
+.colorama(0.4) 
+  .modulate(noise(1.5, 0.05), 0.3) 
+  .invert(() => a.fft[0] * 0.5) 
+  .out(o3)
+
+src(s0)
+.blend(o0, 0.6)
+.add(o2, 0.1)
+.diff(o3, 0.05)
+.modulate(noise(0.3, 0.1), () => a.fft[1] * 0.2) 
+  .hue(() => time * 0.01)
+.contrast(() => 1 + a.fft[2] * 0.2)
+
+//updates:
+.colorama(.000001) // colorama touch
+.saturate(1.01)
+.out(o0)
+
+render(o0)

@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc().color(.2).kaleid(3).mask(shape(3).rotate(.47).scale(1.8)).rotate(.25,1).repeat(3,2).scrollX(1,-.25).scrollY(1,.25).out(o0)
+shape(3).scale(1.25).rotate(.25,1).repeat(9,9).scrollX(1,.2).scrollY(1,.2).colorama(.73).add(o0).pixelate(75,75).out(o1)
+shape(2).color(.9,.9,.1).scale(.09).rotate(.75).mask(shape(4)).repeat(4,3).scrollX(1,.25).scrollY(1,.25).out(o2)
+src(o1).add(o2).kaleid(5).modulateKaleid(osc(0.5,2,3)).out(o3)
+render(o3)

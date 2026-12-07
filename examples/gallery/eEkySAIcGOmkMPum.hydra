@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+s0.initImage("https://i.ibb.co/7KD8jff/Rosa-Floral-D-a-de-la-Madre-Tarjeta.png")
+src(s0)
+  .add(voronoi(10,0.5,1.5)).diff(gradient(10))
+  .out()
+

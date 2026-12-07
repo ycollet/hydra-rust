@@ -1,0 +1,21 @@
+s0.initImage('https://i.imgur.com/XKcX0gs.jpg')
+s1.initImage('https://i.imgur.com/Uni2EAl.jpg')
+mf = ()=> src(s0).invert().scale(.7,.48).mask(shape(4,.7,0).scale(1,.45)).invert()
+doom = ()=> src(s1).scrollY(-.04).scale(1.2,.84)
+mf().add(src(o1).saturate(0),-.4)
+	.diff(o0)
+	.scale(1.1)
+	.layer(mf().luma(.5,-.001))
+	.modulateScale(
+  			src(o0).diff(osc(8).kaleid(16))
+                   ,-.3)
+	.blend(src(o0).modulatePixelate(o0,512,256),-.2)
+	.add(mf().luma(.5),-1)
+	.scale(1.1)
+	.out()
+solid().add(src(o0).brightness(.2).contrast(1.7)
+	.add(doom().modulate(doom(),.05).luma(.35),.75))
+	.out(o1)
+render(o1)
+//RIP MF DOOM
+//BY RITCHSE

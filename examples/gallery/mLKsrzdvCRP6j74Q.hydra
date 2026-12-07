@@ -1,0 +1,10 @@
+
+
+noise(71)
+.luma(0.12,1.5)
+.thresh(0.29, 0.89)
+.color(0,1,2)
+.scrollX(0.12,0.016)
+.rotate(4)
+.modulate(o0,0.1)
+.out()

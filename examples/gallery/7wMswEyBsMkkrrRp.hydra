@@ -1,0 +1,40 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+// --------------------------------
+// 손 잔상 (매우 강한 버전)
+// --------------------------------
+
+src(s0)
+  .saturate(1.15)
+  .contrast(1.12)
+
+  .blend(
+    src(o0)
+      .scale(1.0015)
+      .scrollX(0.0005)
+      .scrollY(-0.0002)
+      .brightness(-0.004),
+
+    0.999
+  )
+
+  .out(o0)
+
+
+// --------------------------------
+// 잔상 + 글자
+// --------------------------------
+
+src(o0)
+  .layer(
+    src(s1)
+      .modulate(
+        noise(2,0.08),
+        0.004
+      )
+  )
+  .out(o1)
+
+render(o1)

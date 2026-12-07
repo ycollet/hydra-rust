@@ -1,0 +1,26 @@
+
+
+shape(3).add(osc(9,0.4,0.9),1)
+	.add(o1, () => (Math.sin(time/4) * 0.9 + 0.1))
+	.repeat(2)
+  	//scale(()=>Math.sin(time / 10))
+	.scroll(0.5,0.1,0.001)
+    .out(o1)
+
+src(o1)
+  .rotate(1.57,0.1)
+  .scroll(0.5,0.1,0.001)
+  .contrast(-0.9)
+  .luma(0.9,-1)
+  .out()
+
+shape(3)
+  .scale(1.5,1)
+  .mult(o0)
+  .modulate(o1, 0.02)
+  .repeat(3)
+  .scroll(8,8,0.1)
+  .rotate(1.57,0.09)
+  .out(o3)
+
+render(o3)

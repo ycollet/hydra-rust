@@ -1,0 +1,36 @@
+
+
+
+
+shape(4,0.6)
+.repeat(2,2)
+      .rotate(
+        () => ((Math.abs(time * 2) / 4) % 30) + 7
+      )
+.scrollX([0.01,-0.01].smooth())
+.modulateScale(osc(4),0.5,0.3)
+  .out(o0);
+
+
+osc(30,0,2)
+.rotate(0,0.1)
+.pixelate(10,10)
+.scrollY(0.01)
+.out(o1)
+
+src(o2)
+  .layer(src(o1).mask(src(o0).layer(src(o0))))
+  .scrollX([0.001, 0])
+  .scrollY([0, 0.001])
+  .modulateScale(osc(1), 0.02, 0.99)
+  .contrast(1.0)
+ .hue(.01)
+ .modulateHue(src(o0).colorama(.9).posterize(1).contrast(.1),2)
+  .layer(src(s0)
+         .luma()
+         .mult(gradient(13)
+.saturate(1)))
+  .out(o2)
+
+render(o2)
+

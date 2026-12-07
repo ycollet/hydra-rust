@@ -1,0 +1,17 @@
+(async() => {
+    
+//FRACTO
+//@visualfracto
+
+osc(2,0.08,3.1).add(voronoi(1, 0.01, 5))
+.colorama(2.1)
+.scale(1.8)
+.rotate(()=>(time/10)+10)
+.kaleid(3)
+//.modulateKaleid(voronoi(1, 0.01), 0.00001)
+.pixelate(250, 250).scrollY(30, 0.01) 
+.modulatePixelate(noise(5, 0.2), 80, 0.01)
+.saturate()
+//.invert([0, 1].fast(8))
+  .out()
+})().catch(err=>log(err.message,"log-error"))

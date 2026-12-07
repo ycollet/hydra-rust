@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// "the-wall"
+// Alexandre Rangel
+// www.alexandrerangel.art.br/hydra.html
+
+osc(20,15,5).add(voronoi(10))
+.rotate(10).kaleid(4)
+.out()
+

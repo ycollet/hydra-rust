@@ -1,0 +1,4 @@
+await loadScript("https://unpkg.com/hydra-nodegl");
+setResolution(1600,900);
+src(o0).posterize(2,2).gestalt(o0).layer(osc(60,1/8,300).kaleid(99).diff(visual().polar()).shift().totalVisualChaos(chaos()).sub(chaos(16).luma().chaosDistort(chaos(32)).physicalGlitchIllusion(sphere()).collapseGlitchIllusion(sphere()).collapseGlitchIllusion(sphere()).mask(huecircle().totalDestruction(shape(99,0,1).scale(1,1/2)).complexGlitchFX(chaos()).jigsawPauseShift(ringModulator().ringModulate().modulateRingModulator(o0))))).invert().blend(src(o0).echo().vibrato().scale(101/100)).out();
+screencap();

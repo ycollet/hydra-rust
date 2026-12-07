@@ -1,0 +1,7 @@
+gradient().modulateScale(o1).add(o1,.25)
+.out(o0)
+osc(13,.05,1.3).kaleid(13).rotate(13,1.3).modulateScale(o1,()=>Math.atan(time/3)+.3).pixelate(100)
+.out(o1)
+shape(100,.3,.2).mask(o1).out(o2)
+src(o1).mult(o2).out(o3)
+render()

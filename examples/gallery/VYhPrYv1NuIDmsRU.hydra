@@ -1,0 +1,22 @@
+
+
+
+//pintate que te las coloreo
+//AstroMelou 
+//@astromelou 
+
+s0.initCam()
+
+src(o0)
+.scrollY(() => a.fft[2]*0.001)
+.modulate(s0, () => a.fft [0]*0.001)
+.layer(
+	src(s0)
+.repeat(2, 2)
+.invert()
+.luma()
+.invert()
+.color(1.1, 0.8, -1)
+  .mult(osc(8, -0.1, 0-8))
+)
+.out(); 

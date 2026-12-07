@@ -1,0 +1,9 @@
+
+s0.initCam(1)
+
+
+solid(1,0,0).layer(src(o0).mask(osc(50,0).thresh(0.5).kaleid(4).rotate(0.5)).scale(0.99)).layer(src(o1).invert().luma(0.07).invert()).mask(shape(4,0.8)).out()
+
+src(s0).posterize(12,1).saturate(2).brightness(0.2).contrast(2).hue(0.7).blend(o1,0.6).add(o1,0.09).out(o1)
+
+render(o0)

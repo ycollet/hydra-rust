@@ -1,0 +1,3 @@
+//Moving frames and lines
+//@HirotoshiUchida 
+osc(20,1/8).colorama(1.03).luma().layer(src(o0).rotate(1.57).colorama(1.03).luma().sub(shape(4,.4,.9).colorama(3).repeat().luma().mask(shape(2,.01,.05).luma().diff(shape(2,.01,.05).rotate(1.57).luma()).repeat()))).out()

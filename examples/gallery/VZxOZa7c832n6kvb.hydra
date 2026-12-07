@@ -1,0 +1,23 @@
+
+A = window.innerHeight/window.innerWidth
+
+ 
+src(o0)
+.layer(
+shape(100,0.7)
+.scale(1,A,1)
+.rotate(0,-1)
+.diff(shape(100,0.6).scale(1,A,1).rotate(0,1))
+.diff(shape(100,0.4).scale(1,A,1).rotate(()=>time*2))
+  )
+.modulateScale(osc(2,0.1,2))
+.out()
+
+
+  src(o1).add(src(o0).brightness(-0.5),1)
+  .diff(osc(20,0.1,2).modulate(noise(3)).mask(osc(1,.5).thresh(0.98,1e-6)
+        ))
+  .out(o1)
+
+
+render(o1)

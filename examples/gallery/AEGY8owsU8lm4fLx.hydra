@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+gradient(4,0,0).color(54,6,5).layer(osc(15)).out()
+osc(15).out()    
+
+
+
+
+
+
+
+
+
+
+
+

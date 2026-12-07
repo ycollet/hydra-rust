@@ -1,0 +1,26 @@
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-gif.js")
+
+
+
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Tag & Sweep
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+osc(10, 0.2, 10)
+  .rotate(0,0.2)
+  .kaleid()
+  .scrollX(0.8)
+  //.add(shape(5)
+       //.color(0,1,1)
+       //.posterize( [1, 5, 15, 30] , 0.5 )
+       //.rotate([10, 20, 30].smooth(2), 1))
+.modulateScrollX(osc(2), 0.5)
+
+  .out()
+
+
+
+

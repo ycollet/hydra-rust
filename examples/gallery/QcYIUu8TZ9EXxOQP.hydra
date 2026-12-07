@@ -1,0 +1,13 @@
+s0.initCam()
+
+src(s0)
+//.diff(o0)
+.blend(src(o0), 0.99)
+.modulate(o0, 0.001)
+.contrast(1.01)
+.saturate(() => 0.99 + 0.2*mouse.x/width)
+  .out(o0)
+
+
+
+render(o0)

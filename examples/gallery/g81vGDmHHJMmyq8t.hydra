@@ -1,0 +1,21 @@
+(async() => {
+    
+
+shape(2).repeat(1,75)
+.modulateScale(gradient(),-.25)
+
+
+.modulateScale(noise().pixelate(5,5).contrast())
+
+
+.modulateRotate(noise(1).pixelate(5,10).thresh(),.5)
+
+
+.modulateScale(gradient(),5)
+
+.modulate(shape(4,.75).thresh(),[0,1,0].ease('easeInOutCubic').fast(.5))
+
+
+
+.out()
+})().catch(err=>log(err.message,"log-error"))

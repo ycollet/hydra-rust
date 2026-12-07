@@ -1,0 +1,10 @@
+// Eye of Mirabilia
+//   by Sofia Goy
+
+osc(10, 0.1, 0.3)
+.modulateRepeat(osc(10).luma(), 3, 3)
+.modulate(o0)
+.modulateRepeat(osc(3).rotate(() => time))
+.colorama(0.2)
+.modulateKaleid(osc(10,0,0.3).scale(3,2))
+.out(o0)

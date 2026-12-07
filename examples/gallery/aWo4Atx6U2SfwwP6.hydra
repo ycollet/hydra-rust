@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Débora Falleiros Gonzales
+// https://www.gonzalesdebora.com/
+osc(1)
+	.add(noise(0.455, 1))
+	.color(0, 0, 1)
+	.colorama(3.2)
+	.out();

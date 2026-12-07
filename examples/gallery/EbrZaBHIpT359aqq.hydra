@@ -1,0 +1,12 @@
+
+osc(6, -1)
+	.modulate(voronoi(1))
+	.diff(voronoi(1)
+			.luma(0.236))
+	//
+  //.luma(0.01)
+.modulate(o0,()=>a.fft[1]*3)
+	.scrollX(0.01)
+	.blend(o0)
+	.blend(o0)
+	.out();

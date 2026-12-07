@@ -1,0 +1,7 @@
+
+//KarenAOTV
+speed = 0.3
+a.show()
+shape(20, 0.2, () => (a.fft[0])).modulate(noise(2,2),).rotate(1, .2).color(0.5,0.8,50)
+  // .invert(2.4)
+.out(o0)

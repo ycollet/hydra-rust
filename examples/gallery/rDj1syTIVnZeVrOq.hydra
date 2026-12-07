@@ -1,0 +1,5 @@
+voronoi(3,5,9)
+.color(2,9,8)
+.modulate(100,300)
+.invert(2)
+.out()

@@ -1,0 +1,43 @@
+
+speed = 10;
+voronoi().color(1).luma(0.1).out(o0);
+
+gradient(0)
+  .rotate(Math.PI / 2)
+  .diff(
+    src(o0).mask(
+      shape(20)
+        .modulate(noise(7).scale(0.7))
+        .scale(2, 1.2)
+        .diff(
+          shape(30).modulate(noise(7)).scale(5)
+        )
+    )
+  )
+.saturate(0)
+  .diff(
+    shape(50)
+  .color(1.5)
+      .modulate(
+        osc(10, 0)
+          .rotate(Math.PI / 2)
+          .scrollY(0.1, 0.1)
+      )
+      .scrollY(
+        [-0.5, Math.random() / 2, 0.5]
+          .smooth()
+          .fast(0.3)
+      )
+      .scrollX(
+        [-0.5, Math.random() / 2, 0.5]
+          .smooth()
+          .fast(0.3)
+      )
+  )
+.saturate(3)
+.modulate(o1,0.1)
+.contrast(1.1)
+.rotate([Math.random(),Math.sin(time)].smooth().fast(0.1))
+  .out(o1);
+
+render(o1);

@@ -1,0 +1,17 @@
+// Rose Liquid
+// @cryoxphere
+
+speed = 0.3
+a = osc(11, -0.6, 0).rotate(Math.PI / 4)
+b = noise(3.5)
+c = noise(1, ({time}) => Math.sin(time * 0.05) * 0.02,)
+d = osc(10, 0.2).rotate(Math.PI / 2)
+f = a
+	.modulate(b, 0.2)
+    .modulate(c)
+    .modulate(d, 0.15)
+    .color(0,1,1).invert().hue(1).contrast(1.4).brightness(-0.3).saturate(0.5)
+    .out(o0)
+
+
+render(o0)

@@ -1,0 +1,26 @@
+await loadScript('https://hyper-hydra.glitch.me/hydra-text.js')
+str='TESTANDO'
+
+voronoi(40,1,1)
+  .color(.12,.4,2)
+  .diff(
+    shape(4)
+    .modulateKaleid(osc(3,0.4,4), 5)
+    .repeat(10,10)
+    .rotate(()=>a.fts[4]*8)
+    .kaleid(()=>a.fts[0]*8)
+    .scale(.75
+          )
+  )
+  .add(
+    solid(1,.2)
+	.blend(src(o0).scale(1.02))
+    .brightness(-.5)
+	.layer(text(str))
+	.diff(strokeText(str).modulateScale(noise(1,1), .4))
+    .scale(
+      [.5,.75,1,1.25,1.5,1.25,1,.75,.5].smooth(4).fast(8)
+    )
+    .add(strokeText(str).modulateScale(noise(1,()=>a.fts[0]*8), .5))
+  )
+  .out()

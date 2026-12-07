@@ -1,0 +1,45 @@
+// Noise Room
+// CC-By
+// @By TACHA~
+
+await loadScript("https://atfornes.github.io/noise-room/addIframe.js")
+
+// Use CTRL + Mouse position over audio effects to control:
+// Effect Mix: x axis
+// Resonance: y axis:
+
+async function load(){
+
+  if (! document.getElementById("hydra-audio-effects")) {
+
+    // page
+
+    let iframe = document.createElement("iframe")
+    iframe.id="audioEffects"
+    iframe.src="https://atfornes.github.io/noise-room"
+    iframe.allow="microphone"
+    iframe.style="position: absolute; height: 100%; right: 0; top: 50px; z-index:10; opacity:.5"
+    document.body.appendChild(iframe);
+
+    let d = document.createElement("div");
+    d.id ="hydra-audio-effects";
+    document.body.appendChild(d);
+
+    }
+
+}
+
+load()
+
+a.setSmooth(.1008)
+shape(11)
+	.color([-9.56, -3].smooth(), [.10,0].smooth(55).fast(2), .16)
+	.scale(() => 0.7 + a.fft[01] * 100).out(o0)
+
+src(o0).modulate(src(o6).diff(src(o0).repeat([-1,57].smooth())))
+	.out(o1)
+
+src(o4).diff(src(o1).scale(.111)).out(62)
+
+render(o7)
+

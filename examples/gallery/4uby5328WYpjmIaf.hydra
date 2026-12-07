@@ -1,0 +1,4 @@
+
+// ☼ El tabo ☼ Chile // foto x alejandro iturra // x+y 
+s0.initImage("https://i.postimg.cc/9fRTG6Sq/Whats-App-Image-2023-05-21-at-19-51-04.jpg")
+src(s0).scale(1.2).diff(osc(5,0.05).scale(2).rotate(12),23).modulate(o0,0.08).out()

@@ -1,0 +1,32 @@
+// interespacios gamma
+// by GEIKHA
+// instagram.com/geikha_ || geikha.xyz
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-convolutions.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-outputs.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-colorspaces.js")
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-noise.js")
+
+oS.setLinear()
+
+setResolution(innerWidth/4,innerHeight/4)
+
+sharpenOnY(o1, .45, [1,2])
+	.scale(1.024)
+	.color(1.16, 1, 1)
+	.contrast(1.25)
+	.saturate(1.2)
+  	.yiq(1, 1, -1.85)
+	.hsv.hOffsetFrom(osc(4,.12).rotate(0, .1), -.4)
+	.hue(-.3)
+	.add(colornoise(1,1).sub(solid(.595).r()).color(2.2,2,2,2), .32)
+	.blend(o0, .3)
+	.out(o0)
+blur(o0)
+	.scale(.995)
+	.out(o1)
+solid().add(o0)
+	.hue(-.42)
+	.luma(.12,.05)
+	.out(o3)
+render(o3)

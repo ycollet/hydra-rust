@@ -1,0 +1,33 @@
+// --- Serotonin Smooth Iridescence ---
+// Base: formas repetidas + modulación suave + campo iridiscente
+
+// Campo de color iridiscente muy lento y suave
+let iridescent = () =>
+  osc(0.15, 0.02, 0.35)     // frecuencia baja, variación suave
+    .hue( () => 0.05 * Math.sin(time*0.25) )
+    .saturate(0.6)
+    .contrast(1.03)
+    .brightness(0.01)
+
+// Textura de ruido para ondular sin “glitches” bruscos
+let softNoise = () => noise(2.2, 0.15).scale(1.02)
+
+// Figura base (similar a tu shape) pero con easing suave en escala/rotación
+shape(20, 0.24, 0.32)
+  .scale( () => 2.25 + 0.18 * Math.sin(time*0.28) )
+  .repeat(
+    () => 3 + 2*Math.sin(time*0.22),   // columnas
+    () => 3 + 2*Math.cos(time*0.18)    // filas
+  )
+  .modulateRotate( softNoise(), 0.12 )
+  .modulate( softNoise(), 0.18 )
+  .rotate( () => 0.25*Math.sin(time*0.12), 0.03 )
+  .color(0.8, 4.05, 3.2)               // base cálida, pastel
+  .saturate(0.7)
+  .mult( iridescent() )                 // “baño” iridiscente
+  .blend( gradient(2).hue(() => time*0.04), 0.12 ) // leve deriva de tono
+  .brightness(0.02)
+  .out(o0)
+
+
+

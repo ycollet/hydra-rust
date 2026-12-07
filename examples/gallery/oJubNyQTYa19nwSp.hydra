@@ -1,0 +1,15 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+noise(10,2,10).kaleid(0.025).diff(o1).add(o3).scrollY(0.1,0.025).saturate([1,5]).add(o2).repeatY(10, 10.0).repeatx(10, 5.0).mult(o1).out(o0)
+
+osc(50,8,8).modulateRotate(shape(999,0.30,0.15),1).out(o1)
+
+solid (.05,0.05,.3). out(o2)
+
+voronoi(1,.75,4). out (o1)
+
+osc(15,-0.1,0.4).scrollX(0.1,0.5).kaleid(10).out(o3)
+
+render(o0)

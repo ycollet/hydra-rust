@@ -1,0 +1,10 @@
+ //Ángel Jara
+osc(30,0.08,1.5)
+.mask(shape([2,3,4].smooth(1).fast(.25)))
+  .out(o1)
+
+src(o0)
+.layer(o1)
+.scrollX(0.01,0.01)
+.scale(1.1)
+.out()

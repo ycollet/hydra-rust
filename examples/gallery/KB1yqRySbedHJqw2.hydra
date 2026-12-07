@@ -1,0 +1,19 @@
+
+//instagram.com/dnlsmm.studio
+//@dnlsmm
+
+
+A = window.innerHeight/window.innerWidth
+
+
+shape(300).scale(1,A,1).scrollY(0,.155).scrollY(-.25)
+.add(shape(300,.1).scale(1,A,1).scrollX(.1).scrollY(.2).scrollY(()=>Math.sin(time)))
+.add(shape(300,.1).scale(1,A,1).scrollX(-.1).scrollY(.2).scrollX(()=>Math.sin(-time)).scrollY(()=>Math.sin(-time)))
+.add(shape(300,.1).scale(1,A,1).scrollX(.1).scrollY(-.2).scrollX(()=>Math.sin(time)).scrollY(()=>Math.sin(time)))
+.add(shape(300,.1).scale(1,A,1).scrollX(-.1).scrollY(-.2).scrollX(()=>Math.sin(time)))
+.repeatX(3).scale(1,3,1)
+.add(noise(500,5),.2)
+.modulate(o0,.8)
+
+  .out()
+

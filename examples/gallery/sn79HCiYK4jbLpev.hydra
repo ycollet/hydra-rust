@@ -1,0 +1,13 @@
+
+function r(min=0,max=1) { return Math.random()*(max-min)+min; }
+//gradient(2).mask(voronoi(),5, .01)
+voronoi(32,10,25).brightness(()=>Math.round(r(-.99125,1))*0.1)
+  	.modulateRepeat(osc(12, .1, .5), 2.0, 1.5, 0.5, 0.5)
+	.modulateScale(osc(8).rotate(r(-.5,.5)),.52)
+	.rotate([-.5,.8].ease('easeInOutCubic'))	
+	.mult(
+  		src(o0).scale(0.08123).rotate(Math.random() * .15 *(Math.round(r(-.99125,1))))
+  		.color(r(),r(),r())
+    	.modulatePixelate(noise(40,0.9),11)
+  		, .1)
+	.out()

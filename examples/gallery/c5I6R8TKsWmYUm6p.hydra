@@ -1,0 +1,8 @@
+s0.initImage("https://raw.githubusercontent.com/nervousdata/load/main/datamation_1974_breaks_.png");
+
+o = () => osc(22,0.02,0).modulateScale(osc(10,0,0)).posterize(8).thresh(0.5)
+b = () => src(s0)
+b().scrollX(0.1,-0.011).mask(o())
+  .add(b().scrollX(0.1,0.012).mask(o().invert(1)))
+.layer(src(o0).mask(o().diff(o().rotate(Math.PI*0.25)).scale(0.75),0.01))
+.out(o0);

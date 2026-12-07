@@ -1,0 +1,46 @@
+
+
+
+
+
+s0.initImage ("https://media2.giphy.com/media/Z5awr84TAk6d2/giphy.gif?cid=ecf05e47x66cv0lnlwhvpddrqt3nhxjokh8guukcg4jeuq65&rid=giphy.gif&ct=g")
+
+
+
+s2.initCam()
+
+
+
+s3.initVideo("https://media0.giphy.com/media/qh04vCFRm1lCwGBbrC/giphy360p.mp4?cid=ecf05e479z0yffcqoro3h1usn8xu54hxdn4z5bq35anarjfz&rid=giphy360p.mp4&ct=v&cc=en")
+
+s1.initVideo("https://media3.giphy.com/media/iNe7Bh8ubzwA3jfxpa/giphy360p.mp4?cid=ecf05e479z0yffcqoro3h1usn8xu54hxdn4z5bq35anarjfz&rid=giphy360p.mp4&ct=v&cc=en")
+
+
+render()
+
+
+
+
+src(s0)
+.modulate(src(s3), 0.5)
+.out(o0)
+
+
+
+src(s1)
+.modulate(src(s3), 0.3)
+.out(o1)
+
+
+
+src(s2)
+.modulate(src(s3), 0.3)
+.out(o2)
+
+
+
+src(s3)
+.modulate(src(s3), 0.1)
+.out(o3)
+
+

@@ -1,0 +1,2 @@
+
+osc(1.2,0.03*Math.sin(time),111).rotate(0,0.01).diff(osc(1,-0.015*Math.sin(time),113)).kaleid(888).sub(noise(0.01*Math.sin(time),0.001)).diff(noise(0.3,0.001*Math.sin(time))).out()

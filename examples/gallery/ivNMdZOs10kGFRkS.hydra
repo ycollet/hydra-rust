@@ -1,0 +1,35 @@
+hush()
+
+/// SHOUT AT THE SCREEN!
+
+a.setBins(8)
+
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/c/cd/T_Toxique.png")
+src(s0)
+  .out(s0)
+
+
+gradient([1,2])
+ .rotate( () => time% a.fft[1] *10 )
+ .out(o1)
+
+noise(5,2,1)
+  .modulate(o2,()=>a.fft[5])
+  .out(o2)
+
+
+osc(  60, 0.1, 1.2 )
+ .modulateScale(osc(4,-0.5,0).kaleid(()=>a.fft[3] *3).scale(0.5),15,0)
+ .modulate(o2,()=>a.fft[2])
+  .out(o3)
+
+osc(  3, 0.1, 1)
+.modulateScale(src(s0),()=>a.fft[1]*2)
+.diff(src(s0))
+.out()
+
+
+render()
+
+
+

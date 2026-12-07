@@ -1,0 +1,8 @@
+osc(4.226, 0.006, 0.507)
+	.kaleid(9.122)
+	.modulateRotate(voronoi(5.1, 0.5), 3.968)
+	.modulate(src(o0), 0.055)
+	.colorama(() => time * 0.015)
+	.add(src(o0).luma(10).brightness(0.05))
+//   .pixelate(1000, 1000) 
+  .out();

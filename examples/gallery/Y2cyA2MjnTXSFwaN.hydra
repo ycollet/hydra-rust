@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ // Puertas
+// por Celeste Betancur
+// https://github.com/essteban
+
+osc(13,0,1).rotate(0,.5).modulate(noise()).modulateScale(o0).modulatePixelate(src(o2).contrast(2).modulateScale(o2)).pixelate(Math.sin(time/10
+                                                                                                                                      )*1000,1000).out(o0)
+
+
+
+s0.initCam()
+
+
+src(s0).out(o2)

@@ -1,0 +1,16 @@
+//Scanlines
+speed = 2.5
+
+osc(50, 0.1, 1)
+	.color(0, 1, 1)
+	// 	.rotate(1.57)
+	.scale([0.05, 0.20, 0.20, 1.5].ease('easeInOutCubic'))
+	.modulate(o0)
+	.modulateScale(o0)
+	.diff(osc(5)
+		.kaleid(50, 1)
+		.invert([0, 1].smooth(4))
+	)
+	.modulateScrollX(osc(1), 0.25)
+	.modulateScrollY(osc(1), 0.25)
+	.out()

@@ -1,0 +1,49 @@
+// Hydra MIDI
+// https://github.com/arnoson/hydra-midi
+await loadScript('https://cdn.jsdelivr.net/npm/hydra-midi@latest/dist/index.js')
+await midi.start({ channel: '*', input: '*' })
+midi.show()
+
+// Handle MIDI input
+live = midi.input(1).channel('*')
+live.onNote('*', ({ note, velocity, channel }) => {
+  switch (note) {
+    case 36: { scene1(note); break; }
+    case 38: { scene2(note); break; }
+  }
+})
+
+scene1 = (note) => {
+  // ビル群のシルエット
+  let city = shape(4, 0.3, 0.001)
+      .repeatX(Math.floor(time%4))                // 横方向に複製
+      .scrollY(-0.35)             // 地面に配置
+      .scale(()=>[1, 1.2, 1.4][Math.floor(time%3)]) // ループごとにスケール変化
+      .color(0.1,0.8,1)
+
+  // グリッチノイズ
+  let glitch = noise(3, 0.2)
+      .thresh(()=>0.2+Math.sin(time*3)*0.1)
+      .posterize(3)
+      .luma(0.5)
+
+  // 背景グラデーション
+  gradient(0.5)
+    .rotate(0, ()=>time*0.05)
+    .colorama( ()=>0.3+Math.sin(time*0.2)*0.2 )
+    .mult(glitch)                // グリッチで背景も乱す
+    .layer(city.mask(osc(100, 0.05).pixelate(50))) // マスクでエッジをざらつかせ
+    .modulate(noise(1.5,0.5), 0.05)
+    .out(o0)
+}
+
+scene2 = (note) => {
+  voronoi(Math.floor(time%4), 0.4, 10)        // セル数, ゆらぎ, 距離関数
+    .mult(osc(Math.floor(time%6), 0.05).kaleid(9))      // 幾何学的テクスチャで彩色
+    .colorama(()=>0.5 + Math.sin(time*0.3)*0.5)   // 色相ループ
+    .modulate(noise(3, 0.3), 0.1)       // ノイズで歪み
+    .invert([1,0].fast(0.25))           // 点滅する反転
+    .contrast(1.3)
+    .scale(()=>0.9 + Math.sin(time*0.4)*0.05)
+    .out()
+}

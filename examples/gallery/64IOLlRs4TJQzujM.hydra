@@ -1,0 +1,19 @@
+//_luiszayas
+// círculo rojo
+// 20201119
+
+a.setSmooth(0.9)
+
+A = window.innerHeight / window.innerWidth;
+
+noise(window.innerHeight, 1)
+.modulateRepeatX(noise(1,0.1))
+.scale(1, A, 1)
+.layer(
+noise(window.innerWidth, 1)
+  .scale(1, A, 1)
+  .color(1, 0, 0)
+  .mask(shape(100).scale(()=>a.fft[0]+1,A,1).modulate(o0,0.02))
+  )
+  .blend(o0,0.2)
+  .out();

@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// how could you ever understand
+// by Lucas Jaramillo
+// instagram: picturebones
+
+osc(7, 0.2, 0.6)
+	.modulate(osc(20))
+	.kaleid(2)
+	.shift(0.8,0.7,0.2)
+	.modulateRepeat(noise(20, 0.1).modulateKaleid(osc(1, 0.1,0.01)),0.1)
+	.colorama(0.002)
+	.diff(o0)
+	.modulateRotate(voronoi(4),0.2)
+  	.diff(osc(1).modulate(voronoi(2)))
+	.colorama(0.0008)
+	.luma([0.2,0.5].fast(0.2).ease(),0.1)
+	//.mask(voronoi(2)).invert(1)
+
+
+	.out()

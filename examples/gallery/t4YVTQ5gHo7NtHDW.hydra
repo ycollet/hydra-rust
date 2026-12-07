@@ -1,0 +1,13 @@
+(async() => {
+    noise(1,0.1)
+
+.modulatePixelate(osc(10,0.1))
+.rotate(1)
+.modulate(shape(3).rotate(-1,1).repeat(10).modulateRotate(osc(1,0.1,10)).modulateKaleid(voronoi(1,10)))
+.blend(o0)
+.modulateRotate(noise(1,0.01))
+.modulateRepeatY(noise(1,0.1))
+.modulateRepeatX(noise(10,0.1,1).rotate(-0.1,0.1))
+.blend(o0)
+.out()
+})().catch(err=>log(err.message,"log-error"))

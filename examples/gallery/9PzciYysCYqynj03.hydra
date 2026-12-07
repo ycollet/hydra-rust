@@ -1,0 +1,17 @@
+voronoi()
+  .kaleid()
+  .out(o0)
+
+osc(60, 0.2, 90)
+  .kaleid(3)
+  .add(noise())
+  .out(o1)
+
+src(o1)
+  .mask(src(o0))
+  .out(o2)
+
+src(o0)
+  .mask(src(o1))
+  .out(o3)
+render()

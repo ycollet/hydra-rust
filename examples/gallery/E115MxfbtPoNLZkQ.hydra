@@ -1,0 +1,14 @@
+// adelante
+// @devonwho
+
+osc(2, 0.1, 1)
+  .repeat(344, 2)
+  .diff(osc(2, 0.1))
+  .diff(noise(3.1, 0.1))
+  .scale(2)
+  .invert()
+  .rotate(Math.PI / 4)
+  .thresh(0.9)
+  .diff(osc(2).rotate(Math.PI/2))
+  .pixelate(80, 80)
+  .out();

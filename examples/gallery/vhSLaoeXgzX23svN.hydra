@@ -1,0 +1,2 @@
+s2.initImage('https://i.ibb.co/hZ5dQtv/Eps-Oi98-Vg-AI3-So8.jpg')
+src(s2) .modulate(noise(2,1)) .out(o0)

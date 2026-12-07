@@ -1,0 +1,2 @@
+n=4
+src(o0).modulateHue(src(o0).scale(1.01),2).layer(gradient(1).colorama(1).mask(noise(5).colorama([0,n].smooth().fast(1/Math.pow(n,2))).shift([0,1].smooth()).luma([0,1].reverse().smooth().fast(1/2)).thresh([0,1].smooth().fast(1/4)))).invert([0,1].smooth(1/4).fast(1/8)).out()

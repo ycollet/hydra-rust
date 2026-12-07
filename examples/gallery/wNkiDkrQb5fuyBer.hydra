@@ -1,0 +1,31 @@
+
+
+s0.initVideo("https://va.media.tumblr.com/tumblr_sv1iy50qaE1aytrdx_720.mp4") 
+src(s0)
+.color(15,30,80, ()=>a.fft[0]*2, ()=>a.fft[1]*10)
+//.scrollY(.5,0.1)
+.blend(noise(()=>Math.sin(time)+1*5, 5000,.01 ))
+.layer(
+  src(o1)
+  .mult(o0)
+  .luma(.10, .1)
+  .invert(.2)
+) .contrast(1.15)
+ //.scale(.75)
+
+  //.modulateScale(o1,.02)
+.out(o0)
+
+
+noise(4000, 0.09, 0.9)
+.colorama(.98889,.50000,50000)
+.modulate(osc(1.00).rotate(100, 0.5))
+.saturate(100, 0.2)
+.mult( shape(3,.49,.01).scale(1,.6,-1) 
+     )
+.out(o1) 
+ 
+
+render(o0)
+
+speed=150

@@ -1,0 +1,16 @@
+p1 = new P5()
+
+p1.textSize(70);
+p1.fill(252, 3, 248);
+p1.stroke(15, 252, 3);
+p1.strokeWeight(5);
+p1.textFont('monospace');
+p1.text('hola mundo', (p1.displayWidth/4), (p1.displayHeight/7)); //posición
+
+
+p1.hide()
+
+
+s1.init({src: p1.canvas}) 
+
+osc(20, 0.3, 98).rotate(0.8).pixelate(20, 30).layer(src(s1).scrollY(0, -0.3)).out() //layers

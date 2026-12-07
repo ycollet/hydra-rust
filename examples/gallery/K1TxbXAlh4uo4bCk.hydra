@@ -1,0 +1,24 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by nervousdata
+
+height = window.innerHeight*0.05
+
+p5 = new P5();
+
+p5.draw = () => {
+  p5.background(255);
+  p5.fill(0,0,0);
+  p5.textSize(height);
+  p5.textLeading(height * 2);
+  p5.textFont("monospace");
+  p5.text("Cheap elements of constant capital are essential to the individual capitalist who strives to increase his rate of profit. In addition, the very condition of continuous improvements in labour productivity as the most important method of increasing the rate of surplus value, is unrestricted utilisation of all substances and facilities afforded by nature and soil. To tolerate any restriction in this respect would be contrary to the very essence of capital, its whole mode of existence.", p5.windowWidth*0.08, 5, p5.windowWidth*0.8, p5.windowHeight);
+} // Text: Rosa Luxemburg
+ 
+p5.hide();
+
+s2.init({ src: p5.canvas });
+
+src(s2).modulateScrollY(osc(2,0.05,0).pixelate(12,1).contrast(2)
+  .modulateScale(osc(4,0.1,0).posterize(4).rotate(Math.PI* 0.75),1.1) ,0.48)
+.layer(src(o0).mask(shape(4,0.6,0.0001).rotate(() => Math.sin(time*0.2)+(Math.PI*0.125))).scrollX(0.055,0))
+.out(o0)

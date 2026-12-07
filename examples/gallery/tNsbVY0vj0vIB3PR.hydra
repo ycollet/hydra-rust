@@ -1,0 +1,10 @@
+// by wrong
+speed = 1
+osc(10,.05,14).pixelate(30,3).scale(1).out(o0)
+src(o0).kaleid(6).out(o1)
+src(o1).blend(src(o0),.5).modulateScale(osc(),.5).out(o2)
+src(o2).sub(shape(3,.4).kaleid(2).luma(.5).modulate(noise(14,.3,1),.8)).modulateRotate(osc(1,1,1),.5).modulate(src(o1),.6).out(o3)
+
+render(o3)
+
+

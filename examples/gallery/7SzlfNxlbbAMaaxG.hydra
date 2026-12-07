@@ -1,0 +1,4 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+
+osc(13, 0.04, 1.5).add(osc(20, 0.001, 0).layer(voronoi(5,0.3,0.3)).rotate(1.58)).kaleid(0.4).blend(o0, 0.94).visual5=()=>diff(noise(100,0.7,3)).scroll(8,0.4).out(o0)

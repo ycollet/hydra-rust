@@ -1,0 +1,12 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(8,.1,2)
+
+
+.kaleid(10)
+.pixelate(222)
+.color(1,0,3).out(o0)
+
+
+.out(o0)

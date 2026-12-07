@@ -1,0 +1,6 @@
+
+// freq
+// non-midi version
+// @devonwho
+
+osc(40, 0.1, 0.7).rotate(0.1).diff(src(o0).scale(0.9)).rotate(0*Math.PI).out()

@@ -1,0 +1,11 @@
+//LiveCoding by JPBilowus
+setResolution(1920,1080) 
+speed = 1
+osc(5)
+.pixelate(19,10).modulate(noise([10],.1))
+.out(o0)
+src(o0).blend(src(o0).modulate(src(o0),1) .rotate(0).scale([0.2]),.8).colorama(5)
+.color(5,8,5).invert().out(o1)
+render(o1)
+
+

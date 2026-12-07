@@ -1,0 +1,13 @@
+osc(20,.07,1.8)
+	.modulate(osc(30).rotate().modulateRotate(o0))
+	.luma(.68,-.05)
+	.add(src(o0).luma().saturate(.3),.2)
+	.modulateScale(o1,-.2)
+	.rotate(-.05)
+	.out()
+shape(64,.2,.9)
+	.out(o1)
+solid().add(o0).out(o2)
+render(o2)
+//ritchse
+//trying to make a small icon

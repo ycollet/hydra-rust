@@ -1,0 +1,20 @@
+noise(40, 2)
+  .mult(noise(10, 1).luma(0.5), 1)
+  .pixelate(200, 200)
+  .scale(0.1)
+  .modulate(o0)
+  .mult(shape(4))
+  .add(o0, 0.99)
+  .scale(1.01)
+  .add(
+    osc(20, 10, 2).color(0.1, 0.1, 0.1).kaleid(4),
+    0.1
+  )
+  .modulateScale(o0, 0.1)
+  .modulateScale(o0, -0.1)
+  .modulateScale(o0, 0.011)
+  .luma(0.01)
+  .modulateScale(o0, -0.01)
+  .saturate(1.015)
+  .hue(0.002)
+  .out();

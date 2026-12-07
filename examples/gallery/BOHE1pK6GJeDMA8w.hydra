@@ -1,0 +1,11 @@
+
+ 
+shape(8).
+modulate(osc(12,6.7,9)).
+diff(osc(90)).
+   blend(o0).
+ blend(o0).
+add(osc(20)).
+//luma().
+color(1,0.8,5).
+rotate(45).out()

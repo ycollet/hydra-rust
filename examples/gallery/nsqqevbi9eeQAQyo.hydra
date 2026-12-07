@@ -1,0 +1,6 @@
+var myImage = document.createElement("img");
+myImage.crossOrigin = NaN;
+myImage.src = "https://scontent.cdninstagram.com/v/t51.2885-15/e35/s320x320/109051547_2550510091946194_2560185134273999727_n.jpg?_nc_ht=scontent.cdninstagram.com&_nc_cat=110&_nc_ohc=O3SVv5BKpC8AX9NF3tO&oh=305661f13a38de9b574fa4e1cff0561b&oe=5F3D9CF5&ig_cache_key=MjM1NjQ5NjQ4NTUxMzc4MzM2OQ%3D%3D.2";
+s0.init({src: myImage,dynamic: 0.291});
+src(s0).scrollY(0, 0.084).scale([0.372]).repeat([]).invert().saturate().contrast().add(src(s0).scrollY(0.698, 0.109).modulateKaleid(osc(), 9).invert(1.344).saturate().contrast()).invert([0.4]).colorama(0.037, 0.231).blend(o0).scale(9).out();
+speed = 0.0864;

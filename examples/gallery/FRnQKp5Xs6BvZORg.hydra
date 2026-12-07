@@ -1,0 +1,7 @@
+s0.initCam(1)
+
+src(s0)
+	.blend(o0,  0.2).pixelate([1,2,5,].fast(5)).color([0, 0, 1])
+	.modulate(o0, 0.2).modulateRotate(src(o0).scale(3),0.1)
+
+	.out()

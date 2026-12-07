@@ -1,0 +1,19 @@
+//by fionacosima
+
+a.setSmooth(0.5)
+
+gradient(4, 0.009, 0)
+	.mult(noise(2.5, 0.09)
+		.modulate(noise(4))
+                  .modulate(noise(0.01))
+          				.modulate(noise(0.5))
+          					.modulate(noise(11))
+          						.modulate(noise(9))
+					.rotate(Math.PI / 2))
+	.color(0, 0, 0.5)
+	.saturate(0.7)
+	.scale(0.457, () => 1.502 + a.fft[2])
+	.diff(o0)
+	.modulatePixelate(noise(4,0.5), 100000)
+	.out(o0);
+speed = 0.3;

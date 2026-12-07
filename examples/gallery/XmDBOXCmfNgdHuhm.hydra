@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+
+hush()
+osc(Math.PI*2*4,0.1,2).out()
+
+noise().out()
+
+voronoi().colorama(10).modulateScale(noise(0.8)).out()
+
+a.setBins(7)
+voronoi().colorama(()=>a.fft[0]).modulateScale(noise(0.8)).modulatePixelate(noise(2).brightness(2)).out()
+
+
+
+
+
+
+
+

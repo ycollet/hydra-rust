@@ -1,0 +1,10 @@
+//pink diamond crush
+// dominic loretti
+
+osc(3,-1, -0.9).color(1.7,-1.8,1.4).blend(o0).rotate(0.5, -0.5).modulate(shape(4).rotate(0.5, 0.5).scale(0.8, 1).repeatX(2, 2).modulate(o0, () => a.fft[0]*0.4)).out(o0)
+
+
+
+
+
+

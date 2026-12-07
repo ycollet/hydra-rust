@@ -1,0 +1,12 @@
+// kawaii cokescope
+// instagram @jezusie
+ 
+s0.initVideo("https://media.giphy.com/media/klsVgUfvVgSNrtTW6F/source.mp4")
+src(s0)
+.repeat()
+.color(-2, -0.5, 9)
+.modulateRotate(o1, 0.4)
+.out(o0)
+osc(33).rotate(2, 0.8).modulateRotate(o0, () => (a.fft[0]*2))
+.diff(src(o0).rotate([-.012,.01,-.002,0]).scrollY(0,[-1/199800,0].fast(0.7)))
+.out(o1)

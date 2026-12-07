@@ -1,0 +1,24 @@
+// By Sam Iseri
+// IG @viserii
+
+
+
+osc(10, .1, 2)
+	.mult(osc(20, .1, 0))
+	.repeat(2, 20)
+	.rotate(.5)
+	.modulate(o1)
+	.modulateRotate(osc(5),.2,.2)
+
+.colorama(.0005)
+	.out(o0)
+osc(15, 0.2, 0)
+	.mult(osc(40))
+	.modulateRotate(o0, 0.2)
+	.rotate(0.3)
+.modulate(o0, () => (a.fft[0] * .6))
+	.out(o1)
+a.setBins(7)
+a.setScale(6)
+a.setSmooth(.1)
+

@@ -1,0 +1,18 @@
+//virios.v2/mai3yi on ig
+//first hydra thing
+// i just mashed stuff together idk what im doing chat
+
+bpm=60
+
+noise(2, 0.1)
+  .color(2,1,4)
+  .pixelate(20,20)
+  .kaleid(2)
+  .mask(osc(2)).kaleid(3)
+  .modulatePixelate(noise(2,1),5)
+  .scale(1,3,5)
+  .modulatePixelate(noise(3,1),50)
+  .rotate(({time})=>(time%360)/2)
+  .modulate(osc(2).color(2,4,6)
+              .kaleid(40))
+  .out(o0)

@@ -1,0 +1,18 @@
+var img = document.createElement('img');
+
+img.crossOrigin = "anonymous";
+img.src = 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Mr._Smiley_Face.svg/1200px-Mr._Smiley_Face.svg.png';
+img.onload = function() {
+  // use dynamic: true for videos
+  s0.init({ src: img, dynamic: false });
+
+var  dir = 1;
+  
+  src(s0)
+    .scrollX(0, 0.01)
+    .kaleid([255,0.3,0.4,100,0.6].fast(1))
+    .pixelate(127,25)
+    .rotate( ({time}) => time%360 * dir )
+    .out();
+};
+ 

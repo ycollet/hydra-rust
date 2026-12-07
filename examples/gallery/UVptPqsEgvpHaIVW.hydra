@@ -1,0 +1,5 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// trying to get closer
+// by Ritchse
+// instagram.com/ritchse
+voronoi(4,5,5).add(osc(4,0.4,5)).add(gradient(80,7,35))(shape(8,5,40)).out()

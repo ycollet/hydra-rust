@@ -1,0 +1,20 @@
+
+ 
+//natalia
+
+s0.initVideo("https://media.giphy.com/media/NnbDeQDiRRynaTDK2N/giphy.mp4")
+
+s1.initVideo("https://media.giphy.com/media/1154CgmtPPa4lq/giphy.mp4")
+
+s2.initCam()
+
+
+
+src(s0).mult(o1,.6).blend(o1, .5).add(o2).out()
+
+
+src(s1).modulateRepeat(noise(1, .5),()=>mouse.x/-100).colorama(1).contrast(100).scale(3).out(o1)
+
+src(s2).mask(shape(4, .4)).color(35).out(o2)
+
+

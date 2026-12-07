@@ -1,0 +1,7 @@
+x = () => mouse.x/width // 0→1
+y = () => mouse.y/height // 0→1
+osc()
+.color(1,1,8)
+        .scale(()=>1+x()*2)
+        .modulate(noise(4),()=>y()/4)
+        .out()

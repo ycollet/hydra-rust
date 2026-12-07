@@ -1,0 +1,33 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Plasma Glitch_Triangle
+//Cam Mansanarez
+//@noir_mak
+
+//a.show()
+a.setSmooth(0.5)
+a.setCutoff(2)
+
+s1.initVideo("https://videos.pexels.com/video-files/18068665/18068665-uhd_2558_1440_24fps.mp4")
+src(s1)
+	.hue([.1, .2, .3, .6].fast())
+	.contrast(2)
+	.brightness([0.2, 0.75].smooth())
+	.invert()
+	.scale([1, 2, 3, 5].smooth())
+.out(o1)
+
+shape(3, 0.3, 0.25)
+	.scale(() => 1 + a.fft[3]* 0.5) 
+	.repeat(2, 2)
+	.rotate(1.6, () => a.fft[0]* 0.125)
+.out(o0)
+
+src(s1)
+	.modulate(src(o0).scale(() => 0.3 + a.fft[3] * .5))
+	.mult(o1, .5)
+	.contrast(2)
+
+.out(o2)
+a.hide()
+render(o2)
+

@@ -1,0 +1,21 @@
+// indigo ink surf
+// @cediorio 2021-06-14
+
+solid(0.1, 0.32, .75)
+  .blend(
+    voronoi(6, 0.15, 0.71).modulatePixelate(
+      noise(48).modulate(
+        src(o0).diff(
+          osc(13)
+            .rotate(Math.PI / 2)
+            .color(
+              0,
+              [0, 1].ease("sin").fast(0.4),
+              1
+            )
+        )
+      )
+    ),
+    0.7
+  ).blend(src(s0))
+  .out();

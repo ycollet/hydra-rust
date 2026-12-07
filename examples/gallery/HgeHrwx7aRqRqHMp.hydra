@@ -1,0 +1,50 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// 14- dzimšanas diena
+//12-decembris
+//31-jaunais gads
+////KAS - SKAITĻI
+//KO NOZĪMĒ?
+//KĀPĒC- KAPĒC ES IZVĒLĒJOS
+//NU UN? - KĀPĒC MĒS VĒLAMIES LAI CITI ZINA KĀPĒC IZVĒLĒJAMIES
+//KĀ?
+
+osc(12,.5,14)
+  .rotate(6,3)
+  .kaleid(14)
+  .hue(() => Math.sin(time*.5))
+.out(o0)
+gradient(4).posterize(2,0.8)
+.rotate(8,4)
+.out(o1) 
+src(o1)
+.modulate(src(o1),3)
+.out(o2)
+s0.initCam()
+src(s0)
+.rotate(5,1)
+.modulateRepeat(src(o1),2,4,0.7,0.5)
+.diff(src(o0),.1)
+.out(o3)
+osc(5,.5,14)
+  .rotate(6,)
+  .kaleid(12)
+  .hue(() => Math.sin(time*.5))
+.out(o0)
+src(o1)
+gradient(31)
+.pixelate(90,100)
+.out(o1)
+
+src(o3)
+.modulate(src(o1),3)
+.out(o2)
+
+
+
+
+
+
+render()
+
+
+

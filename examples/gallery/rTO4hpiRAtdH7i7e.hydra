@@ -1,0 +1,6 @@
+osc(5)
+.add(noise(5,1)).color(1,0,1).colorama(0.3)
+.modulatePixelate(noise(5,1).pixelate(13,21),1)
+.modulate(o0)
+.add(shape(4,0.1,0.1).color(1,0,1))
+.out()

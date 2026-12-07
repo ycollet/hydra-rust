@@ -1,0 +1,7 @@
+s0.initCam();
+osc(() => mouse.x).color(() => (a.fft[0]*.2),() => (a.fft[0]*10),2).modulateRotate(o1, 1).out(o0);
+osc(() => mouse.x).modulateRotate(o0, () => (a.fft[0]*10)).diff(src(s0)).out(o1);
+src(s0).out(o2);
+src( o0 ).blend(o2, () => (a.fft[2]*40)-10).out( o1 );
+render( o1 );
+a.show();

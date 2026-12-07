@@ -1,0 +1,5 @@
+src(o0)
+.modulateRotate(osc(2, 0, .321), ()=> Math.sin(time))
+.hue(0.04)
+.layer(shape(2, 0.0251).modulate(osc(15, 0.1).diff(o0, 0.5)).luma(.9).color(.7, 1, .95))
+.out(o0)

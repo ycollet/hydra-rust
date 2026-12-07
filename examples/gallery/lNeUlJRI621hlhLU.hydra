@@ -1,0 +1,32 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+x=() => 8
+
+y=() => -0.25
+
+z=() => 50
+
+
+
+
+
+visual_1 = () => osc(2,x,z).add(voronoi(9,y,7)).pixelate(12,12).add(solid(40))
+
+visual_2 = () => shape(x).add(gradient(x,y,z)).scale(0.9,1.47,0.78).kaleid(3)
+
+visual_3 = () => voronoi (200,100).layer(osc(20,y,1.5))
+
+visual_4 = () => gradient(z,y,4).mask(noise(2,4)).repeat(5,2).mult(gradient(y,y,3)).scale(3,1.04,1.7)
+
+
+
+visual_1() .add(src(o2)).mult(src(o3)).out(o0)
+
+visual_2().rotate(x).scroll(2,4).out(o1)
+
+visual_3().scrollX(x,4).scrollY(x,4) .out(o2)
+
+visual_4().diff(noise(x,3)).out(o3)
+
+
+
+render()

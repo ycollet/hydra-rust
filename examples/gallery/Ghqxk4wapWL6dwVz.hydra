@@ -1,0 +1,33 @@
+(async() => {
+    
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initImage("https://cdnb.artstation.com/p/assets/images/images/041/309/925/large/angelo-tsiflas-angelo-tsiflas-lighting-study-001-01.jpg?1631339166")
+
+src(s0)
+
+.hue(1.0)
+
+.saturate(0.9)
+
+.contrast(1.19)
+
+.mult(osc(9,0.1,5)).color(2,2,5)
+
+.kaleid(4).repeat(2,1,1,0)
+
+.invert(0)
+
+gradient(0.125)
+
+.pixelate([5,2,10],[15,8])
+
+.scale(0.15)
+
+.modulate(noise(1,0.25))
+
+.out()
+
+
+})().catch(err=>log(err.message,"log-error"))

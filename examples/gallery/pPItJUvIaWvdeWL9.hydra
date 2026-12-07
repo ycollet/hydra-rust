@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Dave
+// mastodon: @microesfera@mastodon.social
+speed = 0.318;
+shape(0.7, 0.25, 0.71)
+	.color(8.405, 0.196, 20.535)
+	.scale(() => Math.cos(time + 44.93) + 0.147 * 1)
+	.repeat(() => Math.sin(time) * 1.488)
+	.modulateRotate(o0)
+	.scale(() => Math.cos(time + 7.85) + 2.824 * 0.186)
+	.modulate(noise(5.935, 1.617))
+	.rotate(2, 0.005)
+	.out(o0);

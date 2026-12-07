@@ -1,0 +1,9 @@
+s0.initImage("https://i.ibb.co/FH0rTPn/g.png")
+s1.initImage("https://i.ibb.co/QHy1Z1k/g.jpg")
+
+
+src(o1).modulate(osc(5,0,1.6).modulate(noise(3,0.0),0.05).brightness(-.4),0.01)
+  .mask(src(s0).luma(0.9,0).a().invert())
+.layer(src(s1).mask(src(s0).thresh(0.01,0).invert())).out(o1)
+
+src(s1).layer(src(o1).luma(0.01,0.01)).out()

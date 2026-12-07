@@ -1,0 +1,53 @@
+let x = 0;
+let y = 0;
+
+let r = 1;
+let g = 0;
+let b = 0;
+
+let brightnessAmount = 0;
+
+let interval = 1000;
+
+const n = noise(20);
+
+function randomise() {
+  // Random scrolling
+  x = (Math.random() - 0.5) * 0.2;
+  y = (Math.random() - 0.5) * 0.2;
+
+  // Random colour
+  r = Math.random();
+  g = Math.random();
+  b = Math.random();
+
+  // Gradually increase brightness
+  brightnessAmount += 0.01;
+
+  // Gradually increase interval
+  interval *= 0.97;
+}
+
+// Hydra graph
+n
+
+  .scrollX(() => x)
+  .scrollY(() => y)
+  .color(
+    () => r,
+    () => g,
+    () => b
+  )
+.contrast(() => brightnessAmount/2+1)
+  .brightness(() => brightnessAmount)
+  .scale(9)
+  .out();
+
+// Change values periodically
+function loop() {
+  randomise();
+
+  setTimeout(loop, interval);
+}
+
+loop();

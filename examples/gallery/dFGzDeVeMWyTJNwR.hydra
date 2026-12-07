@@ -1,0 +1,11 @@
+
+
+
+
+
+shape(40,0.45,0.45).out(o0)
+osc(10,0.1,4).modulateRotate(osc(12,0).kaleid(100),4).out(o1)
+src(o2).modulateHue(o1,2).blend(o0,0.07).out(o2)
+src(o2).contrast(2).mult(src(o1)).out(o3)
+
+render()

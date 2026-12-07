@@ -1,0 +1,52 @@
+(async() => {
+    
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Puertas II
+// por Celeste Betancur
+// https://github.com/essteban
+
+osc(8,0,1)
+  .kaleid()
+  .mask(shape(4,0.3,1))
+  .modulateRotate(shape(0.52,0.1,1))
+  .modulateRotate(shape(0.2,0.1,0.9))
+  .modulateRotate(shape(4,0.1,1.8))
+  .scale(0.2)
+  .add(shape(4,0.1,0.1).color(0.13,1,1,0.25))
+  .rotate(()=>time)
+  .out()
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,10 @@
+bpm = 120
+osc(20, .1, [1.5,4,2].ease('sin').fast(.4))
+.kaleid(3)
+.rotate(0,.3)
+.repeat(2,1)
+.kaleid(4)
+.invert([0,1].ease('sin'))
+.diff(src(o0).saturate([1,2.2].smooth()).kaleid(2))
+.posterize([2,2,1.01].fast(.5))
+.out()

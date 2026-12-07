@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Mahalia H-R
+// IG: @mm_hr_
+
+osc(5, 0.05, 1)
+  .modulate(noise(1.5, 0.1))
+  .color(0.3, 0.8, 1.0) // Pool Blue
+  .posterize(4) // This makes the colors flat like a painting
+  .add(
+    osc(20, 0.01)
+    .luma(0.4)
+    .color(1, 1, 1) // White "reflections"
+    .scrollX(0, 0.1)
+  )
+  .modulate(o0, () => a.fft[1] * 0.3) // Ripples react to vocals
+  .out(o0)

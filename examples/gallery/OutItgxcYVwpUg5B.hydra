@@ -1,0 +1,2 @@
+//ilusion optica
+gradient(5).mask(shape(),3,0.5,0.001).repeatX(99).repeatY(99).rotate( () => time%360 ).kaleid(50).out(o0)

@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initCam(1);
+noise(5.5 , 0.1)
+.modulate(src(s0), 1)
+.rotate(5, 0.1)
+.colorama(0.6) .colorama(0.2)
+  .kaleid(2).kaleid(5).rotate(-1,-0.1)
+.modulate(o0, () => mouse.y * 0.0001)	
+.rotate (() => mouse.x * 0.0001)
+  .out(o0)

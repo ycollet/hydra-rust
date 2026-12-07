@@ -1,0 +1,11 @@
+osc(-10)
+	.modulateScale(osc(-.04))
+	.scrollY(0, () => Math.sin(time * .05) * .01)
+	.rotate(1, -.03)
+	.add(osc(13.324)
+		.modulateKaleid(gradient()))
+	.mask(shape(100)
+		.scale(3))
+	.add(osc(30, -0.2))
+	.colorama(() => Math.sin(time * .05))
+	.out(o0);

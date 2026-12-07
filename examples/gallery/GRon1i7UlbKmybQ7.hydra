@@ -1,0 +1,33 @@
+(async() => {
+    // Inizializza una nuova istanza p5 È necessario chiamarla solo una volta 
+p5  =  new  P5 ( )  // {width: window.innerWidth, height:window.innerHeight, mode: 'P2D'}
+
+// disegna un rettangolo nel punto 300, 100 
+p5 . retto ( 300 ,  100 ,  100 ,  100 )
+
+// Nota che P5 viene eseguito in modalità istanza, quindi tutte le funzioni devono iniziare con la variabile in cui è stato inizializzato P5 (in questo caso p5) 
+// riferimento per P5: https://P5js.org/reference/ 
+// spiegazione dell'istanza modalità: https://github.com/processing/P5.js/wiki/Global-and-instance-mode
+
+// Quando si codifica dal vivo, la funzione "setup()" di P5.js non ha praticamente alcuna utilità; tutto ciò che avresti chiamato durante l'installazione puoi semplicemente chiamare al di fuori di qualsiasi funzione.
+
+p5 . chiaro ( )
+
+for ( var  io  =  1 ;  io  <  100 ;  io ++ ) { 
+  p5 . riempimento ( i * 10 ,  i % 30 ,  255 ) 
+  p5 . retto ( i * 20 ,  200 ,  10 , 200 ) 
+}
+
+// Per vivere le animazioni del codice, puoi ridefinire la funzione di disegno di P5 come segue: 
+// (un rettangolo che segue il mouse) 
+p5 . disegnare  =  ( )  =>  { 
+  p5 . riempimento ( p5 . mouseX / 5 ,  p5 . mouseY / 5 ,  255 ,  100 ) 
+  p5 . retto ( p5 . mouseX ,  p5 . mouseY ,  30 ,  150 ) 
+}
+
+// Per usare P5 come input per hydra, usa semplicemente la tela come sorgente: 
+s0 . init ( { src : p5 . canvas } )
+
+// Quindi renderizza la tela 
+src ( s0 ) . ripetere ( ) . fuori ( )
+})().catch(err=>log(err.message,"log-error"))

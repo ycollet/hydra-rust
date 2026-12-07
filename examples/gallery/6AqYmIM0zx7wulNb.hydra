@@ -1,0 +1,21 @@
+(async() => {
+    // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+src(o0)
+	.out(o0)
+
+noise(() => time ** Math.tan(time / 10))
+	.rotate(() => time)
+	.out(o1)
+
+shape(4)
+	.scale(1, 1, 2)
+	.repeat(() => time)
+	.out(o2)
+
+src(o1)
+	.mult(src(o2))
+	.out(o3)
+
+render(o3)
+})().catch(err=>log(err.message,"log-error"))

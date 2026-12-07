@@ -1,0 +1,19 @@
+// Signal Rupture – Adymøn's Reality Breaker ⚡📉📺
+
+osc(60, 0.05, 1.2)
+  .modulate(osc(3, 0.2).rotate(1.57), 0.4)       // ripple disruption
+  .pixelate(() => 20 + Math.sin(time * 6) * 30, 40) // digital tearing
+  .thresh(0.4)                                   // harsh cutoff glitch
+  .scrollX(() => Math.sin(time * 5) * 0.03)
+  .scrollY(() => Math.sin(time * 4) * 0.05)
+  .color(
+    Math.sin(time * 1.3),
+    Math.sin(time * 2.1 + 1),
+    Math.sin(time * 3.7 + 2)
+  )
+  .modulate(noise(5, 0.3).rotate(time * 0.2), 0.2) // static modulation
+  .contrast(2)
+  .brightness(-0.1)
+  .invert(() => Math.sin(time * 8) > 0.8 ? 1 : 0) // flicker glitch
+  .blend(o0, 0.75)
+  .out(o0)

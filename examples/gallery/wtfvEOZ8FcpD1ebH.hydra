@@ -1,0 +1,18 @@
+// broken printer
+// @nachoal2090
+
+src(o1).layer(osc(2,0.1,2).mask(shape(4,0.5,1e-6).scale(0.7,0.5).scrollX(0.1,0.1).scrollY(0.3)))
+.scale(1.01).repeat(1)
+.out(o1)
+src(o2).layer(osc(5,0.1,2).mask(shape(4,0.5,1e-6).scale(0.7,0.5).scrollX(0.4).scrollY(-0.2,0.5)))
+.scale(1.01).repeat(1)
+.out(o2)
+src(o3).layer(osc(15,0.6,2).mask(shape(4,0.5,1e-6).scale(0.7,0.5).scrollX(0.6,-.04).scrollY(-0.3,0.1)))
+.scale(1.01).repeat(1)
+.out(o3)
+
+solid()
+.layer(src(o1).add(src(o2)).add(src(o3)))
+.out()
+
+render(o0)

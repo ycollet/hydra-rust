@@ -1,0 +1,46 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/all.js")
+
+checker(()=> 7+ 5+ Math.sin(0.1+time))
+.modulate(checker())
+.add(blobs(1,()=>Math.sin(time*5)
+.scrollX(0.9,0.9)
+.rotate()))
+.add(o0)
+.blend(hextile(()=>5*7+Math.sin(time).invert()))
+.colorama(()=>Math.sin(time))
+.mult(concentric(1,()=>Math.sin(time*8)))
+.modulate(phasenoise())
+.modulate(pulse(()=>5*7+Math.sin(time)))
+.out(o0)
+
+blinking()
+.modulate(phasenoise())
+.colorama(5)
+.hsvshift()
+.modulateKaleid(blobs()
+.kaleid(5))
+.modulateRotate(blinking())
+.out(o1)
+
+rharmonic(1)
+colornoise(150, 1)
+.blend(blinking(3))
+.mult(blobs(1,()=>Math.sin(time*8)))
+.modulate(phasenoise())
+.scrollX(0.2,0.2)
+.levels(9,9)
+.colreflect(gradient(12, 0.23, 1).kaleid(2))
+.mask(voronoi(9,9,9).pixelate(90,90))
+.hue()
+.out(o2)
+
+
+pulsetrain(5, 1)
+.blend(whitenoise(5,2,3).colorama())
+  .out(o3)
+render()
+

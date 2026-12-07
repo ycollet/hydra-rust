@@ -1,0 +1,1 @@
+          osc(3,0.1,1).rotate(0,1).repeat(15,15).color(-1,-1).rotate(0,0.1).hue(()=>time*0.2).modulateKaleid(noise(9,0.1).color(0.2),8).scale(0.5).modulateRotate(osc(1,0.3).kaleid(500).scale(0.5),8).out()

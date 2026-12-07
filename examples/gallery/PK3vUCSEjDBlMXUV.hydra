@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Rodrigo Velasco
+// https://yecto.github.io/
+
+// the smaller the scale is, the bigger the output is
+a.setScale(6)
+osc().modulate(noise(7),()=>a.fft[0]).out(o0)
+

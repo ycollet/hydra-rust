@@ -1,0 +1,8 @@
+n=()=>noise(2,.01).add(solid(1,1,1)).color(.5,.5,.5).posterize(4,1)
+osc(5,0,1.57).pixelate(8).modulate(n().sub(gradient()),1).layer(
+  osc(5,0,1.57).pixelate(8).hue(.5).modulate(n().sub(gradient()),1).mask(
+    shape(9999,.5,0).repeat(1,1,.5,0).modulateScale(n().color(1,1),1.3,-1.0))
+  ).out()
+
+
+

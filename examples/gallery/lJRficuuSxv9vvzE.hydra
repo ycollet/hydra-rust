@@ -1,0 +1,5 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+shape(4, 0.5, 0.5).color(0.5, 1, 1).rotate(0.5, 0.1).modulate(noise(1, 0.5)).out();
+
+
+

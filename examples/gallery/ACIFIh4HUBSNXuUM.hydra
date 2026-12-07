@@ -1,0 +1,2 @@
+speed=0.375
+shape(360,[0,1].smooth(),[1,0].smooth()).color(1,0.875,0.125).modulate(shape(360,[1,0].smooth(),[0,1].smooth()),[0,1].smooth()).blend(o0).scrollX(()=>Math.sin(time)/10).scrollY(()=>Math.cos(time)/10).scale(()=>Math.tan(time)/10).out()

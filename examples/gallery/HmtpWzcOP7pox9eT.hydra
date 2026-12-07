@@ -1,0 +1,29 @@
+//The Eye of Behemoth //Tom Smith: http://everythingability.com
+
+noise( ({time}) => Math.sin(time/100)*400 , ({time}) => Math.sin(time/20)*0.00005 )
+    .out(o0)
+
+imgEl = document.createElement('img');
+imgEl.crossOrigin = 'anonymous';
+imgEl.src = 'https://www-users.york.ac.uk/~tas509/cors/36.ASIAN-ELEPHANT-EYE.jpg'
+
+imgE2 = document.createElement('img');
+imgE2.crossOrigin = 'anonymous';
+imgE2.src = "https://www-users.york.ac.uk/~tas509/cors/31.nick-garbutt-close-up-of-indian-elephant-eye-domestic-kaziranga-national-park-assam-india.jpg"
+s2.init({src: imgE2});
+
+s1.init({src: imgEl});
+src(s1)
+.rotate( ({time}) => time, ({time}) => Math.sin(time*0.0001)* 0.0000000000001 )
+.modulateScrollY(osc(5),0.1,0)
+.diff(s2).diff(s1)
+.layer(src(s2).color(0,1,1,({time})=>Math.sin(time)).rotate(time/10000))
+ .modulateScale(osc(1,-.9).scale(0.9),1.2)
+.mult(o0)
+
+    .out(o1)
+
+
+
+
+ 

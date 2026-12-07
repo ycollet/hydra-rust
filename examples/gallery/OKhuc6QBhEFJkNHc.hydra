@@ -1,0 +1,1 @@
+solid(1,"length(st-vec2(.5))*4.","length(st-vec2(.5))*17.").mult(shape(4,.1).rotate(0,-.5).scrollX(0,.4).repeat(5,5).add(src(o0),.9)).modulateScale(noise(3,0.1)).out()

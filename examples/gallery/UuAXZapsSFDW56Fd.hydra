@@ -1,0 +1,16 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+setResolution(256, 256)
+src(o0)
+	.modulateHue(src(o0).scale(1.1), 1)
+	.layer(
+  		osc(9, .3, 2)
+  			.diff(noise())
+  			.mask(
+            	shape([3,4,6,8,6,4].smooth(1), () => Math.abs(Math.sin(time * .23)) * .4 + .1, .001)
+            )
+  	)
+	.rotate(() => Math.sin(time) * .01)
+	.scroll(() => Math.sin(time * .3) * .01, () => Math.sin(time * .7) * .01)
+	.out(o0)

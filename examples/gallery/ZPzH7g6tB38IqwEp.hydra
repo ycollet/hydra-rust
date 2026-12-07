@@ -1,0 +1,36 @@
+
+await loadScript("https://cdn.jsdelivr.net/npm/p5.glitch@latest/p5.glitch.js")
+
+//genero una ariable
+let glitch;
+
+p = new P5()
+glitch = new Glitch(p); //lineo con la variable de p5(p)
+
+//cargo imagen
+p.loadImage('https://icones.pro/wp-content/uploads/2021/06/icone-github-orange.png', function(im) {
+glitch.loadImage(im);
+});
+
+//antes de las funciones de p5
+glitch.loadType('jpg');
+glitch.loadQuality(0.1);
+p.imageMode(p.CENTER);
+
+p.draw = () => {
+	p.clear();
+	glitch.resetBytes(); 
+	glitch.replaceBytes(100, 104); 
+	glitch.randomBytes(100);
+	glitch.limitBytes(0.1);
+	glitch.buildImage();
+	p.image(glitch.image, p.width/2,p.height/2)
+}
+
+
+p.hide();
+
+
+s0.init({src: p.canvas}) 
+
+osc(10).layer(src(s0).modulate(noise(2))).out()

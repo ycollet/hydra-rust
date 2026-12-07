@@ -1,0 +1,16 @@
+src(o1).modulate(
+  osc(6,0,1.5).brightness(-.5).modulate(voronoi().sub(gradient()),1),.01)
+  .mask(shape(4,.2,0).invert().repeat(25,25))
+  .layer(src(o1).mask(osc().rotate(1).modulate(osc()).thresh(.5,0)))
+  .layer(shape(999,.3,0).mult(shape(1,0,0).rotate(Math.PI/-2)).r().color(.3,.7,1).scrollX(-.1))
+  .layer(shape(999,.3,0).mult(shape(1,0,0).rotate(Math.PI/-2)).r().color(1,.5,1).scrollX(0))
+  .layer(shape(999,.3,0).mult(shape(1,0,0).rotate(Math.PI/-2)).r().color(1,1,.5).scrollX(.1))
+  .out(o1)
+
+gradient().add(solid(0,0,1)).layer(
+  src(o1).luma())
+  .layer(shape(4,.1,0).repeat(5,5).r().color(1,1,0).layer(shape(4,.1/5,0).r().color(1,.1,.1)).repeat(5,5))
+  .layer(shape(999,.3,0).mult(shape(1,0,0).rotate(Math.PI/-2)).r().color(.3,.7,1).scrollX(-.1))
+  .layer(shape(999,.3,0).mult(shape(1,0,0).rotate(Math.PI/-2)).r().color(1,.5,1).scrollX(0))
+  .layer(shape(999,.3,0).mult(shape(1,0,0).rotate(Math.PI/-2)).r().color(1,1,.5).scrollX(.1))
+  .scale(1,()=>innerHeight/innerWidth).out()

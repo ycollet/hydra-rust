@@ -1,0 +1,21 @@
+// consejo del día > hacer un curso y jugar un juego, tomar aguita y comer bien.
+
+
+osc(100, .1, 2)
+	.colorama(.1)
+	.rotate(1, .1)
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.modulateHue(o0, [.95, 15, .25, .75, .10].smooth())
+	.diff(osc(100, .1, 1)
+		.luma()
+		.rotate()
+		.color(.91, .91, .21)
+		.invert())
+	.mult(shape(1000, .35, .01)
+		.scale(1.85, .6)
+         .rotate(1,.1).pixelate([100,10,1].ease(),10)
+         )
+	.out(o0)

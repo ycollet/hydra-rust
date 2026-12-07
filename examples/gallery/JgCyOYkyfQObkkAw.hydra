@@ -1,0 +1,12 @@
+//Waves of Gravity
+// by @gandenda1231
+
+ 
+noise(10,2)
+  .repeat(10,10)
+  .rotate(1,0.2)
+  .modulate((osc(10,0.2)))
+  .modulate((osc(10,0.2).rotate(1.7)))
+  .color(2,-0.4,1)
+  .rotate(1,0.2)
+  .out()

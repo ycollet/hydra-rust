@@ -1,0 +1,19 @@
+// Alexandre Rangel
+// www.alexandrerangel.art.br
+
+speed=0.05
+osc(80,[-0.001,-0.002].smooth(0.1)).thresh(0.5,0)
+.mult(
+  osc(160,-0.0021).thresh(0.5,0)
+  .colorama(()=>time/60)
+)
+.diff(
+  osc(2,-0.002).thresh(0.5,0)
+  .colorama(()=>time/-120)
+)
+.modulateScale(noise(2,0.025),0.5)
+.saturate( ()=>Math.abs(Math.sin(time)*2)+0.2 )
+.scale( ()=>Math.sin(time/4.5)*0.3+0.6 )
+.rotate( ()=>time/9 )
+.kaleid(1).rotate(Math.PI/-2)
+.out()

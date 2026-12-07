@@ -1,0 +1,2 @@
+//@HirotoshiUchida 
+osc(10,[1/8,1/40,1/32,1/16,1/24].ease('easeInOutQuint'),300).luma().scrollX(()=>Math.sin(time/2)).rotate(1.57).scrollY(()=>Math.cos(time/3)).rotate(1.57).modulate(shape(1).repeatY(3).thresh()).kaleid(4).rotate(1.57/2).blend(src(o0).rotate(.1,.1).scale([.9,1.1,.99,1.01].ease('easeInOutQuart').fast(1/10))).out()

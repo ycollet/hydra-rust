@@ -1,0 +1,37 @@
+// by Zach Krall
+// http://zachkrall.online/
+
+osc(1, 10, 20 )
+.modulate(
+  osc( 20, 30, 100 )
+  .rotate(150)
+)
+.mult(
+  osc( 2, 0.1, 20)
+  .pixelate(50, 50 )
+)
+.color(1, 0.0, 0.9 )
+.modulate(
+  osc(10, 20 )
+  .rotate( time*0.001 )
+)
+.add(
+  osc(() => 20*Math.cos(time*1), 0.0001, 90 ).kaleid(10)
+  .color(1,0,1)
+)
+.mult(
+  shape(1000, 0.2, 1).kaleid(() => (5+5*Math.sin(time*0.2)))
+  .luma()
+  .repeatX(10)
+  .repeatY(10)
+  .colorama(3)
+)
+.modulate(
+  osc(() => (1+Math.sin(time*0.005)), -0.3, 900 )
+  .rotate( time*0.01 )
+)
+.add(
+  osc(4, 1, 90)
+  .color(0.2,0,1)
+)
+.out()

@@ -1,0 +1,8 @@
+(async() => {
+    // El brillo se puede modificar con "brightness()". Los valores posibles son entre -1 y 1 (-0.3 o 0.5, por ejemplo)
+voronoi().color(1, 0, 0).brightness(0.5).out(o0)
+voronoi().color(1, 0, 0).brightness(-0.7).out(o1)
+voronoi().color(1, 0, 0).brightness(0.9).out(o2)
+voronoi().color(1, 0, 0).brightness(0.1).out(o3)
+render()
+})().catch(err=>log(err.message,"log-error"))

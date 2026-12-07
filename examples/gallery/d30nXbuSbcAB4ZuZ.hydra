@@ -1,0 +1,26 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://unpkg.com/hydra-nodegl");
+zebra(src(o1)
+		.complexGlitchFX(o0)
+		.totalVisualChaos(o0)
+		.blend(shape(99, 0, 1)
+			.scale(1, 1 / 2)), 1, 1, Math.sin, 1 / 10)
+	.totalVisualChaos(src(o0))
+	.saturate()
+	.brightness()
+	.out(o0)
+beam()
+	.colorama()
+	.hue()
+	.shift("cos(st.x+time)", "sin(st.y+time)", "sin(st.x+time)", "cos(st.y+time)")
+	.totalDestruction(o1)
+	.blend(src(o1)
+		.shake()
+		.echo()
+		.vibrato()
+		.ringModulate()
+		.modulateRingModulator(o1))
+	.modulate(sphere())
+	.contrast()
+	.out(o1);
+screencap();

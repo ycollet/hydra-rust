@@ -1,0 +1,15 @@
+src(o0).layer(
+  osc(6,0.03,1.5).colorama(1).pixelate(1)
+  .mask(
+    noise(999)
+    .modulatePixelate(noise(99).pixelate(128,128).thresh(0,.1),128,128)
+    .thresh(.2,0))
+  .layer(
+    osc(6,0.1,1.5).colorama().pixelate(1).mask(
+    shape(4,.1,0).modulateScale(osc(1,.2,1.5).pixelate(1).posterize(),2,1)
+    .repeat(2,2).mult(osc(.5,1).thresh(.3,0)))
+    .modulateScale(osc(2,1).pixelate(1).posterize())
+    .modulate(osc(2,1,1.5).pixelate(1).posterize(),1)
+    .mask(osc().modulateRotate(osc(1,.1).pixelate(1),6))
+  ).scale(1,9/16)
+).out()

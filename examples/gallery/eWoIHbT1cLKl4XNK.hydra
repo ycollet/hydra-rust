@@ -1,0 +1,18 @@
+// Holofrenia
+// instagram.com/holofrenia
+
+speed = 0.0375 
+osc(17,0.05,1).pixelate(40,40).color(1.1,1.01,1.01).rotate(27, 5) 
+.diff(shape(0).scroll([11,625,5,1],0))
+.mult(osc(17,0.05,1).rotate(27, 0.5) 
+.diff(shape(3,0.3,0.3))
+.modulate(osc(20,0.0025,6))
+.posterize(366,166)
+.mult(osc(100, 0.015, 24).kaleid(5), 0.25).scale(1, 6,0.56)
+.add(osc(4,1.5,20).mask(shape(20,5,3))) 
+.modulate(src(o0).scale(1.02)) // on-off
+//.layer(s0)).modulate(src(o0).scale(1.02).kaleid(3) // on-off
+.rotate([-.012,.01,-.002,0]).scrollX(333,[-1/3,3].fast(8))
+.modulateHue(shape(33).scrollX([1,62,5,11],33)
+.scrollY([0.1,-5, 5,0.1],0))) // .kaleid(7)
+.out(o0)

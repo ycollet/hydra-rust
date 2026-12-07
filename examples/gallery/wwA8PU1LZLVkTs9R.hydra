@@ -1,0 +1,47 @@
+a.show()
+
+// 🔄 change de mode aux 20 secondes, cycliquement
+let mode = () => Math.floor(time / 20) % 4
+
+// SCENE 0 – Fluide sacré cosmique (bleu → vert → mauve)
+let scene0 = shape(999, 0.1)
+  .repeat(6, 6)
+  .rotate(() => time*0.03)
+  .color(() => 0.3 + Math.sin(time*0.2)*0.3, 0.6, () => 0.5 + Math.sin(time*0.4)*0.4)
+  .modulate(noise(2), 0.3)
+  .scale(() => 1 + a.fft[0]*0.2)
+
+// SCENE 1 – Pulsation orange tribale
+let scene1 = osc(8, 0.15, 1.5)
+  .kaleid(6)
+  .rotate(() => Math.sin(time*0.3)*0.5)
+  .color(1, 0.5, 0.2)
+  .modulate(noise(3), 0.3)
+  .scale(() => 1 + a.fft[0]*0.4)
+
+// SCENE 2 – Vortex rose/vert glitché
+let scene2 = voronoi(30, 0.3)
+  .rotate(() => time * 0.15)
+  .color(0.8, 0.3, 0.7)
+  .modulate(osc(4, 0.2), 0.6)
+  .mult(noise(5).color(0.2, 0.9, 0.3))
+  .scrollY(() => Math.sin(time*0.5)*0.2)
+
+// SCENE 3 – Structures divines / symboles sacrés
+let scene3 = shape(6, 0.25)
+  .repeat(4, 4)
+  .rotate(() => time*0.1)
+  .modulate(noise(2), 0.4)
+  .color(0.6, 0.3, 1)
+  .scrollX(() => Math.sin(time*0.2)*0.15)
+  .scale(() => 0.9 + a.fft[1]*0.3)
+
+src(o0)
+  .blend(
+    mode() === 0 ? scene0 :
+    mode() === 1 ? scene1 :
+    mode() === 2 ? scene2 :
+    scene3
+  , 1)
+  .modulateScale(osc(2, 0.2), () => a.fft[0]*0.1)
+  .out()

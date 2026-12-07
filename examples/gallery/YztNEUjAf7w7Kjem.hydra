@@ -1,0 +1,6 @@
+//JOJOS
+
+
+shape(20,.03,.5).color(2,1).scale(() => Math.sin(time)+1*2).repeat(() => Math.sin(time)*20).modulateRotate(o0).scale(() =>Math.sin(time)+1 *1.5).modulate(noise(4,3)).rotate(1, .02).out(o0)
+
+

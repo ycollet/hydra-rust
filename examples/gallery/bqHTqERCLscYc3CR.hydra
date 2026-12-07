@@ -1,0 +1,7 @@
+/* 
+Fluvial Spots
+by https://magfoto.dev
+*/
+
+shape(30).scale(.5,.5).add(o1,0.7).scale(.5,1.05).scrollY(()=>Math.sin(time*0.07)).out(o1)
+render(o1)

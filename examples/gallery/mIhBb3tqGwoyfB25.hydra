@@ -1,0 +1,9 @@
+// 
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(5.407, 2.087, 0.018)
+	.modulateHue(6.381, 16.225) * voronoi(32.016)
+	.hue(0.499)
+	.colorama(-0.986, -0.709, -1.261)
+	.shift(0.06)
+	.kaleid(3.5 * 2)
+	.out();

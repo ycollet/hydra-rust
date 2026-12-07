@@ -1,0 +1,6 @@
+
+s0.initImage("https://raw.githubusercontent.com/sigifredo/tmpimg/main/DSC04805.jpg");
+src(s0)
+	.modulate(src(o0)
+		.rotate(0.3, -0.1), 0.064)
+	.out(o0);

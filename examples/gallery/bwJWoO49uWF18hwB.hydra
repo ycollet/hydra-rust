@@ -1,0 +1,21 @@
+p1 = new P5()
+p1.frameRate(5);
+textArray= ["antes","de","salir", "a",
+"la", "calle", "creía", "que",
+"eras", "el", "sol"]
+    textFontArray= ['roboto', 'courier', 'arial']
+p1.draw = () =>{
+    p1.fill(p1.random(120),p1.random(55),p1.random(155));
+    p1.textSize(80);
+    p1.stroke(p1.random(10),p1.random(2),p1.random(25))
+    p1.strokeWeight(5)
+index = Math.floor(0,85*time%textFontArray.length/20)
+    p1.textFont(textFontArray[index]);
+index = Math.floor((p1.random*8,5)*time%textArray.length)
+    p1.clear()
+    p1.text(textArray[index], p1.mouseX, p1.mouseY);
+}
+p1.hide()
+s0.init({src:p1.canvas})
+src(s0).add(src(o0).scrollY(10).scale(10),9).colorama(0.5)
+  .out(o1)

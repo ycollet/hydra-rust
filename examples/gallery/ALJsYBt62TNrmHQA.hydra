@@ -1,0 +1,28 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// licensed by biancamarchesan //
+noise(0).color(10,05,30)
+.mult(osc(9,0, ()=>Math.sin(time/1.5)+2 ) ).luma(1.2,9.05, (5, ()=> 2 + a.fft[3]))
+.diff(o0)// o0
+.mult(
+    noise(0).brightness(1.5).contrast(2)
+    .mult( osc(9,0, ()=>Math.sin(time/3)+13 ) )
+)
+.diff(
+    noise(0).brightness(.2).contrast(.3)
+    .mult( osc(9,01, ()=>Math.sin(time/5)+13 ) )
+    .rotate( ()=>time/33 )
+)
+.scale( ()=>Math.sin(time/6.2)*.12+.15 )
+.modulateScale(
+    osc(3,1,3).mult( osc(3,0,0).rotate(3.14/2) )
+    .rotate( ()=>time/55).scale(.59).scale(1,.6,1).invert()
+    , ()=>Math.sin(time/5.3)*1.5+3)
+.rotate( ()=>time/22)
+.mult( osc(5,.8,7).scale(1,2,1) ).modulate(src(o0).rotate(10,2),.1)
+
+
+.out(o0)
+
+
+
+

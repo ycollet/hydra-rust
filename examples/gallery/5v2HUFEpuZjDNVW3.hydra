@@ -1,0 +1,2 @@
+n=5
+osc(60,1/8,300).diff(gradient(1)).scale([0,1].smooth().fast(1/10)).invert().kaleid(99).layer(shape(2,0,1).rotate(Math.PI/2).mask(shape(2,0,1).sub(shape(99,0,1).colorama(n).luma([0,1/2].smooth().fast(1/2)))).luma(0)).modulateRotate(osc(6*n).thresh().diff(osc(6*n).thresh().rotate(Math.PI/2)),()=>(time)).modulateScale(osc(n,1/8,3),7/8,1/10).rotate(()=>Math.sin(time),()=>Math.cos(time/Math.pow(10,3))).blend(o0,[1/2,1-1/100].smooth().fast(1/5)).out()

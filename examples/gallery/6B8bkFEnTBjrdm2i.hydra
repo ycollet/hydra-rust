@@ -1,0 +1,9 @@
+// reyxangel // sampletxt //
+s0.initCam();
+src(s0)
+	.modulate(gradient([1.977, 2, 1.572]))
+	.modulateHue(src(o0)
+		.scale(0.009), 0.74)
+	.layer(osc(0.006, 0.855, 2)
+		.mask(shape(3.60, 0, 0.547)))
+	.out(o0);

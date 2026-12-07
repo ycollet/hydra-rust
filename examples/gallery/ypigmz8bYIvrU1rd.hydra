@@ -1,0 +1,54 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Track: Butschi - Continuing Like Always
+// https://open.spotify.com/intl-de/track/7HAaWRkmv06fNhWUVewrqd?si=3b716abb3f604941
+
+a.setSmooth(0.4)
+a.setScale(3) // changes the scale of the reaction of the visual to sound. the lower the value - the more reaction there comes. be default the reaction is around 5. try out different values here (from 1 to 10 for example) to see difference
+a.setCutoff(3) // you can set the threshold which has to be reached by the frequency to trigger the visual. the higher the value - the higher the freqiency must just to trigger the visual. if you set the value quite high like 10 - the visual will be truggered very rarely only if the frequency reaches it. it's a nice setting to control the sound reaction so that it doesn't trigger the visual all the time :)  try out different values here in different combination with setScale to get a hand of this sound reaction control :)
+
+
+// this visual in o0 looks also amazing on its own!! you definitely can play with it also separately as another full visual!
+	noise(2.5,0.1,1.1)
+.modulateRepeat(osc(1),1, 2, 3)
+.modulateKaleid(osc(8,0.05,0),3)
+.rotate(4,0.2,0)
+.modulateScrollX(osc(10),0.5,0)
+
+//some recommendations for you to try out here for visual in buffer o0. try them out line by line and also combined:
+
+//.modulateScrollX(src(o0),0.9,.1) // it's always interesting to use a little of feedback to see what comes out of it ;) here i used the texture in modulateScroll as src(o0) - so that it uses itself as texture for this command - thus creating a bit of feedback / particle effect ;) i personally really love this look from time to time! and you can try it on other commands in code, sometimes they give unpredictable beautiful results!
+
+//.modulateScrollX(src(o0),()=>Math.random()*.1,.1) // in this example instead of numeric value for the number of divisions (second value in the command) i included math function with random number. you can try out thins function also on any value in the code and put it instead of the number to see what it gives!
+
+//.contrast(2) // if you work with this visual in o0 on its own - higher contrast can work nicely for it. especially in dark party spaces contrasty visuals stand out better rather than grayish ;)
+
+
+//another way how to make a contrasty look but with more whites:
+.brightness() // to add more white
+.luma() // to strengthen blacks
+
+.modulateScale(src(o0),10,1.1) // another cool command i'm currently using a lot for feedback feeling - easy to use and gives beautiful results! its description here: https://hydra.ojack.xyz/api/#functions/modulateScale/0
+// again, love it using the texture of the buffer it's on but you of course can also use other tetures like osc, noise etc
+
+	.out(o0)
+
+
+
+	shape(66,0.4)
+.modulate(noise(6),()=>a.fft[0]*3)
+.kaleid(50)
+.color(1.5,0.88,0)
+	.out(o1)
+
+	src(o0)
+.modulate(noise(3),0.005,)
+.blend(shape(4),0.01)
+.modulateScale(osc(4,-0.5,0).kaleid(30).scale(0.2),15,0,)
+.color(1.1,0.3,1.9)
+.add(o1)
+	.out(o2)
+
+render(o0)
+
+a.show() // to show audio-analysis frequencies in the corener
+a.hide() // to hide them when you are finished with cheking audio analysis

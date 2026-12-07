@@ -1,0 +1,26 @@
+//Home office
+//by Eme
+
+s0.initCam();
+
+src(s0)
+  .scrollY(0.15)
+  .modulateKaleid(osc(0.2, 0).scrollX(-3))
+  .scrollX(0.1)
+  .mask(shape(4, 0.2,0.5).scrollX(-0.1))
+  .scale(1.4, 0.8)
+  .scrollX(0.1)
+  .rotate(Math.PI / 2)
+  .modulate(o0, 0.02)
+  .blend(
+    src(s0).diff(
+      src(o0).scrollY([0.015, -0.015].smooth())
+    )
+  ,0.5
+  )
+.add(s0)
+.luma(0.1)
+.contrast(0.99)
+.saturate(0)
+.color(0.7,0.5,0.4)
+  .out();

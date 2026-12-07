@@ -1,0 +1,17 @@
+//early 00's
+// by @estepar_ia
+//www.instagram.com/border.sollie
+noise(3,.2,.3).modulateKaleid(noise(10,1),2)
+.blend(noise(3,.2,.3).modulateKaleid(noise(1,.1),2))
+	.modulateRepeat(noise()).modulateScrollX(voronoi(20,2),.1)
+.blend(solid(.01,()=>Math.sin(time*.5),()=>Math.sin(time)).colorama(.51)).posterize(10)
+.add(shape(4,.2,).rotate(()=> mouse.y *0.5).repeatY().repeatX(2).scrollY(.5,.2)
+.diff(
+  shape(4,.2).pixelate(20)
+  .rotate(()=> mouse.y*0.02)
+  .repeatY().repeatX(3)
+  .scrollY(()=>Math.sin(time),.2)
+  )
+  .pixelate(20,20).modulate(noise(2))
+)
+.out()

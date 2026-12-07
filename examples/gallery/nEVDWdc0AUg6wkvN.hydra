@@ -1,0 +1,4 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// @_ojack_
+solid(1,1,1).add(voronoi(5,9,8)).add(osc(2,3,4)).add(gradient(2,3,4)).add(shape(3,3,0.1)).out()

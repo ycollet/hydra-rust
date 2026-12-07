@@ -1,0 +1,18 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initCam();
+src(s0)
+.scrollX(1,.02)
+  .modulateKaleid(osc(54,95),2)
+  .modulateRepeat(noise(1,2,.52).scrollX(1,.102),9.2)
+  .modulateScale(osc(1,.5),.72)
+  .modulatePixelate(noise(72,.05),.02)
+.modulateRotate(noise(2,.8),.8)
+  .blend(s0,.5)
+  .saturate(1.2)
+.kaleid(.6)
+
+.modulateScrollY(osc(1),0.5,0.02)
+  .out(o2)
+render(o2)

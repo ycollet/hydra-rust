@@ -1,0 +1,24 @@
+//Hydra Webcam Tutorial
+//Creating Cool Visuals With Code
+
+//Let's get started:
+//What is creative coding and how is it performed?
+//What is Hydra?
+//  Free, Open Source
+//  Live Coding Video Syth
+//  Use by artists and performers <3
+
+s0.initCam();
+src(s0)
+
+//TODO: Put some interesting video manipulations here
+.saturate(0.25)
+.rotate(() => (0.25 * Math.sin(time * 0.05)))
+.mask(src(s0).scale(0.5,1).thresh(()=>(mouse.y/height)/2),0.1)
+.pixelate(100,100)
+.rotate(1,0.1)
+.scrollY(1,0.1)
+
+//Leave this code here:
+  .out(o2)
+render(o2)

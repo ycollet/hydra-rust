@@ -1,0 +1,21 @@
+// By Sam Iseri
+// IG @viserii
+
+osc(20, .3, 2)
+	.modulate(noise(2), () => a.fft[0] * 1.5)
+	.modulate(osc(5), () => a.fft[0].rotate(.3, () => a.fft[0]))
+.rotate(.3,.3)
+.modulateRotate(noise(3),.7)
+
+	.out(o0)
+
+src(o0)
+	.modulate(o0).mask(o0)
+	.out(o1)
+
+
+
+render(o1)
+
+
+a.setSmooth(.4)

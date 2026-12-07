@@ -1,0 +1,62 @@
+// STRAWBERRY ACID TRANCE
+
+speed = 1
+
+voronoi(12, 0.3, 0.7)
+  .color(1.4, 0.01, 0.08)
+  .saturate(3)
+
+  .modulate(
+    osc(6, 0.15, 2)
+      .rotate(Math.PI / 2),
+    0.18
+  )
+
+  .modulateScale(
+    noise(3, 0.4),
+    () => 0.35 + Math.sin(time * 4) * 0.12
+  )
+
+  .layer(
+    voronoi(20, 0.25)
+      .thresh(0.65)
+      .color(0.05, 1.3, 0.08)
+      .modulateRotate(noise(3), 0.4)
+  )
+
+  // 水中・ガラスっぽい青
+  .blend(
+    osc(3, 0.02, 0.7)
+      .color(0, 0.08, 0.8)
+      .modulate(noise(2, 0.1), 0.6),
+    0.28
+  )
+
+  // 中心へ吸い込まれる
+  .modulateScale(
+    shape(99, 0.25, 0.4)
+      .scale(() => 1.5 + Math.sin(time * 2) * 0.3),
+    -0.25
+  )
+
+  // 残像
+  .blend(
+    src(o0)
+      .scale(1.025)
+      .rotate(() => Math.sin(time * 0.3) * 0.006)
+      .scrollX(() => Math.sin(time) * 0.002),
+    0.78
+  )
+
+  // 一瞬だけ色が弾ける
+  .color(
+    () => 1.05 + Math.sin(time * 6) * 0.15,
+    () => 0.75 + Math.sin(time * 4) * 0.2,
+    () => 0.9 + Math.cos(time * 5) * 0.2
+  )
+
+  .contrast(1.45)
+  .saturate(2.2)
+  .out(o0)
+
+render(o0)

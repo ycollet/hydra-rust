@@ -1,0 +1,16 @@
+s0.initCam() 
+
+voronoi(2,0.4)
+.diff(voronoi(2.01,0.4))
+.modulateScale(osc(1,0.1))
+.diff(src(o0))
+.out(o3)
+
+src(s0)
+.saturate(0)
+.diff(src(o0)
+     .diff(src(o3).rotate(Math.PI/350).scrollX(0.001).scale(()=>1+Math.abs(Math.sin(time/7)*0.015)).luma(0.9))
+     .mult(src(s0).thresh()
+          .invert()
+          ))
+.out()

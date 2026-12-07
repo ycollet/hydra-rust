@@ -1,0 +1,11 @@
+//CODIGO PARA OS LADOS 
+
+s0.initVideo("https://media.giphy.com/media/V4NSR1NG2p0KeJJyr5/giphy.mp4") 
+
+src(s0) 
+
+.modulateScrollX(osc(1),2,2) 
+
+.invert([0.1,0]) 
+
+.out(o0) 

@@ -1,0 +1,6 @@
+
+// https://.github.io
+s0.initCam(1)
+src(s0)
+osc(3,1,2)
+

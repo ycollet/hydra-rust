@@ -1,0 +1,21 @@
+
+speed = 0.1
+s0.initVideo("https://gateway.pinata.cloud/ipfs/QmSL8NBzEx1e1gkmAzubWtpnNRDAjGmGD9cwu9opJRW1WT");
+src(s0)
+.layer(s0)
+.mult(osc(10,0.1,()=>Math.sin(time)*9).saturate(3).kaleid(200))
+.modulate(o0,0.5)
+.add(o0,0.04).scrollY(-0.01)
+.scale(0.999)
+.modulate(voronoi(2,5),0.08)
+.luma(-0.3)
+.diff(osc(1,0.5,6))
+.blend(o0)
+.mult(s0)
+.out(o0)
+
+
+
+
+
+

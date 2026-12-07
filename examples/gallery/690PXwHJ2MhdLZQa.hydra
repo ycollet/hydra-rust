@@ -1,0 +1,22 @@
+// Set up audio reactivity parameters
+a.setBins(8); // Increased number of bins for more detailed frequency analysis
+a.setSmooth(0.9); // Increased smoothness for a more fluid response
+a.setScale(10); // Higher scale for more intense visual effects
+a.setCutoff(0.05); // Lower cutoff to react to more subtle sound
+
+// Create a dynamic and evolving visual with audio reactivity
+osc(15, 5) // Increase oscillator frequency for more complex shapes
+  .add(noise(0.5, 1)) // Add noise with a different frequency range for more texture
+  .rotate(() => a.fft[0] * 24) // Rotate with a stronger effect using bass frequencies
+  .scale(() => a.fft[2] * 1.2 + 0.5) // Scale based on higher frequencies (treble) for more variance
+  .color(
+    0,
+    9,
+    () => a.fft[3] * 0.8,
+    () => a.fft[5] * 0.6,
+    () => a.fft[7] * 0.5
+  ) // Color shift based on different frequency bins for vibrant effects
+  .modulate(noise(12, 4)) // Add a modulate effect for a pulsing, animated background
+  .blend(o0) // Blend with the background layer for fluid transitions
+  .contrast(1.2) // Boost contrast for sharper visuals
+  .out(); // Output the final dynamic visual

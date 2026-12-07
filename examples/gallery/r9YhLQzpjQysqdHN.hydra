@@ -1,0 +1,5 @@
+
+
+
+noise(1,0.2).modulate(voronoi().modulate(o0,0.03).modulate(voronoi(4),0.1).saturate(2),0.01)
+  	.contrast(5).colorama(2.104).modulate(noise(8,0.3).pixelate(30,40),0.01).modulate(o0,0.09).out()

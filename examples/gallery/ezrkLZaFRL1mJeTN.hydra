@@ -1,0 +1,21 @@
+
+ 
+//creativecommons.org/licenses/by-nc/4.0/
+//is licensed under CC BY-NC 4.0 
+// O que o vento faz com areia
+// @cochilofrito
+// Fiz ouvindo Tanya Tagaq e Fatima Al Qadiri 
+// Inspirado por @flordefuego
+
+a.setBins(18)
+voronoi(10,1,50)
+  .mult(noise(4,0.1,()=>a.fft[3]*3).saturate(3).kaleid(200).rotate(10,10))
+  .color([1,0,1],[0,1,1],[1,1,0])
+  .colorama([0.725,0.555, 0.857],[0.125,0.700,0.500],[0.712,0.555,0.355])
+  .modulate(o0,0.8)
+  .add(o0,0.5)
+  .scrollX (-2)
+  .scale(0.99)
+  .modulate(voronoi(8,1), 0.08)
+  .luma (0.3)
+  .out()

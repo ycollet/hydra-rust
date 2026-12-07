@@ -1,0 +1,12 @@
+// @woshibide
+
+let ch0 = () => afft[0]
+
+a.show()
+a.setScale(8)
+a.setCutoff(1)
+
+shape(4, 0.6)
+	.modulateScale(noise(30), ch0)
+	.modulateRotate(noise(3, 0.2), ch0)
+	.out(o0)

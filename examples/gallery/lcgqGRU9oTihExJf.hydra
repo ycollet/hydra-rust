@@ -1,0 +1,11 @@
+a = 30
+b = 8
+c = 1
+d = 0.2
+
+osc(a,d,c)
+  .repeat(b,b)
+  .kaleid(a)
+  .scrollX(c,d)
+  .scrollY(d,c)
+  .out()

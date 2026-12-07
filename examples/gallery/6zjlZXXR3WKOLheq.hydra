@@ -1,0 +1,13 @@
+solid(1,1,1)
+	.add(
+  		src(o0).modulateScale(shape(2,0,1).mask(shape(1,-.15)),.2)
+  		.modulateScrollY(osc(7),.1)
+    .invert(),-.95).colorama(.02)
+	.layer(solid().mask(shape(4,.15,.001).rotate(1,.4).scale(1,.5)))
+	.out()
+src(o0).blend(src(o0).scale(1.003))
+	.mult(shape(4,1).scale(1,1,.75).thresh())
+	.out(o1)
+render(o1)
+//ritchse
+//github.com/ritchse

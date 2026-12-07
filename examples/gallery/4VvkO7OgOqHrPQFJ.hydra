@@ -1,0 +1,47 @@
+
+//Glitchtober 2025 10.19.2025 - Misunderstood
+//Cam Mansanarez | @noir_mak
+ 
+a.setBins(6)
+a.setSmooth(0.7)
+a.setScale(10)
+a.setCutoff(2)
+//a.show()
+a.hide()
+
+//Video Sources
+s0.initVideo("https://files.catbox.moe/e11dgj.mov") //Pixel Glitch
+s1.initVideo("https://files.catbox.moe/3c60zq.mp4") //Androgynous
+s2.initImage("https://files.catbox.moe/ujn9t4.png") //Poster Shift
+
+//Pixel Glitch
+src(s0)
+  // fade between o0 and o2 using a sin wave
+  .blend(src(s2).rotate(Math.PI/2), () => 0.5 + 0.5 * Math.sin(time * 2))
+  .pixelate(() => 150 + a.fft[4] * 100 * Math.sin(time * 5), () => 150 + a.fft[4] * 100 * Math.cos(time * 5))
+  .modulate(o0, 0.5)
+  .contrast(1.25)
+  .brightness(0.05)
+  .out(o0)
+
+//Androgynous Video Layer
+src(s1)
+  .rotate(Math.PI/2)
+  .contrast(1.2)
+  .out(o1)
+
+//Final Video Mix  
+src(o0)
+  .add(
+    src(o1)
+      .color(0, 1, 1)
+      .contrast(1.8)
+      .luma(0.1, 0.4)
+      .brightness(0.2),
+    0.7
+  )
+  .scale(() => 1 + a.fft[2] * 0.2)
+
+  .out(o2)
+
+render(o2)

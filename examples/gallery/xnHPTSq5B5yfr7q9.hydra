@@ -1,0 +1,11 @@
+// by Rodrigo Velasco
+// https://yecto.github.io/
+
+osc(107, 0.1, 0.2).color().rotate().modulateRotate(o1, 0.4).out(o0)
+osc(22).color(2,2).rotate(2, 0.8).modulateRotate(o0, () => (a.fft[0]*2)).kaleid().repeat().out()
+
+s0.initCam(1)
+src(s0).out(o1)
+src(o1).modulate(o0).out(o2)
+
+

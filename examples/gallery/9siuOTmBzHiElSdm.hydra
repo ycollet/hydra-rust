@@ -1,0 +1,47 @@
+//_luiszayas
+// catalejos sonoros
+// 20201111
+
+a.hide();
+a.setBins(6);
+a.setCutoff(2.5);
+a.setScale(2);
+a.setSmooth(0.1);
+
+osc(60, 0, 1.5)
+  .modulate(noise(1.5, 0.3))
+  .scale(() => 0.1 + a.fft[0] * 3)
+  .rotate(1.57)
+  .saturate(0.7)
+  .hue(0.95)
+  .brightness(0.2)
+  .out(o0);
+
+solid()
+  .diff(
+    shape(100, () => a.fft[4] * 0.5, 0.05)
+      .repeat(() => a.fft[1] * 7,() => a.fft[2] * 7)
+      .mult(o0)
+      .kaleid(2)
+  )
+  .out(o1);
+
+solid()
+  .diff(
+    shape(3, () => a.fft[0] * 0.5, 0.2)
+      .repeat(() => a.fft[3] * 15,() => a.fft[4] * 10)
+      .mult(o3)
+      .kaleid(2)
+  )
+  .out(o2);
+
+gradient(0.05)
+  .colorama(0.2)
+  .modulate(noise(5, 0.5))
+  .scale(() => a.fft[5] * 2 + 2)
+  .saturate(0.7)
+  .hue(0.95)
+  .brightness(0.2)
+  .out(o3);
+
+render();

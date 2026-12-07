@@ -1,0 +1,101 @@
+
+ 
+// licensed with CC BY-NC-SA 4.0 
+// https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43511088/original_dd2735664605d3fa81f58d17defcdb0e.png?1770781825?bc=0')
+
+// --- AUDIO INPUT ---
+a.hide()
+a.setBins(3)
+a.setSmooth(0.97)
+a.setCutoff(2)
+
+// graves = a.fft[0]
+// medios = a.fft[1]
+// agudos = a.fft[2]
+
+
+// --- MÁSCARA DINÁMICA ---
+osc(
+    () => 6 + a.fft[0] * 2.5,
+    () => 0.08 + a.fft[1] * 0.015
+  )
+
+  .thresh(
+    () => 0.12 + a.fft[2] * 0.035,
+    0
+  )
+
+  .modulate(
+    src(s0)
+      .contrast(() => 1 + a.fft[1] * 0.05),
+
+    () => 0.6 + a.fft[0] * 0.08
+  )
+
+  .scrollX(() => a.fft[0] * 0.0025)
+  .scrollY(() => a.fft[1] * 0.002)
+
+  .out(o1)
+
+
+// --- COMPOSICIÓN PRINCIPAL ---
+src(s0)
+
+  .saturate(() => 
+    1.08 + a.fft[2] * 0.05
+  )
+
+  .modulate(
+
+    osc(
+      () => 6 + a.fft[1] * 2,
+      0,
+      () => 1.2 + a.fft[2] * 0.25
+    )
+
+    .brightness(() => 
+      -0.4 + a.fft[0] * 0.02
+    )
+
+    .modulate(
+      noise(
+        () => 3 + a.fft[2] * 1.5,
+        () => 0.05 + a.fft[1] * 0.01
+      )
+      .sub(gradient()),
+
+      () => 0.6 + a.fft[0] * 0.08
+    ),
+
+    () => 0.002 + a.fft[2] * 0.003
+  )
+
+  // capa respirante SIN deformar aspecto
+  .layer(
+    src(s0)
+
+      .mask(o1)
+
+      // antes: .scale(valor, 9/16)
+      // eso comprimía verticalmente la imagen
+
+      .scale(() => 
+        1.05 + a.fft[0] * 0.02
+      )
+
+      .scrollX(() => a.fft[1] * 0.0015)
+
+      .scrollY(() => -a.fft[0] * 0.001)
+  )
+
+  .contrast(() => 
+    1 + a.fft[1] * 0.025
+  )
+
+  .hue(() => 
+    a.fft[2] * 0.006
+  )
+
+  .out(o0)

@@ -1,0 +1,9 @@
+s0.initImage("https://i.ibb.co/WVCnmht/24-01.png")
+src(s0).rotate(0,0.45).scale(1,0.5).mask(shape(100,0.775,0.02).scale(1,0.5))
+  .blend(o0,[.1,.99].fast(0.1).ease('easeInOutCubic'))
+  .out(o0)
+osc().layer(src(o0).scale(()=>1000+a.fft[1]-50)).layer(src(o0)).modulate(o1,.99).out(o1)
+osc().layer(src(o0).scale(()=>150+a.fft[1]-50)).layer(src(o0).repeat(5,5,2.5).scrollX(0,0.1).modulateScale(osc(5))).out(o2)
+src(s0).rotate(0,-0.15).scale(1,0.5).mask(shape(100,0.775,0.02).scale(1,0.5)).kaleid([10,4].fast(0.1).ease(0.1)).rotate(0,-0.1).scale(1,0.5).scale([1,1.5].ease('easeInOutCubic').fast(0.25)).add(o0).out(o3)
+
+render()

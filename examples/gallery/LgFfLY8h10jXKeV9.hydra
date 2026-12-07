@@ -1,0 +1,7 @@
+s0.initVideo('https://upload.wikimedia.org/wikipedia/commons/e/e2/Andy_Russell_Drum_Solo_from_The_Stork_Club_1945.ogv')
+s1.initVideo('https://upload.wikimedia.org/wikipedia/commons/7/7b/Discos_in_Italy.webm')
+
+var h = ()=>a.fft[1]
+var l = ()=>a.fft[0]
+src(s0).modulatePixelate(src(s0),h).blend(src(s1).modulateKaleid(src(s0),l),h)
+.out()

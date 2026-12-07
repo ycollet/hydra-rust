@@ -1,0 +1,19 @@
+s0.initImage('https://pbs.twimg.com/media/Eqd98V6XEAAtz9Y?format=jpg&name=large')
+ab = () => src(s0).scale(1.6,.78)
+ab().invert()
+  		.modulateRotate(
+  			src(o0).mult(
+              	shape(8,.2,.4).rotate(Math.PI/2)
+              	.invert()))
+	.modulateRotate(ab(),2.5)
+	.mult(solid(.2,1,.4).diff(ab().posterize(2)))
+	.add(ab().luma(.75,.12),.82)
+	.add(o0,-.2)
+	.contrast(1.1)
+	.diff(ab().thresh(.34).color(1,0,.12))
+	.blend(src(o0).scale(1.01),.3)
+	.out()
+solid().add(o0)
+	.out(o1)
+render(o1)
+//by ritchse

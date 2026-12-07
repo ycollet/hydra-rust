@@ -1,0 +1,20 @@
+//danielsamama
+//instagram.com/dnlsmm.studio
+//@dnlsmm
+
+
+A = window.innerHeight/window.innerWidth
+
+
+shape(300).scale(1,A,1).diff(shape(300).scale(.98,A,1))
+.add(src(o0).scrollX(0.025),[.65,.5].smooth(1).fast(.5))
+.modulate(src(o0).scrollX(.015),.2)
+.scrollX([0.0001,0.003].smooth(1).fast(.25))
+.layer(noise(200,20).luma(.9))
+.modulateRotate(gradient(.25).saturate(5))
+.rotate(()=>time/25).contrast(100).brightness(0)
+.scale(2,A,1)
+
+.out()
+
+//hush()

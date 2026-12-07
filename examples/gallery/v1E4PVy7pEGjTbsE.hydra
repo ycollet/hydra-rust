@@ -1,0 +1,13 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+hydraText.font = "sans-serif"
+hydraText.lineWidth = "2%"
+hydraText.fontSize = "500"
+str = " KILL!! "
+solid(1,.2)
+	.diff(src(o0).scale(1.03).colorama(.002))
+	.layer(text(str).scroll(0,0,.5,.1))
+	.diff(strokeText(str).modulateRotate(noise(.5,1), .4)).scale(.95)
+	.out()
+
+bpm = 2

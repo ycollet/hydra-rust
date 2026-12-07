@@ -1,0 +1,36 @@
+//Fractal
+//by Eme
+//ig: /em3_c2
+
+var xx = 0.25;
+var yy = 0.25;
+var rr = 0;
+var dist = 0;
+
+function fractal() {
+  yy = yy + 0.01;
+  xx = xx + 0.01;
+  rr = rr + 0.5;
+  dist = dist + 0.001;
+
+  if (xx > 0.7) {
+    return solid();
+  }
+  return shape(
+    [4, 2.4, 2.2, 2.15, 2.1, 2.2, 3]
+      .smooth()
+      .fast(2),
+    0.05,
+    0.1
+  )
+    .rotate([-1, 1].smooth())
+    .scrollX([-0.1, 0.1].smooth())
+    .scrollX(xx - dist)
+    .scrollY(yy - dist)
+    .scale(xx / 2)
+    .rotate(rr)
+    .color(xx+0.3, 0, 1.2 - xx)
+    .diff(fractal());
+}
+
+solid().add(fractal()).scale(1).out();

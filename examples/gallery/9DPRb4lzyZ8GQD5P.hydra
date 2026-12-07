@@ -1,0 +1,11 @@
+(async() => {
+    s0.initImage("https://64.media.tumblr.com/80389cd6406358171062501b8cdef667/d594f38e4122a279-2f/s2048x3072/1ec38252b122a6e28c77b92496ebc737b9b4c36a.jpg")
+
+osc( ({time}) => Math.sin(time/30000) * 100 )
+.repeatX([0.6,0.4,0.5,0.9], ({time}) => Math.sin(time))
+.repeatY([0.3,0.2,0.6,0.3], ({time}) => Math.sin(time))
+.color([0.5,2].smooth(1),0.3,0)
+  .diff(src(s0).saturate(2000)).rotate(Math.sin(time)).pixelate(200, 200)
+.out()
+
+})().catch(err=>log(err.message,"log-error"))

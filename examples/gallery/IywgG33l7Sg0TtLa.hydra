@@ -1,0 +1,33 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+a.show()
+a.setCutoff(2.3)
+//a.setScale(2)
+a.setSmooth(0.9)
+//------pntll1--------
+s0.initVideo("https://media.giphy.com/media/StKiS6x698JAl9d6cx/giphy.mp4")
+src(s0).rotate(-1.57,0).repeat(3,2).blend(o0,0.9)
+
+  //.invert().saturate()
+  .out(o0)
+//-------pantall2-------
+bpm = 280
+shape(4,/*()=>a.fft[0]*1.4*/[0.3,0.8].ease(),0.45).repeat(2,4)
+.kaleid(4)
+.out(o1)
+//---------pantlla3----------
+osc(6,0.4,2).rotate(0,0.1)
+.modulate(o3)
+.modulate(o3).modulate(o2).modulate(o3)
+.repeat(2,2).kaleid(() => (1.3+Math.sin(0.06*time))*5)
+//.scrollX(0,() => Math.sin(0.005*time)*0.0008)
+//.repeat(2,2)
+//.mult(o0,0.2)
+.mask(o1)
+.out(o2)
+//----------pntall4-------------
+osc(77,0,0).modulate(noise(()=>a.fft[0]*3),1)
+ .out(o3)
+//------principl--------
+render(o2)

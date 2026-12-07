@@ -1,0 +1,29 @@
+s0.initImage('https://www.chatons.org/sites/default/files/uploads/logo_chatons.png');
+// s1.initImage("https://raw.githubusercontent.com/YunoHost/yunohost-admin/refs/heads/dev/app/src/assets/spinners/nyancat.gif");
+// s2.initVideo("https://aleks.internetlib.re/docs/nyancat2.mp4");
+// s2.initImage('https://raw.githubusercontent.com/YunoHost/yunohost-artwork/refs/heads/main/logos/png/yunohost-logo_roundcorners.png')
+// s3.initVideo('https://i.imgur.com/gbtg7mP.mp4');
+s1.initVideo('https://i.imgur.com/N2PIXIt.mp4');
+s2.initImage('https://i.imgflip.com/a2o60f.jpg');
+// s3.initScreen();
+osc(1.713, 0.1, 1)
+	.luma(0.01)
+	.mult(osc(10, 0.1, () => Math.sin(time) * 2)
+		.kaleid(3))
+	.add(src(s1)
+		.scale(0.9), 0.7)
+	.add(noise(180, 1)
+		.luma(0.3), 0.3)
+	.scale(() => Math.sin(time) * 0.2 + 0.8)
+	.rotate(() => time / 4)
+	.luma(0.02)
+	.add(src(s2)
+		.scale(0.5)
+		.scroll(1, 3, 0.1)
+		.rotate(() => -0.1), 0.8)
+	.out();
+// .modulate(s3, 0.4)
+// .modulate(src(s3).scale(1.3),0.2)
+// .modulate(s2), 0.3)
+// .modulate(o0)
+speed = 0.8;

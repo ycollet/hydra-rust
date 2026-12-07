@@ -1,0 +1,2 @@
+voronoi().kaleid(50).rotate(45,7).color(0.9,0.9,0).out()
+

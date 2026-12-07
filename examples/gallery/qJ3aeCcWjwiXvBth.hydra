@@ -1,0 +1,13 @@
+
+/*can you tell me what you see?
+@luzefimero*/
+
+
+
+shape(6, 0.1, 0.4).scale(3)
+  .diff(o3)
+  .modulateRotate(osc(2,.3).rotate(0,.2),2)
+.modulate(osc(1,.1))
+  .out(o3)
+
+render(o3)

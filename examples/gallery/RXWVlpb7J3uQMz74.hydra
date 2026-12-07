@@ -1,0 +1,8 @@
+gradient(1).diff(osc(1,0.1,1).brightness(0.6).color(1,1,1))
+.kaleid(2)
+.add (voronoi(2,0.4)
+.diff(voronoi(2.01,0.4).kaleid(2))
+.modulateScale(osc(1,0.1))
+.diff(src(o0)))
+
+  .out(o0)

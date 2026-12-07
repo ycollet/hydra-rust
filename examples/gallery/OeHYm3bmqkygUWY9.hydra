@@ -1,0 +1,12 @@
+voronoi(20009,1)
+.modulateScale(osc(1),50)
+.add(shape(2,0.2).rotate(6,6))
+
+.diff(src(o0)
+      .scrollY(10,[1/19988,0].fast(50)))
+
+.brightness([-.02,-.17].smooth(20,50).fast(10))
+
+.add(shape(30,0.1).rotate(6,6)
+.repeat(3,3))
+.out()

@@ -1,0 +1,18 @@
+
+
+
+
+               //Visual Poetry              
+
+a.setBins(4)
+s0.initCam()
+osc(18, 0.1, 0)
+	.color(2, 0.1, 2)
+	.mult(osc(20, 0.01, 0))
+	.repeat()
+	.rotate(0.5)
+	.modulate(s0)
+	.scale(() => (a.fft[0]+1.5))
+	.layer(src(s0).invert().luma().colorama(9))
+.modulateScrollX(src(o0),() => (a.fft[0]).mask(osc(10).rotate()))
+	.out(o0)

@@ -1,0 +1,29 @@
+await loadScript("https://boggo.neocities.org/boggohydra.js")
+
+sdfbox(0.1,0.3).scrollX(()=>Math.cos(time)*0.15,0.0)
+.sdfsadd(sdfbox(0.2,0.01).rotate(0.0,0.9).scrollX(()=>Math.sin(time*0.8)*0.15,0.0).scrollY(()=>Math.cos(time*0.2)*0.3,0.0),0.05)
+.sdfscut(sdfcircle(),0.1)
+.sdfsadd(sdfline(0.0,0.0,1.0,1.0).kaleid(2).rotate(0.0,0.1),0.05)
+.sdf()
+.out(o0)
+
+sdfcircle(0.1).repeat(4,4).scrollX(0.0,0.2)
+.sdfsadd(sdfcircle(0.2).repeat(5,5).scrollX(0.0,-0.1))
+.sdfsadd(sdftri(0.2).rotate(0.0,0.1),0.03)
+.sdf()
+.out(o1)
+
+sdfcircle(0.1).scrollX(()=>Math.cos(time)*0.1).scrollY(()=>Math.sin(time)*0.2)
+.sdfadd(sdfline(0.5,0.0,0.5,1.0).repeat(10,1))
+.sdfsadd(sdfcircle(0.05).scrollX(()=>Math.cos(time)*0.5).scrollY(()=>Math.sin(time*0.8)*0.2))
+.sdfscut(sdfbox(0.05).scrollX(()=>Math.cos(time*0.7)*0.5).scrollY(()=>Math.sin(time*0.6)*0.2))
+.sdf()
+.out(o2)
+
+solid(1,0.5,0.2)
+.layer(src(o0).color(0.5,0.2,0.9))
+.layer(src(o1).color(0.2,0.1,0.5))
+.layer(src(o2).color(0.9,0.1,0.5))
+  .out(o3)
+
+render(o3)

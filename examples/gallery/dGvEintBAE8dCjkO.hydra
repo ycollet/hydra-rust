@@ -1,0 +1,12 @@
+
+ 
+ //Holx Mundx- @tercer.mundistx////17NXV20xx//DRUNK AT SPACE2.0/////
+//Holx Mundx- @tercer.mundistx////17NXV20xx//DRUNK AT SPACE2.0/////
+//Holx Mundx- @tercer.mundistx////17NXV20xx//DRUNK AT SPACE2.0/////
+//Holx Mundx- @tercer.mundistx////17NXV20xx//DRUNK AT SPACE2.0/////
+
+
+speed = -1
+noise(6,0).shift(()=>Math.random()*0.2).modulatePixelate(osc(3,0.09).color(12,11,11)).
+add((shape(44,0.1).repeat(3.0,3.0).diff(src(o0).scrollX(0, ({time}) => Math.sin(time*0.002)*0.02 ).kaleid().color(-4,-1,-8).kaleid().scale(0.9))))
+.out(o0)

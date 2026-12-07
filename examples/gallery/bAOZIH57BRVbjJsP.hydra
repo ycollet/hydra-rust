@@ -1,0 +1,26 @@
+
+
+
+//░/░/░ ░L░A░ ░I░N░V░E░T░I░G░A░C░I░Ó░N░ ░E░N░ ░A░R░T░E░S░ ░C░O░N░T░R░U░Y░E░ ░S░O░C░I░E░D░A░D░E░S░
+//░/░/░ ░l░A░ ░ ░E░D░U░C░A░C░I░O░N░ ░E░N░ ░A░R░T░E░ ░E░S░ ░U░N░ ░D░E░R░E░C░H░O░ ░ ░#░N░O░A░L░R░E░C░O░R░T░E░
+//░/░/░L░u░p░i░t░a░ ░Q░u░i░s░p░e░
+
+
+speed=0.29
+noise(3,0.9,0.2).rotate(200,0.7).modulateRotate(o0)
+.out(o0)
+
+src(o0)
+
+.blend(noise(2,0.5)      
+.color(
+  [Math.random([0,2])]
+  ,[Math.random([-1,1.3])],
+    [0,0.9,0.2,0.5,0.4,0.6,-1])
+       .modulatePixelate(src(o1))
+.diff(src(o0)).modulate(noise(12,0.1))
+.modulatePixelate(src(o1),14))
+.out(o1)
+
+render(o1)
+

@@ -1,0 +1,12 @@
+// Splashed
+// @estepar_ia
+//www.instagram.com/border.sollie
+
+osc(1,.2,1).color(.5,.2).brightness(-.2)
+.add(
+	voronoi(-5).kaleid(2)
+)
+.modulateScrollY(osc(5),5,.2)
+.modulate(osc().kaleid(100))
+.modulateScale(osc(2,.2)).contrast(1.5).modulatePixelate(voronoi(500,5),1000,2)
+.out()

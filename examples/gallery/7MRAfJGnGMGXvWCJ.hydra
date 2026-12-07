@@ -1,0 +1,10 @@
+
+s0.initImage("https://raw.githubusercontent.com/DQo0o/hydr4/refs/heads/main/2023-anansi-drawing.jpg")
+
+ osc(6,0.1).thresh(0.1,0).modulate(src(s0),1).out(o1)
+
+ src(o0).saturate(1.2)
+   .modulate(osc(6,0,1.5).brightness(-0.5).modulate(
+   noise(3).sub(gradient()),1),0.003
+ ).layer(
+   src(s0).mask(o1).scale(2,9/16)).out(o0)

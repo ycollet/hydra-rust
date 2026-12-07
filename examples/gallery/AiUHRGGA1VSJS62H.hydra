@@ -1,0 +1,7 @@
+//crea distintas variables para reemplazar los números del código, luego modifica el número de las variables y fíjate que sucede.
+//create different variables to replace the numbers in the code, then modify the number of the variables and see what happens.
+n=1
+n3=2
+n1=0.7
+n2=1.4
+voronoi(n1,n3,n3).repeat(n2).kaleid(n3,n3).scrollX(n3,n).scrollY(n3,n).out()

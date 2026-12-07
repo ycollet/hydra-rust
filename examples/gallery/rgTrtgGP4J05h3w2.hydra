@@ -1,0 +1,17 @@
+osc(100, 0.1)
+	.color(1, 15, 1.344)
+	.hue(() => Math.sin(time / 27.751))
+	.modulate(osc(50, 0.017)
+		.rotate(90))
+	.kaleid(99)
+	.out(o0);
+noise(5, 0.5)
+	.color(1, 15, 1)
+	.hue(() => Math.sin(time / 20))
+	.kaleid(10)
+	.out(o1);
+src(o1)
+	.mult(o0)
+ .scale( ()=>Math.sin(time/5)*2 )
+	.out(o3);
+render(o3);

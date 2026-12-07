@@ -1,0 +1,160 @@
+
+await loadScript("https://unpkg.com/tone")
+
+// === INSTRUMENTY ===
+const kick = new Tone.MembraneSynth().toDestination()
+const clap = new Tone.NoiseSynth({
+  envelope: { attack: 0.001, decay: 0.2, sustain: 0 }
+}).connect(new Tone.Gain(0.4)).toDestination()
+const hihat = new Tone.MetalSynth({
+  frequency: 300,
+  envelope: { attack: 0.001, decay: 0.1 },
+  harmonicity: 5.1,
+  modulationIndex: 32,
+  resonance: 4000,
+  octaves: 1.5
+}).toDestination()
+const bass = new Tone.MonoSynth({
+  oscillator: { type: 'square' },
+  filter: { Q: 4, type: 'lowpass' },
+  envelope: { attack: 0.01, decay: 0.3, sustain: 0.2, release: 0.6 }
+}).toDestination()
+const chords = new Tone.PolySynth(Tone.Synth, {
+  oscillator: { type: "sawtooth" }
+}).toDestination()
+const lead = new Tone.Synth().toDestination()
+
+Tone.Transport.bpm.value = 124
+
+// === AKORDY A MELODIE ===
+const chordProgression = [
+  ["C4", "E4", "G4"],
+  ["A#3", "D4", "F4"],
+  ["G3", "B3", "D4"],
+  ["F3", "A3", "C4"]
+]
+const melody = ["E5", null, "G5", "F5", null, "D5", "C5", null]
+
+// === LOOPY ===
+const kickLoop = new Tone.Loop(time => {
+  kick.triggerAttackRelease("C1", "8n", time)
+}, "4n")
+
+const buildKickLoop = new Tone.Loop(time => {
+  kick.triggerAttackRelease("C1", "16n", time)
+}, "8n")
+
+const clapLoop = new Tone.Loop(time => {
+  clap.triggerAttackRelease("16n", time + 0.5)
+}, "2n")
+
+const hihatLoop = new Tone.Loop(time => {
+  hihat.triggerAttackRelease("16n", time + 0.25)
+}, "8n")
+
+const bassLoop = new Tone.Sequence((time, note) => {
+  if (note) bass.triggerAttackRelease(note, "8n", time)
+}, ["C2", "C2", "D#2", "C2", null, "G1", "A#1", "G1"], "8n")
+
+const chordsLoop = new Tone.Sequence((time, chord) => {
+  chords.triggerAttackRelease(chord, "2n", time)
+}, chordProgression, "2n")
+
+const leadLoop = new Tone.Sequence((time, note) => {
+  if (note) lead.triggerAttackRelease(note, "8n", time)
+}, melody, "8n")
+
+// === SCHEDULING STRUKTURY ===
+Tone.Transport.schedule(time => {
+  // 🎚️ Intro
+  chordsLoop.start(time)
+  kickLoop.start(time)
+}, "0m")
+
+Tone.Transport.schedule(time => {
+  // ⚡ Build-up
+  kickLoop.stop(time)
+  buildKickLoop.start(time)
+}, "4m")
+
+Tone.Transport.schedule(time => {
+  // 💥 Drop
+  buildKickLoop.stop(time)
+  kickLoop.start(time)
+  clapLoop.start(time)
+  hihatLoop.start(time)
+  bassLoop.start(time)
+}, "8m")
+
+Tone.Transport.schedule(time => {
+  // 🌙 Breakdown
+  kickLoop.stop(time)
+  clapLoop.stop(time)
+  hihatLoop.stop(time)
+  bassLoop.stop(time)
+  leadLoop.start(time)
+}, "16m")
+
+Tone.Transport.schedule(time => {
+  // 🔁 Outro
+  chordsLoop.stop(time + 2)
+  leadLoop.stop(time + 2)
+  kickLoop.start(time + 4) // jemně dozní
+}, "20m")
+
+Tone.Transport.schedule(time => {
+  kickLoop.stop()
+}, "24m")
+
+// === SPUŠTĚNÍ ===
+await Tone.start()
+Tone.Transport.start()
+
+a.setBins(4)
+a.setSmooth(0.8)
+a.setCutoff(2)
+a.show()
+
+// 🎚️ Intro vizuál
+osc(10, 0.1, 1.5)
+  .color(0.4, 0.3, 0.9)
+  .rotate(0.1)
+  .out()
+
+// ⚡ Build-up
+setTimeout(() => {
+  osc(40, 0.2, 2)
+    .color(1, 0.8, 0.3)
+    .modulate(noise(3), 0.2)
+    .rotate(0.2)
+    .kaleid(5)
+    .out()
+}, 8000)
+
+// 💥 Drop
+setTimeout(() => {
+  voronoi(6, 0.3)
+    .colorama(0.9)
+    .modulate(osc(10), 0.1)
+    .contrast(1.3)
+    .out()
+}, 16000)
+
+// 🌙 Breakdown
+setTimeout(() => {
+  gradient(3)
+    .color(0.2, 0.4, 1)
+    .posterize(3)
+    .rotate(0.05)
+    .out()
+}, 32000)
+
+// 🔁 Outro
+setTimeout(() => {
+  shape(5, 0.5, 0.2)
+    .color(0.8, 0.8, 0.8)
+    .scrollX(() => Math.sin(time) * 0.01)
+    .rotate(0.05)
+    .out()
+}, 40000)
+

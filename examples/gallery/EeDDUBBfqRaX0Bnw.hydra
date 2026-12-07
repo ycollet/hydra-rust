@@ -1,0 +1,7 @@
+shape(5)
+  .rotate(1, 1)
+  .contrast(({time})=>Math.sin(time)*10)
+  .mult(osc(20, 0.7, 64)
+            .pixelate(60))
+  .blend(noise(100))
+  .out()

@@ -1,0 +1,41 @@
+//praise the pintagon 
+osc([1,2,10,1,5,6,7,1,9].smooth(40))
+  	.rotate(1.55)
+  .diff(
+      osc([1,2,10,1,5,6,7,1,9].smooth(40))
+  .thresh(.5)
+	.diff(src(o0).scale(.6))
+	.add(shape(5,.3).diff(shape(5,.4))).rotate(()=> time))
+  .out(o0)
+
+
+
+shape(5,.05).diff(shape(5,.1)).rotate(()=>time)
+       .diff(shape(5,.15)
+             .diff(
+  				shape(5,.2)
+				   )
+                   .rotate(()=>-time))
+       		.diff(src(o1).scale(1.01)
+                  )
+			.diff(shape(5,.15)
+                  .diff(shape(5,.2)
+                        .rotate(()=>-time)))
+      .out(o1)
+
+shape(5,0.7)
+  .mult(noise(5))
+  .rotate(()=>time)
+  .diff(src(o2).scale(.9))
+  .diff(src(o2).scale(1.5))
+	.diff(shape(5,0.5).rotate(()=>time))
+  .out(o2)
+
+
+osc(1,1).modulateScale(noise().diff(shape(5,.2).mult(src(o3))).rotate(()=>time),1.1, 0).out(o3)
+
+
+render()
+
+
+

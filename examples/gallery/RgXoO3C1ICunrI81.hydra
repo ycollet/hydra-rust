@@ -1,0 +1,19 @@
+a.setBins(5) // amount of bins (bands) to separate the audio spectrum
+s0.initCam()
+
+src(s0)
+	.add(noise(1, 1))
+	.color(0, 0, 3)
+	.colorama(0.4)
+	.modulate(o0, () => a.fft[2] * 0.05) // listening to the oX band
+
+	.out()
+
+a.setSmooth(0.01) // audio reactivity smoothness from 0 to 1, uses linear interpolation
+a.setScale(1) // loudness upper limit (maps to 0)
+a.setCutoff(0.5) // loudness from which to start listening to (maps to 0)
+
+a.show() // show what hydra's listening to
+
+
+render(o0)

@@ -1,0 +1,7 @@
+osc(20, 0.045, 1.63)
+	.modulate(osc(4)
+		.rotate(0.821))
+	.out();
+osc(15, 0.113, 0.234)
+	.modulate(o0, 0.2)
+	.out(o0);

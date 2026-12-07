@@ -1,0 +1,7 @@
+s0.initCam()
+
+srce(s0)
+.kaleid()
+.modulate(o2)
+
+render (o2)

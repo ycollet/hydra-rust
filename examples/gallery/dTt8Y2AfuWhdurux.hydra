@@ -1,0 +1,2 @@
+//@HirotoshiUchida 
+osc(6,1,300).luma().diff(shape(1,.1,.2).scrollY(()=>(time))).repeat().diff(gradient().thresh().rotate(.2875)).diff(gradient().thresh().rotate(.2875+1.57)).repeat([1,5].smooth().fast(1/5),[1,5].smooth().fast(1/5)).scale([1,5].smooth().fast(1/5)).scroll(()=>Math.sin(time/5),()=>Math.cos(time/5)).rotate(time/5).out()

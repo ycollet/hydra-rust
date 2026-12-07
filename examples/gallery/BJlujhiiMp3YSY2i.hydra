@@ -1,0 +1,29 @@
+// "Neon Pulse Grid" - sketch futurista por ChatGPT
+osc(30, 0.03, 0.212)
+	.color(0.332, 0.025, 1.5)
+	.rotate(0.136, 0.02)
+	.modulate(noise(1.681, 0.327), 0.2)
+	.pixelate(100, 12.738)
+	.brightness(0.2)
+	.contrast(1.5)
+	.out(o0);
+// ondas rápidas y fluidas
+// tonos azul eléctrico
+// rotación lenta
+// modulación con ruido dinámico
+// look de malla digital
+voronoi(10, 0.4)
+	.color(0.1, 0.6, 1.2)
+	.rotate(0.392, 0.05)
+	.luma(0.138)
+	.modulate(osc(5)
+		.kaleid(6), 0.1)
+	.scale(1.01)
+	.out(o1);
+// más tonos azulados
+src(o0)
+	.blend(o1, 0.5)
+	.modulate(o1, 0.03)
+	.scrollX(0.002)
+	.scrollY(0.001)
+	.out();

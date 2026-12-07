@@ -1,0 +1,32 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+noise().
+thresh(0.3).
+scale(
+  () => 1.5 + Math.sin(time * 0.3)
+).
+rotate(
+  () => Math.PI * time * 0.05
+).
+modulate(
+  noise().
+  thresh(0.5).
+  scale(
+    () => 1.5 + Math.sin(time * 0.4)
+  ).
+  rotate(
+    () => Math.PI * time * 0.06
+  ), 0.05
+).
+mult(
+  osc(1,1, Math.PI / 4).
+  rotate(
+    () => Math.PI * time * -0.1
+  )
+).
+kaleid(
+  () => 1.5 + Math.sin(time * 0.1)
+).
+out()

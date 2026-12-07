@@ -1,0 +1,30 @@
+(async() => {
+    s0.initCam()
+src(s0).mult(osc(30, 0.4, 10))
+  .colorama(1)
+  .brightness()
+  .out(o0)
+
+osc()
+  .blend(noise()
+         .modulate(osc()))
+  .colorama(1)
+  .out(o1)
+
+shape()
+  .rotate(1, 1)
+  .diff(osc()
+        .colorama())
+  .diff(shape(4, 0.2, 0.5)
+        .rotate(1, -1)
+        .scale(({time})=>Math.sin(time*2)))
+  .out(o2)
+
+src(o1)
+  .layer(src(o0)
+         .luma())
+  .diff(src(o2))
+  .out(o3)
+
+render()
+})().catch(err=>log(err.message,"log-error"))

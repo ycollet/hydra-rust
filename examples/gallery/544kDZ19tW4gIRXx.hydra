@@ -1,0 +1,11 @@
+// gravedadd
+// @devonwho
+
+osc(1,0.56,10)
+	.rotate(-Math.PI/2)
+    .modulate(shape(500).invert().scale(2), 3)
+    .blend(voronoi(200, 0.3, 1000))
+	.add(shape(500).invert().scale(2))
+	.modulate(shape(500).invert().scale(2), 3)
+	.mask(shape(500).invert().scale(()=>Math.sin(time)*1.3))
+.out()

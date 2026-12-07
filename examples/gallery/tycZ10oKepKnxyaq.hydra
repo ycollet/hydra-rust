@@ -1,0 +1,11 @@
+
+noise(10, 0.5)
+.color(0.3, 0.5, -3.0)
+.colorama(1.0)
+.rotate(0, 0.1)
+.kaleid(6)
+.sub(o0)
+.rotate(0, 0.05)
+.brightness(0.5)
+.scale(0.999)
+.out(o0)

@@ -1,0 +1,13 @@
+//YungJul2023//Alessa's Mind
+ 
+voronoi(65,0.3,0.3)
+noise(10, 0.1).color(1,0,3)
+ .kaleid(5)
+.rotate(0,0.5)
+.modulate(o0, () => mouse.x * 0.0003)
+.modulateScrollX(osc(10),0.5,0)
+.modulateRotate(osc(1,0.5,0).kaleid(50).scale(0.5),15,0)
+  
+
+
+.out(o0)

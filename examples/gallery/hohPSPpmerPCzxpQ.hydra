@@ -1,0 +1,24 @@
+
+ 
+ shape([4.0,5,6].fast(0.1).smooth(1),0.000001,[0.2,0.7].smooth(1))
+.color(.8,.4,.1)
+.scrollX(()=>Math.sin(time*.27))
+s0.initVideo("https://va.media.tumblr.com/tumblr_st3o44pyNq1aytrdx_720.mp4")
+src(s0)
+.layer(
+  gradient([4.00,55,-6].fast(.1).smooth(19),0.000001,[0.2,0.7,0.3].smooth(16))
+  .colorama(0.8,0.4,0.8)
+  .scrollY(-0.35)
+  .scrollX(()=>Math.sin(time*0.33)))
+.mult(
+  noise([54,5,6].fast(0.1).smooth(15),0.000001,[0.2,0.7,0.3].smooth(16))
+  .color(0.8,0.4,0.8)
+  .scrollY(-0.35)
+  .scrollX(()=>Math.sin(time*0.41)*-1))
+.add(
+  src(o0).invert(0.001,0.01,0.001)
+  .scrollX([0.05,-0.05].fast(0.15).smooth(1))
+  .scale([1.05,0.9].fast(0.3).smooth(10),[1.05,0.9,1].fast(0.29).smooth(51))
+  ,0.85)
+.out()
+speed=1.20

@@ -1,0 +1,13 @@
+osc(20,0.00001,0.3)
+  .rotate(Math.PI/5)
+  .modulate(noise(9,0.01),0.01)
+.diff(osc(20,0.00001,0.3))
+  .rotate(Math.PI/5)
+  .modulate(noise(7,0.001),0.01)
+.diff(osc(20,0.00001,0.3))
+  .rotate(Math.PI/5)
+  .modulate(noise(8,0.00003),0.01)
+  .rotate(Math.PI/5)
+  .modulateRotate(noise(3,0.01),0.1)
+
+  .out()

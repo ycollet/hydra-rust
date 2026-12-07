@@ -1,0 +1,57 @@
+bpm = 96/16
+
+s0.initImage("https://www.todepond.com/wikiblogarden/london/canon/chaos/no-escape/Magritte-1.jpg")
+
+
+solid(0, .2, .5)
+  .add(
+    solid(.5, 0, .5)
+      .mask(noise(1)
+           .brightness(.5)
+           )
+  )
+  // .colorama(1)
+  // .hue(.3)
+  .mult(src(s0)
+  .scale(.1)
+  .scrollY(.1, .01)
+  // .brightness(.5)
+        .contrast(-1)
+        // .contrast()
+       )
+  // .contrast(1.2)
+  // .kaleid(1)
+  .mask(shape(4, .5, 0)
+       .scale(2, 0.1)
+        
+       )
+.out(o1)
+
+src(o1)
+  .scale(1, [9, 3, 1, 3].ease('easeInOutCubic'))
+  .repeat([9, 3, 1, 3].ease('easeInOutCubic'), 1)
+  .modulateRotate(noise(.1, .05))
+  .modulateScale(noise(.1, .05))
+.out()
+
+render(o0)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

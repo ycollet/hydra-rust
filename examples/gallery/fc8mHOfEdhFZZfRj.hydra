@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(12, 0.05, 5).kaleid(3).rotate(3).repeat(10).kaleid(15).modulate(osc(20).kaleid(100)).modulate(shape(3).modulate(shape(5))).out()

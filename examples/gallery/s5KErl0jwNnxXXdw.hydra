@@ -1,0 +1,10 @@
+
+ 
+osc()
+  .blend(voronoi())
+  .modulateHue(src(o0).scale(1.01),1)
+  .diff(osc(4,0.5,2).mask(shape(4,1,0.001)))
+  .brightness(0.4)
+  .modulateScrollX(voronoi(11,0.1,0),2, 0.2)
+  .modulate(src(o0), 0.2)
+  .out(o0)

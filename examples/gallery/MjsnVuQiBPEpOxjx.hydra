@@ -1,0 +1,4 @@
+
+
+
+noise(4).modulate(o0,0.01).modulateRotate(noise(0.1,9),10,9).modulateScale(noise(9,2),9,9).brightness(0.2).out()

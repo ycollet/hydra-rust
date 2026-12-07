@@ -1,0 +1,4 @@
+noise(77.159, 0.2).modulateKaleid(osc(11,0.5,0)).color(100, 0.742, 0)
+	.modulateScrollY(osc(10),0.5,0).blend(voronoi(15, 2.414)).
+	modulateScale(osc(4,-0.5,0)).kaleid(50).repeat(2,100).blend(shape(3,0.4)).color(4,3,24).repeat(3,3)
+	.modulateRepeat(osc(10), 3.0, 3.0, 0.5, 0.5).out()

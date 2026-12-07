@@ -1,0 +1,81 @@
+// Import Three.js
+const THREE = await import("https://unpkg.com/three@0.174.0/build/three.module.js");
+
+// Create Scene & Camera
+scene = new THREE.Scene();
+camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+
+renderer = new THREE.WebGLRenderer({ alpha: false }); // Transparent background
+renderer.setSize(width, height);
+
+// Create Geometry & Material
+geometry = new THREE.IcosahedronGeometry(1, 3);
+material = new THREE.MeshStandardMaterial({ 
+    color: 0xff00ff, 
+    roughness: 0.3,
+    metalness: 0.2, 
+    emissive: 0x5500aa, 
+    emissiveIntensity: 0.2 
+});
+
+icosahedron = new THREE.Mesh(geometry, material);
+scene.add(icosahedron);
+camera.position.z = 2;
+
+// Lighting
+light = new THREE.PointLight(0xffffff, 2, 100);
+light.position.set(2, 4, 3);
+scene.add(light);
+
+light = new THREE.PointLight(0xffffff, 2, 100);
+light.position.set(6, 6, 9);
+scene.add(light);
+
+light = new THREE.PointLight(0xffffff, 2, 100);
+light.position.set(0, 0, 0);
+scene.add(light);
+
+
+// Audio Reactivity
+audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+analyser = audioCtx.createAnalyser();
+navigator.mediaDevices.getUserMedia({ audio: true }).then((stream) => {
+    source = audioCtx.createMediaStreamSource(stream);
+    source.connect(analyser);
+    analyser.fftSize = 64;
+    audioData = new Uint8Array(analyser.frequencyBinCount);
+  
+});
+
+// Update Function
+update = () => {
+    analyser.getByteFrequencyData(audioData);
+    let bass = audioData[2] / 255; // Use low frequencies
+
+    // Dynamic Rotation
+    icosahedron.rotation.x += 0.02 + bass * 0.1;
+    icosahedron.rotation.y += 0.02 + bass * 0.1;
+
+    // Scale pulsation with bass
+    let scale = 1 + bass * 0.8;
+    icosahedron.scale.set(scale, scale, scale);
+
+    // Change emissive color over time
+    material.emissive.setHSL((time * 0.1) % 1, 1, 0.5);
+
+    renderer.render(scene, camera);
+};
+
+// Hydra Setup
+s0.init({ src: renderer.domElement });
+
+src(o0)
+    .layer(
+        src(s0)
+            .hue(() => time * 0.01)
+            .contrast(1.2)
+            .pixelate(300,300,300)
+            .modulate(noise(3, 0.2), 0.2)
+            .scale(() => 1 + Math.sin(time * 0.5) * 0.1)
+    )
+    .out();

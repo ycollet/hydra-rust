@@ -1,0 +1,23 @@
+
+ 
+ //Código Prueba 1
+
+osc ( 12 , 0.5 , 255 ). pixelate ( 15 , 50 ). out ( o1 )
+
+shape ( 7 , 0.2 , 1 ). rotate ( 23 , 2 ). out ()
+
+voronoi ( 15 , 4 , 0.5 ). kaleid ( 50 ). diff ( src ( o1 ) ). out ( o2 ) 
+
+osc ( 14 , 12 , 255 ). scale ( 0.5 , 40 , 50 ). out ()
+
+noise ( 14 , 4 , 14 ). scale ( [ 4 , 20 , 10 , 4 ]. fast ( 10 ) ). out ()
+
+render ()
+
+noise ( 6 , 2 , 4 ). modulate ( o0 , 3 ). colorama ( 255 ). out ()
+
+hush ()
+
+//fuente(). efecto(). salida()
+
+ 

@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Aqautic blubs
+// By Khoparzi
+// https://khoparzi.com
+s0.initCam();
+src(o0)
+	.scrollX(() => a.fft[2] * 0.01)
+	.modulate(o0, () => a.fft[0] * 0.01)
+	.scale(1.01)
+	.layer(src(s0)
+		.repeat(1.079, 1)
+		.luma()
+		.invert()
+		.color(1.672, 1.308, -0.77)
+		.mult(osc(10, -0.142, 0.365)))
+	.hue(0.001)
+	.luma(0.2)
+	.out();
+a.setCutoff(4.914);
+a.show();

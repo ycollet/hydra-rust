@@ -1,0 +1,8 @@
+shape(4,0.1,1)
+.out(o1)
+src(o0)
+.mask(o1).scale(1).pixelate(90,90)
+.diff(osc(100)).rotate(1,0.1).kaleid()
+.diff(o0).diff(o1).repeat(10,10)
+.kaleid().modulateScale(o0).rotate(1,0.05).color(0.1,2,4)
+.out(o0)

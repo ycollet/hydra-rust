@@ -1,0 +1,15 @@
+osc(30,0.1,5)
+
+.modulateRotate(o0, () => mouse.x * 0.001)
+.modulate(noise())
+.mult(o1)
+.out(o0)
+
+
+osc(35,[0.1,-0.1])
+  .kaleid(999)
+.scale(0.75,0.75,1)
+  .modulate(noise().colorama().thresh(0.3).rotate(0, -0.1))
+.modulateRotate(o0, () => mouse.x * 0.001)
+.blend(o1)
+.out(o1)

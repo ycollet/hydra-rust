@@ -1,0 +1,14 @@
+// te regalo estas flores
+// para estar escuchando días sin salir
+// by pusita
+
+osc(6,1,0.3) 
+shape(30,0.02,2)
+.kaleid(7)
+.scale(0.2,0.3)
+.color([0.8,1].smooth(2),0.4,9)
+.repeat(5,15)
+.modulateScale(osc(5,0.5),-0.6)
+.add(o0,0.9)
+.scale(0.99)
+.out()

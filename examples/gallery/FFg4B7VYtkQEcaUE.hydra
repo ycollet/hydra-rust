@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+a = 1.5;
+b = 0.5;
+c = 0.5;
+
+noise(a,b)
+  .colorama(a)
+  .out(o0)
+shape(b)
+  .rotate(a,c)
+  .out(o1)
+voronoi(b,c,a)
+  .out(o2)
+src(o0)
+  .diff(o1)
+  .out(o3)
+
+render()

@@ -1,0 +1,5 @@
+osc(20)
+.modulate(noise(()=>Math.sin(time)+3))
+.colorama(()=>Math.sin(time))
+.rotate(()=>time*0.2)
+.out()

@@ -1,0 +1,2 @@
+//Donut hole
+osc(10,time=0.1).kaleid(100,speed=-3).blend(gradient(1),2.5,fps=10000).modulate(o0,frame=0.01).out()

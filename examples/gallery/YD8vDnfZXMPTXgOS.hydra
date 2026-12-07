@@ -1,0 +1,38 @@
+a.show() // Audio aktivieren
+// Hydra Visual Code
+// Fluid, organic visuals reacting to sound in Sonic Pi
+
+// Base background layer
+solid(0, 0, 0.1).out();
+
+// Sound-responsive effect
+osc(10, 0.1, 1)
+  .color(0.8, 0.3, 0.2)
+  .rotate(()=> time * 0.05)
+  .modulate(osc(15).rotate(()=> time * -0.02))
+  .out();
+
+a.show();
+a.setSmooth(0.8);
+osc(10, 0.1, 1)
+  .modulate(noise(3))
+  .rotate(() => a.fft[2] * 2)
+  .out();
+
+// Pulse effect based on MIDI input from Sonic Pi
+midiIn("hydra_input", 10)
+  .modulate(o0, ()=> a.fft[0] * 2)
+  .scale(()=> a.fft[1] * 2)
+  .blend(o0, 0.5)
+  .out();
+
+// Additional layering for texture
+noise(3, 0.1)
+  .mult(osc(5, 0.02, 0.2))
+  .diff(o0)
+  .modulateScale(noise(2), 0.3)
+  .out(o1);
+
+// Final composite
+render(o1);
+

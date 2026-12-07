@@ -1,0 +1,14 @@
+//@estepar_ia
+src(o0).scale([.81,1.01,1.87].smooth(1.39))
+.posterize(10)
+.layer(
+	solid(.32,.43,.76)
+  .colorama(()=>time*.003)
+	.mask(
+  		shape(2,.02,[.1,.2,.3,.4,.5].ease(.35))
+      .repeatY(5)
+		.modulate(osc())
+      )
+)
+.diff(src(o0).thresh(.2))
+.out()

@@ -1,0 +1,13 @@
+
+/* Cardumen 
+@ferdoropeza
+*/
+
+
+osc(5,0.1,1)
+.modulateScale(voronoi(40,1,0.5),9,1)
+.diff(voronoi(1).mask(o0).diff(voronoi(1).modulate(o0,2)))
+.mult(noise(0.5,0.1).posterize(5,1))
+.modulateRotate(noise(1,0.1),()=>Math.sin(time*0.01))
+.colorama(0.1)
+.out()

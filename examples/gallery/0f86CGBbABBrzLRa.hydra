@@ -1,0 +1,38 @@
+shape(99,0.2,0.9)
+  .repeat(3,2)
+  .kaleid(9)
+  .modulate(
+    noise(4,0.1)
+      .rotate(0.2),
+    0.3
+  )
+  .color(0.8,0.4,1.5)
+  .out(o2)
+
+src(o0)
+  .scale(0.995)
+  .rotate(0.0005)
+  .blend(src(o2),0.03)
+  .modulateRotate(src(o2),0.02)
+  .modulateScale(
+    osc(20,0.02)
+      .rotate(1.57),
+    0.01
+  )
+  .colorama(0.002)
+  .hue(0.0005)
+  .brightness(-0.002)
+  .layer(
+    src(o1)
+      .luma(0.4)
+      .color(0.7,1,2)
+  )
+  .out(o0)
+
+voronoi(8,0.2,0.5)
+  .modulate(noise(2,0.02),0.3)
+  .blend(src(o0),0.7)
+  .scrollX(0.001)
+  .out(o1)
+
+render(o0)

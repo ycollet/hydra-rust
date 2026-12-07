@@ -1,0 +1,117 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// tinyspigot 2025.01.23
+// 
+// -rendering video example (a .webm video file hosted on wikimedida)
+// -using three.js to render a basic cube that spins
+
+//TODO
+// implementing a spotify embeddding somewhere (this was the og goal but i got sidetracked n wanted to notetake for future reference lmao)
+//SAVE THIS SKETCH AND SAVE CODE + LINK TO GALLERY IN NOTION
+
+
+const THREE = await import("https://unpkg.com/three@0.163.0/build/three.module.js")
+
+scene = new THREE.Scene()
+camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000)
+
+renderer = new THREE.WebGLRenderer()
+renderer.setSize(width, height)
+geometry = new THREE.BoxGeometry()
+//0xRRGGBB (2hex digits per color channel) so 0x00ff00 --> green
+material = new THREE.MeshBasicMaterial({color: 0x00ff00})  
+cube = new THREE.Mesh(geometry, material);
+scene.add(cube)
+camera.position.z = 1.5
+
+// 'update' is a reserved function that will be run every time the main hydra rendering context is updated
+update = () => {
+  cube.rotation.y += 0.01;
+  cube.rotation.x += 0.01;
+  renderer.render( scene, camera );
+}
+
+s0.init({ src: renderer.domElement })
+//render spinning cube
+//src(s1).out()
+
+//input vid
+s1.initVideo("https://archive.org/details/publicmovies212/Five_Minutes_to_Live.webm")
+//render video
+//src(s1).out()
+
+
+//render spinning cube masked with video
+src(s0)
+  .mask(s1)
+  .out()
+
+//tip : ctrl + F "render" to see the comment line above a line of code that would render an output. that way a single hydra sketch can contain multiple render examples and it would be easy to document the progression of sketches for notes... (+ back ref for stream coordination)
+
+//let's add some shading to this cubeh maybe 
+//maybe a light on the scene to give it depth
+
+//ooh maybe blend with an audio analyzer
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

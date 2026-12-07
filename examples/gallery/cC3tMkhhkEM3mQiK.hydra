@@ -1,0 +1,3 @@
+f = () => osc(58.626, 0.017, 1.843);
+osc(200, 0, 1).rotate(1).layer(f().saturate(0.31).luma(0.254, 0.2).color(0.77, 0.63, 0, 1)).layer(f().luma(0.206, 0)).out(o0);
+

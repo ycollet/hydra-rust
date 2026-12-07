@@ -1,0 +1,63 @@
+//Glitchtober 2025 10.16.2025 - Finite
+//Cam Mansanarez | @noir_mak
+ 
+a.setBins(6)
+a.setSmooth(0.7)
+a.setScale(10)
+a.setCutoff(2)
+//a.show()
+a.hide()
+
+//Noise Core
+noise(25, 0.1, 7)
+  .contrast(1.52)
+  .rotate([1, 5, 15, 45].fast(2.5), -2).mask(shape(99))
+  .colorama([0.1, 0.2, 0.3, 0.4, 0.5].smooth().fast(2))
+  .modulateScale(o0)
+  .modulateScale(o0,2)
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+  
+  .out(o0)
+
+//Fade Function
+let duration = 15
+let fade = () => Math.max(0, 1 - (time % duration) / duration) // loops every 20s
+
+//Foreground Layer
+src(o0)
+  .mask(shape(99, 0.5, 1))
+  // the key: blend with black using (1 - fade)
+  .blend(solid(0,0,0), () => 1 - fade())
+  .contrast(() => 1 + 1.5 * fade())
+  .saturate(() => fade())
+  .brightness(() => fade() * 0.5 - 0.25)
+  
+  .out(o1)
+
+//Background Texture
+voronoi(25, 1, 10)
+  .brightness(0.7)
+  .scrollX(2, .25)
+  .modulatePixelate(noise(25,0.5), () => 100 + a.fft[0] * 800)
+  .thresh(0.3, 0.5)
+  .brightness(() => fade() * 0.3 - 0.2) 
+  
+  .out(o2)
+
+//Final Mix
+src(o2)
+  .layer(o1, () => fade()) // as the foreground fades, background lingers
+  .blend(solid(0,0,0), () => 1 - fade()) // ensures final black
+  .scrollX(() => a.fft[0] * 0.02 * Math.sin(time * 2))
+  .scrollY(() => a.fft[1] * 0.02 * Math.cos(time * 2))
+  .scale(() => 1 + a.fft[0] * 0.5)   // Option 1: Global Pulse
+  .modulateScale(noise(3, 0.2), () => a.fft[1] * 0.4)   // Option 2: Glitchier Depth Warping
+
+  .out(o3)
+
+render(o3)
+
+

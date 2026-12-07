@@ -1,0 +1,9 @@
+//
+s0.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcHI1bjc2Y3hoeGdpODRueWFhYW55OWVpZmltaHhhNXp3MG5kZWFybSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/PFkgOFloYgGqc/giphy.mp4")
+src(s0).modulate(noise(0)).diff(osc(0.6,1.5,50.7)).pixelate(100,200).kaleid(1)
+  .out(o0)
+
+
+
+
+

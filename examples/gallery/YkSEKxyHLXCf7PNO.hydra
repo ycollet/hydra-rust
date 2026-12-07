@@ -1,0 +1,29 @@
+
+//by @cy2 : hydra scan
+s0.initCam() //initialize webcam as external source 's0'
+src(s0)/*scan*/.layer(src(o0).scrollY(-0.003).mask(shape(1,-0.1,0))).out() // use external source 's0' inside Hydra
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

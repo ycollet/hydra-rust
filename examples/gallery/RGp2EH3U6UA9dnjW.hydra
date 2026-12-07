@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+noise(222, 200)
+.color(80, 0, 20)
+.rotate (80000)
+.diff(noise(20,2))
+
+.out()

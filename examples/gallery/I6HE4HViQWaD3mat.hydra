@@ -1,0 +1,6 @@
+gradient(2).out(o0)
+voronoi(0.8,1,1).color(4,6,8).kaleid(8).out(o1)
+noise(4,1).color(6,2,9).out(o2)
+shape(100).add(o2).diff(o0).diff(o1).scrollX(2,0.5).kaleid(8).out(o3)
+
+render()

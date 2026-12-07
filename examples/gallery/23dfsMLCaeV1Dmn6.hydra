@@ -1,0 +1,11 @@
+
+shape(2,0.1,1)
+.rotate(45,0.5).repeatX(3)
+.repeatY(100)
+.blend(src(o0).color(1,0,0.4).scale (0.19))
+.modulate(noise(6,0.0002))
+.kaleid(3).rotate(0.526)
+.scrollX(4)
+ .out(o0)
+
+render(o0)

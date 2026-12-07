@@ -1,0 +1,5 @@
+
+
+
+noise(2,0.3).scale(4).invert().contrast(3.2).scrollY(0.5,0)
+  	.modulate(voronoi(13),0.1).add(o0,0.4).modulate(o0,0.1).out()

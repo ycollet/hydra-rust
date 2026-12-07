@@ -1,0 +1,4 @@
+// port
+// by Vladislav Bykov
+// https://ytbkv.netlify.app/
+osc(10, 1 / 118.027, 1 / 141.913).kaleid([0.191, 4.182, 4.174, 1.672, 1.23, 11.856, 1.48]).color(1.262, 0.2).colorama(0.197).rotate(0, () => Math.sin(time) * -0.026).modulateRotate(o0, () => Math.sin(time) * 0.006).modulate(o0, 1.228).scale(1.472).out(o0);

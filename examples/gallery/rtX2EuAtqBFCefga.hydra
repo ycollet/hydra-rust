@@ -1,0 +1,29 @@
+s0.initCam()
+
+src(o0)
+	.hue(0.01)
+	.blend(s0, 0.05)
+	.modulate(o0, 0.01)
+	.contrast(1.02)
+	.saturate(1.044)
+	.out(o0)
+
+shape(10,0.01,0.3)
+.color(()=>time%100,()=>time%100,()=>time%100)
+  .scale(() => Math.sin(time)+1*1.5)
+  .repeat(() => Math.sin(time)*10)
+  .modulateRotate(o0)
+  .scale(() => Math.sin(time)+1 *2)
+  .modulate(noise(2,2))
+  .rotate(1, .2)
+
+.out(o1)
+
+
+src(o0).mask(o1).out(o2)
+
+
+osc(5,4,2).pixelate(3000,12).rotate( () => time%360 ).kaleid(7).contrast( amount = 1.6 ).repeat(1,10).mult(o2).out(o3)
+
+
+render()

@@ -1,0 +1,10 @@
+// Sandstorm
+// https://www.instagram.com/mittnavnermike/
+
+osc(50,.01,100)
+	.modulate(o0,.05)
+	.kaleid(5)
+	.modulate(noise(5,.01))
+	.modulate(osc(5,.01,100))
+	.modulate(o0,.05)
+	.out()

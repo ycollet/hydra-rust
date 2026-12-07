@@ -1,0 +1,35 @@
+shape(4, 0.9)
+  .color(1, 0, 0)
+  .repeat(16, 9)
+  .scrollX(0.03)
+  .add(o0, 0.01)
+  .modulateScale(
+    noise(1, 0.1).rotate(1, 0.3),
+    -0.6
+  )
+  .blend(o0, 0.5)
+  .modulateScale(o0, 0.05)
+  .diff(
+    osc(40, 0.01)
+  .luma(0.5)
+      .color(1, 0.3, 2.2)
+      .diff(voronoi(4, 1, 0.1).colorama(1.2))
+  )
+  .modulate(voronoi(4, 1, 0.1))
+  .luma(0.4)
+  .layer(src(o0).hue(0.2).luma(0.3).hue(-0.3))
+  .blend(o0)
+  .modulateScale(o0, 0.01)
+  .modulate(voronoi(2, 1), -0.001)
+  .saturate(1.2)
+  .add(
+    noise(4, 1)
+      .pixelate(20, 20)
+      .hue(-0.5)
+      .luma(0.4)
+      .hue(0.3),
+    0.1
+  )
+.posterize(9,1.3)
+.color(0.4,1.3,-0.5)
+  .out();

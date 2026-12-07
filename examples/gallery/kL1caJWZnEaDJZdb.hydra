@@ -1,0 +1,27 @@
+// Too Much Too Fast
+// by Picklecloud
+//
+p5 = new P5();
+p5.hide();
+s0.init({ src: p5.canvas });
+
+g = p5.loadImage(
+  "https://media.giphy.com/media/TUqtwaHtX5hFC/giphy.gif"
+);
+
+p5.draw = () =>
+  p5.image(g, 0, 0, p5.width, p5.height);
+
+src(s0)
+  .rotate(1, -2).blend(o0)
+  .scale(0.25).blend(o0)
+  .colorama()
+  .blend(o0)
+  .diff(
+    osc(2, 2, 2)
+      .kaleid(8).blend(o0)
+      .pixelate(10, 10).blend(o0)
+      .rotate(1, 2).blend(o0)
+      .kaleid(8)
+  )
+  .out();

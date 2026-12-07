@@ -1,0 +1,19 @@
+(async() => {
+    // Cellular & Blobular
+// by Mahalia H-R
+// IG: mm_hr_
+
+speed = 0.3
+
+shape(20,0.2,0.3)
+.color(1,1,1)
+  .scale(() => Math.sin(time+5)*2)
+  .repeat(() => Math.sin(time)*8)
+  .modulateRotate(o0)
+  .scale(() => Math.sin(time)+1)
+  .modulate(noise(1,1))
+  .rotate(1, 1)
+  // .invert(2.4)
+.out(o0)
+
+})().catch(err=>log(err.message,"log-error"))

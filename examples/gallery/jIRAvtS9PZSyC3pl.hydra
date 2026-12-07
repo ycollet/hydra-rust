@@ -1,0 +1,9 @@
+
+ 
+osc(100, .05, [.91, 1.1].smooth())
+.brightness(-.02)
+.luma(.489)
+.scale(() => Math.sin(time*.1) * .2 + .63,1)
+.modulate(osc(2).rotate(0, -.31).modulate(noise(1.02), .045), [0.43, 0.6, .9, 1.45, .8].fast(.4).smooth(.15))
+.mult(osc(4,-.21, 1.42))
+.out()

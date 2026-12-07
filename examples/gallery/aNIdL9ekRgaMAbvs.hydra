@@ -1,0 +1,11 @@
+
+
+src(o0)
+  .layer(
+    osc(10,.1,2).mask(
+      shape(4,0.6,1e-6)
+      .thresh(0.2,0.2).color(0,1)
+ 	).scale([1,0.6].smooth())
+ .diff(noise(4,0.5).rotate(0,0.1).pixelate(15,15).scrollX(0.01,0.01)
+)
+  ).out()

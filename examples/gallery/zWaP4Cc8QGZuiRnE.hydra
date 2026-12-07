@@ -1,0 +1,69 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//CNDSD
+//http://malitzincortes.net/
+//ameba
+// versión metal líquido: suave = difuso y arrastrado, fuerte = formas definidas
+
+await loadScript("https://cdn.jsdelivr.net/gh/Saralunarm1/Hydra@main/audio-setup.js")
+
+loadSong("https://raw.githubusercontent.com/martinbonilla94/Martin-Bonilla/main/Sun%20Kist.mp3")
+
+// space switch (only for this): Ctrl+Shift+H, then Space turns the sound off / on
+await loadScript("https://cdn.jsdelivr.net/gh/Saralunarm1/Hydra@main/keys-setup.js")
+listen = () => on.Space ? 0 : 1
+
+a.setBins(4)       // fft[0] bajos, fft[1] medios-bajos, fft[2] medios, fft[3] agudos
+a.setSmooth(0.85)
+a.setCutoff(2)
+
+// volumen general: promedio de las 4 bandas, limitado entre 0 y 1
+vol = () => Math.min((a.fft[0] + a.fft[1] + a.fft[2] + a.fft[3]) / 4, 1)
+
+// ── o1: TU PATRÓN (la materia prima) ─────────────────────
+osc(0.4, 0.1, 0.1)
+.mult(
+osc(7, -0.01)
+.modulate(osc(0.5).rotate(-1, 1), 3)
+)
+.rotate(() => a.fft[0] * 0.1)
+.modulate(noise(5, 0.15), () => 0.08 + a.fft[0] * 1.5)   // antes ×3.5: menos ruptura en lo fuerte
+.modulate(
+osc(3, 0.1, 0.8)
+.rotate(() => -a.fft[0] * 1),
+() => a.fft[0] * 0.5
+)
+.color(1.4, 0.5, 1.8)
+.blend(
+osc(-1, 0.03, 0.7)
+.modulate(noise(4, 0.2), 0.3)
+.color(0.8, 0.6, 1.5),
+0.3
+)
+.color(0, 2.4, 5)
+.saturate(0.15)
+.out(o1)
+
+// ── o0: LÍQUIDO ──────────────────────────────────────────
+// viscosidad: alta en silencio (arrastra y emborrona), baja cuando suena fuerte
+src(o0)
+.modulate(src(o0), () => 0.012 - vol() * 0.009)
+.scale(1.003)                                   // deriva lenta hacia afuera
+.rotate(0.0015)                                 // y un giro mínimo
+// refresco: poco patrón en lo suave (difuso), mucho en lo fuerte (nítido)
+.blend(src(o1), () => 0.03 + vol() * 0.25)
+.out(o0)
+
+// ── o2: RELIEVE CROMADO ──────────────────────────────────
+// brillos en los bordes; el cromo y el contraste crecen con el volumen
+src(o0)
+.add(
+src(o0)
+.diff(src(o0).scrollX(0.003).scrollY(0.003))
+.saturate(0)
+.contrast(1.5),
+() => 0.15 + vol() * 0.35
+)
+.contrast(() => 1.0 + vol() * 0.4)
+.out(o2)
+
+render(o2)

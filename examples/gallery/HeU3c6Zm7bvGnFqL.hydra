@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+//clouds of passage
+//by Nesso
+//www.nesso.xyz
+osc(79,0.1,0.79)
+.add(gradient(0.9,0.5,0.4))
+.add(shape(3,0.2,0.1))
+.rotate(16,0.2)
+.add(solid(0.5,0.1,0.3))
+.add(voronoi(0.4,0.6,0.1))
+.brightness(-1)
+.add(noise(1,0.5))
+.out()

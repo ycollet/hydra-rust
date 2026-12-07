@@ -1,0 +1,19 @@
+
+await loadScript("https://cdn.jsdelivr.net/npm/hydra-midi@latest/dist/index.js")
+
+// You can either use `@latest` or load a specific version with, for example, `@0.4.0`.
+await loadScript(
+  'https://cdn.jsdelivr.net/npm/hydra-midi@latest/dist/index.js'
+)
+
+// Use midi messages from all channels of all inputs.
+await midi.start({ channel: '*', input: '*' })
+// Show a small midi monitor (similar to hydra's `a.show()`).
+midi.show()
+
+// Use any note to control the red amount of hydra's `solid()` function.
+solid(note('*'), 0, 1).out()
+
+// Or, if you are using a midi controller and not a keyboard:
+// Use a control change value to control the red amount.
+// solid(cc(74), 0, 1).out()

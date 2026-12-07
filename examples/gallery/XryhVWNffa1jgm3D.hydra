@@ -1,0 +1,10 @@
+
+ 
+ // Merry sobeland by tercer.mundistx //
+
+
+speed= 9
+osc().diff(voronoi().kaleid(99)).colorama(7).repeat(9.9).kaleid().add(shape(99).add(noise().kaleid(99))).kaleid(9).diff(osc(4,4).add(shape(9).blend(voronoi(4,4 ))))
+ 
+  
+  .out()

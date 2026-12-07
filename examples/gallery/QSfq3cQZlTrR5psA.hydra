@@ -1,0 +1,8 @@
+// by gabyraptor777
+// https://gabyraptor777.github.io/visuales-para-volar-en-cuarentena-4/
+
+osc(8, 777, 11)
+	.rotate(5, -0.7)
+	.mult(osc(7, 0.7).modulate(osc(777).rotate(0, -0.2), 99))
+	.color(24,1,7)
+  .out(o0)

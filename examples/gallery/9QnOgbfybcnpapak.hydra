@@ -1,0 +1,9 @@
+shape(99).modulateRepeat(voronoi(6).modulatePixelate(noise(3))).out(o0)
+
+src(o0).modulateRotate(voronoi(6).modulate(gradient())).mult(osc(1,1,1)).modulateRepeat(gradient().colorama(0.2)).modulateScale(noise(20).modulate(osc(1,1,1))).out(o1)
+src(o1).mask(shape(4).scale(1,10).modulateRotate(gradient()).modulateRepeat(gradient(),1,20,4).modulateRotate(noise(3)).rotate(0,0.2).add(osc(1,1,1))).rotate(0,0.02).out(o2)
+src(o2).colorama().diff(src(o3)).out(o3)
+
+render(o3)
+
+

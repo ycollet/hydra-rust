@@ -1,0 +1,1 @@
+src(o0).modulatePixelate(noise(25, 0.5), 100).blend(shape(4, 0.3).repeat(3,3,0,0),0.1).out(o0)

@@ -1,0 +1,33 @@
+// by Luis Aguirre @laguirrepop
+var ar = window.innerHeight / window.innerWidth;
+var k = 20;
+var s = .13;
+setFunction({ name: 'clampColor', type: 'color', 
+	inputs: [
+		{ name: 'rb', type: 'float', default: 0.0 }, { name: 'gb', type: 'float', default: 0.0 },
+		{ name: 'bb', type: 'float', default: 0.1 }, { name: 'rt', type: 'float', default: 1.0 },
+		{ name: 'gt', type: 'float', default: 0.5 }, { name: 'bt', type: 'float', default: 1.0 }
+	],
+	glsl: `vec4 c2 = vec4(_c0); c2.r = clamp(c2.r, rb, rt); c2.g = clamp(c2.g, gb, gt); c2.b = clamp(c2.b, bb, bt); return vec4(c2.rgba);`
+})
+
+fs = shape(4, .15, .13).hue(.65)
+  .scale(1, 1.5, 0.1).rotate(-0.10)
+  .scrollX(.19).scrollY(.504)
+  .kaleid(k).rotate(()=>time*-s);
+
+voronoi(36, 1, .10)
+  .mask(shape(131.0, 0.36))
+  .rotate(()=>time*s).out(o2);
+
+solid(0,0,0).add(fs,1)
+  .mult(gradient(0,.10).scale(.36).scrollX(-.18),.5)
+  .layer(o2, 0.10).scale(1, ar)
+  .mask(shape(4, 1).scale(1, ar, 1))
+  .color(1, 1, 0).hue(-0.21).out(o3);
+
+solid(0, 0, 0).add(o3, 1).brightness(-0.0075).add(o1, 0.72)
+  .hue(0.18).scale(1 - 0.03, -1).out(o1);
+
+solid(0,0,0).add(o1).hue(0.18).clampColor(.05,.05,.05,.5,.71,.91)
+  .out(o0)

@@ -1,0 +1,19 @@
+// e_e
+// @eerie_ear
+//URL @ Naoto Hieda YT
+// https://youtu.be/fzJx5tweVa8?list=PLVIdoREykT8K1Dl10Na9gZVbtBwSo0hie
+// https://naotohieda.com/
+
+osc(300,-0.05,2).rotate(Math.PI/2).thresh()
+.layer(osc(6,0,2).mask(noise(3)).blend(src(o0).saturate(6).scale(1.003),0.5))
+.layer(osc(106,0.005,2).mask(noise(3).modulateScale(src(o0),0.05).thresh(0.05,1e-6)))
+.layer(osc(1006,0.005,2).mask(noise(3.03).thresh(0.2,1e-6)))
+.pixelate([105,1000,60,14],[1000,108,18]) // bonus
+.out()
+
+
+// hush()
+
+
+
+

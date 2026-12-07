@@ -1,0 +1,7 @@
+// Ángel Jara    
+solid()
+        .blend(osc(10, 0.031, 1))
+        .kaleid([1,2,3,4,2].smooth())   
+        .modulate(noise(15),0.4)
+	.modulate(o0)
+    .out()

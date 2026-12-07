@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initCam()
+src(s0).color(-1,1).colorama().repeat(() => Math.sin(time/10)*5).out(o0)
+osc(10,0.1, ({time}) => Math.sin(time/10) * 100 ).out(o1)
+src(o0).blend(o1).out(o2)
+
+render(o2)

@@ -1,0 +1,5 @@
+setResolution(2160,3840)
+gradient(0.5).color(0.8,0.3,0.5).colorama(0.05).modulateRepeat(o0,[100,50,10],[5,1,0.5,10,30,100],0.1,0.2).scrollX(1,[0.1,-0.2,0.1,-0.15])
+.sub(noise(20,0.25).pixelate(200,200).thresh(0.9).invert(0),0.4)
+.mult(shape(100,0.8,0.45).modulateRepeat(osc().rotate(0.45,0.1),0.5).modulateScale(o0,0.5))
+  .out(o0)

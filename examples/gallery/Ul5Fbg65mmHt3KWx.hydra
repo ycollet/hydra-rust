@@ -1,0 +1,21 @@
+//Pattern III
+osc(15, -0.04, 2)
+  .kaleid(4)
+  .repeat(4, 4)
+  .modulate(
+    noise(3, 0.01)
+      .kaleid(4)
+      .modulate(noise(3, 0.01))
+  )
+  .blend(shape(5, 0.3, 0.4))
+  .kaleid(4)
+  .repeat(2, 2)
+  .modulate(
+    noise(3, 0.01, 4)
+      .kaleid(4)
+      .modulate(noise(3, 0.1))
+  )
+  .diff(shape(5, 0.3, 0.4).modulate(noise(4, 0.1)))
+  .kaleid(4)
+  .repeat(4, 4)
+  .out(o0);

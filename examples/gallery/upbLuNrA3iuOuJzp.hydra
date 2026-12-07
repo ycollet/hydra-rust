@@ -1,0 +1,4 @@
+s1.initScreen()
+src(s1).scale(1.4)
+  .diff(src(s0).diff(src(s0).scale(()=>Math.sin(time)*.3+1)))
+  .out()

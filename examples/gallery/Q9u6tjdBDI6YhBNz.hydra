@@ -1,0 +1,11 @@
+(async() => {
+    
+
+
+osc(4, 0.2, 1.2)
+  .blend(shape(), () => {
+  if(mouse.x < width/2) return 0
+  return 1
+})
+  .out()
+})().catch(err=>log(err.message,"log-error"))

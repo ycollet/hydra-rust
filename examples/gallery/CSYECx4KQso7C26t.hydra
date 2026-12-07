@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// backrooms, pacillo de la libertad
+// SOPHIA MORY FALCON
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+gradient(1,1,2).add(shape(4,0.2,0.4))
+  .out()

@@ -1,0 +1,49 @@
+s0.initImage("https://3.bp.blogspot.com/_GQoYAJJQbkM/SOgWMt7WXQI/AAAAAAAAAY8/CkswFWoSzXM/s400/R+Regia+habitat+01%28cuba%29.jpg");
+
+p1 = new P5(); 
+
+p1.draw = () => {
+	p1.clear()
+  
+    p1.textSize(20);
+  	p1.fill('white')
+    p1.textFont('monospace');
+    p1.text(`El término Hidra o Hydra puede referirse a: 
+Hidra de Lerna, un monstruo de siete cabezas de la mitología griega; 
+Hidra, una isla griega del golfo Sarónico de Grecia; 
+Hidra, uno de los cinco satélites de Plutón; 
+Hidra, la más grande de las 88 constelaciones modernas;
+Hydra, en zoología, género de pólipos de forma cilíndrica y uno o dos centímetros de longitud; 
+Hydra, cómic de Marvel Comics, `, 150, 600);
+
+}
+
+p1.hide()
+
+s1.init({src: p1.canvas})
+
+
+let intensidad = {
+	abajo: 0.1,
+  	aldiome: 0.5,
+  	arriba: 0
+}
+
+src(s0)
+  .color(
+  	[1, 0.7, 0.5,0.1],
+  	[1, 0.1, 0.1, 0.7],
+  	[1, 0.5, 0.7, 0.5]
+	)
+  .modulate(
+  	voronoi(9999, 0.25, .19).pixelate(() => mouse.x * 0.025, () => mouse.y * 0.05, 0.5)
+  ,-0.15)
+
+	.layer(src(s1))
+  .layer(
+    src(s0).scale(.3).mask(shape(20,0.3,1e-6))
+    .scale(1.25, .55)
+  )
+  .out(o0)
+
+

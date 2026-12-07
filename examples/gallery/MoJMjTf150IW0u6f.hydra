@@ -1,0 +1,4 @@
+//Hastur-LoopR
+
+s0.initScreen()
+src(s0).invert([0,10]).pixelate(500,500).mult(osc(1,1,50)).posterize( [1, 5, 15, 30]).rotate( () => time%360 ).saturate( () => Math.sin(time) * 10 ).out(o0)

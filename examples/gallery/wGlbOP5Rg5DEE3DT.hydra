@@ -1,0 +1,42 @@
+//Holly
+//Eme
+
+speed = 2;
+shape(30, 0.3, 0.05)
+  .diff(
+    shape(3, 0.2, 0.3)
+      .scale(0.3)
+      .color(0.5, 0.5, 0)
+      .rotate([Math.random() * 1.5, 3].smooth())
+      .modulate(noise(4), 0.02)
+  )
+  .scale(1, 1.2, 0.5)
+  .repeat(5, 1)
+  .out(o0);
+gradient(0)
+  .hue([Math.random(), 0].smooth().fast(0.1))
+  .pixelate(18)
+  .saturate([Math.random() * 0.1,0.5].smooth().fast(0.5))
+  .colorama(() => mouse.x * 0.0005)
+  .add(
+    src(o0)
+      .scrollY(0.3)
+      .scrollX([0, 0.12].smooth())
+  )
+  .add(
+    src(o0)
+      .scrollY(0)
+      .scrollX([0, 0.12, 0, 0.5].smooth())
+  )
+  .add(
+    src(o0)
+      .scrollY(-0.3)
+      .scrollX(
+        [0, 0.12, 0, 0.25, 0, 0.5].smooth()
+      )
+  )
+  .scrollY([10, -10].smooth().fast(0.05))
+  .modulate(o1, 0.05)
+  .out(o1);
+
+render(o1);

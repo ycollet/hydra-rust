@@ -1,0 +1,10 @@
+fps=60
+src(o0)
+.modulate(solid()
+.add(osc(Math.PI*2,1).brightness([0,0,-.05].ease()).pixelate(1,1).color(1,0),[-50,-100,-50,-75,-100,-50,-200].ease())
+.add(shape(4,.25,0).rotate(0,.1).modulateScale(noise(3,1).pixelate(1,1),4).diff(osc(1,1).pixelate(Math.PI*2,-1)),[100,50,0,25,50,0,0,33,66].ease())
+.add(gradient().rotate(Math.PI/2).mult(noise(10,1).thresh(.25,.5).pixelate(1,1)),[0,0,0,250].ease().fast(2))
+.add(gradient().rotate(Math.PI/-2).mult(noise(10,1).thresh(.25,.5).invert().pixelate(1,1)),[0,0,0,-250].ease().fast(2))
+.color(1/width,1/height))
+.layer(osc(Math.PI*2,1,1).rotate(0,.1*0).mask(shape(4,1,0).scale(1,1/width,1,0)))
+.out()

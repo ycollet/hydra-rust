@@ -1,0 +1,17 @@
+
+
+//@malikimalous
+
+
+noise(13,2)
+.scrollY(5,-.05)      
+.diff(osc(1,1,.5))
+.blend(osc(800,0,20).rotate(20,0))
+.luma(.85)
+.kaleid(2)
+.saturate(5)
+.sub(shape(100,.5,.5))
+      .out(o0)
+
+
+

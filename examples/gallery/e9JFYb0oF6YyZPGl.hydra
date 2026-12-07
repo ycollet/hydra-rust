@@ -1,0 +1,8 @@
+s0.initCam(0);
+
+src(s0)
+  .blend(o0, 0.9)
+  .modulate(o0, 0.01)
+  .pixelate(90, 90)
+  .saturate(1.05)
+  .out();

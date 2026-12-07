@@ -1,0 +1,7 @@
+speed=2
+shape(200,0.3,0.1).repeat(3,1).modulateScrollY(noise(0.7),0.3)
+  .diff(shape(60,0.25,0.2).repeat(3,1).modulateScrollY(noise(0.9,0.13),0.2))
+  .diff(shape(60,0.2,0.3).repeat(3,1).modulateScrollY(noise(1.2,0.15),0.25))
+  
+.modulateScale(noise(1.1),0.2)
+  .out()

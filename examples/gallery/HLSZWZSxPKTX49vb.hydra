@@ -1,0 +1,11 @@
+speed = 0.4
+
+osc(10, 0.1)
+.add(osc(10, 0.5, 1)
+      .rotate(0.5, 0.2, 0.1)
+        .saturate(0)
+      .scrollY(-0.01)
+     .modulate(noise(4), 0.2))
+    .colorama(0.711)
+    .pixelate(600, 50)
+.out()

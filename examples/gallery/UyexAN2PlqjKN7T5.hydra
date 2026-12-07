@@ -1,0 +1,39 @@
+p0 = new P5({mode: 'WEBGL'})
+p0.cam = p0.createCapture(p0.VIDEO);
+p0.cam.hide();
+p0.hide();
+
+s0.init({src:p0.canvas})
+p0.draw = () => {
+  p0.scale(-1, 1);
+p0.rotateY(time*0.15);
+p0.noStroke;
+p0.texture(p0.cam);
+p0.sphere(150);
+  p0.noStroke();}
+
+p1 = new P5({mode: 'WEBGL'})
+s1.init({src:p1.canvas})
+p1.draw = () =>{
+  p1.noStroke();
+p1.rotateY(time*0.95);
+    p1.ambientLight(180);
+  p1.directionalLight(25,80,0);
+  p1.specularMaterial(255,0,0);
+p1.sphere(275);
+  p1.clear();
+p1.hide();
+p1.noStroke();
+}
+
+
+voronoi(100,0.25,25).layer(src(s0).saturate(0.25).brightness(0.5).contrast(0.9).scrollX(1,0.05).scrollY(1,0.05)).layer(src(o1)).out()
+src(s1).add(s1,[0.25,0].ease()).saturate(0.85).add(s1,.1).modulateScale(osc(1)).out(o1)
+src(o0).blend(o2,.5).layer(shape(4,1,.25).luma(0.9).color([0.337,1.],[0.22,0.643],[0.533,0.129]).mask(shape(250,() => Math.sin(time)/10+1.5,0.25).scale(1,0.55).invert())).saturate([0.85,1.15].smooth().fast(0.05))
+  //NOTA:
+//SI NO TE FUNCIONA EL render o2, prueba quitando o colocando // en las 3 lineas de codigo siguiente y dale a recargar -ejecutar todo "control+shift+enter"-, a veces se taima :P :(
+  //.modulate(o2,()=>Math.sin(time/10000000000000))
+  //.blend(o2,()=>Math.sin(time/2))
+//.modulate(osc([-0.009,-0.01].smooth().fast(0.01)))
+  .out(o2)
+render(o2)

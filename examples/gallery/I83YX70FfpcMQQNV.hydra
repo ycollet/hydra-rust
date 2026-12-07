@@ -1,0 +1,6 @@
+// frequency
+// change overall speed
+speed = 0.1
+osc(50,5,10,25).rotate(4).pixelate(20, 3).modulateKaleid(osc(1,11,3),33).colorama(2).shift(8,9,19).out()
+
+                               

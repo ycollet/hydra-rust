@@ -1,0 +1,5 @@
+(async() => {
+    
+ 
+shape(3,0.3,0.3).rotate(100,1).repeat(5,5).pixelate(100).out()
+})().catch(err=>log(err.message,"log-error"))

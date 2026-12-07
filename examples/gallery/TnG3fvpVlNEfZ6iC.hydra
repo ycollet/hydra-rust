@@ -1,0 +1,8 @@
+(async() => {
+    osc(8.561, 10.451, 3926.326).out(o0)
+noise(0.66, 0.308).pixelate(20,20).out(o1)
+osc(103.303).kaleid(36.804).repeat(3,3,3,3).add(o0).kaleid().rotate(1,1).out(o2)
+gradient(0.355).out(o3)
+render(o2)
+
+})().catch(err=>log(err.message,"log-error"))

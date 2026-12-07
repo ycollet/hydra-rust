@@ -1,0 +1,17 @@
+// e_e >> eerie_ear >> @sebzabs
+
+osc(80, 0)
+.diff(gradient(0.07))
+.modulate(gradient(0.7))
+.mult(noise(1,0.4),0.6)
+// .rotate(0.25,0.041)
+.modulateScale(o0)
+// .invert([0.15,1,0.25,0.5,1,0,0,0,0.45]
+	.invert(([0])
+	  .fast(0.5))
+// .invert([0.15,0.25,0,0,0.05].fast(0.005))
+.scale(0.251,4)
+.out(o0) 
+
+
+

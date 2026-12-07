@@ -1,0 +1,27 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+voronoi(20,1,0)
+  .thresh(0.6,0.04)
+  .color(1.5,0.6,0)
+  .mask(
+         shape([4,5,6,7,8], 0.4)
+         .scale(0.4, 10, 10, 0.5, 0.8)
+         .modulate(noise(1,0.5).modulate(shape(3))))
+  .layer(
+  voronoi()
+  .color(0.7,0,0.4)
+  .saturate(({time}) => abs(20 * Math.sin(time*1)))
+  .rotate(({time})=>(time%360)/2)
+  .modulate(
+    osc(25,0,0.5)
+    .rotate(80)
+    .scale(
+      ({time})=>Math.sin(time*1)*0.5+1).modulate(noise(0.6,0.5)),
+    0.5)
+  .mask(
+         shape(4, 0.4)
+         .scale(0.4, 10, 10, 0.5, 0.25)
+         .modulate(noise(1,0.8)))
+  ).out(o0)

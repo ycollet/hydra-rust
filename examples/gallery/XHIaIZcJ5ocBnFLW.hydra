@@ -1,0 +1,10 @@
+//Completa el código como se ve en la imagen del reto.
+//Complete the code as seen in the image of the challenge.
+visual_2 = () =>noise(100,10).mult(gradient([1,3,5]))
+visual_3 = () =>shape(5).mask(osc(150,1.5,1.5))
+
+
+visual_1().out()
+visual_2().out()
+visual_3().out()
+visual_4().out()

@@ -1,0 +1,22 @@
+var oscillator = function(value, fast, color) {
+	return osc(value / 2, fast, color)
+		.r()
+		.colorama()
+		.thresh(0)
+		.invert()
+		.diff(osc(value / 2, fast, color)
+			.luma(1.04));
+}
+shape(2, [0, .015].smooth()
+		.fast(1 / 15), .02)
+	.mult(gradient(1))
+	.modulateRotate(oscillator(60, 1 / 8, 300)
+		.pixelate()
+		.scale(1.01), () => Math.tan(time))
+	.pixelate(30, 30)
+	.contrast(5)
+	.hue()
+	.saturate(10)
+	.brightness(1)
+	.blend(o0, .9)
+	.out();

@@ -1,0 +1,21 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+let c = 0.001
+update = () => {
+  c+=.001
+}
+osc(2,.1,.1)
+	.modulateScale(osc(20,.4,.5).kaleid(4).kaleid(4).shift(.1,-.1,-c))
+	.sub(src(o0).modulate(noise(4).shift(-c,-.4,-.1)).mask(shape().rotate(0,.5).modulate(voronoi(42999))))
+	.shift(.1,-.4,-.1).colorama(()=>c).hue(()=>c)
+	.saturate(() => Math.sin(time)*.5)
+	.blend(src(o0).rotate(0,-.8))
+	.blend(o0)	
+	.sub(src(o0).modulateScale(osc(.1).kaleid(4)).color(c,.01,.009))
+	.blend(o0)
+	.contrast(1.1)
+	
+.brightness(-.01)
+.out()

@@ -1,0 +1,11 @@
+//e_e . eerie_ear / / @sebzabs 
+//BASED ON
+// Aqautic blubs
+// By Khoparzi
+// https://khoparzi.com
+
+gradient(0.25)
+.add(noise(), ()=>Math.tan(time))
+.repeat(10,5).mult(shape(360).scale(()=>Math.tan(time)), 0.3).rotate(()=>time/8, 0.2)
+.diff(src(o0).invert().rotate(()=>time/8, -0.2))
+.out()

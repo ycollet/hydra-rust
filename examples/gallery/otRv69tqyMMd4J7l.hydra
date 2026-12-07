@@ -1,0 +1,2 @@
+//@h7t2u1d
+shape(4,0,1).colorama(3).luma().modulate(osc(60,1/8,300).luma().kaleid(4).rotate(Math.PI/4).thresh()).modulateKaleid(osc(60,1/8,300).luma().kaleid(4).rotate(Math.PI/4).thresh()).modulateRotate(osc(60,1/8,300).luma().kaleid(4).rotate(Math.PI/4).thresh()).modulateScale(osc(60,1/8,300).luma().kaleid(4).rotate(Math.PI/4).thresh()).out()

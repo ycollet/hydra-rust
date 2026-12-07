@@ -1,0 +1,37 @@
+rn=()=>Math.random()
+function btw(min, max) {return rn() * (max - min) + min;};
+function hlf(x=.75) {return rn()>x?.5:1};
+function bi(x=.5) {return rn()>x?1:-1};
+function bl(x=.5,y=1) {return (rn()**y)>x?1:0};
+let A = ()=>height/width
+let B = height/width
+s0.initImage('https://mj-gallery.com/d26a2323-116f-4e62-86f0-3e8b6809e633/grid_0.png')
+src(s0).scale(2,1,1,rn(),rn())//.layer(src(s3).mask(noise(2.5).thresh(.125,.25)))
+//.scale(1,A)
+.scrollX(0,-.01)
+.modulate(solid()
+.add(shape(400,btw(.1,.5),btw(.05,.75)).scale(1,hlf()*B,hlf()).scroll(rn(),rn()),bi())
+.add(shape(400,btw(.1,.5),btw(.05,.75)).scale(1,hlf()*B,hlf()).scroll(rn(),rn()),bi())
+.add(shape(400,btw(.1,.5),btw(.05,.75)).scale(1,hlf()*B,hlf()).scroll(rn(),rn()),bi())
+.add(shape(400,btw(.1,.5),btw(.05,.75)).scale(1,hlf()*B,hlf()).scroll(rn(),rn()),bi())
+.add(shape(400,btw(.1,.5),btw(.05,.75)).scale(1,hlf()*B,hlf()).scroll(rn(),rn()),bi())
+.add(shape(400,btw(.1,.5),btw(.05,.75)).scale(1,hlf()*B,hlf()).scroll(rn(),rn(),.01),bi(),2)
+.add(shape(400,btw(.1,.5),btw(.05,.75)).scale(1,hlf()*B,hlf()).scroll(rn(),rn()),bi())
+.add(shape(400,btw(.1,.5),btw(.05,.75)).scale(1,hlf()*B,hlf()).scroll(rn(),rn()),bi())
+.add(shape(400,btw(.1,.5),btw(.05,.75)).scale(1,hlf()*B,hlf()).scroll(rn(),rn()),bi())
+.add(shape(400,btw(.1,.5),btw(.05,.75)).scale(1,hlf()*B,hlf()).scroll(rn(),rn()),bi())
+.modulateScale(src(s0).scale(2,1,1,rn(),rn()),-.5)
+.add(solid()
+.add(shape(400,btw(.1,.5),btw(.05,.75)).scale(1,hlf()*B,hlf()).scroll(rn(),rn()),bi())
+.add(shape(400,btw(.1,.5),btw(.05,.75)).scale(1,hlf()*B,hlf()).scroll(rn(),rn()),bi())
+.add(shape(400,btw(.1,.5),btw(.05,.75)).scale(1,hlf()*B,hlf()).scroll(rn(),rn()),bi())
+.add(shape(400,btw(.1,.5),btw(.05,.75)).scale(1,hlf()*B,hlf()).scroll(rn(),rn()),bi())
+.add(shape(400,btw(.1,.5),btw(.05,.75)).scale(1,hlf()*B,hlf()).scroll(rn(),rn()),bi())
+.add(shape(400,btw(.1,.5),btw(.05,.75)).scale(1,hlf()*B,hlf()).scroll(rn(),rn(),.01),bi(),2)
+.add(shape(400,btw(.1,.5),btw(.05,.75)).scale(1,hlf()*B,hlf()).scroll(rn(),rn()),bi())
+.add(shape(400,btw(.1,.5),btw(.05,.75)).scale(1,hlf()*B,hlf()).scroll(rn(),rn()),bi())
+.add(shape(400,btw(.1,.5),btw(.05,.75)).scale(1,hlf()*B,hlf()).scroll(rn(),rn()),bi())
+.add(shape(400,btw(.1,.5),btw(.05,.75)).scale(1,hlf()*B,hlf()).scroll(rn(),rn()),bi())
+.modulateScale(src(s0).scale(2,1,1,rn(),rn()),-.5)),.25)
+.blend(o0,.25)
+.out()

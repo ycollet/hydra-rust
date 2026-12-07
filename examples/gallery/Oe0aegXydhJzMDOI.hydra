@@ -1,0 +1,6 @@
+osc(2, 0.05).colorama(0.01).pixelate(43, 20).colorama(0.10).blend(shape().color(100,0,1), () => Math.sin(time*Math.PI) * 0.5 + 0.5).out(o0)
+src(o0).colorama(0.03).pixelate(5, 5).colorama(0.04).blend(osc(200, 3, 5).kaleid(75)).out(o1)
+src(o0).colorama(0.07).pixelate(20, 20).colorama(0.08).blend(shape().color(400,1,5), () => Math.cos(time*Math.PI) * 0.5 + 0.5).out(o3)
+render()
+
+

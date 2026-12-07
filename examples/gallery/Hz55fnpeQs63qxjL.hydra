@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// wiggly
+// by @jdcalvelli
+// https://github.com/jdcalvelli
+
+shape(4, 0.5, 0.2)
+	.color(4, 2, 1)
+	.luma(1)
+	.repeatX(3)
+	.modulateRepeatX(osc(10)
+		.modulatePixelate(noise(() => a.fft[0] * 100)))
+	.invert(1)
+	.out()

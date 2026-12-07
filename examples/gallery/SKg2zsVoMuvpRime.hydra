@@ -1,0 +1,14 @@
+// impeachment time bizatches
+
+s0.initVideo("https://media.giphy.com/media/9kBYuMSR7lTMm3mjs6/giphy.mp4")
+s1.initVideo("https://media.giphy.com/media/BdAn5S0xigpO/giphy.mp4")
+
+src(s0)
+	.rotate(() => (a.fft(1)), 0.3)
+	.kaleid(4,0.2)
+	.blend(src(s1)
+           .kaleid(4).rotate(-0.2,0.3).pixelate(200,200))
+	.blend(s0, 0.3)
+	.out()
+
+//sorry, this is so basic but I'm new to Hydra and still in love with kaleid

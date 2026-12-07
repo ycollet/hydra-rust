@@ -1,0 +1,33 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ // Puertas
+// por Celeste Betancur
+// https://github.com/essteban
+
+osc(13,0,1)
+  .modulate(osc(21,0.25,0))
+  .modulateScale(osc(34))
+  .modulateKaleid(osc(55),0.1,1)
+  .out()
+// إعداد الآلات
+s0.init({loop: true});  // إعداد الآلة الأولى (صوت بيانو)
+s1.init({loop: true});  // إعداد الآلة الثانية (صوت كمان)
+// إضافة تأثيرات
+s0.fft = 1024;
+s1.fft = 1024;
+// بداية: بيانو هادئ وخلفية ناعمة (مثل الرياح أو المطر)
+src0 = s0.noise(0.5, 0.5).modulate(s0.rotate(0.1)).luma(0.5);
+src1 = s1.sin(0.1).modulate(s1.tone(0.3)).luma(0.3);
+// وسط: نبضات إيقاعية وهاندبان
+src2 = s0.saw(0.2).modulate(s1.phaser(0.1));
+src3 = s1.harmonics(0.3).modulate(s0.scale(1.5));
+// النهاية: كورال بشري وهمسات
+src4 = s1.saw(0.4).modulate(s0.tone(0.2)).luma(0.4);
+src5 = s0.square(0.5).modulate(s1.rotate(0.2));
+// دمج الأصوات مع التأثيرات
+src0.out();
+src1.out();
+src2.out();
+src3.out();
+src4.out();
+src5.out();

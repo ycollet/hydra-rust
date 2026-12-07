@@ -1,0 +1,14 @@
+gradient(()=>Math.sin(time)/40)
+.diff(osc(10, 0.1, 1))
+.diff(osc(11, 0.2, 1))
+.diff(osc(12, 0.15, 1))
+.diff(gradient().colorama(6).r().rotate(()=>-time/5).scroll(
+  () => -mouse.x / width,
+  () => -mouse.y * height))
+.add(gradient().colorama(12).g(.6).rotate(()=>time/.8).scroll(
+  () => mouse.x * width*5,
+  () => mouse.y / height*5))
+.modulate(src(o0), 0.09)
+.brightness(.13)
+.color(1.1,.7,1,8)
+.out(o0)

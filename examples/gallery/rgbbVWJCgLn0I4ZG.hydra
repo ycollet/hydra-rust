@@ -1,0 +1,19 @@
+//arbeit nr.14
+shape(4, 0.85, 0.1)
+	.scale(1, 0.1, 1.04)
+	.invert()
+	.mult(
+		osc(12.2, 0.12, 0.6).modulate(osc(0.09,0.02,1))
+		.rotate(0.02, 0.3)
+	)
+	.repeatY(20)
+	.scrollY(1, 0.1)
+	.rotate(Math.PI / 2)
+	.scrollY(.453)
+	.kaleid(34)
+	.rotate(0.13, 0.02)
+	.scale(1, height / width, 1)
+	.out()
+//
+//()=>mouse.x/width
+speed=0.8

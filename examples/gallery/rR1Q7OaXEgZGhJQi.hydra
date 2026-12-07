@@ -1,0 +1,9 @@
+await import("https://livecode.emptyfla.sh/hydra/all.js")
+
+src(o0)
+	.blend(osc(50,.05,()=>cc[7]*3), ()=>0.05 + 0.8*cc[8])
+	.scale(()=>1.3 - 0.8*cc[3])
+	.scrollX(()=>cc[4], 0)
+	.rotate(()=>cc[5], 0)
+	.kaleid(()=>2+Math.round(6*cc[6]))
+	.out()

@@ -1,0 +1,14 @@
+s0.initCam();
+
+shape(4, () => a.fft [0])
+  .mult(src(s0).scale())
+  
+
+  .out();
+
+
+a.show()
+
+a.setSmooth(0.9)
+
+a.setCutoff(4.5)

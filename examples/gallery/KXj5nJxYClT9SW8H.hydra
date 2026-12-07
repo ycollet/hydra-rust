@@ -1,0 +1,1 @@
+voronoi(10).add(noise(100)).rotate(2.5,10).kaleid(12).scale(0.5).color(3,4,8).contrast(15).out()

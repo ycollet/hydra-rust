@@ -1,0 +1,36 @@
+
+ 
+// 1. 初始化
+s0.initCam()
+s1.initImage("https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=800")
+s2.initImage("https://i.postimg.cc/XvcZTfJR/wei-ming-ming-2.png")
+
+// 2. 濾鏡底圖 (o1)
+src(s0)
+  .luma(0.4, 0.1)
+  .color(1, 0, 1)
+  .hue(() => mouse.x / 1000)
+  .modulate(osc(10, 0.1).rotate(1), () => mouse.y / 2000)
+  .kaleid(4)
+  .out(o1)
+
+// 3. Logo 處理 (o2) 
+// 我們不使用 scale，讓它維持原始採樣
+src(s2)
+  .repeat(1, 1) // 雖然它愛分身，但我們下面會把它切掉
+  // 使用 mult(shape) 就像是拿一個框框去「套」住圖片
+  // 只有框框內的東西會顯示，框框外的一律變透明
+  .mult(
+    shape(4, 0.2, 0.001) // 建立一個長方形框框
+      .scale(1, 45/107)    // 調整框框比例符合 107:45
+      .scrollX(0.4)        // 把框框移到左邊
+      .scrollY(-0.43)      // 把框框移到下面
+  )
+  .out(o2)
+
+// 4. 合成
+src(o1)
+  .layer(src(o2))
+  .out(o0)
+
+render(o0)

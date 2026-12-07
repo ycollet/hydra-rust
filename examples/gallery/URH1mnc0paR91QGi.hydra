@@ -1,0 +1,20 @@
+//Kevin Smogles
+//
+//Smugglin' in the Disco
+
+w=2 //oscillation rate
+shape(100,.5)
+.repeat(1,1)
+.scrollX(({time})=>-time*1)
+.scrollY(({time})=>.25*Math.cos(w*time))
+.repeat(5,5)
+.diff(src(o0)
+	.scale(.99) //lines inside the cicles
+	.thresh(.99)) //cuts off "second order effects"
+.modulateRotate(osc(2))
+.scale(1,1,16/9)
+.out(o1)
+osc(10,.1,5)
+.diff(src(o0).invert())
+.mask(src(o1))
+.out()

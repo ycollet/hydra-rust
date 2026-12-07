@@ -1,0 +1,15 @@
+// by ludens
+// radial fire
+await loadScript("https://glfmn.io/code/hydra-ludens.js");
+
+torus(() => time,90)
+  .modulate(src(o0).sliceX())
+  .modulate(dist().sliceY().add(dist().fract()))
+  .rotate()
+  .color([0, 0.2].fast(4),0.9,"cos(uv.y)")
+  .withHue(sphere(2,2,1).modulate(o0).sliceX()).saturate(2).blend(o0)
+  .rotate(0,0.01)
+  .diff(o0)
+  .modulate(o0)
+  .scale([1.01, 0.99].smooth())
+  .out()

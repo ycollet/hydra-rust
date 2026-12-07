@@ -1,0 +1,8 @@
+osc(0.1,1.25).mult(shape(1,0.09).rotate(2))
+  .diff(gradient())
+  .add(shape(2,2).blend(gradient(3)))
+  .modulate(noise()
+            .modulate(noise().scrollY(1,0.0625)))
+  .blend(o1)
+  .color(-0.52,-0.02,-0.02)
+  .out()

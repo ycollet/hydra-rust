@@ -1,0 +1,28 @@
+(async() => {await loadScript("https://unpkg.com/tone")
+p = new P5();
+p.frameRate(15);
+fmSynth = new Tone.FMSynth({
+  frequency: "8n",
+  baseFrequency: 200,
+  octaves: 8,
+});
+fmSynth.connect(Tone.Master);
+
+p.draw= ()=>{
+const note = ["D4", "F#3", "A3", "B3"];  
+if(p.mouseIsPressed){
+fmSynth.triggerAttackRelease(p.random(note), "8n");
+p.stroke(255)
+p.line(p.mouseX,p.mouseY,p.mouseX+10,p.mouseY+50)
+}else{
+p.clear();
+}
+}
+
+p.hide();
+
+s0.init({src:p.canvas})
+
+src(o0).modulate(osc(10),0.001).layer(src(s0).mult(gradient().scale(0.5).hue(()=>time*0.3))).out()
+
+})()

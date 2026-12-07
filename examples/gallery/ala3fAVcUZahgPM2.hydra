@@ -1,0 +1,17 @@
+// Pure code Gameboy - no image needed
+// Ctrl+Shift+S or tap camera icon to save
+
+shape(4,0.8,0.1) // main body
+  .scale(0.5,0.8)
+  .color(0.7,0.7,0.7)
+  .add(
+    shape(4,0.9,0.02) // screen
+      .scale(0.3,0.25)
+      .scrollY(-0.1)
+      .color(0.2,0.4,0.2)
+  )
+  .pixelate(32,32) // pixel grid
+  .posterize(4) // Game Boy 4 shades
+  .out()
+
+// Save: Ctrl+Shift+S or camera icon → goes straight to gallery

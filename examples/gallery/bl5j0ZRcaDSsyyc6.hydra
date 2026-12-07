@@ -1,0 +1,15 @@
+// Ben Roth / terribleben
+
+osc(40, 0.03, 0)
+  .rotate(
+  	({ time }) => time & 0x2F6E2B1
+  )
+  .blend(o0, 0.8)
+  .mult(
+  	osc(41, 0.01, 0)
+  )
+  .pixelate(
+  	({ time }) => (Math.sin(time / 3) * 50) + 200,
+    200
+  )
+  .out(o0)

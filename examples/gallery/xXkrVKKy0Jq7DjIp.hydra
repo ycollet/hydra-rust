@@ -1,0 +1,7 @@
+osc(2, -0.126, 0.514).
+rotate().
+kaleid().
+color(-2, 1).
+repeat().
+scrollX(0, 5).
+out(0)

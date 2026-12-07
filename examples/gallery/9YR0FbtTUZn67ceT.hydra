@@ -1,0 +1,5 @@
+voronoi(5,0.2,0.3)
+.colorama(16)
+.kaleid(16)
+.rotate(1,.3)
+.out()

@@ -1,0 +1,11 @@
+osc([10].smooth(), 0.14, 1000)
+	.modulateKaleid(osc(1.759)
+		.kaleid(6.185), 0.327)
+	.modulateRotate(osc([1000, 5].smooth()), multiple = 0.301, offset = 0.251)
+ .rotate( () => (time%360)/10)
+	.saturate(2)
+	//.kaleid(() => Math.sin(time / 5) * 8)
+.kaleid([1.5, 2, 4,6, 8].smooth(5))
+  
+	.luma(() => Math.sin(time / 6))
+	.out(o0);

@@ -1,0 +1,14 @@
+//_luiszayas
+// catalejo de color
+// 20201112
+
+osc(15, 0.05, 0)
+  .color(1, 0, 0)
+  .diff(osc(10, 0.16, 0).color(0, 1, 0))
+  .diff(osc(20, 0.2, 0).color(0, 0, 1))
+  .modulate(src(o0).add(noise(() => mouse.x*0.2, 0.1)))
+  .modulate(src(o0).add(noise(() => mouse.y*0.2, 0.1)))
+  .modulateRotate(noise(0.3,0.1),7, 0)
+  .scale(2)
+  .blend(src(o0))
+  .out(o0);

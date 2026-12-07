@@ -1,0 +1,15 @@
+
+
+gradient(0.1)
+  .add(osc(17))
+  .kaleid([8,9].fast(2.2154))
+  .repeatY(2)
+  .kaleid([4,3].fast(0.45))
+  .repeatX(2)
+  .kaleid(3)
+  .modulatePixelate(voronoi(2,1),560)
+  .saturate( () => Math.sin(time) * 0.9 )
+  .out(o3)
+
+
+render(o3)

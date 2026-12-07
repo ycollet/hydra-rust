@@ -1,0 +1,11 @@
+
+
+
+shape(2,.025,0).repeat(1,20).scrollY(.025)
+.add(shape(2,.025,0).repeat(1,20).scrollY(.025).rotate(Math.PI/2))
+
+.add(shape(2,.025,0).repeat(1,4).scrollY(.125).color(0,0,1))
+.add(shape(2,.025,0).repeat(1,4).scrollY(.125).color(0,0,1).rotate(Math.PI/2))
+.brightness(-.8)
+.out()
+                     

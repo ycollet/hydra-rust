@@ -1,0 +1,113 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// 3.0
+// by ΔNDR0M3DΔ
+// https://www.instagram.com/androm3_da/
+noise(2, 0.5, 6)
+	.thresh(0.239, 0.03)
+	.diff(o3, 0.3)
+	.out(o1);
+gradient([0.5, 0.111, 8])
+	.diff(o0)
+	.blend(o1)
+	.out(o3);
+voronoi(33, 0.822, 60)
+	.rotate(6.91, 0.6, 0)
+	.modulateScale(o2, 0.3)
+	.color(-2, 4.651, 0)
+	.brightness(1)
+	.out(o0);
+shape(20, 0.2, 1)
+	.invert(({
+		time
+	}) => Math.sin(time) * 3)
+	.out(o2);
+render(o3);
+osc(150, -0, 0.17)
+	.diff(osc(20, 0)
+		.rotate(Math.PI / 0.00003))
+	.modulateScale(noise(1.5, 0.18)
+		.modulateScale(osc(13.718)
+			.rotate(() => Math.sin(time / 22))), 3)
+	.color(20.099, 0.563, 0.2, 0.9, 0.25, 0.011, 5, 22, 0.5, -1)
+	.contrast(8)
+	.add(src(o0)
+		.modulate(o0, .03), .2, .5)
+	.invert()
+	.brightness(0.0003, 2)
+	.contrast(0.768, 1.755, 0.1, 2)
+	.color(5.333, -2, 0.1)
+	.modulateScale(osc(2), -0.248, 2, 1, 0.3)
+	.posterize(200)
+	.rotate(1, 0.2, 0.01, 0.001)
+	.color(77, -2, 0.5, 0.375, 0.0001, 0.1, 0.2, 8)
+	.contrast(0.58, 0.7, 0.1, 0.2, 0.03, 1.803)
+	.brightness(0, -1, 10)
+	.out();
+// .pixelate(0.4, 0.2, 0.4)
+speed = 0.8
+
+shape(80,0.2,0.3)
+.color(0.5,0.8,50)
+  .scale(() => Math.sin(time)+1*2)
+  .repeat(() => Math.sin(time)*10)
+  .modulateRotate(o0)
+  .scale(() => Math.sin(time)+1 *1.5)
+  .modulate(noise(2,2))
+  .rotate(1, .2)
+  // .invert(2.4)
+.out(o0)
+
+speed=2.2
+shape(99,.15,.5).color(0,1,2)
+
+.diff( shape(240,.5,0).scrollX(.05).rotate( ()=>time/10 ).color(1,0,.75) )
+.diff( shape(87,.7,.002).scrollX(.55).rotate( ()=>time/20 ).color(2,0,.75) )
+.diff( shape(56,.6,.002).scrollX(.75).rotate( ()=>time/30 ).color(7,0,.75) )
+.diff( shape(39,.9,.002).scrollX(.30).rotate( ()=>time/40 ).color(1,0,.75) )
+.diff( shape(29,.1,.002).scrollX(.95).rotate( ()=>time/50 ).color(1,0,.75) )
+
+.modulateScale(
+  shape(840,.9,0).scrollX(.08).rotate( ()=>time/15 )
+  , ()=>(Math.sin(time/3)*.2)+.2 )
+
+.scale(1.4,.6,1)
+.out()
+
+
+

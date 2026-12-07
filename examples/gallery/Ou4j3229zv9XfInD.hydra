@@ -1,0 +1,27 @@
+
+
+osc(96, 7.01, 8000.1)
+
+	.kaleid(0.20)
+.color(0.9 ,0.91,0.39)
+	.rotate(0,05)
+	.modulate(o0, () => mouse.x * 1.004)
+	.scale(0.0009)
+  	.out(o0)
+
+render()
+
+
+voronoi(3,.09,3).brightness(()=>Math.random()*0.15)
+  .out(o1)
+shape(4,0.1)
+.modulatePixelate(noise(5.5,1),100)
+  .out(o1)
+ 
+render ()
+
+noise(300,0.1).colorama( ({time}) => Math.sin(time/5) ).out(o3)
+
+
+
+

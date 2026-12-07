@@ -1,0 +1,18 @@
+//Experimentations by @a.v.suals//
+//Workshop with Olivia Jack and NUSASONIC in Hydra, 27.05.2021.//
+
+s0.initCam(0)
+src(s0)
+.color(-1,1)
+.contrast(1.6)
+.diff(osc(10,0.5,60))
+.colorama(20)
+.out(o0)
+
+gradient(3,4,1)
+  .kaleid(1,10)
+  .blend(o0,0.96)
+  .scale(1.01)
+  .out(o1)
+
+render(o1)

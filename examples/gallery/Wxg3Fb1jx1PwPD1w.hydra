@@ -1,0 +1,13 @@
+// Hikari by @0xneroone
+osc(20)
+.diff(osc(2,2,1))
+.diff(voronoi(2,1,2))
+.diff(osc(1,.1,7))
+.kaleid(2)
+.sub(osc(1,.1,2))
+  .scale(.1)
+  .diff(osc(10))
+  .kaleid(4)
+  .diff(osc(2))
+  .diff(osc(10,.22,2))
+  .out()

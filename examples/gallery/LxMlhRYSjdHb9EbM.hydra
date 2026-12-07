@@ -1,0 +1,18 @@
+
+voronoi(3, 3, 1).
+
+contrast( ({time}) => Math.sin(time)).
+kaleid(1).
+color(200).
+colorama(50).
+saturate(0).  //no colour
+modulateScale(osc(2,2,2)).
+add(((shape(5)).
+     repeat(5, 5, 0, 0).
+     modulateScale(osc(1, 2, 3)).
+     pixelate(30).
+     contrast( ({time}) => Math.sin(time))
+     
+    )).
+
+out()

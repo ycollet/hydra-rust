@@ -1,0 +1,8 @@
+
+ 
+ //
+osc(2,2.100)
+.kaleid(100)
+.colorama(7)
+.color(2,9,8)
+.out(o0)

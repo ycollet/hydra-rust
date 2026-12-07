@@ -1,0 +1,1 @@
+osc(100,   0, 0.7).color(4, 2, 3).rotate(5, -0.15).modulateRotate(o1, 0.66).modulateKaleid(osc(16,0.076,-1.4),70).color(4,5,3).brightness(0.005).scale(1.01).out()

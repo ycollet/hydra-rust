@@ -1,0 +1,10 @@
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/all.js")
+s1.initImage("https://i.ibb.co/j6Z4Bpw/photo-2023-06-08-21-44-33-2-removebg-preview.png")
+s2.initImage("https://i.ibb.co/Bn3zNvY/photo-2023-06-08-21-44-33-3-removebg-preview.png")
+
+s0.initCam()
+src(s0)
+	.layer(src(s1)
+		.scale(1.5).kaleid(4).contrast())
+.colorama(.1) .contrast(10)
+	.out()

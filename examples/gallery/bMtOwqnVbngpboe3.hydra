@@ -1,0 +1,6 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initVideo("https://i.imgur.com/UgpkCB0.mp4")
+osc(6).modulate(src(s0),1).contrast( () => Math.sin(time) * 20 ).out(o0)

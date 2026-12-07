@@ -1,0 +1,51 @@
+p1 = new P5()
+
+p1.frameRate(3);
+textArray = ["🍊", "🧁", "🍌","🥪","🍒","🧃","🍫","🥐","🍓","🥖"]  
+
+  p1.draw = () => {
+p1.clear();
+p1.textSize(p1.random(250))
+p1.strokeWeight(2);
+p1.stroke(0,0,0);
+p1.fill(200,150,0);
+  index = Math.floor(time%textArray.length)
+  p1.text(textArray[index],p1.random(p1.displayWidth),p1.random(p1.displayHeight))
+  };
+
+p1.hide()
+s1.init({src: p1.canvas})
+s0.initImage("https://i.ebayimg.com/images/g/PUEAAOSwISJe47lE/s-l1600.jpg")
+
+osc(10, 0.1, 1.5)
+	.colorama(0.001)
+	.modulateRotate(o0)
+	.saturate(10)
+	//.modulateScale(osc(0.1),0.1)
+	.kaleid([2, 4, 6, 8])
+	.scale(1, 9 / 16)
+	.blend(o0, .99)
+	.rotate(() => Math.cos(time) / 500)
+	.layer(src(o1)
+		.luma(0.1)
+           //.modulate(osc(5))
+           .modulate(osc(-5),0.05)
+          )
+.layer(src(o2).scrollY(()=>Math.sin(time)))
+	.out()
+
+
+//src(s0).scale(0.5).mask(shape(4,0.5,0.0001)).modulateScale(osc(1000),0.25).modulate(noise(0.25),0.75).modulate(osc(0.1))
+src(s0)
+	.scale(0.25)
+	.mask(shape(4, 0.25, 0.0001))
+	.modulateScale(osc(1), 0.25)
+	.modulate(noise(0.25), 0.75)
+	//.modulate(osc(0.1),1).luma(0.1)
+	.modulateScale(noise(0.01), 0.01)
+	.scroll(() => mouse.x*0.001,() => mouse.y*0.001)
+	.out(o1)
+
+src(s1).luma(0.1).blend(o2,.05).colorama(0.005).out(o2)
+
+render(o0)

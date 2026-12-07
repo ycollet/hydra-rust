@@ -1,0 +1,25 @@
+//Cam II
+
+s0.initCam();
+
+src(s0)
+  .kaleid(4)
+  .repeat(4, 4)
+  .modulate(
+    src(s0)
+      .kaleid(4)
+      .modulate(noise(3, 0.01))
+  )
+  .blend(src(s0))
+  .kaleid(4)
+  .repeat(2, 2)
+  .modulate(
+    src(s0)
+      .kaleid(4)
+      .modulate(noise(3, 0.1))
+  )
+  .diff(shape(5, 0.3, 0.4).modulate(src(s0)))
+  .kaleid(4)
+  .repeat(4, 4)
+  .out(o0);
+

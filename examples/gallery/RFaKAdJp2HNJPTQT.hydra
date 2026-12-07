@@ -1,0 +1,5 @@
+voronoi()
+  .kaleid([4,8])
+  .blend(solid(() => Math.sine(time),
+               () => a.fft[0] / 2 + .3, .3))
+  .out()

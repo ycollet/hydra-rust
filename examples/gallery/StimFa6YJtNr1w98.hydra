@@ -1,0 +1,15 @@
+//cam test by @Eph3mm3
+
+s0.initCam()
+src(s0)
+
+.repeat(2,6)
+
+.color(10,1,0.6)
+//.shape(10)
+
+.diff(voronoi(1,1.5))
+//.modulatePixelate(noise(500,0.5),100)
+.modulatePixelate(gradient(20),800)
+  .rotate(30,0.5)
+  .out()

@@ -1,0 +1,7 @@
+(async() => {
+    osc(30,0.01,1)
+.mult(osc(20,-0.1,1).modulate(noise(3,1)).rotate(0.7))
+.posterize([3,10,2].fast(1).smooth(1))
+.modulateScale(osc(2).modulateRotate(o0,.74))
+.out()
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,8 @@
+(async() => {
+    // fuente: shape()
+shape().out(o0)
+shape(4,0.1).scrollX(0,0.3).repeat(1,3).out(o1)
+shape(40,0.5).colorama([0.9, 0.1, 0.5]).out(o2)
+shape(10).rotate(0.1, 1).out(o3)
+render()
+})().catch(err=>log(err.message,"log-error"))

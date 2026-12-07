@@ -1,0 +1,14 @@
+s0.initCam()
+src(s0)
+    .color(-1.5, -1.5, -1.5)
+  	.modulateScale(osc(8).rotate(Math.sin(time)),.5)
+    .diff(src(o0).rotate([-.012,.01,-.002,0]).scrollY(0,[-1/199800,0].fast(0.7)))
+    .modulateScale(osc(.4).modulateRotate(o0,.4))
+    .brightness([-.02,-.17].smooth().fast(.1))
+    .modulate(shape(4).rotate(0.5, 0.5).scale(2)
+	.repeatX(2, 2).modulate(o0, () => mouse.x * 0.0005).repeatY(2, 2))
+  .out(o0)
+
+
+
+

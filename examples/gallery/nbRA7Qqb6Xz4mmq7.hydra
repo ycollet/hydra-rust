@@ -1,0 +1,5 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initImage("https://ipfs.io/ipfs/QmWdwS3kG11iFVyn3wudLYu1r9BNuAWKLtDio1K6yzV7hf")
+osc(7,0.001,7). diff(osc(3).rotate(3,0.1)).modulate(src(s0),1).out(o0)

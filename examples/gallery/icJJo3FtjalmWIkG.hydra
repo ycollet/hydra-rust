@@ -1,0 +1,14 @@
+
+noise(3).modulateScrollX(voronoi(4).pixelate(100,100).modulateScrollY(osc(1,1,1))).mult(osc(0.2,0.5,1)).out(o0)
+shape(4).mult(src(o0))
+  .modulateScrollY(voronoi(100).pixelate(100,100))
+  .out(o1)
+shape(99).mult(src(o1)).modulateScale(src(o2)).modulateScrollY(osc(1,1,1))
+  .modulate(voronoi(4).repeat(100))
+  .diff(src(o2))
+  .out(o2)
+src(o2).diff(src(o3).modulate(gradient().colorama(-.1)).modulateScrollX(gradient(1).colorama(-.2))).hue(2).out(o3)
+
+
+
+render(o3);

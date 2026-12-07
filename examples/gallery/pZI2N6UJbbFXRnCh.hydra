@@ -1,0 +1,7 @@
+//e_e @eerie_ear
+// based on Olivia Jack https://ojack.github.io
+
+osc(4, 0.01, -0.18).color(1.04,0, -1.1).rotate(0.30, 0.1).pixelate(4, 4).modulate(noise(1.5), () => 0.5 * Math.sin(0.18 * time)).posterize(4,1)
+  .mult(src(o0).scale(0.93).scrollX(0.01,[-0.05,0.03].smooth(0.9).fast(.005)),0.4).contrast(4)
+  .modulateScale(src(o0).luma(0.2).scale(0.83).scrollY(0.02,[-0.05,0.03].smooth(0.9).fast(.0045)).rotate(()=> time/16),0.125)
+.out(o0)

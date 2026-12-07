@@ -1,0 +1,4 @@
+(async() => {
+    osc(15.1, 0.0089).rotate(5.385).blend(osc(2, 4, 6.)).out();
+osc(10.1, 10000).rotate(10).blend(osc(10, 0.4, 4.33)).out();
+})().catch(err=>log(err.message,"log-error"))

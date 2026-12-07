@@ -1,0 +1,23 @@
+
+ // zyberpunk
+ // https://zyberpunk.bandcamp.com/
+
+s1.initCam()
+src(s1)
+.colorama(0.2)
+.contrast(5)
+.invert()
+.repeat()
+  .out(o1)
+
+osc(5,0.4,2)
+  .colorama(0.8)
+ .rotate(0,0.1)
+  .invert()
+ .out(o2)
+
+
+src(o1)
+  .mult(o2,0.7)
+  .rotate(0,0.2)
+  .out()

@@ -1,0 +1,58 @@
+// default
+
+s0.initImage("https://static.actu.fr/uploads/2023/10/promenade-des-anglais-960x640.jpeg")
+src(s0)
+  .pixelate(20,50)
+  .kaleid(0.5)
+  .modulate((noise(90,2)))
+  .color(1,1.2,1)
+  .scroll(
+  () => -mouse.x / width,
+  () => -mouse.y / height)
+  //.thresh(0.5,0.04) 
+.out(o0)
+speed = 1
+render()
+
+
+s1.initImage("https://static.actu.fr/uploads/2023/10/promenade-des-anglais-960x640.jpeg")
+src(s1)
+  .pixelate(20,50)
+  .kaleid(0.5)
+  .modulate((noise(90,2)))
+  .color(1,1.2,1)
+  .scroll(
+  () => -mouse.x / width,
+  () => -mouse.y / height)
+  //.thresh(0.5,0.04) 
+.out(o1)
+speed = 1
+render()
+
+s2.initImage("https://static.actu.fr/uploads/2023/10/promenade-des-anglais-960x640.jpeg")
+src(s2)
+  .pixelate(20,50)
+  .kaleid(0.5)
+  .modulate((noise(90,2)))
+  .color(1,1.2,1)
+  .scroll(
+  () => -mouse.x / width,
+  () => -mouse.y / height)
+  //.thresh(0.5,0.04) 
+.out(o2)
+speed = 1
+render()
+
+s3.initImage("https://static.actu.fr/uploads/2023/10/promenade-des-anglais-960x640.jpeg")
+src(s3)
+  .pixelate(20,50)
+  .kaleid(0.5)
+  .modulate((noise(90,2)))
+  .color(1,1.2,1)
+  .scroll(
+  () => -mouse.x / width,
+  () => -mouse.y / height)
+  //.thresh(0.5,0.04) 
+.out(o3)
+speed = 1
+render()

@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Zach Krall
+// http://zachkrall.online/
+
+shape(8, (0.01, ()=> 0.2 + a.fft[0]),1)
+.mult(osc(1, 1).modulate(osc(10).rotate(1.4,1.2),6))
+.color(3,2,8)
+.saturate(2.5)
+.luma(1.2,0.05, (5, ()=> 2.5 + a.fft[30]))
+.scale(0.6, ()=> 0.9 + a.fft[3])
+.modulatePixelate(noise(5, 1), 100)
+.out(o0)
+

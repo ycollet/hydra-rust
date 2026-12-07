@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(6,.2,4).modulateRotate(o0,.6).modulate(o0,.2).modulateScrollY(o0,.2).modulateScale(o0,.1).out()

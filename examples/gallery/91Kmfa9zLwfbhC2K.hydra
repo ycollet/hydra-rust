@@ -1,0 +1,4 @@
+speed=0.02
+osc(1,300).hue(20).diff(o1).blend(o0)
+  .kaleid(4,9).modulate(noise(10,5,8))
+  .scrollX(2,3,100).blend(o1).out(o1)

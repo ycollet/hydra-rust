@@ -1,0 +1,7 @@
+s0.initCam();
+src(s0)
+	.color(0.931, 1.298, 94.451)
+	.kaleid(109.614)
+	.rotate(4, 1.531)
+	.modulate(noise(5))
+	.out();

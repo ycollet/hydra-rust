@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// corrupted screensaver
+// by Ritchse
+// instagram.com/ritchse
+voronoi(350, 0.15)
+	.modulateScale(osc(8)
+		.rotate(Math.sin(time)), 0.841)
+	.thresh(0.278)
+	.modulateRotate(osc(7), .4)
+	.thresh(.7)
+	.diff(src(o0)
+		.scale(2.31))
+	.modulateScale(osc(2)
+		.modulateRotate(o0, .74))
+	.diff(src(o0)
+		.rotate([-0.018, .01, -0.001, 0.424])
+		.scrollY(0, [-1 / 290586.245, 0.658].fast(0.91)))
+	.brightness([-0.015, -0.335].smooth()
+		.fast(0.405))
+	.out();

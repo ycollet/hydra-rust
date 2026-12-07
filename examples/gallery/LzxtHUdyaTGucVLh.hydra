@@ -1,0 +1,8 @@
+s0.initVideo('https://upload.wikimedia.org/wikipedia/commons/7/7b/Ray_of_Light_live_%40_Copacabana_2024.webm')
+src(o0).colorama(0.00195).rotate(0.003).scale(1.003).layer(
+src(s0).saturate(0.5).contrast(1.5).scale(0.5)
+.mask(shape(4, 0.5).scale(1, innerHeight/innerWidth)))
+.layer(src(o0).scale(0.5).layer(src(s0).scale(0.6).luma(0.3, 0.2).brightness(-0.1).contrast(1.6).mask(shape(4, 0.7))))
+.out()
+
+//hush()

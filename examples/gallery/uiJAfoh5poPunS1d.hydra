@@ -1,0 +1,16 @@
+a.hide()			 // hide the audio analyser
+
+a.show() 			// shows the audio analyser
+
+a.setBins(3) 		//sets numbers of audio bins
+a.setCutoff(4) 		//sets audio cutoff
+a.setSmooth(0.9)	//set audio smoothness
+solid( 				//makes one color by mixing:
+  () => (a.fft[0]), //  red 
+  () => (a.fft[1]), //  green
+  () => (a.fft[2])  //  blue
+).diff(osc( 7,-5)) // mixed the color with the oscilator, that are set to 20hz and minus 10 in speed to go outwards
+  .kaleid(3) 		// Kaleidoscope
+  .out() 			// send the whole thing to the main output
+
+solid().out() 		// black screen

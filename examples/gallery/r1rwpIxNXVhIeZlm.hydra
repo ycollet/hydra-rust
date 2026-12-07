@@ -1,0 +1,9 @@
+//WARMER @florsoff
+s0.initCam(.4)
+src(s0).luma(.054)
+  .colorama(.02)
+.hue()
+.invert()
+.modulate(o0,.1)
+.blend(o0,.5)
+  .out()

@@ -1,0 +1,38 @@
+
+
+osc(10,0.2, )
+  .color(1,0.5,4)
+.kaleid(2)
+//.kaleid(() => 2 + mouse.y * 0.005)
+.rotate( () => time%360 )
+.modulateKaleid(osc(2,0.5,0)) //turn on for much more abstract effect
+.contrast(1.2)
+.luma(0.6)
+//.luma(() => 0.6 + mouse.x * 0.0005)
+//.saturate(()=>(a.fft[1]*4),1.5,1) // turn on and off for calmer colours 
+//.color(()=>(a.fft[3]*2),2,1.5,6)
+.color(()=>(a.fft[3]*2),2,1.5,6)
+.modulateRotate(o1, 1)
+//.hue(() => 0.1 + mouse.y*0.05)
+//.invert()
+  //.modulateHue(src(o0),100)
+//.modulateHue(src(o0),() => 10 + mouse.y * .5)
+.modulateHue(src(o1).hue(.3).posterize(-1).contrast(.7),2)
+  .layer(src(o0)
+         .luma()
+         .mult(src(o1)
+               .saturate(.9)))
+//.scrollX(.01)
+  .out(o0)
+
+
+osc(40)
+.invert(5)
+.rotate(10, 0.8)
+.modulateRotate(osc(10,0.1))
+//.modulateRotate(osc(25,0.1)) //turn on for different effect
+.modulateRotate(osc(8, 0).thresh(0.2, 0.6), () => 4 + mouse.x * 0.005)
+//.modulateRotate(osc(8, 0).thresh(0.2, 0.6), () => 4 + mouse.x * 0.005)
+  .out(o1)
+
+render(o0)

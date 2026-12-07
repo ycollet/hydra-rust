@@ -1,0 +1,10 @@
+src(o0).saturate(1.004)
+  .modulate(src(o0)
+            .scrollY(-0.01).color(1,0,0).saturate(0).color(0,1),-0.01)
+  .modulate(osc(Math.PI*12,0).modulate(osc(2,0),0.2)
+            .rotate(Math.PI/2).thresh(0.5,0.001)
+            .color(1,0).add(solid(1,0),-0.5),0.01)
+  .layer(osc(30,0.1,2).mult(osc(0.2,2).contrast(2))
+         .mask(shape(2,0.01).scrollY(0.5))).out()
+
+hush()

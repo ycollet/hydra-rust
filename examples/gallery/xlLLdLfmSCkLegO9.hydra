@@ -1,0 +1,10 @@
+osc(10,0.1,1)
+.blend(o0)
+.scale(2)
+.rotate(180)
+.diff(osc(45,0.05,1))
+.modulateRepeatY(osc(5,0.05,1),1,4).rotate(180)
+.modulateRepeatX(osc(5,0.05,1),1,4)
+.mask(noise(3,0.5)).blend(osc(10,0.1,1)).scale(1)
+
+.out()

@@ -1,0 +1,10 @@
+//@_sofia_mh_
+s0.initCam()
+src(s0)
+  .repeatX(2) 
+  .modulate(src(s0).scale(1.1), 0.1) 
+  .invert() 
+  .saturate(3) 
+  .colorama(0.5) 
+  .contrast(1.5) 
+  .out()

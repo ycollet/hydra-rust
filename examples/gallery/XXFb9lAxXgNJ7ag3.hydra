@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// By Greg Berger
+// insta : @uns.igned
+
+voronoi(8)
+
+	.posterize(1.21,8.2)
+	.layer(
+  		gradient(1.9).mask(shape(2).scale(1.1).scrollY(0,0.21)).modulate(src(o0).invert().scale(0.79).modulateScrollX(noise(0.02).hue(),0.37),.49), 0.8
+  ).mask(shape(4).scale(2.99))
+.out()

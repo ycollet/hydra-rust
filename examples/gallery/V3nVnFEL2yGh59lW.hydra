@@ -1,0 +1,11 @@
+//Teatro Ponchielli con immagine 2 che lo "deforma"
+
+a = "https://upload.wikimedia.org/wikipedia/commons/9/9a/Teatro_Ponchielli.jpg"
+
+
+s0.initImage(a)
+src(s0).out(o2)
+shape(6, 0.01, 0.5).out(o1)
+src(s0).modulate(shape(6, 0.01, 0.5))
+.out(o3)
+render()

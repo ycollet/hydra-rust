@@ -1,0 +1,7 @@
+
+noise(1,0.1)
+  .color(3,0,0)
+  .colorama(({time})=>Math.sin(time)*0.001)
+  .out(o0)
+
+render(o0)

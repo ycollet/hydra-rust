@@ -1,0 +1,15 @@
+
+ 
+ //Ángel Jara
+
+osc(16,0.1,1)
+.mask(shape(5))
+.modulate(noise(3))
+.kaleid(3)
+.modulateScale(osc())
+.scale(() => Math.sin(time)+0.1)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.modulate(o0)
+.out()

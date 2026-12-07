@@ -1,0 +1,17 @@
+//flashing images warning
+
+amount = .999;
+circleScale = .0005;
+
+src(o0).modulate(noise(1.5),0.005).blend(shape(100,.05).color(1,0,0)
+.scrollX (() => -mouse.x / width)
+.scrollY (() => -mouse.y / height)
+.scrollX (.5)
+.scrollY (.5))
+
+.colorama(.05)
+
+.blend(src(o0).scale(()=> Math.sin(time*.4)*.01 + 1))
+//.mult(shape(4,( width * circleScale,height* circleScale))) // can mask out if needed
+.saturate(1.01)
+.out(o0)

@@ -1,0 +1,8 @@
+//by @ritchse
+noise(5).thresh(.1).diff(osc(20,.1,.1).color(2,.5,1))
+	.modulateRotate(noise(4).modulate(o0))
+	.modulateScale(shape(16,.2,.9),-.4)
+	.diff(shape(4,.5,0).luma())
+	.layer(src(o0).luma(.45).hue(.01).mask(shape(4,.5,0).scale(1,()=>Math.sin(time))))
+	.mult(shape(4,.5,0),.6)
+	.out()

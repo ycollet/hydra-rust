@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// @naoto_hieda
+s0.initCam()
+
+osc(2, 10, 0.1)
+  .modulateKaleid(src(s0), )
+  .scale(0.4, 0.2)
+  .modulate(noise(30, 0.9))
+  .mult(solid(1, 1, 3))
+  .out(o0)
+
+
+
+

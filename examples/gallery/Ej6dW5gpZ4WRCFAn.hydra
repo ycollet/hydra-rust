@@ -1,0 +1,1 @@
+osc(10, 1, 3).rotate(0.5).repeat(5, 5).posterize(1,3).modulate(noise( scale = 10, offset = 2 )).out()

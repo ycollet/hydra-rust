@@ -1,0 +1,41 @@
+// Audio suave y estable
+a.setSmooth(0.8)
+a.setBins(4)
+
+// Iniciar cámara
+s0.initCam()
+
+// Capa base: distorsión MUY leve
+src(s0)
+  .scale(() => 1 + a.fft[0] * 0.06)      // antes 0.3 → ahora 0.06
+  .rotate(() => a.fft[1] * 0.015)       // antes 0.1 → ahora 0.015
+  .color(
+    () => 0.6 + a.fft[2] * 0.15,        // antes 0.4 → ahora 0.15
+    () => 0.3 + a.fft[1] * 0.10,        // antes 0.3 → ahora 0.10
+    () => 0.5 + a.fft[0] * 0.08         // antes 0.2 → ahora 0.08
+  )
+  .contrast(1.15)
+  .out(o0)
+
+// Modulación estilo Noise Room pero suavizada
+src(o0)
+  .modulate(
+    src(o0)
+      .diff(
+        src(o0).repeat(
+          () => [-1, 3][0] + a.fft[2] * 0.4,   // antes *2 → ahora *0.4
+          () => [-1, 3][1] + a.fft[3] * 0.4
+        )
+      )
+  , () => 0.08 + a.fft[1] * 0.12)             // antes 0.3–0.4 → ahora suave
+  .out(o1)
+
+// Flujo orgánico MUY ligero
+src(o1)
+  .diff(
+    src(o1).scale(() => 0.97 + a.fft[2] * 0.01)  // antes .05 → ahora .01
+  )
+  .out(o2)
+
+// Render final
+render(o2)

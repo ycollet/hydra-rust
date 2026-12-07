@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(9,7).mask(voronoi(8,0.9,0.9)).color(10,8,6).out()

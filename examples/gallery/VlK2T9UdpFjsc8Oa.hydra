@@ -1,0 +1,10 @@
+//Rectangle shade switch
+//@HirotoshiUchida
+a=-6.5
+b=6.5
+c=-1/2
+d=1/4
+rect=4
+off=0
+on=1
+solid(off,off,off).layer(shape(rect,[on,off].smooth(),[on,off].reverse().smooth()).luma()).modulate(solid([a,a,b,b].smooth(),[a,b,a,b].smooth(),[on,off].smooth())).add(shape(rect,[on,off].reverse().smooth(),[on,off].smooth()).color(c,c,c).blend(src(o0).modulate(solid([a-d,a-d,b-d,b-d].smooth(),[a-d,b-d,a-d,b-d].smooth(),[on,off].reverse().smooth())))).out()

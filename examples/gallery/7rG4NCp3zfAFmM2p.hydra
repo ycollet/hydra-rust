@@ -1,0 +1,11 @@
+(async() => {
+    //Flor de Fuego
+//https://flordefuego.github.io/
+osc(30,0.01,1)
+.mult(osc(20,-0.1,1).modulate(noise(3,1)).rotate(0.7))
+.posterize([5,10,7].fast(0.8
+                       ).smooth(10
+                              ))
+.modulateRotate(o0,()=>mouse.x*0.003)
+.out()
+})().catch(err=>log(err.message,"log-error"))

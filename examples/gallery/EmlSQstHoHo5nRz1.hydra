@@ -1,0 +1,29 @@
+setFunction({ name: 'clampColor', type: 'color', inputs: [{ name: 'rb', type: 'float', default: 0.0 }, { name: 'gb', type: 'float', default: 0.0 },{ name: 'bb', type: 'float', default: 0.1 }, { name: 'rt', type: 'float', default: 1.0 },{ name: 'gt', type: 'float', default: 0.5 }, { name: 'bt', type: 'float', default: 1.0 }],glsl: `vec4 c2 = vec4(_c0); c2.r = clamp(c2.r, rb, rt); c2.g = clamp(c2.g, gb, gt); c2.b = clamp(c2.b, bb, bt); return vec4(c2.rgba);`})
+
+ar = window.innerHeight / window.innerWidth
+
+shape(100,0.015,1)
+  .repeat(10,8)
+  .scrollX(0,0.2)
+  .scrollY([0.1,0].ease('sin').fast(0.75))
+  .out(o1)
+
+shape(100,0.025,1)
+  .repeat(8,10)
+  .scrollY([0,0.2].ease('sin'))
+  .add(o1)
+  .out(o2)
+
+osc(60,0,0.5)
+  .hue(-0.128)
+  .rotate(Math.PI/2)
+  .modulateRotate(src(o2))
+  .mult(src(o2).thresh(0.4))
+  .modulateScale(noise(),0.05)
+  .scale(1,ar)
+  .clampColor(.1,0,.05, .8,1,.7)
+  .out(o0)
+
+
+render(o0)
+

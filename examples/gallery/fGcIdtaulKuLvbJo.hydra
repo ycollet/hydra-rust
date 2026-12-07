@@ -1,0 +1,7 @@
+voronoi(500,1)
+  .color(0,0,1)
+  .modulate(gradient(1,1,1))
+	.blend(
+		osc(10000).color(0,0.4,0.5)
+			.modulate(noise(10000)))
+  .out()

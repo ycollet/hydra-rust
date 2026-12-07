@@ -1,0 +1,33 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+p1 = new P5() //se puede comentar para que no se sigan generando canvas arriba del otro
+ 
+p1.frameRate(5);
+
+textArray= ["hello","world","mundo"]
+textFontArray= ['monospace']
+p1.draw = () =>{
+p1.fill(p1.random(255),p1.random(255),p1.random(255));
+p1.textSize(180);
+p1.stroke('black')
+p1.strokeWeight(10)
+index = Math.floor(0.5*time%textFontArray.length)
+p1.textFont(textFontArray[index]);
+index = Math.floor(0.5*time%textArray.length)
+p1.text(textArray[index], p1.mouseX, p1.mouseY);
+}
+p1.clear()
+
+p1.hide()
+
+s0.init({src:p1.canvas})
+
+
+osc(70, 0.01, 1.1)
+	.kaleid(5)
+	.color(0.3,0.91,0.39)
+	.rotate(0, 0.1)
+	.modulate(o0, () => mouse.x * 0.0003)
+	.scale(1.01)
+.layer(src(s0).add(src(o0).scrollY(-0.001).scale(0.99),0.9)).out()

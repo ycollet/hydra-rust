@@ -1,0 +1,6 @@
+osc(500, 0.01)
+	.thresh(.95, 1)
+	.colorama(() => time / 1000)
+	.modulateRotate(osc(2, .05), 3.855)
+	.modulateScale(osc(4.005, 0.184), 3)
+	.out();

@@ -1,0 +1,12 @@
+// Sumet
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+osc(0.5,17.25).mult(shape(333,08.09).rotate(1662.5))
+  .diff(gradient(6))
+  .add(shape(221,288).color(0, 2, 12).blend(gradient(61)))
+  .modulate(noise()
+            .modulate(noise().scrollY(1,0.0625)))
+  .blend(o0).pixelate(9)
+  .color(0,-3.5,-2.75)
+  .out()

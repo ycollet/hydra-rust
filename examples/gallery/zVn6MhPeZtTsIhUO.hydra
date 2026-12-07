@@ -1,0 +1,5 @@
+
+
+// Shihpin Lin    Shimoyamaguchi, Japan   February 13,　2020  
+
+shape(4, 0.6, [0.26,0.34,0.41,0.34]).modulateRepeat(noise(0.22,1), 10, 10).colorama(19).out();

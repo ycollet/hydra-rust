@@ -1,0 +1,21 @@
+s0.initCam(1)
+
+src(s0)
+  .color(6,10,6)
+  .invert(20)
+
+.pixelate(100,150)
+.mask(osc(15,1,10))
+.repeatX(1,0.0)
+.rotate(100)
+
+  .out(o0)
+
+noise(10,0.5,0.5)
+.color(1,2000,5)
+.modulateScale(osc(5,-0.5,1))
+.diff(osc(200,0.5,1))
+.invert()
+.rotate(150)
+  .out(o0)
+

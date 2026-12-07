@@ -1,0 +1,21 @@
+//@dnlsmm
+
+A = window.innerHeight/window.innerWidth
+
+
+shape(4,.8).scale(1,A,1)
+.diff(shape(4,.7).scale(1,A,1))
+.repeat(5,5).scrollY(0,-.01)
+//
+.add(shape(4,.8).scale(1,A,1)
+.diff(shape(4,.7).scale(1,A,1))
+.repeat(5,5).scrollX(.1).scrollY(.1,.01))
+//
+ .blend(src(o0).scale(.59))
+.thresh([.22,.5,.5,.5,.5,.5].smooth(.4))
+.blend(src(o0).scale(.99))
+ .modulateScale(src(o0).scale(.1),.5)
+.modulateScale(shape(4).scale(2,A,1))
+.out()
+
+//hush()

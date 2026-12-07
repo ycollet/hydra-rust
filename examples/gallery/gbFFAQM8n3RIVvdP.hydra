@@ -1,0 +1,12 @@
+(async() => {
+    
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+//shape (8,.1,()=> Math.sin(time)*8).out() 
+shape (()=> Math.sin(time)*8,()=> Math.sin(time),1)
+  .color(0.5,1,0)
+.diff(shape (8,2,()=> Math.sin(time)*5))
+.diff(o0)
+  .out() 
+//shape (()=> Math.sin(time)*10,.5,c),diff (O0).out()
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,5 @@
+(async() => {
+    
+ 
+voronoi(350,0.15)
+})().catch(err=>log(err.message,"log-error"))

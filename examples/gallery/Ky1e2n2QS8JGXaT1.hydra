@@ -1,0 +1,28 @@
+// Jackie Li. 
+a.setBins(4);
+s0.initCam();
+shape(7).rotate(() => time).mult(noise(10,0.1)).thresh(0.2, 0.04)
+	.out(o1);
+voronoi(() => 3 + a.fft[1] * 0.5)
+	.colorama(amount = () => time * 0.001)
+	.modulateRepeat(osc(20), 5, 5, 0, 0)
+	.kaleid(6)
+	.modulate(src(o0), () => a.fft[1] * 0.1)
+	.modulate(osc(25, 0.1, 0.5)
+		.kaleid(50)
+		.scale(({
+			time
+		}) => Math.sin(time * 0.1) * 0.5 + 1))
+	.blend(src(o1), 0.5)
+	.out(o0);
+// * Math.sin(a.fft[1] * 0.1))
+// .modulate(noise(0.6,a.fft[4])),0.1)
+// audio reactivity smoothness from 0 to 1, uses linear interpolation
+a.setSmooth(0.67);
+// loudness upper limit (maps to 0)
+a.setScale(7.981);
+// loudness from which to start listening to (maps to 0)
+a.setCutoff(0.1);
+// show what hydra's listening to
+a.show();
+// a.hide()

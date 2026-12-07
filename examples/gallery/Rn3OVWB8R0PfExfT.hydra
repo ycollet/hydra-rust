@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//by bikemule
+ 
+osc(60,-0.015,0.3)
+  .diff(osc(60,0.08).rotate(Math.PI/2))
+  .diff(gradient(0.25).scrollX(0,0.1))
+  .modulateScale(o0, .2)
+    .kaleid(4).modulateRotate(osc(10))
+  .out(o0)
+

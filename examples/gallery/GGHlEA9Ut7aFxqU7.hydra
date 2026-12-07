@@ -1,0 +1,11 @@
+await loadScript("https://hydra-extensions.glitch.me/hydra-arrays.js")
+sz = 0.01
+scl = 0.2 / sz
+scrl_rng_x = sz * 4
+scrl_rng_y = sz * 2
+a_spd = 0.3
+  	shape(64, sz, 0)
+  			.scrollX(Array.random(10, -scrl_rng_x, scrl_rng).smooth().fast(a_spd))
+  			.scrollY(Array.random(11, -scrl_rng_y, scrl_rng).smooth().fast(a_spd))
+	.scale(scale,window.innerHeight/window.innerWidth).out()
+speed = 1

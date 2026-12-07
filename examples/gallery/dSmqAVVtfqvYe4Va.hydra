@@ -1,0 +1,58 @@
+//summer.solstice.byPRIMO:-)
+//put.music.you.like.ON
+
+
+var summer = osc(107,0,() => (a.fft[0]*2)).rotate(0, -0.08).modulateRotate(noise(7,1),() => (a.fft[0]*2)).kaleid(11).colorama(0.5)
+
+p5 = new P5({mode: 'WEBGL'})
+p5.hide()
+s0.init({ src: p5.canvas } )
+src(s0).add(summer).diff(o1).out(o0)
+p5.draw = () => {
+  p5.background(0, 0, 0, 0);
+  p5.rotateX(time * 0.3);
+  p5.rotateY(time * 0.3);
+p5.beginShape();
+p5.vertex(100,10,0);
+p5.vertex(110,20,0);
+p5.vertex(160,30,50);
+p5.vertex(110,40,0);
+p5.vertex(145,70,25);
+p5.vertex(100,50,0);
+p5.vertex(55,70,25);
+p5.vertex(90,40,0);
+p5.vertex(40,30,50);
+p5.vertex(90,20,0);
+p5.fill(6,254,246);
+p5.noStroke();
+p5.endShape();
+}
+await loadScript("https://threejs.org/build/three.js")
+// escena
+scene = new THREE.Scene()
+// camara
+camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000)
+// render
+renderer = new THREE.WebGLRenderer()
+renderer.setSize(width, height)
+// geometria
+geometry = new THREE.TorusGeometry()
+// material
+material = new THREE.MeshBasicMaterial({color: 0x00ff00, wireframe: true})
+torus = new THREE.Mesh(geometry, material);
+scene.add(torus)
+camera.position.z = 1.2
+
+// 'update' is a reserved function that will be run every time the main hydra rendering context is updated
+update = () => {
+  torus.rotation.x += 0.02;
+  torus.rotation.y += 0.02;
+  renderer.render( scene, camera );
+}
+
+s1.init({ src: renderer.domElement })
+
+src(s1).out(o1)
+
+
+render(o0)

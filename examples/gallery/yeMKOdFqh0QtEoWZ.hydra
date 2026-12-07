@@ -1,0 +1,5 @@
+//Eduardo Ruiz @azero.inoxidable
+noise(2,0.001,2).kaleid(1).color(9,0.39,3)
+.modulateRotate(osc(6,0.2).kaleid(3)).posterize(111)
+.diff(noise(1,0.0001,0.9).modulateKaleid(osc(1,4).modulateRotate(osc(1,111))))
+.out()

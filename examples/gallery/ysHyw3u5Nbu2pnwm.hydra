@@ -1,0 +1,4 @@
+osc (30,0.1,4)
+.mult(osc(20,-0.1,1).modulate(noise(3,1)) .rotate (0.7) .color (2,3,4))
+.posterize( [2,8,3])
+  .out(o0)

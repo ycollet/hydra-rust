@@ -1,0 +1,11 @@
+
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initVideo("https://media.giphy.com/media/CgdPqjIAAWoQCCmFCp/giphy.mp4")
+src(s0).kaleid(5).saturate( amount = 5 ).luma( threshold = 0.5, tolerance = 0.1 ).rotate(0.5,1).out(o0)
+s1.initVideo("https://media.giphy.com/media/kOgXnwPMRqR4mKku31/giphy.mp4")
+src(s1).blend(o0).rotate(0.1,0.2).out(o1)
+render(o1)
+s2.initVideo("https://media.giphy.com/media/cl5Dc82qBcDlu/giphy.mp4")
+src(s2).blend(o1).out(o2)
+render(o2)

@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+function translate(pos){
+  if(pos==="x"){
+    return "st.x";
+  }else if(pos==="y"){
+    return "st.y";
+  };
+}
+var fade=function(axis){
+  if(axis==="vertical"){
+    return shape(4).scale(translate("x")).scrollX(()=>(time/10)).add(src(o0).scrollX(()=>(time/-10)),1/2);
+  } else if(axis==="horizontal"){
+    return shape(4).scale(translate("y")).scrollY(()=>(time/10)).add(src(o0).scrollY(()=>(time/-10)),1/2);
+  };
+}
+fade("vertical").out()

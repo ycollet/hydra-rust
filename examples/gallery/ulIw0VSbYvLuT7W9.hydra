@@ -1,0 +1,15 @@
+
+//ferdoropeza
+//by Daniel Oropeza
+
+src(o0)
+  .layer(
+    osc(20, 0.1, 1.2)
+      .kaleid(3)
+      .saturate(1.01)
+      .colorama(0.003)
+      .scale([1.01,0.9].smooth(1))
+      .modulate(shape(3, 0.4).rotate(() => time))
+  )
+  .modulate(o0)
+  .out();

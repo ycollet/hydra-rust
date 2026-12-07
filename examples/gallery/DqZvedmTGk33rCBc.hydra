@@ -1,0 +1,10 @@
+var k = 6
+var d = Math.PI/2/k+.25
+osc(2,0.1,1.5).modulate(
+  shape(6,0,2).color(6,6).sub(gradient()),1)
+  .mult(shape(2,d,0.02).scrollY(d/2).rotate(Math.atan2(d,1))
+  .scrollY(-d/2-.5)
+  .kaleid(k))
+  .modulateRotate(shape(6,0,2),3)
+  .scale(1,height/width)
+  .out()

@@ -1,0 +1,36 @@
+var x = () => Math. cos(1/2*time)
+var y = () => 10
+noise(x)
+.colorama(10)
+.luma()
+.layer(osc(10, 0.5, 2)
+.rotate(2)
+.luma(0.8, 8))
+.layer(osc(5, 0.5, 2)
+.modulate(noise(2,3))
+.rotate(1,0.1)
+.luma(0.8, 8))
+.out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

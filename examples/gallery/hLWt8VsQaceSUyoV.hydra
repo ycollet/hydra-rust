@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+osc(10,12,1).rotate(14,0.3).diff(voronoi (5,4,1)).kaleid ([1,2,3,5,5].fast(10)).diff(shape(3,0,0.2))
+ 
+  .out()
+

@@ -1,0 +1,27 @@
+// Perpetual elevator buttons modified by pixels
+// By Khoparzi, mod by @un1crom
+// http://khoparzi.com + https://www.worksonbecoming.com
+
+src(shape(3).add(osc(1,0.5,1), 1).add(o1, () => (Math.sin(time/4) * 0.7 + 0.1)).scale(()=>Math.sin(time / 16)).rotate(0, -0.1)).rotate(0,0.1).out(o0)
+
+p1= new P5()
+p1.draw = () =>{
+p1.clear();
+p1.textSize(100);
+p1.textFont('impact')
+p1.stroke(0);
+p1.strokeWeight(5);  
+p1.fill(255);
+p1.text('does writing have a future?',p1.displayWidth/4,p1.displayHeight/3);
+  p1.textSize(500);
+  p1.text('V. Flusser asks.' ,p1.displayWidth/2,p1.displayHeight/2);
+}
+p1.hide();
+s0.init({src:p1.canvas})
+
+s1.initCam(0)
+src(o0).add(osc(1,0.5,1), 1).scale(()=>Math.sin(time / 16)).rotate(0, -0.1).blend(solid(1),0.001).modulate(gradient(2),0.01).scrollY(-0.001).layer(src(s1).mult(osc(10,0.1,10))).layer(src(s1)).out(o2)
+
+noise().mult(osc(10,0.25,1)).scrollY(1,0.25).pixelate([100,40,20,70].fast(0.25)).modulateRotate(src(s1).blend(osc(time, 0.5, 5)).rotate(({time}) => time % 360).add(o2).rotate(({time}) => time % 360).diff(o1),0.125).diff(src(o0).rotate([-0.05,0.05].fast(0.125))).out(o3)
+
+render(o3)

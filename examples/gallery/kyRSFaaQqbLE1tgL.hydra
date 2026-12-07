@@ -1,0 +1,6 @@
+
+
+//by katherine del cole avantgard:que tenga buen dia persona desconocidaa
+osc(20,0.1,1.2)
+.rotate(20,0.9)
+.out()

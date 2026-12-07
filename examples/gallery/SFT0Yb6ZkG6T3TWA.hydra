@@ -1,0 +1,9 @@
+await loadScript('https://cdn.jsdelivr.net/npm/hydra-midi@latest/dist/index.js');
+await midi.start({
+	channel: '*',
+	input: '*'
+});
+midi.show();
+await loadScript("https://nodegl.glitch.me/function-list.js");
+solid().add(zebra(src(o1), cc(0),cc(1), Math.sin, 0.1)).sub(gradient(cc(2)).colorama("atan(sin(st.y),cos(st.x))*2.0").blend(rainbow(3))).out();
+form(4,2,0,1,15,1/8,0).repeat(cc(3),cc(4)).diff(pad(10,o1,4,0,1,.99)).out(o1);

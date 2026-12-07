@@ -1,0 +1,121 @@
+
+hush()
+
+var cv = document.createElement("canvas")
+cv.width = 1280
+cv.height = 720
+var ctx = cv.getContext("2d")
+
+var creatures = []
+var threshold = 0.025
+var lastClap = 0
+var ready = true
+var level = 0
+var status = "Waiting for microphone"
+
+var ac = new AudioContext()
+var analyser = ac.createAnalyser()
+analyser.fftSize = 1024
+
+var samples = new Float32Array(1024)
+
+navigator.mediaDevices.getUserMedia({
+  audio: {
+    echoCancellation: false,
+    noiseSuppression: false,
+    autoGainControl: false
+  }
+}).then(stream => {
+  ac.createMediaStreamSource(stream)
+    .connect(analyser)
+  ac.resume()
+  status = "Microphone OK"
+}).catch(err => {
+  status = "Microphone ERROR"
+})
+
+// 拍手で生命体を追加
+var spawn = () => {
+  creatures.push({
+    x: 80+Math.random()*1120,
+    y: 100+Math.random()*540,
+    r: 20+Math.random()*40,
+    hue: Math.random()*360,
+    phase: Math.random()*6.28,
+    petals: 3+Math.floor(Math.random()*8)
+  })
+}
+
+s0.init({src: cv})
+
+update = () => {
+  analyser.getFloatTimeDomainData(samples)
+
+  level = 0
+  for(var i=0; i<samples.length; i++){
+    level = Math.max(level, Math.abs(samples[i]))
+  }
+
+  var now = performance.now()
+
+  if(level > threshold &&
+     ready && now-lastClap > 250){
+    spawn()
+    lastClap = now
+    ready = false
+  }
+
+  if(level < threshold*0.6){
+    ready = true
+  }
+
+  ctx.fillStyle = "#000000"
+  ctx.fillRect(0,0,1280,720)
+
+  creatures.forEach(c => {
+    c.phase += 0.03
+
+    ctx.beginPath()
+
+    for(var i=0; i<=120; i++){
+      var t = i/120*Math.PI*2
+      var r = c.r*(1+0.4*Math.sin(
+        t*c.petals+c.phase
+      ))
+
+      var x = c.x+Math.cos(t)*r
+      var y = c.y+Math.sin(t)*r
+
+      if(i===0) ctx.moveTo(x,y)
+      else ctx.lineTo(x,y)
+    }
+
+    ctx.closePath()
+    ctx.strokeStyle = `hsl(${c.hue},100%,65%)`
+    ctx.shadowColor = ctx.strokeStyle
+    ctx.shadowBlur = 20
+    ctx.lineWidth = 3
+    ctx.stroke()
+    ctx.shadowBlur = 0
+  })
+
+  // マイク入力の確認
+  ctx.fillStyle = "#333333"
+  ctx.fillRect(20,70,300,12)
+
+  ctx.fillStyle = level > threshold
+    ? "#ff3355" : "#33ff99"
+
+  ctx.fillRect(20,70,
+    Math.min(300,level*1500),12)
+
+  // 検出回数
+  ctx.fillStyle = "white"
+  ctx.font = "20px monospace"
+  ctx.fillText(status,20,25)
+  ctx.fillText("COUNT: "+creatures.length,20,50)
+  ctx.fillText("LEVEL: "+level.toFixed(4),20,110)
+}
+
+src(s0).out(o0)
+render(o0)

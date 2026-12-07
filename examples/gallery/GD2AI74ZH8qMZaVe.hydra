@@ -1,0 +1,25 @@
+ // Ángel Jara
+ p5 = new P5()
+p5.hide()
+  p5.posX = p5.width/2;
+  p5.posY = p5.height/2; 
+  p5.veloX= 1;
+  p5.veloY= 3;
+  p5.tamano = 30;
+p5.contador = 0;
+s0.init({src:p5.canvas})
+solid(0).blend(src(s0).color(1, 0, 1).colorama(2)).modulate(osc(107, 0, 0.7).rotate(0, -0.08),0.02).blend(src(o0).scale(1.5)).add(s0).modulateScale(o0).out()
+p5.draw =() => {
+  p5.contador+=0.01;
+  p5.background(0);
+  p5.fill(125);
+    p5.posX+=  p5.veloX;
+    p5.posY+=  p5.veloY;
+    p5.ellipse(  p5.posX,  p5.posY,  p5.tamano+(p5.sin(p5.contador)*500),  p5.tamano+(p5.sin(p5.contador)*500));
+    if(  p5.posX >   p5.width ||   p5.posX < 0){
+      p5.veloX = -  p5.veloX;    
+  }  
+    if(  p5.posY >   p5.height ||   p5.posY < 0){
+      p5.veloY = -  p5.veloY;    
+  }
+}

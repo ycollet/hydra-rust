@@ -1,0 +1,7 @@
+solid(0,0,0).layer(
+  osc(800).sub(
+  osc(799).modulateScale(osc(10),.1).modulateRotate(osc(18).brightness(-.5),.014))
+  .luma(0,0)
+  .mult(osc(30,0,1.5))
+)
+  .out()

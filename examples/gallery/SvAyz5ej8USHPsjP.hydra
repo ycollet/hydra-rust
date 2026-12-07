@@ -1,0 +1,12 @@
+//Apocalypse
+//JYC
+
+voronoi(1, 0.5, 0.2)
+  .invert(3)
+  .colorama(3)
+  .modulate(o0)
+  .modulate(osc(3, 2, 2))
+  .blend(o0)
+  .modulate(noise(10, 3).luma(0.5))
+  .luma(0.5)
+  .out(o0);

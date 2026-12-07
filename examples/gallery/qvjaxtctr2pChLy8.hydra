@@ -1,0 +1,6 @@
+noise(innerWidth,.02)
+  	.modulateScrollY(noise(innerHeight,.03))
+	.brightness(.5)
+	.out(o1)
+
+render(o1)

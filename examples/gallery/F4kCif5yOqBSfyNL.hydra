@@ -1,0 +1,25 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-fractals.js")
+//await loadScript("https://hyper-hydra.glitch.me/hydra-outputs.js")
+
+//oS.setLinear()
+
+src(o0)
+	.scale(.75)
+	.add(noise(2,1),.4)
+	.invert()
+	.inversion()
+	.mirrorX2()
+	.blend(o0,.3)     
+	.out()
+
+// Ajout d'effets supplémentaires pour enrichir le rendu VJ
+debugger
+src(o0)
+	.rotate(()=>time%360, 0.1)
+	.scrollX(0.01, 0.02)
+	.layer(osc(10, 0.1, 0.8).kaleid(5).mask(shape(4, 0.5, 0.05)))
+	.modulate(noise(3, 0.5), 0.2)
+	.blend(o1, 0.2)
+	.out(o1)
+
+render(o1)

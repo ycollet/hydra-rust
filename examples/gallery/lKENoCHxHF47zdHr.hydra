@@ -1,0 +1,1 @@
+noise(22.2, 0.2).modulate(o0).blend(o0, 0.9).out(o0)

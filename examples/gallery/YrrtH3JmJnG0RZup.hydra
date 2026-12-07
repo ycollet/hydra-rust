@@ -1,0 +1,5 @@
+
+ 
+s0.initCam()
+
+src(s0).saturate(2).contrast(4).scale(0.9,0.5).mask(shape(50,14)).scrollY(1).modulate(o0, ()=>Math.sin(time/2)*0.1).out()

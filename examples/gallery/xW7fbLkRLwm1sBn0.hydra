@@ -1,0 +1,19 @@
+// random trypophobia - changes everytime you load it!
+// by Ritchse
+// instagram.com/ritchse
+function r(min = 0.046, max = 0.065) {
+	return Math.random() * (max - min) + min;
+}
+solid(1, 1, 3.096)
+	.diff(shape([0.744, 4, 1.225, 12.99].smooth()
+			.fast(0.555), r(0.756, 0.93), 0.146)
+		.repeat(21.053, 10))
+	.modulateScale(osc(8)
+		.rotate(r(-0.243, 0.983)), 0.38)
+	.add(src(o0)
+		.scale(1.372)
+		.rotate(0.027 * Math.round(r(-2, 1.076)))
+		.color(r(), r(), r())
+		.modulateRotate(o0, r(0, 0.336))
+		.brightness(0.129), 0.597)
+	.out();

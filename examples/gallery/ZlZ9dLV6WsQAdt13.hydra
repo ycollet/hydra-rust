@@ -1,0 +1,17 @@
+// By @whereischappie
+// https://whereischappie.com/
+
+
+src(o0)
+  .scale(1,1.1,1.1)
+.blend(
+shape(99,0.5,0.2)
+  .add(noise(999,0.5),0.1)
+  .mult(noise(3,0.5).invert(1))
+  .mult(osc(10,-0.1,1).kaleid(991))
+  .scale(1,9/16)
+  .scrollX([0.1,-0.1].fast(0.25).smooth())
+  .scrollY([0.1,-0.1].fast(0.48).smooth())
+  .modulateScale(noise(3,0.5),0.1)
+  ,0.25)
+  .out()

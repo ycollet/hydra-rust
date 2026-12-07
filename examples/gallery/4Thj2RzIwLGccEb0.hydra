@@ -1,0 +1,11 @@
+shape(5, 0.5).kaleid(3).blend(osc().color(1, 0, 10)).invert()
+  .repeat(20, 20)
+  	.modulate(noise(5,0.25))
+  .diff(
+	osc(20, -0.5, 0.5).rotate(1.6)
+    .add(voronoi(100, 1)).color(1.1, 0.5, 2)
+  )
+  .rotate(0.5)
+  .kaleid(1).rotate(-1.6)
+  	.modulate(noise(1,0.25))
+  .out()

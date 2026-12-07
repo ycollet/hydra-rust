@@ -1,0 +1,31 @@
+ar = window.innerHeight / window.innerWidth
+osc(10)
+  .luma(0.2,0.3)
+  .color(.5,0,0)
+  .blend(o0)
+  .scale(0.5)
+  .out(o0)
+
+osc(50)
+  .color(1,1,1)
+  .out(o1)
+
+src(o0)
+.add(  src(o1).color(0,0,1), [0.75,0].ease())
+.modulate(noise(10))
+.modulateRotate(o1,[0.25,1].ease('sin'))
+.kaleid([1.5,2,1])
+.rotate([Math.PI/6,-Math.PI/4])
+.scale( 1, ar )
+.out(o2)
+
+render(o2)
+
+
+
+
+
+
+
+
+

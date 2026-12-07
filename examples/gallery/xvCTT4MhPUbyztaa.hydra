@@ -1,0 +1,37 @@
+let freq = 3;
+
+var magni0 = 2;
+
+var magni1 = 3;
+
+const init = [{
+	type: "float",
+	name: "init0",
+	default: 60
+}, {
+	type: "float",
+	name: "init1",
+	default: 1
+}];
+
+effect = () => osc(() => (a.fft[freq] * magni0 + init[0].default), 1 / 8)
+	.contrast(() => (a.fft[freq] * magni1 + init[1].default));
+
+function synth() {
+	return shape(2, .001)
+		.modulate(solid()
+			.add(effect()));
+}
+
+var delta = function(x, y) {
+	return gradient(x)
+		.diff(solid("st.x", "st.y", () => Math.sin(time * y)));
+}
+
+synth()
+	.mult(osc(60, 1 / 8, 300)
+		.diff(delta(1 / 2, 1))
+		.scale(1 / 10)
+		.invert())
+	.blend(o0, 9 / 10)
+	.out();

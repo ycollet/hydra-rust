@@ -1,0 +1,8 @@
+// Base moving lines
+osc(10, 0, 1)               // Line pattern
+  .modulate(osc(5, 0.2), 0.2) // Subtle wave modulation
+  .rotate(() => Math.sin(time) * 0.5) // Slowly rotating
+  .repeatX(2, -1)            // Mirror along X
+  .repeatY(2, -1)            // Mirror along Y
+  .color(0.8, 0.2, 0.5)      // Color tint
+  .out(o0)

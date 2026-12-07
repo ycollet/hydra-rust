@@ -1,0 +1,12 @@
+(async() => {//Pools
+//by gools
+//gools.art.br
+
+
+voronoi(4,0.1,0)	
+	.modulate(voronoi(15,0.2,0).rotate(0.25,0), 0.2)
+	.mask(voronoi(15,0.2,0).rotate(0.01).scale(1.01))
+	//.rotate(0.01,0.1)
+	.modulate(voronoi(5,0.03,0.5),1,4,0.8)
+	.thresh(0.4,0)
+  	.out()})()

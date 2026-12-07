@@ -1,0 +1,11 @@
+
+
+
+
+
+solid(0,0.9,60).layer(osc(50,0).thresh(0.4).luma()
+.color(0,36,20)).layer(osc(30,0).thresh(0.5).luma()
+.modulate(osc(9,1).rotate(1),0.3))
+.modulate(noise(),0.05)
+
+.out()

@@ -1,0 +1,10 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+hydraText.font = "serif"
+hydraText.lineWidth = "2%"
+str = " desp3rtame! volve hacia mi "
+solid(1,.2,80)
+	.mult(src(o0).scale(1.02).colorama(3,.02))
+	.layer(text(str))
+	.sub(strokeText(str).modulateKaleid(noise(1,1), 5.4))
+	.out()

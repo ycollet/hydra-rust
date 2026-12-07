@@ -1,0 +1,11 @@
+osc().rotate(48)
+  .scale(4.9)
+.modulate(noise(8))
+.repeat(2)
+.scrollX(time*1089)
+.diff(o0)
+
+.scale(1.01)
+.colorama()
+
+  .out()

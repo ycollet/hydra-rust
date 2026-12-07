@@ -1,0 +1,12 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initVideo("https://media.giphy.com/media/l2SpUEcP2G3VAgBW0/giphy.mp4")
+ 
+ 
+
+src(s0)
+.mult(gradient([1,2,4]))
+.repeat(3.0, 3.0, 0.0, 0.0)
+
+.out()

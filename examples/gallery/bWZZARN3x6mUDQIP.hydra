@@ -1,0 +1,12 @@
+//Empty symbol
+//instagram.com/kardaver
+
+shape(40)
+//.scale(()=>Math.cos(time))
+.diff(shape(40).scale(1.2))//.scale(()=>Math.sin(time)))
+.add(shape(2,.06).scale(.4).rotate(-.5).mask(shape(4).scale(1.4)))
+//.scale([1,2].smooth())
+//.kaleid(2)
+.scale(1.5)
+.invert()
+.out()

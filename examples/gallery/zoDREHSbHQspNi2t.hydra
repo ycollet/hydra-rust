@@ -1,0 +1,47 @@
+a.show()
+a.setBins(6)
+a.setSmooth(0.80)  // higher smooth = slower response = less flicker
+a.setScale(300)    // slightly reduced sensitivity
+a.setCutoff(3)  // ignore very soft input
+
+osc(30, 0.9, 2)
+  .modulate(
+    osc(10, -0.8, 100)
+      .rotate(() => 20 + a.fft[0] * 30) // less rotation range
+  )
+  .mult(
+    osc(20, -0.1, 2)
+      .pixelate(10000, 1)
+      .scale(() => 0.5 + a.fft[0] * 9) // smaller scale impact
+  )
+  .color(
+    () => 0 + a.fft[0] * 1,       // subtler color change
+    () => a.fft[2] * 3,
+    () => 0.80 + a.fft[0] * 2
+  )
+  .modulate(
+    osc(1, -0.1)
+      .rotate(() => 1 + a.fft[0] * 9)
+  )
+  .blend(
+    osc(2, -0.3, 6)
+      .color(() => 1 - a.fft[0], 0.4, 5)
+      .rotate(() => a.fft[0] * 2)
+      .modulate(noise(() => 2 + a.fft[0] * 2), 8),
+    0.4 )
+  .mult(
+    shape(6.9, () => 0.2 + a.fft[0] * 0.8, 11) // triangle
+      .luma(() => 0.8 + a.fft[0] * 2)
+      .repeatX(7.0)
+      .repeatY(7)
+      .colorama(() => 4 + a.fft[0] * 10)
+  )
+  .add(
+    osc(9, 3.2, 1.1)
+      .color(() =>  1+ a.fft[3] * 2, 1, 2)
+      .scrollX(() => a.fft[0] * 0.05)
+      .scrollY(() => a.fft[5] * 0.4)
+      .contrast(() => 1 + a.fft[0] * 2),
+    0.90
+  )
+  .out()

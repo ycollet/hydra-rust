@@ -1,0 +1,10 @@
+
+noise(14,0).thresh(-0.1,0)
+  .modulatePixelate(
+  noise(12,0).thresh(0,0.1).pixelate(64,64),64,8)
+  .add(noise(14,0).thresh(-0.6,0)
+    .modulatePixelate(
+    noise(12,0).thresh(0,0.1).pixelate(64,64),64,8)
+    .invert()
+    .mult(osc(13,0).rotate(Math.PI/2).add(noise(999,0)))
+  ).mask(shape(4,1,0)).scale(1,9/16).out()

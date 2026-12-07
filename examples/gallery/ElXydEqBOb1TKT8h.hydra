@@ -1,0 +1,10 @@
+
+ 
+ // HOLX MUNDX @TERCER.MUNDISTX//
+// #1nxv82x2x X ALL EYES ON ME//
+
+speed = 12
+shape (sides = 1, radius = 12, smoothing = 0.09).scroll (1,1)
+  .mult(noise(11,11,11))
+  .modulateRepeat(voronoi(12), 0.3, 3, 3, 3).layer(shape(21).color(12,12,12,()=>Math.sin(time*121))).out(o0)
+

@@ -1,0 +1,15 @@
+(async() => {
+    (async() => {
+    
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+noise(100000,0.1)
+.color(9,1,5,5)
+.hue(0.9)
+.rotate(0.1,0.01)
+.mult(noise(1,0.01,1),1)
+.diff(noise(1,0.01,1),1)
+.out()
+})().catch(err=>log(err.message,"log-error"))
+})().catch(err=>log(err.message,"log-error"))

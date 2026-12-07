@@ -1,0 +1,2 @@
+//Hirotoshi Uchida
+voronoi().modulatePixelate(osc(Math.pow(Math.E,Math.PI^Math.LN10))).out()

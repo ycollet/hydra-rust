@@ -1,0 +1,12 @@
+//_luiszayas
+// viento de arena
+// 20201111
+
+osc(33, 0.1, 1)
+  .colorama(-0.1)
+  .modulate(src(o0).add(noise(0.2,0.1)))
+  .modulate(src(o0).add(noise(0.4,0.2)))
+  .modulate(src(o0).add(noise(0.6,0.3)))
+  .modulate(src(o0).add(noise(0.8,0.4)))
+  .blend(o0)
+  .out(o0);

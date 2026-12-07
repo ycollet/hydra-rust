@@ -1,0 +1,62 @@
+//////////OBLIGATORIO PROGRAMACiÓN INTERACTIVA AUDIOVISUAL
+// ///MARTINA QUEIROLO 268119
+// /////EJERCICIO 3, CÓDIGO 1
+
+// Iniciar la cámara
+s0.initCam();
+// Capa base con efectos 
+src(s0)
+	.pixelate(755.704, 500)
+	.posterize(5)
+	.modulate(osc(3.651, 0.103, 1.236)
+		.rotate(0.3), 0.189)
+	.colorama(0.229)
+	.blend(o0, 0.8)
+	.saturate(3.269)
+	.contrast(0.257)
+	.layer(src(o0)
+		.mask(shape(0.511, 2)
+			.scale(0.01, 0.482)
+			.scrollX(0.04))
+		.scrollX(0.002))
+	.modulate(o0, 0.002)
+	.out(o0);
+// Segunda capa procesada para multiplicar
+src(s0)
+	.contrast(0.918)
+	.brightness(-0.039)
+	.thresh(0.2)
+	.pixelate(227.545, 180.764)
+	.out(o1);
+// Multiplicación para mayor profundidad visual
+src(o0)
+	.mult(o1)
+	.out(o2);
+// Render final
+render(o2);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

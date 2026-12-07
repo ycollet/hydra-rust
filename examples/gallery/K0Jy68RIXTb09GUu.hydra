@@ -1,0 +1,4 @@
+shape(4,1,0).diff(shape(4,.99875,0)).diff(o0)
+.modulate(gradient().brightness(-.5).rotate(Math.PI/-4)
+.pixelate(2,2).mask(noise().brightness(.75)),.02)
+.out(o0)

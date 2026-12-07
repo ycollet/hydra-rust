@@ -1,0 +1,23 @@
+
+ 
+ // Ángel Jara
+solid(0.8,0.5,[0,0.5,0.2,0.4,1,2].smooth(1))
+.mask(shape(12,4))
+.kaleid(4)
+.scale(0.1)
+ .modulateScale(osc(32,0.2)) 
+.diff(solid(0.8,[0,0.5,0.2,0.4,1,2].smooth(1),1)
+.mask(shape(12,3))
+.kaleid(4)
+.scale(0.1)
+ .modulateScale(osc(32,0.2)) )
+.kaleid(4)
+.repeat()
+  .out(o1)
+src(o0)
+.layer(o1)
+.scrollY(time)
+.rotate(Math.PI/6,1/6)
+//.pixelate([100,200,150,60,20],[100,200,150,60,20])
+.out()
+  

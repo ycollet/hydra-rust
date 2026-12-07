@@ -1,0 +1,28 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Flor de Fuego
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Mahalia H-R
+// IG: @mm_hr_
+
+await loadScript('https://cdn.jsdelivr.net/npm/hydra-midi@latest/dist/index.js')
+
+// Use midi messages from all channels of all inputs.
+await midi.start().show()
+
+// Use specific inputs or channels
+seaboard = midi.input(1).channel('*')
+faderfox = midi.input(2)
+
+r = cc(0).range(0, 1.0);
+g = cc(1).range(0, 1.0);
+b = cc(2).range(0, 1.0);
+
+shape(200,0.5,1.5)
+.scale(0.25,0.25)
+.color(r, g, b)
+.repeat(2,2)
+.modulateScale(osc(3, 0.5).rotate(cc(23).range(0,Math.PI*2)),-0.6)
+.add(o0,0.5)
+.scale(0.9)
+.out()

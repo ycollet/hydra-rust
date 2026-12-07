@@ -1,0 +1,59 @@
+// ritchse
+setResolution(720,720)
+canvas = document.getElementsByTagName('canvas')[0]
+canvas.style.imageRendering = 'auto'
+canvas.style.width = ''
+canvas.style.height = ''
+canvas.parentElement.style.textAlign = 'right'
+o0.constructor.prototype.setMode = function(mode='nearest'){
+    mode == 'nearest' ? mode :
+		(mode == 'linear' ? mode : 'nearest');
+    this.fbos = (Array(2)).fill().map(() => this.regl.framebuffer({
+		color: this.regl.texture({
+		mag: mode,
+		min: mode,
+		width: width,
+		height: height,
+		format: 'rgba'
+		}),
+		depthStencil: false
+  	}));
+}
+o0.setMode('linear')
+ly = ['https://i.imgur.com/KcH84sd.png',
+      'https://i.imgur.com/tO4Q5QE.png',
+      'https://i.imgur.com/nX52T5f.png',
+      'https://i.imgur.com/tsuaner.png',
+      'https://i.imgur.com/VY4pCmW.png']
+s0.initImage(ly[0])
+window.setText =  function(i){
+  s0.initImage(ly[i],{min:'linear',mag:'linear'})
+}
+
+txt = ()=> src(s0).luma(()=>.2,.07)
+wv = ()=> solid(.1,1,.2).mask(osc(8,.15).brightness(.4))
+			.add(solid(.1,.5,1).mask(osc(6,.2)))
+			.rotate(0,.5).kaleid(4).saturate(.7)
+src(o0)
+	.layer(solid(0,0,0,.1))
+	.scale(()=>1.01)
+	.mult(wv(),.2)
+	.modulateScale(
+  			src(o0).invert(-1)
+                   .scale(1.02)
+  	,.1)
+	.layer(txt())
+	.out()
+render(o0)
+
+txti = 0
+inter = setInterval(()=>{txti = (txti+1)%5; setText(txti)},10000)
+
+
+
+
+
+
+
+
+

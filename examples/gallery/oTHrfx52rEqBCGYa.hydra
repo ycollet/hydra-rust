@@ -1,0 +1,19 @@
+//s0.initScreen()
+
+src(s0).out(o2)
+
+src(o1).scale(1.01).rotate(()=>Math.sin(time/2)*.1).scrollX(-.01)
+.blend(osc(10,.5,.514).mult(shape(4)),.01)
+.scrollX(.01)
+.scrollY(.01)
+  .out(o1)
+
+src(o0)
+.scale(1.01)
+.rotate(()=>Math.sin(time/2)*.01).scrollX(()=>Math.sin(time/2))
+.blend(s0,.32)
+.blend(o1,.5)
+.modulate(noise(()=>Math.sin(time/4)+2))
+.out(o0)
+
+render(o0)

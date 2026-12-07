@@ -1,0 +1,18 @@
+
+
+// to hide UI: ctrl + shift + H
+// https://hydra.ojack.xyz/?code=JTBBJTBBJTJGJTJGJTIwdG8lMjBoaWRlJTIwVUklM0ElMjBjdHJsJTIwJTJCJTIwc2hpZnQlMjAlMkIlMjBIJTBBJTBBc2hhcGUoNCkubW9kdWxhdGVTY2FsZShub2lzZSg0JTJDMSklMkMwLjUpLnNjcm9sbFgoMCUyQzAuMSkuc2Nyb2xsWSgwJTJDMC4zKS5vdXQoKSUwQSUwQSUwQXNoYXBlKDEwMCkub3V0KG8xKSUwQSUwQSUyRiUyRiUyMHBsYXlpbmclMjB3aXRoJTIwb3V0cHV0cyUwQSUwQXJlbmRlcigpJTBBJTBBcmVuZGVyKG8xKSUwQSUwQXJlbmRlcihvMCk%3D
+
+
+shape(4).modulateScale(noise(4,1),0.5).scrollX(0,0.1).scrollY(0,0.3).out()
+
+
+shape(100).out(o1)
+
+// playing with outputs
+
+render()
+
+render(o1)
+
+render(o0)

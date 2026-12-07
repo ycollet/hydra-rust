@@ -1,0 +1,36 @@
+let startTime = performance.now(); // Enregistre le temps de démarrage en millisecondes
+
+// Fonction pour ajuster la vitesse et le contraste en fonction du temps écoulé
+function adjustParameters() {
+  let elapsed = (performance.now() - startTime) / 1000; // Temps écoulé en secondes
+  
+  if (elapsed < 10) {
+    speed = 0.5;
+  } else if (elapsed >= 7 && elapsed < 19) {
+    speed = 0.5 + (2 - 0.5) * ((elapsed - 10) / 19); // Interpolation linéaire entre 0.5 et 2
+  } else if (elapsed >= 19) {
+    speed = 6;
+  }
+
+  if (elapsed >= 19) {
+    contrastValue = 7;
+  } else {
+    contrastValue = 4.5;
+  }
+
+  requestAnimationFrame(adjustParameters);
+}
+
+// Démarrer l'ajustement des paramètres
+adjustParameters();
+
+osc(5, 0.01, -.5)
+  .modulateScale(osc(10, 0, 1).kaleid(5))
+  .repeat(4, 8)
+  .diff(o0)
+  // .mask(o0) //alt of diff(o0) //different color/texture
+  .modulateKaleid(osc(1.1, 0.2))
+  .invert(.4)
+  .brightness(.06)
+  .contrast(() => contrastValue) // Utilisation de la valeur de contraste ajustée
+  .out(o0);

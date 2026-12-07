@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// https://amateur.fyi
+shape(5, 0.5, 1.5)
+	.repeat(4, 3.949)
+	.blend(src(o0)
+		.shift(0.124, [0.1, 0.5, 0.2], -0.2)
+		.hue(() => a.fft[2] * 0.386)
+		.diff(src(o0)
+			.pixelate(() => 46.87 - 45.519 * a.fft[3], 40)), () => mouse.y / 500 * 0.2 + 0.11)
+  .invert()
+	.add(shape(20).color(1,1,0.4)
+		.repeat(2, 2)
+		.scale(() => 0.53 + 0.2 * Math.cos(time))
+		.modulate(o0, 0.2), 0.3)
+	.modulate(shape(() => a.fft[0] + 3, 0.09, 1)
+		.scrollX(() => mouse.x / 500 * 0.3)
+		.scrollY([0.054, 0.1])
+		.rotate(0, () => 0.1 + a.fft[0]*0.0009), 0.5)
+	.modulate(o0)
+	.out();

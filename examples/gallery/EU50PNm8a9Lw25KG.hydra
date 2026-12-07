@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// #genuary1 Perfect loop / Infinite loop / endless GIFs https://genuary.art/
+// MDN IG: @markdenardo 
+s0.initVideo("https://media3.giphy.com/media/DkleR7V8RMtrim0cH5/giphy.mp4")
+src(s0).out(o0)
+render(o0)

@@ -1,0 +1,32 @@
+const loading = osc(10, 0.1, 1)
+	.luma()
+
+const sketch = osc(5, 0.1, 1)
+	.luma(0.1)
+	.mask(shape(40, 0.1, 0.1)
+		.scale([0.9, 1.5].smooth()
+			.fast(0.1), 0.55))
+	.add(src(o0)
+		.scrollX([0.05, -0.05].smooth().fast(0.01))
+		.scrollY([0.03, -0.01].smooth().fast(0.05)), 0.9)
+	.modulate(o0, 0.05)
+
+loading.out();
+setTimeout(() => {
+	sketch.out();
+
+	for (let i = 1; i < 1000; i++) {
+		setTimeout(() => {
+			speed = i;
+          console.log(`vuelta ${i}, retraso ${i * 300}`)
+		}, i *100);
+	}
+}, 3000);
+
+src(o0)
+	.modulate(voronoi(10, 10, 10)
+		.kaleid()
+		.modulate(o0), 0.001)
+	.out(o1)
+
+render(o1)

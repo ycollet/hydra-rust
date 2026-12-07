@@ -1,0 +1,58 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Cam Mansanarez
+//@noir_mak
+//"Skull Sisters"
+
+a.setScale(5)
+a.setSmooth(.85)
+
+//Base Video
+s1.initVideo("https://videos.pexels.com/video-files/7189095/7189095-uhd_2732_1440_25fps.mp4")
+src(s1)
+  .saturate(0)
+  .contrast(1.5)
+  .out(o0)
+
+//Glitch Layer
+osc(5,0.1)
+  .modulate(noise(6),.22)
+  .diff(o0)
+  .modulateScrollY(osc(2).modulate(osc().rotate(),.11))
+  .scale(.72)
+  .color(0.99,1.014,1)
+  .add(src(s1), 0.5)
+  .contrast(1.2)
+  .out(o1)
+
+//Pixel Bars 
+noise() // using generative source instead of video to make it easier for the computer
+  .scale(1.5)
+  .saturate(0)
+  .contrast(2)
+  .thresh(0.15, 0.3) 
+
+solid(1, 1, 1)
+  .add(src(s1), 1)
+        .pixelate([1, 2, 3],[5, 6, 7].fast()) //optional geometric shift
+ // .pixelate(1,6)
+
+ //.modulate(shape(2, 1, 0), () => 0.1 + a.fft[0] * 5)
+  .scrollX([0, 0.25, 0.5, 0.75, 1].smooth(),0)
+  .contrast(2)
+  .brightness(() => a.fft[3] * 0.5)
+  .colorama(() => a.fft[0] * 0.01)
+       //.color(1,0,1) //optional color palette change
+
+//dynamic for the lines:
+//.repeatY([1,2,5], ({time}) => Math.sin(time))
+.repeatX([1,2,5,10], ({time}) => Math.sin(time)*1.2)
+  .out(o2)
+
+//Final Mix
+src(o1)
+  .diff(src(o2), 0.25)
+  .out(o3)
+
+render(o3)
+
+a.show()

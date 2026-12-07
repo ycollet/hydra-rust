@@ -1,0 +1,70 @@
+// --- Fondo base: pulsaciones rojas y glitch ---
+osc(10, 0.1, 0.8)
+  .color(1, 0, 0)
+  .rotate(0.3, 0.1)
+  .modulate(noise(3, 0.3))
+  .blend(o0, 0.6)
+  .out(o0)
+
+// --- Poema a mostrar (línea por línea) ---
+let versos = [
+  "No habrá revolución televisada,",
+  "pero sí streamings de la caída.",
+  "Hemos hackeado el Estado:",
+  "su democracia es un error de sistema.",
+  "Los dioses del capital",
+  "sangran bits,",
+  "sus templos son data centers vacíos.",
+  "En lugar de banderas",
+  "levantamos procesadores ardiendo,",
+  "código libre, cuerpos conectados sin jerarquías.",
+  "La historia ya no avanza:",
+  "la desprogramamos",
+  "Es el pulso compartido del circuito,",
+  "el glitch que interrumpe la obediencia",
+  "Somos el ruido, la interferencia,",
+  "la materia que se niega a morir.",
+  "Ningún algoritmo podrá administrar",
+  "lo que aún sueña el fuego."
+]
+
+// --- Configuración del texto ---
+let verso = document.createElement("div")
+verso.style.position = "absolute"
+verso.style.top = "50%"
+verso.style.left = "50%"
+verso.style.transform = "translate(-50%, -50%)"
+verso.style.color = "white"
+verso.style.fontSize = "2.5em"
+verso.style.fontFamily = "monospace"
+verso.style.textAlign = "center"
+verso.style.fontWeight = "bold"
+verso.style.textShadow = "0px 0px 20px red"
+verso.style.letterSpacing = "2px"
+document.body.appendChild(verso)
+
+// --- Animación de los versos ---
+let i = 0
+function mostrarVerso() {
+  verso.innerText = versos[i]
+  verso.style.opacity = 0
+  verso.animate(
+    [{ opacity: 0 }, { opacity: 1 }, { opacity: 0 }],
+    { duration: 4000, easing: "ease-in-out" }
+  )
+  i = (i + 1) % versos.length
+}
+mostrarVerso()
+setInterval(mostrarVerso, 4200)
+
+// --- Movimiento glitch con el mouse ---
+let intensidad = 0
+window.addEventListener("mousemove", e => {
+  intensidad = (e.clientX / window.innerWidth - 0.5) * 2
+})
+osc(5, 0.1, 1)
+  .modulate(noise(6, 0.2))
+  .scrollX(() => intensidad * 0.1)
+  .blend(o0, 0.6)
+  .out(o0)
+

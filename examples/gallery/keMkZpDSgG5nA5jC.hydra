@@ -1,0 +1,12 @@
+// Slime + Lava
+//Sara Díaz Oporto
+
+shape(2, 0.4, 0.394).repeat(5,5).diff(osc(6, 0.1, 2.5))
+  .modulate(
+  noise(4, 0.3).brightness(-5)
+).posterize(5)
+.rotate(-1.5)
+
+  .out(o0);
+
+render(o0);

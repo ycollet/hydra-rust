@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initCam()
+
+src(s0).out(o0) // render the webcam to output o0
+osc(40,0.02).kaleid(4).modulateRotate(o2,0.04).out(o1) // render an oscillator to output o1
+
+src(o0).modulateRotate(o1, 2).out(o2) // 
+
+render(o1) // render all four outputs at once

@@ -1,0 +1,15 @@
+// Fran Piaggio
+// https://twitter.com/fipiaggio
+voronoi(50, 0.1).blend(s1)
+.blend(
+  osc(10, 0.1, 10.5).diff( noise(2, 0.1) )
+)
+.modulate(
+  osc(5).rotate(({time}) => Math.sin(time * 0.5))
+)
+.modulateScale( noise(3, 0.5) )
+.mask(
+	shape(200).scale(3.5).repeatY(200)
+).kaleid([1,2,3,4,5,6,7,8])
+.rotate( ({time}) => time / 2).blend(o0).blend(o0).blend(o0)
+.out()

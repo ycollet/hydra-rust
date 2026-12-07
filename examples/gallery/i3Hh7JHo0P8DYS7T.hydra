@@ -1,0 +1,22 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+// noise(scale = 144, offset = 0.2 ,.2)
+// voronoi(5,0.3,0.3)
+// 	.pixelate(10,10)
+//   .rotate(2,.3)
+// 	.kaleid()
+// 	.repeat(.12)
+//  .saturate( () => Math.sin(time) * 10 )
+	
+
+	
+//   .out()
+// noise(4).color(2,1).colorama().mult(osc(12,.2,99)).rotate(2,.1).out()
+shape(13,0.9)
+  .mult(osc(1,.2,1)).pixelate(5,1)
+   .rotate(2,.23).repeat(1633)
+  .modulateRepeat(osc(10), 3.0, 3.0, 0.5, 0.5).kaleid()
+  .out(o0)

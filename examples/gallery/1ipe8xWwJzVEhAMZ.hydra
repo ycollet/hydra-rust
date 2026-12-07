@@ -1,0 +1,10 @@
+
+ 
+shape(4, 0.9, 0.0001)
+ .diff(src(o0)
+       // .scrollX(0, 0.01)
+     //  .rotate(0, 0.04)
+      )
+ .mask(shape(4, 0.99))
+ .modulateScale(osc(10, 0.01).pixelate(5, 0).color(0, 1), -1, 0.94)
+ .out()

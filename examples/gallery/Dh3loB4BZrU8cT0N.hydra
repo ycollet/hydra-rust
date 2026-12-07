@@ -1,0 +1,29 @@
+//leonor martins,3891
+// link: https://youtu.be/OW2YrDBJKdk?si=yvilXcIJAHdRQst7 - Chase Atlantic - Friends | Live @ JBTV
+//Escolhi colocar estas cores devido ao facto que, durante a apresentação da banda(nao so neste video)as cores sao nesses tons: frios e com um rosa que beira o quente. Tentei criar uma estética visual, não só nas cores, que remetesse á estética da banda(somente neste clipe).
+ 
+osc(10, 0.05, 0.8)
+  .color(0.3, 0, 0.5) // roxo escuro
+  .modulate(osc(10).rotate(() => mouse.x * 0.0005), 1) 
+  .kaleid(0) 
+  .out(o0)
+ 
+osc(15, 0.1, 0.6)
+  .color(0.7, 0.2, 0.4) //rosa escuro
+  .rotate(() => mouse.y * 0.0015) 
+  .modulate(noise(2).rotate(() => mouse.x * 0.0005), 0.10) 
+  .blend(o0, 1) 
+  .out(o0)
+ 
+ 
+osc(20, 0.02, 1.5)
+  .color(0.2, 0.5, 1) //azul claro
+  .modulate(osc(10).rotate(() => mouse.y * 0.0010), 1) 
+  .add(osc(10).color(0.1, 0.2, 0.5), 0.5) //azul escuro
+  .out(o2)
+ 
+src(o1)
+  .layer(src(o2).luma(0.5)) 
+  .modulate(osc(3).rotate(() => mouse.x * 0.0004), 0.2) 
+  .blend(o0, 0.3) 
+  .out() 

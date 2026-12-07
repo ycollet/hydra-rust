@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// toroidal sands
+// by ludens
+
+await loadScript("https://glfmn.io/code/hydra-ludens.js");
+
+osc(40,0.2,0.9).rotate(0,0.1)
+  .layer(sphere(() => time*0.1,[20, 0].smooth(),1.2).bugeye())
+  .modulate(osc().rotate(2.1).modulate(o0))
+  .mask(torus(() => -time,0,[2, 0.4, 1, 0.5, 4].fast(4).smooth(2)))
+  .modulateRotate(sphere(() => time, 30).bugeye().sliceX(250).scale(2).layer(dist().modulate(torus()).sliceY()))
+  .saturate([2,1]).hue([0.3,0.4,0.9].fast(8))
+  .diff(o0)
+  .out();
+

@@ -1,0 +1,26 @@
+(async() => {
+    p1 = new P5({mode: 'WEBGL'}) 
+
+mymodel = p1.loadModel('https://cdn.glitch.me/fd55b150-3668-41d0-9622-d8b353506d69%2Fbladeren.stl', true);
+
+p1.draw = () => {
+  p1.ambientLight(160, 160, 60);
+  p1.rotateX(time /5);
+  p1.rotateY(time /5);
+  p1.scale(2);
+  p1.fill('red');
+  p1.model(mymodel);
+}
+
+
+p1.show()  
+
+s0.init({src: p1.canvas}) 
+
+
+
+src(s0).out()
+
+
+
+})().catch(err=>log(err.message,"log-error"))

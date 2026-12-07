@@ -1,0 +1,3 @@
+s0.initCam()
+s1.initCam()
+src(s0).pixelate(100,100).color(-1, -0.5).modulate(voronoi(100,3)).modulate(src(s1)).out()

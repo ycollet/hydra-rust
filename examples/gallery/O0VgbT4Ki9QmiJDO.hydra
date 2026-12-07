@@ -1,0 +1,1 @@
+shape(4,[0,1].smooth(),[1,0].smooth()).repeat([2,4].smooth(),[2,4].smooth()).blend(o0).modulateScale(o0,()=>Math.tan(time)).mult(osc(10,0.5,300).diff(osc(10,0.5,300).rotate(1.57))).modulateScale(osc(5)).modulateRotate(noise(1)).invert().contrast(0.5).out()

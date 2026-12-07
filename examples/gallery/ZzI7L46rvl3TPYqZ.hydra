@@ -1,0 +1,6 @@
+//@runamora
+
+osc(.8,1,(() => mouse.x*.001))
+  .modulateScale(osc(2))
+  .modulateKaleid(osc(40),1,100)
+  .out()

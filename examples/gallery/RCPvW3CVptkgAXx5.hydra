@@ -1,0 +1,9 @@
+myCanvas = document.createElement('canvas')
+ctx = myCanvas.getContext('2d')
+ctx.font = "40px Arial"
+ctx.fillStyle = "red";
+ctx.fillText("|`0_0| Hello", 90, 50)   
+
+s0.init({ src: myCanvas, dynamic: true })
+
+src(s0).diff(osc(1, -0.1, 60)).out()

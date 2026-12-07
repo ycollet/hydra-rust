@@ -1,0 +1,6 @@
+
+osc(10, 0.2, 1)
+  .scrollY(0.1,-0.3)
+  .scrollX(2,-4.9)
+  .rotate( () => time * 0.5)  
+  .out(o0)

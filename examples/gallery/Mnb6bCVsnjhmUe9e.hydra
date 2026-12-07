@@ -1,0 +1,22 @@
+
+speed = 1
+hush()
+
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43197708/original_b35736d1317430e30fb5c850b4ce88a3.png?1769980294?bc=0')
+src(s0).out(o0)
+
+src(o0)
+  // Zoom respirante y deriva visibles
+  .scale(() => 1.02 + 0.01*Math.sin(time*0.18))
+  .scrollX(() => 0.006*Math.sin(time*0.22))
+  .scrollY(() => 0.006*Math.cos(time*0.19))
+  // Mezcla con la imagen base para preservar legibilidad
+  .blend(src(s0), 0.35)
+  // Feedback adicional (rastro suave)
+  .blend(
+    src(o0).scale(() => 1.006 + 0.004*Math.sin(time*0.14)),
+    0.32
+  )
+  .saturate(0.84)
+  .contrast(1.03)
+  .out(o0)

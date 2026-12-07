@@ -1,0 +1,2 @@
+s0.initCam()
+src(s0).rotate("atan(st.y-0.5,st.x-0.5)*4.0+sin(length(st-0.5)*90.0+time)*2.0*cos(length(st-0.5)*9.0+time)*1.0").out()

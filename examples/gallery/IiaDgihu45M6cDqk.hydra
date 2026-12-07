@@ -1,0 +1,11 @@
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-blend.js")
+
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+src(s0)
+  .modulate(noise(3, 0.1), 0.15)
+  .pixelate(120, 60)
+  .contrast(1.5)
+  .out()

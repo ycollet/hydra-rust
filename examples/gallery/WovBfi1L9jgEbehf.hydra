@@ -1,0 +1,6 @@
+
+s1.initScreen(0)
+
+src(s1)
+.rotate(()=>Math.tan(time/20)).modulateKaleid(o1,[20,10].smooth(50)).add(voronoi(.2,10,.4)).colorama(.001,[.01,1],5).brightness([.09,.5])
+ .out()

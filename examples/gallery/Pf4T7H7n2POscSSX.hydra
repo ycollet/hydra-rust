@@ -1,0 +1,20 @@
+//By melFlaum
+//https://www.instagram.com/melflaum/
+
+s0.initVideo("https://cdn.glitch.global/66a8eec3-f168-4d78-baa6-5c31803d8cfb/Quim3ra.mp4?v=1681794671739")
+src(s0)
+ .modulateScale(src(s0) .scale(-0.9),0.4)
+ .layer(osc(4,0.5, 1.5).mask(src(s0) ))
+ .contrast(0.8)
+    
+        
+.diff(osc(8, 0.1, 4) .rotate(0.1, -0.01) .luma(0.8) .kaleid(4) .repeat(2, 1) .rotate(0.2) .scale(1.4))
+
+.add( osc(10, 0.2) .contrast(0.8) .luma(0.9) .rotate(-0.4)  .kaleid(-4) )
+.out(o0)
+
+s1.initVideo("https://cdn.glitch.global/66a8eec3-f168-4d78-baa6-5c31803d8cfb/Quim3ra.mp4?v=1681794671739")
+
+src(s1) .luma(0.7, 0.6) .add(o0)  .out(o1)
+
+render(o1)

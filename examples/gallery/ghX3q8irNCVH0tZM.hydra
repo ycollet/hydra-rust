@@ -1,0 +1,1 @@
+noise(20,0.1).rotate(45,10).add(osc(30,0.1,1)).color(0.3,0.2,4).out(o0)

@@ -1,0 +1,4 @@
+s0.initScreen()
+src(s0)
+.kaleid(2.5)
+.out()

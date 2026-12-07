@@ -1,0 +1,16 @@
+//nonagon infinity opens the door
+//by Linnaeus
+//discord: linnaeus5532
+bpm = 98*4
+shape(9,0.7)
+  .diff(shape(9,0.65))
+  .scale(1,0.5)
+  .color(1,0,0)
+  .rotate(3.14)
+.add(src(o0).scale(0.8),0.8)
+  .rotate(0,.1)
+  .repeat(3)
+  .rotate(0,-.1)
+.diff(voronoi(10,2,1.5))
+.modulate(src(o0),[0.005,0.015].ease("linear"))
+.out(o0)

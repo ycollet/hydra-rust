@@ -1,0 +1,9 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(4.768, 0.5, 4)
+.color(1, 0, 1)
+.saturate(9)
+.repeat(20)
+.add(noise())
+.repeat(9)
+.pixelate(2)
+.out();

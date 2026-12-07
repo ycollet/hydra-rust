@@ -1,0 +1,20 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(14, 0.04, 1.4)
+  .rotate(() => time * 0.25)
+  .modulate(
+    osc(6, 0.08, 0.9)
+      .rotate(() => time * -0.4),
+    0.7
+  )
+  .scale(() => 0.8 + 0.15 * Math.sin(time * 0.6))
+  .kaleid(10)
+  .color(
+    () => 0.6 + 0.4 * Math.sin(time * 1.2), // rojo
+    () => 0.9 + 0.3 * Math.sin(time * 1.6), // verde fosfo
+    () => 0.4 + 0.4 * Math.sin(time * 0.9)  // amarillo
+  )
+  .contrast(1.6)
+  .saturate(2)
+  .out()

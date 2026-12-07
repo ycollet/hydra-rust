@@ -1,0 +1,6 @@
+(async() => {
+    src(o1).modulateScrollX(osc(5).repeatY().modulateScrollY(osc().repeatX(),()=>(time/1000)),()=>(time/-1000)).diff(o1).out()
+shape([1,2].smooth().fast(1/10)).scale(.00001).colorama([0,1].smooth().fast(1/10)).diff(src(o1).rotate(-.1,-.1).diff(src(o1).rotate(.1,.1))).out(o1)
+src(o0).diff(src(o0).scale(-1,-1)).blend(o2,[0,.9].smooth()).out(o2)
+render(o2)
+})().catch(err=>log(err.message,"log-error"))

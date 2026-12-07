@@ -1,0 +1,5 @@
+// by Olivia Jack
+// https://ojack.github.io
+s0.initCam();
+src(s0).out();
+shape(3.54).scale(() => a.fft[3] * 1 + 1).modulate(s0, () => 0.3 + 9.862 * a.fft[0]).blend(s0, 0.3).modulate(s0, () => a.fft[5] * 0.5 - 0.2).colorama([0.7, 0.55, 0.66, 2.0].fast(0.359)).scale(() => 0.7 + 1 * 2 * a.fft[0]).out();

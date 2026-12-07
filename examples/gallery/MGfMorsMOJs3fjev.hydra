@@ -1,0 +1,13 @@
+
+ 
+// Lic
+
+osc(4,0.4,4).diff(voronoi(50,1)).rotate(Math.PI/2)
+.color(3,2,1).contrast(1)
+.modulateScale(shape(3.5,0.3)).modulateScale(osc(15))
+.color(1,0.5,0.4) .contrast(1.4)
+.diff(src(o0).rotate([-.12,0.01,-0.002,0]).scrollY(0,[-1/199800,0.1]))
+.add(src(o0).modulate(o0,0.04),0.2)
+.invert().brightness(0.4).contrast(1.2)
+.modulateScale(osc(2),-0.2)
+.out()

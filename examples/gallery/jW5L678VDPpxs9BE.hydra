@@ -1,0 +1,20 @@
+// @quarterpastmidnight x @hemhemajahhh
+
+s0.initCam() // initialize webcam in source buffer s0
+src(s0).kaleid(3).out() // render the webcam to a kaleidoscope
+
+src(o0)
+osc([0.5,1,1,5,7,8],20)
+.mask(shape(5,0.7))
+.rotate(2,50,3,0.5)
+.modulate(o0)
+.out(o0)
+
+
+
+src(s0)
+.scale([5].smooth())
+.layer(s3)
+ .color([1,0,0,1,0],[0,1,0,1,0],[0,0,1,1,0])
+  .colorama([0.005,0.33,0.128,1.0].fast(20))
+  .out(o0)

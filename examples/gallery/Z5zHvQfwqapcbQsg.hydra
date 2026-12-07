@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+osc().mask(osc(1,90)).out(o0);
+shape(01).diff(osc(20)).out(o1);
+voronoi(01).diff(noise(10)).out(o2);
+shape(26,2).diff(osc(3,3)).out(o3);
+render();
+

@@ -1,0 +1,4 @@
+osc(5,0,1)
+  .rotate(1.57)
+  .repeatX([1,2,5,10], ({time}) => Math.sin(time))
+  .out()

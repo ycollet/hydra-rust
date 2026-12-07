@@ -1,0 +1,8 @@
+//first-
+//by Ciaran
+//
+ 
+noise(1e3, 0.7)
+.pixelate(1e4,1e5)
+.modulatePixelate(noise(25,0.5),1)
+.out(o0)

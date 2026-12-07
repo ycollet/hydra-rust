@@ -1,0 +1,1 @@
+noise(10, 0.1).diff(osc(20,0.3,0.1)).posterize( 10 , 0.6 ).out(o0)

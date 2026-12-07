@@ -1,0 +1,6 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+// feedback
+src(o0).modulate(noise(7),0.005).blend(shape(10),0.01).out(o0) 

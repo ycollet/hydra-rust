@@ -1,0 +1,24 @@
+
+
+noise(18)
+  .colorama(1)
+  .posterize(2)
+  .kaleid(50) 
+  .modulateScale(osc(6, 0.125, 0.05).kaleid(50))
+  .mult(osc(20, 0.05, 2.4).kaleid(50), 0.25)
+  .scale(1.75, 0.65, 0.5)
+  .modulate(noise(0.5))
+  .saturate(6)
+  .posterize(4, 0.2)
+  .scale(1.5)
+  a.setSmooth(0.8)
+osc().color(1).modulate(noise(7),()=>a.fft[0]) 
+.thresh(0.5,0.2) .color(70, 10) .saturate(80)
+.scale(1.5)
+.kaleid(20).kaleid(10).kaleid(20)
+.rotate(() => Math.PI * mouse.x /1000)
+.blend(src(o0).color(1))
+.kaleid(7)
+
+  .out();
+

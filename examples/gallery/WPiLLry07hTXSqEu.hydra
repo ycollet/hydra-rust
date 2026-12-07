@@ -1,0 +1,23 @@
+osc()
+.scale(
+  ()=> Math.tan(time * 0.5)
+  )
+.thresh(0.5)
+.modulate(
+  voronoi().
+  scale(
+    ()=> Math.sin(time)
+  )
+)
+.rotate(
+  ()=> time
+)
+.modulate(
+  voronoi(
+  	()=> Math.sin(time) + 3
+  )
+)
+.mult(
+  solid(1,1,0)
+)
+.out()

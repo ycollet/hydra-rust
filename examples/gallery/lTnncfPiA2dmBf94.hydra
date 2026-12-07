@@ -1,0 +1,3 @@
+//Hastur-MardeNubes
+
+voronoi(10,1,1).posterize( 17 , 0.5 ).color(10,0,3).saturate( () => Math.sin(time) * 1).hue(() => Math.sin(time*0.7)).scrollY(0,0.09).diff(noise(13,0.5,5)).pixelate(200,50).sub(osc(50)).modulateHue(src(o0).scale(1.01),1).out(o0)

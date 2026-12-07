@@ -1,0 +1,2 @@
+//@h1r010sh1
+shape(99,0,1).rotate(-1,-1).scale(10).mult(osc(15,1/8,300).kaleid(99)).diff(noise(.1)).diff(osc(1,2,300)).diff(osc(2,1,300)).diff(gradient(1)).modulateRotate(noise(.1)).add(voronoi(2,1,2).invert([0,1].smooth(1/64).fast(1/32)).luma([0,1].smooth(1/64).fast(1/16)),[0,1].smooth(1/64).fast(1/8)).sub(voronoi(2,1,5).invert([0,1].smooth(1/64).fast(1/4)).luma([0,1].smooth(1/64).fast(1/2)),[0,1].smooth(1/64)).modulateScale(shape(99,0,1).rotate(1,1).thresh()).scale(.1).invert().out()

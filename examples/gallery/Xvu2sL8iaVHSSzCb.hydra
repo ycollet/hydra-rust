@@ -1,0 +1,6 @@
+osc(10,0.1, ({time}) => Math.sin(time/10) * 100 ).out(o0)
+// default
+voronoi(5,0.3,0.3).out(o0)
+// default
+voronoi(5,0.3,0.3).out(o0)
+

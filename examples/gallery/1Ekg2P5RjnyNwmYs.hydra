@@ -1,0 +1,1 @@
+osc(20, 0.1, 1).posterize(20).modulate(noise(2, 0.01)).out()

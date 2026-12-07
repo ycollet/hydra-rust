@@ -1,0 +1,23 @@
+s0.initCam()
+
+// 1. Isolate the "Blobs" using thresholding
+src(s0)
+  .thresh(0.4, 0.05) // Isolate bright points / moving targets
+  .luma(0.5)         // Clean up transparent areas
+  .color(0, 1, 0)    // Make the detected blobs bright green
+  .out(o1)
+
+// 2. Create a "Tracking Grid" or scanner overlay
+osc(40, .2 , 1)
+  .pixelate(20, 20)  // Turn lines into a blocky target matrix
+  .thresh(0.8)       // Thin out the matrix lines
+  .color(0.2, 0.8, 0.4)
+  .out(o2)
+
+// 3. Composite them together 
+src(o1)
+  .add(src(o2).mult(src(o1))) // Only display the grid where a blob is tracked
+  .pixelate(150,150)
+  .diff(src(s0).blend(o0, 0.7).contrast(1.2)) // Overlay on top of dimmed webcam feed
+  
+  .out(o0)

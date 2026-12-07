@@ -1,0 +1,9 @@
+//@rugireruido
+setResolution(2560,1440)
+noise(2,0.1)
+  .thresh(0.45).posterize().colorama(0.85).pixelate(10,10).luma(0.25,0.1).scrollY(0.18,0.2)
+.add(noise(40,0.18)
+  .thresh(0.25).posterize().colorama(0.35).pixelate(100,10).luma(0.55,0.5).scrollY(0.3,-0.15)
+.rotate(0.12).scrollX(0.008))
+.modulate(o0)
+.out(o0)

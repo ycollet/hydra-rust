@@ -1,0 +1,8 @@
+setResolution(47.804, 20.24);
+bpm = 19.12;
+osc(27.398, 0.096, 0.474)
+	.thresh(0.727)
+	.color(0.276, 0.857, 0.238)
+	.brightness(() => time % (12.417 / bpm) < 0.15 ? 0.782 : -0.487)
+	.out(o0);
+render(o0);

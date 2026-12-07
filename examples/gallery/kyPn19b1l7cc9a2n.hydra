@@ -1,0 +1,29 @@
+
+speed = 0.5
+mouseX = (base, mult) => () => base + mouse.x * mult / width
+mouseY = (base, mult) => () => base + mouse.y * mult / height
+
+shape(6, 0.38, 0.05)
+.modulate(gradient(-0.07)
+.pixelate(34.15, 84.74)
+.modulate(shape(9, 0.72, 0.35)
+.repeat(1, 2, 0.79, 0.14)
+.color(0.25, -0.81, 1.11), 0.99), 0.54)
+.color( mouseY(-1.11, -1.67), -1.14, 1.24)
+.modulateRotate(shape(11,  mouseY(0.43, 0.64), 0.38), 0.57)
+.layer(osc(() => 9+(mouse.y/width)*4, 0.05, 1.87)
+.colorama(1.53)
+.scrollX(9, -0.08)
+.modulateRotate(osc(10, -0.09, -0.54), 0.65)
+.modulateRepeat(osc(14,  mouseX(0.01, 0.01) , -2.25), 0.97)
+.rotate(9,  mouseY(0.22, 0.32))
+    .mask(
+      shape(6, 0.49, 0.26)
+.color(-0.74, 0.85, 1.99)
+.scrollY(9, -0.06)
+.rotate(3, 0.10).thresh(0.46,  mouseY(0.03, 0.04))
+    )
+  )
+.modulateScale(gradient(0.16), 0.53)
+.scrollX(10, -0.06)
+.out(o0)

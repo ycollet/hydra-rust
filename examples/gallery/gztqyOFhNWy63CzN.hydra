@@ -1,0 +1,8 @@
+
+ 
+osc(3,0.3,1.4).repeat(3,2)
+	.rotate(2,0.3)
+  	.pixelate(20,200)
+	.kaleid(4)
+	.hue(0.13)
+  .out()

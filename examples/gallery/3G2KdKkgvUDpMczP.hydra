@@ -1,0 +1,50 @@
+// Noisefloor 34 Opening Title
+// Cam Mansanarez | @noir_mak
+
+a.setBins(6)
+a.setSmooth(0.85)
+a.setScale(6)
+a.setCutoff(2)
+//a.show()
+a.hide()
+
+//Define Color Palette
+const palette = [
+  [0, 1, 1],   // Cyan
+  [1, 0, 1],   // Magenta
+  [1, 1, 0],    // Yellow
+  [1, 1, 1],
+]
+
+const cmy = () => {
+  const t = Math.floor(time * 0.5) % 4
+  return palette[t]
+}
+//Noisefloor Text
+s0.initVideo("https://files.catbox.moe/sp59iy.mp4")
+
+// === Infinite Tunnel Feedback ===
+src(o0)
+  .scale(() => 0.98 + 0.02 * Math.sin(time * 0.2))  // slow pulsing zoom
+  .rotate(0, () => 0.001 * Math.sin(time * 0.3))    // subtle rotation
+  .scrollX(() => a.fft[1] * 0.002 * Math.sin(time * 10))
+  .scrollY(() => a.fft[2] * 0.002 * Math.cos(time * 8))
+  .blend(osc( [1, 2, 3, 4].smooth()), 1 )
+  .modulate(src(o0).scale(1.01), 0.5)  // recursive feedback mod
+  .modulateScale(osc(1,-0.5,0).kaleid(4).scale(0.1),1,0)
+  .contrast(1.1)
+  .brightness(-0.02)
+  .out(o0)
+
+src(o0)
+  .mask(src(s0)
+         .invert()
+         .scale( () => 0.98 + 0.2 * Math.sin(time * 0.2))  
+         .modulate(src(s0).scale(1.01).rotate(0.1, 2), 0.025)
+         .scrollX(() => (a.fft[1] + a.fft[2]) * 0.02 * Math.sin(time * 50))
+         .scrollY(() => (a.fft[0] + a.fft[3]) * 0.02 * Math.cos(time * 40))
+        )
+//Color Cycle
+  .color(() => cmy()[0], () => cmy()[1], () => cmy()[2], () => cmy() [3])
+  .out(o1)
+render(o1)

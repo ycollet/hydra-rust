@@ -1,0 +1,1 @@
+osc(7.326, 0.155, 86.166).modulate(noise(5.206), 0.393).diff(o0).modulateScrollY(osc(0.793).modulate(osc().rotate(), 0.196)).scale(1.206).color(12.539, 0.26, 3.311).out();

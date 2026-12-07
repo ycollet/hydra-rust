@@ -1,0 +1,35 @@
+
+//@ferdoropeza
+
+A = window.innerHeight/window.innerWidth
+B =.12; C=-.25; D=.34; E=.19; F=-.41; EASE= 'easeInOutCubic'; FST= .25; G =-.2; H=-.5; I=.14; J=.9; K=-.11; L= 0;
+
+gradient().hue(0.7)
+.mult(shape(4,.95).repeat(15,15).scale([.8,.8].fast(.25),0.6,1).modulateScale(gradient().g(5).modulate(osc(4))))
+.add(shape(3,0.25,0).scale(1.4,0.5,1).scroll(0.2,0.11).rotate(2.2).mult(solid(-1,-1,-1).contrast(10000).mult(noise(250))))
+.layer(shape(400,0.5,0).scale(1,0.6).luma(0.1,0.9).color(1,1,1).diff(
+    shape(100, 0.29, 0.34)
+      .scale(1.1, 0.6)
+      .r()
+      .mult(
+        noise(5, 0.03)
+          .brightness(3)
+          .mult(
+            osc(
+              9,
+              0.09,
+              () => 0.2 * Math.sin(time * 3) + 0.5
+            ).color(-0.5, 0.5, 0.5)
+          )
+      )
+  ))
+.add(shape(4,0.23,0).scale(1,0.6).scroll(0.22,-0.1).mult(solid(-1,-1,1).hue(0.8).mult(osc(100,0.01,8).brightness(0.1).kaleid(3))))
+.layer(
+  shape(2,.15,0).g().color(0.1,1,0.8).modulate(
+    osc(40,0).thresh().mult(gradient().b().repeat(3),.8)
+    .add(gradient().r().repeat(4).invert(),.1)
+  ).scrollY(-.46).mult(
+    gradient().g().luma(0,0).mult(osc(300,0).thresh().kaleid(1),0.6))
+  .scrollX(0,0.01).mult(osc(150,0).thresh().rotate(()=>(time/50)).modulate(noise(3,0))
+))
+.out()

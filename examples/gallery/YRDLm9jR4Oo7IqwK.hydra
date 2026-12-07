@@ -1,0 +1,4 @@
+osc (.2,.2,.2). add (noise (9,.02,.2)). modulateRotate (osc (2,.2,.2)). 
+modulateScale ( osc(.01,2,2)). 
+colorama (1,2). 
+kaleid (211,22). repeatX (.1,800.2,33). repeatY (2,322). scrollX (.02,.22). scrollY (.2,.002). add ( noise (1000,.22,.22)). pixelate (1122,3). modulateRotate (osc (2,2,2)). posterize (2,2). hue (.2). modulateKaleid (o0 , 3).out()

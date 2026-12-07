@@ -1,0 +1,40 @@
+s0.initCam()
+
+src(s0)
+  // Imagen apagada y nostálgica
+  .saturate(0.15)
+  .contrast(0.9)
+  .brightness(-0.08)
+
+  // Reacción al movimiento
+  .modulate(
+    noise(3, 0.25),
+    () => 0.08 + Math.abs(Math.sin(time * 2)) * 0.05
+  )
+
+  // Pequeño movimiento de la imagen
+  .modulateScale(
+    osc(0.5, 0.1),
+    () => 0.015 + Math.abs(Math.sin(time * 1.5)) * 0.01
+  )
+
+  // Vibración VHS
+  .scrollX(
+    () => Math.sin(time * 3) * 0.003
+  )
+
+  .scrollY(
+    () => Math.sin(time * 2.3) * 0.002
+  )
+
+  // Imagen anterior = efecto de memoria/eco
+  .blend(
+    src(o0)
+      .scale(1.002)
+      .brightness(-0.04),
+    0.35
+  )
+
+  .out(o0)
+
+render(o0)

@@ -1,0 +1,29 @@
+// Long exposure 
+// by Clara
+// twitter.com/clarabellum
+
+solid(0, 0, 0)
+.add(shape(2, 0.001, 0.01))
+.modulateScrollY(noise(4, 0.7).scale(1, 1, 10))
+.color(1, 0.2, 0.2)
+.out(o1)
+
+src(o1)
+.add(
+  shape(2, 0.01, 1)
+  .scale(0.5)
+  .modulate(osc(6, 0))
+  .modulateRotate(noise(0.2, 0.3))
+  .color(1, [0.8, 0.2, 0.4].smooth(1), [0.5, 1.5].smooth())
+, 0.04)
+.add(
+  src(o1).hue(0.95).scale(1.2, 1)
+)
+.add(
+  src(o1).hue(0.6).modulateRotate(gradient(1)).scale(1, 0.8, 0.8)
+)
+.add(src(o0), 0.9)
+.out(o0)
+
+src(o0).add(noise(300, 10), 0.06).out(o2)
+render(o2)

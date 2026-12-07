@@ -1,0 +1,66 @@
+
+ 
+// **STEP 1: Activate Camera & Extract Silhouette**
+s0.initCam();
+
+src(s0)
+  .contrast(1.8)  // Enhance body visibility
+  .saturate(1.2)  // Preserve natural color blending
+  .brightness(0.2)  // Slight boost for visibility
+  .luma(0.4, 0.1)  // Extract bright moving areas (silhouette)
+  .out(o3);  // Store processed camera feed
+
+// **STEP 2: Smooth Color Flow That Blends with Silhouette**
+osc(6, 0.03, 0.7)  // Softer waves
+  .color(0.5, 0.7, 1.0)  // Dreamy hues
+  .modulate(noise(2), 0.1)  // Flowing distortions
+  .rotate(() => time * -0.03)  // Slow movement
+  .blend(o1, 0.25)  // Merge with the silhouette
+  .out(o0);
+
+// **STEP 3: Camera Feedback & Soft Motion Trails**
+src(o1)
+  .contrast(2.5)
+  .brightness(0.1)
+  .modulate(o0, 0.5)  // More interactive warping
+  .blend(o0, 0.4)  // Mix colors and silhouette
+  .out(o2);
+
+// **STEP 4: Stronger Audio-Reactive Glow**
+osc(10, 0.1, 1)
+  .color(() => 0.5 + a.fft[3] * 0.5, () => 1 - a.fft[2] * 0.4, 1)  // Reacts to highs & mids
+  .modulate(o2, () => 0.3 + a.fft[1] * 0.5) // Warping shifts with mids
+  .scale(() => 1 + a.fft[0] * 0.5) // Bass affects scale with more intensity
+  .rotate(() => time * 0.1 + a.fft[2] * 0.5) // Mids control rotation
+  .blend(o2, 0.6) // Merge with silhouette motion
+  .out(o3);  // Store glow effect
+
+// **STEP 5: Soft Silhouette Trails & Fluid Motion**
+src(o3)
+  .scale(() => 1.01 + a.fft[1] * 0.01)  // Slight zoom reacts to mids
+  .modulate(o1, 0.2 + a.fft[2] * 0.3)  // More dynamic movement blending
+  .blend(o3, 0.7)  // Keep evolving glow effect
+  .layer(
+    src(o3)  // First ghost layer
+      .scale(1.02)  // Slightly larger
+      .blend(o2, 0.5)  // Merge for depth
+      .modulate(o1, 0.1)  // Subtle distortion
+  )
+  .layer(
+    src(o3)  // Second ghost layer
+      .scale(0.98)  // Slightly smaller
+      .rotate(() => time * 0.05)  // Adds dynamic motion
+      .blend(o2, 0.3)
+  )
+  .out();
+
+// **STEP 6: Merge Camera Feedback & Interactive Effects**
+src(s0)
+  .contrast(1.6)
+  .saturate(1.3)
+  .brightness(0.62)
+  .luma(0.3, 0.1)
+.kaleid(9)
+  .modulate(o3, 0.985)  // Camera dynamically warps into layers
+  .blend(o3, 0.6)  // Smooth blending of silhouette & effects
+  .out(o1);

@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initCam()
+
+src(s0).out(o0) // render the webcam to output o0
+osc(19,0.3,2).kaleid(9).out(o1) // render an oscillator to output o1
+
+src(o0).modulate(o0).out(o2) // use source o1 to distort source o0, lighter areas are distorted more
+
+render(o2) // render all four outputs at once

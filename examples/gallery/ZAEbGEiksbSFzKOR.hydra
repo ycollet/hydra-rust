@@ -1,0 +1,41 @@
+window.update = function (dt) {
+  if (a.fft[2] > peak) {
+    peak = peak + (a.fft[2] - peak) * 0.12
+  } else {
+    peak = peak * 0.99
+  }
+}
+
+s0.initCam(0)
+s1.initCam(1)
+a.setSmooth(.7)
+a.setBins(4)
+
+var peak = 0
+
+var geoMod = osc(6, 0.1, 1)
+  .kaleid(4)
+  .rotate(() => time * 0.5)
+
+var scaleMod = noise(3, 0.1)
+
+var cam = () => src(s0)
+  .scrollX(() => Math.sin(time * 0.2) * 0.6)
+  .scrollY(() => Math.cos(time * 0.15) * 0.6)
+  .scale(.3, -1)
+  .blend(
+    src(s1)
+      .scrollX(() => Math.sin(time * 0.13 + 2) * 0.2)
+      .scrollY(() => Math.cos(time * 0.09 + 1) * 0.2)
+      .scale(.85, -1),
+    0.35
+  )
+
+cam()
+  .pixelate(1000, 1000)
+  .kaleid(4)
+  .modulate(geoMod, () => peak * 0.5)
+  .modulateScale(scaleMod, () => peak * 0.3)
+  .hue(() => time * 0.02 + peak * 0.15)
+  .colorama(0.006)
+  .out(o0)

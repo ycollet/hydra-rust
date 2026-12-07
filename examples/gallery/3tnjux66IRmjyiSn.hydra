@@ -1,0 +1,15 @@
+
+
+//@ferdoropeza
+ 
+var rep = 25;
+var A = window.innerHeight/window.innerWidth;
+
+osc(3,0.1)
+.repeat(rep)
+.diff(osc(8))
+.scale(2,A,1)
+.mask(shape(2).layer(src(o0)))
+.modulateScale(osc(2),1.1,0.8)
+.color(0.29,0.95,0.19)
+.out()

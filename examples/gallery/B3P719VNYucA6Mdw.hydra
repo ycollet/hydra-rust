@@ -1,0 +1,14 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(10, 0.01, 0.8)
+.modulate(src(o0)
+     .scale(0.99)
+     .rotate(0.01)
+         )
+.thresh(0.5)
+ .scrollX( () => Math.sin(time)*0.5 )
+  .blend(src(o0), 0.7)
+  .modulate(osc)
+  .out()

@@ -1,0 +1,35 @@
+//SaveTheEarth
+//Inspired by: Best Practices (Naoto Hieda & Jorge Guevara) 
+
+
+setFunction({
+  name: 'chroma',
+  type: 'color',
+  inputs: [
+    ],
+  glsl: `
+   float maxrb = max( _c0.r, _c0.b );
+   float k = clamp( (_c0.g-maxrb)*5.0, 0.0, 1.0 );
+   float dg = _c0.g; 
+   _c0.g = min( _c0.g, maxrb*0.8 ); 
+   _c0 += vec4(dg - _c0.g);
+   return vec4(_c0.rgb, 1.0 - k);
+`})
+
+s0.initCam(1)
+s1.initVideo('https://media.giphy.com/media/DuJmk1yRUd1Di/giphy.mp4')
+  if(this.p5==undefined){
+p5=new P5; p5.hide(); s2.init({src:p5.canvas})
+  }
+p5.clear()
+p5.textFont('georgia');
+p5.textSize(100);p5.textAlign(p5.LEFT,p5.CENTER)
+p5.fill("white")
+p5.text("save the earth",100,p5.height/2)
+src(s2).luma(.9).scrollX(0,.1).scale(1.9).chroma()
+.layer(src(s0).modulate(o0).chroma())
+.diff(osc(5,-.9,0))
+.diff(src(s1).scale(1.3)).mult(shape(99).scale(3)) 
+  
+.out()
+

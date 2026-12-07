@@ -1,0 +1,13 @@
+
+
+
+shape(2)
+  .color(3, 0, 5)
+  .modulate(osc(), 0.3)
+  .diff(shape(2).color(2, 1, 0), 3)
+  .scale([0.3, 0.4, 1].smooth(2))
+  .rotate([-0.5, 0.2, 0.3, 0.5].smooth(2))
+  .repeat(3)
+  .modulate(noise(2)
+  .kaleid(10), 2)
+  .out()

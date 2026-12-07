@@ -1,0 +1,26 @@
+setResolution(window.innerWidth*2, window.innerHeight*2) // Set retina resolution
+
+
+// Initialize a new p5 instance
+p5 = new P5()
+p5.createCanvas(p5.windowWidth, p5.windowHeight, p5.WEBGL)
+p5.angleMode(p5.DEGREES)
+
+p5.draw = () => {
+  
+p5.background(0) 
+p5.rotateX(p5.frameCount / 4)
+p5.rotateZ(p5.frameCount / 2)
+p5.stroke(255)
+p5.noFill()
+p5.strokeWeight(1)
+p5.box(300)
+
+}
+
+// Use P5 as an input to hydra
+s0.init({ src: p5.canvas })
+
+// Render the canvas
+src(s0)
+  .out()

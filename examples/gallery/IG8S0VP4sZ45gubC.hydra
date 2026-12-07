@@ -1,0 +1,9 @@
+//prince
+//xty
+//@undecimoconejo
+
+s0.initCam()
+src(s0).pixelate(124,270).color(1,1,3,7).modulateRepeatX(osc(1), 1.4, ({time}) => Math.sin(time) * 2).modulateKaleid(osc(7,1.0,0),12).rotate(6,1).out()
+voronoi(25,0,0)
+
+

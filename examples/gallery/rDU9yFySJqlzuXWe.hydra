@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+gradient(.01)
+	.diff(osc(1, 0, .504)
+		.blend(noise())
+		.kaleid()
+		.rotate(2, 1.671))
+	.blend(noise(4))
+	.rotate(1000, 1)
+	.modulateRotate(noise(11, 0.044), 1, 1.5)
+	.saturate(20)
+	.brightness(.1)
+	.luma()
+	.pixelate(500.771, 1.854)
+	.blend(o0, .33)
+	.mult(o0, .33)
+	.posterize(7)
+	.out(o0);

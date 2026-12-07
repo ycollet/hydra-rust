@@ -1,0 +1,3 @@
+osc(8,0.1,0.62).color(12,12,10).rotate(180,0.4).modulate(noise(2,0.10)).scale(1.5)
+  .layer(voronoi(20,0.2,0.90).color(0.3,0.03,0.9).luma(0.09)).scale(1.5)
+  .out()

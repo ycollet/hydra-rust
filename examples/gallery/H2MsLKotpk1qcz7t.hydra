@@ -1,0 +1,7 @@
+var v0 = () => Math.sin(time/10)
+var v1 = () => Math.cos(time/10)
+s0.initScreen()
+
+src(s0).sub(src(o0).scroll(v0,v1).modulateScale(src(o0),v0).modulate(src(o0),v1).rotate(v1)).out(o0)
+
+

@@ -1,0 +1,5 @@
+s0.initScreen()
+
+
+
+src(s0).colorama().luma().add(shape().mult(o0)).diff(gradient(1)).scrollX(1,1).scrollY(1,1).out()

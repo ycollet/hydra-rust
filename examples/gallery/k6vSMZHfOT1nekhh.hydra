@@ -1,0 +1,7 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+shape(8,0.2,0.3).rotate(1,1.5).contrast(0.5).color(0.3,7,1.7).invert(1.5).out()
+//osc(() => mouse.x).out() 
+//noise(()=> mouse.y).out() 
+//osc( ({time}) => Math.sin(time)*200 ).out(o0)

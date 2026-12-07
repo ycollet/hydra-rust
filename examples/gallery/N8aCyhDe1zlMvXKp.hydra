@@ -1,0 +1,14 @@
+(async() => {
+    
+ 
+osc(5,.01,10).modulate(noise(2,0))
+.colorama().rotate(Math.PI/2)
+.layer(osc(100,.01).thresh().modulateRotate(noise(30,0))
+.mult(shape(7,.7).scale(1.53).repeat().modulateScale(gradient()).luma()))
+
+.modulateScale(shape(1,.5,.5).scrollY(.25))
+
+
+.modulateScale(shape(100,0,.75),-.75)
+.out()
+})().catch(err=>log(err.message,"log-error"))

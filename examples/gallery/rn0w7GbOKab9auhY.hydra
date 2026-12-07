@@ -1,0 +1,32 @@
+//La quinta dimension
+//Eme
+
+speed = 0.1;
+voronoi(10, 1)
+  .modulateRotate(voronoi(10))
+  .mult(osc(10, [-0.2, 0.2], 0.5))
+  .colorama(0.5)
+  .luma()
+  .scale(0.5)
+  .kaleid(
+    [10 * Math.random(), 2].smooth().fast(2)
+  )
+  .kaleid(
+    [4 * Math.random(), 0.5].smooth().fast(0.2)
+  )
+  .scrollX(0.1, 0.001)
+  .kaleid(
+    [7 * Math.random(), 0.5].smooth().fast(0.2)
+  )
+  .hue([Math.random() * 1, 0].smooth())
+  .colorama(() => Math.sin(mouse.x) * 0.1)
+  .modulate(o0, 0.0001)
+  .add(src(o0).thresh().invert(), 0.5)
+  .modulateKaleid(
+    shape(4)
+      .scale(3)
+      .diff(shape(4).scale([2, 2.5].smooth()))
+      .modulate(osc(5, 0.1)),
+    0.0001
+  )
+  .out();

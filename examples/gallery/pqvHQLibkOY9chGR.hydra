@@ -1,0 +1,8 @@
+
+osc(30,0.1,5)
+.mult(o1)
+.modulateScale(osc(20,5,0))
+.out()
+
+voronoi(90,0.2,10).out(o1)
+render(o0)

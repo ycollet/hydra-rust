@@ -1,0 +1,8 @@
+osc(200,0.1,4)
+.rotate(1.55)
+.modulate(noise(3,1))
+.mult(src(o0).scale(1.1).scrollY(1,0.2),0.4)
+.modulateRotate(voronoi(20,0.2,2).scale(0.2),0.2)
+.color(()=>Math.sin(time/9.4),()=>Math.sin(time/2),()=>Math.sin(time))
+.saturate(2)
+.out(o0)

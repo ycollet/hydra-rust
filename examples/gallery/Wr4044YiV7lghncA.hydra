@@ -1,0 +1,3 @@
+osc(0.3, 3, 5)
+  .layer(osc(70,1,5).mask(shape(5, 0.9).repeat(100, 10, 4, 4)))
+  .out(o0)

@@ -1,0 +1,21 @@
+voronoi(50,.5,.5)
+  .scale(.5,10000)
+  .color(0,1,0)
+  .brightness(.0001)
+  .rotate(-60)
+
+
+.add(voronoi(50,.5,.5)
+  .scale(.25,10000)
+  .color(0,1,0)
+  .rotate(60))
+  .brightness(.0001)
+
+.add(shape( 4, 0.01, .001).scale(1,1000).color(0,1,0).rotate(60))
+.add(shape( 4, .01, .001).scale(1,1000).color(0,1,0).rotate(-60))
+
+.add(shape( 4, .002, .001).scale(1,1000).color(1,0,1).rotate(60).brightness(0))
+.add(shape( 4, .002, .001).scale(1,1000).color(1,0,1).rotate(-60))
+
+  .out(o0)
+

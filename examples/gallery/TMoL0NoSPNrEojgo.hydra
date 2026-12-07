@@ -1,0 +1,14 @@
+s0.initCam()
+src(s0)
+.blend(o0,.93)
+  .blend(osc(9,.1,15)
+         .color(.75,.2,1)
+         .saturate(.5)
+         .brightness(-.04),.03)
+.modulate (o0,.0001)
+.out()
+
+
+
+
+

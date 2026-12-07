@@ -1,0 +1,25 @@
+// Crear un canvas con texto
+let c = document.createElement('canvas');
+c.width = 800;
+c.height = 200;
+let ctx = c.getContext('2d');
+ctx.font = "bold 100px Arial";
+ctx.fillStyle = "white";
+ctx.textAlign = "center";
+ctx.textBaseline = "middle";
+ctx.fillText("SKATEBOARDING", c.width/2, c.height/2);
+
+// Usar ese canvas como fuente en Hydra
+s0.init({src:c});
+
+// Fondo psicodélico
+osc(10, 0.1, 1)
+  .color(1,0.5,0.8)
+  .rotate(()=>Math.sin(time)*0.3)
+  .scale(1.2 + 0.3*Math.sin(time*0.5))
+  .modulate(osc(20,0.1,0.1),0.5)
+  .add(src(s0).scale(1.0),0.5) // agregar texto en el centro
+  .out();
+
+
+

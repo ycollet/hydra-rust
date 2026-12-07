@@ -1,0 +1,15 @@
+
+   // s1.initImage("https://psv4.userapi.com/c237331/u207770076/docs/d13/0dadabee7572/Slide_16_9_-_62.png?extra=ZoQx-GACJY7YrAmh7n-j_qqQM27DMHMH9_KTLmkGhUi6aA8wvecPzgi7QvmFg_nqnCraI3VEDuyMaGNvyzITUVpcgOw58E761zqmPHpoTn3RxK2dffnBOLYTrRCETxC1oMUSb_SZszgjxepSSakaI_k")
+s0.initImage("https://img5.goodfon.ru/original/2048x1365/6/15/nebo-pole-trava-zelen-foto.jpg")
+src(s0)
+    .modulateScrollX(s0, 0.8, 0.3)
+//	.modulateHue(70, 70)
+	.modulatePixelate(noise(0.4, 0.2),1)
+	.modulateRotate(s0, 0.2, 0.7)
+//	.color(1, 20, 10)
+	.modulate(noise(200),0)
+	//.modulateKaleid(osc(4,0.4))
+	//.layer(src(s1).mask(s1).mult(src(s1))
+    //.colorama( ()=> Math.sin(4.34)* 0.017 + 9.9)
+          
+    .out()

@@ -1,0 +1,4 @@
+//flor de fuego
+s2.initImage('https://pbs.twimg.com/media/EpWiIPgVEAMor-3?format=jpg&name=large')
+src(s2).scale(1,0.3,1.2).scrollX(0.1).mask(shape(4,1.05).scrollX(-0.07))
+.modulate(osc(5,0.1)).modulate(o0,0.1).out(o0)

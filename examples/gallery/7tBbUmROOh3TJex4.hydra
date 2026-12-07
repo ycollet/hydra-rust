@@ -1,0 +1,4 @@
+
+
+noise(1,2).invert().colorama(0.32019).modulate(noise(0.1,9).pixelate(100,40),0.01).modulateScale(o0,10,1,4,100)
+  		.contrast(16).modulate(noise(2).modulate(o0,0.1),0.03).mask(noise(1),0.2).out()

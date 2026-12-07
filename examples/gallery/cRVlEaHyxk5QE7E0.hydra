@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc( [1,10,50,100,250,500].fast(2) ).rotate(10).posterize(1,5,15,30).out()

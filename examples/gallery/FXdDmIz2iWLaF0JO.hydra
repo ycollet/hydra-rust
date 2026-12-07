@@ -1,0 +1,29 @@
+// Licensed with CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+// By Delphine Brantschen - @dd3lf
+a.show() // hide
+a.setBins(3) 
+
+
+voronoi(80,1)
+.mult(osc(10,0.1).saturate(3))
+ 
+.modulate(o0,0.5)
+.add(o0,0.8)
+.scrollY(-9)
+//.colorama(1)
+//.scale(0.99)
+.modulate(voronoi(80,1),0.02)
+      .kaleid(2)
+
+//.rotate(0.1()=>a.fft[1])
+//.pixelate(9000)()=>a.fft[1])
+.luma(0.6).saturate(0)
+
+
+.out()
+
+
+
+
+
+

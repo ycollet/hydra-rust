@@ -1,0 +1,9 @@
+s0.initCam()
+
+src(s0)
+  .modulate(src(o0).scale(1.01), 0.02)
+  .colorama(0.08)
+  .hue(() => time * 0.02)
+  .saturate(1.8)
+  .blend(src(o0), 0.72)
+  .out(o0)

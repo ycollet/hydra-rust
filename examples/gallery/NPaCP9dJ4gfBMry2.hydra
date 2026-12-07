@@ -1,0 +1,29 @@
+s0.initVideo("https://files.catbox.moe/99kfkz.mp4")
+a.show()
+
+osc(() => 30 + a.fft[0] * 120,-0.015,0.3)
+  .diff(osc(50, 0.08).rotate(Math.PI / 2))
+  .modulateScale(
+    noise(95, 0.25).modulateScale(
+      osc(15).rotate(() => Math.sin(time / 2))),
+    () => 0.2 + a.fft[0] * 3)
+  .color(1, 0.3, 0.2)
+//contraste video mascar tectura
+  .contrast(1)
+  .add(src(o1).modulate(o1, 0.04), .5)
+  .invert(1)
+  .brightness(0.1)
+  .contrast(1.2)
+
+//cantidaecmascara-velocidadgiri-AMPLPARTGIR
+  .modulateScale(osc(40), () => -0.8 - a.fft[0] * 1)
+//CANTPART,
+ .modulate(voronoi(20, 1, 4))
+  .mask(shape(9, 0.3, 2)) .rotate(() => time * 4) 
+  .scale(() => 0.15 + a.fft[0] * 6)
+  .scale(() => window.innerHeight / window.innerWidth, 1)
+  .out(o1)
+
+src(s0)
+  .mult(src(o1), 1) 
+  .out(o0)

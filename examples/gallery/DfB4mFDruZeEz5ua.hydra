@@ -1,0 +1,13 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+hydraText.font = "consolas"
+hydraText.lineWidth ="2%"
+str = "no toleres el neofascismo "
+solid(1,.2)
+.colorama(9,6,4).pixelate(10,20)
+
+
+	//.blend(src(o0).scale(15.02).colorama(.02).scrollX(1.5,0))
+	//.layer(text(str).scrollX(3,0.2))
+	//.diff(strokeText(str).modulateScale(noise(1,1), .4))
+	.out()

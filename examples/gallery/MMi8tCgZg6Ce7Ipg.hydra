@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//tropical juice
+//by Ritchse
+//instagram.com/ritchse
+ 
+voronoi(2,2,2).shift(2)
+.modulatePixelate(voronoi(22,2),2,2)
+.scale(()=>2+(Math.sin(time*2)*22))
+.diff(voronoi(2).shift(2))
+.diff(osc(22,2,22).rotate(22))
+.brightness(0.2).contrast(0.2).saturate(2)
+	.out()
+speed = 2

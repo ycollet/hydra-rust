@@ -1,0 +1,11 @@
+//Cam I
+
+s0.initCam();
+
+src(s0)
+  .modulate(src(s0))
+  .diff(src(s0).repeat(3, 3))
+  .modulate(src(s0).repeat(5, 5))
+  .diff(src(s0).repeat(7, 7))
+  .diff(src(s0).repeat(9, 9))
+  .out(o0);

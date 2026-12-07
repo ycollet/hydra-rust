@@ -1,0 +1,7 @@
+src(o0)
+	.modulatePixelate(src(o0)
+		.scale(1.01), () => Math.tan(time))
+	.layer(osc("st.x", "st.y", "st.y/st.x")
+		.scale("st.x")
+		.mask(shape(4)))
+	.out(o0)

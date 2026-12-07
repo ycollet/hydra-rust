@@ -1,0 +1,23 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// Definimos cada visual encapsulado
+visual_1 = () => osc(20, 0.5, 0.2).diff(voronoi(100, 0.3, 1.5))
+visual_2 = () => noise(100, 10).mult(gradient(3))
+visual_3 = () => shape(5).mask(osc(150, 1.5, 1.5))
+visual_4 = () => noise(200, 100).layer(osc(20, 1.5, 1.5))
+
+// Mostramos visual_1 en o0
+visual_1().out(o0)
+
+// Mostramos visual_2 en o1
+visual_2().out(o1)
+
+// Mezclamos o0 y o1 y lo mostramos en o2
+src(o0).blend(src(o1), 0.5).out(o2)
+
+// Mezclamos o2 con o0 y lo mostramos en o3
+src(o2).blend(src(o0), 0.5).out(o3)
+
+// Activamos todos los canales
+render()

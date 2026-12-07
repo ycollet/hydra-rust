@@ -1,0 +1,9 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enters0.initCam()
+s0.initCam()
+src(s0)
+.brightness(amount=0.4)
+.color(1,0,1)
+.posterize(bins=7,gamma=2)
+  .out()

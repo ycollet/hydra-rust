@@ -1,0 +1,31 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+//Juliana Pinilla
+shape(5)
+	.rotate(0.2,0.2)
+    .add(o1)
+	.add(o2)
+	.add(o3)
+    .out()
+
+solid(0,0,0)
+	.layer(osc().mask(shape(4)))
+				.repeat(1,500)
+				.scrollX(0.2)
+    .out(o1)
+
+
+noise()
+	.color(1,0,0)
+	.shift(0.6,0.2,0.2,0.6)
+	.mask( shape(4)
+			.color(0,1,0)
+			.scrollX(-0.3)
+          )
+    .out(o2)
+
+
+gradient(0.80)
+
+  	.out(o3)

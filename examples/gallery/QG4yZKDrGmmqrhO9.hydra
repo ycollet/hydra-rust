@@ -1,0 +1,38 @@
+let t = ["Fluid Sim","Mega Distortion","Explosion"];
+
+setResolution( 1800, 2000 )
+
+canvasB = document.createElement('canvas');
+ctx = canvasB.getContext('2d');
+ctx.font = "120px Helvetica";
+ctx.fillStyle = "yellow";
+ctx.textAlign = "left";
+ctx.fillText("GL*",width/20, height/20);
+
+x = () => mouse.x/width+0.3;
+y = () => mouse.y/height;
+
+y2 = () => (-mouse.x/width*Math.PI/2)+Math.PI/2;
+
+update = () => {
+    tValue= Math.round(time)%2;
+  	canvasA = document.createElement('canvas');
+  	canvasA.width = 1200;
+	canvasA.height = 1200;
+	ctx = canvasA.getContext('2d');
+	ctx.font = "120px Helvetica";
+	ctx.fillStyle = "white";
+	ctx.textAlign = "left";
+    ctx.letterSpacing = "-10px"
+	ctx.fillText(t[tValue],width/20, height/20);
+ 	s0.init({ src: canvasA, dynamic: false })
+}
+
+s1.init({ src: canvasB, dynamic: false })
+
+src(s0).repeat(4).layer(o0).out(o2)
+
+gradient().modulate(osc([5,8,30],0.2,10)).out(o1)
+src(s1).scale(1).repeat(2).modulate(osc([5,30,200].fast(2),0.2,2),1).rotate(y2).kaleid(1).out(o0)
+
+render(o2)

@@ -1,0 +1,16 @@
+//xidist.xyz
+//2026 06 13
+//xidist on twitch
+
+
+//xidist.xyz
+//2026 06 13
+//xidist on twitch
+
+s0.initImage('https://file.notion.so/f/f/7e6f5598-5305-46b1-a1e7-2036a5bc550c/98f1330a-38e4-4047-a905-311aa9971d1b/4aef088d139178aa1049e4a7cb0d5e5c.gif?table=block&id=37ea70bb-517c-80e6-bc22-e297ae7d231e&spaceId=7e6f5598-5305-46b1-a1e7-2036a5bc550c&expirationTimestamp=1781388000000&signature=hW9omRa1yluvzAwTDYuwMG5GSvcKqzcSxfrAnOmOJgo&downloadName=4aef088d139178aa1049e4a7cb0d5e5c.gif')
+
+eye = noise(6,0.05).mult(osc(9,0,()=>Math.sin(time/1.5)+2)).diff(noise(15,0.04).brightness(0.2).contrast(1.3).mult(osc(9,0,()=>Math.sin(time/5)+13)).rotate(()=>time/33)).scale(()=>Math.sin(time/6.2)*0.12+0.25).rotate(()=>time/22).mult(shape(100,0.9,0.01)).scrollY(0.22).luma(0.25,0.05)
+
+src(s0).layer(eye).out(o0)
+
+render(o0)

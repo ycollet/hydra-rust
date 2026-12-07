@@ -1,0 +1,8 @@
+// Shreeya noodlin'
+
+osc(-13, -.3, 4)
+.rotate(55)
+.kaleid(7)
+.repeat(55)
+.rotate(12)
+  .out(o0)

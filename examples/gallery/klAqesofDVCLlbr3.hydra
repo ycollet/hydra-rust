@@ -1,0 +1,34 @@
+//zoen_Calega
+//Enzzo Callegari
+
+speed=1
+voronoi(1)
+//.mult(osc(13,0.5,5))
+.modulateRepeatX(osc(5), 5.0, ({time}) => Math.sin(time) * 4)
+.repeat(1.0, 2.0, 0.0, 0.0)
+.brightness(-0.1)
+.diff( 
+  gradient(10,.5,0)
+  //.scrollX(.05)
+  .rotate( ()=>time/20 )
+      .color(1,0,.15,40)
+  .modulateRepeat(osc(10), 3.0, 3.0, 0.5, 0.5)
+  .repeat(1.0, 1.0, 0.0, 0.0)
+     
+     )
+
+
+.modulateScale(
+
+  shape(20,.2,0)
+ .contrast(10)
+ .scale([1,2].ease('easeInOutCubic'))
+ //.repeat([1,5].ease('easeInOutCubic'))
+  .scrollX().rotate( ()=>time/01 )
+  .scrollX().rotate( ()=>time/0.9 )
+  , ()=>(Math.sin(time/5)*.2)+.2 )
+ .invert(1)
+
+
+.scale(1.6,.2,1)
+.out()

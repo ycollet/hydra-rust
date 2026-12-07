@@ -1,0 +1,31 @@
+
+
+s2.initImage("https://64.media.tumblr.com/8505a38316ae995650f31403ff6fd45a/52755b7adb3bd2b9-8b/s540x810/ca864632aad407ce6d574b4198cde894a50c8760.jpg")
+s3.initImage("https://64.media.tumblr.com/40092ba6dd4e2e304b4d01d43d57d677/8655bf3f51797cec-1d/s640x960/d159312d635444ff5f4da81d8161544a11840e06.jpg")
+
+
+// ===== VISTA 1: imagen que ondula =====
+velocidad1 = 1
+intensidad1 = 0.2
+saturacion1 = 2
+
+src(s2).scale(1, 0.4, 1)
+  .modulate(noise(2, velocidad1), () => intensidad1)
+  .modulateScale(noise(3, velocidad1), 0.1)
+  .saturate(() => saturacion1)
+  .out(o0)
+
+
+// ===== VISTA 2: caleidoscopio =====
+// velocidad2: 0.2 lento - 3 rápido | intensidad2: 0.1 casi quieta - 1 caos
+velocidad2 = 1
+intensidad2 = 0.3
+saturacion2 = 1
+
+src(s3).scale(1, 0.375, 1)
+  .kaleid(5)
+  .rotate(0, () => 0.1 * velocidad2)
+  .modulate(o0, () => Math.sin(time * velocidad2 / 5) * intensidad2 * 0.3)
+  .modulateScale(osc(5), () => intensidad2 * 2)
+  .saturate(() => saturacion2)
+  .out(o0)

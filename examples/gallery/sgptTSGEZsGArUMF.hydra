@@ -1,0 +1,10 @@
+//@comprimidopurpura
+
+s0.initCam()
+src(s0)
+  .modulate(osc())
+  .modulateRotate(osc(-5,1)).rotate(0.004)
+  .diff(o0,1)
+  .scale(()=>(Math.cos(time)*2))
+  .color(2.09,-.189,-4)
+  .out()

@@ -1,0 +1,21 @@
+
+ 
+ // & good co. test
+s0.initScreen()
+s1.initScreen()
+
+src(s0)
+	.scale(2.2)
+	.scrollY(-0.07)
+ //.rotate(0,0.1)
+ //.kaleid()
+ //.brightness()
+ //.contrast()
+ //.saturate(3)
+.modulate(s1)
+ .layer(src(s1).mask(osc(10, 0.06).rotate(Math.PI/2)))
+// .mult(src(s1).brightness().contrast())
+	.scale(1.4)
+// .color(1.1, 0.5, 1.1)
+	.contrast()
+	.out()

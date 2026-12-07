@@ -1,0 +1,16 @@
+
+ 
+shape(2,0.5,0.0001)
+.scrollY()
+
+.brightness(0.09)
+.contrast(2)
+.modulateScale(src(o0),1)
+.modulatePixelate(osc(3),5)
+.modulateScrollY(src(o0),1)
+.modulateScrollX(src(o0),1.5)
+.add(src(o0),0.7)
+.modulateRepeat(src(o0),0.25,0.5)
+
+
+.out(o0)

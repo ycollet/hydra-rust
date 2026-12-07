@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// source 02
+bpm = 97
+osc(75,1.2,7)
+.colorama( () => Math.cos(bpm) * 2)
+.modulatePixelate(osc(79,0,7),5.0)
+  .scale(51,37)
+  .modulate(noise(1,5.1))
+
+.out()
+

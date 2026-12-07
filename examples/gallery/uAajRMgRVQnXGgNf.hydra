@@ -1,0 +1,43 @@
+(async() => {
+    lfo = () => osc(Math.PI * 0.1, 1, 0).pixelate(10, 1)
+s0.initCam(1)
+
+osc(30, 0.5).blend(lfo()).diff(noise()).modulateKaleid(src(o2)).out(o0)
+lfo()
+	.modulateRotate(
+		shape(3, 0.7, 0.5)
+			.mask(osc())
+			.rotate(({ time }) => time * Math.PI),
+		1.57
+	)
+	.modulateRotate(src(s0))
+	.modulateRotate(shape(999, 0.7, 0.5).add(osc()), 1.57)
+	.rotate(({ time }) => -time)
+	.modulateScale(src(o2))
+	.out(o1)
+
+gradient(0.1, 0.5, 0.1)
+	.hue(() => mouse.x / window.innerWidth / 2)
+	.rotate(({ time }) => (time * Math.PI) / 500)
+	.brightness(() => mouse.y / window.innerHeight)
+	.saturate(0.9)
+	.diff(osc(10, 0, 1).scrollY(0.5, 0))
+
+	.modulate(src(s0))
+	.add(
+		noise(20, 0.5)
+			.rotate(({ time }) => time)
+			.mult(voronoi(2000))
+	)
+	.mask(shape(4, 0.5).layer(shape(40, 0.05, 0.88)))
+	.modulateRotate(src(o1))
+	.modulateHue(src(o1))
+	.diff(src(o1))
+
+	.mask(shape(33, 0.5, 0.6).add(lfo()))
+.modulateScale(src(o2))
+	.out(o2)
+
+render(o2)
+
+})().catch(err=>log(err.message,"log-error"))

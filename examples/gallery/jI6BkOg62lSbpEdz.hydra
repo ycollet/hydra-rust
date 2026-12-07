@@ -1,0 +1,3 @@
+
+ 
+osc(5,0.7,0).kaleid().colorama().posterize([1,5,15,30],0.5).color(9).blend(shape(4)).out()

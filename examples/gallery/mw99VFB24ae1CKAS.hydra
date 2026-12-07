@@ -1,0 +1,23 @@
+(async() => {
+    s0.initCam(3)
+
+src(s0).out(o0)
+
+
+src(s0)
+.invert()
+.luma(()=> cc[56]*1)
+.invert()
+	.scrollX(-0.01)
+// 	.scale(1.01)
+	.modulate(src(o0), 0.01)
+	.saturate(()=> cc[36]*10)
+	.color( (()=> cc[18]), (()=> cc[19]), (()=>cc[20]) )
+	.colorama(()=> cc[35])
+// 	.contrast(()=> cc[34]*10)
+	.blend(src(s0), (()=> cc[84]))
+.blend(
+  osc((()=> cc[13]*100),).rotate(()=> cc[29]*2*3.14).repeat(()=>cc[49]*100),()=> cc[77])
+	.out(o0)
+
+})().catch(err=>log(err.message,"log-error"))

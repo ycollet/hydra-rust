@@ -1,0 +1,4 @@
+//by @wanjing_lili
+s0.initCam(1)
+src(s0).scale(1,-1).out()
+src(s0).modulate(noise(1)).mult(shape(5)).rotate([-1,.1].ease('easeInOutCubic')).thresh(0.5,0.04).scrollX(() => -mouse.x / width).out()

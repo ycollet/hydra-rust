@@ -1,0 +1,4 @@
+//Camera modulation on my smartphone
+//@HirotoshiUchida
+s0.initCam()
+src(s0).modulate(noise(1).thresh()).layer(voronoi(20,1,5).luma()).modulateScale(shape([3,7].smooth(),[0,1].smooth(),[0,1].reverse().smooth()),[0,1].smooth()).blend(src(o0).modulateRotate(o0,[0,1].reverse().smooth()).add(o0,[-1,1].smooth()),[0,1].reverse().smooth()).invert().mult(o0,[0,1].smooth()).diff(o0,[0,1].reverse().smooth()).colorama(1).luma(0.01).thresh(0.01).colorama(0.01).scale([1/2,3].smooth()).diff(o0,[0,1].reverse().smooth()).scale([0,1].smooth()).mask(src(s0).invert(),[0,1].reverse().smooth()).invert([0,1].smooth()).out()

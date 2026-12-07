@@ -1,0 +1,9 @@
+// @MOTHERSHIP_EXE //
+//aka fux//
+//hello world//
+osc(2,1,1).color(2).color(2,0.1,9).colorama(2).modulateScale(o1,3).modulate(o1).pixelate(200).out()
+voronoi(10,1,100).modulate(o0).contrast(20).diff(o0).rotate(({time})=>Math.sin(time)*5).out(o1)
+///bye world//
+s0.initScreen()
+src(s0).colorama(7).diff(o1).blend(o1).rotate(1,2).out()
+//hello again world//

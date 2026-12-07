@@ -1,0 +1,20 @@
+(async() => {
+    //greenstar
+
+pattern = () => osc(200, 0).kaleid(100).scale(1, 0.4)
+//
+pattern()
+  .scrollX(0.1, -0.01)
+  .mult(pattern())
+.modulate(noise(2.5,0.01))
+  .thresh()
+	.scale(1,2)
+.color(-1,0.35,0)
+	.saturate(2)
+	
+.kaleid(8)
+.rotate(0.1,0.05)
+  .out(o0)
+
+render(o0)
+})().catch(err=>log(err.message,"log-error"))

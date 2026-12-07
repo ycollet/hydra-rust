@@ -1,0 +1,23 @@
+// by Mahalia H-R
+// IG: mm_hr_
+
+shape(()=>Math.sin(time)+1*1.5, .3,.005)
+.repeat(40,1, ()=>a.fft[0]*2, ()=>a.fft[1]*2)
+.scrollY(.3,0.1)
+.layer(
+  src(o1).blend(o0).colorama(.0)
+ 
+  .luma(.01, 1.2)
+  .invert(.05)
+).blend(o0)
+.modulate(o1,.02)
+.out(o0)
+
+osc(40, 0.09, 0.9)
+.color(4,4,6).blend(o0).blend(o0).blend(o0)
+.modulate(osc(10).rotate(1, 0.5))
+.rotate(1, 0.2).colorama(0.02).colorama(.16).scale(600).blend(o0).colorama(.3)
+.out(o1)
+
+render(o0)
+

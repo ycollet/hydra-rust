@@ -1,0 +1,8 @@
+shape(9999,.005,.0)
+.scale(1,()=>height/width)
+.scroll(()=>Math.sin(time * .5) * .2, ()=>Math.sin(time * .4) * .3)
+.rotate(()=>Math.sin(time * .7) * 1)
+.add(src(o0), 1)
+.out()
+
+speed=1

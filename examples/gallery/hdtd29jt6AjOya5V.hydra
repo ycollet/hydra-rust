@@ -1,0 +1,7 @@
+
+
+
+
+// Shihpin Lin  June 26, 2020
+
+osc(6,0.09,-0.2).luma(0.9).modulate(noise(2,0.3).pixelate(60,60).contrast(3).blend(o0,0.6),0.24).modulate(o0,0.3).out()

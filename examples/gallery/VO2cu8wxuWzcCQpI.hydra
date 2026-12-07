@@ -1,0 +1,5 @@
+osc(15)
+.modulate(noise(8))
+.colorama(4)
+.kaleid(9)
+.out()

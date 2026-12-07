@@ -1,0 +1,6 @@
+a.setBins(3) //the sond
+s1.initScreen() //the screan
+s0.initCam(); //the kam
+src(s0).modulate(o1, () => (a.fft[0])).modulate(o0, () => (mouse.x/1000)).diff(o0, .8).saturate(1).out(o0);
+
+a.show()

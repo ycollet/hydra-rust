@@ -1,0 +1,30 @@
+a.show()
+a.setBins(5)
+a.setSmooth(0.99)
+shape(6,02,0.03)
+.repeat(10,6)
+osc(
+  () => 3 + a.fft[0] * 2,
+  0.02,
+  1
+)
+.color(
+  4,
+  0.4 + a.fft[1] * 0.05,
+  0.9 + a.fft[2] * 0.03
+)
+.kaleid(
+  () => 7 + a.fft[0] * 1
+)
+.rotate(
+  () => Math.sin(time * 0.01) * 0.02
+)
+.modulate(
+  noise(2,0.02),
+  () => 0.003 + a.fft[0] * 0.01
+)
+.blend(
+  solid(1,0.96,0.98),
+  0.35
+)
+.out()

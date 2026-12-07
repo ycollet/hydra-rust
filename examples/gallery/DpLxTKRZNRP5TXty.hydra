@@ -1,0 +1,66 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+// -------------------------------------------------------------
+// 1. LIENZO Y TÍTULO EN EL CENTRO ("Alicia B. Kubornos")
+// -------------------------------------------------------------
+hush()
+
+if (window.myHydraCanvas) window.myHydraCanvas.remove()
+var c = document.createElement("canvas")
+c.id = "myHydraCanvas"
+c.width = 1280
+c.height = 720
+c.style.display = "none"
+document.body.appendChild(c)
+
+var ctx = c.getContext("2d")
+ctx.fillStyle = "#000000"
+ctx.fillRect(0, 0, c.width, c.height)
+
+// Tipografía seria, sobria y de alta legibilidad
+ctx.font = "bold 100px comic sans"
+ctx.textAlign = "center"
+ctx.textBaseline = "middle"
+ctx.fillStyle = "#ffffff"
+ctx.fillText("ARCHé (VO) ALICIA", c.width / 2, c.height / 2)
+
+
+
+s0.init({ src: c, dynamic: true })
+
+
+src(o1)
+  .scale(2.5)                            
+  .rotate(0.09)                            
+  .modulate(noise(3, 0.04), 0.02)          
+  .blend(
+    osc(10, 0.02, 0.8)
+      .color(0.2, 0.25, 0.44)            
+      .posterize(4),
+    0.1
+  )
+  .out(o1)
+
+// -------------------------------------------------------------
+// 3. COMPOSICIÓN FINAL (Salida o0)
+// -------------------------------------------------------------
+src(o1)
+  .layer(
+    // Resplandor elegante y sobrio detrás del texto
+    src(s0)
+      .luma(0.2)
+      .color(0.2, 0.1, 0.3)
+      .scale(1)
+  )
+  .layer(
+    // Texto principal nítido y sobrio en primer plano
+
+  
+  src(s0)
+  .luma(0.7)
+  .modulateRepeatX(osc(1, 0.99).thresh(0.4), 10) // Franjas de corte
+  .color(0.87, 0.3, 0.99)
+     )
+  .out(o0)

@@ -1,0 +1,3 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+osc(20,0.1,1.2).add(noise(50,50,59)).pixelate(30,0.5,1.5).out()
+

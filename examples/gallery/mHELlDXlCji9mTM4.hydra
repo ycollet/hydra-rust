@@ -1,0 +1,17 @@
+//by @lea_arafah
+//https://linktr.ee/blua_discordia
+
+voronoi(8,1)
+.mult(noise(1,0.1,()=>Math.sin(time)/3).kaleid(27))
+.add(o0,0.08)
+.scale(0.7)
+.modulate(o0,0.00008)
+  .colorama(1,9,6)
+.out()
+
+
+speed = 0.6
+
+
+
+

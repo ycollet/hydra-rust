@@ -1,0 +1,28 @@
+/*
+Cromointerferencia de color aditivo
+Based on Cruz-Diez work
+by Daniel Oropeza
+*/
+
+
+solid()
+	.layer(osc(-1000, 0.0, 1.7)
+		.saturate(1.3)
+		.luma(.3)
+		.pixelate(70, 70)
+		.scale(1, 1.5))
+	.mask(shape(4, 1, 0)
+		.diff(osc(10, 0)
+			.thresh(.7)
+			.rotate(0.3)
+			.repeat(16)
+              .scale(2,0.7)
+			.mask(shape(2, 0.6, 0)).kaleid(1)
+))
+.add(osc(10, 0,0)
+			.thresh(.7)
+			.rotate(0.3)
+			.repeat(16)
+              .scale(2,0.7)
+			.mask(shape(2, 0.6, 0)))
+	.out()

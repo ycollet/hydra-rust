@@ -1,0 +1,12 @@
+await loadScript("https://thechanceidea.com/hydra.js");
+
+
+
+noise(7, 1, 3)
+  .scale(1, 10, s(.01))
+  .mult(osc(1, -2, 3).colorama())
+  .kaleid(10)
+  .out()
+
+
+

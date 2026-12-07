@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+voronoi(10,0.3,0.7)
+.modulateRotate(osc(1,0.5))
+.color(2,0.1,1)
+.diff(osc(2,0.20,1.1).rotate())
+  
+  .out(o0)

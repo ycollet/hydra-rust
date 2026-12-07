@@ -1,0 +1,18 @@
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+//src(o0)
+//bpm = 100
+//s0.initCam()
+//src(s0)
+osc(5)
+.scale(5, 1)
+.pixelate(25,25)
+.kaleid(3).repeat()
+.scrollY(()=> Math.sin(time)*3)
+.colorama(() => -mouse.x*5/ width)
+.modulateRepeatY(noise(2), 3, ({time}) => Math.sin(time) * 0.5)
+//.modulate(osc(10),0.05)
+//recorte
+//.mult(shape(100,.9,.01).scale(1,.6,1))
+  .out(o0)
+
+speed=0.02

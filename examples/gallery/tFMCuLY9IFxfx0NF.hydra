@@ -1,0 +1,3 @@
+ noise(0.9,0.0001).pixelate([20,80,130].fast(3.01),50).colorama(0.051)
+   	.modulate(o0,0.7).contrast(2.9).modulate(voronoi(),0.03).contrast(1.4)
+   	.modulate(noise(4,4),0.01).out()

@@ -1,0 +1,30 @@
+//New Year letter switching modulation
+//@HirotoshiUchida 
+solid().add(o1,[0,1]).add(o2,[0,1].reverse()).out()
+    p1=new P5()
+    p1.hide()
+    s0.init({src:p1.canvas})
+    p1.draw = function() {
+    p1.textSize(50)
+    p1.fill(255)
+    p1.text('Have',110,110)
+    p1.fill(255)
+    p1.text('A Nice',160,160)
+    p1.fill(255)
+    p1.text('Year!!',210,210)
+}
+solid(0,0,0).layer(src(s0)).diff(osc(10,1/2,300)).diff(gradient(1)).diff(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth())).layer(src(o1).modulate(noise(1).thresh()).diff(noise(2).thresh()).blend(src(o1).scale(.9)).luma()).layer(voronoi(20,1,5).luma()).diff(shape(360,[0,1].smooth(),[0,1].reverse().smooth()).colorama([0,10].smooth().fast(1/20)).modulate(shape(360,[0,1].reverse().smooth(),[0,1].smooth()).colorama([0,10].reverse().smooth().fast(1/20))).luma()).out(o1)
+   p5=new P5()
+   p5.hide()
+   s1.init({src:p5.canvas})
+   p5.draw = function() {
+   p5.textSize(50)
+   p5.fill(255)
+   p5.text('Happy',110,110)
+   p5.fill(255)
+   p5.text('New',160,160)
+   p5.fill(255)
+   p5.text('Year!!',210,210)
+}
+
+solid(0,0,0).layer(src(s1)).diff(osc(10,1/2,300)).diff(gradient(1)).diff(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth())).layer(src(s1).modulate(noise(1).thresh()).diff(noise(2).thresh()).blend(src(o2).scale(.9)).luma()).layer(voronoi(20,1,5).luma()).diff(shape(360,[0,1].smooth(),[0,1].reverse().smooth()).colorama([0,10].smooth().fast(1/20)).modulate(shape(360,[0,1].reverse().smooth(),[0,1].smooth()).colorama([0,10].reverse().smooth().fast(1/20))).luma()).out(o2)

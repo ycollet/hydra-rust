@@ -1,0 +1,7 @@
+// stars folding
+// Hat Brackets
+
+s0.initCam()
+src(s0).out(o0)
+osc(20,0.2,10).rotate(0.2,0.1).kaleid(5).diff(o0).out(o1)
+render(o1);

@@ -1,0 +1,24 @@
+//Ángel Jara
+
+p5 = new P5()
+p5.hide()
+
+
+elTexto = "Estetización de la         política vs politización       de la poética"
+
+s0.init({src:p5.canvas})
+
+solid(15).blend(src(s0))
+  .modulate(osc().modulate(src(s0)),0.05)
+  .modulateScale(noise(),0.03)
+.mult(s0)
+.modulate(voronoi(),0.04)
+.modulate(o0)
+  .out()
+
+p5.draw = () => {
+ p5.background(0,0,0);
+  p5.fill(255,255,0);
+  p5.textSize(120);
+p5.text(elTexto,100,100,p5.width-100,p5.height-100);
+}

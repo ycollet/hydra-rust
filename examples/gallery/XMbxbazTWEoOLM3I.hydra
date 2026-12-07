@@ -1,0 +1,2 @@
+//@HirotoshiUchida
+osc(1,1,300).diff(gradient(0)).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).scale(1/10).luma().invert().add(shape(2,.2,.1).modulateScale(osc(5,1)),1/2).sub(src(o0).rotate(1.57).scale(3/2),1/2).out()

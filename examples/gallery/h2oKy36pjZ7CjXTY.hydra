@@ -1,0 +1,7 @@
+
+ 
+shape(99,0.3,.0008).out() // Shape(sides, size, edge type)
+
+osc(99,.2,2).modulate(noise()).out() // .modulate (source, intensity)   
+
+

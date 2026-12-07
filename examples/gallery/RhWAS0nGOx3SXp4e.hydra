@@ -1,0 +1,7 @@
+osc(6, 1, 5)
+  .sub(noise(0.7, 1.5))
+  .rotate(() => time % 360)
+  .pixelate(30, [5, 10, 15, 20, 25].fast(Math.PI))
+  .modulatePixelate(osc(4), 4, [1, 20, -10, 5, 100, -17, 69, -420, 1337, 10].fast(2))
+	.rotate(() => time % 180)
+  .out(o0)

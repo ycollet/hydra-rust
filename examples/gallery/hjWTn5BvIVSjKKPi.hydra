@@ -1,0 +1,16 @@
+//s0.initScreen()
+
+s1.initVideo("https://media.giphy.com/media/AS9LIFttYzkc0/giphy.mp4")
+
+s2.initImage("https://upload.wikimedia.org/wikipedia/it/7/78/Margherita_Cagol_%27Mara%27_Brigate_Rosse.jpg")
+
+s3.initImage("https://it.wikipedia.org/wiki/Noyz_Narcos#/media/File:Noyz_narcos_with_sunglasses_and_chain_in_the_streets.png")
+
+a.show()
+src(s1).scrollX([-0.2,0.2].smooth()).invert().add(src(s0).scale(()=>a.fft[0],1,2).scale(3,1,1).rotate(()=>Math.sin(time)*0.5))
+  .sub(noise(1,2).colorama(()=>Math.sin(time)))
+  .modulateKaleid(src(s1),[1,2,3,4,5])
+.scale(()=>a.fft[0]*3,1,1)
+
+.add(src(s2).scale(1,1,1.2).pixelate([10,20,30,40,50,60,70,80,90,100,90,80,70,60,50,40,30,20],[10,20,30,40,50,60,70,80,90,100,90,80,70,60,50,40,30,20])).contrast( () => Math.sin(time) * 5 )
+  .out()

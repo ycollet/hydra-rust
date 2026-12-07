@@ -1,0 +1,19 @@
+(async() => {
+    // synthoid 
+//by = @temenosart (tt)
+ 
+osc(8,0.1,2.5)
+  .mask (osc(16,0.1,0.5)
+  .mult(shape(3,0.4) )
+  .modulateRotate(o0,0.5)
+  .modulateRotate(o0,1)
+  .rotate(0.3,0.3)
+  .repeat(2,2) .scrollY(0.6,-0.2) .scrollX(0.3,-0.05) )
+.saturate(1.1)
+  .add(shape([3,4,5,25],0.4) .rotate(-0.3,-0.2) .mult(osc(20,0.1,0.8) .rotate(0.3,0.2)) .luma(0.5))
+.contrast(1.5)
+.saturate(1.1)
+.blend(o0)
+
+  .out(o0)
+})().catch(err=>log(err.message,"log-error"))

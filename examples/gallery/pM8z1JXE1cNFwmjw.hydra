@@ -1,0 +1,2 @@
+osc(20,1,1).posterize(3,3,3).modulate(o0).modulateKaleid(noise(1,0.1),0.01).mult(shape(4,()=>0.6+(Math.sin(2*time)*0.3)).repeat(12,9).rotate(1,0.9).kaleid(2).rotate(1,1)).hue([0.2,0.9,0.6].fast(2)).luma(0.2).hue(0.08).mult(shape(2,0.1).color(1,1,0).invert()).add(o0,0.9).modulateScale(noise(2,1),0.04).contrast(1.1).out(o0)
+render(o0)

@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Feedback Demo
+src(o0)
+	.modulate(noise(2), 0.001).scale(1.002).rotate( () => (time/5000)%360 )
+	.blend(osc(6,0.1,1.5).layer(src(s0).luma())
+		.scale(0.7).mask(shape(4, 0.7, 0.001))
+       , 0.01)
+	.out(o0);
+
+const aImages = ["https://upload.wikimedia.org/wikipedia/commons/0/0e/Analog_Computing_Machine_GPN-2000-000354.jpg", 	"https://upload.wikimedia.org/wikipedia/commons/6/65/%27bombe%27.jpg", "https://upload.wikimedia.org/wikipedia/commons/2/24/Women_holding_parts_of_the_first_four_Army_computers.jpg"];
+var i = 0;
+function changeImage() {s0.initImage(aImages[i % aImages.length]); i++; setTimeout(changeImage, 10000);}
+changeImage();

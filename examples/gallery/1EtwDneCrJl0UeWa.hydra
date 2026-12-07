@@ -1,0 +1,60 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initScreen(0)
+
+
+
+
+src(s0).layer(src(s0)).luma(0.000001,0.00).scale(() => mouse.x*(-0.003)).scrollY(0,-0.1).scrollX(0,0.1).thresh().invert().add(src(s2)).out(o0)
+
+src(o0).layer(src(s0).luma(0.3, 0.00001)).scale([1.1, 1.2, 1.4, 1.6, 2].fast(0.3)).thresh().invert().scrollX(0, -0.1).scrollY(0, 0.00001).add(src(s2)).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+p1 = new P5()
+
+textArray = ["no soy una persona", "los cuerpos de esos niños se han dejado deshojar por la sangre o por los huesos", "han podido decir terminal-pantalla de plástico", "algo que se emplea para producir una resonancia electrónica", "el cuerpo no existe", "mi cerebro está haciendo un giro ontológico para pensar en un mundo no virtual", "con ello desdoblo las cadenas de mi cuerpo", "es como una especie de sueño", "donde los humanos son una mezcla de solidos", "que todo el tiempo va y viene", "y la tierra es ese vacío de la masa", "ese vacío que sólo se puede dando vueltas al rededor de un árbol de mil tipos", "el cuerpo colapsando que es una nube que se extingue", "fue una parte de la historia", "la segunda parte de ese vuelo se ve desde el cielo", "en unos segundos, cae en un punto central del Universo", "mi madre está loca y yo estoy loca pero en mi madre está el mundo", "¿pensar en un mundo virtual que no está funcionando aún?", "no se trata de ser un genio informático y matemático sino de ser un cuerpo que va con el alma entre las piernas", "no tengo una línea de separación entre la realidad y el medio"]
+
+
+
+p1.draw = () => {
+  p1.clear()
+  p1.textAlign(p1.CENTER)
+  p1.textSize(30);
+  p1.fill(200);
+  index = Math.floor(time*0.05 %textArray.length)
+  p1.text(textArray[index], (p1.displayWidth/2)-10, (p1.displayWidth/2-250) )
+}
+
+
+s2.init({src: p1.canvas})
+
+
+p1.hide()
+
+
+
+

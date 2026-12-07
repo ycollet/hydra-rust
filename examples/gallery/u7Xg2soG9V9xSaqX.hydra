@@ -1,0 +1,53 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+
+s0.initImage("https://i.ibb.co/87L9nZQ/riodragon.jpg");
+src(s0)
+ .modulate(osc(5))
+    .brightness(0)
+
+    .contrast(1.5)
+    .saturate(1.3, 2)
+    .luma(0.2, 1e-5)
+
+    .out(o0);
+
+
+
+osc(20, 0.3, 5)
+
+osc(30,0.1,2)
+.modulate(noise(30),
+          ()=>a.fft[0])
+.modulateKaleid(osc(10,0.2,3),150)
+.scale(3,3)
+.modulate(noise(4,2)
+         .kaleid(7)
+         .add(shape(11), [0,0.34,0.5,0.40,2]
+            ))
+
+
+.out(o2)
+
+
+src(o2)
+	.color(2.5, 0.6, 1.5)
+	//.colorama(-0.024)
+	.layer(src(o0)
+		.luma([0.2,0.5]))
+	.out(o3)
+
+render(o3)
+
+
+    //.layer(src(o0))
+  //.out();
+
+//render(o1);
+
+
+speed = 0.2
+
+
+
+

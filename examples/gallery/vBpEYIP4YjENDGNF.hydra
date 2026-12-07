@@ -1,0 +1,8 @@
+
+ 
+osc(10, 0.1, 1.2)               // ondas de color
+  .color(1.2, 0.5, 1.5)         // mezcla rosado + morado
+  .add(osc(5, 0.2, 0.8).color(0.4, 0.6, 1.5), 0.5) // añade tonos azules
+  .rotate(0.2, 0.1)            // rotación suave
+  .modulate(noise(3, 0.2), 0.3) // movimiento orgánico
+  .out()

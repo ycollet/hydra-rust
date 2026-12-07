@@ -1,0 +1,7 @@
+(async() => {
+    //mods by RussBuss
+b = 0
+update = () => b += 0.01 * Math.sin(time)
+s0.initCam()
+src(s0).modulate(noise(3),()=>a.fft[0]).scrollX(()=>b).out(o0)
+})().catch(err=>log(err.message,"log-error"))

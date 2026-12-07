@@ -1,0 +1,29 @@
+// "Movimiento de colores" — Hydra (pegalo en https://hydra.ojack.xyz)
+//
+// Nota: las funciones como `time` y `osc` son nativas de Hydra.
+// Modifica los números para cambiar velocidad/forma/colores.
+
+osc(10, 0.35, 1.2)                 // base: oscilador (frecuencia, sync, offset)
+  .color(1.1, 0.6, 0.9)            // tintado RGB (valores >1 exageran)
+  .rotate(() => time * 0.08)      // rotación continua dependiente del tiempo
+  .kaleid(3)                      // efecto caleidoscópico
+  .modulate(
+    noise(3.2).scrollX(() => time * 0.03),   // modulación por ruido en movimiento
+    0.6
+  )
+  .blend(
+    osc(20, 0.25, 0.6)
+      .color(0.2, 1.3, 0.5)
+      .rotate(() => -time * 0.12)
+      .kaleid(6),
+    0.55
+  )
+  .add(
+    shape(4, 0.2).scale(() => 1 + Math.sin(time * 0.6) * 0.15).rotate(() => time * 0.2)
+      .thresh(0.4),
+    0.35
+  )
+  .contrast(1.35)
+  .brightness(0.03)
+  .out()                           // envía al buffer de salida (o0)
+

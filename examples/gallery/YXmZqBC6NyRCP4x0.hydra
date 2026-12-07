@@ -1,0 +1,17 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// 3.3
+// by SERIES
+// IG: https://www.instagram.com/seriesgenerativeworks/
+// BC: https://seriesgenerativeworks.bandcamp.com/
+// YT: https://www.youtube.com/@seriesgenerativeworks
+
+noise(10,1)
+  .kaleid(400)
+  .thresh(0.2,0)
+  .modulatePixelate(noise(3,1))
+  .modulateScale(osc(4,-0.5,0)
+  .pixelate(50,20)
+  .scale(0.8),1,0)
+  .rotate(90, 0)
+  .color(() => a.fft[0] * 1.5,() => a.fft[0] * 1.5,1)
+  .out(o0)

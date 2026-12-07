@@ -1,0 +1,59 @@
+//this
+//zoen_calega
+salto=([1,2,1,2,1,2,1,2,1,4].ease('easeInOutElastic'))
+tr=([0.1,1.7].ease('easeInOutElastic'))
+speed =0.9
+shape(100)
+
+
+
+//osc()
+.repeat(1,4,5)
+
+//.color(tr,1,1)
+//.invert(-2)
+//.modulateRotate(o1)
+.rotate(({time}) => time%360*1)
+
+.out(o0)
+
+voronoi(20,1,0.2)
+  .color(2,0.2,1)
+ .diff(o2)
+  .modulate(o1,0.09)
+
+
+.modulate(osc(10,0.2,0.1)
+          
+              .hue(() => Math.sin(time))
+//.scale(({time})=>Math.sin(time*1)*0.02+4)
+.modulate(noise(1,0.4)),0.5)
+
+.mask(
+  shape([salto])
+ 
+  .repeat(1,2,3)
+  .modulate(noise(1,1,2)
+           //.blend(o2)  
+              .scale(({time})=>Math.sin(time*0.5)*0.2+0.6)
+              .modulate(noise(0.2,)), 0.5)
+ .saturate(00)
+  .contrast(4)
+  .add(noise(0.1,2,30)     
+      .scale(1)
+       
+      )
+
+)
+
+
+  .add(src(o1).scale(0.9))
+//.posterize( [2, 5, 15, 30] , 0.5 )
+.out(o1)
+
+
+noise(0.01,1)
+
+  //.diff(o0)
+  .modulate(o1,0.05).out(o2)
+render(o1)

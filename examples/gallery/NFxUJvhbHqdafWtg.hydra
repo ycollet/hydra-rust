@@ -1,0 +1,10 @@
+//by @ritchse
+osc(60,0.12,.5)
+	.modulateScale(o0,.3)
+	.rotate()
+	.modulateScale(shape(16,.2,.9),-.4).kaleid()
+	.modulateRotate(o0,-.1)
+	.layer(src(o0).luma(.45).hue(.07).saturate(1.03).mask(shape(4,.5,0).scale(1,2).scale(1,()=>Math.sin(time/1.7))))
+	.mult(shape(4,.5,0).scale(1,2),.6)
+	.out()
+speed = 0.8

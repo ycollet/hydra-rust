@@ -1,0 +1,14 @@
+
+ 
+ // rendermodulate //
+// Pablo Guchuvo //
+voronoi(30,0.5).color(1.6,0.2,0.3).rotate(1,0.1).modulate(noise(3),0.4).modulate(src(s0).modulate(voronoi(3),01))
+.out()
+s0.initCam()
+src(s0).color(5.1,2.5,1.2).modulate(voronoi(3),01).modulate(src(o3))
+.out(o1)
+noise().color(0.6,0.6,1.3).rotate(1,0.5).modulate(noise(1),0.1).modulate(src(o1).modulate(src(o0)))
+.out(o2)
+osc(220).modulate(noise()).color(0.9,0.3,0.6).rotate(2,-2.4)
+.add(shape(9).color(3,0.1,0)).rotate(2,2.4).repeat(3,3).out(o3)
+render()

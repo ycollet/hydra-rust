@@ -1,0 +1,11 @@
+
+ 
+voronoi (15,0.5,2)
+  . color (2,1,3)
+. modulateRepeat(osc(20,0.5), 3)
+. luma (0.2,0.2)
+  . mask (noise().pixelate(10,10))
+  . out (o0)
+
+
+

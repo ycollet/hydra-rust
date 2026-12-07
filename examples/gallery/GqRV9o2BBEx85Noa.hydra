@@ -1,0 +1,5 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Rodrigo Velasco
+// https://yecto.github.io/
+
+solid(0).layer(osc(3.2,0).thresh(0.7).luma().modulate(osc(4,1).rotate(1),0.03).layer(osc(21.4,0)).luma().modulate(osc(3,1).rotate(2),0.2)).out()

@@ -1,0 +1,11 @@
+
+s0.initVideo("https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExNW0yZ2N5OTJ2d3Z5MTVqbWsydWYyZW52dDA1bmI4MXpqaGF0bWMwaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9dg/FMm2J4xGsDmZe9u23M/giphy1080p.mp4")
+shape(1).rotate(() => time).out(o1)
+src(s0).scale( amount = 1.5, xMult = 1, yMult = 1, offsetX = 0.5, offsetY = 0.5 ).out(o0)
+gradient(.4).out(o3)
+src(o0).diff(o1).out(o2)
+
+src(o2).blend(o3).out(o3)
+
+
+render(o3)

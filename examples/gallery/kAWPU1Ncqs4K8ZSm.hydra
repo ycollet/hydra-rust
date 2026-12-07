@@ -1,0 +1,34 @@
+await loadScript(
+	"https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-gif.js",
+);
+
+
+setResolution(1280, 720)
+//panic()
+
+//Files
+s0.initVideo("https://media.giphy.com/media/AS9LIFttYzkc0/giphy.mp4")
+imgPanic = s0.initImage("https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/ErrorQuadrat.png/640px-ErrorQuadrat.png", );
+
+a.show();
+a.setSmooth(0.5);
+a.setCutoff(2);
+//a.setBins(4)
+//a.setScale(3)
+
+
+src(s0)
+	.saturate(6)
+	//.contrast(() => a.fft[3] * 3, 3, 0.1)
+	.color(() => a.fft[0] * 4, a.fft[0], .4)
+	.layer(
+		src(o0)
+		.mask(shape(9, 0.0001))
+		.scale(0.9)
+		.blend(o0, () => a.fft[2])
+		.scrollX(0.04, a.fft[3])
+		//	.repeat(4, 1)
+		//.scrollY(() => a.fft[2] * 5)
+		.luma(0.2)
+	)
+	.out();

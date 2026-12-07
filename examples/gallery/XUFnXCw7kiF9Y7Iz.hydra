@@ -1,0 +1,4 @@
+
+
+osc(4,0.2,5).kaleid(6).modulate(noise(1,5),0.129)
+  	.contrast(2).colorama(1.441).modulate(o0,0.026).out()

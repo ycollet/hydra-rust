@@ -1,0 +1,5 @@
+
+ pb.setName("Sharon")
+osc([3,9,800].fast(4),0.1,150).diff(o1).out(o0)
+noise(11,1).colorama([10,20,300]).out(o1)
+voronoi(2,0.3,4).kaleid(20).out(o2)

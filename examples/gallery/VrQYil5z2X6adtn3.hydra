@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initImage("https://i.ibb.co/qk9tyvq/picto.png")
+
+src(s0).out(o0)
+
+src(o1).scale(.91).scroll(.1,[.03,-0.03].smooth()).layer(src(o0).repeat(2,1)).out(o1)
+
+solid(0.3,0,0.6).layer(src(o1).modulateScale(osc(12,0.01),0.7).mask(shape(6,0.5,0.2).modulateScale(noise(6,.4).modulateScrollX(noise())))).out(o2)
+
+render(o2)

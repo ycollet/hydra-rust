@@ -1,0 +1,24 @@
+//Pixelscape
+//Marine Teixido
+//https://github.com/MarianneTeixido
+
+src(o0)
+ .saturate(1.0,2)
+ .scale(.99999)
+ .color(1.01,5>
+.01,1.03)
+ .hue(.01)
+ .modulateHue(src(o1).hue(.69).posterize(-1).contrast(.7),2)
+  .layer(src(o1)
+         .luma()
+         .mult(gradient(1)
+               .saturate(.9)))
+  .out(o0)
+
+noise(1, .2)
+  .rotate(2,.5)
+  .layer(src(o0)
+  .scrollX(.2))
+  .out(o1)
+
+render(o0)

@@ -1,0 +1,81 @@
+let pi=Math.PI;
+let lerp=(v,a,b)=>((b-a)*v+a);
+let unlerp=(v,a,b)=>((v-b)/(a-b));
+let cf=(v)=>((typeof v)==='function'?v():v);
+let def=(v,def)=>((typeof v)==='undefined'?def:v)
+let t=(scl,off,min,max)=>(()=>{
+  let _scl=cf(def(scl,1)); let _off=cf(def(off,0)); let _min=cf(def(min,0)); let _max=cf(def(max,0));
+  if(_max<_min){ let tmp=_min;_min=_max;_max=tmp; }
+  let r = (time+_off)*_scl;
+  if (_max!=_min && r>_max) {while(r>_max) r-=(_max-_min);}
+  return r;
+});
+let s=(scl,off,min,max)=>(()=>{
+  let _scl=cf(def(scl,1)); let _off=cf(def(off,0)); let _min=cf(def(min,0)); let _max=cf(def(max,0));
+  if(_max<_min){ let tmp=_min;_min=_max;_max=tmp; }
+  let r = Math.sin((time+_off)*_scl);
+  return (_max==_min)?r:lerp(unlerp(r,-1,1),_min,_max);
+});
+
+let a = .09;
+let b = .21;
+shape(100)
+	.scale(1.9)
+	.out(o3)
+shape(5)
+	.scrollX(s(1,0,-0.08,0.08))
+	.add(shape(5).scrollX(s(1,pi,-a,a)))
+	.add(shape(3).scale(1,.6).scrollY(s(1,pi,-b,b)))
+	.rotate(t())
+	.mult(o3)
+	.out(o2)
+
+let diff = .184
+osc(s(1,0,10,20),0,0)
+	.scrollX(s(1,pi,-diff,diff))
+	.modulate(noise(50,2),0.1)
+	.contrast(1000)
+	.out(o1)
+
+//shape(4)
+src(o2)
+	.repeat(4)
+	.modulate(noise(50).color(0,1,0),s(2,0,.02,.1))
+	.add(src(o0).modulate(noise(50).color(0,1,0),s(.1,0,1,2)).mult(solid(.4,.4,.4)))
+	.mult(o1)
+	.out();
+
+
+render(o0)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

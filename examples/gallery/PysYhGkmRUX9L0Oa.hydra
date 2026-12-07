@@ -1,0 +1,27 @@
+
+// Title: Rainbow Upper Trip - By Jean Phillippe - jeanphillippe.com @jeanphilb
+// Escuchar con FAUNA - San Pedro (YT) https://youtu.be/HftgOGGgE1M
+
+var k = 20
+var d = Math.PI/2/k
+
+shape(2,d,0).scrollY(d/2).rotate(Math.atan2(d,1))
+.scrollY(-d/2-.5)
+.kaleid(k).rotate(({time})=>(time%360)/2)
+.out(o0);
+
+osc(32,0.3,1.2).posterize(3,1).kaleid(12)
+  .scale(1,1,()=>window.innerWidth/window.innerHeight)
+.modulate(o0,40).diff(o0).out(o1);
+
+src(o0).invert(1)
+.modulate(noise(),()=>time*3%999*.01,.1).out(o2)
+
+shape(4)
+.modulateScale(gradient().r().scrollX(0,1).pixelate(8,1),1,1)
+.modulate(gradient(2).hue(), 0.1).kaleid(3).layer(src(o1)
+.brightness(.2).mask(o2))
+//.scale(1,1,()=>window.innerWidth/window.innerHeight)
+  .out(o3)
+
+render(o3)

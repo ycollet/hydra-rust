@@ -1,0 +1,39 @@
+
+
+
+noise2Speed = () => 1 + Math.sin(time) * 2 //lambda speed function
+effectSpeed = 0.1 //def:0.1 | speed of the effect: higher appears and disappears more frequently | higher number - less frequent (>0.6=>1 minute)
+effectThreshold = 0.48 //def: 0.48 | threashold of the main noise modulation; also changes color intensity
+
+s0.initScreen() //main feed
+
+noise(2,0.5) //baseline bulge noise
+  .modulate(noise(noise2Speed, 0.2)) //modulate through second noise
+  .modulateScale(noise(5, 1) //ripple noise
+                 .brightness(0.8)) //make it very dim
+  .brightness(-0.6) //lower brightness (lower peaks)
+  .contrast(0.2) //lower contrast (less intense)
+  .mask(o1) //mask the effect via o1
+  .out(o0)
+
+noise(0.02, effectSpeed) //def: 0.02, effectSpeed | general intensity noise | o1 mask
+  .thresh(effectThreshold) //def:0.56 | controls main effect frequency |
+  .out(o1)
+
+
+src(s0) //main feed
+  .modulate(noise(0.6, 0.2) //def:0.6, 0.2 | general distortion noise
+           .mask(o1)) //mask via o1
+  .modulateScale(o0)//modulate main bulge noise
+  .add(o2) //add purple filter
+  .out(o3)
+
+src(o3) //purple filter (a lot of value fiddling here)
+  .mult(solid(80,0,80) //base color
+        .contrast(0.05) //make it way less colorful
+        .mask(o1) //mask via o1
+        .brightness(-1.3) //less
+        .saturate(0.08)) //brightness and saturation
+  .out(o2)
+
+render(o3) //render output (replace with just render() to see all feeds)

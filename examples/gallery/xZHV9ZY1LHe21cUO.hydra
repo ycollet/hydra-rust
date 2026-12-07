@@ -1,0 +1,17 @@
+// by Sebastian Avila
+// http://www.sebastian-avila.com/
+a.show();
+// SOUND
+a.setScale(21.933);
+a.setBins(6);
+// 
+a.settings[0].cutoff = 4;
+a.settings[0].cutoff = 1.869;
+a.settings[2].cutoff = 4;
+a.settings[3].cutoff = 8.994;
+a.settings[4].cutoff = 8;
+a.settings[5].cutoff = 3.375;
+osc(612.884).color(0, 0, 0).add(shape(2).color(2, 2, 3.885).scale(0.005).rotate(0.000001)).modulate(noise(() => a.fft[1] * 10.541 + 0.01).scale(5, 0.1)).scale(0.103, 1, 3).out(o0);
+// .scale(()=> a.fft[3]*0.1 -2)
+// .repeat(1,5)
+// .rotate(1,()=> a.fft[3]*1 +0.01)

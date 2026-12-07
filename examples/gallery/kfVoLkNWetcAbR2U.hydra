@@ -1,0 +1,1 @@
+shape(4,.1).rotate("st.x","st.y").scale("st.x").scrollX(()=>(time/2)).scale(-1).rotate([0,Math.PI/4].smooth()).diff(o0).out()

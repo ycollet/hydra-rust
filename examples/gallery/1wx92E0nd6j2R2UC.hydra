@@ -1,0 +1,1 @@
+noise(8).pixelate(20,20) .rotate( 1000, .30 ) .color( [.855,.955,.0]) .colorama([0.005,0.33,0.66,1.0].fast(0.125)) .saturate(800,8) .out()

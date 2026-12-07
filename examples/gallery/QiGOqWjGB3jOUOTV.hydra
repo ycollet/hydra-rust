@@ -1,0 +1,31 @@
+// Visual 1: Oscilador con efecto kaleidoscopio y rotación
+visual_1 = () => osc(10, 0.2, 0.8)
+  .kaleid(5)
+  .rotate(0.3)
+
+// Visual 2: Ruido pixelado con scroll horizontal
+visual_2 = () => noise(5, 0.4)
+  .pixelate(20, 10)
+  .scrollX(0.1)
+
+// Visual 3: Figura con gradiente giratorio y escala
+visual_3 = () => shape(4, 0.6, 0.3)
+  .scale(1.5)
+  .mult(gradient())
+  .rotate(0.5)
+
+// Visual 4: Mezcla de todo con un efecto dinámico
+visual_4 = () => voronoi(50, 1, 3)
+  .add(src(o2))
+  .mult(src(o1))
+  .diff(src(o0))
+  .scale(1.2)
+
+// Salidas individuales
+visual_1().out(o0)
+visual_2().out(o1)
+visual_3().out(o2)
+visual_4().out(o3)
+
+// Mostrar la mezcla final
+render()

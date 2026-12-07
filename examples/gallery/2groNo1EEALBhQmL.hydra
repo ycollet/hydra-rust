@@ -1,0 +1,9 @@
+
+ osc(10, 1,1)
+.add(noise(5, 4).color(20, 10))
+.diff(osc(5).colorama(30))
+.kaleid(2)
+.rotate(100,10)
+
+
+.out()

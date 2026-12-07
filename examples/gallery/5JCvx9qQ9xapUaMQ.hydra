@@ -1,0 +1,11 @@
+shape(100,0.01,1)
+  .modulateScale(osc(4,-0.5,0).kaleid(5).scale(0.9),10,0)
+  .out(o0)
+
+
+osc(4,-0.5,0).kaleid(5).scale(0.9).out(o1)
+
+
+render()
+
+hush()

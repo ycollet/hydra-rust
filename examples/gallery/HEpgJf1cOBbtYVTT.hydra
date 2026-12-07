@@ -1,0 +1,12 @@
+var v0 = ()=> Math.sin(time/5)*2
+var v1 = ()=> Math.cos(time/6)
+var v2 = ()=> Math.log(time)/10
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/5/55/Cartoon_on_the_birth_of_the_Antonov_An-28.ogv")
+
+src(s0)
+  .modulateScale(o0, v0(v0*v1/100)*10)
+  .color(v0,v2,v1)
+  .mask(src(s0).thresh().invert()).modulateHue(noise(3).modulate(o0), v2)
+  .diff(src(s0).modulateScale(o0, Math.abs(v0)))
+  .mask(noise(v0).modulate(o0))
+  .out()

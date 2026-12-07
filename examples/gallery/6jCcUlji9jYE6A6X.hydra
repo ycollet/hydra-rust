@@ -1,0 +1,14 @@
+
+ 
+ // Startok
+osc(10,0.4,5).pixelate([50,500,25].fast(55)).modulateKaleid(src(o2),0.3).colorama(10).out(o0)
+shape(8,0.3,0.5).color(2,5,8).repeat(1,0,3).out(o1)
+noise(2,0.5).kaleid(5).out(o2)
+osc(50,0.5,9).scale([4,20,10,2].fast(150)).out(o3)
+
+
+
+
+
+
+render(o0)

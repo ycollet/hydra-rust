@@ -1,0 +1,36 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//port
+// guh
+//by Lucas Jaramillo
+//http://instagram.com/picturebones
+
+s0.initImage("https://cdn.prod.website-files.com/6283648ad9f7c4fb64df4f8e/6368ea4677c48f25511d426c_Header%20Starling%20singing.jpg")
+s1.initImage("https://static-ca-cdn.eporner.com/gallery/Rp/3Y/yvC2wPG3YRp/603423-tasteful-nude.jpg")
+s2.initImage("https://static-ca-cdn.eporner.com/gallery/pR/Sb/2FduPiqSbpR/402447-emo-chick-nude_880x660.jpg")
+
+speed = 1
+
+voronoi(25,1,[1,2].ease().fast(0.2))
+
+.modulate(noise([0.2,5].fast(0.05).ease('easeInOutCubic')),0.1).colorama(5)
+//.sub(s2,2)
+.layer(s2)
+
+.posterize([2,22].offset(2).fast(0.3).ease('easeInOutCubic'),0.2)
+.diff(s0)
+.saturate(0.2)
+.diff(voronoi(3).shift(0.6))
+.modulate(s0,0.05)
+
+.modulateKaleid(osc(1,0.3,2),16)
+.mult(s1)
+.modulateRotate(voronoi(10))
+.modulateRotate(s1,0.2)
+.modulate(s0,0.7)
+.modulateRotate(noise(2),0.3)
+
+
+
+    .out(o0)
+
+

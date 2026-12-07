@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//port
+//by Marianne Teixido
+//https://marianneteixido.github.io/
+
+s0.initImage("https://scontent.cdninstagram.com/v/t51.29350-15/432271285_1049646722765756_4340115703251639097_n.jpg")
+src(s0).out()
+

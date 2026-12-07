@@ -1,0 +1,15 @@
+//BOSQUEGRACIAS//
+//BOSQUEGRACIAS//
+//HOLOGRAMAS//
+//BOSQUEGRACIAS//
+//BOSQUEGRACIAS//
+
+
+osc(20,0.05,159)
+
+.pixelate(200,90)
+.scrollY(9,9)
+.repeatY(420,0.5)
+.luma(0.3)
+
+.out()

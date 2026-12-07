@@ -1,0 +1,19 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+voronoi(0.5).
+modulate(
+  voronoi(15).
+  modulate(
+    osc(), 0.5
+  ), 0.5
+).
+scale(0.1).
+modulate(
+  noise(), 0.05
+).
+diff(
+  osc(1,0.1,Math.PI/4)
+).
+out()

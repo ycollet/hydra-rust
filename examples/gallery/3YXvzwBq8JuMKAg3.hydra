@@ -1,0 +1,7 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(100,.1,Math.PI*.3).kaleid(200).diff(src(o0).scale(.8)).out(o0)
+
+

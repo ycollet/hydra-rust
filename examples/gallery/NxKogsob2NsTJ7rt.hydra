@@ -1,0 +1,10 @@
+s0.initCam()
+src(s0).invert().out(o0)
+
+s1.initImage("https://i.ibb.co/DzczTL4/Schermata-2023-03-28-alle-12-55-48.png")
+src(s1)
+  .sub(src(s0),0.8)
+
+  .out(o0)
+
+

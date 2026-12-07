@@ -1,0 +1,22 @@
+(async() => {
+    solid(.1, .3, .75)
+	.layer(
+		solid(1, 1, 1)
+		.mask(shape(2, .25))
+		.layer(
+          	solid(1, 1, 1)
+			.mask(shape(2, .25).rotate(Math.PI/2))
+       	)
+	)
+	.layer(
+		solid(1, 1, 1)
+		.mask(shape(2, .25))
+		.layer(
+        	solid(1, 1, 1)
+			.mask(shape(2, .25).rotate(Math.PI/2))
+       	)
+	)
+	.out(o0)
+
+render(o0)
+})().catch(err=>log(err.message,"log-error"))

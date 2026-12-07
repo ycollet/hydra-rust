@@ -1,0 +1,7 @@
+osc(25, 0.011, 180)
+.luma(.10)
+.modulate(osc(.75, -0.149, 30.988))
+
+.modulateScale(osc(100))
+
+.out();

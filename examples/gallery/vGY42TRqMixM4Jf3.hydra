@@ -1,0 +1,37 @@
+//by @cy2 : 2d noise egg spiral
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-pattern.js")
+
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-color.js")
+
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-noise.js")
+unoise(5,0.3).blend(unoise(5,-0.3).rotate(0.5)).modulate(unoise(20).blend(unoise(20,-0.3).rotate(0.4).color(-1)).scrollX(0,0.04).scale(9),0.5).kaleid().modulateRotate(spiral(2,9,0.5),"fract(time*0.2-length(st-0.5))*2.0").colcross(spiral(2,9,0.5).color(1.8).hue("time*0.4"),0.5).mult(spiral(4,9*2,0.7)).hsvshift(0.01,1,2).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

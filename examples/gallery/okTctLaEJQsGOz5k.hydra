@@ -1,0 +1,6 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+solid(.3,.3,0).blend(noise(3, .4).color(1,2,1).repeat(0, 1).rotate(1, .1)).brightness(.6).contrast(2).invert(2).blend(osc(10).rotate(1,-.2).color(1,0,0)).out()

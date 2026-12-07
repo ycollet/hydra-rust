@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+speed=.5
+osc(40,0.2)
+.modulateScale(osc(8,0.5),10,0.4)
+.kaleid([1,2,4].smooth().fast(2))
+ .modulateRepeatY(osc(3), 2.0, ({time}) => Math.sin(time) * 6)
+.layer(src(o0).mask(shape(4,2).scale([-.9,.2,0.3].smooth().fast(2),0.9).scrollX(0.2,[-.9,.9].fast(2))).scrollX(0.001))
+.modulateScale(o0,0.02)
+.contrast(1.01)
+.out(o0)
+render(o0)
+a.hide()

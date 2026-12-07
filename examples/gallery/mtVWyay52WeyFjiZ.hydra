@@ -1,0 +1,11 @@
+//where corp presents
+//by julia margaret lu
+//watch our presentation wed. 4/13 12:40pm EST
+//twitch.tv/wherecorp
+osc(80,.01,0)
+  .color(255)
+  .rotate(1.57)
+  .pixelate(.3,10)
+.scale(.4,1)
+ .modulateRotate(osc(9))
+  .out(o0)

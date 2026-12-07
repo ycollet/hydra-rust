@@ -1,0 +1,8 @@
+
+ 
+ // Pixelated Fireflies
+ // By LordYharim
+voronoi(10,2,10)
+.pixelate(150,150)
+.color(1,1,0)
+.brightness(0.20).out(o0)

@@ -1,0 +1,7 @@
+// Big, slow, fat, fake metablobs, a.k.a. blobby objects
+// by bikemule
+
+new Array(8).fill().reduce(
+  (a,b,i)=>a.layer(gradient(i%3).diff(noise(i/3,.125).thresh(i/20,.01))),
+  osc(3,0,2)).out()
+

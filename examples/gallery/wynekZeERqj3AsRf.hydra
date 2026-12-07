@@ -1,0 +1,1 @@
+osc().modulatePixelate(shape(4,0,1).modulateScale(osc(5).shift().colorama(3)).posterize().repeat(10,10),10,10).rotate(Math.PI/-2).out()

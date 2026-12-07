@@ -1,0 +1,5 @@
+let l0 = osc(40,-0.02,2.1).rotate(Math.PI/2);
+let l1 = osc(40,0.04,1.8).kaleid([4,5,6,7,8].fast(0.5));
+s2.initCam();
+let l2 = src(s2).pixelate(80,80).repeat(4,3).scroll([0,1].fast(0.05).smooth(),0).mask(shape(8,0.7));
+l0.add(l1).sub(l2).out();

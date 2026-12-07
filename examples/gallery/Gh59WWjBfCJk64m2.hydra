@@ -1,0 +1,6 @@
+osc(1000,0)
+.kaleid()
+.modulateScrollX(noise(1,0))
+.kaleid()
+.modulateKaleid(osc(1))
+.out()

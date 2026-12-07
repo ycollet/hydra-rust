@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Rodrigo Velasco
+// https://yecto.github.io/
+
+osc(10, 0.1, 0.7).color(1, 0.8, 1).rotate(10, -0.08).blend(noise(1)).modulateRotate(o1, 0.5).out(o0)
+osc(5).kaleid(5).rotate(2, 0.8).modulateKaleid(osc(20, 0, 10), 5).out(o1)
+

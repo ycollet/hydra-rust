@@ -1,0 +1,19 @@
+//by Lorenzo Bove
+
+
+osc(() =>  80*Math.sin(time*1.5),2,() =>  Math.sin(time)).modulate(o1,()=> 2* Math.sin(time*0.032))
+  .color(()=> 2* Math.sin(time*0.02),1,1).out(o0)
+
+osc(20).kaleid(0.1).rotate(() => Math.cos(time)).modulate(o2,0.5)
+  .kaleid(()=> 20* Math.sin(time*0.049)*Math.sign(Math.sin(time)))
+  .out(o1)
+
+osc(1).pixelate(()=> 20+(7* Math.sin(time*0.9)),30).modulate(o3).out(o2)
+
+osc(() => (2 * Math.sin(time * 2))).modulate(o0,()=> 20* Math.sin(time*0.049)).out(o3)
+
+
+
+
+
+render(o0)

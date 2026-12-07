@@ -1,0 +1,24 @@
+//Summer Vibes 
+// by estepar_ia
+// www.instagram.com/border.sollie
+
+osc(1,.8,20)
+.pixelate(10)
+.rotate(Math.PI/2)
+.add(
+	shape(300,.02,.2).modulate(osc(5))
+  	.color(3.5,1.2,.1)
+  	.scrollY(()=>(time*.08))
+  )
+.modulateScale(noise(1,.5),.2)
+.out()
+
+
+
+
+
+
+
+
+
+

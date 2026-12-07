@@ -1,0 +1,6 @@
+//li
+	 osc(2,0.4,250).rotate(1.57).contrast(0.99)
+     .mask(shape(1).repeat(16,4).scale(1.2))
+     .modulate(o0, 0.9).rotate(1.2,0.1).scrollY(1.2,0.3)
+     .blend(o0,0.9)
+     .out(o0)

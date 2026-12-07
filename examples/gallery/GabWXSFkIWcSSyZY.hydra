@@ -1,0 +1,5 @@
+voronoi().color(-2.0, -3.0, 1.0).colorama()
+.mult(noise().color(1.0, 0, -5.0).colorama().rotate(1.0, 0.2))
+.rotate(1.5, 0.3)
+.kaleid(6)
+.out(o0)

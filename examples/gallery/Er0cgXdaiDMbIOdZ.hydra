@@ -1,0 +1,25 @@
+p1 = new P5();
+
+p1.draw = () => {
+ p1.background(0);
+ p1.fill(255,255,255);
+ p1.textAlign(p1.CENTER, p1.CENTER);
+ p1.textSize(80);
+ p1.textStyle(p1.BOLD);
+ p1.text(["Ngalih"], 0, 0, p1.width, p1.height);
+}
+
+p1.hide()
+
+s0.init({src: p1.canvas})
+
+src(s0).modulate(s0).modulate(o0).luma(1).diff(shape(2).diff(gradient(1).pixelate(4,4)).rotate(0.5,0.5).diff(shape(2).rotate(-1,-0.5).color(0.5,0.5)).blend(shape(2)).scrollX(0.5,0.5)).out(o1)
+
+render(o0)
+
+voronoi(0.5,0.5,0.5).modulate(voronoi()).color(-0.5,-0.5,-0.5).diff(voronoi(1)).diff(noise().luma(0.01).rotate(0.5,0.5).pixelate(200,20).modulate(voronoi())).diff(voronoi().color(0.5)).hue(1000).luma(0.5).scrollX(0.5,0.25).hue(44).blend(o1).colorama(2).diff(s0).out(o2)
+
+shape(4,0.5).mult(o2).blend(o2).add(s0).modulate(s0).out(o0)
+
+src(o0).diff(o1).layer(src(s0).hue(.001).mask(shape(6,1.6,45).rotate(0.5,.5)).luma(.1,0.1).scrollX(-.001)).scrollY(-.001).rotate(.00001,-.000003).colorama().luma().out(o2)
+

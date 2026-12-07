@@ -1,0 +1,3 @@
+s0.initCam() //loads a camera
+
+src(s0).modulate(shape(9)).out() //camera modulated by a shape

@@ -1,0 +1,7 @@
+shape(3,0.1,0.3)
+  .modulateRotate(noise(10)
+                 .repeat(0.3))
+  .modulateRotate(osc(60, 0.1)
+                 .repeat())
+  .colorama(1)
+  .out()

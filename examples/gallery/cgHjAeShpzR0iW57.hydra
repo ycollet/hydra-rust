@@ -1,0 +1,22 @@
+//@m_aanzz
+a.setSmooth(.08)
+
+solid(.62, 0.001,.85).colorama(.897).hue(.179)
+.diff(shape(100, .8, .2).invert(1.39).modulateScrollX(src(o0), .4)
+     .mult(shape(100, .9, .1).diff(noise(()=>a.fft[0]*.667)).blend(o0, .95))
+      .modulateHue(osc(.001, .04, 50), .5)
+     )
+//.modulate(o0, .01)
+.diff(osc(5, ()=>a.fft[0], .1).contrast(.01))
+//.kaleid(2)
+.modulateScrollX(o0, .25, ()=>a.fft[0]*.000088)
+.modulateScale(shape(100, .04, 10).contrast(9.98).luma(10))
+.modulate(src(o0).rotate(.001, 0))
+.rotate(Math.sin(time), .2)
+.rotate(()=>time/12, -.2)
+//.kaleid(.5)
+.brightness(.01)
+//.add(noise(1000, .001))
+.out()
+
+//bmp = 10

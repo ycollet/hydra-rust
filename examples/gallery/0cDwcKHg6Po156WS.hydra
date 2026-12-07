@@ -1,0 +1,6 @@
+s0.initCam()
+src(s0).saturate(0).out(o0)
+
+src(o0).diff(voronoi(1, 500000, 30).modulatePixelate(noise(100000,1000000000),10)).out(o1)
+
+render(o1)

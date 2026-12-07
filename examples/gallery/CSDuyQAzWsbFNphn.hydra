@@ -1,0 +1,5 @@
+s0.initVideo("https://raw.githubusercontent.com/neurobotanicalnetwork/HYDRA/main/NBN_Shiva-Rotation-Black-BG.mp4")
+
+osc(10, 0.05, 1)
+  .diff(src(s0), 0.5)
+  .out()

@@ -1,0 +1,11 @@
+
+ 
+ // Third
+
+osc(80,-0.2,0).thresh (.5,0)
+.rotate ( ()=>time/-10)
+.diff (osc(10,.01,0).rotate (3.14/4) )
+.diff (osc(29,.01,0).rotate (3.14/6) )
+.diff (osc(29,.01,0).rotate (3.14/8) )
+.diff (osc(80,-0.2,0)).thresh (.5,0)
+.out()

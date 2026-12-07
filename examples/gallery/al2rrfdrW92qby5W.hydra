@@ -1,0 +1,3 @@
+
+shape(500,2.1,1.5).layer(solid(6,2.2,0.4)).out()
+noise(6,70).diff(gradient([1,8,7])).out()

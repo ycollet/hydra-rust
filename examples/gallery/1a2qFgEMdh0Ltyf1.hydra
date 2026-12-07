@@ -1,0 +1,39 @@
+
+ 
+
+ 
+
+// Inicializar P5
+p5 = new P5()
+
+// Array de texto
+
+// Configurar el canvas
+p5.setup = () => {
+  p5.createCanvas(windowWidth, windowHeight)
+  p5.textAlign(p5.CENTER, p5.CENTER)
+  
+}
+
+ p5.clear() 
+
+p5.draw = () => {   
+  p5.textSize(117)
+  p5.text("otras\ntecnologías", p5.width/4*1, p5.height/2)
+}
+
+// Inicializar Hydra con el canvas de P5
+s0.init({src: p5.canvas})
+
+
+
+osc(5, 0.9, 0.001)
+	.kaleid([3, 4, 5, 7, 8, 9, 10].fast(0.01))
+	.color(0.5, 0.3)
+	.colorama(0.43)
+	.rotate(0.009, () => Math.sin(time) * -0.001)
+	.modulateRotate(o0, () => Math.sin(time) * 0.3)
+	.modulate(o0, 1.0009)
+	.scale(.90)
+	.layer(src(s0).modulate(noise(1),0.5))
+	.out(o0)

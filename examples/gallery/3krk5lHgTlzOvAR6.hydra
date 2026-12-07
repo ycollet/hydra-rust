@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+// remixed by Mio
+// http://https://zora.co/bosquegracias.eth
+
+
+osc(34, 0.01, 199)
+	.color(29, 10, 25.1)
+	.rotate(0.30,0.01)
+	.pixelate(19,6)
+	.out(o0);

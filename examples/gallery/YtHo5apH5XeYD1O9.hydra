@@ -1,0 +1,21 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Close ElectroMonet
+// El Bee via by Will Humphreys
+
+osc(107)
+	.color(0.5, [0.1, 0.2, 0.3], [0.8, 0.85, 0.9])
+	.rotate(0.17, 0.17 / 2)
+	.modulate(osc(9.5, 0.1)
+		.rotate(0.34)
+		.add(o0, 0.05))
+	.add(osc(20, 0.1, 1)
+		.color([0, 0.1, 0.2], 0.8, 1))
+	.out(o0)
+voronoi(20, 0.1, 0.5)
+	.color(1, 0.7, 0.5)
+	.diff(o0, 0.37)
+	.modulate(o1, 0.05)
+	.out(o1)
+render(o1)
+
+speed = 0.5

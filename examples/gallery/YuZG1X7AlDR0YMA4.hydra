@@ -1,0 +1,42 @@
+//jamro -feedpiral
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-color.js")
+
+setFunction({
+  name: 'src2',
+  type: 'src',
+  inputs: [
+    {
+      type: 'sampler2D',
+      name: 'tex',
+      default: NaN,
+    }
+  ],
+  glsl:
+`return (texture2D(tex, _st+vec2(0.0013,0))*0.5+texture2D(tex,_st+vec2(0,-0.0013))*0.5+texture2D(tex,_st+vec2(0,0.0013))+texture2D(tex,_st+vec2(0,-0.0013)))*0.5*0.665;`
+})
+src2(o0).scale(0.92).rotate("sin(time*0.1)").modulate(noise(1,0.05).color(0,1)).hsvshift(0,1,0.94).layer(osc(1,1,2).pixelate(1,1).repeat().mask(shape(4,0.99,0).invert().hsvshift(0,0,0.5))).layer(solid(0.4,1,1).hue("time*0.4").mask(shape(360,0.105,0.0).sub(shape(360,0.1,0.0))).scale(()=>a.fft[2]+0.9). scroll (0.15,0.15).rotate(0,0.9).scale(1,"resolution.y/resolution.x")).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,38 @@
+// Mahalia H-R
+// IG: @mm_hr_
+
+
+
+osc( 215, 0.1, 2 )
+.colorama(10)
+
+shape(0.1,20,0.01)
+  .scale(() => Math.sin(time)*2)
+  .repeat(() => Math.sin(time)*20)
+  .modulateRotate(o0)
+  .scale(() => Math.sin(time)*2)
+  .modulate(noise(2,0))
+  .rotate(3, 1)
+.color( 3, 4, 2 )
+.out(o0)
+
+shape(20,0.1,0.01)
+  .scale(() => Math.sin(time)*2)
+  //.repeat(() => Math.sin(time)*20)
+  .modulateRotate(o0)
+  .scale(() => Math.sin(time)*2)
+  .modulate(noise(2,0))
+  .rotate(0.4, 1)
+.color( 5, 1, 2 )
+.out(o0)
+
+src(o0)
+.modulate(osc(400,0,0))
+.out(o1)
+
+src(o1)
+.modulateKaleid(voronoi(() => Math.sin(time)*3,0.1,0.01),() => Math.sin(time)*3)
+.scale(() => Math.sin(time)*3)
+.out(o2)
+
+render(o2)

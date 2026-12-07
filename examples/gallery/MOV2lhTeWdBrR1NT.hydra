@@ -1,0 +1,10 @@
+osc(12, 0.2, 0.8)
+.mult( shape(120).scale(1.2))
+.modulate( o0, 0.08)
+.scroll(0.08,0.06,0.03)
+.modulateScale( noise(0.05))
+.modulateKaleid( voronoi(0.8))
+.diff(o0)
+.out(o0)
+
+

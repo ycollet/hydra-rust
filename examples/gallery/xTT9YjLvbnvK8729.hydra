@@ -1,0 +1,18 @@
+// Floating Ice
+// Janet Liu
+
+voronoi(100,5)
+  .color(1,5,7)
+  .rotate(Math.sin(time))
+  .colorama(0.1)
+  .add(shape(9))
+  .repeat(5, 5, 0, 0)
+  .modulateScale(osc(2).modulateRotate(o0,0.5))
+  .out(o0)
+
+
+
+
+
+
+

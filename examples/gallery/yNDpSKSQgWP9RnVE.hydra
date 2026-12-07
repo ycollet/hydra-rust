@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+s0.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaXRtdjA1MG1lbHpqemQ2bHh0Y3VkYXg0MHZrNHpnZngzdWZydzlkZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Ge966ZO9YEeic/giphy.mp4")
+src(s0)
+  .repeat(50,50).kaleid([8,10,7,9].fast(2))
+  .scale(1.5,5)
+  .mult(solid(0.5,0.5,2))
+.rotate( () => time%360 )
+.hue(() => Math.sin(time))
+.luma(0.1,0.8)
+.diff(osc(5,0.2,0.5))
+.out(o0)
+

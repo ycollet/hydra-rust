@@ -1,0 +1,6 @@
+shape(3,0,0.25).diff(osc(20.,0.1,1.1)).repeat(7,5).add(gradient(5,0.9,0.9)).scroll(0.1,1,1)
+  .out()
+
+
+
+

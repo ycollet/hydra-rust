@@ -1,0 +1,13 @@
+//FLASH WARNING
+//@InconexoLab (VisforVioleta_)
+
+shape(6).repeat(3,3).scale(1,9/16).repeat(4,4,() => Math.sin(time)/10, () => Math.sin(time/5)).layer(src(o1)).colorama(1)
+  //.add(gradient(0.1),0.1).colorama(0.1)
+.modulateScale(osc(0.5))
+  .out()
+shape(6,[0.5,0.75].smooth(),0.1).rotate(1,1).scale(1,9/16).luma().colorama().scale(()=>a.fft[0]*0.9).blend(o0,[0,.15].smooth())
+  .saturate(()=>Math.sin(time)/10)
+.blend(o1,.15)
+//.scale(1.01)
+  .out(o1)
+a.setSmooth(0.75)

@@ -1,0 +1,21 @@
+//Celanea
+
+osc(4, 2, 1)
+.mask(
+shape(4, 0.15, [0.8, 0.4, 0.4, 0.3, 0.7, 0.5, 
+0.7, 0.3, 0.8, 0.2, 0.6, 0.4, 0.7, 0.2, 0.6, 0.2]
+.fast(2).smooth(0.8))
+.scale(1.5, 1.5)
+.kaleid(6)
+)
+.modulate(o1, 0.1)
+.contrast(2)
+.out(o0)
+
+noise(4, 0.1)
+.modulate(o0, 1)
+.out(o1)
+
+render(o0)
+
+bpm=130

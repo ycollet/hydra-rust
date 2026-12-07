@@ -1,0 +1,1 @@
+shape().modulate(voronoi().layer(osc().luma().mask(noise().thresh().sub(o0,[0,window.innerWidth].ease('easeInOutHalf'))))).diff(src(o0).pixelate().diff(src(o0).rotate(-.1,-.1).diff(src(o0).scale(.99).diff(src(o0).rotate(.1,.1).diff(src(o0).scale(1.01)))))).out()

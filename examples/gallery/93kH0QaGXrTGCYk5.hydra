@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ // Puertas II
+// por Celeste Betancur
+// https://github.com/essteban
+
+osc(15,730,391).add(noise(56,750)).add(voronoi(67,893,0.5))
+  .scale(83)
+  .pixelate(290,60)
+  .rotate(38,6)
+  .repeat(1,9)
+  .scale(3)
+  .scroll(7)
+  .out()

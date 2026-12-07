@@ -1,0 +1,12 @@
+(async() => {
+    
+    pb.setName('diego6666')
+s0.initStream('6666')
+
+osc(.7,.7,.7).thresh(.44,.55).add(noise(2.0002,.4)).add(voronoi(10000,300)).color(1,1).modulate(o0, () => mouse.x*.0005).modulate(o0, () =>mouse.y*.00005).color(() => a.fft[3]*2,0,.6).out()
+
+
+
+setResolution(innerWidth*2,innerHeight/2)
+
+})().catch(err=>log(err.message,"log-error"))

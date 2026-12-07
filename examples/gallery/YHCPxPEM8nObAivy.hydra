@@ -1,0 +1,3 @@
+// default
+osc().out(o1)
+src(o1).out(o0)

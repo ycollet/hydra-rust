@@ -1,0 +1,95 @@
+// register WebMIDI
+navigator.requestMIDIAccess()
+    .then(onMIDISuccess, onMIDIFailure);
+
+function onMIDISuccess(midiAccess) {
+    console.log(midiAccess);
+    var inputs = midiAccess.inputs;
+    var outputs = midiAccess.outputs;
+    for (var input of midiAccess.inputs.values()){
+        input.onmidimessage = getMIDIMessage;
+    }
+}
+
+function onMIDIFailure() {
+    console.log('Could not access your MIDI devices.');
+}
+
+var prev = Array.from({length: 128}, ()=> Array(3).fill(0));
+var vals = Array.from({length: 128}, ()=> Array(3).fill(0));
+var index = 0;
+const knobReso = .01;
+
+ // master knob
+var mk = 0;
+// knob 1-9
+var k1=0,k2=0,k3=0,k4=0,k5=0,k6=0,k7=0,k8=0,k9=0;
+// toggle switch 1-9
+var t1=0,t2=0,t3=0,t4=0,t5=0,t6=0,t7=0,t8=0,t9=0;
+
+getMIDIMessage = function(midiMessage) {
+  var arr = midiMessage.data
+  var num = arr[1];
+  var val = arr[2];
+
+  if (num == 1) {
+    vals[0][num] += (val > prev[0][num] ? 1 : -1) * knobReso;
+    vals[0][num]　= Math.max(0, Math.min(1, vals[0][num]));
+    console.log(`$vals[${0}][${num}]: ${vals[0][num]}`);
+    prev[0][num] = val;
+    mk = vals[0][num];
+  } else if(num == 2) {
+    vals[index][num] += (val > prev[index][num] ? 1 : -1) * knobReso;
+    vals[index][num]　= Math.max(0, Math.min(1, vals[index][num]));
+    console.log(`$vals[${index}][${num}]: ${vals[index][num]}`);
+    prev[index][num] = val;
+
+    var v = vals[index][num];
+    switch (index) {
+      case 60 : k1 = v; break;
+      case 61 : k2 = v; break;
+      case 62 : k3 = v; break;
+      case 66 : k4 = v; break;
+      case 67 : k5 = v; break;
+      case 68 : k6 = v; break;
+      case 72 : k7 = v; break;
+      case 73 : k8 = v; break;
+      case 74 : k9 = v; break;
+    }
+  } else {
+    index = num;
+    console.log(`change index to ${index}`);
+    if (val > 0) {
+      switch (index) {
+        case 63: t1 = Math.abs(t1 - 1); break;
+        case 64: t2 = Math.abs(t2 - 1); break;
+        case 65: t3 = Math.abs(t3 - 1); break;
+        case 69: t4 = Math.abs(t4 - 1); break;
+        case 70: t5 = Math.abs(t5 - 1); break;
+        case 71: t6 = Math.abs(t6 - 1); break;
+        case 75: t7 = Math.abs(t7 - 1); break;
+        case 76: t8 = Math.abs(t8 - 1); break;
+        case 77: t9 = Math.abs(t9 - 1); break;
+      }
+    }
+  }
+}
+
+
+a.setBins(8)
+a.setScale(10)
+a.setCutoff(1.)
+a.setSmooth(.6)
+
+const kp = 9999;
+
+osc(13,()=>-.01 - k9 * .002, ()=>a.fft[1] * k2 * 6)
+.posterize(()=>256 - k3 * 250)
+.rotate(()=>k1)
+.modulateScale(osc(18, ()=>k9 * 4).modulate(noise(6),0).kaleid(kp), ()=>.02 + k6 * (.03 + a.fft[3]))
+.kaleid(kp)
+.diff(osc(20,()=>.03 - k8 * .005, ()=> k9 * .2).kaleid(kp).mult(solid(), ()=> 1 - k7))
+.modulateScale(osc(()=>38 - k7 * .1, -.05).modulate(noise(2, ()=> .1 + k5),0).kaleid(kp), ()=>.1 + k4 * .2)
+.modulateScale(osc(6, ()=> .15 + k8 * .01).kaleid(kp), ()=> .05 + k5 * .3)
+.blend(solid(), ()=>mk)
+.out()

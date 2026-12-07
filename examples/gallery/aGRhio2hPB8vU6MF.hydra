@@ -1,0 +1,14 @@
+
+
+osc(10,0)
+.modulateScale(osc(3),1,0.8)
+.modulate(noise(1))
+.diff(osc(10,0)
+.rotate(11)
+.modulate(noise(-2)))
+.luma(0.2,0.6)
+.brightness(-0.2)
+.add(voronoi(400,1,10),0.1)
+.layer(osc(1,0.1,1).invert().color(1.8,0.25,0.25).blend(noise(3)))
+.modulateScale(noise(1),8,3)
+.out()

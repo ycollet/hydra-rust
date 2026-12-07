@@ -1,0 +1,12 @@
+a.setSmooth(0.75)
+s0.initImage("https://i.ibb.co/9Txwpp7/Esc-ner-20240103.jpg")
+src(s0).scale(1,9/20).layer(src(s0).pixelate(() => 100 + mouse.x * 0.025,() => 100 + mouse.y * 0.025).scale(1,9/20)
+                            .mask(shape(2,0.3,0.5).invert().scrollY(-0.125).modulate(osc(() => 1 * Math.sin(0.008 * time))))).out()
+src(o0).rotate(Math.PI/2).scale(1.5,7/24)
+  .modulatePixelate(noise(0.001),()=>Math.sin(time),[100,1000].smooth()).scrollX(0.01,0.05)
+.modulateScale(osc(0.5),()=>a.fft[2])
+.modulatePixelate(noise(0.1),2000)
+.layer(src(o1).scale(1.01).rotate(0.005).pixelate(100,1000).mask(shape(4,0.875).invert()))
+  .out(o1)
+
+render(o1)

@@ -1,0 +1,4 @@
+osc(100,0.01)
+.color(1,0,0)
+.rotate(()=>time)
+.out()

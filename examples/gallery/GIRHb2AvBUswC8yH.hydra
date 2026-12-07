@@ -1,0 +1,7 @@
+(async() => {
+    osc(48.214, 0, 83.17986)
+	.modulate(noise(2.197, 0).luma(() => Math.sin(time / 0.845), 0.9))
+	.scale(() => Math.sin(time / 120))
+	.out()
+
+})().catch(err=>log(err.message,"log-error"))

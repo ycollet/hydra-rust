@@ -1,0 +1,16 @@
+//https://github.com/ritchse/hydra-extensions/blob/main/doc/hydra-text.md
+ 
+await loadScript("https://hydra-extensions.glitch.me/hydra-text.js")
+
+hydraText.font = "serif"
+hydraText.fontSize = "auto"
+hydraText.fillStyle= "#fc2"
+hydraText.lineWidth = "2%"
+str = " La Poesía no tiene tiempo de llorar \n La Poesía no tiene tiempo de llorar \n La Poesía no tiene tiempo de llorar "
+text(str)
+.blend(osc(12,0.1,1))
+.modulate(osc(),[0,0.2].smooth())
+.modulate(src(o0),[0,0.2].smooth())
+
+.colorama(.02)
+	.out()

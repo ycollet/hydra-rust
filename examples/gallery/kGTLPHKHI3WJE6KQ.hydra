@@ -1,0 +1,31 @@
+(async() => {
+    
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(9, 0.1, 2)
+  .mult(shape(0))
+  .out(o1)
+
+voronoi(9,1)
+  .mult(shape(0))
+.out(o2)
+
+src(o0)
+  .modulate(voronoi(), 0.01)
+  .blend(o1, 0.1)
+.modulate(voronoi(2,4))
+  .layer(shape(314,1)
+         .scale(1.01)
+         .colorama(6)
+         .saturate(3)
+        .blend(o1,1)
+         .modulate(noise(1e6)
+                   .posterize(3)
+                  .blend(o2,0.2))
+         .luma(0.1,1e-6)
+         .modulate(noise(3))
+         .rotate(0,1,1).modulate(voronoi(0,1),0.01))
+  .out()
+
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,42 @@
+
+
+//@ferdoropeza
+p5 = new P5()
+p5.hide()
+s0.init({src: p5.canvas})
+
+p5.draw = ()=>{
+  p5.background(0);  
+let button;
+  p5.clear();
+  button = p5.createButton('Click Me');
+  //button.mouseClicked(p5.moveButton);
+  button.size(100,50);
+  button.position(p5.mouseX,p5.mouseY);
+  let r = p5.random(255);
+  let	g = p5.random(255);
+  let b = p5.random(255);
+  let col = p5.color(r,g,b);
+  button.style('background-color', col);
+}
+
+src(o0)
+.layer(src(s0))
+  .layer(
+   shape(3,0.5,0.0)
+.scale(1,0.8)
+.rotate(3.141)
+.scrollY(0.01,0.1)
+.color(0,-1,0.5)
+ .mask(shape(3)
+.scale([1.5,0.79].smooth())
+)
+  )
+.diff(shape(3,0.5,0.0)
+.scale(1,0.8)
+.rotate(3.141).repeat(20,20).rotate(()=>time*0.5).kaleid(4).color(1,0.5,0.5))
+.modulate(
+    osc(20).posterize(5,1).kaleid(4)
+    .add(gradient(),-1),1)
+    .mult(gradient().r().repeat(4).thresh(.2,3.9).brightness(.3))
+.out()

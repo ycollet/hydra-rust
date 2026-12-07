@@ -1,0 +1,7 @@
+s0.initImage("https://i.postimg.cc/9022jjqH/image.jpg")
+osc(6)
+.repeat(3.0, 3.0, 0.0, 0.0)
+.color(1.2,1,2)
+.pixelate(10,2)
+.modulate(src(s0),1)
+.out(o0)

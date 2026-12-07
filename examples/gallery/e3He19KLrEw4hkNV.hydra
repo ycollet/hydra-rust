@@ -1,0 +1,11 @@
+
+
+
+
+hilo1 = () => noise(2,1).pixelate(3,4).repeat(1,9).modulate(o0,0.1).modulateScrollX(osc(3,1,9)).color(2,0,4)
+hilo2 = () => noise(2,1).pixelate(2,2).repeat(4,4).modulate(o0,0.1).modulateScrollX(osc(1,1,0)).color(2,0,4).scrollY(2,3)
+  
+hilo2().layer(hilo2().mult(hilo1())).out()
+
+
+speed = 0.1

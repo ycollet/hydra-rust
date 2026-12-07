@@ -1,0 +1,12 @@
+//tw @flordefuego4  ig @flordefuega
+
+src(o0)
+.modulateScale(noise(3).thresh(0.1),-0.003)
+.modulate(noise(3,1).thresh(0.1),0.001)
+.blend(o0,0.5)
+.saturate(1.001)
+//.scrollY(-0.001)
+.layer(noise(2).thresh().luma().mult(osc(10,0.1,1).modulate(noise(80).thresh())))
+.layer(noise(3).thresh().luma().mult(osc(200).modulate(noise(30).thresh())))
+.layer(src(o0).saturate(1.01).rotate(0.005).mask(noise(4).thresh(0.5)))
+.out()

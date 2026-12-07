@@ -1,0 +1,10 @@
+// emotional landscapes. Medellin colombia, 2025
+// In Collaboration with Club Fantasma. Miedo INC and & Histeria; Archive & Magazine.
+vidRecorder.start() // start
+s0.initVideo("https://file.garden/ZvSn4T4A5B1obc-b/borrador%20(1)%20(1).mp4") // file
+// 
+osc(6).modulate(src(s0),1).out(o0)
+// on the city 
+// there is a ghost
+// walking on the streets
+ vidRecorder.stop()

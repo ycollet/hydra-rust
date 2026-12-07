@@ -1,0 +1,134 @@
+//Quargs Greene
+//Absolute Yawning Character Mapping
+//Audio + Video (Music Video): https://youtu.be/YTyHkmDo6dI?si=-TQTjwxwcyfVzz87
+//Audio: https://open.spotify.com/track/5WSWKGwFvIMH4tEwpaUDCh?si=24d0fda47c7a44a2
+//GitHub: https://github.com/quargsgreene
+//Instagram, Twitter, YouTube, TikTok: @quargskpgreene
+//Website: https://quargskpgreene.com
+
+//s0 -> o0
+const videoURL = "https://absolute-yawning-character-mapping-video-hydra.quargsgreene.workers.dev/Absolute_Yawning_Character_Mapping_Video.mp4"
+const posterizationValuesS1 = []
+const maxPow = 6
+fft = Array(6)
+for(let i = 0; i < maxPow; i++) {
+	posterizationValuesS1.push(Math.pow(10,i + 1))
+}
+s0.initVideo(videoURL)
+src(s0)
+.modulate(
+  voronoi(()=>Math.tan(time/20)/2,0.001)
+  .modulateScrollY(
+     osc(5000)
+    .modulate(osc(10), a.fft[0])
+    ,0.5,0)
+)
+.posterize(posterizationValuesS1.fast(4), Math.tanh(time/20))
+.saturate(()=>Math.clz32(time)/4)
+.layer(osc(posterizationValuesS1)
+       .thresh(1)
+       .color(1,()=>Math.sin(time/30),1, ()=>Math.sin(time/10)/2)
+       .rotate(Math.PI/2)
+      )
+.scroll(
+	() => mouse.x / width,
+  	() => -mouse.y / height
+)
+.out(o0)
+//s1 -> o1
+const baconipsumURL = "https://baconipsum.com/api/?type=meat-and-filler"
+const response = await fetch(baconipsumURL);
+const colors = ["crimson", "green", "blue", "magenta", "cyan", "white", "gray"]
+const canvas = document.createElement("canvas")
+canvas.width = 400
+canvas.height = 200
+ctx = canvas.getContext("2d")
+ctx.font = "20px Courier"
+ctx.fillStyle = colors[Math.floor(Math.random()*colors.length)]
+const result = await response.json();
+let allWords = '';
+const textResult = JSON.stringify(result);
+for(let i = 0; i < textResult.length; i++){
+  const charCodeIs32 = textResult.charCodeAt(i) === 32;
+  const charCodeIsSquareBracket = textResult.charCodeAt(i) === 91 || textResult.charCodeAt(i) === 93;
+  const charCodeIsNotLetter = textResult.charCodeAt(i) < 65 || textResult.charCodeAt(i) > 122 || charCodeIsSquareBracket;
+ 	if(!charCodeIs32 && charCodeIsNotLetter){
+  		continue;
+  	}
+  	allWords += textResult[i];
+	}
+	let splitWords = allWords.split(" ");
+	let wordLine = "";
+	let wordYPos = 50;
+	for(let i = 0; i < 20; i++){
+		if(i > 0 && i % 3 === 0){
+    		ctx.fillText(wordLine, 50, wordYPos, 300);
+        	wordYPos += 20;
+      		wordLine = "";
+    	}
+    wordLine += splitWords[i] + " ";
+	}
+s1.init({src:canvas})
+src(s1)
+.modulateRotate(noise(1,0.5,0))
+.out(o1)
+//s2 -> o2
+const videoURLRev = "https://absolute-yawning-character-mapping-video-hydra.quargsgreene.workers.dev/Absolute_Yawning_Character_Mapping_Video_Reversed.mp4"
+const posterizationValuesS2 = []
+const maxExp = 6
+fft = Array(6)
+for(let i = 0; i < maxExp; i++) {
+	posterizationValuesS2.push(Math.expm1(i))
+}
+s2.initVideo(videoURLRev)
+src(s2)
+.modulate(
+  noise(()=>Math.tan(time/20)/2,0.001)
+  .modulateScrollY(
+     osc(5000)
+    .modulate(osc(10), a.fft[0])
+    ,0.5,0)
+)
+.posterize(posterizationValuesS2.fast(3), Math.tanh(time/20))
+.saturate(()=>Math.clz32(time)/4)
+.invert(0.2)
+.layer(osc(posterizationValuesS2)
+       .thresh(1)
+       .color(1,()=>Math.sin(time/30),1, ()=>Math.sin(time/10)/2)
+       .rotate(Math.PI/2)
+      )
+.scroll(
+	() => -mouse.x / width,
+  	() => mouse.y / height
+)
+.out(o2)
+//s3 -> o3
+setFunction({
+  name: 'streakyModulateSR',type: 'combineCoord',
+  inputs: [
+    {
+      type: 'float',name: 'multiple',default: 1,
+    },
+    {
+      type: 'float',name: 'offset',default: 1,
+    },
+    {
+      type: 'float',name: 'rotateMultiple',default: 1,
+    }
+  ],
+  glsl:
+`   vec2 xy = _st - vec2(0.5);
+   float angle = _c0.z * rotateMultiple;
+   xy = mat2(cos(angle),tan(angle), sin(angle),cos(angle))*xy;
+   xy/=(vec2(offset + multiple*_c0.r, offset + multiple*_c0.g));
+   xy*=vec2(0.5);
+   return xy;`
+})
+src(o1)
+.thresh(0.1, () => Math.sin(time))
+.diff(src(o2))
+.mult(src(o0))
+.scale(0.5)
+.streakyModulateSR(noise(3).thresh(0,0), 1,1,Math.PI/2)
+.out(o3)
+render()

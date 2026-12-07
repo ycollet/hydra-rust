@@ -1,0 +1,8 @@
+shape([3,4,5,6].smooth(0.1),0.7,0).mask(src(s1)).scrollX([-1,0,2,1].smooth(0.5),0).scrollY([1,0,-1,-2].smooth(0.1),0).color([5,0,0].smooth(1),[0,2,0].smooth(1),[0,0,5].smooth(1)).posterize(1,8).invert(0).add(gradient(2,1)).scale(1,window.innerHeight/window.innerWidth).out(o0)
+
+s1.initCam()
+
+speed = (90/60/4)
+
+
+

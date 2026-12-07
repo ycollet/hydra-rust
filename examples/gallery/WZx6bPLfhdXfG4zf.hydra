@@ -1,0 +1,19 @@
+
+//@ferdoropeza
+
+s0.initCam()
+src(s0)
+ .modulate(src(s0),[0.01,0.9]
+            .smooth()
+            .ease())
+.thresh(0.4)
+  .diff(shape([35,55]
+              .smooth()
+              .ease())
+        .color(0.8,0.1,0.2)
+        .modulate(noise(1)
+                  ,[1,1]
+                  .smooth()
+                  .ease(1000000))
+        .scale(3.5))
+.out()

@@ -1,0 +1,21 @@
+
+ 
+s0.initImage(
+  "https://64.media.tumblr.com/06253929f558d6ee0b6d0b90745db8c8/tumblr_o6pnwrId5W1qbjfzio1_640.jpg"
+);
+src(o0)
+.modulateHue(src(o0).rotate(()=>time,.6))
+  .layer(
+    src(s0)
+  .thresh(0.3,0.9)
+  .rotate(0,0.04)
+
+      .luma(0.7,0.3)
+  .hue(3)
+  .invert(2)
+  )
+
+.blend(o0)
+.blend(o0)
+.blend(o0)
+  .out();

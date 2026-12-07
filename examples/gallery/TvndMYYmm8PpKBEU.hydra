@@ -1,0 +1,16 @@
+
+
+osc(3, 0.1, 1)
+  .mult(
+    osc(3, 0.2, 2).rotate(() => a.fft[3](time) * .9)
+  )
+  .modulate(
+    noise(2, 0.5).rotate(() => a.fft[3](time) * .9)
+  )
+  .diff(
+    noise(2, 0.5).rotate(() => a.fft[3](time) * .9)
+  )
+  .kaleid([2,4,8,23,101,23,8,4,2,4,8,23,101])
+  .pixelate(666, 66)
+  .out()
+

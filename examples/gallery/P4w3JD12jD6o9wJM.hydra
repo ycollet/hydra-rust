@@ -1,0 +1,13 @@
+(async() => {
+    //cri73ber
+//disco music
+//start the music and the colors live
+osc(10,() => (a.fft[0]*3),2).rotate(4).pixelate(17,10).kaleid(4).out(o1)
+shape(100,() => (a.fft[0]*3),0.01,8).repeat(10,10).invert(({time})=>Math.sin(time)*2).colorama(20,20.5).out(o3)
+shape(4)
+.repeat (10,() => (a.fft[0]*3),8).invert(({time})=>Math.sin(time)*2).colorama(200,0.5)
+.out(o0)
+osc(10,3,() => (a.fft[0]*3),5).rotate(4) .out(o2)
+render()
+
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,15 @@
+noise(10,0.1)
+  .rotate(0.1,0.2)
+  .kaleid(3)
+  .luma(0.3,5)
+  .blend(o0,0.3)
+  .add(o0,0.3)
+src(o0)
+  .modulate(noise(2),2.005)
+  .blend(shape(1),0.15)
+  .rotate(0.3,0.4)
+  .out(o0)
+
+
+
+

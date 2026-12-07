@@ -1,0 +1,6 @@
+s0.initScreen();
+src(s0).modulate(osc(5, 0.02, 0.3)).scale(1.5, 1).modulateScale(noise(() => cc[90] * 4, 0.198, 0.1)).blend(o0).modulate(o1, () => cc[89] * 5).blend(o0, 0.2).modulate(s0, () => cc[97] * 4).out();
+render(o0);
+noise(5, 0.2, 12).modulate(o0, 0.05).out(o1);
+// .blend(osc(5,0.2,1))
+// .invert()

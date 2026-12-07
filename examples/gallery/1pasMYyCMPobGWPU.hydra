@@ -1,0 +1,24 @@
+b=2
+var a=()=>shape(999,0.4,0).mask(shape(999,0.375,0).invert()).scale(1/b)//.repeat(b,b)//.scroll(0.25/b,0.25/b)
+var B=()=>shape(2,0.05,0).mask(shape(4,0.4,0).invert()).repeat(b+1,b+1).kaleid(4).color(1,0,1)//.scroll(0,0,5/b)
+
+fps=100
+
+//s0.initScreen()
+//.rotate(0,Math.PI/10)
+src(o0)
+  .hue(0).brightness(-0.05)
+  .rotate(0,Math.PI/10)
+  .scale(1,1,1)
+//.modulateRotate(shape(999,0.0,1).scale(0.5),6.28/2)
+//.rotate(0,Math.PI/10)
+
+  .diff(a().color(0,0,1).add(B()//.scroll(0.5/b,0.5/b)
+                )
+         .color(1,1,1)
+    ,0.1)
+  .rotate(0,Math.PI*-1/10)
+  .scale(1,0.9,1.1)
+  .layer(shape(4,0.9,0).mask(shape(4,0.875,0).invert()))
+
+  .out(o0)

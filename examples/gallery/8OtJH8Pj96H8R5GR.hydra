@@ -1,0 +1,5 @@
+//Surge
+//@HirotoshiUchida
+solid().add(o1,[0,1].smooth()).add(o2,[0,1].reverse().smooth()).modulatePixelate(shape(360,[0,1].smooth(),[0,1].reverse().smooth()).colorama(1)).mult(osc(10,0.5,300).diff(gradient(1)).diff(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1])).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).brightness([0,1].smooth()).contrast([1,2].smooth()).kaleid(360)).modulateScrollY(osc(1).repeat(1,1).scroll(()=>Math.sin(time),()=>Math.cos(time))).modulateScrollY(osc(2).repeat(2,2).scroll(()=>Math.cos(time/2),()=>Math.sin(time/2))).modulateScrollY(osc(3).repeat(3,3).scroll(()=>Math.sin(time/3),()=>Math.cos(time/3))).modulateScrollY(osc(4).repeat(4,4).scroll(()=>Math.cos(time/4),()=>Math.sin(time/4))).out(o0)
+noise(20).thresh([0,1].smooth()).out(o1)
+voronoi(20,1,[0,5].smooth().fast(1/20)).out(o2)

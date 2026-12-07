@@ -1,0 +1,8 @@
+//ver en perspectiva
+src(o0).scrollY(-0.001).mult(osc(1,0),0.01).colorama(0.003)
+.layer(shape(4,0.5,0).rotate(0.5).scale(1,0.2,0.4).luma().mult(osc(200,0.01)
+.modulateScale(osc(200,0).rotate(0.1).thresh()).rotate(0.28).thresh())
+.scrollX(0.2).modulateScale(gradient().g(),[.5,1,0.1,-1,0.3,2]))
+.layer(shape(4,0.8,0).rotate(0.1).scale(1,0.2,0.4).luma().mult(osc(200,0.05).modulate(noise(2))
+.rotate(0.28).thresh()).scrollX(-0.1).modulateScale(gradient().g(),[1,0.1,0.5,-0.5,0.3,-1]))
+.out()

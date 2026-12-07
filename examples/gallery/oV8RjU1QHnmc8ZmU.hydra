@@ -1,0 +1,38 @@
+// @dnlsmms
+// https://versum.xyz/token/versum/3891
+
+x = ()=> (-mouse.x/innerWidth)+.5 
+y = ()=> (-mouse.y/innerHeight)+.5 
+A = ()=> window.innerHeight/window.innerWidth
+
+
+osc(20,.025,10).kaleid(2)
+
+.modulateScale(osc(5,-.05,10).kaleid(2)
+.modulateRotate(noise(5,.125))
+.modulatePixelate(noise(5,.125),5))
+.modulate(noise(10,.1))
+
+.modulateScale(src(o0),2)
+
+.blend(o0)
+.blend(o0)
+
+
+.out(o0)
+
+src(o0)
+.r()
+.layer(src(o0).mult(src(o0).r()).hue(.125))
+.add(noise(innerWidth,0),.125)
+.blend(o1)
+
+.out(o1)
+
+solid(0,0,0)
+.layer(src(o1))
+
+.out(o2)
+
+render(o2)
+

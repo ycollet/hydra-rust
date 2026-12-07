@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Débora Falleiros Gonzales
+// https://www.gonzalesdebora.com/
+
+shape(6, 0.6, 0.01).kaleid(6).color(0.3, 0.6, 1).out()
+
+
+

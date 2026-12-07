@@ -1,0 +1,13 @@
+
+ 
+//@ferdoropeza
+
+A = window.innerHeight/window.innerWidth
+
+shape(100,A)
+.scale(1,A,1)
+.mask(noise(0.5))
+.colorama(1)
+.add(shape(100,A).scale(1,A,1).scrollX(0,[0.001,-0.001].smooth().fast(.45)).colorama(2))
+.modulateScale(o0,2)
+.out()

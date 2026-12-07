@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+bpm = 30
+speed = 1
+s0.initCam()
+a.setBins(10)
+x = ()=>a.fft[0]*.11
+a.setCutoff(.1)
+a.setSmooth(.8)
+osc(20,.1,1).pixelate(30,3).scale(2).modulate(noise(1.8,x)).out(o0)
+src(o0).diff(src(s0).scale(.4),10).kaleid(5).out(o1)
+src(o1).blend(src(o0),.5).repeat(5,10).colorama(.01).out(o2)
+src(s0).modulate(src(o1),.8).diff(shape([3,6,9].smooth(.5),[.5,.7,.8].smooth(.5)).repeat([2,4,6]).rotate([40,-10,20],[.5,-.3,.9])).sub(noise(5000,10),.5).out(o3)
+
+render(o0)

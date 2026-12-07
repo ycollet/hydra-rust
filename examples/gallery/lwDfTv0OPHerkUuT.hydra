@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ // DRUNK AT SPACE // 
+//HOLA MUNDX// @TERCER.MUNDISTX
+
+
+osc(3,3,3).mask(osc().kaleid(99).modulateRotate(osc())).add(noise(3)).diff(noise(1)).colorama().invert(2).add(noise(1)).colorama().repeat(4,4).kaleid(9).invert(-9.8,9,7).out()

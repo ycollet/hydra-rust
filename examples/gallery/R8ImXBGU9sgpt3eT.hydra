@@ -1,0 +1,9 @@
+(async() => {
+    //Inspired from "Introduction to Hydra (Flor de Fuego & Naoto Hieda)"
+//https://youtu.be/TMRooK2c8Is?t=2041
+// Created by Mikael from Denmark
+
+shape(99).color(1,0.7,0).scale(2).diff(noise(10,0.001)).diff(osc(101,0.01)).out()
+
+
+})().catch(err=>log(err.message,"log-error"))

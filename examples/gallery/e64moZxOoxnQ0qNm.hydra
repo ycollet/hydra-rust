@@ -1,0 +1,10 @@
+// by Olivia Jack
+// https://ojack.github.io
+
+osc(10.9, 3.21, 40.8)
+  .color(04, 50.6,.980)
+  .rotate(19.2, 100.3)
+  .pixelate(5.54, 117)
+  .mult(osc(2.20, 10.03).thresh(0.4).rotate(0, -0.02))
+  .modulateRotate(osc(20, 0).thresh(0.3, 0.6), () => 0.1 + mouse.x * 0.4402)
+  .out(o0)

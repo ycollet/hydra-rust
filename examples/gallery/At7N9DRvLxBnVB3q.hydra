@@ -1,0 +1,21 @@
+// Mxlchic - Ceramicas
+
+voronoi(15,0.6,0.3)
+  .kaleid(25)
+  .repeat(5)
+  .color(0.760,0.8,0).out()
+
+osc(60.0,0.2,6)
+  .rotate(28.0008)
+  .modulate(o1,0.03).out(o1)
+
+osc(60.0,-0.2,4)
+  .rotate(-28)
+  .blend(o1, 0.3).out(o2)
+
+noise(21,20)
+  .blend(o2, 0.989898989898989)
+  .blend(o0, 0.70)
+  .out(o3)
+
+render(o3)

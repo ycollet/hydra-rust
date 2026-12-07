@@ -1,0 +1,24 @@
+//SAN 
+osc(3, 0.01, 0.4)
+.scale(1).diff(o1)
+.luma(1,0.1, (6, ()=> 1 + a.fft[3]))
+.scale(0.7, ()=> 0.7 + a.fft[3])
+.modulate(o0, () => mouse.x * 0.056)
+
+    .color(0.5, 0.3, .25)
+    .colorama(0.6)
+	.kaleid(()=>(Math.sin(time/8)*9+3))
+  .rotate(0,0.125)
+  .modulate(osc(21,0.25,0))
+
+  .modulateKaleid(osc(55),0.1,1)
+.out(o0)
+
+
+noise(1, .2)
+  .rotate(2,.5)
+  .layer(src(o0)
+  .scrollX(.2))
+  .out(o1)
+
+render(o0)

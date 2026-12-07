@@ -1,0 +1,4 @@
+s0.initCam()
+src(s0).out(o0)
+osc(10, 0.2, 0.8).diff(o0).out(o1) //out(o1)
+render(o1) //si pusiéramos render (), veríamos los 4 por separado

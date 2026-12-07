@@ -1,0 +1,2 @@
+noise(35,1).color(1,0,3).kaleid(50)
+.out()

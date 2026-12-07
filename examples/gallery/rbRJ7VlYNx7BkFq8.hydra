@@ -1,0 +1,2 @@
+s2.initStream("Arminius2")
+src(s2).out()

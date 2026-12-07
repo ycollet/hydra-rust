@@ -1,0 +1,4 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+// default
+osc(30).initImage("https://images.app.goo.gl/pDHeTkJKEFuKrjXF7").color(1).out()

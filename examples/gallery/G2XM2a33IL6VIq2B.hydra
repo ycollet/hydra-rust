@@ -1,0 +1,4 @@
+s0.initCam()
+src(s0).out(o2)
+osc(40, 0.1, 11).modulate(src(o1),.2).out(o0)
+osc(20).diff(o2).out(o1)

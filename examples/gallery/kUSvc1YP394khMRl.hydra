@@ -1,0 +1,7 @@
+//gospeldownloads 
+//ig @ol2k1
+osc(13,3.56,0.897)
+  .modulate(osc(21,0.25,9))
+  .modulateScale(osc(1))
+  .modulateKaleid(osc(33),0.1,1)
+  .out()

@@ -1,0 +1,29 @@
+//Curva Espacio-tiempo
+//@ferdoropeza
+
+A = window.innerHeight/window.innerWidth
+
+
+shape(100)
+  .scale(1,A,1)
+  .repeat(100, 100)
+.add(shape(100,0.1).scale(1,A,1).scrollY(0,0.3).color(1,0,1).repeat(25,25))
+.diff(shape(4,.95).repeat(10,10).scale([.5,.5].fast(.25),A,1))
+  .modulateScale(
+    shape(100, () => Math.sin(time * 0.5), 1)
+      .scale(1.1, 0.6)
+      .r(),
+    -0.5,
+    2,
+    () => (time * 1) % 2
+  )
+  .modulateScale(
+    shape(100, () => Math.cos(time * 0.5), 1)
+      .scale(1.1, 0.6)
+      .r(),
+    1,
+    1,
+    () => (time * 1) % 2
+  )
+.invert()
+  .out();

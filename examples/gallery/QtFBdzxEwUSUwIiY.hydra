@@ -1,0 +1,8 @@
+(async() => {
+    // fuente: noise()
+noise().out(o0)
+noise(4,0.1).thresh(0.3).out(o1)
+noise(40,1).colorama(4).out(o2)
+noise(40,-0.1).pixelate(20, 20).out(o3)
+render()
+})().catch(err=>log(err.message,"log-error"))

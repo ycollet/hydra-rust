@@ -1,0 +1,13 @@
+//www.ferdoropeza.wixsite.com/danieloropeza
+//@ferdoropeza
+
+
+speed = 9.9
+shape(99, 0.15, 0.9).color(0, 1, 2).hue(() =>time/0.1).modulate(o0,0.98).rotate(-2,0.1)
+.diff(shape(99,0.5,0.9).color(1, 0, 0).hue(() =>time/0.1).scrollX(0.01,0.0001).modulate(o0,0.98).rotate(2,0.1))
+.diff(shape(99,0.9,0.9).color(1, 1, 0.8).hue(() =>time/0.1).scrollX(0.01,0.0001).modulate(o0,0.98).rotate(4,0.1))
+.modulateKaleid(osc(1))
+.saturate(1.5)
+.mask(shape(5,() =>Math.cos(time*0.1)*0.7).add(osc(1,0.1,1),0.9))
+.modulateRotate(osc(1,0.1,0.7),1).scale([1,1.2].smooth().fast(0.1))
+.out()

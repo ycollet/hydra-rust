@@ -1,0 +1,11 @@
+//DAFNE BAEZ PEÑA. PROYECTO (?
+
+osc(10, 0.2, 0.3)
+  .kaleid(4)
+  .modulate(osc(4, 0.1), 0.2)
+  .modulateScrollY(osc(2, 0.05), 0.1)
+  .blend(osc(6, 0.15).rotate(0.3), 0.25)
+  .modulateScale(osc(3, 0.05), 0.1)
+  .diff(osc(8, 0.3).pixelate(50, 30), 0.05)
+  .scale(() => 1 + Math.sin(time * 0.2) * 0.02)
+  .out()

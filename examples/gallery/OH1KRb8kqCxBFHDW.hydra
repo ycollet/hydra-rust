@@ -1,0 +1,38 @@
+// 1. BUFFER o1: Mappa delle sfaccettature del cristallo
+voronoi(4.5, 0.03, 0.0)
+  .contrast(1.6)
+  .out(o1)
+
+// 2. BUFFER o0: Flusso di sangue magico con sola deviazione ottica delle sfaccettature
+noise(3.2, 0.25)
+  .modulate(noise(2.0, 0.18), 0.55)
+  .scrollY(-0.08)
+  .brightness(0.32)
+  .contrast(() => 0.95 + Math.sin(time * 1.7) * 0.15)
+  .color(
+    () => 1.65 + Math.sin(time * 2.4) * 0.65,
+    0.0,
+    0.0
+  )
+  .add(
+    voronoi(16, 0.4, 0.1)
+      .thresh(0.86, 0.05)
+      .brightness(() => Math.sin(time * 3.5) * 0.3)
+      .color(1.5, 0.0, 0.0),
+    () => 0.35 + Math.sin(time * 2.4) * 0.2
+  )
+  .blend(
+    src(o0)
+      .scale(1.008)
+      .scrollY(-0.004)
+      .modulate(noise(4, 0.2), 0.012)
+      .brightness(0.05),
+    0.35
+  )
+  // Solo deviazione ottica attraverso le sfaccettature di o1
+  .modulate(src(o1), 0.14)
+  .modulateScale(src(o1), 0.18)
+  .color(1, 0, 0)
+  .out(o0)
+
+render(o0)

@@ -1,0 +1,9 @@
+(async() => {
+    osc(20, 0.01, 1.1)
+.kaleid(12)
+.color(1.10,2,3.2)
+.rotate(0, 0.1)
+.modulate(o0, () => mouse.y * 0.000004)
+.modulate(out9, () => mouse.x * 0.0005)
+.scale(0.5).out()
+})().catch(err=>log(err.message,"log-error"))

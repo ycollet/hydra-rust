@@ -1,0 +1,69 @@
+//By @wispeh_
+// Heavily cribbed from @patriciogv and Book of Shaders
+setFunction({
+	name: "funk",
+  	type: "src",
+  	inputs: [
+      {
+      name: "ooer",
+      type: "float",
+      default: 20
+      },
+    {
+      name: "erm",
+      type: "float",
+      default: 20
+      }],
+  	glsl: `vec2 st = vec2(_st.x, _st.y);
+    vec3 color = vec3(.0);
+    // Scale
+    st *= ooer;
+    // Tile the space
+    vec2 i_st = floor(st);
+    vec2 f_st = fract(st);
+    float m_dist = 1.;  // minimun distance
+    for (int y= -1; y <= 1; y++) {
+        for (int x= -1; x <= 1; x++) {
+            // Neighbor place in the grid
+            vec2 neighbor = vec2(float(x),float(y));
+            // Random position from current + neighbor place in the grid
+            vec2 point = fract(sin(vec2(dot(i_st + neighbor,vec2(127.1,311.7)),dot(i_st + neighbor,vec2(269.5,183.3))))*43758.5453);
+			// Animate the point
+            point = 0.5 + 0.5*sin(time + 6.2831*point) + 0.2*cos(sin(vec2(dot(i_st + neighbor,vec2(127.1,311.7)),dot(i_st + neighbor,vec2(168.5,183.3))))*4758.5453);
+			// Vector between the pixel and the point
+            vec2 diff = neighbor + point - f_st;
+            // Distance to the point
+            float dist = length(diff);
+            // Keep the closer distance
+            m_dist = min(m_dist, dist);
+        }
+    }
+    // Draw the min distance (distance field)
+    color += m_dist;
+    // Draw cell center
+    //color += 1.-step(.02, m_dist);
+    // Show isolines
+     color -= step(.7,abs(sin(erm*m_dist)))*.5;
+    return vec4(color,1.0);
+`})
+funk([3,20],[10,30,24]).color(1,0.8,0.6).diff(funk([7,27].fast(2),[20,10,24]).saturate(0.7)).out(o0)
+render(o0)
+
+// noise(3,1).colorama(3.2).diff(osc(40).luma(0.7)).pixelate(500,60).modulate(o0).rotate(0.01).scale(0.99).blend(o0,0.2).scale(1.02).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

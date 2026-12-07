@@ -1,0 +1,56 @@
+//Genuary Day 1, One color, one shape
+//C Mansanarez | @noir_mak
+
+// Audio
+a.setBins(6)
+a.setScale(6)
+a.setCutoff(2)
+a.setSmooth(0.7)
+//a.show()
+
+speed = 2
+
+// Constants
+const triSX = 0.6
+const triSY = 1.5
+const triY  = -0.02
+
+// Load Video
+s0.initVideo("https://files.catbox.moe/b50gxa.mp4")
+
+
+// Triangle base + concentric shape buffer -> o0
+shape(3, .1, 0.3)
+  .scale(triSX, triSY)
+  .scrollY(triY)
+  .color(1, 0, 0.9)
+  .add(
+    shape(3, 0.015, 0.15)
+      .scale(triSX, triSY)
+      .scrollY(triY),
+    0.9
+  )
+  .scale(() => 0.78 + a.fft[0] * 1.5)
+  .out(o0)
+
+// Main composite: clean branch
+src(o0)
+  .add(
+    src(s0).scale(() => 1.5 + 0.5 * Math.sin(time)),
+    1
+  )
+  .rotate(Math.PI / 2)
+
+// Strobe pixelation by blending in a pixelated copy
+  .blend(
+    src(o0)
+      .add(src(s0).scale(() => 1.5 + 0.5 * Math.sin(time)), 1)
+      .rotate(Math.PI / 2)
+      .modulatePixelate(noise(3, 0.5), [1, 100].fast(2).smooth(0.4)),
+    [0, 1].fast(0.25).smooth(0.1)
+  )
+  .out(o1)
+
+a.hide()
+render(o1)
+

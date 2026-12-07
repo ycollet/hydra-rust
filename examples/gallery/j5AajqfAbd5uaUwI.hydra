@@ -1,0 +1,17 @@
+osc(5,-3.5, 7)
+  .color(-3.5, -1.6, -9.5)
+  .blend(o0)
+  .rotate(-0.2, -0.8)
+  .modulate(shape(9)
+            .rotate(3, 0.5)
+            .scale(2)
+            .repeatX(2, 2)
+            .modulate(o0, () => mouse.x * 0.0005)
+            .repeatY(2, 2))
+  .out(o0)
+
+
+
+
+
+

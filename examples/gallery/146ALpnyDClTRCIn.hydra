@@ -1,0 +1,40 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+setFunction({
+    name: 'bipolar',
+    type: 'color',
+    inputs: [],
+    glsl: `return (_c0  * 2.0) - 1.0;`
+})
+function rn() {return Math.random()}
+function btw(min, max) {return rn() * (max - min) + min;};
+function intgr(min, max) {min = Math.ceil(min);max = Math.floor(max);return Math.floor(rn() * (max - min + 1)) + min;};
+function chc(x){return x[Math.floor(btw(0, x.length * 0.99))];};
+function bi(x=.5) {return rn()>x?1:-1};
+function dbl(x=.5) {return rn()>x?1:2};
+function hlf(x=.5) {return rn()>x?1:.5};
+function bl(x=.5) {return rn()>x?1:0};
+A=height/width
+s0.initImage("https://scontent.cdninstagram.com/v/t51.39111-15/313799011_539001954757799_8684039619765235173_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=5a057b&_nc_ohc=y68ke2qLftkAX9-H7U4&_nc_ad=z-m&_nc_cid=0&_nc_ht=scontent.cdninstagram.com&oh=02_AVBfFwuWhperSOeIfYST9PXXMICbwgYNXE_04JG8BXtl0g&oe=63A1D09C",{ min: 'linear', mag: 'linear' })
+s1.initImage("https://scontent.cdninstagram.com/v/t51.39111-15/317849525_668976701334695_5026584313935558561_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=5a057b&_nc_ohc=h-78J3Anab8AX-n4xeE&_nc_ad=z-m&_nc_cid=0&_nc_ht=scontent.cdninstagram.com&oh=02_AVBSsYuyG1CO2kqim7zPzLqhJNRzZzna-_x2gBZ-vnSLDg&oe=63A01FAE",{ min: 'linear', mag: 'linear' })
+speed=.25
+solid(.1*bi()*bl(),.1*bi()*bl(),.1*bi()*bl())
+.diff(src(s0)
+.modulateHue(solid()
+.add(src(s1).bipolar().color(1,0).scale(2,1,1,rn(),rn()).rotate(Math.PI*bl()).mult(noise(24,.1).scale(4,1,1,rn(),rn()).pixelate(1,1)))
+.add(src(s1).bipolar().color(0,1).scale(2,1,1,rn(),rn()).rotate(Math.PI*bl()).mult(noise(24,.1).scale(4,1,1,rn(),rn()).pixelate(1,1)))
+.add(src(s1).bipolar().color(1,0).scale(2,1,1,rn(),rn()).rotate(Math.PI*bl()).mult(noise(24,.1).scale(4,1,1,rn(),rn()).pixelate(1,1)))
+.add(src(s1).bipolar().color(0,1).scale(2,1,1,rn(),rn()).rotate(Math.PI*bl()).mult(noise(24,.1).scale(4,1,1,rn(),rn()).pixelate(1,1)))
+.add(src(s1).bipolar().color(1,0).scale(2,1,1,rn(),rn()).rotate(Math.PI*bl()).mult(noise(24,.1).scale(4,1,1,rn(),rn()).pixelate(1,1)))
+.add(src(s1).bipolar().color(0,1).scale(2,1,1,rn(),rn()).rotate(Math.PI*bl()).mult(noise(24,.1).scale(4,1,1,rn(),rn()).pixelate(1,1)))
+.add(src(s1).bipolar().color(1,0).scale(2,1,1,rn(),rn()).rotate(Math.PI*bl()).mult(noise(24,.1).scale(4,1,1,rn(),rn()).pixelate(1,1)))
+.add(src(s1).bipolar().color(0,1).scale(2,1,1,rn(),rn()).rotate(Math.PI*bl()).mult(noise(24,.1).scale(4,1,1,rn(),rn()).pixelate(1,1)))
+,.025*5000)
+.scale(2,1,1,bl()*hlf(),bl()*hlf())
+.mask(shape(4,1,0)).scale(1,A))
+.blend(o0,.9375)
+.contrast(1.01)
+.blend(o0,.25)
+.out()
+
+
+setResolution(window.innerWidth/6,window.innerHeight/6)

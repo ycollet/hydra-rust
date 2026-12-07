@@ -1,0 +1,6 @@
+s0.initImage("https://64.media.tumblr.com/c7d4fbb8095a6251d951f2d51fca5773/tumblr_piu1nz9woG1xg76quo1_640.pnj")
+s1.initImage("https://64.media.tumblr.com/f1d5bc6117dc7c1cb5c6b264cf342382/7990a59820260491-51/s640x960/d37d66cfdfaaf300fcac9b509c52c967a972afd0.jpg")
+src(s1).scroll( () => -mouse.x / width/101, () => -mouse.y / height/101).modulate(o0, .03)
+.blend(src(s1).scroll( () => mouse.x / width/101, () => mouse.y / height/101)).modulate(o0, .03)
+  .layer(src(s0).modulateScale(src(s0), ()=>Math.sin(time)/3).modulate(o0, .025))
+  .out()

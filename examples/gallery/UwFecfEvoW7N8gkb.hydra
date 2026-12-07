@@ -1,0 +1,85 @@
+var lfo = () => osc(Math.PI*0.1,1,0).pixelate(1,1)
+
+solid()
+
+//.diff(shape(4,0.5).scale(1,0.65,1).scrollY(0.3,0.3).scrollX(1,-0.1).mask(osc().thresh()))
+
+
+.diff(shape([200]).scale(1.5,0.65,1).rotate(1,2)
+     
+      .scrollY(0.2,0.7)
+      //h.scrollX(-0.3,0.2)
+     
+      .color(0,[1,0],[0,1])
+      
+    )
+
+.diff(shape([200]).scale(0.9,0.65,1).rotate(1,2).rotate(1,2)
+      //.brightness(({time}) => Math.sin(time) * 0.1)     
+         .scrollY(0.2,0.7)
+      //.scrollX(-0.3,0.2)
+     
+      .color(0,[1,0],[0,1])
+      
+    )
+
+.diff(shape([200]).scale(0.7,0.65,1).rotate(1,2)
+      //.brightness(({time}) => Math.sin(time) * 0.1)     
+          .scrollY(0.2,0.7)
+      //.scrollX(-0.3,0.2)
+     
+      .color([1,0],[0,1],0)
+      
+    )
+
+
+.diff(o0)
+
+.out(o3)
+//fin canvas
+
+
+
+      //otro canvas
+      src(o0)
+
+
+	.diff(src(o0).scale(1.03), 1)
+	//.diff(o2)
+	.diff(o3)
+.diff(shape(500).scale([0.1,0.2].smooth(),0.6,1).repeat(10,20,20).modulate(noise(3)))
+//.brightness(({time}) => Math.sin(time) * 0.1)
+
+
+
+
+	.out()
+
+
+//canvas del eje x
+solid()
+
+.diff(shape([200]).scale(1.2,0.65,1)
+     
+        .scrollY(0.2)
+      .scrollX(-0.3)
+      .rotate(1,1)
+      .color(0,[1,0],[0,1])
+      
+    )
+
+.diff(shape([200]).scale(0.7,0.65,1).rotate(1,2)
+      //.brightness(({time}) => Math.sin(time) * 0.1)     
+      .scrollY(0.2)
+      .scrollX(-0.3)
+      .rotate(1,1)
+      .color(0,[1,0],[0,1])
+      
+    )
+
+
+.out(o2)
+
+
+render(o0)
+

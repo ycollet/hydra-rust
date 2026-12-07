@@ -1,0 +1,17 @@
+
+
+gradient()
+.diff(osc(2,3,4))
+.mult(osc(-1,5,0.1))
+.modulateScrollX(osc(2,3,4),2)
+.luma(0.1)
+.kaleid()
+.colorama(10)
+.mult(voronoi(1,3,0.1))
+
+
+.out()
+
+
+
+

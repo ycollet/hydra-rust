@@ -1,0 +1,14 @@
+
+osc(8, 0.05, 1.2)
+  .color(0.9, 0.3, 0.6)
+  .modulate(noise(2, 0.1), 0.04)
+  .blend(
+    src(o0)
+      .scale(1.01)                       
+      .rotate(0.01)                      
+      .scrollX(0.002)                    
+      .hue(0.003)                        
+      .modulate(osc(3, 0.02), 0.002),    
+    0.92                                 
+  )
+  .out(o0)

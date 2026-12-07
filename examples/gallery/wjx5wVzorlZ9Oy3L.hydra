@@ -1,0 +1,14 @@
+osc(7,.007,99)
+
+.luma()	
+.modulate(o1, () => mouse.x * -0.0003)
+.scrollX(.2,0.1)
+.diff(o1)
+.mult(shape(4,.9))
+.out(o0)
+
+noise(5,.09)
+.scrollY(0,0.05)
+.colorama()
+.diff(o0)
+  .out(o1)

@@ -1,0 +1,5 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+shape(10,0.5,0.09).diff(osc(50,0.010,55)).out(o0)

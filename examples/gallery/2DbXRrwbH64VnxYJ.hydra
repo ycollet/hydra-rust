@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Olaf B. & Torsten R. 
+// This project is called "The LSD Zebra"
+// IG: @real_ruediger_lebemann
+
+
+a.show()
+a.setBins(8)
+s0.initImage("https://th.bing.com/th/id/OIP.52XxBqtrI3uzSHo5n9bHXQHaF5?pid=ImgDet&w=4435&h=3532&rs=1")
+src(s0)
+.modulate(noise(10,.7),0.03)
+.color(() => (time%720 * .5),1,1)
+.colorama(0.76)
+.blend(osc(3,.1,2).kaleid(() => (time*8)%360),.65)
+.pixelate(720,480)
+.rotate(() => ((time/4)%720))
+  .rotate(() => (-(time/2)%720)).out(o0)
+

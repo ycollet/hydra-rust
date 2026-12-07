@@ -1,0 +1,24 @@
+await loadScript("https://cdn.statically.io/gh/ymaltsman/Hydra-FCS/3449358/HydraFCS.js")
+
+//this is the complicated example, to see simpler examples check out the docs
+pTorus(1, //parametric surfaces (e.g pTorus, pSphere, pSteiner) are source textures
+       [.02, 2, .2], //in Hydra, arrays cycle between values
+       [.3, 1, .1, .1]) //having multiple arrays of different lengths gives us polyrhythmic visuals
+ 
+  .pCircle( //parametric curves take textures as input (in particular implicit curves) and modulate the existing texture
+      iSpiral(2) //implicit curves are source textures
+      
+	) 
+	.ipSphere( //inverse parametric surfaces also modulate textures, but are meant to take parametric surfaces as input
+  		pMobiusStrip(
+          [.1, 2, .3, 1], 
+          [.1, .5]
+        ) //for parametric surfaces and implicit curves, 1st parameter is frequency, others are params of the underlying equation
+  		.hpTorus( //hyperparametric surfaces also take parametric surfaces as input and modulate existing textures 
+      		pSteiner(.1, .1),
+      		.5
+    	)
+  	)
+	.iCube() //implicit surfaces map from RGB to greyscale
+	
+    .out()

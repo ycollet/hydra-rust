@@ -1,0 +1,17 @@
+//flordefuego
+ 
+shape(200,1,1).scale(0.5,0.5)
+.mult(gradient().hue(0.5).mult(noise(80),0.2))
+.modulate(noise(3))
+.modulateScale(shape(200,2,1).scale(0.5,0.5),[1,2].smooth())
+.modulateScale(noise(2).thresh(0.1,0.5),-0.3)
+.modulate(osc(10))
+.add(src(o0).scrollX(-0.1).scale(0.99),0.4)
+.modulate(o0,0.2)
+.blend(o0,0.6)
+.out()
+
+src(o0).modulate(o1,0.2).blend(o1,0.5).hue([0.1,0.5].ease()).out(o1)
+
+
+render(o1)

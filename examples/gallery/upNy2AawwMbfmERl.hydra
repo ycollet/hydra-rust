@@ -1,0 +1,5 @@
+//@h1r010sh1
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/6/6b/Wavepacket1.ogv")
+src(s0).modulate(src(s0).layer(src(o1).luma([0,1/2].smooth())).thresh()).sub(src(o2),1/4).out()
+osc(15,1/8,[0,300].smooth().fast(1/30)).kaleid().diff(src(o1).scrollX()).out(o1)
+shape(2,[0,1].smooth(),[0,1].reverse().smooth()).repeatY(10).add(src(o2).rotate(Math.PI/2),1/2).diff(shape(4,[0,1].ease('sin').fast(1/2),[0,1].reverse().ease('sin').fast(1/2)).repeat(1,1)).diff(osc(6,1/8,300).luma().diff(osc(6,1/8,300).luma().rotate(Math.PI))).out(o2)

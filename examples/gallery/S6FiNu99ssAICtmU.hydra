@@ -1,0 +1,4 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// ee_2 . MULTIVERSE . time and feedback
+// e_e // @eerie_ear
+gradient([1,2,4,50,90]).add(solid(0.1,0.1,1)).add(shape(1,0.1,0.1)).out()

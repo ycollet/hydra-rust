@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+voronoi(30)
+  .rotate(20,1)
+  .colorama(0.4)
+  .kaleid(2)
+  .hue(0.1)
+  .color(5)
+  .out()
+

@@ -1,0 +1,60 @@
+
+ // CASA PARAMO X TERCER.MUNDISTX // BIENVENIDXS // PASTO // 
+ // CASA PARAMO X TERCER.MUNDISTX // BIENVENIDXS // PASTO // 
+ // CASA PARAMO X TERCER.MUNDISTX // BIENVENIDXS // PASTO // 
+
+a.show()
+a.setBins(6)
+a.setCutoff(3)
+a.setScale(2)
+
+const low  = () => a.fft[0]
+const mid  = () => a.fft[2]
+const high = () => a.fft[4]
+
+// LFO  transiciones
+const lfo = (spd=0.01, phase=0) => () => 0.5 + 0.5*Math.sin(time*spd*2*Math.PI + phase)
+
+noise(() => 0.45 + low()*0.2)            // ruido base, muy estable
+  .colorama(20)                          // paleta suave
+  .blend(
+    osc(
+      () => 0.8 + high()*1.2,            // frecuencia más calmada
+      () => 2 + mid()*0.3,               // fase con poco movimiento
+      2
+    ),
+    0,04
+  )
+
+  .kaleid(6)                             // kaleid
+
+  // Giro - zoom 
+  .rotate(() => 0.05*Math.sin(time*0.01) + high()*0.005)
+  .scale(() => 3 + 0.01*Math.sin(time*0.02) + low()*0.001)
+
+
+  .color(
+    () => 0.65 + 0.1*Math.sin(time*0.03) + high()*0.4,  // R
+    () => 0.65 + 0.1*Math.sin(time*0.03 + 2) + mid()*0.4, // G
+    () => 0.65 + 0.1*Math.sin(time*0.03 + 4) + low()*0.4  // B
+  )
+
+  // PROF 
+  .modulateScale(noise(1.5, 0.05), () => 0.01 + mid()*0.05)
+
+ 
+  .repeat(3, 3)
+
+  // Shps
+  .add( shape(9).repeat(), () => 0.1 + high()*0.2 )
+
+  // Feedback
+  .blend(
+    src(o0)
+      .scale(1.0005 + lfo(0.005)()*0.003) // zoom casi imperceptible
+      .saturate(2.2)
+      .contrast(1.6)
+      .hue(() => time*0.02 + high()*0.4), // cambio de matiz muuuy lento
+    0.25
+  )
+  .out()

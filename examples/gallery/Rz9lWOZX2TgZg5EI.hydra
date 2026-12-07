@@ -1,0 +1,6 @@
+
+osc(5,0,1)
+  .kaleid(50).luma([0.1,1,0.75,1].fast(2),0.1).rotate(0.8).pixelate(20, 30)
+  .rotate(1.57)
+  .repeatX([1,2,5,10], ({time}) => Math.sin(time)).out(o0)
+

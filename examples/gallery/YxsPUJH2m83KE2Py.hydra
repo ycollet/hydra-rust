@@ -1,0 +1,22 @@
+a.setScale(9)
+a.setSmooth(.99)
+osc(10,0.2,4)
+  .modulateScale(osc(40,0,5).kaleid(8))
+.sub(osc(20, 0.1)) //NEW
+  .modulateKaleid(shape(4,0.6,1))
+  .repeat(2,2)
+// .scale(()=>a.fft[2]/4)
+// .modulatePixelate(noise(4,0.001),100) //with blend(osc
+  .modulate(o0,0.03)
+  .posterize(10,4)
+.blend(gradient()) //try w/o this; I think I prefer this
+  .brightness(-.2)
+  .color(.3,1.2,1.8)
+.hue(.9)
+.luma(.55)
+// .repeat().repeat() //NEW
+.colorama(()=>a.fft[0]/2) //neon effect //NEW
+// .modulateScale(osc(4,-0.07,0).scale(100),1,0) //NEW
+// .blend(osc(2,0.1,1.5))//.color(1,.4,.8) //NEW
+
+  .out(o0)

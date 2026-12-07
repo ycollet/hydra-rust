@@ -1,0 +1,31 @@
+
+ 
+ // Lili
+
+chuleta=noise(4,0.5).modulate(osc(3),0.7).colorama(0.8)
+
+hotDog=voronoi(3,5,1).modulate(osc(5),0.6)
+
+hotDog.out()
+
+chuleta.out()
+
+a.show()
+
+a.setBins(8)
+
+
+osc([1,3,2],2,5).out(o0)
+
+noise(()=>a.fft[1]*80,0.5).color([1,2,5,10,0],[0,5,20,5,1],[6,90,3,22,8]).out(o1)
+
+voronoi(()=>a.fft[1]*20,0.5,3).colorama( ({time}) => Math.sin(time/3) ).pixelate(50,50).modulate(o1,1).out(o2)
+
+shape(100,0.3,0.1).out(o3)
+
+gradient(10).modulate(o2,3).out()
+
+
+render(o2)
+
+hush()

@@ -1,0 +1,16 @@
+a = 10
+b = 0.3
+c = 0.4
+
+pan = () => osc(a).modulate(noise(c, b, a).mult(osc(a, c, b).scroll(1, 1).rotate(1,1))).color(b, c, a)
+
+enpanadas = () => shape(15, 0.4).modulateRepeatX(voronoi().blend(noise())).modulateKaleid(shape(b, 0.2, c).mult(osc(a, 0.1))).colorama(c)
+
+panconpan = () => voronoi().modulateKaleid(shape(a, b, b)).mult(osc(a, b, c).modulateScale(noise(a, c, b)))
+
+bolillo = () => osc(a, b, 6).modulateRepeat(noise(a, c, a).mult(shape(a, c, c).rotate(1, c)))
+
+panadero = () => gradient().kaleid(a).layer(osc(a, b, c).modulateKaleid(gradient())).luma()
+
+
+pan().out()

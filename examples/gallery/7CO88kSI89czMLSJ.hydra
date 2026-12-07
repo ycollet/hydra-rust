@@ -1,0 +1,11 @@
+osc(40, 0.2, 1)
+  .modulateScale(osc(43.356, 0.493, 1).kaleid(8))
+  .repeat(2, 4)
+  .modulate(o0, 0.035)
+  .modulateKaleid(shape(5.838, 0.1, 1))
+  .color(0.608, 0.8, 1)
+  .modulateRotate(osc(5).kaleid(3).modulateScale(osc(3, 0.1, 1)))
+  .modulateScale(osc(15, 0.1, 1))
+  .modulatePixelate(osc(10))
+  .scale(1.5)
+  .out(o0);

@@ -1,0 +1,4 @@
+osc(100,.1,5.1)
+.rotate(10,-.7)
+.blend(o0).blend(o0).blend(o0).modulateHue(o0,10)
+  .out(o0)

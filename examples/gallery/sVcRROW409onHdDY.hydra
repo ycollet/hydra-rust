@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initVideo('https://media.giphy.com/media/KXco3gw03pCXJQBZe4/giphy.mp4');
+src(s0)
+	.repeat(2.048, 1.982)
+	.saturate(10.789)
+	.scrollX([-0.255, 0.028].smooth())
+	.out(o2);
+render(o2);

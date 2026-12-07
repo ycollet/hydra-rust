@@ -1,0 +1,9 @@
+// casual lurk
+// @laelume
+
+setResolution(666,666)
+
+osc(1,0.5,2)
+  .diff(o0).rotate(0.6,-0.1).scale(8).mask(noise(1))
+  .blend(o0).mult(shape(1).mask(voronoi(10000,20,8)).rotate(5,0.2))
+  .out()

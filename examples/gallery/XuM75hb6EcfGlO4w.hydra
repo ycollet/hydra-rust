@@ -1,0 +1,7 @@
+// @estepar_ia
+osc(4,.5,1).rotate(()=>time%60).hue(()=>Math.sin(time%360)*.5)
+.modulate(noise(13).modulate(o0,1))
+.diff(src(o0).thresh(.019))
+  .out()
+speed = .15
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter1//

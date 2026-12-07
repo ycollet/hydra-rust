@@ -1,0 +1,7 @@
+//Junyi Wang
+
+noise(6, 3).color(2,1,0).out() //start with this line
+
+//noise(4, 2).color(5,2,0).out() //run after 10 seconds
+
+//noise(8, 3).color(16,8,0).out() //run after 20 seconds

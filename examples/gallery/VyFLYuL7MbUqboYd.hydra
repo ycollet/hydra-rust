@@ -1,0 +1,2 @@
+//Hirotoshi Uchida
+osc(15,1/16,300).diff(gradient(1).posterize(2,1)).modulateScrollY(src(o0).pixelate(75,75)).blend(o0).out()

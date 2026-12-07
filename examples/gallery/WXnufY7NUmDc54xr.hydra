@@ -1,0 +1,4 @@
+
+s0.initVideo("file:///C:/Users/ranca/Downloads/example(2).mp4")
+
+src(s0).out()

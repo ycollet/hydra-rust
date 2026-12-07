@@ -1,0 +1,2 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+voronoi(0.018, 0, 0.142).luma(0.13, 0.1).modulatePixelate(noise(2.2, 0.119), 31.5).color(-15, -1.667, -2.38).rotate(({time}) => time % 337.744 / 14.52).out(o0);

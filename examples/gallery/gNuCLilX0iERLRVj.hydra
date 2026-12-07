@@ -1,0 +1,6 @@
+osc(20, 0.1, 50)
+  .mult(osc(20, 0.3, 1).rotate(20, 0.5))
+  .saturate(5)
+  .modulateScale(gradient().rotate(20,0.5))
+  .modulateRotate(noise(-1, 0.1))
+  .out();

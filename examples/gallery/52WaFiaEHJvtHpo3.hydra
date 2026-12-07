@@ -1,0 +1,14 @@
+
+s0.initCam()
+
+osc(10,0.5,0.1).kaleid(3).color(
+  ()=>0.6*Math.sin(time/3),
+  ()=>0.6*Math.sin(time/1),
+  ()=>0.6*Math.sin(time/2),
+)
+.modulate(noise(1,0.3,100))
+.scale(0.4)
+.modulatePixelate(osc())//noise(5,0.5),10)
+.rotate(()=>time/3)
+.modulate(noise(1,0.3,100))
+.out()

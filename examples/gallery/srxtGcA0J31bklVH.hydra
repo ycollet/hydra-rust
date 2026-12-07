@@ -1,0 +1,9 @@
+//s0.initScreen()
+src(s0)
+.modulateHue(noise(0.6).
+modulate(osc(1,0,0))
+.color(0,0,1),8)
+.modulateScrollX(src(s0))
+.luma(0.02)
+
+  .out()

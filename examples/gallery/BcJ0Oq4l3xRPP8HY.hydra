@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+solid(0.1,0.2,0.5).
+diff(shape(4).repeat(3,4) ).
+mult(gradient(0.07).contrast().saturate() ).
+mask( noise(0.3).pixelate(6.8) ).out()
+
+ //noise(0.5).pixelate(6,8).out()
+

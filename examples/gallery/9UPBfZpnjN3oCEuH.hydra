@@ -1,0 +1,2 @@
+//@h1r010sh1
+shape(2,0,.1).modulate(osc()).modulateScale(osc(5)).mult(osc(60,1/8,300)).scrollY(-.25).scale(1.5).mask(shape(4).scale(2.8).scrollY(-.2)).scale(1/2).scrollY(.2).mask(shape(4).scale([1/2,3/2].smooth(),window.innerWidth/window.innerHeight,[1/2,3/2].smooth())).add(src(o0).scale(1.025),1/2).diff(src(o0).scale(1/1.025),1/2).diff(src(o0).rotate(Math.PI/2),1/2).sub(osc().kaleid().kaleid().luma()).out()

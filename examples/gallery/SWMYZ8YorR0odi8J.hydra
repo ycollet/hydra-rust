@@ -1,0 +1,10 @@
+// by Rey
+// @hoynoestarey
+osc(26.35, 0.183, 0.58);
+noise()
+  .modulate(noise())
+  .kaleid(3.241)
+  .repeat(0.391, 0.006)
+  .modulate(o0, 0.071)
+  .modulateKaleid(shape(16.848, 0.187, 0.784))
+  .out(o0);

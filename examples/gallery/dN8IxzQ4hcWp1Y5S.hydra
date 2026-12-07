@@ -1,0 +1,7 @@
+osc()
+.color(1,2,9)
+   .modulateRotate(shape(10, 0.5, 0.5), 30)
+//	.modulateRotate(noise(10, 0.1),10)
+//	.modulateRotate(voronoi(10, 0.1, 0.3),10)
+//	.modulateRotate(osc(10),10)
+  .out(o0)

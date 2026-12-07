@@ -1,0 +1,15 @@
+
+ 
+osc(120,10,5)
+  .rotate(3.5,1)
+  .repeat()
+  .scroll()
+  .out()
+
+gradient(13).out()
+
+noise(100,10).out()
+
+shape(10,0,1,4).out()
+
+solid(1, 2,0,1).out()

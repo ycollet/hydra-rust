@@ -1,0 +1,1 @@
+gradient(2).scrollY(1).rotate(10,0.5).kaleid(5).color(0).out(o0)

@@ -1,0 +1,2 @@
+
+osc(10,0.1,0.718).rotate(0.2).kaleid(5).colorama(.01).kaleid(3).out(01)

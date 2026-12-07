@@ -1,0 +1,38 @@
+
+//phase modulation
+
+osc(({time})=> 5.0+2*Math.sin(time*.03),.02).
+modulateRepeat(o1).
+blend(o0).
+out(o0)
+
+
+osc(({time})=> 6.0+3*Math.sin(time*.05),.02).
+modulateRepeat(o0).
+//rotate(1.56).
+rotate(({time})=> time*.04).
+//thresh().
+blend(o1).
+out(o1)
+
+osc(1,.5,2).
+kaleid(6).
+mult(
+	shape(4,.9)
+).
+mask(o1).
+out(o2)
+
+src(o3).
+invert().
+saturate().
+//modulate(o1).
+luma().
+scale(({time})=> 1.0+.01*Math.sin(time*.1)).
+layer(o2).
+blend(o3).
+out(o3)
+
+render(o3)
+
+speed=.5

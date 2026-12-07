@@ -1,0 +1,17 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Hydra Lasers: Crossing Dots
+// IG: @beatmelab
+
+shape(99)
+	.scale(.1, 1, .2)
+	.repeat(10, 1)
+	.scrollX([0, .25].ease("sin"))
+	.color(1, 0, 0)
+	.add(
+		shape(99)
+		.scale(.1, 1, .2)
+		.repeat(10, 1)
+		.scrollX([0, -.25].ease("sin"))
+		.color(1, 0, 0)
+	)
+	.out()

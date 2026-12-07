@@ -1,0 +1,13 @@
+// Imagen base
+s0.initImage("https://i.imgur.com/vW30JVg.png")
+
+// Visual Voronoi + imagen
+voronoi(1700, 0.1) // Voronoi base
+  .modulateScale(osc(5).rotate(Math.sin(time)), 0.5) // distorsión dinámica
+  .thresh(0.8) // umbral para contraste
+  .modulateRotate(osc(4), 0.3) // rotación ligera de Voronoi
+  .diff(src(o0).scale(1.5)) // diferencia con el frame anterior
+  .blend(src(s0).luma(), 0.6) // mezcla con tu imagen en blanco y negro
+  .scrollX(time * 0.01) // movimiento horizontal sutil
+  .scrollY(time * 0.005) // movimiento vertical sutil
+  .out()

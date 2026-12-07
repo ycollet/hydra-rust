@@ -1,0 +1,53 @@
+//Gift for my professor
+let amount = 1;
+setFunction({
+	name: 'jiro',
+	type: 'src',
+	inputs: [{
+			name: 'age',
+			type: 'float',
+			default: 65
+		},
+		{
+			name: 'gender',
+			type: 'float',
+			default: 0 //0:male,1:female
+		},
+		{
+			name: 'country',
+			type: 'float',
+			default: 1 //0:Abroad,1:Japan
+		}
+	],
+	glsl: `
+      vec2 st = _st;
+      float r = sin(st.x+cos(age))+cos(st.y-sin(gender))-tan(country);
+      float g = acos(age+asin(st.y))-asin(gender-acos(st.x))+atan(country);
+      float b = pow(tan(age)*st.x,atan(gender)*st.y)+country;
+      return vec4(r,g,b,1.0);
+      `
+})
+
+function ishihara() {
+	return "pow(sin(st.y),cos(st.x))/tan(acos(st.x)/asin(st.y))";
+}
+professor = () => src(o0)
+	.mult(shape("pow(atan(st.x/st.y),tan(st.y/st.x))")
+		.repeat("asin(st.y)", "acos(st.x)"))
+	.pixelate("sin(st.x)", "cos(st.y)")
+s0.initCam()
+collaborate = () => src(s0)
+jiro([amount, 10].smooth()
+		.fast(amount / 10), [amount, 10].smooth()
+		.fast(amount / 10), "pow(sin(st.x),cos(st.y))*tan(st.x/st.y)")
+	//.modulate(professor(), ishihara())
+	//.rotate("sin(st.x)", "cos(st.y)")
+	//.color("st.y", "st.y/st.x", "st.x")
+	//.scale("st.y/st.x", amount / 10)
+	//.invert("atan(st.x)")
+	//.invert("acos(st.y)")
+	//.shift("cos(st.x)", "sin(st.y)", "asin(st.y)", "acos(st.x)")
+	//.blend(o0, amount - (amount / 10))
+	//.invert()
+	//.mult(collaborate())
+	.out()

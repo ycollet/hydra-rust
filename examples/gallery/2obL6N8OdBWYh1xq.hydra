@@ -1,0 +1,19 @@
+//Fantastic Planet
+//Created By Nicholas Nielsen @Bisque
+b = ()=>a.fft[0]
+m = ()=>a.fft[2]
+h = ()=>a.fft[3]
+noise(200)
+  .mask(osc(24,0)
+        .rotate(1.6)
+        .modulateScrollY(osc(6.25),b,b))
+  .layer(shape(100,0.5,0.0001)
+         .color(0.9,0.9,1)
+  		 .mult(osc(48,0)
+         .rotate(1.6)
+         .modulateScrollY(osc(24),h,m)
+               .color(1,1,1)
+         	   .luma(0.8),0.9)
+         .luma(0))
+  .out(o0)
+render(o0)

@@ -1,0 +1,29 @@
+//Genuary, Day 5 - Write “Genuary”. Avoid using a font.
+//C Mansanarez | @noir_mak
+
+//VIDEO
+s0.initVideo("https://files.catbox.moe/yoxeji.mp4")
+
+//BASE LAYER
+noise(3, 0.1)
+	.rotate(1, -1)
+	.modulateScale(o0)
+	.kaleid([1, 2, 4].smooth(0.1).fast(0.35))
+	.modulateRepeatX(osc(3), 1.0, ({time}) => Math.sin(time/12) * 5)
+	.scrollX(0.003)
+	.scrollY(0.005)
+	.color(0, 0, 1, 0.5)
+.out(o0)
+
+//VIDEO LAYER
+src(o0)
+  .blend(src(s0), 1)
+  .modulate(o1, [0, 0.2].fast(0.5).smooth(0.5))
+  .contrast(1.2)
+.out(o1)
+
+render(o1)
+
+
+
+

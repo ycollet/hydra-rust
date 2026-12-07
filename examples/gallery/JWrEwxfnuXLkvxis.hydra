@@ -1,0 +1,38 @@
+// Glitchy background
+osc(10, 0.1, 1)
+  .color(0.8, 0.9, 0.1)
+  .rotate(() => Math.sin(time) * 0.1)
+  .pixelate([4, 8, 16], [4, 8, 16])
+  .mult(osc(20))
+  .diff(osc(15))
+  .modulate(noise(0.5), 0.2)
+  .out(o1);
+
+// Running person silhouette
+shape(4)
+  .scale(2)
+  .scrollX(() => Math.sin(time) * 0.1, 0.1)
+  .repeat(2, 2)
+  .out(o2);
+
+// 8-bit pixel sorting
+src(o1)
+  .pixelate(8, 8)
+  .modulate(osc(10), () => Math.sin(time) * 0.5)
+  .thresh(0.5)
+  .rotate(1, 1)
+  .out(o3);
+
+// Combine layers with feedback and glitch effect
+solid()
+  .layer(o2)
+  .layer(o3)
+  .blend(o1, () => Math.sin(time) * 0.1)
+  .mult(osc(3), 0.5)
+  .out();
+
+
+
+
+
+

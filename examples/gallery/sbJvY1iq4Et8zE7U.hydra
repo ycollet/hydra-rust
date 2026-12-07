@@ -1,0 +1,7 @@
+
+osc(20, .2, .5)
+.modulateScale(noise(2), 2)
+.contrast(2)
+.hue(.1)
+.pixelate(8,1024,8)
+.out(o0)

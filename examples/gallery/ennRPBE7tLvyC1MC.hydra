@@ -1,0 +1,1 @@
+shape(4,0.8).diff(src(o0).scale(0.9)).out(o0)

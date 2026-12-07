@@ -1,0 +1,9 @@
+
+ 
+s0.initCam(0)
+
+src(o0)
+  .blend(s0, 0.02)
+  .modulate(o0, 0.01)
+  .saturate(1.01)
+  .out(o0)

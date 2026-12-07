@@ -1,0 +1,18 @@
+a.setSmooth(0.8)
+a.setCutoff(0.1)
+
+
+shape(4,0.3,0).color(1,1,1)
+.sub(shape(50,0.15,0).color(1,1,1))
+.add(shape(50,0.15,0).color(0.3,0.15,0.1))
+.add(shape(4,0.3,0).color(0,0.4,0.3).scrollX(0.3))
+.add(shape(4,0.3,0).color(0.8,0.06,0.2).scrollX(-0.3))
+.scale(() => (a.fft[0]*7),1,1.5)
+.repeat(1,2)
+.scrollX(1,0.5)
+.modulateRepeat(osc(10), 2.0, 2.0, 0.2, 0.2)
+.kaleid(9)
+.scrollY(1,0.1)
+.rotate(20,0.1)
+  .out()
+

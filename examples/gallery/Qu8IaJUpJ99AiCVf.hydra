@@ -1,0 +1,20 @@
+// static lullaby
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by irsyad nabil
+// @chadmadna
+
+a.setCutoff(3); a.setSmooth(.7)
+
+// smile!
+s0.initCam()
+reflection = src(s0).scale(.4, -1)
+
+tvScreen = osc(100, 0.1, ({ time }) => time * (5 + a.fft[0]))
+  .blend(reflection, 0.4)
+  .mask(shape(4, .3))
+  .modulateRotate(noise(1, () => a.fft[0]), () => a.fft[0] * .5)
+  .modulateScale(osc(7, 0).kaleid(50), () => a.fft[0] * 2)
+
+src(o0) // feedback
+  .blend(tvScreen, 0.5)
+  .out(o0)

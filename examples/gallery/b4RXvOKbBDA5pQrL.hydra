@@ -1,0 +1,11 @@
+s1.initImage("https://psv4.userapi.com/c235031/u207770076/docs/d25/df53791a2d10/calmness.png?extra=xdUUI_0kY1M0q4PiCliUFX7fwtw_8_VjFn4s7B5CgyK0LkJTLEnUwhbC3Ey_NAncEgV-1sNGH7635av-ucMFGgF6nAwOHhUG6wybYrEp-Go9OlPNpKleyGoNqlviWnYTVzP_RohE669iJYPa-4DSfCeuQQ")
+s0.initImage("https://img5.goodfon.ru/original/2048x1365/6/15/nebo-pole-trava-zelen-foto.jpg")
+src(s0)
+    .modulateScrollX(s0, 0.8, 0.3)
+	.modulateHue(s0, 70)
+	.modulateRotate(s0, 0.2, 0.7)
+	.layer(src(s1).mask(s1).mult(src(s1))
+           
+    .colorama( ()=> Math.sin(4.34)* 0.017 + 9.9)
+          )
+    .out()

@@ -1,0 +1,15 @@
+s0.initImage('https://pbs.twimg.com/media/Eqd98V6XEAAtz9Y?format=jpg&name=large')
+ab = () => src(s0).scale(1.6,.78)
+ab().invert()
+  		.modulate(
+  			src(o0).mult(
+              	shape(8,.4,.4).rotate(Math.PI/2)
+              	.invert()))
+	.modulateRepeat(ab(),2.3)
+	.mult(solid(.2,1,.4).diff(ab().posterize(2)))
+	.add(ab().luma(.5),.82)
+	.add(o0,-.2)
+	.modulate(osc(4),-.01)
+	.contrast(1.1)
+	.out()
+//by ritchse

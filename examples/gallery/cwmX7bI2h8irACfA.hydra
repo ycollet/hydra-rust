@@ -1,0 +1,14 @@
+
+ //by Andrei Slach
+
+//twitter: @HypnagogiaTV
+
+//instagram: @hypnagogic_states
+ 
+socialdistancing = ()=> shape(30,1.2,0.2).scale(1.2,0.4,0.4).mult(noise(5,0.1).modulate(osc(1,0.9))).color(1.1,2.98,3.8).colorama().repeat()
+
+socialdistancing()
+ .modulate(osc(18,0.1)).saturate(2.3).luma()
+ .modulateHue(osc(30,0.1)).color(3.1,0.93,0.88)
+.rotate(0.0,-0.1).brightness(-0.15)
+.out()

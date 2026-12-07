@@ -1,0 +1,24 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Based on "egg of the phoenix" by Alexandre Rangel -> www.alexandrerangel.art.br/hydra.html
+//
+//
+// Learn to code with DISC.
+
+s0.initImage("https://cdn.glitch.global/21f10980-1368-47d0-a339-8215697461e9/DISC.png")
+speed=.2
+shape(99,.15,.5).color(0,1,2)
+
+.diff( shape(240,.5,0).scrollX(.05).rotate( ()=>time/10 ).color(0,0,.75) )
+.diff( shape(99,.4,.002).scrollX(.10).rotate( ()=>time/20 ).color(0,0,.9) )
+.diff( shape(99,.3,.002).scrollX(.15).rotate( ()=>time/30 ).color(1,0,.2) )
+.diff( shape(99,.2,.002).scrollX(.20).rotate( ()=>time/40 ).color(0,0,.8) )
+.diff( shape(99,.1,.002).scrollX(.25).rotate( ()=>time/50 ).color(1,0,.75) )
+.diff(s0).scrollX(.5).rotate( ()=>time/2 )
+.modulateScale(
+  shape(240,.5,0).scrollX(.05).rotate( ()=>time/10 )
+  , ()=>(Math.sin(time/3)*.2)+.2 )
+.scale(1.6,.6,1).out(o1)
+
+osc(42, 0.1, .1).color(1.04,0, -1.1).rotate(0.60, 0.9).pixelate(2, 20).modulate(noise(2.5), () => 1.5 * Math.sin(0.08 * time)).diff(o1).diff(s0).out(o0)
+
+

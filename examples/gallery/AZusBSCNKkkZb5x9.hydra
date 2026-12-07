@@ -1,0 +1,6 @@
+
+osc(40,.1,[.1,.9].smooth())
+.diff(osc(20,.2,.3).hue(()=>time))
+.blend(src(o0).contrast(1.05).scale(1.02),[0,1,1,1,0,1].fast(6))
+.kaleid(6)
+.out()

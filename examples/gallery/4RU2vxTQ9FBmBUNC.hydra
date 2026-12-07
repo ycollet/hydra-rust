@@ -1,0 +1,38 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initScreen();
+src(s0).color(0,1,0).out(o0);
+
+a.show();
+a.setBins(3);
+a.setScale(50);
+
+src( o0 )
+.modulate(
+  src(o0), 
+)
+.pixelate(100, 100)
+.scale(
+  ()=> a.fft[0]
+
+).out( o1 );
+render( o1 );
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

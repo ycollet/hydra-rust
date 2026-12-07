@@ -1,0 +1,28 @@
+(async() => {
+    // "eye of the beholder"
+// Alexandre Rangel
+// www.alexandrerangel.art.br/hydra.html
+noise(6, 0.027)
+	.mult(osc(2.203, 0.163, () => Math.sin(time / 0.246) + 2))
+	.mult(noise(9, 0.006)
+		.brightness(0.196)
+		.contrast(3.256)
+		.mult(osc(0.695, 0.791, () => Math.sin(time / 2.56) + 9.65)))
+	.diff(noise(5.442, 0.01)
+		.brightness(0.228)
+		.contrast(1.026)
+		.mult(osc(9, 0.074, () => Math.sin(time / 6.792) + 5.148))
+		.rotate(() => time / 58.096))
+	.scale(() => Math.sin(time / 8.25) * 0.087 + 0.094)
+	.modulateScale(osc(3.304, 0.839, 0)
+		.mult(osc(4.694, 0, 0)
+			.rotate(3.14 / 1.455))
+		.rotate(() => time / 1.755)
+		.scale(0.504)
+		.scale(1.388, 1.045, 1)
+		.invert(), () => Math.sin(time / 7.984) * 1.192 + 0.057)
+	.rotate(() => time / 14.452)
+	.mult(shape(194.602, 1.441, 0.001)
+		.scale(0.114, .6, 0.518))
+	.out();
+})().catch(err=>log(err.message,"log-error"))

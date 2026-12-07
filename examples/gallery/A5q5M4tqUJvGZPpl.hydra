@@ -1,0 +1,16 @@
+// Licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Sun (2023)
+// by Boyan Mihaylov (TheKnowDough)
+// theknowdough.com
+
+osc(150,0.5,0.5).luma(0.9)
+  .mult(osc(55,0.23,0.8).rotate(Math.PI*0.5))
+  .color(0.5,1,0.6)
+  .layer(solid(1,0.2,1).mask(osc(18,0.5,0.1).thresh(0.9).kaleid(2).rotate(Math.PI*0.5)))
+  .mult(shape(4,0.6,0.22))
+  .layer(gradient(0.6).modulate(noise(666.6,0.5)).luma(0.666))
+  .modulateHue(src(o0).scrollX(0.001).rotate(0.6))
+  .modulateKaleid(src(o0).scale(1.5))
+  .layer(shape(666,0.2).scale(1,1,width/height).color(1,1,0).luma(0.185))
+  .modulate(gradient().rotate(0.1,0.6).sub(gradient().modulate(osc(120).mult(osc(123).rotate(0.1)))))
+.out(o0)

@@ -1,0 +1,9 @@
+// Tag & Sweep
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+osc(10,.1,13)
+  .diff( noise(16,.1) )
+  .modulate	( noise(20, .1) )
+  
+  .out()

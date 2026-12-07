@@ -1,0 +1,6 @@
+// www.alexandrerangel.art.br
+
+osc(1.5,.1,13)
+.modulateRotate( osc(18,.05).thresh(.5,0).rotate(.5), 45 )
+.colorama( ()=>time/200 )
+.out()

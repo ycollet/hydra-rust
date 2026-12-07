@@ -1,0 +1,2 @@
+//@h1r010sh1
+osc(18).luma().diff(osc(18).luma().rotate(Math.PI/2)).modulateScale(shape(2).scale(3/2).repeatY(3).scrollY(()=>(time/8)).add(shape(2).scale(3/2).rotate(Math.PI/2).repeatX(3).scrollX(()=>(time/8))),1/10).diff(gradient(1)).invert().out()

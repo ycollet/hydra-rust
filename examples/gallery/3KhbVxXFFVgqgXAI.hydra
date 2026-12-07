@@ -1,0 +1,17 @@
+// Homeland
+// @estepar_ia
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/a/a1/GoogleMap1.png")
+src(s0)
+.luma(.4)
+.blend(
+	src(o0)
+  	.scrollY(.01).luma(-.41)
+)
+.modulateScrollY(src(o1).modulate(o1,10).scrollY(.01,.004))
+.modulateScale(osc(2).modulate(o1).modulateRotate(o1))
+.out(o0)
+noise(200,.2).contrast(100).modulate(voronoi(1000000,.5,.3))
+.out(o1)
+render(o0)
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

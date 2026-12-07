@@ -1,0 +1,31 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by nervousdata
+saetz = ["geraden Linien", "gezogenen Geraden", "geschlossenen Bahnen", "entsprechenden Mengen", "horizontalen Platten", "derartigen Spalten", "vorherigen Knoten", "wirklichen Wellen", "leitenden Massen", "wenigen Minuten", "weiteren Zeiten", "erregten Funken", "übrigen Reihen", "vielen Seiten", "neuen Formen"];
+
+p5 = new P5();
+
+p5.draw = () => {
+  drehe = Math.round(6.8*Math.sin(time*0.08)+6.8);
+  ueber = Math.round(6.2*Math.sin(time*0.04)+6.2);
+  setze = (match) => {
+    return saetz[ueber+1] };
+  zeile = saetz[drehe];
+  funke = zeile.replace(/\b[A-Z]\w+\b/, setze);
+  p5.background(220,240,230);
+  p5.fill(0,10,20);
+  p5.textSize(64);
+  p5.textFont("serif");
+  p5.text("die " + zeile + "," + "\n" + funke, p5.windowWidth*0.2, p5.windowHeight*0.35, p5.windowWidth*1, p5.windowHeight);
+}
+
+p5.hide();
+
+s0.init({ src: p5.canvas });
+
+spalt = () => src(s0)
+platt = () => osc(() => 8*Math.sin(time*0.2),0,0).posterize(() => drehe).rotate(() => Math.PI*0.45)
+spalt()
+	.modulateScrollY(platt(),0.16)
+	.layer(src(o0).scrollY(() => -(0.02*Math.sin(time*0.5)+0.02)).mask(shape(4,1,0.0001).scale(0.5,2).scrollY(-0.22,0))
+          .hue(0.52))
+.out(o0);

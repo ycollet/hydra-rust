@@ -1,0 +1,1 @@
+shape(4).mult(voronoi(20,1,5).sub(osc(1,2,300).diff(gradient(1))).luma()).blend(o0).diff(src(o0).scale(.99).diff(src(o0).scale(1.01))).add(src(o0).scale(1.1),[0,2/5].smooth()).out()

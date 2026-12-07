@@ -1,0 +1,8 @@
+//xas abra
+
+voronoi()
+.color(1,4,1)
+.modulate(noise(() => (a.fft[0]*1)))
+.modulateRotate(noise (() => (a.fft[0]*1)))
+.modulateScale(noise(() => (a.fft[0]*1)))
+.out()

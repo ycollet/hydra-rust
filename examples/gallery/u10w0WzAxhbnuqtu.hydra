@@ -1,0 +1,11 @@
+dots=()=>shape(99,.4,.3).invert().repeat(60,60)
+lines=()=>osc(500,0).thresh(.9,0.1).rotate(.5).add(
+  osc(500,0).thresh(.9,0.1).rotate(.5-Math.PI/2)).invert()
+rings=()=>osc(500,0).thresh(.1,0.1).kaleid(999).rotate(.2)
+
+co=()=>osc(20,0,2).modulate(noise(3,0),0.2)
+dots().layer(lines().mask(
+co().b().color(1,0,0).thresh(0.16,0)))
+  .layer(
+  rings().mask(
+co().g().thresh(0.6,0))).out()

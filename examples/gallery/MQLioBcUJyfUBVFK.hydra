@@ -1,0 +1,19 @@
+// manic mandala wave
+// @cediorio 2021-06-15
+
+noise(5, 0.1, -0.7)
+  .kaleid(12)
+  .color(0.12, 0.9, 0.9, 0.5)
+  .modulateScale(
+    voronoi(111).blend(
+      src(o0).modulate(noise(1000))
+    )
+  )
+  .blend(o0)
+  .colorama(1.1)
+  .modulateScale(
+    gradient()
+      .rotate(() => time / 10)
+      .thresh([0.3, 0.8].smooth().fast(0.3))
+  )
+  .out();

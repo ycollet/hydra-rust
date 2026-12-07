@@ -1,0 +1,7 @@
+//Curtains -LJW
+
+osc().blend(gradient(5,.10))
+.diff(voronoi())
+.saturate(4).posterize()
+.modulatePixelate(osc()).pixelate(300,300)
+.out(o0)

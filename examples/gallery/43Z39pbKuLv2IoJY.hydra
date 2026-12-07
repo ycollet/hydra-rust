@@ -1,0 +1,63 @@
+A=window.innerHeight/window.innerWidth
+
+xx=0,yy=0
+x=0,y=0
+ 
+x = ()=> (((-mouse.x/innerWidth)+.5 )/A )/3
+y = ()=> ((-mouse.y/innerHeight)   +.5  )/3
+
+
+window.document.body.addEventListener('touchmove', function(e) {
+
+  xx=0,yy=0
+x=0,y=0
+ 
+  xx = (((e.touches[0].clientX/-innerWidth)+.5)/A)/3,
+  yy = ((e.touches[0].clientY/-innerHeight)+.5)/3
+  
+
+    },false);
+  
+
+// @dnlsmms - surface D
+
+
+window.click = 0;
+      window.document.body.addEventListener(
+        "mousedown",
+        function() {
+          click = click == Math.PI/2 ? 0 : Math.PI/2;
+
+        },
+        true
+      );
+
+
+
+              
+
+shape(4,.5,.5).rotate(Math.PI/4).scale(()=>.85+Math.sin(time/5)/2)
+.repeat(3,3).scrollY(0,.05)
+
+
+
+.diff(shape(2,.0005,2).luma(.5,.99).scale(1/6).rotate(()=>click).scrollX(x).scrollY(y)
+.scrollX(()=>xx).scrollY(()=>yy)
+.scale(3,A)
+
+)
+
+
+
+.contrast(750)  
+
+.color(-.1,.075,-1)
+  
+  .posterize(.75)
+
+  .blend(o0).blend(o0).blend(o0).blend(o0).blend(o0).blend(o0)
+.add(noise(innerWidth*2,.5),.15)
+
+  .out()
+
+

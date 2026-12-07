@@ -1,0 +1,8 @@
+solid()
+.diff(shape(1).color(() => a.fft[0]*3,() => a.fft[0]*1,() => a.fft[0]*4).scale(1).repeat(() => a.fft[0]*4,2).scrollY(1,1).mask(osc(60,0.1,30))
+      )
+
+
+.modulateScale(gradient().g(1))
+
+.out()

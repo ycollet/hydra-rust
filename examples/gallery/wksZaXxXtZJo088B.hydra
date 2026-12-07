@@ -1,0 +1,62 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Load upper jaw image into slot s0
+s0.initImage("https://raw.githubusercontent.com/saralunarm-cpu/Creative-Code/main/Jaw1%20Full.png")
+// Load lower jaw image into slot s1
+s1.initImage("https://raw.githubusercontent.com/saralunarm-cpu/Creative-Code/main/Jaw2%20Full.png")
+
+// Load the audio file from GitHub
+let song = new Audio("https://raw.githubusercontent.com/umpapupa/Creative-Coding-Music/main/%D0%97%D1%83%D0%B1%20(feat.%20%D0%9C.%20%D0%A4%D0%B5%D0%BD%D0%B8%D1%87%D0%B5%D0%B2).mp3")
+song.crossOrigin = "anonymous" // Allow audio to load from a different domain
+song.loop = true               // Loop the song continuously
+
+// Create the Web Audio context (the engine that processes all audio)
+let actx = new (window.AudioContext || window.webkitAudioContext)()
+// Connect the song to the audio context so it can be analyzed
+let srcNode = actx.createMediaElementSource(song) 
+// Create a gain node to control volume
+let gain = actx.createGain()
+srcNode.connect(gain)          // Song → gain
+gain.connect(actx.destination) // Gain → speakers
+
+// Create a fast analyser to detect rhythm and bass hits
+let analyserF = actx.createAnalyser()
+analyserF.fftSize = 1024               // Frequency resolution
+analyserF.smoothingTimeConstant = 0.25 // 0 = instant reaction, 1 = very smooth
+gain.connect(analyserF)                // Tap into the audio signal after gain
+
+// Array that stores the frequency data each frame
+let dataF = new Uint8Array(analyserF.frequencyBinCount)
+// Variable that holds the current bass level (0 = silence, 1 = loud)
+let bassF = 0
+
+// This runs every frame — reads the frequency data and extracts bass level
+update = () => {
+  analyserF.getByteFrequencyData(dataF)
+  // Average the first three frequency bins (low bass range), normalize to 0–1
+  bassF = (dataF[1] + dataF[2] + dataF[3]) / 3 / 255
+}
+
+// Click anywhere on screen to start the audio (browser requires user interaction)
+document.addEventListener('click', () => { actx.resume(); song.play() })
+
+// Press spacebar to fully pause or resume the song
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space') {
+    if (song.paused) {
+      actx.resume()
+      song.play()
+    } else {
+      song.pause()
+    }
+  }
+})
+
+// Upper jaw: resting position slightly above center, moves further up on each beat
+src(s0).scrollY(() =>  0.03 + bassF * 0.08).out(o0)
+// Lower jaw: resting position slightly below center, moves further down on each beat
+src(s1).scrollY(() => -0.05 - bassF * 0.08).out(o1)
+
+// Combine both jaws using mult — white backgrounds stay white, jaws overlap cleanly
+src(o0).mult(src(o1)).out(o2)
+// Display the final result on screen
+render(o2)

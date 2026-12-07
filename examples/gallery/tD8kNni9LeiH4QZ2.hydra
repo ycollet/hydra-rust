@@ -1,0 +1,23 @@
+
+
+ // 
+// por daniel rojas 
+// https://github.com/daniel
+
+a.setBins(4);
+a.setSmooth(0.8);
+a.setScale(8);
+a.setCutoff(0.1);
+
+solid(0.1, 0.412, 0.882)
+  .mask(
+    shape(4, 0.3, 0.01)
+      .scale(() => 0.7 + a.fft[0] * 0.4)
+      .rotate(() => time * 8 + a.fft[1] * 1.5)
+      .repeat(5, 5
+             )
+  )
+  .hue(() => (time * 0.1) % 1)
+  .out();
+
+a.show();

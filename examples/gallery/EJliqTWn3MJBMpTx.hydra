@@ -1,0 +1,1 @@
+shape(99).color( () => mouse.x * 0.001, 0, 0).out()

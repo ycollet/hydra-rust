@@ -1,0 +1,5 @@
+// by HVMANI
+// https://hvmani.bandcamp.com
+
+
+osc(3.125, 1.878, 12.185).mult(osc(2943.775, -0.15, 1.061).modulate(noise(2.19, 0.626)).rotate(0.292)).posterize([5.861, 9.484, 1.682].fast(0.233).smooth(5.621)).modulateRotate(o0, () => mouse.x * 0.001).out();

@@ -1,0 +1,25 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+current = 4
+// Distorsionando sobre https://hydra.ojack.xyz/?sketch_id=example_17
+// Por darío liendo
+
+let acumulador = 0
+update = (dt) => {
+  acumulador += dt
+  if (acumulador > 1000) { // Cada segundo
+    current = current === 512 ? 4 : current * 2;
+    acumulador = 0;
+    console.log(current);
+  }
+}
+
+osc(200, 0)
+  .kaleid(() => current)
+  .modulateScrollX(
+        noise(20,1) 
+        .pixelate(1, 1000)
+    ,.01)
+  .scrollX(0.1, 0.05)
+  .diff(osc(200, 0).kaleid(8).scale(1,1)).repeat(2,1)
+  .blend(solid(255, 0, 0))
+  .out()

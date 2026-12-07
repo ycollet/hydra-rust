@@ -1,0 +1,1 @@
+shape(3).scale(2).color(0,4,3).brightness(-3).contrast(7).out()

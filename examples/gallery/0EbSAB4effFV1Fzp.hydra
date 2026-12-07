@@ -1,0 +1,4 @@
+osc()
+  .layer(osc(10,0.1,10).mult(shape(3).repeatY(3.0, 0.0).repeatX(3.0, 0.0))).pixelate(1000, 1000).add(noise(5), ()=>Math.tan(time))
+  .modulateRotate(src(o0).rotate(0, -1), 0.5).mult(shape(180), 0.3)
+  .out()

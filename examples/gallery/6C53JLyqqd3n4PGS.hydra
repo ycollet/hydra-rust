@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Rodrigo Velasco
+// https://yecto.github.io/
+
+osc(20, 0,0.1,1.2)
+  .out()
+osc(10,0.9,2.5)
+  .out() 
+

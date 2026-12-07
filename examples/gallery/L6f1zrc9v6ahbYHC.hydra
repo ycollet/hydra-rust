@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+osc(20,0.1,1.4 ).
+diff(gradient(9)).
+kaleid(30,5).scroll(90).
+scale(0.25).
+pixelate(1000,1565).
+repeatY(1,1)
+.out()

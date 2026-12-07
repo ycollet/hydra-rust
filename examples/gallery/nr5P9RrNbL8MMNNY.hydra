@@ -1,0 +1,13 @@
+// Makes me wanna dance
+//by Everything is waves
+// https://www.instagram.com/everything.is.waves/
+s0.initCam();
+osc(10, -0.1, 0.5)
+  .kaleid(10)
+  .rotate(() => Math.cos(time / 4))
+  .scale(0.9, 0.8)
+  .modulate(noise(2))
+  .diff(s0)
+  .diff(gradient(0.9))
+  .modulate(o0, 0.09)
+  .out();

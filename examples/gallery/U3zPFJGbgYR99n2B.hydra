@@ -1,0 +1,29 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Initialize a new p5 instance It is only necessary to call this once
+p5 = new P5({width: window.innerWidth, height:window.innerHeight, mode: 'P2D'}) // {width: window.innerWidth, height:window.innerHeight, mode: 'P2D'}
+p5.hide()
+
+
+p5.draw = () => {
+  //p5.clear()
+  p5.background(0,255);
+  let cnt = 100;
+  for(let i=0; i<cnt; i++){
+    let a =  p5.map(i,0,cnt,0, p5.TWO_PI);
+    let amp = p5.sin(p5.millis()*0.001+a*5)*200+210;
+    let x =  p5.width/2  +  p5.sin( p5.millis()*0.001+a)*amp;
+    let y =  p5.height/2 +  p5.cos( p5.millis()*0.001+a)*amp;
+    let s2 = p5.sin(p5.millis()*0.005+a*5)*30+30;
+    p5.fill(200,100,100);
+    p5.noStroke();
+    p5.ellipse(x,y,s2,s2);
+  }
+}
+
+p5.hide()
+
+// To use P5 as an input to hydra, simply use the canvas as a source:
+s0.init({src: p5.canvas})
+
+// Then render the canvas
+src(s0).out()

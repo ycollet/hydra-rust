@@ -1,0 +1,12 @@
+(async() => {
+    // @depalmami
+//fluimucil
+
+osc(34, 0.09, 1.7)
+	.kaleid(34)
+	.color(2.83,0.91,0.89)
+    .modulate(o0, () => mouse.y * 0.0003)
+    .modulate(noise(2,0),0.42).out(o0)
+	.scale(0.1)
+  	.out(o1)
+})().catch(err=>log(err.message,"log-error"))

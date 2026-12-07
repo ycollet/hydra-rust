@@ -1,0 +1,11 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initCam()
+src(s0)
+.repeat(10)
+//.kaleid(2)
+.scrollX(0, 0.1)
+.color(1.3, 0, 2)
+.colorama()
+.out()

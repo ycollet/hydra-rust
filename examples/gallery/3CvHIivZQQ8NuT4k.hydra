@@ -1,0 +1,12 @@
+speed=0.3
+shape(2,0.5,[0.2,0.5,0.9,0.6,0.3].smooth()).rotate(Math.PI/2).modulate(noise(0.3),0.14)
+ .repeat(3,1)
+.brightness(0.2)
+ .modulate(noise(2),0.03).modulateHue(noise(1,0.02).color(2).diff(o0).scale(0.9),200)
+.color(1,0.7,1)
+.modulateScale(noise(2),0.3)
+.modulateRotate(osc(0.5,0.7,2.4).colorama().contrast(2).brightness(1.4).rotate(0,0.2))
+.modulate(osc(1.5,-0.3,2.4).colorama().contrast(2).brightness(1.4))
+.blend(o0,0.4)
+.brightness(-0.1)
+.out()

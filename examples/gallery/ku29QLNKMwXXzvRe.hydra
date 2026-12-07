@@ -1,0 +1,23 @@
+speed=.375
+// aver si entiendo
+// declarar una lista de angulos
+ee=[1,1,2,1,1,2]
+ee.reduce((_ee, val, i) => {
+  const isEven=(i%3!=0)
+  const isEven2=(i%2==0)
+  return _ee.add(
+    shape(2,0.001*i,.01*(ee.length-i)).repeat(val,val)
+    .mult(osc(val,1/(i+1),i/ee.length).pixelate(1))
+    .color(2+i/ee.length,1-i/ee.length,2)
+    .scrollY(0,0./val*isEven2?1:-.75)
+    .rotate(Math.PI*i/ee.length,ee.length/(i+1))
+    .saturate(1.01+.5*i)
+    .scale(1+isEven2?1:-1*(i+1)*.25/ee.length)
+    .hue(.375*i).kaleid((i+2))
+    .modulateRotate(shape(360,0,1).invert(isEven?0:1).contrast(isEven2?1:2),isEven?0:(Math.PI*2)*isEven2?1:-1*(i+1)/val)
+    .rotate(0,isEven?.25:-.25*ee.length/(i+1))
+  )}, solid(0)).blend(o0,.75).hue(.01)
+  .saturate(1.05).brightness(-.01)
+  .add(src(o0),.21)
+  .hue(.005).saturate(1.0125).brightness(-0.01)
+  .out()

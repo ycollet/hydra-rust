@@ -1,0 +1,23 @@
+(async() => {
+    //Miss Identify
+//https:www.instagram.com/social.sin/
+//https://www.twitter.com/social_sin_/
+//https://www.social-sin.com/
+
+osc(500,.005).thresh(.9,.01)
+.mult( noise(1.8,.02).pixelate(14).thresh(.2,0) )
+
+osc(4, 0.1, 0.8)
+.diff(o0)
+.scale(0.3)
+.scale(()=>0.5+0.2*(Math.sin(0.1*time)))
+  .modulate(noise(2.5,0.1).scale(0.5).pixelate(200,()=>100*Math.sin(time*0.01)))
+
+.diff(
+  osc(500,.250).thresh(.1,.09).rotate(3.14/2)
+  .mult( noise(1.8,.02).thresh(.2,0).pixelate(15).invert() )
+)
+
+.color(1,0,1)
+.out()
+})().catch(err=>log(err.message,"log-error"))

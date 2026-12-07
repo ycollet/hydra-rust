@@ -1,0 +1,14 @@
+(async() => {
+    
+
+s0.initImage("https://ipfs.io/ipfs/QmQhAzrECZbZmx8trxgfQCbWgsUQhjmePagevNnbmBtDap");
+
+src(o0)
+
+.brightness(0.003)
+.layer(src(s0).scale(()=>1-mouse.x/2500).saturate().scrollX(0.042,-0.055,0.05).scrollY(0.041,0.051,0.05).mask(o1),0.22)
+.out();
+
+src(s0)
+.out(o1);
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,12 @@
+
+
+osc(0.5,1.25).mult(shape().modulateRotate(osc()).kaleid().scale((1)).repeat().scrollY(1,-.1))
+  .diff(gradient().colorama(.88).modulateRotate(voronoi()).scrollY(1,.1))
+
+
+
+
+
+
+
+  .out()

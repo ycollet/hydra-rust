@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Galaxy Trip
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+s0.initCam()
+src(s0).modulate(noise(90)).modulateScale(osc(2,-0.05,5).kaleid(2).scale(0.5),16,0)
+
+  .out()

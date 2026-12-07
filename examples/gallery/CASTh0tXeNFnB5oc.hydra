@@ -1,0 +1,50 @@
+//un-encountered
+//by RITCHSE
+//instagram.com/ritchse
+//instagram.com/ritchse_jp
+//github.com/ritchse/hydra-antlia
+
+/*
+	two balls that move towards random points of the screen
+    a feedback background that moves and modulates depending on the distance between the balls
+*/
+
+agent = ()=> shape(24,.02,.01).luma(.1)
+window.randVector = 
+  ()=> new p5.Vector(Math.random()-.5,Math.random()-.5)
+window.v1 = randVector()
+window.v2 = randVector()
+window.res = new p5.Vector()
+window.v3 = randVector()
+window.v4 = randVector()
+window.res2 = new p5.Vector()
+window.fres = new p5.Vector()
+
+src(o0)
+	.modulateScrollX(noise(1),()=>-fres.x/200)
+	.modulateScrollY(noise(1,.05),()=>-fres.y/200)
+  	.scroll(()=>fres.x/100,()=>fres.y/100)
+	.layer(agent().scroll(()=>res.x,()=>res.y))
+	.layer(agent().scroll(()=>res2.x,()=>res2.y))
+	.out()
+render(o0)
+fps = 60
+window.frameCount = 0
+interval = 2*fps
+update = ()=> {
+  	if(frameCount%interval==0){
+    	v1 = v2; v2 = randVector();
+      	v3 = v4; v4 = randVector();
+    }
+  	intp = (frameCount%interval)/interval
+  	res = p5.Vector.lerp(v1,v2,intp)
+  	res2 = p5.Vector.lerp(v3,v4,intp)
+  	nres = p5.Vector.add(res,.5)
+  	nres2 = p5.Vector.add(res2,.5)
+    fres = p5.Vector.sub(nres,nres2)
+	frameCount++
+}
+
+
+
+

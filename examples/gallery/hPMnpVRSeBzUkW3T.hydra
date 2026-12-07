@@ -1,0 +1,28 @@
+// Iniciar la cámara
+s0.initCam(0);
+// Patrones y colores para el Día de Muertos
+osc(10, 0.1, 1)
+	.color(1.2, 0.4, 0.3)
+	.kaleid(10)
+	.modulate(noise(2)
+		.rotate(0.5), 0.043)
+	.layer(src(s0)
+		.colorama(0.5)
+		.contrast(1.5)
+		.scrollY(0.176, 0.05))
+	.blend(o0, 0.4)
+	.out(o0);
+// Colores cálidos (naranja y rojo)
+// Efecto caleidoscopio
+// Agregar la entrada de la cámara
+// Cambia el tono de color
+// Aumenta el contraste
+// Desplazamiento para dar efecto de movimiento
+// Mezcla con la capa anterior
+// Animaciones adicionales
+shape(3, 0.2, 0.1)
+	.repeat(4, 4)
+	.modulateRotate(osc(0.701), 0.621)
+	.color(0.5, 0.2, 1)
+	.blend(o0, 0.2)
+	.out(o1);

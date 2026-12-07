@@ -1,0 +1,2 @@
+//@HirotoshiUchida 
+noise(1).diff(shape(360,.4,.9).scale(1/2,2)).diff(osc(10).diff(osc(10).rotate(1.57))).diff(gradient(1)).out()

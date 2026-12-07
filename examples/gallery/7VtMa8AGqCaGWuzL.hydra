@@ -1,0 +1,14 @@
+//three b&w oscillators, for each rgb channel are offseted randomly and by a noise
+//each run changes
+rn=()=>Math.random()
+solid()
+.add(osc(Math.PI*3,.1).modulate(solid(1,0),rn()).color(1,0,0)
+     .modulate(noise(.5,.025).modulate(solid(rn(),rn()),width),.25)
+    )
+.add(osc(Math.PI*3,.1).modulate(solid(1,0),rn()).color(0,1,0)
+     .modulate(noise(.5,.025).modulate(solid(rn(),rn()),width),.25)
+    )
+.add(osc(Math.PI*3,.1).modulate(solid(1,0),rn()).color(0,0,1)
+     .modulate(noise(.5,.025).modulate(solid(rn(),rn()),width),.25)
+    )
+.out()

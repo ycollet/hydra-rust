@@ -1,0 +1,7 @@
+// Really Love
+// by Abhinay Khoparzi
+// http://khoparzi.com
+// Tweak by http://servando.teks.no
+osc(30,-0.01245,0.09).pixelate(25).kaleid(()=>(Math.sin(time/2)*9+3)).rotate(3,0.125)
+.modulateRotate(shape(6).scale(()=>(Math.cos(time)*3)).rotate(3,-0.125)).diff(src(o0).brightness(0.03))
+  .out()

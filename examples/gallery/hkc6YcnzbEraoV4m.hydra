@@ -1,0 +1,13 @@
+osc()
+  .kaleid(8)
+  .rotate(3, 1)
+  .kaleid([12, 8, 4])
+  .rotate(30)
+  .blend(o1)
+  .scroll(({time}) => Math.sin(time*0.2) * 0.3, 5)
+  .kaleid([4, 8, 12])
+  .out(o0);
+
+noise(10, 3).color(34, 1, 2).blend(o0).out(o1);
+
+render(o0);

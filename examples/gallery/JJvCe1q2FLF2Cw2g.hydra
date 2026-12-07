@@ -1,0 +1,26 @@
+
+/*
+Parallax City
+by Daniel Oropeza
+Tw: @ferdoropeza
+*/
+
+src(o0)
+.add(shape(2,0.000001)
+     .scale(0.01,({
+			time
+		}) => Math.random(time * 0.001)*0.1,({
+			time
+		}) => Math.random(time * 0.001)*1)
+     .scroll(({
+			time
+		}) => Math.random(time * 0.000001) * innerHeight*100, ({
+			time
+		}) => Math.random(time * 0.000001) * innerWidth*100))
+          .rotate(11)
+.colorama(100)
+  .add(o0,0.8)
+.invert(-1)
+.luma()
+.hue(-0.04)
+  .out();

@@ -1,0 +1,31 @@
+// instagr.am/dnlsmm.studio
+
+A = window.innerHeight/window.innerWidth
+
+
+src(o0)
+
+//.layer(solid(1,.75,.75))
+.layer(solid(1.15,.8,.25))
+
+.layer(shape(300,.555).scale(1,A,1).luma(.9).color(0,0,1))
+.layer(shape(300,.555).scale(1,A,1).luma(.9).color(0,0,1).scrollX(-.02))
+.layer(shape(300,.555).scale(1,A,1).luma(.9).color(0,0,1).scrollX(-.03))
+
+.layer(shape(300,.4,.7).scale(1,A,1).luma(.5,.6).color(0,0,1)
+      .mult(osc(4.75,0).luma(.5,.5))
+      
+      )
+
+.scrollX([1,-1].ease('easeInOutQuart').fast(.25))
+
+.modulate(shape(3,.5,.5).rotate(()=>(time/10)).scale([1,2].ease('sin').fast(.5),A,1),5)
+
+
+
+.blend(src(o0).scrollX(.0002).modulate(noise(2000)),.3)
+
+
+
+.out()
+

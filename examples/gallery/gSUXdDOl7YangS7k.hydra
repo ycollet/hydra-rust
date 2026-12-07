@@ -1,0 +1,26 @@
+// CHOOSE WHICH VIDEO/PGOTOGRPAHIC FOOTAGE YOU WANT
+
+//s0.initImage ("https://media.giphy.com/media/TFUgA8iHqqy7zKYPa1/giphy.gif")
+
+//s0.initCam(2)
+
+s0.initVideo("https://media.giphy.com/media/TFUgA8iHqqy7zKYPa1/giphy.mp4")
+//_______________________PLAY WITH THE PARA METERS TURN HUEE ON AND OFF
+
+
+src(s0)//.modulateRotate(osc([2,1.5,3].fast(0.1),0.9,0.5).kaleid(99))
+
+.brightness(0.71)//.contrast(3.2)
+
+.brightness( () => -0.11+Math.sin(time*(0.71)) )
+
+  .hue(() => Math.saw(time*(0.31*2)))
+
+//.modulateScale(osc(1,0.41,5.5))
+.contrast( () => Math.sin(time) * 10 )
+
+ // .repeat(2,1)
+
+//.rotate(	() => (2)*time%360 )
+
+  .out(o0)

@@ -1,0 +1,31 @@
+noise()
+.color(() => a.fft[1]*2,0,.6)
+.modulate(noise(() => a.fft[0]*10))
+.scale(()=> a.fft[2]*3)
+.layer(
+  src(o0)
+  .mask(osc(80).modulateRotate(osc(),180,0))
+  .scale(() => a.fft[5]*2)
+  .luma(0.6,0.1)
+)
+.blend(o0)
+.out(o0)
+
+osc()
+.kaleid(200)
+.modulate(noise(() => a.fft[0]-50))
+.color(0.3,0.8,0.8)
+.out(o1)
+
+src(o0)
+.modulate(o1)
+.layer(
+  src(o1)
+  .mask(o1)
+  .saturate(7)
+)
+.modulateRotate(o1)
+.rotate(({time}) => time%360*0.06)
+.out(o2)
+
+render(o2)

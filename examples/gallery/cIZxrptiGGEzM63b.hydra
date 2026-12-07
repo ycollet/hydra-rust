@@ -1,0 +1,10 @@
+
+ // @nervousdata
+
+o = () => osc(6,0.5,0).repeat(8).kaleid(100).scale(1,0.5).posterize(12).thresh(0.2)
+
+o().color(0.5,0,1).brightness(0.5)
+.mult(o().scrollX(0.1,0.1).color(1,0,1).invert(1),0.8)
+.mult(o().scrollY(0.2,0.2).color(0.5,1,0.5).invert(1),0.8)
+.modulate(o().scale(2),0.1,-0.1).colorama(2).hue([0.1,0.3].smooth(1))
+  .out(o0);

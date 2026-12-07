@@ -1,0 +1,5 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// @naoto_hieda
+osc(25,0.3,0.5).rotate(5,0.6).add(voronoi(20,1.6,1.9)).kaleid(10,28).scale(0.7).solid(30).shape(70).gradient(40)
+.scroll(28)
+ .out()

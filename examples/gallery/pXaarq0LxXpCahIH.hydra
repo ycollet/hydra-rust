@@ -1,0 +1,10 @@
+(async() => {
+    //Horse Radish
+shape(6)
+	.mult(osc(0, 2, 2).color(255, 0, 1))
+	.modulateRepeat(src(o1), 1 / 2, 1/5)
+	.modulateRepeat(src(o1), 2, 2)
+	.rotate(0, 0.1)
+	.out()
+
+})().catch(err=>log(err.message,"log-error"))

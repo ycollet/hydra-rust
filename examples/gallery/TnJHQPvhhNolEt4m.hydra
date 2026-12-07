@@ -1,0 +1,25 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Asdrúbal Gomez
+var img = document.createElement('img');
+
+img.crossOrigin = "anonymous";
+img.src = 'https://cdn.glitch.global/d37aae44-8e5f-43d4-9d46-e69639555c60/403612280_877978647457487_1953511888499802240_n.jpg?v=1706011384790';
+img.onload = function() {
+  // use dynamic: true for videos
+  s0.init({ src: img, dynamic: false });
+  
+  
+ src(s0)
+//.noise(3,0.1,7)
+.rotate(1,-1, 5)
+//.mask(shape(10))
+//.colorama(0.5)
+.modulateScale(s0)
+.modulateScale(o0,1,)
+.blend(s0)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.out()
+
+};

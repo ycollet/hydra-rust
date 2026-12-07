@@ -1,0 +1,10 @@
+(async() => {
+    s0.initImage("https://sun9-73.userapi.com/impg/WbW-wIGOKqPyptpe8J0ALdp4LtExIEpy7VT7NQ/uzs5CW3xVxA.jpg?size=1680x1334&quality=96&sign=be4a4a3e77798c030e69b00b18a7c9c1&type=album")
+
+osc( ({time}) => Math.sin(time/300) * 100 )
+  .diff(src(s0).saturate(2))
+  .modulateRotate(osc(0, 0).thresh(0.3, 0.6), () => 0.1 + mouse.x * 0.002)
+.modulatePixelate(o2,10,100)
+
+.out()
+})().catch(err=>log(err.message,"log-error"))

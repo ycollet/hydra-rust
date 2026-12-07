@@ -1,0 +1,59 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript('https://cdn.jsdelivr.net/npm/hydra-midi@latest/dist/index.js')
+await loadScript("https://hydra-extensions.glitch.me/hydra-outputs.js")
+height=window.innerHeight
+width=window.innerWidth
+// Use midi messages from all channels of all inputs.
+await midi.start({ input: '*', channel: '*' }).show()
+
+
+function rn(x=1) {return Math.random()*x;}
+function btw(min, max, x=1) {return (rn()**x) * (max - min) + min;};
+function intgr(min, max, x=1) {min = Math.ceil(min);max = Math.floor(max);return Math.floor((rn()**x) * (max - min + 1)) + min;};
+function chc(x,y=1){return x[Math.floor(btw(0, x.length * 0.99, y))];};
+function bi(x=.5) {return rn()>x?1:-1};
+function dbl(x=.5) {return rn()>x?1:2};
+function hlf(x=.5) {return rn()>x?1:.5};
+function bl(x=.5) {return rn()>x?1:0};
+
+oS.setLinear()
+s0.initVideo('https://cdn.glitch.me/451e8b57-80f7-4d22-93b0-213d9cdb613d/florshis_30FPS_loop_s4_f30_chr-2_1%20(1)_s2_f30_chr-1_1.mp4?v=1674700774848',{mag: 'linear'})
+B = height/width
+hush()
+fps=60
+src(o0)
+.scroll(cc(49).range(-20/width,20/width),cc(53).range(-20/height,20/height))
+.rotate(cc(62).range(-.05/Math.PI,.05/Math.PI))
+.scroll(cc(57).range(-20/width,20/width),cc(61).range(-20/height,20/height))
+.layer(src(s0).scroll(0,0,rn()*.025*bi(),rn()*.025*bi())
+    .mask(shape(3,.975,0).invert().repeat(4/B,4)
+          .mask(noise(25,1).scale(5,B,1,rn(),rn()).pixelate(4/B,4).mask(shape(3,1,0).repeat(4/B,4)).thresh(.75,0))
+        ))
+.modulate(solid()
+.add(noise(35).scale(15,B,1,rn(),rn()).color(1,1),.5)
+.add(noise(35).scale(25,B,1,rn(),rn()).color(1,0))
+.add(noise(35).scale(35,B,1,rn(),rn()).color(0,1))
+.color(1/width,1/height)
+,cc(19).range(2.5,10))
+.modulateHue(o0,cc(23).range(0,100))
+.out()
+
+
+solid()
+.add(src(o0).r().color(1,0,0).scroll(cc(16).range(0,100/width),cc(16).range(0,100/height)))
+.add(src(o0).g().color(0,1,0).scroll(cc(17).range(0,100/width),cc(17).range(0,100/height)))
+.add(src(o0).b().color(.5,.5,0).scroll(cc(18).range(0,100/width),cc(18).range(0,100/height)))
+.out(o1)
+
+
+src(s0)
+.modulate(src(o1).brightness(-.5).mask(osc(cc(26).range(35*Math.PI,350*Math.PI),.0015).rotate(.0125)),cc(27).range(0.1,1))
+.modulate(osc(350*Math.PI,.001).brightness(-.5).color(0,1).mult(osc(cc(26).range(35*Math.PI,350*Math.PI),.0015).rotate(.0125)),.25)
+.modulate(src(o1).brightness(-.5).mult(osc(cc(26).range(35*Math.PI,350*Math.PI),.0015).rotate(.0125)),cc(31))
+.out(o2)
+
+solid()
+.layer(src(o2).scale(cc(22).range(1,2),1,1,cc(20),cc(21)))
+.out(o3)
+
+render(o3)

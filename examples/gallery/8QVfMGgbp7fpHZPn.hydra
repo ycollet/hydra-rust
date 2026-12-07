@@ -1,0 +1,56 @@
+//by Ritchse, remake of "Wild Seas" by Moses Hamilton
+window.wr = innerHeight/innerWidth
+window.star = (s,v,smooth)=> 
+	solid(1,1,1).mask(shape(1,-1,smooth).rotate(Math.PI/8*7).kaleid(v).rotate(Math.PI*(v/2)).scale(s,wr))
+solid(.05,.12,.35)
+	.add(noise(4,.01).luma(.02),-.12)
+	.add(voronoi(128,0).scale(1,wr).thresh(.8),.8)
+	.add(
+  		osc(128,0).color(.5,.2,1).add(osc(128,0).scrollX(.01),.6)
+  		.mult(noise(3,0).luma(.02))
+  		.modulateRotate(noise(2,0),1)
+  		.modulate(src(o0).scale(1.02),.02).colorama(.02)
+  	,.8)
+	.add(star(.06,8,1).modulateRepeat(noise(5,0),2,4,.5),.9)
+	.layer(src(o1).saturate(.9).brightness(-.1))
+	.layer(
+  		src(o2)
+  		.mask(shape(1,.25).modulate(noise(8,0),.04).modulate(o2,-.2).modulate(o1,-.1))
+		.modulate(osc(5,0),-.05).saturate(.8))
+	.layer(
+  		src(o3)
+		.mask(shape(1).scrollY(-.25)).modulate(o2,-.2)
+		.modulateScale(voronoi(10,0)))
+	.blend(o0,.6)
+	.out()
+osc(196,0,.5).contrast(.8).brightness(-.2).color(0,1,.2)
+	.rotate(-.2)
+	.modulateRotate(noise(10,0),.05)
+	.modulateScale(o1,-.1)
+	.add(src(o1).rotate(.02),.5)
+	.scroll(.02,-.1).add(shape(4).scale(1.9,.05).repeat(5).modulateRotate(osc(6,0),-.2))
+	.blend(src(o1).scale(0.8).scroll(.02,-.02),.5)
+	.mask(shape(1,.1).rotate(.6).modulate(voronoi(20,0),.2),.9)
+	.modulate(o1,-.1).modulateScrollY(osc(6,0),.15)
+	.out(o1)
+solid(.05,.25,.69)
+	.add(noise(5,0).scrollX(-.15).luma(.1).color(.9,1,1.5).scale(1,1,.5).mask(shape(1).scrollY(-.11)),1.2)
+	.modulate(noise(15,0).modulateScale(osc(24,0)))
+	.add(src(o2).scrollY(-.02),.2).modulate(o2,-.1)
+	.blend(src(o2).scale(1.2).rotate(-.1)).contrast(1.1).modulateRotate(noise(5,0),.15)
+	.out(o2)
+src(o1).hue(.62)
+	.scale(1.5).scale(1,-1).rotate(.2).saturate(.35)
+	.out(o3)
+render(o0)
+
+
+fps=10
+
+
+
+
+
+
+
+ 

@@ -1,0 +1,1 @@
+osc(1,2,300).diff(gradient(1).colorama(1).luma()).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).color([0,0,0,1,1,1,1].smooth(),[0,1,1,0,0,1,1].smooth(),[1,0,1,0,1,0,1].smooth()).blend(voronoi(1).diff(voronoi(2).diff(voronoi(3).diff(voronoi(4))))).modulateScale(osc(()=>Math.PI)).contrast([1,3].smooth()).brightness([-0.25,1].smooth()).out()

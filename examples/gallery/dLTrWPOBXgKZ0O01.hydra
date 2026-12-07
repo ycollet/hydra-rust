@@ -1,0 +1,17 @@
+
+//@ferdoropeza
+
+s0.initCam()
+src(s0)
+.scale(1.01)
+.diff(osc(1,0.1,0.55))
+.mult(voronoi(100)
+.color(1.9,0.5,0.9).rotate(0.5,0.01).repeat(1,1)
+  .kaleid(20)
+  .modulate(noise(6,0.1).rotate(Math.sin))
+  .layer(src(s0)
+       .repeat(1,1)
+       .luma(0.5,0.1)
+       .color(.2,0.7,-1)
+))
+.out(o0)

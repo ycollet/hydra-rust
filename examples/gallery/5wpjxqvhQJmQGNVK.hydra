@@ -1,0 +1,19 @@
+s0.initCam(0)
+
+src(s0)
+.out()
+
+noise(4,.2)
+.invert([.1,0].smooth().fast(2))
+.kaleid(2)
+.out(o2)
+
+ff = (r)=> [r,r,r,r,0,0,0,0].ease('sin').fast(16)
+
+solid()
+.add(src(o0).color(1,0,0).modulateScrollX(o2, ff(.02)), 1)
+.add(src(o0).color(0,1,0).modulateScrollX(o2, ff(-.12)), 1)
+.add(src(o0).color(0,0,1).modulateScrollX(o2, ff(.084)), 1)
+.out(o1)
+
+render(o1)

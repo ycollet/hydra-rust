@@ -1,0 +1,16 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+a.show()
+a.setBins(4)
+a.setSmooth(.3)
+
+osc(2,0.01,0.8)
+	.color(0.5,()=>a.fft[1]*2,()=>a.fft[1]*2)
+	.contrast(2)
+//	.rotate(1, 0.5)
+	.modulateScale(osc(1.1,5,5).kaleid(50).scale(0.08),5,0.15)
+
+
+  .out(o0)

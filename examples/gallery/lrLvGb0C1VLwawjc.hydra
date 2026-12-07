@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+osc(8,0.03,0.8)
+//  .modulate(osc(9,0.04,0.8))
+//  .thresh(0.95)
+  .kaleid()
+  .rotate([0.25,1.0,2.0])
+  .kaleid()
+  .colorama(0.0001)
+  .posterize(8,4)
+  .pixelate(100,100)
+  .out()

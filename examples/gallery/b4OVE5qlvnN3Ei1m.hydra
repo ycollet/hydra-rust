@@ -1,0 +1,6 @@
+
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift
+
+shape(3).out()
+noise(5). color([7,6]).out()
+osc(1). colorama(6).out()

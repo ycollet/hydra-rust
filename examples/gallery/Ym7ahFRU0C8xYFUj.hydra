@@ -1,0 +1,17 @@
+
+ 
+voronoi(50,8.15)
+  	.modulateScale(osc(23).rotate(Math.sin(time)),.5)
+  	.thresh(.8)
+	.modulateRotate(osc(7),.7
+                   )
+	.thresh(.7)
+  	.diff(src(o0).scale(1.8))
+gradient(1)
+    .colorama(2.5)
+.modulateHue(osc(1, 0.1).rotate(a.fft[1] * 0.1), 0.2)
+	.modulateScale(osc(2).modulateRotate(o0,.74))
+	.diff(src(o0).rotate([-.012,.01,-.002,0]).scrollY(0,[-1/199800,0].fast(0.7)))
+	.brightness([-.02,-.17].smooth().fast(.8))
+
+	.out()

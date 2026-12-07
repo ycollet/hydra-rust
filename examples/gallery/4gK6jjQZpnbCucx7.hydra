@@ -1,0 +1,2 @@
+
+osc(2.1) .diff(o0) .add( shape(4) .mask(noise(5) .blend(o0))   .modulateScale(osc(-0.4))) .scrollX(0.01,0.01) .invert(-1)      .out(o0)

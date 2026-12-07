@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Un llamakokas
+// instagram.com/nachidayz.aka.chicoraro
+ 
+osc(5,.1).modulate(noise(0.00001),.00022).modulatePixelate(noise(1).pixelate(8,8),2,2).thresh(0.1,0).modulate(noise(0),()=>a.fft[0])
+
+  	.modulateScrollY(osc(0.1).modulate(osc().rotate(),.1))
+
+	.scale(.72).color(0.99,1.014,1)
+  	.out()

@@ -1,0 +1,24 @@
+p = new P5();
+
+let vid;
+
+vid = p.createVideo('https://cdn.glitch.global/7104df00-f2da-4ec6-8d32-f983c499f74d/soff_0.mp4?v=1685559434350');
+vid.loop();
+vid.hide();
+
+p.draw=()=>{
+if(p.frameCount% 60 === 0){
+p.clear();
+}
+p.image(vid,p.mouseX,p.mouseY,350,600);
+}
+
+
+p.hide();
+
+s0.init({src:p.canvas})
+
+solid(0,1,0).layer(src(s0)).out()
+
+document.getElementById("editor-container").style.display = "none";
+document.getElementById("info-container").style.visibility="hidden";

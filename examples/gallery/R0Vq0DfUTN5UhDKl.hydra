@@ -1,0 +1,32 @@
+
+pb.setName("lava")
+
+s0.initCam()
+src(o0)
+ .scrollX(0.001)
+ .modulate(o0,0.001) 
+ .layer(
+   src(s0) .repeat(1,1) .invert()
+.invert() .luma()
+)
+//.luma(0.2)
+.out(o0)
+
+osc(25,0.2,() => (a.fft[1]*4))
+.modulate(o2,0.3)
+.out(o1)
+
+noise(3,0.2,0.2)
+.colorama(0.2,0.1,0.2)
+.luma()
+.add(o0)
+.out(o2)
+
+render(o1)
+
+a.show()
+a.setBins(4)
+a.fft[0]
+a.setCutoff(3)
+a.setScale(1)
+a.setSmooth(0.9)

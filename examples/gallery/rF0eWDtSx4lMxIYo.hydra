@@ -1,0 +1,9 @@
+
+
+//source (parameters) + out
+//source (parameters) + functionChain + out
+//source(parameters)+functionChain+operator(source(parameters)+functionChain)+...
+
+
+voronoi(20,2).modulateRotate(noise(1000,200).mask(shape(30,0.6,0.2))).mask(shape(20,0.1,0.8)).contrast(1.5).blend(shape(4,0.1,0.5).rotate(Math.PI/4)).out()
+

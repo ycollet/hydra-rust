@@ -1,0 +1,45 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://hydra-extensions.glitch.me/hydra-text.js");
+hydraText.font = "serif";
+hydraText.lineWidth = "2%";
+
+function showDiffDate(tYear, tMonth, tDay) {
+	var nowDate = new Date();
+	var dnumNow = nowDate.getTime();
+	var targetDate = new Date(tYear, tMonth - 1, tDay);
+	var dnumTarget = targetDate.getTime();
+	var diffMSec = dnumTarget - dnumNow;
+	var diffDays = diffMSec / (1000 * 60 * 60 * 24);
+	var showDays = Math.ceil(diffDays);
+	var Msg;
+	if (showDays >= 0) {
+		Msg = "第6回 e-sports大会\nまであと\n" + showDays + "日";
+	} else {
+		Msg = "第6回 e-sports大会は\n" + (showDays * -1) + "日前に過ぎました。";
+	}
+	return Msg;
+}
+
+solid()
+	.layer(text(showDiffDate(2023, 5, 24))
+		.brightness(3)
+		.contrast(3)
+		.invert("st.y/st.x+st.x/st.y")
+		.mult(osc(1, 0, 300)
+			.diff(gradient(0))
+			.scale(.1)
+			.invert()))
+	.diff(strokeText(showDiffDate(2023, 5, 24))
+		.pixelate(50, 50))
+	.mult(shape(4, 0, 1)
+		.repeat(50, 50)
+		.invert(0))
+	.sub(osc(60, 0, 300))
+	.invert("pow(st.x-st.y,st.x)")
+	.invert()
+	.diff(osc(1, 0, 300)
+		.diff(gradient(0)
+			.diff(solid("cos(st.x)", "sin(st.y)", "tan(st.x-st.y)")))
+		.color("sin(st.x)", "cos(st.y)", "tan(st.y-st.x)")
+		.hue("tan(asin(st.x)*acos(st.y))"))
+	.out();

@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+shape().repeat(4,4).scrollY(0,-0.5).modulateScale(osc(5).modulate(noise()),-0.5).mult(osc(10,0.1,2)).out() 

@@ -1,0 +1,10 @@
+//by Ignacio Fonseca
+//ig: ignacio_fonse
+
+gradient(0.001)
+    .repeat(4)
+	.kaleid(4)
+	.rotate(0,time / 255)
+	.modulate(o0,0.3)
+	.out();
+

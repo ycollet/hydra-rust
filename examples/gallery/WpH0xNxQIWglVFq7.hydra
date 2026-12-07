@@ -1,0 +1,4 @@
+s0.initImage("https://i.imgur.com/qo2BgbD.jpeg")
+s1.initVideo("https://media.giphy.com/media/AS9LIFttYzkc0/giphy.mp4")
+src(s0).scale(.5).scroll(1,0,.1).kaleid(5).rotate(1,1)
+  .mask(src(s1).contrast(50)).out()

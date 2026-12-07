@@ -1,0 +1,24 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+solid(.3,.5,.3)
+  .layer(shape(4,.7,0).color(.8,.8,.1).luma())
+  .layer(shape(4,.5,0).color(1.8,.2,.1).luma())
+	.scale(1,9/16)
+  .out(o0)
+
+src(o0).modulate(osc(10,.1,.4))
+  .modulateScale(src(o0).invert())
+.blend(src(o1).scale(1.01).hue([.2,-.1].smooth()),.8)
+//.layer(osc(50,.3,1.1).modulateRotate(o1,[.1,.5,.8,.4].smooth()).luma())
+.layer(osc(50,.3,1.1).modulateRotate(o1,.1).luma())
+.kaleid(4)
+//.blend(o1).blend(o1)
+//.repeat(3)  
+  .out(o1)
+render(o1)
+
+
+speed = 0.4

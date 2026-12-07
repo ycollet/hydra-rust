@@ -1,0 +1,85 @@
+await loadScript("https://hydra-extensions.glitch.me/hydra-text.js")
+
+
+// text params
+hydraText.font = "georgia"
+hydraText.lineWidth = ".4%"
+str = "Merge"
+
+	
+// bpm for arrays
+bpm = 60
+
+// control the scaling with the sound:
+a.setBins(3)
+let scaleRatio = ()=>a.fft[0]*1
+a.setSmooth(.99)
+
+// set variables for the controller:
+// PLAY WITH THESE NUMBERS TO SEE WHERE THIS CAN GO
+
+let textMix = 1
+let textEffect = .3
+let noiseMix = .5
+let shapeMix = 1
+let shapeEffect = 100
+let shapeEffectMix = 1
+let repeatA = 10
+let repeatB = 5
+let rotateSpeed = .1
+
+// the code for the controller mapping, unused:
+
+// let textMix = ()=>cc[02]
+// let textEffect = .3
+// let noiseMix = .7
+// let shapeMix = 1
+// let repeatA = 5
+// let repeatB = 7
+// let rotateSpeed = .1
+
+
+
+solid(0,0,0)
+
+// noise that can be blended in:
+.add(noise(100,10),noiseMix)
+.scale(({time})=>Math.sin(time*1)/100)
+
+	
+
+//the shape
+.add(shape([4,5,6,7,8,9,10,12,25,30,12,10,8,7,6,5],shapeMix)
+//adds some sweet effects - comment it on and off to try
+//.modulateKaleid(osc(5,.9,10),5,10)
+//.modulatePixelate(solid(.1,.15,10),1,3)   
+
+
+// color the shape
+     .mult(osc(5,-1,1).rotate(10).repeat(3).kaleid(3),5)
+// scaling with sound     
+     .scale(scaleRatio)
+// repeating of the shape
+     .repeat(repeatA,repeatB)
+// rotation of the repeats
+     .rotate(10,rotateSpeed)
+// modulate the shape
+     .modulate(voronoi(shapeEffect),shapeEffectMix)
+// closing the shape
+    ,100)
+
+// add text
+.add(src(o1)
+       .layer(text(str).mult(voronoi(10000001,3)).color(.9,.1,.9))
+       //.brightness( () => Math.sin(time) )
+       .layer(strokeText(str).hue(() => Math.sin(time)).modulate(noise(1.5,.1), textEffect/2).mult(osc(5,.1,100)))
+       ,textMix)
+
+
+
+
+  .out()
+
+
+
+

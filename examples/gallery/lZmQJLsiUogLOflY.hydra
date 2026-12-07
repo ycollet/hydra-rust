@@ -1,0 +1,5 @@
+shape(7).add(osc(1,0.5,0.5), 1)
+.rotate(0,0.1)
+.colorama(8)
+.kaleid(50)
+.out()

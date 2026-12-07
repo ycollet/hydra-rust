@@ -1,0 +1,55 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Hydra Glitchy Slit Scan
+//Flor de Fuego
+//https://flordefuego.github.io/ 
+
+
+s0.initCam()
+src(s0).colorama(.72).contrast(6).layer(src(o0).diff(shape(8,2).scale(0.5,0.17).scrollX(0.25)).scrollX(0.001)).brightness(.0003).modulate(o0,0.0091)
+.thresh(.7)
+.modulateHue(src(s0))
+  
+  
+  .out(o0)
+
+src(s0).pixelate(10,10).rotate(.3,.8).layer(src(o0).mask(shape(4,2).scale(0.95,0.17).scrollX(0.25)).scrollX(0.001)).brightness(.0009).modulate(o0,0.001)
+  
+.luma(.7,.01)
+
+.modulatePixelate(noise(.02),.9)
+.modulateKaleid(src(s0),[1,2,3,5])
+  
+  .out(o3)
+
+
+speed=8
+shape([2.3,2.6,6.5,8,8.4],.03,.93)
+.modulatePixelate(src(s0),5,5)
+.colorama([.4,.7,.9])
+.scale(.4,.5)
+.modulateHue(noise(20))
+.rotate(.6,[.9,.6,.9])
+.modulateRepeat(src(s0),4)
+.color([.5,.25,.075],[.03,.5,.0125],[.02,.9,.29])
+
+.out(o2)
+
+osc(3,.08,.9)
+.modulatePixelate(noise(2))
+
+.mask(shape([4,6,3],.3,[.03,.3,.9]).scrollX([.5,.7,.2,.8,.9]).contrast(1.33).saturate(.9).rotate(.4,.4))
+.repeatX([2,7,3],.1)
+
+.colorama([.9,.6,.3])
+.scale([.95,2,.5,.98])
+.sub(src(s0).luma(.9))
+
+
+.scrollY([.5,.7,.2,.8,.9],[.1,.6,1,.9,.1],1,1,.00001)
+
+
+.out(o1)
+
+
+render()
+

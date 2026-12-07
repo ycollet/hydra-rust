@@ -1,0 +1,23 @@
+osc(31.451, 0.1, 583.939)
+	.color(1.024, 0.359, 0.8)
+	.diff(osc(10, 0.05, 57.437)
+		.color(0.028, 0.5, 0.5)
+		.rotate(0.5)
+		.pixelate(39.625))
+	.scrollY(0.002)
+	.scale(0.177)
+	.modulate(voronoi(100, 0.2, 1.67)
+		.rotate(0.2))
+	.scale(0.69)
+	.out(o0);
+shape(2.98)
+	.scale(0.065, 0.677)
+	.repeat(1.931, 3.744)
+	.kaleid(4.767)
+	.color(0.264, 0.3, 0.8)
+	.scroll(0.121, 0.1)
+	.rotate(0.381)
+	.out(o1);
+render(o0)
+	.blend(o1, 0.3)
+	.out();

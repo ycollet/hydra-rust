@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+shape(3)
+.scrollX(3,0.5)
+.repeat(2)
+//.colorama()
+  .out()

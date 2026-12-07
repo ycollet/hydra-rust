@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+noise(2,.5)
+.color([.82,.5,.4].smooth(),[.2,.75,.34].smooth(),[.2,.25,.54].smooth())
+.out(o1)
+
+src(o1).scale(.1)
+.mult(osc(20,0,0).thresh(.5,0))
+.modulate(noise(1000),()=>a.fft[0]*.095+0.05)
+.modulate(osc(30,0),()=>a.fft[0]*.095+0.5)
+.blend(o1)
+.add(o0).scale(1.05)
+.modulate(noise(10,0),0.0025)
+.modulateRotate(noise(3,0.05),()=>Math.sin(time*.25)*.75)
+.color(0.5,.9,.91)
+.out()

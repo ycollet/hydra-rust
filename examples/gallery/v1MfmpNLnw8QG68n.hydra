@@ -1,0 +1,15 @@
+// by Harry Harrison
+// @harrympharrison
+
+myf = ({time}) => Math.sin(time / 10);
+osc(10, 0.02, 0.1)
+  .rotate(0, -0.08)
+  .mult(osc(20, 0.01, 1.1)
+        .rotate(0, 0.1)
+        .color(2.6, 1.71, 0.89)
+        .modulateScale(o0, ({time}) => Math.tan(time / 8) * 2)
+        .modulate(gradient()
+                  .rotate(0.895, 0.1))
+        .blend(gradient([12, 5, 5])
+               .rotate(0, 0.15), myf))
+  .out(o0);

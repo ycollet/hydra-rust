@@ -1,0 +1,21 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+
+
+// edit and move parameters to create your own Generative Piece inspired by Ryoji Ikeda
+//More parameters and details can be found at "https://hydra.ojack.xyz/functions/
+
+osc(2, 0.1, 1) // render an oscillator (doesn't need a "." before) 
+.thresh(0.7,0)
+
+// .scrollX(0.9,0)
+// .scrollY(0.5,0)
+// .modulateScale(noise(25,0).pixelate(1,2))
+// .modulateRepeat(osc(0), 3.5, 3.5, 3.5, 3.5)
+// .modulateScrollY(osc (0),1,0)
+// .modulateScrollX(osc (1),50,0)
+// .repeat(1,2, ()=>a.fft[0]*2, ()=>a.fft[1]*4)
+
+.out(o0)
+

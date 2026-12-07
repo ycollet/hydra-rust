@@ -1,0 +1,3 @@
+//Square planets
+//@HirotoshiUchida
+shape(4,[0,1].smooth(),[0,1].reverse().smooth()).rotate(2,2).scale(1/4).layer(shape(4,[0,1].reverse().smooth(),[0,1].smooth()).scale(1/8).rotate(-2,-2).scrollX(1).scroll(()=>Math.sin(time*2)/4,()=>Math.cos(time*2)/4).luma()).layer(shape(4,[0,1].smooth(),[0,1].reverse().smooth()).scale(1/8).rotate(2,2).scrollX(1).scroll(()=>Math.sin(time*2)/2.75,()=>Math.cos(time*2)/2.75).luma()).layer(shape(4,[0,1].smooth(),[0,1].reverse().smooth()).scale(1/8).rotate(-2,-2).scrollX(1).scroll(()=>Math.sin(time*2)/2,()=>Math.cos(time*2)/2).luma()).add(o0,[0,1].smooth()).repeat([1,1].smooth().fast(1/4),[1,1].smooth().fast(1/4)).scale(1.125).repeat([1,4].smooth().fast(1/16),[1,4].smooth().fast(1/16)).out()

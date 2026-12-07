@@ -1,0 +1,33 @@
+//del caos, mi mundo cercano y cómo pagar las cuentas.
+//ALter_B @balter_gram | @Alter.b (yt)
+
+
+
+
+
+s0.initImage('https://cdn.glitch.global/33794433-77c7-4cf1-a94c-a3e1b4be86b9/IMG_1333.jpg?v=1713447815982')
+s1.initVideo('https://cdn.glitch.global/33794433-77c7-4cf1-a94c-a3e1b4be86b9/IMG_1329.mp4?v=1713448880042')
+s2.initImage('https://cdn.glitch.global/33794433-77c7-4cf1-a94c-a3e1b4be86b9/IMG_1334.jpg?v=1713447845634')
+
+
+
+
+src(s0)
+  	.scale(2, .4, 1) //parametros zoom, x, y
+ 	.scrollY(-.5, .8)
+	//.repeat(3, 5, 4)
+	.pixelate([2, 100].smooth(), 50)
+	//.pixelate(100, 50)
+	.mask(src(s1).scale(.5).luma(), .75)
+	.mask(src(s2).scale(.5).brightness( () => Math.sin(time) + 1 ))
+	.scrollY(.5, .2)
+	.kaleid([1,2,4,8].ease('easeInOutCubic'))
+	.scale(1, .6,1)
+  
+  .out(o0)
+
+
+
+render(o0)
+
+//hush() //apaga todo

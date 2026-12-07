@@ -1,0 +1,42 @@
+// "good drugs"
+// by pastagang
+// https://www.todepond.cool/flok
+
+bpm = 120/40
+
+shape(100, .36)
+  .mask(shape(4, .3))
+  .mult(solid(1).hue([0,1].smooth()))
+  .rotate(0,0.1)
+  .scale(1,1,innerWidth/innerHeight)
+.out(o0)
+
+osc(8,0,1.5).layer(shape(4,1,0).r().color(0,0,0).modulate(solid(.7,0),1))
+  .modulate(
+  shape(999,.2,.5).modulate(noise(9)).sub(gradient()),1)
+  .out(o2)
+
+src(o2)
+  .modulate(osc(1,.3).color(0,1),1)
+.out(o3)
+
+
+//those were good drugs
+src(o1)//.colorama(.003)
+  .layer(
+    src(o1).modulateKaleid(osc(5,0.1).brightness(-.5),.15).mask(
+      osc(3,.3).thresh(.5,0),0.1))
+  .layer(
+  src(o3).luma(.3,0)
+  .modulateScale(osc(6,.05).thresh(.5,.4).pixelate(4).kaleid(4),3.14/2))
+  .layer(
+  src(o3).hue(.1).kaleid(5).luma(.3,0)
+  .modulateRotate(osc(3,.05).thresh(.5,.4).pixelate(8).kaleid(6),3.14/2))
+  .layer(
+  src(o3).hue(.2).kaleid(7).luma(.3,0)
+  .modulatePixelate(osc(4,.1).thresh(.5,.4).pixelate(16).kaleid(8),3.14/2))
+  .diff(o0)
+  .out(o1)
+
+render(o1)
+//render()

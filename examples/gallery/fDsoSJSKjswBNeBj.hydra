@@ -1,0 +1,27 @@
+bpm = 100
+
+shape([3,4, 50].smooth(.2).fast(.5))
+  .mult(voronoi(30, 0.1,2).colorama(30).color(2,2,2))
+  .modulateRepeat(
+    osc(({time})=> sine(time*1.2), 0.12),
+    10, 10
+  )
+  .add(
+    voronoi(100,0.01,20)
+    .color(
+      [2, 1].fast(2),
+      [2, 4].fast(.5),
+      [2, 4, 4, 1, 7].fast(4),
+    )
+  )
+  .out(o1)
+
+osc(20,0.02,20)
+  .modulate(voronoi(20))
+  .modulateScale(voronoi([0, 10, 100, 40]))
+  .modulateScrollY(shape(2,20), .4, .4)
+  .colorama(20)
+  .blend(src(o1), ({time}) => tan(time*2))
+  .brightness(-.4)
+  .scrollX(2, [0.1, -.8])
+  .out()

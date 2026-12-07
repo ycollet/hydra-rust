@@ -1,0 +1,5 @@
+// Happy Mandala
+// By Abhinay Khoparzi
+// twitter/github/instagram: @khoparzi
+voronoi(5, -0.107, 5).add(osc(1, 0.133, 1)).kaleid(21).scale(0.383, 1, 2).colorama().out(o1);
+src(o1).mult(src(s0).modulateRotate(o1, 11.581), -0.673).out(o0);

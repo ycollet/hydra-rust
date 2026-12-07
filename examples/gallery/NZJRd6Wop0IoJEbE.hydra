@@ -1,0 +1,26 @@
+//Ángel Jara
+elTexto = "Tocar y tocarse" 
+elTexto01 = "(tocarse- tocante- tocado)"
+tamano = 120
+x=0
+p5 = new P5()
+p5.hide()
+s0.init({src:p5.canvas})
+solid(1,0,1)
+.blend(src(s0).scrollY(0.1,0.1).modulateScale(noise(),0.05))
+.blend(src(s0))
+ .scrollX(0.1,0.1)  
+.modulate(o0)
+.blend(src(s0))
+.modulate(osc(),0.01)
+.colorama(()=>x+=0.001)
+  .out()
+
+p5.draw = () => {
+  p5.background(0,0,0);
+  p5.textAlign(p5.CENTER);
+  p5.fill(255);
+  p5.textSize(tamano);
+  p5.text(elTexto, p5.width/2, p5.height/2-(tamano/2));
+  p5.text(elTexto01, p5.width/2, p5.height/2+(tamano/2));
+}

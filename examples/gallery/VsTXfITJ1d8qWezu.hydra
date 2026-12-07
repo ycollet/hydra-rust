@@ -1,0 +1,7 @@
+osc(20,0.005,0)
+.color(1.5,1,5)
+.modulate(o1, 0.009)
+.mult(gradient(0.5))
+.diff(osc(20,0.05,0).rotate(1.58/2))
+//.pixelate(100,50)
+.out(o0)

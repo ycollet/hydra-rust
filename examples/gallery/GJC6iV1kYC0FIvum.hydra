@@ -1,0 +1,9 @@
+noise(10, 0.1)
+.scale(2,0.01,1)
+.rotate( () => time%360 )
+.scale(200,0.1,1)
+.repeatX(200, 10)
+.kaleid(50)
+.repeatY(10, 0.0)
+
+  .out(o0)

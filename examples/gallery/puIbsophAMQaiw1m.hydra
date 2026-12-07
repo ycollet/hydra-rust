@@ -1,0 +1,8 @@
+//@musenartistx
+//trinkets-more
+
+osc(5,0.125).colorama(1)
+  .luma(0.125).add(shape(3,0.5,0.2).luma(2).diff(gradient(1)))
+  .kaleid(3)
+  .diff(osc(-1,-0.25))
+  .out()

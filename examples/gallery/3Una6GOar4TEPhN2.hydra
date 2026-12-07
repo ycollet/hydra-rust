@@ -1,0 +1,3 @@
+// That Lean cUPS
+// by BabyCMD
+osc(132.523).add(noise(5.367, 1.577)).color(0.429, 40.291, 0.728).colorama(2.354).modulateScale(osc(16.731, 0.165).thresh(0.065, 0.805), () => 0.159 + mouse.y * 0 + mouse.x * 0.001).modulateRotate(osc(3.901, 0.789).thresh(0.349, 1.013), () => 0.14 + mouse.y * 0 + mouse.x * 0.003).out();

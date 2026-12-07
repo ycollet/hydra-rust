@@ -1,0 +1,6 @@
+voronoi(300, 4)
+	.color(1.2, 0.5, 0.1)
+	.thresh(0.3, 0.1)
+	.modulateScale(noise(12).rotate(()=>Math.sin(time)/2), 3, 4)
+.kaleid(16)
+  .out()

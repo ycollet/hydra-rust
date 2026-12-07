@@ -1,0 +1,10 @@
+//by kamala
+// noise interpolating between different scales and offsets
+noise( ({time}) => Math.sin(time/4)*16 , ({time}) => Math.sin(time/1)/900 )
+.color(2,4,9)
+.diff(shape(6,1.1,0.01)
+        .scale(({time})=>Math.sin(time)*0.05 + 0.9)
+        .kaleid(10)
+        .rotate(({time})=>time%36))
+.out(o0)
+    

@@ -1,0 +1,22 @@
+function modulator(name0, name1, s, t) {
+	func0 = (name0, s) => name0(time / s);
+	func1 = (name1, t) => name1(time / t);
+	return () => func0(name0, s) * func1(name1, t);
+};
+delta = (u, v) => solid("st.x", "st.y", () => Math.sin(time * u))
+	.diff(gradient(v))
+src(o0)
+	.brightness("atan(st.x/st.y)")
+	.posterize("asin(st.y)", "acos(st.x)")
+	.shift("sin(st.x)", "cos(st.y)")
+	.contrast("tan(st.y/st.x)")
+	.hue("st.x*st.y")
+	.saturate("st.x+st.x")
+	.modulate(osc(Math.PI + Math.E)
+		.scale("st.y/st.x"))
+	.layer(
+		delta(1, 2)
+		.mask(shape(4, modulator(Math.sin, 10, Math.cos, 5), modulator(Math.cos, 10, Math.sin, 5)))
+	)
+	.scale("st.y+st.y")
+	.out(o0)

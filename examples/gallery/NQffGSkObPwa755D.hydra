@@ -1,0 +1,18 @@
+(async() => {// by Rodrigo Velasco
+// https://yecto.github.io/
+osc(1, 30.1, 0.87)
+	.color(3.27, 0.197, 2)
+	.mult(osc(20, 0.01, 0.509))
+	.repeat(2, 3.78)
+	.rotate(0.5)
+	.modulate(o1)
+	.scale(13, () => a.fft[3] * 3.43 + 32.236)
+	.diff(o1)
+	.out(o0)
+osc(36.244, 0.2, 0)
+	.color(2, 0.7, 0.1)
+	.mult(osc(118.183))
+	.modulateRotate(o0, 0.2)
+	.rotate(0.12)
+	.out(o1)
+})()

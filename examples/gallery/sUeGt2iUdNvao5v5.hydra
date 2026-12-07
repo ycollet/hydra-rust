@@ -1,0 +1,10 @@
+//Ring clock which is moving slowly and painted ball in the center
+//@HirotoshiUchida
+p5=new P5({mode:'WEBGL'})
+p5.hide()
+s0.init({src:p5.canvas})
+p5.draw = function () {
+  p5.noStroke()
+  p5.sphere(p5.millis()/1000)
+}
+solid(0,0,0).layer(src(s0)).blend(src(s0).scale(()=>(time/10)).colorama([0,2].smooth()).diff(src(s0).repeat(2,2).rotate(.1,.1).blend(src(o0).repeat(2,2).rotate(-.1,-.1)))).diff(o0,19/20).blend(o0,9/10).contrast(.99).brightness(.01).out()

@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// microesfera en Mastodon
+voronoi(6, -.1, 5)
+	.add(osc(1.813, 0.808, 1))
+	.kaleid(6)
+	.scale(0.072, 1.931, 0.62)
+	.colorama(6)
+	.out(o1);
+src(o1)
+	.mult(src(s0)
+		.modulateRotate(o1, 100), -0.118)
+	.out(o0);

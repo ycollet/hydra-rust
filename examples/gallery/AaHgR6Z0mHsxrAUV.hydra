@@ -1,0 +1,4 @@
+// Dreamy Diamond
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+osc(1.416, -0.083).modulate(voronoi(1.647)).diff(voronoi(1.84).mult(gradient(-1).luma(0.125))).luma(1.945).add(shape(9, 0.9).mult(voronoi(0, 2).blend(o0).diff(gradient(1)).modulate(voronoi()))).scrollY(-0.199).scrollX(0.14).blend(o0).blend(o0).out();

@@ -1,0 +1,23 @@
+// @wispeh_
+solid(0, 0, 0)
+  .add(shape(4, 0.1, 0.01).repeat(10, 6))
+  .scrollX(0, [0.25, 0])
+  .scrollY(0, [0, -0.25])
+  .add(o0)
+  .scale(1.03)
+  .mult(
+    shape(4, 0.6, 0.01)
+      .invert()
+      .repeat(5, 3)
+      .scrollX(0, [0.5, -0.5])
+  )
+  .add(noise(3, 1).pixelate(30, 30), 0.1)
+  .out();
+
+osc(6, 0.4, 0.5)
+  .colorama(1.22)
+  .mask(src(o0).scale(1.4))
+  .modulate(o0)
+  .modulate(o1)
+  .out(o1);
+render(o1);

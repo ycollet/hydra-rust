@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+shape(7,0.4,0.001) // Es una fuente geometrica que esta formado por 7 lados.  
+  .rotate(-45,77) // Es una geometria que hace una rotacion constante que gira.
+  .color(0.5,0.5,0.7) // Permite modificar el color de la fuente, se compone de R=Red G=Green B=Blue en el cual podremos elegir la cantidad de cuanto poner en cada uno. 
+  .sub(voronoi(5,0.3,0.5).kaleid(7)) // Es una de las fuciones que nos permite agregar varias funciones diferentes en este caso esta el voronoi que nos muestra  
+  .out()

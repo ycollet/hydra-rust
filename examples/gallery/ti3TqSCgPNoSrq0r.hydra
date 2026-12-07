@@ -1,0 +1,19 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Rodrigo Velasco
+// https://yecto.github.io/
+s0.initCam()
+
+src(s0)
+  .posterize(12.90)
+  .kaleid(.8)
+  .out(88);
+
+osc(35.77, .80, 20.7)
+	.color(0.658, 0.99, -1)
+	.rotate(8.51, -.08)
+	.modulateRotate(o1, 90.4)
+	.out(o0);
+osc(-4.956)
+	.rotate(-2, 8.8)
+	.modulateRotate(o0, () => a.fft[-9] * -9.2)
+	.out(o1);

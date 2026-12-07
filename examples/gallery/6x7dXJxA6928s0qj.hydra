@@ -1,0 +1,15 @@
+//RORSCHACH
+//JAIME LOBATO
+//http://www.jaimelobato.com/
+
+noise(() => 10 * Math.sin(time * 0.1) + 5, 0)
+  .color(
+    () => Math.sin(time * 0.7),
+    () => mouse.x,
+    () => Math.sin(time * 0.333)
+  )
+  .modulate(o0)
+  .blend(o0, () => Math.sin(time * 0.1))
+  .kaleid(() => 0.0001 * Math.sin(time * 10))
+  .rotate(() => 2 * Math.sin(time * 0.01))
+  .out(o0);

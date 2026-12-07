@@ -1,0 +1,19 @@
+// IG = ch8_ch8_ch8
+s0.initCam()
+src(o0)
+.saturate( () => Math.sin(time))
+.scale(1.008)
+.layer(
+src(s0)
+  .modulateHue(src(o0).scale(1.1),1)
+
+  .repeat(1,1)
+  .invert()
+  .luma()
+ .invert()
+  .modulate(noise(0.5,0.2))
+  .mult(osc(2,0.5,7).saturate())
+  
+)
+
+.out(o0)

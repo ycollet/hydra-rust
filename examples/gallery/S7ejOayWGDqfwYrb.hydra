@@ -1,0 +1,10 @@
+
+osc(20, .2, .5)
+.modulateScale(noise(2), 2)
+.contrast(2)
+.diff(osc(10, .4, .6).luma(.4))
+.hue(.1)
+.pixelate(8,1024,8)
+.modulateRotate(noise(2), 2)
+
+.out(o0)

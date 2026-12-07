@@ -1,0 +1,13 @@
+/* departuring from @o_jack
+@luzefimero*/
+
+pattern = () => osc(200, 0).kaleid(10).scale(1, 0.9)
+
+pattern()
+  .scrollX(0.09, 0.01)
+  .mult(pattern())
+.thresh(.86)
+.modulateScale(osc(()=>Math.sin(Time)*.2,.3))
+.rotate(0,.2)
+  .out()
+speed=.2

@@ -1,0 +1,23 @@
+
+ 
+p = new P5()
+
+p.draw = () => {
+p.clear();  
+p.fill(90);
+
+	p.stroke(180)
+	p.strokeWeight(10)
+	p.textSize(p.width / 5)
+	p.text('L4550',300,500) 
+  p.textFont()
+} 
+
+p.hide();
+
+
+s0.init({src:p.canvas})
+
+
+src(o0).modulate(noise(0.5),0.002).layer(src(s0).mult(osc())).out()
+

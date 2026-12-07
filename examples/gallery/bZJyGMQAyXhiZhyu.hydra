@@ -1,0 +1,1 @@
+voronoi(200.0310,.5,8).scale(10). modulateRotate(osc(30,2,5)).out()

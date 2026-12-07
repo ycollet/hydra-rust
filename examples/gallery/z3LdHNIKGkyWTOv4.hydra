@@ -1,0 +1,10 @@
+s0.initVideo(NaN);
+src(s0)
+	.blend(o0, 0.02)
+	.repeat(1.6)
+	.modulateScale(osc(4.636, -0.468, 0.455)
+		.kaleid(3.693)
+		.scale(0.3), 0.546, 0.0923)
+	.rotate(() => time % 347.547)
+	.saturate(() => Math.sin(time) * 0.168)
+	.out(o0);

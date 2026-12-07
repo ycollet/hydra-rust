@@ -1,0 +1,1 @@
+osc(10,0.4,1).rotate(0.8).kaleid(4).render(152).out()

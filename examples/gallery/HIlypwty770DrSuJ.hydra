@@ -1,0 +1,5 @@
+//@h1r010sh1
+shape(4).modulateScale(osc().luma().layer(shape(2,0,1).repeat(10,10).scrollY(()=>(time/8)).luma().mult(voronoi(10,1,5)).sub(noise().thresh()))).modulateRotate(gradient(1).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).colorama(3)).diff(o1).add(o2,1/2).blend(o3).out(o3)
+src(o0).sub(osc().r()).modulateScale(src(o1).layer(o2)).diff(o3).out(o2)
+src(o1).mult(osc().thresh().rotate(Math.PI/2)).sub(src(o0).kaleid(4).rotate(Math.PI/4)).blend(o1).add(o3,1/2).out(o1)
+src(o2).add(gradient(1).colorama()).modulatePixelate(voronoi(5,1,5),75,75).diff(src(o0).scale(.9)).layer(src(o1).scale(1.1)).layer(src(o0).rotate(-1,-1),[1,0,0,0].smooth()).layer(src(o1).rotate(1,1),[0,1,0,0].smooth()).layer(src(o2).scale(.9),[0,0,1,0].smooth()).layer(src(o3).scale(1.1),[0,0,0,1].smooth()).g([0,5].reverse().smooth()).b([0,5].reverse().smooth().fast(1/2)).a([0,1].reverse().smooth().fast(1/4)).diff(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth())).out()

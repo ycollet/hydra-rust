@@ -1,0 +1,14 @@
+
+voronoi(17.517, -0.055, 0.005)
+	.add(osc(1.388, 2.484, 5.33))
+	.kaleid(23.958);
+s0.initImage(NaN);
+osc(21.494)
+	.modulate(src(s0), 0.875)
+	.scale(1,1)
+	.colorama()
+	.out(o1);
+src(o1)
+	.mult(src(s0)
+		.modulateRotate(o1, 1.02), -0.054)
+	.out(o0);

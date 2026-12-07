@@ -1,0 +1,7 @@
+// by Débora Falleiros Gonzales
+// https://www.gonzalesdebora.com/
+
+osc(7).add(voronoi(5, 0.3, 0.3)).color(0, 0, 14).colorama(0.4).out()
+
+
+

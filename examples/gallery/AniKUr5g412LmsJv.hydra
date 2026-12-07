@@ -1,0 +1,25 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Lucas jaramillo
+// https://instagram/picturebones
+
+shape(2)
+	.modulate(noise(0.3),0.1)
+	.color(1,0.8,0.7)
+	.colorama(1)
+	.modulatePixelate(voronoi([3,50].ease('easeInOutCubic').fast(0.2),0.2,0.1).modulate(voronoi(2,0.2,0.4),0.1).kaleid(100))
+	.kaleid(5).rotate(0.2,0.2)
+	.modulateScrollX(osc(1,0.1), 2.0, ({time}) => Math.sin(time - 5) * 0.000005)
+	.posterize(6,1)
+	.luma(0.17,0.09)
+	.color(2.2,4,1.4)
+	.diff(o0)
+	.modulateRotate(shape(3).mult(o0).modulate(osc(2,0.3),0.2).kaleid(2),0.2)
+	.invert(0.03)
+	.modulate(noise(3).rotate(90,0.2),[0.02,0.04].ease('easeInOutCubic').fast(0.2))
+	.scale([0.9,0.7,1].ease('easeInOutCubic').fast(0.2))
+	.rotate(90,0.01)
+	//.kaleid(5)
+	//.sub(o0)
+	//.invert(1)
+
+	.out()

@@ -1,0 +1,6 @@
+src(o0).brightness(-.03).modulateHue(src(o0).scale(1.5), 30)
+  .layer(
+osc(50, .1, 1)
+	.luma(.5, .01)
+  .hue(()=>time*0.1).rotate(0, 0.5).kaleid([1,2,3].fast(.5)).mask(shape(4, .8))
+  ).out(o0)

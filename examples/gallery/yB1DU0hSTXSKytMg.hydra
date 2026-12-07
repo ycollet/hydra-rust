@@ -1,0 +1,8 @@
+s0.initCam(1)
+
+src(s0)
+.invert([-1,1].smooth().fast(0.25))
+.saturate([0,80].smooth())
+.modulateScale(noise(100).modulate(voronoi(2,2,2)),[0,1].smooth())
+.modulate(src(o0),[-1,1].smooth().fast(0.05))
+  .out()

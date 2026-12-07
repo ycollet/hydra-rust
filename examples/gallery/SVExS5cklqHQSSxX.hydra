@@ -1,0 +1,5 @@
+//by Luiz Tabith
+//Las cobras debochadas
+
+osc(167, 1, 0.4).color(49,1,9).rotate(0, -0.08).modulateRotate(o1, 0.4).out(o0)
+osc(33).rotate(6, 0.4).modulateRotate(o0, () => (a.fft[0]*2)).out(o1)

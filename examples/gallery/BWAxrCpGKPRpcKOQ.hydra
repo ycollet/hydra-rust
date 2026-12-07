@@ -1,0 +1,12 @@
+// JUAY
+// By Théophile Thomas
+// https://www.instagram.com/theophilethomas/
+osc(7.981, 0.004)
+	.modulateRepeat(voronoi(0.2), 0.432, 0.185, 0.085, 0.125)
+	.modulatePixelate(noise(0.016, 0.0095))
+	.diff(osc(0.933, 0.093, 0.2))
+	.modulateHue(src(o0).scale(0.16), 800)
+	.colorama(0.8)
+	.luma(0.2,0.2)
+	.pixelate(21, 700)
+	.out(o0);

@@ -1,0 +1,2 @@
+//Hirotoshi Uchida
+solid(1,1,1,1).sub(gradient(1).colorama(.05).luma().modulateRotate(voronoi().pixelate().modulateScale(osc(10).modulateKaleid(noise(1).shift(1,1,1,1).posterize(2,2))).thresh(),()=>(time/100))).modulate(src(o0).rotate(-.1,-.1).scale(.99).layer(shape(4,0,1).posterize(2,2).r(3).mask(src(o0).rotate(.1,.1).scale(1.01)))).invert().blend(o0,.9).out()

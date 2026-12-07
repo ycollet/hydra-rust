@@ -1,0 +1,10 @@
+(async() => {//SmokingGunI
+//by Axcolotl
+
+src(o1).layer(src(o0).saturate(1.03).scale(()=>(a.fft[0]/6)+1.01).modulateHue(o0, 12).blend(shape(99, 0.1).mult(osc(5, 0.1, 1).color(1, 0.2, -1).hue(()=>Math.sin(time/4)+0.1).brightness(0.2)),0.04).blend(src(o0).scale(0.9), 0.1).luma(0.01)).out()
+
+speed=1
+
+render(o0)
+
+src(o1).repeat(2,2).blend(shape(99, 0.1)).out(o1)})()

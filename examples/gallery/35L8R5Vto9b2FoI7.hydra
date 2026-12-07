@@ -1,0 +1,1 @@
+shape(300,0.10,1.9).scale(0.6,0.8).color(2,4,6).repeat(3,4).scale(0.6).rotate(angle=10,speed).out()

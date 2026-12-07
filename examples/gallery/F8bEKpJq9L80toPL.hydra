@@ -1,0 +1,60 @@
+
+ 
+ // Live coding Ivana hehe, proyecto no.1.
+
+
+a.show()
+a.setBins(6)
+a.setSmooth(0.2)
+a.setScale(8)
+a.setCutoff(0.4)
+
+gradient(2,0.5).rotate(30,2).pixelate(10,6).out()
+gradient(2,10).rotate(30,1.5).pixelate(30,6).kaleid(5,6).out()
+
+osc(50, 0.03, ()=>a.fft[0]).kaleid(20,5).mult(osc(20, 0.001, 0).rotate(1.58,0.5)).blend(o0, 0.94).modulateScale(osc(10, 0),-0.03).scale(0.8, () => (1.05 + 0.1 * Math.sin(0.05*time))).add(
+
+osc( 215, 0.1, 2 )
+.modulate(
+  osc( 2, -0.3, 100 )
+  .rotate(15)
+)
+.mult(
+  osc( 215, -0.1, 2)
+  
+)
+.color( 0.9, 0.0, 0.9 )
+.modulate(
+  osc( 6, -0.1 )
+  .rotate( 9 )
+)
+.add(
+  osc( 20, -0.9, 900 )
+  .color(1,0,1)
+)
+.mult(
+  shape(900, 0.2, 1)
+  .luma()
+  .repeatX(2)
+  .repeatY(2)
+  .colorama(2)
+)
+.modulate(
+  osc( 9, -0.3, 900 )
+  .rotate( 6 )
+)
+.add(
+  osc(4, 1, 90)
+  .color(0.2,0,1)
+))
+.out()
+
+//osc(30,0.01,1).mult(osc(20,-0.1,1).modulate(noise(3,1)).rotate(0.7)).posterize([3,10,2].fast(0.5).smooth(1)).modulateRotate(o0,() => a.fft[0]).out()
+
+//gradient(0.25).add(noise(), ()=>Math.cos(time)).modulateRotate(src(o0).rotate(0, -0.52), 0.2).mult(shape(360), 0.8).repeat(5,()=>a.fft[0],0.5      ).mult(shape(360).scale(()=>Math.sin(time)), 0.8).rotate(0, 0.2).diff(src(o0).rotate(0, -0.2), 0.2).out()
+
+
+//shape(()=>Math.sin(time)+1*3, .5,.01).repeat(5,3, ()=>a.fft[0]*2, ()=>a.fft[1]*2).scrollY(.5,0.1).layer(src(o1).mask(o0).luma(.01, .1).invert(.2)).modulate(o1,.02).color().out(o0)
+render(o0)
+
+//hush()

@@ -1,0 +1,3 @@
+
+s0.initScreen()
+src(s0).osc(10, 0.1, 1).modulate(osc(5)).out()

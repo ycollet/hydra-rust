@@ -1,0 +1,31 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// acid bus seat
+// by Will Humphreys
+// https://github.com/TheWispy
+// remixed by Jessica Anderson
+
+a.show()
+a.setSmooth(.7)
+a.setCutoff(.25)
+a.setScale(53)
+
+
+voronoi(33,3)
+	.color(1.1, .3, 0.8)
+	.rotate(1.1, 0.1)
+	.modulate(osc(33)
+		.rotate(0.3)
+		.add(o0, 0.1))
+	.add(osc(20, 0.01, 1)
+		.color(0.5, 0.8, 1))
+	.out(o0)
+osc(50, 0.05, 0.7)
+	.color(.8, 0.7, 0.5)
+	.hue(() => a.fft[0] *.3)
+.saturate(.4)
+	.mult(o0)
+	.modulate(o0, () => a.fft[0] * 1.5)
+	.modulateScale(noise(() => a.fft[3]*.5))
+.scale(2)
+	.out(o1)
+render(o1)

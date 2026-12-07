@@ -1,0 +1,12 @@
+shape(2, 0.01).color([1,70/255], [0,172/255], [1,244/255]).repeat(10)
+  .add(
+  	shape(2, 0.01)
+  	.repeat(10).rotate(() => time)
+  	.color([70/255,1], [172/255, 0], [244/255, 1]).modulateScale(o0)
+	).repeat(10)
+  .rotate(() => time/10)
+  .modulateScale(osc(6))
+  .modulateScrollY(osc(10))
+  .scale(Math.abs(Math.sin(time)*2))
+  
+  .out(o0)

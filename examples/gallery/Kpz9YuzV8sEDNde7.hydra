@@ -1,0 +1,12 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+src(o0)
+ .modulateHue(src(o0).scale(1.40),8000)
+
+.layer(osc(Math.PI*1.2,4.5,5.6).mask(shape(9), ()=> a.fft [6])).out()
+
+a.show()
+
+a.setSmooth(12)
+render(o0)

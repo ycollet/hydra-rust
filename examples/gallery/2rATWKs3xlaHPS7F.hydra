@@ -1,0 +1,21 @@
+//@laguirrepop
+
+shape(3,.013,.27)
+  .color(500,.2,1)
+  .rotate(0,.1)
+  .add(o1,.93)
+  .rotate(.25)
+  .out(o1)
+
+src(o1)
+  .add(o2,.5)
+  .repeat(2,2)
+  .out(o2)
+  
+
+src(o1)
+  .add(src(o2).hue(-.33),.666)
+  .scale(1,height/width)
+  .mult(shape(130,.75,.75).scale(1,height/width))
+  .out(o0)
+  

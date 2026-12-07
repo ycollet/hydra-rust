@@ -1,0 +1,11 @@
+osc(
+   [8, 1, 20, 50].fast(0.2), 1 )
+
+  .modulateKaleid(osc(7,2,3),5)
+
+.colorama (12,5,7)
+
+  .scale(({time})=>Math.sin(time*.5)*.5)
+.rotate(35)
+. add (voronoi (2))
+  .out(o0)

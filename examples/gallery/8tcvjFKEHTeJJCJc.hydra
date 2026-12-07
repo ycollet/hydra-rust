@@ -1,0 +1,12 @@
+osc(20,0.1,0.18).rotate(1,0.05)
+  .kaleid(5).rotate(0.1,0.08).kaleid(10).rotate(0.1,0.04)
+  .repeat(2,2, () => time*0.1%360)
+  .sub(osc(30,0.1,0.1).kaleid(2)) 
+  .scrollX(()=> time*-0.03%360).rotate(0.1,0.1)
+  .out(o1)
+
+voronoi(3,1).sub(src(o1))
+  .out(o0)
+
+src(o0).modulate(noise(5),0.165).blend(src(o1))
+  .out(o0)

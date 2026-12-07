@@ -1,0 +1,1 @@
+osc(15, 0.01, () => (1* Math.sin(time * 1))).rotate(() => Math.sin(time)).diff(osc(() => (1+ 4 * Math.tan(time * 0.2)))).out()

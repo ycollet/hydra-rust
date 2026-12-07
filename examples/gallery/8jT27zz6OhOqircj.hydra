@@ -1,0 +1,13 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(6,0,1.6)
+gradient([0])
+.modulate(voronoi(40,0.76,-20.10))
+.modulateRotate(osc(1,0.1,-5).kaleid(10).scale(10),5,0)
+.mult(osc(2,0.4,2))
+
+
+
+.out()

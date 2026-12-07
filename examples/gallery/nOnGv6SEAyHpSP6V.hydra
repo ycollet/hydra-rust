@@ -1,0 +1,29 @@
+osc(25, 0.15, 5)
+  .rotate(4)
+  .kaleid(8)
+  .rotate(64)
+  .kaleid(8)
+  .colorama()
+  .invert()
+  .pixelate(20, 340)
+  .rotate(6)
+  .diff(
+    osc(25)
+      .pixelate(10, 50)
+      .invert()
+		
+      .kaleid(6)
+      .rotate()
+  )
+  .diff(
+    osc(50, 0.125, 2.5)
+      .invert()
+      .kaleid(8)
+      .colorama()
+      .kaleid(6)
+      .pixelate(140, 100)
+      .kaleid(8)
+      .kaleid(6)
+  )
+
+  .out();

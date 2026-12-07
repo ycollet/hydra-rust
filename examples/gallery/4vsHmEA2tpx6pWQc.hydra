@@ -1,0 +1,5 @@
+gradient(0.7).pixelate(7,1)
+.diff(osc(0.9).pixelate(11,1))
+.diff(noise(3).pixelate(13,1))
+.color(2,1,3)
+.out()

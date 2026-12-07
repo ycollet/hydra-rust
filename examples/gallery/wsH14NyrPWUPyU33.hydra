@@ -1,0 +1,2 @@
+s0.initImage('https://cdn.glitch.global/ffd225dd-f744-4508-b5a2-143ac91f145f/img20230506_20435943.png?v=1683515571534')
+src(s0).scrollX(0,0.1).kaleid(8).invert(4).scale(3).scrollY(0,-5).out(o0)

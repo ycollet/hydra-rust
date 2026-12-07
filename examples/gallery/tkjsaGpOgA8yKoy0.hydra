@@ -1,0 +1,21 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(50)
+  .rotate(4)
+  .rotate(50)
+  .color(0.15,1,0.85)
+ .scale(0.75)
+  .out(o0)
+
+
+osc(11)
+  .rotate(1)
+  .saturate(0.2)
+  .diff(o0)
+  .modulate(o1,0.035)
+  .out(o1)
+
+
+
+render(o1)

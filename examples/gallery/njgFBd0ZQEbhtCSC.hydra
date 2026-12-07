@@ -1,0 +1,11 @@
+vid = document.createElement('video');
+vid.crossOrigin = 'anonymous';
+vid.autoplay = true;
+vid.loop = true;
+vid.src = 'https://media.giphy.com/media/Wq9ZmvjFkdRiFnGasb/giphy.mp4'
+
+s1.init({src: vid});
+
+src(s1).modulate(src(o0).modulate(noise(2,2).modulate(voronoi(2,2,5),1),1),0.02).colorama(()=>Math.sin(time/4)).out(o0)
+
+render(o0)

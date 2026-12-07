@@ -1,0 +1,8 @@
+src(o0).blend(solid(0,0,0),()=>Math.sin(time/5)*1+1)
+.layer(
+  osc(20,0.1,1).color(0,0.2,0.8).diff(osc(28,-0.1,1).kaleid(2))
+  .diff(noise(4,1).invert([0,1].fast(5)).modulateScale(noise(4,1),0.1).mult(src(o0).scale(1.0001)))
+  .modulate(src(o0),()=>Math.sin(time)*-0.08)
+  .mask(shape(99,0.8,0.8).scale(0.5,0.5).modulate(osc(20).rotate(()=>time/4),0.1))
+)
+.out()

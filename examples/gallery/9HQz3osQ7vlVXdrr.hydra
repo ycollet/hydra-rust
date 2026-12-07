@@ -1,0 +1,16 @@
+// viaje al centro de la forma - JPBilowus
+
+solid().out()
+speed = .5
+
+src(o0)  .scale(1.05)
+  .scrollX(() => (mouse.x / width - 0.5) * 0.01)
+  .scrollY(() => (mouse.y / height - 0.5) * 0.01)
+  .rotate(0, () => (mouse.x / width - 0.5) * 0.02)
+
+.layer(osc(60, 0.02, 7).color(3,0,3).thresh(.75).kaleid(4).luma(.1))
+.modulate(noise(2), 0.05)
+ .colorama(.375)
+  .saturate(1.2)
+   .out()
+

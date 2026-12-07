@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+ // TOOL X TOOL XTOOL XTOOL XTOOL XTOOL XTOOL XTOOL XTOOL XTOOL XTOOL XTOOL XTOOL XTOOL XTOOL X//
+ // TOOL X TOOL XTOOL XTOOL XTOOL XTOOL XTOOL XTOOL XTOOL XTOOL XTOOL XTOOL XTOOL XTOOL XTOOL X//
+ // TOOL X TOOL XTOOL XTOOL XTOOL XTOOL XTOOL XTOOL XTOOL XTOOL XTOOL XTOOL XTOOL XTOOL XTOOL X//
+//H0LX MUNDX- @TERCER.MUNDISTX
+
+bpm=230
+voronoi().diff(noise(1)).modulate(shape(99).repeat(99,99),0.5).colorama(12.23).scroll(
+  () => -mouse.x / width,
+  () => -mouse.y / width).add(osc(12,12,).mult(shape(99).repeat(99,99))).kaleid().out()

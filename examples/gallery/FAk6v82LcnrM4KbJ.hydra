@@ -1,0 +1,21 @@
+//Lupita Quispe  ig:La_Lupx
+
+s0.initCam()
+src(s0)
+
+.diff(voronoi(6). diff(noise(3).modulateRotate(o0))).diff(src(o0))
+
+.out()
+
+
+osc(12)
+
+
+//Las amazonas de papel cuando se pudren se hacen hongo. Miscelios que viajan alrededor de la tierra.
+//esporas que vuelan al son de las nubes se juntan con las cenizas de los volcanes dormidos de toda la tierra.
+//Mi sangre es de tierra 
+//Mi carne es de tierra 
+//Mi piel es de tierra
+//Mis uñas escarban en la tierra. ahora soy tierra.
+
+

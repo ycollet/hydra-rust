@@ -1,0 +1,56 @@
+// Sangre anarquista
+// By Eme
+
+
+voronoi()
+  .mult(voronoi(10))
+  .modulate(osc(110))
+  .mult(shape().repeat().modulateKaleid(osc()))
+  .diff(shape(1).rotate(1.57).scrollX(0.152))
+  .add(src(o0).colorama(0.42), 0.5)
+  .modulate(o0, 0.001)
+  .add(
+    shape(1)
+      .rotate(-1.57)
+      .scrollX(-0.152)
+      .color(0, 1, 1)
+  )
+  .invert(0.8)
+  .modulateRotate(
+    shape(3, 0.001, 0.05)
+      .add(shape(3, 0.001, 0.05).rotate(-1.03))
+      .scale(
+        [0.5, 0.8, 0.5, 0.8, 0.5, 0.5].fast(10)
+      )
+  )
+  .modulateRotate(
+    osc(100),
+    [0, 0.2].smooth(),
+    0.01
+  )
+  .scale([0.5, 0.8, 0.5, 0.8, 0.5, 0.5].fast(10))
+  .luma(0.05)
+  .modulate(noise(), 0.01)
+  .out(o0);
+
+shape(2)
+  .mult(o0)
+  .scale(1, 1, 3)
+  .repeat(1, 4)
+  .out(o1);
+
+shape(2).mult(o0).modulateRepeat(o0).out(o2);
+
+src(o0)
+  .add(
+    src(o1)
+      .modulate(voronoi())
+      .rotate([0, 360].smooth().fast(0.0005))
+  )
+  .add(o2)
+  .contrast(1.2)
+  .blend(o0, [0.2, 1, 0.2].smooth().fast(1.5))
+.luma([0.05,0.05,0.1,0.05,0.05,0.1,0.05,0.05,0.1,0.05].smooth(1).fast(4))
+  .out(o3);
+
+render(o3);

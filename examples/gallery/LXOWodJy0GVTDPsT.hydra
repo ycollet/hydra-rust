@@ -1,0 +1,67 @@
+//CIRCLES OF LIFE
+//AUDIOREACTIVE
+//BY RITCHSE
+//INSTAGRAM.COM/RITCHSE
+
+setFunction({
+  name: 'polar',
+  type: 'coord',
+  inputs: [
+    { name: 'repeat', type: 'float', default: 1 }
+  ],
+  glsl:
+`   vec2 st = _st - 0.5;
+   float r = length(st);
+   float a = atan(st.y, st.x);
+   float pi = 2./repeat*3.1416;
+   a=mod(a+3.1416,pi*2.);
+   if(a>pi)a=pi*2.-a;
+   return vec2(r*2., a/pi);`
+}) //POLAR FUNCTION BY NAOTO
+
+rand = (min=0,max=1) => Math.random()*(max-min)+min;
+xc = (i)=> ()=> {
+ 	return a.fft[i%4]*-.2;
+}
+c = function(q){
+  x = solid(0,0,0,0); step = 1/q;
+  for(i=0;i<q;i++){
+    x = x.layer(
+      shape(64,.025).luma()
+      	.scroll(xc(i),.5-(step*i))
+      	.color(rand(),1,rand(0,2))
+    )
+  }
+  return x;
+}
+c(32)
+	.add(src(o0).hue(.05),.72)
+  	.polar(2)
+	.out()
+
+a.setBins(4)
+a.setScale(10)
+a.setCutoff(2.5)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

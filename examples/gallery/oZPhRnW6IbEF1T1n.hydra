@@ -1,0 +1,22 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Rodrigo Velasco
+// https://yecto.github.io/
+
+osc(10, 0.1, 0.2)
+  .color(1.0, 0.5, 0.0)
+  .rotate(() => Math.sin(time * 0.5))
+  .kaleid(6)
+  .out();
+
+gradient(1).mask(
+  shape(4, 0.5)
+    .rotate(({ time }) => Math.sin(time))
+    .scale(0.8)
+    .modulate(osc(2, 0.2))
+    .modulate(noise(0.5))
+    .modulateHue(osc(0.1))
+    .color(1.0, 0.5, 0.0)
+    .repeat(4, 4)
+    .scrollY(0.5, ({ time }) => Math.sin(time * 0.2) * 0.2)
+).out(o1);
+

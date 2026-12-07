@@ -1,0 +1,9 @@
+await import("https://emptyfla.sh/bitfolly/bundle-global.js")
+window.bitfolly = window.bitfolly || new Bitfolly(() => a.fft)
+bitfolly.update("Math.cot(x|y^t/90)*90")
+s0.init({
+    src: bitfolly.canvas
+})
+src(s0)
+	.diff(src(o0).scale(2))
+    .out()

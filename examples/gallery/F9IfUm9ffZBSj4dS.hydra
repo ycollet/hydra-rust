@@ -1,0 +1,9 @@
+
+gradient(.5).out(o0)
+gradient(10).modulateScrollX(noise(100, 1), .2, -.3).kaleid(5).out(o1)
+voronoi(15,1,.5).add(o0).kaleid(3).rotate(() => time/10)
+  .modulateRepeat(osc(10), [.1, .2, .5].ease('easeInOutQuad'), 1, [.1, .2].ease('easeInOutQuad'), 0)
+  .modulateScrollY(noise(.5,.1), .5, .01).mult(o1, 1).out(o2)
+render(o2)
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

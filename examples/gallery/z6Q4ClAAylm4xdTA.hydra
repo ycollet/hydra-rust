@@ -1,0 +1,13 @@
+bpm = 3
+voronoi(10, 2)
+	.colorama([0.05, 1].smooth())
+	.out(o0)
+src(o0)
+	.pixelate(20, 20)
+	.out(o1)
+src(o1)
+	.kaleid(4)
+	.scale(0.5, 1, 1)
+	.rotate(() => time % 360)
+	.out(o2)
+render(o2)

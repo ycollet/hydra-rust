@@ -1,0 +1,41 @@
+// Audio Starlight
+// By PLN
+
+
+a.setBins(12)
+a.show()
+a.setScale(0.1)
+a.setCutoff(1.5)
+
+noise(
+    () => a.fft[0]*0.25 
+  		+ a.fft[1] 
+  		+ a.fft[2]*2 
+  		+ a.fft[3]*3.5
+  		- a.fft[4]*0.5
+  		+0.8,
+  () => time/mouse.y
+).out(o0)
+src(o0).scale(0.08).out(o1)
+src(o1).mult(src(o0)).out(o2)
+src(o2)
+  .repeat(4,4)
+  .kaleid(16).rotate(({time}) => time % 360)
+  .blend(gradient(0.19).hue(0.9).rotate(() => mouse.x)
+         .posterize(({time}) => 0.1 * Math.sin(time) + 6 + a.fft[5]*2, 
+                    () =>
+                    0.4 
+                    + 1 * aa.fft[6] 
+                    + 2 * aa.fft[7] 
+                    + 4 * aa.fft[8] 
+                    + 8 * aa.fft[9] 
+                    + 16 * aa.fft[10] 
+                    - 16 * aa.fft[11] 
+                    +a.fft[10]*0.5
+                    -5*a.fft[11]
+                   ).kaleid(5)
+     ,0.3)
+  .out(o3)
+
+render()
+render(o3)

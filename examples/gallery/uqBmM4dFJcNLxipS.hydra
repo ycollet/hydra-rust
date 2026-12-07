@@ -1,0 +1,7 @@
+// Prismatic 1
+s0.initCam(0);
+src(s0)
+	.thresh(0.6, 0.09)
+	.scale(1, 1)
+	.modulate(o0, () => Math.sin(time / 2) * 0.02)
+	.out();

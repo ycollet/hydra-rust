@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+a.setScale(10);
+a.setSmooth(0.9);
+a.setCutoff(5);
+osc(0.5, 1, 90)
+	.color(0.696, 0.9, .80)
+	.rotate(0.92, 0.3)
+	.mult(osc(40, 0.03)
+		.thresh(0.4)
+		.rotate(0.051, -0.10))
+	.modulateRotate(osc(20, 0.433)
+		.thresh(0.3, 0.6), () => a.fft[0])
+	.out(o0);

@@ -1,0 +1,8 @@
+s0.initScreen();
+s1.initScreen();
+src(s0).scale(0.24).scrollY(0.009).diff(shape(6,1.1,0.01)
+        .scale(({time})=>Math.sin(time)*0.05 + 0.9)
+        .kaleid(15)
+        .rotate(({time})=>time%360)).rotate(0, 0.1).modulate(s1).layer(src(s1).mask(voronoi(), 3, 0.766).invert([0, 1])).scale(1.648).contrast().color([1,0,0,1,0],[0,1,0,1,0],[0,0,1,1,0])
+  .colorama([0.005,0.33,0.66,1.0].fast(0.125)).out();
+// .color(2,3)

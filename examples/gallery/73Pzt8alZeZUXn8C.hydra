@@ -1,0 +1,46 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//helper functions for parametrizing
+function rn(x=1) {return Math.random()*x;}// gives a random number between 0 and 1
+function btw(x, y) {return rn() * (y - x) + x;}; // gives a random number between x and y
+function intgr(x, y) {x = Math.ceil(x);y = Math.floor(y);return Math.floor(rn() * (y - x + 1)) + x;}; // gives a randon integer between x and y
+function bi(x=.5) {return rn()>x?1:-1}; // gives 1 or -1, to change the polarity of a parameter
+function dbl(x=.5) {return rn()>x?1:2}; // gives 1 or 2, to duplicate a value
+function hlf(x=.5) {return rn()>x?1:.5}; // gives 1 or .5, to half a value
+function bl(x=.5) {return rn()>x?1:0}; // gives 1 or 0, to negate a value
+
+//half resolution or lower, for crunchy pixel fun
+setResolution(window.innerWidth/2,window.innerHeight/2)
+
+
+A = ()=>height/width
+B = height/width
+
+shape(shpini=intgr(3,7),.2,shpsmooth=btw(.025,.1)).mult(shape(shpini,btw(.175,.19),shpsmooth).invert()).scale(1,A)
+.scroll(0,0,(.5+rn(.5))*.2*bi(),(.5+rn(.5))*.2*bi())
+.modulateScrollY(osc(2*4,.25*.1).scale(4,A,1,rn(),rn()).brightness(-.5).modulate(noise(()=>(1+cc[16])*3*4,.5,.2).scale(4,A,1,rn(),rn())))
+.mult(solid()
+.add(osc(osc1freq=btw(1.5,3),osc1vel=btw(.0875,.175),2).rotate(rn(1)*bi()).color(0,0,1))
+.add(osc(osc1freq,osc1vel,2).rotate(rn(1)*bi()).color(0,1,0))
+.add(osc(osc1freq,osc1vel,2).rotate(rn(1)*bi()).color(1,0,0))
+)
+.modulate(noise(()=>(1+cc[16])*1.3*4,.1,1).scale(4,A,1,rn(),rn()),1*hlf()*hlf())
+.modulateRotate(noise(()=>(1+cc[16])*1.4*4,.1,1).scale(4,A,1,rn(),rn()),.1)
+.modulateScrollX(noise(()=>(1+cc[16])*2*4,-.1,1).scale(4,A,1,rn(),rn()),.03)
+.out(o1)
+
+
+src(o1)
+.add(src(o0).scroll(scrlx=.002*bi()*bl(.1)*(rn(.5)+1)*B,scrly=.002*bi()*bl(.1)*(rn(.5)+1)),0.999)
+.scroll(()=>(cc[25]-.5)*.005,()=>(cc[26]-.5)*.005)
+.modulateHue(src(o0)
+.scroll(bl()/width,bl()/height)
+.pixelate(width/2,height/2,sat1=btw(1.5,2.5))
+.saturate(()=>1+cc[20]*sat1,hue1=-btw(.01,.025))
+.hue(()=>cc[18]*hue1*15,modhuearr=bi())
+,()=>cc[17]*modhuearr*2.5)
+.mult(solid(1,1,1).mult(solid(),()=>cc[24]).thresh(.125,0))
+.hue(()=>Math.pow(cc[28],3)*.005)
+.out()
+
+render(o0)
+

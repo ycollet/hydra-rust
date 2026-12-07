@@ -1,0 +1,18 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+noise(2,2,2)
+.posterize(10)
+.kaleid()
+.color(()=>x(0.5),()=>y(0.5))
+.repeat(3.0, 3.0, 0.0, 0.0)
+.modulateScale(osc(1,()=>x(0.2),()=>y(0.2),0,))
+
+.out(o0)
+
+
+x = () => mouse.x/width // 0→1
+y = () => mouse.y/height // 0→1
+
+
+render(o0)

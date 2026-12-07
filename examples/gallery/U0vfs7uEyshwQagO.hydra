@@ -1,0 +1,31 @@
+
+ 
+noise(60, 0.1).color(2,4,3).diff(pattern = () => osc(200, 0).kaleid(200).scale(1, 0.4))
+//
+pattern()
+  .scrollX(0.3, 0.01)
+  .mult(pattern()).mult(osc(1,0.04,2)).modulate(noise(0.9,0.02).luma(0.2,0.8)).saturate( ({time}) => Math.cos(time) * 3 )
+.mult(shape(1,2).rotate(1)).posterize(-3)
+  .blend(o0)
+  .luma(0.5)
+
+  .diff(gradient())
+  .modulate(noise()
+            .modulate(noise().scrollY(1,0.1)))
+.modulateScale(
+    osc(1,.1,100).mult( osc(1,0,1).rotate(11/1) )
+    .rotate( ()=>time/2 ).scale(.3).scale(1,.6,1).invert()
+    , ()=>Math.sin(time/5.3)*1.2+4  )
+
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+.saturate(.984) 
+.contrast(1.01)
+
+.mult( shape(100,.7,.1).scale(1,.6,1) )
+
+.out(o0)
+

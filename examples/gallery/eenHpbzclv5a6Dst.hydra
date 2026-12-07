@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+noise(10,1,2) //fuente de imagen
+.rotate(1,3) //instruccion basica para girar
+.color(1,4,5) //instruccion basica para color
+.kaleid(3)
+.repeat(5)  
+.modulate(o0, () => mouse.x * 0.03)
+ .out()       

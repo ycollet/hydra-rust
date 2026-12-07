@@ -1,0 +1,10 @@
+(async() => {
+    osc(200,.05).thresh(.70,.05)
+.posterize(150)
+.colorama(()=>time/300)
+.diff(noise(2,.1))
+.modulate(noise(10,.1))
+.modulateRotate( osc(1,.03),4)
+.modulateScale( osc(6,0.133),2)
+.out()
+})().catch(err=>log(err.message,"log-error"))

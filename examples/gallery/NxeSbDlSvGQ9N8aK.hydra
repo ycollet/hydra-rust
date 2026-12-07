@@ -1,0 +1,6 @@
+osc(200,-0.10,4)
+noise(10,0.2).thresh(0.1,0.01)
+.pixelate(550)
+.modulateKaleid(osc(100,0.4,0),50)
+.rotate( () => time%100 )
+  .out()

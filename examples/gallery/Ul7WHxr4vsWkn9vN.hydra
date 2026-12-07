@@ -1,0 +1,9 @@
+s0.initVideo("https://c.tenor.com/l0muoY71-zQAAAPo/minion-but.mp4")
+src(s0).out(o0)// 
+ 
+
+src(o0)
+	.layer(src(s0).luma(.5,.5).color(1.8, .6, -.5))
+       .scrollX(.05)
+       .out();
+src(o0).scale(.3)

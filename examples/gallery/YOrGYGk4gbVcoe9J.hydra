@@ -1,0 +1,133 @@
+
+//Noisefloor 34 Visual 4
+//Cam Mansanarez | @noir_mak
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-cond.js")
+
+a.show()
+a.setBins(6)
+a.setCutoff(1)
+a.setScale(6)
+a.setSmooth(0.5)
+
+//IMAGE SRC
+s0.initVideo("https://files.catbox.moe/22sfe8.mp4")
+
+//COLOR CYCLE
+let colorCycle = () => {
+  let t = (time * 0.2) % 4; // controls speed (lower = slower)
+  if (t < 1) return [1, 0, 1];     // magenta
+  else if (t < 2) return [1, 1, 0];    // yellow
+  else if (t < 3) return [0, 1, 1];  // cyan
+  else return [1, 1, 1];               // "no color" (white/neutral)
+};
+
+//SILK LINE - BASE LAYER
+shape(2, () => Math.sin(time), 0.7) //line disappears in oscillation, start here.
+//shape(2, () => Math.sin(time/2) * 0.5 + 0.7, 0.3) //line is constant, no blackouts.
+  .scale([0.25, 2].smooth(0.6))
+  .luma(0.1, 0.05)
+  .scale(0.1, 0.3)
+  .modulate(noise([5, 3, 1].smooth(0.4).fast(2), 0.1), 0.1) //update modulate amount, last value as needed
+  
+  //LINE ROTATION OPTIONS
+  //TIME LINE ROTATE
+  .rotate(() => time * 0.5) //start here
+  
+  //PINWHEEL ROTATE
+  //.rotate(0.5, () => Math.sin(time/500) * 0.05) //add for high spiral rotation w/ flash
+
+  //NIMBY IMAGE OVERLAY
+/*.add(src(s0).invert().luma().mask(shape(99, 1, 0))
+  .scale(2)
+  //.repeat(3, 3)
+  //.scrollX(0.1, [0.1, 0.6].smooth(0.4).fast(0.25))
+  //.scrollY(0.1, [0.1, 0.6].smooth(0.4).fast(0.25))     
+        )
+*/
+
+  //COLOR OPTIONS
+  //COLOR CYCLE
+  //.color(() => colorCycle()[0], () => colorCycle()[1], () => colorCycle()[2])
+
+  //NEON GREEN
+  //.color(0, 1, 0)
+  //RED
+  //.color(1, 0, 0)
+
+  //MAX JITTER
+  //.scrollX(() => a.fft[2] * 0.01 * Math.sin(time * 15))
+  //.scrollY(() => a.fft[3] * 0.01 * Math.sin(time * 15))
+  
+.out(o0)
+
+//BLOOM MODULATION - 2ND LAYER
+gradient(0).r(1).repeat(36,1)
+    .modulatePixelate(noise(5, 0.5), 80) 
+	.brightness( () => Math.sin(time/10) * 0.5 + 0.7)
+	.contrast(2)
+    .mask(src(o0))
+    .modulateScale(osc(5, -0.5, 0).kaleid(99).scale(0.5), 5, 0)  
+  
+//PIXELATION OPTIONS
+  //.modulatePixelate(noise(3).pixelate(8,8),1024,8)
+  //.modulateScale(noise().pixelate([100,20,10,50,4].fast(1).smooth(.4),1),-1) //Vertical
+  //.modulateScale(noise().pixelate(1,[100,20,10,50,4,2].fast(1).smooth(.4)),-1) //Horizontal
+  //.mask(shape(20,1).pixelate([1000,200,100].fast(10),[1000,200,100].fast(10)).scrollY(1,.1)) //Circular
+
+//COLOR OPTIONS
+  //COLOR CYCLE
+  //.color(() => colorCycle()[0], () => colorCycle()[1], () => colorCycle()[2])
+
+  //NEON GREEN
+  //.color(0, 1, 0)
+  //RED
+  //.color(1, 0, 0)
+
+  .contrast(2)
+.out(o1)
+
+//COMBINE BLOOM + BASE COLOR SAFELY ---
+src(o1)                         
+  .layer(src(o0).scale(1.35).rotate(-1)
+     
+     //COLOR OPTIONS
+     //COLOR CYCLE
+     //.color( () => colorCycle()[0], () => colorCycle()[1], () => colorCycle()[2])    
+     //NEON GREEN
+     //.color(0, 1, 0)
+  	 //RED
+  	 //.color(1, 0, 0)  
+ )
+
+.out(o2)
+
+//GLITCH SCREEN + IF, EVEN SWITCH
+src(o1)
+.repeatX(-1)
+.contrast(2)
+
+.modulateScale(noise().repeatX(-10).pixelate([100,50,10,3].fast(10),1),-.5,.5) 
+
+.ifeven(src(o1)
+        .color( () => colorCycle()[0], () => colorCycle()[1], () => colorCycle()[2])
+        .contrast(2)
+        .kaleid([1,3,2]),
+        () => time*2)
+
+//SCROLL LINE
+/*.layer(shape(2, 1, 0) .scale([0.15, 0.5].smooth(0.4))
+  .luma(0.1, 0.05)
+  .scale(0.1, 0.3)
+  .modulate(noise([3, 5, 1].smooth(0.4).fast(2), 0.1), 0.1)
+  .scrollY(0.5, 0.7)
+  .color(0, 1, 0))
+  */
+
+.contrast(1)
+.out(o3)
+
+speed=2
+render(o0)
+
+

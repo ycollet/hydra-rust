@@ -1,0 +1,15 @@
+
+ 
+s0.initImage(
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Chet_Baker_%281929%E2%80%931988%29.jpg/800px-Chet_Baker_%281929%E2%80%931988%29.jpg"
+);
+src(s0)
+.modulateRotate(osc(1))
+.diff(src(s0).modulate(src(o0)).color(-1,0.1))
+.modulateScale(noise(0.1), 0.1)
+.mask(src(s0).scale(1.1).scrollX(0, 0.1).modulate(src(o0)).thresh(0.4,0.3))
+.scrollY(0, 0.1)
+.colorama(0)
+.saturate(1.5)
+  .out();
+

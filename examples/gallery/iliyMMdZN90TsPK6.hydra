@@ -1,0 +1,10 @@
+//flor de fuego
+
+shape(4,0.5,0)
+.modulate(noise(100,0.3).pixelate(250,150).scrollY(0,-0.1),0.8)
+.color(1,0.6,0)
+.modulateScale(gradient().g(5),-0.6)
+.modulateScale(osc(3,0).thresh(0.1,0.5),0.5)
+.add(src(o0).scrollY(-0.01).color(1,0,0),0.95)
+  //.kaleid(2).scrollX(0,.2).kaleid(2)
+  .out()

@@ -1,0 +1,20 @@
+//"Lies of Machiavelli 2.0"
+//Cam Mansanarez
+//@noir_mak
+
+osc(10, 0.9, 300)
+.diff(
+  osc(45, 0.3, 100)
+  .rotate(0.18)
+  .pixelate(120)
+  .kaleid()
+)
+.scrollX(10)
+.luma()
+.repeatX(2)
+.modulate(osc(1, -0.9, 300))
+	.saturate(0)
+.modulateScrollX(noise(1, () => Math.sin(time/2)/200)).rotate(5, 0.5)
+.contrast(2)
+  .out(o1)
+render(o1)

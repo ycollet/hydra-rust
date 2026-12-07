@@ -1,0 +1,22 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-color.js")
+
+osc(5, 0.10, 0.85)
+  .color(
+    () => 0.8 + 0.4*Math.sin(time*0.2),
+    () => 0.3 + 0.3*Math.sin(time*0.3),
+    () => 0.6 + 0.5*Math.sin(time*0.17)
+  )
+  .rotate(() => 0.22 + 0.05*Math.sin(time*0.4), () => 0.10*Math.sin(time*0.2))
+  .pixelate(3, 26)
+  .modulate(noise(3.2, 0.35).rotate(0.2), () => 0.45 + 0.35*Math.sin(time*0.65))
+  .contrast(1.25)
+  .out(o0)
+osc(5, 0.10, 0.85)
+  .color(0.8, 0.1, 1.2)
+  .rotate(() => 0.22 + 0.05*Math.sin(time*0.4), () => 0.10*Math.sin(time*0.2))
+  .pixelate(3, 26)
+  .modulate(noise(3.2, 0.35).rotate(0.2), () => 0.45 + 0.35*Math.sin(time*0.65))
+  .contrast(1.25)
+  .out(o0)
+

@@ -1,0 +1,16 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initCam()
+src(s0)
+.blend(o1,0.5).colorama (.4)
+.out(o0)
+s1.initScreen(0)
+src(s1)
+.scrollX(0,[0.01, -0.01,-0.03])
+
+.scale([0.09, 1.01])
+
+.out(o1)
+
+render(o0)

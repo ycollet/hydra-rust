@@ -1,0 +1,35 @@
+// Ejemplo de la secuencialidad en Hydra
+// O la importancia del orden de los módulos
+// by Eme
+
+// Acá tenemos un oscilador
+osc(100,0.1,0.5)
+	.rotate(0.1,0.3)
+   .out(o0)
+
+//Acá una forma 
+shape(4,0.5,0.3)
+	.repeat(1,5)
+	.kaleid()
+	.out(o1)
+
+//Acá la forma modificada por el oscilador
+shape(4,0.5,0.3)
+	.repeat(1,5)
+	.kaleid()
+	.modulate(
+  		osc(100,0.1,0.5)
+			.rotate(0.1,0.3)
+	)
+  	.out(o3)
+
+// Acá el oscilador modificado por la forma
+osc(100,0.1,0.5)
+	.modulate(
+  		shape(4,0.5,0.3)
+  		.repeat(1,5)
+  		.kaleid()
+	)
+	.out(o2)
+
+render()

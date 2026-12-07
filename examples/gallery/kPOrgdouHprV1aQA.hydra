@@ -1,0 +1,26 @@
+// Jazz Finger Painting
+// by eeeeaaii
+// https://twitter.com/eeeeaaii
+
+let resp = 1.2;
+let c = -.4;
+osc(30,-.1)
+  	.rotate(()=>(a.fft[0]*resp))
+	.brightness(c)
+	.add(osc(30,-.1).brightness(c).rotate(()=>(a.fft[1]*resp+Math.PI/4)))
+	.add(osc(30,.1).brightness(c).rotate(()=>(a.fft[2]*resp+Math.PI/2)))
+	.add(osc(30,-.2).brightness(c).rotate(()=>(a.fft[3]*resp+3*Math.PI/3)))
+	.mult(o1)
+	.diff(o0)
+	.out();
+
+let base = 0.7;
+noise(10,base)
+	.mult(solid(1,0,0))
+	.add(noise(10.13,base + .0001).mult(solid(0,1,0)))
+	.add(noise(10,base + .02).mult(solid(0,0,1)))
+	.out(o1)
+
+
+
+render(o0)

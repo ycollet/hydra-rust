@@ -1,0 +1,33 @@
+
+ 
+// Encapsula cada código y actívalo llamándolo por su nombre
+
+// Visual 1: osc con voronoi
+visual_1 = () =>
+  osc(20, 0.5, 0.2)
+    .diff(voronoi(100, 0.3, 1.5))
+
+// Visual 2: noise con gradient (se usa un número, no array)
+visual_2 = () =>
+  noise(100, 10)
+    .mult(gradient(3)) // Puedes cambiar el número: 1, 3 o 5
+
+// Visual 3: shape con osc como máscara
+visual_3 = () =>
+  shape(5)
+    .mask(osc(150, 1.5, 1.5))
+
+// Visual 4: noise con capa de osc
+visual_4 = () =>
+  noise(200, 100)
+    .layer(osc(20, 1.5, 1.5))
+
+// 🔸 Para ver una visualización, descomenta solo una línea:
+// visual_1().out()
+// visual_2().out()
+// visual_3().out()
+// visual_4().out()
+
+// Ejemplo: activamos visual 1
+visual_1().out()
+

@@ -1,0 +1,8 @@
+gradient(1).repeat(4).saturate(0.2).contrast(0.3).out(o0) // render a gradient to output o0
+osc(2,0.1).rotate(0.1,0.4).out(o1) // render voronoi to output o1
+voronoi().out(o2) // render voronoi to output o2
+
+src(o0).modulate(o1).out(o3)
+
+
+render(o3)  // show only output o2

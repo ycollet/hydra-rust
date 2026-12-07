@@ -1,0 +1,6 @@
+fps=12
+osc(3,0.2,1).rotate(2,0.1)
+.kaleid(0.5)
+.diff(src(o0).modulate(osc(2,0.1).thresh()))
+.kaleid(2)
+  .out()

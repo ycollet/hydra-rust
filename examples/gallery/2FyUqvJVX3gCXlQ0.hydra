@@ -1,0 +1,7 @@
+// awa de horchata:3
+// 21-02-24 alo
+
+
+voronoi(4,1).blend(o0).modulateScale(osc(9,1),9).kaleid(6,4).out(o1)
+osc(6,.5,6).out(o0)
+render(o1)

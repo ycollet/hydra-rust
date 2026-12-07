@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//setResolution(200,200)
+bpm = 20
+speed = 3
+osc(2,.1,10).pixelate(10,10).modulate(noise([5,140,10,1090,55],.1)).out(o0)
+src(o0).blend(src(o0).modulate(src(o0),.01).rotate([31,5,10,2,20,100]).scale([.2,1,.5,.3]),.5).colorama(.1).out(o1)
+
+
+
+render(o1)
+

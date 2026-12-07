@@ -1,0 +1,22 @@
+// 1. Configuración del texto arriba de todo:
+var canvas = document.createElement("canvas")
+canvas.width = 1024
+canvas.height = 1024
+var ctx = canvas.getContext("2d")
+ctx.fillStyle = "white"
+ctx.font = "bold 90px Arial"
+ctx.textAlign = "center"
+ctx.textBaseline = "middle"
+ctx.fillText("PAUL MCCARTNEY", 512, 512)
+s1.init({ src: canvas, dynamic: false })
+
+// 2. Tu base de video:
+s0.initCam()
+src(s0)
+  .scale(0.67) 
+  .rotate(0.15) 
+  .modulate(src(s0), 0.3) 
+  .modulate(noise(0.3, 0.2), 1) 
+  // 👇 AQUÍ REEMPLAZAMOS LA LÍNEA DEL SHAPE POR EL TEXTO DISTORSIONADO
+  .add(src(s1).color(0, 1, 1).modulate(noise(2, 0.5), 0.1)) 
+  .out()

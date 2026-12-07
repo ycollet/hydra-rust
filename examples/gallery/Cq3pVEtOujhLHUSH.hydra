@@ -1,0 +1,61 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Mahalia H-R
+// IG: mm_hr_
+
+shape(()=>Math.sin(time)+2*2, .5, .01)
+.repeat(5,()=>(Math.sin(time/4)) + 3, ()=>a.fft[0]*2, ()=>a.fft[1]*2)
+.scrollY(.0,0.01)
+.layer(
+  src(o1)
+  .mask(o0)
+  .luma(.01, .4)
+  .invert(() => Math.abs(Math.sin(time))*0.2+0.05)
+)
+.modulate(o1, () => Math.abs(Math.sin(time/5)+1)*0.5)
+.out(o0)
+
+osc(40, 0.09, 0.9)
+.color(()=>Math.sin(time),0.4,Math.cos(time)+1)
+.modulate(osc(10).rotate(1, 0.5))
+.rotate(1, 0.2)
+.out(o1)
+
+render(o0)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

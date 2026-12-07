@@ -1,0 +1,7 @@
+s0.initVideo("https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExZDU1MDRmMjk3MDEzNWM0ODZiNDI3MDgxN2NiNTEzMTEzMDhjNjYyMyZlcD12MV9pbnRlcm5hbF9naWZzX2dpZklkJmN0PWc/eeOwtgMjbTodMU7Ddo/giphy.mp4")
+  speed = 1
+src(s0).repeat(3.0, 3.0, 0.0, 0.0)
+  .shift(0.4,4,0.3)
+.modulateScale(osc(4,-0.2,4).kaleid(40))
+  .mult(osc(3,-0.25,2).kaleid(10))
+    .out()

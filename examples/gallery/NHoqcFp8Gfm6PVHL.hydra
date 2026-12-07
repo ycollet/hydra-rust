@@ -1,0 +1,21 @@
+
+
+noise(4,0.5)
+.diff(gradient(.5))
+.mult(osc(40,.04,1)
+
+       )
+.scale(.9)
+.kaleid(4)
+//.repeat(3)
+.modulate(noise(2,.1).thresh(.2),0.5)
+.brightness(-.2)
+.add(src(o0).brightness(-.08).scale(.96).mask(noise(2,.1).thresh(.2)))
+.modulateScale(osc(12,.5).kaleid(200).scale(.5),0.5,0.5)
+
+
+
+
+
+.out(o0)
+

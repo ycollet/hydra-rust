@@ -1,0 +1,7 @@
+osc(100,0).rotate(Math.PI/2).thresh()
+	.diff(osc(30,0).thresh())
+	.modulateRotate(shape(64,.7,0),Math.PI/2)
+	.out()
+//Eye jitter 2
+//code by Ritchse
+//based on https://michaelbach.de/ot/mot-eyeJitter/index.html

@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by SERIES
+// IG: https://www.instagram.com/seriesgenerativeworks/
+// X: https://x.com/53I2I35 
+// Mastodon/TOPLAP: https://social.toplap.org/@series
+src(o0)
+  .modulateKaleid(osc(1, 0.1, a.fft[0] * time / 180, 0.005),12)
+  .blend(voronoi(5,0.3,0.3),0.01)
+  .diff(osc(4,0.25,1))
+  .scale(.75)
+  .rotate(({time})=>(time%360)/2)
+  .out()

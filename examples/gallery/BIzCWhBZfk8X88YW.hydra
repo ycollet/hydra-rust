@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+s0.initCam()
+src(s0)
+  .out()
+
+solid(() => Math.max(0, mouse.x / window.innerWidth), () => Math.max(0, mouse.x / window.innerWidth), () => Math.max(0, mouse.x / window.innerWidth))
+  .out(o0)

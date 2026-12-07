@@ -1,0 +1,13 @@
+// ig: lanmsc
+// test
+
+
+osc(60,0.3,1)
+  .posterize(1.1)
+  .kaleid(30)
+  .scrollY(() => time / 600)
+  .blend(o0)
+  .modulateScale(noise(1),0.3)
+  .scale(() => Math.sin(time * 0.4) )
+  .color(1,0.3,0.5,1)
+  .out()

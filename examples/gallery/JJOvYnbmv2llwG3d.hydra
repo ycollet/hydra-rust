@@ -1,0 +1,36 @@
+a.show()
+
+const viridis = [
+  [253 / 255, 231 / 255, 37 / 255],  // #fde725
+  [181 / 255, 222 / 255, 43 / 255],  // #b5de2b
+  [110 / 255, 206 / 255, 88 / 255],  // #6ece58
+  [53 / 255, 183 / 255, 121 / 255],  // #35b779
+  [31 / 255, 158 / 255, 137 / 255],  // #1f9e89
+  [38 / 255, 130 / 255, 142 / 255],  // #26828e
+  [49 / 255, 104 / 255, 142 / 255],  // #31688e
+  [62 / 255, 73 / 255, 137 / 255],   // #3e4989
+  [72 / 255, 40 / 255, 120 / 255],   // #482878
+  [68 / 255, 1 / 255, 84 / 255]      // #440154
+];
+
+function getColorFromViridis(t) {
+  const i = Math.floor(t * (viridis.length - 1));
+  const f = t * (viridis.length - 1) - i;
+  const c1 = viridis[i];
+  const c2 = viridis[i + 1];
+  return [
+    c1[0] * (1 - f) + c2[0] * f,
+    c1[1] * (1 - f) + c2[1] * f,
+    c1[2] * (1 - f) + c2[2] * f
+  ];
+}
+
+osc(40, 0.1, 1)
+  .modulate(noise(() => a.fft[0] * 5), 0.1) 
+  .kaleid(10)
+  .color(() => {
+    const t = a.fft[0] * 0.5 + 0.5;
+    const color = getColorFromViridis(t);
+    return [color[0], color[1], color[2]];
+  })
+  .out()

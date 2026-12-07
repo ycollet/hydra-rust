@@ -1,0 +1,13 @@
+a.show()
+a.setSmooth(0.8)
+a.setBins(3)
+s0.initCam()
+s1.initVideo("lighting.mp4")
+
+src(s0)
+  .blend(
+    src(s1)
+      .luma(0.25, 0.5),
+    () => a.fft[0] * 2
+  )
+  .out()

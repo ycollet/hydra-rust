@@ -1,0 +1,10 @@
+//tormenta de arena
+s0.initCam()
+s1.initImage("https://i.ibb.co/0hRgdrx/Hydra-Foto.jpg")
+
+osc(20,-0.35).modulateRotate(o0,2.5).luma(0.05).modulate(src(o1)).color(0.929,0.788,0.686).blend(o0,.95).out(o0)
+src(s0).thresh(2).luma(1).invert().mask(s0).modulate(noise(0.5).blend(s0,5)).color(0.761,0.698,0.502).out(o1)
+src(s1).modulateKaleid(noise(() => mouse.x*0.01)).rotate(0,0.05).layer(o3).out(o2)
+src(o0).scale(1,1).mask(shape(4,0.65,0.05).modulate(noise(-0.5))).out(o3)
+
+render(o2)

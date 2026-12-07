@@ -1,0 +1,18 @@
+// Sketch 6
+
+s0.initCam()
+tw = () => (.031 * time) % 2.0;
+rt = () => Math.sin(time/8)*Math.PI/2;
+src(o0)
+	.layer(src(s0).scale(1,.8)
+        .modulateRotate(osc(Math.PI*2),()=>rt()/2)  
+		.mask(o1)
+         )
+		.saturate(0.99)
+	.out(o0);
+osc(Math.PI*6,.25).thresh(.995).thresh()
+	.rotate(rt)
+	.out(o1)
+render(o0)
+
+fps=40

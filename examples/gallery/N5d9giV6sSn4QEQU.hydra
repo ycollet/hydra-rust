@@ -1,0 +1,10 @@
+   pb.setName("pathosdedistancia")
+
+  osc(0.9,5,2)
+  .kaleid(200)
+  .rotate(0,300)
+  .color(0,0.1,0.1)
+  .contrast(1)
+  .scale(5,0.1,5)
+  .out(o1)
+

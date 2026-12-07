@@ -1,0 +1,11 @@
+//wind
+//ritchse
+setFunction({name:'rand',type:'src',inputs:[{name:'vel',type:'float',default:0}],
+             glsl:'return vec4(fract(sin(dot(_st.xy,vec2(12.9898,78.233))+(time*vel))*43758.5453123));'})
+vertical = Array.from({length:10}).map(()=>(Math.random()-.5)/20)
+osc()
+  	.blend(o0,()=>mouse.x/innerWidth) // move the mouse to control the wind
+	.modulateScrollX(rand(.2),.02)
+	.modulateScrollY(rand(.1),vertical.smooth())
+	.modulateScale(noise(3),.02)
+	.out()

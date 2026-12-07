@@ -1,0 +1,1 @@
+osc(Math.PI*2,1,4).modulate(noise(7,0).add(gradient(),-2),5).out(o0)

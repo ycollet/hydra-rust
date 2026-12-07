@@ -1,0 +1,6 @@
+//Utiliza distintos tipos de blend para crear diferentes cisualizaciones.
+//Use different blend types to create different visualizations.
+osc(20,0.5,0.2).diff(voronoi(100,0.3,1.9))
+.rotate(3.8,2.5).scroll(10,1.9).scale(2.0,3.0)
+.kaleid(3.0,6.0).repeat(8.0,9.0)
+  .out()

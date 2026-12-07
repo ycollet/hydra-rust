@@ -1,0 +1,54 @@
+//Genuary Day 13, Self Portrait
+//C Mansanarez | @noir_mak
+
+//Define Color Palette
+const palette = [
+  [0, 1, 1],   // Cyan
+  [1, 0, 1],   // Magenta
+  [1, 1, 0],    // Yellow
+  [1, 1, 1],
+]
+
+const cmy = () => {
+  const t = Math.floor(time * 0.5) % 4
+  return palette[t]
+}
+//Media Sources
+s1.initImage("https://files.catbox.moe/x1zse6.jpeg")
+
+// === Infinite Tunnel Feedback ===
+src(o0)
+  .scale(() => 0.98 + 0.02 * Math.sin(time * 0.2))  // slow pulsing zoom
+  .rotate(0, () => 0.001 * Math.sin(time * 0.3))    // subtle rotation
+  .scrollX(() => Math.sin(time * 10))
+  .scrollY(() => Math.cos(time * 8))
+  .blend(osc( [1, 2, 3, 4].smooth()), 1 )
+  .modulate(src(o0).scale(1.01), 0.5)  // recursive feedback mod
+  .modulateScale(osc(1,-0.5,0).kaleid(4).scale(0.1),1,0)
+  .contrast(1.1)
+  .brightness(-0.02)
+  .out(o0)
+
+src(o0)
+  .mult(src(s1)
+         .rotate(Math.PI/2)
+         .saturate(0)
+         .contrast(2)
+         .scale(2)  
+         .modulate(src(s1).rotate(Math.PI/2).scale([0.5, 1.01].fast(0.5).smooth(1)), 0.055)
+         .scrollX(() => Math.sin(time * 0.5))
+         .scrollY(() => Math.cos(time * 0.4))
+        , 0.5)
+//Color Cycle
+  .color(() => cmy()[0], () => cmy()[1], () => cmy()[2], () => cmy() [3])
+  .layer(src(s1)
+         .scale(1.5)
+         .scrollX(0, -0.4)
+         .saturate(0)
+         .thresh(0.2, 0.3)
+         .rotate(Math.PI/2)
+         .mask(shape([2, 3, 4].fast(1.2).smooth(0.6), 0.65, 0)))
+  .modulate(src(o1), [0, 0.1].fast(2.5).smooth(0.4))
+  .out(o1)
+render(o1)
+

@@ -1,0 +1,28 @@
+
+//by @cy2 :cywavestarfish (starfishspiral.exe)
+osc(7,0,3).add(gradient (0.3)).colorama(0.5).rotate(1.1).kaleid("length(st-0.5)*50.0+3.0").modulateRotate(osc("abs(sin(time*0.2))*50.0",0).kaleid(360),1).rotate("length(st-0.5)").modulateScale(osc(5,0.2).kaleid(360)).hue("time*0.1").out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

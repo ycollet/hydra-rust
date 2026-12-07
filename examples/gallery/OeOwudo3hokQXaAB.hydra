@@ -1,0 +1,10 @@
+//eggfriedshots
+
+s0.initCam();
+src(s0)
+
+.mult(osc(20, 0.01, 0)).repeat(5,()=>100*Math.sin).kaleid(2).rotate(0.5,0.5).modulate(o1)
+.scale(1, () =>  (a.fft[0]*0.9 + 2)).diff(o1).out(o0)
+osc(2, 0.1,2,100,20).color(3,1.2,2).mult(osc(40)).modulateRotate(o0, 0.3,0.5)
+
+.rotate(0.2).out(o1)

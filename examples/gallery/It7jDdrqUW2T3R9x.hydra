@@ -1,0 +1,16 @@
+
+/*noche de azotea
+@luzefimero*/
+
+osc(30,0.01,[2,4,8])
+
+.posterize([2,4,6].fast(0.5).smooth(1))
+.modulateRotate(o0,()=>a.fft[0])
+.kaleid(8)
+.modulateRotate(osc(8,.1))
+.pixelate([3,5,10,15],[4,8,12])
+.modulate(o0,0.05)
+.modulateRotate(o0,.3,.7)
+
+.out()
+

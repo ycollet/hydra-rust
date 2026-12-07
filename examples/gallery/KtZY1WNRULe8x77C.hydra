@@ -1,0 +1,20 @@
+
+
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// "Mascarade"
+// by Beryann Parker
+//linktr.ee/beryann.parker 
+
+
+ speed = 0.5
+shape(4,0.2)
+.scale(4,0.5)
+.mult(osc(13,0.5,5))
+.colorama(0.1)
+.modulate(noise())
+.invert()
+.repeat(5,5)
+.modulateScale(osc(4,-0.5,0).kaleid(50))
+         
+.out()

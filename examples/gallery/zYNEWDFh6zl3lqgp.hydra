@@ -1,0 +1,27 @@
+// tie dyes.
+// @clarabellum
+
+solid(0, 0.1, 0.1)
+  .add(
+    shape(() => Math.sin(time)*3+6)
+    // shape(4)
+    // .rotate(() => Math.PI * mouse.x /180)
+    // .repeatX(3)
+    .repeatY(()=>Math.floor(Math.sin(time) * 3 + 0.5) * 5 + 2)
+  	.repeatX(0.8)
+//     .scrollX(-1)
+//     .scale(() => Math.PI/4)
+    .blend(src(o0).color(0,1,1).scale(1.5))
+    // .modulateRotate(osc(20, 0, 1))
+    .modulate(noise(1))
+  )
+.out(o0);
+
+src(o0)
+.add(src(o0).color(0,0,0.3).rotate(Math.PI / 3))
+.add(src(o0).repeatX(2).repeatY(2))
+.blend(src(o1).kaleid(() => Math.floor(time / 30)))
+// .out(o0)
+.out(o1)
+
+render(o1)

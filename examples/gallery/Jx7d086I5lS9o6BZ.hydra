@@ -1,0 +1,19 @@
+noise()
+  .pixelate(30)
+  .modulate(
+    noise(({ time }) => Math.cos(time) * 0.2 + 3)
+  )
+  .modulate(
+    noise(({ time }) => Math.sin(time) * 0.3 + 4)
+  )
+  .modulate(noise(5))
+  .mult(
+    noise(3)
+      .pixelate(30, 30)
+      .rotate(30, 0.03)
+      .color(3, 1, 3)
+      .blend(o0)
+      .diff(osc())
+  )
+  .color(3, 1, 2)
+  .out(o0);

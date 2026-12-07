@@ -1,0 +1,12 @@
+// by BikBen
+osc(30,-0.1,1.5)
+  .rotate(0.5)
+  .kaleid(12)
+  .rotate(45,1.5)
+  .brightness(0.1)
+  .modulate(osc(25,0.1,({time}) => Math.sin(time) * 8))
+  .repeat(3,3,0.5,0.5)
+  .modulateRepeatY(osc(0.5), -0.20, ({time}) => Math.sin(time) * 0.1)
+  .modulate(noise(1.5),()=>a.fft[0])
+  .modulate(gradient(2.5))
+  .out(o0)

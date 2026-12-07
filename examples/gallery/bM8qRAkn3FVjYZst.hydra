@@ -1,0 +1,12 @@
+perro = () => noise(1,0.10).colorama(4).modulateScrollY(osc(10),0.5,0).rotate(100)
+ave = () => shape(1,0.8,0.4).modulateKaleid(noise(1,0.9),40).colorama(5)
+gato = () => gradient(2,0.7,0.2).diff(shape(4,0.3)).kaleid(5).repeat(3.0,3.0,0.8).rotate( ({time}) => time%500 )
+caballo = () => noise(6,0.6,2).colorama(0.2).mult(shape(0.2,2,0.6))
+pez = () => osc(1,0.8,0.6).kaleid(5).modulateRotate(shape(8,0.7,0.9)).rotate( ({time}) => time%400 )
+
+().out()
+
+
+
+
+

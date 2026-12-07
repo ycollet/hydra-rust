@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Pulsating rug
+noise(20)
+  .colorama(3)
+  .posterize(4)
+  .kaleid(20)
+  .mask(
+    shape(25, 0.25).modulateScale(
+      noise(400.5, 0.5)
+    )
+  )
+  .modulateScale(osc(6, 0.125, 0.05).kaleid(50))
+  .saturate(6)
+  .scale(1.5)
+  .out();
+

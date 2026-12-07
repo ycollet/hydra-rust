@@ -1,0 +1,22 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+
+pb.setName("dmtxt")
+solid(0,0,0)
+.layer(noise(10).color(1.9,1.10,1.199))
+.blend(o0).blend(o0)
+.blend(o0).blend(o0)
+.modulateHue(o0,50.5)
+.diff(o0)
+.hue(.555)
+.shift(1.333,1.222,.333)
+.posterize(5.55)
+.saturate(2)
+.out(o0)
+
+ screencap()
+
+
+setResolution(1920,1080)
+
+speed=.1

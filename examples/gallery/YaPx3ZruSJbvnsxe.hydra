@@ -1,0 +1,38 @@
+osc(10,1,2).
+kaleid(5).
+modulateRotate(osc(10,.1)).
+mask(
+	shape(4,.75)
+).
+diff(o1).
+out(o0)
+
+shape(4,.7,({time})=>.25*Math.sin(time)).
+kaleid(8).
+scale(.25).
+//modulateRotate().
+out(o1)
+
+
+src(o0).
+mask(
+  src(o0)
+).
+blend(
+  src(o2).
+  modulateScale(
+    src(o0)
+  ).
+  colorama()
+,.5).
+saturate(1.5).
+blend(o2).
+out(o2)
+
+
+render(o0)
+
+
+
+
+

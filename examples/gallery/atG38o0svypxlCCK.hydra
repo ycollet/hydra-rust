@@ -1,0 +1,4 @@
+
+
+s0.initScreen()
+src(s0) .kaleid(3) .colorama(10,10) .rotate(0.5) .out()

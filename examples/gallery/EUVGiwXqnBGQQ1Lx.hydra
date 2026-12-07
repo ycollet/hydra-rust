@@ -1,0 +1,2 @@
+// Asdrúbal Gomez
+noise(3, 0.033, 7).rotate(1, -1, -2).mask(shape(20)).colorama(0.5).modulateScale(o0).modulateScale(o0, 0.34).blend(o0).blend(o0).blend(o0).blend(o0).out(o0);

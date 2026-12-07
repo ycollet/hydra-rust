@@ -1,0 +1,23 @@
+acc_c = 1
+let acc = (r) => {
+  acc_c += r
+  return acc_c
+}
+
+let sin = (s,r,b) => {
+  return s - Math.floor((Math.sin(time*r)*s)+b)
+}
+
+
+shape(4).scale(1.5,1.5).
+repeat(() => sin(50,0.2,10),() => sin(50,0.2,10)).
+out(o1)
+
+s0.initImage("https://i.imgur.com/dl6T8U7.png")
+
+src(s0).mult(src(o1)).out(o2)
+
+
+solid().diff(src(o2).modulate(osc(10,0.1,10))).add(src(o0).scale(0.90).mult(shape(4).scale(1.5,1.5).repeat(100,100))).out()
+
+

@@ -1,0 +1,12 @@
+sin = (amp=1,freq=1) => Math.sin(time*freq)*amp
+cos = (amp=1,freq=1) => Math.cos(time*freq)*amp
+// size, amplitude
+c = (s=1,x=0,g=1) => 
+	shape(64,s,0).scroll(x,0).luma().color(g,g,g)
+osc(5,0).pixelate(2).thresh().contrast([0,.8].fast(.4))
+	.layer(c(.3,.25,	()=>Math.abs(sin(1,3))))
+	.layer(c(.3,-.25,	()=>Math.abs(sin(1,3))))
+	.out()
+//Induced Contrast Asynchrony
+//by Ritchse
+//based on https://michaelbach.de/ot/lum-inducedContrastAsym/index.html

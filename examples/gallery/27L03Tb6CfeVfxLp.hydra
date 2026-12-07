@@ -1,0 +1,11 @@
+osc(4, 0.1, 1.2)
+	.modulatePixelate(
+		noise(2, 0.05),
+		1
+	)
+	.saturate()
+	.rotate(() => time/20)
+	.scale(
+		() => 1 + Math.sin(time/4) / 4
+	)
+	.out()

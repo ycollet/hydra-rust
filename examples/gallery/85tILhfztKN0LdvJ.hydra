@@ -1,0 +1,24 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// @_ojack_
+osc(16.707, 0.01, 1.1)
+	.modulateScale(noise(1.322, 0.18)
+		.modulateScale(osc(13)
+			.rotate(() => Math.sin(time / 38.799))), 4.976)
+	.color(11, 0.5, 0.4, 1.373, 0.2, 0.011, 5, 22, 0.5, -1)
+	.contrast(2.566)
+	.add(src(o0)
+		.modulate(o0, .04), .6, 0.706)
+	.invert()
+	.brightness(0, 2)
+	.contrast(0.5, 2, 0.1, 2)
+	.color(4, -2, 0.1)
+	.modulateScale(osc(0.776), -0.2, 2, 1, 0.241)
+	.posterize(253.167)
+	.rotate(1.803, 0.2, 0.01, 0.001)
+	.color(22, -2, 0.677, 0.5, 0, 0.004, 0.2, 8)
+	.contrast(0.334, 0.288, 0.1, 0.2, 0.03, 1)
+	.brightness(0.0001, -1, 0.574)
+	.modulate(o0, () => mouse.x * 0)
+	.scale(1.01)
+	.out(o0);

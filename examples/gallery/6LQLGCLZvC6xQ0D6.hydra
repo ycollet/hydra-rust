@@ -1,0 +1,12 @@
+// by Vanessa Göttle
+
+speed = 0.3
+osc()
+
+
+gradient(2).mask(voronoi(),5,2)
+  .mult(osc(0.1,0.1,-0.8)).color(1.06,0, -0.25)
+  .modulateRepeatX(osc(30), 2.0, ({time}) => Math.sin(time) * 0.5)
+  .scale(2,0.8,0.6).modulatePixelate(noise(10,0.5),100).rotate()
+  
+  .out(o0)

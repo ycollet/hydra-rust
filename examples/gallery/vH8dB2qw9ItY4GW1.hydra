@@ -1,0 +1,8 @@
+osc(12,0,1.5).modulate(noise(2,0.01).sub(gradient()),1)
+  .modulatePixelate(
+  osc(3,0,3.14)
+  .modulate(
+    noise(2,0.01).add(solid(1,1)).color(.5,.5).posterize(4,1)//.pixelate(8,8)
+    .contrast(4).sub(gradient()),1)
+  ,1024,2)
+  .out()

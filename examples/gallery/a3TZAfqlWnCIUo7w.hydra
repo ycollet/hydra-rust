@@ -1,0 +1,19 @@
+//Ángel Jara y Eva
+
+//s0.initVideo("https://media.giphy.com/media/IRFQYGCokErS0/giphy.mp4")
+
+s0.initVideo("https://media.giphy.com/media/tsX3YMWYzDPjAARfeg/giphy.mp4")
+
+osc(80,0.1,0.99999)
+.modulate(osc(33,0.132))
+.kaleid(30)
+.modulateScale(noise(),0.2)
+.out(o1)
+
+
+src(s0)
+.modulate(o1,0.02)
+.modulateScale(o0)
+.out()
+
+//hush()

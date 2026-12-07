@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+voronoi(4.119, 0.519, 0.296)
+	.kaleid(5.496)
+	.colorama(113.105)
+	.kaleid(12.475)
+	.out();

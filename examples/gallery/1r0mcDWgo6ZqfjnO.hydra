@@ -1,0 +1,16 @@
+
+ 
+ //Ángel Jara
+osc(8,0.1,1.5)
+.mask(shape(4,0.7).repeat(4,4))
+  .out(o1)
+
+src(o0)
+.layer(o1)
+.modulate(osc(5).modulate(noise()),0.081)
+.kaleid(12)
+.repeat(4)
+.saturate(3)
+.posterize(4)
+.colorama(2)
+  .out()

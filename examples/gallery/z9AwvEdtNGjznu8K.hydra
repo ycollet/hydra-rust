@@ -1,0 +1,30 @@
+// Minimalistic Hydra Visualizer with Audio-Sensitive Door Animation (Neon Green Light)
+
+// Setup audio sensitivity (adjust accordingly)
+a.show();
+a.setSmooth(0.96);
+a.setCutoff(3);
+a.setScale(5);
+
+// Door parameters
+let doorWidth = 0.1;
+let doorHeight = 0.8;
+let lightIntensity = 0.0;
+
+// Draw the door that opens/closes to the audio
+shape(4, doorWidth, doorHeight)
+  .rotate(0) // No rotation, keep the door upright
+  .scale(() => 1 + (a.fft[0] * 0.5), 1) // Open and close the door based on audio
+  .color(1, 1, 1) // White door
+  .modulate(o0, () => a.fft[0] * 0.1) // Subtle modulate to match the audio
+  .out(o0);
+
+// Black background that turns neon green when the door opens
+solid(0, 0, 0) // Black background
+  .layer(shape(4, 0.1, 0.8).luma(0.5))
+  .mult(o0)
+  .color(() => a.fft[0] * 0.1, () => a.fft[0] * 1, () => a.fft[0] * 0.1) // Neon green as the door opens
+  .out(o1);
+
+// Combine and render
+render(o1);

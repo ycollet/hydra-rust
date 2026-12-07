@@ -1,0 +1,12 @@
+osc(4)
+.posterize(5)
+.modulate(noise(2))
+.out(o1)
+
+voronoi(25, 0.5, 100)
+.colorama(1)
+.diff(o1)
+.thresh()
+.out(o0)
+
+render(o0)

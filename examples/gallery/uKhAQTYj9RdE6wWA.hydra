@@ -1,0 +1,4 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// @naoto_hieda
+s0.initCam()
+src(s0).pixelate(100,100).color([1,0,0],[0,1,0],[0,0,1],1).out(o0)

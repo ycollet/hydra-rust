@@ -1,0 +1,9 @@
+await import('https://www.fentonia.com/hydra-extensions/vertex/index.js').then(m => m.install(window.hydraSynth))
+
+osc(10, 0.1, 1).diffuse(0, 1, 0).out(o0, sphere().perspective(60).rotateY(() => time))
+hydra-server/app/keymaps.js
+// More general syntax
+s0.initVideo(F + "foo.mp4")
+
+// Or use string concatenation
+s0.initVideo(`${F}foo.mp4`)

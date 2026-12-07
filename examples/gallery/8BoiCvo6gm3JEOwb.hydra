@@ -1,0 +1,35 @@
+(async() => {
+    //Example of antlia-maths
+//Learn more at: https://github.com/ritchse/hydra-antlia/blob/master/doc/antlia-maths.md
+//Ritchse
+
+await loadScript('https://hydra-antlia-2-0.glitch.me/antlia-maths.js')
+
+src(o0)
+  	.layer(
+  		shape(4,.1,.05)
+		.scrollX(()=>sin(time,.4,2))
+		.scrollY(()=>cos(time,.3))
+    	.luma()      
+   	)
+	.out()
+	
+osc(()=>sawrange(time,20,60,.5),0)
+	.rotate(pi/8)
+	.out(o1)
+	
+src(o2).brightness(-.02)
+	.scale(()=>tan(time/2))
+	.layer(
+  		shape(1,.8).diff(o1).kaleid()
+		.luma(.9)
+  	)
+	.out(o2)
+	
+shape(32).scrollY(()=>-.2+bounce(time))
+	.out(o3)
+
+render()
+
+setResolution(innerWidth/2,innerHeight/2)
+})().catch(err=>log(err.message,"log-error"))

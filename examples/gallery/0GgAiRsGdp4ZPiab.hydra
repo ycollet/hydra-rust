@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+  
+
+s0.initCam() // initialize a webcam in source buffer s0
+src(s0).colorama(0.99) .modulateRepeatX(noise((() => (3* Math.sin(time *0.8))))) .out()

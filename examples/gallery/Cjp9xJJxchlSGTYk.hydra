@@ -1,0 +1,8 @@
+solid(.6,.6,.6).layer(shape(4,.84).luma().color(.1,.1,.1))
+	.layer(shape(64,.22,0).luma().scroll())
+  	.repeat(8,8)
+	.scale(1,innerHeight/innerWidth)
+	.out()
+//Grid Illusions – Scintillating Grid
+//by ritchse
+//https://michaelbach.de/ot/lum-scGrid/index.html

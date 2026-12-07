@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Rodrigo Velasco
+// https://yecto.github.io/
+
+osc(18, 0.1, 0).repeat(10,20).add(noise(21,45,14))
+voronoi(5,98,6).color(143).add(gradient(34))
+gradient(13).pixelate(45).add(osc(14,42,9))
+osc(78,90,43).pixelate(78).add(gradient(211))
+ .out()
+

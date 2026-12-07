@@ -1,0 +1,5 @@
+voronoi(10,1.2, 0.5)
+  .diff(shape(3))
+  .colorama(2)
+  .diff(gradient(0.8))
+  .out()

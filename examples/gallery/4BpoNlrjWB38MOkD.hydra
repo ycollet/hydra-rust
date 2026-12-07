@@ -1,0 +1,2 @@
+
+osc(1).add(noise(3)).color(244, 1, 135).colorama(0.9).out()

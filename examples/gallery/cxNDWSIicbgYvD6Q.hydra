@@ -1,0 +1,22 @@
+speed=.5
+shape(()=>Math.sin(time)*2)
+// .kaleid() //squares
+.scale(()=>Math.sin(time)/5)
+.repeat()
+.kaleid() //creates x
+//.color(.65, 0.28,0) //dark amber
+//    .color(0.36,.1,.6) //violet
+// .modulateKaleid(o0).rotate(2.35) //more 
+ // .modulateRepeatY(o0) //house of glitch mirrors
+.out(o1)
+osc(8, 0.4,0)
+ .modulate(shape(106,1,0.05))
+.color(1.5, 0.9,0) //amber
+  .blend(o2)
+  .scrollX(()=>Math.sin(time*0.33))
+  .scale(0.8, () => (1.05 + 0.1 * Math.sin(0.05*time)))
+  // .blend(o1)
+//   .modulate(o1)
+// .colorama(.01) //adds cool blue glitter thang when amber is on
+.out(o2)
+render(o2)

@@ -1,0 +1,8 @@
+shape(6) //pentagono
+  .add(shape(1000))
+  .repeatX(3)  //ripeti orizzontale
+  .blend(voronoi(12)) //strato sopra con tassellatura
+  .diff(osc(2)) // differenza
+  .colorama(0.05) //cambia colore
+.add(gradient(2)) // gradiente
+.out() //output

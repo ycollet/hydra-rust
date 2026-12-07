@@ -1,0 +1,14 @@
+// by Olivia Jack
+// https://ojack.github.io
+
+shape(() => Math.sin(time)+1.6)
+.rotate(() => Math.PI * mouse.x/7)
+.repeatX(29.5)
+.repeatY(()=>Math.sin(time)*331)
+.scale(()=>Math.PI/4)
+.blend(src(o0).color(1,1.5,31.64))
+.modulate(osc(67.31, 01, .64))
+.kaleid(1)
+.out(o0)
+
+render(o0)

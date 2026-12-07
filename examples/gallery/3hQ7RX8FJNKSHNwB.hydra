@@ -1,0 +1,9 @@
+(async() => {
+    
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initCam(0)
+
+src(s0).out()
+
+})().catch(err=>log(err.message,"log-error"))

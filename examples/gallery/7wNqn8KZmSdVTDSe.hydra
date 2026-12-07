@@ -1,0 +1,60 @@
+//floral noise machine
+//cam mansanarez | @noir_mak
+
+//Audio Settings
+a.setBins(5)
+a.setSmooth(0.78)
+//a.show()
+a.hide()
+
+s0.initImage("https://files.catbox.moe/pq6fwh.png")
+s1.initScreen()
+
+//background texture
+voronoi(15, 30)
+  .luma(0.5).add(shape(1,1).luma(1))
+  .modulate(osc(-1000,-1)
+            .modulate(osc(0.1, 0, 1).luma(0), -0.1))
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+  //.blend(o0)
+  .out(o0)
+
+//glitch image movement layer
+src(s1)
+  .scale(1.08)
+  .scrollX([-1, 0, 1].fast(0.1).smooth(0.4), () => Math.sin(time * 0.03) * 0.02)
+  .scrollY(0, () => Math.cos(time * 0.02) * 0.015)
+  .rotate(0, () => Math.sin(time * 0.015) * 0.02)
+  .modulate(
+    noise(2, 0.03),
+    0.015
+  )
+  .luma(() => 0.25 + a.fft[0] * 0.15, 0.08)
+  .contrast(1.03)
+  .blend(src(o0), 0.2)
+  .out(o1)
+
+//live video modulation
+src(o0)
+  .diff(src(s0).scale(1.5).scrollX(0.2, -0.01), [0.5, .89].fast(0.78).smooth(0.3)) //architectural glitch img
+  .layer(src(s1).saturate(0).scale(2, 1).luma(0.1))
+  .layer(src(o1).mult(src(s1).scrollX(0, [-0.1, 0.1].fast(0.01).smooth(0.1)).scale(2, 1).luma(0.1), 0.5))
+  .modulate(o2, [0, 1, 0, 0.1].fast(0.3).smooth(0.4))
+  .contrast(1.5)
+
+  .blend(src(s1)/*.scrollY(0.1, [0, 0.1].fast(0.01).smooth(1))*/.scale(1.8).luma(0), [0, 0, 0, 0, 0, 0, 0.7].smooth(1))
+  .out(o2)
+
+//audio visual shakes
+src(o2)
+  .modulate(noise(3, 0.2).pixelate(100,60), () => a.fft[3]*0.3) // audio-driven glitch blocks
+  .scrollX(() => a.fft[0]*0.01)
+  .scrollX(() => (a.fft[1] + a.fft[2]) * 0.02 * Math.sin(time * 50))
+  .scrollY(() => (a.fft[0] + a.fft[3]) * 0.02 * Math.cos(time * 40))
+  .rotate(() => (a.fft[1] + a.fft[2]) * 0.02)
+
+.scale(1.1)
+.out(o3)
+render(o3)

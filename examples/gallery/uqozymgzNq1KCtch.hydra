@@ -1,0 +1,18 @@
+osc(12, 0.04, 1.5)
+  .color(1.8, 0.15, 2.2)
+  .rotate(() => time * 0.04)
+  .modulate(noise(3, 0.2), 0.15)
+  .modulate(
+    osc(2, 0, 0).rotate(Math.PI / 2),
+    0.25
+  )
+  .blend(
+    src(o0).scrollY(0.003).scale(1.002),
+    0.65
+  )
+  .colorama(0.3)
+  .contrast(1.5)
+  .saturate(1.8)
+  .out(o0);
+
+render(o0);

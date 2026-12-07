@@ -1,0 +1,31 @@
+(async() => {
+    s0.initCam()
+src(s0)
+	.modulate(src(s0)
+		.rotate(() => Math.cos(time) ** 2))
+	.saturate(0)
+	.diff(
+		gradient()
+		.invert()
+		.rotate(() => time)
+		.kaleid(10)
+		.repeat(30, 40)
+		.modulate(
+			noise(1)
+			.thresh(() => Math.cos(time / 10) ** 2)
+			.modulate(
+				noise(20)
+				.thresh()
+				.modulate(
+					voronoi()
+					.thresh()
+				)
+			)
+		)
+		.modulate(o0)
+		.rotate(() => time / 100)
+		.modulate(osc(4))
+
+	)
+	.out()
+})().catch(err=>log(err.message,"log-error"))

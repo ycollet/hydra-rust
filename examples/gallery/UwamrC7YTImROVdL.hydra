@@ -1,0 +1,13 @@
+s0.initImage("https://images.selency.com/b937f534-c905-4d63-81c3-d8ed72016888?bg_colour=f5f5f5&width=876&height=1134&func=bound")
+src(s0).scale(() => (5 + 3 * Math.sin(time/19)) + 0.5 * Math.sin(time/42)).scale(0.3,0.3).out(o0)
+src(o0).scale(4).out(o1)
+
+src(o1).modulate(src(o2).scale(() => 0.995 + 0.001 * Math.sin(time/200))).out(o2)
+
+src(o0)
+  .diff(src(s0).scale(2).mask(shape(4).scale(2)))
+  .blend(o2,() => 0.2 + 0.4 * Math.sin(time/400))
+  .add(noise(100,0.1).thresh(0.9))
+  .out(o3)
+
+render(o3)

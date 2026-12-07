@@ -1,0 +1,23 @@
+//Mitosis
+//by Buer
+//@ignacio.franco.992
+//@mitosis.mitosis
+ 
+ noise(20,.01).thresh()
+.rotate(60)
+.modulate(noise(80,.006,0.2))
+.color(0.9,0.3,0.2)
+.modulateScale(osc(20,0.2).rotate(120))
+.out(o0)
+
+voronoi(30).thresh()
+.modulate(voronoi(80.08,0.3))
+.color(0.2,0.6,0.2)
+.modulateScale(osc(20,0.2).rotate(120))
+.out(o1)
+
+src(o1)
+.blend(o0).blend(o1).blend(o0).blend(o1).blend(o0).blend(o1)
+.out(o2)
+
+render(o2)

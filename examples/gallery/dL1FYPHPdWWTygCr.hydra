@@ -1,0 +1,28 @@
+// GENERADORES //
+//osc(23,0.23,.3)
+//voronoi(34,8)
+noise(82,2)
+//shape(3)
+//gradient()
+
+// MODULADORES //
+//.modulateRotate(noise(3))
+//.modulateKaleid(osc(7))
+//.modulatePixelate(osc(3))
+//.modulateScale(noise(3))
+
+// COLOR //
+//.color(1,1,1)
+.colorama(.7)
+//contrast()
+
+// FEEDBACK //
+//.mult(o0,.8).scale(1.01)
+//.sub(o0).scale(1.01)
+//.add(o0,.5).scale(1.01)
+//.diff(o0).scale(1.001)
+
+// GRANO //
+//.mult(noise(1088,5),.2)
+
+.out(o0)

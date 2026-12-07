@@ -1,0 +1,13 @@
+// OoakosiMo [remix of corrupted screensaver by Ritchse - instagram.com/ritchse]
+// twitter.com/OoakosiM
+ 
+voronoi(50,0.15)
+  	.modulateScale(osc(8).rotate(Math.sin(time)),.3)
+  	.thresh(.85)
+	.modulateRotate(osc(7),.4)
+	.thresh(.7)
+  	.diff(src(o0).scale(1.8))
+	.modulateScale(osc(2).modulateRotate(o0,.4))
+	.diff(src(o0).rotate([-1.012,.01,-.002,0]).scrollY(0,[-1/199800,0].fast(0.3)))
+	.brightness([-.02,-.17].smooth().fast(.5))
+	.out()

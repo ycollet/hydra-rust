@@ -1,0 +1,62 @@
+
+ 
+// peterspon con los cuatro buffers y melting todo 
+ speed=0.1
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+voronoi(10,1,7)
+  .brightness(()=>Math.random()*0.15)
+
+.colorama(0.6)
+  .invert([0,1].fast(0.21))
+  .modulatePixelate(noise(25,0.5),100)
+// .saturate(-0.5)
+.scale([7,21,69,111])
+// .colorama(()=>Math.sin(time/10)*.1) // to add some acid colors if you like
+
+.luma()
+.layer(src(o0).mask(shape(4,[1.5,2,1.5].fast(2),.1)//shape([4,2,7,77] for the 4 buffers
+//                     .invert()//inviuerte el melting
+                    .rotate(3,0.3).scale(0.7,0.7) // 99 - for circle shape, [1.5,2,1.5].fast(2) - for change of  the size pf the circle shape
+//                     .rotate(3,0.3).scale(0.5,0.5) //
+                    .scrollX(0.25,[-.3,.3,-.3].fast(1.5))) // [-.3,.3,0,-.3].fast(1.5) - for change of speed and direction of circles' scroll
+       .scrollX(0.001)) // can be on and off
+//    .modulate(o0,0.001) // play with the value here for diff effect of feedback
+  .modulate(o1,0.001) // play with the value here for diff effect of feedback
+//   .scale(0.61)
+.modulateScrollX(osc(10,0).rotate(1,0.35).kaleid(),0.0005,0)//osc en 1 10 100 1000 10000para los buffers de 4
+.modulateScrollY(osc(60,0.03).rotate(1,0.135),-0.005,0)//osc en 1 10 100 1000 10000para los buffers de cuatro
+  .blend(o0,[0.3,0.6,0])//efecto pintar un cuadro con la imagen solo con invertir melting 
+
+.out(o0)
+
+src(o0)
+//   .rotate(2*1.5708)//nuffer de cuatrp cpn ölinea abajo  o todos funciona
+  .modulate(o0,0.001) // play with the value here for diff effect of feedback
+  .modulate(o1,0.001) // play with the value here for diff effect of feedback
+//  .scale(0.61)
+ .modulateScrollX(osc(10,0).rotate(1,0.35).kaleid(),0.0005,0)//osc en 1 10 100 1000 10000//dolo una grande
+ .modulateScrollY(osc(60,0.03).rotate(1,0.135),-0.005,0)//osc en 1 10 100 1000 10000//solo una grande
+// .repeat(3,2)
+  .out(o2)
+
+src(o2)
+.rotate(2*1.5708)
+// .repeat(2,0)
+.modulate(noise())
+// .kaleid(4)
+.kaleid(2)//para bnufer con cuatro linea larga
+.modulateScrollX(osc(7),0.3,0.3)//bufer de 4 
+  .blend(o3,0.3)
+
+  .out(o3)
+
+voronoi(10,1,7)
+  .brightness(()=>Math.random()*0.15)
+  .modulatePixelate(noise(25,0.5),100)
+  src(o3)
+  .rotate(-2*1.5708)//for buffer of 4
+    .out(o1)
+  
+// render(o2)   
+render()
+// render(o3)

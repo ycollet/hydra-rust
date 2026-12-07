@@ -1,0 +1,10 @@
+
+ // Puertas
+// por Celeste Betancur
+// https://github.com/essteban
+
+osc(1,10,1)
+  .modulate(osc(21,0.25,0))
+  .modulateScale(osc(304))
+  .modulateKaleid(osc(55),0.1,1)
+  .out()

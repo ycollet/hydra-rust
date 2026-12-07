@@ -1,0 +1,15 @@
+s0.initCam();
+src(s0)
+  .modulateScale(
+    noise()
+      .modulatePixelate(
+        shape()
+          .diff(shape().repeatY().repeatX())
+          .modulateRepeatY(
+            gradient().repeatX().posterize()
+          )
+      )
+      .pixelate()
+  )
+  .modulateHue(osc().shift().hue())
+  .out();

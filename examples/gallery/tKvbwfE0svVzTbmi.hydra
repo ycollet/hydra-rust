@@ -1,0 +1,16 @@
+x = 10
+b = 5
+a = 0.2
+c = 5
+w = 10
+z = 1
+
+visual = () => osc(x, b, a).blend(gradient(b).invert().saturate(a).colorama(a)).kaleid([a, b, x, 3, x, 60, b, a, 4, 3, 2].smooth())
+
+visual1 = () => osc([a, z, 100, x, 45].fast(c)).blend(noise(100, 2)).kaleid(4).scrollX(2, 1).scrollY(2, 1).rotate(b, w).scale([0.5, w, 0.6]).invert(0.3)
+
+visual2 = () => osc(x, w, c).add(osc(x -b, 0.8)).saturate().modulateScale(voronoi(z, a, ()=>Math.sin(time)*c)).blend(noise().color(1, 1, 0.3)).pixelate(200, 200).kaleid().rotate(1, 1)
+
+visual3 = () => osc(z, b, a).colorama(-a).mask(noise().thresh()).kaleid(10).repeat((1, Math.sin(time)/360)).layer(osc(60, 0.1, 4).colorama(c).mask(noise().thresh()).kaleid(10).repeat((1, Math.sin(time)/360)).luma().rotate(1.57)).blend(o0)
+
+visual2().out()

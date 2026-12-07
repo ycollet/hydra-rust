@@ -1,0 +1,43 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initCam()
+src(s0)
+.repeatX(-1)
+  .invert()
+  .contrast(2)
+ .modulateScrollY(src(s0).pixelate([100,20,10,50,2].fast(4),5,1))
+ .modulateScale(src(s0).pixelate([100,20,10,50,4].fast(3),1))
+//  .modulateScale(src(s0).pixelate(1,[100,20,10,50,4].fast(3).smooth(.4)),-1)
+ .modulateScale(src(s0).pixelate([100,20,10,50,4].fast(1).smooth(.2),1),-1)
+ 
+ .modulateScale(src(s0).repeatX(-1).pixelate(100,1),-.5)
+  //.modulateScale(noise().repeatX(-1).pixelate(100,1),-.5,.5)
+
+ // .modulateScale(noise().pixelate([100,20,10,50,4].fast(1).smooth(.4),1),-1)
+ // .modulateScale(noise().pixelate(1,[100,20,10,50,4,2].fast(1).smooth(.4)),-1)
+
+
+
+
+ // .modulateScale(src(s0).pixelate([100,20,10,50,2].fast(1).smooth(.4),1,1))
+  //.modulateScale(src(s0).pixelate([100,20,10,50,2].fast(1.5).smooth(.4),1,1),.5)
+ //.modulateScale(src(s0).pixelate(()=>a.fft[0]*20,1,1),.5)
+ // .mask(src(s0).pixelate(()=>a.fft[0]*10,()=>a.fft[0]*20))
+//.mask(shape(20,1).pixelate([1000,200,100].fast(10),[1000,200,100].fast(10)).scrollY(1,.1))
+.saturate(0)//.brightness(.6)
+//.contrast(1)
+//.diff(noise(.5,.4).invert())
+.invert()
+.brightness(.2)
+//.color(0,1,0)
+  //.thresh(.75)
+//.repeatX(2)
+  .out(o0)
+
+s1.initCam()
+src(s1).invert(1.5).out(o1)
+
+src(o0).repeatX(-1)
+.add(shape(4,1).color(0,0,0).scrollX(.5))
+  .out(o3)
+
+render(o0)

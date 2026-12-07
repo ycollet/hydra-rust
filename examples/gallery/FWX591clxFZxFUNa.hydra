@@ -1,0 +1,55 @@
+a.setSmooth(.97)
+
+a.show()
+a.setCutoff(4)
+a.setScale(1.5)
+
+s0.initImage("https://sun9-47.userapi.com/impg/1R5SWoxut6Qzzk7wvEb_S00i0jo5QoUsc0GBRA/I1XhKx15yJE.jpg?size=1280x960&quality=95&sign=deab82fa92dc054ed7467397beba7cca&c_uniq_tag=KSZv9Ufh_fvTTCFnjucvSjFV2xNDVgEmVZGDaXgoMZM&type=album") // light paint
+src(s0)
+.scale(.2)
+.modulateKaleid(o1)
+.mask(osc(200,.01))
+.kaleid(4)
+.luma(()=>a.fft[1]*0.2) // if you want to still see it - make smaller value
+.colorama()
+.out(o0)
+s1.initImage("https://sun9-28.userapi.com/impg/umzSmq_nnzPIJavD8j9UKdhKqoX6rJbraedYoQ/GMB4RdwndcI.jpg?size=960x1280&quality=95&sign=9acb7ceac6fe5d78f7771519a12194ed&type=album") // electric light
+src(s1)
+.luma(.4) // nice contrast
+.scrollX(0,.1)
+.modulateKaleid(o1) // amazing effect!
+.modulate(osc(2,.1)) // even better with it - because it breaks the symmetry!
+.brightness(()=>a.fft[1]) //more saturation + cool effect of bw with new sound settings - when colorama off
+.colorama(()=>a.fft[3]/10)
+//.colorama(()=>a.fft[3]/10) // always nice to use again
+.out(o1)
+
+//s2.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdXc1ZXB0YzRxNXQ4Znkyb2xmcDk1bWY5ajU0eXlvMTUxZzh4Y2pnZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/BNBfBbZHsYekt2FUNL/giphy.mp4") // updated with my cam video for the class
+s2.initCam()
+src(s2)
+.brightness(()=>a.fft[0]*2)
+.scrollX(0,.23)
+.sub(s2) //off takes away camera that doesn't scroll
+////.add(o0) //more texture
+.blend(o1)
+.contrast(2)
+.repeat(2,2) // would say 2,2 is better as it's more big and has more effect for the eye - more interesting to look at patterns
+////.repeat(4, //()=>a.fft[1]/.18) //remove the decimal point to travel through space lol // not sure how to activate sound function
+  ////4) //alt of repeat(2,2) or in addition
+.kaleid(2)
+.rotate(1.58)
+.hue(() => Math.sin(time)/3)
+.colorama(.2)
+//NEW BLOCK
+//.modulate(o2,0.05)
+.blend(o2,0.8)
+.scrollY(-0.01)
+.scale(1.1) // ZOOMING IN/OUT!!! >1 IN, <1 OUT
+//.contrast(1) // LOL
+//.saturate(1.2) // more color
+// .saturate(0) // for bw
+//.contrast(1.2) // for bw
+
+.out(o2)
+render(o2)
+//a.hide()

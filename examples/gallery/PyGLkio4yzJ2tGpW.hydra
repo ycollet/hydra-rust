@@ -1,0 +1,9 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+s0.initCam()
+
+
+src(s0).modulateScale(noise(3,0.5),0.8).out()

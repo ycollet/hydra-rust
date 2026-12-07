@@ -1,0 +1,13 @@
+speed=20
+shape(40,.10,.30).color(0,1,2)
+
+.diff( shape(150,.3,002).scrollX(.05).rotate( ()=>time/10 ).color(1,0,.75) )
+.diff( shape(99,.3,.002).scrollX(.10).rotate( ()=>time/50 ).color(1,0,.75) )
+.diff( shape(99,.3,.002).scrollX(.15).rotate( ()=>time/90 ).color(1,0,.75) )
+
+.modulateScale(
+  shape(40,.5,0).scrollX(.05).rotate( ()=>time/10 )
+  , ()=>(Math.sin(time/3)*.2)+.2 )
+
+.scale(1.6,.6,1)
+.out()

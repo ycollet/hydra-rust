@@ -1,0 +1,4 @@
+osc(20,0,1.5)
+  .modulate(voronoi(3,.1).sub(gradient()),1)
+  .pixelate(40,40).mult(shape(4,.9).repeat(40,40)).scale(1,9/16)
+  .out()

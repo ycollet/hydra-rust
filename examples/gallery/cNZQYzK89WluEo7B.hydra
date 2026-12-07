@@ -1,0 +1,6 @@
+noise(1,1,0.1)
+.rotate(3.609, -4.266)
+	.color(7.301, 930, 16.59)
+    .colorama(90,80,70)
+	.invert().brightness(0.4).contrast(1.2)
+	.out(o0);

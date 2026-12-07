@@ -1,0 +1,37 @@
+(async() => {
+    // example for sequencing an array of sketches
+sketches = [
+  osc(10,0.1,2),
+  src(o0).modulate(osc(40).rotate(0, 0.3), -0.01),
+  osc(20,-0.05,0.5),
+  src(o0).modulate(osc(10).rotate(0, -0.3), 0.01)
+]
+
+// utility function for applying a chain of functions
+applyChain = (a, t) => {
+    for (var i = 0; i < t.length; i++) {
+       const args = t[i].length > 1 ? t[i][1] : []
+        a = a[t[i][0]](...args)
+    }
+  return a
+}
+
+// variable storing current sketch shown
+currIndex = 0
+
+// return 1 when a given sketch should be shown
+seq = (index) => () => currIndex === index ? 1 : 0
+
+base = solid()
+transforms = sketches.map((s, i) => ['blend', [s, seq(i)]])
+
+applyChain(base, transforms).out()
+
+
+// test clock to update every 1000ms 
+try { clearInterval(clock) } catch (e) {} 
+clock = setInterval(() => {
+	currIndex ++
+	if(currIndex >= sketches.length) currIndex = 0
+}, 500)
+})().catch(err=>log(err.message,"log-error"))

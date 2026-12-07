@@ -1,0 +1,2 @@
+noise(10, 1).scrollY(0.5, 0.4).out()
+voronoi(1, 1, 1).pixelate(10, 20).scrollX(10, 0.4).out(o0)

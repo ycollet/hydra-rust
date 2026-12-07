@@ -1,0 +1,6 @@
+
+ 
+ shape(40,0.9)
+   .mult(osc(3,0.7,1))
+  .modulateRepeat(osc(58), 3.0, 3.0, 0.5, 0.4)
+  .out(o0)

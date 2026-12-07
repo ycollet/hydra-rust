@@ -1,0 +1,46 @@
+
+osc()
+
+
+
+.scrollX().blend(noise())
+
+.modulate(noise())
+.blend(gradient(1,2,3))
+.diff(osc()).scrollX().scrollY().invert()
+  //.colorama(10).noise())
+
+
+
+ .out(o0)
+
+
+src(o0).modulate(src(o0))
+
+.out(o1)
+
+
+src(o1).modulate(src(o1))
+
+.out(o2)
+
+src(o2).modulate(src(o2 ))
+
+.out(o3)
+
+
+
+
+render()
+
+
+
+
+
+
+
+
+
+
+
+

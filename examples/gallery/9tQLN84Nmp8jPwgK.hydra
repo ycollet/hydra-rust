@@ -1,0 +1,11 @@
+// LIGHT UP THE DARKNESS
+// You have to know the darkness before you can appreciate the light.
+// by HVMANI
+// https://solo.to/hvmani_
+
+osc(1, .75, 12.5)
+//   .color(1,0,3)
+  .rotate(25)
+  .pixelate(3,-500)
+  .modulate(noise(1000, 1).luma(1,500))
+  .out()

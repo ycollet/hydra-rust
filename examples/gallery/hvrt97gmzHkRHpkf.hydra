@@ -1,0 +1,29 @@
+s0.initCam();
+let value = 1;
+let cam = () => src(s0);
+let synth = () => osc(1, 2, 300);
+let red = (rate = 1) => synth()
+	.r(rate)
+	.diff(synth())
+	.invert();
+let green = (rate = 1) => synth()
+	.g(rate)
+	.diff(synth())
+	.invert();
+let blue = (rate = 1) => synth()
+	.b(rate)
+	.diff(synth())
+	.invert();
+let alpha = (rate = 1) => synth()
+	.a(rate)
+	.diff(synth())
+	.invert();
+let delta = (rate = 1) => synth()
+	.diff(solid()
+		.diff(red(rate))
+		.diff(blue(rate))
+		.diff(green(rate))
+		.diff(alpha(rate))
+		.invert())
+delta()
+	.out();

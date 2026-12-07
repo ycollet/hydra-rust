@@ -1,0 +1,9 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+a.show();
+a.setBins(4);
+a.setSmooth(0.85);
+osc(() => 20 + a.fft[0] * 80, 0.1, 0.601)
+	.rotate(() => a.fft[1] * 0.5)
+	.scale(() => 1 + a.fft[2] * 0.704)
+	.color(() => 1 + a.fft[0], () => a.fft[1] * 2, () => a.fft[3] * 2)
+	.out();

@@ -1,0 +1,90 @@
+a.setBins(8)
+a.setSmooth(0.9)
+a.setScale(12)
+
+clamp = (x, a=0, b=1) => Math.min(b, Math.max(a, x))
+fade = (start, dur) => clamp((time - start) / dur)
+
+// 15 min = 900 sec
+intro = () => 1 - fade(180, 120)
+morse = () => clamp(fade(120,120) - fade(780,120) + 1, 0, 1)
+bloom = () => clamp(fade(360,120) - fade(840,60) + 1, 0, 1)
+storm = () => clamp(fade(540,90) - fade(780,120) + 1, 0, 1)
+outro = () => fade(720,180)
+
+osc(() => 4 + a.fft[0] * 6, 0.03, 0.35)
+  .modulate(
+    noise(() => 1.5 + a.fft[1] * 2, 0.05),
+    () => 0.08 + a.fft[0] * 0.15
+  )
+  .rotate(() => time * 0.02)
+  .color(
+    () => 0.04 + a.fft[0] * 0.2 + bloom() * 0.15,
+    () => 0.12 + a.fft[2] * 0.3 + bloom() * 0.2,
+    () => 0.25 + a.fft[4] * 0.4 + bloom() * 0.3
+  )
+  .add(
+    osc(18, 0.01, 0)
+      .rotate(1.57)
+      .thresh(0.72, 0.02)
+      .scrollY(() => Math.sin(time * 0.08) * 0.06)
+      .color(0.2, 0.35, 0.5),
+    () => 0.12 * (1 - outro())
+  )
+  .add(
+    osc(120, 0, 0)
+      .thresh(() => 0.78 + Math.sin(time * 0.9) * 0.08, 0.01)
+      .pixelate(180, 8)
+      .scrollX(() => time * 0.08)
+      .scrollY(() => Math.sin(time * 0.22) * 0.18)
+      .color(1, 1, 1)
+      .mult(solid(1,1,1).brightness(() => 0.08 + a.fft[3] * 0.8)),
+    () => 0.18 * morse()
+  )
+  .add(
+    osc(55, 0, 0)
+      .thresh(() => 0.68 + Math.cos(time * 0.7) * 0.12, 0.02)
+      .pixelate(40, 1)
+      .rotate(1.57)
+      .scrollX(() => -time * 0.05)
+      .scrollY(() => Math.cos(time * 0.18) * 0.14)
+      .color(0.7, 0.85, 1),
+    () => 0.12 * morse()
+  )
+  .add(
+    osc(() => 14 + a.fft[2] * 25, 0.05, 0.8)
+      .kaleid(() => 4 + Math.floor(a.fft[1] * 4))
+      .rotate(() => time * 0.12 + a.fft[1] * 0.5)
+      .modulate(noise(3, 0.08), () => 0.1 + a.fft[0] * 0.2)
+      .color(
+        () => 0.4 + a.fft[0] * 0.7,
+        () => 0.15 + a.fft[2] * 0.7,
+        () => 0.6 + a.fft[4] * 0.7
+      ),
+    () => 0.16 * bloom()
+  )
+  .add(
+    osc(() => 30 + a.fft[0] * 50, 0.12, 1.2)
+      .kaleid(7)
+      .modulateRotate(noise(5, 0.12), () => 0.06 + a.fft[1] * 0.2)
+      .modulate(noise(6, 0.1), () => 0.14 + a.fft[0] * 0.25)
+      .color(
+        () => 0.8 + a.fft[0] * 0.5,
+        () => 0.2 + a.fft[2] * 0.6,
+        () => 0.9 + a.fft[4] * 0.5
+      ),
+    () => 0.18 * storm()
+  )
+  .add(
+    shape(99, 0.06, 0.001)
+      .scale(() => 0.01 + a.fft[0] * 0.12)
+      .scrollX(() => 0.5 + Math.sin(time * 0.17) * 0.14)
+      .scrollY(() => 0.5 + Math.cos(time * 0.13) * 0.1)
+      .color(1, 0.12, 0.15),
+    () => 0.08 * (1 - outro())
+  )
+  .brightness(() => 0.02 - outro() * 0.08)
+  .contrast(() => 1.15 + bloom() * 0.15)
+  .saturate(() => 1.2 + bloom() * 0.4 - outro() * 0.5)
+  .out()
+

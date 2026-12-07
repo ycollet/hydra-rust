@@ -1,0 +1,4 @@
+// FEEDBACK
+
+shape(100,0.1,0.4).out(o0)
+src(o0).add(src(o0).modulate(noise(1)),[0.005,-0.005]).out(o0)

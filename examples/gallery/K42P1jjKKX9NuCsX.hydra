@@ -1,0 +1,24 @@
+//Flor de Fuego
+
+
+
+
+
+
+
+
+
+
+
+
+
+s0.initCam() // initialize a webcam in source buffer s0
+src(s0).out(o0) // set the source of o0 to render the buffer containing the webcam
+shape(90,0.5,0.5)
+.scale(0.5,13.5)
+.color([0,0.2].smooth(17),0.3,90)
+.repeat(2,7)
+.modulateScale(osc(13,0.5),-0.6)
+.add(o0,0.5)
+.scale(0.9).diff(o0).out(o1) // initialize a gradient in output buffer o1, composite with the contents of o0
+render(o1) // render o1 to the screen

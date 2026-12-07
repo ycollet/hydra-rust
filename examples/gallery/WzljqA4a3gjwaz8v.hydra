@@ -1,0 +1,23 @@
+(async() => {
+    //burning parts of my brain i didn't even know they existed
+//by ritchse
+osc(12,.1,2)
+	.modulate(src(o0).b(),.15)
+	.modulateRepeat(shape(2,.05,.8),2.2)
+	.blend(o0,.6)
+	.luma(.5,-.01)
+	.out()
+src(o0).hue(.43).luma(.19)
+	.layer(
+  	src(o0).luma(.3).hue(.43)
+  		.layer(src(o1).luma(.2).scrollX(-.004))
+  		.mask(o3)
+  	)
+	.blend(o1,.2)
+	.out(o1)
+src(o0).contrast().hue().thresh(.1).invert(1)
+	.out(o3)
+render(o1)
+//instagram.com/ritchse
+//instagram.com/ritchse_jp
+})().catch(err=>log(err.message,"log-error"))

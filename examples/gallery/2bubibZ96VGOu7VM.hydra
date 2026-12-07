@@ -1,0 +1,21 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+speed = 0.022;
+osc(29.792, -0.8, 0.521)
+	.thresh([0.3, 0.383].fast(0.71), 0)
+	.color(0.152, 0.609, () => a.fft[0] + 1)
+	.add(osc(23.675, 0.2, 0)
+		.thresh([0.131, 0.577].fast(0.686), 0.027)
+		.rotate(3.14 / 4)
+		.color(0.973, 0.43, 0.003))
+	.diff(osc(28, 0.291, () => a.fft[0])
+		.thresh([0.121, 0.7].fast(0.8), 0.274)
+		.rotate(0.372 / 2)
+		.color(0.22, 0.615, () => a.fft[0])
+		.scrollX(0.389, 4.182))
+	.add(osc(55, -0.141, 0.039)
+		.thresh([0.542, 0.1].fast(0.5), 0)
+		.kaleid(4)
+		.brightness(0.022)
+		.scale(1.126)
+		.color(0, 0.039, () => a.fft[0]))
+	.out();

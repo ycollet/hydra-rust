@@ -1,0 +1,10 @@
+// default
+a.setSmooth(.9)
+osc(100,.005).posterize(1.0001).modulate(osc(21),()=>a.fft[3]).rotate(1.56)
+
+ 
+  // Untitled-Unmastered
+
+
+  .out(o0)
+

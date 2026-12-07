@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Dreamy Diamond
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+osc(3.853, -0.167)
+	.modulate(voronoi(1))
+	.diff(voronoi(1.185)
+		.mult(gradient(-0.978)
+			.luma(0.064)))
+	.luma(0.125)
+	.add(shape(7, 0.449)
+		.mult(voronoi(18.48, 2)
+			.blend(o0)
+			.diff(gradient(0.185))
+			.modulate(voronoi())))
+	.scrollY(-0.096)
+	.scrollX(0.235)
+	.blend(o0)
+	.blend(o0)
+	.out();

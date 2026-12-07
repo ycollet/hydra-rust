@@ -1,0 +1,10 @@
+//Seraphim
+s0.initCam()
+src(s0)
+  .modulateScale(osc(4,0,1).kaleid(8))
+  .repeat(1,1)
+  .color(1,0,3)
+  .luma(.4,1)
+  .modulate(o0,0.05)
+  .modulateKaleid(shape(4,0.1,1))
+  .out(o0)

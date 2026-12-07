@@ -1,0 +1,20 @@
+a.show()
+let bass = ()=> a.fft[0] +.1
+let mid = ()=> a.fft[1] +.01
+let high = ()=> a.fft[2] + .01
+let air = ()=> a.fft[3] +.01
+
+let rX = 4
+let rY = 2
+let eyeX = ()=> Math.sin(time*.7) *.1 / rX
+let eyeY = ()=> Math.cos(time*.5) * .2 /rY
+
+shape(99, bass, bass).repeat(rX,rY)
+.diff(noise(1, 1.5).thresh(.4, .4).add(solid(.9,.2,.1)))
+.sub(shape(99, high, high).repeat(rX,rY, air).scroll(eyeX, eyeY))
+.modulateRotate(osc(12))
+//.kaleid(4)
+
+
+
+.out()

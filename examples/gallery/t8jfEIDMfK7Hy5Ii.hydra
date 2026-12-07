@@ -1,0 +1,7 @@
+noise(4)
+.mult(gradient([.1,.2].ease('sin').fast(.05)))
+.pixelate(9999,1)
+.diff(src(o0).brightness([-.2,-.1].smooth().fast(.03)).scale([1.,1.5].smooth().fast(.02)).hue([.01,.1].fast(.08).smooth()))
+.brightness(-.01)
+.kaleid(2)
+.out()

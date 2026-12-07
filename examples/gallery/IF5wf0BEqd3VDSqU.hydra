@@ -1,0 +1,3 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+noise(20,0.1).rotate(45,10).add(osc(30,0.1,1)).color(0.3,0.2,4).out(o0)
+//trabajo n.6 Hebe Kim - Milagros Lascorts.

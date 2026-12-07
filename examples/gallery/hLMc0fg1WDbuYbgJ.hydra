@@ -1,0 +1,10 @@
+
+osc(6, 0, 0.8)
+  .color(1.14, 0.6,.80)
+  .rotate(0.92, 0.3)
+  .pixelate(20)
+  .modulateKaleid(noise(Math.sin(2)))
+  .modulateRotate(noise(4))
+  .posterize(2,0.9)
+	.kaleid(Math.sin(3))
+  .out(o0)

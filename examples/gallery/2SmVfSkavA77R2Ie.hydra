@@ -1,0 +1,13 @@
+
+ 
+ // Escribe un código en una nueva línea (como "osc (). Out ()") y presiona CTRL + shift + enter
+shape(2)
+.color(3,9,()=> Math.sin(time))
+.rotate(1,1)
+.diff(o0)// 
+.kaleid()
+.saturate(1.3)
+.out()
+
+
+

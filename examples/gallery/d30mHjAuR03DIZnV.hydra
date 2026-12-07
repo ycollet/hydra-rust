@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+
+a.setBins(8)
+
+a.show()
+
+a.setSmooth(0.8)
+
+// default
+voronoi(5,0.3,0.3).out(o0)
+
+// fireflies
+voronoi(25,2,10).color(1,1,0).brightness(0.15).out(o0)

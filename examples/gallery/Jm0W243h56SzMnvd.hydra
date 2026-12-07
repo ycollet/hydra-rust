@@ -1,0 +1,21 @@
+osc(90,.1).thresh()
+.layer(osc(90,-.1).thresh(.1).rotate(({time}) => time%360/8).luma(.2))
+.diff(osc(.5,-1).rotate(1.56))
+.modulate(osc(2,.5))
+.out(o0)
+
+src(o0)
+.add(src(o0).scale(-1,1),-.25)
+.out(o1)
+
+src(o1).modulate(src(o2),[.1,.15,.2,.25,.3,.4,.5,.4,.3,.25,.2,.15].smooth(1)).out(o2)
+
+src(o2).rotate(({time}) => time%360/-8)
+  
+  
+  .out(o3)
+
+
+    render(o3)
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

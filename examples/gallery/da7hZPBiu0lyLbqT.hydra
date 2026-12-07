@@ -1,0 +1,4 @@
+// what lies beneath
+voronoi(15,0.22,2).brightness(()=>Math.random()*0.03)
+  .modulatePixelate(noise(35,0.5),25)
+  .out(o0)

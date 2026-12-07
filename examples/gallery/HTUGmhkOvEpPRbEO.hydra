@@ -1,0 +1,5 @@
+
+
+
+osc(3,-.2,30)
+  .modulate(osc(20,0.02,1).rotate(4000,()=>Math.sin(time/2000))).out()

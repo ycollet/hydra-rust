@@ -1,0 +1,71 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// ——— Setup
+s0.initCam();
+a.setBins(6);
+a.setSmooth(0.85);
+speed = 1;
+
+const safe = i => a.fft && a.fft[i] ? a.fft[i] : 0;
+src(o3)
+	.scale(() => 1.012 + safe(1) * 0.03)
+	.rotate(0, () => 0.0008 + safe(3) * 0.003);
+
+// 1) Camera → bright-area mask (the body). Keep this only in o1.
+src(s0)
+	.contrast(1.8)
+	.saturate(1.2)
+	.brightness(0.1)
+	.luma(0.38, 0.12)
+	.out(o1);
+// <- adjust on site to isolate the dancer
+// 2) Soft color field (background/energy) in o0
+
+osc(8, 0.05, 0.9)
+	.color(0.9, 0.35, 1.0)
+	.modulate(noise(1.7, 0.1), 0.25)
+	.rotate(0, 0.02)
+	.out(o0);
+// 3) Composite: paint color only where the body is, then instance (kaleid)
+// Small scroll before kaleid removes the center seam.
+
+src(o0)
+	.mult(src(o1))
+	.scrollX(0.0008)
+	.scrollY(0.0006)
+	.kaleid(6)
+	.out(o2);
+// <-- keep the silhouette
+// <-- seam fix
+// try 5 or 7 for different symmetry
+// 4) Audio-reactive aura + feedback (o3 is our trail buffer)
+
+src(o3)
+	.scale(() => 1.012 + a.fft[1] * 0.03)
+	.rotate(0, () => 0.001 + a.fft[3] * 0.003)
+	.blend(src(o2)
+		.add(osc(19, 0.1, 1)
+			.color(2, 1, 0.8)
+			.modulate(o2, 0.3)
+			.brightness(() => a.fft[4] * 0.1), 0.6)
+		.scale(() => 1 + a.fft[0] * 0.25), () => 0.5 + a.fft[0] * 0.3)
+	.out(o2);
+// mids lengthen trails
+// gentle drift + highs wiggle
+// fresh frame:
+// add glow on top
+// highs sparkle
+// bass enlarges aura
+// how much new frame joins trails
+// 5) Final: trails plus some crisp body detail
+
+src(o3)
+	.blend(o2, 0.35)
+	.contrast(0.9)
+	.brightness(-0.05)
+	.out();
+// raise for sharper body
+

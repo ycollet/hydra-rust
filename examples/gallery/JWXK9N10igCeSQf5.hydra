@@ -1,0 +1,8 @@
+
+
+
+
+osc(12.1, 0.1, () => Math.sin(time*2.1)).modulateRotate(noise(9.1, 0.51), Math.sin(time)*0.7).brightness().luma().posterize(4).saturate(10).pixelate(100,100).kaleid(1).rotate(()=>time*0.9).kaleid(2).rotate(() => -0.4*time).out(o1)
+
+src(o0).blend(src(o1).mult(o1).mult(o1).mult(o1).mult(o1), 0.1).scale(1.0 - 0.1).modulateHue(src(o1).colorama(10), 30).mult(noise(1000, 100).pixelate(1000, 1000).brightness(1.1)).contrast(1.2).scale(1.0 + 0.12).out()
+

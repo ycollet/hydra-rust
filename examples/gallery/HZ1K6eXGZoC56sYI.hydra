@@ -1,0 +1,22 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+a.setBins(4)
+a.setSmooth(0.93)
+a.setScale(6)
+a.setCutoff(0.015)
+
+a.setBins(4)
+a.setSmooth(0.9)
+a.setScale(6)
+a.setCutoff(0.01)
+osc(8, 0.03, 1.2)
+  .color(0.1, 0.8, 0.3)
+  .modulate(
+    noise(3, 0.1)
+      .rotate(0, 0.1),
+    0.2
+  )
+  .kaleid(5)
+  .scrollY(0.02)
+  .out()

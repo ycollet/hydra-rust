@@ -1,0 +1,9 @@
+
+osc(40,0.01,0.1).
+rotate(()=>Math.PI/4).
+hue(10).
+diff(osc(40,0.01,0.25).
+rotate(()=>-Math.PI/4).
+hue(5)).
+modulateRotate(noise(3,0.1)).
+out();

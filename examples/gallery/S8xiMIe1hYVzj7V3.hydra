@@ -1,0 +1,35 @@
+
+ 
+
+
+
+///bruxariadigital@gmail.com
+
+
+
+//olá, mundo.
+
+speed=.3 // intensidade
+									//sinto que estou saindo de um casulo
+                   // para algumas pessoas, viver é um manifesto de si mesmo
+
+osc(.33,3.3,5.3)//.modulateHue(-3.3,-3.3,-3.3)
+.blend(shape(3, .2,.3).mult(
+(osc(2.3,3.3,3.3).modulateRotate(osc(3.3,3.3,3.3).hue(3).shift(2))).rotate(-.003,-.00004).color(1,1,8)
+  
+  ))
+.mult(osc(.33,.33,3.3)).modulateScale(noise(3.3,3.3,3.3)).diff(osc(5.33,.3,4))
+.mult(shape(3,.3,.2)).color(1)
+
+  .out(o1)
+
+src(o0).modulateHue(src(o0).scale(1.2))
+.layer(src(o1).luma(0.3, 2e-6),.9).color(1)
+.modulateRotate(src(o1).rotate(-.003,.00004).modulate(osc(.2,.5,4))).shift(8).rotate(.003,[.00004, -.00004]).hue(5).modulateScrollX(osc(3,.5,3.))
+.modulateScale(src(o0),[.4,.9])
+
+
+//.mult(shape(3,.3,.2).scale(1.006))
+
+
+.out()

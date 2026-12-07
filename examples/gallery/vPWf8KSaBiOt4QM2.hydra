@@ -1,0 +1,116 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+setResolution(800, 800);
+
+setFunction({
+	name: 'tileRotate',
+	type: 'combineCoord',
+	inputs: [{
+			type: 'float',
+			name: 'tilesX',
+			default: 4
+		},
+		{
+			type: 'float',
+			name: 'tilesY',
+			default: 4
+		},
+		{
+			type: 'float',
+			name: 'seed',
+			default: 1
+		}
+	],
+	glsl: `
+    vec2 uv = _st * vec2(tilesX, tilesY);
+    vec2 tile = floor(uv);
+    vec2 local = fract(uv) - 0.5;
+    float angle = fract(sin(dot(tile + seed, vec2(12.9898,78.233))) * 43758.5453) * 6.283185;
+    mat2 rot = mat2(cos(angle), -sin(angle), sin(angle), cos(angle));
+    local = rot * local;
+    return (tile + local + 0.5) / vec2(tilesX, tilesY);
+  `
+})
+
+setFunction({
+	name: 'jigsawShift',
+	type: 'coord',
+	inputs: [{
+			type: 'float',
+			name: 'tilesX',
+			default: 4
+		},
+		{
+			type: 'float',
+			name: 'tilesY',
+			default: 4
+		},
+		{
+			type: 'float',
+			name: 'amplitude',
+			default: 0.2
+		},
+		{
+			type: 'float',
+			name: 'speed',
+			default: 1.0
+		}
+	],
+	glsl: `
+    vec2 st = _st;
+    vec2 tileSize = vec2(1.0 / tilesX, 1.0 / tilesY);
+    vec2 tile = floor(st * vec2(tilesX, tilesY));
+    float seedX = fract(sin(dot(tile, vec2(12.9898,78.233))) * 43758.5453);
+    float seedY = fract(sin(dot(tile, vec2(93.9898,67.345))) * 43758.5453);
+    vec2 offset = vec2(seedX, seedY) * amplitude;
+    float t = clamp(1.0 - (time * speed), 0.0, 1.0);
+    st += offset * t;
+    return st;
+  `
+});
+
+var amount = 10;
+
+var list = {
+	threshold: -.6,
+	sw: 1,
+	rate: .1,
+	deg: .5,
+	r: 0,
+	g: 1,
+	b: .5,
+	blur: .9
+};
+
+s0.initCam();
+
+function tile(amount, output) {
+	return src(s0)
+		.tileRotate(output, amount, amount, () => time / Math.pow(10, Math.PI + Math.E));
+}
+
+function pixel(amount) {
+	return src(s0)
+		.pixelate(amount, amount);
+}
+
+function beep(synth, threshold, sw, rate, deg, r, g, b) {
+	return synth.luma(threshold)
+		.invert(sw)
+		.colorama(rate)
+		.hue(deg)
+		.invert(sw)
+		.color(r, g, b);
+}
+
+function filterMosaic(output) {
+	return beep(tile(amount, output)
+			.jigsawShift(amount, amount, amount, 1 / amount)
+			.diff(pixel(amount)), list.threshold, list.sw, list.rate, list.deg, list.r, list.g, list.b)
+		.blend(output, list.blur);
+}
+
+filterMosaic(o0)
+	.out();
+
+//screencap();

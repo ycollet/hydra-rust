@@ -1,0 +1,25 @@
+s0.initScreen()
+
+shape(3, .6, .2)
+  .rotate([0, Math.PI/2, Math.PI, Math.PI * 3/2].fast(20), Math.PI * 3/2)
+  .repeat(3, 1)
+  .kaleid(2)
+    .out(o3)
+
+shape(4, .4, .2)
+  .scale(1, .5, 2)
+  .scrollY(() => time)
+    .out(o2)
+
+
+osc(4,1,1)
+  .add(osc(2, -1, 1))
+  .colorama(()=>time)
+  .saturate(.8)
+  .pixelate()
+  .scrollX(() => time)
+    .out(o1)
+
+src(o1).mask(src(o3).add(src(o2))).diff(src(s0)).out(o0)
+
+render(o0)

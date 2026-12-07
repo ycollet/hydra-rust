@@ -1,0 +1,18 @@
+await loadScript("https://unpkg.com/hydra-nodegl");
+setResolution(1600, 1600);
+s0.initCam();
+src(s0)
+	.collapseGlitchIllusion(o0)
+	.complexGlitchFX(o0)
+	.hue("st.x+st.y")
+	.posterize(20, 2)
+	.ringModulate()
+	.modulateRingModulator(o0)
+	.pixelate(window.innerWidth, window.innerHeight)
+	.jigsawPauseShift(o0, 64, 1, 1, 1, 1)
+	.chaosDistort(o0, 0, 0, 0, 1, () => Math.sin(time), 1)
+	.blend(src(o0)
+		.echo()
+		.chorus(), 1 / 10)
+	.out();
+screencap();

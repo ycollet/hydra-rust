@@ -1,0 +1,4 @@
+//hypereikon :3
+speed=0.1
+osc(40,0.2).thresh().color(3,0.6,2).saturate(0.3).rotate(Math.PI/2).kaleid(1,3).blend(src(o0).scale(1.001),0.99).kaleid(5).scale(1.06125)
+  .out()

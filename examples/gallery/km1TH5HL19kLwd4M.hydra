@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Puertas III
+// por Celeste Betancur
+// https://github.com/essteban
+osc(20,0.8,1)
+.add(noise(1,1))
+.add(voronoi(5,1.4,1.5))
+.add(gradient([1.2,3.2,17.9]))
+.add(solid(0.1,0.9,0.5))
+.add(shape(6,0.3,0.1))
+.brightness(-1)
+.out(o0)

@@ -1,0 +1,5 @@
+s0.initImage("https://i.ibb.co/87gRsRZ/dibujo.jpg")
+//s1.initVideo("https://media.giphy.com/media/Ococv1Lfa86sJAHPnx/giphy.mp4?cid=ecf05e47ye9q3mvikp8m8bhazxz5u99tgfhjopbell365fn2&rid=giphy.mp4&ct=s")
+src(s0)
+  //.mult(src(s1).scrollX(0.1,0.1).scrollY(1,-0.01).scale(5,0.1,0.1),0.075)
+  .out()

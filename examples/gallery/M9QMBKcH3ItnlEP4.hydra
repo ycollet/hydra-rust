@@ -1,0 +1,45 @@
+
+ 
+ // yo mama 2
+ // poisone444
+hush()
+
+s0.initCam()
+src(s0).out(o0)
+
+src(s0)
+  // strong base
+  .contrast(3.2)
+  .brightness(0.08)
+  .saturate(2.2)
+
+  // HARSH feedback glitch
+  .diff(
+    src(o0)
+      .scale(1.01)
+      .scroll(
+        () => Math.sin(time * 0.5) * 0.002,
+        () => Math.cos(time * 0.4) * 0.002
+      )
+  )
+
+  // MELTING distortion (camera-driven)
+  .modulateScale(
+    src(o0).scale(1.02),
+    () => Math.sin(time * 0.3) * 0.08
+  )
+
+  // color life
+  .color(
+    () => 0.6 + Math.sin(time * 1.1) * 0.4,
+    () => 0.6 + Math.sin(time * 1.5 + 2) * 0.4,
+    () => 0.6 + Math.sin(time * 2.0 + 4) * 0.4
+  )
+
+  // aggressive but not black-crushing
+  .posterize(4, 0.5)
+
+  // bring camera back so it never dies
+  .add(src(s0), 0.25)
+
+  .out()

@@ -1,0 +1,24 @@
+//Perspectiva lineal
+//@ferdoropeza
+
+A = window.innerHeight/window.innerWidth
+
+
+
+shape(1,0.011,0)
+.scroll(0,0.495)
+.mult(gradient().hue(0.5).rotate(2.4).mult(shape(4,.95).repeat(15,15).scale([.8,.8].fast(.25),0.6,1).modulateScale(gradient().g(5))).add(shape(4,.45).repeat(15,15).scale([.8,.8].fast(.25),0.6,1).color(0,1,1).modulateScale(gradient().g(5))))
+.add(shape(1,0.0001,0).scroll(0,0.995).mult(gradient().hue(0.4).mult(shape(4,.95).repeat(15,15).scale([.8,.8].fast(.25),0.6,1).modulateScale(gradient().g(-2.9,4)).add(shape(4,.45).repeat(15,15).scale([.8,.8].fast(.25),0.6,1).color(1,1,0.5).modulateScale(gradient().g(-2.9,4))))))
+.add(shape(100,0.1).scale(1,A,1).scrollY(0,-0.3).color(1,0,1).repeat(25,25))
+.modulateScale(
+    shape(100, () => Math.cos(time * 0.5), 1)
+      .scale(1.1, 0.6)
+      .r(),
+    1,
+    1,
+    () => (time * 1) % 2
+  )
+.out()
+
+
+render(o0)

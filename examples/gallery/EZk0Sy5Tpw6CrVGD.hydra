@@ -1,0 +1,8 @@
+// Holx Mundx- @tercer.mundistx////17NXV20xx//DRUNK AT SPACE2.1/////
+// Holx Mundx- @tercer.mundistx////17NXV20xx//DRUNK AT SPACE2.1/////
+// Holx Mundx- @tercer.mundistx////17NXV20xx//DRUNK AT SPACE2.1/////
+// Holx Mundx- @tercer.mundistx////17NXV20xx//DRUNK AT SPACE2.1/////
+speed = -0.475;
+noise(6, 0.791).shift(() => Math.random() * 0.10)
+.modulatePixelate(osc(2.43, 0.09).color(7.718, 11.863, 7.493)).add(shape(56.273, 0.1).repeat(1).diff(src(o0).scrollX(0, ({time}) => Math.sin(time * 0.002) * 0.019).kaleid().color(-6.442, -1.742,).kaleid().scale(1.591)))
+	.out(o0);

@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// audio reactive experimentation
+// @xquared-design
+a.setBins(8)
+a.show()
+s0.initCam() // initialize a webcam in source buffer s0
+src(s0).mult(shape(12,a.fft[6],1)).out(o0)
+osc(21, 0, () => (a.fft[1,2,3,4,5,6]*5+0.1)).kaleid([13,11,9,7,5,3]).rotate(Math.round(a.fft[6]),1).kaleid([5,7,3]).posterize(4).out(o1)
+voronoi([10,30,25,5]).blend(o2).rotate(a.fft[4]).scrollX([14,0.5,1.5,0.75,0.25]).scrollY([12,0.23,1.75]).out(o2)
+
+src(o0).blend(o1,0.5).modulate(src(o2).pixelate([125,250,100],[100,200,80])).out(o3)
+render()
+
+

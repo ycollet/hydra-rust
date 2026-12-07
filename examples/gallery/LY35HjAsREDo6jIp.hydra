@@ -1,0 +1,47 @@
+(async() => {
+    // "egg of the phoenix"
+// Alexandre Rangel
+// www.alexandrerangel.art.br/hydra.html
+speed = 2
+shape(120, 0.15, 0.5)
+	.color(0, 2, 3)
+	.diff(
+		shape(240, 0.5, 1)
+			.scrollX(0.15)
+			.rotate(() => time / 20)
+			.color(1, 0, 0.75)
+	)
+	.diff(
+		shape(99, 0.8, 0.002)
+			.scrollX(0.3)
+			.rotate(() => time / 50)
+			.color(1, 1, 0.75)
+	)
+	.diff(
+		shape(99, 0.5, 0.002)
+			.scrollX(0.15)
+			.rotate(() => time / 30)
+			.color(1, 0, 0.75)
+	)
+	.diff(
+		shape(99, 0.2, 0.002)
+			.scrollX(0.5)
+			.rotate(() => time / 80)
+			.color(1, 0, 0.75)
+	)
+	.diff(
+		shape(99, 0.1, 0.002)
+			.scrollX(0.25)
+			.rotate(() => time / 50)
+			.color(1, 0, 0.75)
+	)
+	.modulateScale(
+		shape(1, 0.5, 0)
+			.scrollX(0.05)
+			.rotate(() => time / 10),
+		() => Math.sin(time / 3) * 0.2 + 0.2
+	)
+	.scale(1.6, 0.21, 1)
+	.out()
+
+})().catch(err=>log(err.message,"log-error"))

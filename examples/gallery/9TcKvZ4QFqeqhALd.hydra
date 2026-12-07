@@ -1,0 +1,51 @@
+//by @cy2
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-outputs.js")
+
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-arithmetics.js")
+
+
+await loadScript("https://unpkg.com/hydra-nodegl")
+o0.setLinear()
+setFunction({
+  name: 'uvoronoi',
+  type: 'src',
+  inputs: [
+    {
+      type: 'float',
+      name: 'speed',
+      default: 1,
+    }
+  ],
+  glsl:
+` vec2 x=_st*20.0; x=x*0.5+5.0; vec2 n = floor( x );vec2 f = fract( x );vec3 m = vec3( 8.0 );  for( int j=-1; j<=1; j++ ) for( int i=-1; i<=1; i++ )  {vec2  g = vec2( float(i), float(j) ); vec2  o = 5.0*fract(sin( n + g )*vec2(9,9)*mat2(vec2(sin(time*0.0001*speed)*9.0),vec2(cos(time*0.001*speed)))); vec2  r = g - f + (0.5+0.5*sin(time*0.01+6.2831*o));float d = dot( r, r );if( d<m.x ){  m = vec3( d, o );} }  return vec4(1.0-vec3( sqrt(m.x)*1.0+( m.y+m.z)*0.1)*0.5,1);`
+})
+//
+src(o0).modulate(uvoronoi(1).color(40,40,40).add(solid(1)).sin(),0.002).hue(0.015).layer(huecircle ().scrollX(0.2).hue("time*1.0").mask(shape(2,0.01)).scrollX(0,0.4)).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

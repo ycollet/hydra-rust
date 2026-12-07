@@ -1,0 +1,35 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// Visual 1: Voronoi con rotación lenta
+visual_1 = () =>
+  voronoi(20, 0.3, 2)
+    .rotate(() => time * 0.1)
+
+// Visual 2: Ruido que se desplaza horizontalmente y se pixeliza
+visual_2 = () =>
+  noise(50, 0.4)
+    .scrollX(() => time * 0.2)
+    .pixelate(10, 10)
+
+// Visual 3: Forma animada que escala con un oscilador de máscara
+visual_3 = () =>
+  shape(6, 0.4)
+    .scale(() => 1 + 0.3 * Math.sin(time * 2))
+    .mask(osc(40, 0.5, 1))
+visual_4 = () =>
+  gradient(3)
+    .scrollY(() => time * 0.15)
+    .add(noise(80, 0.6))
+
+visual_1().out(o0)
+visual_2().out(o1)
+
+src(o0).mult(src(o1)).out(o2)
+
+visual_4()
+  .scrollX(() => time * 0.1)
+  .add(src(o2))
+  .out(o3)
+
+render()

@@ -1,0 +1,88 @@
+
+ 
+A = ()=>height/width
+B = height/width
+function rn(x=1) {return Math.random()*x;}// gives a random number between 0 and 1
+function btw(x, y) {return rn() * (y - x) + x;}; // gives a random number between x and y
+function intgr(x, y) {x = Math.ceil(x);y = Math.floor(y);return Math.floor(rn() * (y - x + 1)) + x;}; // gives a randon integer between x and y
+function bi(x=.5) {return rn()>x?1:-1}; // gives 1 or -1, to change the polarity of a parameter
+function dbl(x=.5) {return rn()>x?1:2}; // gives 1 or 2, to duplicate a value
+function hlf(x=.5) {return rn()>x?1:.5}; // gives 1 or .5, to half a value
+function bl(x=.5) {return rn()>x?1:2}; // gives 1 or 0, to negate a value
+
+R=()=>gradient().r().repeatX(2).invert().kaleid(4).rotate(Math.PI/4)
+N=()=>osc(6,0,1.5).brightness(-0.5).modulate(noise(16,0.1).sub(gradient()),1)
+M=3
+AR1 = [2,3,1,4,5];
+R12 = AR1[Math.floor(random() * AR1.length)]
+R13 = AR1[Math.floor(random() * AR1.length)]
+
+const R6 = Math.floor(random()*(0.15-0.35)+1)
+const R7 = Math.floor(random()*(0.15-0.35)+1)
+const R8 = Math.floor(random()*(0.25-0.5)+1)
+
+let scan = () => shape(4,0.25)
+.pixelate()
+	.mask(shape(4, 0.25)
+          .thresh(.6)
+		.scrollY(0.0025)
+		.scrollX(0.025)
+		)
+src(o0)
+.modulate(
+  gradient().modulatePixelate(shape(4,1,0).pixelate(1,1),1,3).brightness(-.5),0)
+.thresh()
+.diff(scan().rotate(0,1).pixelate(100,100).kaleid(R12).diff(scan().pixelate(100,100).kaleid(R13)))
+.modulate(gradient().posterize(2,1).brightness(R6).rotate(0,.5),-.0125)
+.pixelate(250,250)
+.diff(src(o0).scale(1.01).mask(shape(6.132, 3.34).scale(1,A,1).scroll(bl()/width,bl()/height)
+.pixelate(width/2,height/2)
+.saturate(btw(1.5,2.5))
+.hue(-btw(.01,.025))
+                               .modulate(
+  N().pixelate(M,M).mult(
+    R().repeat(M,M).modulate(
+      N().pixelate(M,M).mult(
+        R().repeat(M,M).modulate(
+         N().pixelate(M,M).mult(
+           R().repeat(M,M)))))),.1)
+.scale(1,9/16)
+			.scale(random(0.341,0.555),0.78)
+			.scrollX(0.092).invert()).modulate(gradient().posterize(2,1).brightness(-R7).rotate(0,.5),-.0125))
+       .modulate(osc(6,0,1.5).pixelate(8).brightness(random(-0.5,0.5))
+          .modulate(noise().sub(gradient()),0.1).pixelate(1,1),0.01)
+.scroll(bl()/width,bl()/height)
+.pixelate(width/2,height/2)
+.out()
+
+
+render(o0)
+
+speed=0.5
+
+function random(min, max) {
+	let rand = Math.random();
+	if (typeof min === "undefined") {
+		return rand;
+	} else if (typeof max === "undefined") {
+		if (min instanceof Array) {
+			return min[Math.floor(rand * min.length)];
+		} else {
+			return rand * min;
+		}
+	} else {
+		if (min > max) {
+			const tmp = min;
+			min = max;
+			max = tmp;
+		}
+
+		return rand * (max - min) + min;
+	}
+}
+
+function map(current, in_min, in_max, out_min, out_max) {
+	return (
+		((current - in_min) * (out_max - out_min)) / (in_max - in_min) + out_min
+	);
+}

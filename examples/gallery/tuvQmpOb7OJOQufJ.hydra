@@ -1,0 +1,44 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+//s0.initCam()
+//s1.initScreen()
+src(s1)
+.modulateScale(noise(3,0.1),0.2)
+.rotate(0.5,0.5)
+.modulateKaleid(osc(55,0.1,0.1)
+.blend(src(s0), 0.2)
+.modulate(s0),0.05)
+.colorama(3)
+.out(o0)
+
+src(s1)
+.modulateRepeat(voronoi(3,1,0.9)      
+.modulateScale(osc(5,9,7)
+               .scale(1,1)
+.rotate(9,7))
+                .layer(src(s1)
+                       .kaleid(5)
+                       .thresh())
+                .contrast()
+               .rotate(0.5,0.3))
+.colorama(1)
+.blend(src(s0),6)
+.diff(src(s0)
+      .pixelate(90,70)
+      .colorama(2)
+      .invert()
+.modulate(s1),0.1)
+                .out(o1)
+render(o1)
+
+
+
+
+
+
+
+
+
+

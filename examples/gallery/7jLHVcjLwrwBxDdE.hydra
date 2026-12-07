@@ -1,0 +1,60 @@
+
+
+s0.initCam()
+
+a.setBins(6)
+a.show()
+
+update = () => {
+  b1 = a.fft[0]
+b2 = a.fft[1]
+b3 = a.fft[2]
+b4 = a.fft[3]
+b5 = a.fft[4]
+b6 = a.fft[5]
+a.setCutoff(4)
+a.setScale(2)
+a.setSmooth(0.0)
+
+//figura 
+  noise(50).kaleid(20*b1+1).modulate(osc(30,1,1))
+  
+.out(o0)
+//fondo
+  //solid(0).add(noise(30).blend(osc(30*b1,5,1).invert())).scrollX(5).modulateScale(noise(50)).out(o1)
+render(o3)
+
+noise(10*cc[8]).modulateKaleid(noise(30*b2)).repeat(cc[8],cc[9]).out(o3)
+}
+
+
+
+
+
+// register WebMIDI
+navigator.requestMIDIAccess()
+    .then(onMIDISuccess, onMIDIFailure);
+
+function onMIDISuccess(midiAccess) {
+    console.log(midiAccess);
+    var inputs = midiAccess.inputs;
+    var outputs = midiAccess.outputs;
+    for (var input of midiAccess.inputs.values()){
+        input.onmidimessage = getMIDIMessage;
+    }
+}
+
+function onMIDIFailure() {
+    console.log('Could not access your MIDI devices.');
+}
+
+//create an array to hold our cc values and init to a normalized value
+var cc=Array(128).fill(0.5)
+
+getMIDIMessage = function(midiMessage) {
+    var arr = midiMessage.data    
+    var index = arr[1]
+    //console.log('Midi received on cc#' + index + ' value:' + arr[2])    // uncomment to monitor incoming Midi
+    var val = (arr[2]+1)/128.0  // normalize CC values to 0.0 - 1.0
+    cc[index]=val
+}

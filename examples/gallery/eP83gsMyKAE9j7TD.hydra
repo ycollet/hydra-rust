@@ -1,0 +1,36 @@
+//gianlucamarta.net
+
+
+
+p5 = new P5() 
+
+let t =0
+t++
+
+p5.noStroke()
+
+
+p5.draw = () => {
+p5.fill(0, 0, p5.random(255))
+p5.rect(p5.random(width), p5.random(height), p5.random(1, 100), p5.random(1, 100))
+
+p5.fill(0, p5.random(255), p5.random(255))
+p5.rect(p5.random(width), p5.random(height), p5.random(1, 100), p5.random(1, 100))
+
+p5.fill(0, p5.random(255), 0)
+p5.rect(p5.random(width), p5.random(height), p5.random(1, 100), p5.random(1, 100))
+ 
+  p5.fill(p5.random(255), 0, 0)
+p5.rect(p5.mouseX, p5.mouseY, p5.random(1, 100), p5.random(1, 100))
+}
+
+s0.init({src: p5.canvas})
+a.setBins(1)
+// render the canvas
+src(s0)
+  .modulateScale(noise(2.0, 2.9) 
+  	.scale(0.5), ()=>a.fft[0], 1)
+.mult(s0, ()=>a.fft[0])
+//.brightness(0.25)
+//.invert()
+  .out()

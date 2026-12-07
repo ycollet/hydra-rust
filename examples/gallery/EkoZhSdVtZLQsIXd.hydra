@@ -1,0 +1,9 @@
+s0.initCam(0)
+s1.initImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRG1LE6WbFnLxTDSeyIRjnYn1-lqrqHfQ_KIQ&usqp=CAU")
+s2.initVideo("https://media.giphy.com/media/Rm3cJx7OmvFWld8bM0/giphy.mp4")
+src(s0).rotate(0.3,0.5)
+//.luma(0.9)
+.blend(src(s1).scrollX(0.3,0.5),0.5)
+.diff(src(s2))
+
+.out(o0)

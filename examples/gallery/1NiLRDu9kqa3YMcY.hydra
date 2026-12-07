@@ -1,0 +1,28 @@
+//GUADALUPE SANDOVAL
+// o0
+voronoi(5, 1, 1.2)
+.colorama(() => Math.sin(time/50))
+  .modulate(noise(50).kaleid(90).scale(()=>Math.sin(time/5)*5))
+       .modulateRepeat(noise(10), 6, 6, 0.3, 0.3)
+        //.scale(()=>Math.sin(time/5)*50))
+.scale(10)
+  .out(o0)
+
+//o1
+osc(15)
+.scrollY(0.5,0)
+.colorama(() => Math.cos(time/85))
+.rotate(65)
+.scale(3)
+.pixelate(3)
+.modulateScrollY(osc(20).pixelate(35),0.2,0)
+//.mult(shape(5).scale(()=>Math.cos(time/50)*100))
+.modulateRepeat(noise([5,15,35].smooth().fast(0.3)).scale(5))
+//recorte
+.mult(shape(100,.9,.01).scale(1,.6,1))
+.out(o1)
+
+
+
+speed = 0.7
+render(o1)

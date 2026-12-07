@@ -1,0 +1,19 @@
+noise(12, 0.25)
+	.thresh(0.738)
+	.invert()
+	.contrast(3.6)
+	.color(0.7, 0.6, 0.8)
+	.out(o0);
+src(o0)
+	.modulate(noise(2, 0.4), 0.2)
+	.modulate(osc(3, 0.1, 1)
+		.rotate(36), 0.2)
+	.out(o0);
+src(o0)
+	.add(noise(30, 0.4)
+		.thresh(0.9)
+		.color(1.1, 1.61, 1.8), 0.1)
+	.out(o0);
+src(o0)
+	.scale(() => 1.39 + 0.08 * Math.sin(time / 0.4))
+	.out(o0);

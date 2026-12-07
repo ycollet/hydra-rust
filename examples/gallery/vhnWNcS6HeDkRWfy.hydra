@@ -1,0 +1,30 @@
+//Instagram:  @julian_viru_
+// Name: Extreme Crazy
+
+
+
+
+
+setResolution (1000,1000)
+
+
+shape(4)
+.repeat (7,14)
+.color(4,1,7,1)
+.kaleid(5)
+.rotate ( () => time%180 )
+.scale( ()=>Math.sin(time/5)*0.5 )
+.mask(osc(3,1,4),3,0.5)
+.blend(
+  shape(3).color (1,7,1,4)
+  .kaleid(5)
+  .rotate ( () => time%180 )
+  .scale(0.7,1)
+  .mask(voronoi(7,5,0.1)
+        .kaleid(8))
+  .mask(gradient(1,2,4)))
+.colorama (2,1,5,1)
+.invert([5,0].fast(1))
+.scale( ()=>Math.sin(time/5)*0.9 )
+
+.out(o0)

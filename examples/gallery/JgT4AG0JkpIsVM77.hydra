@@ -1,0 +1,17 @@
+
+//-azertype
+//aka-qwertype
+//2022
+//ig: azertype_
+speed= 0.09
+
+shape(3, 0.2).colorama(0.01)
+	.repeat(10, 40)
+	.scrollX(0.55, 0.3, 10)
+.scrollY(0.5, 1, 10)
+	.scale(({ time }) => Math.sin(time / 1))
+	.saturate(100)
+	.blend(o0, 0.9)
+ .blend(o0,0.8).modulateScale(noise(1,2,100))
+
+	.out()

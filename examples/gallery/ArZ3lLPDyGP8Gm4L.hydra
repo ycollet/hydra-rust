@@ -1,0 +1,2 @@
+s0.initImage('https://i.ibb.co/vBHSN1H/Michel-Foucault.jpg')
+src(s0).scrollX(0,0.4).kaleid(5).invert(2).scale(0.5).add(shape().scrollY(0,-0.1)).out(o0)

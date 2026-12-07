@@ -1,0 +1,27 @@
+(async() => {
+    //Example of antlia-interact
+//Learn more at: https://github.com/ritchse/hydra-antlia/blob/master/doc/antlia-interact.md
+//Ritchse
+
+await loadScript('https://hydra-antlia-2-0.glitch.me/antlia-interact.js')
+
+initKeyControl()
+
+key.x = 0; key.y = 0;
+osc(40)
+	.rotate(()=>key.x)
+	.diff(
+  		shape(16,.04,.2).followMouse()
+  		.modulate(o0).add(o0,()=>click))
+	.color(()=>1+mouseY(),1,()=>1-mouseX())
+	.modulateScrollY(o0,()=>key.y)
+	.out(o0)
+
+//Explore, moving the mouse, clicking and using the arrow keys will change the script.
+//I recommend doing Ctrl+Shift+H to hide the code and then start playing with it.
+
+render(o0)
+
+setResolution(innerWidth/2,innerHeight/2)
+
+})().catch(err=>log(err.message,"log-error"))

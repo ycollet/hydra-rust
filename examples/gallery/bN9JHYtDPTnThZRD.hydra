@@ -1,0 +1,4 @@
+//Utiliza distintos tipos de blend para crear diferentes cisualizaciones.
+//Use different blend types to create different visualizations.
+osc(20,0.5,5).diff(voronoi(100,0.3,1.5)).mask(gradient(12,3,12)).out()
+                                                

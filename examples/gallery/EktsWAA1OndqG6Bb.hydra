@@ -1,0 +1,28 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+voronoi(20, 1, 8)
+  .colorama(() => Math.sin(time * 0.2) * 0.8)
+  .modulate(
+    osc(40, 0.02, 2)
+      .kaleid(9)
+      .rotate(() => time * 0.15),
+    0.25
+  )
+  .modulateScale(
+    noise(4)
+      .rotate(() => time * 0.1),
+    0.4
+  )
+  .scale(() => 1 + 0.15 * Math.sin(time * 0.5))
+  .rotate(() => time * 0.03)
+  .saturate(2)
+  .contrast(1.5)
+  .out(o0)
+
+src(o0)
+  .blend(src(o0).scale(1.02).rotate(0.01), 0.8)
+  .colorama(0.01)
+  .out(o1)
+
+render(o1)

@@ -1,0 +1,38 @@
+
+ 
+// plotting oscillation functions from https://ffd8.github.io/oscillation-sandbox/ by Ted Davis
+
+// add math functions to global object
+Object.getOwnPropertyNames( Math ).forEach((key) => {
+  window[key] = Math[key]
+})
+
+// types of graphs
+circle = () => cos(time)*0.4;
+linear = () => -time*0.1
+
+// collection
+ellipse = () => sin(time)*0.4
+infinity = () => sin(time*2)*.25
+depthIllusion = () => sin(time)*.25 + sin(time*5)*.1
+
+// utility functions for plotting
+plot = (f, type, radius = 0.04) => shape(100,radius).scrollY(f).scrollX(type).mult(osc(4, 0.1, 1.9)).luma(0.1)
+
+compositePlot = (f) => 
+plot(f, circle).layer(plot(f, linear).color(0, 0, 1).repeat())
+
+src(o0)
+    .blend(solid(1, 0.8, 1), 0.002)
+	.layer(compositePlot(depthIllusion))
+    .out()
+
+render(o0)
+
+
+
+
+
+
+
+

@@ -1,0 +1,25 @@
+pat = () =>
+  osc(12,0.05,1)
+    .rotate( ({time}) => time*0.1 )
+    .kaleid(6)
+    .modulate(osc(3,0.2).rotate( ({time}) => time*0.05 ),0.3)
+    .color(1,0.6+0.2*Math.sin(time*0.3),0.8+0.2*Math.cos(time*0.2))
+    .saturate(1.2)
+    .contrast(1.4)
+
+solid()
+  .layer(
+    pat()
+      .mult(gradient(1).kaleid(8).color(1,0.9,0.7))
+      .add(noise(2,0.15)
+        .color(1,0.7,0.9)
+        .mask(shape(6,0.4+0.1*Math.sin(time*0.5)))
+      )
+  )
+  .blend(src(o0).scale(0.98).rotate(0.002),0.25)
+  .out()
+
+speed = 0.6
+
+
+

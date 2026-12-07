@@ -1,0 +1,43 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// @_ojack_
+a = new Audio();
+// --- Base Layer (Your original oscillator) ---
+osc(() => 850 + a.fft[0] * 2, 0.11, 90)
+	.rotate(90, () => a.fft[0] * 100)
+	.kaleid(0.13)
+	.color(.9, 1.333, 0.601)
+	.modulate(
+		osc(() => 500000 + a.fft[2] * 50, 0.005)
+		.kaleid(0.03)
+		.scale(0.5)
+		.rotate(0.453),
+		() => 0.4241 + a.volume * 0.001
+	)
+
+	// --- NEW Layer 1: Voronoi Cells ---
+	// We use .layer() to overlay this on top.
+	// It's semi-transparent and reacts to mids.
+	.layer(
+		voronoi(() => 0.9 + a.fft[2] * 0.01, 1) // Mids control cell density
+		.color(1.9, 0.042, 5) // Give it a new color (magenta/pink)
+		.rotate(() => time * 0.01) // Slow constant rotation
+		.luma(0.34413) // Make it 30% opaque
+	)
+
+	// --- NEW Layer 2: Shapes ---
+	// We use .diff() to "subtract" this layer, creating cutouts.
+	// It reacts to treble and overall volume.
+	.diff(
+		shape(() => 1 + Math.floor(a.fft[4] * 4), 300) // Treble changes number of sides
+		.scale(() => 2 + a.volume * 14442) // Volume controls size
+		.rotate(() => time * 0.05) // Counter-rotation
+		.scrollX(() => mouse.y * 0.001) // NEW: Mouse Y moves the shapes
+	)
+
+	// --- Final Feedback Loop (Your original effects) ---
+	// All three layers above are now fed into the loop.
+	.rotate(0.722, 0.165)
+	.modulate(o0, () => mouse.y * 0.000009) // Mouse X still smears
+	.scale(() => 4.0019 + a.fft[3] * 0.45) // Bass still pulses the zoom
+	.out(o0);

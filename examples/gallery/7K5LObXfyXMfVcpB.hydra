@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s1.initImage("https://media0.giphy.com/media/QmeB1Hr5fz7a0/giphy.gif?cid=ecf05e47trgrzqclsv6el7gixnuh8rl4bmzyxvoom2i3bge5&rid=giphy.gif&ct=g")
+osc (3, 0.9, 0)
+  .kaleid(20)
+.mask(s1)
+  .out()

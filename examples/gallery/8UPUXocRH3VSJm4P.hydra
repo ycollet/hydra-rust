@@ -1,0 +1,8 @@
+
+
+osc(13,0,1)
+  .color (21,31)
+  .modulate(osc(21,0.31,0))
+  .modulateScale(osc(2310))
+  .modulateKaleid(osc(21),0.12,10)
+  .out()

@@ -1,0 +1,19 @@
+
+ 
+//@vaglib
+
+noise(01,0)
+.mult(voronoi(90,5,3).mask(shape(100)))
+.thresh(1,0)
+.contrast(3)
+.mult (noise(-50000,0.1,5))
+.modulateScale(o0)
+.modulateScale(o0,0.1)
+
+.modulateScale(noise(3,0.1,5000))
+.invert(-10)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.out(o0)

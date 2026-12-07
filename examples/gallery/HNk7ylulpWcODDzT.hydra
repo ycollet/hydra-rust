@@ -1,0 +1,11 @@
+(async() => {
+    s0.initCam()
+src(s0).out()
+//shape(3, () => a.fft[0]).out()
+src(s0).kaleid(2).colorama(0.9).out()
+
+a.show()
+a.setBins(6)
+a.setSmooth(0.9)
+a.setCutoff(1)
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,34 @@
+osc().
+modulateScale(
+	o3
+).
+shift(7,.3,.5).pixelate(500,500).
+
+diff(
+  shape(3,({time})=>.5*Math.abs(Math.sin(.11*time))).rotate(2,-1)
+
+  .diff(
+shape(3,({time})=>.25*Math.abs(Math.sin(.36*time))).rotate(2,1)
+  )
+
+).
+
+out(o0)
+
+//**//
+
+shape().
+	modulateScale(
+		o0
+).
+
+out(o1)
+
+noise().
+	modulateScale(
+		osc(10, [-10,-1,-0.1,0,0.1,1], 0)
+).
+
+out(o3)
+
+render(o0)

@@ -1,0 +1,14 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initScreen("https://vimeo.com/495390502")
+osc(60,0.1,1.5)
+  .layer(gradient().r())
+  .modulatePixelate(noise(25,0.5),100)
+  .modulate(noise(3),0.005).blend(shape(4),0.01)
+  .modulate(src(s0),3)
+  .sub(osc(2).color(1,0,0.2))
+  .out(o0)
+
+

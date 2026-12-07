@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// mi caquita aguada
+// by nael ledesma guzman
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+voronoi(50,1).add(osc(12,5.8))
+  .out()

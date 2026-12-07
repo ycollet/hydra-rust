@@ -1,0 +1,4 @@
+//Emiliano Sobrino, estudiante
+osc(10,0.8,5)
+.blend(noise(100)).diff(shape(6, 1))
+.repeat(10).rotate(0,0.5).kaleid(5).rotate(0,0.1).kaleid(5).out()

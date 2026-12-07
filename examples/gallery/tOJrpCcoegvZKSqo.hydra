@@ -1,0 +1,14 @@
+// cada foto en su propia fuente, con su link completo
+s0.initImage("https://raw.githubusercontent.com/saralunarm-cpu/hydra-fotos-videos/main/social/mano.jpg")
+s1.initImage("https://raw.githubusercontent.com/saralunarm-cpu/hydra-fotos-videos/main/social/multitud.jpg")
+s2.initImage("https://raw.githubusercontent.com/saralunarm-cpu/hydra-fotos-videos/main/social/retrato-antiguo.jpg")
+
+// velocidad: fotos por segundo, súbela para que pasen más rápido (edita)
+const velocidad = 1
+
+// código patrón: elige la foto según el tiempo (cópialo igual)
+const paso = () => Math.floor(time * velocidad) % 3
+src(s0)
+  .blend(src(s1), () => paso() == 1 ? 1 : 0)
+  .blend(src(s2), () => paso() == 2 ? 1 : 0)
+  .out()

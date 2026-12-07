@@ -1,0 +1,7 @@
+(async() => {
+    osc(10, 0.1, 0.5)
+  .hue(({time}) => Math.tan(time * 0.1))
+  .kaleid(({time}) => Math.tan(time * 0.05))
+.add(shape(3, 0.1, 0)).colorama()
+  .out()
+})().catch(err=>log(err.message,"log-error"))

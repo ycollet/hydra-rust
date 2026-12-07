@@ -1,0 +1,5 @@
+a.show()
+a.setBins(4)
+osc(10, 0.1, 0.8)
+  .modulate( noise(3),() => a.fft[0] * 2)
+  .out()

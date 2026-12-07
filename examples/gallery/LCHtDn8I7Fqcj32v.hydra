@@ -1,0 +1,11 @@
+ // Play this with moving video as the screen capture. 
+// It has this glitchy, techno-organic/stop-motion sort of effect.
+// Could prolly also be adapted to use a webcam feed.
+// Lunarsight (http://www.soundcloud.com/AMUC)
+
+s0.initScreen()
+noise(111,-0.1,111113)
+.modulate (src(s0),1)
+.out()
+
+

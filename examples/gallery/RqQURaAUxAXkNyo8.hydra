@@ -1,0 +1,79 @@
+
+
+solid()
+
+//primercirculo
+.diff(shape(50,0.6,[0.45,0.55].ease("easeInOutCubic")).scale(1,0.6,1).hue()
+     .scrollY([0,0.03,-0.03].ease("easeInOutCubic"))
+     
+     )
+.modulate(o3)
+//kaleido
+.diff(shape(50,0.6,[0.35,0.5].ease("easeInOutCubic")).scale(0.7,0.6,1).mask(osc(30,0.2).scale(1,0.4,4).kaleid(2)))
+.diff(o2)
+
+.diff(shape(50,0.7,0.2).scale(1,0.6,1).diff(o1))
+.diff(o1)
+.out()
+
+
+solid(6)
+.blend(osc(1.4,0.1,20).modulatePixelate(noise(3).scrollY(1,2).pixelate(20,10),504,2))
+.modulate(o0)
+
+.out(o1)
+
+//flecha
+shape(3,0.16,0.4)
+.scale(1,[0.3,0.1].ease("easeInOuCubic"),1)
+//.repeat([10,1])
+.scrollY(0.2,-1)
+.scrollX(0)
+.rotate(2.4)
+//segundo flecha
+.diff(shape(3,0.16,0.4)
+.scale(1,[0.02,0.07].ease("easeInCubic"),1)
+//.repeat([10,1])
+.scrollY(0.2,-0.4)
+      .scrollX(0.2)
+.rotate(2.4))
+//tercero flecha
+.diff(shape(3,0.16,0.4)
+.scale(1,[0.02,0.07].ease("easeInCubic"),1)
+//.repeat([10,1])
+.scrollY(0.2,-2)
+      .scrollX([-0.2,-0.3].ease("easeOutBounce"))
+.rotate(2.4))
+
+//cuarta flecha
+.diff(shape(3,0.15,0.4)
+.scale(1,[0.02,0.01].ease("easeInCubic"),0.6)
+//.repeat([10,1])
+.scrollY(0.2,2)
+      .scrollX([-0.5].ease("easeOutBounce"))
+.rotate(2.4))
+
+
+
+
+.out(o2)
+
+
+
+solid()
+
+//noise de fondo
+.diff(shape(50,0.4,0.7).scale(1,0.6,1).hue()
+     .scrollY([0,0.03,-0.4].ease("easeInOutCubic"))
+      .modulate(osc(60).scrollX(0.8).diff(o3,() => mouse.x *1).modulate(noise(5)).modulate(o3))
+     
+     )
+
+.add(shape(4).scale(0.4,0.6,1).repeat(30,30).modulateScale(noise(4)))
+
+.out(o3)
+
+
+render(o0)
+//.modulate(o0, () => mouse.x *0.0002 )
+//.diff(shape(3).modulate(noise(3)))	

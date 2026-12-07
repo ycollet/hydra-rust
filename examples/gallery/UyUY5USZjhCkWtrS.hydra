@@ -1,0 +1,5 @@
+// by fantosh flak
+// insta : @fantosh_flak
+
+
+osc(14, 0.07, 1.8).color(1.07,0, -1.1).rotate(0.30, 0.1).pixelate(11,11).modulate(noise(16.5), () => 0.05 * Math.sin(0.08 * time)).out(o0)

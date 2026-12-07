@@ -1,0 +1,4 @@
+gradient()
+	.hue(()=>mouse.x/3000)
+	.scale(1,1,()=>mouse.y/1000)
+	.out()

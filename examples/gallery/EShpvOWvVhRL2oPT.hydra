@@ -1,0 +1,7 @@
+visual_1 = () => osc(6,8,97).add(voronoi(4,234,5))
+visual_2 = () => noise(3,89)
+
+visual_1().out()
+visual_2().out()
+
+render()

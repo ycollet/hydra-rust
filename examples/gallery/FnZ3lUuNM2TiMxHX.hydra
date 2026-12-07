@@ -1,0 +1,23 @@
+
+s0.initCam(0)
+
+src(o0)
+.blend(s0,0.31)
+ .saturate(1.4)
+ .scale(1.01)
+ .color(1.01,1.01,1.01)
+ .hue(0.04)
+ .modulateHue(src(o1).hue(.9).posterize(-0.1).contrast(.7),2)
+  .layer(src(o1)
+         .luma()
+         .mult(gradient(1)
+               .saturate(.9)))
+  .out(o0)
+
+noise(2,2)
+  .rotate(2,.5)
+  .layer(src(o0)
+  .scrollX(.002))
+  .out(o1)
+
+render(o0)

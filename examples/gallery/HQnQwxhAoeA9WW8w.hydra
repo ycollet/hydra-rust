@@ -1,0 +1,13 @@
+
+ 
+//cempasuchil
+tagetes= () => shape(10,0.5,0.4).rotate(1,-5).mask(noise(20,[0.5,0.5,0.5]))
+  .color(1,0.5,0)
+  .modulateRotate(osc(1,0).kaleid(50).scale(0.5),15,0).scale(() => a.fft[0]*2)
+ .out()
+
+
+
+tagetes()
+
+hush()

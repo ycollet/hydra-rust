@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+JEBK
+
+solid(0, 0, 0).layer(osc(50,0.2).modulate(osc(3, 1).rotate(1))).color(2,0,9).add(solid(0,5,2).layer(osc(30,0.5,200).scale(0.2).kaleid(100).mask(shape(3,0.1,0.1).scrollX(() => Math.sin(time * 0.8) * 0.4).scrollY(() => Math.cos(time * 1.2) * 0.4)))).out()
+                                                                                                                                           
+
+

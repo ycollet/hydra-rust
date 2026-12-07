@@ -1,0 +1,13 @@
+//Amethyst Cavern
+//ඞP
+solid(0,0,0).diff(shape().color(2,0,3))
+  .blend(shape().color(1,1,1)
+       .scale(.6))
+  .rotate(0.5)
+  .scrollX(0.3)
+  .kaleid(2)
+  .repeat(10,10)
+  .blend(src(o0).scale(0.95).modulateRotate(voronoi()))
+  .modulateRotate(osc(1,0.1))
+  .modulateScale(osc(3,0.1))
+  .out()

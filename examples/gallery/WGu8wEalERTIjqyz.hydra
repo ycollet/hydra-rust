@@ -1,0 +1,4 @@
+p1=new P5()
+speed=p1.frameCount/5
+fps=p1.millis()
+shape([3,7].smooth(),[0,1].ease('sin'),[1,0].ease('easeInOut')).diff(shape([3,7].smooth(),[1,0].ease('sin'),[0,1].ease('easeInOut'))).repeat(()=>Math.sin(time),()=>Math.cos(time)).scroll(()=>Math.cos(time),()=>Math.sin(time)).rotate(Math.tan(time)).scale(()=>Math.tan(time)).diff(voronoi([1,5].smooth().offset(),2).repeat(()=>Math.sin(time),()=>Math.cos(time)).scale(()=>Math.tan(time))).invert().diff(osc(10,0.125).diff(gradient(1)).diff(solid([0,0,0,0,1,1,1,1].smooth(),[0,0,1,1,0,0,1,1].smooth(),[0,1,0,1,0,1,0,1].smooth())).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).kaleid([3,7].smooth()).scale(()=>Math.tan(time))).diff(shape([3,7].smooth(),[0,1].smooth(),[1,0].smooth()).repeat(()=>Math.cos(time),()=>Math.sin(time))).diff(shape([3,7].smooth(),[1,0].smooth(),[0,1].smooth()).repeat(()=>Math.sin(time),()=>Math.cos(time))).contrast([1,2].smooth()).out()

@@ -1,0 +1,5 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+ noise(3, 0.6).rotate(0.4).repeat(4.4).out()

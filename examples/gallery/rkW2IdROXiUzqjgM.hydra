@@ -1,0 +1,16 @@
+// difraction pattern
+// daraña laraña
+// www.matem.unam.mx/~dario
+
+osc()
+	.add(osc()
+		.rotate(2 * 3.14 / 5))
+	.diff(osc()
+		.rotate(4 * 3.14 / 5))
+	.sub(osc()
+		.rotate(6 * 3.14 / 5))
+	.diff(osc()
+		.rotate(8 * 3.14 / 5))
+  	.blend(noise(.1,.1))
+	.scale(0.22)
+	.out();

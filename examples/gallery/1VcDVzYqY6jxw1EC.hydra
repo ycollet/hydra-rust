@@ -1,0 +1,9 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(13,12,2130)
+.color(101)
+.kaleid(132)
+voronoi(47)
+noise(97)
+.out()

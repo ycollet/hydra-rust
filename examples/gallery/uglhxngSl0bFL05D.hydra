@@ -1,0 +1,28 @@
+(async() => {
+    // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initImage("https://static.wikia.nocookie.net/simpsonstappedout/images/5/59/Annual_Gift_Man_Sidebar.png")
+
+src(s0)
+	.scale(() => Math.tan(time), .5, 1)
+	.out(o0)
+
+voronoi(200)
+	.rotate(() => time / 100)
+	.out(o1)
+
+noise(100)
+	.rotate(() => time / -100)
+	.out(o2)
+
+src(o1)
+	.blend(src(o2))
+	.blend(o3)
+	.blend(o3)
+	.kaleid(7)
+	.color([1, 0], [0, 1], 0)
+	.layer(src(o0))
+	.out(o3)
+
+render(o3)
+})().catch(err=>log(err.message,"log-error"))

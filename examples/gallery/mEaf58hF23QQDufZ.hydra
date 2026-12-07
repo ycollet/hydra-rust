@@ -1,0 +1,15 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(10, .03, .8)
+.pixelate()
+.rotate(.1,-0.09)
+.repeat()
+.kaleid()
+.mask(voronoi().pixelate())
+.pixelate()
+.rotate(-.1, .09)
+.repeat()
+.kaleid()
+ .out()

@@ -1,0 +1,12 @@
+//Triangle Path
+//by Ali Azca (Bahtera)
+//https://linktr.ee/aliazcaa
+
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/1855_Colton_Map_of_the_East_Indies_%28Singapore%2C_Thailand%2C_Borneo%2C_Malaysia%29_-_Geographicus_-_EastIndies-colton-1855.jpg/300px-1855_Colton_Map_of_the_East_Indies_%28Singapore%2C_Thailand%2C_Borneo%2C_Malaysia%29_-_Geographicus_-_EastIndies-colton-1855.jpg")
+src(s0)
+  .diff(osc(15,0.25,({time})=>Math.sin(time/20)*100)
+        .pixelate(200,1)
+        .diff(voronoi(25,2,2.5).color(1,1,0).brightness(0.25)))
+		.kaleid(3,60)
+		.rotate(15,0.12555)
+  .out()

@@ -1,0 +1,16 @@
+
+
+osc(5).color(0,5,7).out(o0)
+
+noise(5,2).color(0,0,20).out(o1)
+
+osc(22,10,7).kaleid(50).color(3,0,0.5).out(o2)
+
+shape(3,0.5,0.001).modulate(noise(3).sub(gradient()),1).color(2.55,0,2.99).out(o3)
+
+render()
+
+
+
+
+

@@ -1,0 +1,15 @@
+//kingunknown
+osc(6,1,2) .blend
+(voronoi(9,0.6,0.6))
+.add(noise(1,0.5))
+.kaleid(4)
+.modulateScale(osc(1,8,5)
+.kaleid(4),1)
+.scale(1)
+.modulate(osc(2,1,2))
+.luma(-7)
+.shift(-1,-2,-8)
+.repeat(19,9) .kaleid(99)
+.modulateScale(osc(1,8,5) .kaleid(99) .rotate(306,9,9),1)
+.out()
+speed=0.2

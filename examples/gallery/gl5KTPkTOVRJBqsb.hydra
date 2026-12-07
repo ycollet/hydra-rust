@@ -1,0 +1,7 @@
+
+ 
+ 
+shape(12,0.1).repeat(3,6).rotate(1.26)
+ .mult(osc(11,0.2,8))
+ .add(shape(12,0.2).repeat(3,6).rotate(1.02))
+ .out()

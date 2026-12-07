@@ -1,0 +1,12 @@
+osc(1,0.1)
+  .modulate(noise(2))
+  .colorama(10)
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+  .kaleid(5)
+  .add(shape(3, 0.1, 0.2).modulate(noise()))
+  .modulate(o0)
+  .blend(o0)
+  .blend(o0)
+  .out(o0);

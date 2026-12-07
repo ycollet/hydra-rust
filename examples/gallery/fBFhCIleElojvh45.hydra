@@ -1,0 +1,95 @@
+
+//init p5 and toneJS libs inside hydra
+p1 = new P5()
+await loadScript("https://unpkg.com/tone")
+await loadScript("https://craig.global.ssl.fastly.net/js/rainbow-custom.min.js?00e3a")
+await loadScript("https://craig.global.ssl.fastly.net/js/mousetrap/mousetrap.js?a4098")
+
+//BPM
+Tone.Transport.bpm.value = 150
+
+//const AMinorScale = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+
+//const SoundObj1 = ["C4", "E4", "A4"];  
+//const SoundObj2 = ["F4", "D4", "C4"];  
+
+
+
+//create materials organized in time
+//const material = [
+  //{'time':0, 'note': SoundObj1, 'duration': '2n.'},
+  //{'time':'0:3', 'note': SoundObj2, 'duration':'4n'},
+   //{'time':'1:0', 'note': SoundObj2, 'duration':'2n'},
+   //{'time':'1:3', 'note': SoundObj1, 'duration':'4n'},
+  //];
+
+
+
+ //create synth1
+ // const synth1 = new Tone.PolySynth(Tone.Synth, {
+  //activeVoices: 5,
+  //volume: -5,
+  //oscillator : {
+	//	type : "sawtooth"
+	//}
+//}).toMaster();
+
+//synth
+const synth = new Tone.Synth().toDestination();
+
+
+//filtro tone.js
+const filter = new Tone.Filter(400, 'lowpass').toDestination();
+const feedbackDelay = new Tone.FeedbackDelay(0.125, 0.5).toDestination();
+const loop = new Tone.Loop(time => {
+  synth.triggerAttackRelease("D4", "8n", time);
+}, "4n").start(0);
+
+synth.connect(filter);
+synth.connect(feedbackDelay);
+  
+  Tone.Transport.start()
+  
+  
+//create a class Part which loop hydra & toneJS functions
+seq = new Tone.Part ((time,note) => {
+  						synth.triggerAttackRelease(note.note, note.duration,time);
+  					
+  
+  //hydra loop
+  shape(3).add(osc(1,Math.random(),1), 1)
+	.add(o1, () => (Math.sin(time/4) * 0.7 + 0.1))
+	//.repeat(5)
+  	.scale(()=>Math.sin(time / 16)).rotate(0, -0.1)
+	.out(o1)
+
+src(o1)
+  .rotate(0,0.1)
+  .out()
+					//end hydra
+  
+  
+  
+  //p5
+  //convert pitch notation into midivalues - shift to absolute octave
+var number = (Tone.Midi(note.note[0]).toMidi())-60;
+//p5 text kind of console
+p1.background(0);
+p1.hide()
+p1.textSize(300);
+p1.fill(255);
+p1.text(number,20,p1.displayHeight-200); 
+
+  //end p5
+									}
+                     ,).start(0);
+
+//p5 rendering
+s1.init({src: p1.canvas}) 
+src(s1).out(o3)
+
+//tonejs transport setup
+Tone.Transport.start();
+
+//hydra rendering
+render(o0)

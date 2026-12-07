@@ -1,0 +1,6 @@
+// default
+s0.initImage("https://uploads.lebonbon.fr/source/2025/july/2080718/nice-dispositif-ecologique-rats_1_2000.jpg")
+src(s0).modulate(shape(4,0.9)
+  .mult(osc(3,0.5,1))
+  .modulateRepeat(osc(10), 3.0, 3.0, 0.5, 0.5))
+  .out(o0)

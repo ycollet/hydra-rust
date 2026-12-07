@@ -1,0 +1,18 @@
+(async() => {
+    //@_____aili
+//crystalpool
+
+osc(1,0.2,0)
+.layer(shape(5,0.9) .scale(1,0.5))
+  .mask(noise(11,0.5)
+     .modulateRotate(osc(5,0.5)))
+    .add(solid([1],[0],[0.1],0))
+.blend(o0) 
+.modulateScale(osc(222,0.2)).modulateScale(osc(222,0.2)).modulateScale(osc(222,0.2))
+.rotate(({time}) => time%360*0.05)
+.modulate(noise(2,0.5))
+.invert()
+.blend(o0)
+.out(o0)
+
+})().catch(err=>log(err.message,"log-error"))

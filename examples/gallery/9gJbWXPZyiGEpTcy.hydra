@@ -1,0 +1,13 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+ osc(10, .3, .8)// osc (freq, speed, color)
+.kaleid(5) // kaleidascope,  # of adges 
+.repeat(5,5)// # of repaets on x, y
+.scrollY(0, 2)
+.modulate(voronoi(8).rotate(0,.04))
+//color(2,34,5)
+.out()
+//voronoi(100, 6).out()
+//noise(10,1).out()
+//shape(5, .24, .4).out()

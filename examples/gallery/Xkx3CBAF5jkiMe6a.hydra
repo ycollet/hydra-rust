@@ -1,0 +1,8 @@
+// by Olivia Jack
+// https://ojack.github.io
+
+osc(100, 0.01, 1.4)
+	.rotate(0, 0.1)
+	.mult(osc(10, 0.1).modulate(osc(1).rotate(7, -0.1), 1))
+	.color(8.8,98.81,99.44)
+  .out(o0)

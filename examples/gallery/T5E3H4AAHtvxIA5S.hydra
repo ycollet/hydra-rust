@@ -1,0 +1,4 @@
+voronoi(10,1,1).blend(src(o1),[0,1].reverse().smooth()).modulateKaleid(o1,[3,7].smooth()).modulateRotate(o2,()=>Math.tan(time/64)).modulateScale(o3).luma([1,0].smooth()).colorama([0,1].smooth()).modulateHue(solid([0,0,0,0,1,1,1,1].smooth(),[0,0,1,1,0,0,1,1].smooth(),[0,1,0,1,0,1,0,1].smooth()),()=>Math.cos(time)*5,()=>Math.tan(time)*5,()=>Math.sin(time)*5).invert([0,1].smooth()).scale([1/2,1].smooth()).out(o0)
+noise(1).thresh().layer(src(o2).color(1,1,1,[0,1].smooth()).repeat().rotate(()=>Math.tan(time/16)).scroll(()=>Math.cos(time/4),()=>Math.sin(time/4))).out(o1)
+osc(10,0.5,300).diff(gradient(1)).diff(solid([0,0,0,0,1,1,1,1].smooth(),[0,0,1,1,0,0,1,1].smooth(),[0,1,0,1,0,1,0,1].smooth())).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).saturate([0,10].smooth()).brightness([1,0].smooth()).invert().layer(src(o3)).out(o2)
+shape(4,[0,1].smooth(),[0,1].reverse().smooth()).mask(shape(4,[0,1].reverse().smooth(),[0,1].smooth())).out(o3)

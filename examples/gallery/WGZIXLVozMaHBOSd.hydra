@@ -1,0 +1,35 @@
+//e_e >> @sebzabs
+
+n = 1.5
+nt= 0.005
+//
+shape(2,0.5)// .modulateScale(voronoi(5)) //DENTED TEXTURE
+.repeat(2,2)
+.modulateScale(noise(n,nt).scale(2.5))
+// MASK
+.mult(solid(1,1,1) // brown  mask
+  .diff(noise(n/2,nt)
+  .posterize(24.9,8.8)// PLAIN BLACK NOISE DOTS
+  .thresh(0.6)
+  .scale(1.2)),1)
+  //
+//MASK
+.rotate(0.17)
+.scale(0.8,1.05)
+// //BG COLOR
+.mult(solid(1,1,1)
+  .mult(
+    (shape(2,0.9)
+    .repeat(2,4)
+    .rotate(-0.1)
+    .modulateScale(noise(n,nt))
+    .scale(1.5)
+  ))
+  ,0.99//BACKGROUND TEXTURE AMOUNT
+  )
+  .rotate(-0.127)
+.rotate(-0.001,0.0001)
+.scale(0.25)
+// .invert()
+.out(o1)
+render(o1)

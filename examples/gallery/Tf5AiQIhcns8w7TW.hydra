@@ -1,0 +1,24 @@
+// la calma despues 
+// by ALTER.B - @balter_gram
+
+a.show()
+a.setCutoff(3)
+a.setSmooth(.9)
+src(o0)
+.blend(src(o0).modulateScale(osc(30, .1), ()=>a.fft[0] * 2 + .05), .1, .051)
+//.kaleid(2)
+.layer(
+	osc(-10, 0, 1)
+       	.kaleid(2) // coment para mas azulito
+       	//.kaleid(2)
+       	.rotate(0, .5)
+		.add(osc(5, 1, 2), .51)
+		.sub(osc(2, 1, 0.5),.15)
+		.scale(.75)
+		.mask(shape(2, .025, 0.0).modulateScale(osc(10), ()=>a.fft[0] * 50))
+		.modulate(noise(3))
+  		
+	)
+  .out()
+
+//hush()

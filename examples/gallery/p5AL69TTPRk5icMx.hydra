@@ -1,0 +1,10 @@
+
+voronoi(9,2,0.5)
+  .blend(osc(-5,0.5,10))
+  .modulate(shape(7,0.7))
+  .blend(voronoi(8,2))
+  .colorama(1,2,2)
+  .luma(0.5,0)
+  .out(o0)
+
+//j

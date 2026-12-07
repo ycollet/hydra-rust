@@ -1,0 +1,4 @@
+//ig @Fernandrop_
+//placata
+noise().modulateKaleid(osc(11,0.5,3)).color([1,23])
+.out()

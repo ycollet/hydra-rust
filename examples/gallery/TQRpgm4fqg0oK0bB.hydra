@@ -1,0 +1,6 @@
+
+ 
+ // JEBK
+
+
+voronoi(100,1,10).layer(osc(20,0.5,2).rotate(10,1).kaleid(8).mask(noise(4,0.1).thresh(0.4))).out() 

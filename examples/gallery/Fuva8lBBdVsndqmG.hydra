@@ -1,0 +1,30 @@
+osc(30,0.1,1.5).out(o0)
+
+s0.initCam()
+src(s0)
+  .brightness(() => Math.sin(time))
+  .contrast(() => a.fft[0]*4)
+  .color(9, 8, 0.4)
+  .modulate(noise(9), 0.1)
+  .mask(shape(9, 4, 3).repeat(2,2))
+  .out(o0)
+
+s1.initVideo("https://media.giphy.com/media/j1zJEDtH5zQJlwZdH1/giphy.mp4")
+src(s1).modulate(noise(7), 4).out(o1)
+
+s2.initScreen()
+src(s2)
+  osc(10,1,1)
+  .rotate( () => time%360, () => Math.sin(time*0.1)*0.05 )
+  .color([1,90,4,1,0],[0,1,0,1,0],[0,0,3,3,0])
+  .colorama([0.009,0.88,0.55,1.0].fast(0.550)) 
+
+s3.initCam()
+src(s3)
+  .modulate(noise(1.1), () => a.fft[1]*0.99)
+  .colorama(0.9)
+  .color(3, 6, 9)
+  .mask(shape(9, 0.9, 0.4).repeat(1,1))
+  .out(o3)
+
+render()

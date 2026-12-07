@@ -1,0 +1,4 @@
+(async() => {
+    osc(1,12,7).rotate(4).blend(osc(1.0,3,6)).pixelate().out()
+
+})().catch(err=>log(err.message,"log-error"))

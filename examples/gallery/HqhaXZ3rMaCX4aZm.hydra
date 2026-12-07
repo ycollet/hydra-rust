@@ -1,0 +1,17 @@
+
+
+
+//s0.initScreen()
+lados = 2
+a.onBeat = ()=> {lados = lados + 10; lados=lados>19 ?4:lados;}
+  
+src(o0)
+	.modulate(noise(-1), 0.005)
+	.blend(shape(()=>lados), 0.9)
+	.colorama(-1,1)
+	.saturate(()=>a.fft[0])
+
+
+
+	.out(o0)
+fps = 6

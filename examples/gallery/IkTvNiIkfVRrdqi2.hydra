@@ -1,0 +1,2 @@
+gradient([1,2]).out(o0)
+osc(.55,1,2).luma(.05,0.1).out(o0)

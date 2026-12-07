@@ -1,0 +1,24 @@
+
+noise(1.606, 0.3, 3)
+	.thresh(0.3, 0.03)
+	.diff(o3, 0.3)
+	.out(o1);
+gradient([0.3, 0.3, 3])
+	.diff(o0)
+	.blend(o1)
+	.out(o3);
+voronoi(33, 1.712, 30)
+	.rotate(4.675, 0.3, 0)
+	.modulateScale(o2, 0.3)
+	.color(-3, 3, 0)
+	.brightness(3)
+	.out(o0);
+shape(30, 0.3, 1)
+	.invert(({
+		time
+	}) => Math.sin(time) * 3)
+	.out(o2);
+osc(13, 0, 1.121)
+	.modulate(osc(21, 0.25, 0))
+	.add(src(o3));
+render(o3);

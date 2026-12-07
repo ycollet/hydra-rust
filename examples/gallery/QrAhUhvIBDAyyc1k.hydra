@@ -1,0 +1,24 @@
+//aren davey
+//twt: @aah_dee_
+
+hexagon = () => shape(6,0.6,0.01)
+  	.rotate(({time}) => time%360)
+
+stripes = () =>osc(40,0.05)
+  	.thresh(0.25)
+	.color(255/255, 233/255, 206/255)
+
+diaUp = () => osc(40,0.05)
+  	.thresh(0.25)
+	.rotate(Math.PI/2)
+	.diff(stripes().rotate(Math.PI))
+
+diaDown = () => stripes().diff(stripes().rotate(3*Math.PI/2))
+
+hexagon().modulate(diaDown(),0.3).modulate(diaUp().rotate(Math.PI)).color(255/255, 181/255, 194/255).out(o0)
+
+depths = () => voronoi(10,0.2,0).modulateKaleid(osc(15,0.1,0),5).brightness(0.2).color(55/255, 119/255, 255/255)
+
+depths().add(src(o0)).out(o3)
+
+render(o3)

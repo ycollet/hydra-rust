@@ -1,0 +1,30 @@
+
+osc(5,.5,14)
+  .rotate(6,3)
+  .kaleid(3)
+  .hue(() => Math.sin(time*.5))
+.out(o0)
+
+
+gradient(10)
+.rotate(8,4)
+.posterize(32,0.8)
+.out(o1)
+
+
+src(o1)
+.modulate(src(o1),3)
+.out(o2)
+
+s0.initCam()
+src(s0)
+.rotate(5,1)
+.modulateRepeat(src(o1),2,4,0.7,0.5)
+.diff(src(o0),.1)
+.out(o3)
+
+
+
+
+
+render()

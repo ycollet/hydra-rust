@@ -1,0 +1,60 @@
+//jamro -what a is bipolar
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-outputs.js")
+
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-fractals.js")
+
+setFunction({
+  name: 'mycoord',
+  type: 'coord',
+  inputs: [],
+  glsl: `
+   highp vec2 st = _st-0.7;
+   	for (int i = 0; i < 3; i++) {highp float a=float(i)+time*0.1; st/=dot(st,st);st=abs((st-0.9+sin(float(i)*2.0*vec2(9,4)+sin(float(i)+vec2(0,2)))*1.9)*mat2(cos(a),sin(a),-sin(a),cos(a))+cos(float(i)*vec2(2,5))*0.3*float(i));st/=dot(st,st);}
+   
+   return vec2(log(length(st-0.5)),atan(st.x-0.5,st.y-0.5))*0.02;`
+})
+setFunction({
+  name: 'src2',
+  type: 'src',
+  inputs: [
+    {
+      type: 'sampler2D',
+      name: 'tex',
+      default: NaN,
+    }
+  ],
+  glsl:
+`return texture2D(tex, _st);`
+})
+o0.setLinear()
+o1.setLinear()
+src2(o0).color(0.9,0.9,0.9).scale(0.9,1,1,()=>a.fft[1],"sin(time*0.3)*0.4").rotate("sin(time*0.3)*0.3").modulate(noise(1),0.03).layer(shape(4,0.95).invert(0.3).color(1.4,-0.5,0.5).invert(0.).hue("time*0.5").mask(shape(4,0.9).invert(1))).layer(shape(3,0.25).color(1,0,0).hue("time*0.2").mask(shape(3)).scale(()=>a.fft[1]*0.5+0.5)).out(o0)
+src(o0).mirrorWrap().scale(0.04).mycoord().rotate(()=>a.fft[0]-a.fft[1]).kaleid(3).scale(0.4). inversion ().scale(0.5,1,1,-0.4,-0.4).scale(0.5,1, ()=>width/height).out(o1)
+render(o1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

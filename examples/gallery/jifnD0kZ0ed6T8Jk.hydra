@@ -1,0 +1,28 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initImage("https://i.ibb.co/QFcjZ6J/Captura-de-pantalla-2022-04-27-a-la-s-20-33-48.jpg")
+
+// triangulitos
+osc().modulate(noise(3),()=>a.fft[0]).out(o2)
+osc(60, 0.02)
+	.modulate(src(s0), 0.8)
+	.modulate(src(s0), 0.79)
+  	.modulate(src(s0), 0.82)
+ 	.modulate(src(s0), 0.9)
+ 	.modulate(src(s0), 0.86)
+	.modulate(src(s0), 1)
+	.color(4.1, 23.1, 4.1)
+	.kaleid()
+	.out(o0)
+
+
+  
+ src(o0).blend(o2, [10, 1].smooth().fast(1.91)).out(o1)
+ src(o0).blend(o3, [10, 1].smooth().fast(1.91)).out(o2)
+
+
+
+ 
+render()

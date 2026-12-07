@@ -1,0 +1,29 @@
+(async() => {
+    // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initCam()
+osc([-60, 60].fast(2))
+	.thresh()
+
+	.modulate(
+		osc([60, -60])
+		.thresh()
+		.rotate(.5 * 22 / 7)
+	)
+	.modulate(
+		noise(100)
+	)
+	.diff(
+		gradient(10)
+		.rotate(() => time)
+		.mult(
+			gradient(100)
+			.rotate(() => -time)
+		)
+
+	)
+	.colorama(10)
+	.modulate(o0)
+	.rotate(() => time / 3)
+// 	.modulate(src(s0))
+	.out()
+})().catch(err=>log(err.message,"log-error"))

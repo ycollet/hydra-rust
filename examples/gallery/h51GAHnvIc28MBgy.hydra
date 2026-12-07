@@ -1,0 +1,5 @@
+noise().modulateScale(shape(5).repeat(7,7)) //fuente de ruido, el argumento Y modifica la escala , es decir, que tan lejos o cerca este este fuente es para dar escala le pone de fondo de otra fuente la otra hace forma con los lados el argumento es el numero 5 y la otra fuente de repeat es para repetir  tieme en el argumemto 7 (alto)y7(ancho)
+  .color(.2,.3,.1)// modificador de color, RGB (rojo,verde y azul), como se ve hay mas verde (.3) y rojo (.2) e el azul hay (.1) y poreso vemos el color verde 
+  .rotate(.1,.2)//es una funcion que hace que algo rote dependiendo lo que pongamos//
+  .out()///modificador que ejecuta los codigos escritos , esto es super importante ya que si no esta la computadora no podra ejecutar los codigos//
+// trabajo de pablo y sebastian

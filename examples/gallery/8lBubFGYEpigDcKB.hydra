@@ -1,0 +1,8 @@
+// by jvfe
+shape(6, 0.3, 0.1)
+  .add(o0, 0.8)
+  .repeat()
+  .rotate()
+  .diff(osc(10, 0.2, 0.2))
+  .kaleid(4)
+  .out();

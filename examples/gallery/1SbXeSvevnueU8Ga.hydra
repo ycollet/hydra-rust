@@ -1,0 +1,36 @@
+//Mathematical Squares
+//by WhereIsChappie
+//https://www.instagram.com/whereischappie
+speed = .8
+
+shape(4,.6,.2)
+.color(1.5,.8,.2).mult(osc(5,.2,.6)).hue(()=>time/8)
+.modulatePixelate(noise(2,.1).pixelate(2,4))
+.modulateScrollX(osc(10,-.08))
+.diff(
+  shape(4).scrollX(-.3)
+  .modulateScrollY(osc(20).rotate(1.57))
+)
+.diff(
+  shape(4,.2).color(1.5,[.5,.5,1,1.5].fast(.5).smooth(1),.5)
+  .repeat(1,3).rotate(-1.57).scrollY(-.18)
+  .modulateScrollX(osc(8,[-.2,.2].smooth(.1)))
+)
+.diff(
+shape(3,.7)
+.repeat([1,1,0].fast(.4).smooth(.5)).color(.5,.6,1.2)
+.scale([.2,.3,.3,.5,.5,.8].fast(.3).smooth(1))
+.scrollX([.2,-.2].fast(.2).smooth(1))
+.scrollY([.2,-.2].fast(.5).smooth(.9))
+)
+.add(
+  shape(4,[.2,.35].fast(.5).smooth(.1)).mult(osc(5,.5,.8),.8)
+  .scrollX([.25,-.05].smooth(.2))
+  .scrollY([.2,.1].smooth(.1))
+  ,[0,1,1].fast(1.8)
+)
+.mask(shape(4,[.6,.72].fast(.6).smooth(1),.2).mult(noise(800,.2),.2))
+.contrast(1.5).brightness(.1)
+.out()
+
+

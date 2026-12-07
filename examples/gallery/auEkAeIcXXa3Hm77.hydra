@@ -1,0 +1,49 @@
+// Charger l'audio et créer un analyseur de fréquences
+let audio = new Audio('/Users/pdhm/Documents/FETCH/IG/Caroussel/3 - Haenyeo/Ieodosana.wav');
+audio.crossOrigin = "anonymous";
+audio.loop = true;
+audio.play();
+
+let audioContext = new (window.AudioContext || window.webkitAudioContext)();
+let analyser = audioContext.createAnalyser();
+let source = audioContext.createMediaElementSource(audio);
+
+source.connect(analyser);
+analyser.connect(audioContext.destination);
+
+analyser.fftSize = 256;
+let bufferLength = analyser.frequencyBinCount;
+let dataArray = new Uint8Array(bufferLength);
+
+// Fonction pour obtenir les valeurs de fréquences
+function getFrequencyData() {
+  analyser.getByteFrequencyData(dataArray);
+  // Normaliser les valeurs de 0 à 1
+  return Array.from(dataArray).map(v => v / 255);
+}
+
+// Générer des bandes noires et blanches avec une largeur évoluant de manière aléatoire
+function generateStripes() {
+  //let width = Math.random() * 0.1 + 0.05; // Largeur aléatoire entre 0.05 et 0.15
+  return shape(1, width).repeat(2, 2); // Répéter la forme pour créer des bandes
+}
+
+// Créer l'animation
+setInterval(() => {
+  let frequencies = getFrequencyData();
+
+  // Utiliser les fréquences pour moduler les bandes
+  let stripes = generateStripes()
+    .modulate(osc(10, 0.1).rotate(() => Math.random() * 360))
+    .modulateRotate(o0,()=>mouse.x*0.003)
+  	.mult(shape(900, 0.2, 1).luma().repeatX(2).repeatY(2).colorama(10))
+    .modulate(osc(9, -0.3, 900).rotate(6))
+    .add(osc(4, 1, 90).color(0.2,0,1))
+    .color(0.9, 0.0, 0.9)
+    .modulate(o0, frequencies[400]); // Moduler avec une bande de fréquence spécifique
+
+  stripes.out(o0);
+}, 100);
+
+render(o0);
+

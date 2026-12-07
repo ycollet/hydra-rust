@@ -1,0 +1,9 @@
+// Take a lttle jump into the portal.
+// Couldn't hurt, right?
+// ;)
+
+voronoi()
+  .modulate(osc(25, 0.1, 1).kaleid(50))
+  .modulate(noise(25, 0.1).kaleid(25).rotate(25))
+.color(1, 5, 10)
+.out()

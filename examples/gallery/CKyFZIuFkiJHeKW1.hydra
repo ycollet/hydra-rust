@@ -1,0 +1,7 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+src(o0).modulate(gradient().pixelate(22,2).brightness(-.5).mult(osc(36,7)).pixelate(4)
+                 .mult(noise(9),.61),-.019)
+  .layer(osc(30,.1,2).rotate(1).mask(shape(5,.3,1e-6)))
+  .out()

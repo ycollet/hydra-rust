@@ -1,0 +1,8 @@
+speed = 9.143;
+s0.initVideo(NaN);
+src(s0)
+	.repeat(1, 4)
+	.rotate(.2, .09)
+	.modulate(osc(3, 0))
+	.scale(1.5)
+	.out();

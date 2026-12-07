@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+// @cs.flamingo
+
+osc(3, 0.1, 6).rotate(({ time }) => Math.sin(time/2) * Math.PI).saturate(0).out(o1);
+osc(4, 0.1, 6).rotate(Math.PI/2).saturate(0).out(o2);
+
+src(o1).diff(src(o2)).out();
+
+render(o0);

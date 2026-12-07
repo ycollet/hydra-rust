@@ -1,0 +1,6 @@
+
+osc(-2,6,-9).modulate(noise(0.5,-1),.22).diff(o0)
+  	.modulateScrollY(osc(2).modulate(osc().rotate(),.15))
+	.scale(.72).color(0.99,1.014,1)
+.kaleid(33,66,369)
+  	.out()

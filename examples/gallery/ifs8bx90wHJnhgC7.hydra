@@ -1,0 +1,26 @@
+osc(70, 0.025, 1.5)
+  .kaleid(16)
+  .out(o1)
+
+osc(-75, -0.05, 0)
+  .modulate(noise(2), .2, 1)
+  .kaleid(4)
+  .blend(o2)
+  .out(o2)
+
+src(o2)
+  .modulate(noise(1), 30, 10)
+  .modulateRotate(o1, 0.2)
+  .out(o3)
+
+src(o1)
+  .modulateRotate(o3, .2)
+  .kaleid(8)
+  .blend(o2)
+  .out(o0)
+
+src(o1)
+  .modulateRotate(o2, 0.2)
+  .kaleid(8)
+  .blend(o0)
+  .out()

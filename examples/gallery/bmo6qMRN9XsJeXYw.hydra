@@ -1,0 +1,17 @@
+// _______Lupin_Alvarez_____ RLab - ARG
+
+s0.initImage("https://i.ibb.co/1mtmq6S/MILI.jpg")
+osc(15).modulate(src(s0),1)
+
+.add(osc(1, 1).modulate(osc(8).rotate(1.4,1),-3))
+.color(1,2,4)
+.saturate(0.2)
+.luma(1.2,0.05, (5, ()=> 2 + a.fft[3]))
+//.scale(0.2, ()=> 0.4 + a.fft[3])
+.diff(o0)// o0
+.layer(noise(3).color(9,1,0,()=>Math.sin(time*-0.3)))
+
+
+
+
+.out(o0)

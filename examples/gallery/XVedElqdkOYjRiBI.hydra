@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initVideo("https://media.giphy.com/media/AS9LIFttYzkc0/giphy.mp4")
+src(s0).rotate(0.0,0.3).kaleid(1).scale(99.0).rotate(0.5,0.4).kaleid(4).scale(0.5).hue(()=>time).color(0.5,0.5,0.4).kaleid(9).scale(0.5).kaleid(9).scale(0.5).kaleid(9).scale(0.5).kaleid(9).scale(0.5).kaleid(9).scale(0.5).out()

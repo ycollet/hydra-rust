@@ -1,0 +1,1 @@
+osc(5,1).blend(noise(1)).diff(gradient(1)).kaleid([3,4,5,6,7,8,9,10,11,12]).blend(o0,0.025).modulateScale(shape([3,4,5,6,7,8,9,10,11,12],0.1,0.5)).modulateRotate(voronoi(2,2.5,5)).colorama(2).luma(0.05).shift(1).thresh(0.125).saturate(5).brightness(-1).posterize(3).color([1,0,0,1,1,0,1],[0,1,0,1,0,1,0],[0,0,1,0,1,1,1]).mult(osc(3,1.125,300).diff(gradient(1))).out(o0)

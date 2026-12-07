@@ -1,0 +1,2 @@
+//@h1r010sh1
+shape(99,0,1).mult(osc().kaleid(99)).thresh().mult(osc(60,1/8,300).diff(gradient(1))).scroll(()=>Math.sin(time)/15,()=>Math.cos(time)/15).rotate(1/15,1/15).diff(src(o0).scale(1.003)).out()

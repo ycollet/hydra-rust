@@ -1,0 +1,82 @@
+
+// ========= VARIABLES MODIFICABLES =========
+
+// 1. TEMPERATURA: Controla el color del fractal según la barra de calor.
+//    -  0 a 4000     = Tonos azules
+//    -  4000 a 8000  = Transición a verdes
+//    -  8000 a 12000 = Transición a rojos
+let temperatura = 8000; // ¡Prueba con valores bajos como 100 o 500!
+
+// 2. BRILLO MÍNIMO: Evita que el color sea demasiado oscuro.
+//    Un valor de 0.0 permitiría el negro. 0.2 es un buen punto de partida.
+let brilloMinimo = 0.2;
+
+// 3. COMPLEJIDAD: Define los "lados" y el detalle del fractal.
+//    Usa números enteros como 3, 4, 5, 8.
+let complejidad = 5;
+
+// 4. VELOCIDAD: Controla qué tan rápido se mueve y cambia el fractal.
+//    Valores sugeridos: entre 0.0 y 1.0.
+let velocidad = 0.2;
+
+// Variable para controlar la textura de la ilustración.
+// 0.0 - 1.5 = Rocosa
+// 1.5 - 2.5 = Transición
+// > 2.5     = Gaseosa
+let radio = 2.6; // Cambia este valor (ej: a 2.0 o 3.5) para ver los efectos.
+
+// ========= LÓGICA DE LA BARRA DE CALOR (No es necesario modificar) =========
+
+// Función que mapea un valor de un rango a otro
+const map = (val, in_min, in_max, out_min, out_max) => {
+  return (val - in_min) * (out_max - out_min) / (in_max - in_min) + out_min;
+}
+
+// Función que calcula el componente Rojo (R)
+const getRed = () => {
+  if (temperatura < 8000) return 0.0;
+  if (temperatura > 12000) return 1.0;
+  // Sube del brillo mínimo a 1 en el rango 8000-12000
+  return map(temperatura, 8000, 12000, brilloMinimo, 1.0);
+};
+
+// Función que calcula el componente Verde (G)
+const getGreen = () => {
+  if (temperatura < 4000 || temperatura > 12000) return 0.0;
+  if (temperatura <= 8000) {
+    // Sube del brillo mínimo a 1 en el rango 4000-8000
+    return map(temperatura, 4000, 8000, brilloMinimo, 1.0);
+  } else {
+    // Baja de 1 al brillo mínimo en el rango 8000-12000
+    return map(temperatura, 8000, 12000, 1.0, brilloMinimo);
+  }
+};
+
+// Función que calcula el componente Azul (B)
+const getBlue = () => {
+  if (temperatura < 0 || temperatura > 8000) return 0.0;
+  if (temperatura <= 4000) {
+    // Sube del brillo mínimo a 1 en el rango 0-4000
+    return map(temperatura, 0, 4000, brilloMinimo, 1.0);
+  } else {
+    // Baja de 1 al brillo mínimo en el rango 4000-8000
+    return map(temperatura, 4000, 8000, 1.0, brilloMinimo);
+  }
+};
+
+
+// ========= CÓDIGO DEL FRACTAL (No es necesario modificar) =========
+
+let base = noise(10, () => velocidad)
+  .kaleid(() => complejidad)
+  .color(getRed, getGreen, getBlue)
+  .rotate(0.009);
+
+if (radio > 2.5) {
+  base = base.modulatePixelate(noise(25, 0.5), 100);
+}
+
+base
+  .modulate(o0, 0.5)
+  .out(o0);
+

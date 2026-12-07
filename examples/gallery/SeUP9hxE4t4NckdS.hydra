@@ -1,0 +1,13 @@
+// @lupa_the_cyberspace_plant
+//licuadora 3
+
+osc(100,-0.0018,9).diff(osc(20,0.00008).rotate(Math.PI/0.00003))
+.modulateScale(noise(11.5,0.18).modulateScale(voronoi(({time})=>math.sin(time/0.3),0.4).rotate(()=>Math.sin(time/22))),300)
+.add(o0,0.4)
+.rotate([0.20000,0.005,-0.07].smooth(),0.006)
+.blend(o0,0.4)
+
+.luma(0.3)
+
+
+.out()

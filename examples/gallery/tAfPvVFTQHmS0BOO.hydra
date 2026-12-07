@@ -1,0 +1,17 @@
+s1.initImage("https://i.ibb.co/kXgv1Wx/vintage-bilderrahmen-holzrahmen-1634948240-Wb-X-copia.png")
+s0.initCam()
+shape(() => Math.cos(time)+1*2)
+  .repeat(() => Math.cos(time)*50)//inicialmenteconsin y *10
+  .modulateRotate(o0)
+  .scale(() => Math.cos(time)+1)//inicialmenteconsin y *1.5
+.colorama([0.5,.7].smooth().fast(0.1))
+  .blend(o0,.5)
+.modulate(osc(30))
+.layer(src(o1))
+  .out()
+
+src(s0).modulateRotate(osc(5),15).saturate(0.1).color(1,0.1,0.6).brightness(0.25).contrast(3).scale(0.7,-0.75).scrollX(-0.045).mask(shape(40,0.575).scale(1.05,0.375).scrollY(0.9175)).
+  layer(src(s1).modulateScale(s1,[0,0.2].ease()).colorama(0.5).brightness([0.1,0.35].smooth().fast(15)).saturate(0.5).scale(1,0.5)).mask(shape(3,1,0.1).scale(-0.95,0.35))
+  .out(o1)
+
+speed=0.45

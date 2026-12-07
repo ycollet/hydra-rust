@@ -1,0 +1,13 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initCam()
+
+s1.initImage("https://upload.wikimedia.org/wikipedia/commons/2/25/Hydra-Foto.jpg")
+
+
+
+src(s0).colorama(0.002).diff(noise(3,0.5).colorama(2)).out()
+
+src(s1).rotate(45,0.5).scale()

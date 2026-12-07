@@ -1,0 +1,45 @@
+//Cerulean Fracture
+//Cameron Mansanarez @noir_mak
+
+s0.initVideo("https://videos.pexels.com/video-files/9143063/9143063-uhd_2732_1440_25fps.mp4")
+s1.initVideo("https://videos.pexels.com/video-files/1110142/1110142-uhd_2560_1440_30fps.mp4")
+
+speed = 0.5
+
+let blues = [
+  [0.3, 0.6, 1],   // Sky blue
+  [0.2, 0.4, 0.8], // Deeper blue
+  [0.4, 0.7, 1],   // Pale azure
+  [0.1, 0.2, 0.4]  // Night glitch
+]
+
+//Glitch Mode 1
+//noise(10)
+	//.pixelate(200).scrollX(0.01, () => Math.sin(time) * 0.0)
+
+//Glitch Mode 2
+osc(20, 0.1, 1.2)
+  	.modulate(noise(3)).contrast(2).pixelate(80)
+.out(o0)
+
+src(s0)
+	.brightness( () => Math.sin(time) )
+	.add(s1, 0.8)
+.out(o1)
+
+src(o0)
+	.blend(o1,() => 0.5 + 0.5 * Math.sin(time * 0.5))
+	.mask(s0)
+	.color(
+    () => blues[Math.floor(time % blues.length)][0],
+    () => blues[Math.floor(time % blues.length)][1],
+    () => blues[Math.floor(time % blues.length)][2]
+  )
+.out(o2)
+
+src(s1)
+	.blend(o2, 0.8)
+	.saturate(1.8)
+	.contrast(1.3)
+.out(o3)
+render()

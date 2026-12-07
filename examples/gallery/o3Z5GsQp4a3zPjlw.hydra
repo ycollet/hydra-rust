@@ -1,0 +1,4 @@
+noise(10).kaleid(5).rotate(0, 0.3)
+  .color(1, 1, 1.5).blend(shape(5, .1, 1).color(2, 0, 3)).add(shape(100, .05, .5))
+  .modulateScale(osc(4,-0.1,0).kaleid(5).scale(1),1,0)
+  .out()

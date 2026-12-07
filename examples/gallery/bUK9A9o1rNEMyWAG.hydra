@@ -1,0 +1,58 @@
+//"Going Home"
+//Cam Mansanarez @noir_mak
+
+s0.initVideo("https://files.catbox.moe/iy16jm.mp4")
+//a.show()
+//a.setSmooth(0.8)
+a.setCutoff(3)
+a.setScale(10)
+a.hide()
+
+// Controls
+decay = 0.7       // higher = more smear, less new frame
+displace = 0.125    // how much the old frame warps the new one
+warp = 4            // oscillator freq for displacement field
+speed = 0.25
+src(s0)
+  .contrast(1.25)
+  .thresh(0.1, 0.1)
+  //.saturate(0)
+  .modulate(                   // warp the incoming frame a bit
+    src(o0).kaleid(4).rotate([0.3, 0.75, 1, 5, 3].fast(0.5),0.1),
+    () => displace + a.fft[2]*0.02
+  )
+  .blend(                      // keep a lot of the previous frame
+    src(o0).modulate(osc(5,0.05,1), 0.015),
+    () => decay
+  )
+.scale([1, 1.1, 1.5, 2].fast(0.5))
+.diff(src(s0), 0.5)
+.layer(shape(3).color(1,0,1,()=>Math.sin(time*2))  
+       .modulate(src(o0).kaleid(4).rotate([0.3, 0.75, 1, 5, 3].fast(0.5),0.1),
+    () => displace + a.fft[0]*0.02
+  )
+       .scale([0.5, 1.3].fast(1.5).smooth()))
+  .out(o0)
+
+// Controls
+baseDecay = 0.86
+freezeEvery = 5.3  // seconds
+freezeLen = 2.6     // seconds
+blockiness = 20     // pixel size
+
+freezeMix = () => ((time % freezeEvery) < freezeLen) ? 1.0 : baseDecay
+
+src(s0)
+
+  .pixelate(blockiness, blockiness*0.75) // chunky blocks
+  .contrast(1.15)
+  .blend(                 // when freezeMix hits 1.0, we reuse o0 only
+    src(o0).scrollX(0.02).scrollY(-0.001),
+    () => freezeMix()
+  )
+  .modulateScale(osc(1.2,0.03,1).kaleid(4), 0.02)
+
+  .out(o1)
+speed = 0.15
+
+render(o1)

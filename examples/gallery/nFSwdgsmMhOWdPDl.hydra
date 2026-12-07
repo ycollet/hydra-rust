@@ -1,0 +1,70 @@
+let pi=Math.PI;
+let lerp=(v,a,b)=>((b-a)*v+a);
+let unlerp=(v,a,b)=>((v-b)/(a-b));
+let cf=(v)=>((typeof v)==='function'?v():v);
+let def=(v,def)=>((typeof v)==='undefined'?def:v)
+let t=(scl,off,min,max)=>(()=>{
+  let _scl=cf(def(scl,1)); let _off=cf(def(off,0)); let _min=cf(def(min,0)); let _max=cf(def(max,0));
+  if(_max<_min){ let tmp=_min;_min=_max;_max=tmp; }
+  let r = (time+_off)*_scl;
+  if (_max!=_min && r>_max) {while(r>_max) r-=(_max-_min);}
+  return r;
+});
+let s=(scl,off,min,max)=>(()=>{
+  let _scl=cf(def(scl,1)); let _off=cf(def(off,0)); let _min=cf(def(min,0)); let _max=cf(def(max,0));
+  if(_max<_min){ let tmp=_min;_min=_max;_max=tmp; }
+  let r = Math.sin((time+_off)*_scl);
+  return (_max==_min)?r:lerp(unlerp(r,-1,1),_min,_max);
+});
+
+
+
+
+
+
+
+osc(30,.012)
+	.add(osc(37.1,-.012).rotate(s(1,0,-.01,.01)))
+	.posterize(4)
+	.rotate(pi/2)
+	.out();
+
+gradient()
+	.mult(solid(0,1,1))
+	.posterize(7)
+	.modulate(noise(18))
+	.blend(o2)
+	.pixelate(100,700)
+	.modulate(o0)
+	.out(o1);
+
+
+gradient()
+	.mult(solid(0,1,0))
+	.shift(0,0,s(.1,0,0,1),.5)
+	.add(gradient().mult(solid(1,0,0)).rotate(pi/2))
+	.posterize(7)
+	.modulate(noise(20))
+	.out(o2)
+
+render(o1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

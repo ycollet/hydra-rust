@@ -1,0 +1,12 @@
+//@h1r010sh1
+function sin(min=0,max=1) {return ()=>Math.sin(time)*(max-min);}
+function cos(min=0,max=1) {return ()=>Math.cos(time)*(max-min);}
+function tan(min=0,max=1) {return ()=>Math.tan(time)*(max-min);}
+function asin(min=-1,max=1) {return ()=>Math.asin(time)*(max-min);}
+function acos(min=-1,max=1) {return ()=>Math.acos(time)*(max-min);}
+function atan(min=-1,max=1) {return ()=>Math.atan(time)*(max-min);}
+function rand(min=0,max=1) {return ()=>Math.random(time)*(max-min);}
+function pi(min=0,max=1) {return ()=>Math.PI*(max-min);}
+hsb=()=>solid().hue(sin(),cos(),tan()).saturate([0,10].smooth().fast(1/10)).brightness([-1,1].smooth())
+rgba=()=>solid().r(asin()).g(acos()).b(atan()).a(rand())
+shape(4,0,1).mult(osc(60,1/8,300).kaleid().rotate(pi(1/4))).colorama().luma().saturate().pixelate(150,150).modulate(src(o0).scale(1.01).thresh()).posterize([0,10].smooth().fast(1/2)).add(hsb()).add(rgba()).out()

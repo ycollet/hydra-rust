@@ -1,0 +1,10 @@
+//handmade
+s0.initImage('https://i.ibb.co/yYST7NX/New-Project-7.png')
+src(o0).scrollY(0.001)
+.color(1,0,0,0.001).mult(osc(100),0.01)
+.layer(osc(50,0.05).luma(0.9,0.5))
+.colorama([0.001,0].fast(0.1))
+.layer(src(s0).scale(1,0.5).scale(0.5).scrollY(0,0.1).modulate(noise(2),0.05).hue(()=>time*0.1)
+.modulateScale(gradient().g(),()=>Math.sin(time/4)*0.8))
+.modulate(noise(100).thresh().pixelate(100,100),0.01)
+.out()

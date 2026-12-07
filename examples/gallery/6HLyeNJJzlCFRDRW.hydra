@@ -1,0 +1,14 @@
+// screengrab of this yt video
+// https://www.youtube.com/watch?v=uAH2UcnAFg0
+// scroll with mouse to edit shader
+// project details:
+// https://github.com/xidist/final-project
+
+
+s0.initVideo("https://cdn.glitch.global/e764fb49-9460-4375-9503-543e60b9dfd4/5b97993b0327636dfabac77adbc97cd8.mp4?v=1669843575186")
+src(s0).modulate(noise(3)).colorama(.9).diff(osc(() => -mouse.x * 0.05/ width,
+  () => -mouse.y*sin(time).ease('easeInOutCubic') / height,5))
+  .layer(src(o0).mask(shape(4*sin(time), 0.4, 0)))
+          .scrollX([0.005, -0.005])
+          .scrollY(0.005)
+  .out(o0)

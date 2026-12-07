@@ -1,0 +1,69 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Code:
+//“Stereo Vipers” Moe
+
+a.setBins(6)
+a.setScale(9) // helpful when the audio reaction if not strong enough. make the value lower (like 1-2) for stronger effect. higher values (up around 10) - make the effect smaller 
+a.setSmooth(0) // the higher the value (up to 0.99) - the smoother the effect of the audio reaction
+a.setCutoff(2.5) // also try value 1. the lower the threshold - the stronger the effect of the audio reaction
+
+
+//Screen_Loop
+//s0.initScreen()
+
+//Colorama
+src(s0).colorama(0.5)
+
+//Video
+s0.initVideo("https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ3JhcXFkZnJwdzVocTdvZTZvbHVydTIxOGpsaHR4aXp0em82djZzbSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/v4NCChJtoH076/giphy.mp4")
+
+src(s0) //You always need to pair this with a GIf link
+
+//Invert
+.invert(() => (a.fft[3]*2))
+
+//Pixelate
+//.pixelate(200,2000)
+
+.pixelate([10,20,1,200,1].fast(3).smooth(.9),[2000,1,200,20].fast(10).smooth(0))
+
+.contrast(2)
+
+.repeat([3,10,1].fast(10),[2,1,5].fast(10)) // repeating with arrays [] - for dynamics of the visual
+
+
+
+//.diff(o0,.9)
+//.blend(o0,0.4)
+
+
+.layer(src(o0).mask(shape(4,1,0).scale([-.9,.2,0.3].smooth().fast(2),0.9).scrollX(0.2,[-.9,.9,.2].fast(2))).scrollX(0.001)).modulateScale(o0,0.02) // one of the feedback effects from my toolkit - for your practice you can try to divide it into the parts it consists of to understand the logic! :)
+
+.diff(src(o0).shift(0.1)) // diff layering with shift gives an interesting effect of layering
+//.saturate(0).contrast(2).invert() // just getting to bw with higher contrast
+
+//Colorama Audio
+ // .colorama(() => a.fft[4] * 2)
+
+//Rotate
+//.rotate( () => time%360 ) // <- Turn on
+
+//Modulate Pixelate
+//.brightness(()=>Math.random()*0.100)
+  //.modulatePixelate(noise(250,0.5),1)
+
+//Kaleid
+//.kaleid(7.5) //<- Use me
+//.kaleid(10) //<- Use me
+//.kaleid(.5)// <- Turn on
+//.kaleid(2) //<- Use me whole numbers are better
+//.kaleid(.0005) //<- Use me 
+
+.kaleid(2) // symmetry
+
+  //.modulateScrollX(osc(5),0.5,0).saturate(0) // modulateScrollX from api Hydra functions - to add dynamics to a static kaleidoscopic visual
+
+.out(o0)
+
+//a.show() // to see frequencies in the corner
+a.hide() // to hide frequencies in the corner

@@ -1,0 +1,9 @@
+bpm = 127
+osc()
+	.rotate(90)
+	.sub(osc(() => 7.421 + Math.sin(time) / 10.096))
+	.modulate(osc([20,25,30,35], 0.172, 0.573))
+	.color([0,1,0.2,0.01], 0.1,2)
+	.mask(shape(6).rotate(() => time%360).scale([4,8]))
+	.kaleid(6)
+	.out(o0);

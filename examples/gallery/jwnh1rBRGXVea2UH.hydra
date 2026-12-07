@@ -1,0 +1,5 @@
+// Rework
+// by Dardap
+// instagram.com/diego.perez.o
+osc(0.784, 0.052).modulate(noise(6.158), 0.055).diff(o3).modulateScrollY(osc(0.337).modulate(osc().rotate(), 0.069)).scale(0.251).color(0.717, 1.297, 0.751).out();
+osc(15.115, 0.14).modulate(noise(7.195), 0.317).diff(o0).modulateScrollY(osc(0.452).modulate(osc().rotate(), 0.055)).scale(0.84).color(5.01, 8.413, 30.055).out();

@@ -1,0 +1,14 @@
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-screen.js")
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-noise.js")
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-softpattern.js")
+setResolution(3840, 2160)
+  blinking(200, 50, 0.25, 0.0)
+    .colorama(1)
+  .scroll(0.5, 0.5, 0.025, 0.025)
+  .modulateScrollY(noise(3, 0.1, 1), -0.1)
+  .modulateScale(o0, 0.01)
+
+.sub(warp(3, 0.15, 1, 0.3, 0.75), 0.15)
+
+  .out(o0)
+

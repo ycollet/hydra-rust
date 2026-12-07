@@ -1,0 +1,7 @@
+if(time<10)
+noise(3,0).out()
+
+setTimeout(()=>{
+  let T=10
+src(o0).modulatePixelate(noise(3,0).pixelate(8,8),1024,()=>Math.pow(2,Math.max(T-=0.01,3))).out()
+},1000)

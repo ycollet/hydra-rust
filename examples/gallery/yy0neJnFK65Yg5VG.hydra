@@ -1,0 +1,16 @@
+
+// Recordando a Talos]
+// Febrero de 2024
+// ionsolo
+
+
+OSC1 = osc(2,.3,0).color(1.6,.8,.9);
+shape(4)
+  .layer(voronoi(5,.3))
+  .repeat(6,4)
+  .modulateRotate(OSC1,10)
+  .modulateScale(OSC1,10)
+  .modulateKaleid(shape(4,.40,.3),2)
+  //.mask(OSC1)
+  .add(OSC1)
+  .out(o0)

@@ -1,0 +1,12 @@
+
+
+osc(5, 0.4, 0.001)
+    .kaleid([2,4,5,7,8,9,10].fast(0.9))
+    .color(0.3, 0.8)
+    .colorama(0.5)
+    .rotate(0.001,()=>Math.sin(time)* -0.001 )
+    .modulateRotate(o0,()=>Math.sin(time) * 0.09)
+    .modulate(o0, 0.8)
+    .scale(0.5)
+    .out(o0)
+

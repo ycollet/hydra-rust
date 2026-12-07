@@ -1,0 +1,11 @@
+// audioreactive 
+
+a.setCutoff(1)
+a.setSmooth(0.6)
+
+osc(5, 0.1, 0.8)
+	.color(5, 3, 3)
+	.rotate(0.30, 0.1)
+	.modulate(noise(0.3), () => 5.5 * Math.sin(0.01 * time))
+	.modulate(noise(2), () => a.fft[2] * 2.8)
+	.out(o0)

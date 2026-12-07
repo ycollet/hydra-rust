@@ -1,0 +1,8 @@
+//ANA G
+s0 .initCam()
+src(s0) .color (2,2,2).modulate(shape (4, () => a.fft [0]))
+  .repeat(1,1) 
+  .scale (0.9) .colorama(0)
+.out()
+
+a.show ()

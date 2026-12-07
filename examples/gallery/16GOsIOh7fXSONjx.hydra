@@ -1,0 +1,7 @@
+
+ osc(100,.0008,.20)
+.color(45, 16, 104)
+.colorama(0.87)
+.kaleid(100)
+.pixelate(14000,1120)
+.out(o0)

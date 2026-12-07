@@ -1,0 +1,12 @@
+//Seeds
+// By Brand L.
+// @linambrand
+
+osc(20)
+  .color(0.3,0.1,0.8).rotate(1, 0.7)
+  .modulate(osc(10).rotate(3))
+  .add(osc(2,0.01,1).color(0.3,0.8,0.3))
+  .add(noise(5).color(17,45,80).kaleid(20))
+  .add(gradient(1,2,4))
+  .add(osc(10,0.1, ({time}) => Math.sin(time/10) * 100))
+   .out()

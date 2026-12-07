@@ -1,0 +1,3 @@
+
+
+voronoi(10, 3).color(()=>mouse.x*0.001, 0.001, 0.001).rotate(2).out(o0)

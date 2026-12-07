@@ -1,0 +1,14 @@
+// Sumet
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+s0.initCam();
+
+src(s0).mult(src(s0).rotate(1.5))
+  .diff(gradient())
+  .add(src(s0).blend(gradient(1)))
+  .modulate(src(s0)
+            .modulate(src(s0).scrollY(1,0.0625)))
+  .blend(o0)
+  .color(1,-0.5,-0.75)
+  .out()

@@ -1,0 +1,2 @@
+//@h7t2u1d
+osc(30,1/8,300).luma().modulateScale(osc(30,1/8,300).thresh().rotate(Math.PI/2)).diff(osc(30,1/8,300)).modulate(shape(4,0,1).thresh().repeat(5,5).scroll(()=>(time/10),()=>(time/10))).out()

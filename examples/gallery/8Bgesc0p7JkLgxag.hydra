@@ -1,0 +1,2 @@
+//@HirotoshiUchida
+gradient().thresh().rotate(Math.PI*Math.PI/1.975).diff(shape(4).mult(osc(60,1/8,300).luma().kaleid(4).rotate(1.57/2)).rotate(-.1,-.1).scrollX(Math.PI/15)).diff(shape(4).mult(osc(60,1/8,300).luma().kaleid(4).rotate(1.57/2)).rotate(.1,.1).scrollX(Math.PI/15).scale(-1)).modulate(src(o0).scrollX(-.1).thresh()).rotate(-.01,-.01).sub(src(o0).rotate(.01,.01)).contrast(1.01).out()

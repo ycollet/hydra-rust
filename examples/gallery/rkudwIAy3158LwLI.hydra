@@ -1,0 +1,22 @@
+(async() => {
+    // Pixa rave by Khoparzi
+// Based on disintegration by Ritchse
+ 
+osc(5,.1).modulate(noise(6),.22).diff(o0)
+  	.modulateScrollY(osc(2).modulate(osc().rotate(),.11))
+	.scale(.72).color(0.99,1.014,1)
+	.blend(src(o1).scale(() => (a.fft[2] * 32)).rotate(()=>(Math.sin(time) * 0.5)).colorama().saturate(2), 0.4)
+	.pixelate(200)
+  	.kaleid([2,4,8,12].fast(0.125))
+  	.out(o1)
+solid()
+	.add(src(o1).scale(()=>(a.fft[1] * .2 + 1)).brightness(-0.5))
+	.add(src(o1).brightness(-0.3).mult(shape(12, 0.79)).scale(()=>(a.fft[1] * .123 + 1)).rotate(0, ()=>(Math.sin(time*0.00125) * 0.25 - 0.5)))
+	//.add(src(o1).scale(()=>(a.fft[1] * .73 + 1), .5, 2).brightness(()=>(Math.sine(time/125) * 0.3 - .3)).mult(shape(4, 0.5)).rotate(()=>(Math.sin(time*0.06125) * .125)), ()=>a.fft[2])
+	.add(src(o1).scale(()=>(a.fft[1] * .5 + 1)).brightness(-0.2).mult(shape(12, 0.4)))
+	.add(src(o1).brightness(0.).mult(shape(12, 0.125)).scale(()=>(a.fft[1] * 1.75 + 0.5)))
+	.out(o0)
+
+a.setSmooth(0.5)
+a.show()
+})().catch(err=>log(err.message,"log-error"))

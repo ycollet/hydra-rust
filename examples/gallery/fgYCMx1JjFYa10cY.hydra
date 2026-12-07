@@ -1,0 +1,20 @@
+osc(200, -0.09, 0.4)
+	.kaleid(50)
+	.modulate(shape(3)
+		.rotate(0, () => Math.sin(time)*-0.01)
+		.repeat([4, 6, 2].fast(1)))
+	.color(1.4, 1,-0.1)
+//	.diff(voronoi([6, 8, 2, 11].fast(2)))
+	.rotate(0, 0.5)
+.modulate(o0, 0.03)
+.color(1,1,1,0.7)
+	.out(o0)
+
+noise(7,1).contrast(0.4).modulate(o1).kaleid(4).out(o1)
+
+noise().thresh(0).luma().color(6,2).out(o2)
+
+gradient(2).modulateScrollY(o1,1).layer(o0).mult(o2,0.1).modulateScrollY(osc(20),0.09).out(o3)
+render(o3)
+
+//hush()

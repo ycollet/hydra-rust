@@ -1,0 +1,5 @@
+//@h1r010sh1
+solid().add(shape(4).scale(1/2,10,2).mask(src(o1)).scrollY(.325)).add(shape(4).scale(1/2,10,2).mask(src(o2)).scrollY(.65)).add(shape(4).scale(1/2,10,2).mask(src(o3)).scrollY(.975)).modulateRotate(src(o0).rotate(Math.PI/2).thresh()).out()
+osc(15,1/8).out(o1)
+noise(1).out(o2)
+voronoi(5,1,5).out(o3)

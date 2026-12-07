@@ -1,0 +1,12 @@
+
+ 
+ p1 = new P5()
+
+p1.draw = () => {
+p1.clear();
+p1.circle(p1.mouseX,p1.mouseY, 30)}
+
+
+s3.init({src: p1.canvas})
+
+src(o0).scrollX(0.001).scrollY(0.001).modulate(src(o0),0.01).colorama(0.0001).add(src(s3)).out()

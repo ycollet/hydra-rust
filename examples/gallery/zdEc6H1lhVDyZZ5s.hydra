@@ -1,0 +1,38 @@
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Heinrich_Berann_NPS_Panorama_of_Denali_without_labels.jpg/640px-Heinrich_Berann_NPS_Panorama_of_Denali_without_labels.jpg");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+src(s0)
+	.thresh(0.9, 1).mask(shape(90).scale(2)).modulate(src(o3).rotate(0.8)).repeat()
+	.out(o3);
+
+noise(2,0.3).color(0.1,[1, 0.4].smooth(),0.7).diff(noise(5,0.3).color(1, 0.3, 1.5))
+  .saturate(7).hue([0.8, 0.5].smooth()).brightness(0.1)
+  .mult(src(o1).contrast(0.5).mask(src(o3))).brightness(0.01).invert()
+  .add(noise(900,0.9,0.4).color(1,5,0.7), -0.1)
+  .out(o1)
+
+
+render(o1);

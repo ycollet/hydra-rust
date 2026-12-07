@@ -1,0 +1,5 @@
+osc(200)
+.color(3,9,1)
+.kaleid(12)
+.rotate(3,1,1)
+.out()

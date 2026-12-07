@@ -1,0 +1,12 @@
+s0.initImage("https://ir.ozone.ru/s3/multimedia-l/c1000/6686776389.jpg")
+//s1.initVIdeo()
+//s2.initScreen()
+src(s0).modulate(noise(3)).kaleid(8).modulate(osc()).out()
+src(o0)
+  //.thresh(0.5,0.0001)
+  .luma(0.9,0.001)
+  .colorama( () => time*0.01)
+  .saturate(0.5)
+  .out(o3)
+
+render(o3)

@@ -1,0 +1,14 @@
+//JYC
+
+noise(3)
+  .colorama(3)
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+  .modulate(noise(3))
+  .modulate(o0)
+  .modulate(o0)
+  .color(3, 1, 2)
+  .blend(o0)
+  .add(noise(3))
+  .out(o0);

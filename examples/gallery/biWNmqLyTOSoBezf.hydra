@@ -1,0 +1,11 @@
+// @naoto_hieda
+osc(20, 0.1, 0)
+	.color(0.783, 1, 1.666)
+	.rotate(1.57 / 2)
+	.out(o1);
+osc(30, 0.01, 0.801)
+	.color(0.996, 0.382, 1)
+	.modulate(o1, 0)
+	.add(o1, 1)
+	.modulatePixelate(o1, 0.148, 10)
+	.out(o0);

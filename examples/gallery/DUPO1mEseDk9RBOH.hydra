@@ -1,0 +1,6 @@
+
+ 
+//cempa
+
+shape(8, 0.5, 0.6) .repeat(4, 4) .modulate (osc (100, 0.8, 0.8).rotate(0, 0.5)).color(1,()=> Math.sin(time)*0.1+0.5,0).rotate(() => time* 1).out()
+

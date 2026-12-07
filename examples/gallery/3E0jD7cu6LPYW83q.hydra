@@ -1,0 +1,8 @@
+shape(4)
+  .repeat(10, 10)
+  .scale([0.2, 1.2].smooth())
+.modulate(osc(20,0.2).rotate(1,0.5))
+.color(1,0.3,-2)
+.saturate(1.2)
+.diff(src(o0))
+  .out();

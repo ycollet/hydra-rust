@@ -1,0 +1,3 @@
+//Pentagon
+//@HirotoshiUchida
+voronoi(2,1).modulate(shape(5,0,1).colorama(10).luma().scale(1)).layer(noise(2).thresh().modulatePixelate(shape(5),30,30).mask(osc(10,0).kaleid(5).scale([0,2].smooth().fast(1/8)).luma().colorama(10).rotate(1.57).thresh()).add(o0,[0,1].smooth().fast(1/2))).out()

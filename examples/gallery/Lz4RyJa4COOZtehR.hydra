@@ -1,0 +1,10 @@
+//Cam IV
+
+s0.initCam();
+
+src(s0)
+  .invert(({ time }) => Math.cos(time) * 0.2 + 1)
+  .contrast(3)
+  .diff(src(s0))
+  .invert(1)
+  .out(o0);

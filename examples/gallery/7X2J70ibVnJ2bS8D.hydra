@@ -1,0 +1,29 @@
+hush()
+s0.initCam()
+src(s0).out()
+s0.initCam()
+
+src(o0)
+  .scale(0.95)
+  .blend(src(s0), 0.4)
+  .out()
+// 1. Inicializamos la cámara
+s0.initCam()
+
+// 2. Definimos un oscilador colorido y en movimiento
+// osc(frecuencia, sincronización, color_offset)
+osc(10, 0.1, function(time) { return Math.sin(time) * 2 })
+  .color(0.5, 0.9, 1.2) // Tinte cian/azulado
+  .rotate(0, 0.1)       // Le damos una rotación lenta al color
+
+// 3. Mezclamos el oscilador con el feedback de la cámara
+src(o0)
+  .scale(0.97)          // Efecto túnel suave
+  .hue(0.005)           // Shift de color sutil en cada frame
+  .layer(
+     // Ponemos la cámara encima, con forma de círculo y algo transparente
+     src(s0).mask(shape(100, 0.8, 0.1))
+  )
+  .blend(o0, 0.6)       // Mezcla fuerte con el feedback anterior
+  .out()
+

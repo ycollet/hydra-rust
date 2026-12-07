@@ -1,0 +1,7 @@
+osc(30,0.5,8)
+  .mult(noise(5))
+    .invert(0.3)
+  .inversion()
+.scale(0.3)
+.sub(shape(3,0.16,0.02))
+  .out()

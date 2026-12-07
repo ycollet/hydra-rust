@@ -1,0 +1,10 @@
+// Speaker Dust
+// by Lilu Herlambang
+// IG : @a.v.suals
+
+voronoi(20,0.8)
+.color(2,0.4,0.2,3)
+.brightness(0.2)
+.modulate(osc(750,a.fft[0]*6))
+.modulateRotate(o0)
+.out(o0)

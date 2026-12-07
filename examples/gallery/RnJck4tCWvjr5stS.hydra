@@ -1,0 +1,4 @@
+
+
+osc(60,0.1,2).mult(shape(4)).out(o1)
+src(o0).modulate(src(o0).scale(1.02),0.02).blend(o1,0.1).out()

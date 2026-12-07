@@ -1,0 +1,9 @@
+//Noise Feedback BW
+//por Rugire @rugireruido
+setResolution(2560,1440)
+noise(2,0.2,0.1)
+  .modulateScale(noise(2,0.15,0.5).rotate())
+  .modulate(o0,0.25)
+  .modulateScale(noise(3,0.18,0.4).rotate(),0.25)
+  .modulateScrollY(o0,0.25)
+  .out(o0)

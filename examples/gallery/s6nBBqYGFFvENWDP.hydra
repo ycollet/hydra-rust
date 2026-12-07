@@ -1,0 +1,4 @@
+// radiación cósmica
+gradient(8).repeat(15,50).kaleid([35,5,17,9].fast(0.2))
+  .modulateScale(osc(23,-0.25,0).kaleid(55).scale(8.5),10,0)
+  .out(o0)

@@ -1,0 +1,85 @@
+(function() {
+    if (typeof Leap !== 'undefined') return;
+    const script = document.createElement('script');
+    script.onload = function () {
+        console.log('LeapJS SDK loaded successfully');
+        const LeapController = Leap.loop(function(frame) {
+            if (typeof LeapFrameHandler === 'undefined') return;
+            LeapFrameHandler(frame, LeapController);
+        });
+    };
+    script.onerror = function() {
+        throw new Error('Unable to load LeapJS SDK from [' + script.src + ']');
+    }
+    script.src = "https://cdnjs.cloudflare.com/ajax/libs/leapjs/0.6.1/leap.min.js";
+    document.head.appendChild(script);
+}());
+
+const hands = {
+    'right': {
+        'x': 0,
+        'y': 0,
+        'z': 0,
+        'fingers': [],
+        'rotation': {
+            'x': 0,
+            'y': 0,
+            'z': 0
+        }
+    },
+    'left': {
+        'x': 0,
+        'y': 0,
+        'z': 0,
+        'fingers': [],
+        'rotation': {
+            'x': 0,
+            'y': 0,
+            'z': 0
+        }
+    },
+};
+
+LeapFrameHandler = function(frame, controller) {
+    frame.hands.forEach(function(hand) {
+        const lastFrame = controller.frame(1);
+        const position = frame.interactionBox.normalizePoint(
+            hand.palmPosition, 
+            true // clamp values outside of 0-1 range
+        );
+        const rotationAxis = hand.rotationAxis(lastFrame);
+        hands[hand.type] = {
+            'x': position[0],
+            'y': position[1],
+            'z': position[2],
+            'fingers': hand.fingers.map(function(f) {
+                const tipPosition = frame.interactionBox.normalizePoint(
+                    f.tipPosition, 
+                    true // clamp values outside of 0-1 range
+                );
+                return {
+                    'x': tipPosition[0],
+                    'y': tipPosition[1],
+                    'z': tipPosition[2],
+                    'extended': f.extended
+                };
+            }),
+            'rotation': {
+                'x': rotationAxis[0],
+                'y': rotationAxis[1],
+                'z': rotationAxis[2]
+            }
+        };
+    });
+}
+
+// source: https://github.com/AndrewRayCode/easing-utils/blob/master/src/easing.js
+function easeInSine(x) {
+  return -1 * Math.cos( x * ( Math.PI / 2 ) ) + 1;
+}
+
+osc(100, 0.1, 2)
+  .modulate(noise(() => easeInSine(1 - hands.right.z) * 10))
+  .luma()
+  .rotate(() => hands.right.rotation.z * Math.PI / 5)
+  .out()

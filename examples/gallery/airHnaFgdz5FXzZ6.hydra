@@ -1,0 +1,38 @@
+a.show()
+a.setBins(4)
+
+// EYE IN THE SKY – Audio Reactive Edition
+noise(18)
+  .colorama( () => 1 + a.fft[2] * 2 )           // agudos = cambios de color
+  .posterize( 2 + a.fft[3] * 4 )                // súper agudos = más posterizado
+  .kaleid( () => 50 + a.fft[1] * 20 )           // medios = cambios de simetría
+  .mask(
+    shape(25, () => 0.25 + a.fft[0] * 0.3)      // bajo = agranda máscara
+      .modulateScale(noise(400.5, 0.5))
+  )
+  .mask(shape(400, 1, 2.125))
+  .modulateScale(
+    osc(6, 0.125, 0.05)
+      .kaleid(50),
+    () => a.fft[0] * 0.8                        // bajo = respiración del túnel
+  )
+  .mult(
+    osc(20, 0.05, 2.4)
+      .kaleid(50),
+    () => 0.1 + a.peak * 0.5                    // volumen = brillo del borde
+  )
+  .scale(
+    () => 1.75 + a.fft[0] * 1.2,                // bajo = zoom fuerte
+    0.65,
+    0.5
+  )
+  .modulate(
+    noise(0.5),
+    () => a.fft[2] * 0.3                        // agudos = vibración
+  )
+  .saturate( () => 3 + a.peak * 5 )             // picos del audio = saturación
+  .posterize( () => 4 + a.fft[1] * 3, 0.2 )     // medios = niveles de posterización
+  .scale( () => 1.5 + a.fft[0] * 0.5 )          // bajo = zoom global
+  .out()
+
+

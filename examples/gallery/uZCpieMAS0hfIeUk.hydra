@@ -1,0 +1,12 @@
+(async() => {
+    s0.initScreen()
+
+s1.initScreen()
+
+s2.initCam()
+
+src(s0).diff(src(s2)).scale(2).modulate(s1,0.3).diff(src(s1).modulate(s0,[0,1,10,0,2].smooth())).
+  	modulate(s2,0.1).out()
+
+
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,9 @@
+
+
+osc(10,0.2,4)
+.modulate(noise().rotate(1.56))
+ .modulate(o0,0.01)
+.modulate(voronoi(10,0.5,50))
+ 
+  .out();
+

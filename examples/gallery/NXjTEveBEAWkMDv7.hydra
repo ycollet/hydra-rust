@@ -1,0 +1,8 @@
+
+s0.initCam()
+
+noise(2, () => time/10).rotate(() => time%360).out(o1)
+
+src(s0).kaleid([2,4,8].fast(4)).modulateRepeat(src(o1), [2.0, 3.0].fast(2), [4.0, 5.0].fast(2), -0.1, 0.1).posterize(2, 0.9).colorama([.001,.5,.1, 8].fast(4)).out(o0)
+
+

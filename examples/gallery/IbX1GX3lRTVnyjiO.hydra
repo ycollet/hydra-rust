@@ -1,0 +1,15 @@
+//Crazy_Wizard
+//SuperStructure
+//crazywizard.ca
+
+x = () => (-mouse.x/width)+.5 // 0.5→-0.5
+y = () => (-mouse.y/height)+.5 // 0.5→-0.5
+
+shape(4,0.96).repeat(3,3).invert().color(0,0.35,0.35).scroll(()=>x(),()=>y()).blend(o3).mult(src(o1).scroll(0.5,0.5)).out(o0)
+
+shape(4,0.96).repeat(4,4).invert().color(0,0.35,0.35).scroll(()=>x()*2,()=>y()*2).out(o3)
+
+shape(2,0.02,0).modulate(osc(90,-0.043)).rotate(0.9).kaleid(99).modulateScale(shape(99,0.3,0.2).invert()).modulate(noise(4,0.2)).sub(shape(8,0.1)).modulateScale(o1).modulateScale(o1,10).add(noise(10,1).modulate(osc(10,0).rotate(1.56).scrollX(1).kaleid(99)).sub(shape(99,0.1,0.5)).rotate(0.5).modulateScale(o1)).out(o1)
+
+shape(2,0.01,0.2).sub(shape(2,0.01,0.17)).color(0.96,0.77,1.95).modulate(osc(90,-0.043)).rotate(0.7).kaleid(999).sub(shape(99,0.01,0.3)).modulateScale(shape(8,0.1,0.2)).blend(src(o1),0.2).modulateScale(src(o1),1).modulateScale(src(o2).modulatePixelate(noise(5,0.01).pixelate(16,16),1024,16),0.5).color(0.56,0.27,2.55).blend(o0).out(o2)
+render(o2)

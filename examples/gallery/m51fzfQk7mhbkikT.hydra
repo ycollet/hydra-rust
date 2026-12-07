@@ -1,0 +1,10 @@
+
+ 
+shape(8).
+diff(osc(3)).
+   blend(o0).
+ blend(o0).
+add(osc(20)).
+luma().
+color(7,0.8,5).
+rotate(120).out()

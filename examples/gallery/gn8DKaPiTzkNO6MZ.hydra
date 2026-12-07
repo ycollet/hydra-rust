@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43511074/original_04786bf8b78b165c3911b42fdd9ae3c1.png?1770781814?bc=0')
+
+src(s0)
+  .modulateScrollX(
+    osc(20, 0.0).thresh(0.5, 0), // Bandas duras estáticas
+    () => 0.002 * Math.sin(time * 2.1) // Desplazamiento oscilante
+  )
+  .contrast(1.1)
+  .saturate(0.7) // Estilo documental
+  .out(o0)
+

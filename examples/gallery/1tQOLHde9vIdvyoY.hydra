@@ -1,0 +1,10 @@
+// Hello, Mel!
+
+bpm = 58
+
+osc(10,45,5)
+.mult(osc(30,-6,89).modulate(noise(10,8)).rotate(0))
+.posterize([190,1,10].fast(100).smooth(9))
+.hue(0,1)
+.modulateRotate(o0,()=>mouse.x*0.10)
+.out()

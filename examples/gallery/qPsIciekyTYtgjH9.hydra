@@ -1,0 +1,26 @@
+bpm = 30
+
+osc(4, -0.04, [7, 10].smooth())
+	.pixelate(5)
+	.out(o0)
+
+src(o0)
+	.sub(osc(50, 0.05)
+		.rotate(1.5707))
+	.out(o1)
+
+src(o1)
+	.colorama()
+	.brightness(0.1)
+	.out(o2)
+
+src(o2)
+	.modulateKaleid(shape(4, [0, 0.5].ease('easeOutQuad')
+			.smooth()
+			.offset(0), [0.01, 1].smooth()
+			.ease('easeInQuad'))
+		.rotate(() => 2*time % 360))
+	.out(o3)
+
+
+render(o3)

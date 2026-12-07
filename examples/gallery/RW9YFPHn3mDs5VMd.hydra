@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+// horizons by @ojack@post.lurk.org
+
+osc(6, 0.03).color(1, 0.4, 0)
+  .add(osc(20, -0.02).modulateScale(osc(5, 0.02), -0.97).color(0, 0.2, 1))
+ .modulateScale(noise(2, 0.05), -0.5)
+  .rotate(Math.PI/2)
+  .out()

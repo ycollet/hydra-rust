@@ -1,0 +1,8 @@
+//mangangs.bandcamp
+
+s0.initCam()
+src(o0)
+.layer(
+src(s0).repeat(3,2).invert().luma().mult(osc(10,5,0.8)))
+
+.out()

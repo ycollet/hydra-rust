@@ -1,0 +1,4 @@
+(async() => {
+    gradient([5,0,4]).rotate(3).colorama(5).out()
+
+})().catch(err=>log(err.message,"log-error"))

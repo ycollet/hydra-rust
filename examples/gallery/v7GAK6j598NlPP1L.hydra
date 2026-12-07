@@ -1,0 +1,6 @@
+(async() => {
+    voronoi()
+  .modulate(osc(290,2,0.2)
+  .modulate(noise(20,0.001)), 0.3)
+  .out(o0)
+})().catch(err=>log(err.message,"log-error"))

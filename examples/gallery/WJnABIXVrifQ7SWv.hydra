@@ -1,0 +1,13 @@
+//Palazzo comunale Cremona
+
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/f/f1/Project_140917_4896.jpg")
+
+src(s0)
+//Come texture iniziale usa l’immagine sorgente
+
+.kaleid()
+
+//trasformazione geometrica di s0
+
+.contrast()
+.out()

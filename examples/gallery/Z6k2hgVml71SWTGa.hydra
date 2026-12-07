@@ -1,0 +1,6 @@
+//A boat in the ocean//
+// Luís, o alquimista//Twitter: @filiusapientiae
+//https://www.hicetnunc.xyz/tz/tz1h8HEENKv32TSzTzS52STTZGrE2q7rnrDL/creations//
+src(o0).saturate(1.306).scale(.999).color(1.01, 1.01, 1.01).hue(.01).modulateHue(src(o1).hue(.3).posterize(-1).contrast(.7), 2).layer(src(o1).luma().mult(gradient(1).saturate(0.399))).out(o0);
+noise(1, 0.336).rotate(2, .5).layer(src(o0).scrollX(0.301)).out(o1);
+render(o0);

@@ -1,0 +1,19 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+speed = .8
+src(o0)
+    .blend(shape(99), 0.08)
+    .add(shape(99,1).scale(.5,0,.3,.3))
+    .modulate(voronoi(1.8), 0.005) //"smoke" effect
+    .modulate(o0,.01) //adds longer "smoke" trail, change 2nd number for longer trail
+     .modulateRotate(src(o0).scale(0.5),0.125)
+     .scale(()=>Math.sin(time / 16))//.rotate(0, -0.1) //very cool zoom thang, can be used on different buffer
+      .diff(o1, () => (Math.sin(time/4))) //fire moon on water
+    .modulateRotate(osc(70,.3)) //underwater concentrated ripple, reflection in well
+//.modulateScale(osc(8).rotate(Math.sin(time)),.5) //lighthouse
+//    .diff(src(o0).rotate([-.012,.01,-.002,0]).scrollY(0,[-1/199800,0].fast(0.2)))   		 .thresh(.7) //static
+//   	 .brightness([-.02,-.17].smooth().fast(.5)) //smooth in and out fade
+    // .scrollX(.73) //makes me think of a movie reel playing
+// .modulateScale(noise(1.5,0.1)) //noisy
+  .out(o0)

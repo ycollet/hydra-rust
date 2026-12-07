@@ -1,0 +1,15 @@
+osc(20,0.1,5)
+
+
+.modulate(shape(3),[1,0,2].smooth()).scrollX(0.3,.2)
+
+.add(shape([2,4,5,7,9,20,100,50,6,3].smooth(),0.3))
+     
+     //.color(-2,-2,-2))
+
+.modulate(src(o0).blend(o0,9).rotate(0.1))
+.scale([0.4,0.8,2,1,1.1].smooth())
+
+
+
+.out(o0)

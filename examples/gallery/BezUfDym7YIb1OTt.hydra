@@ -1,0 +1,15 @@
+//Guidoxmartina
+
+let a = [10,10000].smooth()
+
+
+osc(100,0.01,10).luma(0.3).modulate(noise())
+.modulateRotate(osc(10,0.1,0.1)).modulateScrollY(noise(1)).modulatePixelate(voronoi(1,1,0.2))
+.pixelate(100,100)
+
+.blend(voronoi(a,0.2,0.4))
+
+.colorama(1)
+.out()
+
+speed= 0.01

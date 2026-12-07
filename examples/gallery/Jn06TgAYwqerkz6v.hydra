@@ -1,0 +1,15 @@
+s0.initVideo("https://media.giphy.com/media/8PpoD4WYM7u7wuja8H/giphy.mp4") 
+s1.initVideo("https://media.giphy.com/media/TjS0Vg3L7REBQzpsve/giphy.mp4")
+s2.initVideo("https://media.giphy.com/media/CXzpYguUGciB2/giphy.mp4")
+s3.initImage("https://live.staticflickr.com/65535/52046699186_72db4469c0_h.jpg")
+// 
+
+
+
+src(s0).pixelate(1000,1000).color(()=>a.fft[2]*50055,1 ).contrast(1.5)
+//   .mult(src(s1).invert(-11).brightness( () => Math.sin(time).modulateScale(osc(4,-0.5,0)) ))
+//   .modulate(src(s3),-200000000)
+//   .modulate(noise(-0.1,-0.5))
+//   .scrollY(0.1,0.1).pixelate(2000,200) 
+  .out()
+        

@@ -1,0 +1,16 @@
+//@by Ángel Jara
+ 
+osc(14,-0.01).out(o1)
+osc(7,-0.003).out(o2)
+osc(145,0.003).out(o3)
+osc(3,0.001)
+  .diff(o1)
+  .diff(o2)
+  .diff(o3)
+// .scale(.5)
+.thresh(0.5,0)
+.mask(shape(4, 0.9))
+.kaleid(8)
+.repeat(4,4)
+  .out()
+// hush()

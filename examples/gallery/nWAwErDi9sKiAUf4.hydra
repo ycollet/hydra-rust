@@ -1,0 +1,1 @@
+osc(76.387, 62.554, 17.244).rotate(0.47).mult(osc(16.292, 0.075).modulate(osc(2.662).rotate(Math.tan(time), -0.153), 0.153)).color(Math.cos(time) * 45.481, 0.923, Math.sin(time) * 102.663).out(o0);

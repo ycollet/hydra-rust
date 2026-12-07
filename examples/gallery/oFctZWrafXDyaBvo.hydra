@@ -1,0 +1,15 @@
+
+ 
+ //IXI GOMEZ-COD
+
+osc([7.8,1.5,20].fast(40),-9,85).add(o1).out(o0)
+
+noise(-50,200).colorama([1,64,45]).out(o1)
+
+voronoi(8,98,1.5).kaleid(5,4).colorama(0.7).out(o2)
+
+shape(9,0.4,0.9).add(o2).rotate(4,5).colorama([0.5,50.1,15.1]).out(o3)
+
+render()
+
+hush()

@@ -1,0 +1,6 @@
+rn=()=>Math.random()
+s0.initImage('https://mj-gallery.com/cec945b5-dfb5-498c-a7e3-eca6b28d71fa/grid_0.png')
+src(s0).scale(5,1,1,()=>Math.sin(time/25)/2+.5,()=>Math.sin(Math.PI/2+time/25)/2+.5)
+.modulateScale(src(s0).rotate(0,.025).scale(4,1,1,()=>-Math.sin(time/35)/2+.5,()=>-Math.sin(Math.PI/-2+time/35)/2+.5),-1)
+.modulate(src(s0).scale(4,1,1,()=>Math.sin(time/35)/2+.5,()=>Math.sin(Math.PI/-2+time/35)/2+.5),.25)
+.out()

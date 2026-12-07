@@ -1,0 +1,20 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-wrap.js")
+const {
+	datamosh
+} = await import('https://cdn.jsdelivr.net/gh/emptyflash/hydra-datamosh@8b620b224f413b0ded46ebfd73425433eea8effb/datamosh.js')
+hydraWrap.setMirror()
+window.params = {
+	speed: 3
+}
+s0.initCam()
+const s5 = await datamosh(s0, window.params)
+setInterval(() => {
+	window.params.keyFrame = true
+}, 30000)
+src(s5)
+	.modulateScale(osc(30, .1, 1)
+		.modulate(noise(2), .2), .1)
+	.out(o1)
+render(o1)
+
+document.body.requestFullscreen()

@@ -1,0 +1,6 @@
+//Pleading face modulation
+//@HirotoshiUchida
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/2/26/PIEN_face.jpg")
+shape(360,[0,1].smooth(),[0,1].reverse().smooth()).diff(src(s0).diff(osc(10,0.5,300).diff(gradient(1)).diff(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth())).invert([0,1].smooth()).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).saturate([0,10].smooth()).brightness([0,1].smooth()).contrast([1,2].smooth()),[0,1].smooth()).rotate(()=>(time)).repeat(2,2).layer(voronoi(10,1,5).luma().mask(noise(1).thresh()))).scale([0,1].smooth()).modulateScrollY(osc(1).scroll(()=>Math.sin(time),()=>Math.cos
+(time))).modulateScrollY(osc(2).scroll(()=>Math.cos(time/2),()=>Math.sin(time/2))).modulateHue(src(o0).scale(1.01),[0,1].reverse().smooth()).diff(o0).out()
+

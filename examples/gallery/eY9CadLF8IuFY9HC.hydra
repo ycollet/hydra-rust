@@ -1,0 +1,26 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// initialize camera on s0
+s0.initCam()
+
+// basic camera feed with spin
+src(s0)
+  // spinning camera
+  .rotate(() => Math.sin(time) * 0.5)
+
+  // feedback loop
+  .scale(1.01)
+  .scrollX(0.001)
+  .scrollY(0.001)
+
+  // color + distortion effects
+  .colorama(0.125)
+  .modulate(
+    noise(3, 0.1),
+    0.02
+  )
+  .contrast(10)
+  .saturate(-8.4)
+
+  // render to screen
+  .out()
+

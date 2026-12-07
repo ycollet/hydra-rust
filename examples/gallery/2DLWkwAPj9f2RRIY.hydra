@@ -1,0 +1,9 @@
+// by DR.LIGHT/
+//http://www.dubpixel.tv/
+
+osc(100, 0.1, 2 ).modulate(
+  osc( 20,-0.3, 100 )
+  .rotate(45)
+).rotate(0)
+
+.out()

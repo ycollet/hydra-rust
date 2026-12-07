@@ -1,0 +1,9 @@
+spectrum = (a) => solid("st.x", "st.y", () => Math.sin(time * a))
+
+function gap(b, c) {
+	return spectrum(b)
+		.diff(gradient(c));
+}
+gap(1, 2)
+	.colorama(1)
+	.out()

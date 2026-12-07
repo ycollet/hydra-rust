@@ -1,0 +1,24 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// Created By GuzHeln
+
+s0.initCam()
+
+noise(4, 0.2)
+  .mult(osc(40, -0.5, 2))
+  .modulateScale(osc(10, 0.1))
+  .out(o1)
+
+solid(3, 1, 1)
+  .mult(osc(2, 0.1, 1.1).kaleid(10))
+  .mult(osc(3, 0.1, 10).kaleid(50))
+  .layer(
+    src(s0)
+      .saturate(0.5)
+      .mask(noise(4).thresh(0.2, 0.02))
+      .scale(0.8, 0.8)
+      .scrollX(0.1, 0.2),
+    0.5
+  )
+  .out(o0)

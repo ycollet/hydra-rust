@@ -1,0 +1,14 @@
+// By Lucas
+// https://github.com/lsei
+
+shape(100, .75, 0)
+  .repeat(10, 10)
+  .rotate(({time}) => time * 0.5)
+  .pixelate(({time}) => ((time * 10) % 100))
+.out(o1)
+
+
+osc(100, .1, 1)
+  .rotate(45)
+  .mask(o1)
+  .out()

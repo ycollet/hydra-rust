@@ -1,0 +1,13 @@
+(async() => {
+    //amazeballs
+//@parraga_felipe 
+ 
+
+
+voronoi(4,0.1,2).scrollX(0,.05).out(o1)
+voronoi(2,0.1,0.9).scrollY(0,0.5).out(o2)
+
+
+src(o0).diff(o1, 8.8).add(o2,0.5).out()
+
+})().catch(err=>log(err.message,"log-error"))

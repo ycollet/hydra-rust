@@ -1,0 +1,11 @@
+  // CAM EXPERIMENTS    
+  // By Logan Limerick  
+
+
+s0.initCam();
+src(s0)
+  .modulateScale(osc(4,-0.5,0).kaleid(50).scale(0.5),15,0)
+  .modulateScrollX(osc(10),0.5,0.25)
+  .saturate(10)
+  .modulateKaleid(osc(16).kaleid(999),1)
+  .out(o0)

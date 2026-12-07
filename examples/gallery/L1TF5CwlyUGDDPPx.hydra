@@ -1,0 +1,6 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initImage("https://i.ibb.co/QFcjZ6J/Captura-de-pantalla-2022-04-27-a-la-s-20-33-48.jpg")
+osc(60).modulate(src(s0),0.8).modulate(src(s0),0.79).modulate(src(s0), 0.82).modulate(src(s0), 0.9).modulate(src(s0), 0.86).modulate(src(s0),1)
+.color(4.1,23.1,9.1).kaleid(3) .out(o0)

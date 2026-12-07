@@ -1,0 +1,61 @@
+// --- knobs you can tweak live ---
+speed = 1;
+// base osc freq
+let F = 4;
+// noise grain
+let GRAIN = 0.18;
+// feedback blend
+let FB = 0.08;
+// saturation
+let SAT = 1.25;
+// --- LAYER A: your original, kept as the backbone (to o1) ---
+osc(F, 0.1, 0.8)
+	.color(1.04, 0.00, -1.10)
+	.rotate(0.30, 0.10)
+	.pixelate(2, 20)
+	.modulate(noise(2.5), () => 1.5 * Math.sin(0.08 * time))
+	.out(o1);
+// --- LAYER B: cellular / organic structure (to o2) ---
+voronoi(8, 0.20, 0.9)
+	.modulate(noise(3, 0.25), 0.35)
+	.rotate(() => 0.08 * Math.sin(time * 0.25))
+	.scale(() => 1.015 + 0.02 * Math.sin(time * 0.17))
+	.modulateRotate(noise(1.2, 0.1), () => 0.03 * Math.sin(time * 0.33))
+	.thresh(0.6, 0.2)
+	.color(0.2, 0.9, 1.4)
+	.out(o2);
+// --- LAYER C: flowing displacement / soft grain (to o3) ---
+noise(1.15, GRAIN)
+	.pixelate(() => 18 + 12 * Math.sin(time * 0.4), () => 14 + 10 * Math.cos(time * 0.32))
+	.modulate(osc(2.3, 0.02, 0.35), 0.25)
+	.colorama(() => 0.15 + 0.25 * Math.sin(time * 0.5))
+	.contrast(1.1)
+	.out(o3);
+// --- FINAL COMPOSITE with gentle feedback (writes to o0) ---
+// Feedback uses previous frame of o0 -> fluid, floating motion.
+src(o0)
+	.scale(() => 1.002 + 0.003 * Math.sin(time * 0.21))
+	.rotate(() => 0.01 * Math.sin(time * 0.2))
+	.modulate(noise(0.65, 0.12), 0.015)
+	.blend(o1, 0.60)
+	.add(src(o2)
+		.luma(0.45, 0.2), 0.35)
+	.mult(src(o3)
+		.kaleid(5), 0.85)
+	.modulateScrollX(osc(0.18, 0, 0), () => 0.018 * Math.sin(time * 0.55))
+	.modulateScrollY(osc(0.14, 0, Math.PI / 2), () => 0.012 * Math.cos(time * 0.47))
+	.modulateScale(noise(0.55, 0.345), () => 0.02 + 0.02 * Math.sin(time * 0.25))
+	.hue(() => 0.22 * Math.sin(time * 0.145))
+	.saturate(SAT)
+	.blend(o0, FB)
+	.out(o0);
+// blend the layers in with different ops for depth:
+// backbone
+// cellular highlights
+// soft flowing mask
+// subtle drifting scroll feels like “floating around”
+// keep it low; this is the “floating” glue
+// OPTIONAL: mouse reactive drift (uncomment if you like)
+// solid().diff(solid()).out(o0) // reset before enabling mouse version
+// src(o0)
+// .scrollX(() => (mouse.x - 0.5) * 0.02)

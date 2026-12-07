@@ -1,0 +1,26 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ // Puertas II
+// por Celeste Betancur
+// https://github.com/essteban
+
+// Fondo negro
+solid(0, 0, 0, 1).out(o0);
+// Creación de las células flotantes en tonos rojos
+voronoi(25, 0.3, 0.5)
+  .color(1, 0.5, 0.5)
+  .brightness(0.1)
+  .contrast(1.5)
+  .modulate(noise(3, 0.5), 0.3)
+  .scale(1.1)
+  .scrollX(() => Math.sin(time * 0.1) * 0.1)
+  .scrollY(() => Math.cos(time * 0.1) * 0.1)
+  .rotate(0.02, 0.02)
+  .out(o1);
+// Efecto de choque y movimiento orgánico
+src(o1)
+  .modulate(noise(3, 0.2))
+  .modulateScrollX(noise(2).scale(0.3), 0.1)
+  .modulateScrollY(noise(2).scale(0.3), 0.1)
+  .blend(o0, 0.7)
+  .out(o0);

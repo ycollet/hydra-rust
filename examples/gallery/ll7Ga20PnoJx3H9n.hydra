@@ -1,0 +1,32 @@
+//www.twoforlarry.com
+src(o2)
+  .colorama(1)
+  .saturate(0)
+  .add(o2,.5)
+  .mult(o2,1)
+  .modulate(o1,.0156)
+  .rotate(0,-.0156)
+  .kaleid(8)
+  .out(o0)
+osc(2,.125,1.74)
+  .modulate(o1,1)
+  .repeat(2,2,0,0)
+  .kaleid(2)
+  .scroll([0,.125,.125,.25,.25,.375,.375,.5
+           ,.5,.375,.375,.25,.25,.125,.125,0]
+          .smooth().fast(.5),
+          [.125,.125,.25,.25,.375,.375,.5,.5,
+           .375,.375,.25,.25,.125,.125,0,0]
+          .smooth().fast(.5))
+  .out(o2)
+shape(4,.1,.9)
+  .repeat(8,8,0,0)
+  .scroll(0,0,-.0073,-.0073)
+  .rotate(0,.0312)
+  .kaleid(2)
+  .kaleid(4)
+  .kaleid(8)
+  .scroll(0,.5,-.0156,0)
+  .rotate(0,-.0312)
+  .kaleid(4)
+  .out(o1)

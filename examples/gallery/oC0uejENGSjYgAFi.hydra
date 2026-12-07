@@ -1,0 +1,6 @@
+s0.initCam()
+
+osc(5,()=>Math.sin(time) * 0.003,0.5).rotate(0,0.1).blend(o0,.95).modulate(o1,1).add(solid((1.,0.753,0.796))).modulate(voronoi(0.1)).out()
+src(s0).scale(0.6,0.7).mask(shape(4)).modulateScale(osc(2)).modulateScrollY(noise(0.01)).out(o1)  
+
+render(o0)

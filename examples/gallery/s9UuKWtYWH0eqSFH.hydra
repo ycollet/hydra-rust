@@ -1,0 +1,13 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/1/1c/Octopus_superciliosus.jpg")
+noise(0.2, 0.01)
+ .modulate(src(s0),1)
+.diff(src(s0), 1)
+.kaleid(2).kaleid(4)
+//.color(11,32,93)
+ .colorama(0.77)
+
+.out(o0)

@@ -1,0 +1,6 @@
+
+osc(70,0.01,0.5)
+  //.modulate(noise(0,osc(10),osc(2)))
+ .modulateScale(noise(10),10,0)
+ .modulate(noise(1),0.1,0.1)
+  .out()

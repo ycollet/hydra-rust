@@ -1,0 +1,11 @@
+noise(75, 0.9, 1.5)
+  .color(0, 1, 0.5)
+  .rotate(() => time %360)
+  .repeat(repeatX = 4, repeatY = 2)
+  .pixelate(pixelX = 500, pixelY = 500)
+  .add(shape(4)
+       .color(1, 1, 0)
+       .repeat(5, 3)
+       .scrollX(0, 0.1)
+      )
+.out(o0);

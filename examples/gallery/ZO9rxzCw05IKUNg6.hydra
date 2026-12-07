@@ -1,0 +1,29 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+a.show()
+a.setBins(8)
+a.setCutoff(1.5)
+a.setSmooth(0.9)
+
+s0.initVideo("https://media.giphy.com/media/3o7TKV4mQPPd2HzFCg/giphy.mp4")
+
+src(s0)
+.modulateRepeatY(osc(5), 2, ({time}) => Math.sin(time) * 1)
+  .modulateScrollY(osc(1),0.2,0.05)
+  .out(o0)
+
+
+shape(4,0.5,1)
+.scale(0.5,0.6,()=>a.fft[4]*17)
+.scrollX(0)
+.modulateRepeatX(shape(4,0.5,0.01).scale(0.5,0.05,2),()=>a.fft[7]*111,0)
+//.kaleid(2).rotate(1.57)
+.out(o1)
+
+
+src(o0).mask(o1)
+.modulateScale(noise(0.5,0.1))
+.out(o2)
+
+render()

@@ -1,0 +1,12 @@
+slow(.09)
+speed=0.5
+
+ noise(3,888,9).fast(788).saturate().modulateRepeatY(osc(1880), 78, ({time}) => Math.sin(time) * 8)
+.kaleid(8).modulateRepeatX(osc(8), 98, ({time}) => Math.sin(time) * 9)
+  .scale(1,0.5,0.05,89,99,18278).modulateScrollY(voronoi(190,199),0.5,0)
+.diff(gradient(5,9,8).repeat(90,50).kaleid([3,5,7,9].fast(.5).ease())
+.modulateScale(osc(9,-0.5,89).kaleid(67).scale(5),15,890)
+.modulateRotate(shape(5,0.5,0).kaleid(9).scale(0.5),199,0))
+.modulateposterize( [1, 5, 15, 30] , 0.5 )
+.thresh()
+  .out(o0)

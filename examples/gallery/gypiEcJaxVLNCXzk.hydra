@@ -1,0 +1,32 @@
+// Crea un gradiente che cambia lentamente nel tempo
+gradient(0.1)
+  .colorama(() => Math.sin(time * 0.05) * 0.5 + 0.5) // Cambia i colori nel tempo
+  .out(o0)
+
+// Aggiunge un leggero effetto di rumore per dare texture
+noise(3, 0.1)
+  .blend(o0, 0.9)
+  .out(o1)
+
+// Utilizza voronoi per aggiungere un ulteriore livello di complessità visiva
+voronoi(5, 0.3, 0.5)
+  .colorama(() => Math.sin(time * 0.1) * 0.5 + 0.5) // Alterna i colori nel tempo
+  .blend(o1, 0.8)
+  .out(o2)
+
+// Applica una sfocatura per rendere i colori ancora più fluidi
+src(o2)
+  .diff(src(o2).scrollX(0.002).scrollY(0.002))
+  .modulate(noise(0.9), 0.2)
+  .scale(1.01)
+  .out(o3)
+
+// Sovrappone un feedback leggero per enfatizzare la fluidità dei colori
+render(o3)
+feedback(0.92)
+  .modulate(src(o3).scale(0.99), 0.1)
+  .out(o0)
+
+
+
+

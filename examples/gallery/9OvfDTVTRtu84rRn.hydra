@@ -1,0 +1,13 @@
+// Dinosaur Outline
+shape(4, 0.5, 0.1)
+  .repeat(3, 2)
+  .rotate(1.57)
+  .scale(1.5)
+  .modulateRotate(osc(10), 0.5)
+  .out(o0);
+
+solid(0, 0, 0)
+  .mask(o0)
+  .out(o1);
+
+render();

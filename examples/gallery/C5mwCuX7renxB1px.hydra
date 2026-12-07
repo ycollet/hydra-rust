@@ -1,0 +1,17 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ // Puertas
+// por Celeste Betancur
+// https://github.com/essteban
+n1=100
+n0=5
+n2=3
+Visual_1 =() =>osc(n0,3,100).diff(voronoi(100,n0,5).color(12,n1,n0))
+Visual_2 =() => voronoi(n2,5,10).mult(noise(n1,n1,100).color(12,n2,n1))
+Visual_1().out(o0)
+Visual_2().out(o1)
+
+
+render()
+
+

@@ -1,0 +1,4 @@
+noise(3)
+	.posterize(8)
+	.colorama(() => time / 398.891)
+	.out();

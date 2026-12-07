@@ -1,0 +1,18 @@
+
+ 
+ // Ángel Jara
+
+osc(24)
+.modulate(osc(24).rotate(0.1,0.1))
+.modulate(osc(24)
+.modulate(osc(24)
+.rotate(0.5,0.2)))
+.color(0,1,1)
+.luma()
+.modulateScale(o0)
+.kaleid(2)
+.pixelate(50,50)
+.modulate(o0)
+.modulate(noise().rotate(0.1,0.1),[-1,1].smooth(1))
+.scale(0.6)
+.out()

@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Flor de Fuego
+// Night Drive in Houston
+osc(14, 0.03, 0.25)
+	.color(1.4, 0.7, 0.2)
+	.rotate(0.1, 0.03)
+	.kaleid(5)
+	.modulate(noise(3, 0.1), 0.3)
+	.add(osc(3, 0.15, 0.8)
+		.rotate(0, -0.05)
+		.scale(1.02), 0.35)
+	.contrast(0.469)
+	.saturate(1.2)
+	.out();

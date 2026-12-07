@@ -1,0 +1,9 @@
+//Nishioka Diddley
+
+shape(3000,.45)
+.scale(.3).scrollY(.3)
+.color(-1,-1,5)
+.mult(osc(5,0,6.7).color(50,-.8,1.0).rotate(Math.PI/2))
+.modulate(osc(5).rotate(Math.PI/4).diff(o0).scale(1.01))
+.blend(src(o0).scrollX(.1,.01),.7)
+  .out(o0)

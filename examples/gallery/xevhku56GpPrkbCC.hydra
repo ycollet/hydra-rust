@@ -1,0 +1,24 @@
+// Definir las variables
+let oscFreq = 10;       // Frecuencia de la onda
+let oscAmp = 0.1;       // Amplitud de la onda
+let oscPhase = 0.5;     // Desfase de la onda
+
+let repeatX = 5;        // Repeticiones en el eje X
+let repeatY = 5;        // Repeticiones en el eje Y
+
+let kaleidMirrors = 10; // Número de espejos del kaleidoscopio
+
+let scrollXSpeed = 0.5; // Velocidad de desplazamiento horizontal (X)
+let scrollXAccel = 0.1; // Aceleración de desplazamiento horizontal (X)
+
+let scrollYSpeed = 0.1; // Velocidad de desplazamiento vertical (Y)
+let scrollYAccel = 0.5; // Aceleración de desplazamiento vertical (Y)
+
+// Usar las variables en el código
+osc(oscFreq, oscAmp, oscPhase)           // Onda
+  .repeat(repeatX, repeatY)              // Repetición en 5x5
+  .kaleid(kaleidMirrors)                  // Efecto kaleidoscopio con espejos
+  .scrollX(scrollXSpeed, scrollXAccel)   // Desplazamiento horizontal
+  .scrollY(scrollYSpeed, scrollYAccel)   // Desplazamiento vertical
+  .out()                                 // Muestra la salida final
+

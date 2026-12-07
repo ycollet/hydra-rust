@@ -1,0 +1,12 @@
+p1 = new P5()
+p1.clear();
+p1.textSize(200);
+p1.fill(300,13,310);
+p1.textFont('helvetica');
+p1.text('what if', p1.displayWidth/10, p1.displayHeight/4+150);
+p1.text('do it', p1.displayWidth/30, p1.displayHeight/4+250);
+p1.hide();
+s0.init({src:p1.canvas})
+
+noise(4,0.02).color(394,237,88).blend(noise(2,0.08).contrast(80).rotate(90)).color(14,27,88).modulate(noise(2,0.02))
+  .layer(src(s0).mult(osc(20,0.2,2).modulate(noise(()=>mouse.x*0.004,0.3))).modulate(noise(1.5,0.05))).out()

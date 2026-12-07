@@ -1,0 +1,4 @@
+//By TheBee
+noise(2,1)
+  .modulateKaleid(osc([5,10,15,20,25,30]).kaleid(40),100)
+  .out(o0)

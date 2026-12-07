@@ -1,0 +1,10 @@
+A=()=>height/width
+shape(3,[.1,.1,.2,.01,0,0,0,0,0,0,0,0].fast(8),0)
+.rotate(1.1)
+.scale(1,A)
+.diff(o0)
+.modulate(gradient().brightness(-.5).pixelate([width,width,width,2,2],[2,height,height/160,2]).rotate(0.1),[-.0125,-.075].ease('easeInQuint').fast(.25))
+.scale(.99)
+.out(o0)
+noise(30).layer(o0).out(o1)
+render(o1)

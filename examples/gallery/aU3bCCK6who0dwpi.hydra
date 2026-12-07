@@ -1,0 +1,2 @@
+// default
+solid(0, 1, 0).mask(shape(10).repeatX(10, 0.0).modulateScrollY(noise(1, 0.1)).modulateScrollX(noise(1, 0.01))).blend(noise(5, 0.5, 0.2).blend(noise(1)).diff(shape(10, 0.5).rotate(0, 2)).kaleid(20)).out();

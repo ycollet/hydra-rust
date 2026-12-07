@@ -1,0 +1,4 @@
+voronoi("asin(st.y)/acos(st.x)", "tan(st.x)/atan(st.y)", "cos(st.y)/sin(st.x)")
+	.color("asin(st.y)/acos(st.x)", "tan(st.x)/atan(st.y)", "cos(st.y)/sin(st.x)")
+	.blend(o0, 99 / 100)
+	.out()

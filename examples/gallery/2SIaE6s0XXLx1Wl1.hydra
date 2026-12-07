@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// moire
+// by Olivia Jack
+// twitter: @_ojack_
+pattern = () => osc(52.653, 0.221)
+	.kaleid(122.537)
+	.scale(0.559, 0.469);
+// 
+pattern()
+	.scrollX(0.099, 0.013)
+	.mult(pattern())
+	.out();

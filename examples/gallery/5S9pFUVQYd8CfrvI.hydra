@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Karen Garza
+const color1 = [1.0, 0.34, 0.20]; 
+const color2 = [0.33, 0.67, 0.93]; 
+
+// Apply colors in the oscillators
+src(o0)
+  .modulate(
+    osc(6, 0, 1.5)
+    .modulate(noise(3).sub(gradient()), 1)
+    .brightness(0.5)
+    .color(color1[0], color1[1], color1[2]) // Use first color
+  , 0.003)
+  .layer(
+    osc(80, 0.3, 1.5)
+    .mask(shape(2, 0.3, 0))
+    .color(color2[0], color2[1], color2[2]) // Use second color
+  ).out(o0)

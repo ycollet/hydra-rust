@@ -1,0 +1,17 @@
+s0.initImage("https://i.ibb.co/p6q11ms/esquela-fondo.jpg")
+s2.initImage("https://i.ibb.co/zFjyjMz/nina.png")
+src(s0)
+  .modulateRotate(voronoi(300)).rotate(1,0.1).blend(o0,.5)
+.layer(src(s2).scale(0.4,0.3).scrollX(0.1,-0.01).modulateKaleid(o1,6))
+.modulate(src(o1).contrast(2))
+  .out(o0)
+
+render(o0)
+
+solid(0.2,0.122,0.03)
+  .add(shape(200,0.19).scrollX(0.9375))
+  .add(shape(200,0.19).scrollX(-0.9375))
+  .add(shape(3,0.2).scale(0.9,0.9).scrollY(0.85))
+.scale(0.1,2.5,3).scrollX(2,0.1).scrollY(2,0.1)
+.modulate(noise(1))
+.out(o1)

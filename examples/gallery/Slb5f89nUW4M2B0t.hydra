@@ -1,0 +1,24 @@
+// "Abstract Horizon"
+// Levi Port
+
+
+osc(13,0,1)
+  .kaleid()
+  .mask(shape(4,0.3,1))
+  .modulateRotate(shape(4,0.1,1))
+  .modulateRotate(shape(4,0.1,0.9))
+  .modulateRotate(shape(4,0.1,0.8))
+  .scale(0.3)
+  .add(shape(4,0.2,1).color(0.3,1,1,0.5))
+  .rotate(()=>time/3)
+  .add(
+    osc(28,.1,0).thresh([.3,.7].fast(.01),0).rotate(3.14/12)
+    .color(1,0,0)
+    .modulateScale( osc(12,-.01,0).thresh([.3,.7].fast(.002),0) )
+)
+.diff(
+    osc(12,.1,0).thresh([.3,.7].fast(.01),0).rotate(3.14/2)
+    .color(1,0,1)
+    .modulateScale( osc(21,-.015,0).thresh([.3,.7].fast(.005),0) )
+)
+	.out()

@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+osc(0.5).out(1)
+// default
+s0.initVideo("https://media.giphy.com/media/TsR0FijtCjpzW/giphy.mp4")
+osc(9,-0.1,0.1)
+  .modulateKaleid(osc(11,0.5,0),50)
+  .scale(0.1,0.3)
+osc( [10,15,20,25,30].fast(5) ).modulate(src(s0),0.4).color(7,0.07).out(o0).out(o0)
+gradient(5).mask(voronoi(),3,0.5).invert([0,1]).out(o0)

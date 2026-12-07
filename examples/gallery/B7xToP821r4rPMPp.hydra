@@ -1,0 +1,25 @@
+
+osc(2,0.01,()=>a.fft[0])
+  .color(0, -0.2, 10)
+  .modulateKaleid(osc(11,0.5,),50)
+  .scale(0.1,0.3)
+  .modulate(noise(5,0.2))
+  .mult(solid(1,1,0.3))
+  .rotate(0.1,0.07)
+  .out(o0)
+
+noise(0.02)
+  .colorama(4)
+  .color(5,0,10)
+  //.invert()
+  .scale(0.1,0.3)
+  .rotate(3,0.1)
+  .out(o1)
+
+src(o0).modulate(noise(0.1),0.005).out(o0)
+
+render()
+
+src(o0).mult(o1).out(o2)
+
+

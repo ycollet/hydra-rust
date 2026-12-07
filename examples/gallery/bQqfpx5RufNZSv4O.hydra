@@ -1,0 +1,18 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+s0.initVideo("https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWhicXlremN0ZWZhcjd5MnNucTZxZW5oNWFrMWZ6NTU1c3FxenY2cyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/beaatuHnOJGmwg4G2K/giphy.mp4")
+
+src(s0)
+.diff(o1)
+.hue(0.6)
+.saturate(2)
+.modulate(o0)
+.modulateRotate(gradient(2), 1)
+.out(o0)
+
+osc(2 ,0.5, 0.7).color(1,1,1).hue(0.5).saturate(111).modulatePixelate(o1,() => Math.sin(time)*2).out(o1) 
+
+render(o0)

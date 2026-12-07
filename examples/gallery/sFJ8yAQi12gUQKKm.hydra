@@ -1,0 +1,11 @@
+//Daniel Oropeza
+//Imagen y movimiento
+
+
+initImg(s0,'https://pbs.twimg.com/media/B_NhFRmXAAI30mA?format=jpg&name=medium')
+src(s0).correctScale(s0)
+.rotate(10,0.5)
+.kaleid(4)
+.mask(osc(-0.2))
+.modulate(noise(-0.1))
+.out()

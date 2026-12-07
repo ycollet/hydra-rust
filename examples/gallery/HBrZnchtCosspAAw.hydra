@@ -1,0 +1,11 @@
+
+///TEXTURAS/// BY @TERCER.MUNDISTX
+//18/01/23//
+
+
+
+speed= 0.2
+osc(10,2,121).modulate(noise(12,4,4)).
+modulateRotate(osc().kaleid(99)).
+add(noise().pixelate(99,9).diff(shape(99).modulateKaleid(voronoi(99).repeat(99,99)))).
+out()

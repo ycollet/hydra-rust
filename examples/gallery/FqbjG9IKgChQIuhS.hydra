@@ -1,0 +1,10 @@
+// Made by Andrew Doud
+// Noise Carpet
+
+noise( scale = 10, offset = 0.5 )
+.color(0,0.3,[5,200].smooth(1))
+.repeat(44, 44)
+.kaleid( nSides = 10 )
+.modulateScale(osc(3,0.5), -0.6)
+.modulateRepeat( shape(), repeatX = 3, repeatY = 3, offsetX = 0.5, offsetY = 0.5 )
+.out()

@@ -1,0 +1,6 @@
+//fake ping pong  | *|
+shape(4).scale(1,0.1).scrollX(0.3).scrollY([0.1,-0.5].smooth(1))
+.add(shape(200,0.1).scale(0.5,0.5).repeat(1,1).scrollX([0.3,-0.3].smooth(1)))
+.add(shape(4).scale(1,0.1).scrollX(-0.3).scrollY([-0.5,0.1].smooth(1)))
+.mult(solid([1,0.5].smooth(1).fast(4),0,[0.8,2].smooth(1)))
+  .out()

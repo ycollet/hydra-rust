@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// CAMILA , MATHIAS Y MATEO Y YO MEJORES AMIGOS
+// by fabrizzio estephano bernal mendes
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+voronoi(50,1).add(osc(10,10))
+ .out()
+

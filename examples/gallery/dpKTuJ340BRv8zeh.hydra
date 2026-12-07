@@ -1,0 +1,27 @@
+//Lupita Quispe
+
+speed=0.01
+osc(-100, 0.008, 1.216)
+.color(1, 1.691, 3)
+.rotate(0.962, -0.051)
+.modulateRotate(o1, 1.053)
+  .modulateKaleid(osc(991, 0.945, -1.4), 23.928)
+  .pixelate(9567800002, 3450078)
+  .color(4, 0.896, 3)
+  .brightness(0.094)
+.scale(81.0000043)
+  .out(o0)
+
+osc(6,0.009, 8) 
+.color(6, 81, 8)
+.rotate(({time})=>time%180*.002)
+.modulate(osc(), 2.93) 
+.scrollX(0.9,0.6) 
+.color(4, 0.8, 3) 
+.scale(0.81)
+.out(o1)
+
+src(o0).diff(o1).modulateScale(o0)
+.modulate(o3)
+.out(o3)
+render(o3)

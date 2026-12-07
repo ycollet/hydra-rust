@@ -1,0 +1,13 @@
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43130396/original_be40973919bcae3f1af6d99bac465fe0.png?1769737492?bc=0')
+
+src(s0)
+  .modulate(
+    voronoi(5, 0.5, 0.5), // Patrón celular lento
+    0.003 // Deformación mínima
+  )
+  .blend(o0, 0.4) // Feedback para crear estelas suaves
+  .saturate(0.95)
+  .color(0.98, 0.99, 1.0) // Tinte clínico muy leve
+  .out(o0)
+
+

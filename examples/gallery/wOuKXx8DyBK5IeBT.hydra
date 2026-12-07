@@ -1,0 +1,35 @@
+const prompt = `
+Create an extraordinary contemporary visual composition representing the entire feminist movement: equality, freedom, sisterhood, resistance, empowerment, justice and transformation.
+
+CENTRAL VISUAL:
+A monumental artistic female figure formed by multiple interconnected women of different generations, cultures and backgrounds. Their silhouettes merge into one powerful collective symbol.
+
+FEMINIST SYMBOLISM:
+- Purple flowers representing dignity, justice and feminist history.
+- Green leaves representing hope, freedom and transformation.
+- White butterflies representing liberation.
+- Broken chains representing freedom from oppression.
+- Interconnected hands representing sisterhood and solidarity.
+- Books and microphones representing education, knowledge and women's voices.
+- Diverse female silhouettes representing inclusion and equality.
+
+COLOR PALETTE — FEMINIST COLORS ONLY:
+Deep royal purple, violet, lavender, emerald green, vivid green and pure white.
+Use purple as the dominant color, green as a strong secondary color and white to create contrast and visual breathing space.
+Absolutely avoid pink, orange, yellow and unrelated colors.
+
+ART DIRECTION:
+Avant-garde editorial design, surrealist artistic collage, contemporary conceptual art, experimental graphic design, sophisticated visual metaphors, layered paper textures and dynamic compositions.
+
+COMPOSITION:
+Bold central focal point, powerful visual hierarchy, organic movement, overlapping shapes, dramatic scale and balanced negative space.
+
+OVERALL FEELING:
+A visual revolution. Powerful, sophisticated, emotional, rebellious, inclusive and unforgettable.
+
+The artwork must communicate that feminism is a collective movement for freedom, dignity, equality and human rights.
+
+Ultra-high-quality professional graphic design, exceptional art direction, visually striking exhibition poster.
+`;
+
+console.log(prompt);

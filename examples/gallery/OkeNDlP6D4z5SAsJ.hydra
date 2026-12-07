@@ -1,0 +1,8 @@
+
+//veja-se pelas outras telas
+//Filipe Rossetti,2026
+
+//deixe o celular no suporte por alguns minutos
+
+s0.initCam()
+src(s0).out(o0)

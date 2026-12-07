@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Fogata en casa de José
+// Navidad del 2020
+// @ernestoxbox
+
+osc(10,0.05,1)
+  .modulate(noise(),() => 100 / time )
+  .modulateRotate(osc(() => time/100,.05,1)
+  .rotate(90)
+  .modulate(voronoi(4, 0.01, 2), () => Math.sin(time/4) * 5 ).modulateKaleid(noise(1,0.075,1),2),0.75)
+  .out(o1)
+render(o1)

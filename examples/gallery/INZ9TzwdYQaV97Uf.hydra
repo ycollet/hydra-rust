@@ -1,0 +1,11 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// s0.initVideo("https://youtu.be/yTMene1WO-I?si=OZkNPXknLZoKQQ9X")
+// src(s0).out()
+//a.show()
+voronoi(30,.9,1).rotate(.5,.5).modulate(noise(3),()=>a.ff[0]).kaleid().out()
+
+
+// src(s0).modulateKaleid(3, .3,.9).kaleid().out(o2)
+// render(o2)"

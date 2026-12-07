@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+voronoi(100, 10, 10).color(0.01, 0.1).kaleid(2000).repeat(4).out()

@@ -1,0 +1,54 @@
+//Karen P.
+//Drxxxgs
+
+Oxi= osc(10,0).color(0.5,0.1,0.8).rotate(0.1,0.01)
+.modulate(osc(10,0).rotate(0.3).add(o0,0.1))
+.add(osc(20,0.01,1).color(0,0.8,1)).out(o0)
+
+Xanax= osc(50,0.1,0.7).color(1,0.7,0.5)
+.diff(o0).modulate(o1,0.5).out(o1)
+
+Mary= noise()
+.color(() => a.fft[2]*2,0,.6)
+.modulate(noise(() => a.fft[0]*10))
+.scale(()=> a.fft[2]*5)
+.layer(
+  src(o0)
+  .mask(osc(10).modulateRotate(osc(),90,0))
+  .scale(() => a.fft[0]*2)
+  .luma(0.2,0.3))
+.blend(o2)
+.out(o2)
+
+Tusi= s3.initScreen()
+
+src(s3)
+  .modulate(osc(10).rotate(0.5), 0.3)
+  .colorama(0.3)
+  .repeat(3, 3)
+  .scale(0.7)
+  .rotate(0.2, 0.1)
+  .out(o3)
+
+osc(20, 0.1, 0.5)
+  .kaleid(6)
+  .modulateScale(osc(5).rotate(1), 0.1)
+  .blend(o3,0.4)
+  .out(o3)
+
+noise(3, 0.1)
+  .modulateRotate(osc(8), 0.2)
+  .color(0.5, 0.2, 1)
+  .rotate(0.5)
+  .scale(0.8)
+  .blend(o1, 0.6)
+  .out(o3)
+
+render(o3)
+
+a.hide()
+
+
+
+
+

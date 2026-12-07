@@ -1,0 +1,7 @@
+a.show()
+a.setBins(6)
+osc(100, 0, () => (a.fft[0] * 5))
+  .mult(osc(100,0.1,.5).rotate(Math.PI/2, .1))
+  .modulateRepeat(noise(5,0.1, .5))
+.posterize().saturate(5)
+  .out()

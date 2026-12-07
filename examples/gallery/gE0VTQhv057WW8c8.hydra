@@ -1,0 +1,38 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+
+osc(100, 0.01, 140)
+	.rotate(0, 0.1)
+	.mult(osc(10, 0.1).modulate(osc(10).rotate(0, -0.1), 1))
+	.color(()=>Math.sin(time*0.2)*0.5+1,
+           ()=>Math.sin(time*0.4)*0.4+0.81,
+           ()=>Math.sin(time*0.8)*0.3+0.7,
+           ()=>Math.sin(time*0.9)*0.2+0.9)
+	.kaleid(10)
+  .out(o0)
+
+
+noise(2)
+//.add(osc(2,2, 1).color(1,1,1,0.1))
+
+.add(o0)
+.brightness(-0.9)
+.pixelate(590, 1)
+.add(o0)
+.pixelate(150,100)
+.colorama(0.1)
+//.scale(0.4, 0.6)
+//.scale(0.99, 0.99)
+//.mult(3,1)
+//.mult(osc(10, 0.1).modulate(osc(10).rotate(0, -0.1), 1))
+//.add(osc(20,20,200).color(0.7,0.8,0.9,0.1))
+
+  .out(o1)
+
+
+
+s0.initStream("Rico1")
+src(s0).out(o2)
+
+render(o1)

@@ -1,0 +1,49 @@
+var Slide = 0
+var elapsedtime = 0
+var Constraint = 25
+update = (dt) => {
+    elapsedtime += dt
+    if (elapsedtime >= Constraint) {
+      Slide += .005
+      elapsedtime = 0
+    } else {
+      if (Slide >= 1) {
+        Slide = 1
+        Constraint = 1000000
+        src(o1).diff(src(o2).mult(osc()).scroll(0,.25).modulate(noise(1)))
+        .out(o1)
+      }
+    }
+}
+p5 = new P5()
+
+p5.clear()
+p5.fill(25, 58, 255)
+p5.textSize(200)
+p5.textFont('Serif')
+p5.text("Union Chill", 500, 400)
+
+
+s0.init({src: p5.canvas})
+
+src(s0).mask(shape(4,.5,0).scroll(0,.3)
+  .scale()).out(o2)
+shape(200,.6)
+
+.sub(shape(200,.55).scroll(() => -1.03 + Slide,0))
+.add(shape(200,.5).scroll(-.035,0))
+.sub(shape(200,.48).scroll(() => .98 - Slide,0))
+.add(shape(200,.41).scroll(-.015,.01))
+.sub(shape(200,.37).scroll(-.01,() => 1.035 - Slide))
+.add(shape(200,.23).scroll(-.01,.072).mult(voronoi(20)))
+.scroll(0,-.1)
+.mask(shape(200,.8))
+.scale(1,9/16,1)
+  .out(o0)
+
+src(o0).modulate(osc(2,.15,0)).mult(solid(.1,.2,1))
+
+.out(o1)
+
+
+render(o1)

@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//trying to get closer
+//by Ritchse
+//instagram.com/ritchse
+ 
+//osc(10,0.1,1).invert( () => 0.5+Math.sin(time)*2)
+//.mult(osc(10,1,2))
+
+
+osc(6*3,1,1.5).modulate(noise(4,0.4),0.4)//.hue(() => Math.sin(time))
+.modulate(noise(1,0.2),1)
+//shape().add(shape())
+
+//.kaleid(8)
+//.rotate(()=>-time)
+.scale(0.5, () => window.innerHeight / window.innerWidth)
+
+
+
+.out(o0)

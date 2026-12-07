@@ -1,0 +1,6 @@
+// multiplies the sources together,
+osc()
+	.mult(src(o1))
+	.out();
+shape(2.892)
+	.out(o1);

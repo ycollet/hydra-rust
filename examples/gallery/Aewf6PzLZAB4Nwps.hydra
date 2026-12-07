@@ -1,0 +1,64 @@
+a.setScale(1) // try out for more strong and prominent reaction on smaller values
+a.setCutoff(5) // try different values. the lower the value (cutoff for frequencies) - the lower threshold is needed for the frequency to trigger the visual. higher value - means frequency should jump high to trigger (reaction on visual is more rare and more precise)
+a.setSmooth(0.9) // usual to control the smoothness of reaction
+
+
+
+speed = 0.6
+ noise(0.8,0.1)
+.add(osc(6,0.3,6))
+.contrast(1)
+//.kaleid(1)
+.kaleid(()=>7+Math.sin(time)*4)
+//.add(shape(1,0.1,9))
+.rotate( () => time%360 )
+.out()
+
+
+voronoi(3,0.5,1)
+.colorama(0.1)
+.color(5,2,1.5)
+.modulate(osc(60))
+.modulate(noise(2,0.5))
+.kaleid(4)
+.contrast(2)
+.brightness(-1) // nice se of negative values to control the brightness! well done!
+.rotate( () => time%360 )
+.color(()=>(a.fft[3]),4,2,6) // great sound reaction to change the color!
+.modulateScrollY(osc(5),0.5,0)
+//.modulateScrollY(noise(1),0.5,0)
+.out(o1)
+
+
+src(o1)
+.modulate(o0,1)
+//.modulate(o0,()=>Math.sin(time/10)*10) // example for you where else you can use math function ;) i put it instead of value 1 that defines the amount 
+
+.colorama(()=>Math.sin(time/10)*1) // you can further play with colorama - and in order not to be limited by one color scheme math function can help you make a dynamic change ;) by dividing/multiplying (time/10) you can control the speed of the change of the values
+
+
+
+.luma() // intensifies black in the visual
+
+// !!! cool effect from Flor's visual that you can try out on other visuals of yours! link to Flor's visual in my message to you, i also modified it here so it moves - compare with her line of code to see difference and learn from it. i recommend to play with all values in this code to see what effect they have - you'll enjoy the results!!
+.layer(src(o2)
+       .mask(shape(4,2)
+             .scale(0.7,0.7)
+             .scrollX(0.25,[-.8,.8].fast(1))
+            )
+       .scrollX(0.001)
+      )
+  .modulate(o0,()=>(a.fft[3]*0.002))// dropped down the line of code command after command so you can switch them on/off - pay atention to the brackets and analyse which one correlated to which - to understand the code.
+//and check out
+
+.modulateScale(o2,0.01) // you of course can go on with adding more commands onto this visual! for example this modulateScale onto itself (o2) to have feedback again ;)
+
+.modulateScale(o0,0.08) // or this option onto o0 to have feeling of rushing inside
+
+
+.out(o2)
+a.hide()
+
+ render(o2)
+
+a.show()

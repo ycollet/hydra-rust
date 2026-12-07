@@ -1,0 +1,8 @@
+(async() => {
+    s0.initImage("https://2.bp.blogspot.com/-eglvS715ISM/T2F2CH2DQ3I/AAAAAAAABFI/4X8pluMcxFg/s1600/Seamless+stone+texture+%25282%2529.jpg")
+src(s0).scale(1,1).scrollX(0.5,.02).scrollY(0.5,.02).out(o0)
+osc(() => mouse.x/60000).rotate(.5).out(o3)
+osc(5,.1,0).rotate(1).diff(o1).diff(o0).modulate(o1).out(o2)
+osc(5,.1,0).rotate(6).blend(o2).mult(o3).out(o1)
+render(o1)
+})().catch(err=>log(err.message,"log-error"))

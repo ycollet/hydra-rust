@@ -1,0 +1,4 @@
+gradient(1)
+.diff(shape(100,.8).modulate(osc(15,.3,0)).mult(noise(2,1)).repeat(5,5).scroll(1,1,.1,.1))
+ .blend(osc(.1,0,0).color(3,.5),2)
+.out()

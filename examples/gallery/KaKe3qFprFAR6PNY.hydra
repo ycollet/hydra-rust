@@ -1,0 +1,15 @@
+//by Buer
+//ig: @ignacio.franco.92
+
+noise(5,0.02)
+.color(0.4,0.02,.004)
+.colorama(({time})=>time%120*0.003)
+.luma(.001)
+.modulateScale(noise(-5,0.02)
+.rotate(120,({time})=>time%360*0.0001))
+.modulateScale(osc(50,0.1)
+               .modulate(voronoi(15,0.01)
+                         .modulate(noise(40))
+                         .kaleid(1.2))
+               .kaleid(1.2).rotate(120,0.2))
+.out(o0)

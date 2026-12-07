@@ -1,0 +1,21 @@
+function setup() {
+  createCanvas(400, 400);
+
+  background(128);
+
+  // Bottom-right.
+  arc(190, 188, 250, 300, 0, HALF_PI);
+
+  noFill();
+
+  // Bottom-left.
+  arc(200, 290, 399, 390, HALF_PI, PI);
+
+  // Top-left.
+  arc(300, 210, 410, 140, PI, PI + QUARTER_PI);
+
+  // Top-right.
+  arc(200, 210, 180, 399, PI + QUARTER_PI, TWO_PI);
+  bezier(50, 50, 3, 25, 200, 10, 187, 3)
+
+}

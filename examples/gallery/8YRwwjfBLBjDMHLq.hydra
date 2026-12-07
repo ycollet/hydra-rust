@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// what lies beneath
+voronoi(15,1,6)
+  .brightness(() => Math.random() * 0.15)
+  .scrollY(0, () => -(time * 0.02) * 0.05)
+  //.modulatePixelate(noise(25,0.5),100)
+  .out(o0)
+

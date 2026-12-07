@@ -1,0 +1,20 @@
+
+
+osc().color([0.6,0.2,0],[0,1,0],[0,0,1])
+.add(shape(3).scale([0.2,0.8,1]). color(1,0,0.3))
+.blend(src(o0),[0,1])
+.rotate(0,0.2)
+.pixelate([50,100],[50,100])
+
+.out(o3)
+bpm=120
+
+osc().blend(noise(3,0.4))
+.color(173, 247, 255)
+.kaleid(5)
+.mult(noise(2))
+//.blend(gradient(2).add(voronoi(14,2,9)).color(0,0.3,2))
+.add(osc(10).blend(noise(0.1)).color(2,0.3,6))
+  .out()
+
+render(o3)

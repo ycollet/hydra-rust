@@ -1,0 +1,4 @@
+// port
+// by Marianne Teixido
+// https://marianneteixido.github.io/
+osc(1, 0.3, 0.009).kaleid([4, 5, 3.748, 8, 9, 10, 3].fast(0.05)).color(0.7, 1.2, 0.8, 2.3).colorama(0.25).rotate(0.002, () => Math.sin(time) * -0.033).modulateRotate(o0, () => Math.sin(time) * 0.015).modulate(o0, 0.09).scale(0.002).out(o0);

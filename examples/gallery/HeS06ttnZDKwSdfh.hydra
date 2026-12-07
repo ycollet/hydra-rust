@@ -1,0 +1,4 @@
+osc(100)
+.brightness(()=>Math.random())
+.color(1,1,1)
+.out()

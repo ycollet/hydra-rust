@@ -1,0 +1,32 @@
+// erossive depth // @hscottroth
+voronoi(27,1)
+
+pattern = () => osc(2, 0).kaleid(400)
+  .scale(1, 0.7)
+//
+pattern()
+  .scrollX(5, 3)
+  .mult(pattern())
+voronoi(33,3,30).rotate(2,0.3,2)
+  .modulateScale(o0,()=>mouse.y*0.03)
+  .color(-3,2,0).brightness(-3)
+.mult(osc(100,0.1,()=>Math.sin(time)*3)
+     .saturate(1).kaleid(1))
+.modulate(voronoi((o0,()=>mouse.y*.007)),.8)
+.modulateRotate(o0,()=>mouse.x*.0009)
+.scale(0.66)
+.luma(0.01)
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+ .blend(o0)
+.saturate(.4) 
+.contrast(1.01)
+.mult( shape(4,.7,.1).scale(1,.6,1) )
+ .blend(o0)
+.out()
+
+speed = 0.1
+
+
+

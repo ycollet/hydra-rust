@@ -1,0 +1,14 @@
+//gospeldownloads 
+///@ol2k1 @serumx64
+////ol2k.tumblr.com
+
+osc(1555, 0.01).out()
+
+s0.initCam(2);
+src(s0).out(o1);
+
+src(o0).diff(o1, 2000).blend(o1, 1000).mult(o1, 3).out(o2);
+
+render(o2);
+
+

@@ -1,0 +1,14 @@
+// FeedColorSystem  @sebastian-alies
+
+amount = ()=> Math.sin(time * 0.2)
+
+src(o0).modulate( osc(3), amount)
+	.layer(
+  		osc(4, 0.5, Math.PI/2)
+  		.pixelate(20, 1).mask(shape(4).scale(3, 2, .02))
+  		.rotate(.1,.1)
+	)
+	.modulateScale( noise(2), ()=> Math.sin(time * 0.4) )
+	.out()
+
+//hush()

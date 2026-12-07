@@ -1,0 +1,14 @@
+s0.initCam()
+a.show()
+
+src(s0)
+.modulate(noise(1,0.5))
+.scale(()=>sin(time))
+.scroll(0,1,1)
+.rotate(0,1)
+.mult(osc(10,1,1))
+.diff(osc(1,1))
+.out()
+
+// YOU ARE GREAT
+// THANK YOU PIFcamp

@@ -1,0 +1,12 @@
+// by @whodavidc
+
+
+osc(1,-2.5,-10)
+	.color(25,0,0)
+	.kaleid(3)
+	.rotate(1,2)
+	.colorama()
+  .out()
+
+
+

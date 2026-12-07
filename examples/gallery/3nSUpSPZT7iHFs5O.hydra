@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Vitaly Pavlenko
+
+osc(10,0.01,1.5).colorama(()=>1.59 + Math.sin(time/4)*0.1).contrast(2).kaleid(100)
+.modulate(shape(8,0.9).repeat(300,300).scale(30))
+.modulate(shape(8,0.9).repeat(300,300).scale(1))
+.modulate(shape(4,0.9).repeat(300,300).scale(300))
+  .out(o0)

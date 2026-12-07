@@ -1,0 +1,8 @@
+// Caleidoscopio Aleatorio
+//Fabian flores 
+osc(Math.random() * 100, 0.1, Math.random())
+  .kaleid(Math.floor(Math.random() * 10) + 3)
+  .color(Math.random(), Math.random(), Math.random())
+  .rotate(0, 0.2)
+  .modulate(noise(3, 0.1))
+  .out(o0)

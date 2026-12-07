@@ -1,0 +1,14 @@
+window.frameCount = 0
+window.pow = 0
+fps=30
+threeSecondsInFrames = fps*3
+
+solid()
+	.add(osc(),()=>(frameCount%threeSecondsInFrames)/threeSecondsInFrames)
+	.add(shape(4).color(1,0,0),()=>pow)
+	.out()
+
+update = (dt)=> {
+  pow = frameCount%threeSecondsInFrames==0 ? 1 : 0
+  frameCount++
+}

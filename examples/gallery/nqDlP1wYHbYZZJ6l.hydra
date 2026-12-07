@@ -1,0 +1,10 @@
+(async() => {
+    //trying to get closer
+//by Ritchse
+//instagram.com/ritchse
+ 
+osc(600,-0.015,0.3).diff(osc(60,0.08).rotate(Math.PI/2))
+	.modulateScale(noise(700,0.25).modulateScale(osc(200
+                                                    ).rotate(()=>Math.sin(time/2))),0.6)
+
+})().catch(err=>log(err.message,"log-error"))

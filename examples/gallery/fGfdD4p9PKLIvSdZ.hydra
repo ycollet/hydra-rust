@@ -1,0 +1,7 @@
+//@rugireruido
+setResolution(2560,1440)
+noise(4,0.2).thresh(0.25).posterize(2).colorama(0.85).pixelate(20,100).luma(0.25,0.1).scrollY(0.5,-0.2)
+.add(noise(5,0.14).thresh(0.35).posterize(2).colorama(0.85).pixelate(100,30).luma(0.55,0.5).scale(2).scrollY(0.9,-0.1).modulateScale(o0))
+.scrollX(() => -mouse.x / width)
+  .scrollY(() => -mouse.y / height)
+  .out(o0)

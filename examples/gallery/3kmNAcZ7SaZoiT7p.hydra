@@ -1,0 +1,8 @@
+gradient()
+.colorama(-5)
+.diff(o1)
+.kaleid()
+.brightness(0.4)
+.out()
+
+osc(100).rotate(0.7, 0.25).out(o1)

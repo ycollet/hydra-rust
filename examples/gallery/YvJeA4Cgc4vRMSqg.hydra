@@ -1,0 +1,6 @@
+
+
+solid([1,0.5,0.5],[0.5,1,1],[1,1,0.5]).mult(noise(1,1,-1).modulateScale(noise (1,1,0).modulatePixelate(noise(1,1,-10).saturate (10)).saturate
+(10) ) . saturate ( () => (0.5 +
+a. fft[3]. smooth ())).saturate ( () => ((a.fft[0]
++ a.fft[1] + a.fft[2] + a.fft[3])))).out()

@@ -1,0 +1,11 @@
+// rhythm 3
+// @harrympharrison
+
+osc(90,-0.025,0)
+  .modulateScale(osc(14,-0.02))
+  .add(osc(8,0.018).contrast(0.9))
+  .posterize(2)
+  .brightness(0.3)
+  .contrast(4.5)
+  .invert()
+  .out(o0)

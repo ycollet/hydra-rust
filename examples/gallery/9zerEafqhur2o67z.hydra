@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+osc(107, 0.381, 0.7)
+	.color(0.4, Math.sin(time), 1.305)
+	.rotate(0, -0.108)
+	.modulateRotate(o1, Math.sin(time))
+	.kaleid(48.443)
+	.out(o0);
+osc(51.959)
+	.rotate(0.356, 0.666)
+	.modulateRotate(o0, () => noise() * Math.sin(time))
+	.out(o1);

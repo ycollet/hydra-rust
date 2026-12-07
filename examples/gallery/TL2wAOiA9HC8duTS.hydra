@@ -1,0 +1,3 @@
+osc(30)
+  .layer(osc(15).rotate(1).luma(1,.5))
+  .out()

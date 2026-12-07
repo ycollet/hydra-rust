@@ -1,0 +1,22 @@
+// Inicializamos un gradiente de color base
+gradient(5)
+	.colorama(0.3)
+	.rotate(() => time * 0.05)
+	.out(o1);
+// Generamos una estructura de ondas moduladas
+osc(20, 0.2, 3)
+	.kaleid(6)
+	.rotate(0, () => time * 0.08)
+	.pixelate(50, 50)
+	.color(1, 0.2, 0.5)
+	.diff(src(o1))
+	.out(o2);
+// Composición final con feedback de escala y desplazamiento
+src(o2)
+	.modulateRotate(osc(4, 0.1)
+		.kaleid(4), () => Math.sin(time * 0.3) * 0.5)
+	.scale(() => 0.98 + Math.sin(time) * 0.02)
+	.contrast(1.2)
+	.invert(() => Math.floor(time * 0.303) % 2)
+	.out(o0);
+// Invierte los colores rítmicamente cada pocos segundos

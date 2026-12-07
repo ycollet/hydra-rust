@@ -1,0 +1,10 @@
+//liquid time and the fluidity of the void
+src(o0)
+.blend(voronoi(3,3,0)
+.mult(osc(13,0.5,5))
+       .kaleid(2)
+       .modulatePixelate(noise(9,0.5,3))
+.color(1,0.5,0.5)
+.rotate( () => time%360)
+.modulateScale(osc(2,-0.5,0).kaleid(360).scale(0.5),15,0))
+.out()

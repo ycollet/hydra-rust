@@ -1,0 +1,9 @@
+(async() => {
+    osc(99,0.05,4).out(o0)
+src(o0).pixelate(2,99).out(o1)
+src(o1).thresh(0.5).out(o2)
+src(o0).posterize(1,0.9).out(o3)
+src(o3).modulate(noise(0.09,0.09)).out()
+
+render()
+})().catch(err=>log(err.message,"log-error"))

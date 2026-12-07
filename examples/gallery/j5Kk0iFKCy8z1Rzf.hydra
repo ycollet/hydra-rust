@@ -1,0 +1,29 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// 1bit1hit
+
+window.screenRatio=()=>innerHeight/innerWidth
+
+// GLSL
+setFunction({
+  name: 'bit',
+  type: 'src',
+  inputs: [
+    {name: 'gr',   type: 'float', default: 80.0},
+    {name: 'mo',   type: 'float', default: 4.0},
+    {name: 'oo',   type: 'float', default: 10.0},
+  ],
+  glsl: `
+  vec2 a = floor(gr * _st + 20.0);
+  float b = mod(mod(floor(oo) * a.y, a.x) * mod(mod(floor(oo) * a.y, a.x), mo), mo);
+  return vec4(b, b, b, 1);
+`})
+
+fps=10
+
+bit(()=>Math.round(90.0+Math.sin(time*0.05)*10.0),4.0,[123.0,125.0,127.0,129.0,131.0,135.0,139.0,143.0,139.0,135.0,131.0,129.0,127.0,125.0].fast(10))
+.rotate(Math.PI*0.5)
+.scale(1,screenRatio)
+//.color([0,0.5],1,0)
+//.add(src(o0).scrollY(0.001),0.3)
+//.hue(0.45)
+.out(o0);

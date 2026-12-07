@@ -1,0 +1,17 @@
+
+ voronoi(-0.5, 29.711, -7.8)
+	.kaleid(11.638)
+	.scroll(() => -mouse.x / width * 16.111, () => -mouse.y / height * 2)
+	.repeatX(0.07, 5.918)
+	.modulateKaleid(osc(14.505, -0.132, 0.703), 39.4)
+	.modulateKaleid(osc(7.89, 0.201, 1.598), 13.704)
+	.scale(0.1, 0.483)
+	.modulate(noise(1, -0.3)
+		.pixelate(11.76, 20), 0.421)
+	.colorama(0.1)
+	.blend(src(o0)
+		.rotate(0.284)
+		.scale(2), 0.05)
+	.mult(solid(0.369, 1, 0.507))
+	.out(o0);
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

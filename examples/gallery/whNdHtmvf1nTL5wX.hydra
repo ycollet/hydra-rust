@@ -1,0 +1,14 @@
+// Crear un texto en movimiento con colores psicodélicos
+s0.initScreen()
+
+// Función de texto animado
+text("VIVECK ROSKIISTHEFUTURE", 0.2, 0.5)  // "TU TEXTO AQUÍ" cambia por lo que quieras
+  .rotate(() => time * 0.1)      // rota lentamente
+  .scrollY(() => time * 0.05)    // sube el texto despacito
+  .out(o0)
+
+// Añadir distorsión de color
+osc(10, 0.1, 1.2)               // onda de color
+  .colorama(() => Math.sin(time * 0.5)) // cambia colores
+  .blend(o0, 0.5)                // mezcla con el texto
+  .out()

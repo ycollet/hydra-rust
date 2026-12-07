@@ -1,0 +1,7 @@
+osc(60, .05, .5)
+	.scale(1.2)
+	.layer(osc(20, -.1, 2)
+		.luma()
+		.modulateRotate(osc(1,.2,3)))
+	.blend(o0, 0.1)
+	.out(o0);

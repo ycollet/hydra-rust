@@ -1,0 +1,14 @@
+// Alaina Johns
+// @alainawastaken
+osc(-90.687, .043, 0.008).modulateRotate(shape(99.5, 0.42056, .31))
+.mask(osc(90.687,.043,0.008))
+  .colorama(({time}) => Math.sin(time / .655))
+  .scale(1)
+  //.blend(shape(27.969, 1.5, -1), 0.298)
+  .mult(o0, 0.41)
+  //.mask(solid(2.245, 0.161, .091))
+.modulateRotate(osc(2.073, 0.08, 0.235))
+  .diff(shape(({time}) => Math.sin(time / 24.277) * 1.332).kaleid(10.876))
+  //.diff(osc(0.75, 0.435, .5), 1.716)
+ //.diff(o0, .005)
+  .out(o0);

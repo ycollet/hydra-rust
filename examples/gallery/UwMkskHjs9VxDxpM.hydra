@@ -1,0 +1,25 @@
+
+a.show();
+a.setSmooth(0.99);
+a.setCutoff(0.2);
+
+s0.initCam();
+
+src(s0)
+  .brightness(() => -0.9 + a.fft[0] * 2)
+  .saturate(() => 0.8 + a.fft[0] * 1.5)
+  .scale(() => 1 + a.fft[0] * 0.1)
+                                 
+.add(src(s0))
+.scale(() => -0.9 + a.fft[0] * 1.1)
+  .repeat(() => -0.9 + a.fft[0] * 2)
+  .modulateRotate(o0)
+  .scale(() => -0.9 + a.fft[0] * 2)
+  .modulate(noise(2,0))
+  .rotate(0.1, 0.1)
+  .kaleid(2)
+
+.brightness(() => -1.5 + a.fft[0] * 2)
+  .out(o0);
+
+render(o0);

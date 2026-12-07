@@ -1,0 +1,12 @@
+shape(2)
+  .scrollY(0.1)
+  .rotate(0,0.4)
+
+  .out(o0)
+
+src(o1)
+  .brightness(-0.1)
+  .scrollY(0,0.1)
+  .add(o0)
+  .out(o1)
+render(o1)

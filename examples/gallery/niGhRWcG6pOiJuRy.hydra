@@ -1,0 +1,8 @@
+// Alexandre Rangel
+// www.alexandrerangel.art.br
+
+osc(8,.1).pixelate(4)
+.diff( osc(8,.1).rotate(Math.PI/2).pixelate(3) )
+.diff( osc(16,0,[2,4].smooth(.5) ).pixelate(4) )
+.diff( osc(7,.05).thresh(.5,0).rotate(Math.PI/5) )
+.out()

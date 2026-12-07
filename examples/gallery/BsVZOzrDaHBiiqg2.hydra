@@ -1,0 +1,39 @@
+s0.initImage("https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/655ff3e5-4929-40bc-a242-fe88ea0cbf9e/dfxyb2z-847b04b3-d5c4-4031-860a-d5cd7bf5824c.jpg/v1/fill/w_894,h_894,q_70,strp/cuentame_ms_1_by_theblanketghost_dfxyb2z-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiJcL2ZcLzY1NWZmM2U1LTQ5MjktNDBiYy1hMjQyLWZlODhlYTBjYmY5ZVwvZGZ4eWIyei04NDdiMDRiMy1kNWM0LTQwMzEtODYwYS1kNWNkN2JmNTgyNGMuanBnIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.0G3SKTBt3jEdudby1SRz5uFQK7cKu9DvPXPXxjPGceY")
+
+slowdisco = ()=> 0.07*Math.cos(time)
+
+tamaño = ()=> mouse.x*0.005
+
+fastdisco = ()=>1*Math.sin(time)
+
+src(s0)
+.pixelate(1000,100)
+.sub(src(s0).colorama(()=> 0.2*Math.sin(time*0.5)*0.4),0.7)
+.colorama(slowdisco)
+.modulateScrollY (src(s0).hue(()=> .5*Math.floor(time)))
+.layer(src(o0).mask(voronoi(6,0.7,0.4).color(4,10,55).hue(3).rotate(1,0.5).pixelate(100,25))
+.luma(0.1,-0.5)
+.modulate(src(o0),-0.4))
+  .out(o0)
+
+voronoi(20,0.8,()=> Math.sin(time))
+  .modulatePixelate(src(o0),100,400,10)
+.modulate(src(s0),5)
+.color(-0.3,0,0.8)
+.luma(0.11,0.3)
+.add(osc(3,0.15,40).hue(3,4,65).colorama(45).kaleid(2).luma(0.7,0.13),0.10)
+.modulate(shape(10, tamaño).repeat(tamaño).add(src(s0),45),tamaño,0.1)
+.add(src(s0).hue(3,4,65).colorama(0.045).kaleid(()=> Math.cos(time*0.005)*0.5,()=>Math.sin(time)*0.3,10).luma(0.7,0.5),0.31)
+.out(o1)
+
+src(o0)
+.modulateHue(src(o1),0.2,1)
+.blend(src(s0),0.5)
+.modulatePixelate(noise(10,()=> Math.floor(time*0.5)).color(45,58,63).hue(()=> Math.cos(time*0.03)*0.005),tamaño,0.5)
+.luma(0.3,0.05)
+// .hue(()=> Math.cos(time))
+.diff(src(o0))
+.out (o2)
+render()
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

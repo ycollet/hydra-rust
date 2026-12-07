@@ -1,0 +1,32 @@
+
+let p = 0.002
+let n = -0.002
+
+src(o3).scale([.998,1.002].smooth().fast(.20)).brightness(0.001)
+.layer(
+
+src(o2).mask(
+shape([8])
+  .scale(.25,9/16)
+            ) //mask end 
+  .modulate(osc(3,.25)//.rotate(Math.PI/3)
+            .pixelate(20).brightness(-.5).color(1,1),.5)
+.rotate(.25,.1)
+      ) //feedback endf`
+//.scroll(p,0) 
+.rotate(Math.PI/4)
+.out(o3)
+
+
+
+//
+
+osc(3,.2,1.22)
+  .modulate(osc(100)
+           .modulate(noise(3,.15),1)
+             .rotate(Math.PI/3).pixelate(20,10).brightness(-.5).color(1,1,0),.5)
+.out(o2)
+                         
+
+render(o3)
+//hush()

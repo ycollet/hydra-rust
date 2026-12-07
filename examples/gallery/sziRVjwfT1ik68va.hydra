@@ -1,0 +1,48 @@
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-gif.js")
+
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-pattern.js")
+
+
+osc( 215, 0.1, 2 )
+.modulate(
+  osc( 2, -0.3, 100 )
+  .rotate(60)
+)
+.mult(
+  osc( 215, -0.1, 2)
+  .pixelate( 100, 50 )
+)
+.color( 0.1, 9.0, 9 )
+.modulate(
+  osc( 6, -0.1 )
+  .rotate( 9 )
+)
+.add(
+  osc( 1000, -0.9, 900 )
+  .color(1,8,1)
+)
+.mult(
+  shape(1, 0.2, 1)
+  .luma(0.5)
+  .repeatX(8)
+  .repeatY(24)
+  .colorama(10)
+)
+.modulate(
+  osc( 9, -0.3, 900 )
+  .rotate( 10 )
+)
+.add(
+  osc(4, 1, 90)
+  .color(0.2,0,1)
+)
+.out()
+
+
+
+
+
+
+

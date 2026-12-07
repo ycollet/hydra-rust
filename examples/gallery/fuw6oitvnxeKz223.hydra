@@ -1,0 +1,10 @@
+osc(8, -0.1, 8)
+  .modulateKaleid(noise(3), 3)
+  .modulateKaleid(noise(3), 3)
+  .invert(1)
+  .luma(0.5, 0.1)
+  .posterize(10, 1)
+  .add(noise(3, 0.25))
+  .mask(noise(3).invert(1))
+  .kaleid(30)
+  .out(o0);

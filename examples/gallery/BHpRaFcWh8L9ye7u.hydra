@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+speed = 1
+hush()
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43511081/original_2136bb341833b6110e2d7445d3dfb179.png?1770781821?bc=0')
+src(s0).out(o0)
+
+src(s0)
+  .modulateScrollX(src(s0).invert().luma(), () => 0.018*(0.5+0.5*Math.sin(time*0.22)))
+  .modulateScrollY(src(s0).luma(), () => 0.015*(0.5+0.5*Math.cos(time*0.19)))
+  .blend(src(o0).scale(1.003), 0.30)
+  .saturate(0.80)
+  .contrast(1.02)
+  .out(o0)

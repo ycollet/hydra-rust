@@ -1,0 +1,21 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9e/Life_In_Qom%2C_Free_Video_License_Creative_Commons_-_IRAN_08.ogv/Life_In_Qom%2C_Free_Video_License_Creative_Commons_-_IRAN_08.ogv.1080p.vp9.webm?download")
+
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3c/White-cheeked_Honeyeater_cool.ogv/White-cheeked_Honeyeater_cool.ogv.240p.vp9.webm?download")
+
+
+a.setBins(8)
+
+hush()
+
+
+
+src(o0)
+.scale(1.02)
+  .layer(src(s0).mask(shape(4,0.5,0.1)))
+      .mask(shape(4,0.8).scale(1,(8/7)))
+.diff(src(o0,0.9).scrollY(-0.001).hue(0.08).modulateHue(noise(4),1))
+  .out(o0)
+
+hush()

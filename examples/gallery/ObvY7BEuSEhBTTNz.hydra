@@ -1,0 +1,28 @@
+speed=0.4
+
+src()
+src(o0)
+	voronoi()
+	.rotate(() => (time/3))
+	.modulate(osc(30,0.7).mask(shape(3).scale(2).modulateScale(src(o0),2).rotate(() => Math.sint(time*3)).scrollX(() =>			(time/4))).modulateScale(o0,0.0001))
+	.scrollX(()=> (time/4))
+	//.add(src(o0),0.3)
+	//.modulate(o0,0.09)
+	.color(1,0,1.6)
+	//.luma(0.00004)
+	.mask(shape(99))
+.out(o0)
+
+render(o1)
+
+
+src(o0)
+
+.scrollX(()=> (time/3))
+.add(src(o1).scrollY(()=> Math.tan(time*4)),0.8)
+  //.modulateScrollXH(o1)
+.diff(src(o1),-0.0001)
+
+.out(o1)
+
+

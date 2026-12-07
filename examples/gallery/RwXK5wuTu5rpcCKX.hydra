@@ -1,0 +1,6 @@
+
+osc(40,12,10)
+.kaleid(3)
+.rotate(1,2)
+.out(o0)
+

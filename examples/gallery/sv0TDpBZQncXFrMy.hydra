@@ -1,0 +1,12 @@
+//flordefuego
+render(o1)
+
+
+osc(20)
+.modulate(noise(3))
+.mult(gradient(1))
+.repeat(2,2,0.5,()=>time)
+.modulate(o0,0.1)
+.out()
+
+noise(80).modulate(o0,0.1).blend(o1).out(o1)

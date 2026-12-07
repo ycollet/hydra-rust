@@ -1,0 +1,10 @@
+voronoi(100,0.1,()=>a.fft[2]*400).colorama(5).add(shape(99,()=>a.fft[0]*3).rotate(0.1,1).scale(1,0.55).modulate(voronoi(20)).colorama(3)).out()
+voronoi(10,()=>a.fft[2]*400000).colorama(3).modulateKaleid(osc(({time}) => Math.sin(time) * 5)).diff(shape(100).scale(1,0.5).modulateScale(o1)).blend(o1,.35).out(o1)
+src(o0).kaleid(2).rotate( () => time%360 ).layer(src(o1).mask(shape(100,0.001,0.75).scale(1,0.5).modulateRepeat(osc(2)))).out(o2)
+src(o1).layer(src(o0).mask(shape(100,1).scale(0.75,0.5).rotate(1,0.1).scroll(0.1,-0.3,1,1).kaleid([0,2]))).out(o3)
+
+render(o3)
+
+speed = 0.75
+
+

@@ -1,0 +1,29 @@
+(async() => {
+    
+// Move your mouse and click on the screen
+
+p1 = new P5
+p1.frameRate(2);
+p1.mousePressed = ()=> {
+p1.clear();
+p1.textSize(45);
+p1.fill('pink');
+p1.text('BassVentura', p1.mouseX, p1.mouseY);
+}
+
+p1.hide()
+
+s0.init({src:p1.canvas})
+
+osc(2, 0.001, .0001)
+	.kaleid(1)
+.diff(osc(1))
+	.color(-1, -0.6, 5)
+.layer(s0)
+.modulatePixelate(noise(800),666,89)
+.modulate(o0, () => mouse.x * 0.00034)
+	.scale(1.6)
+
+
+.out(o0)
+})().catch(err=>log(err.message,"log-error"))

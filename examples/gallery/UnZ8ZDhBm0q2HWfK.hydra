@@ -1,0 +1,9 @@
+// spectral noise bloom
+// @tsc67 2021-05-03
+
+noise(60, 0.2)
+  .colorama([0.678, 0.8].ease("sin").fast(0.2))
+  .scrollX(() => time / 200)
+  .modulateScale(src(o1))
+  .rotate(() => Math.sin(time / 20))
+  .out();

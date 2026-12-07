@@ -1,0 +1,4 @@
+noise(100)
+//Agrega la función .pixelate (0,0) y averigua como funcionan sus parámetros.
+
+.out()

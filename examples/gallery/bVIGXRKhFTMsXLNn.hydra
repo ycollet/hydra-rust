@@ -1,0 +1,9 @@
+// @nervousdata
+
+o = () => shape(3,0.4,0).scale(1,4)
+  			.modulateScrollY(osc(8,0.5,0).posterize(12).rotate(7.8),-0.125)
+osc(4,0,1).scale(2).hue(0.8).saturate(2)
+  .mult(o().modulateRepeat(osc(80,0.001,0).pixelate(12,1).rotate(2),1,4,0.5,12),1)
+.mask(src(o0).invert(1).contrast(1).modulateScale(osc(2,0.1,0).rotate(1),0.001),1)
+.add(src(o0).scrollY(0.005),0.8)
+.out(o0);

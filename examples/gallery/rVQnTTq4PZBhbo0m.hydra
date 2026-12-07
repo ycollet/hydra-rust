@@ -1,0 +1,48 @@
+
+ 
+// Latencia — feedback mínimo, el pasado persiste
+// CC BY-NC-SA 4.0
+await navigator.mediaDevices.getUserMedia({audio:true,video:false})
+  .then(stream => {
+    const ctx=new AudioContext(), an=ctx.createAnalyser()
+    an.fftSize=512
+    ctx.createMediaStreamSource(stream).connect(an)
+    window._an=an; window._da=new Uint8Array(an.frequencyBinCount)
+  })
+
+const gb=(s,e)=>{ if(!window._an)return 0; window._an.getByteFrequencyData(window._da); let sm=0; for(let i=s;i<e;i++)sm+=window._da[i]; return sm/((e-s)*255) }
+
+let b=0,m=0,t=0
+const bass  =()=>{ b=b*0.82+gb(0,4)*0.18;    return b }
+const mid   =()=>{ m=m*0.80+gb(4,20)*0.20;   return m }
+const treble=()=>{ t=t*0.78+gb(20,80)*0.22;  return t }
+
+const B=(lo,hi)=>lo+bass()*(hi-lo)
+const M=(lo,hi)=>lo+mid()*(hi-lo)
+const T=(lo,hi)=>lo+treble()*(hi-lo)
+
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43511088/original_dd2735664605d3fa81f58d17defcdb0e.png?1770781825?bc=0')
+
+src(o0)
+  .blend(src(s0), ()=>B(0.78,0.96))
+  .modulate(
+    noise(()=>M(1.8,2.2)).sub(gradient()),
+    ()=>M(0.0012,0.0045)
+  )
+  .out(o1)
+
+src(s0)
+  .saturate(()=>T(1.02,1.28))
+  .modulate(
+    src(o1)
+      .brightness(()=>-T(0.18,0.52))
+      .rotate(()=>B(0,0.032)),
+    ()=>B(0.0015,0.007)
+  )
+  .layer(
+    src(s0)
+      .luma(()=>M(0.38,0.58), 0.10)
+      .scale(()=>M(1.018,1.072), 9/16)
+      .brightness(()=>T(-0.08,0.0))
+  )
+  .out(o0)

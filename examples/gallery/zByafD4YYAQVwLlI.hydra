@@ -1,0 +1,24 @@
+setResolution(1280,720)
+fps = 60
+
+
+var n = 0.3
+var s = 0.5
+var x = () => (Math.round(time*10)*s)/10
+var y = () => (((time/0.5)-Math.round(time/0.5))*0.5)*s
+var m = () => shape(4,n,0).scroll(x,y)
+fps=1280
+
+s0.initVideo('https://upload.wikimedia.org/wikipedia/commons/8/81/Smoke_Brings_Terrible_Air_Quality_to_Pacific_Northwest_%28CIRA_2022-10-19_-_nolabels%29.webm')
+src(s0)//.invert()
+  .scale(n)
+    .scroll(x,y)
+      .layer(src(o0)
+        .scale(1,1,1)
+        //.rotate(Math.PI*1/10)
+        //.scroll(0,()=>Math.sin(time*Math.PI)*1/3,0,0)
+        .modulateRotate(shape(999,0,1),0.1,0)
+      .mask(m()
+    .invert())
+  .hue(0.1),0.9)
+.out(o0)

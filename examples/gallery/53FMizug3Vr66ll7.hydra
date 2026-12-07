@@ -1,0 +1,4 @@
+osc(30)
+.layer(osc(15)
+.rotate(1)
+.luma()).out(o0)

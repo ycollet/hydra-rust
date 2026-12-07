@@ -1,0 +1,7 @@
+s0.initScreen()
+
+src(s0)
+  .saturate(10)
+  .posterize( 10, 0.6 )
+  .scrollY(10,0.2)
+  .out()

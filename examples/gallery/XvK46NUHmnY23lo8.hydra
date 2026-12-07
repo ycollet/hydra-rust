@@ -1,0 +1,4 @@
+// Braids
+// By Alienated Entity
+speed = 0.3;
+shape(4, 1).mult(voronoi(2).rotate(0, 0.5).mult(shape(3, 0, 0.2).mask(shape(4).mask(noise(2), 0.5).rotate(0, 1).scrollX(0, 0.2).modulate(osc(100))).repeat(10).scrollY(0, -0.2)).modulate(osc(10)).modulateScale(osc(1))).color(2, 0.3, 0.9).luma(-3, 1).diff(o0).blend(o0, 0.5).out(o0);

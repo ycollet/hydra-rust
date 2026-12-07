@@ -1,0 +1,11 @@
+(async() => {
+    // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(() => Math.tan(time) / 2)
+	.diff(osc(() => -1 * Math.tan(time) / 2)
+		.rotate(.5 * (22 / 7)))
+	.colorama([1, 10, 100, 1000])
+	.mult(colorama([1000, 100, 10, 1]))
+	.kaleid(10)
+	.out()
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,2 @@
+s0.initCam()
+src(s0).modulateRotate(osc(2.5,0.5).kaleid(50).add(gradient().kaleid(50),()=>Math.sin(time*0.5)).scale(0.2),2).hue(()=>time/5).invert().out()

@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+// Jules Ampere
+
+EVILI= noise(9,0.1).kaleid(89).rotate(79,0.6).repeat(10,10,9,9).modulate(osc(2,0.5,1),1)
+
+OIL= gradient(2).rotate(4,0.4).scrollX(0.5,0).modulateScale(noise(2,0.2),0.8)
+
+OLDHOUSE= shape(3).modulateRotate(voronoi(1,2),0.5).modulate(o0,2).modulate(osc(2,0.3,4),0.4)
+
+BOBBY= voronoi(4,0.9).modulateKaleid(noise(3,0.4),0.5).modulate(shape(6),3).modulateRotate(osc(5,3,4),0.5).out()
+
+BOBBY.out()

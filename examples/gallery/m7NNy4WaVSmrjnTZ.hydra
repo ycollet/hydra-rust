@@ -1,0 +1,11 @@
+y = function(q=5){
+    x = src(o0).scale(.985)
+	for(i=1;i<=q;i++)
+    x = x.diff(
+      shape(2+i,.4+(i*.07),.016).scale(1,()=>innerHeight/innerWidth))
+	return x
+}
+solid().diff(y(8).rotate(.0165,.01)).blend(o0,.4)
+  .out()
+//by RITCHSE
+//instagram.com/ritchse

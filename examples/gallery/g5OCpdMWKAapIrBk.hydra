@@ -1,0 +1,17 @@
+// focus by @hellocatfood
+
+shape(40,0.71,[0,0.2].fast(0.25).smooth())
+  .repeat(5,5)
+  .scrollY(0,0.1)
+  .out(o1)
+
+osc(60,0.1,Math.PI)
+  .diff(osc(60,0.1,2).rotate(Math.PI/2))
+  .contrast(1.4)
+  .mask(src(o1))
+  .out(o2)
+
+osc(80,0,0)
+  .contrast([0,2].fast(0.25).smooth())
+  .layer(src(o2))
+  .out(o0)

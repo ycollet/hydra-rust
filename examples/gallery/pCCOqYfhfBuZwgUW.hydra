@@ -1,0 +1,14 @@
+await loadScript('https://cdn.jsdelivr.net/gh/saralunarm-cpu/HYDRA-STREAM@main/taller.js')
+
+recibir(s0, "usuario1")
+recibir(s1, "usuario2")
+recibir(s2, "usuario3")
+recibir(s3, "usuario4")
+
+src(s0)
+  .blend(src(s1), 0.5)
+  .modulate(src(s2), 0.1)
+  .diff(src(s3))
+  .out()
+
+compartir("usuario5")

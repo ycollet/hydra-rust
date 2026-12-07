@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//"As the distinctions blur, the modes of culture and consciousness built on them discover new freedoms, new possibilities, new ideas of art emerging out of new relationships between materials and our modes of perceiving or “reading” them. "
+//Word
+shape(100, .3, .2)
+	.color(1, .3, .1)
+	.scale(2, 0.5)
+	.scrollX(-0.1, -.1)
+	/// VS  Matter
+	.diff(shape(100, 0.3, 0.2)
+		.color(0, 1, 2)
+		.scale(2, 0.5)
+		.scrollX(0.1, 0.1), 2)
+	//Perception
+	.modulateScrollX(o0, .5)
+	.blend(o0, .5)
+	//New Dimmension 
+//.scale(.8, 1)
+	.out(o0)

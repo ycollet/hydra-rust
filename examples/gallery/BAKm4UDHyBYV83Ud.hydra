@@ -1,0 +1,7 @@
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-gif.js")
+
+s0.initGif('https://photos.app.goo.gl/8SDcvMYsoacSzqsh8')
+
+src(s0).scale(1,.6)
+	.out()

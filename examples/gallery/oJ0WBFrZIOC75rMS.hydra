@@ -1,0 +1,14 @@
+// La Cofradía de la Flor Solar
+// "The Guild of the Solar Flower"
+// By S41nt.Lautix
+// IG: @s41nt.lautix
+
+osc(40, 0.185, 0.968)
+	.saturate(2)
+	.modulate(osc(8.828, 0.545, 1)
+		.colorama(100)
+		.kaleid(1.06))
+	.repeat(3, 5)
+	.modulate(o0, 1)
+	.modulateKaleid(shape(8, 1, 10))
+	.out(o0);

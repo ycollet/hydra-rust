@@ -1,0 +1,22 @@
+img = document.createElement('img')
+img.crossOrigin = 'anonymous'
+img.src = "https://www.khm.de/~n.hieda/font2.png"
+img.onload = () => {
+  s0.init({src: img})
+  s0.tex = s0.regl.texture({ data: s0.src, min: 'linear', mag: 'linear' })
+}
+_sdf=(a,i)=>solid(-(119.5-a.charCodeAt(0))/16-i/16,-(7.5-Math.floor(a.charCodeAt(0)/16))/16).mask(shape(4,.95/16,0.0001).scale(1,1)).scrollX(-i/16)
+
+sdf=(t)=>{
+  s=gradient().invert();
+  for(let i=0;i<t.length;i++)s=s.layer(_sdf(t[i],i))
+  return s;
+}
+
+trim=(t)=>src(s0).add(shape(4,0.001,0.1).scroll(0.5,0.5),-1).modulate(sdf(t),1).scrollX((t.length-1)/2/16)
+// trim().b().luma().modulate(trim().add(solid(1,1),-0.5).mult(noise(20,0.3).color(0.005,0.005)),1).scrollX(2/16).out()
+
+trim("hydra-synth").scale(1.5,1,2).out(o1)
+f=()=>osc().rotate(Math.PI/2).add(solid(1,1),-1)
+solid().layer(gradient().mask(src(o1).b().luma().modulate(src(o1).add(solid(1,1),-0.5).mult(f().color(0.015,0.015)),1).diff(src(o1).b().luma().modulate(src(o1).add(solid(1,1),-0.5).mult(f().color(0.002,0.002)),1)))).layer(gradient().invert().mask(src(o1).b().luma().modulate(src(o1).add(solid(1,1),-0.5).mult(f().color(0.002,0.002)),1))).out()
+

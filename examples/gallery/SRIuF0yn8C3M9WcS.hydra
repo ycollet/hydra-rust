@@ -1,0 +1,9 @@
+
+ 
+ noise(40,0.5).
+color(4,2,12).
+ pixelate(200,200).
+ rotate(1,0.02).
+ blend(o0, 0.94).
+ scale(0.9, () => (1.2 + 0.1 * Math.sin(0.5*time))).
+ out()

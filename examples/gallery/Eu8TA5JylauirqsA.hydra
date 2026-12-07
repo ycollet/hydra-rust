@@ -1,0 +1,5 @@
+// noisey smoke
+// @devonwho
+noise(4.465).out(o1);
+speed = 0.244;
+osc(0.307, 1.392, 0.192).mult(noise(5.628, 0.805).rotate(0.14, 0.153)).diff(src(o1).scale(2.399).rotate(0.339, -0.151)).luma(0.024).diff(o0).scale(1.256).diff(o0).scale(1.562).color(0.51, 0.021).diff(osc(2.657, 0.111, () => Math.sin(time) * 0.784)).modulate(o0, 0.447).rotate(Math.PI).out();

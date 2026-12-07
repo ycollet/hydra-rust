@@ -1,0 +1,17 @@
+// iScream
+// @lupa_the_cyberspace_plant
+
+
+speed=0.5
+osc().modulateScale(o0,[0.3,0.7,0.1,0,2,3.5,0.5].smooth())
+.rotate(0.5).modulate(o0).modulateKaleid(o0,[0.4,-12,4,0.1,7,0.6,0.9,1,0.7].smooth())
+  .thresh([0.5,0.7,0.9,0.3])
+
+.out(o0)
+
+s0.initCam(s0)
+
+src(s0)
+.modulate(o0)
+.out(o1)
+render(o1)

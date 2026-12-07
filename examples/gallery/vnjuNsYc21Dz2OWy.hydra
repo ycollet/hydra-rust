@@ -1,0 +1,10 @@
+osc([4, 10, 100, 60, 44]
+    .fast(3))
+  .blend(noise(100, 2))
+  .kaleid(4)
+  .scrollX(2, 1)
+  .scrollY(2, 1)
+  .rotate(0.5, 0.1)
+  .scale([0.5, 0.3, 0.6])
+  .invert(0.3)
+  .out()

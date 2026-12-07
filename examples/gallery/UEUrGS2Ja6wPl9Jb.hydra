@@ -1,0 +1,17 @@
+//pixcxellul
+// AFALFL
+// instagram/a_f_alfl 
+
+
+speed=0.9
+a.SetBins
+a.SetSmooth
+speed=0.0002
+voronoi(3,100, 35,0.07,-1.5)
+.kaleid(1,3,0.6).saturate(3,0.08,-1.9)
+.rotate(1,5,6,0.3,11,0.6).posterize(200,10,0.66)
+//.pixelate(330,55,10.30,1.55)
+.modulate(noise(100,33,0.5,0.1))
+.scale(1,0.6,0.9)
+
+.out()

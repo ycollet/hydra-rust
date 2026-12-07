@@ -1,0 +1,2 @@
+await loadScript("https://nodegl.glitch.me/function-list.js");
+gradient().blend(rainbow(3)).out()

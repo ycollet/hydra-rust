@@ -1,0 +1,24 @@
+// Start webcam
+s0.initCam();
+
+// send webcam image to buffer o0
+src(s0)
+.out(o0);
+
+
+osc(() => mouse.x,2,() => mouse.y).out(o2)
+
+// take buffer o0
+// blend it using diff
+// send to buffer o1
+src( o0 )
+.diff(
+  o2, 1
+)
+.kaleid([1,1,1,1,1,1])
+.rotate(0, 0.38194444444)
+.scale(0.8,0.61803398875 )
+.out( o1 );
+
+// render buffer o1
+render( o1 );

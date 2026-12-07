@@ -1,0 +1,2 @@
+gradient([1,2,4]).out(o0)
+osc(10,0,1).saturate( () => Math.sin(time) * 10 ).out(o0)

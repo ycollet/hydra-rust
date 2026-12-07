@@ -1,0 +1,27 @@
+//Fresa Salvaje
+//Inconexo LAB x Visforvioleta
+
+p5 = new P5({mode: 'WEBGL'})
+fotogrametria = p5.loadModel('https://cdn.glitch.global/fe4d1a17-c9db-41c5-af95-a458680391b0/macetero.obj', true);
+
+p5.draw = () => {
+  p5.background(0, 0, 0, 0);
+  p5.scale(-5);
+  p5.rotateY(time * 0.1);
+  p5.normalMaterial();
+  p5.hide();
+  p5.ambientLight(60);
+  p5.emissiveMaterial(130, 230, 0);
+  p5.directionalLight(255,255,0);
+  p5.specularMaterial(255,0,255);
+  p5.model(fotogrametria);
+}
+
+s0.init({ src: p5.canvas } )
+p5.hide()
+
+osc(100,0.1,0.5).modulateScale(noise(1),0.1).modulate(o0,0.5).blend(o0,[.99,.59].smooth()).layer(src(s0))
+.scale(1.01)
+.out(o0)
+
+render(o0)

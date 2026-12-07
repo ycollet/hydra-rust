@@ -1,0 +1,12 @@
+speed = 0.5
+xpos = speed % width
+x = xpos * 0.2
+y = Math.sin(x)*(x*.01%.5)
+z = Math.abs((x*.03) % (.5*2) - .5)
+move = (height/2 + y*height+z)
+
+// cosmic radiation
+gradient(5).repeat(50,50).kaleid([1,5,7,9].fast(0.5))
+  .modulateScale(osc(move/600,-0.5,move).kaleid(45).scale(0.5),15,0)
+  .out(o0)
+

@@ -1,0 +1,54 @@
+// Ableton → Hydra: un oscilador y un noise que se modulan entre sí
+// Notas del Drum Rack: 36 bombo · 38 caja · 42 hi-hat · 48 cambia osc ⇄ noise
+// Perillas opcionales: CC1 intensidad · CC2 color
+
+// 1. Leer el MIDI que llega desde Ableton (loopMIDI en Windows, IAC Driver en Mac)
+window.golpe = window.golpe || Array(128).fill(-1e9)
+window.cc = window.cc || Array(128).fill(0)
+window.modo = window.modo || 0
+window.mezcla = window.mezcla || 0
+
+navigator.requestMIDIAccess().then(acceso => {
+  for (const entrada of acceso.inputs.values()) {
+    entrada.onmidimessage = (m) => {
+      const [estado, d1, d2] = m.data
+      const tipo = estado & 0xf0
+      if (tipo === 0x90 && d2 > 0) {
+        golpe[d1] = performance.now()
+        if (d1 === 48) modo = 1 - modo
+      }
+      if (tipo === 0xB0) cc[d1] = d2 / 127
+    }
+  }
+})
+
+// cada golpe sube a 1 y se apaga suave en unos milisegundos
+const env = (nota, ms) => () => Math.exp(-(performance.now() - golpe[nota]) / ms)
+const bombo = env(36, 250)
+const caja = env(38, 400)
+const hihat = env(42, 120)
+
+// el cambio de modo se mezcla suave en vez de saltar
+if (!window.mezclando) {
+  window.mezclando = true
+  const paso = () => { mezcla += (modo - mezcla) * 0.08; requestAnimationFrame(paso) }
+  paso()
+}
+
+// 2. Modo A: un oscilador deformado por un noise
+const oscRuido = osc(() => 6 + bombo() * 30, 0.06, () => 0.8 + hihat() * 2)
+  .modulate(noise(() => 2 + caja() * 8, 0.15), () => 0.15 + bombo() * 0.8 + cc[1])
+  .rotate(() => time * 0.05)
+
+// 3. Modo B: un noise deformado por un oscilador
+const ruidoOsc = noise(() => 3 + bombo() * 10, 0.1)
+  .modulate(osc(() => 10 + hihat() * 40, 0.1, 1), () => 0.2 + caja() * 0.6 + cc[1])
+  .colorama(() => 0.1 + bombo() * 0.3)
+
+// 4. Mezcla final: la nota 48 pasa de un modo al otro
+oscRuido
+  .blend(ruidoOsc, () => mezcla)
+  .modulateScale(osc(4, 0.05), () => caja() * 0.3)
+  .saturate(1.6)
+  .hue(() => cc[2])
+  .out(o0)

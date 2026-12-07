@@ -1,0 +1,15 @@
+
+// Activa audio
+a.setBins(4)
+a.setSmooth(0.8)
+a.setCutoff(4)
+a.show()
+
+// Tu portada reaccionando
+s0.initImage("https://i.imgur.com/tu-imagen-claroscuro.jpg")
+
+src(s0)
+ .scale(()=> 1 + a.fft[0]*0.3) // pulsa con el bajo
+ .colorama(()=> a.fft[1]*0.2) // color con medios
+ .modulateScale(osc(3,0.5).scale(()=>a.fft[2]*0.5), 0.1)
+ .out()

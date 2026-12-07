@@ -1,0 +1,6 @@
+s0.initCam()
+
+src(s0)
+  .scale(0.5)
+  .repeat(2,2)
+  .out()

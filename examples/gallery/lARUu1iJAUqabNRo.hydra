@@ -1,0 +1,7 @@
+voronoi(1,3,5)
+//Se utilizo la fuente "voronoi", que sirve para mostrar exagonos de diferentes tamaños, velocidades segun el codigo asignado. El tamaño esta en 1, la velocidad esta en 3 y el "blending" esta en 5.
+.color(0,0,0.3)
+//Aca se utilizo la fuente "color" para modificar el color. El orden de colores es R,G,B (RED, GREEN, BLUE).
+.out
+//	El "out" fuciona para ejecutar el codigo y que se pueda ver correctamente pero que esto suceda debe haber dos parentesis despues de "out" pero aqui no lo pusieron. En conclusion el codigo no sirve.
+

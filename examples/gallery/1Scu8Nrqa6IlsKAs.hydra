@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+src(o0).modulate(osc(3),0.0005).color(0,1, 1).blend(shape(2,0.01,0.1),0.01).rotate( () => time%360 ).brightness(0,9).add(shape(8).kaleid(10),0.1).modulateScale(noise(3),0.2).out(o0)

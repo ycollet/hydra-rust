@@ -1,0 +1,9 @@
+// xas abra
+// It moves in response to sound.
+
+osc(160,0.1,0)
+  .out(o0)
+noise(() => (a.fft[1]*10))
+  .pixelate(300,200)
+  .kaleid(5)
+  .out(o0)

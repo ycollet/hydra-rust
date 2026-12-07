@@ -1,0 +1,2 @@
+// constant rotation
+osc(2000,0,2).saturate(256).rotate( () => time%360 ).out(o0)

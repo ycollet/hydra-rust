@@ -1,0 +1,3 @@
+osc(5.,5.3,11.).kaleid(0.6).pixelate(10000,50).repeat(10, 4)
+  
+  .out(o0)

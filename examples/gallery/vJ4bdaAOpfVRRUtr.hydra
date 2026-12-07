@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+feni = "https://upload.wikimedia.org/wikipedia/commons/c/c4/Porto_Pino_Sardegna.jpg"
+
+s0.initImage(feni)
+src(s0).out()

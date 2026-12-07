@@ -1,0 +1,7 @@
+osc()
+  .kaleid(9)
+  .repeat(3, 3)
+  .add(osc().kaleid(7).repeat(4, 4).invert(1))
+  .kaleid(5)
+  .invert(1)
+  .out(o0);

@@ -1,0 +1,19 @@
+//by Andrei Slach
+//@HypnagogiaTV
+//IG: @hypnagogic_states
+
+myOsc = () => osc(10,0.002,3)
+.blend(osc(20,0.009,1).color(3,1.2,0.9).modulate(osc(1,-0.002)).rotate(1.57))
+
+
+myOsc()
+.modulate(o0,0.3)
+.blend(o0,0.9)
+.diff(shape(4,0.5,0.1).scale(0.3).color(1.1,2.1,1.09).modulateRotate(osc(2,0.3).repeat()))
+.diff(shape(2,0.1,0.1).color(1,0.9,1.2))
+.modulateScale(osc(1,0.2,1))
+.modulate(osc(20,0.0002).rotate(1.57))
+.blend(o0,0.2)
+.kaleid(2)
+.scale(0.4)
+.out(o0)

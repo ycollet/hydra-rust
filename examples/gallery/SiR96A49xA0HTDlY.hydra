@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ // by Marcial Torres of the college Avantgard
+osc (10,4.1,14.3)
+.rotate(50,5.9)
+.out()
+

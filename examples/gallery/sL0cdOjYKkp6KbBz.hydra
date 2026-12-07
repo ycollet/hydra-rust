@@ -1,0 +1,14 @@
+(async() => {
+    // by @dead_marcelo
+
+osc(19.051, 0.256, 1208.613)
+	.diff(
+		osc(22.095, 0.014, 34.176)
+			.rotate(0.275)
+			.repeatY(32.983)
+			.pixelate(42.505)
+			.kaleid()
+	)
+	.out()
+
+})().catch(err=>log(err.message,"log-error"))

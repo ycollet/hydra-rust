@@ -1,0 +1,34 @@
+//Calm Noise
+//by Buer
+//instagram: @ignacio.franco.92
+
+noise(250,0.1)
+.color(.3,.5,.9)
+.modulate(voronoi(140,0.2).kaleid().thresh())
+.rotate(120,0.1)
+.out(o0)
+
+shape(2.5,0.2,0.2).thresh(.1).repeat(18,18)
+.color(.3,.65,.9)
+.modulateScale(noise(5,0.002).thresh())
+.modulate(osc(80,0.01).kaleid(3))
+.rotate(30,0.03)
+  .out(o1)
+
+noise(150,.8).modulate(noise(160,0.2).modulateScale(voronoi(5,.3)))
+.color(0.8,0.85,1.85)
+.out(o2)
+
+osc(220,.002).thresh().color(.2,1.4,0.3)
+.kaleid(10)
+.modulate(noise(120,0.2))
+.rotate(({time})=>time%360*.08)
+.out(o3)
+
+src(o1).blend(o2)
+.modulate(o0)
+.rotate(({time})=>time%360*.06)
+.modulate(o3)
+.blend(o0).blend(o1).blend(o3).blend(o0).blend(o0).blend(o0)
+.modulateScale(osc(20,.03).thresh().modulate(voronoi(4,.3)).rotate(({time})=>time%360*.08))
+.out()

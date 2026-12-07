@@ -1,0 +1,24 @@
+
+ 
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43197708/original_b35736d1317430e30fb5c850b4ce88a3.png?1769980294?bc=0')
+
+// Máscara diagonal en o1
+osc(8, 0.06, 1.0)
+  .rotate(0.785)        // 45°
+  .thresh(0.14, 0)
+  .modulate(src(s0), 0.4)
+  .out(o1)
+
+// Composición principal
+src(s0)
+  .saturate(0.80)
+  .modulate(
+    osc(4, 0, 1.0)
+      .brightness(-0.35)
+      .modulate(noise(2).sub(gradient()), 0.5),
+    0.0015
+  )
+  .layer(
+    src(s0).mask(o1).scale(1.03, 9/16)
+  )
+  .out(o0)

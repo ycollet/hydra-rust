@@ -1,0 +1,7 @@
+
+//ANA G @muy_mal_ana_gabriela 
+s0.initScreen()
+src(s0) 
+  .colorama(0.1) 
+  .invert()
+  .out()

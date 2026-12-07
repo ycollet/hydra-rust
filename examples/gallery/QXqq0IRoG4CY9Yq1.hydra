@@ -1,0 +1,19 @@
+bpm = 95
+beatsPerBar = 6
+beat = () => Math.sin(time * (bpm / 60) * Math.PI * 2)
+
+osc(13, 0, )
+	.kaleid()
+	.mask(shape(7.964, 0.3, 1))
+	.modulateRotate(shape(4, 0.1, 1))
+	.modulateRotate(shape(4, 0.1, 0.9))
+	.modulateRotate(shape(5.504, 0.1, 0.8))
+	.scale(0.3)
+ .scale(() => 1.5 + 0.1 * (beat() > 0 ? beat() : 0))
+	.add(shape(10, 0.2, 1)
+		.color(0.1, 0.1, 1, 0))
+	.rotate(() => time * 2)
+.contrast(1)
+.posterize(10)
+
+	.out();

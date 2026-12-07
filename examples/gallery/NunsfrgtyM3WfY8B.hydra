@@ -1,0 +1,6 @@
+// Florescent Void
+osc(2.311, 0, 0.083).kaleid().mask(shape(7.549, 0.58, 1));
+osc(15.135, 1.459, 133.731).color(0.07, 1.126, 0.512).diff(osc(12.338, 0.3, 197.029).color(0.9, 0.9, 1.329).rotate(0.023).pixelate(15.734).kaleid()).scrollX(6.809).colorama().luma().repeatX(0.41).repeatY(0.995).modulate(osc(0.745, -0.714, 300)).scale(2.818);
+pattern = () => osc(200, 0.61).kaleid(52.765).scale(1.408, 0.731);
+// 
+pattern().scrollX(0.154, 0.008).mult(pattern()).modulateRotate(shape(4, 0.195, 1.032)).modulateRotate(shape(3.914, 0.042, 0.476)).modulateRotate(shape(5.223, 0.038, 1.236)).scale(0.025).add(shape(3.197, 0.248, 0.411).color(0.111, 1.63, 1, 0.038)).rotate(() => time).out();

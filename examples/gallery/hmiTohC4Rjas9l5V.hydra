@@ -1,0 +1,12 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enterosc()
+osc()
+	.out();
+osc(20, 0.136, 1)
+	.out();
+osc(20, 0.1, 1.413)
+	.color(1, 0.814, 0)
+	.out();
+osc(10, 0.123, 1)
+	.rotate(0, 0.2)
+	.kaleid(5)
+	.out();

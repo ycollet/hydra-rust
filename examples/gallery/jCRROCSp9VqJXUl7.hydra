@@ -1,0 +1,18 @@
+pattern = () => osc(200, 0).kaleid(200)
+// For future interactivity
+let acumulador = 0
+update = (dt) => {
+  acumulador += dt
+  if (acumulador > 300) { // Cada medio segundo
+    current = current === 512 ? 4 : current * 2;
+    acumulador = 0;
+    console.log(current);
+  }
+}
+
+osc(200, 0)
+  .kaleid(128)
+  .scrollX(0.1, 0.1)
+  .mult(osc(200, 0).kaleid(8).scale(1,1)).repeat(2,1)
+  .sub(solid(0, 255, 0))
+  .out()

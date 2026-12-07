@@ -1,0 +1,14 @@
+// blue shifting reality fields
+// josh g.
+
+osc(800, 0.04)
+.diff(
+  osc(800, 0.04, 0.1).rotate(Math.PI/2.0, 0.1)
+  .modulateScale(noise(1, .1)  ) 
+     )
+.color(0.1, 0.7, 0.4)
+.kaleid(1)
+.rotate(Math.PI/2.0)
+.blend(o0)
+.blend(o0)
+.out()

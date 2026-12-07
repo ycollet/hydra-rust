@@ -1,0 +1,3 @@
+voronoi(1000,-1)
+.diff(voronoi(50,.3,3))
+.out()

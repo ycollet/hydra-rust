@@ -1,0 +1,9 @@
+s0.initCam()
+
+src(s0)
+  .modulateScale(src(o0),0.2,1.125)
+  .diff(src(o0))
+  .diff(src(o0))
+  .diff(src(s0).invert())
+  .modulate(src(s0),0.25)
+  .out()

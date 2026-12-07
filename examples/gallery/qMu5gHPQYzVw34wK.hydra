@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Rodrigo Velasco
+
+shape(4)
+.repeat(10,10)
+.pixelate(20,20)
+.scrollX(()=>time*0.1)
+.out()

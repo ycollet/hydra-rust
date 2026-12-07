@@ -1,0 +1,14 @@
+//r
+
+osc(3,0.5,4)
+  .mask(voronoi(5,2,0))
+  .luma(0.3)
+  .colorama(1.5)
+  .out(o0)
+
+src(o0)
+  .add(osc(3,0.5,4),0.05)
+  .mask(voronoi(5,2,0))
+  .luma(0.3)
+  .colorama(1.5)
+  .out(o0)

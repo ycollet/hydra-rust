@@ -1,0 +1,11 @@
+
+solid(1,.1,.1)
+.diff(gradient().kaleid([5,2].ease()))
+.diff(gradient().kaleid([3,1].ease()))
+.diff(gradient().kaleid([5,2].ease()))
+.diff(gradient().kaleid([5,1].ease()))
+.diff(gradient().kaleid([1,2].ease()))
+.diff(gradient().kaleid(2))
+.blend(o0,.05).posterize(5).rotate(1,-.1)
+.hue(.1).blend(noise(1,.1),.25).blend(noise(1000,.1),.099)
+.out(o0)

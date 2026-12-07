@@ -1,0 +1,66 @@
+// Initialize a new p5 instance It is only necessary to call this once
+p5 = new P5() // {width: window.innerWidth, height:window.innerHeight, mode: 'P2D'}
+//const sceneDepth=600
+// draw a rectangle at point 300, 100
+
+// Note that P5 runs in instance mode, so all functions need to start with the variable where P5 was initialized (in this case p5)
+// reference for P5: https://P5js.org/reference/
+// explanation of instance mode: https://github.com/processing/P5.js/wiki/Global-and-instance-mode
+
+// When live coding, the "setup()" function of P5.js has basically no use; anything that you would have called in setup you can just call outside of any function.
+
+p5.clear()
+
+
+
+// To live code animations, you can redefine the draw function of P5 as follows:
+// (a rectangle that follows the mouse)
+//  p5.rect(0, p5.mouseY, 100, 30)
+
+p5.draw = () => {
+  p5.background(256,1000);
+    p5.noFill();
+  p5.stroke(111)
+
+ // p5.fill(500*a.fft[2],700*a.fft[3],800*a.fft[0]);
+ //   p5.triangle(window.innerWidth/2+1000*Math.sin(time*time/800%1000)
+ //               , 500*Math.sin(time*5)-window.innerWidth/2
+  //              ,500*Math.cos(time*5)+window.innerWidth/2
+   //             , window.innerWidth/2+a.fft[2]*10
+    //            , 900*Math.cos(time)+window.innerHeight/2
+     //           , window.innerHeight/2-a.fft[3]*600+Math.tan(time)
+      //          , window.innerWidth/2-12*a.fft[1])
+  
+  for(var i=0; i<720; i++){
+  //  if(i%4==0
+      
+   //   )
+ //     continue;
+  //i=Math.rand()
+     x1=300*Math.sin(i)*a.fft[2]+window.innerWidth/2;
+     y1=window.innerHeight/2+i*Math.sin(i)+window.innerHeight/2;
+     x2=400*Math.sin(i/360+Math.sin(time/3))+window.innerWidth/2;
+     y2=200*Math.tan(i/360/time+time/11)+window.innerHeight/2;
+     x3=a.fft[0]*800*Math.sin(time/8+i/180)+window.innerWidth/2;
+     y3=-200*Math.cos(Math.sin(time/60*a.fft[1])*i/8)+window.innerHeight/4;
+  p5.triangle(x1
+              ,y1
+              ,x2
+              ,y2
+              ,x3
+              ,y3
+//              ,y3
+              );
+  }
+  
+//p5.clear()
+
+}
+
+// To use P5 as an input to hydra, simply use the canvas as a source:
+s0.init({src: p5.canvas})
+
+// Then render the canvas
+src(s0).diff(osc(4,1,.2),.6)
+  
+  .out()

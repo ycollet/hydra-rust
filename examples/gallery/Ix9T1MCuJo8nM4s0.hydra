@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//port
+//by Marianne Teixido
+//https://marianneteixido.github.io/
+
+osc(5, 0.2, 0.21)
+    .kaleid(8).repeat(10,10)
+	.invert()
+.diff(shape(5,0.1,1))
+    .out(o0)
+
+

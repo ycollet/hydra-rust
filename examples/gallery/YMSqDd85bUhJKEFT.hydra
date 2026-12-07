@@ -1,0 +1,4 @@
+//nstg
+s0.initVideo("https://media.giphy.com/media/OZ0G7yCbsTNC73Wxu5/giphy.mp4")
+src(s0).modulate(noise(1)).out(o0)
+src(o0).modulateHue(src(s0).scale(4.01),25).layer(osc(4,0.5,2).mask(shape(4,0.012,0.01))).out(o0)

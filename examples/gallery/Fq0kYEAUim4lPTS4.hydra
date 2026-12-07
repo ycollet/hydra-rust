@@ -1,0 +1,16 @@
+setFunction({ name: 'plane',type: 'coord',  inputs: [
+    {name: 'a0', type: 'float', default: 1.0}, {name: 'a1', type: 'float', default: 0.0},
+    {name: 'a2', type: 'float', default: 0.0}, {name: 'a3', type: 'float', default: 0.0},
+    {name: 'a4', type: 'float', default: 1.0}, {name: 'a5', type: 'float', default: 0.0},
+    {name: 'a6', type: 'float', default: 0.0}, {name: 'a7', type: 'float', default: 0.0},
+    {name: 'a8', type: 'float', default: 1.0},],
+  glsl: `vec3 v = (mat3(a0,a3,a6,a1,a4,a7,a2,a5,a8)*vec3(_st,1));  _st=v.xy/v.z;
+  if(_st.x<0.0)_st=vec2(0.0);  if(_st.x>1.0)_st=vec2(0.0);  if(_st.y<0.0)_st=vec2(0.0);  if(_st.y>1.0)_st=vec2(0.0);
+  return vec2(_st);`})
+s0.initImage('https://www.khm.de/~n.hieda/museums/DSC_0341.JPG')
+
+src(o1).modulateHue(src(o1).scale(1.01),2).layer(osc(5,0.1,2).mask(shape(4,0.3,0.001))).out(o1);
+src(o2).modulateHue(src(o1).scale(1.01),2).layer(osc(5,0.1,2).mask(shape(999,0.3,0.001))).out(o2);
+src(s0)
+  .layer(src(o1).mult(shape(4,0.99,0.01)).plane(9.3595568689, 0.6438903781, -1.7780632991, 1.7371844809, 4.5601092625, -1.780614093, 1.0603958979, 0.3407554401, 1).luma(.01,.01))
+  .layer(src(o2).mult(shape(4,0.99,0.01)).plane(7.8123859981, -0.1747799424, -4.3145677217, 1.5090391716, 4.4189327212, -1.6249910785, 0.9001171775, 0.4094500324, 1).luma(.01,.01)).out()

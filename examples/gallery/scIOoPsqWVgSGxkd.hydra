@@ -1,0 +1,39 @@
+// Asegúrate de hacer clic en la pantalla tras ejecutar
+var vol = () => (window.a && a.fft) ? a.fft[0] * 2 : 0
+var graves = () => (window.a && a.fft) ? a.fft[0] * 3 : 0
+var agudos = () => (window.a && a.fft) ? a.fft[3] * 5 : 0
+
+osc(60, 0.1, 0.2)
+  .modulate(noise(3), 0.1)
+  .diff(osc(20, 0.00008).rotate(Math.PI))
+  
+  // FORMACIÓN: Los agudos añaden facetas de diamante (caleidoscopio)
+  .kaleid(() => 2 + Math.floor(agudos() * 4))
+  
+  // MOVIMIENTO: Los graves expanden la textura principal
+  .modulateScale(
+    noise(1.5, 0.18).modulateScale(osc(13).rotate(() => Math.sin(time / 22))),
+    () => 0.5 + (graves() * 2) 
+  )
+  
+  .color(1.5, 0, 0)
+  .contrast(1.4)
+  
+  // ESTÉTICA: Añadimos una capa de feedback más suave y etérea
+  .add(src(o0).modulate(o0, 0.04).ghost(), 0.6)
+  .invert()
+  
+  // REACTIVIDAD: El brillo parpadea suavemente con el volumen general
+  .brightness(() => 0.1 + (vol() * 0.4)) 
+  .contrast(1.5)
+  
+  // DISTORSIÓN DE FORMA: Los agudos crean una rotación frenética sutil
+  .rotate(() => time * 0.1, () => agudos() * 0.5)
+  
+  .modulateScale(osc(2), -0.2)
+  .posterize(200)
+  
+  // COLOR FINAL: Rojo profundo que brilla más cuando detecta agudos
+  .color(() => 1 + (vol() * 1.5), () => agudos() * 0.2, 0)
+  .mult(solid(1, 0, 0))
+  .out()

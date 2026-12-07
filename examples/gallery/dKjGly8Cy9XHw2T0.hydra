@@ -1,0 +1,24 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-gif.js")
+
+s0.initGif('https://i.giphy.com/media/kZqbBT64ECtjy/giphy.gif')
+
+src(s0).scale(1,.6)
+	.out(o1)
+
+
+shape(() => Math.sin(time)+1*2)
+.rotate(() => Math.PI)
+.repeatX(3)
+.repeatY(()=>Math.sin(time)*5)
+.scale(() => Math.PI/4)
+.blend(src(o0).color(1,1.5,-0.5))
+.modulate(osc(20, 0,.4))
+.kaleid(5)
+.color(1, 0, 0.85)
+.layer(src(o1).mask(shape(4, 9/12).scale(1.99)))
+ .out(o0)
+
+render(o0)

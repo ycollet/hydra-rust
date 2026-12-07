@@ -1,0 +1,3 @@
+(async() => {
+    brightness(5).out
+})().catch(err=>log(err.message,"log-error"))

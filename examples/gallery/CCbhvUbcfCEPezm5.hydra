@@ -1,0 +1,23 @@
+//eksplorasi hydra ngakan anandhya #4
+
+noise(10, 0.005)
+	.modulateRepeatY(osc(0.2, () => 0.2 + a.fft[1]*2, 0.552))
+	.mask(osc(3, 0.2))
+  .kaleid(() => 0.2 + a.fft[0]*9)
+  .color(1)
+  .modulateScale(o0).mask(shape(6, 1.2, 5).scale(0.2))
+	.out(o0)
+
+solid(4,0.2, 2)
+  .mask(o0).modulate(noise(0.2, () => 0.2 + a.fft[0]*2, 0.5))
+  .scale(() => 0.2 + a.fft[0]*2)
+  .diff(o0)
+  .diff(o0)
+  .modulateScrollX(o0)
+  .diff(o1)
+  .diff(o0)
+  .modulateHue(src(o1).scale(() => 1 + a.fft[0]*2),1)
+  .layer(src(o0).mask(shape(4,3,0.007)))
+  .out(o1)
+
+render(o1)

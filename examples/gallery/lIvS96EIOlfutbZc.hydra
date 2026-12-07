@@ -1,0 +1,9 @@
+//Chess Illusion
+// By: Leandro
+voronoi(13,0.3,21)
+.kaleid(200)
+.modulateHue(osc(20,0.4,1.5).color(2,4,7,0).rotate(3,0.4312))
+.modulate(osc(23,0.4,2).rotate(1,0.5).pixelate(9999,9924))
+.mult(noise(12,2.536).color(3,6,5,0))
+.kaleid(4)
+.out()

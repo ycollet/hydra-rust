@@ -1,0 +1,5 @@
+(async() => {
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(20, 0, () => (a.fft[0]*4))
+  .kaleid(8).out()})()

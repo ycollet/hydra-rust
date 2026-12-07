@@ -1,0 +1,16 @@
+s0.initImage("https://i.ibb.co/1dwkN55/DALL-E-2023-01-13-20-40-07-a-3d-melting-amorphic-colorful-shape-futuristic-style-transparent-backgro.png")
+s2.initImage("https://i.ibb.co/w6gZfQ0/limbosmaller.png")
+speed = .3
+
+
+gradient(10)
+.add(shape(6,.05,0.1).scrollX(2).repeat(10),1)
+.blend(src(s2),()=>1+Math.sin(time)*1).modulate(noise((10,2),1),.1)
+.mask(osc(1000,.5,9),-70).brightness(.1)
+.modulatePixelate(noise(20,100),1200)
+.blend(src(s0).repeat(3).scrollX(5,.03).scrollY(1,.01).blend(noise(3,0.11),.1).rotate(7,.3),1.5).modulate(noise(2,.1),0.03)
+.modulate(osc(1,1,100),.1)
+
+
+.out(o0)
+

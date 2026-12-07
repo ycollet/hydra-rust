@@ -1,0 +1,3 @@
+// by Luís o alquimista
+// https://www.hicetnunc.xyz/tz/tz1h8HEENKv32TSzTzS52STTZGrE2q7rnrDL
+osc(6, 0, 0.029).color(1.14, 0.6, .80).rotate(0.159, 0.22).pixelate(20, 10).mult(osc(40, 0.03).thresh(0.022).rotate(0, -0.02)).modulateRotate(osc(20, 0).thresh(0.3, 0.6), () => 0.1 + mouse.x * 0.01).out(o0);

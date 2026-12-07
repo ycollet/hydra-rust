@@ -1,0 +1,40 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initVideo("https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExYTJzdzYyZmN6bTc5Y2UyZncwbGl1Z3lwODd2bjViNDhmYm1jOWI4MiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xyrtWzLPL3zmeZSS3W/giphy.mp4")
+
+myCanvas = document.createElement('canvas')
+ctx = myCanvas.getContext('2d')
+ctx.font = "18px ComicSans"
+ctx.fillStyle = "white";
+ctx.fillText("realhousemusic", 10, 50)   
+
+s1.init({ src: myCanvas, dynamic: false })
+
+src(s1).scrollY(-0.55).scrollX(0.5).out(o2)
+
+
+noise(() => Math.cos(time*1.1)+2, 0.1)
+.color(0,1,3)
+.saturate(() => Math.sin(time)*1.2)
+.invert(() => Math.sin(time) / 2 - 0.5)
+.rotate(() => Math.cos(time)*(time%11*2))
+.modulateRotate(voronoi(0.1,1,1))
+
+.out(o0)
+
+
+
+src(s0)
+.layer(o2)
+.diff(o0)
+.diff(o1)
+.modulate(o1)
+.modulate(o1)
+
+
+//.repeat(2,2)
+.out(o1)
+
+
+render(o1)

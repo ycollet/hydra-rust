@@ -1,0 +1,10 @@
+a.show()
+a.setSmooth(0.99)
+a.hide()
+
+let fb = (bucket, scale = 1) => () => a.fft[bucket] * scale; 
+
+let moving_gradient = osc(3, 0.1).rotate(fb(1,3)).color(fb(2),0.5,fb(0,1.1)).saturate(fb(0,1.2));
+let shimmering_tile = src(o0).modulate(gradient(fb(2,10)).pixelate(3,2)).blend(moving_gradient, 0.05)
+
+src(o0).modulatePixelate(shape(fb(0,10),0.1,0.2)).blend(shimmering_tile).out()

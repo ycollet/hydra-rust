@@ -1,0 +1,13 @@
+(async() => {
+    src(o0)
+  .modulateHue(src(o0).scale(4.01),1)
+  .layer(osc(1,0,1.2, 3).hue(1.8).kaleid(1)
+  .contrast(1).mask(shape(4,0.7,0.004)))
+.add(shape(444, 0.2, 0, 0.02).scrollX(0.9,0).scale(1,0.9))
+.add(shape(44, 0.2, 0, 0.05).scrollX(0.28,0)).scrollY(2.1, 0)
+.blend(shape(4,-5.04, 4).scrollY(-12, 0, 2.2))
+.scrollX(-1, 0)
+.scrollY(-1.1, 0)
+.pixelate(11,11)
+.out();
+})().catch(err=>log(err.message,"log-error"))

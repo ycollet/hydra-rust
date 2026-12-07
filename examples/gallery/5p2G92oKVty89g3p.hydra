@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+osc(0.7,0.5,0.3)
+.add(shape(4,0.5,0.2))
+.brightness(-1)
+.add(voronoi(0.6,0.4,0.9))
+.add(solid(4,0.7,0.2))
+.rotate(0.8,0.5,0.2)
+.add(noise(1,0.2))
+.scale(1,1,1,1,1)
+.out()

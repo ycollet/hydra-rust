@@ -1,0 +1,14 @@
+s1.initCam(0.237);
+
+
+
+noise(1,0.3)
+  .rotate(20,3)
+  .kaleid(4)
+  .out(o0)
+
+src(s1).blend(o1, 0.3).modulate(o1, 0.01).rotate(20,0.1).modulate(o0).kaleid(2)
+  //.posterize(5)
+  .out();
+
+// .rotate(50)

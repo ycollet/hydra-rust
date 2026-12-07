@@ -1,0 +1,12 @@
+//kaleid mod
+//ritchse
+pi = Math.PI
+mod = ()=> osc(pi,.3).rotate(-Math.PI/4,.5)
+	.kaleid(4)
+	.rotate(Math.PI/4)
+src(o0)
+	.layer(osc(Math.PI*1.5).luma(.15,.5))
+	.blend(o0,.4)
+	.modulateScale(mod(),-1.5)
+	.saturate(1.05)
+	.out(o0)

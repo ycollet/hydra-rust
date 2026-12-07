@@ -1,0 +1,15 @@
+// 캡처 버튼 생성
+const saveButton = document.createElement("button");
+saveButton.innerText = "Save Image";
+saveButton.style.position = "absolute";
+saveButton.style.top = "10px";
+saveButton.style.left = "10px";
+document.body.appendChild(saveButton);
+
+saveButton.onclick = () => {
+  const canvas = document.querySelector("canvas"); // Hydra 캔버스 찾기
+  const link = document.createElement("a");
+  link.download = "hydra_image.png";
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+};

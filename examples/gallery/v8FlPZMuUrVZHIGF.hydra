@@ -1,0 +1,6 @@
+// by Jessica Bizer
+// https://www.hellocrystalvisions.com/
+
+src(o0).modulateRotate(noise(0,0),0.01).hue(0.03).layer(shape(6,0.125).luma().color(0,0,1)).out(o0)
+
+

@@ -1,0 +1,1 @@
+noise(6) .diff(voronoi(6). color(2,0,1)).modulateRotate(noise(8).kaleid(8)) .out()

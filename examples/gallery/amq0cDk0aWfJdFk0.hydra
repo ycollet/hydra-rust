@@ -1,0 +1,12 @@
+// by Olivia Jack
+// https://ojack.github.io
+a.show();
+
+bpm(124);
+
+shape([4, 6, 8, 10, 8, 6]).scale(2)
+  .diff(osc(100, 0.01,0.2)).kaleid(2)
+  //.scale(() => Math.sin(time*1))
+  //.rotate(() => time+1)
+.pixelate(30, 30)
+  .out(o0);

@@ -1,0 +1,87 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+p5 = new P5({
+	mode: 'WEBGL'
+})
+
+p5.hide();
+s0.init({
+	src: p5.canvas
+})
+
+p5.draw = () => {
+	p5.background(0);
+	p5.rotateX(time / -10);
+	p5.rotateY(time / -10);
+	p5.box(150);
+}
+
+var plane = function(p, q) {
+	return shape(4, "st.y+st.y", p)
+		.scale(1 / 2 + p)
+		.rotate(1 / 10, 1 / 10)
+		.scale(q);
+}
+
+synth = () => plane(1 / 4, 1 / 2)
+	.diff(src(s0)
+		.mult(frame(30, 1 / 8, 300, 4, 1 / 10)))
+	.layer(solid(0, 0, 0, 1 / 2)
+		.sub(frame(30, 1 / 8, 300, 4, 1 / 10)
+			.thresh())
+		.invert())
+
+function frame(r, s, t, u, v) {
+	return osc(r, s, t)
+		.kaleid(u)
+		.rotate(Math.PI / u)
+		.scale("st.y")
+		.rotate(v, v);
+}
+
+function convert(geo) {
+	if (geo === "x0") {
+		return "st.x+st.x";
+	} else if (geo === "x1") {
+		return "st.x*st.x";
+	} else if (geo === "y0") {
+		return "st.y+st.y";
+	} else if (geo === "y1") {
+		return "st.y*st.y";
+	} else if (geo === "z0") {
+		return "st.x+st.y";
+	} else if (geo === "z1") {
+		return "st.x*st.y";
+	};
+};
+
+var transition = function(axis) {
+	if (axis === "x0") {
+		return synth()
+			.scale(convert(axis), 1 / 2)
+			.scrollX(() => (time / 10));
+	} else if (axis === "x1") {
+		return synth()
+			.scale(convert(axis), 1 / 2)
+			.scrollX(() => (time / -10));
+	} else if (axis === "y0") {
+		return synth()
+			.scale(convert(axis), 1 / 2)
+			.scrollY(() => (time / 10));
+	} else if (axis === "y1") {
+		return synth()
+			.scale(convert(axis), 1 / 2)
+			.scrollY(() => (time / -10));
+	} else if (axis === "z0") {
+		return synth()
+			.scale(convert(axis), 1 / 2)
+			.scroll(() => (time / 10), () => (time / 10));
+	} else if (axis === "z1") {
+		return synth()
+			.scale(convert(axis), 1 / 2)
+			.scroll(() => (time / -10), () => (time / -10));
+	};
+};
+
+transition("z1")
+	.blend(o0)
+	.out()

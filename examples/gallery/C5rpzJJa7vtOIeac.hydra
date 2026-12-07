@@ -1,0 +1,8 @@
+osc().thresh().mult(osc().color(1,0,0).modulate(o0)).modulate(noise(()=>Math.abs(Math.sin(time))+.4))
+.mask(shape(4,0.9)).modulate(src(o0).scale(0.9))
+.add(src(o1).mask(shape(4, 0.2).invert().mask(shape(4,0.8)).thresh()))
+  .out()
+
+osc().modulate(noise(2)).rotate(0.1,0.1).color(1,0,()=>Math.cos(time/5)-.5).colorama(0).modulate(o0).mult(shape(99, 0.3).scale(1, 1, window.innerWidth/window.innerHeight).scrollY(0, -0.01).mult(shape(1).rotate(Math.PI)))
+.add(osc(99, 0.1, 0.3).rotate(0.1, -0.1).mask(shape(4, 0.6).invert()).modulate(o0).modulate(voronoi().thresh().modulate(noise(.5)).modulate(noise(.5))).blend(o0,0.3))
+.out(o0)

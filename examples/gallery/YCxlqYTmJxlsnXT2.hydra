@@ -1,0 +1,34 @@
+let song = new Audio("https://raw.githubusercontent.com/saralunarm-cpu/Creative-Code/main/Audio1.mp3")
+song.crossOrigin = "anonymous"
+song.loop = true
+
+let audioOn = false
+window.addEventListener('keydown', (e) => {
+  if (e.code === 'Space') {
+    if (!audioOn) { song.play(); audioOn = true }
+    else          { song.pause(); audioOn = false } 
+  }
+})
+
+let ctx      = new (window.AudioContext || window.webkitAudioContext)()
+let source   = ctx.createMediaElementSource(song)
+let analyser = ctx.createAnalyser()
+analyser.fftSize = 256
+analyser.smoothingTimeConstant = 0.8
+source.connect(analyser)
+source.connect(ctx.destination)
+
+let data = new Uint8Array(analyser.frequencyBinCount)
+update = () => { analyser.getByteFrequencyData(data) }
+
+bass   = () => (data[1]+data[2]+data[3]+data[4]+data[5])      / (255*5)
+mids   = () => (data[10]+data[11]+data[12]+data[15]+data[18]) / (255*5)
+highs  = () => (data[30]+data[35]+data[40]+data[50]+data[60]) / (255*5)
+energy = () => { let s=0; for(let i=0;i<60;i++) s+=data[i]; return s/(255*60) }
+
+osc(
+  () => bass()   * 100 + 20,
+  () => energy() * 0.3,
+  () => mids()   * 3.0
+)
+  .out()

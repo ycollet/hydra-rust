@@ -1,0 +1,10 @@
+
+  a.show()
+s0.initCam(1)
+src(s0).modulateRotate(osc(3,0.3,3)).saturate(-0.2).out(o0)
+ noise(() => a.fft[1] *50).rotate(1,1).color(3.2,9.1,9).out(o1)
+s2.initScreen()
+src(s2).out(o2)
+src(o0).add(src(o1)).add(src(o2)).out(o3)
+
+render(o3)

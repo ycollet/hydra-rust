@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// @naoto_hieda
+voronoi(1, 0.99, 13)
+noise(34,0.56,0.45)
+.rotate(0.45,0.7,0.6)
+	.out();

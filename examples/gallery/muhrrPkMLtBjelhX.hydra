@@ -1,0 +1,5 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(10,5).repeat(5.0,2.0,0.0,0.0).kaleid(40).color(15,-30,25).modulateScale(noise(10,-0.05,20).kaleid(10)).out(o0)

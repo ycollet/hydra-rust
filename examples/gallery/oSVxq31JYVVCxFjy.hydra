@@ -1,0 +1,10 @@
+
+osc(99)
+.rotate(71)
+.kaleid(97)
+.luma(0.1)
+.colorama(22)
+.repeat(1)
+.color(77,28,15)
+.scale(20)
+  .out()

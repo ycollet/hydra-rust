@@ -1,0 +1,5 @@
+//combina las funciones que has aprendido con el comando ".add"
+//combine the functions you have learned with the ".add" command
+shape(8,0.5,0.3).add
+(solid(0,0.2,4.1)).add
+(voronoi(2,1.2,0.3)).out()

@@ -1,0 +1,9 @@
+
+s0.initCam()
+src(s0)
+  .modulate(osc(7))
+.modulatePixelate(noise( () => a.fft[0] ))
+.add(osc().color(.3,.2, ()=>a.fft[0]*5))
+.mask(shape(4,3,.9).repeat(15,15).scrollX(4).scale())
+.out()
+

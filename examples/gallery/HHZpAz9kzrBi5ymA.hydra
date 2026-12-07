@@ -1,0 +1,23 @@
+var mask_layer = osc(0.2,0.9,({time})=>Math.sin(time)+0.1);
+mask_layer;//.out();
+
+var main_layer = solid(250,0,0);
+
+var shutter_layer = osc(100,0.10);
+
+
+var overall_layer = main_layer.mask(mask_layer.mask(shutter_layer));
+
+var pixellated_layer = 
+    overall_layer
+//  .kaleid(({time})=>time/1000000)
+  .invert()
+  .colorama()
+//  .pixelate();
+
+pixellated_layer.diff(shutter_layer)
+  .scale(0.02)
+
+.kaleid(({time})=>time/1000000000000)
+.mult(solid(0,0,0).colorama(),0.1)
+  .out();

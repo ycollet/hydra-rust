@@ -1,0 +1,1 @@
+osc(10, 0.1, 2).mask(shape(4, 0.4).scale(1, 1.2)).diff(shape(99, 0.1).scrollX(-0.15).scrollY(0.15)).diff(shape(99, 0.1).scrollX(0.15).scrollY(0.15)).diff(shape(3, 0.08).rotate(3.14).scrollY(-0.05)).out(o0)

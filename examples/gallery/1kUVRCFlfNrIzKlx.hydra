@@ -1,0 +1,9 @@
+// INTERACCIONES
+
+s0.initVideo("https://media.giphy.com/media/imKrSqrDxAuvS/giphy.gif") 
+src(s0).out()
+
+
+
+
+

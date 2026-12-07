@@ -1,0 +1,20 @@
+src(o1).rotate(Math.PI).scroll(.25,.25)
+.add(src(o1).invert().mask(shape(4,.5,0)).rotate(Math.PI/2).scroll(.25,-.25))
+.add(src(o1).invert().mask(shape(4,.5,0)).rotate(-Math.PI/2).scroll(-.25,.25))
+.add(src(o1).scroll(-.25,-.25))
+.mask(shape(4,1,0)).scale(1,9/16).out()
+
+osc(Math.PI*8,0).thresh().rotate(Math.PI/2)
+  .modulate(osc(4.6,0).thresh(.5,.1).color(0,1))
+  .scrollY(1/8).layer(
+osc(Math.PI*16,0).thresh()
+  .modulate(shape(999,0.1,0.1).scale(1,2,4))
+  .mask(shape(1,0.35,0).rotate(Math.PI/2))
+).scroll(.17,.05).mask(shape(4,0.5,0))
+.scale(1,1,-1)
+  .out(o1)
+
+
+
+
+

@@ -1,0 +1,28 @@
+//@changodragon
+//flordefuego4 OrfebreriaDigital
+p1 = new P5()
+p1.textSize(200);
+p1.fill(252, 57, 3);p1.stroke('blue');
+p1.textFont('andalemono');
+p1.text('orfebreria', (p1.displayWidth/6)+50, (p1.displayHeight/4)+50);
+p1.textSize(100);p1.fill('yellow');
+p1.textFont(' andalemono');
+p1.text('digital', (p1.displayWidth/6)+100, (p1.displayHeight/4)+150);
+p1.hide()
+s1.init({src: p1.canvas})
+
+osc([4,4,4,15,15,15,30,30,30],0.08,1).scrollX(0,[-0.01,0.05,0.04,-0.01,0.02]).scrollY(0,[0.04,-0.08,0.02,0.03,-0.09]).kaleid(()=>time).modulate(noise(3,0.2))
+.add(solid(.6,0,1))
+.modulate(src(o0),0.2)
+.modulate(src(o0),0.1)
+.modulate(src(o0),0.1)
+.modulateRotate(noise(5),0.5)
+.blend(src(o0),0.9)
+.blend(src(o0),0.4)
+
+
+.layer(src(s1)
+     .mult(osc(10,.2,5).modulate(noise(()=>mouse.x*0.004,0.2))).modulate(noise(1.5,0.05)) )
+
+
+.out()

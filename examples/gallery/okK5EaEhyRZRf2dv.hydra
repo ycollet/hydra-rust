@@ -1,0 +1,6 @@
+// Celeste - Medellín
+
+s0.initCam()
+
+osc().modulate(src(s0)).modulateKaleid(s0).rotate(()=>time*0.2).color(0.8,0.3,1).saturate(2).mult(src(s0)
+.modulateScale(osc(40))).kaleid(4).rotate(()=>time).repeatX(4).repeatY(2).modulateScale(s0).out()

@@ -1,0 +1,11 @@
+osc(5, 2, 1.4)
+.colorama(9)
+.saturate (8)
+.color (4,8,4)
+.scale(6)
+.rotate (3,.3)
+.modulate(osc(25,0.1,0.5))
+.kaleid(3, 2, ({time}) => Math.sin(time), ({time}) => Math.sin(time/4))
+.modulateHue( 25, 5 )
+
+.out()

@@ -1,0 +1,27 @@
+
+ // tribute to Kentarō Miura
+ 
+p5=new P5({mode: 'WEBGL'})
+p5.hide()
+s0.init({src:p5.canvas})
+
+g = p5.loadImage('https://scontent.ftun2-1.fna.fbcdn.net/v/t1.6435-9/188232663_2914959075437738_1561976243787989410_n.jpg?_nc_cat=102&ccb=1-3&_nc_sid=730e14&_nc_ohc=_JsaR26StAsAX8C9Mgk&_nc_ht=scontent.ftun2-1.fna&oh=3578b22bf390b9f57beb0452dd783f09&oe=60CE3010')
+
+p5.draw=()=> {
+p5.background(0);
+p5.rotateX(time/3);
+p5.rotateY(time/2);
+p5.push();
+p5.translate(0,0,100);
+p5.texture(g);
+p5.plane(800,800);
+p5.pop();
+}
+
+osc(3,0,2).modulate(src(s0).add(gradient(),-1),1).layer(o0)
+	 .layer(src(s0).add(src(s0).luma(0.1).saturate(1.21),.5).shift())
+  .modulate(osc(2), 0.002)
+  .modulateScale(voronoi(10, .1), 0.01)
+  .modulateRotate(osc(5, .01), .001, .004)
+  .modulate(o0, 0.001)
+  .hue(0.004).out()

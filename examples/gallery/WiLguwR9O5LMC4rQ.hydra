@@ -1,0 +1,38 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-glsl.js")
+
+
+gradient()
+  .mult(noise(3, 0.2))
+  .scale('(1.-st.x)*(st.y)*st.x*(1.-st.y)*0.75 + 0.25')
+  .rotate('3.14*(st.x*st.y - 0.1*time) + 1.')
+  .modulateScrollX(o0, '0.4*floor(7.*cos(time*0.1)*sin(sin(sin(time*st.x+st.y))))*0.2')
+  .luma(0.4)
+  .brightness(0.3)
+  .out(o0)
+
+src(o1)
+  .layer(src(o0).luma().rotate('1./(st.x*st.y)'))
+  //.scale('1.01*(1.-sin(time + 0.3*sin(time*sin(time*0.03)))*st.y/(1.+st.x))')
+  .scale(1.01)
+  .blend(o0, 'st.x*0.5*mod(time, st.y * 1.-0.3*sin(0.02*time))')
+  .luma('0.2+mod(time, 1.)*0.7')
+  .colorama()
+  .posterize(7)
+  .out(o1)
+
+src(o1)
+  .scale('1.+sin(0.01 * time * sin(time*time*0.003)) * (st.x-0.5) + 2. * sin(time*0.02*(1.-st.x) + sin(sin(time*0.04)))*st.y')
+  //.thresh()
+  .luma(0.8)
+  //.brightness(-0.3)
+  //.posterize('2.+floor(10.*sin(st.x*st.y*(1.-sin(sin(1. - sin(1. +time*0.04))))))')
+  .blend(src(o0).blend(o1, '1.-st.x*mod(time, 2.)*(st.x-0.5)'), '1.-st.y*mod(time+1., 2.)*(st.y-0.5)')
+  .blend(o1, 'mod(floor(10.*time)*0.1, 1.)')
+  .out(o2)
+
+render(o2)
+
+hush()
+
+speed = 0.05

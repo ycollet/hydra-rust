@@ -1,0 +1,11 @@
+
+ 
+osc(12, .1, ()=>time)
+.modulate(osc(10))
+.kaleid(2)
+.saturate(.56)
+.layer(shape(3, .2, .3).luma(.1).brightness().scale(-1,1).mult(gradient(2)).scrollY(1, .5).repeat(2))
+.layer(shape(4, .3, .2).repeat(30,20).luma().mult(gradient(.5).repeat(4,4).mult(osc()).rotate(0, .1)))
+.modulate(src(o0))
+.blend(src(o0).saturate(1.5).scale(1.02), ()=>Math.sin(time*.5))
+.out()

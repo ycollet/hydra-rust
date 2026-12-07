@@ -1,0 +1,7 @@
+voronoi(9,-0.2,5)
+.add(osc(1,0,1)).kaleid(21)
+.scale(1,2,4).colorama(10).out(o1)
+
+
+
+

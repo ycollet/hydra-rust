@@ -1,0 +1,18 @@
+
+ 
+ // シンプルな波模様
+osc(10, 0.1, 1.5).out()
+
+// 色をつける
+osc(10, 0.1, 1.5).color(1, 0, 0.5).out()
+
+// 回転させる
+osc(10, 0.1, 1.5).rotate(0.5).out()
+
+// エフェクトを重ねる
+osc(10, 0.1, 1.5)
+  .rotate(0.5)
+  .kaleid(4)
+  .colorama(0.1)
+  .out()
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

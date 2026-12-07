@@ -1,0 +1,2 @@
+osc(2.221, 1.048, 7.879).color(0.9, 0.457, 1.193).colorama(1.572).rotate(0.681);
+noise().mult(osc(0.3, 0.5, 0.4)).colorama(0.47).pixelate(9.151, 7.25).kaleid(7).mult(osc(0.3,1,1)).colorama(0.2).rotate(8.772).out();

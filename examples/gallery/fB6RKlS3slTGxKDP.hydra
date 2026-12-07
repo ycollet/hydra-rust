@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc (20, 0.050, 1).
+modulate (noise (4, 0.1,0.5)).
+add(gradient(100),0.9).
+add (shape (3.9,0.3,0),0.5).
+rotate(()=> time * 0.1).out()

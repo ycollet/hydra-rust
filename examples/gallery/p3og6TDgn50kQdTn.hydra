@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// negative value is less harsh
+osc(30,0.1,1).colorama(-0.1).out(o0)
+// what lies beneath
+solid(8,0,0,8).layer(shape(4).color(20,20,20,({time})=>Math.sin(time*2))).out()
+voronoi(10,1,5).brightness(()=>Math.random()*0.55)
+  .modulatePixelate(noise(2,0.2),100)
+  .out(o0)

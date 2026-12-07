@@ -1,0 +1,62 @@
+//Noisefloor 34 Visual 3
+//Cam Mansanarez | @noir_mak
+
+a.show()
+a.setBins(6)
+a.setCutoff(2)
+a.setScale(8)
+a.setSmooth(0.5)
+
+// >>>>>Start with buffer o0, then move to o1, then o2 for peaks, back to o0 or o1 as appropriate.
+
+//Base Shape Layer
+shape(2, 0.05, 0.1) //change 2nd value as needed for line thickness              
+    .rotate( () => time * 0.5) // always on
+    .kaleid([99, 2, 3].fast(0.25)) // adjust fast value as needed
+	//.rotate (0.5, -5) //adjust 2nd value to change speed of rotation
+    .modulate(voronoi(20, 2, 10), 0.02) //adjust modulation amount to get dithering
+	.contrast(1.2)
+	.scale( () => 0.3 + a.fft[0] *0.05)
+    //.scale( () => 0.25 + Math.sin(time * 0.03) * 0.02 ) //optional scale without audio
+    //.repeat(3, 1) //add when needin more shapes
+    //.scrollY(0.5, 0.25) //add to scroll shapes vertically
+    //.scrollX(0.5, -0.1) //add to scroll shapes horizontally
+    .luma(0.5, 0.25) //always on
+
+    //Data Mosh Shape
+    //.layer(src(o0).mask(shape(99, 1).scale([0, 2].smooth().fast(2)), 0.9)).modulateScale(o0, 0.03)
+
+  .out(o0)
+
+//Background Noise Kaleid
+  shape(2, 0.005, 1) //always on
+	.scale(0.76) //always on
+  	.modulateKaleid(osc(11,0.5,0), 50) //change modulation amount, last value for less kaleid size.
+  	.scale(0.1, 0.3) //always on
+    .modulate(noise(5, 0.1), 0.1) //always on
+    .rotate(0.1, () => a.fft[5] * 0.001) //adjust multiplier for more rotation
+	.layer(src(o0).scale(1.1))
+
+    //Data Mosh Shape
+    //.layer(src(o1).mask(shape(4, 1).scale([1, 0, 2].smooth().fast(2)), 0.9)).modulateScale(o0, 0.03) //adjust fast() as needed
+    
+.out(o1)
+
+//Final CRT TV Layer w/ Colorama
+gradient(0).r(1).repeat(36,1).scrollX(0.1, 0.1) //always on
+  	//.kaleid([2,4]) //add for "box" effect
+	.scale(0.5)
+	.brightness( () => a.fft[1] * 0.2) //always on
+	//.colorama([0, 0.124, 0.24, 0.45].fast(0.5)) activate for color channels
+	.mask(src(o1)) //always on
+	//.modulateScale(osc(6,[-10,-1,-0.1,0,0.1,1,10]),[-0.6, 1].smooth()) //activate for wobble
+	.contrast(2)
+
+    //Optional Color Wash
+  	//.sub(osc(2, 1, 90).color(0.2,0,1, 0), 0.8)
+    //.hue(()=>time/50)
+
+.out(o2)
+
+//hush()
+render(o0)

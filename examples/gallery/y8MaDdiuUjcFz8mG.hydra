@@ -1,0 +1,15 @@
+(async() => {
+    //DOS FUNK X
+//@temenosart
+
+s0.initImage("https://ipfs.io/ipfs/QmQhAzrECZbZmx8trxgfQCbWgsUQhjmePagevNnbmBtDap");
+
+src(o0)
+
+.brightness(0.003)
+.layer(src(s0).scale(()=>1-mouse.x/2500).saturate(2.0).scrollX(0.04,0.05,0.05).scrollY(0.04,0.05,0.05).mask(o1),0.15)
+.out();
+
+src(s0)
+.out(o1);
+})().catch(err=>log(err.message,"log-error"))

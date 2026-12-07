@@ -1,0 +1,16 @@
+
+osc(500, 0)
+	.rotate(-1)
+	.scrollX(0, 0.01)
+	.thresh(0.5, 0)
+	.modulateRotate(noise(0.5, 0.01))
+	.add(
+		osc([10, 5, 30, 25, 15], 0)
+		.rotate(1.5)
+		.thresh(0.5, 0)
+		.mult(
+			osc([100, 10, 30, 65, 5], 0)
+			.scrollX(0, 0.01)
+			.thresh(0.5, 0)))
+	.color(1, 0, 0)
+	.out()

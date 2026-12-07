@@ -1,0 +1,23 @@
+(async() => {
+    s0.initVideo("https://media.giphy.com/media/uZ7ujnSoXlt28/giphy.mp4")
+src(s0).out(o0)
+s1.initVideo("https://media.giphy.com/media/UBYJ4k7FLULPq/giphy.mp4")
+src(s1).out(o1)
+s3.initImage("https://i.imgur.com/4IeSj8K.png")
+src(s3).colorama(({time}) => Math.sin(time)).out(o3)
+src(s0).scale(0.4).kaleid(2).rotate(10,0.3).blend(o1).out(o2)
+let n = 0
+const outs = [o1, o2, o3]
+const times = [2000, 10000, 1000]
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+async function renderNext() {
+  console.log(times[n % 3], n)
+  render(outs[n % 3])
+  await sleep(times[n % 3])
+  n = n + 1
+  renderNext()
+}
+renderNext()
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,4 @@
+osc(100,0.01)
+.add(noise(1,0.3)
+    // .color(-8,0,9)).colorama([.3,.9]).saturate(9).thresh(0,9).out()
+.color(-8,0,9)).colorama([.3,.9]).saturate(9).luma(1,9).out()

@@ -1,0 +1,17 @@
+
+
+
+
+osc(50, 0.05, ({time})=>(Math.sin(time) * 0.1) *0.5 + 1.1)
+	.pixelate(5, 5)
+	.scrollX(()=>Math.sin(time) * 0.1)
+	.modulateRepeatX(osc(1, 0.1, 0.9))
+	.modulate(voronoi(5, 0.01, 0.5)
+              	.pixelate(20, 20)
+	            .invert([0, 1].smooth())
+              	.thresh()
+              	, 0.5)
+	.diff(gradient(0.5).modulate(osc(1, 0.01, 10), 0.5))
+	//.posterize(3, [5, 4, 2, 3])
+	.repeat(2, 2)
+  	.out()

@@ -1,0 +1,29 @@
+// LEARNING <HYDRA VIDEO SYNTH>
+
+shape(6, 0.5)
+  .diff(shape(6, 0.45))
+  .rotate(0, 0.25)
+  .diff(shape(3, 0.8))
+  .diff(shape(3, 0.78))
+  .out(o2)
+
+osc(80, 1, 0)
+  .blend(solid(0), 0.95)
+  .add(noise(1, 1).luma(0.6, 0.1))
+  .rotate(Math.PI / 2)
+  .out(o3)
+
+src(o2)
+  .modulate(solid(-0.1, 0)).color(2, 0.2, 1)
+  .blend(src(o1).modulate(noise(3, 0.1), 0.01), 0.95)
+  .modulate(src(o3), 0.05)
+  .out(o1)
+
+src(o1)
+  .add(src(o2))
+  .add(src(o0).kaleid(6).rotate(0, 0.04), 0.4)
+  .modulate(src(o3), 0.01)
+  .modulateHue(osc())
+  .out(o0)
+
+render()

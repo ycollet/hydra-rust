@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by taconi
+
+osc(120, 0.001, [45,46,47,46].fast(0.01))
+  .repeat( () => 1.5*Math.sin(time*0.08) )
+  .rotate(0.8).pixelate(10, 15)
+  .repeatX(6)
+  .kaleid(4)
+  .kaleid(4)
+  .pixelate(200, 150)
+  .out()

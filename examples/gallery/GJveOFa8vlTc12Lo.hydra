@@ -1,0 +1,5 @@
+solid(0, 0.1, 0.1).mask(osc().kaleid(99)).out() //dibuja un color solido.
+osc(100, 0.01, 0.5).out() //dibuja un oscilador.
+noise(100, 2).add(osc(10, 3)).out()
+voronoi(100, 10, 4).add(shape(6)).out()
+shape(5, 0.1, 0.4).blend(noise(100).add(osc().add(solid(1, 0, 0)))).out()

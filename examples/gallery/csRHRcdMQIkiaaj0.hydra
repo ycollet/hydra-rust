@@ -1,0 +1,16 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// Trick: use ctrl + shift + f from the web editor to auto-format your code
+
+s0.initCam() //loads a camera
+
+shape(999, .75)
+	.modulateRepeat(src(s0))
+	.out(o3) //shape modulated by a camera
+
+src(s0)
+	.out(o1)
+
+src(s0)
+	.out(o2)
+
+render()

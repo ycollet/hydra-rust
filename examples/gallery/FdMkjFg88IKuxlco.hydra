@@ -1,0 +1,166 @@
+//zoen calega - Enzzo Callegari
+//train in hydra
+
+speed=0.4
+osc(4,1,30)
+//.thresh(0.2,0.4)
+//.modulate(noise(3))
+
+
+//textura deñ tren
+.mult(osc(5,0.1)
+      .diff(shape(1))
+      .rotate(2)
+     .scrollX(2,2)
+      .modulate(noise(5))
+      .pixelate(10)     
+     )
+//fin deñ tren
+
+//especie de luna
+.blend(shape(100,0.1,0.25)
+      .color(0.8,0,037)
+    .scrollX(0.25)
+       .scrollY(0.3)
+     )
+
+
+//tren
+.mult(shape(2)
+        .scale(0.5)
+      .modulate(noise(2))
+      .diff(shape(4))
+      .scale(0.5)
+    .scrollX(2,2)
+       .scrollY(0.2)      
+      .pixelate(100)
+     )
+
+
+
+//linea del tren
+ .add(shape(2).scale(0.051).scrollY(0.12))
+
+//fin linea del tren
+
+//edificio
+.diff(shape(4)
+     .pixelate(3)
+       .scale(1,0.6,1.4)
+     
+      .modulate(voronoi(3,4))
+      .color(1,0,0)
+     .scrollX(-0.3)
+     .scrollY(-0.35)
+          
+     )
+
+//punta del edificio
+.diff(shape(3)
+      .rotate(1)
+       .scale(0.4)
+      .color(1,0,0)
+     .scrollX(-0.25)
+     .scrollY(-0.02)
+      //ventanas
+.add(shape(4).scale(0.2).scrollX(-0.21).scrollY(-0.2) )
+.add(shape(4).scale(0.2).scrollX(-0.29).scrollY(-0.2) )  
+.add(shape(4).scale(0.2).scrollX(-0.21).scrollY(-0.3) )
+.add(shape(4).scale(0.2).scrollX(-0.29).scrollY(-0.3) )   
+.add(shape(4).scale(0.2).scrollX(-0.21).scrollY(-0.4) )
+.add(shape(4).scale(0.2).scrollX(-0.29).scrollY(-0.4) )  
+      //fin ventanas
+     )
+//fin punta del edificio
+
+
+//ruta
+.diff(shape(4)
+     .scale(0.3,0.04,6.5)
+      .rotate(-3)
+      .scrollX(0.3)
+      .scrollY(-0.2)
+     )
+
+
+.diff(shape(4)
+     .scale(0.3,0.04,6.5)
+      .rotate(3)
+      .scrollX(0.1)
+      .scrollY(-0.2)
+     )
+//fin ruta
+
+
+
+//lineas de la mitad de la calle
+.diff(shape(4)
+      
+     .scale(1,0.04,0.5)
+      .repeat(1,2)
+      .scrollX(0.2)
+      .scrollY(-0.2)
+      .diff(shape(4)
+           .scale(1,0.04,0.3)
+      
+      .scrollX(0.2)
+      .scrollY(-0.2))
+     )
+
+//fin lineas de la mitad de la calle
+
+
+//arbolitos derecha
+
+    .diff(shape(4)
+           .color(0.6,0.2,0.2)
+           .scale(1,0.09,0.7)
+           .scrollX(0.02)
+      	   .scrollY(-0.37))
+
+   
+    .diff(shape(20)
+          .color(0.1,1,0.1)
+          .modulate(voronoi(0.2,4))
+          .scale(1,0.3,0.4)
+           .scrollX(0.02)
+      	   .scrollY(-0.23)
+         .pixelate(110)
+         )
+
+
+//fin arbolitos derecha
+
+
+
+//arbolitos izquiera
+
+    .diff(shape(4)
+           .color(0.6,0.2,0.2)
+           .scale(1,0.09,0.7)
+           .scrollX(0.35)
+      	   .scrollY(-0.37))
+
+   
+    .diff(shape(20)
+           .color(0.1,1,0.1)
+           .modulate(voronoi(0.2,4))
+          .scale(1,0.3,0.4)
+           .scrollX(0.35)
+      	   .scrollY(-0.23)         
+          .pixelate(110)
+         )
+
+
+//fin arbolitos
+
+
+.add(shape(4).scale(0.2,0.5,1.2).scrollY(1,0.7).scrollX(0.25))
+
+.add(shape(4).scale(0.2,0.5,1.2).scrollY(1,0.2).scrollX(0.15))
+
+
+
+
+
+.out(o0)

@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//trying to get closer
+//by Ritchse
+//instagram.com/ritchse
+ 
+
+ voronoi(78,8.98,643.65).add(noise(78,965).add(solid(4.7,8.4,5.5).add(shape(6,4.5,5.5).add(gradient([45,74,54]).add(osc(34,43.54,765)))))).out()

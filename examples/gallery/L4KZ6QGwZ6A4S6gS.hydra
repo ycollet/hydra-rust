@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+pb.setName("stefania")
+osc (20,0.1,1.2)
+.rotate(20,0.9)
+.kaleid (5)
+.out()

@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ // Puertas
+// por Celeste Betancur
+// https://github.com/essteban
+
+s0.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNDY1Y2Fqb2Z1Y2I0dnc3a2locDhyMHg1dzY5czJ6M3RiOHEwZWplNCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l3fQf1OEAq0iri9RC/giphy.mp4")
+  //.modulate(osc(21,0.25,0))
+  //.blend(noise(10,2))
+ // .modulateScale(osc(34))
+ // .modulateKaleid(osc(55),0.1,1)
+s0.initImage("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNDY1Y2Fqb2Z1Y2I0dnc3a2locDhyMHg1dzY5czJ6M3RiOHEwZWplNCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l3fQf1OEAq0iri9RC/giphy.mp4")
+src(s0).out()

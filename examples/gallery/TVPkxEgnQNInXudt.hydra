@@ -1,0 +1,11 @@
+
+
+a.show()
+
+osc(25,.1,10)
+.thresh()
+.modulate(osc(66,-.0991,-.001).rotate(1).blend(o0).blend(o0).blend(o0).blend(o0))
+.rotate(.001,()=>a.fft[1]*.00005)
+.blend(o0).blend(o0).blend(o0).blend(o0)
+.modulateHue(o0,()=>a.fft[1]*40)
+.out()

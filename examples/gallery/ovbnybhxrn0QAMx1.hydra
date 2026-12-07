@@ -1,0 +1,18 @@
+//Signal Mirage
+//Cam Mansanarez
+//@noir_mak
+
+a.show()
+
+a.setSmooth(0.89)
+
+s1.initVideo("https://videos.pexels.com/video-files/7188464/7188464-sd_640_360_30fps.mp4")
+
+shape(1.25, 0.2, 0.5)
+  .scale(() => 0.5 + a.fft[1]) // audio-reactive pulsing based on bass
+  .repeat(13, 13)
+ .rotate(1.6, 0.22)
+  .modulate(src(s1).scale(.5), () => 0.3 + a.fft[3] * 0.5) // changed scale here
+.contrast()
+  .out(o0)
+

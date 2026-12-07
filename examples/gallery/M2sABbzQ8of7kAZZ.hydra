@@ -1,0 +1,21 @@
+// Zig Zag Zog by Andrew Aaron / Zero
+osc(100, 0.01)
+  .thresh(0.6)
+  .blend(
+    osc(100, 0.01)
+      .thresh(0.4)
+      .rotate(Math.PI / 3),
+    0.3
+  )
+  .blend(
+    osc(
+      100,
+      0.03,
+      () => Math.sin((time % Math.PI) * 2) * 0.5
+    ).rotate(() => time / 80),
+    0.3
+  )
+  .posterize(2)
+  .brightness(0.16)
+  .scale(1, 0.5)
+  .out();

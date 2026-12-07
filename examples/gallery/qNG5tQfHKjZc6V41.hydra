@@ -1,0 +1,12 @@
+
+osc(20,.1,.9).repeat(2,1).kaleid(2)
+.diff(shape(3,.1,.1).invert())
+.mult(osc(13,-.2,1.2).pixelate(8),.4)
+.color(1,.2,[.1,.8].smooth())
+.rotate(Math.PI,.3)
+.kaleid(2)
+.saturate(.18)
+.diff(src(o0).scale([.9,1.001].fast(.2).ease('saw')).hue(.34).kaleid(6))
+.posterize(4).brightness(.1).saturate(2.5)
+.blend(src(o0).scale(1.05).brightness([.1,.06].fast(.2).ease('sin')), .6)
+.out()

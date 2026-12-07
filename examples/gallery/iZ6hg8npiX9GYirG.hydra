@@ -1,0 +1,2 @@
+//@HirotoshiUchida
+shape(99,.4,.5).mult(noise(10).invert()).color([0,1].reverse().smooth(),[0,1].reverse().smooth().fast(1/2),[0,1].reverse().smooth().fast(1/4)).mult(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth()).diff(gradient(1)).diff(osc(1,2,300)).scale(1/10).invert()).modulate(noise(3).rotate(-1,-1)).rotate(1,1).scale(1/2).sub(src(o0).scale(.9),1/2).add(src(o0).scale(1.1),1/2).sub(src(o0).scale(.99),1/2).add(src(o0).scale(1.01),1/2).out()

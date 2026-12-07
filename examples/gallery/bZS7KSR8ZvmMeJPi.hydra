@@ -1,0 +1,24 @@
+
+//3 Camandalas
+//TeoAugusto - @teoaugusto.art
+
+//Note: This composition uses 3 Cameras that are represented by the 3 "s". Particularly, I was using a Virtual Camera as the 3th one, and replicating some online videos.
+
+//Setting the name for the initStream function
+pb.setName('3Camandalas')
+
+//My canvas
+src(s3).blend(src(o2)).add(src(o1).pixelate(80)).blend(src(o3).kaleid(-12)).mask(shape(12).scale(3.2).rotate(-10,10)).out(o0)
+
+//Cameras Configurations.
+s0.initCam(0)
+src(s0).out(o1)
+
+s1.initCam(1)
+src(s1).pixelate(10).out(o2)
+
+s2.initCam(3)
+src(s2).out(o3)
+
+//Rendering the Canvas
+render(o0)

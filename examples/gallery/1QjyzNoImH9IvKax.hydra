@@ -1,0 +1,20 @@
+// Psyche Flower by Andrew Aaron / Zero
+osc(50, 0.1)
+  .modulate(
+    osc(50, 0, 1).thresh(
+      [0.5].smooth().fast(0.0001)
+    )
+  )
+  .blend(
+    osc([49].smooth().fast(0.016), 0.001, 0.5),
+    0.3
+  )
+  .kaleid([1, 2].smooth().fast(0.06))
+  .kaleid([1, 2, 3, 2].smooth().fast(0.05))
+  .kaleid([1, 2, 3, 4, 3, 2, 1].smooth().fast(0.04))
+  .kaleid([1, 2, 3, 4, 5, 4, 3, 2, 1].smooth().fast(0.03))
+  .kaleid([1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1].smooth().fast(0.02))
+  .kaleid([1, 2, 3, 4, 5, 6, 7, 6, 5, 4, 3, 2, 1].smooth().fast(1))
+  .kaleid(8)
+  .scale(0.4, 0.5, 1)
+  .out();

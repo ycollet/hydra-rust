@@ -1,0 +1,39 @@
+
+ 
+// === FRACTAL PLASMA TUNNEL ===
+// by ChatGPT for Hydra visuals
+speed = 0.3
+depth = 0.8
+kaleidNum = 8
+feedback = 0.8
+colorShift = 0.1
+// Layer A: fractal voronoi with depth
+layerA = () =>
+  voronoi(8 + 4 * Math.sin(time * 0.2), 0.8, 0.5)
+    .modulate(noise(3, 0.4).scrollY(0.03 * Math.sin(time * 0.5)), 0.7)
+    .kaleid(kaleidNum)
+    .rotate(time * 0.1, 0.2)
+    .modulateScale(osc(5, 0.1, 1).rotate(time * 0.1), 0.4)
+    .scale(1.1)
+    .colorama(colorShift * 10)
+    .saturate(2)
+// Layer B: osc plasma colors with dynamic modulation
+layerB = () =>
+  osc(20, 0.1, 2)
+    .color(0.5 + 0.5 * Math.sin(time * 0.2), 0.5 + 0.5 * Math.sin(time * 0.3), 1)
+    .modulate(voronoi(6, 0.8).rotate(time * 0.15), 0.5)
+    .modulateScale(noise(3, 0.5), 0.6)
+    .kaleid(kaleidNum)
+    .saturate(3)
+    .rotate(time * 0.25)
+    .scale(1.3)
+// Feedback tunnel with motion illusion
+src(o0)
+  .blend(layerA(), 0.6)
+  .layer(layerB().scrollY(-0.1 * speed, 0.05 * Math.sin(time * 0.3)))
+  .modulateScale(noise(2, 0.3).rotate(time * 0.1), 0.7 * depth)
+  .modulate(o0, feedback)
+  .scrollY(-0.02 * speed)
+  .colorama(0.4)
+  .saturate(3)
+  .out(o0)

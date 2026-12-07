@@ -1,0 +1,5 @@
+voronoi(40, .1, 0.25)
+.modulate(o0, 15)
+.modulateHue(noise().scale(75))
+.diff(osc(20, .1, () => Math.sin(time)).rotate(()=> Math.sin(time)).pixelate(20, 0.5))
+.out()

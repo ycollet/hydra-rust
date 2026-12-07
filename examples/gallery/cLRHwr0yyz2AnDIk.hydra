@@ -1,0 +1,1 @@
+voronoi(8, 0.3, 0.3).color(0.4, 1, 0.8).modulate(osc(6, 0.05), 0.2).diff(osc(30, 0.05, 1.2)).out()

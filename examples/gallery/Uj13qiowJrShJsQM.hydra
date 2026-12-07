@@ -1,0 +1,66 @@
+//feedback __ Loto
+a.show()
+
+//feed 1
+
+osc(20,0.4,-5).mult(shape(4)).out(o0)
+
+
+src(o0).rotate(.005).out()
+
+
+
+
+//feed 2
+
+noise(3,0.1,2)
+  .mult(shape([30,3,9].fast(8)))
+  .colorama([.9,.3,.4])
+.scale(()=>a.fft[1])
+  .out(o1)
+
+
+src(o0)
+.modulate(o0,0.01)
+.blend(o1,0.1)
+.out()
+
+
+//feed 3
+
+
+osc(3,0.03,2)
+.mult(shape([3,4,25].fast(12)))
+.scale(()=>a.fft[0]*2)
+.out(o1)
+
+
+src(o0)
+.modulateHue(src(o0).scale(1.02),3)
+.layer(src(o1)
+.luma(0.1,1e-9))
+.out()
+
+//feed 4
+
+
+osc(200,0.03,2)
+.mult(shape(4))
+.out(o1)
+
+
+src(o0)
+.modulateHue(src(o0)
+.scale(1.02),3)
+.blend(o1,0.01)
+.colorama(0.003)
+.out()
+
+
+//feed 5
+
+
+
+osc(-3,2,1).kaleid(4).color(12).rotate(45,mouse.x*0.005).scale(.3).out(o1)
+
+hush()

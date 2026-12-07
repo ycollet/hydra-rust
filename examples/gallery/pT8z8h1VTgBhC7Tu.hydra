@@ -1,0 +1,20 @@
+visual_1 = () => osc(20, 0.5, 0.2)
+	.diff(voronoi(100, 0.3, 1.5));
+visual_2 = () => noise(250, 10)
+	.mult(gradient([3, 5, 7]));
+visual_3 = () => shape(10)
+	.mask(osc(150, 1.5, 1.5));
+visual_4 = () => noise(52.33, 100)
+	.layer(osc(20, 1.5, 1.5));
+visual_1()
+	.out(o0);
+visual_2()
+	.out(o1);
+visual_3()
+	.out(o2);
+visual_4()
+	.add(src(o2))
+	.mult(src(o1)
+		.diff(o0))
+	.out(o3);
+render();

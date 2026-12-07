@@ -1,0 +1,19 @@
+a.show()
+
+shape(300).scale(()=>a.fft[0]+2/4)
+.diff(shape(300).scale(()=>a.fft[1]+2/4))
+.diff(shape(300).scale(()=>a.fft[2]+2/4))
+.diff(shape(300).scale(()=>a.fft[3]+2/4))
+.modulateRepeat(src(o1))
+.add(osc(.5,1).thresh().color([0,1].smooth(1).fast(.2),0,1).posterize()
+    .modulate(noise(2,5)))
+.add(src(o2))
+.scale(1,.54,1).out()
+
+osc(.5,3).rotate(1.6).thresh(.5).posterize()
+.diff(osc(.5,2).rotate(1.7).thresh(.5).posterize())
+  .out(o1)
+
+shape(300).color(1,[1,0].fast(.2),0).scale(.3).repeat(20,20)
+.add(src(o2).scale(.999).rotate([0,.001,-.001].fast(.2)))
+.out(o2)

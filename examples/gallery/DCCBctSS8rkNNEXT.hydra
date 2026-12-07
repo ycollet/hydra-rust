@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// s0.initScreen()
+solid(0.631, 0, 0.334)
+	.layer(src(s0)
+		.scale(2.297, 0.084))
+	.blend(noise(10000, 1), 0.083)
+	.modulateHue(o0, 1.579)
+	.pixelate(669.425, 1000)
+	.out(o0);
+// .blend(o0).blend(o0).blend(o0).blend(o0)
+screencap();

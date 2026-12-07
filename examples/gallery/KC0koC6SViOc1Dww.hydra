@@ -1,0 +1,10 @@
+osc(10, .29, 20)
+	.blend(noise(20, 5), 3)
+	.rotate(80)
+	.kaleid(9, -100)
+	.repeat(3)
+	.pixelate(1000)
+	.scrollX(500, .3)
+	.scrollY(0.091, -.5)
+	.posterize(100, 28.001)
+	.out();

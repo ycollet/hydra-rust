@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+shape(3).rotate(()=>a.fft[2]).colorama(2).out()
+
+a.show()
+a.setBins(4)

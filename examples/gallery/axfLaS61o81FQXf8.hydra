@@ -1,0 +1,2 @@
+//@HirotoshiUchida 
+noise(1).thresh().colorama().modulateScrollX(gradient(1).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time))).modulateScrollY(osc(1).luma().scroll(()=>Math.sin(time),()=>Math.cos(time))).modulateScale(osc(3).luma(),-.6).shift([0,1].reverse().smooth(),[0,1].reverse().smooth().fast(1/2),[0,1].reverse().smooth().fast(1/4),[0,1].reverse().smooth().fast(1/8)).colorama([0,1].smooth().fast(1/10)).luma().posterize([0,10].smooth()).rotate(()=>(time/10)).diff(src(o0).scale([.99,1.01].smooth()),[0,1].smooth().fast(1/2)).out()

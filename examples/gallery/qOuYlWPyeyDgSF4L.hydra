@@ -1,0 +1,26 @@
+
+//SMU CRCP 6380 - Assignment 5_CMansanarez
+//"Authorized Bodies Only"
+
+//Base Video w/ Glitch Effect
+s0.initVideo("https://files.catbox.moe/18j3xm.mp4")
+src(s0)
+  .saturate(0.7)
+  .brightness(0.125)
+  .diff(src(o0).scale(1.01).rotate(0.005))
+  .contrast([1, 2].fast(10))
+  .add(s0, 0.3)
+  .out(o0)
+
+// Composite
+src(o0)
+  .modulate(o0,() => mouse.x * 0.003)
+  .modulateScale(gradient(),2,0.1)
+  .scrollX(0.9, 0.1)
+  .scrollY(0.1, -0.1)
+  .add(s0, .5)
+  .add(o0, 0.75)
+.contrast(1.2)
+.out(o1)
+render(o1)
+

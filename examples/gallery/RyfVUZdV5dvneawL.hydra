@@ -1,0 +1,24 @@
+
+s0.initCam() //initialize webcam as external source 's0'
+src(s0).out()
+s1.initImage("https://upload.wikimedia.org/wikipedia/commons/2/25/Hydra-Foto.jpg")
+
+src(s1).out(o1)
+
+a.setCutoff(4)
+osc().modulate(noise(3),()=>a.fft[0])
+	.out(o2)
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-text.js")
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+hydraText.font = "serif"
+hydraText.lineWidth = "2%"
+str = " michelle! "
+solid(1,.2)
+	.blend(src(o1).scale(1.02).colorama(.02))
+	.layer(text(str))
+	.diff(strokeText(str).modulateScale(noise(1,1), .4))
+.out(o3)
+
+render()  // show all outputs

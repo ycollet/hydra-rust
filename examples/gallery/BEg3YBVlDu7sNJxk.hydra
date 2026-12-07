@@ -1,0 +1,8 @@
+speed = 3
+s0.initImage("https://m.media-amazon.com/images/I/71oWi3u83HL._AC_SX679_.jpg")
+s1.initImage("https://m.media-amazon.com/images/I/71LLuaapkpL._AC_SX679_.jpg")
+s2.initImage("https://m.media-amazon.com/images/I/71QtNiGuFBS._AC_SX679_.jpg")
+solid(0,0,0, 1).invert().mult(src(s0).thresh(), [0,1,.5].offset(.25)).out(o0)
+src(o0).mult(src(s1).thresh(), [0,1, .75].offset(.5)).out(o1)
+src(o1).mult(src(s2).thresh(), [0,1, .25].offset(.75)).modulateScale(o2, [0, .5, .3, .7].smooth(4)).color([1,0, .5, 1], [.5, .1, .4], [0,.5]).saturate([.2,.3,.1]).hue(.1).diff(src(o2).scroll(()=>Math.sin(time/100)/500,()=>Math.sin(time/100)/400), ()=> Math.sin(time)).brightness(0.02).scale(1).out(o2)
+render(o2)

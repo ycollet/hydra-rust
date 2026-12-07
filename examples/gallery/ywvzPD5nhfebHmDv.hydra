@@ -1,0 +1,3 @@
+//Stream - Rangga Purnama Aji
+
+gradient(1).color(-1,-1,-1).diff(osc(1,1,1)).modulate(gradient(-1).colorama(5).modulate(o0)).add(voronoi(10,1,1).modulate(o0,120).modulate(noise())).add(shape(4).mult(o0).modulate(o0).scrollX().modulatePixelate(gradient(1)).diff(gradient(1)).modulate(noise().scrollX(1,0.5))).out(o0)

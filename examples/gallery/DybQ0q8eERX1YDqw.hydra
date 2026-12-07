@@ -1,0 +1,12 @@
+src(o1).modulateScale(shape(999,0,1),-.1,1)
+  	.rotate(.02)
+  .modulate(
+  osc(6,0,1.5).modulate(noise(3).sub(gradient()),1).brightness(-.5),.01)
+  .layer(
+osc(30,.01,1.5).mask(
+shape(4,1,0).diff(shape(4,.95,0))
+  )).out(o1)
+
+src(o0).layer(
+  src(o1).mask(
+src(o1).diff(src(o1).scale(1.1)).thresh(.5,.3).color(2,2,2))).out()

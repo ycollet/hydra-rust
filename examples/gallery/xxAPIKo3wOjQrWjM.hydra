@@ -1,0 +1,15 @@
+//rojo purpura
+//@_rafoca
+//http://ricardoforero.mex.tl/
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initCam()
+src(s0)
+.add(o3,.2,.9)
+.modulatePixelate(o0,10,10)
+.color(.9,0,0.7)
+.out(o0)
+
+
+

@@ -1,0 +1,2 @@
+//sprout
+voronoi(5,0.3,0.3).kaleid(5).kaleid(5).color(3,4,1).out(o0)

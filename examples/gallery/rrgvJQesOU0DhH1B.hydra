@@ -1,0 +1,30 @@
+p1 = new P5
+p1.frameRate(60);
+let xPosition = 0;
+p1.draw =()=> {
+p1.clear();
+p1.textSize(35);
+p1.fill('white');
+p1.text('YOU ARE WELCOME TO PLAY, DU KANNST GERNE MITSPIELEN, BIENVENIDXS A JUGAR,',xPosition, p1.height / 2);
+p1.text('YOU ARE WELCOME TO PLAY, DU KANNST GERNE MITSPIELEN, BIENVENIDXS A JUGAR,', xPosition + p1.textWidth('YOU ARE WELCOME TO PLAY, DU KANNST GERNE MITSPIELEN, BIENVENIDXS A JUGAR, '), p1.height/2);
+    
+    // Increment xPosition for next frame
+p1.translate();
+xPosition -= 1; // Adjust the speed of movement by changing the increment value
+if (xPosition < -p1.textWidth('YOU ARE WELCOME TO PLAY, DU KANNST GERNE MITSPIELEN, BIENVENIDXS A JUGAR, ')) {
+        xPosition = p1.width;
+}}
+p1.hide()
+
+s0.init({src:p1.canvas})
+osc(2, 0.01)
+	.kaleid(1)
+.add(osc(1)).color(0,0,0)
+.layer(s0)
+.modulatePixelate(noise(800),100,[50,500,900,500].smooth().fast(.3))
+.modulate(gradient(2,.2))
+.modulate(osc(1,() => Math.sin(time)*0.001))
+	.scale(1.6)
+
+
+.out(o0)

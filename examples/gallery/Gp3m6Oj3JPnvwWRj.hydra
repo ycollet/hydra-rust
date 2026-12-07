@@ -1,0 +1,36 @@
+// LiveCoding by JPBilowus
+
+osc(8,-0.5, 1)
+  .color(58, 41, -0.55)
+  .invert()
+  .blend(o0).rotate(-0.5, -0.5).modulate(shape(3).rotate(0.5, 0.5).scale(1).repeatX(16, 60)
+                                         .modulate(o0, 1).repeatY(10, 10)).out(o0)
+
+speed = 0.2
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//() => mouse.x * 0.0005
+
+//src(o0).modulate(src(o0).brightness(-0.2), 0.02).layer(osc(30, 0.1, 2).rotate(0.3).mask(shape(8, 0.3, 0).scrollX(-.25)).modulateScale(gradient().r().color(0, 1.47))).layer(osc(30, 0.1, 2).rotate(0.28).mask(shape(3.737, 0.3, 0).scrollX(.25)).modulateScale(gradient().invert().r().color(0, 1))).out();

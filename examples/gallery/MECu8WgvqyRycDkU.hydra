@@ -1,0 +1,34 @@
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-noise.js")
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+
+hydraText.fontStyle = "italic"
+hydraText.font = "serif"
+hydraText.lineWidth = "-5%"
+hydraText.fillStyle = "green"
+str = "  23  "
+noise(18)
+  .posterize(-0.2)
+
+  s0.initVideo("https://va.media.tumblr.com/tumblr_stlcy3oXgS1aytrdx_720.mp4")
+src(s0)
+//warp(3, 0,  () => 6 * ((0.5 * time) % 1.0), () => 6 * ((0.5 * time) % 1.0))
+ //.mask(shape(0.155, 0.25))
+
+  .modulateRotate(voronoi(-4.5, -0.5,0.5))
+cwarp(3, 0, () => 6 * ((0.5 * time) % 1.0), () => 6 * ((0.5 * time) % 1.0))
+  .mask(shape(40, 91, 2.125))
+  .modulatePixelate(osc(1.6, 0.125, -0.05).kaleid(10))
+  .mult(osc(20, 0.05, 2.4).colorama(1,4,5), 0.25)
+  .scale(-1.75, -0.65, -0.5)
+  .modulateScale(noise(0.5))
+  .saturate(-1.06)
+.kaleid(-1.5)
+  //.posterize(4, 0.2)
+  .scale(-0.5)
+.add(text(str))
+	.diff(strokeText(str).modulatePixelate(noise(-3,1,0), 5.4))
+
+  .out();
+speed=1.50
+

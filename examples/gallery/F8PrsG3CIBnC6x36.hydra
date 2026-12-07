@@ -1,0 +1,14 @@
+p1 = new P5({width, height})
+p1.textSize(width / 4)
+p1.textAlign(p1.CENTER,p1.CENTER)
+p1.fill(p1.color(255,255,255))
+p1.text('🦔',width/2,height/2)
+s0.init({src: p1.canvas})
+p1.remove()
+
+solid(0,0,0)
+  .add(src(s0))
+  .scale(1,[1,-1].fast(4))
+  .modulate(osc(100),0.01)
+  .out(o0)
+  

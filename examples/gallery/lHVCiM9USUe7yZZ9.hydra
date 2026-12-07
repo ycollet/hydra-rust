@@ -1,0 +1,19 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+textur = () => osc(10, 0.1).modulate(osc(99).rotate(1, 0.1), 1)
+
+osc(1340, 0.06, 5.6)
+	.rotate(0, 0.1)
+	.mult(textur(), 1)
+	.color(24,65,3.56)
+	.scale(3)
+  .out(o1)
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-gif.js")
+
+s0.initGif('https://media.tenor.com/uyU_e1qSt7MAAAAi/neko-dance.gif')
+
+src(o1).layer(src(s0).scale(0.14).modulateScale(textur(), 0.1)).out(o0)
+render(o0)
+
+

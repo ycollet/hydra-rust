@@ -1,0 +1,24 @@
+
+speed = 0.6;
+if (a.context) a.context.resume();
+a.show();
+a.setSmooth(0.95);
+a.setCutoff(0.5);
+a.setScale(3);
+osc(6, 0.03, 1.4)
+  .modulate(noise(2, 0.1), 0.35)
+  .scale(() => 1 + Math.min(1, a.fft[0] || 0) * 0.08)
+.modulate(
+  noise(3, 0.015).pixelate(8, 6),
+  0.04)
+  .scale(() => 1 + Math.min(1, a.fft[0] || 0) * 0.08)
+  .modulate(
+    noise(5, 0.01).pixelate(5, 3),
+    0.04
+  )
+  .color(1, 0.55, 1)
+  .contrast(-1.35) 
+  .add(noise(-180, 0.15), 0.06)
+  .out(o0);
+
+render(o0);

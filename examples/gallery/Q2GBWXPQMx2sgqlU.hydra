@@ -1,0 +1,36 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Tag & Sweep
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+osc(5,0.125).colorama(1)
+  .luma(0.125).add(shape(1,0.5).luma(2).diff(gradient(1)))
+  .diff(osc(-1,-0.25)).blend(o0).color(0,2.5,1.75)
+osc(0.23,93)
+
+osc(34,0.56)
+.diff(gradient(0.93))
+.blend(voronoi(0.23,0.83))
+.diff(shape(3,0.23))
+.rotate(0.23,3.32)
+.diff(noise(0.32,0.32))
+.scale(0.323,0.323,0.32)
+.blend(gradient(0.84,0.34))
+.scale(0.3,0.33,0.23)
+.diff(shape(3,0.23))
+.blend(noise(0.32,0.34))
+.rotate(0.23,3.32)
+.diff(shape(3,0.23))
+.blend(noise(0.32,0.34))
+.rotate(0.23,3.32)
+.diff(shape(3,0.23))
+.blend(noise(0.32,0.34))
+.rotate(0.23,3.32)
+.diff(shape(3,0.23))
+.blend(noise(0.32,0.34))
+.rotate(0.23,3.32)
+.diff(shape(3,0.23))
+.blend(noise(0.32,0.34))
+.rotate(0.23,3.32)
+
+  .out()

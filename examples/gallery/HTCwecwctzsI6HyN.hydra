@@ -1,0 +1,2 @@
+s0.initImage("mona_lisa.jpg")
+osc(6).modulate(src(s0),1).out(o0)

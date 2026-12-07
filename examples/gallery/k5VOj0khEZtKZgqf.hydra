@@ -1,0 +1,6 @@
+
+src(s0).blend(noise()
+   .pixelate(900,900)
+   .color(1,7,5)
+      .diff(voronoi(1,0.3,0.3)))
+   .out()

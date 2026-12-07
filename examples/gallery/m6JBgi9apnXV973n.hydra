@@ -1,0 +1,8 @@
+shape(20, 0.2, 0.2)
+.color(0.2, 1, 2)
+.modulateRotate(noise(0.12))
+.modulateScale( noise(1.4))
+.blend( src(o0), 0.09)
+.modulate( src(o0), -0.9)
+.scale(1.15)
+.out(o0)

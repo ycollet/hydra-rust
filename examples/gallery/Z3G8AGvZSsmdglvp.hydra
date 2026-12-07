@@ -1,0 +1,11 @@
+
+
+s0.initImage('https://i.ibb.co/LdnQNgY/Cat.png')
+
+src(s0).scrollX([0.3,5,0.1].smooth())
+   .mult(shape(5,3))
+.add(noise(6,0.5))
+  .color(0.5,0.5,1).kaleid(5).out()
+
+
+

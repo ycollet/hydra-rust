@@ -1,0 +1,11 @@
+speed = .1
+
+
+shape(4,1,0).scale(1.2,.7,10).modulateScrollX(osc(5), ({time}) => Math.sin(time) * 5, 5 )
+  .mult(src(o0).modulate(noise(3),0.005).blend(shape(4,5),.1))
+
+
+.colorama(.0400).pixelate(500,500)//.invert()
+
+
+.out(o0)

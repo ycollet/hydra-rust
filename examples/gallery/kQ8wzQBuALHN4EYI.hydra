@@ -1,0 +1,20 @@
+await loadScript("https://nodegl.glitch.me/function-list.js");
+src(o0)
+	.invert()
+	.watercolor()
+	.hue()
+	.modulateSpiral(o0)
+	.layer(
+		visual()
+		.swirl()
+		.sub(huecircle())
+		.mask(beam()
+			.polar())
+		.mult(osc(10, 1 / 8, 300)
+			.kaleid(99))
+		.diff(chaos())
+		.diff(sphere()
+			.invert())
+		.add(lissajouslaser())
+		.blend(flower()))
+	.out();

@@ -1,0 +1,20 @@
+//_luiszayas
+// catalejo sin nombre
+// 20201111
+
+solid()
+  .diff(
+    shape(3, 0.5, 0.1)
+      .repeat(()=>Math.random()*15, ()=>Math.random()*10)
+      .mult(o1)
+      .kaleid(2)
+  )
+  .out(o0);
+
+gradient(0.1)
+  .colorama(0.2)
+  .modulate(noise(5, 0.75))
+  .scale(3)
+  .out(o1);
+
+render(o0);

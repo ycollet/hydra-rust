@@ -1,0 +1,41 @@
+a.show()
+a.setBins(5)
+a.setSmooth(0.9)
+a.setCutoff(0.01)
+
+
+// o0 
+shape(100,0.6).repeat(3, 5, 0.0, 0.0).color(0.33,0.7,0.85,0.5)
+	.modulateRotate(osc(() => (a.fft[1]/10),0.5,0)).kaleid(1).scale(0.8)
+	.modulate(noise(() => {
+        if(a.fft[4] > 0.25) return (a.fft[1]*20)
+        return  (a.fft[1]*10)
+      }),() => (a.fft[0]/2))
+
+	.out()
+
+//o1
+voronoi().kaleid(100).scale(0.8)
+  .color(() => (a.fft[0]*5),() => {
+        if(a.fft[2] > 0.3) return (a.fft[3]*5)
+        return  (a.fft[3])
+      },() => {
+        if(a.fft[4] > 0.25) return (a.fft[2]*30)
+        return  (a.fft[2])
+      },0.1)
+	.modulate(noise(() => {
+        if(a.fft[0] > 0.2) return (a.fft[1]*10)
+        return  0
+      }),() => (a.fft[0]/2))
+
+  .out(o1)
+
+//o2
+src(o0).mult(o1).modulateScale(osc(() => (a.fft[1]/5),-0.5,0)).out(o2)
+
+//03
+src(o2).add(o0).out(o3)
+
+		
+
+render(o3)

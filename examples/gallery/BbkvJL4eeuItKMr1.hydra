@@ -1,0 +1,25 @@
+// vortical pixel amps
+// remixed d beaulieu https://twitter.com/derekbeaulieu/status/1389634501010092034?s=20
+// @cediorio 2021-05-04
+
+let res = 180;
+s0.initImage(
+  "https://pbs.twimg.com/media/E0j5GLJVgAAZnvZ?format=jpg&name=large"
+);
+src(s0)
+  .pixelate(res, res)
+  .modulateScale(
+    osc(5)
+      .rotate(() => time / 10)
+      .modulatePixelate(
+        osc(3, 0.12, 15).rotate(() => time / 20)
+      )
+  )
+  .repeat(12, 12)
+  .scale(
+    1,
+    1,
+    window.innerWidth / window.innerHeight
+  )
+  //   .blend(s0, 0.2)
+  .out();

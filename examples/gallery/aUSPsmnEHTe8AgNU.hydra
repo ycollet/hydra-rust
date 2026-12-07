@@ -1,0 +1,65 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Glitch zebra
+//Hirotoshi Uchida
+
+await loadScript("https://nodegl.glitch.me/function-list.js");
+
+s0.initCam()
+
+function glitch() {
+	return src(s0)
+		.invert()
+		.mask(src(s0)
+			.scroll(() => Math.random(time), () => Math.random(time))
+			.mult(shape(4)
+				.repeat(() => Math.pow(Math.random(time), 2) * 10, () => Math.pow(Math.random(time), 2) * 10))
+			.invert(0))
+		.invert(0)
+};
+function array(init, term, step, ratio) {
+	let ary = [];
+	for (let i = init; i <= term; i += step) {
+		ary.push(i);
+	}
+	return ary.map(x => x * ratio);
+}
+
+fps = 1;
+solid()
+	.layer(o2, 1)
+	.layer(o3,1)
+	.out();
+
+solid()
+	.add(glitch())
+	.add(glitch())
+	.add(glitch())
+	.add(glitch())
+	.add(glitch())
+	.add(glitch())
+	.add(glitch())
+	.add(glitch())
+	.out(o1);
+zebra(src(s0).diff(osc(1, 2, 300)
+	.diff(gradient())
+	.hue("st.x+st.y")
+	.color("st.x*st.y", "st.x/st.y", "st.y/st.x")
+	.scale(1 / 10)
+	.invert("st.y*0.5")
+	.invert("st.x*1.5")
+	.blend(o2, array(0, 0.5, 0.1, 2)
+		.smooth())), 4, 2, Math.sin, 0.1)
+	.out(o2);
+zebra(src(o1).mult(osc(1, 2, 300)
+	.diff(gradient())
+	.hue("st.x+st.y")
+	.color("st.x*st.y", "st.x/st.y", "st.y/st.x")
+	.scale(1 / 10)
+	.invert("st.y*0.5")
+	.invert("st.x*1.5")
+	.blend(o3, array(0, 0.5, 0.1, 2)
+		.smooth())), 2, 1, Math.cos, 0.1)
+	.luma(0)
+	.invert()
+	.out(o3)
+//screencap()

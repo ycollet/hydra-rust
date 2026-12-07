@@ -1,0 +1,20 @@
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-gif.js")
+
+
+const { datamosh } = await import("https://emptyfla.sh/hydra-datamosh/datamosh.js")
+
+
+await loadScript("https://atfornes.github.io/noise-room/addIframe.js")
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+osc(3.972, 0.1, 0.8)
+	.color(1.04, 0.589, -1.1)
+	.rotate(0.347, 0.163)
+	.pixelate(2, 20)
+	.modulate(noise(3.287), () => 1.5 * Math.sin(0.151 * time))
+	.out(o0);
+
+

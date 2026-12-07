@@ -1,0 +1,4 @@
+src(o0).rotate(()=>1.57+Math.sin(time)*0.1).scale(0.8).hue(0.1).brightness(-.005)
+.layer(gradient(2).color(1,.5,1).hue(()=>time*0.05).kaleid(5).luma(.3, 0))
+.modulateScale(noise(0.3,0.1), 1)
+.out(o0)

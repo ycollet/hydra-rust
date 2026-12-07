@@ -1,0 +1,23 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Parche PD  Mike
+
+s0.initImage("https://i.ibb.co/DVGz6Yc/Captura-de-pantalla-2022-05-19-a-la-s-15-24-54.png")
+
+ src(o2)
+   .layer(src(s0).mask(shape([2,3,5,7], [0.3,0.9,1.2], 10)).scrollX(0.9, 0.5))
+   .blend(o1, [0.02, 1].smooth().fast(10.75).ease('easeInOutCubic'))
+.kaleid([3,5,7],2)
+.rotate(3,3,4)
+.color(2.3,2.24,2.3)
+   .out(o1)
+  
+src(o3)
+   .layer(src(s0).mask(shape([7,9,11], 0.53, 0)).scrollX(10, 0.05))
+   .blend(o1, [0, 1].smooth(3).fast(0.9).ease('easeInOutCubic'))
+   .out(o2)
+
+src(o0).blend(o2, [1000, 1].smooth(3).fast(10.91)).out(o3)
+
+
+
+render()

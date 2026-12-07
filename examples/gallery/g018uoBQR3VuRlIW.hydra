@@ -1,0 +1,25 @@
+//Fractal
+//@ferdoropeza
+
+src(o0)
+  .scale(1)
+  .layer(
+    shape(4, 0.6)
+      .invert([1, 1].smooth())
+      .add(o0, 0.9)
+      .rotate(
+        () => ((Math.abs(time * 2) / 4) % 30) + 7
+      )
+      .modulateScale(osc(2), 2, 0.1)
+      .luma()
+      .saturate(1)
+  )
+  .posterize(10)
+  .modulateHue(
+    src(o0)
+      .colorama(0.999)
+      .posterize(10)
+      .contrast(0.1),
+    5
+  )
+  .out();

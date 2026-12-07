@@ -1,0 +1,11 @@
+(async() => {
+    
+ 
+noise(6,.15).mult(osc(20,.25,1.5).kaleid(6))
+.mult(noise(),[.25,1.].smooth().fast(4))
+.add(noise(4,.32).mult(osc(8,-.1,.5).kaleid(2)))
+.kaleid(3).rotate(Math.PI/6)
+.diff(src(o0).colorama(.001).scale(.995), [.75,.5,.65,.2,.85,.7,.9].smooth().fast(4))
+.posterize([32,2.3].smooth().fast(2))
+.out()
+})().catch(err=>log(err.message,"log-error"))

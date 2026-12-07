@@ -1,0 +1,10 @@
+// INFIN4
+// By Théophile Thomas
+
+gradient(0.186, 0.273)
+  .blend(osc(1.169, 0.855, 0.172))
+  .colorama(1.361)
+  .kaleid(4)
+  .rotate(0.8)
+  .pixelate(13, 947.338)
+  .out(o0);

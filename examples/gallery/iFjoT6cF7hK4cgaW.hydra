@@ -1,0 +1,7 @@
+noise(7, 0.8)
+  .sub(osc(18))
+  .color(0, 3, 5)
+  .modulateRotate(osc(100)
+                  .modulate(noise()))
+  .rotate(() => time%360*0.3)
+.out()

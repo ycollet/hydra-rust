@@ -1,0 +1,9 @@
+//Amoeba by @karmamarga
+
+osc()
+.brightness(0.2)
+    .rotate(.1,.1)
+.layer(shape(3).modulate(noise(3)))
+.add(osc(3,0.3,5).luma(0.35)).diff(o0)
+.rotate(5).brightness(0.3)
+    .out(o0)

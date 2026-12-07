@@ -1,0 +1,5 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+solid(0.1,0.1,0.1).layer(shape(() => Math.sin(time), 1).color(1,1,1).scrollY(1, () => Math.sin(time) * 0.001)).diff(solid(0.1,0.1,0.1).layer(shape(() => Math.sin(time + 31) + 5, 1).color(1,1,1).scrollX(1, () => Math.sin(time) * 0.001))).rotate( () => Math.PI * time * 0.1).scale( () => Math.sin(time * 0.1)).out()

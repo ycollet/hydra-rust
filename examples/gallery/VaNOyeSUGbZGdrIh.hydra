@@ -1,0 +1,12 @@
+
+ 
+ // QUADRATI CHE VANNO @depalmami
+
+
+noise(7,0.3,2)
+.modulateKaleid(noise(3,0.3,3))
+.pixelate(1)
+.modulateScale((1,0.4,3))
+.out()
+
+

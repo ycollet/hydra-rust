@@ -1,0 +1,4 @@
+// by Massimo Barbieri
+// massimobarbieri.it
+// instagram.com/syntextures
+osc(80, 0.03,2).color(()=>a.fft[0]*1+0.4,3,1).add(osc(30, 0.01,70)).modulate(osc(9, 0.001,6)).scale(0.6).out();

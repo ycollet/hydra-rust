@@ -1,0 +1,2 @@
+s0.initCam()
+src(s0).saturate(3).contrast(2.5).posterize(3).add(shape(200).repeat(100,100).modulateScale(osc(10,0.3).kaleid(200),2),-1).out()

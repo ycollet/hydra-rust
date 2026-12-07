@@ -1,0 +1,7 @@
+
+ 
+
+s0.initVideo("https://mikeasoft.com/~mike/codeclub/luke/VID_20250413_150136-Luke-Mullen.mp4")
+
+// show the video on the screen
+src(s0).out()

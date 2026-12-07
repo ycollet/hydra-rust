@@ -1,0 +1,7 @@
+s0.initCam()
+s1.initScreen()
+v0 = ()=> Math.sin(time/10)
+v1 = ()=> Math.cos(time/10)
+v2 = ()=> Math.sin(time/12)*.8
+
+src(o0).diff(src(s0), .05).modulate(src(s1).mask(osc(200)).color(v0, v1, v2).modulate(src(s1).mask(noise()), -.03) , .01).thresh().luma(.01).out(o0)

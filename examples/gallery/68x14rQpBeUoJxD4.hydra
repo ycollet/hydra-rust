@@ -1,0 +1,11 @@
+//Ángel Jara
+osc([20,4,5,8,3,35],0.3,[4,20,15,3,8])
+.luma()
+.rotate(1.57)
+.modulate(voronoi(50,0.2,10).modulate(osc(30,1).rotate(0.1)))
+.modulate(noise(4,0.2,10).modulate(osc(30,1).rotate(0.1)))
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.kaleid(3)
+.out()

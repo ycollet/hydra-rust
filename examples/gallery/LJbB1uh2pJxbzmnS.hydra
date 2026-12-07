@@ -1,0 +1,4 @@
+
+s0.initCam()
+
+src(s0).scale(9,0.4).modulate(o0, ()=>Math.sin(time/5)*0.1).out()

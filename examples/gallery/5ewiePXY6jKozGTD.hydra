@@ -1,0 +1,32 @@
+// --- HYDRA ---
+// Wizual reagujący na mikrofon (oddech / puls / energia)
+
+// aktywacja mikrofonu
+navigator.mediaDevices.getUserMedia({audio: true})
+  .then(stream => {
+    audio = new AudioContext()
+    mic = audio.createMediaStreamSource(stream)
+    fft = audio.createAnalyser()
+    fft.fftSize = 512
+    mic.connect(fft)
+    a.setBins(6) // ilość pasm częstotliwości
+    a.setAnalyser(fft)
+  })
+
+// --- wizualizacja ---
+osc(8, 0.1, 0.4)       // oscylacje
+  .color(1,0.7,0.4)    // kolor bazowy
+  .modulate(noise(3,0.2)) // organiczny ruch
+  .scale(()=>1 + a.fft[0] * 2)  // reakcja na mikrofon
+  .rotate(()=>a.fft[1] * 3)     // małe skręty
+  .brightness(()=>a.fft[0] * 1.5)
+  .out()
+
+// tryb performance – można manipulować live
+speed = 0.7
+
+osc(3, 0.2, 1.5)
+  .layer(noise(4, ()=>a.fft[0] * 0.4))
+  .modulateScale(osc(6).rotate(1), ()=>a.fft[1] * 0.7)
+  .brightness(()=>a.fft[0] * 0.6)
+  .out()

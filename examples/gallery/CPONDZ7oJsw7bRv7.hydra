@@ -1,0 +1,12 @@
+osc(1.5, 0.4, 1.75)
+.mask(shape(1.5, 0.9, 0.1))
+.scale(0.8, 2.8, 0.035)
+.repeat(6.868, 5.8)
+.scrollX(0.7, 0.009)
+.rotate(100.7)
+.kaleid(0.3)
+.rotate(0.1, 0.06)
+.kaleid(7)
+.rotate(0.125, 0.1)
+.out()
+

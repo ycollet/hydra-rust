@@ -1,0 +1,17 @@
+   osc(45, 0.3, 100)
+    .color(0.9, 0.9, 0.9)
+    .thresh()
+    .rotate(0.18)
+    .pixelate(12)
+    .kaleid()
+    .out(o1)
+
+osc(1, 0.9, 300)
+  .thresh()
+  .color(0.9, 0.7, 0.8)
+  .thresh()
+  .diff(o1)
+  .out(o2)
+
+render(o1)
+

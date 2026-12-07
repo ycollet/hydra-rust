@@ -1,0 +1,13 @@
+//Ángel Jara
+//File:Mike Gravel- "Netanyahu is a liar".webm. (2020, October 9). Wikimedia Commons, the free media repository. Retrieved 04:51, October 29, 2022 from https://commons.wikimedia.org/w/index.php?title=File:Mike_Gravel-_%22Netanyahu_is_a_liar%22.webm&oldid=484871414. 
+
+//File:The Mystery of the Leaping Fish (1916).webm. (2022, October 25). Wikimedia Commons, the free media repository. Retrieved 05:00, October 29, 2022 from https://commons.wikimedia.org/w/index.php?title=File:The_Mystery_of_the_Leaping_Fish_(1916).webm&oldid=699107752. 
+
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/3/34/Mike_Gravel-_%22Netanyahu_is_a_liar%22.webm")
+s1.initVideo("https://upload.wikimedia.org/wikipedia/commons/7/72/The_Mystery_of_the_Leaping_Fish_%281916%29.webm")
+
+src(s1)
+.modulate(osc().modulate(noise(),0.051),0.051)
+.kaleid([4,3,2,5,6,12])
+.out()
+

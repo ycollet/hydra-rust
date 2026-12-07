@@ -1,0 +1,7 @@
+
+ 
+osc(12,3,1)
+.add(gradient())
+.mult(osc(70,2,1))
+.mult (noise(3,.02))
+.out()

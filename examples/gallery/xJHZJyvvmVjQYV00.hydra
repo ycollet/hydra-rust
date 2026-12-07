@@ -1,0 +1,8 @@
+
+///noise(5,0.1).out() 
+voronoi(3,8,13).out()
+shape(10,0.1,0.5).repeat(1,10000). out()
+
+
+gradient(100,50,100).out()
+///osc(10,0.1,2).mult(osc(13,0.5,5)).out()

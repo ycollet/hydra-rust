@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://thechanceidea.com/hydra.js");
+
+voronoi(100, 5, 0)
+  .pixelate(50, 50)
+  .colorama(3)
+  .saturate(10)
+  .mult(voronoi(50, 1).brightness(-0.4))
+  .scale(0.1)
+  .out()
+

@@ -1,0 +1,8 @@
+//flor de fuego
+
+osc(50,0.01)
+.modulate(osc(20,0.01).rotate(11).modulateScale(osc(3),2).thresh())
+.thresh()
+.modulateScale(osc(3),-0.5)
+.add(src(o0).color([0,4,0].smooth(1),0,[0,0,4].smooth(1)),0.5)
+.out()

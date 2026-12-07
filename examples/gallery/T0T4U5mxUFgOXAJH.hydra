@@ -1,0 +1,24 @@
+
+
+
+
+
+
+osc(60, 0.01, 1)
+	.color(0.25, 1, 0.25)
+	.rotate(10)
+	.kaleid(999)
+	.diff(
+  		noise(1, 0.5))
+		.color(0.25, 1, 0.25)
+	.mask(
+		osc(45, 0.05, 0.5)
+		.kaleid(999))
+	.mask(
+  		shape(3, 0.25).repeat(100, 50))
+	.kaleid(1)
+	.out()
+
+src(o0).rotate
+
+//screencap()

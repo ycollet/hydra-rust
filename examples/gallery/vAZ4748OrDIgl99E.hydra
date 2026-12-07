@@ -1,0 +1,14 @@
+s0.initScreen()
+
+src(s0)
+  .scale(.8).pixelate(100, 10)
+  .modulateScrollY(osc(5),() => a.fft[3])
+  //.modulatePixelate(noise(3),() => a.fft[2])
+  .modulateRotate(noise(4),()=> a.fft[0])
+
+  .out()
+a.show()
+a.setScale(2)
+a.setCutoff(4)
+//a.setSmooth(0.8)
+a.setBins(2)

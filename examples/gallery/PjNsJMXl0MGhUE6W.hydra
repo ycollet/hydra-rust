@@ -1,0 +1,7 @@
+osc(10.2,4,4)
+.color(4,5.5,10)
+.pixelate(40)
+. rotate(5,10.2)
+. kaleid(8)
+.out()
+

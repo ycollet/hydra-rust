@@ -1,0 +1,19 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//s0.initScreen()
+
+osc(15,.1,2)
+  .mult(shape(4,.8)
+       .mask(src(s0).scale(.7)))
+  .out(o1)
+
+src(o0)
+.modulate(src(o0)
+         .scale(1.01)
+         .rotate(()=>Math.sin(time/2)))
+		 .scrollX(()=>Math.sin(time/2)*.2)
+		 .scrollY(()=>Math.sin(time/1.5)*.7)
+.blend(o1,.5)
+.brightness(.1)
+.out(o0)
+
+speed=.2

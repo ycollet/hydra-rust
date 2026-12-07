@@ -1,0 +1,17 @@
+
+
+shape(3,() => 0.2 + (0.1*Math.sin(time*time*4)))
+.out(o0)
+
+
+s0.initCam() 
+src(s0).kaleid(0.39).modulate(o0,4)
+  .modulate(osc(() => 50* Math.sin(time*0.001)),() => 0.1*Math.sin(time))
+  .colorama(() => 0.1*Math.sin(time*time))
+  .saturate(3)
+  .modulate(shape(3,() => 0.2 + (0.7*Math.sin(time*0.4))).rotate(3,0.9),-4).out(o1)
+
+
+
+
+render(o1)

@@ -1,0 +1,17 @@
+
+ 
+ // some experiment by Ju
+
+osc(()=>mouse.y/20,0.9).color(0.8,0.1,0.5).rotate(()=>Math.random()/2).kaleid(8).out(o0)
+
+shape(3).color(()=>mouse.x/1000,0.1,0.5).rotate(()=>Math.random(),mouse.x).repeatX(100,0.03).color(0.8,mouse.x/1000,0.2).out(o1)
+
+src(o0).add(o1).diff(noise(1,mouse.x).color(0.8,mouse.x/1000,1)).add(o1).modulate(o0).mult( shape(3,.3,.01).scale(1,.6,1) ).rotate(()=>time).scale(1.5).out(o2)
+//render(o2)
+
+
+
+src(o2).rotate(0.9).add(o2).repeat(12,12).add(o0).out(o3)
+render(o3)
+
+

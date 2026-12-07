@@ -1,0 +1,5 @@
+(async() => {
+    osc(10,1,1)
+.add(shape(5,0.05,2))
+.out()
+})().catch(err=>log(err.message,"log-error"))

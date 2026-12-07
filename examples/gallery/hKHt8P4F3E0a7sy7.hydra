@@ -1,0 +1,16 @@
+// nervousdata
+
+p5=new P5()
+p5.hide()
+s0.init({src:p5.canvas})
+p5.background(190, 148, 252)
+p5.textSize(300)
+var pc = "💻"
+p5.text(pc,p5.width/2,p5.height/2)
+
+src(s0).repeat(4,4).scrollY(1,0.05).scale(2)
+       .layer(src(o0).mask(src(o0).thresh(0.5))
+              .modulate(osc(12,0.1).posterize(12).contrast(1.5),0.01,0.01)
+              .hue(()=>0.1+Math.sin(time/2)*0.1))
+       .mult(src(s0).modulateRepeat(osc(4,0.1),8,8,2,1),0.5)
+  .out(o0)

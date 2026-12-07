@@ -1,0 +1,23 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Pixelscape
+//Marianne Teixido
+//https://github.com/MarianneTeixido
+
+
+src(o0).saturate(1.01) .color(1.01,1.01,1.01).hue(.01)
+ .modulateHue(src(o1).hue(.3).posterize(-1).contrast(.7),2)
+  .layer(src(o1)
+         .luma()
+         .mult(gradient(1)
+               .saturate(.9)))
+ .pixelate(() => mouse.x * 0.3,100)
+.mult(
+osc(20, 0.01, 1.1).color(0.5,3.12,1.11)
+	.kaleid(4)
+	.rotate(0, 0.5)
+	.modulate(o0, () => mouse.x * 0.0002)
+	.scale(0.31)
+  .out(o0)
+)
+
+render(o0)

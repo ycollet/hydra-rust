@@ -1,0 +1,17 @@
+N=10
+shape(999,1,0)
+  .modulate(solid(1,0),.5)
+  .repeat(N,N)
+  .layer(
+  shape(999,1,0).scrollX(.25).scale(1,2).repeatX(2)
+  .repeat(N,N).mask(noise(17,0).thresh(0,0).pixelate(N,N))
+)
+  .layer(
+  shape(999,1,0).scrollX(.5)
+  .repeat(N,N).mask(noise(17,0).thresh(0.5,0).pixelate(N,N))
+)
+  .modulateRotate(noise(14,0).thresh(0,0).pixelate(N,N),Math.PI)
+  .modulateRotate(noise(15,0).thresh(0,0).pixelate(N,N),Math.PI/2)
+  .diff(osc(8,0).modulate(noise(12,0),.2).thresh(0.5,0).pixelate(N,N))
+  .scale(1,9/16)
+  .out()

@@ -1,0 +1,7 @@
+await loadScript("https://hydra-extensions.glitch.me/hydra-fractals.js")
+await loadScript("https://hydra-extensions.glitch.me/hydra-outputs.js")
+await loadScript("https://hydra-extensions.glitch.me/hydra-debug.js")
+await loadScript("https://hydra-extensions.glitch.me/hydra-fractals.js")
+await loadScript("https://hydra-extensions.glitch.me/hydra-outputs.js")
+oS.setLinear()
+osc(1,2,300).diff(gradient(1).diff(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth()))).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).scale(.1).inversion().mirrorX("st.y").mirrorY("st.x").mirrorX2("st.y/2.0").mirrorY2("st.x/2.0").mirrorWrap().invert().debug()

@@ -1,0 +1,9 @@
+s0.initCam()
+
+// step 1: uncomment this and evaluate 
+// src(s0).out(o1)
+
+// step 2: uncomment and evaluate with the background
+// src(o1).out(o1)
+
+src(s0).mask(src(s0).diff(o1).thresh(0.1,0.1)).out(o0)

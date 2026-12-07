@@ -1,0 +1,34 @@
+// art.ellelm.com
+// @elle.f.l
+// made for music <3
+
+a.setSmooth(0.8)
+
+osc(10, 0, () => 0.3 + a.fft[1] * 0.1)
+	.hue(() => Math.sin(time / 10))
+	.scrollX(() => Math.sin(time / 8) * 2)
+	.kaleid(40)
+	.out(o3)
+
+src(o3)
+	.add(src(o0)
+		.scrollX(0.5)
+		.scale(1.1), () => a.fft[2] *
+		0.5 +
+		0.01)
+	.blend(src(o1)
+		.scale(1 / 1.1))
+	.modulateScale(src(o0), () => 0)
+	.modulateHue(src(o0), () => Math.sin(time / 4) * 10 + 0.1)
+	.kaleid(2)
+	.scrollX(0, 0.1)
+	.contrast(() => a.fft[3] + 1)
+	.out(o0)
+
+src(o0)
+	.modulateScale(gradient()
+		.color(0, () => 1 + Math.sin(time) / 10, 0)
+		.rotate(() => time / 4), () => Math.sin(time / 10) * 4 - 5)
+	.out(o1)
+
+render(o1)

@@ -1,0 +1,4 @@
+s0.initImage("https://www.most-iconic-art.com/cdn/shop/articles/Claude-Monet-Guide_b9bd5261-b8d6-465d-bd04-2c521d8040a3.webp?v=1783752221&width=960")
+src(s0).out()
+.modulate(noise(3,0.2),0.02)
+.out()

@@ -1,0 +1,23 @@
+
+//by Yanis DY "Dyane"
+//VortX of mind
+
+osc(1,0).diff(osc(1,0.5).color(1,0.35,0).rotate(0.3,0.5)
+        .diff(osc(0.1,1)).contrast( () => Math.sin(time) * 3 ))
+.diff (osc(13,0,1)
+  .kaleid()
+  .mask(shape(5,0.3,1))
+  .modulateRotate(shape(5,0.1,0.8))
+  .scale(0.5)
+  .add(shape(5,0.2,1).color(0.3,1,1,0.5))
+  .rotate(()=>time))
+
+
+.diff(voronoi(10,2,2).color(0,1,0.5)
+.invert(.75)
+.mult( shape(100,.9,.01).scale(1,0.5,1))
+
+      )
+
+.out(o0)
+

@@ -1,0 +1,7 @@
+osc(10, 0.1, 0.5)
+  .modulate(o0, 0.5) 
+  .color(3.558, 0.44, 6)
+  .kaleid(9, 0)
+  .diff(o1, 0.5) 
+  .rotate(Math.PI / 2)
+  .out();

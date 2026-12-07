@@ -1,0 +1,13 @@
+//s0.initScreen()
+osc(()=>Math.sin(time/200)+15,.1,0)
+	.color(2,.1,2)
+	.modulate(o1)
+	.repeat(1)
+	.blend(o1,.02)
+	.blend(src(s0).modulate(osc(10,.02)),.8)
+.out(o0)
+
+osc(()=>Math.sin(time/20)+20,.2,0)
+	.color(2,.2,0)
+	.modulateRotate(o0)
+.out(o1)

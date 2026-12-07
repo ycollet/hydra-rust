@@ -1,0 +1,1 @@
+new Array(50).fill().reduce((a,v,i)=>a.colorama(.01),gradient()).out()

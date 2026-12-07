@@ -1,0 +1,20 @@
+gradient(2)
+
+	.modulatePixelate(noise(23,0.7),90)
+	.modulateScrollY(osc(.78),2.5,.4)
+	.kaleid([2,6,9,5])
+	.repeat(20,8)
+	.modulateKaleid(osc(1,.5,2),7)
+	.diff(osc(7,0.5,5))
+	.luma(0.15,.79) 
+	.modulateRepeatX(osc(47),.7)
+	.modulateRepeatY(osc(7),.7)
+	.scale (1,0.5,.07)
+	.kaleid([3,7,4,2])
+
+
+  
+  .out(o0)
+
+
+

@@ -1,0 +1,15 @@
+x = () => 0.3
+y = () => 20          
+p = () => 1.5
+
+visual_1 = () => voronoi(20,0.5,0.2).diff(osc(100,0.3,1.5).layer(gradient(x,p,3))).scroll(y)
+visual_2 = () =>noise(100,10).mult(gradient(1,3,5).add(shape(p))).rotate(x,p)
+visual_3 = () =>shape(7).mask(osc(10,p,2).repeat(5,5).kaleid(10).scrollX(0.5,x).scrollY(p,0.5))
+visual_4 = () =>noise(200,100).layer(osc(20,1.5,1.5)).diff(solid(p))
+
+visual_1().out(o0)
+visual_2().out(o2)
+visual_3().out(o1)
+visual_4().add(src(o2)).mult(src(o1).diff(o0)).out(o3)
+
+render()

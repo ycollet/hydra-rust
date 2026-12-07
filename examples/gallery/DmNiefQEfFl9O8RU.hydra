@@ -1,0 +1,2 @@
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/a/a7/Jumping_jack_movimiento.ogg")
+src(s0).invert().colorama(.4).modulate(src(s0).add(s0).thresh(),.01).diff(src(o0).pixelate().diff(src(o0).scale(.99).diff(src(o0).scale(1.01).luma(.99).hue().saturate([.9,.99,1.01,1.1].smooth(1/4).fast(1/4)).brightness(-.5)))).out()

@@ -1,0 +1,101 @@
+A = ()=> window.innerHeight/window.innerWidth
+
+R=2
+setResolution(window.innerWidth*2,window.innerHeight*2)
+
+x = ()=> ((-mouse.x/innerWidth)+.5 )/3
+y = ()=> ((-mouse.y/innerHeight)+.5 )/3
+
+xx = 0
+yy = 0
+
+window.document.body.addEventListener('touchmove', function(e) {
+ 
+xx = (e.touches[0].clientX/-innerWidth)/3
+yy = (e.touches[0].clientY/-innerHeight)/3
+  },false);
+
+
+
+scale = 3
+
+window.click = 0;
+      window.document.body.addEventListener(
+        "mousedown",
+        function() {
+          click = click == -1 ? 0 : -1;
+        },
+        true
+      );
+
+a.hide()
+a.setSmooth(.95)
+a.setBins(6)
+
+
+
+
+solid(.9,.9,.7)
+
+.layer(src(o1).contrast())
+.modulate(src(o0),-.02).blend(o0,.5)
+
+.mult(shape(4,.99))
+
+.layer(shape(300,.85).thresh().luma().color(0,0,0))//.pixelate()
+  .layer(shape(300,.81).thresh().luma().color(.92,.9,.6).scrollX(0).scrollY(0))
+
+
+
+ .layer(shape(300,.6).thresh().luma(.5,.5).color(.95,.95,.0).scrollX(.05))
+//.modulateScale(noise(2,.1).thresh().pixelate(3,3),.25)
+.modulateScale(gradient())
+
+ .layer(shape(300,.48).thresh().luma(.5,.5).color(0,0,0))
+.modulate(osc(50,.005).rotate())
+
+ .layer(shape(300,.45).thresh().luma(()=>.65-a.fft[4],.5).color(.2,.5,.96)   .modulatePixelate(src(o0))
+       )
+ .modulateScale(noise(1.5,.005),.5)
+
+.modulate(noise(20,.05).pixelate(5,5))
+
+.sub(gradient(),.1)
+ .layer(shape(300,.4).scale(()=>.5+a.fft[0]/7,.9,.85).repeat(2,2).rotate(.1).thresh().luma().color(.1,.9,.92))
+
+
+
+
+  .modulateScale(shape(300,.85,.25).scale(1,.56,.75).repeat(1,2).scrollY(0,.015).modulateRotate(src(o1)))
+.layer(shape(300,.85).scale(()=>1+a.fft[3]/5,.56,.75).repeat(1,2).thresh().luma().color(1,.5,.0).scrollY(0,.015)
+  )
+
+
+
+ .scale(.5)
+  .modulateScale(noise(1.5,0))
+.layer(noise(20,.05).thresh(.8).luma().thresh().color(.2,.5,.96))
+
+.out(o1)
+
+
+
+
+
+solid(.9,.9,.7)
+.layer(src(o1))
+       
+
+
+.add(noise(innerWidth*R,.1),.1)
+
+
+
+.modulateRotate(shape(100,.5,10).scale(.05,A).scale(1/scale).scrollX(x).scrollY(y).scroll(xx).scroll(yy).scale(scale),()=>click)
+.modulateScale(shape(100,.5,5).scale(()=>.05+a.fft[1]/50,A).scale(1/scale).scrollX(x).scrollY(y).scroll(xx).scroll(yy).scale(scale),()=>click)
+
+
+.out()
+
+//hush()
+

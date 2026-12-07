@@ -1,0 +1,54 @@
+await loadScript('https://hydra-extensions.glitch.me/hydra-alpha-issue-playground.js')
+
+setFunction({
+  name: 'clamp2',
+  type: 'color',
+  inputs: [],
+  glsl:
+` 
+	float a = clamp(_c0.a, 0.0, 1.0);
+	return vec4(_c0.rgb*_c0.a, _c0.a);`
+})
+
+setFunction({
+  name: 'add2',
+  type: 'combine',
+  inputs: [
+    {
+      type: 'float',
+      name: 'amount',
+      default: 1,
+    }
+  ],
+  glsl:
+`   vec3 c0 = _c0.rgb*_c0.a;
+	vec3 c1 = _c1.rgb*_c1.a;
+	return vec4((c0.rgb+c1.rgb)*amount + c1.rgb*(1.0-amount), (_c0.a + _c1.a)*amount + _c1.a*(1.0-amount));`
+})
+// current implementation
+osc(10, .15, 2)
+	.mask(
+		shape(4, 0.5, .1).layer(osc().luma())
+	)
+	.add(osc(5), [-1, -0.5, 0.5, 1])
+	.out(o0)
+
+//stmask
+osc(10, .15, 2)
+	.stmask(
+		shape(4, 0.5, .1).layer(osc().stluma())
+	)
+	.add2(osc(5),  [-1, -0.5, 0.5, 1])
+	.out(o1)
+ 
+// stmask with clamp
+osc(10, .15, 2)
+	.stmask(
+		shape(4, 0.5, .1).layer(osc().stluma())
+	)
+	.add2(osc(5), [-1, -0.5, 0.5, 1])
+    .clamp2()
+	.out(o2)
+
+render()
+

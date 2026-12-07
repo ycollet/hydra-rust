@@ -1,0 +1,22 @@
+shape(2).color(0.867,0.129,0.094).rotate(-0.1,-0.85).layer(shape(2).luma(0.9,0.1).color(1.,0.776,0.).rotate(0.1,0.85)).layer(shape(3,0.455).luma(0.1)
+  .scale(-1, -1.6)
+.scrollY(0.735).color(0.,0.447,0.698)
+.add(shape(4).luma(0.75).rotate(0.785).scrollY(0.98).scale(1,0.9225)).scrollY(0.1,0.1))
+  //.blend(o0,[.99])
+  .out(o0)
+
+shape(2).color(0.867,0.129,0.094).rotate(-0.1,-0.85).layer(shape(2).luma(0.9,0.1).color(1.,0.776,0.).rotate(0.1,0.85)).layer(src(o0).luma(0.2,0.095).scrollY(0.1,0.1)).kaleid(2).out(o1)
+
+shape(2).color(0.867,0.129,0.094).rotate(-0.1,-0.85).layer(shape(2).luma(0.9,0.1).color(1.,0.776,0.).rotate(0.1,0.85)).layer(src(o0).luma(0.2,0.095).scrollY(0.1,0.1)).blend(o2,.99).layer(src(o1).luma(0.2,0.095)).rotate(1,1).out(o2)
+
+src(o1).modulate(o3,.99).kaleid(1)
+  .blend(o3,.15).scale(() => a.fft[0] / 0.5,() => a.fft[0] / 0.5)
+.layer(shape(3,0.455).luma(0.1)
+  .scale(-1, -1.6)
+.scrollY(0.735).color(0.,0.447,0.698)
+.add(shape(4).luma(0.75).rotate(0.785).scrollY(0.98).scale(1,0.9225)).rotate(1,1).kaleid(() => a.fft[0] / 0.005))
+  .out(o3)
+
+
+render()
+//speed=0.5

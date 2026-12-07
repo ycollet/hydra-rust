@@ -1,0 +1,29 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+s1.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNGVrbms4MHpyOWtsajY0Y3VhZWVlNmxzdGlhZXdiNzQ5cndiMjlkeCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/jILP4yREN8gP9YF3jW/giphy.mp4")
+
+src(s1)
+	.modulateRepeat(o0, 3, 3)
+	.modulateHue(src(s1)
+		.scale(.5), (-mouse.x - mouse.y) / (height * width))
+	.rotate(() => Math.sin(time))
+	//.scale(time%5)
+	.diff(osc(2, 1, 5))
+	.blend(src(s1)
+		.diff(osc(9, 1, 5)))
+	.shift(0.01 * time % 360, 0.09 * time % 360, 0.03 * time % 360)
+	.invert(time % 2)
+	//.blend(o1)
+	.diff(o1)
+	.out(o0)
+
+speed = 0.5
+
+s2.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZDJma2x6d3lldDM1bTR6NXowMDYzZHE3Z2NmZ3VkZXJjbm5na3c1MiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xF3fnIwIQ9t7ryPUkP/giphy.mp4")
+
+
+src(s2)
+	.rotate(() => Math.sin(0.2 * time))
+	.modulate(noise(5), 0.05)
+	.colorama([0.005, 0.33, 0.66, 1.0].fast(0.125))
+	.out(o1)

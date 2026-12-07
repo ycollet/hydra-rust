@@ -1,0 +1,10 @@
+(async() => {
+    
+osc(6)
+.modulateKaleid(osc(50,0.1,0.1),300)
+.modulate(noise(0.8,0.3))
+.rotate(({time})=>(time%360)/8)
+.scale(({time})=>Math.sin(time*0.7)*0.6+0.9)
+.modulatePixelate(noise(1,0.5),500)
+.out(o0)
+})().catch(err=>log(err.message,"log-error"))

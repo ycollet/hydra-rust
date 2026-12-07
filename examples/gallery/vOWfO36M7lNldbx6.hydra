@@ -1,0 +1,51 @@
+
+a.setSmooth(0.97)
+a.setScale(4)
+a.setCutoff(4)
+a.show()
+
+s0.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbzl0Z2UycmwwMmJremRnNXVybnRuZnV2bXFld210OWFwZnBrY2MxdCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/iemjYhlrgHYZwqeJF4/giphy.mp4")
+src(s0)
+.out(o0)
+
+src(s0)
+.mult(shape(100,0.7,0.15).colorama(20).saturate(5).brightness(1)
+.scale(0.6,.6,1)
+      
+      .modulate(noise(1,2),() => a.fft[0]/4) // added modulation to your circle to it moves also when you don't move cursor :)
+      
+.scroll(() => -mouse.x / width + 0.5,() => -mouse.y / height + 0.5),() => (a.fft[0]))    //1
+.modulatePixelate(noise(1,0.2),200)      //1
+
+//.diff(osc(1,0.3,-2).mult(shape(10,.7,.15)).scale(0.6,.9,0.001).colorama(10))   //2
+//.modulateRepeat(noise(2,0.1),300).scroll(() => -mouse.x / width + 0.5,() => -mouse.y / height + 0.5),() => (a.fft[0]*10))   //2
+//.modulate(o0)
+
+
+//Update 1:
+.luma()
+//.hue(.5) // if you like to try more colors - try values between 0 and 1
+.kaleid(2)
+.scrollY(()=>Math.sin(time*0.1)*-1)
+.scrollX(1.5) // to switch which side of the pic is mirrored
+
+//Update 2 - adding up the previous visul onto o0
+.mult(src(o0),.5)
+//.saturate()
+
+
+//Update 3 - far from original but still interesting with colorama :)
+
+.luma(.4,0.1, (1, ()=> 5+a.fft[0])) // can be on or off
+.colorama(.2)
+  .invert()
+  .hue(()=>time/10) // color schmeme changing
+
+
+.out(o2)
+
+src(o0)
+.blend(o2)
+.out(o3)
+
+render(o2)

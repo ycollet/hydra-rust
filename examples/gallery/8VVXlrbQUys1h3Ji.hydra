@@ -1,0 +1,5 @@
+// by Olivia Jack
+// emaxxx
+
+osc(2, 2, 0)
+  	.out(o0)

@@ -1,0 +1,29 @@
+
+ 
+//brainblast
+//@gmastaflex <--- let me know if you improve this... i think it has potential
+
+
+var lfo1 = () => .001*Math.sin(time/10)*Math.sin(time/10)+.0001
+var lfo2 = () => .25*Math.cos(time/1000)
+var lfo3 = () => 50*Math.cos(time/1000)*Math.cos(time/1000)
+
+
+
+osc(15,lfo2,() => Math.abs(Math.sin(time/100))+.05)
+
+
+  .mask(shape(2,lfo1,.025).modulateScrollY(osc(10),.01))
+  .rotate(0,.01)
+  .modulate(o0,.01)
+  .add(o1,.45)
+.add(o2,.45)
+.blend(o3,.01)
+
+.modulateScale(o0,.4,[1,1.25].ease().fast(.1))
+  .brightness(.005)
+  .out()
+
+src(o0).rotate(1,-.09).add(src(o1).rotate(1,-.11),lfo2).out(o1)
+src(o1).rotate(1,.09).out(o2)
+

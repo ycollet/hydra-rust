@@ -1,0 +1,2 @@
+
+gradient(5).add(shape(60)).add(osc(4,6,3)).mask(noise(56,0.8)).color(86).add(shape(70,9)).out()

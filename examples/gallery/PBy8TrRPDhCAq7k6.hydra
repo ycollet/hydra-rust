@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// disintegration
+// by Ritchse
+// instagram.com/ritchse
+ 
+osc(9,1).modulate(noise(6), () => (a.fft[0]*5)).diff(o1)
+  	.modulateScrollY(osc(5).modulate(osc().rotate(),.11))
+	.scale(.72).color(() => (a.fft[0]*2),() => (a.fft[0]*2), () => (a.fft[0]*5))
+  	.out()

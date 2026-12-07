@@ -1,0 +1,25 @@
+synth = () => osc(1, 2, 300)
+	.diff(gradient(1))
+	.scale(.1);
+red = () => synth()
+	.r();
+green = () => synth()
+	.g();
+blue = () => synth()
+	.b();
+alpha = () => synth()
+	.a();
+solid()
+	.add(red()
+		.diff(synth())
+		.invert(), [1, 0, 0, 0].smooth())
+	.add(green()
+		.diff(synth())
+		.invert(), [0, 1, 0, 0].smooth())
+	.add(blue()
+		.diff(synth())
+		.invert(), [0, 0, 1, 0].smooth())
+	.add(alpha()
+		.diff(synth())
+		.invert(), [0, 0, 0, 1].smooth())
+	.out()

@@ -1,0 +1,5 @@
+voronoi(1,1/8,"st.x*st.y")
+.blend(gradient("st.x*st.x+st.x"),.9)
+.hue("st.x*st.y")
+.scale("st.x*st.y")
+.out(o0)

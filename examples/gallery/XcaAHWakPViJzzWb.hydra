@@ -1,0 +1,22 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(9).out()
+shape(100,0.01,1).invert(()=>Math.sin(time)*2).out(o0)
+osc(9,0.1,1).add(osc(13,0.5,5)).out(o0)
+
+shape(999).scrollX([-0.2,0.2].smooth()).out(o0A)
+osc(4,0.1,2).invert().luma().invert()
+  .layer(osc(4,0.1,2).luma()
+         .mask(shape(2,0.5).scrollY(-0.25))).out(o0)
+solid(1,1,1).invert([0,1]).out(o0)
+shape().scrollX([0,1,2,3,4].fit(-0.2,0.2)).out(o0)
+speed = 5
+osc(60,0.1,[0,1.5]).out(o0)
+osc(25,-0.1,0.5).kaleid(4).kaleid(4).out(o0)
+
+noise( () => Math.sin(time/10)*50 , () => Math.sin(time/2)/500 )
+.out(o0)
+
+src(o0).modulate(noise(3),0.005).blend(shape(4),0.01).out(o0)

@@ -1,0 +1,9 @@
+
+osc(10,0.05,1.5)
+  .color(0.8,0.3,0.9)
+  .rotate(0.1,0.2)
+  .modulate(noise(12,0.3))
+  .diff(src(o0).scale(1.02).rotate(0.05))
+  .blend(o0,0.9)
+  .modulateScale(osc(5,0.1).pixelate(80,40))
+  .out(o0)

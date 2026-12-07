@@ -1,0 +1,15 @@
+osc(3, 0.4, 2)
+  .add(o0)
+  .diff(osc().modulate(noise(3, 0.2)))
+  .modulateHue(noise(25, 0.5), 10)
+  .diff(
+    shape(3)
+      .modulate(noise(4, 0.2))
+      .repeat(3, 3)
+      .diff(
+        osc()
+          .add(shape(3))
+          .modulate(noise(10).color(3, 2, 1))
+      )
+  )
+  .out(o0);

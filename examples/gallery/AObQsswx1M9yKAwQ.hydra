@@ -1,0 +1,22 @@
+a.show
+a.setBins(6)
+setResolution(1000,100)
+
+shape(3,() => (a.fft[0]*.5),.5)
+  .color(30,() => (a.fft[0]*20),() => (a.fft[0]*2))
+  .rotate(50,.2)
+  .repeat(50)
+.scrollX(3,.1)
+.scrollY(1,.2)
+ .pixelate(5000)
+	
+
+
+          
+
+.blend(osc(4000,.022)
+       .color(100,30,30)
+       .kaleid(3)
+       ,-5)
+.blend(gradient(6),0.9)
+.out()

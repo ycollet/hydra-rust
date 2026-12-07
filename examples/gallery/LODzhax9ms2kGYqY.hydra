@@ -1,0 +1,8 @@
+noise(30)
+  .mult(osc(-2, -0.1, -190.0).kaleid(25), -25.25)
+  .saturate(-200)
+  .posterize(-1, -1)
+  .invert()
+  .scale(8.5)
+  .out();
+

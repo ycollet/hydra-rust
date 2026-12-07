@@ -1,0 +1,12 @@
+(async() => {
+    shape()
+  .modulatePixelate(noise()
+                    .add(osc()
+                         .add(shape())))
+  .rotate(1, 1)
+  .diff(osc()
+        .colorama()
+        .diff(osc())
+        .rotate(1, -1))
+  .out()
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,21 @@
+// webcam
+s0.initCam()
+
+// base pixelated webcam
+const base = () =>
+  src(s0)
+    .pixelate(90, 90)
+    .contrast(1.2)
+    .saturate(1.15)
+
+// mask that only reveals the bottom ~250px
+const bottomMask = () =>
+  gradient(1)
+    .rotate(-Math.PI / 2)                 // make gradient vertical
+    .thresh(() => 1 - meltFrac(), 0.02)   // keep only the bottom band
+    .blur(0.01)
+
+
+  .out(o0)
+
+render(o0)

@@ -1,0 +1,9 @@
+render()
+s0.initVideo("https://media.giphy.com/media/hVIExiKWOSFHt4Ffku/giphy.mp4")
+src(s0).out()
+s1.initVideo("https://media.giphy.com/media/wDeHKyjiP0ali/giphy.mp4")
+render()
+src(s1).colorama1.out(o1)
+s2.initVideo("https://media.giphy.com/media/L1Wsl9MQv8aFW/giphy.mp4")
+src(s2).out(o2)
+

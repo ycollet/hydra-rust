@@ -1,0 +1,17 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initImage("https://ichef.bbci.co.uk/childrens-responsive-ichef-live/r/400/1x/cbeebies/Supertato-bp-characters-3.png")
+src(s0)
+	
+	.rotate( 3, 0.2 )
+	.scrollX(0.5,0.1)
+	.invert(0)
+	.scale(0.8,0.5,0.5)
+	
+	.kaleid(3)
+	.rotate( 1,-0.2 )
+  
+
+  
+  .out()

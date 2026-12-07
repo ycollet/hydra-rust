@@ -1,0 +1,7 @@
+s0.initCam()
+src(s0)
+.scale(0.9)
+  .modulateScale(o0,1.9)
+	.mult(osc(100.0, 1.0).modulate(osc(8).rotate(0, -0.9), 9))
+.add(o0,0.002)
+  .out()

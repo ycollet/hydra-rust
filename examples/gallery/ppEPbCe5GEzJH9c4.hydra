@@ -1,0 +1,6 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+//osc(frequency -60, sync o.1, offset - 0.0).out()
+
+osc(40,0.9,0.7).out()

@@ -1,0 +1,8 @@
+
+
+imgEl = document.createElement('img');
+imgEl.crossOrigin = 'anonymous';
+imgEl.src = 'https://scontent.fgye1-1.fna.fbcdn.net/v/t1.0-9/117175760_3216712605071067_6990473767972113323_o.jpg?_nc_cat=104&_nc_sid=730e14&_nc_ohc=UOSclec9zeAAX8FKMKM&_nc_ht=scontent.fgye1-1.fna&oh=483dd0cb217efc558be1654008ec5af1&oe=5F50D68B'
+s1.init({src: imgEl});
+src(s1).diff(osc(-5, -3.6, 2.0)).rotate(0.).pixelate(90, 1000).out(o0)
+render(o0)

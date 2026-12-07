@@ -1,0 +1,19 @@
+s0.initImage ("https://64.media.tumblr.com/b1ae7d01a88975fe76a98f155846160a/8f95e41d7be73c38-ad/s2048x3072/a02ba48fb39fae82c3965536221ea85649fc657f.pnj")
+
+
+
+noise(48,-.1,0).thresh([1.3,.7].fast(1.75),0).colorama(66,0,1)
+src(s0)
+
+.add(
+    osc(8,.1,0).thresh([2.3,.7].fast(.5),0).rotate(3.14/2)
+    .color(11,0,1)
+    .modulateHue( noise(64,-.015,0).thresh([.3,.7].fast(.5),0) )
+)
+.modulateHue( noise(54,-.005,0).thresh([8.3,.7].fast(2.25),0) )
+.modulateScale( voronoi(944,-.020,0).thresh([.3,.7].fast(.25),0) )
+.color( ()=>Math.sin(time/27)*.01222+9.89)
+.scale(1.122).invert(3)
+
+.out()
+speed=1.0222

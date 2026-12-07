@@ -1,0 +1,23 @@
+s1.initVideo("https://cdn.glitch.global/fe4d1a17-c9db-41c5-af95-a458680391b0/ezgif-1-9f6c39396a.mp4")
+s2.initVideo("https://cdn.glitch.global/fe4d1a17-c9db-41c5-af95-a458680391b0/ezgif-1-59487129f1.mp4")
+s0.initScreen()
+
+osc(15,0.05,0.9).modulate(s0).colorama(0.1).mask(shape(4,1).scale(0.7,0.4).scrollX(0.8345).scrollY(0.94)).color(3,0.5,1)
+  //.add(src(s1).mask(shape(4,1).scale(0.7,0.4).scrollX(0.8345).scrollY(0.94)))
+  .out()
+
+src(s1).scale(0.75,0.4).mask(shape(4,0.7).scale(1,0.35)).scale(0.75).out(o1)
+src(s2).scale(0.75,0.4).mask(shape(4,0.7).scale(1,0.35)).scale(0.75).scrollX(0.05).out(o2)
+
+noise(25,()=>a.fft[1]/100+10).kaleid([5,50,500]).pixelate([2,10],[2,10].ease().fast(0.05)).blend(o3,.99)
+.saturate(0.01).contrast(0.01).brightness(0.01)
+  //.modulateRotate(osc(1),0.5)
+.modulate(noise(0.01))
+  .colorama(0.1)
+  .modulateScale(osc(()=>Math.sin(time)/50*0.25)).colorama(1.1).layer(src(o0).scrollY(0.05))
+
+  .layer(src(o1).scrollX(0.125).scrollY(0.815).colorama(0.2).brightness(()=>a.fft[1]/1-0.1))
+.layer(src(o2).scrollX(0.2).scrollY(0.2).colorama(0.2).brightness(()=>a.fft[1]/1-0.1))
+  .out(o3)
+
+render(o3)

@@ -1,0 +1,8 @@
+
+//Digital weave by TheBee
+voronoi(20000,2,80)
+.layer(noise(100,10).rotate(7,0.2).luma(5,3))
+.blend(osc(2,0.1,10))
+.scale(4,15)
+.brightness(0.2)
+.out(o0);

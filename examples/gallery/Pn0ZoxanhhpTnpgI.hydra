@@ -1,0 +1,8 @@
+//Luisa Bryan
+//@certified_tweak
+
+voronoi(1.6, 5, 5)
+.modulate(o0,.9)
+.color(0,2,1).contrast(.2)
+.add(src(o0).modulateScale(o0,7),.5)
+  .out(o0)

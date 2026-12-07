@@ -1,0 +1,56 @@
+function funcAry(init, p, term, step0, step1) {
+	let ary = [];
+	for (let i = init; i <= p; i += step0) {
+		ary.push(Math.sin(i));
+	};
+	for (let j = p; j <= term; j += step1) {
+		ary.push(Math.cos(j));
+	};
+	return ary;
+};
+
+function glslAxis(perspective) {
+	if (perspective === "x") {
+		return "st.x";
+	} else if (perspective === "2x") {
+		return "st.x+st.x";
+	} else if (perspective === "pow(x,2)") {
+		return "st.x*st.x";
+	} else if (perspective === "x+y") {
+		return "st.x+st.y";
+	} else if (perspective === "x-y") {
+		return "st.x-st.y";
+	} else if (perspective === "x*y") {
+		return "st.x*st.y";
+	} else if (perspective === "x/y") {
+		return "st.x/st.y";
+	} else if (perspective === "y-x") {
+		return "st.y-st.x";
+	} else if (perspective === "y/x") {
+		return "st.y/st.x";
+	} else if (perspective === "2y") {
+		return "st.y+st.y";
+	} else if (perspective === "pow(y,2)") {
+		return "st.y*st.y";
+	} else {
+		return perspective;
+	}
+};
+
+src(o0)
+	.shift([1 / 8, 1 / 2].smooth()
+		.fast(1 / 4))
+	.contrast(1.01)
+	.modulateHue(src(o0)
+		.saturate(1.01)
+		.brightness(.1), Math.E)
+	.layer(shape(4, 0, 1)
+		.colorama(Math.PI)
+		.rotate(funcAry(-1, 0, 1, .1, .1)
+			.smooth(), funcAry(-1, 0, 1, .1, .1)
+			.smooth())
+		.scale(glslAxis("2y"))
+		.blend(o0, 9 / 10)
+		.mask(osc(1 / 10, glslAxis("pow(x,2)"), glslAxis("pow(acos(st.x),sin(st.y))"))
+			.thresh()))
+	.out();

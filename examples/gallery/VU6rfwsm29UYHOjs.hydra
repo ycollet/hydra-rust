@@ -1,0 +1,57 @@
+// 1. la fuente: deja sin // la que quieras usar y ponle // a la otra
+s0.initCam()
+s0.initVideo("https://raw.githubusercontent.com/Saralunarm1/Simona/main/TU-VIDEO.mp4")
+
+// 2. la canción: Hydra la escucha en vez del micrófono (para usar el micrófono ponle // a todo este bloque)
+if (window.musica instanceof Audio) musica.pause()  // si vuelves a ejecutar, para la canción anterior
+musica = new Audio("https://raw.githubusercontent.com/Saralunarm1/Simona/main/Simona-Ladytron%20-%20White%20Elephant.mp3")
+musica.crossOrigin = "anonymous"
+musica.loop = true
+await new Promise((listo) => { const t = setInterval(() => { if (a.meyda) { clearInterval(t); listo() } }, 100) })
+suena = a.context.createMediaElementSource(musica)
+suena.connect(a.context.destination)
+a.meyda.setSource(suena)
+onclick = () => { a.context.resume(); musica.play() }  // haz clic en la pantalla para que suene
+
+// 3. el oído de Hydra: a.fft[0] graves, a.fft[1] medios, a.fft[2] agudos
+a.setBins(3)
+a.setSmooth(0.7)
+a.setCutoff(10)
+a.setScale(2.5)
+a.show()  // a.hide() esconde las barras
+
+// 4. espacio: solo para apagar y prender la reacción al sonido (esconde el código con Ctrl+Shift+H)
+escucha = 1
+oculto = () => { let e = document.querySelector(".CodeMirror"); while (e && e.style.opacity !== "0") e = e.parentElement; return !!e }
+onkeydown = (e) => { if (e.code === "Space" && oculto()) { e.preventDefault(); escucha = 1 - escucha } }
+ 
+// 5. la silueta: o3 recuerda el fondo, lo que se mueve queda blanco y lo quieto negro
+src(s0).blend(src(o3), 0.95).out(o3)
+silueta = () => src(s0).diff(src(o3)).thresh(0.1, 0.06)
+// silueta = () => src(s0).thresh(0.45, 0.1)  // otra opción: arde lo claro (persona con luz, fondo oscuro)
+
+// 6. el fuego: la silueta alimenta llamas que suben, siguen a la persona y se apagan
+src(o0)
+  .scrollY(() => 0.004 + a.fft[1] * 0.015 * escucha)  // medios: las llamas suben más rápido
+  .modulate(noise(5, 0.8), 0.003)  // tiemblan como fuego
+  .color(0.9, 0.75, 0.45)  // se enfrían de amarillo a rojo y se apagan pronto
+  .add(silueta()
+    .modulate(noise(12, 1), () => 0.01 + a.fft[0] * 0.05 * escucha)  // graves: el borde se quema
+    .color(1, 0.55, 0.15), () => 0.25 + a.fft[0] * 0.7 * escucha)  // graves: estalla el fuego
+  .mult(gradient().g().thresh(0.05, 0.04))  // arriba del todo el fuego se apaga
+  .out(o0)
+
+// 7. la persona quemada: blanco y negro, mucho contraste, colores de fuego y grano de foto
+src(s0)
+  .saturate(0)
+  .brightness(() => 0.15 + a.fft[0] * 0.12 * escucha)  // graves: la cara se enciende (sube el 0.15 si tu cuarto está oscuro)
+  .contrast(1.8)
+  .color(2, 1.5, 1.6).add(solid(0.1, -0.35, -0.9))  // sombras rojas, medios naranjas, luces crema
+  .add(noise(500, 8), () => 0.08 + a.fft[2] * 0.3 * escucha)  // agudos: más grano
+  .out(o2)
+
+// 8. la persona quemada encima de su fuego, sin fondo
+src(o0)
+  .layer(src(o2).mask(silueta()))
+  .out(o1)
+render(o1)

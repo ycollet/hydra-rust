@@ -1,0 +1,8 @@
+fps=6
+speed=0.1
+osc(10,1,0.8).rotate(Math.PI/2).diff(o0)
+.modulate(osc(6,0.03).modulateScale(noise(0.3,-0.3).diff(o0),0.06))
+.diff(osc(2,-0.2,1.6).modulate(noise(1),0.05)).modulateRotate(osc(1).diff(o0)
+               .modulateHue(o0,100),0.1)
+.modulateScale(noise(3),0.1)
+.out()

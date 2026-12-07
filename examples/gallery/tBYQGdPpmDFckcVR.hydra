@@ -1,0 +1,17 @@
+key = 0
+onkeydown = (e)=> { key = e.keyCode }
+src(o0)
+	.scale(.992)
+	.rotate([0,0,0,0,.01].fast(.25))
+	.layer(
+		shape(()=>3+(key%4),.12,.4)
+			.luma(.6,.01)
+			.color(1,.5,0).hue(()=>key/100)
+			.scrollX(()=>.4+key/80)
+			.rotate(()=>Math.PI*key/90)
+	)
+	.out()
+//typing shapes 
+//by RITCHSE
+//instagram.com/ritchse
+//type in order to change the shapes that appear on screen !

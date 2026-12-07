@@ -1,0 +1,27 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+
+speed=1.2
+a.show()
+
+s0.initCam()
+src(s0)
+  .scale(0.85, 0.85)
+
+// Overlays
+.layer(
+  noise().scrollX(.05).rotate( ()=>time/10 ).color(1,0.5,.75, 0.58).brightness(.6)
+  .colorama(() => time % 30 / 30)
+  .mask( shape(()=> ( 3 + (time % 3) + (a.fft[0]*20)), 0.5, .001).scrollX(.05).rotate( ()=> 0 - time/10).invert() )
+)
+// .diff( shape(24, 0.5, 00).scrollX(.05).rotate( ()=>time/10 ).color(1,0.5,.75) )
+// .diff( shape(99,.4,.002).scrollX(.10).rotate( ()=>time/20 ).color(1,0,.75) )
+// .diff( shape(99,.3,.002).scrollX(.15).rotate( ()=>time/30 ).color(1,0,.75) )
+// .diff( shape(99,.2,.002).scrollX(.20).rotate( ()=>time/40 ).color(1,0,.75) )
+// .diff( shape(99,.1,.002).scrollX(.25).rotate( ()=>time/50 ).color(1,0,.75) )
+
+// Center part is scaled
+// .modulateScale(
+//   shape(240,0.5,0).scrollX(.05).rotate( () => (Math.sin(time/3) * 0.2) + 0.2).scale(0.6,1,1), 15, 0)
+  .out()
+

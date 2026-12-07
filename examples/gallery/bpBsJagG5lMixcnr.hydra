@@ -1,0 +1,8 @@
+src(s0)
+  .blend(o0)
+
+  .blend(o0)
+
+  .blend(o0)
+.diff(s1)
+  .out()

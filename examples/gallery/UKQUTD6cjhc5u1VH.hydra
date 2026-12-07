@@ -1,0 +1,9 @@
+//mj
+//psuedo-mandala in motion
+voronoi(360, 0.15)
+  .thresh(0.4)
+  .modulateRotate(osc(10).kaleid(20), 0.1)
+  .color([0, 0.5, 1, 1.5, 2].fast(2), 0, 1)
+  .modulateKaleid(osc(2, 0.1), 20)
+  .out()
+

@@ -1,0 +1,13 @@
+// Alexandre Rangel
+// www.alexandrerangel.art.br
+
+speed=7
+osc(32,-.05,3).colorama(-.3).saturate(1.6).luma(.25,0)
+.modulateScale(
+  osc(64,-.04,3)
+  , ()=>(Math.sin(time/3)*.3)+.3)
+.modulateRotate(
+  osc(24,-.03,3).thresh(.5,0)
+  .rotate(.1,.2)
+  , ()=>(Math.sin(time/3)*.3)+.3)
+.out()

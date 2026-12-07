@@ -1,0 +1,3 @@
+//Utiliza distintos tipos de blend para crear diferentes cisualizaciones.
+//Use different blend types to create different visualizations.
+osc(30,0.9,0.2).layer(osc(10,0.1,1.5)).out()

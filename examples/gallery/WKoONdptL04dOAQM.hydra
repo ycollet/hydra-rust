@@ -1,0 +1,8 @@
+(async() => {
+    
+
+osc(100,.05)
+.modulateScale(osc(100,.05).rotate(0,0.1))
+.modulateScale(gradient(),10)
+.out()
+})().catch(err=>log(err.message,"log-error"))

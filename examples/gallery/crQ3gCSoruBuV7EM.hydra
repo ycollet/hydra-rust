@@ -1,0 +1,12 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(50,0.1,5)
+  .kaleid(6)
+  .scale(5,2)
+.repeat(1,2)
+.kaleid(12)
+.modulateScale(osc(5,-0.1,0.5).kaleid(50).scale(2,2),1,0.01)
+.repeat(3,1)
+.out()

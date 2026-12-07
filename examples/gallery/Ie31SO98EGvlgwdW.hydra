@@ -1,0 +1,10 @@
+
+ 
+//ANA G
+s0 .initCam()
+src(s0) .color (2,2,2).modulate(noise(2, () => a.fft [1]))
+  .repeat(1,1) 
+  .scale (1) .colorama(5)
+.out()
+
+a.show ()

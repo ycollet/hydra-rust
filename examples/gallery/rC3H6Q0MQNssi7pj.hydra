@@ -1,0 +1,22 @@
+function zs(a = 1, s = 1, o = 0) {
+  return (Math.sin(time * s + o) + 1) * a * 0.5
+}
+
+function s(a = 1, s = 1, o = 0) {
+  return Math.sin(time * s + o) * a
+}
+
+osc(20, 0.1, 5)
+//.mult(o1)
+.add(o0, 0.75)
+.brightness(-0.5)
+.rotate(Math.PI / 4)
+.scale(0.75)
+.hue(0.5)
+.out()
+
+gradient()
+.hue(() => zs(20, 0.01))
+.out(o1)
+
+render(o0)

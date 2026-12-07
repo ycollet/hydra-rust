@@ -1,0 +1,4 @@
+//Fragments of sunset beach
+//by Francisco Vitola
+
+osc(2,0.1,1).add(noise(2,0.1)).modulate(voronoi(20,0.5)).modulateScrollY(src(o0).diff(gradient(2))).out(o0)

@@ -1,0 +1,15 @@
+ar = window.innerHeight / window.innerWidth
+rotation = Math.PI/14
+
+noise(4, 0.2,0.1)
+	.modulateScale(osc(10))
+	.color(0.2, 0.2, 1.8)
+	// .hue(0.15)
+	.add(o0, 0.7)
+	.hue(-0.15)
+	.scale(0.44)
+	.rotate(0.2,0.081)
+	.kaleid(7)
+	.rotate(rotation)
+	.scale(1,ar)
+	.out(o0)

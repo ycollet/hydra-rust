@@ -1,0 +1,22 @@
+//Glitch River
+//Flor de Fuego
+//https://flordefuego.github.io/
+
+//REMIXED BY CASTIX
+
+voronoi(8,1)
+.mult(osc(10,0.1,()=>Math.sin(time)*2).saturate(3).kaleid(700))
+.modulate(o0,0.5)
+.add(o0,0.6)
+.scrollY(-0.1)
+.scale(1.001)
+.modulate(voronoi(8,1),0.008)
+.luma(0.3)
+.out()
+
+
+speed = 0.1
+
+
+
+

@@ -1,0 +1,5 @@
+// sesión 2 por @Eph3mme
+ 
+osc(1,2,90)
+.add((shape(1.4,0.1).scrollX([2,6],[0.1]).scrollY([3,8],[0.3]))).modulateRepeat(osc(0.2,4))                                                                 //este en x y el otro y
+.out()

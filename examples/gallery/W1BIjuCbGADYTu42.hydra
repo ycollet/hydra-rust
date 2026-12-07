@@ -1,0 +1,6 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-gif.js")
+
+s0.initGif('https://media.tenor.com/4PgHCbk6yAEAAAAM/rich-cash.gif')
+
+src(s0).scale(1,.2)
+	.out()

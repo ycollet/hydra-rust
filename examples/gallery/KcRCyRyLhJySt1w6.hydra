@@ -1,0 +1,10 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+a.setBins(6)
+a.show()
+
+s0.initCam()
+src(s0).out(o0)
+//osc(4,3,() => a.fft[0]*30).out(o1)
+osc(50,.1,0).out(o1)
+src(s0).mult(o1).out(o2)
+render()

@@ -1,0 +1,41 @@
+
+osc().layer(o0).layer(src(o1).hue(0.8).mask(shape(4,0.8,0))).mask(src(o1).mask(src(o0).layer(src(o1)).contrast(5)).luma(0.090)).saturate(2)
+.out()
+
+src(o1)
+  .scale(1)
+  .scrollY(-0, 0.0002)
+  .layer(
+    src(s0)
+      .invert([1, 1.01].smooth())
+      .rotate(
+        () => ((Math.abs(time * 2) / 4) % 30) + 7
+      )
+      .modulateScale(osc(2), 2.5, 0.5)
+  )
+  .diff(solid(1, 0, 0).hue(()=>time*0.05))
+  .out(o1);
+
+p1 = new P5();
+p1.textSize(200);
+p1.fill(252, 57, 3);
+p1.stroke("red");
+p1.textFont("Courier");
+p1.fill("yellow");
+p1.text("Palabras",
+  p1.displayWidth / 4 + 100,
+  p1.displayHeight / 4 + 5
+);
+p1.textSize(150);
+p1.fill("blue");
+p1.stroke("purple");
+p1.strokeWeight(5);
+p1.textFont("helvetica");
+p1.text("Words",
+  p1.displayWidth / 4 + 100,
+  p1.displayHeight / 4 + 150
+);
+
+p1.hide();
+s0.init({ src: p1.canvas });
+render(o0)

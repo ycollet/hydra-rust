@@ -1,0 +1,4 @@
+voronoi(20)
+.pixelate(30,30)
+.colorama(4)
+.out()

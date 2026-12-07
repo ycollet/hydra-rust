@@ -1,0 +1,10 @@
+osc(10,0.1,1)
+.repeat(5)
+.rotate(2,2)
+.kaleid(7,0,1)
+.blend(o1)
+.rotate(100,30)
+.blend(o0)
+.out(o0)
+
+

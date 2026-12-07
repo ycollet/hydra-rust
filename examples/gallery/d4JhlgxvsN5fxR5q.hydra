@@ -1,0 +1,18 @@
+
+ 
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//by @rbnman
+
+speed = 0.5
+ noise(3,0.2,-0.1).color(1,0.6,-0.6)
+.sub(noise([3,5].fast(0.1),-0.1,0.2))
+.diff(osc(6,0.2,3)).colorama(1e-6)
+.modulateHue(gradient(1).hue(()=>1*Math.sin(time/8)**2))
+.kaleid([5,7,12].fast(0.2))//.invert([1,0].fast(0.4)) //add invert if you wish
+.scale(0.5,1,1) //fits more of pattern into view
+.rotate(()=> time/12 )
+.mult(shape(999,1).thresh(0.1,1e-6))
+
+.scale(0.5,1,()=>window.innerWidth/window.innerHeight)
+
+.out(o0)

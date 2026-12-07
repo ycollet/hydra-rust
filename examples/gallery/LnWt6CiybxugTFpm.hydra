@@ -1,0 +1,19 @@
+
+ 
+s0.initCam()
+src(s0).out()
+ 
+
+
+const { sculptToHydraRenderer } = await import("https://unpkg.com/shader-park-core/dist/shader-park-core.esm.js")
+
+sculptToHydraRenderer(() => {
+		rotateX(time / 5)
+		rotateZ(time / 3)
+		displace(sin(time), 1, 0)
+		mirrorN(3, 3)
+		torus(0.8, 0.38 + 0.1 * sin(time))
+	})
+	.out(o0)
+
+render(o0)  // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

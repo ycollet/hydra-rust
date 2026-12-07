@@ -1,0 +1,17 @@
+// Fondo estricto de barras verticales en VIOLETA y NEGRO
+osc(
+    12, // Cantidad de barras
+    () => Math.sin(time * 0.4) * 0.1, // Velocidad de movimiento
+    1.5 
+  )
+  .kaleid(2) // Simetría vertical
+  
+  // Paleta pura: Rojo y Azul ligados juntos (violeta) + Verde y Azul bajo en ceros (negro)
+  .color(
+      () => 0.1 + Math.sin(time * 0.1) * 0.1, // Canal ROJO (pulsa al unísono)
+      0.0,                                    // Canal VERDE (en cero absoluto)
+      () => 2.2 + Math.sin(time * 0.4) * 0.8  // Canal AZUL (más intenso para dar cuerpo violeta)
+  )
+  
+  .contrast(6) // Contraste alto para recortar los negros al palo
+  .out()

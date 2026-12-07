@@ -1,0 +1,23 @@
+
+solid(1,.8,.95)
+.layer(shape(4).scale(1,4,.15).thresh().repeatY(40).luma().color(0,0,1))
+  .layer(shape(4).scale(1,4,.15).thresh().repeatY(40).luma().color(0,0,1).rotate(Math.PI/2))
+
+
+.modulate(noise(1,.1).thresh())
+.layer(solid(1,.8,.95).mult(noise(1,.1).thresh().thresh().luma()))
+
+//.modulate(noise(5))
+
+  .mult(shape(4,.92))
+
+  .layer(shape(4,1).color(0,0,1).mult(shape(4,.9).invert().luma(.5).thresh()))
+
+//.modulate(noise(2000),.001)
+
+
+
+
+  
+  
+  .out()

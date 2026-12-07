@@ -1,0 +1,33 @@
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+hydraText.fillStyle = 'black'
+
+osc(1,0.03)
+            .contrast(0.5)
+            .brightness(-0.1)
+            .add(noise(1,0.03).contrast(0.5),0.5)
+            .contrast(2)
+            .modulateRotate(o1)
+            .colorama([1.1,1].smooth())
+            .blend(o0,0.1)
+            .posterize(10)
+            .modulate(o1,2)
+            .hue(0.4)
+            .modulateScale(noise(1.5),0.5)
+            .layer(text("SREČANJE TOPLAP.SI\n/// 18JUN2025 1700 \\\\\\\nPritličje Ljubljana"))
+            .out()
+
+        osc(10,0.06)
+            .modulateRotate(noise(1),2)
+            .rotate(0,0.05)
+            .contrast(0.5)
+            .brightness(-0.1)
+            .add(noise(3,0.07).contrast(0.5),0.5)
+            .modulateScale(src(o0).invert(),1)
+            .contrast(1.5)
+            .modulateScale(noise(3),0.5)
+            .brightness(0.2)
+            .posterize(2)
+            .modulateRotate(noise(2,0.01).posterize(4),3)
+            .out(o1)

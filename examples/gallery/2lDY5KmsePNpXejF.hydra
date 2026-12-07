@@ -1,0 +1,20 @@
+solid(0,0,0,0)
+  .layer(
+  shape(999,.55,0.03).sub(shape(999,.5,0)).mult(shape(1,0.2,0).invert())
+  .r().color(0,0,0).scale(1,1.3,1))
+  .layer(
+  shape(999,.51,0.01).sub(shape(999,.5,0)).mult(shape(1,-.45,0))
+  .r().color(0,0,0).scale(1,1.2,1))
+  .layer(
+  shape(999,.5,0)
+  .r().mult(
+    osc(6,0,1.5)).scale(1,1,1))
+  .layer(
+  shape(999,.5,0.03).sub(shape(999,.45,0))
+  .r().color(0,0,0).scale(1,1,1))
+  .layer(shape(999,.2,0).r().mult(osc(10,0).rotate()))
+  .repeat(2,1)
+  .out(o1)
+
+
+gradient().add(solid(0,0,1)).layer(o1).out()

@@ -1,0 +1,152 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Countdown days design to the 6th e-sports tournament using rainbow design
+//Hirotoshi Uchida
+await loadScript("https://hydra-extensions.glitch.me/hydra-text.js");
+await loadScript("https://nodegl.glitch.me/function-list.js");
+hydraText.font = "serif";
+hydraText.lineWidth = "2%";
+
+function keyControl() {
+	value = 0;
+	document.addEventListener('keydown', () => {
+		value = 1;
+	});
+	document.addEventListener('keyup', () => {
+		value = 0;
+	});
+}
+keyControl();
+
+function showDiffDate(tYear, tMonth, tDay) {
+	var nowDate = new Date();
+	var dnumNow = nowDate.getTime();
+	var targetDate = new Date(tYear, tMonth - 1, tDay);
+	var dnumTarget = targetDate.getTime();
+	var diffMSec = dnumTarget - dnumNow;
+	var diffDays = diffMSec / (1000 * 60 * 60 * 24);
+	var showDays = Math.ceil(diffDays);
+	var Msg;
+	if (showDays >= 0) {
+		Msg = "第6回 e-sports大会\nまであと\n" + showDays + "日";
+	} else {
+		Msg = "第6回 e-sports大会は\n" + (showDays * -1) + "日前に過ぎました。";
+	}
+	return Msg;
+}
+
+function timeCount() {
+	return text(showDiffDate(2023, 5, 24))
+		.brightness(3)
+		.contrast(3)
+		.invert("st.y/st.x+st.x/st.y")
+		.mult(osc(1, 0, 300)
+			.diff(gradient(0))
+			.scale(.1)
+			.invert(() => value))
+		.diff(strokeText(showDiffDate(2023, 5, 24))
+			.pixelate(50, 50));
+}
+setLoop(1, -1, -1, 1, 3000000);
+fps = 1;
+s0.initCam()
+src(o0)
+	.posterize(20, 2)
+	.modulateHue(shape(4, 0, 1)
+		.colorama([1, 3].ease('easeInOutCubic')
+			.fast(1 / 3))
+		.shift("st.x/st.y", "st.y/st.x"), 2)
+	.layer(osc([15, 60].smooth(1 / 4)
+			.offset(4)
+			.fast(1 / 40), 1 / 8)
+		.kaleid(4)
+		.rotate(Math.PI / 4)
+		.sub(noise([10, 50].ease(() => Math.tan(time / 10))
+				.fast(1 / 5))
+			.posterize()
+			.pixelate([10, 50].ease(() => Math.tan(time / 10))
+				.fast(1 / 5), [10, 50].ease(() => Math.tan(time / 10))
+				.fast(1 / 5))
+			.luma())
+		.thresh()
+		.mask(voronoi([10, 50].ease(() => Math.tan(time / 10))
+				.fast(1 / 5))
+			.posterize()
+			.pixelate([10, 50].ease(() => Math.tan(time / 10))
+				.fast(1 / 5), [10, 50].ease(() => Math.tan(time / 10))
+				.fast(1 / 5))
+			.thresh(), "st.x"), "st.y")
+	.mult(osc(1, 2, 300)
+		.diff(gradient(1))
+		.scale(.1)
+		.mult(s0))
+	.blend(o0, 5 / 8)
+	.invert()
+	.layer(timeCount())
+	.invert(() => value)
+	.out();
+zebra(solid()
+		.add(gradient(0)
+			.diff(rainbow(0))
+			.mult(shape(2, 1 / 7)
+				.rotate(Math.PI / 2))
+			.scrollX(3 / 7))
+		.add(gradient(0)
+			.diff(rainbow(1))
+			.mult(shape(2, 1 / 7)
+				.rotate(Math.PI / 2))
+			.scrollX(2 / 7))
+		.add(gradient(0)
+			.diff(rainbow(2))
+			.mult(shape(2, 1 / 7)
+				.rotate(Math.PI / 2))
+			.scrollX(1 / 7))
+		.add(gradient(0)
+			.diff(rainbow(3))
+			.mult(shape(2, 1 / 7)
+				.rotate(Math.PI / 2))
+			.scrollX(0 / 7))
+		.add(gradient(0)
+			.diff(rainbow(4))
+			.mult(shape(2, 1 / 7)
+				.rotate(Math.PI / 2))
+			.scrollX(6 / 7))
+		.add(gradient(0)
+			.diff(rainbow(5))
+			.mult(shape(2, 1 / 7)
+				.rotate(Math.PI / 2))
+			.scrollX(5 / 7))
+		.add(gradient(0)
+			.diff(rainbow(6))
+			.mult(shape(2, 1 / 7)
+				.rotate(Math.PI / 2))
+			.scrollX(4 / 7))
+		.mult(s0), 4, 1, Math.sin, 0.1)
+	.layer(timeCount())
+	.invert(() => value)
+	.out(o1);
+pad(10, o2, 4, 0, 1, .99)
+	.diff(form(4, 2, 0, 1, 15, 1 / 8, 0)
+		.repeat(10, 10)
+		.colorama(2)
+		.luma())
+	.diff(osc(1, 2, 300)
+		.diff(gradient(1))
+		.scale(.1))
+	.mult(s0)
+	.invert()
+	.layer(timeCount())
+	.invert(() => value)
+	.out(o2);
+gradient(1)
+	.hue(glslAxis("x+y"))
+	.diff(osc(1, 1, 300)
+		.hue(glslAxis("x-y")))
+	.invert()
+	.scale("(st.y-st.x)/4.0")
+	.mult(s0)
+	.diff(particle(o3, .99))
+	.invert()
+	.layer(timeCount())
+	.invert(() => value)
+	.blend(o3, 11 / 20)
+	.out(o3);

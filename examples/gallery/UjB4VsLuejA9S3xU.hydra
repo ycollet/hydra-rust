@@ -1,0 +1,7 @@
+osc(20,0.1,1.2)
+	.rotate(10,0.3)
+	.kaleid(2)
+	.repeat(3)
+	.pixelate(30)
+	.add(noise(200))
+  	.out()

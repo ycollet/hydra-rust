@@ -1,0 +1,87 @@
+
+// ============================================================
+// HYDRA AUDIO-REACTIVE VISUALIZER
+// Audio input: browser's default microphone / audio interface
+// ============================================================
+
+// ---------- AUDIO ANALYZER ----------
+
+// Split the frequency spectrum into 8 bands.
+a.setBins(8)
+
+// Higher values make movement smoother.
+// Try values between 0.65 and 0.9.
+a.setSmooth(0.78)
+
+// Ignore signals below this level.
+// Lower this if the visuals do not react.
+a.setCutoff(0.05)
+
+// Defines how quickly audio reaches the maximum value.
+// Lower this if the visuals barely move.
+// Raise it if everything is constantly at maximum.
+a.setScale(6)
+
+// Show the audio spectrum for calibration.
+a.show()
+
+
+// ---------- MAIN VISUAL ----------
+
+osc(
+  12,                         // number of lines
+  0.05,                       // animation speed
+  () => 1.2 + a.fft[2] * 2   // mid frequencies affect color separation
+)
+
+  // Bass makes the image expand and contract.
+  .scale(() => 0.9 + a.fft[0] * 0.35)
+
+  // Low mids rotate the image.
+  .rotate(() => time * 0.05 + a.fft[1] * 0.4)
+
+  // Create symmetry.
+  .kaleid(6)
+
+  // Add organic distortion controlled by mids and highs.
+  .modulate(
+    noise(
+      () => 2 + a.fft[3] * 4,
+      () => 0.1 + a.fft[4] * 0.3
+    ),
+    () => 0.04 + a.fft[2] * 0.18
+  )
+
+  // Add repeated geometric structure.
+  .repeat(
+    () => 2 + a.fft[5] * 2,
+    () => 2 + a.fft[6] * 2
+  )
+
+  // Audio-reactive color movement.
+  .color(
+    () => 0.6 + a.fft[0] * 1.2,
+    () => 0.3 + a.fft[2] * 1.4,
+    () => 0.7 + a.fft[5] * 1.3
+  )
+
+  // High frequencies shift the hue.
+  .colorama(() => a.fft[6] * 0.3)
+
+  // Add feedback from the previous frame.
+  .blend(
+    src(o0)
+      .scale(() => 1.001 + a.fft[0] * 0.015)
+      .rotate(() => -0.002 - a.fft[3] * 0.01),
+    0.72
+  )
+
+  // Increase contrast when the overall volume rises.
+  .contrast(() => 1.1 + a.vol * 1.5)
+
+  // Increase saturation from upper frequencies.
+  .saturate(() => 1.2 + a.fft[5] * 2)
+
+  .out(o0)
+
+render(o0)

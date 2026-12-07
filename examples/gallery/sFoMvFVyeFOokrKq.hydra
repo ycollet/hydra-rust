@@ -1,0 +1,23 @@
+//joaquin't
+
+s0.initCam()
+
+solid(.001)
+.add(src(s0).luma(.2))
+
+  .color(() => -mouse.x / width *10,() => -mouse.y / height,() => -mouse.y / height)
+
+  .pixelate(() => -mouse.x / width *1000,() => -mouse.y / height *1000)
+
+  .colorama(() => -mouse.x / width)
+
+  .posterize(() => -mouse.y / height *100)
+
+  .brightness(.1)
+
+.invert()
+
+.out(o1)
+
+
+render(o1)

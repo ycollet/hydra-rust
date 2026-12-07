@@ -1,0 +1,5 @@
+src(o0).diff(shape(4).modulate(noise(4,5)).mult(osc(99,1,2)).scroll(
+  () => -mouse.x / width ,
+  () => -mouse.y / height )
+
+  ).out(o0)

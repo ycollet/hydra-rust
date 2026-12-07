@@ -1,0 +1,16 @@
+//Feedback
+//Luis
+osc(10,5,2).pixelate(10,300).rotate(45,.5).mask(shape(4,.5,.2)).colorama(.2).out()
+src(o0).rotate(.007).modulateRotate(src(o0),.009).out()
+hush()
+
+//Feedback
+
+osc(30,.2,20).pixelate(10,200).rotate(45,1).mask(shape(4,6,.2)).out()
+noise(2,.8).modulate(osc(),.5).out()
+hush()
+
+//Feedback
+
+osc(8,5,1,2).mult(shape(4)).out(o1)
+

@@ -1,0 +1,22 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Kevin Smuggles
+// https://www.instagram.com/kevinsmuggles/
+
+let linea=()=>shape(3,.41,.001)
+linea()
+.diff(linea().scrollY(.1))
+.scale(()=>time*.01%3).luma(.3)
+.add(linea().repeat(1,15).rotate(Math.PI/2))
+.modulateScale(gradient().g(),2,.05)
+.add(linea().modulate(osc(),.1)
+.repeat(3,3)
+)
+.rotate(()=>Math.sin(time*.1)*Math.PI/6)
+.mult(gradient(-.2))
+.out()
+src(o0)
+.saturate(6)
+.scrollX(.2)
+.diff(src(o1).scale(.99).luma(.96))
+.out(o1)
+render(o1)

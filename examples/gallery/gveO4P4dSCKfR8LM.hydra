@@ -1,0 +1,52 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Importaciones online externas: sonido y bytebeat
+// por Carlos Macheratti 
+// https://github.com/caalma
+
+osc(3, 0.1, ()=> a.fft[1]*3)
+  .blend(src(o0).rotate(()=> a.fft[0]*3))
+  .scale(0.9)
+  .out()
+
+// --- Carga de código online
+
+// Generador de ondas continuas
+
+await loadScript('https://caalma.github.io/ondas-continuas/js/sound.js')
+await loadScript('https://caalma.github.io/ondas-continuas/js/fade.js')
+await loadScript('https://caalma.github.io/ondas-continuas/js/note.js')
+
+window.s1 = freq(220).onda('sine').vol(0.5)
+s1.play()
+
+window.s2 = freq(221).onda('sine').vol(0.8).play()
+
+s1.vol(0.8)
+s2.vol(0.8)
+
+s1.freq(note2freq("F3"))
+
+s2.freq(note2freq("F2")+0.2)
+
+[s1, s2].forEach(s => s.vol(0.3))
+
+[s1, s2].forEach(s => s.stop())
+
+
+
+// Generador de bytebeat simple (muy básico)
+
+await loadScript('https://caalma.github.io/ondas-continuas/js/bytebeatSimple.js')
+
+window.bb1 = new Bytebeat('t / 4')
+bb1.play()
+
+window.bb2 = new Bytebeat('t & 131')
+bb2.play()
+
+bb1.pan(-1)
+bb2.pan(1)
+
+bb1.code('(t >> 5 | t >> 7) + ((t >> 2 * t >> 3 ) & 71)')
+
+bb2.code('t >> 7 | t >> 3 * (t * t)')

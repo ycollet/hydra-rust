@@ -1,0 +1,7 @@
+// LOUP - BARILOCHE 2020 @florsoff
+s0.initCam(1)
+src(s0).out()
+src(s0)
+  .add(noise(-1, 1.724, .3, .1))
+  .colorama(0.3).rotate(1, 0.1, 0.1)
+  .kaleid(2).scale(2).out();

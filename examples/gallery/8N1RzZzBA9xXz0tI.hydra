@@ -1,0 +1,16 @@
+
+s0.initCam()
+
+
+// .scale(() => Math.sin(time)+1*2)
+ // .repeat(() => Math.sin(time)*10)
+
+
+src (s0)
+
+.modulateScrollX(osc(10,2))
+.scale(() => Math.sin(time)+1*2)
+.luma().colorama(1000)
+
+
+.out()

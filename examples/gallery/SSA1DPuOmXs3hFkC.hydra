@@ -1,0 +1,2 @@
+//@h1r010sh1
+osc(60,1/8,300).modulateRotate(shape(2).repeatY(10).scrollY(()=>(time/8)),Math.PI/2).kaleid().kaleid().mult(shape(4)).add(src(o0).scale(1.1),1/2).diff(src(o0).scale(1.1),1/2).add(src(o0).scale(1.01),1/2).modulateScale(src(o0).scale(1.1),1/4).luma([0,1/2].smooth().fast(1/2)).out()

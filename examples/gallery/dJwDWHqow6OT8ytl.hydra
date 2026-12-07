@@ -1,0 +1,7 @@
+// by Olivia Jack
+// https://ojack.github.io
+
+//Quick & Dirty Edit by Kasey Pocius
+//kpocius.bandcamp.com
+
+osc(4, 0.1, 0.8).color(1.04,0, -1.1).rotate(0.30, 0.1).pixelate(2, 20).modulate(o0).mask(noise(16,1,1).modulateScale(o0,0.9,0.9)).diff(noise(12,0.02).colorama(2)).out(o0)

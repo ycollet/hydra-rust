@@ -1,0 +1,15 @@
+
+ 
+ // Tania - CODIGO
+
+osc([2,12,45].fast(2),.5,335).add(o2).out(o0)
+
+noise(5,0.2).colorama([12,0.9,-5]).out(o1)
+
+voronoi(25,0.5,1).kaleid(22,2).colorama(1.2).out(o2)
+
+shape(2,0,0.5).rotate(90,4).add(o0).out(o3)
+
+render()
+
+hush()

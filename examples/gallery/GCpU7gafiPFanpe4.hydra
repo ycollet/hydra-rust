@@ -1,0 +1,9 @@
+(async() => {
+    osc([20,100,30,45])
+     .rotate(0.1,0.3)
+.kaleid(3)
+.pixelate()
+.scrollX(0.1,0.1)
+.repeat(2,2)
+  .out()
+})().catch(err=>log(err.message,"log-error"))

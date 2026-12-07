@@ -1,0 +1,89 @@
+//DMV 01.18.2025 _ Crokomoko
+//Cam Mansanarez | @noir_mak
+
+const BINS = 12
+a.setBins(BINS)
+a.setScale(2)
+a.setCutoff(0.1)
+a.setSmooth(0.9)     // ambient likes more smoothing
+a.show()
+//a.hide()
+
+const PI = Math.PI
+const rotA = PI / 2
+const rotB = PI / 1.5
+const rotM = PI / 3
+
+// Tuning knobs
+const bassBoost = 10
+const highBoost = 0.2
+const midReduce = 1
+const thresh    = 0.08
+
+const clamp01 = (x) => Math.max(0, Math.min(1, x))
+
+// Exaggerate small differences (good for flat spectra)
+const exaggerate = (v) => Math.pow(v, 0.65) // lower = more "lift" in quieter moments
+
+const fftEQ = (bin) => {
+  const x = bin / (BINS - 1)            // 0..1
+  const wBass = Math.pow(1 - x, 2.4)    // stronger near lows
+  const wHigh = Math.pow(x, 2.2)        // stronger near highs
+  const wMid  = Math.max(0, 1 - (wBass + wHigh) * 0.75)
+
+  const gain = (wBass * bassBoost) + (wHigh * highBoost) + (wMid * midReduce)
+
+  const raw = Math.max(0, a.fft[bin] - thresh) * gain
+  return clamp01(exaggerate(raw))
+}
+
+const makeLayer = (bin) => {
+  const fft = () => fftEQ(bin)
+  const innerSize = () => fft() / 18 - 0.015
+
+  const mask =
+    shape(2, 0.25, 0)
+      .rotate(rotA)
+      .mult(shape(2, innerSize, 0.01).rotate(rotA), 1)
+
+  return osc(3, 0, () => fft() * 5)
+    .rotate(rotA)
+    .mult(mask, 1)
+    .modulate(osc(60, 0).rotate(rotM), () => fft() / 5)
+    .scrollX(bin / BINS, 0.05)
+    .rotate(rotB)
+    .scale(1.4)
+}
+
+Array.from({ length: BINS }, (_, bin) => makeLayer(bin))
+  .reduce((acc, layer) => acc.add(layer))
+
+//MODULATE OPTIONS
+  //.modulate(src(o0),[0, 5].fast(2).smooth(1))
+  //.rotate( () => Math.sin(time), () => Math.sin(time * 0.0002))  
+  //.invert()
+
+//COLOR
+  //.saturate(0)
+  //.color(1, 0, 1, 1)
+  //.colorama([0, 0.5].fast(2).smooth(1))
+  //.colorama( () => Math.sin(time * 0.7)).brightness(0.2)
+  .out(o0)
+
+//Video Layer Grid
+s0.initVideo("https://files.catbox.moe/umzxob.mp4") //Grid
+s1.initVideo("https://files.catbox.moe/5r7542.mp4") //Torus
+
+src(o0)
+  .layer(src(s0).saturate(0).contrast(2).mask(shape(4, 0.6, 0.3)))
+  //.layer(src(s1).scale(0.4).scrollY(0.08).mask(shape(4, 0.3, 0.1).scrollY(0.07)))
+
+//Modulation Options
+  //.modulate(src(o0),[0, 5].fast(2).smooth(1)) //modulate lines
+  //.modulate(src(o1),[0, 5].fast(2).smooth(1)).contrast(1.2) //modulate full
+  //.diff(src(o1).scale(1.01).rotate(0.005))      // subtle ghost feedback
+
+.out(o1)
+render(o0)
+hush()
+  

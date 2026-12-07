@@ -1,0 +1,28 @@
+A=()=>height/width
+src(o0)
+.modulate(noise(500,.1).scale(1,A).mult(noise(.875,.125).invert().mult(noise(.5,.05)).pixelate(7,7).thresh(.75).scale(1,A)),.005)
+.modulate(noise(3.875,.25).brightness(-.5).mult(noise(1.25,.125)).pixelate(7,7).scale(1,A).color(1,0),.01)
+.modulate(noise(3.875,-.25).brightness(-.5).mult(noise(1.25,-.125)).pixelate(7,7).scale(1,A).color(0,1),.01)
+//layer de noise
+.layer(noise(22.5,-.75).thresh(.125).pixelate(64*2,2*64).repeat(7,7)
+.mask(noise(32,-.01).pixelate(7,7).thresh(.75,0)).scale(1,A)
+.modulate(noise(5,.25/5).mult(noise(.1,.1)).pixelate(7,1).rotate(Math.PI/2).thresh(.5,.25).color(1,0),.25))
+//layer de cuadraditos
+.layer(
+osc(100,.025).rotate(Math.PI/4).kaleid().thresh(.75).repeat(7,7)
+.mask(noise(12,.0666).pixelate(7,7).thresh(.75,0)).scale(1,A)
+.modulate(noise(3,.25/5).mult(noise(.1,.1)).pixelate(7,1).rotate(Math.PI/2).thresh(.5,.25).color(1,0),.25))
+//layer de gradients
+.layer(osc(2,0,.775).contrast(1-.25).hue(.025).color(1,1,1.25).saturate(1.3).repeat(7,1)
+.mask(noise(6,.1275).pixelate(7,7).thresh(.75,0)).scale(1,A)
+.modulate(noise(3,-.25/5).mult(noise(.1,.1)).pixelate(7,1).rotate(Math.PI/2).thresh(.5,.25).color(1,0),.25))
+//layer de linea osc
+.layer(shape(2,.025).modulate(osc(6*7,.1).invert().brightness(-.5),.9875).repeat(1,7)
+.mask(noise(3,.1).pixelate(7,7).thresh(.75,0)).scale(1,A)
+.modulate(noise(5,-.25/5).mult(noise(.1,.1)).pixelate(7,1).rotate(Math.PI/2).thresh(.5,.25).color(1,0),.25))
+.out()
+solid()
+.layer(src(o0))
+.color(1,1,1)
+.out(o1)
+render(o1)

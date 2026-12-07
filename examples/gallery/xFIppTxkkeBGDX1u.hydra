@@ -1,0 +1,4 @@
+
+   s0.initVideo("ruta/al/video/yamal.mp4").loop()
+
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

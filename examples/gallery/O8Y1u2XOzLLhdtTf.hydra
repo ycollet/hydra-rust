@@ -1,0 +1,36 @@
+s=()=>osc(3,0.1,2)
+.modulate(shape(4,0,0.3).sub(gradient()),1).mask(shape(4,0.3,0))
+  .modulateRotate(
+  osc(1.5,1).modulate(osc(1,1),.5)
+  .thresh(0.5,0.2).brightness(-.5).pixelate(1),Math.PI/2,-Math.PI/4)
+  .modulate(osc(3,1).thresh(0.5,0.2).color(1,0).pixelate(1),0.15)
+  .modulate(osc(1.5,1).thresh(0.5,0.2).color(1,0).pixelate(1),-0.15)
+  .modulate(
+  osc(1.6,1).modulate(osc(1,1),.5).thresh(0.5,0.2).brightness(-.5).color(0,1)
+  .pixelate(1),0.3)
+  .modulateScale(osc(10).pixelate(8),1)
+  
+
+t=0
+update=()=>t++
+src(o0).blend(
+  src(o2).hue(0.1).modulate(
+    src(o2).brightness(-.5).color(1,1),-0.02)
+  ,[1,0].fast(1/2)).layer(
+s().mask(shape(4,1,0).mult(noise(10,0.1).pixelate(16,16).thresh(-0.7,0)))
+  .scale(.25).scroll(3/8,3/8)
+  .scroll(()=>-(t%4)/4,()=>Math.floor(t/4)*-.25)).out()
+
+src(o1).layer(src(o0).mask(shape(4,1,0).scale(.25).scroll(3/8,3/8)
+  .scroll(()=>-(t%4)/4,()=>Math.floor(t/4)*-.25))).out(o1)
+
+src(o2).layer(src(o1).mask(shape(4,1,0).scale(.25).scroll(3/8,3/8)
+  .scroll(()=>-(t%4)/4,()=>Math.floor(t/4)*-.25))).out(o2)
+
+solid().layer(src(o2).mask(shape(4,1,0).scale(.25).scroll(3/8,3/8)
+  .scroll(()=>-(t%4)/4,()=>Math.floor(t/4)*-.25)).scroll(-3/8,-3/8)
+  .scroll(()=>(t%4)/4,()=>Math.floor(t/4)*.25)
+  .scale(4).luma(0.1,0)
+).out(o3)
+
+render(o3)

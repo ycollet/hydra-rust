@@ -1,0 +1,1 @@
+solid("(1.-length(st-vec2(.5))*2.)","(1.-length(st-vec2(.5))*5.)","(1.-length(st-vec2(.5))*8.)").repeat(6,6).rotate(0,1).add(solid("sin(st.x*10.+time)",0,"sin(st.x*20.+time*2.)")).modulateScale(noise(8,.4,4),0).out()

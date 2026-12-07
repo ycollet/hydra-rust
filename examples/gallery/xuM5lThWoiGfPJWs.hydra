@@ -1,0 +1,20 @@
+// song setup · click = play · Esc = pause
+await loadScript("https://cdn.jsdelivr.net/gh/Saralunarm1/Hydra@main/audio-setup.js")
+loadSong("https://raw.githubusercontent.com/Saralunarm1/Hydra/main/My%20Song.mp3")
+
+// space switch (only for this): Ctrl+Shift+H, then Space turns the sound off / on
+await loadScript("https://cdn.jsdelivr.net/gh/Saralunarm1/Hydra@main/keys-setup.js")
+listen = () => on.Space ? 0 : 1
+
+// microphone: your voice, separate from the song
+a.setCutoff(4)    // higher if the microphone also hears the song from the speakers
+a.setSmooth(0.6)
+voice = () => a.fft[1]
+
+// the song moves the image, your voice bends it
+osc(30, 0.05, 1.2)
+  .kaleid(4)
+  .scale(() => 1 + bass() * 0.2 * listen())                   // song: the kick zooms
+  .color(() => 0.6 + highs() * 0.4 * listen(), 0.5, 0.9)     // song: the hi-hats warm it
+  .modulate(noise(3, 0.1), () => voice() * 0.4 * listen())    // voice: talk or sing to bend it
+  .out()

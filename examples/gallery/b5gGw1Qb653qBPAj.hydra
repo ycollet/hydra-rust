@@ -1,0 +1,2 @@
+s0.initCam()
+src(s0).colorama(90).modulate(noise(7,2.1)).out()

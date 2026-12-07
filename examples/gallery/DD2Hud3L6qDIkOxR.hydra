@@ -1,0 +1,67 @@
+//dryn't
+//Eme
+
+var escala1 = 2;
+var escala2 = 5;
+var escala3 = 4;
+var escala4 = 7;
+
+shape(30, 0.05, 0.1)
+  .color(10)
+  .scale(
+    [escala1, Math.random()].smooth().fast(10)
+  )
+  .diff(
+    shape(30, 0.05, 0.1)
+      .scrollX(0.08)
+      .scrollY(-0.1)
+      .scale(
+        [escala2, Math.random()].smooth().fast(1)
+      )
+      .add(
+        shape(30, 0.05, 0.1)
+          .scrollX(-0.08)
+          .scrollY(-0.1)
+          .scale(
+            [escala3, Math.random()]
+              .smooth()
+              .fast(5)
+          )
+          .add(
+            shape(30, 0.05, 0.1)
+              .scrollY(-0.2)
+              .scale(
+                [escala4, Math.random()]
+                  .smooth()
+                  .fast(15)
+              )
+          )
+      )
+  )
+  .scale(
+    [0.3, Math.random() * 0.5 + 0.1].smooth()
+  )
+  .scrollY(0.4)
+  .rotate([Math.PI / 2, Math.random()].smooth())
+  .modulate(src(o0).rotate(0.1))
+  .modulateRepeat(shape(3).kaleid())
+  .rotate([Math.PI / 2, Math.random()].smooth())
+  .layer(
+    src(o0)
+      .luma([-1, 1].smooth().fast(2))
+      .scrollX(
+        [
+          -0.01,
+          Math.random() * 0.02,
+          0.015,
+        ].smooth()
+      )
+      .scrollY(
+        [
+          0.01,
+          Math.random() * 0.02,
+          -0.015,
+        ].smooth()
+      )
+  )
+  .out();

@@ -1,0 +1,2 @@
+await loadScript("https://nodegl.glitch.me/function-list.js");
+pad(10,o0,4,0,1,1.1).diff(osc(1,2,glslAxis("x")).diff(gradient(glslAxis("y"))).diff(solid(glslAxis("x+y"),glslAxis("x-y"),glslAxis("y-x"))).hue(glslAxis("x*y"),glslAxis("x/y"),glslAxis("y/x")).scale([0,1/4].ease(easeInOut(3)))).invert().out()

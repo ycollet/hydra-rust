@@ -1,0 +1,13 @@
+osc(20, 0.01, 7)
+	
+	.color(10.893, 1.1, 10)
+	.modulateRotate(osc(1))
+	.mult(
+  		osc(1,1,20)
+  		.modulateRotate(osc(13))
+  )
+	.mult(
+  		osc(0.1,1,200)
+  		.modulateRotate(osc(1))
+  )
+	.out(o0);

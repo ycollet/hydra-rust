@@ -1,0 +1,31 @@
+const strudel = await import('https://cdn.skypack.dev/@strudel.cycles/core');
+const webaudio = await import('https://cdn.skypack.dev/@strudel.cycles/webaudio');
+const mini = await import('https://cdn.skypack.dev/@strudel.cycles/mini');
+const { evalScope, controls } = strudel;
+const { registerSynthSounds, initAudioOnFirstClick, webaudioScheduler } = webaudio;
+const { miniAllStrings } = mini;
+const { src, shape, speed, ...otherControls } = strudel.controls;
+initAudioOnFirstClick();
+miniAllStrings();
+console.log(Object.keys(otherControls))
+const loadModules = evalScope(
+    evalScope,
+    otherControls, 
+    strudel,
+    mini,
+    webaudio,  
+    import('https://cdn.skypack.dev/@strudel.cycles/tonal'),
+  )
+await Promise.all([loadModules, registerSynthSounds()]);
+const scheduler = webaudioScheduler();
+Pattern.prototype.play = function () {
+  scheduler?.setPattern(this, true);
+};
+shush = () => scheduler?.stop();
+console.log('Strudel loaded!')
+ 
+osc(10).out()
+ 
+shush()
+ 
+// note('<c a f e>(3,8)').play()

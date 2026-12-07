@@ -1,0 +1,2 @@
+shape(100).rotate(45,77).color(0,0,0.5).
+add(noise(50,2).kaleid(4)).out()

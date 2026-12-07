@@ -1,0 +1,13 @@
+(async() => {
+    // ee_3 //LINES
+// e_e // @eerie_ear
+//
+//based on
+//@naoto_hieda
+//https://naotohieda.com/blog/hydra-book/
+//
+n = 20000000000
+a = () => shape(400,0.25,0.009).rotate(()=>time/-4000).repeat(n,n)
+a().add(a().scrollX(0.5/n).scrollY(-1/n),1).modulate(o1,10.1).modulate(src(o1).color(1000,10).add(solid(-140,-14)).rotate(()=>time/40),0.005).add(src(o1).scrollY(0.012,0.02),5.5).out(o1)
+src(o1).colorama(4).posterize(100).saturate(0.01).contrast(60000).mult(solid(),0.0015).out(o0)
+})().catch(err=>log(err.message,"log-error"))

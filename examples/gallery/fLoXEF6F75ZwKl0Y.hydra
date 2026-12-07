@@ -1,0 +1,6 @@
+//@HirotoshiUchida 
+osc().luma().kaleid(4).rotate(1.57/2).add(src(o1).colorama()).blend(src(o2).thresh()).diff(src(o3).luma()).out()
+shape(4,.3,.7).colorama(2).luma().scroll(()=>(time/10),()=>(time/10)).mult(src(o2).thresh()).modulate(src(o3).colorama()).modulateScale(src(o0).luma()).out(o1)
+noise().thresh().modulateRepeatX(src(o3).luma()).modulateScrollY(src(o0).colorama()).modulateRepeatX(src(o1).thresh()).out(o2)
+voronoi().layer(src(o0).thresh().sub(src(o1).colorama()).mask(src(o2)).luma()).out(o3)
+render()

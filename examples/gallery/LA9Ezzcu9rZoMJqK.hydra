@@ -1,0 +1,18 @@
+//Ángel Jara
+if (s0.src == null) s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/5/52/Man_With_A_Movie_Camera_%28Dziga_Vertov%2C_1929%29.webm")
+
+
+
+s0.src.currentTime = (s0.src.duration / 25) * 16
+//s0.src.pause()
+//s0.src.play()
+
+src(s0)
+	.modulate(noise(), [0.05, 1, 0, 0.05].smooth())
+	.kaleid([1, 1, 1, 3, 1, 4, 2, 3, 1].smooth())
+	.colorama([0, 0.5, 1, 0.5, 1, 1.5, 0.5, 0].smooth(), [1, 0.5, 0, 0.5, 1].smooth())
+	.out()
+
+speed = .00015
+
+//hush()

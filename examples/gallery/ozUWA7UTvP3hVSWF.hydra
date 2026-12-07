@@ -1,0 +1,28 @@
+
+// Listen for OSC messages from Processing
+osc = new OSC({ port: 57120 })
+
+let omenForce = 0
+let omenAngle = 0
+let volatility = 0
+
+osc.on('/ghost', (data) => {
+  omenForce = data[0]
+  omenAngle = data[1]
+  volatility = data[2]
+})
+
+// Spectral ghost: improved aura
+ghost =
+  shape(4, 0.3)
+    .rotate(omenAngle * 0.01)
+    .scale(1 + volatility * 0.8)
+    .color(1 - volatility, volatility, 0.4)
+    .modulate(noise(omenForce * 0.01))
+    .modulateRotate(osc(5, 0.1, volatility * 0.5), volatility)
+    .modulateScale(noise(omenForce * 0.005), volatility * 0.3)
+
+// Add feedback aura
+ghost
+  .blend(src(o0).scale(1.01), 0.3)
+  .out()

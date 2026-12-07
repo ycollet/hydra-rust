@@ -1,0 +1,5 @@
+(async() => {
+// Velvet Geometry
+// by Daniel Ariño
+
+ gradient(0.5).kaleid(9).add(shape(9,0.2,1).color(0.5,0,0)).add(shape(9,0.01,1).color(1,1,1)).kaleid(9).kaleid(9).kaleid(3).kaleid(9).kaleid(3).kaleid(9).out()})()

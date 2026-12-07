@@ -1,0 +1,5 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Flor de Fuego
+//https://flordefuego.github.io/
+osc(70,0.01,2).modulate(noise(7,0.03))
+.out()

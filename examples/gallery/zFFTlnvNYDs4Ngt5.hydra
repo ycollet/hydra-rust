@@ -1,0 +1,8 @@
+(async() => {
+    s0.initImage('https://pbs.twimg.com/media/FOMW8LeXMAQa80_?format=jpg&name=large')
+
+src(s0)
+	.layer(src(o0))
+        .modulate(voronoi(15,15),-0.01)
+	.out(o0);
+})().catch(err=>log(err.message,"log-error"))

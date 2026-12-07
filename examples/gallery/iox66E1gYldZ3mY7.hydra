@@ -1,0 +1,4 @@
+a.setSmooth(0.98)
+solid(0.18,0.17,0.16)
+.sub(shape(4,0.81,0).color(1,1,1).mask(noise(()=>a.fft[1]*2+9,()=>a.fft[2]/40+0.05).scroll(()=>a.fft[0]/40,()=>a.fft[2]/40).rotate(()=>a.fft[3]).pixelate(11,11).thresh(0.1)))
+.out(o0)

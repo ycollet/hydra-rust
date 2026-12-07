@@ -1,0 +1,116 @@
+//by @cy2:cyWave3kFCS
+setFunction({
+    name: 'cMoeiralWrap',
+    type: 'coord',
+    inputs: [
+      { name: 'spirals', type: 'float', default: 1 },
+      { name: 'speed', type: 'float', default: 0.5 }
+    ],
+    glsl: `
+    vec2 p=(_st-0.5)+vec2(0.2,0);
+   p+=sin(p.yx*50.0)*0.01;
+  p=(p/dot(p,p))-vec2(2,0);  p=vec2(log(length(p))*spirals*0.35+atan(p.x,p.y)*0.16,atan(p.x,p.y)*0.16*spirals*2.0)+fract(time*speed*0.4);
+   return vec2(p*0.5+sin(p.yx*13.0*2.0)*0.03);
+    `
+})
+setFunction({
+    name: 'pCrossCap',
+    type: 'src',
+    inputs: [
+      {type: 'float', name: 'freq', default: 1.0},
+      {
+        type: 'float',
+        name: 'aa',
+        default: 1.0,
+      },
+      
+      
+  
+    ],
+    glsl: `
+        _st = _st * 2.0 - 1.0;
+        float u = (_st.x*2.0*3.14);
+        float v = (_st.y*2.0*3.14);
+        float r = (aa * aa) * (sin(u) * sin(2.0 * v) / 2.0);
+        r = fract(r-freq*time);
+        float g = (aa * aa) * (sin(2.0 * u) * cos(v) * cos(v));
+        g = fract(g-freq*time);
+        float b = (aa * aa) * (cos(2.0 * u) * cos(v) * cos(v));
+        b = fract(b + freq*time);
+        return vec4(r, g, b, 1.0);
+      `,
+  })
+setFunction({
+  name: 'fColor',
+  type: 'color',
+  inputs: [
+    {
+      type: 'float',
+      name: 'r',
+      default: 1,
+    },
+{
+      type: 'float',
+      name: 'g',
+      default: 1,
+    },
+{
+      type: 'float',
+      name: 'b',
+      default: 1,
+    },
+{
+      type: 'float',
+      name: 'a',
+      default: 1,
+    }
+  ],
+  glsl:
+`   vec4 c = vec4(r, g, b, a);
+   vec4 pos = step(0.0, c); // detect whether negative
+   // if > 0, return r * _c0
+   // if < 0 return (1.0-r) * _c0
+   return vec4(mix((1.0-_c0)*abs(c), c*_c0, pos));`
+})
+setFunction({
+  name: 'fHue',
+  type: 'color',
+  inputs: [
+    {
+      type: 'float',
+      name: 'hues',
+      default: 0.4,
+    }
+  ],
+  glsl:
+`   vec3 c = _rgbToHsv(_c0.rgb);
+   c.r += hues;
+   //  c.r = fract(c.r);
+   return vec4(_hsvToRgb(c), _c0.a);`
+})
+pCrossCap().repeat(1,1).cMoeiralWrap(1,1).fColor(-1,0.5,-1).fHue("time*0.3").fColor(-1).fHue("time*-0.2").out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

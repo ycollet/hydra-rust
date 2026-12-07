@@ -1,0 +1,10 @@
+
+
+shape(20.0,-0.5,1.5)
+.scale(0.5,0.5)
+.colorama([0.5,2].smooth(1),0.3,0)
+.repeat(2,2)
+.modulateScale(osc(3,0.5),-0.6)
+.diff(o0,0.5)
+.scale(-0.9)
+.out()

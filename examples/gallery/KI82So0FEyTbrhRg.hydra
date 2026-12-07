@@ -1,0 +1,10 @@
+solid(.95,.4,.2)
+.layer(noise(1).blend(gradient(1)))
+.layer(shape(100).luma().scale(1.9,.6).mult(osc(10,.1,1)))
+.blend(o0).blend(o0).blend(o0).blend(o0).blend(o0)
+.modulatePixelate(o0,80,64).color(1.001,1.021,1.444)
+.blend(noise(1000,1),.0089)
+  .out(o0)
+
+
+setResolution(1280,800)

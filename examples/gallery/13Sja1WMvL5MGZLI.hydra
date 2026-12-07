@@ -1,0 +1,10 @@
+noise(0.1)
+	.
+color(2, 2, -2, 5)
+	.
+colorama()
+	.
+color(2, 5, 83)
+	.
+colorama()
+	.out()

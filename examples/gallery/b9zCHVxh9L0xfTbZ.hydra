@@ -1,0 +1,45 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+a.show() //
+a.setBins(6) // set number of frequency bands
+
+s0.initImage("https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Claude_Monet_-_The_Water_Lilies_-_The_Clouds_-_Google_Art_Project.jpg/3840px-Claude_Monet_-_The_Water_Lilies_-_The_Clouds_-_Google_Art_Project.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail")
+
+// --- adaptive beat detection ---
+hits = 0
+lastHit = -10
+armed = true
+avg = 0
+detect = (x, ratio = 1.3, cooldown = 0.05, floor = 1) => {
+	avg = avg * 0.98 + x * 0.02 // slow running average of the bass
+	if (armed && x > avg * ratio && x > floor && time - lastHit > cooldown) {
+		hits++
+		lastHit = time
+		armed = false
+	}
+	if (x < avg) armed = true // re-arm once it falls back to normal
+}
+
+// pulse: jumps out on the beat, eases back to rest
+pulse = (speed = 8) => Math.exp(-(time - lastHit) * speed)
+
+// white band: thin at rest, swells on each beat
+band = shape(2, () => {
+	detect(a.bins[2]);
+	return 0.05 + pulse() * 0.4
+}, 0.05)
+
+//osc(15, 0.1, 0.5) // normal, steady osc
+src(s0)
+	.scale(0.5, 2, 1)
+	.modulate(noise(0.5))
+	.scrollX(() => time * 0.2 + mouse.x * -0.001)
+	.colorama(0.1)
+//	.add(band, 0.6) // blend the band on top
+	.out(o1)
+
+src(o1)
+//	.kaleid(4)
+	.modulateKaleid(shape(4, 0.1, 0.7))
+	.rotate(() => time * 0.3)
+	.modulate(noise(1))
+	.out()

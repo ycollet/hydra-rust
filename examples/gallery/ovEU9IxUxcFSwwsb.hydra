@@ -1,0 +1,14 @@
+
+
+s0.initCam() // initialize a webcam in source buffer s0
+src(s0)//.pixelate(0.1,0.1,0.1)
+.mult(osc(300,0.1,10),0.9)
+.mult(voronoi(60,1),0.2)
+.mult(shape(4,0.55,0.3))
+//.kaleid(1,2,2)
+.modulate(osc(20,0.1,0),0.1)
+  //.modulateScrollX(osc(10),0.5,0.25)
+  .scale(0.9)
+
+//.rotate(1,0.1)
+  .out() // render the webcam to a kaleidoscope

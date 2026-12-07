@@ -1,0 +1,22 @@
+//www.twoforlarry.com
+osc(3,.0625,1.4)
+  .modulate(voronoi(1.5,.5,1),2)
+  .repeat(2,2,0,0)
+  .kaleid(2.001)
+  .scroll(0,0,.125,.125)
+  .kaleid(16)
+  .scroll(.5,.5,0,0)
+  .modulate(shape(2,.01,.8)
+       .rotate(1.571)
+       .repeat([16,64].smooth().fast(.0312),1,0,0)
+       .scroll(0,0,.0312,0)
+       .kaleid(8)
+       .scroll(.5,.5,0,0)
+       ,.5)
+  .layer(solid([.125,.8].smooth().fast(.125),
+               [.0156,.8].smooth().fast(.125),
+               [1,0].smooth().fast(.125),
+               [.25,.375].smooth().fast(.25)))
+  .scroll(0,0,.0625,.0312)
+  .rotate(0,.0156)
+  .out(o0)

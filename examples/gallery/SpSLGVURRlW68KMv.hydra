@@ -1,0 +1,27 @@
+s=()=>osc(4,0,2)
+.modulate(
+  osc(10,0.03,0).modulate(
+    noise(3,0.1),0.2).sub(gradient()),1)//.mult(shape(99,0.1,0.9))
+
+d=0.001
+solid(1,1,1).diff(
+  src(o0).modulate(
+    s().hue(.2).brightness(-.5)
+    .layer(
+      osc(6,0,1.5).brightness(-.5).modulate(
+    noise(3,0.1).sub(gradient()),1)
+    .color(5,5,5).mask(shape(99,0.5,0.3).invert()))
+  ,0.008))
+.mult(src(o0).scroll(0.00,d)
+.add(src(o0).scroll(0.00,-d))
+.add(src(o0).scroll(d,0.00))
+.add(src(o0).scroll(-d,0.00))
+.color(.5,.5,.5).add(src(o0))
+.color(1/3,1/3,1/3).contrast(2)
+,.7)
+.add(shape(4,0.1).repeat(30,30),()=>time<3?.5:0)
+.out()
+
+src(o0).mult(s()).blend(o3,0.9).out(o3)
+
+render(o3)

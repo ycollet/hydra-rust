@@ -1,0 +1,57 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Trying to get closer to fractal, LSD-inspired patterns
+// by Ritchse
+// Instagram: @ritchse
+
+// Start with a base oscillator for deep layers and patterns
+osc(60, -0.015, 0.3) // Base oscillator
+	.diff(osc(60, 0.08).rotate(Math.PI / 2)) // Creating fractal differentiation
+	.modulateScale(noise(3.5, 0.25).modulateScale(osc(15).rotate(() => Math.sin(time / 2))), 0.6) // Complex fractal modulation
+	.color(1, 0.5, 0.4) // Acidic color tones
+	.contrast(1.4) // High contrast for sharp edges
+	.add(src(o0).modulate(o0, 0.04), 0.6) // Layering and feedback modulation for complexity
+	.invert() // Inverting colors for trippy, otherworldly effects
+	.brightness(0.1) // Keeping it dark, mysterious
+	.contrast(1.2) // Adding more contrast for hard-edged, bold patterns
+	.modulateScale(osc(2), -0.2) // Oscillating, shifting scaling
+
+// Add a second fractal layer with noise modulation for extra depth
+	.add(
+		osc(40, 0.1, 2)
+			.kaleid(6) // Increase symmetry for complex reflections
+			.modulate(noise(4, 0.3), 0.2) // Adding dynamic feedback with noise
+			.color(0.9, 0.3, 0.2) // A deep, acidic red for intensity
+			.scale(1.05) // Slight scaling to expand the fractals
+			.rotate(Math.cos(time * 0.5) * 1.5) // Slow rotation for added flow
+			.posterize(10, 0.3) // Add posterize effect for sharp, edgy contrasts
+		, 0.6
+	)
+
+// Layer 3 for expanding, trip-enhanced visuals with fractal depth
+	.add(
+		osc(20, 0.05, 3)
+			.kaleid(10) // Fractal symmetry layers for visual complexity
+			.modulate(noise(2, 0.5), 0.4) // Complex noise patterns for a psychedelic trip
+			.color(0.4, 0.8, 1) // Soft, glowing blues for a surreal effect
+			.scale(1.03) // Expand the fractal over time
+			.rotate(Math.sin(time * 0.6) * 2) // Rotating at varying speed
+			.posterize(10, 0.4) // Fine, crisp edges to make it pop
+		, 0.7
+	)
+
+// Final fractal depth with high-contrast, sharp colors
+	.modulate(
+		src(o0)
+			.scale(1.1)
+			.rotate(Math.cos(time * 0.3) * 2) // Dynamic rotations with time
+			.color(0.1, 0.9, 0.3) // Acidic green for deep visual effects
+		, 0.3
+	)
+
+// High-contrast, final strobe-like effect for intensified visuals
+	.posterize(12, 0.5) // Sharp posterized edges with more intensity
+	.saturate(2) // Amplify the colors for that trippy LSD feel
+	.contrast(1.6) // Boost contrast for a harsher, sharper look
+	.hue(0.2) // Shifting hues to further enhance the visual experience
+
+	.out() // Output final visuals to the screen

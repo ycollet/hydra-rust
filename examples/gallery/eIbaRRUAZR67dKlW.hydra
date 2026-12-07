@@ -1,0 +1,31 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// "egg of the phoenix"
+// Alexandre Rangel
+// www.alexandrerangel.art.br/hydra.html
+
+speed=1.2
+shape(99,.15,.5).color(0,1,2)
+
+.diff( shape(240,.5,0).scrollX(.05*a.fft[0]).rotate( ()=>time/5 ).color(1,0,.75) )
+.diff( shape(99,.4,.002).scrollX(.10).rotate( ()=>time/10 ).color(1,0,.75) )
+.diff( shape(99,.3,.002).scrollX(.15).rotate( ()=>time/15 ).color(1,0,.75) )
+.diff( shape(99,.2,.002).scrollX(.20).rotate( ()=>time/20 ).color(1,0,.75) )
+.diff( shape(99,.1,.002).scrollX(.25).rotate( ()=>time/25+30*Math.sin(time/20) ).color(1,0,.75) )
+
+.modulateScale(
+  shape(240,.5,0).scrollX(.05).rotate( ()=>time/10 )
+  , ()=>(Math.sin(time/3)*.2)+.2 )
+
+.scale(1.6,.6,2 + time/10000)// default
+.modulate(noise(10 + 20*Math.sin(time/30)),()=>a.fft[0])
+.modulate(noise(10 + 10*Math.sin(time/20)),()=>a.fft[1])
+.modulate(noise(10 + 5*Math.sin(time/10)),()=>a.fft[2])
+.modulate(noise(5 + 2.5*Math.sin(time/40)),()=>a.fft[3])
+//.modulate(noise(2 + 1.5*Math.sin(time/50)),()=>a.fft[4])//
+.modulate(noise(1 + 1*Math.sin(time/60)),()=>a.fft[5])
+//.modulate(noise(0 + .5*Math.sin(time/60)),()=>a.fft[6])
+.modulate(noise(0 + .25*Math.sin(time/60)),()=>a.fft[7])
+//.modulate(noise(0 + .125*Math.sin(time/120)),()=>a.fft[8])
+.modulate(noise(0 + .0625*Math.sin(time/180)),()=>a.fft[9])//.color(0.5 + 0.5*Math.sin(time/5), 0, .75)
+ .rotate( ()=>time/20 + 10*Math.sin(time/20))
+.out()

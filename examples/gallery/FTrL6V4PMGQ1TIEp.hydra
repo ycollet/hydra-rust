@@ -1,0 +1,20 @@
+
+//@ferdoropeza
+s0.initVideo("https://media.giphy.com/media/SrKFT1Fg1ZueY/giphy.mp4");
+
+src(o0)
+voronoi(2,5,1)
+.mult(osc(10,0.1,1).saturate(2.55).contrast(1.05).kaleid(200))
+.modulate(s0,0.5)
+.scale(1.01)
+.add(o0,0.8)
+.scrollY(-0.005)
+.scale(0.99)
+.modulate(voronoi(8,1),0.008)
+.luma([0.15,0.25])
+.hue(0.4)
+.out()
+
+
+speed = 1.1
+//@ferdoropeza

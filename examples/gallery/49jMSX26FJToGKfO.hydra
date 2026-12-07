@@ -1,0 +1,12 @@
+
+osc(121,1.04,.8)
+  .rotate(-152.6)
+  .pixelate(180,14)
+  .scale(1,2)
+  .modulate(osc(22,0.01).kaleid(9),1.9)
+  .kaleid(-9)
+  .repeat(90,80)
+  .rotate(9.6)
+  .diff(osc(100.3,.1,20).kaleid(-55))
+  .out(o0)
+

@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+ s0.initImage("https://i.ibb.co/2sZdrfT/Lago-mar-Mike.jpg")
+src(s0)
+	.modulate(s0, 0.01, 0.2)
+    .scale(({time})=>Math.sin(time*1)*0.01+1)
+		
+  .out()

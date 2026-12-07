@@ -1,0 +1,34 @@
+osc(12,.2,1.4).
+rotate(-2).
+modulateScale(o3).
+diff(o2).
+modulateScale(
+	osc(1,.7)
+).
+out(o0)
+
+osc(19,-.3,-25).
+modulateScale(o0).
+diff(o2).
+modulateScale(
+	osc(1,-.57)
+).
+out(o1)
+
+osc(17.5,.27,({time})=>2*Math.sin(time*.5)).
+rotate(1.7).
+modulateScale(o1).
+modulateScale(osc(2,-2).
+             modulateRepeat(
+  src(o3).blend(o3))).
+out(o2)
+
+osc(20,-.73,-1).
+rotate(.5).
+modulateScale(o2).
+modulateScale(osc(3,1).rotate(3)).
+diff(o1).
+out(o3)
+
+render()
+speed=.2

@@ -1,0 +1,34 @@
+// Config del analizador de audio
+a.setBins(5);
+a.setSmooth(0.8);
+a.setScale(3.642);
+a.setCutoff(0.5);
+// Capa de fondo oscura con colores más intensos, pero aún contrastados
+osc(2, 3, 50.562)
+	.modulate(noise(5)
+		.color(8, 0, 0), () => a.fft[1] * 0.5)
+	.modulate(noise(5)
+		.color(0, 0.556, 0), () => a.fft[2] * 0.3)
+	.modulate(noise(5)
+		.color(0, 0, 1.219), () => a.fft[3] * 0.375)
+	.brightness(-0.433)
+	.contrast(1.6)
+	.out(o0);
+// baja el brillo para mantener negro de fondo
+// realza los colores sin perder oscuridad
+// Forma reactiva más grande y nítida
+shape(200, () => a.fft[1] + 0.1, () => a.fft[1] * 4 + 1)
+	.modulate(noise(3)
+		.color(8, 0.2, 0.2), () => a.fft[3] * 2.5)
+	.pixelate(() => a.fft[1] * 90 + 20)
+	.brightness(0.2)
+	.contrast(1.8)
+	.colorama(0.05)
+	.out(o1);
+// Combinación final con feedback sutil
+src(o0)
+	.mult(o1)
+	.blend(o0, 0.184)
+	.out(o2);
+a.show();
+render(o2);

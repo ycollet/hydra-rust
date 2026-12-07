@@ -1,0 +1,5 @@
+(async() => {
+    // by Olivia Jack
+
+osc(20, 0.03, 1.7).kaleid().mult(osc(948, 0.735, 0).rotate(1.58)).blend(o0, 47.92).modulateScale(osc(10, 0),-0.03).scale(982.29, () => (1.05 + 0.1 * Math.sin(3.27*time))).out(o0)
+})().catch(err=>log(err.message,"log-error"))

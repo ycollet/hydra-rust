@@ -1,0 +1,5 @@
+//El Bee via ex zee ex (https://www.youtube.com/watch?v=fVQxY-OUglI)
+
+osc(5,0.1,0.15).diff(shape(4,({time})=>0.51*Math.abs(Math.sin(0.11*time)), 0.2)
+).diff(shape(4,({time})=>0.253*Math.abs(Math.sin(0.37*time)), 0.3)).
+out(o0)

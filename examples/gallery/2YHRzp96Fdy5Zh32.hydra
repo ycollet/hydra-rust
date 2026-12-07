@@ -1,0 +1,6 @@
+osc().out()
+shape(100,0.35,0.25).out(o0)
+osc(5,-0.126,0.514).rotate().out()
+src(o2).modulateHue(o1,4).blend(o0,0.03).out(o2)
+sc(5,-0.126,0.514).rotate(0,.2).repeat().out()
+render()

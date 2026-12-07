@@ -1,0 +1,8 @@
+noise()
+  .pixelate(20, 20)
+  .color(3, 0, 2)
+  .blend(
+    noise(10, 0.1),
+    noise(2, 0.1)
+  )
+  .out(o0)

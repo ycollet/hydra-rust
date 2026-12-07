@@ -1,0 +1,20 @@
+//by Ángel Jara
+ 
+osc(20,0.1)
+.thresh(0.1,0.025)
+.diff(osc(20,0.015)
+.thresh(0.1,0.02).rotate(Math.PI/2))
+.diff(osc(8,0.11)
+.thresh(0.1,0.02).rotate(Math.PI/2))
+.diff(osc(40,0.051)
+.thresh(0.1,0.025))
+.blend(solid(0,0,1).mask(shape(4,[0.5,0.9].smooth())).scrollX(0.1,0.1))
+.blend(solid(0,1,0).mask(shape(4,[0.5,0.9].smooth())).scrollX(0.5).scrollX(0.1,0.2))
+.blend(solid(0,0,1).mask(shape(4,[0.5,0.9].smooth())).scrollX(0.75).scrollX(0.1,-0.1))
+.blend(solid(0,0,1).mask(shape(4,[0.5,0.9].smooth())).scrollY(0.1,0.1))
+.blend(solid(0,1,0).mask(shape(4,[0.5,0.9].smooth())).scrollY(0.5).scrollX(0.1,0.2))
+.blend(solid(0,0,1).mask(shape(4,[0.5,0.9].smooth())).scrollY(0.75).scrollX(0.1,-0.1))
+.colorama([0,1].smooth())
+.out()
+
+speed = 0.001

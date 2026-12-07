@@ -1,0 +1,9 @@
+setFunction({name: 'sphereDisplacement',type: 'combineCoord',
+inputs: [{name: 'radius', type: 'float', default: 4.0},{name: 'rot', type: 'float', default: 0.0}],
+glsl: `vec2 pos = _st-0.5; vec3 rpos = vec3(0.0, 0.0, -10.0); vec3 rdir = normalize(vec3(pos * 3.0, 1.0)); float d = 0.0;
+for(int i = 0; i < 16; ++i){float height = length(_c0);d = length(rpos) - (radius+height);rpos += d * rdir;if (abs(d) < 0.001)break;}
+if(d > 0.5) return vec2(0.5,0.5);
+else return vec2(atan(rpos.z, rpos.x)+rot, atan(length(rpos.xz), rpos.y));`})
+
+solid(1,1,1).mult(noise(77,0.4,3),0.5).out(o2)
+osc(99,0.1,2).modulate(osc(10,0.1).rotate(100)).layer(shape().luma(5).color(0,0,1)).sphereDisplacement(o2, 6.0).out()

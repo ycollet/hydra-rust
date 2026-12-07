@@ -1,0 +1,9 @@
+(async() => {
+    // Con "contrast()" podemos modificar la diferencia entre los colores claros y oscuros en la imágen. Los valores negativos
+// resultan en los colores opuestos. Los más bajos resultan en colores más grises (desaturados).
+shape().color(1, 0, 0).contrast(0.5).out(o0)
+shape().color(1, 0, 0).contrast(-0.7).out(o1)
+shape().color(1, 0, 0).contrast(0.9).out(o2)
+shape().color(1, 0, 0).contrast(0.1).out(o3)
+render()
+})().catch(err=>log(err.message,"log-error"))

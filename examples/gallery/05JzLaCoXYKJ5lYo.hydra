@@ -1,0 +1,31 @@
+// instagr.am/dnlsmm.studio
+
+s0.initImage("https://i.imgur.com/3CNcXoq.jpg")
+
+
+
+
+src(s0).scale(.9,.55,1)
+
+  .mult(shape(4,.895,0).scale(1,.55,1))
+
+
+.modulateScale(src(o0),.2)
+.modulateRotate(src(s0),.5)
+.mult(src(s0),1).invert()
+.modulateScale(gradient())
+
+  .modulate(noise(1))
+
+
+
+.contrast(1.25)
+.brightness(.05)
+
+ .mult(shape(4,.895,.01).scale(1,.55,1))
+
+.diff(src(o0).scrollX(0.001))
+.blend(src(o0))
+
+ 
+  .out()

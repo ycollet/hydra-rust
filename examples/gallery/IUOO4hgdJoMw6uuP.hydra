@@ -1,0 +1,9 @@
+voronoi(2.515, 0.069, 0.97)
+	.kaleid(24.169)
+	.thresh(0.786, 0.09)
+	.modulateKaleid(osc(19.289, 0.714, 0.863), 0.00557)
+	.scale(0.076, 0.35)
+	.modulate(noise(5.755, 0.025))
+	.mult(solid(100.344, 1.933, 0.274))
+	.out(o0);
+

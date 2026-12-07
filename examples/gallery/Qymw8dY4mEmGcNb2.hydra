@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//by @wanjing_lili
+s0.initCam(1)
+src(s0).scale(1,-1).out()
+src(s0).modulate(noise(1)).mult(shape(99,1)).rotate([-1,.1].ease('easeInOutCubic')).thresh(0.5,0.04).scrollX(() => -mouse.x / width).out()
+

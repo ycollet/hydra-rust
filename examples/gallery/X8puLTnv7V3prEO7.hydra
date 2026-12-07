@@ -1,0 +1,34 @@
+osc(60,-0.015,0.3)
+  .diff(
+    osc(59.3,0.11).rotate(Math.PI/2.2) // 微妙に周波数と角度をズラす
+  )
+  .modulateScale(
+    noise(3.5,0.25)
+      .modulateScale(
+        osc(15.2).rotate(() => Math.sin(time/2.3)*1.2), 
+        0.45
+      ), 
+    0.62
+  )
+  .color(
+    () => 0.7 + 0.15*Math.sin(time*0.31),   // RGBを非対称に時間変化
+    () => 0.58 + 0.18*Math.cos(time*0.23),
+    () => 0.63 + 0.12*Math.sin(time*0.17+0.4)
+  )
+  .saturate(0.25)                          
+  .contrast(1.25)
+  .add(
+    src(o0)
+      .modulate(o0, 0.055)
+      .scale(1.012, () => 1+0.01*Math.sin(time*0.7)) // X/Yスケールを非対称
+      .rotate(0.0021)
+      .colorama(0.003),
+    0.5
+  )
+  .invert()
+  .brightness(0.07)
+  .contrast(1.22)
+  //.kaleid(6)  ←シンメトリ消し
+  .posterize(9,0.82)
+  .modulateScale(osc(2.2,0.12).rotate(0.3), -0.25)
+  .out()

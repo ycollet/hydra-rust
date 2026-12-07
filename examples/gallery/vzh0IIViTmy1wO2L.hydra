@@ -1,0 +1,23 @@
+// by Olivia Jack
+// https://ojack.github.io
+
+osc(20, 0.03, 1.4)
+  .rotate(0, 0.1)
+  .mult(osc(36, 0.1)
+  .modulate(osc(15)
+  .rotate(0, -0.1), 1))
+  .color(0.6,1.5,0.9)
+.kaleid (3).kaleid (20)
+.scale (4,0.3)
+.modulateScale (osc(10,-2))
+//.repeat (1)
+.blend(o0,0.9)
+  .out(o0)
+
+shape (8,0.11).modulate(noise (15,0),0.3)
+.rotate (0, 0.8)
+.repeat (13)
+.kaleid (8)
+.out(o1)
+
+render(o0)

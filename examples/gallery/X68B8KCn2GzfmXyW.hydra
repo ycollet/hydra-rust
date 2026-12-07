@@ -1,0 +1,20 @@
+t
+noise(18)
+  .color(50,0,255)
+  .posterize(2)
+  .kaleid(50)
+  .mult(osc(20,5, 2.4).kaleid(50), 0.25)
+  .scale(1.75, 0.65, 0.5)
+  .modulate(noise(0.5))
+	.diff( shape() )
+  .saturate(6)
+  .posterize(4, 0.2)
+	.blend(voronoi(2).contrast())
+.rotate(1)
+.modulate(o0, () => mouse.x * 0.0003)
+.modulate(o0, () => mouse.y * -0.0003)
+.blend(voronoi(1,0.1,5).modulateRotate( voronoi(2) ,5))
+.rotate(20)
+
+  .out();
+

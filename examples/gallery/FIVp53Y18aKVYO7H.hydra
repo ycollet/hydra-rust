@@ -1,0 +1,3 @@
+
+
+osc(12).modulate(voronoi(400),0.4).out()

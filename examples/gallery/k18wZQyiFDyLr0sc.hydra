@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Ángel Jara
+osc([50,10,13,30],0.1,[0.5,0.6,0.8,1,0.8,1.5,2,3])
+.modulate(osc().rotate(Math.PI/2),0.1)
+.kaleid([2,3,4,5,7])
+.pixelate(10,10) 
+.modulate(o0)
+.pixelate(100,100)
+.modulate(o0)
+.blend(o0)
+  .out()
+speed=0.1

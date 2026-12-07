@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// ElBee - Jigger via Rodrigo Velasco
+
+
+voronoi(10,0.1,0.5)
+	.color(1, 0.4, () => (a.fft[0]*1.5))
+	.rotate(0.1, 0.08)
+	.modulateRotate(o1, () => (a.fft[0]*2) + 1)
+	.out(o0)
+
+osc(4)
+	.rotate([-2,2], 0.8)
+	.modulateRotate(o0, () => (a.fft[1]*0.75-2))
+	.out(o1)
+
+a.show ()
+
+a.setCutoff(0.5)
+
+a.setScale(3)

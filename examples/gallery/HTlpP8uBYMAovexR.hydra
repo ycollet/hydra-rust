@@ -1,0 +1,5 @@
+// Mi Primera Animacion en esta pagina
+// Gustavo Ezequiel Qaucoz
+// Animacion 1 "Con Camara"
+s0.initCam()
+src(s0).repeat(6.0, 6.0, 0.0, 0.0).diff(osc(13,0.5,5)).gradient(5).mask(voronoi(),3,0.5).invert([0,1]).out()

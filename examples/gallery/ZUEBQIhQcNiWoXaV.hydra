@@ -1,0 +1,21 @@
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-color.js")
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-softpattern.js")
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-screen.js")
+
+blobs(.1,.2,.001)
+  .color(.1,.1,.1)
+  .shift(.2,.1,.49)
+  .modulate(osc(3,.4,.1).modulate(noise(4,.1,.2).rotate(0,.4)))
+  .diff(src(o0).modulate(noise(9)).scrollY(0,.01))
+  .coldot(osc(.2,1.9,9.1419).rotate(0,.5).hardLight(shape(4).rotate(0,.4).modulateScrollX(osc(-1.4, .2, 1.9),1.2).colorama(9.2).modulate(voronoi())))
+  .blend(o0)
+  .blend(src(o0).modulate(noise(8)),.1)
+  .hue(9)
+  .out(o0)
+
+smoothsun(.2,.21,.5).modulate(osc(9)).sub(o0).out(o1)
+
+src(o1).sub(o0).blend(o2).blend(o2).blend(o2).blend(o2).blend(o2).out(o2)
+render(o2)
+

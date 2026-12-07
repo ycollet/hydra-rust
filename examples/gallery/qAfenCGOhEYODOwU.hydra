@@ -1,0 +1,17 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+s0.initCam() // Inicializa la webcam
+
+// Oscilador que variará con el tiempo
+let oscilador = osc(1, 0.2, time * 0.1).color(0,10,1);
+
+src(s0) // Usa la webcam como fuente
+  .blend(o1, -1) // Mezcla la fuente con la retroalimentación de o1
+  .scale(1.01) // Aplica una ligera escala (zoom)
+  .modulate(oscilador, 0.1) // Modula la imagen con el oscilador
+  .out(o1) // Salida a o1 para retroalimentación
+
+render(o1) // Renderiza la salida o1

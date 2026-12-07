@@ -1,0 +1,7 @@
+osc(18,0.1,[1,2,1].smooth())
+.saturate(1.1)
+  .modulate(o0)
+  .modulateKaleid(shape(6,0.1,1))
+  .blend(o0)
+  .modulateScale(noise(999,100),0.003)
+  .out(o0)

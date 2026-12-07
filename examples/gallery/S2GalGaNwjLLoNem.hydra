@@ -1,0 +1,8 @@
+osc(3,-4,0.4)
+.modulateScale(noise(1,8).modulateScale(osc(13)))
+.color(1.5,0.2,1).contrast(1.7)
+.invert().brightness(0.3, 2).contrast(0.5,2,0.1).color(4,-2,0.1)
+.modulateScale(osc(-0.2,2,1,0.3))
+ .posterize(34).rotate(1,0.2,0.1,0.01)
+ .color(22,-2,0.5).contrast(0.8,0.2,1). brightness(0.1,-1,10)
+	.out()

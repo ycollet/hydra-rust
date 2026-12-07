@@ -1,0 +1,16 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+// idea: thresholded noise + delayed difference ≈ cellular flicker
+let g = () => noise(3.2, 0.03).pixelate(60,60).posterize(3)
+
+src(o0)
+  .diff( g().thresh(0.5) )   // “xor-ish” against new frame
+  .thresh(0.5)
+  .pixelate(60,60)
+  .contrast(3.2)
+  .saturate(0)
+  .out(o0)
+
+render(o0)

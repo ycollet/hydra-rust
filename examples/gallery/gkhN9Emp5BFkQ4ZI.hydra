@@ -1,0 +1,9 @@
+// by OVRSOUL 2022//
+osc(3.846, 0.003, Math.PI)
+	.out(o0) + voronoi(39.787, 0.137, 0.408)
+	.thresh(0.039, 0.029)
+	.color(4.091, 2.021, 1.084)
+	.mask(shape(5.698, 0.006, 0.008))
+	.diff(src(o0)
+		.scale(1.522))
+	.out(o0);

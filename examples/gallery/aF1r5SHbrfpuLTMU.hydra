@@ -1,0 +1,8 @@
+solid(2,.3,5)
+	.mult(  osc(12, 0.08, 3.4)).mask(osc(12.3).scale(.25).saturate().pixelate().kaleid())
+	.diff( voronoi(2.3666).scale(2.12356).mask( noise(13.233)).scale(.3))
+	.diff( gradient(9.333).scale(.333))
+	.rotate()
+	.modulate(o0)
+	.luma()
+	.out(o0)

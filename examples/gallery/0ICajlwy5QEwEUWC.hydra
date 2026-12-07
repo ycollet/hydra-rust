@@ -1,0 +1,28 @@
+// --- file picker (runs once) ---
+if (!window.picker) {
+  window.picker = document.createElement('input')
+  picker.type = 'file'
+  picker.accept = 'video/*'
+  picker.style = 'position:fixed;top:10px;left:10px;z-index:9999;font-size:18px;background:white'
+  document.body.appendChild(picker)
+
+  picker.onchange = () => {
+    const v = document.createElement('video')
+    v.src = URL.createObjectURL(picker.files[0])
+    v.muted = true
+    v.loop = true
+    v.playsInline = true          // keeps iPhone from going fullscreen
+    v.addEventListener('loadeddata', () => {
+      s0.init({ src: v, dynamic: true })
+      v.play()
+      picker.style.display = 'none'
+    })
+  }
+}
+
+// --- your visuals ---
+src(s0)
+  .modulate(osc(4, 0.1).rotate(0.5), 0.15)
+  .saturate(1.5)
+  .blend(src(o0).scale(1.01), 0.7)   // trippy feedback trails
+  .out()

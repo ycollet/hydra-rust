@@ -1,0 +1,63 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// register WebMIDI
+navigator.requestMIDIAccess()
+	.then(onMIDISuccess, onMIDIFailure);
+
+function onMIDISuccess(midiAccess) {
+	console.log(midiAccess);
+	var inputs = midiAccess.inputs;
+	var outputs = midiAccess.outputs;
+	for (var input of midiAccess.inputs.values()) {
+		input.onmidimessage = getMIDIMessage;
+	}
+}
+
+function onMIDIFailure() {
+	console.log('Could not access your MIDI devices.');
+}
+// create an array to hold our cc values and init to a normalized value
+var cc = Array(128)
+	.fill(0.5);
+getMIDIMessage = function(midiMessage) {
+	var arr = midiMessage.data;
+	var index = arr[1];
+	// console.log('Midi received on cc#' + index + ' value:' + arr[2])    // uncomment to monitor incoming Midi
+	// normalize CC values to 0.0 - 1.0
+	var val = (arr[2] + 1) / 128.0;
+	cc[index] = val;
+};
+setResolution(window.innerWidth / 4, window.innerHeight / 4);
+fps = 60;
+A = () => height / width;
+B = height / width;
+src(o0)
+	.modulate(solid()
+		.add(gradient()
+			.brightness(-.5)
+			.pixelate(2, 2)
+			.color(B, 1), [0, .375])
+		.add(gradient()
+			.brightness(-.5)
+			.pixelate(4, 0.51)
+			.color(B, 1), [.375, 0])
+		.mult(solid()
+			.add(noise(.6, -.25)
+				.scale(1, A)
+				.color(1, 0))
+			.add(noise(.8, .25)
+				.scale(1, A)
+				.color(0, 1))), () => (cc[31] - .5) * 2 * -.15)
+	.diff(o0)
+	.layer(shape(4, 1, 0)
+		.luma(.5, 0)
+		.scale(() => cc[23] / 2 + .375, A)
+		.rotate(() => cc[27] * Math.PI * 2)
+		.mask(shape(4, .75, 0)
+			.diff(shape(4, 1, 0.451))
+			.repeat(width / 2.5, height / 2.5)))
+	.diff(o0)
+	.scroll(() => (cc[49] - .5) * .025, () => (cc[53] - .5) * .025)
+	.scale(() => 1.279 + (cc[19] - .5) / 35)
+	.blend(o0, () => cc[57] * .0375)
+	.brightness(() => cc[57] * .0175)
+	.out();

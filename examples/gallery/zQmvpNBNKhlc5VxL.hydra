@@ -1,0 +1,23 @@
+shape(()=>(time)/500).modulate(noise(3))
+  .modulateScrollY(noise(.2)).scrollX(()=>time*.02).scale(.81).luma(.52)
+.rotate(1.55,.2).modulate(noise(()=>Math.sin(time)*0.02+3) .scrollY(()=>time*.2))//.modulate(noise(()=>Math.cos(time)*.02))
+  .add(src(o2).colorama(()=>Math.sin(time)+50*.020),.4)
+.modulateRotate(osc(10))
+.modulateScale(src(o2),.2)
+  .add(o2,.85).saturate(.7)
+.blend(o2,.4)
+.shift(.3,.2,.3)//.invert()
+.add(o2,.2).scrollX(()=>Math.sin(time)*.02,.002)
+  .modulateScrollX(noise(.2))
+.mult(o2,.8).modulateHue(voronoi(2,2))
+.add(o2,.423)
+//.modulateRepeat(noise(2))
+  .out(o2)
+
+render(o2)
+
+
+screencap()
+
+
+speed=.2

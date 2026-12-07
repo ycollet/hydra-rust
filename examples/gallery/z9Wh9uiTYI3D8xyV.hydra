@@ -1,0 +1,11 @@
+
+osc(10,0.1)
+shape(8,0)
+.add(noise(3,4))
+.color (9,1.2,1)
+.rotate(0,59)
+.posterize(3,0.6)
+.scale(2.8)
+//.repeat(3,0.9)
+//.scrollY(4,0.9)
+.out(o0)

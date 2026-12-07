@@ -1,0 +1,13 @@
+osc(7,-0.125).modulate(voronoi(1)).diff(voronoi(1).mult(gradient(-1).luma(0.180)))
+  .luma(0.125)
+  .add(shape(2,0.8)
+       .mult(voronoi(15,2).blend(o0).diff(gradient(1)).modulate(voronoi(1))))
+  .scrollY(-0.1)
+  .scrollX(0.90)
+  .blend(o0)
+  .out()
+
+s0.initCam()
+src(s0).out(o1)
+src(o0).modulate(o1).out(o2)
+render()

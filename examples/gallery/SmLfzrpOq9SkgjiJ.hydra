@@ -1,0 +1,9 @@
+//JYC: Rose II
+
+osc()
+  .blend(noise(4).kaleid(7))
+  .kaleid(7)
+  .blend(noise(4).kaleid(7))
+  .modulate(noise(4).kaleid(7))
+  .add(noise(4).kaleid(7))
+  .out(o0);

@@ -1,0 +1,6 @@
+s0.initCam()
+src(s0)
+.kaleid(8)
+.rotate(45,1)
+.out()
+

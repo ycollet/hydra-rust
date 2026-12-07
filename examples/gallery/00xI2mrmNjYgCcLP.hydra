@@ -1,0 +1,1 @@
+voronoi(48,8,222).rotate(10,100).color(141,120,12).kaleid(20).out()

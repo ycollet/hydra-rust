@@ -1,0 +1,3 @@
+s0.initVideo("https://i.imgur.com/IPyZOLi.mp4")
+
+ src(s0).repeat(3,3).color(50.0,0.80,1.1).rotate(-50.10, 0.1).diff(gradient(-1)).out(o0)

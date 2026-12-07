@@ -1,0 +1,29 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// life and death
+// yumetsuro
+
+// Advice: Tweak parameters of the dynamical system in order to get oscillatin behaviours
+
+// Initialize predator and prey populations
+let prey = 5.0;
+let predator = 2;
+
+// Define model parameters
+const preyGrowthRate = 0.3;
+const predationRate = 0.01;
+const predatorEfficiency = 0.1;
+const predatorDeathRate = 0.3;
+
+// Update function to simulate population changes
+function updatePopulations() {
+  const preyChange = preyGrowthRate * prey - predationRate * prey * predator;
+  const predatorChange = predatorEfficiency * prey * predator - predatorDeathRate * predator;
+  prey += preyChange;
+  predator += predatorChange;
+}
+
+setInterval(updatePopulations, 144);
+
+osc(() => prey * 10, 0.1, () => predator * 2).color(0, 5, 1)
+  .out();
+

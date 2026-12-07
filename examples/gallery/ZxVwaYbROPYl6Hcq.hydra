@@ -1,0 +1,18 @@
+(async() => {
+    // @Rodzianko
+s0.initCam()
+src(s0)
+
+  .color( ({time}) => Math.sin(time))
+
+  .kaleid([10])
+.pixelate(20,200)
+.rotate( ({time}) => time%360, ({time}) => Math.sin(time*0.001)*0.0000005 )
+
+.out()
+
+
+
+
+
+})().catch(err=>log(err.message,"log-error"))

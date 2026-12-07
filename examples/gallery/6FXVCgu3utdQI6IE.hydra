@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+a.show()
+a.setBins(5)
+a.setSmooth(.8) // audio reactivity smoothness from 0 to 1, uses linear interpolation
+a.setScale(8)    // loudness upper limit (maps to 0)
+a.setCutoff(0.4)   // loudness from which to start listening to (maps to 0)
+
+osc(()=>a.fft[1]+100, 0.01, 1.4)
+	.rotate(0, 0.1)
+	.mult(osc( 10, 0.1).modulate(osc(()=>a.fft[0]*0.1+10).rotate(0, 0.1), 1))
+	.color(2.83,0.91,0.39)
+  .out(o0)
+
+
+
+render(o0)

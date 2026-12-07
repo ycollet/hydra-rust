@@ -1,0 +1,89 @@
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-pattern.js")
+
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter// 1. Audio Setup with Auto-Fallback
+a.show()
+a.setBins(3)
+a.setSmooth(0.8)
+
+// 2. Offscreen Canvas (Text Engine)
+window.txtCanvas = document.createElement('canvas')
+window.txtCanvas.width = 1920
+window.txtCanvas.height = 1920
+window.ctx = window.txtCanvas.getContext('2d')
+
+const baseText = "A N T A R A." 
+const diacritics = [
+  '\u0300', '\u0301', '\u0302', '\u0303', '\u0304', '\u0305', '\u0306', '\u0307',
+  '\u0308', '\u0309', '\u030A', '\u030B', '\u030C', '\u030D', '\u030E', '\u030F',
+  '\u0310', '\u0311', '\u0312', '\u0313', '\u0314', '\u0315', '\u0316', '\u0317',
+  '\u0318', '\u0319', '\u031A', '\u031B', '\u031C', '\u031D', '\u031E', '\u031F',
+  '\u0320', '\u0321', '\u0322', '\u0323', '\u0324', '\u0325', '\u0326', '\u0327'
+]
+
+function applyZalgo(text, craziness) {
+  if (craziness <= 0.05) return text
+  let glitched = ""
+  const maxMarks = Math.min(Math.floor(craziness * 8), 10)
+  for (let i = 0; i < text.length; i++) {
+    glitched += text[i]
+    if (text[i] !== " ") {
+      const marks = Math.floor(Math.random() * maxMarks)
+      for (let j = 0; j < marks; j++) {
+        glitched += diacritics[Math.floor(Math.random() * diacritics.length)]
+      }
+    }
+  }
+  return glitched
+}
+
+// Draw the canvas at a stable 25 FPS outside the WebGL loop
+if (window.zalgoInterval) clearInterval(window.zalgoInterval)
+window.zalgoInterval = setInterval(() => {
+  // Use mic if available, otherwise use animated sine oscillation
+  const bass = (a.fft[0] > 0.01) ? a.fft[0] * 1.5 : (Math.sin(time * 3) * 0.5 + 0.5) * 0.4
+  const mid  = (a.fft[1] > 0.01) ? a.fft[1] * 2.0 : (Math.cos(time * 2) * 0.5 + 0.5) * 0.5
+  const high = (a.fft[2] > 0.01) ? a.fft[2] * 2.5 : (Math.sin(time * 5) * 0.5 + 0.5) * 0.6
+
+  window.ctx.fillStyle = '#050505'
+  window.ctx.fillRect(0, 0, 1024, 512)
+
+  const third = Math.floor(baseText.length / 3)
+  const fullText = applyZalgo(baseText.slice(0, third), bass) + 
+                   applyZalgo(baseText.slice(third, third * 2), mid) + 
+                   applyZalgo(baseText.slice(third * 2), high)
+
+  window.ctx.fillStyle = '#ffffff'
+  window.ctx.font = 'bold 120px monospace'
+  window.ctx.textAlign = 'center'
+  window.ctx.textBaseline = 'middle'
+  window.ctx.fillText(fullText, 256, 256)
+}, 40)
+
+// Bind source to Hydra
+s0.init({ src: window.txtCanvas })
+
+// 3. Hydra Shader Chain
+src(s0)
+  // Audio / Time Displace
+  .modulate(
+    osc(15, 0.1).rotate(() => time * 0.1),
+    () => ((a.fft[0] > 0.01) ? a.fft[0] * 0.1 : Math.sin(time * 2) * 0.03)
+  )
+  // Scanline Glitch Modulation
+  .modulatePixelate(
+    noise(8, 0.5),
+    () => 300 - ((a.fft[1] > 0.01) ? a.fft[1] * 200 : Math.sin(time) * 100)
+  )
+  // RGB Chromatic Shift
+  .r()
+  .blend(src(s0).g().scrollX(0.01), 0.5)
+  .blend(src(s0).b().scrollX(-0.01), 0.5)
+  // Phosphor Trails
+  .blend(src(o0).scale(1.005).brightness(-0.01), 0.7)
+  .out(o0)
+
+render(o0)
+

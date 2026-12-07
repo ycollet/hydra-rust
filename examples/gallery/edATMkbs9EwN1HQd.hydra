@@ -1,0 +1,9 @@
+
+osc(6 , 0.1 , 0.3)
+. rotate(2  , 0.3)
+.luma(0.1, 2)
+.add(shape(3, 0.3)
+.mult(voronoi(5,4).blend(o0).diff(gradient(2)).modulate(voronoi())))
+.colorama(0.2)
+.color(0.3, 0, 2)
+.out(o0)

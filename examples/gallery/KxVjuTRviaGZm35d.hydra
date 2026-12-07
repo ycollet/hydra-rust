@@ -1,0 +1,6 @@
+noise(20,0)
+.modulate(noise(2))
+.modulate(osc(10,0.2).kaleid(10).modulate(o0))
+.modulate(o0,0.1)
+.blend(o0)
+.out()

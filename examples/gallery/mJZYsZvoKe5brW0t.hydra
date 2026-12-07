@@ -1,0 +1,19 @@
+
+//Inpirado en el trabajo de @dnlsmm
+//@ferdoropeza
+
+A = window.innerHeight/window.innerWidth
+
+shape(100,0.4)
+.scale(1,A,1)
+.add(o0,0.5)
+.scrollX(()=>(1-(time*0.01%1))*30)
+.add(shape(100,0.2).scale(1,A,1).scroll(1,0.3).scrollX(()=>(1+(time*0.01%1))*10).scrollY(0.01,0.1).repeatX(1))
+.add(shape(100,0.2).scale(1,A,1).scroll(-1,-0.3).scrollX(()=>(1-(time*0.01%1))*10).scrollY(-0.01,-0.1).repeatY(1))
+.add(shape(100,0.1).scale(1,A,1).scrollY(0,0.3).color(1,0,1).repeat(20,20))
+.diff(solid(0,0,1))
+.diff(src(o0).scale(.99))
+.blend(src(o0).scrollX([0,.0000019,.000001,0].ease('sin').fast(.25)),.75)
+.mult(shape(4,.95).repeat(6,6).scale([.5,1,2].fast(.25),A,1))
+.layer(shape(4,.99).diff(shape(4,.98)).luma())
+.out();

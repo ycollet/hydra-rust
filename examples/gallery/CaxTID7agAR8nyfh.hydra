@@ -1,0 +1,37 @@
+// Túnel psicodélico con glitch y pulsos
+noise(3, 0.3)
+  .color(0.3, 0.6, 1)
+  .rotate( ({time}) => time * 0.15 )
+  .modulate(osc(10, 0.2), 0.3)
+  .kaleid(12)
+  .modulateScale(osc(4, 0.1).rotate( ({time}) => time * 0.2 ), 0.4)
+  .posterize(8)
+  .out(o0)
+
+// Capa glitch RGB
+osc(50, 0.03, 0.8)
+  .color(1,0,0)
+  .rotate( ({time}) => Math.sin(time*0.7)*0.3 )
+  .modulate(noise(10, 0.5), 0.3)
+  .add(
+    osc(50, 0.03, 0.8).color(0,1,0).rotate(0.1),
+    0.5
+  )
+  .add(
+    osc(50, 0.03, 0.8).color(0,0.8,1).rotate(-0.1),
+    0.5
+  )
+  .out(o1)
+
+// Combinación estilo rave
+src(o0)
+  .blend(o1, 0.35)
+  .modulate(osc(30, 0.05), 0.1)
+  .saturate(2)
+  .contrast(1.5)
+  .luma(0.45)
+  .out(o2)
+
+render(o2)
+
+

@@ -1,0 +1,9 @@
+
+ 
+ // Crystal gems
+ //paoo_1011
+
+osc(10,0.1,0.2)
+.colorama(50,30)
+.add(voronoi(20,0.8,30))
+.out()

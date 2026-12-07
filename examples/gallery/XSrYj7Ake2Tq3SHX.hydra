@@ -1,0 +1,11 @@
+noise(60, 0.1)
+  .contrast(5)
+  .pixelate(1000, 1)
+  .blend(
+    noise(7, 0.3)
+      .pixelate(1000, 1)
+      .rotate(({ time }) => Math.sin(time / 10))
+      .scale(1.5)
+  )
+  .mult(osc(9, 0.1, 1).blend(osc(3, 0.1, 5)))
+  .out(o0);

@@ -1,0 +1,103 @@
+// === 🖼️ SETUP CANVAS TEXT INPUT ===
+const txtCanvas = document.createElement('canvas')
+txtCanvas.width = window.innerWidth
+txtCanvas.height = window.innerHeight
+const txtCtx = txtCanvas.getContext('2d')
+s1.init({ src: txtCanvas })
+
+// 🎥 SETUP WEBCAM 
+s2.initCam()
+
+// TITLER STATE 
+let vjText = "DAVIA"
+let darkMode = false
+let strobeMode = true
+
+let textStyle = {
+  font: 'bold 180px monospace',
+  color: 'black',
+  bgColor: 'white',
+  align: 'center',
+  x: txtCanvas.width / 2,
+  y: txtCanvas.height / 2
+}
+
+function drawVJText() {
+  txtCtx.fillStyle = textStyle.bgColor
+  txtCtx.fillRect(0, 0, txtCanvas.width, txtCanvas.height)
+
+  txtCtx.fillStyle = textStyle.color
+  txtCtx.font = textStyle.font
+  txtCtx.textAlign = textStyle.align
+  txtCtx.fillText(vjText, textStyle.x, textStyle.y)
+}
+
+// DYNAMIC TEXT CHANGER 
+window.setVJText = (newText) => {
+  vjText = newText
+  drawVJText()
+}
+
+// DARK / LIGHT MODE TOGGLE 
+window.toggleDarkMode = () => {
+  darkMode = !darkMode
+  if (darkMode) {
+    textStyle.bgColor = 'black'
+    textStyle.color = 'white'
+  } else {
+    textStyle.bgColor = 'white'
+    textStyle.color = 'black'
+  }
+  drawVJText()
+}
+
+// STROBE MODE TOGGLE 
+window.toggleStrobe = () => {
+  strobeMode = !strobeMode
+}
+
+// Initial draw
+drawVJText()
+
+//  AUTO-CYCLING TITLES 
+const textPresets = [
+  "DAVIA",
+  "✨ANGEL✨",
+  "FIDDLER",
+  "D1337",
+  "⚠️BASED_DOLL⚠️"
+]
+let titleIndex = 0
+setInterval(() => {
+  setVJText(textPresets[titleIndex % textPresets.length])
+  titleIndex++
+}, 6000)
+
+//  ANALOG VIDEO TEXTURE: VHS-style FX 
+noise(2, 0.1)
+  .scrollY(() => Math.sin(time * 0.5) * 0.005) // slight vertical sync wobble
+  .scrollX(() => Math.sin(time * 4) * 0.02)    // glitch band movement
+  .pixelate(180, 144)
+  .color(.9, 1, 1.1)
+  .contrast(1.5)
+  .modulate(noise(6).rotate(0.2).scale(1.2), 0.05)
+  .blend(noise(3).invert(), 0.05)
+  .luma(0.3)
+  .out(o3)
+
+// FINAL VJ MIX: Webcam + Title + FX 
+src(s2)
+  .contrast(1.3)
+  .saturate(1.2)
+  .colorama(0.05)
+  .blend(
+    src(s1)
+      .scrollX(() => Math.sin(time * 0.2) * 0.01)
+      .scrollY(() => Math.cos(time * 0.3) * 0.01)
+      .scale(() => 1 + Math.sin(time * 2) * 0.05)
+      .modulate(noise(1.7, 0.4), 0.2)
+      .rotate(() => Math.sin(time * 0.5) * 0.02),
+    () => strobeMode ? (Math.sin(time * 10) > 0 ? 1.0 : 0.0) : 1.0
+  )
+  .blend(o3, .05) // analog texture overlay
+  .out(o0)

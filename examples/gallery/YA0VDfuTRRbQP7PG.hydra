@@ -1,0 +1,21 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+//@vaglib > testv2
+
+noise(1,0)
+.mult(voronoi(90,5,3).mask(shape(100)))
+.thresh(1,0)
+.contrast(3)
+.mult (noise(-50000,0.1,5))
+.modulateScale(o0)
+.modulateScale(o0,10)
+
+.modulateScale(noise(3,0.001,50))
+.invert(-10)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.out(o0)
+

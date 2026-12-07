@@ -1,0 +1,13 @@
+// Unique Glitch Oscillator with Voronoi and Cosmic Saturation
+osc(10, 0.1, 2)
+  .color(0.2, 0.6, 0.8) // Cosmic colors
+  .modulate(
+    voronoi(10, 1)
+      .saturate(() => Math.sin(time) * 0.5 + 1) // Dynamic saturation
+      .color(1.5, 0.8, 1)
+      .brightness(0.2)
+      .mult(osc(3, 0.1).rotate(() => Math.sin(time) * 0.2))
+  )
+  .rotate(0.5)
+  .out();
+

@@ -1,0 +1,1 @@
+osc(4).rotate(1,-10).kaleid(-2).contrast(-2).brightness(-1).color(0.9,4,0.9).out()

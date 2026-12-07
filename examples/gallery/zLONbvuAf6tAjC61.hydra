@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(125,0.9,0.3).out(o0)
+shape(3).pixelate(10,20).rotate(10,20).repeat(3.0, 3.0, 0.0, 0.0).out(o1)
+
+noise().colorama(1.6).out(o2)
+gradient().pixelate(1,9).out(o3)
+render()

@@ -1,0 +1,12 @@
+time=.0099
+s0.initImage("https://64.media.tumblr.com/4f5fa29fb90f7c6633960c9066714ecf/57daacdff0f7732b-5d/s1280x1920/210a7c58455993f7ddd42e1d438ecda627bf3b3a.pnj")
+
+voronoi(.39,-7.5,.53)
+.invert(-1.9999993)
+ .modulateKaleid(src(s0),9591) 
+
+.hue(99.19) .contrast (.3)
+  .colorama(9.10,.6,-9.9)
+
+  .out(o0)
+

@@ -1,0 +1,3 @@
+//Shade
+//@HirotoshiUchida
+solid().layer(shape(4).mult(osc(10,1/2,300)).rotate(-1,-1).scrollX(()=>(time)).luma()).layer(shape(4).mult(gradient(1)).rotate(-1,-1).scrollY(()=>(time)).luma()).layer(shape(4).mult(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth())).rotate(1,1).scrollX(()=>(-time)).luma()).layer(shape(4).color([0,1].reverse().smooth(),[0,1].reverse().smooth().fast(1/2),[0,1].reverse().smooth().fast(1/4)).rotate(1,1).scrollY(()=>(-time)).luma()).rotate(-1,-1).add(src(o0).rotate(1,1),[0,1].smooth()).out()

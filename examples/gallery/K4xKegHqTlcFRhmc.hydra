@@ -1,0 +1,5 @@
+osc(500,.01).thresh(.95,1)
+.colorama ( ()=>time/1000 )
+.modulateRotate( osc(2,.05), 2 )
+.modulateScale( osc(4,.25), 3 )
+.out() 

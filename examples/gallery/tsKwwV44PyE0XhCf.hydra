@@ -1,0 +1,5 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// change array speed
+bpm = 120.385;
+osc(13.679, 0.144, [0, 1.5])
+	.out(o0);

@@ -1,0 +1,13 @@
+
+
+
+osc(9,0,0).color(-1,0,0.1).add(noise(9)).modulate(o1).out(o0)
+osc(40.0,3).rotate(0.57).out(o1)
+
+osc(80,70,2)
+  .brightness( () => Math.sin(time) )
+  .out(o1)
+
+shape(2,0.8).kaleid(()=>6+Math.sin(time)*4).out(o1)
+
+

@@ -1,0 +1,27 @@
+bpm = 200
+await import("https://emptyfla.sh/bitfolly/bundle-global.js")
+window.bitfolly = window.bitfolly || new Bitfolly(() => a.fft)
+bitfolly.update("(x&y^t/16)%50")
+s0.init({
+	src: bitfolly.canvas
+})
+
+const c = document.createElement("canvas")
+c.width = window.width;
+c.height = window.height
+const cx = c.getContext("2d")
+cx.font = "bold 80px monospace"
+cx.textAlign = "center"
+cx.textBaseline = "middle"
+cx.fillStyle = "white"
+cx.fillText("قریبی", window.width / 2, window.height / 2)
+s1.init({
+	src: c
+})
+
+
+src(s0)
+	.color(2, 0, 0)
+	.layer(src(s1)
+		.blend(src(s0), [0, 0]))
+	.out()

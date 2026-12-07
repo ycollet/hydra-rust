@@ -1,0 +1,4 @@
+//Circle modulation
+//@HirotoshiUchida
+osc(10,1/4,300).kaleid(360).mask(src(o1).luma()).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).saturate([0,10].smooth()).brightness([-1,0].smooth()).contrast([1,2].smooth()).scale([1/2,1].smooth(),[1/2,1].reverse().smooth()).out()
+shape(360,[0,1].smooth(),[0,1].reverse().smooth()).modulateScale(shape(360,[0,1].reverse().smooth(),[0,1].smooth()).colorama(1).diff(src(o1)).thresh(1/2,1/4)).luma().out(o1)

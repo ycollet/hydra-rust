@@ -1,0 +1,6 @@
+noise()
+	.mult(osc(5,0.25,.7))
+  	.color(r = 255, g = 10, b = 6, a = 0)
+  	.pixelate(10,300)
+	.modulateRotate(osc(1, .5, 1))
+	.out(o0)

@@ -1,0 +1,2 @@
+//@h1r010sh1
+osc(30).mask(shape(2,0,1).repeat(1).rotate(Math.PI/2).scrollX(()=>(time/10)),[0,1].smooth().fast(1/2)).add(src(o0).rotate(Math.PI/2),[0,1].smooth().fast(1/3)).diff(osc(30).kaleid().rotate(Math.PI/4).mult(shape(4)),[0,1].smooth().fast(1/5)).sub(osc(30).kaleid().kaleid(),[0,1].smooth().fast(1/7)).out()

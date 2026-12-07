@@ -1,0 +1,7 @@
+
+
+
+
+// Shihpin Lin        Taipei City   May 5, 2020
+
+osc(4,0.2,0.43).kaleid(7).mult(osc(9,0.1,0.79),6).posterize(7,1).modulate(o0,0.09).out()

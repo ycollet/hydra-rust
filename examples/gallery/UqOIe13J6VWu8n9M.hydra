@@ -1,0 +1,28 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Rodrigo Velasco
+// https://yecto.github.io/
+
+function bezier(t, initial, p1, p2, final) {
+  return (
+    (1 - t) * (1 - t) * (1 - t) * initial +
+    3 * (1 - t) * (1 - t) * t * p1 +
+    3 * (1 - t) * t * t * p2 +
+    t * t * t * final
+  );
+}
+
+var redcycle_freq = 0.14;
+
+var p1 = 0;//line 1 generating osc sync
+var p2 = 2.5;//modScale.osc freq
+var p3 = 10.3;//line 2 generating osc freq
+
+
+
+osc(33.7, p1, 0.1007).color(()=>bezier((Math.sin(time*redcycle_freq)+1)/2, 0, 0.88, 0.13, 1.0), 0, 1).modulateRotate(o1, 0.4).modulateScale(o1,()=>time*0.0001).modulate(osc(p2,0.1,1.5))
+  //.sub(noise(3,0.1).contrast( () => Math.sin(time) * .5 + 0.25 ).thresh(0.5,0.04)) //make splotchy
+  .out(o0)
+
+osc(p3,0.00023).rotate(3.2, 0.8).modulateRotate(o0, () => (time/log10(time))).out(o1)
+
+//render()

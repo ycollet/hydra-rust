@@ -1,0 +1,9 @@
+//Sarx_Roms (Sarahi Aixa)
+
+shape(3)
+  .color(3,0.9,10)
+  .scale(2.5,2,0.5)
+  .mult(noise(3,1,5).colorama(0.2,1,4,2))
+  .blend(shape(8).color(2,3,1).modulateScrollY(voronoi(2,3)))
+  .modulateScale(osc(4,0.6),-0.8)
+  .out()

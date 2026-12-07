@@ -1,0 +1,74 @@
+
+ 
+ // Farlopa
+
+
+pat = () =>
+  solid()
+    .layer(
+      solid().diff(
+        osc((time/16), (time/1000) * 0.3)
+          .color(0,0.6,1) // azul neón
+          .mult(
+            osc((time/8), (time/1006) * 0.3)
+              .rotate(1.57)
+              .color(0,1,0.5) // verde neón
+          )
+          .modulate(shape(106,1,0.05), 0.4)
+          .mult(shape(106,1,0.05))
+          .kaleid(3)
+      )
+    )
+    .modulateScale(
+      osc(4,0.25).color(0,1,0.5),
+      0.25
+    )
+
+solid()
+  .layer(
+    solid(0,0.05,0.1) // fondo más oscuro
+      .mult(
+        pat().diff(
+          src(o0)
+            .scale(0.3)
+            .rotate(() => Math.sin(time)*0.2)
+            .mult(solid(),[0.2,1,0.7,0.8])
+            .kaleid(1.2)
+            .saturate(0.6)
+            .contrast(1.5)
+        )
+      )
+  )
+  .layer(
+    solid(1,1,1)
+      .mask(
+        noise(3,0.1)
+          .invert()
+          .colorama(4)
+          .posterize(6,3)
+          .luma(0.2)
+          .thresh(0.4)
+          .modulateRotate(osc(2,1))
+      )
+      .mult(
+        gradient(1)
+          .kaleid(2)
+          .color(0,1,0.7) // verde brillante
+          .saturate(1.5)
+          .contrast(2)
+          .mult(solid(),0.5)
+      )
+  )
+  .layer(
+    noise(4)
+      .color(0,1,0.3)
+      .pixelate(20,40)
+      .modulate(osc(20),0.7)
+      .diff(osc(3).rotate(1.57))
+      .colorama(5)
+      .contrast(2)
+  )
+  .out(o0)
+
+speed = 0.7
+                                      

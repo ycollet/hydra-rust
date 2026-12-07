@@ -1,0 +1,22 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Subtle motion version — slow breathing visual
+// Based on Mahalia H-R + tuned by Álex
+
+shape(20, 0.1, 0.01)
+  .scale(() => 2.5 + 0.05 * Math.sin(time * 10))  // suave pulsación
+  .repeat(() => 5 + 0.2 * Math.sin(time * 0.05))   // ligera ondulación
+  .modulateRotate(o0, 0.5)                        // rotación casi imperceptible
+  .modulate(noise(2, 0.5))                         // textura viva pero suave
+  .rotate(() => 0.02 * Math.sin(time * 0.03))      // balanceo mínimo
+  .out(o0)
+
+src(o0)
+  .modulate(osc(500, 0.002, 0.1))                  // modulación micro
+  .out(o1)
+
+src(o1)
+  .modulateKaleid(voronoi(2, 0.1, 0.01), () => 1 + 0.2 * Math.sin(time * 0.05))
+  .scale(() => 2 + 0.05 * Math.sin(time * 0.07))   // leve zoom pulsante
+  .out(o2)
+
+render(o2)

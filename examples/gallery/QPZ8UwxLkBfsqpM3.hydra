@@ -1,0 +1,50 @@
+// initialize camera into source s0
+s0.initCam()
+
+// audio reactivity setup
+a.setSmooth(0.4) // lower smoothing = more twitchy/glitchy response to transients
+
+// base camera feed
+src(s0).out(o0)
+
+render(o0)
+
+// GLITCH LAYER 1: noise-driven displacement (datamosh feel)
+// treble/high-mid (a.fft[2], a.fft[3]) drives how "broken up" the image looks
+src(o0)
+  .modulate(
+    noise(() => 3 + a.fft[3] * 20, 0.5),
+    () => 0.02 + a.fft[2] * 0.15
+  )
+  .out(o1)
+
+render(o1)
+
+// GLITCH LAYER 2: pixelation stutter + occasional block glitch
+src(o1)
+  .pixelate(
+    () => 20 + a.fft[1] * 200,  // low-mid drives block size — spikes = chunky pixelation
+    () => 20 + a.fft[1] * 200
+  )
+  .out(o2)
+
+render(o2)
+
+// GLITCH LAYER 3: chromatic aberration, now with glitch-triggered RGB shift
+src(o2)
+  .scale(() => 1 + a.fft[0] * 0.08)
+  .color(1, 0, 0)
+  .add(src(o2).color(0, 1, 0), 1)
+  .add(
+    src(o2)
+      .scale(() => 1 - a.fft[0] * 0.08)
+      .out(o1),
+    1
+  )
+  .modulate(
+    src(o2).scrollX(() => a.fft[3] * 0.05).scrollY(() => a.fft[2] * 0.03),
+    () => a.fft[3] * 0.1
+  )
+  .out(o3)
+
+render(o3)

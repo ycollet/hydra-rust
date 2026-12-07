@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Monochrome Memoar
+// by Kintsugi
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+voronoi(67,1).add(gradient(04,27))
+  .out(24)

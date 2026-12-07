@@ -1,0 +1,4 @@
+
+ 
+ osc(20, 0.7, 0).color(0, 1, 89).rotate(1.50/2).out(o1)
+osc(30, 0.01, 0).color(67, 7.6, 6776).modulate(o1, 0).add(o1,1).modulatePixelate(o1,1,10).out(o0)

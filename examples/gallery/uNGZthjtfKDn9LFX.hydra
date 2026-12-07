@@ -1,0 +1,2 @@
+// by James O'Neill
+osc(1.683).add(noise(10.906, 1.541)).pixelate([100,40,20,70].fast(0.25)).color(0.6, 0.225, 0.384).rotate(10).colorama(1.853).out();

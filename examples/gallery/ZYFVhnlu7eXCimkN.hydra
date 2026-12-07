@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initCam(1);
+
+src(s0)
+  .kaleid(4).pixelate(1,2,3).out()

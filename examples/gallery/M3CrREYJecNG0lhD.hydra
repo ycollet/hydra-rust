@@ -1,0 +1,6 @@
+gradient(1)
+	.luma("st.y", "st.x")
+	.hue("sin(st.x)")
+	.scale(-1)
+	.modulateScale(osc(Math.PI))
+	.out()

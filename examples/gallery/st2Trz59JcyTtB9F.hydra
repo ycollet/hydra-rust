@@ -1,0 +1,3 @@
+// Shihpin Lin
+
+osc(13.517, 0.177).pixelate().rotate(60).modulate(noise(60),0.5).out();

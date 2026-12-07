@@ -1,0 +1,23 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initCam()
+
+a.show()
+
+paco=osc().modulate(noise(),0.6)
+
+
+paco.out()
+
+src(s0).modulate(o0,()=>a.fft[2]).scale(1.8).out()
+
+
+osc(10,0.5,3).colorama(0.7).modulate(o0,0.6).out(o0)
+
+
+noise(20,5).thresh(0.2).out(o1)
+
+
+hush()

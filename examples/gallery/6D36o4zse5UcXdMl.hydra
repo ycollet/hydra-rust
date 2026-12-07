@@ -1,0 +1,4 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+
+osc(7, 0, 0).kaleid().mult(osc(0.5, 0.1, 0.7).rotate(1.1)).blend(o0, 0.4).modulateScale(osc(1000, 7),-0).scale(1, () => (1 + 1.7 * Math.sin(1.9*time))).out(o0)

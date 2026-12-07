@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// @yung.moose
+// adapted from instagram.com/ritchse
+ 
+osc(5,.1,).modulatePixelate(noise(5),2,10).diff(o0)
+  	.modulateScrollY(osc(2.2,0.2, 0.1).modulate(osc().rotate(),.11)).color(0,0.1,1)
+  	.out()

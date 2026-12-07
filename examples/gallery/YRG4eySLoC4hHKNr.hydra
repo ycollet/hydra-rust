@@ -1,0 +1,5 @@
+//s2.initScreen()
+src(s2).scrollX(0,.1)
+  .modulateKaleid(src(s2),2)
+  .out()
+

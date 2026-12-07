@@ -1,0 +1,21 @@
+
+s0.initCam(1)
+
+osc(10, 0.1, 0.4).posterize().luma(()=>a.fft[0]).out(o1)
+
+src(o0)
+  .scale(1.001)
+.layer(
+	src(o1).mask(shape(2, 0.1, .02)).modulatePixelate(src(s0).scale(1.001).luma(.3)).scrollY(0.1,()=>a.fft[0]*20)
+)
+  .modulate(src(o0),0.01)
+.brightness(.009)
+.rotate(()=>time*.00001)
+
+
+
+
+
+
+.out()
+

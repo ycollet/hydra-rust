@@ -1,0 +1,12 @@
+//sh//
+//shhhhh//
+speed= 1.7
+lfo = [ .30, .50, .70,.95,.995,1.012,1.0437, 1,1.267]
+n = 3.14
+t = time
+
+gradient(.2,.9,lfo)
+  .diff(shape(9).color(3,1).scale(.02).scrollX(-.25).scrollY(.25).modulateKaleid(voronoi(42.2,.6,9)).diff(osc(.2,.3,.3).kaleid(.9,.2),-n).pixelate(111,lfo)).add(osc(.0069,.0002,.9).blend(o1,lfo).brightness(-.76).scale(.5).scrollX(.5).scrollY(-.5).contrast(.95)).modulateRepeat(noise(.61,.04),lfo).scrollY(.2,.029).diff(shape(.5,.3,.9),.05).scrollY(.25,).repeatX(-1.5,.3).blend(o1,-3).posterize(2).modulateHue(noise(2.3,.09,lfo).mult(o1,.5).saturate(-1)).brightness(-.076).invert(.81).out(o0)
+shape(4.3).scale(1).repeatY(2,.2).pixelate(14).mult(o0,.3).rotate(lfo,.04).out(o1)
+
+

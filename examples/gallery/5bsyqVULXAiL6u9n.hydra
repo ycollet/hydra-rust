@@ -1,0 +1,10 @@
+(async() => {
+    
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(27,10,09)
+.rotate(27,10,09)
+.kaleid(27,10,09)
+.out()
+
+})().catch(err=>log(err.message,"log-error"))

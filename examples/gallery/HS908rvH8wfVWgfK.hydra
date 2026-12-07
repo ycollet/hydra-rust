@@ -1,0 +1,4 @@
+//@h1r010sh1
+solid().add(o1,[0,1].smooth()).add(o2,[0,1].reverse().smooth()).out()
+osc(15,1/8,[0,300].smooth().fast(1/30)).kaleid().diff(src(o1).scrollX()).out(o1)
+osc(15,1/8,[0,300].smooth().fast(1/30)).kaleid().diff(src(o2).scrollY()).out(o2)

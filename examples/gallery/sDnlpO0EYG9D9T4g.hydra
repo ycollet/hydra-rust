@@ -1,0 +1,25 @@
+//más lluvia
+//por Ritchse
+//instagram.com/ritchse
+voronoi(150,0.1,0.1) // voronoi super chiquito como generador
+    .repeat(2.5) // solo lo hace mas chiquito aún (podría haber usado un numero más grande que 150 pero voronoi() se empieza a ver raro x alguna razón)
+  	.scrollY(0,-.25) // haciendo que baje
+  	.modulate(osc(1),.09) // un toque de aleatoriedad
+  	.thresh(.85) // hace que solo las formas de voronoi más brillantes aparezcan, creando muchos puntitos
+  	.add(o0,.5) // añade un 'eco'
+  	.scrollY(0,.01).modulateScrollY(osc(1)).scrollX(-.05) // más pa' abajo con un toq de aleatoriedad + afecta a cada iteración del eco
+	.mult(shape(1,.42,.8)) // añade el gradiente negro de arriba
+	.add(o0,.4) // maaas eco
+	.out(o0)
+src(o0) // muestra lo que hicimos arriba
+		.add( // añade el rayo
+  			solid(1,1,1.1) // base del trueno : blanco total con un toque de azul
+  			.brightness(()=>Math.random()-1) // randomiza el brillo de la base, yendo de -1 a 0 (de negro total al blanco original)
+  			,[0,0,0,0,0,0,1.15].smooth().fast(2)) // hace que el rayo aparezca suavemente cada 7 ciclos, pero el doble de rápido
+	.out(o1)
+render(o1) // muestra el buffer o1 q harmamos aca arriba
+
+// ya q las formas de voronoi van cambiando, a veces un monton de puntos brillantes van a aparecer (fijate cuando usé 'thresh')
+// por eso a veces parece que diluvia, no fue intencional pero me gustó como quedó
+// si no te gusta podrías hacer que el segundo argumento de voronoi sea 0 y así las formas no cambiarían nunca
+// // pero quizás tendrías que añadir una modulación o algo para que sea más aleatorio y que parezca orgánico, para que no se vea siempre el mismo patrón bajando como lluvia

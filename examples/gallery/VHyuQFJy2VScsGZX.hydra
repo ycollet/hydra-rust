@@ -1,0 +1,30 @@
+//joaquin't
+bpm = 129
+fps = 12
+s0.initCam(0)
+
+
+solid(.001)
+	.layer(src(s0)
+		.luma(.3))
+
+
+	.color(() => -mouse.x / width * 1, () => -mouse.y / height, () => -mouse.y / height)
+
+	.pixelate(() => -mouse.x / width * 9000, () => -mouse.y / height * 7300)
+
+	.colorama(() => -mouse.x / width)
+
+	.posterize(() => -mouse.y / height * 10)
+	.shift(() => Math.sin(time))
+
+	.invert()
+	.luma(.6)
+	.mult(src(o1),.5)
+	.contrast(1.1)
+	.saturate(.9)
+
+
+
+	.out(o1)
+render(o1)

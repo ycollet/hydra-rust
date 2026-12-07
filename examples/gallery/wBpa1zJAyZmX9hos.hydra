@@ -1,0 +1,14 @@
+a.hide()
+
+a.show()
+a.setBins(3)
+a.setCutoff(4)
+a.setSmooth(0.9)
+solid(
+  () => (a.fft[0]), //red 
+  () => (a.fft[1]), //green
+  () => (a.fft[2])  //blue
+).diff(osc( 20,-10))
+  .kaleid(4)
+  .out()
+

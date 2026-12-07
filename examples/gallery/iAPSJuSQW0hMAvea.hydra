@@ -1,0 +1,12 @@
+a.show()
+
+osc(10, 0, () => (a.fft[0]*4))
+.out()
+
+s0.initScreen()
+
+
+src(s0)
+  	.scale(1.5,1,1).out(o0)
+  
+	.out()

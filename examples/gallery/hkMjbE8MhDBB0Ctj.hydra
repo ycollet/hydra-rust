@@ -1,0 +1,17 @@
+/* 
+river of light
+by fstp
+https://github.com/xmeatballx
+*/
+
+osc(2.5, .2 , 1)
+.kaleid(2)
+.modulate(osc(5, .75 ,1).modulate(osc(10, 1 ,.5)))
+.rotate( ({time}) => time/10%360 )
+.out()
+
+
+
+
+
+

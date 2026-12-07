@@ -1,0 +1,28 @@
+
+// using @naoto polar example :) 
+
+s0.initImage("https://live.staticflickr.com/3461/3368933347_380a739ddf_b.jpg")
+setFunction({
+  name: 'polar',
+  type: 'coord',
+  inputs: [
+    {
+      name: 'repeat',
+      type: 'float',
+      default: 1
+  }
+  ],
+  glsl:
+`   vec2 st = _st - 0.5;
+   float r = length(st);
+   float a = atan(st.y, st.x); 
+   if(a > 0.) a =  - a;
+   a = a * repeat;
+   float pi = 2.*3.1416;
+   return vec2(r*2., a/pi);`
+})
+//
+src(s0)
+  .rotate(0, 0.03)
+  .polar(10)
+  .out()

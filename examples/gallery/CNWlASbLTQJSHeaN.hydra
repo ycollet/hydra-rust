@@ -1,0 +1,29 @@
+//noise(4,70).out()// parametros noise()
+//voronoi(6,7).out()
+//osc(3,.6,4).color(255,34,6).out()
+//shape(3,.2,.6).repeat(3,4).out()
+//shape(4).repeat(10.10).blend(osc().color(255,0,0)).out()
+//osc().rotate().out()
+//s0.initCam()
+//  webcam --> kaleid --> out
+//src(s0).kaleid(5).rotate().out()
+//src(s0).kaleid([4,6,20,50]).fast(0.9).out()
+//voronoi(3,4).kaleid([8,12,100].fast(0.01)) .color().out()
+//modular con audio 
+//a.show()
+//a.fft[3]
+//shape(4).color(1,0,1).scale( () => a.fft[1] *5 ).out()
+  voronoi(7,7).pixelate(10,10).color([1,.25,.6],0,[1,.25,.6]).scale( () => a.fft[0] *2 ).out(o0)
+  osc([3,6,7]).color([.6,.55,.78],[.6,45,.8],1).scale( () => a.fft[1] *2 ).out(o1)
+s0.initCam()
+ // shape(6).color(0,1,1).scale( () => a.fft[2] *2 ).out(o2)
+src(s0).kaleid(4).rotate(() => a.fft[3] *2 ).color([1,.01,.06],.7,1).repeat(4.4).scale( () => a.fft[2] *2 ).out(o2)
+  noise(7).color(0.5,() => a.fft[3] *2,1).scale( () => a.fft[3] *2 ).out(o3)
+  render()
+
+//noise().pixelate(20,20).out()
+
+
+
+
+

@@ -1,0 +1,13 @@
+a.show()
+a.setSmooth(0.9)
+a.setCutoff(2)
+
+osc(30, 0.1, 1)
+  .modulate(noise(3), 0.1)
+  .color(1, 0.5, 1)
+  .pixelate(30, 30)
+  .modulate(noise(5).scrollY(0.2), 0.3)
+  .modulate(o0, 0.2)
+  .modulate(osc(4).kaleid(), () => a.fft[0] * 0.4)
+  .out()
+

@@ -1,0 +1,4 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+osc(5000,0.1,1.4)
+.rotate(10,0.3)
+.kaleid(20).out()

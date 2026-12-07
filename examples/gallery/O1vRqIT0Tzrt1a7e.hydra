@@ -1,0 +1,1 @@
+voronoi(10,0.9,1.5).contrast( ({time}) => Math.sin(time) * 2 ).out(o0)

@@ -1,0 +1,10 @@
+
+//s0.initScreen()
+
+src(s0)
+
+.repeat([9,3,5,7,1,5],[3,6,4,1,9].smooth().fast(0.1)).scrollX(()=>time*0.1)
+
+.blend(shape(4,2).mult(s0).modulate(osc(20).rotate(0.1).repeat(4,4).scrollY(0.1,0.3)))
+
+.out()

@@ -1,0 +1,5 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+ente
+speed=1
+voronoi(40, 10, 10).color(1, 0.1, 1).rotate(2, 2, 2).kaleid(22).out()

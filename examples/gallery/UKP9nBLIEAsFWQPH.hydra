@@ -1,0 +1,14 @@
+// fun with webcam
+// by joshg
+
+s0.initCam()
+
+shape(9)
+.blend(osc(10))
+.shift(0.2, 1.0, 0.3)
+.color(0.2, 0.7, 0.9)
+.repeat(10,10)
+.modulateScale(noise(1, 0.2))
+.modulateScrollX(src(s0).posterize(5))
+.blend(src(s0), 0.4)
+.out()

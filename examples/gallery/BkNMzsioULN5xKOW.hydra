@@ -1,0 +1,22 @@
+// Seapulsegrid (by Diego Faucheux)
+
+osc(2,0.12,1)
+	.mult(voronoi(0.001,7,70))
+	.mult(shape(2.0,0.1,0).rotate(40,0.03).scale(1.5))
+	.colorama([42].fast(1))
+	.repeatX(100)
+	.modulate(voronoi(570).scale(60).luma(0.5,1))
+	.modulate(osc(0.8,0.5,2.4),1)
+	.modulate(shape(8,0.6,24).pixelate(1000,600))
+	.posterize(3,1)
+.out(o0)
+
+src(o0)
+	.modulate(
+  		osc(0.8,0.5,2)
+  			.mult(voronoi(1,0.2,0.5))
+  			.modulateKaleid(osc(10,0.5,0),50)
+		)
+.out(o1)
+
+render(o1)

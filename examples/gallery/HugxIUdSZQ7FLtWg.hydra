@@ -1,0 +1,14 @@
+s0.initCam() // initialize a webcam in source buffer s0
+src(s0).out(o0) // set the source of o0 to render the buffer containing the webcam
+osc(10, 70, 0.8).diff(o0).out(o1) // initialize a gradient in output buffer o1, composite with the contents of o0
+.saturate( () => Math.sin(time) * 10 ).out(o0)
+// flor
+shape().scale(1.5,[0.25,0.5,0.75,1].fast(0.25),[3,2,1])
+  .invert([0,1].fast(0.25))
+  .kaleid(5)
+  .kaleid(12)
+  .scale( ()=>Math.sin(time/5)*0.5 )
+  .rotate(1,1)
+  .out(o0)
+
+render(o1) // render o1 to the screen

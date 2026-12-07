@@ -1,0 +1,25 @@
+// Alexandre Rangel
+// www.alexandrerangel.art.br
+
+shape(1,2).invert()
+.diff(
+  osc(200,.01).rotate(Math.PI/2).thresh(.1,.05)
+  .mask( shape(4,.7).scale(1,.5,2) )
+  .mult(osc(7,.2,0).rotate(Math.PI/2).pixelate(16))
+  .scale(.6)
+)
+
+.diff(
+  osc(200,.01).thresh(.1,.05)
+  .mask( shape(4,.7).scale(1,2,.5) )
+  .mult(osc(7,.2,0).pixelate(16))
+  .scale(.6)
+)
+
+.rotate(Math.PI/4)
+.scale(2.2)
+.modulateRotate(
+ shape(64,.01,.5)
+  ,Math.PI/2
+)
+.out()

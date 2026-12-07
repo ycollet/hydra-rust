@@ -1,0 +1,14 @@
+//Titibit Mariano Ali https://www.musicaexperimental.ar/performers/?performer=1090
+//https://titibit.bandcamp.com/?fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGnwjvwrPC99IeerkpR7qANhc0TVS_B0FVYr56IPNO7xjX2YFn9xuAWloOkwMs_aem_U2eib9WztmlT0K9BNr0rvQ
+a.show()
+//  0: bajos 
+//  1: medio bajos 
+//  2: medio altos
+//  3: altos
+
+noise(300, 0.01, 1.4)
+	.rotate(0, 0.45)
+	.mult(osc(8, 0.1).modulate(osc(1).rotate(0, -0.1), 7))
+	.color(1.83,0.91,0.39)
+    .scale(()=>a.fft[0]+0.5)
+  .out(o0)

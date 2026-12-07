@@ -1,0 +1,4 @@
+s0.initCam();
+src(o0).blend(s0, 0.0454).color(1.788, 0.611, -1.2)
+  //.modulate(4,5)
+  .rotate(4.304, -0.059).diff(s0).kaleid(1.621, -6.529).out(o0);

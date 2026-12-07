@@ -1,0 +1,8 @@
+osc()
+  .modulateRotate(noise(3), 2)
+  .colorama(1)
+  .modulateRepeat(
+    noise(3).colorama(2).contrast(3),
+    2
+  )
+  .out(o0);

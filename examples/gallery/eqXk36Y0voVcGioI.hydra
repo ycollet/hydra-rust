@@ -1,0 +1,40 @@
+(async() => {
+    //FIGURAS EN 3D
+p1 = new P5({mode: 'WEBGL'})
+
+p1.draw = () => {
+  p1.background(255,255,255,255);
+  p1.rotateX(time * 0.4);
+  p1.rotateY(time * 0.4);
+  p1.translate(200,200);
+  //p1.noStroke();
+  p1.normalMaterial(250);
+  //p1.orbitControl(10);
+  p1.torus(180,45);
+  //p1.pop();
+  //pi.cono(10);
+  //pi.box(160,160)
+ 
+}
+
+p1.draw = () => {
+  //p1.background(255,100,150,255);
+  p1.rotateX(time * 0.4);
+  p1.rotateY(time * 0.4);
+ p1.translate(200,200);
+  //p1.noStroke();
+  //p1.normalMaterial(200);
+  //p1.orbitControl(10);
+  p1.torus(180,45);
+  p1.cone(200); 
+ 
+}
+
+
+p1.hide()
+
+s0.init({ src: p1.canvas } )
+
+src(s0).out()
+
+})().catch(err=>log(err.message,"log-error"))

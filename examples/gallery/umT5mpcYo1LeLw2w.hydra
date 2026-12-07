@@ -1,0 +1,33 @@
+setFunction({
+  name: 'sphere2', type: 'combineCoord',
+  inputs: [
+    {name: 'amount', type: 'float', default: 0.1},
+    {name: 'radius_', type: 'float', default: 0.5},
+    {name: 'rot', type: 'float', default: 0.0}
+  ],
+  glsl: `vec2 uv = _st-0.5;float radius = _c0.z+radius_;
+#define scene(p,s) (length(p)-s)
+vec3 c = vec3(_c0.st*amount+1.,1.);vec3 o = vec3(0,0,-5);
+vec3 r = normalize(vec3(uv, 0.) - o);float totalDistance = 0.0;
+vec3 n = vec3(0);
+for (float steps=0.; steps < 128.; steps++) {
+vec3 p = o + totalDistance * r;
+float dist = scene(p*c,radius);
+totalDistance += dist;
+    if (dist < 0.0001) {float h = 0.001;
+        vec2 k = vec2(1,-1);
+        n = normalize( k.xyy* scene(p*c + k.xyy*h, radius ) + 
+                        k.yyx* scene(p*c + k.yyx*h, radius ) + 
+                        k.yxy* scene(p*c + k.yxy*h, radius ) + 
+                        k.xxx* scene(p*c + k.xxx*h, radius ) ); 
+        vec3 lp = vec3(.8*cos(rot),0.5,-.8*sin(rot));
+        break;}}
+float dist = totalDistance;
+vec3 p = o + dist*r;
+vec3 lightPos = vec3(.8*cos(rot),-0.5,-.8*sin(rot));
+dist = length(lightPos - p);
+vec3 col = (0.5*n+1.) * vec3(1./(4.*dist*dist));
+return col.rg;`})
+gradient().color(2,2,2).sphere2(osc(15).modulate(osc(3,1),0.3).color(0.1,0.1,0.1),0.01,0.2,2).out(o1)
+src(o2).repeat(2,2).layer(src(o2).blend(osc(30,0.1,2),0.5).modulate(src(o1),0.6).mask(src(o1).thresh(0.001,0.01))).add(src(o1).r().thresh(1,0.1).luma(0.1,0.1)).out(o2)
+solid(.9,.9,1).layer(solid(0,0,0).mask(src(o1).scroll(0.01,-0.1))).layer(src(o2).mask(src(o1).thresh(0.001,0.001))).out()

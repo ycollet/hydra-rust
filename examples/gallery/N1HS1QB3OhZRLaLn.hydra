@@ -1,0 +1,6 @@
+
+
+
+// Shihpin Lin       Taipei City     June 10, 2020
+
+voronoi(9).modulateScale(o0,3,0.1).out()

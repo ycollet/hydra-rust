@@ -1,0 +1,13 @@
+a.setBins(6)
+a.show()
+
+bpm = 110;
+
+ra = (l=12,mul=1)=> Array.from({length: l}, Math.random).map(e=>e*mul);
+
+voronoi(1,2,0).rotate(ra(10).smooth(),5).pixelate(20,20).mult(noise(10, 0.1).pixelate(30,30).rotate(ra(10).smooth(),0.5).scroll(ra(12).smooth(),ra(12).smooth())).add(osc(20)
+  .color([1,0,0,1,0],[0,1,0,1,0],[0,0,1,1,0])
+  .colorama([0.005,0.33,0.66,1.0].fast(0.125)).pixelate(()=>{Math.floor(a.fft[1]*30)+10})).kaleid([2,3,4,5].smooth()).add(solid(ra(3,0.5),ra(3,0.5),ra(3,0.5), () => a.fft[1])).modulateScale(o0)
+  .modulateScale(o0,()=>a.fft[0],)
+.blend(o0,()=>1-a.fft[0])
+.blend(o0).scale(1,1,1).out(o0)

@@ -1,0 +1,94 @@
+// De lo micro a lo macro · metamorfosis
+// cada foto se ve primero casi limpia, luego se deforma siguiendo
+// las formas de la siguiente hasta convertirse en ella
+
+// ── fotos en orden, de lo micro a lo macro (cambia el orden si quieres)
+const repo = "https://raw.githubusercontent.com/saralunarm-cpu/Cartografias_de_lo_comun/main/"
+const nombres = [
+  "tech (1).jpg", "tech (2).jpg", "tech (4).jpg", "tech (5).jpg", "tech (6).jpg",
+  "Veg (2).jpg", "Veg (6).jpg", "Veg (4).jpg", "Veg (1).jpg", "Veg (5).jpg", "Veg (3).jpg"
+]
+
+// ── duración de cada foto, en segundos
+const segundosPorFoto = 10
+
+// ── espejo: llena la pantalla sin deformar la foto
+setFunction({
+  name: "espejo",
+  type: "coord",
+  inputs: [
+    { type: "float", name: "sx", default: 1 },
+    { type: "float", name: "sy", default: 1 }
+  ],
+  glsl: `vec2 st = (_st - 0.5) * vec2(sx, sy) + 0.5;
+  return 1.0 - abs(mod(st, 2.0) - 1.0);`
+})
+
+// ── carga las fotos una vez, en tamaño liviano
+const cargar = n => new Promise(ok => {
+  const im = new Image()
+  im.crossOrigin = "anonymous"
+  im.onload = () => {
+    const c = document.createElement("canvas")
+    const k = 1280 / Math.max(im.width, im.height)
+    c.width = Math.round(im.width * k)
+    c.height = Math.round(im.height * k)
+    c.getContext("2d").drawImage(im, 0, 0, c.width, c.height)
+    ok(c)
+  }
+  im.src = repo + encodeURIComponent(n)
+})
+const fotos = await Promise.all(nombres.map(cargar))
+
+// ── tiempo: un rato se ve la foto, luego se transforma en la siguiente
+const largo = segundosPorFoto
+const fase = () => (time % largo) / largo
+const suave = x => 0.5 - 0.5 * Math.cos(Math.PI * x)
+const meta = () => suave(Math.min(1, Math.max(0, (fase() - 0.4) / 0.6)))
+const medio = () => Math.sin(Math.PI * meta())
+
+// ── cuánto estirar cada foto para llenar la pantalla con espejo
+const pantalla = () => window.innerWidth / window.innerHeight
+const ancho = f => () => Math.max(pantalla() / (f().width / f().height), 1)
+const alto = f => () => Math.max((f().width / f().height) / pantalla(), 1)
+
+// ── qué foto va en cada fuente
+let escena = -1
+let A = fotos[0], B = fotos[1]
+update = () => {
+  const n = Math.floor(time / largo) % fotos.length
+  if (n !== escena) {
+    escena = n
+    A = fotos[n]
+    B = fotos[(n + 1) % fotos.length]
+    s0.init({ src: A, dynamic: false })
+    s1.init({ src: B, dynamic: false })
+  }
+}
+
+// ── la foto actual se aleja despacio (de lo micro a lo macro)
+const actual = () => src(s0)
+  .espejo(ancho(() => A), alto(() => A))
+  .scale(() => 1.6 - 0.8 * fase())
+
+// ── la siguiente llega desde muy cerca
+const siguiente = () => src(s1)
+  .espejo(ancho(() => B), alto(() => B))
+  .scale(() => 1.6 + 1.2 * (1 - meta()))
+
+// ── metamorfosis líquida: cada foto fluye siguiendo las luces de la otra
+actual()
+  .modulate(siguiente().luma(0.3, 0.4), () => meta() * 0.35)
+  .modulateScale(siguiente().luma(0.3, 0.4), () => meta() * 0.9)
+  .blend(
+    siguiente()
+      .modulate(actual().luma(0.3, 0.4), () => (1 - meta()) * 0.35)
+      .modulateScale(actual().luma(0.3, 0.4), () => (1 - meta()) * 0.9),
+    meta
+  )
+  .modulate(noise(1.6, 0.06), () => medio() * 0.06)
+  .blend(src(o0).scale(1.004), () => medio() * 0.4)
+  .saturate(1.1)
+  .contrast(1.05)
+  .mult(shape(99, 1.1, 0.9))
+  .out(o0)

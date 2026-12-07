@@ -1,0 +1,30 @@
+//greenscreen???
+//twitter.com/singleserved
+//this is my first attempt okay dont laugh
+
+shape(100, .5, .5)
+  	.scale(1,.66,1)
+  	.invert(1)
+  	.diff(noise(5,1).color(.2,2,1))
+	.rotate(5, .2)
+  	.modulate(o3)
+	.pixelate(480,480)
+	.color(.1,.5,.2)
+  		.out(o0)
+
+shape(100, .5, .5)
+	.scale(2,1,1)
+		.diff(noise(2,.1).pixelate(120,68))
+	.diff(osc(15,-.055))
+	.thresh(.5,.25)
+	.out(o1)
+
+shape(4,1,1)
+	.scale(1,1,1)
+	.diff(osc(20, -.2))
+	.diff(noise(6,.5))
+	.pixelate(250,250)
+	.modulate(o1)
+	.out(o3)
+
+render(o0)

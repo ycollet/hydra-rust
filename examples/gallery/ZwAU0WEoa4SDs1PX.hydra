@@ -1,0 +1,17 @@
+function func() {
+	return "st.x/st.y*cos(st.y)/sin(st.x)*asin(st.x)/acos(st.y)*tan(st.x)/atan(st.y)*log(st.x+st.y)/pow(st.x,st.y)";
+}
+let fx = func();
+synth = () => solid(fx, fx, fx)
+	.colorama(fx)
+	.diff(osc(fx)
+		.diff(gradient(fx))
+		.hue(fx)
+		.saturate(fx)
+		.brightness(fx)
+		.contrast(fx)
+		.posterize(fx))
+synth()
+	.invert()
+	.blend(o0, 9 / 10)
+	.out()

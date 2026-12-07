@@ -1,0 +1,10 @@
+s0.initCam() // Activates your webcam
+src(s0).out() // Displays it
+
+src(s0)
+  .saturate(2.5) // Pops the Y2K neon colors
+  .contrast(1.5) 
+  .brightness(-0.1)
+  .colorama(0.01) // Adds subtle rainbow "oil slick" edges
+  .modulate(osc(10).rotate(1), 0.03) // Adds slight digital wobble
+  .out()

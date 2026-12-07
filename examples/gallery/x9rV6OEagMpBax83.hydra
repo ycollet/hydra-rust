@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+mateoyleon_1 = () => osc(20,0.1,0.0).rotate(2,5).mask(shape([90,7,9,4,3,8,6,8,9,6],0.5,0.2)).repeat(2,1)
+mateoyleon_2 = () => gradient(4,0.9,0.25).diff(noise(100,10)).pixelate([67,56,51]).kaleid(100)
+mateoyleon_1().out(o0)
+mateoyleon_2().out(o1)
+
+render()

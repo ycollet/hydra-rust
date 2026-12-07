@@ -1,0 +1,17 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initCam(0)
+
+src(o0)
+	.blend(s0,0.09)
+	//.scale(1.01)
+	.modulate(o0,0.01)
+	.contrast(0.9)
+	.saturate(1.2)
+	.kaleid(3)
+	.colorama(0.001)
+	.rotate(1.001)
+	.out(o0)
+

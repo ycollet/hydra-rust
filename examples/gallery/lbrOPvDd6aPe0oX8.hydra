@@ -1,0 +1,14 @@
+// Eyesore
+//by Picklecloud
+osc(30, 0.125, 5)
+  .kaleid(6)
+  .diff(src(o1))
+  .pixelate(30)
+  .blend(o1)
+  .rotate(10, 0.5)
+  .colorama()
+
+  .repeat(6, 6, 0.5, 0.5)
+  .rotate(10, -0.5)
+  .out(o0);
+shape(6).diff(src(o0)).diff(osc(20)).blend(o0).out(o1);

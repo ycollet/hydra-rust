@@ -1,0 +1,13 @@
+(async() => {
+    
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+const a = 10;
+const k1 = osc(50,0.1).kaleid(50).color(1,10,10);
+const k2 = osc(70,0.05).kaleid(50).scale(1, 2).color(1,10,1);
+const k3 = osc(20,0.03).kaleid(50).color(1,0.5,3);
+k1.mult(k2).mult(k3).out();
+
+//osc(a, 1).kaleid(50).mult(osc(240, 0.001).kaleid(50).scrollX(0,({time})=>Math.sin(time / 10000))).out()
+})().catch(err=>log(err.message,"log-error"))

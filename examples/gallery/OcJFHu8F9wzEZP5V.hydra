@@ -1,0 +1,19 @@
+// Alexandre Rangel
+// www.alexandrerangel.art.br
+
+
+var x1 = ()=> -(mouse.x / window.innerWidth - .5)
+var x2 = ()=> -(mouse.x / window.innerWidth - .5)+.5
+var x3 = ()=> -(mouse.x / window.innerWidth - .5)+2
+
+osc(100,.01).thresh(x1,.05)
+.diff(
+  osc(120,.01).thresh(x2,.05)
+  .rotate(Math.PI/2)
+)
+
+.modulate( shape(64,.3,.3).scrollX(x1).scale(1,1,x3) )
+.modulateScale( shape(64,.3,.3).scrollX(x1).scale(1,1,x3), 2 )
+.colorama(2)
+.modulateRotate( shape(64,.3,.3).scrollX(x1).scale(1,1,x3), 2 )
+.out()

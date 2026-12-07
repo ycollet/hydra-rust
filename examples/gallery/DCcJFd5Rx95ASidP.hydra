@@ -1,0 +1,9 @@
+
+// vathsa
+// kaapeine.github.io
+
+osc(3, 0.1, 10).kaleid().repeat().out(o0)
+voronoi(10).color(1, 0, 10).kaleid().out(o1)
+
+src(o0).blend(o1).out(o2)
+render(o2)

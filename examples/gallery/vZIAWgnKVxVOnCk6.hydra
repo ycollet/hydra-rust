@@ -1,0 +1,12 @@
+shape([3, 7, 10, 7, 2, 3, 5, 2, 4].smooth()
+		.fast(2.707), 0.9, 0.3)
+	.repeat(45, 45)
+	.color(0.1, 0.2, 0.6)
+	.add(osc(4.1, 0.4, 0.656)
+		.diff(noise(13.6, .3)
+			.posterize(5, 0.9)))
+	.modulateScale(osc(0.14, -0.2, 0.1)   
+		.kaleid(24), 12.1, 3).pixelate(10,12)
+	.modulateHue(noise(22.4, 0.3),0.121, 0.21)
+	.scale(.03, 0.56, 1.0)
+	.out();

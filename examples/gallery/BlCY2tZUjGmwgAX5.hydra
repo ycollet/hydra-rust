@@ -1,0 +1,22 @@
+//Rainbow Snakeskin
+//Cam Mansanarez
+//@noir_mak
+a.setBins(6)
+a.setScale(10)
+a.setSmooth(0.9)
+a.setCutoff(3)
+a.hide()
+s1.initVideo("https://videos.pexels.com/video-files/7188464/7188464-sd_640_360_30fps.mp4")
+shape(1.25, 0.2, 0.5)
+  .scale(() => 0.5 + a.fft[2]) // audio-reactive pulsing based on bass
+  .repeat(13, 13)
+ .rotate(1.6, 0.22)
+  .modulate(src(s1).scale(.5), () => 0.3 + a.fft[0] * 0.5) // changed scale here to 0.5
+.contrast()
+  .modulateScrollX(osc(10),0.5,.2) // modulateScroll for dynamics if the video is quite static
+.brightness(() => a.fft[4]*10) // light based on audio beat
+.color(
+  () => Math.sin(time * 0.5 + 0) * 0.5 + 0.5,  // Red channel
+  () => Math.sin(time * 0.5 + 2) * 0.5 + 0.5,  // Green (phase shifted)
+  () => Math.sin(time * 0.5 + 4) * 0.5 + 0.5   // Blue (phase shifted more)
+)  .out(o0)

@@ -1,0 +1,12 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(20,0.6,10).color(2,30,10)
+.modulateScrollX(noise(7,0.1),0.2,0.2)
+.blend(src(o0))
+.rotate(10,0)
+.mult(osc(10,0.2,0.3) .modulate(noise(2,1),0))
+.modulate(src(o0),0.2)
+
+.out()

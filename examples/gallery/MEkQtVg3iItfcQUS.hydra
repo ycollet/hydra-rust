@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(10, 0.5).color(34, 67, 8).colorama(4, 8, 80).pixelate(250, 86).kaleid(46, 73).invert(49, 8).scrollY(0, 4).luma(56, 46).scrollX(57, 82).out()

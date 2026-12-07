@@ -1,0 +1,45 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+speed = 0.1
+s3.initCam()
+
+
+voronoi(5,0.3,3).add(src(o1)).scrollX(0.1,0.1).modulate(osc(13, 0.01, 9)).diff(osc(1.1,0.7,5)).modulatePixelate(noise(15,0.3),100).add(voronoi(5,0.3,3).add(src(o1)).scrollX(0.3,0.1).modulate(osc(13, 0.01, 9)).diff(osc(1.1,0.7,5)).modulatePixelate(noise(15,0.3),100).modulate(s3)).out(o0)
+
+
+osc(0.5,1.25).mult(shape(2,0.09).blend(noise(1)).scrollY(0.01,0.01).rotate(0.17).modulate(osc(13, 0.01,9))).diff(gradient()).add(shape(2,2).blend(gradient(1))).modulate(noise().modulate(noise().scrollY(1,0.0910))).diff(o0).blend(src(o1)).color(0.91,0.91,1.7).blend(o2).out(o1)
+
+
+osc(0.5,1.25).mult(shape(2,0.09).blend(noise(1)).scrollY(0.01,0.01).rotate(0.17).modulate(osc(13, 0.01, 9))).diff(gradient()).add(shape(2,2).blend(gradient(1))).modulate(noise().modulate(noise().scrollY(1,0.0910).modulate(s3))).color(1,-0.5,-0.75).blend(o1).out(o2)
+
+src(o1).scrollX(-0.13,0.1).modulate(s3).blend(src(s3)).modulate(src(o1)).modulatePixelate(src(o1),999).blend(src(o1)).out(o3)
+
+
+
+
+
+
+
+render(o3)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

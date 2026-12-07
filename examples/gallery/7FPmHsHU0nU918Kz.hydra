@@ -1,0 +1,5 @@
+osc(7,.5,15)
+.mult(shape(4))
+.out()
+
+src(o0).rotate(.07).scale(1.001).hue(.01).out()

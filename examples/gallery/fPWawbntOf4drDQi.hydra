@@ -1,0 +1,14 @@
+//Ángel Jara
+p5 = new P5({mode: 'WEBGL'})
+p5.hide()
+p5.noStroke()
+
+s0.init({ src: p5.canvas } )
+src(o0).layer(s0).modulate(noise(12,0.1),0.01).modulate(osc(10,0.1).rotate(Math.PI/2),0.01).out()
+p5.draw = () => {
+  p5.background(0, 0, 0, 0);
+  for(let i = 0; i < 6; i++){
+  p5.fill(p5.random(255),p5.random(255),p5.random(255));
+  p5.rect(p5.random(-400,400), p5.random(-200,200), 50,50);
+  }
+}

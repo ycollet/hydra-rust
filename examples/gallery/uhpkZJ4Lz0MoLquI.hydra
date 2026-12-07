@@ -1,0 +1,117 @@
+s0.initImage('https://i1.sndcdn.com/artworks-XCQ0Iv1z3wDyN4sj-mMf17g-t500x500.png')
+
+a.setSmooth(0.88)
+a.setBins(4)
+a.setScale(9)
+a.setCutoff(0.02)
+
+const b   = () => Math.min(a.fft[0], 1)
+const lm  = () => Math.min(a.fft[1], 1)
+const hm  = () => Math.min(a.fft[2], 1)
+const tr  = () => Math.min(a.fft[3], 1)
+const tot = () => Math.min((b()+lm()+hm()+tr())/4, 1)
+
+const slow1 = () => Math.sin(time * 0.07)
+const slow2 = () => Math.sin(time * 0.11 + 1.5)
+const slow3 = () => Math.cos(time * 0.05 + 0.8)
+const slow4 = () => Math.sin(time * 0.03)
+
+// O0 — DATAMOSH: reagisce SOLO ai bassi
+src(s0)
+  .scale(() => 1.0 + b() * 0.05)
+  .add(
+    src(o0)
+      .scale(() => 1.002 + b() * 0.016)
+      .brightness(() => -0.04 - b() * 0.10)
+      .contrast(() => 1.0 + b() * 0.40),
+    () => 0.45 + b() * 0.38
+  )
+  .out(o0)
+
+// O1 — QUADRATINI: reagiscono SOLO agli alti/treble
+src(s0)
+  .saturate(0)
+  .pixelate(
+    () => Math.floor(6 + (1 - tr()) * 32),
+    () => Math.floor(6 + (1 - tr()) * 32)
+  )
+  .brightness(() => 0.1 + tr() * 0.5)
+  .contrast(() => 2.2 + tr() * 1.5)
+  .out(o1)
+
+// O2 — SLICE VHS: reagisce SOLO ai medi bassi
+src(s0)
+  .saturate(0)
+  .modulate(
+    osc(() => 4 + lm() * 10, 0, 0).rotate(Math.PI / 2),
+    () => lm() * 0.07
+  )
+  .brightness(0.15)
+  .contrast(1.1)
+  .out(o2)
+
+// O3 — STELLINE: reagiscono SOLO ai medi alti/treble
+noise(() => 350 + hm() * 300, () => 0.05 + tr() * 0.3)
+  .thresh(() => 0.94 - tr() * 0.10, 0.004)
+  .color(1, 1, 1)
+  .mult(
+    noise(3, () => 0.03 + hm() * 0.06)
+      .thresh(() => 0.50 + slow4() * 0.18, 0.05)
+  )
+  .out(o3)
+
+// RENDER — foto base grigio chiaro, ogni glitch entra sulla sua banda
+src(s0)
+  .saturate(0)
+  .brightness(0.22)
+  .contrast(1.05)
+
+  // BASSI → datamosh: zoom e deformazione
+  .blend(
+    src(o0).brightness(-0.08).contrast(0.85),
+    () => b() * 0.48
+  )
+
+  // MEDI BASSI → slice VHS: la foto si sposta a fasce
+  .blend(
+    src(o2),
+    () => lm() * 0.42
+  )
+
+  // ALTI → quadratini: piccoli sui picchi, grandi a riposo
+  .diff(
+    src(o1),
+    () => tr() * 0.38
+  )
+
+  // MEDI ALTI + TREBLE → stelline bianche sparse
+  .add(
+    src(o3),
+    () => 0.40 + hm() * 0.35 + tr() * 0.25
+  )
+
+  // RGB SPLIT — solo sui bassi forti, separato dal datamosh
+  .add(
+    src(s0)
+      .saturate(0)
+      .brightness(0.22)
+      .scrollX(() => b() * 0.035),
+    () => b() * 0.18
+  )
+
+  // flash al nero: kick forte + finestra temporale lenta
+  .color(
+    () => Math.sin(time * 0.018) > 0.82 && b() > 0.62 ? 0 : 1,
+    () => Math.sin(time * 0.018) > 0.82 && b() > 0.62 ? 0 : 1,
+    () => Math.sin(time * 0.018) > 0.82 && b() > 0.62 ? 0 : 1,
+  )
+
+  // vignette scura ai bordi
+  .mult(
+    shape(4, 1.4, 0.5).color(0,0,0).invert().brightness(0.3),
+    0.5
+  )
+
+  .brightness(() => -0.02 - tot() * 0.08)
+  .contrast(() => 1.06 + b() * 0.14)
+  .out()

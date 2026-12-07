@@ -1,0 +1,18 @@
+noise(5, 0.5)
+  .color(1, 1, 1)
+  .saturate(0)
+  .mult(
+    voronoi(50, 0.3, 0.7)
+      .color(1, 1, 1)
+      .modulate(noise(5), 0.2)
+      .scale(({time}) => 1 + Math.sin(time * 0.2) * 0.2)
+      .luma(0.2)
+      .saturate(0)
+  )
+  .mult(
+    gradient(0.5)
+      .colorama(0)
+      .scale(({time}) => 1.5 + Math.sin(time * 0.1))
+      .saturate(0)
+  )
+  .out(o0);

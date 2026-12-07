@@ -1,0 +1,16 @@
+s0.initVideo('https://media.giphy.com/media/kmYJDhiDh5HtYd53Vb/giphy.mp4')
+
+src(s0)
+  .kaleid(14).rotate(1,1)
+  .add(noise(27)
+       .scale(22)
+       .rotate()
+       .modulate(o0))
+  .out(o0)
+
+
+
+
+
+
+

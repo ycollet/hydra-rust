@@ -1,0 +1,46 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// IMPORT A HYDRA SKETCH INTO ANOTHER HYDRA SKETCH
+// USING STREAMS
+// SCREEN 2 (RENDERS SCREEN1 IN BKGD)
+// LIVE HIGHLIGHT TOO
+
+
+s0.initScreen("thisismywindowfortesting")
+src(s0).out()

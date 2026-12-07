@@ -1,0 +1,13 @@
+voronoi(8,0.3,0.5)
+  .modulate(
+    noise(3,0.2)
+      .scale(() => 1 + Math.sin(time*0.2)*0.2),
+    0.5
+  )
+  .color(0.1,0.6,2)
+  .modulateHue(
+    osc(2,0.1),
+    0.8
+  )
+  .saturate(1.8)
+  .out()

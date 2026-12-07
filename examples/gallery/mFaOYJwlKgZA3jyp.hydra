@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+osc(35,0.1,0.9) 
+  .rotate (50,300)
+ .color (50,2.3)
+ .kaleid (45)
+  .out()

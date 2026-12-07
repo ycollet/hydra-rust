@@ -1,0 +1,12 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+osc(5,.2,()=>3*Math.abs(Math.sin(time/10))).modulateHue(osc(10,1,1.4)).kaleid(6)
+.mask(shape(6,.75,0.4))
+.repeat(10,10)
+.modulateRotate(osc(1),.2)
+.modulate(src(o0).rotate(1,.08))
+.scale(()=>Math.abs(Math.sin(time/100)))
+.out()

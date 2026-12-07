@@ -1,0 +1,16 @@
+
+//Ángel Jara
+//Asdrúbal Gomez
+// by Olivia Jack
+// https://ojack.github.io
+pb.setName("Stereoooo")
+s0.initScreen()
+src(s0).out(o1)
+osc(60, 0.1, 0.8)
+.kaleid(5)
+.repeat()
+.modulate(noise())
+ // .diff(src(o1))
+
+  .blend(src(o1))
+  .out(o0)

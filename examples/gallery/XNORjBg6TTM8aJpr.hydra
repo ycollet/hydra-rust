@@ -1,0 +1,15 @@
+s0.initVideo("https://commons.wikimedia.org/wiki/File:Sea_Dreams.webm");
+src(s0)
+	.out();
+voronoi(8, 1)
+	.mult(osc(10, 0.1, () => Math.sin(time) * 2)
+		.saturate(-0.2)
+		.kaleid(2))
+	.modulate(o0, 0.5)
+	.add(o0, 0.8)
+	.scrollY(-0.01)
+	.scale(.9)
+	.modulate(voronoi(8, 1), 0.00009)
+	.luma(0.1)
+	.out();
+speed = 0.2;

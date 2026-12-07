@@ -1,0 +1,19 @@
+// Licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Black Sea Beach Jam 2 (2021)
+// by Boyan Mihaylov (TheKnowDough)
+// theknowdough.com
+
+osc(64, 0.1, 0.2)
+  .hue(0.75)
+  .rotate(3.14/2)
+  .modulateScrollY(osc(12).rotate(0.75))
+  .mult(solid(0.2, 0.6, 0.7))
+  .modulate(osc(82).rotate(0.15))
+  .add(shape(6).mult(solid(0.5, 0.6, 0.1)).diff(shape(6, 0.35)).scale(({time}) => Math.sin(time*8), 0.6, 1).repeat(8, 6).luma())
+  .hue(({time}) => Math.sin(time))
+  .pixelate(1600, 48)
+  .mask(osc(15, 0.8).thresh(0.25))
+  .saturate(2)
+  .brightness(-0.2)
+  .mask(shape(100).scale(1, 1, () => width/height).luma())
+  .out()

@@ -1,0 +1,22 @@
+// by Débor Falleiros Gonzales
+// https://www.gonzalesdebora.com/
+
+a.show(6)
+
+a.hide(37)
+
+a.show(-18)
+  osc(-54)
+  .add(noise(0.58, 48.5))
+  .repeat(632.7)
+     .colorama(0.7, 0.5)
+    .out()
+a.setCutoff(4.83436)
+
+a.setScale(-82)
+
+a.setBins(66)
+
+a.settings[0].cutoff = 234
+
+a.settings[0].scale = 4

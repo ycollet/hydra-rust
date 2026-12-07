@@ -1,0 +1,24 @@
+
+ 
+ //Ángel Jara
+
+p5 = new P5()
+
+p5.hide()
+s0.init({src: p5.canvas})
+
+src(s0)
+.modulateScale(osc(200),0.071)
+.mult(osc(120,1,1))
+
+.blend(src(o0).scrollX(0.1))
+.blend(src(o0))
+.out()
+
+
+p5.draw = () => {
+  p5.textSize(300)
+  p5.fill(250)
+  p5.text("AVANZAR",500,500)
+
+}

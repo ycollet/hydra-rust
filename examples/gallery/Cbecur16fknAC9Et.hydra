@@ -1,0 +1,25 @@
+
+
+
+
+osc(2.5,1,2).
+modulateRepeat(osc(1,.2)).
+	modulateKaleid(noise(1,.04)).
+diff(o1).	
+out(o0)
+
+
+shape().
+modulateScale(
+	//noise(5,.06)
+  	src(o0)
+	).
+modulateRotate(voronoi()).
+blend(
+  	src(o1).
+  	scrollX(({time}) => Math.sin(time*.01) * .002).
+	contrast()
+     ,.65).
+out(o1)
+
+render(o0)

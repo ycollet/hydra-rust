@@ -1,0 +1,88 @@
+// ===== CAMPESINO ⇄ SOL — PARTÍCULAS — MICRÓFONO =====
+
+// apaga el analizador de versiones anteriores si seguía activo
+if (window.__ar) { try { window.__ar.stop() } catch (e) {} ; window.__ar = null }
+
+// ---------- micrófono ----------
+a.setBins(4)        // 0 graves · 1-2 medios · 3 agudos
+a.setSmooth(0.8)
+a.setCutoff(2)      // sube si reacciona al ruido de fondo
+a.setScale(6)       // baja si reacciona poco
+// a.show()         // descomenta para calibrar
+
+const lim = x => Math.min(1, Math.max(0, x))
+const G = () => lim(a.fft[0])
+const M = () => lim((a.fft[1] + a.fft[2]) / 2)
+const H = () => lim(a.fft[3])
+const V = () => lim((a.fft[0] + a.fft[1] + a.fft[2] + a.fft[3]) / 4)
+
+// ---------- videos ----------
+s0.initVideo("https://cdn.jsdelivr.net/gh/Saralunarm1/Hydra@main/campesino_machetazo_frente.mp4")
+s1.initVideo("https://cdn.jsdelivr.net/gh/Saralunarm1/Hydra@d60cacf7ae223a513db9b687f3cc0b108fce6d0c/Untitled%283%29%20-%20Screen%201%284%29.mp4")
+
+// ---------- transformación con envolvente: 0 = campesino, 1 = sol ----------
+const UMBRAL_SONIDO = 0.12   // silencio por debajo de esto
+const FUERZA = 1.0           // con 1 un sonido fuerte lo vuelve sol entero
+const ATAQUE = 0.25          // qué tan rápido se transforma (0-1)
+const SUELTA = 0.02          // qué tan lento vuelve el campesino (0-1)
+let _tu = -1, _u = 0
+const u = () => {
+  if (time !== _tu) {
+    _tu = time
+    const objetivo = lim((V() - UMBRAL_SONIDO) * 1.6 * FUERZA)
+    _u += (objetivo - _u) * (objetivo > _u ? ATAQUE : SUELTA)
+  }
+  return _u
+}
+
+// ---------- sol ----------
+const sol = () => src(s1).scale(0.85)
+
+// ---------- campo de partículas con dirección ----------
+const DIRECCION = 0.6   // 0 = al azar · más alto = se deshace desde arriba
+const campo = () => noise(3.5, 0.2)
+  .add(noise(16, () => 0.3 + M() * 0.5), 0.3)
+  .add(gradient().g(), -DIRECCION)
+// el rango del ruido es -1..1, el umbral lo recorre completo
+const umbral = () => -1.4 + u() * 2.8
+const zonaCampesino = () => campo().thresh(umbral, 0.03)
+const borde = () => campo().thresh(umbral, 0.03)
+  .diff(campo().thresh(() => umbral() + 0.12, 0.03))
+// el sol se arma grano a grano y los granos se funden al completarse
+const granos = () => noise(120, 0.4).thresh(() => 1 - u() * 2.2, () => 0.05 + u() * 0.4)
+
+// polvo que se desprende del borde
+src(s0)
+  .mask(borde())
+  .mult(noise(90, 0.6).thresh(() => 0.4 - H() * 0.25, 0.05))
+  .out(o2)
+
+// partículas: suben girando hacia el sol y se apagan
+src(o3)
+  .scrollY(() => -0.0025 - G() * 0.006)
+  .modulateRotate(noise(2, 0.1), () => 0.01 + M() * 0.03)
+  .modulate(noise(3, 0.2), () => 0.003 + M() * 0.012)
+  .scale(0.997)
+  .color(0.96, 0.96, 0.96)
+  .add(src(o2), 1)
+  .out(o3)
+
+// el sol hecho de granos + partículas que toman su textura
+sol()
+  .mask(zonaCampesino().invert().mult(granos()))
+  .add(sol().mult(src(o3)), 0.9)
+  .out(o1)
+
+// composición: sol debajo, campesino encima con su silueta
+src(o1)
+  .layer(
+    src(s0)
+      .mask(zonaCampesino())
+      .modulate(noise(6, 0.4), () => u() * 0.02)
+      .luma(0.05, 0.05)
+  )
+  .add(src(s0).mask(borde()), 0.6)
+  .add(src(o3).color(0.8, 0.8, 0.85), 0.25)
+  .out(o0)
+
+render(o0)

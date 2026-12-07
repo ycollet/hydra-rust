@@ -1,0 +1,18 @@
+//*ö‗
+//____aili
+pattern = () => osc(9,0.2,14) 
+pattern2 = () => shape(99,0.2)
+  .scale(2,2,16/15).modulate(osc(122,0.01),1).kaleid(99).repeat(2,1).scrollX(-0.3,-0.2)
+pattern3 = () => osc(9,0.02,18) .modulate(osc(999,0,0.13)) .kaleid(9)
+  //
+pattern2()
+.scrollX(0.2,0.3).blend(pattern2()).out(o0)
+
+pattern()
+.mask(src(o0))
+.blend(pattern3())
+.invert(1) 
+  .out(o1)
+
+
+render(o1)

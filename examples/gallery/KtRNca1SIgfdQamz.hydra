@@ -1,0 +1,52 @@
+(async() => {//Frequency analyzer
+//Hirotoshi Uchida
+a.setBins(5)
+solid()
+  .add(
+    shape(2, 0.01)
+      .scrollY(1 / 7.5)
+      .modulate(osc(()=>(a.fft[0]*450), 1/8).colorama(3))//display the lowest freqency
+      .scrollY(2 / 5)
+  )
+  .add(
+    shape(2, 0.01)
+      .scrollY(1 / 7.5)
+      .modulate(osc(()=>(a.fft[4]*450), 1/8).luma())//display the highest frequency
+      .scrollY(1 / 5)
+  )
+  .add(
+    shape(2, 0.01)
+      .scrollY(1 / 7.5)
+      .modulate(osc(()=>(a.fft[3]*450), 1/8).thresh())//display the 2nd highest frequency
+      .scrollY(5 / 5)
+  )
+  .add(
+    shape(2, 0.01)
+      .scrollY(1 / 7.5)
+      .modulate(
+        osc(()=>(a.fft[2]*450), 1/8)//display the 3rd highest frequency
+          .hue(
+            () => Math.sin(time / 10),
+            () => Math.cos(time / 10),
+            () => Math.tan(time / 10)
+          )
+          .saturate(10)
+          .brightness(1 / 4)
+          .contrast(3 / 2)
+      )
+      .scrollY(4 / 5)
+  )
+  .add(
+    shape(2, 0.01)
+      .scrollY(1 / 7.5)
+      .modulate(osc(()=>(a.fft[1]*450), 1/8).posterize(10, 2))//display the 2nd lowest frequency
+      .scrollY(3 / 5)
+  )
+  .mult(
+    osc(60, 1/8, 300)
+      .diff(gradient(1))
+      .scale(0.1)
+      .invert()
+  )
+  .out();
+})()

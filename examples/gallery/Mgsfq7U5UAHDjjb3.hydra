@@ -1,0 +1,10 @@
+
+
+
+osc(23,33,23).modulateScale(noise(222))
+  .mask(shape(4)).modulate(noise(999)).modulateRepeat(osc(22,8,3)).modulateRepeat(osc(522)).blend(osc(2,1,1))
+  .kaleid(9,noise(2))
+.modulate(noise(3))
+.mask(shape(999)).modulateRotate(osc(5)).modulateScale(osc(5,0.009,6)).modulate(noise(1.3)).saturate(4).scale(1.4).blend(osc(1,0,0))//.pixelate(100,100).modulate(noise(10)).kaleid(6,noise(1.2)).modulateRotate(osc(3))
+
+.out(0)

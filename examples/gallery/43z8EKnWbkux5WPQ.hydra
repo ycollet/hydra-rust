@@ -1,0 +1,12 @@
+// s0.initVideo("https://content.jwplatform.com/videos/7zAZOJNh-1hon4Bsu.mp4")
+// s0.initVideo("https://content.jwplatform.com/videos/d5WTLXmr-1hon4Bsu.mp4")
+s0.initVideo("https://content.jwplatform.com/videos/PStekm5U-1hon4Bsu.mp4")
+// s0.initVideo("https://content.jwplatform.com/videos/L0EsXZLs-1hon4Bsu.mp4")
+
+src(o0)
+	.diff(s0)
+	.add(s0, [1, 0].smooth()
+		.fast(25))
+	.modulateHue(s0, 100)
+	.modulateScale(noise(1), .01)
+	.out()

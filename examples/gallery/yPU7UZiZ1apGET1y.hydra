@@ -1,0 +1,6 @@
+//Moon and star
+//by Hirotoshi Uchida
+speed=0.375
+moon=()=>shape(360,[0,1].smooth(),[1,0].smooth()).color(1,0.875,0.125).modulate(shape(360,[1,0].smooth(),[0,1].smooth()),[0,1].smooth()).blend(o0)
+star=()=>osc(1,2,300).diff(gradient(1)).diff(solid([0,0,0,0,1,1,1,1].smooth(),[0,0,1,1,0,0,1,1].smooth(),[0,1,0,1,0,1,0,1].smooth())).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time))
+moon().rotate(()=>Math.sin(time)).scale(()=>Math.cos(time)).add(voronoi(20,1,15).mult(star()),0.5).blend(o0).out()

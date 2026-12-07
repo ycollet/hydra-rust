@@ -1,0 +1,8 @@
+
+ shape(6, 0.6, 0.01)
+.color(0.8, 0.4, 1)
+.scale(1.5)
+.kaleid(6)
+.brightness(0.4)
+.contrast(1.2)
+.out()

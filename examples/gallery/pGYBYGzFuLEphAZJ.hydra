@@ -1,0 +1,22 @@
+
+
+noise(6,.05)
+
+.diff(noise(0.1,0.02),0.3)
+.modulate(osc(2,3),6)
+.colorama()
+
+.out(o1)
+
+
+osc()
+
+.modulate(src (o1),1.5)
+
+.kaleid(3)
+.colorama()
+.diff(osc(2,3))
+
+.out(o2)
+
+render(o2)

@@ -1,0 +1,2 @@
+
+ osc(13.894, 0.73, 1.733).modulateHue(src(o0).modulateRotate(src(o0).saturate(0.485).hue(0.246), 1.979).rotate(Math.PI / 2.027), 355.012).saturate(1.099).modulateScale(shape(57.973, 0.296, 0.653), 0.24).shift(0.408).saturate(1.635).modulateScale(shape(15.227, 0.195, 0.148), -0.524).diff(osc(4.772)).saturate(0.601).hue(0.686).saturate(1.255).out();

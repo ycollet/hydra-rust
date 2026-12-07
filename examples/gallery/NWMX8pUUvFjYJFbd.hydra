@@ -1,0 +1,1 @@
+voronoi(4).color(-5,14,1).contrast(3).out()

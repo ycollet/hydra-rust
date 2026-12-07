@@ -1,0 +1,5 @@
+s0.initCam()
+
+shape().modulate(src(s0)).out()
+
+src(s0).modulate(noise(15)).modulate(shape(5)).out()

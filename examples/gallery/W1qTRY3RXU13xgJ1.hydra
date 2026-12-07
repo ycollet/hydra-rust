@@ -1,0 +1,10 @@
+// Kaleid * 2 by Andrew Aaron / Zero
+shape([4, 50].smooth(0.5).fast(1 / 8), 0.1, 0.7)
+  .scrollX(0, 0.05)
+  .repeat(10, 10)
+  .diff(gradient(0.1))
+  .modulateScale(noise(2, 0.05))
+  .kaleid([2, 4, 8, 16].smooth(0.8).fast(1 / 16))
+  .kaleid(4)
+  .scale(1, 0.5)
+  .out();

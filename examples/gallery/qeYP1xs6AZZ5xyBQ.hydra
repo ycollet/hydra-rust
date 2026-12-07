@@ -1,0 +1,58 @@
+
+ 
+// Activate camera input
+s0.initCam()
+
+// **STEP 1: Extract Silhouette & Enhance Glow**
+src(s0)
+  .contrast(2.2)  // Strong contrast to emphasize figure
+  .saturate(1.6)  // Keep colors vibrant
+  .brightness(0.15)
+  .luma(0.35, 0.2) // Extract bright areas (your body + light objects)
+  .out() 
+
+// **STEP 2: Light Aura & Glow Feedback**
+osc(6, 0.05, 0.8)
+  .color(0.8, 1, 1.2) // Soft light blue aura effect
+  .modulate(noise(2).thresh(0.4, 0.1))
+  .rotate(() => time * 0.05)
+  .blend(o1, 0.93) // Merge aura with silhouette
+  .out(o2)
+
+// **STEP 3: Camera Feedback for Energy Glow**
+src(o2)
+  .scale(1.01) // Subtle zoom for ethereal motion trails
+  .modulate(o1, 0.3) // The silhouette modulates the light aura
+  .blend(o2, 0.6) // Keep evolving light effect
+  .out(o3)
+
+// **STEP 4: Add Stronger Energy Pulses & Liquid Glow**
+osc(10, 0.1, 1)
+  .color(1, 0.9, 0.7)
+  .modulate(o3, 0.5) // Camera feedback warps the noise dynamically
+  .scale(() => 1 + a.fft[0] * 0.3) // Sound-reactive pulsing
+  .blend(o3, 0.7) // Merge with moving silhouette
+  .out(o1)
+
+// **STEP 5: Aura Expansion & Energy Trails**
+src(o3)
+  .scale(() => 1.02 + a.fft[1] * 0.5) // Slow aura expansion
+  .modulate(o3, 0.3) // Keep dynamic motion
+  .blend(o3, 0.6) // Merging aura and trails
+  .modulateRotate(osc(3, 0.05, 0.2), 1.1 + a.fft[1] * 0.02) // Rotational energy flow
+  .blend(o2, 0.5) // Soft blending with original aura
+  .out()
+
+// **STEP 6: Light Emitting Object Handling**
+src(o1)
+  .brightness(0.3) // Boost brightness for objects
+  .modulate(o3, 0.4) // Light-emitting objects merge with aura
+  .blend(o3, 0.5) // Ensure smooth blending of figure & objects
+  .out()
+
+// **STEP 7: Final Energy Emission Effect**
+src(o3)
+  .scale(1.02)
+  .modulate(o1, 0.4)
+  .blend(o2, 0.728)
+  .out()

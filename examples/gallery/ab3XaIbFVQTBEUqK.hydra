@@ -1,0 +1,7 @@
+ osc(100,0.1,1)
+   .scrollX(()=>Math.sin(time*.25))
+   .rotate(100,0.1).mult(voronoi(10000,50))
+   .mult(noise([3,4,5,4,3].smooth(),() => time/2000).color(255,255,255).rotate(() => time/100))
+   .color(()=>Math.sin(time*1.5),()=>Math.sin(time)/100,()=>Math.sin(time*3)/15)
+   .add(osc(2,.5))
+   .out()

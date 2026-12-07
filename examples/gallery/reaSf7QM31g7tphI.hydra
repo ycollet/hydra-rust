@@ -1,0 +1,9 @@
+osc(0.4,0.6,1.2).add(voronoi(6,0.1,0.4))
+.kaleid(0.2)
+.rotate(0.5)
+.repeat(5)
+.scale(2)
+.color(0.2)
+.scroll(2)
+  .out()
+

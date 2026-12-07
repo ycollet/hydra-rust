@@ -1,0 +1,6 @@
+//v21
+
+osc(-100,0.1)
+   .modulate(osc(() => mouse.x * 0.1, -0.12))
+   .modulate((osc(() => mouse.y * 0.1, -0.12)).rotate(90))
+  .out()

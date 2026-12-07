@@ -1,0 +1,10 @@
+osc(128,0,99999999)
+	.saturate(9999999)
+	.modulateRotate(noise(999,9999),.02)
+	.add(noise(),-9999951)
+	.modulate(osc(3),9999999988)
+	.modulate(noise(2).pixelate(16,16),999)
+	.modulateScale(shape(64,.1,.9),-.6)
+	.out()
+speed = 0
+//RITCHSE

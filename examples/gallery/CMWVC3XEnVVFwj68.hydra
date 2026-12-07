@@ -1,0 +1,10 @@
+//Molestando en la cinemateca
+//@vladorson (tw.ig,fb)
+osc(() => mouse.x*0.2) .color (0.1,0.5,0.5) .rotate (180) .out(o0)
+osc(() => mouse.y*0.2) .color (0.5,0.1,0.1) .rotate (90).out(o1)
+osc(() => mouse.y*0.2) .color (0.5,0.1,0.1) .rotate (90) .out(o2)
+osc(() => mouse.x*0.2) .color (0.1,0.5,0.5) .rotate (90) .out(o3)
+voronoi() .color (0.1,0.3,0.2) .brightness (0.5) .contrast (7) .mult (osc()).invert() .kaleid() .kaleid () .kaleid () .rotate (90) 
+
+
+render()

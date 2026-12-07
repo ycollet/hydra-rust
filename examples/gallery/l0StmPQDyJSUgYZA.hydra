@@ -1,0 +1,5 @@
+a.setSmooth(0.8)
+osc(5,0.514).rotate(0, 0.2).color(-1,0.125,1).colorama([1,0,-1]).invert([0,1]).modulateKaleid(osc(-5,-0.50,40),50).modulateKaleid(osc(50,-3,0)).modulate(osc(30,-10,0.5).kaleid(-15)).modulateScale(noise(4,-0.5,0)).thresh(0.5,0.04).out()
+voronoi(3,-15,10).thresh(-12,40,0.25).modulateRepeat(osc(10), 3.0, 3.0, 0.5, 0.5).repeatX(3.0, 0.0).out(o2)
+noise(-4,20,1,0).rotate(90,0.25).kaleid(0.7).modulateScrollX(voronoi(5,0.3,0.3)).out(o3)
+

@@ -1,0 +1,20 @@
+//Ángel Jara
+
+p5 = new P5()
+p5.hide()
+s0.init({ src: p5.canvas } )
+
+solid(1,[0,0.1,0.25,0.2,0.4].smooth(),0)
+  .blend(src(s0).mult(osc(120,0.1,0.3).modulateScale(osc().rotate(0.1,0.1))).mask(src(s0)))
+  .blend(osc(60,0.01,0.9).modulate(osc().rotate(0.01,0.1)).kaleid(4),0.1)
+.modulate(src(o0).modulateScale(osc(),0.5),0.05)
+
+  .out()
+p5.draw = () => {
+  p5.background(0)
+  p5.fill(0,255,0);
+  p5.textSize(120);
+  p5.textAlign(CENTER);
+  p5.text("¿Quién nos come?",p5.width/2,p5.height/2);
+  
+}

@@ -1,0 +1,12 @@
+noise(
+    250,
+    0.08
+)
+.posterize(5)
+.colorama(0.5)
+.modulateScale(
+    noise(4),
+    ()=>a.fft[0]*6.3
+)
+.rotate(()=>time*0.05)
+.out()

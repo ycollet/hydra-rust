@@ -1,0 +1,12 @@
+
+// Jine Marshof – @nervousdata
+
+v = 12;
+shape(4,0.4,0.1).color(0.5,0,0).scale(0.2,10).rotate(90).modulateRotate(osc(v,0.1,1),1).repeat(v,v/2)
+  .add(src(o0).scrollY(0.1,v/500).scrollX(() => 0.5 * Math.sin(time/8)).scale(v/8)).out(o0)
+
+osc(v,0.02,0.1).saturate(v/2).mult(solid(0.5,-0.2,0.2),v/10)
+  .add(solid(0.7,0,3).brightness(() => 1.25 * Math.sin(time)))
+  .diff(src(o0).scale(1),0.1).modulateScale(src(o1).rotate(1).scale(1.25),0.5)
+  .out(o1)
+render(o1)

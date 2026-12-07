@@ -1,0 +1,6 @@
+osc(20, 0.03, 1.7)
+.color(8.5,0.1,8.8)
+.rotate(0.11, 0.1)
+. kaleid(12)
+.modulate(o0, () => mouse.x * 0.0003)
+.out()

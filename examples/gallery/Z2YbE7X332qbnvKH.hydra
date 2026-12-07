@@ -1,0 +1,2 @@
+	osc(2, 0, 1).out()	
+	voronoi(5, 0.5, 0.1).color(4.2).out(o0)

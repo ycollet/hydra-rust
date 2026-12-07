@@ -1,0 +1,2 @@
+speed=.1
+osc(1,2,300).diff(gradient(1)).diff(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth()).colorama([0,2].smooth().fast(1/10))).diff(osc(2,4,300).rotate(Math.PI/6).diff(gradient(2))).diff(osc(3,6,300).rotate(Math.PI/6*2).diff(gradient(3))).diff(osc(4,8,300).rotate(Math.PI/6*3).diff(gradient(4))).diff(osc(5,10,300).rotate(Math.PI/6*4).diff(gradient(5))).diff(osc(6,12,300).rotate(Math.PI/6*5).diff(gradient(6))).scale(1/4).invert().blend(o0,9/10).out()

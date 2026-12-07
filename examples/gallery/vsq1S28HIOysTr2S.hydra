@@ -1,0 +1,7 @@
+// Miss Virgacs
+
+osc(100, .1, .08).color(.9, .2, .2).rotate(.25, .25).modulate(osc(1), .1, .1).add(o0, .9).scale(.9, .9).diff(o1, .8, .8)
+.out(o0)
+osc(100, .2, .2).modulateRotate(osc(100), .1, .01).diff(o0, .97, .7).out(o1)
+
+render(o1)

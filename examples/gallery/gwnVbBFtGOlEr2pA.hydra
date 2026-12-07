@@ -1,0 +1,13 @@
+
+ 
+
+
+osc(30,0.2,20).pixelate(40,200).rotate(120,0.5).modulate(noise(3,0.5),2).out(o0)
+
+noise(6,0.65).colorama([3,50,0.01]).pixelate(200,100).out(o1)
+
+voronoi(60,5,2).kaleid(50,3).rotate(90,2).pixelate(100,100).colorama([0.55,0.65,0.75]).out(o2)
+
+shape(6,0.2,0.2).rotate(45,4).colorama([1,2,-1,20]).pixelate(100,100).out(o3)
+
+render()

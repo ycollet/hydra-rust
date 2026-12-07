@@ -1,0 +1,2 @@
+//@h1r010sh1
+shape(4,1/2).colorama(1).layer(osc([10,60].smooth().fast(1/50)).kaleid().kaleid().luma()).modulate(src(o0).scale([.9,1.1].smooth())).out()

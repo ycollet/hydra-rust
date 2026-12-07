@@ -1,0 +1,38 @@
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-outputs.js")
+
+o0.setNearest()
+o1.setLinear()
+
+src(o0)
+ .layer(osc(30,.2,1).mask(shape(4,.1,0)))
+ .scale(1.01).rotate(.01)
+ .out(o0)
+
+src(o1)
+	.invert()
+ .layer(osc(30,.2,1).mask(shape(4,.1,0)))
+ .layer(text('hellooo'))
+ .scale(1.1)//.rotate(.01)
+ .out(o1)
+
+src(o1)
+	//.invert()
+.colorama()
+.modulateHue(o1, 4)
+ //.layer(osc(30,.2,1).mask(shape(4,.1,0)))
+.blend(o1, 0.8)
+ .layer(text('hi nai <3').color(-1).hue(() => time*0.1).modulate(noise(2), 0.06))
+ .scale(1.004, 1, 1, [0.2, 0.9].smooth().fast(0.1))//.rotate(.01)
+.layer(text('hi nai <3').color(0, 0, 0).hue(() => time*0.1).modulate(noise(2), 0.06))
+ .out(o1)
+
+
+src(o2)
+ .layer(osc(30,.2,1).mask(shape(4,.1,0)))
+ .scale(1.01).rotate(.01)
+ .out(o2)
+
+render(o1)

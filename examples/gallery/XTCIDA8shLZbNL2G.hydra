@@ -1,0 +1,25 @@
+// by Alexandre Rangel
+// instagram.com/quasecinema
+
+speed=.7
+shape(64,.1,.5).scale(1.8,.6,1).color(1,.5,.2)
+.diff( shape(48,.20,.25).scrollX(.05).rotate( ()=>time/05 ) ).color(1,.2,1)
+.diff( shape(48,.18,.25).scrollX(.10).rotate( ()=>time/15 ) ).color(1,.2,1)
+.diff( shape(48,.16,.25).scrollX(.15).rotate( ()=>time/25 ) ).color(1,.2,1)
+.diff( shape(48,.14,.25).scrollX(.20).rotate( ()=>time/35 ) ).color(1,.2,1)
+.diff( shape(48,.12,.25).scrollX(.25).rotate( ()=>time/45 ) ).color(1,.2,1)
+.diff( shape(48,.10,.25).scrollX(.30).rotate( ()=>time/55 ) ).color(1,.2,1)
+.out(o1)
+
+src(o1)
+.modulate(o1)
+.diff(o1)
+
+.scale(.65)
+.modulateScale( osc(9,0).rotate(Math.PI/2).invert(), 1.1 )
+.modulateScale( osc(10,0).invert(), 1.1 )
+.brightness(.05)
+
+.mult( shape(4,.85).scale(1,.5,1) )
+.add( solid(1,1,1).layer( shape(4,.846).scale(1,.5,1).invert() ), .5 )
+.out()

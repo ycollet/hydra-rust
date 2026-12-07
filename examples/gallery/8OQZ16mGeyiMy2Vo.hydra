@@ -1,0 +1,157 @@
+await loadScript("https://unpkg.com/hydra-nodegl");
+setFunction({
+	name: 'jigsawPauseShift',
+	type: 'combineCoord',
+	inputs: [{
+			type: 'float',
+			name: 'tilesX',
+			default: 4
+		},
+		{
+			type: 'float',
+			name: 'tilesY',
+			default: 4
+		},
+		{
+			type: 'float',
+			name: 'amplitude',
+			default: 0.2
+		},
+		{
+			type: 'float',
+			name: 'pauseDuration',
+			default: 1.0
+		},
+		{
+			type: 'float',
+			name: 'speed',
+			default: 0.1
+		}
+	],
+	glsl: `
+    vec2 st = _st;
+    vec2 tile = floor(st * vec2(tilesX, tilesY));
+    vec2 tileSize = vec2(1.0 / tilesX, 1.0 / tilesY);
+    float seedX = fract(sin(dot(tile, vec2(12.9898,78.233))) * 43758.5453);
+    float seedY = fract(sin(dot(tile, vec2(93.9898,67.345))) * 43758.5453);
+    vec2 randDir = vec2(seedX*2.0-1.0, seedY*2.0-1.0);
+    float phase = fract((time + (tile.x + tile.y)) / pauseDuration);
+    float active = step(phase, 0.5);
+    vec2 offset = randDir * amplitude * active;
+    float t = clamp(1.0 - (time * speed), 0.0, 1.0);
+    st += offset * t;
+    return st;
+  `
+});
+setFunction({
+	name: 'gestalt',
+	type: 'combineCoord',
+	inputs: [{
+			type: 'float',
+			name: 'multiple',
+			default: 1.0
+		},
+		{
+			type: 'float',
+			name: 'offset',
+			default: 1.0
+		},
+		{
+			type: 'float',
+			name: 'rotateMultiple',
+			default: 1.0
+		},
+		{
+			type: 'float',
+			name: 'rotateOffset',
+			default: 0.0
+		},
+		{
+			type: 'float',
+			name: 'tilesX',
+			default: 6.0
+		},
+		{
+			type: 'float',
+			name: 'tilesY',
+			default: 6.0
+		},
+		{
+			type: 'float',
+			name: 'jitter',
+			default: 0.12
+		},
+		{
+			type: 'float',
+			name: 'warp',
+			default: 0.30
+		},
+		{
+			type: 'float',
+			name: 'phaseSpeed',
+			default: 0.6
+		},
+		{
+			type: 'float',
+			name: 'pauseDuration',
+			default: 1.0
+		}
+	],
+	glsl: `
+    vec2 st = _st - vec2(0.5);
+
+    float safeTilesX = max(1.0, tilesX);
+    float safeTilesY = max(1.0, tilesY);
+    float safePause = max(0.0001, pauseDuration);
+    float safeMultiple = max(0.0001, multiple);
+    float safeOffset = max(0.0001, offset);
+
+    float angle = rotateOffset + (_c0.z * rotateMultiple) + sin(time * max(0.0001, phaseSpeed)) * 0.5;
+    mat2 R = mat2(cos(angle), -sin(angle), sin(angle), cos(angle));
+    st = R * st;
+
+    vec2 scale = vec2(safeOffset + safeMultiple * _c0.r, safeOffset + safeMultiple * _c0.g);
+
+    vec2 uv = st + vec2(0.5);
+    vec2 tilePos = floor(uv * vec2(safeTilesX, safeTilesY));
+    vec2 tileFrac = fract(uv * vec2(safeTilesX, safeTilesY)) - vec2(0.5);
+
+    float seed1 = fract(sin(dot(tilePos , vec2(12.9898,78.233))) * 43758.5453);
+    float seed2 = fract(sin(dot(tilePos , vec2(93.9898,67.345))) * 24634.6345);
+    vec2 randDir = vec2(seed1 * 2.0 - 1.0, seed2 * 2.0 - 1.0);
+
+    float phase = fract((time + (tilePos.x + tilePos.y)) / safePause);
+    float hold = step(phase, 0.5); // 1.0 when in hold, else 0.0
+
+    vec2 jitterOff = randDir * jitter * hold;
+
+    float lumin = dot(_c0.rgb, vec3(0.2126, 0.7152, 0.0722));
+    float localWarp = (lumin * 2.0 - 1.0); // -1 .. 1
+
+    st += jitterOff + tileFrac * warp * localWarp;
+
+    st = st / scale;
+
+    st += vec2(0.5);
+    st = fract(st);
+
+    float mx = mod(tilePos.x, 2.0);
+    float my = mod(tilePos.y, 2.0);
+    if (mx > 0.5) st.x = 1.0 - st.x;
+    if (my > 0.5) st.y = 1.0 - st.y;
+
+    return st;
+  `
+});
+visual()
+	.colorama(2)
+	.pixelate()
+	.posterize(20, 2)
+	.hue("cos(st.x)+sin(st.y)")
+	.gestalt(osc(10)
+		.pixelate(10, 10), 1, 1, 0, 0, 10, 10, 1, 0.5, 0, 10)
+	.jigsawPauseShift(chaos(), 10, 10, 1, 1, 0.01)
+	.ringModulate()
+	.modulateRingModulator(o0)
+	.out();
+screencap();

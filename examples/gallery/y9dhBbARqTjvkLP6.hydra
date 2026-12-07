@@ -1,0 +1,2 @@
+//@h1r010sh1
+shape(4,0,1).mult(osc(15).luma().kaleid().kaleid().diff(gradient(1))).colorama(1).modulate(src(o0).scale(.99).thresh()).out()

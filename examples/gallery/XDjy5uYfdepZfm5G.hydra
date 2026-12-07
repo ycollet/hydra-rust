@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+noise(2,0.4)
+.color(1,4,8)
+.colorama(3)
+.saturate(({time}) => Math.sin(time))
+.mask(voronoi(),3, 0,5)
+.modulateScrollY(osc(10), 0.5,0)
+.out()

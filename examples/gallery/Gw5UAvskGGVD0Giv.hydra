@@ -1,0 +1,24 @@
+s0.initCam();
+src(s0)
+	.color(-1, 0.505)
+	.out();
+src(o0)
+	.saturate(0.169)
+	.scale(1.754)
+	.color(3.282, 1.725, 1.801)
+	.hue(0.012)
+	.modulateHue(src(o1)
+		.hue(0.088)
+		.posterize(-0.655)
+		.contrast(0.624), 1.636)
+	.layer(src(o1)
+		.luma()
+		.mult(gradient(4.401)
+			.saturate(0.202)))
+	.out(o0);
+noise(1.222, 0.014)
+	.rotate(4.013, 0.294)
+	.layer(src(o0)
+		.scrollX(0.071))
+	.out(o1);
+render(o0);

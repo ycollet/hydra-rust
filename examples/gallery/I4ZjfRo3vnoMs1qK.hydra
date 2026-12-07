@@ -1,0 +1,49 @@
+//by @cy2 : grid trippy bipolar
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-softpattern.js")
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-pattern.js")
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-color.js")
+
+setFunction({
+    name: 'moeiral',
+    type: 'coord',
+    inputs: [
+      { name: 'spirals', type: 'float', default: 1 },
+      { name: 'speed', type: 'float', default: 0.5 }
+    ],
+    glsl: `
+    vec2 p=(_st-0.5)+vec2(0.2,0); 
+  p=(p/dot(p,p))-vec2(2,0);  p=vec2(log(length(p))*spirals*0.2+atan(p.x,p.y)*0.16,atan(p.x,p.y)*0.16*spirals)+fract(time*speed*0.4);
+   return vec2(p);
+    `
+})
+osc(20).hsvshift(0,0,0.9).add(solid(1,1,1),0.2).rotate(1).kaleid(4).repeat(3,3).mult(osc(3,1,1).hue("(floor(st.x*3.0)/5.0+time*0.3)").pixelate(3,3)).scale(1).repeat(1,0.5).layer(blinking(2).scrollX(0.01).hsvshift(0,2,1.8).scale(1).repeat(2,1).mask(spiral(2,2,0.5).repeat(3,3*0.5))).scale(0.8,1.5,0.8).rotate(0.06).moeiral(3).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,10 @@
+p5=new P5
+p5.hide()
+s0.init({src:p5.canvas})
+p5.background("crimson")
+
+g = p5.loadImage("https://media.giphy.com/media/uMP2hlGA7GYTu/giphy.gif")
+
+p5.draw=()=>p5.image(g,0,0,p5.width,p5.height)
+
+src(s0).colorama(.2).out()

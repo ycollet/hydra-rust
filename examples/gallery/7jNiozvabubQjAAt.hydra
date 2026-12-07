@@ -1,0 +1,17 @@
+// Supersonic Multiverse by Dinefining
+
+bpm = 50
+
+a.show()
+a.setBins(20)
+a.setCutoff(0.1)
+a.setSmooth(0.9)
+
+src(o0)
+	.scroll([0.001,0.001,0.001,0.002],[0.001,0.001,0.002])
+	.layer(osc(3,0.1,1.2).mask(shape([4,6,99],()=> 0.05 + a.fft[1],0.006))
+	.rotate(2,[0.01,0.02,0.03,0.4,0.5]).repeat([1,2,3,1],[2,1,1]).modulateScale(src(o0),[0.01,0.0001,0.0002,0.0003,0.001]))
+	.modulate(gradient(0.0001),[0,0,0,0,0,0,0,0.01])
+	.out(o0)
+
+hush()

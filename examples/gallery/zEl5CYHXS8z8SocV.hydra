@@ -1,0 +1,7 @@
+
+ 
+//i have no idea what i am doing but this looks nice
+//@trsctr
+
+shape().rotate(0,0.3).color(1,0,0).out(o1)
+src(o0).diff(src(o1).modulate(osc(9910*2,42).color(0.2,0.9,0.5))).out(o0)

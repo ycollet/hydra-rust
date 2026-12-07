@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// originally Puertas III by Celeste Betancur @ https://github.com/essteban
+
+// death valley
+// hydra test
+// by bernard judge
+
+osc((Math.PI)*7,0.02,1)
+  .saturate( () => Math.sin(time) * Math.PI / 2 )
+  .modulateScale(osc(20,0,1).kaleid(3.14*Math.sin(time)*Math.PI))
+  .repeat(2,4)
+  .modulate(o0,0.05)
+  .modulateKaleid(shape(7*Math.sin(time)*Math.PI,0.8255,1))
+  .out(o0)

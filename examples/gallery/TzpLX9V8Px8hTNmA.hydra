@@ -1,0 +1,14 @@
+// Daniel Oropeze
+// Circulos expansivos en movimento
+// mod: ojack
+// mod: andycatch
+
+setTimeout(function () {
+  solid()
+    .diff(osc(1, 0.1, 9))
+    .diff(shape(3, 0.5).repeat(5).scrollX(-0.1, 0.1))
+    .diff(shape(3, 0.8).repeat(5).scrollY(1, -0.1))
+    .diff(shape(3, () => Math.cos(time) / 5).repeat(5).scrollY(2, 0.1).color(0.9, 0.9, -0.5))
+    .diff(shape(3, () => Math.sin(time)*3).repeat(5))
+  .out();
+}, 250);

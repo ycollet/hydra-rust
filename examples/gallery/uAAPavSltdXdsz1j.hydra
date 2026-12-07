@@ -1,0 +1,25 @@
+osc(0).out(2)
+pb.setName('Take my breath away')
+
+// Medusa
+s0.initVideo("https://media.giphy.com/media/piWv3qyTOM5Us/giphy.mp4")
+
+src(o1)
+.layer(src(s1).luma(() => mouse.x/width).color(1.8, 0.9, -0.5))
+.modulateHue(o0,20)
+.scrollX(0.001)
+.hue(0.01)
+.out(o0)
+
+// Beso
+s1.initVideo("https://media.giphy.com/media/aYLWb7BsGuhMI/giphy.mp4")
+
+src(s1)
+.layer(src(s0).luma(() => mouse.x/width).color(1.8, -0.2, -0.5))
+.modulateHue(o1,-10)
+.scrollX(0.002)
+.hue(0.07)
+.contrast(1.02)
+.out(o1)
+src(o0).blend(o1).out(o2)
+render(o2)

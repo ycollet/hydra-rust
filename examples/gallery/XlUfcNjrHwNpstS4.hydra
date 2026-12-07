@@ -1,0 +1,2 @@
+//Hirotoshi Uchida
+src(o0).modulatePixelate(src(o0).scroll(({time})=>Math.sin(time/-1),({time})=>Math.cos(time/-1)).rotate(-1,-1).scale(-1/4).scroll(window.innerWidth/1200,window.innerHeight/1000),2).layer(shape(99,.01).scroll(({time})=>Math.sin(time),({time})=>Math.cos(time)).rotate(1,1).scale(1/4).scroll(window.innerWidth/1200,window.innerHeight/1000).mask(voronoi(20,1,5))).out()

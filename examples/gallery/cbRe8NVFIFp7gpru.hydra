@@ -1,0 +1,8 @@
+solid(255)
+	.diff(noise(9))
+	.modulate(o0,.07)
+	.sub(noise(3).diff([254.5]))
+	.diff(src(o0).b().luma())
+	.blend(o0,.4)
+	.out()
+//ritchse

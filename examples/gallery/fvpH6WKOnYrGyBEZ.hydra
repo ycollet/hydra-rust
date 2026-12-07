@@ -1,0 +1,9 @@
+
+ 
+osc(2,.002,1).blend(o0).modulate(noise(3,1)).colorama(9).blend(o0).pixelate(200)
+  .blend(o0)
+  .blend(o0).rotate(.009).color(1,1.2,1.4)
+.modulate(osc(1.7,.003)).colorama(.05).blend(o0)
+.posterize([3,10,2].fast(0.5).smooth(1)).blend(o0).blend(o0).modulateRotate(o0,()=>mouse.x*0.00008)
+
+  .out()

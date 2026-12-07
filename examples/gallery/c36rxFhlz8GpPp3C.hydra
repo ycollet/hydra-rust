@@ -1,0 +1,29 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Playboi_Carti_%28cropped%29.jpg/376px-Playboi_Carti_%28cropped%29.jpg")
+
+osc(1,1,1).mask(
+  src(s0)
+  .scale(0.7, 0.7, 1.7)
+
+  //.pixelate(100000)
+  .kaleid(1000)
+  .modulate(osc(5).rotate(10,1))
+  .modulateScale(osc(1))
+  .colorama(900)
+  .thresh(0.4))
+  .out()
+//osc(111, .10, .8)
+ // .kaleid(5)
+ // .repeat(2,2)
+ // .scrollX(0, .1)
+ // .scrollY(0, .1)
+ // .color(1,0,0.5)
+ //.modulate(osc(10).rotate(1,1))
+//  .out(o0)
+//voronoi(100,1,5).out(o1)
+//noise(10,2).out(o2)
+//shape(10, 0, 1).out(03)
+
+//render(o0)

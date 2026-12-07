@@ -1,0 +1,11 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+let sides = 2
+let counter = 0
+update = () => {
+  counter++
+  if (counter % 9 === 0)
+	sides = 1 + Math.random()*10/2;
+}
+(osc(0.1,939,92).modulate(voronoi(532)).mask(shape(()=>sides).modulate(voronoi(19).rotate(0,.4))).shift(1.,.2,.4)).blend(src(o0).shift(1.,()=>sides,4).rotate(0,.41)).out()

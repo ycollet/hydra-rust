@@ -1,0 +1,27 @@
+s0.initCam(0)
+s1.initCam(1)
+
+src(s1).
+hue(({time})=>Math.abs(Math.sin(time*.3))).
+luma(.5).
+out(o0)
+
+src(o2).
+layer(	
+	src(o0)
+).
+//invert().
+//luma().
+out(o1)
+
+src(s0).
+invert().
+hue(.1).
+diff(src(o3)).
+out(o2)
+
+osc(1,.4,2).
+out(o3)
+
+render(o1)
+

@@ -1,0 +1,7 @@
+s0.initImage("https://cdn.glitch.global/90b518d9-ae91-4f30-871f-c868134a3453/IMG_7290.JPG?v=1691103462335")
+osc(20,0.1,2)
+  .modulateScale(osc(25,0,0).kaleid(6))
+  .repeat(2,4)
+  .modulate(o0,0.05)
+  .modulateKaleid(shape(4,0.1,1))
+  .out(o0)

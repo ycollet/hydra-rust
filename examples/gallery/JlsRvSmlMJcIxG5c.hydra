@@ -1,0 +1,12 @@
+a.show()
+a.setBins(4)
+a.setSmooth(0.8)
+osc(() => 20 + a.fft[1] * 30,   // mid -> çizgi yoğunluğu
+  0.05, 1)
+  .color(
+    () => 0.3 + a.fft[0] * 1.2,  // low -> renk
+    0.2, 0.2)
+  .rotate(() => a.fft[2] * 0.8)  // high -> dönüş
+  .scale(() => 1 + a.fft[1] * 0.4) // mid -> scale
+  .modulate(noise(3), () => a.fft[2] * 0.2) // high -> sert bozulma
+  .out()

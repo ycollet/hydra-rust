@@ -1,0 +1,86 @@
+//OFFICE PARTY
+//by Treps
+
+s0.initVideo("https://media.giphy.com/media/IwAZ6dvvvaTtdI8SD5/giphy.mp4")
+
+s2.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYTNiNDQ0NTVhMDFmYzVlZGU4MzM5ZDM1ZDQ0ZmIwOTRiNTlhY2U1MiZlcD12MV9pbnRlcm5hbF9naWZzX2dpZklkJmN0PWc/DhstvI3zZ598Nb1rFf/giphy.mp4")
+s3.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMDhjOTgzZmFiYzM3OTNlNTRmZDkyNmM1NjcyOWEyY2U1MDg0YjFjNyZlcD12MV9pbnRlcm5hbF9naWZzX2dpZklkJmN0PWc/U4DswrBiaz0p67ZweH/giphy.mp4")
+s1.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYzFiYmIwM2U4OTY5OTM4NDZjMGU5ZWY2NDc1ZTMxNTRhNGRiMDUyZSZlcD12MV9pbnRlcm5hbF9naWZzX2dpZklkJmN0PWc/cXblnKXr2BQOaYnTni/giphy.mp4")
+
+
+shape(100, 2, 1)
+	.mask(osc(1, 1, 2)
+		.hue(() => time))
+	.luma()
+	.rotate(() => -time % 360)
+	.scale(.3, height / width)
+	.repeat(3, 3)
+	.modulateScale(osc(1200))
+	.color(.9, .9, 0)
+	.hue(() => time)
+	.invert()
+	.out(o0)
+
+osc(7, 1, 2)
+	.luma(.8, .1)
+	.colorama(.1)
+	//.rotate( () => time%360 )
+	.layer(
+		osc(7, 1, 2)
+		.luma(.8, .1)
+		.invert()
+		.rotate(() => time % 360)
+	)
+
+	.out(o1)
+
+src(s0)
+	.saturate(3)
+	.hue(() => time)
+	.layer(o1)
+	.layer(src(o0))
+	.layer(o3)
+	.out(o2)
+
+src(s2)
+	.hue(() => time)
+	.scale(.4)
+	.mask(
+		shape(4, 0.4)
+	)
+	.scrollX(0, -.2)
+	.scrollY(0, .2)
+	.scale(1.2)
+
+	.layer(
+		src(s3)
+		.hue(() => Math.sin(time))
+		.scale(.4)
+		.mask(
+			shape(4, 0.4)
+		)
+		.scrollX(-0.3, -.2)
+		.scrollY(-0.3, -.2)
+		.scale(1.2)
+	)
+	.layer(
+		src(s1)
+		.hue(() => time)
+		.scale(2)
+		.mask(
+			shape(3, 0.4)
+		)
+		.scale(.7)
+		.rotate(1, 1)
+		.invert()
+	)
+	.out(o3)
+
+
+
+//.hue(() => time) .modulate()
+
+//osc(7, .1, 2)
+//.modulateScale(osc(7,-.1,2), 3,.3)
+
+render(o2)

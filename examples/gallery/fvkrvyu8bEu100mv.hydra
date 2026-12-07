@@ -1,0 +1,68 @@
+// daniel samama
+// instagram.com/dnlsmm.studio
+// twitter.com/dnlsmms
+
+
+A = ()=> window.innerHeight/window.innerWidth
+fast = .25
+offs = 0.5
+
+
+
+AR1 = [4, 5, 6, 8,9, 300 ];
+R1 = AR1[Math.floor(Math.random() * AR1.length)];
+R2 = AR1[Math.floor(Math.random() * AR1.length)];
+
+setTimeout( function(){
+setInterval( function(){ 
+R1 = AR1[Math.floor(Math.random() * AR1.length)],
+R2 = AR1[Math.floor(Math.random() * AR1.length)]
+
+}, 8000);
+},4000);
+
+
+solid([1.15,0].fast(fast).offset(offs),[.8,0].fast(fast).offset(offs),[.25,1].fast(fast).offset(offs))
+
+.layer(src(o1)
+.repeat(3,3)
+
+  
+.scrollX([1,-1].ease('easeInOutQuart').fast(.25))
+       
+     )
+
+.modulate(shape(()=>R2,.5,1.75).scale([.9,3].ease('sin').fast(.5).offset(.5)).rotate(()=>(time/10)),3)
+
+.blend(src(o0).scale(1.01)
+       .modulateScale(noise(1000)),.35)
+.saturate(1.25)
+.hue(-.005)
+.scale(1,A,-1)
+.r()
+
+.out()
+
+
+
+
+shape(()=>R1,.25,.6).scale([.5,1].ease('sin').fast(.5).offset(offs)).luma(.5,.6)
+     .color([0,1.15].fast(fast).offset(offs),[0,.8].fast(fast).offset(offs),[1,.25].fast(fast).offset(offs))
+
+      
+.layer(shape(()=>R1,.85).luma(.9)
+       .color([0,1.15].fast(fast).offset(offs),[0,.8].fast(fast).offset(offs),[1,.25].fast(fast).offset(offs))
+      )
+.scale(.9)
+
+.out(o1)
+  
+
+//hush()
+
+
+
+
+
+
+

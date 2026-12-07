@@ -1,0 +1,28 @@
+s0.initImage("https://i.ibb.co/py0xXsW/Esc-ner-naipes2.png")//Rey
+s1.initImage("https://i.ibb.co/YL2Kpbb/Esc-ner-naipes1.png")//Globos
+s2.initImage("https://i.ibb.co/jk6Gtw8/Esc-ner-naipes3.png")//Niño
+
+solid(0.894,0.106,0.231)
+  .add(shape(6).rotate(1,0.1).scale(1,0.5)
+                             .layer(osc(200,-0.01).kaleid(6).rotate(1,0.1).scale(1,0.5).mask(shape(6).rotate(1,0.1).scale(2,0.5)))).repeat(10,10,0.5).scale(0.5).modulateKaleid(osc(0.1))
+//.rotate(1,0.05)
+  .repeat(3.5,3.5)
+//.kaleid(6)
+  .layer(src(o1).luma(0.9).mask(shape(4,0.8825).diff(shape(4,0.8).scale(1,1.0595))))
+//Rey
+  .layer(src(s0).scrollX([0,0.216,-0.216].fast(3.5)
+.ease('easeInOutCubic')))
+//Globos
+  .layer(src(s1).scrollX([0,-0.433,-0.218].fast(3.5)
+.ease('easeInOutCubic')))
+//Niño
+  .layer(src(s2).scrollX([0,0.215,0.433].fast(3.5)
+.ease('easeInOutCubic')))
+.blend(o0,[.25,0,.15,0].smooth())
+//.modulate(o0,.01)
+  .out()
+
+solid(0.894,0.106,0.231).add(shape(4,0.75).scale(1,0.75).scrollY(-1.025).repeat(15,10).scale(0.5,0.5).repeat(4.25,5.1))
+  .out(o1)
+
+render(o0)

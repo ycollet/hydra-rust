@@ -1,0 +1,36 @@
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/2/25/Hydra-Foto.jpg");
+
+// Use the image as a bump map
+const layer1 = osc(25, 0.3, 0.700)
+  .kaleid()
+  .mult(osc(20, 0.001, 4).rotate(1.6))
+  .blend(o0, 0.94)
+  .modulate(o0, () => s0.texture)
+  .modulateScale(osc(10, 0), -0.03)
+  .scale(1.280, () => 1.05 + 0.5 * Math.sin(0.5 * time));
+
+// The shape thing
+const layer2 = osc(10, 0.5, 0)
+  .kaleid(3)
+  .colorama(9)
+  .color(
+    () => 0.5 + 0.5 * Math.sin(time * 0.5),  // 
+    () => 0.5 + 0.5 * Math.sin(time * 0.7),  // 
+    () => 0.5 + 0.5 * Math.sin(time * 0.9)   // 
+  )
+  .brightness(0,1); // Reduce brightness
+
+// Random modulation for pixelate, posterize, and chromatic aberration values
+const randomJitter = () => Math.random() * 100- 7; // Adjust the range as needed
+const pixelateValue = () => 20 + randomJitter();
+const posterizeValue = () => Math.floor(2 + randomJitter());
+const chromaticAberrationValue = () => Math.random() * 0.13; // Adjust the range as needed
+
+// Apply effects to the blended result
+layer1
+  .add(layer2, 0.03) // You can adjust the blend parameter as needed
+  .pixelate(pixelateValue, pixelateValue)
+  .posterize(posterizeValue, 0.4)
+  .luma(chromaticAberrationValue, chromaticAberrationValue)
+  .out(o0);
+

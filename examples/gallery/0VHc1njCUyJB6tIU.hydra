@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+gradient(6,()=>a.fft[0],9).sub(shape(8)).color(3,()=>a.fft[0],1).repeat(2).rotate(6,()=>a.fft[0]).out()

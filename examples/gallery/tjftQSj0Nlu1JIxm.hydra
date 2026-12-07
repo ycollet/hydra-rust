@@ -1,0 +1,24 @@
+s0.initImage('https://pbs.twimg.com/media/Eqd98V6XEAAtz9Y?format=jpg&name=large')
+ab = () => src(s0).scale(1,.78)
+	
+p5=new P5()
+p5.hide()
+s1.init({src:p5.canvas})
+p5.loadFont('https://github.com/dharmatype/Bebas-Neue/blob/master/fonts/BebasNeue(2018)ByDhamraType/otf/BebasNeue-Regular.otf?raw=true')
+p5.background("WHITE")
+p5.textFont("Bebas Neue");
+p5.textSize(300)
+p5.textAlign(p5.CENTER,p5.CENTER)
+var txt = "ES LEY"
+p5.text(txt,p5.width/2,p5.height/2)
+	
+ab().invert()
+  	.modulate(ab(),-.254)
+  		.modulateScale(
+  			src(o0).mult(
+              	shape(2,.1,.4).rotate(Math.PI/2)
+              	.invert()))
+	.mult(solid(.2,1,.4))
+	.add(src(s1).invert().luma(),.85)
+	.out()
+//by ritchse

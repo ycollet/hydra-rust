@@ -1,0 +1,7 @@
+osc(10, 1 / 8, "cos(st.x)*sin(st.y)/asin(st.x)*acos(st.y)")
+	.modulateRotate(src(o0)
+		.shift(), "st.y/st.x")
+	.luma()
+	.rotate("st.y")
+	.out()
+screencap()

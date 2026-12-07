@@ -1,0 +1,7 @@
+voronoi(12, .25, .3)
+.pixelate(10).modulate(osc(6).color(.6, .7, .50).repeat(3, 5).diff(noise().diff(o0)))
+.mult(osc(3, 0.01, .50).kaleid(100))
+//.modulate(o0)
+.diff(solid(.21, 0.6, .81).modulate(noise(200, 3).add(o0, 0.3).pixelate(1)))
+.add(o0, 0.25)
+.out()

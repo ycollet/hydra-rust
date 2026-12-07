@@ -1,0 +1,4 @@
+s1.initVideo("https://upload.wikimedia.org/wikipedia/commons/transcoded/7/73/Prelinger_Archives_Disneyland_1960s.ogv/Prelinger_Archives_Disneyland_1960s.ogv.240p.webm")
+src(s1).thresh(.1).modulate(s0).color(1,.3,() => Math.sin(time)/100).out(o2)
+src(o2).add(src(o2).thresh(.1).scrollY(() => Math.sin(time)/100)).color(.1,.3,.5).invert().modulate(o2, ()=> Math.cos(time)/100).out(o3)
+render(o3)

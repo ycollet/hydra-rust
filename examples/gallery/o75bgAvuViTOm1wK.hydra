@@ -1,0 +1,5 @@
+(async() => {
+    
+ 
+osc(26,-0.4,0.7).kaleid(70).out(o0)
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,5 @@
+
+ 
+//@_gratefuldev 
+osc(80,0,Math.PI/2).rotate( ({time}) => time%360, ({time}) => 0.004 ).kaleid(80).kaleid(Math.floor(time/10) % 3).scale(1,1,()=>window.innerWidth/window.innerHeight).out()
+

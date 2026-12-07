@@ -1,0 +1,4 @@
+noise(2)
+  .modulate(noise(1), 3)
+  .shift(.6, 0, .2)
+    .out()

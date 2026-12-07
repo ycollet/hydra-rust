@@ -1,0 +1,22 @@
+
+
+shape(6,0.3,0)
+.scale(1.5,5,4)
+.rotate(0.1*time)
+.mask(noise(50000,0.51))
+.mask(voronoi(1,0.8,1)
+      .brightness(0.2))
+.color(0,2,1.2)
+.saturate(1.2)
+.pixelate(100,120)
+.modulate(noise(100,0.01))
+.modulateHue(osc(1,0.5,1))
+.mask(shape(2,5))
+.out(o0)
+
+.mask(shape(1000))
+.luma(0.5,0)
+.out(o1)
+
+render()
+

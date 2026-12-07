@@ -1,0 +1,6 @@
+osc(20, 0.10, 25)
+.rotate(() => -0.45 * time)   
+.colreflect(osc(19, 0.45, 34)
+.rotate(() => 0.22 * time), 0.22)
+.out(o9)
+render (o9)

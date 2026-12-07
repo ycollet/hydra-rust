@@ -1,0 +1,14 @@
+/*mmmmandala
+@luzefimero*/
+ 
+osc(3,0,5)
+.color(.9,0.5,7)
+.rotate(.5,.3,1)
+.mult(osc(40,.2).thresh(.3).rotate(0,.2))
+.modulateRotate(osc(20,0),() => .2 + mouse.x * 0.002)
+.repeat(3,3,)
+.kaleid(8)
+.modulate(o0,()=> mouse.x*.0002)
+
+
+.out()

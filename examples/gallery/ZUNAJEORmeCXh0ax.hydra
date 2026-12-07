@@ -1,0 +1,3 @@
+gradient().add(solid(0,0,1)).scroll(.125,.125).pixelate(222,999,18818)
+.modulate(osc(20)
+.modulate(noise(9)),1).out(o0)

@@ -1,0 +1,12 @@
+(async() => {
+    // "the X files"
+// @dead_marcelo
+// deadmarcelo.tez.page
+osc(28.912, 0.002, 26.986)
+	.rotate(1.855)
+	.repeatY(33.858)
+	.pixelate(314.554)
+	.kaleid()
+	.out()
+
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,200 @@
+//cathedral
+
+osc(Math.PI*2*128,0.015625/2,1)
+.thresh(0.9)
+
+.mult(
+  osc(Math.PI*2*2,0,1)
+  .thresh(0.5)
+  .color([1,0.5,0.75].fast(0.5),[1,0.5,1,0.75].fast(0.25),[1,0.5,1,0.5,0.75].fast(0.125))
+  .rotate(1.57)
+)
+
+.diff(
+  osc(Math.PI*2*64,0,1)
+  .thresh(0.9)
+
+  .mult(
+    osc(Math.PI*2*2,0.015625,1)
+    .thresh(0.5)
+    .color([1,0.5,1,0.75].fast(0.25),[1,0.5,1,0.5,0.75].fast(0.125),[1,0.5,0.75].fast(0.5))
+    .rotate(1.57)
+  )
+)
+
+.add(
+  osc(Math.PI*2*16,0.0234375/2,1)
+  .thresh(0.9)
+
+  .mult(
+    osc(Math.PI*2*2,0,1)
+    .thresh(0.5)
+    .color([1,0.5,1,0.5,0.75].fast(0.125),[1,0.5,0.75].fast(0.5),[1,0.5,1,0.75].fast(0.25))
+    .rotate(1.57)
+  )
+
+  .diff(
+    osc(Math.PI*2*8,0,1)
+    .thresh(0.9)
+
+    .mult(
+      osc(Math.PI*2*2,0.0234375,1)
+      .thresh(0.5)
+      .color([1,0.5,1,0.5].fast(0.5),[1,0.5,1,0.5,0.5].fast(0.25),[1,0.5,1,0.5,1,0.5].fast(0.125))
+      .rotate(1.57)
+    )
+  )
+)
+
+.diff(
+  osc(Math.PI*2*2,0.03125,1)
+  .thresh(0.5)
+
+  .mult(
+    osc(Math.PI*2*2,0,1)
+    .thresh(0.5)
+    .rotate(1.57)
+  )
+
+  .diff(
+    osc(Math.PI*2*2,0,1)
+    .thresh(0.625)
+
+    .mult(
+      osc(Math.PI*2*2,0.03125,1)
+      .thresh(0.375)
+      .rotate(1.57)
+    )
+  )
+
+  .add(
+    osc(Math.PI*2*2,0.046875,1)
+    .thresh(0.75)
+
+    .mult(
+      osc(Math.PI*2*2,0,1)
+      .thresh(0.25)
+      .rotate(1.57)
+    )
+
+    .diff(
+      osc(Math.PI*2*2,0,1)
+      .thresh(0.125)
+
+      .mult(
+        osc(Math.PI*2*2,0.046875,1)
+        .thresh(0.875)
+        .rotate(1.57)
+      )
+    )
+  )
+)
+
+.rotate(0)
+.scrollX(0,0.00015625)
+.scrollY(0,-0.00015625)
+
+.diff(
+  osc(Math.PI*2*256,0.015625,1)
+  .thresh(0.9)
+
+  .mult(
+    osc(Math.PI*2*2,0,1)
+    .thresh(0.5)
+    .color([1,0.75,0.5].fast(0.5),[1,0.75,1,0.5].fast(0.25),[1,0.75,1,0.75,0.5].fast(0.125))
+    .rotate(1.57)
+  )
+
+  .diff(
+    osc(Math.PI*2*64,0,1)
+    .thresh(0.9)
+
+    .mult(
+      osc(Math.PI*2*2,0.015625,1)
+      .color([1,0.75,1,0.5].fast(0.25),[1,0.75,1,0.75,0.5].fast(0.125),[1,0.75,0.5].fast(0.5))
+      .thresh(0.5)
+      .rotate(1.57)
+    )
+  )
+
+  .add(
+    osc(Math.PI*2*16,0.0234375,1)
+    .thresh(0.9)
+
+    .mult(
+      osc(Math.PI*2*2,0,1)
+      .thresh(0.5)
+      .color([1,0.75,1,0.75,0.5].fast(0.125),[1,0.75,0.5].fast(0.5),[1,0.75,1,0.5].fast(0.25))
+      .rotate(1.57)
+    )
+
+    .diff(
+      osc(Math.PI*2*4,0,1)
+      .thresh(0.9)
+
+      .mult(
+        osc(Math.PI*2*2,0.0234375,1)
+        .thresh(0.5)
+        .color([1,0.75,1,0.5].fast(0.5),[1,0.75,1,0.75,0.5].fast(0.25),[1,0.75,1,0.75,1,0.5].fast(0.125))
+        .rotate(1.57)
+      )
+    )
+  )
+
+  .diff(
+    osc(Math.PI*2*2,0.03125,1)
+    .thresh(0.5)
+
+    .mult(
+      osc(Math.PI*2*2,0,1)
+      .thresh(0.5)
+      .rotate(1.57)
+    )
+
+    .diff(
+      osc(Math.PI*2*2,0,1)
+      .thresh(0.875)
+
+      .mult(
+        osc(Math.PI*2*2,0.03125,1)
+        .thresh(0.125)
+        .rotate(1.57)
+      )
+    )
+
+    .add(
+      osc(Math.PI*2*2,0.046875,1)
+      .thresh(0.75)
+
+      .mult(
+        osc(Math.PI*2*2,0,1)
+        .thresh(0.25)
+        .rotate(1.57)
+      )
+
+      .diff(
+        osc(Math.PI*2*2,0,1)
+        .thresh(0.625)
+
+        .mult(
+          osc(Math.PI*2*2,0.046875,1)
+          .thresh(0.375)
+          .rotate(1.57)
+        )
+      )
+    )
+  )
+
+  .rotate(1.57)
+  .invert()
+  .scrollY(0,0.00015625)
+  .scrollX(0,-0.00015625)
+)
+.invert(1)
+.modulate(osc(Math.PI*2*32,0.0015625,0).modulate(osc(Math.PI*2*4,0.001562,0).rotate(1.57).modulate(osc(Math.PI*2*2,0.00156,0))),0.0078125)
+.kaleid(1.5)
+.rotate(1.57)
+
+.scale(3,0.375,()=>window.innerWidth/window.innerHeight)
+
+.out()

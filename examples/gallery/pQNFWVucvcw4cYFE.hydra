@@ -1,0 +1,2 @@
+//@HirotoshiUchida 
+shape(2,.001,.005).diff(osc(10,100000,100).luma()).diff(gradient(100000).luma()).rotate(100000,100000).out()

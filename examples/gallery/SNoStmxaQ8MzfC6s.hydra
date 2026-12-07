@@ -1,0 +1,14 @@
+//Default
+
+speed=.05
+
+s0.initCam()
+src(s0).scale(.6) 
+  .mask(shape(4).scale(1.6))
+  .add(src(o0)
+    .scale(.7)
+    .kaleid(3)
+    .rotate(()=>5*time%6.28,0)
+    .kaleid(4).hue(()=>time%1),.9)
+  .out(o0)
+render(o0)

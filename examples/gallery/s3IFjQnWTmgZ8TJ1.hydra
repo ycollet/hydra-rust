@@ -1,0 +1,20 @@
+s0.initCam()
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-softpattern.js")
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//CNDSD
+//http://malitzincortes.net/
+// sand spirals
+
+//osc(6, 0.02, 0.8)
+src(s0)
+  .color(2.4,2.4,2.6)
+.saturate(0.67)
+.modulateRepeat(osc(4),2, 4, 8, 6)
+.modulateKaleid(osc(67,0.1,0),2)
+.luma (0.8)
+.rotate(8, 0.2,0)
+.modulate(o0, () => mouse.y *0.5 )
+.scale(67000).diff(o1)
+.out(o0)
+

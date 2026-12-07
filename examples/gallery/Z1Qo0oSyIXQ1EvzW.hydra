@@ -1,0 +1,19 @@
+// treeeeeeeee(s)
+
+
+shape(3).rotate(Math.PI)
+.scrollY(-0.1,0)
+  .add(shape(3).rotate(3.14).scale(0.8))
+.scrollY(-0.1,0)
+  .add(shape(3).rotate(3.14).scale(0.6))
+.scrollY(-0.1,0)
+.add(shape(3).rotate(3.14).scale(0.4))
+  .color( 0, 0.7, 0).repeat(3,3).modulate(o1).out(o0)
+
+
+noise(2, 0.05).out(o1)
+
+
+
+
+

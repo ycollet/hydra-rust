@@ -1,0 +1,15 @@
+// delhiswimclub.bandcamp.com
+
+s0.initImage('https://ia600500.us.archive.org/12/items/mma_stencil_70003/70003.jpg')
+a.setSmooth(0.75)
+src(s0)
+  .scale(1.25)
+  .modulateScale(osc(7),0.3,1.5)
+  .rotate(()=>time * 0.03)
+  .scrollY(2)
+  .color(()=>time * 0.0005,0.7,0.5)
+  .diff(osc(()=>time * 0.0007 % 29,0.1,0.9)
+        .hue(() => (time * 0.5 * a.fft[2])) // this value is fudged.
+        .rotate(()=>time * -0.3)
+       )
+  .out(o0)

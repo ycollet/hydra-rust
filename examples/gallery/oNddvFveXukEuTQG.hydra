@@ -1,0 +1,2 @@
+//@HirotoshiUchida
+shape(2,.03,.07).modulate(noise(Math.PI,0)).modulateScale(osc(5,1)).add(src(o0).rotate(1/2,1/2),-.6).modulate(src(o0).scale(3/4).rotate(-1/2,-1/2),1/2).mult(osc(10,1/8,300).luma().diff(gradient(1))).add(src(o0).rotate(1.57),1/2).out()

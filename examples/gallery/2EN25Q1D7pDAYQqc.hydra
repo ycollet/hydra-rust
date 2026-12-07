@@ -1,0 +1,17 @@
+function spectrum(s, t) {
+	if (t < 1 / 500) {
+		return solid("st.x", "st.y", () => Math.sin(time * s));
+	} else {
+		return solid("st.x", "st.y", () => Math.sin(time * s), t);
+	};
+};
+wave = () => osc(1, 2, 300)
+	.diff(gradient(1))
+	.scale(.1)
+	.invert()
+spectrum(1, 1 / 500)
+	.diff(gradient(1))
+	.colorama(1)
+	.scale(1 - 1 / 1000)
+	.add(wave())
+	.out()

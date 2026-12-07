@@ -1,0 +1,30 @@
+
+
+
+s0.initScreen()
+
+
+p1 = new P5
+p1.frameRate(2);
+p1.mousePressed = ()=> {
+p1.clear();
+p1.textSize(45);
+p1.fill('white');
+p1.text('Redes Autónomas de Memoria', p1.mouseX, p1.mouseY);
+}
+
+p1.hide()
+
+s1.init({src:p1.canvas})
+
+osc(20, 0.01, 9)
+	.kaleid(5)
+	.rotate(0, 0.1)
+	.modulate(o0, ()=>Math.sin(time/5))
+	.scale(0.9)
+.modulateScale(osc(5))
+.luma()
+.add(src(s0).modulateScale(osc(4)).scale(1.2))
+.layer(s1).modulatePixelate(noise(800),666,89)
+.modulate(s1, () => mouse.x * 0.00034)
+  	.out(o0)

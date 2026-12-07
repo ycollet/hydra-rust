@@ -1,0 +1,16 @@
+a.setBins(10)
+s0.initCam()
+
+gradient(() => a.fft[6] * 0.005).out(o1)
+
+src(s0)
+  	.pixelate(150,150)
+	.blend(o1, 0.5)
+  	.rotate(() =>  a.fft[5] * 8)
+	.hue( () => a.fft[1] )
+  	.kaleid(2)
+	.scale(0.4,1,1)
+  	.out(o2)
+
+render(o2)
+

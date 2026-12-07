@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// statis sync
+// instagram.com/chromaseer
+osc(2, 0, () => (a.fft[0]*10))
+	.mult(voronoi(1500, 2)
+		.blend(o0)
+		.luma())
+	.add(osc(2, 0, () => (a.fft[0]*.5))
+		.rotate(() => a.fft[0] * .1, 1)
+		.mult(voronoi(1250, 1.5)
+			.luma())
+		.rotate(1.5))
+	.scrollX(() => a.fft[0] * .1, .05)
+	.scrollY(() => a.fft[0] * 0.02, 0.5)
+	.out();

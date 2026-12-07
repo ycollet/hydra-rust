@@ -1,0 +1,17 @@
+osc(20,0.2,8)
+.mask(shape(6))
+.scale(0.3,9,[0.4].smooth()) 
+.rotate(0,0.2,0.01)
+
+.out(o0)
+
+src(o1)
+.layer(src(o0).scrollX( ({time}) => Math.sin(time) * 0.5))
+.scrollY(0.001)
+.shift(100)
+.out(o1)
+
+
+render(o1)
+
+

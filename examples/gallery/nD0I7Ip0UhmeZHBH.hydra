@@ -1,0 +1,20 @@
+a.show
+a.setBins(3)
+
+
+shape(5,() => (a.fft[0]*.2),.5)
+  .color(100,20,100)
+  .rotate(50,.2)
+  .pixelate(500)
+	
+
+
+          
+
+.blend(osc(4000,0.2)
+       .scrollY(3,3)
+       .color(100,3,30),
+      // .modulateScale(osc(400,-10).kaleid(5).scale(3),1,.5),
+       2)
+.blend(noise(100, .5).color(10,3,10),-1)
+.out()

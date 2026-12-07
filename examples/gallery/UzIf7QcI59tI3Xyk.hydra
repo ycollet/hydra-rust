@@ -1,0 +1,10 @@
+// Encapsula cada código y actívalo llamandolo por su nombre.
+// Encapsulate each code and activate it by calling it by its name.
+variable_1 = () => osc(12, 12, 5)
+	.add(gradient(10, 0.408, 13))
+	.rotate(124, 15)
+	.layer(voronoi(20, 1, 26.43))
+	.scroll(713)
+	.mult(noise(12, 5));
+variable_1().add(osc(100,15,12))
+	.out();

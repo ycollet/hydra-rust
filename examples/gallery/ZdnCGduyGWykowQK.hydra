@@ -1,0 +1,20 @@
+// Vitaly Pavlenko
+
+noise(5,0.4).thresh(0).out(o2)
+osc(20,0.1,0.5)
+.contrast(20)
+.mask(gradient())
+.mult(osc(20,0.1,0.5)
+.contrast(20)
+    .rotate(1))
+.modulatePixelate(gradient().rotate(()=>time),100)
+.modulatePixelate(gradient().rotate(()=>time),100)
+.scale(() => Math.sin(time) + 3)
+.out(o0)
+
+
+render(o0)
+
+
+
+speed = 0.5

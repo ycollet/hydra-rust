@@ -1,0 +1,12 @@
+noise()
+	.diff(voronoi()
+		.shift("cos(st.x+time)", "sin(st.y+time)"))
+	.hue("cos(st.x+time)-sin(st.y+time)")
+	.posterize(2, 2)
+	.pixelate()
+	.modulate(shape(2, 1 / 10)
+		.thresh()
+		.scrollX()
+		.scale(() => Math.random() * 2)
+		.scrollY())
+	.out();

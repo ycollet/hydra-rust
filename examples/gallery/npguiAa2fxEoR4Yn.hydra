@@ -1,0 +1,2 @@
+s0.initCam()
+src(s0).modulateRotate(shape(1,0).rotate(0.1).scale(0.5,1,1,-0.5,-0.5).kaleid(15),0.2).modulateRotate(osc(60,0).thresh().kaleid(360),0.3).modulate(osc(60,0.05,1).kaleid(50)).out()

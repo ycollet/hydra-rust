@@ -1,0 +1,35 @@
+
+//@ferdoropeza
+
+solid()
+.add(osc(100,0.1).invert(-3).kaleid(3).modulateScale(gradient().g(7).diff(
+    shape(100, 0.29, 0.34)
+      .scale(1.1, 0.6)
+      .r()
+      .scale(1.4)
+      .kaleid(3)
+      .mult(
+        noise(5, 0.03)
+          .brightness(5)
+          .mult(
+            osc(
+              9,
+              0.09,
+              () => 0.2 * Math.sin(time * 3) + 0.5
+            ).color(-0.5, 0.5, 0.5)
+          )
+      ).rotate(()=>time)
+  )
+))
+.scale(0.88)
+.out()
+
+src(o2)
+  .layer(src(o0).mask(shape(300,[0.09,0.25],0).scale(1,0.6).scroll(()=>Math.sin(time),()=>Math.cos(time))
+.modulateScale(gradient().g())))
+  .scrollX([0.001, 0])
+  .scrollY([0, 0.001])
+  .modulateScale(osc(1), 0.02, 0.99)
+  .out(o2)
+
+render(o2)

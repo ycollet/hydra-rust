@@ -1,0 +1,9 @@
+//oniria
+//@estepari_ia
+//www.instagram.com/border.sollie
+solid(.7,.28,.23).diff(voronoi(2,.1,.01).kaleid(2))
+.blend(src(o0).scroll(.001,.01))
+.blend(src(o0).scrollX(.001,.01))
+.modulate(noise(2,.2).scrollY(.01,.1)).colorama(.015)
+      .out()
+speed = 1.8

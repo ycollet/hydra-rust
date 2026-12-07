@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// CNDSD
+// http://malitzincortes.net/
+// ameba
+osc(0.084, 0.02, 0.1)
+	.mult(osc(0.565, -0.144)
+		.modulate(osc(2.916)
+			.rotate(1.03, 0.347), 6.465))
+	.color(0.931, 2.4, 2.433)
+	.saturate(0.385)
+	.luma(1.147, 0.1, (6.019, () => 0.846 + a.fft[3]))
+	.scale(0.7, () => 1.378 + a.fft[3])
+	.diff(o0)
+	.out(o0);

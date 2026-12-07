@@ -1,0 +1,20 @@
+// #Burn_Slow burn.aste.gallery
+
+shape(3,0.2,0)
+  .scale(() => Math.sin(time)*1)
+  .repeat(() => Math.sin(time)*80)
+  .modulateRotate(o0)
+  .scale(() => Math.sin(time)*2)
+  .modulate(noise(2,4))
+  .rotate(1.5)
+.modulateRepeat(osc(5), 1, 1, 0, 0)
+.out(o0)
+
+src(o0)
+  .modulate(osc(0.2,3,2))
+  .modulateRepeatX(osc(4), 0.3, ({time}) => Math.sin(time) * 5)
+  .scale(1,0.5,0.05)
+  .rotate(1.5)
+.out(o1)
+
+render(o1)

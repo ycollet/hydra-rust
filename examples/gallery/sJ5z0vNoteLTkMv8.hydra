@@ -1,0 +1,8 @@
+await loadScript("https://cdn.jsdelivr.net/gh/ojack/hydra-helpers@latest/gamepad.js")
+
+connectGamepads(false) // set to true to log gamepads to the console
+
+shape()
+  .scrollX(() => game[0].x) // set x position from initial axes
+  .scrollY(() => game[0].y)
+  .out()

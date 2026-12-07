@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initImage("https://sun9-35.userapi.com/impg/2F_TqeHFao8HdezhaMMA5BPRGu-1CYKQFAHvUg/JbXddLMqPKg.jpg?size=2122x2032&quality=95&sign=5655e5ef8bead34f7c9e3b9084aeb882&type=album")
+src(o0)
+ // .scale(1.1)
+  .layer(src(s0).scale(0.3)
+         .mask(shape(4))
+         //.saturate(() => 0.2+mouse.x * 0.2)
+         //.scrollY(0.1,0.1)
+         .scroll(()=>-mouse.x/width+0.5, ()=>-mouse.y/height+0.5)
+)
+  //.scroll([0.1,1].smooth(),0.9,0.2)
+ // .scale(-0.9)
+  .out()

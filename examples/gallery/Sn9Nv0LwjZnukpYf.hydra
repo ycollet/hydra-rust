@@ -1,0 +1,16 @@
+
+//@ferdoropeza
+ 
+s0.initVideo("https://media.giphy.com/media/2FazhAHU2rNqOzEsg/giphy.mp4");
+src(s0)
+.repeat(1,1)
+  .blend(o0,0.89)
+  .modulate(o0, 0.004)
+  .saturate(1.05)
+ .contrast(1.01)
+.colorama(0.02)
+.luma(0.06,0.1)
+.scrollX(-0.0005)
+.modulateScale(osc(8),0.009)
+.blend(o0,0.1)
+.out(o0)

@@ -1,0 +1,25 @@
+//by @cy2:cyWave13
+osc(3,0.3,2).repeat().scrollX(0,0.2).color(-1).colorama(0.1).hue(()=>time*-0.2).color(1,1,-1).hue(()=>time*0.3).modulate(osc().modulate(noise(3))).modulateKaleid(gradient ().r().kaleid(8).modulate(osc(2,0,1).modulate(noise(8),2)).invert(0.8)).scale(0.7). modulateRotate (gradient ().r(15).kaleid(360).add(osc(90,0.05).kaleid(360),0.5),0.6).scale(0.05).modulateScale(gradient ().r().kaleid(90),20).scale(6).diff(shape(2,0.0,0.1). modulateKaleid(shape(4,0,1)).rotate(0,0.3)).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

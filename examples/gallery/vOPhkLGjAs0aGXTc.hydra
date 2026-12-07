@@ -1,0 +1,33 @@
+
+osc(10, 0.1, 1).color(1, 0.7, 0.5).kaleid(2).repeat(12, 1).diff(o1).out(o0)
+
+osc(5, 0.07, 0.6)
+	.kaleid(4)
+	.pixelate(5, 40)
+	.repeat(4, 1)
+	.scroll(1)
+	.rotate(8, 0.05)
+	.modulateScale(o0)
+	.out(o1)
+
+osc(5, 0.07, 0.6)
+	.kaleid(4)
+	.pixelate(5, 40)
+	.repeat(4, 1)
+	.scroll(3)
+	.rotate(8, 0.5)
+	.out(o1)
+
+osc(5, 0.07, 0.6)
+	.pixelate(5, 40)
+	.kaleid(4)
+	.repeat(4, 1)
+	.scroll(1)
+	.rotate(8, 0.05)
+	.invert(2)
+	.out(o1)
+
+shape(8).diff(o0).modulate(o0).out(o1)
+
+render(o0)
+

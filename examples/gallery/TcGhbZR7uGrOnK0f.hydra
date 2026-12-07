@@ -1,0 +1,12 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(9, 20, 10)
+// primer parámetro frecuencia, segundo parámetro sync: tercer parámetro color ofset
+.rotate(50, 930, 60) //primer parametro: dirección 
+.color(625, 284, 1687) 
+.kaleid(19,90, 300) 
+.noise(20, 10)
+.out(70)
+
+gradient()

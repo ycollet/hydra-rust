@@ -1,0 +1,19 @@
+
+// suprematism
+//
+// @zaneschaffer
+//
+
+
+speed = .5;
+
+shape(4)
+.modulatePixelate(osc(10),10,10)
+.rotate(1)
+.scale(2)
+.modulateRepeat(osc(10),1,1)
+.diff(o0)
+.luma()
+.colorama(1)
+
+.out(o0)

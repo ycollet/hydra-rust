@@ -1,0 +1,2 @@
+
+osc(5,0,8).repeat(5,0).kaleid(1067).scrollX(0.5,0.1).scrollY(0.1,0.5).out()

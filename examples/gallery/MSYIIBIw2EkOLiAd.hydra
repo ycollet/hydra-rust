@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(50, .2, 5)
+.rotate(0.5)
+.kaleid(5)
+.modulate(o0, () => mouse.x * 0.0003)
+.out()

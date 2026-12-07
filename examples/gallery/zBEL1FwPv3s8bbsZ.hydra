@@ -1,0 +1,26 @@
+n=()=>noise(7.4,0.14).modulateScale(osc(4).rotate(120),0.4,1)
+n5=()=>noise(2.3,0.02)
+ns=()=>noise(4.5,0.01)
+
+o=()=>osc(11,-0.1,1.4).modulateRotate(osc(0.3,0.03),90,180)
+o2=()=>osc(5,0.1,1.4)
+
+n2=()=> n().modulate(n5())
+
+
+
+n2()
+  .modulate(ns().mult(o2()))
+.modulate(src(o1))
+.diff(n2())
+.diff(ns().diff(o().mult(o2())))
+.diff(o1)
+  .out(o0)
+
+
+n5()
+.modulateRotate(o2(),0.9,1)
+.modulate(n5())
+.out(o1)
+
+

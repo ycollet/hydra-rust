@@ -1,0 +1,16 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initVideo(
+  "https://media.giphy.com/media/ZSSoLmkYURcWqKFdVA/giphy.mp4"
+);
+
+osc(20, 0.2, 2.582)
+  .rotate(0.151, 0.3)
+  .kaleid(4)
+  .blend(src(s0).kaleid(4).rotate(0.1, 0.1))
+  .saturate(() => a.fft[0] * 0.67)
+  .colorama(0.1)
+  .pixelate(200, 200)
+  .blend(s0, 0.1)
+  .blend(o0)
+  .blend(o0)
+  .out();

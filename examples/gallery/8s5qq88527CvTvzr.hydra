@@ -1,0 +1,61 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript('https://cdn.jsdelivr.net/npm/hydra-midi@latest/dist/index.js')
+await loadScript("https://hydra-extensions.glitch.me/hydra-outputs.js")
+height=window.innerHeight
+width=window.innerWidth
+// Use midi messages from all channels of all inputs.
+await midi.start({ input: '*', channel: '*' }).show()
+
+
+function rn(x=1) {return Math.random()*x;}
+function btw(min, max, x=1) {return (rn()**x) * (max - min) + min;};
+function intgr(min, max, x=1) {min = Math.ceil(min);max = Math.floor(max);return Math.floor((rn()**x) * (max - min + 1)) + min;};
+function chc(x,y=1){return x[Math.floor(btw(0, x.length * 0.99, y))];};
+function bi(x=.5) {return rn()>x?1:-1};
+function dbl(x=.5) {return rn()>x?1:2};
+function hlf(x=.5) {return rn()>x?1:.5};
+function bl(x=.5) {return rn()>x?1:0};
+
+
+setResolution(width/2,height/2)
+oS.setLinear()
+fps=60
+speed=.75
+
+A=()=>height/width
+B=height/width
+
+hush()
+
+gradient(cc(16)).scale(1,A,1)
+.brightness(btw(0,0.25)).saturate(btw(0,2)).saturate(cc(20).range(0,.2)).color(btw(0.75,1.25),btw(0.75,1.25),btw(0.75,1.25))
+.add(osc(btw(2.5,10),1,.5).scale(1,A,1),.25)
+.modulateRepeat(osc(btw(2,20),0.1).kaleid(intgr(2,200)).scroll(bi()*bl()*.5,bi()*bl()*.5).scale(1,btw(0.5,2),1).color(1,0).scale(btw(1,4),A,1,rn(),rn()))
+.modulateRepeat(osc(btw(2,20),0.2).kaleid(intgr(2,200)).scroll(bi()*bl()*.5,bi()*bl()*.5).color(0,1).scale(btw(1,4),A,1,rn(),rn()))
+.modulateHue(osc(btw(5,20),0.1).kaleid(20).scale(btw(1,2),A,1,rn(),rn()).color(1,0),cc(21).range(50,500))
+.pixelate(cc(19).range(8,25).value(v => Math.floor(v)),height)
+.modulate(noise(10,0.01).scale(4,A,1,rn(),rn()).thresh(cc(22).range(.25,.75),.2).pixelate(1,1).color(1,0),cc(23).range(0,1).value(v => -(v)))
+.modulate(noise(10,0.01).scale(4,A,1,rn(),rn()).thresh(cc(22).range(.25,.75),.2).pixelate(1,1).color(0,1),cc(23).range(0,1).value(v => -(v)))
+.mult(
+gradient(cc(24)).scale(1,A,1)
+.brightness(btw(0,0.375)).saturate(btw(0,2)).saturate(cc(28).range(0,.2)).color(btw(0.75,1.25),btw(0.75,1.25),btw(0.75,1.25))
+.add(osc(btw(2.5,10),1,.5).scale(1,A,1),.25)
+.modulateRepeat(osc(btw(5,20),0.1).kaleid(intgr(2,200)).scroll(bi()*bl()*.5,bi()*bl()*.5).scale(1,1,btw(0.5,2)).color(1,0).scale(btw(1,4),A,1,rn(),rn()))
+.modulateRepeat(osc(btw(5,20),0.2).kaleid(intgr(1,200)).scroll(bi()*bl()*.5,bi()*bl()*.5).color(0,1).scale(btw(1,4),A,1,rn(),rn()))
+.modulateHue(osc(btw(5,20),0.1).kaleid(intgr(60,200)).scale(btw(1,2),A,1,rn(),rn()).color(1,0),cc(29).range(50,500))
+.pixelate(cc(27).range(8,25).value(v => Math.floor(v)),height)
+.modulate(noise(10,0.01).scale(4,A,1,rn(),rn()).thresh(cc(30).range(.25,.75),.2).pixelate(1,1).color(1,0),cc(31).range(0,1).value(v => -(v)))
+.modulate(noise(10,0.01).scale(4,A,1,rn(),rn()).thresh(cc(30).range(.25,.75),.2).pixelate(1,1).color(0,1),cc(31).range(0,1).value(v => -(v)))
+)
+.mult(
+gradient(cc(46)).scale(1,A,1)
+.brightness(btw(0,0.375)).saturate(btw(0,2)).saturate(cc(50).range(0,.2)).color(btw(0.75,1.25),btw(0.75,1.25),btw(0.75,1.25))
+.add(osc(btw(2.5,10),1,.5).scale(1,A,1),.25)
+.modulateRepeat(osc(btw(5,20),0.1).kaleid(intgr(2,200)).scroll(bi()*bl()*.5,bi()*bl()*.5).scale(1,1,btw(0.5,2)).color(1,0).scale(btw(1,4),A,1,rn(),rn()))
+.modulateRepeat(osc(btw(5,20),0.2).kaleid(intgr(1,200)).scroll(bi()*bl()*.5,bi()*bl()*.5).color(0,1).scale(btw(1,4),A,1,rn(),rn()))
+.modulateHue(osc(btw(5,20),0.1).kaleid(intgr(60,200)).scale(btw(1,2),A,1,rn(),rn()).color(1,0),cc(51).range(50,500))
+.pixelate(cc(49).range(8,25).value(v => Math.floor(v)),height)
+.modulate(noise(10,0.01).scale(4,A,1,rn(),rn()).thresh(cc(52).range(.25,.75),.2).pixelate(1,1).color(1,0),cc(53).range(0,1).value(v => -(v)))
+.modulate(noise(10,0.01).scale(4,A,1,rn(),rn()).thresh(cc(52).range(.25,.75),.2).pixelate(1,1).color(0,1),cc(53).range(0,1).value(v => -(v)))
+)
+.out()

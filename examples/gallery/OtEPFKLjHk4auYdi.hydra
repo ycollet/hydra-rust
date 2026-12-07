@@ -1,0 +1,33 @@
+s2.initImage("https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Jelly_cc11.jpg/800px-Jelly_cc11.jpg")
+
+s0.initCam(1)
+src(s2)
+	.scale(1, -1)
+	.modulate(noise())
+	// .diff(osc4,-0.5).rotate(0,0.01)
+	.blend(src(s0)
+		.rotate(0, 0.01), () => mouse.x / width)
+	.out()
+
+
+shape(100)
+	.color(.2, .8, .2)
+	.scale(() => a.fft[0] * 2)
+	.add(
+		shape(100)
+		.color(.5, .7, .2)
+		.scale(() => a.fft[0] * 3)
+	)
+	.out()
+
+a.show()
+
+src(o0)
+	.diff(osc(1,1,1)).mult(shape(3))
+	.layer(shape()
+		.scrollY(() => a.fft[01] * 3, 0)
+		.luma()
+        .modulateScale(
+  		noise(2), () => a.fft[0] * 3)
+          )
+	.out(o0)

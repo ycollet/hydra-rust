@@ -1,0 +1,4 @@
+
+s0.initCam()
+
+src(s0).rotate(0,0).repeat().color(10,10,-1).out()

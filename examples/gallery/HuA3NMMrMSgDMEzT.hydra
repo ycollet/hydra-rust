@@ -1,0 +1,2 @@
+//@HirotoshiUchida
+osc(60,1/8).rotate().diff(osc(70,1/9).rotate(.1)).diff(osc(80,1/10).rotate(.2)).diff(osc(90,1/11).rotate(.3)).diff(osc(100,1/12).rotate(.4)).diff(noise(1)).modulate(noise(1)).modulateScale(osc(Math.PI/2),10).diff(gradient(1).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).saturate([0,10].smooth()).brightness([-1,1].smooth()).contrast([0,1/2].smooth()).invert([0,1].smooth(1/5).fast(1/8))).invert([0,1].smooth(1/5).fast(1/4)).scale(1/10).out()

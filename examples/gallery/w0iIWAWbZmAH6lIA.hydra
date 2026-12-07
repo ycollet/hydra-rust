@@ -1,0 +1,8 @@
+
+
+
+
+// Shihpin Lin  Taipei City    June 13, 2020
+
+osc(7).posterize(14,0.8).kaleid(20).pixelate(150,150).modulate(voronoi(5,0,0),0.12)
+  .colorama(3.0014).contrast(2.9).modulate(o0,0.29).blend(o0,0.689).out()

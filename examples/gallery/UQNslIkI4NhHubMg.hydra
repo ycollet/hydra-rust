@@ -1,0 +1,5 @@
+src(o0).modulate(
+  gradient().brightness(-.5).add(noise(2),.3),-.01)//.modulateHue(o0,2)
+  .layer(osc(6,0,2).modulate(
+  noise(3).color(.5,.5,.5).brightness(.85).add(gradient(),-1),1)
+         .mask(shape(4,0.3,1e-6))).out(o0)

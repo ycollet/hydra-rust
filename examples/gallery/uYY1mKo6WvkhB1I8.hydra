@@ -1,0 +1,1 @@
+osc(10, -.1,-1 ).rotate(Math.PI/2,Math.sin(time*1.5)).kaleid().repeat().add(shape(100,0.01,1).invert(()=>Math.sin(time)*2)).out(o0)

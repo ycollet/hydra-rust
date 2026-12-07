@@ -1,0 +1,7 @@
+//@h1r010sh1
+function sin(min=0,max=1) {return ()=>Math.sin(time)*(max-min);}
+function cos(min=0,max=1) {return ()=>Math.cos(time)*(max-min);}
+function tan(min=0,max=1) {return ()=>Math.tan(time)*(max-min);}
+function pi(min=0,max=1) {return ()=>Math.PI*(max-min);}
+chain=()=>osc([15,60].ease('easeInOutHalf').fit(1/4)).luma().scale(sin()).invert().diff(osc([15,60].reverse().ease('easeInOutQuart').offset(1/2)).r(3).invert().rotate(pi(1/2)).scale(cos())).scale(tan()).invert().rotate(pi(1/2)),speed=.1,fps=15
+chain().scrollY(()=>(time/-1)).diff(osc(1,2,300).diff(gradient(1))).invert([0,1].smooth()).out()

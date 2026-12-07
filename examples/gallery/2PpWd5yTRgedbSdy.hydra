@@ -1,0 +1,9 @@
+osc().out(o0)
+
+noise().out(o1)
+
+voronoi().out(o2)
+
+solid(1,0.3,0).out(o3)
+
+render()

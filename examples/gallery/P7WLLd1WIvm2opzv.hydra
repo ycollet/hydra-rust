@@ -1,0 +1,46 @@
+//by @cy2 :spiral rainbow
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-color.js")
+
+setFunction({
+  name: 'spiralarc',
+  type: 'coord',
+  inputs: [
+    {
+      type: 'float',
+      name: 'speed',
+      default: 0.9,
+    }
+  ],
+  glsl:
+` vec2 pos=_st-0.5; 
+float l =length(pos);
+float a=atan(pos.x,pos.y);
+l+=a*0.008;
+return vec2(fract(l*20.0),fract(a*2.0*(floor(l*20.0)*0.14+0.5)+fract(time*speed)+pow(floor(l*20.0),(1.09))));`
+})
+//
+solid(1).hue("sin(length(st-0.5)*20.0+time)*0.2+time*0.3").blend(solid(1,1,1),"sin(sin(length(st-0.5)*20.0+time)*3.0+atan(st.x-0.5,st.y-0.5)*9.0)*0.5+0.5").scale(1.5).mult(solid(0.0,0.0,0.0),"(sin(length(st-0.5)*30.0+atan(st.x-0.5,st.y-0.5)))*0.2+0.5").kaleid(4).spiralarc(0.5).hsvshift(0,1,1.45).scale(1.5).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

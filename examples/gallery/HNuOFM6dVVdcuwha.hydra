@@ -1,0 +1,9 @@
+
+//TeoAugusto
+//@teoaugusto - www.teoaugusto.com.br
+//Abstract 1
+osc(1,0.4,10).mask(shape(4).scale(0.8,100000).repeatY(3,1).color(10,2,10)).out(o1)
+osc(1,0.4,10).mask(shape(4).scale(1,0.8).repeatX(2,2).color(10,2,10)).out(o2)
+osc(1,0.4,10).mask(shape(4).scale(1,0.8).repeatY(2,2).color(5,10,10)).out(o3)
+src(o1).add(o2).add(o3).repeat(1,10).rotate(-10000,2).rotate(10,-1.8).pixelate(100,100).out(o0)
+render(o0)

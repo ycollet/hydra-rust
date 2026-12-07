@@ -1,0 +1,8 @@
+//Dynamic overwrite
+//@HirotoshiUchida
+sin=()=>Math.sin(time)
+cos=()=>Math.cos(time)
+tan=()=>Math.tan(time)
+hsb=()=>osc(10,0.5,300).diff(gradient(1)).diff(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth())).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).saturate([0,10].smooth()).brightness([0,1].smooth()).contrast([1,2].smooth())
+setResolution(800,800)
+shape([3,7].smooth(),[0,1].smooth(),[0,1].reverse().smooth()).mult(hsb().kaleid([3,7].smooth())).modulateRotate(src(o0).add(o0),()=>Math.tan(time)).scale([0,1.225].smooth()).repeat([2,4].ease('sin').ease(sin).smooth(),[2,4].smooth().ease('sin').ease(cos)).modulateScrollY(osc(1).scroll(()=>Math.sin(time),()=>Math.cos(time))).modulateScrollY(osc(2).scroll(()=>Math.cos(time/2),()=>Math.sin(time/2))).modulateRotate(osc(3).rotate(1,1),()=>Math.tan(time/10)).modulateScale(osc(5),[0,1].ease(tan)).modulatePixelate(osc(()=>Math.PI),[75,750].smooth(),[75,750].smooth()).diff(o0,[0,1].smooth()).out(o0)

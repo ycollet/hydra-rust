@@ -1,0 +1,37 @@
+//danielsamama
+//instagr.am/dnlsmm.studio
+
+A = window.innerHeight/window.innerWidth
+
+
+s0.initImage("https://i.imgur.com/9nPKjAb.jpg")
+src(s0)
+
+
+src(s0).rotate(Math.PI/-2)
+  .modulate(src(s0).scale(.2))
+.diff(src(o0).scrollY(.2).hue(.25))
+
+.add(shape(4,.2,.8).scrollX(.11).color(.75,.25,.25)
+    .mult(noise(2,)) 
+ )  
+  .out(o1)
+
+
+src(o1)
+
+.layer(src(s0).rotate(Math.PI/-2) 
+     .mask(shape(4,.5).scale(2,.4,1).scrollX(-.3025).luma()) 
+      )
+
+.layer(src(o1)
+     .pixelate(10,10*A)
+       .saturate(2).hue(-.4)
+     .mask(shape(4,.5).scale(2,.4,1).scrollX(-.3025).luma())
+       .luma(.1)
+      )
+
+
+
+ .out()
+fps=2

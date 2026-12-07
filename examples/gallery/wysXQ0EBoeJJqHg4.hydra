@@ -1,0 +1,9 @@
+
+//ANA G 
+s0 .initScreen()
+src(s0) 
+  .modulateScrollY(s0, 01,0.1) 
+  .invert(0.1) 
+  .colorama(0.6)
+  .saturate(5)
+  .out(o0)

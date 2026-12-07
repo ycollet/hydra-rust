@@ -1,0 +1,20 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// mimic a grid-based CA structure with oscillating shapes
+shape(4, 0.5, 0.01)
+  .repeat(20, 20)
+  .modulateScale(osc(2, 0.1, 0).kaleid(0), 0.1)
+  //.rotate(() => time * 0.01)
+  .color(Math.sin(time), Math.sin(time ), Math.sin(time))
+  .diff(
+    // Create the second layer of noise (chemical B) with quantized steps
+    noise(6, 0.1)
+      .modulate(noise(3, 0.05)) // Modulate the noise with smaller noise for texture
+      .brightness(1.)
+      .contrast(-1)
+      .pixelate(50,50)  // Apply pixelation to create a blocky, stepped look
+)
+
+  .contrast(1)
+  .out()

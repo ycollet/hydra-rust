@@ -1,0 +1,14 @@
+//Edits by me
+//twitter @literalmeaning1
+//"Neon Terminator"
+
+
+
+// by kamala
+s0.initVideo("https://media.giphy.com/media/4gRxGjzIMJh3N7qbvc/giphy.mp4")
+src(s0)
+.scrollY(66,0.12)
+.scrollY(() => (a.fft[1]*4),0.12)
+.color(0.0796,6).diff(src(o0).rotate([-0.01,1]))
+.modulateHue(src(o0).scale(3.24),9)
+ .out()

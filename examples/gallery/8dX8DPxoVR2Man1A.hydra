@@ -1,0 +1,32 @@
+
+s0.initCam();
+
+navigator.mediaDevices.getUserMedia({ audio: true, video: false }).then(stream => {
+  const audioContext = new AudioContext();
+  const source = audioContext.createMediaStreamSource(stream);
+  hydra.audioInput(source);
+});
+
+src(s0)
+ 
+  .modulate(
+    osc(20, 0.3, () => hydra.audioFFT[1] * 10), 
+    () => 0.5 + hydra.audioFFT[0] * 2
+  )
+ 
+  .colorama(() => hydra.audioFFT[0] * 5) 
+  .color(0, 1, 0.5) // verde roxo meio estranho
+  // Faz pulsar a saturação com o som
+  .saturate(() => 1 + hydra.audioFFT[0] * 3)
+
+  .blend(
+    osc(15, 0.1, () => hydra.audioFFT[2] * 5)
+      .thresh(() => 0.6 + hydra.audioFFT[1] * 0.4)
+      .color(1, 0, 0) // vermelho forte
+      .scale(() => 1 + hydra.audioFFT[1] * 0.3),
+    0.4
+  )
+
+  .brightness(-0.2)
+  .contrast(1)
+  .out(o0);

@@ -1,0 +1,36 @@
+visual1= () => osc(3,0.4,0.5)
+  .color(2.03,0,-5.1)
+  .rotate(0.30, 0.1)
+  .modulate(noise(2.5), () => 1.5 * Math.sin(0.08 * time))
+
+visual2= () => shape(5,0.5,0.1).repeat(19,19)
+  .mult(osc(10,1,2))
+  .rotate( ({time}) => time%360 )
+  .scrollX(1,-0.25)
+  .mult(shape(15,0.3,0.01)
+  .rotate( ({time}) => time%360 )
+  .scrollX(1,-0.25))
+
+visual3= () => osc(90,0.1,0.9)
+  .color(0,0,0)
+  .diff(noise(1000))
+  .modulateScrollY(osc(10),0.5,0)
+  .rotate(1,-1,-2)
+
+visual4= () => voronoi(10,0.9,1.5)
+.mult(noise(1000))
+  .mult(gradient(0,0,255))
+
+
+visual5= () => shape(5)
+  .rotate(1,-1,-2)
+  .colorama(0,0,255)
+  .modulate(voronoi(15,0.4,2.7),()=>a.fft[0])
+
+visual6= () => shape(()=>Math.sin(time)*1)
+.repeat(5,3,)
+.colorama(0,0,255)
+.kaleid(5)
+.rotate(1, 0.2)
+
+visual1().out()

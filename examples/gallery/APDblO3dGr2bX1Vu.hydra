@@ -1,0 +1,78 @@
+// trying Y-only sharpening for analog like visuals
+// ritchse aka geisha
+// instagram.com/ritchse
+
+await loadScript("https://hydra-extensions.glitch.me/hydra-canvas.js")
+await loadScript("https://hydra-extensions.glitch.me/hydra-colorspaces.js")
+await loadScript("https://hydra-extensions.glitch.me/hydra-arithmetics.js")
+await loadScript("https://hydra-extensions.glitch.me/hydra-outputs.js")
+await loadScript("https://hydra-extensions.glitch.me/hydra-wrap.js")
+await loadScript("https://hydra-extensions.glitch.me/hydra-mouse.js")
+await loadScript("https://hydra-extensions.glitch.me/hydra-src.js")
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-noise.js")
+
+setFunction({
+    name: 'sharpen2',
+    type: 'src',
+    inputs: [
+        { name: '_tex0', type: 'sampler2D', default: o0},
+      	{ name: 'sharpen', type: 'float', default: 1 },
+        { name: 'jump', type: 'int', default: '1'},
+        { name: 'bias', type: 'float', default: 0 }
+    ],
+    glsl: `
+    mat3 rgb2yuv = mat3(0.2126, 0.7152, 0.0722, -0.09991, -0.33609, 0.43600, 0.615, -0.5586, -0.05639);
+    mat3 yuv2rgb = mat3(1.0, 0.0, 1.28033, 1.0, -0.21482, -0.38059, 1.0, 2.12798, 0.0);
+    float outputY; _st = fract(_st); _st *= resolution.xy;
+    outputY  = ((1.0 + (4.0*sharpen)) * texture2D(_tex0, _st/resolution.xy, bias).rgb * rgb2yuv).x;
+    outputY -= (sharpen * texture2D(_tex0, (_st + vec2(0, jump))/resolution.xy, bias).rgb * rgb2yuv).x;
+    outputY -= (sharpen * texture2D(_tex0, (_st + vec2(0-jump, 0))/resolution.xy, bias).rgb * rgb2yuv).x;
+    outputY -= (sharpen * texture2D(_tex0, (_st + vec2(jump, 0))/resolution.xy, bias).rgb * rgb2yuv).x;
+    outputY -= (sharpen * texture2D(_tex0, (_st + vec2(0, 0-jump))/resolution.xy, bias).rgb * rgb2yuv).x;
+    vec4 c0 = texture2D(_tex0, _st/resolution.xy);
+    vec3 yuv = c0.rgb * rgb2yuv; yuv.x = outputY;
+    c0.rgb = yuv * yuv2rgb;
+    return c0;
+`})
+
+setFunction({
+  name: 'blur',
+  type: 'src',
+  inputs: [
+      { name: '_tex0', type: 'sampler2D', default: o0},
+      { name: 'jump', type: 'int', default: '1'},
+      { name: 'bias', type: 'float', default: 0 }
+  ],
+  glsl: `
+  vec3 outputColor; _st = fract(_st); _st *= resolution.xy;
+	outputColor  = 0.077847 * texture2D(_tex0, (_st + vec2(-jump,  jump))/resolution.xy, bias).rgb;
+	outputColor += 0.123317 * texture2D(_tex0, (_st + vec2( 0,  jump))/resolution.xy, bias).rgb;
+	outputColor += 0.077847 * texture2D(_tex0, (_st + vec2( jump,  jump))/resolution.xy, bias).rgb;
+	outputColor += 0.123317 * texture2D(_tex0, (_st + vec2(-jump,  0))/resolution.xy, bias).rgb;
+	outputColor += 0.195346 * texture2D(_tex0, (_st)/resolution.xy, bias).rgb;
+	outputColor += 0.123317 * texture2D(_tex0, (_st + vec2( jump,  0))/resolution.xy, bias).rgb;
+	outputColor += 0.077847 * texture2D(_tex0, (_st + vec2(-jump, -jump))/resolution.xy, bias).rgb;
+	outputColor += 0.123317 * texture2D(_tex0, (_st + vec2( 0, -jump))/resolution.xy, bias).rgb;
+	outputColor += 0.077847 * texture2D(_tex0, (_st + vec2( jump, -jump))/resolution.xy, bias).rgb;
+  	return vec4(outputColor, texture2D(_tex0, _st/resolution.xy).a);
+`})
+
+setResolution(720,576)
+oS.setLinear()
+canvas.setLinear()
+canvas.setAlign('center')
+canvas.style.height = "100%"; canvas.style.width = "";
+hydraWrap.setMirror()
+
+sharpen2(o0,.1,2)
+	.yiq(1,1.05)
+	.blend(blur(o0),.12)
+  	.mult(shape(4,.95,.05))
+	.scale(()=>1+(mouse.posy/16))
+	.rotate(()=>Math.PI/8*(Math.round(mouse.posx*16)))
+	//.modulateScrollX(whitenoise(1,1).pixelate(1,height).bipolar(),.0005)
+	.add(colornoise(1,1).bipolar(),.1)
+	.hsv.sOffsetFrom(whitenoise(1,2),.07)
+	.blend(o0,.25)
+	.out()
+render(o0)

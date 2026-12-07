@@ -1,0 +1,7 @@
+voronoi(2,0.5,0.2).add(solid(0.2,0.6,0.9))
+.repeat(2,5)
+.pixelate(10,10)
+.kaleid(2)
+.scrollX(2,0.1)
+.rotate(1)
+.out()

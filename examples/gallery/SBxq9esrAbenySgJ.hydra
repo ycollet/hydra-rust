@@ -1,0 +1,11 @@
+
+ 
+osc(1, 0.9, 9)
+  .rotate(() => a.fft[0] * 0.02, 0.1)
+  .diff(noise(2))
+  .modulateRotate(osc(50, 0.2).rotate(0, () => a.fft[7] * 0.25 + 0.25))
+  .colorama(4)
+  .scale(1.2)
+  .out()
+a.show()
+a.setBins(8)

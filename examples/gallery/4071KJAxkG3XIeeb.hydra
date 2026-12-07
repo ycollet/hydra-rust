@@ -1,0 +1,94 @@
+// "Synesthetic Reflections"
+// @by Cal LeDoux
+// @license CC BY
+// @url https://github.com/atfornes/Hydra-strudel-extension
+// Inspired by Synesthesia by Olivia Jack, Felix Roos, and Ámbar Tenorio
+
+await loadScript("https://cdn.jsdelivr.net/gh/atfornes/Hydra-strudel-extension@1/hydra-strudel.js")
+await initHydraStrudel()
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-screen.js")
+
+// Initialize the cam
+s0.initCam()
+
+///////////////////////
+//DONT SCROLL UP MORE//
+///////////////////////
+//DONT SCROLL UP MORE//
+///////////////////////
+//DONT SCROLL UP MORE//
+///////////////////////
+//DONT SCROLL UP MORE//
+///////////////////////
+//DONT SCROLL UP MORE//
+///////////////////////
+//DONT SCROLL UP MORE//
+///////////////////////
+//DONT SCROLL UP MORE//
+///////////////////////
+//DONT SCROLL UP MORE//
+///////////////////////
+//DONT SCROLL UP MORE//
+///////////////////////
+//DONT SCROLL UP MORE//
+///////////////////////
+//DONT SCROLL UP MORE//
+///////////////////////
+//DONT SCROLL UP MORE//
+///////////////////////
+//DONT SCROLL UP MORE//
+///////////////////////
+//DONT SCROLL UP MORE//
+///////////////////////
+//DONT SCROLL UP MORE//
+///////////////////////
+
+// What happens when audio patterns are shown in your reflection?
+
+// By building on top of the hydra team’s work to incorporate strudel, we can modulate our selves.
+
+// Pattern languages are used to produce sound in strudel. As a guide, a cheatsheet is nearby for experimentation and understanding!
+
+// For instance, a pattern expressing the first four notes of a key can be written as:
+
+//pattern = "1 2 3 4"
+
+// For a more complex pattern, uncomment this:
+
+pattern = "{[1.5 6.5 9.5 11.5| -7(8,12)/2 | [10 15](3,4)*2 | ~*4] <-12 0 -8 7>}"
+
+// We can use the same notation with percussion components to create a drumline:
+
+//percussionPattern = "bd [hh*2] bd sd"
+
+//Similarly, we can use the next line as a more complex, randomized drum line:
+
+percussionPattern = "[bd sd*2|hh sd|bd(3,4)]"
+
+// Samples can make sounds unique (for better or worse)
+
+samples({
+  	bass:'jvbass/002_03.wav',
+}, 'https://raw.githubusercontent.com/tidalcycles/Dirt-Samples/master/')
+
+// To play our sounds, we have to call a stack:
+
+stack(
+	n(pattern).s("bass").scale("C3:major"),
+  	sound(percussionPattern).bank("KorgM1").jux(rev).gain("[0.25 1]")
+).play()
+
+// However, the goal is not just to make noise but to use this to impact our reflection, producing "synthesthesia"
+
+// Thus, we can reuse the pattern of notes as input to various hydra effects, such as repeating one's reflection
+
+src(s0).sobelx().ditherrnd().out(o0);
+src(s0).sobely().ditherrnd().out(o1);
+src(o0).blend(o1).modulateRepeat(osc(5,0.1,0),() => P(pattern)()/2,() => P(pattern)()/2).out(o3)
+//src(s0).modulateRepeat(osc(5,0.1,0),() => P(pattern)()/2,() => P(pattern)()/2).out(o3)
+render(o3)
+
+// If anything breaks, that's okay! 
+// Just paste this link: (insert link here) and press play!
+

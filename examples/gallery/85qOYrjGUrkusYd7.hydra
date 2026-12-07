@@ -1,0 +1,17 @@
+img = document.createElement('img')
+img.crossOrigin = 'anonymous'
+img.src = "https://www.khm.de/~n.hieda/dog.jpg"
+img.onload = () => {
+  s0.init({src: img})
+  s0.tex = s0.regl.texture({ data: s0.src, min: 'linear', mag: 'linear' })
+}
+gradient().colorama(.1).colorama(.1).colorama(.1)
+  .colorama(.1).colorama(.1).colorama(.1)
+.colorama(.1).colorama(.1).colorama(.1)
+.modulateScale(voronoi(8,1),-0.5).scrollY(0,-0.1)
+.layer(
+  src(s0)
+    .mask(src(s0).r().mult(src(s0).b())
+          .mult(src(s0).g().invert())
+          .thresh(0.4,0.2).invert()))
+  .out()

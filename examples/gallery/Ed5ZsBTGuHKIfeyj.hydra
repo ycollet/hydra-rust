@@ -1,0 +1,8 @@
+osc(0.54, -0.013, -0.006)
+	.modulateKaleid(osc(6.029, 0.124, 0.027), 0.202)
+	.scale(0.067, 0.603)
+	.modulatePixelate(noise(1, 0), 6)
+	.modulate(noise(17.104, .069, 1.007))
+	.color(0.054, 6.404, 11.922)
+	.colorama(2.6)
+	.out(o0);

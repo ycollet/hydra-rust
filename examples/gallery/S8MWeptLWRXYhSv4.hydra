@@ -1,0 +1,13 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+ent
+hush()
+s0.initCam()
+shape(6)
+
+.diff(gradient(100))
+.diff(src(o0).scale(.9).rotate(.051,.1))
+
+
+  
+.out()

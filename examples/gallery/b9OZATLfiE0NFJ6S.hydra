@@ -1,0 +1,9 @@
+//Kaienpicada 8 bits
+
+//lucasuait -> IG
+
+osc(200, 0.2, 0.5)
+  .rotate(1, 0.8)
+  .layer(osc(80, 0.2, 1).luma(0.5, 0.1, 0.7))
+  .pixelate(50, 50)
+  .out(o0);

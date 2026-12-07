@@ -1,0 +1,15 @@
+let brillo = 0.988;
+
+// s0.initScreen()
+voronoi(5,0.9,10).out(o0)
+
+src(o0).add(src(o1).scale(1.001).mult(solid(brillo,brillo,brillo))).out(o1)
+
+src(o1).diff(src(o1).modulateScale(src(o1),0.1)).out(o2)
+render(o2)
+
+
+
+
+
+

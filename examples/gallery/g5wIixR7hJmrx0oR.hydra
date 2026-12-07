@@ -1,0 +1,13 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+shape(3.7, 0.3, 0.3)
+.modulate(noise([50,55, 65, 45], 1.5))
+.kaleid(6)
+.modulateRepeat(shape(3.5, 0.3, 0.02), 2, 2, 0.4, 0.4)
+.add(src(o0),0.9)
+.modulate(osc(10), 0.05)
+.modulate(shape(2.5, 0.5, 0.6), 0.05)
+.add((shape(3.7, 0.5, 0.5).color(0.25, 0.55, 0.6)), 0.1)
+.out(o0)

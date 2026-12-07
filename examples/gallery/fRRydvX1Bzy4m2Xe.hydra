@@ -1,0 +1,17 @@
+pattern = () => shape(100,0.01,1).invert(()=>Math.sin(time*7)*4) 
+// to use inside of the function and make code shorter
+
+pattern()
+.out(o0)
+
+osc().diff(pattern()).invert()
+.out(o1)
+
+
+osc().mult(pattern()).invert()
+.out(o2)
+
+osc().mask(pattern()).invert()
+.out(o3)
+
+render()

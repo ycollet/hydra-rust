@@ -1,0 +1,67 @@
+await loadScript("https://hydra-extensions.glitch.me/hydra-text.js")
+
+// text params
+hydraText.font = "san-serif"
+hydraText.lineWidth = "2%"
+str = " Solid Front"
+
+	
+// bpm for arrays
+bpm = 60
+
+// control the scaling with the sound:
+a.setBins(3)
+let scaleRatio = ()=>a.fft[0]*1
+a.setSmooth(.99)
+
+// set variables for the controller:
+
+let textMix = 1
+let noiseMix = .5
+let shapeMix = 2
+let repeatA = 5
+let repeatB = 7
+let rotateSpeed = .1
+
+// the code for the controller mapping, unused:
+// let repeatA = ()=>cc[02]
+// let repeatB = ()=>cc[05]*10
+// let noiseBlend = ()=>cc[03]
+
+
+solid(0,0,0)
+
+// noise that can be blended in:
+.add(noise(100,10),noiseMix)
+.scale(({time})=>Math.sin(time*1)/100)
+
+	
+
+//the shape
+.add(shape([4,5,6,7,8,9,10,12,25,30,12,10,8,7,6,5],shapeMix)
+//adds some sweet effects - comment it on and off to try
+ //.modulateKaleid(osc(5,.9,10),5,10)
+ //.modulatePixelate(solid(.1,.15,10),3,3)   
+
+
+// color the shape
+     .mult(osc(5,-1,1).rotate(10).repeat(3).kaleid(3),5)
+// scaling with sound     
+     .scale(scaleRatio)
+// repeating of the shape
+     .repeat(repeatA,repeatB)
+// rotation of the repeats
+     .rotate(10,rotateSpeed)
+// closing the shape
+    ,100)
+
+// add text
+.layer(src(o1).layer(text(str).mult(voronoi(10000001,3)).color(.9,.1,.9)).layer(strokeText(str).modulate(noise(1.5,.1), .1).mult(osc(10))),textMix)
+
+	
+
+  .out()
+
+
+
+

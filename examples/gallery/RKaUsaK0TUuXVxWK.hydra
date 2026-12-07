@@ -1,0 +1,4 @@
+//Dancing spirits
+//by Nishioka Diddley
+osc(50,.01,2).blend(noise(2,.1),1.5)
+.out()

@@ -1,0 +1,15 @@
+osc()
+	.sub(noise(),1)
+	.out()
+	
+solid(0,0,0,0)
+	.layer(
+  	osc()
+		.sub(noise(),1)
+  	)
+	.out(o1)
+	
+src(o0)
+	.out(o2)
+
+render()

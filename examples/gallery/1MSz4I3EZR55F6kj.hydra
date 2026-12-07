@@ -1,0 +1,14 @@
+// Achtergrond met spikkels (#182866)
+solid(24 / 255, 40 / 255, 102 / 255, 1) // Donkerblauwe achtergrond (#182866)
+  .add(noise(10, 0.3).mult(0.2)) // Spikkels toevoegen
+  .out(o0)
+
+// Gele pijlen (#F2E500) met organische beweging naar links
+shape(3) // Maak een driehoek (pijl)
+  .rotate(-Math.PI / 2) // Roteren zodat de pijl naar links wijst
+  .scale(0.3) // Houd de grootte consistent
+  .scrollX(() => Math.sin(time * 0.5) * 0.2 - time * 0.05) // Organische beweging naar links
+  .repeat(4, 4) // Dupliceer pijlen in een raster van 4 x 4
+  .color(242 / 255, 229 / 255, 0 / 255) // Gele kleur (#F2E500)
+  .blend(o0, 0.9) // Combineer pijlen met achtergrond
+  .out()

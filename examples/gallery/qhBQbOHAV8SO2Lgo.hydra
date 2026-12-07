@@ -1,0 +1,13 @@
+(async() => {
+    
+ s0.initImage('https://64.media.tumblr.com/e7cad4ee4143b323cf3009e08e9c7733/32deaf780e1a5de8-48/s640x960/b220a8ea130258c70e7fa889004d58c7a25c176f.jpg')
+
+src(s0)
+.blend(o0, 0.4)
+.modulate(o0, 0.15)
+.modulate(noise(1))
+
+.add(osc(0.01, 60, 10). modulate((1,2,3,24), 4))
+
+.out(o0)
+})().catch(err=>log(err.message,"log-error"))

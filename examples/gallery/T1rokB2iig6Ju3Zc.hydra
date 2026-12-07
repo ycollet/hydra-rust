@@ -1,0 +1,3 @@
+src(o0)
+  .modulateHue(src(o0).scale(1.1),01)
+  .layer(osc(Math.PI*0.9,1.9,9.2).mask(shape(2,0.3,0.0009))).out()

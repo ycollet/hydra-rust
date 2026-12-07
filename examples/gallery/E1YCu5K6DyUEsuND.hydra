@@ -1,0 +1,2 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+src(o0).modulateHue(src(o0).rotate(-.1,-.1).scale(1.01,1.01),2).layer(voronoi().diff(gradient(.1).colorama(Math.E).luma()).modulateRotate(noise(Math.PI).modulateScrollX(shape(99,0,1).colorama(Math.PI).sub(osc(15,1/8,300).kaleid(99).luma()).modulateScale(osc(Math.E),1/16),()=>(time/100))).mask(solid(0,[0,1].smooth(1/16).offset(10).fast(1/2),0))).scroll([-.001,.001].smooth(),[-.001,.001].smooth()).rotate([0,.01].smooth()).scale([.99,1.01].smooth()).out()

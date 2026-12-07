@@ -1,0 +1,62 @@
+// 1. el oído de Hydra con el micrófono: a.fft[0] graves, a.fft[1] medios, a.fft[2] agudos
+a.setBins(3)
+a.setSmooth(0.6)
+a.setCutoff(5)  // para música fuerte: súbelo si todo se mueve sin parar, bájalo si casi no reacciona
+a.setScale(6)
+a.show()  // a.hide() esconde las barras
+
+// 2. espacio: solo para apagar y prender la reacción al sonido (esconde el código con Ctrl+Shift+H)
+escucha = 1
+oculto = () => { let e = document.querySelector(".CodeMirror"); while (e && e.style.opacity !== "0") e = e.parentElement; return !!e }
+onkeydown = (e) => { if (e.code === "Space" && oculto()) { e.preventDefault(); escucha = 1 - escucha } }
+
+// 3. suavizado: el sonido reacciona rápido pero sin parpadeos
+sonido = [0, 0, 0]
+update = (dt) => {
+  for (let i = 0; i < 3; i++) sonido[i] += (Math.min(a.fft[i], 1) * escucha - sonido[i]) * 0.2
+}
+bajos = () => sonido[0]
+medios = () => sonido[1]
+altos = () => sonido[2]
+
+// 4. dos retículas: bloques grandes para el borde escalonado y celdas finas para el punteado
+columnas = 32  // bloques grandes, más anchos que altos
+filas = 40
+fino = 3  // cada bloque grande se divide en 3 x 3 celdas finas
+celda = (n) => shape(4, 0.1, 0.7).repeat(columnas * n, filas * n)  // claro al centro, oscuro al borde
+
+// 5. la onda: una masa blanca en el centro, cada fila se corre distinto, como una forma de onda gigante
+corte = () => noise(() => 2 + medios() * 4, 0.15)  // cada fila recibe un valor distinto que cambia con el tiempo
+  .pixelate(1, filas)  // un valor por fila: bordes en escalones
+onda = () => shape(2, () => 0.05 + bajos() * 0.2, 0.6)  // una banda: blanca en el centro, se apaga hacia los lados
+  .rotate(Math.PI / 2)  // la banda en vertical
+  .modulateScrollX(corte(), () => 0.25 + bajos() * 0.35)  // cada fila se corre: graves, más quiebre
+  .modulateScale(osc(3, 0.05).rotate(Math.PI / 2), () => altos() * 0.2)  // agudos: la onda vibra de arriba a abajo
+
+// 6. la estela (o1): la onda anterior se queda un momento, como un eco
+src(o1)
+  .scale(1, 1.01, 1)  // se abre un poco hacia los lados
+  .blend(onda(), 0.4)  // la onda nueva entra encima y la anterior queda como estela
+  .out(o1)
+
+// 7. dos capas de punteado: atrás líneas finas y grises, adelante bloques blancos con borde escalonado
+lineas = (n) => shape(4, 0.1, 0.7).scale(1, 0.25, 1).repeat(columnas * n, filas)  // rayitas verticales
+fondo = src(o1)
+  .pixelate(columnas * fino * 2, filas)
+  .add(lineas(fino * 2), 0.5)
+  .thresh(1, 0.02)
+  .color(0.3, 0.3, 0.32)  // gris: lejos
+silueta = () => src(o1).pixelate(columnas, filas).thresh(() => 0.6 - bajos() * 0.25, 0)
+frente = src(o1)
+  .pixelate(columnas * fino, filas * fino)
+  .add(celda(fino), () => 0.35 + altos() * 0.4)  // agudos: los puntos crecen
+  .thresh(1, 0.02)
+  .mult(silueta())
+
+// 8. la salida: el frente tapa el fondo
+fondo
+  .mult(silueta().invert())  // el fondo solo se ve donde no hay frente
+  .add(frente)
+  .add(solid(0.06, 0.06, 0.06))  // negro profundo, no puro
+  .out(o0)
+render(o0)

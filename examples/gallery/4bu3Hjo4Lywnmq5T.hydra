@@ -1,0 +1,57 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+// --- Ocean Shimmer ---
+// A Hydra script by Gemini, inspired by Blake's request.
+// We'll use multiple outputs (o1, o2, o3) to layer our scene.
+// o1: The deep ocean background.
+// We use noise for an organic, dark, shifting blue.
+noise(7.3, 0.005)
+  .color(30, 0.51, 4) // Deep, dark blue
+  .modulate(osc(0.5, 0.92, 0.01), 0.1) // Gentle, slow waves
+  .brightness(0.2) // Keep it dark
+  .out(o1);
+// o2: The "fish" layer.
+// We use a high-frequency oscillator, stretched and thresholded,
+// to create an impression of many small, elongated forms.
+osc(40, 0.05, 0)
+  .thresh(0.05, 0.01) // Create hard-edged "shapes"
+  .scale(10, 0.2, 0.5) // Stretch horizontally to make them fish-like
+  .color(0.7, 0.8, 1.0) // Silvery-blue color
+  .scrollX(0.1) // Constant movement across the screen
+  .scrollY( ({time}) => Math.sin(time*0.1) * 0.05) // Gentle up-down drift
+  .modulate(noise(10, 0.1), 0.1) // Break up the rigid lines for a "schooling" effect
+  .out(o2);
+// o3: Light refractions or "scales".
+// A Voronoi pattern, modulated by the water,
+// to create a shimmering, caustic light effect.
+voronoi(20, 0.5, 0.2)
+  .color(0.9, 0.9, 0.9)
+  .modulateKaleid(o0, 2) // The water (o1) distorts the light pattern
+  .scrollX(0.2) // Slow drift for the light
+  .out(o3);
+// Final composition (o0):
+src(o0) // Start with the deep ocean
+  .add(o1) // Add the fish layer
+  .modulateRotate(o3, -0.15) // Use the light (o3) to modulate the scene, creating shimmer
+  .modulate(o2, 0.00009) // Gentle feedback for motion trails
+  .saturate(2)
+  .blend(o2)
+  .diff(o3)
+  .out(o0);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

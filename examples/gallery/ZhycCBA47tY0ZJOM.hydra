@@ -1,0 +1,1 @@
+osc(100, 0.1,1).hue("st.y*8.0").color(-1).rotate("-atan(st.y-0.5,st.x-0.5)*2.0+time").out()

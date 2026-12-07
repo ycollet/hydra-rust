@@ -1,0 +1,7 @@
+osc(50 ,30 ,44 )
+.kaleid(4.8 )
+
+noise(-30)
+voronoi(33)
+ .out(o0)
+

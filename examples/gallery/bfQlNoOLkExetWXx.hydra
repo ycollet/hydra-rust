@@ -1,0 +1,3 @@
+
+
+noise(1,2).blend(o0,0.3).mult(noise(9),5).out()

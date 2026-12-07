@@ -1,0 +1,14 @@
+//  
+osc(0.21,0.4,3).rotate(0.66,0.5).colorama(2).out(o0)
+s1.initScreen()
+src(s1).kaleid(1).modulate(o0).modulateKaleid(noise(4,01)).out(o1)
+s2.initCam()
+src(s2).modulate(o0,()=>mouse.x*0.0003).colorama(0.55).out(o2)
+src(o0).mult(src(o2)).modulateRotate(osc(0.33,1.5)).out(o3)
+render(o1)
+ a.show()
+ a.setBins(6)
+a.fft[0]
+osc(10, 0, () => (a.fft[0]*4))
+  .out()
+ 

@@ -1,0 +1,24 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+osc(90,0.2,()=>Math.sin(time*0.1)).mult(osc(111,0.1,()=>Math.sin(time*0.2)).colorama(10))
+  .add(osc(126.22,0.05,()=>Math.sin(time*0.15)).color(3,6,9))
+  .modulate(osc(32,0.1,()=>Math.sin(time*0.05)).color(111,1,19))
+  .mult(osc(118.3,0.1).kaleid(4))
+  .diff(osc(10).rotate(1.57).modulateRotate(osc(3),0.1))
+  .saturate(2)
+  .contrast(2)
+  .scale(1.01)
+  .modulateHue(osc(1,0.05,()=>Math.sin(time*0.01)))
+  .out()

@@ -1,0 +1,5 @@
+
+osc(3,0,1.5).pixelate(4).modulate(noise(3,.01).sub(gradient()),1).mask(
+shape(4,.5,.05).repeat(1,1).modulateScale(noise(3,.01).thresh(0,.5).color(1,0),.9,-.95)).out()
+
+

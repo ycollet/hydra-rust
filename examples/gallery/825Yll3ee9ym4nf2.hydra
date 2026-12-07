@@ -1,0 +1,4 @@
+a.show()
+
+
+shape(4,()=> a.fft[3]*2,0.2).modulateRotate(noise(3,0.5),25).colorama(4).modulate(o0).out()

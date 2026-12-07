@@ -1,0 +1,1 @@
+shape(4,0.5).modulate(noise(100,10,10)).mult(gradient(1).colorama(1000).hue(2).color(-1.5,-1.5,-1.5).saturate(2).blend(osc(10,0.5,2)).modulate(noise(10))).repeat([14,2,3],[14,2,3]).scrollX(100,25).scrollY(100,25).add(osc(2,0.5,4).modulatePixelate(o0).diff(gradient(1)).modulate(voronoi(100,10,10),0.25).diff(o0).blend(o0)).blend(o0).out()

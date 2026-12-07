@@ -1,0 +1,46 @@
+//Code:
+//“Stereo Vipers” Moe
+
+a.setBins(6)
+a.setScale(2) // helpful when the audio reaction if not strong enough. make the value lower (like 1-2) for stronger effect. higher values (up around 10) - make the effect smaller 
+a.setSmooth(0.3) // the higher the value (up to 0.99) - the smoother the effect of the audio reaction
+a.setCutoff(2) // also try value 1. the lower the threshold - the stronger the effect of the audio reaction
+
+
+//Screen_Loop
+//s0.initScreen()
+
+//Colorama
+src(s0).colorama(0.5)
+
+//Video
+s0.initVideo("https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ3JhcXFkZnJwdzVocTdvZTZvbHVydTIxOGpsaHR4aXp0em82djZzbSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/v4NCChJtoH076/giphy.mp4")
+
+src(s0) //You always need to pair this with a GIf link
+
+//Invert
+//.invert(() => (a.fft[3]*10))
+
+//Pixelate
+//.pixelate(200,2000)
+
+//Colorama Audio
+  .colorama(() => a.fft[4] * 2)
+
+//Rotate
+//.rotate( () => time%360 ) // <- Turn on
+
+//Modulate Pixelate
+//.brightness(()=>Math.random()*0.100)
+  //.modulatePixelate(noise(250,0.5),1)
+
+//Kaleid
+//.kaleid(7.5) //<- Use me
+//.kaleid(10) //<- Use me
+//.kaleid(.5)// <- Turn on
+//.kaleid(2) //<- Use me whole numbers are better
+//.kaleid(.0005) //<- Use me 
+
+.out(o0)
+
+a.show()

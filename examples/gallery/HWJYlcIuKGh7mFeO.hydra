@@ -1,0 +1,7 @@
+osc(time * 0.5, .1, () => 6 + 3 * Math.sin(time * .11))
+	.modulateRepeat(o0)
+	.rotate(() => time * .02)
+	.color(-2 * time, 0.1 * time)
+	.pixelate()
+	.repeatY(3)
+	.out(o0)

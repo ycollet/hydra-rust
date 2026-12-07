@@ -1,0 +1,11 @@
+//@isladeteuta after @naoto_hieda
+osc(3, 1.0, 1)
+  .color(0.8, 0.1, 0.4)
+  .rotate(7.4/3)
+  .out(o1)
+osc(5, Math.sin(0.2), 0.5)
+  .color(0.9, 0.3, 0.7)
+  .modulate(o1, 0.9)
+  .add(o1,0.1)
+  .modulatePixelate(o1,1,50)
+  .out(o0)

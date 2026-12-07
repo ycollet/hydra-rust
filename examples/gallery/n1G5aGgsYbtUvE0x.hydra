@@ -1,0 +1,12 @@
+
+osc(0.5,1.25).mult(shape(1,0.09).rotate(0.5))
+  .diff(gradient(3))
+  .add(shape(700,0).blend(gradient(1)))
+  .modulate(noise()
+            .modulate(noise().scrollY(1,0.0625)))
+  .blend(o0)
+ 
+	voronoi(35000,0.15)
+  	.modulateScale(osc(7).rotate(Math.sin(time)),0.5)
+  	.thresh(0.7)
+  .out()

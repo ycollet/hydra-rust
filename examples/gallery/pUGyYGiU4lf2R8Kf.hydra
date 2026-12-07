@@ -1,0 +1,28 @@
+//Ángel Jara
+p5 = new P5({mode: 'WEBGL'})
+p5.hide()
+p5.noStroke()
+s0.init({ src: p5.canvas } )
+p5.posX = p5.random(-300,300)
+p5.posY = p5.random(-200,200)
+p5.veloX = 1
+p5.veloY = 1
+src(o0)
+.layer(s0)
+.modulate(osc())
+  .out()
+
+p5.draw = () => {
+  p5.posX= p5.posX + p5.veloX ;
+  p5.posY= p5.posY + p5.veloY;
+  p5.background(0, 200, 0,3);  
+  p5.fill(p5.random(255),p5.random(255),p5.random(255));
+  p5.rect(p5.posX,p5.posY, 120,120);
+  if(p5.posX < -300 || p5.posX > 300){
+p5.veloX = -p5.veloX;
+}
+
+if(p5.posY < -200|| p5.posY > 200){
+p5.veloY = -p5.veloY;
+}
+}

@@ -1,0 +1,42 @@
+
+
+
+osc( 2, 0.1, 2 )
+.modulate(
+  osc( 2, -0.3, 100 )
+  .rotate(7)
+)
+.mult(
+  osc( 21, -0.1, 2)
+  .pixelate( 50, 50 )
+)
+.color( 1.9, 0.0, 0.9 )
+.modulate(
+  osc( 7, -0.1 )
+  .rotate( 9 )
+)
+.add(
+  osc( 1, -0.9, 900 )
+  .color(1,0,1.7)
+)
+.mult(
+  shape(90, 0.2, 1)
+  .luma()
+  .repeatX(2)
+  .repeatY(2)
+  .colorama(10)
+)
+.modulate(
+  osc( 9, -0.3, 90 )
+  .rotate( 6 )
+)
+.add(
+  osc(4, 1, 90)
+  .color(0.7,0,1)
+)
+.out(8)
+gradient(4)
+.hue(()=>mouse.x/3000)
+.scale(1,1,()=>mouse.y/1000)
+.out(7)
+

@@ -1,0 +1,24 @@
+
+const bpm = 120;
+const frequency = bpm / 60;
+const moveSpeed = 2; 
+const amplitudeX = 0.9; 
+const amplitudeY = 0.6; 
+solid(0, 0, 0)
+  .layer(
+    shape(6, 0.7, 0) 
+     
+      .scale(() => 0.7 + 0.3 * Math.sin(time * frequency * 2 * Math.PI)) 
+      
+      .color(
+        () => Math.abs(Math.sin(time * frequency * 2 * Math.PI)),
+        () => Math.abs(Math.cos(time * frequency * 2 * Math.PI)),
+        () => Math.abs(Math.sin(time * frequency * Math.PI))
+      )
+     
+      .rotate(() => time * 0.8) 
+      
+      .scrollX(() => Math.sin(time * moveSpeed) * amplitudeX) 
+      .scrollY(() => Math.cos(time * (moveSpeed + 0.5)) * amplitudeY) 
+  )
+  .out();

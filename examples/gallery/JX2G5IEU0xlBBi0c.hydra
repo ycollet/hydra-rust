@@ -1,0 +1,15 @@
+// techno heart
+// @woshibide
+
+
+voronoi(2,1,4)
+.rotate(1,-1, -2).mask(osc(20))
+.colorama(8)
+.modulateRotate(o0,-2)
+.blend(o0)
+.blend(o0)
+.mask(osc(2, 2, 16))
+.modulateScale(o0, 4)
+.blend(o0)
+.out(o0)
+

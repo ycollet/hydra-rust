@@ -1,0 +1,7 @@
+(async() => {
+    // by Olivia Jack
+// https://ojack.github.io
+
+osc(2)
+  .out()
+})().catch(err=>log(err.message,"log-error"))

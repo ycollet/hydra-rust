@@ -1,0 +1,11 @@
+//CHEMOTROPHS STAR FIELD  
+a.setSmooth(0.6)
+noise(200)
+	.thresh(.8)
+	.add(src(o0)
+		.scale(1.1)
+		.brightness(() => a.fft[0]*.8 - .8))
+	.mask(gradient(5))
+//flotegon bonus/spotlight
+  .add(shape(6).scale(1,()=>Math.sin(time/8)).diff(shape(9).scale(1,()=>Math.cos(time/12)).rotate(1)))
+  .out(o0)

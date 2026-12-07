@@ -1,0 +1,34 @@
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-gif.js")
+
+s0.initGif('https://i.postimg.cc/W35mhP0F/city1.gif')
+
+bpm=136
+
+src(s0)
+//  .thresh(.3)
+  //.color(.3,.6,.8)
+  .hue(()=>Math.sin(time/10)*.2)
+  .rotate(()=>-time/4%360)
+  .kaleid([4,8].fast(0.25))
+  .scale(()=>0.8+0.3*Math.sin(time))
+  .modulateScale(o1)
+  .modulateScale(src(o1).rotate(1.52))
+  .add(o1,.2)
+  .modulateScale(o2)
+  .out()
+
+shape([3,6])
+  .scale([.5,2].ease('easeInOutCubic'))
+  .rotate([0,3.1414].smooth().fast(0.5))
+  .add(o1,0.9)
+  .modulate(o1,0.99)
+  .pixelate(100,100)
+  .color(.2,.7,.2)
+  .out(o1)
+
+osc(10,0.05)
+  .kaleid(20)
+  .pixelate(70,70)
+  .out(o2) 
+
+render(o0)

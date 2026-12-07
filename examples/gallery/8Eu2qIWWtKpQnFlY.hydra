@@ -1,0 +1,15 @@
+// glitch aurora
+// ~ cymatist
+osc(8,0.1,15)
+.luma(0.5,0.1)
+.colorama()
+.contrast(1.6)
+.modulate(noise(6,0.1,0))
+.kaleid(4)
+.modulate(noise(16,0.1,0))
+.blend(o0,0.8)
+.pixelate(()=>80+77*Math.sin(time*0.17),()=>20+17*Math.cos(time*0.1))
+.modulate(noise(1,0.03,0))
+.scrollY(0,-0.2)
+.blend(o0,0.93)
+.out()

@@ -1,0 +1,18 @@
+
+ 
+ //rainbowdreams
+//@paoo_1011
+
+
+a.show()
+
+noise(1,2)
+.add(gradient(10) .scrollX(0.5,0))
+.mult(shape(2))
+.repeat(10, ()=>Math.tan(time)*7 )
+.modulateRotate(osc(7,3))
+.diff(shape(2,0.3) .color(0.7, 0.3, 0.8).add(gradient(6)) .repeatY(()=> (a.fft[1]*4)))
+
+
+
+.out()

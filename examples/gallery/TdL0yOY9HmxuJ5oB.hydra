@@ -1,0 +1,40 @@
+
+// buffer 1:
+
+voronoi(1)
+//.modulateScale(o0,[0,5].fast(5))
+//.modulateScale(gradient(),8,.1)
+//.repeatX(.2)
+//.repeatY(.9)
+
+//.kaleid([1,2,3,4,1,5,2].fast(1))
+//.invert([1,0].fast(3).smooth(.8))
+//.invert([1,0,0,0].fast())
+
+//.thresh()
+
+//.rotate(Math.PI / 2)
+
+//.repeatY([2,1,0,3], [1,0,.5,5,2,3])
+//.repeatX([5,1,0], [1,4,2])
+
+//.modulateScale(o2,()=>a.fft[0]) 
+
+.out()
+
+//speed = 6
+
+
+
+// buffer 2:
+
+
+
+s1.initVideo("https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExdGVkbzZtZmx5OHU4Z283YXh1NXMxdnF2c2F5b2QxejJ5dTdodnVrYyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/kNXVfyZ6qOtU4IPE3n/giphy.mp4")
+
+src(s1)
+.modulate(o0,1)
+.out(o2)
+
+render()
+render(o0)

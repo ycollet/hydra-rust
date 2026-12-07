@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(20,9,1.5).mult(voronoi(40,5,2)).rotate(10,0.3).diff(gradient([1,2,3])).add(noise(5,5)).color(0.6,0.7,0.8).kaleid(4).out()

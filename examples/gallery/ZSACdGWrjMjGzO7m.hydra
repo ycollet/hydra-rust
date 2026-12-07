@@ -1,0 +1,22 @@
+//SPAZIO
+a.show()
+voronoi(11, 0.4, 5)
+.kaleid(19)
+  .color(1,2,3)
+  .out(00)
+render()
+
+
+//STELLA IN MOVIMENTO ROSA E ROSSA 
+voronoi(2,0.3,0.6)
+.kaleid(5)
+.color(4, 2, () => 1)
+.out(o1)
+
+//CERCHI  MULTICOLOR CON AUDIO  
+voronoi(8,0.4,0.6)
+.kaleid(15)
+.color(4, 3, () => (a.fft[0]*4))
+.out(o2)
+
+render()

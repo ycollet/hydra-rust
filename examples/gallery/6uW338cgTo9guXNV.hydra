@@ -1,0 +1,42 @@
+//by @cy2:cyWave0BALL
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/all.js")
+
+
+await loadScript("https://unpkg.com/hydra-nodegl")
+
+setFunction({
+    name: 'fractalchaos',
+    type: 'src',
+    inputs: [
+      { name: 'rot2', type: 'float', default: 1 },
+      { name: 'speed', type: 'float', default: 1 }
+    ],
+    glsl: `
+        vec2 coord=_st*2.0-1.0;float color = 0.0; float rot=time*0.1+rot2;coord*=mat2(cos(rot),sin(rot),-sin(rot),cos(rot)); for (int i = 0; i < 45; i++) {float a=asin(sin(time*0.5+speed))*0.004+0.03;coord=abs(coord)/dot(coord,coord)*0.5-vec2(0.05,0.78)+sin(time*speed+vec2(0,5))*0.01; coord*=mat2(cos(a),sin(a),-sin(a),cos(a));float radius = 0.3;float rad = radians(360.0 / 20.0) * 0.39 * float (i);color += 0.008/ (length(coord +0.1+ sin(time*0.2+vec2(0,5))*0.5*vec2(radius * cos(rad), radius * sin(rad)))+0.05);} vec3 tex =vec3(color*clamp((sin(color*1.0+time+vec3(0,2,4))+0.5),0.0,1.0));    return vec4(tex,1) ;
+    `
+})
+phasenoise(()=>time).modulate(osc().color(0,1,0)).modulateRotate(osc().polar(),0.3).scale(0.5,1,1,0.9).swirl(9).scale(3).kaleid(29).kaleid(2).scale(0.5).hsvshift(1,1,0.57).rotate(0,0.1).modulate(chaos()).diff(fractalchaos().hsvshift(1,1,1)).scale(0.5,1,1,[0.5,-0.5].smooth()).centermag(0.4,0.2,0,()=>Math.sin(time)*0.2).diff(spiral(2,9,0.3).repeat(3,3,()=>Math.sin(time),()=>Math.cos(time)).centermag(0.2,0.05,0.2)).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

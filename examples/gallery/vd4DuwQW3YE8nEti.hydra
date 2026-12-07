@@ -1,0 +1,20 @@
+//Diego Guamanzara
+
+osc(100,-0.0018,0.17).diff(osc(20,0.00008,1).rotate(Math.sin(time)).add(o0,0.8))
+
+.modulateScale(noise(20,0.18).modulatePixelate(gradient(({time})=>Math.sin(time),2).rotate(()=>Math.sin(time*0.0006))),0.2,0.5)
+
+.posterize(5) .rotate(8, 0.2, 0.01, 0.001)
+
+.color([5, 3,3],[5, 5,3],[5, 3,3]).diff(o1,0.9).contrast(0.18, 0.3, 0.1, 0.2, 0.03, 1) 
+
+.scale( 1.5, 2,  5 )
+
+.luma(o1, 5)
+.blend(o1)
+              .out(o0)
+
+s0.initCam()
+src(s0).pixelate( 45, 23 ).modulate( o1, 0.5 ).rotate(()=>a.fft[0]*20,()=>a.fft[0]).repeat(2,3).blend(o0,2 ).out(o1)
+
+render(o1)

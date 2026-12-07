@@ -1,0 +1,4 @@
+//By Danelle Matthysen
+//Blurry Mist
+
+osc(2, 1, 121,45).kaleid(100).pixelate(100).rotate().out()

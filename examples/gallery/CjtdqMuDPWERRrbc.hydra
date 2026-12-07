@@ -1,0 +1,33 @@
+(async() => {
+    setFunction({
+  name: 'sharpen',
+  type: 'src',
+  inputs: [
+    {
+      type: 'sampler2D',
+      name: 'tex',
+      default: NaN,
+    },
+    {
+      type: 'float',
+      name: 'amount',
+      default: 16.0
+    }
+  ],
+  glsl:`   
+	vec2 fragCoord = _st;
+    float SHARPEN_FACTOR = amount;
+	vec4 up = texture2D (tex, (fragCoord + vec2 (0, 1))/resolution.xy);
+    vec4 left = texture2D (tex, (fragCoord + vec2 (-1, 0))/resolution.xy);
+    vec4 center = texture2D (tex, fragCoord);
+    vec4 right = texture2D (tex, (fragCoord + vec2 (1, 0))/resolution.xy);
+    vec4 down = texture2D (tex, (fragCoord + vec2 (0, -1))/resolution.xy);
+    // Return edge detection
+    return (1.0 + 4.0*SHARPEN_FACTOR)*center -SHARPEN_FACTOR*(up + left + right + down);
+   `
+})
+//
+s0.initCam()
+//
+sharpen(s0, 1).out()
+})().catch(err=>log(err.message,"log-error"))

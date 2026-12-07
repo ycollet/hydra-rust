@@ -1,0 +1,28 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// blastpast
+a=0.1
+shape(() => Math.csc(time*0.1)+1*2.4)
+.rotate(() => Math.PI * (time%360) /180)
+.repeatX(()=>Math.cos(time*0.072)*6)
+.rotate(0,0.5)
+.color(0.3,0.8,0.8)
+.repeatY(()=>Math.tan(time*0.14)*5)
+.scale(() => (Math.PI/4)*(time%40)*0.5+0.4)
+.blend(src(o0).color(1,0.3,0.6))
+.modulate(osc(2, 0.0,.4),0.01)
+.blend(o0,a)
+.blend(o0,a)
+.modulateKaleid(osc(1,0,0),2)
+.brightness(0.12)
+.luma(0.2,0.42)
+.blend(o0,a)
+.blend(o0,a)
+.kaleid(2)
+.blend( shape(()=>Math.sin(time)*2+3,()=>Math.sin(time*0.5)+0.5).modulateHue(osc(3,3,1.0),1.0)
+,()=>Math.cos(time*3))
+.modulateHue(src(o0).scale(1.2).rotate(0,1.3),1.1)
+.blend(o0,a)
+.blend(o0,a)
+ .out(o0)
+
+render(o0)

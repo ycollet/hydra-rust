@@ -1,0 +1,35 @@
+//by @cy2:cyWaveπ3.141
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-fractals.js")
+
+
+await loadScript("https://unpkg.com/hydra-nodegl")
+
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/all.js")
+/*
+*/
+osc(2,1,1).diff(osc(50,0,0.9).rotate(1.56).modulate(osc(50)).polar().swirl()).repeat(1,1).rotate(0,-0.1).scale().modulateScale(shape(100,0,1.7),-0.99).scale(0.5,1,1,-0.47,-0.47).kaleid(2).scale(2).mirrorWrap().layer(shape(2,0,1).repeat().r().color(1,1,1).mult(osc(5,1,2))).modulateScale(shape(100,0,1),-0.99).mirrorWrap().scroll(0.4,0.4).kaleid(2).modulateScale(shape(100,0,0.99),-0.99).rotate(0,0.1).diff(warp(5,0.3,1,1).hsvshift(0,1,0.5).swirl(4)).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

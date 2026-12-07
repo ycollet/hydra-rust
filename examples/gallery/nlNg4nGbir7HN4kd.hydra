@@ -1,0 +1,12 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+osc()
+.rotate(-2,2)
+.color(1,1,1)
+.diff(noise(0.10,7))
+.pixelate(20000,30000)
+.modulateScale(o0,1)
+.out()

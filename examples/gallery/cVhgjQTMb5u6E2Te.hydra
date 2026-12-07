@@ -1,0 +1,11 @@
+gradient(3, 0, 2)
+	.diff(osc(7.1, 0, 2)
+		.mask(noise(3))
+		.thresh(2, 2)
+		.scroll(2, 3))
+	.layer(shape()
+		.repeat(2, -1)
+		.diff(shape(1.908, .33)
+			.repeat(2, 1)))
+	.modulateScrollX(osc([1, 5, 10]), 0.684, 0)
+	.out();

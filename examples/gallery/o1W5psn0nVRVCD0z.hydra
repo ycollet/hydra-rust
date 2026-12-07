@@ -1,0 +1,21 @@
+//Hirotoshi Uchida
+setFunction({
+  name: 'modulatePixel',
+  type: 'combineCoord',
+  inputs: [
+    {
+      type: 'float',
+      name: 'multiple',
+      default: 10,
+    },
+{
+      type: 'float',
+      name: 'offset',
+      default: 3,
+    }
+  ],
+  glsl:
+`   vec2 xy = vec2(offset + _c0.x*multiple, offset + _c0.y*multiple);
+   return (cos(_st )*tan( xy) + 0.5)/sin(xy);`
+})
+noise(.1).mult(osc(1,2,300).diff(gradient(1).diff(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth()).colorama([0,1].smooth().fast(1/10)))).hue(()=>Math.sin(time/10),()=>Math.cos(time/10),()=>Math.tan(time/10)).saturate([0,1].smooth()).brightness([-1,1].smooth(1/2).fast(1/2)).invert()).modulatePixel(gradient()).modulateScale(osc(5).modulateScrollX(osc(3).scrollY(()=>(time))).rotate(.1,.1)).diff(src(o0).mult(shape(4,0,1).repeat(5,5)).diff(src(o0).pixelate(5,5).diff(src(o0).rotate(-.01).scale(.99).diff(src(o0).rotate(.01).scale(1.01))))).invert().out()

@@ -1,0 +1,20 @@
+(async() => {
+    voronoi(2,.1,0).thresh(.5,0)
+.mult( voronoi(2.2,.2,0).thresh(.5,0) )
+.mult( voronoi(2.4,.3,0).thresh(.5,0) )
+.diff( voronoi(2.6,.05,0).thresh(.5,0) )
+.diff
+var myImage = document.createElement('img');
+myImage.crossOrigin = 'anonymous'
+myImage.onload = ()=> s0.init({src:myImage, dynamic:false})
+myImage.src = 'https://i.ibb.co/XbhD0Mx/TULPA-2.jpg'
+
+src(s0)
+.modulateScale( osc(12,-.125,0).thresh(0.5,0),0.5 )
+.modulateScrollY( osc(48,-.036,0).thresh(7.4,0), ()=>time/64 )
+.modulateScrollX( osc(89,-.025,0).thresh(0.5,()=>mouse.y/500, 0 ),0.5 )
+
+.rotate( ()=>time/-33 )
+
+.out()
+})().catch(err=>log(err.message,"log-error"))

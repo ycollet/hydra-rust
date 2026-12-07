@@ -1,0 +1,11 @@
+
+s0.initCam(1)
+src(s0)
+.saturate(8)
+.rotate(1,0.3)
+.pixelate(200,200)
+.repeat(0.1, 0.4, 0.0, 0.0)
+.scrollX(1,0.4)
+.scrollY(1,0.1)
+.kaleid(1)
+.out(o0)

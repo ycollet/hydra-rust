@@ -1,0 +1,12 @@
+s0.initCam(0)
+src(s0)
+osc(50,0.1,1.5)
+.rotate(1,1,2)
+  .pixelate(50,50)
+.diff(s0)
+.color(3,1,4)
+.colorama()
+.scrollX(0.00001,.003,.0002)
+.scrollY(0.00001,.003,.0002)
+
+.out()

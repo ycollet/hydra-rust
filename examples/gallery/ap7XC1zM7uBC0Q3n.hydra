@@ -1,0 +1,23 @@
+
+// Array of random effects or transformations
+const effects = [
+  () => osc(10, 0.5).rotate(3.14),
+  () => shape(4, 0.8).scale(0.5),
+  () => voronoi(5, 0.5),
+  () => solid(1, 0.5).repeat(3, 3),
+]
+
+let cumulativeEffects = []
+
+document.addEventListener('keydown', () => {
+  // Choose a random effect and execute it
+  const randomEffect = effects[Math.floor(Math.random() * effects.length)];
+  randomEffect().out(o1); // Output to o1
+})
+
+// Return to default value after key press
+document.addEventListener('keyup', () => {
+  myVar = 100; // Return to default value
+})
+
+render(o1)

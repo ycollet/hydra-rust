@@ -1,0 +1,14 @@
+//printing pixels - flor de fuego
+src(o0)
+.modulate(o0,-0.001)
+.scrollY(-0.003)
+.scale([1.001,1.01,1.005,0.998].fast(0.3))
+.layer(noise(30,1)
+.thresh(0.1,0)
+.luma()
+.mult(osc(10,0.1,1).posterize(12).diff(osc(15).rotate(0.5)))
+.pixelate(5,2)
+.mult(osc([300,10,2,50].fast(0.2)).thresh().luma(0.1,0)))
+.out()
+
+speed = 0.8

@@ -1,0 +1,30 @@
+                                               //Emotions
+shape(100, .3, .2)
+	.color(1, .3, .1)
+	.scale(0.8, 0.5)
+	.scrollX(-.1)
+	                                                        //Idea - Visualization
+	.diff(shape(100, 0.3, 0.2)
+		.color(0, 1, 2)
+		.scale(0.8, 0.5)
+		.scrollX(0.1), 2)
+	                                                                    //Lenguage
+	.diff(shape(100, 0.3, 0.2)
+		.color(1, 0, 2)
+		.scale(0.8, 0.5)
+		.scrollY(0.2), 2)
+	                                        //Visuals
+	.diff(shape(100, 0.3, 0.2)
+		.color(1, 03, 0.02)
+		.scale(0.8, 0.5)
+		.scrollY(-0.2), 2)
+	.scale(2, 1, 0.5)
+	.out(o1)
+                                              //Perception
+src(o1)
+	.rotate(1, .8)
+	.modulate(o0)
+	.blend(src(o0), 0.9)
+	.modulateScale(src(o0), .02)
+	.modulateRotate(o1, -.02)
+	.out(o0)

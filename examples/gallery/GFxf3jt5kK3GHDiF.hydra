@@ -1,0 +1,22 @@
+
+speed=1
+
+voronoi(99, 99, 99)
+  .scale(6)
+  .mult(osc(4).thresh(0.9).color(2))
+  .modulateRotate(osc(1), () => Math.sin(time) * 0.3) 
+  .rotate(() => Math.PI) 
+  .out(o1)
+
+shape(92,0.15,.5).color(0,1,2)
+  .diff(o1)
+  .diff( shape(240,.5,0).scrollX(() => Math.sin(time/5) * 0.05).rotate( ()=>time/10 ).color(1,0,.75) )
+  .diff( shape(99,.4,.002).scrollX(() => Math.sin(time/7) * 0.1).rotate( ()=>time/20 ).color(1,0,.75) )
+  .diff( shape(99,.3,.002).scrollX(() => Math.sin(time/9) * 0.15).rotate( ()=>time/30 ).color(1,0,.75) )
+  .diff( shape(99,.2,.002).scrollX(() => Math.sin(time/11) * 0.2).rotate( ()=>time/40 ).color(1,0,.75) )
+  .diff( shape(99,.1,.002).scrollX(() => Math.sin(time/13) * 0.25).rotate( ()=>time/50 ).color(1,0,.75) )
+  .modulateScale(
+    shape(247,.5,0).scrollX(() => Math.sin(time/5) * 0.05).rotate( ()=>time/10 )
+    , ()=>(Math.sin(time/3)*.2)+.2 )
+  .scale(1.6,.6,1)
+  .out()

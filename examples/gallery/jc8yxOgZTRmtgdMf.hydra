@@ -1,0 +1,11 @@
+
+
+s0.initCam()
+osc(10, 0.1, 0.3)
+  .mask(shape(999).scale(1.5, innerHeight/innerWidth))
+.layer(src(o0).colorama(0.01).scale(0.99).modulate(o0, 0.001)
+.modulateRotate(voronoi(3, 2).rotate(0.1, 0.01).kaleid(99), 0.0085))
+//.brightness(-0.001)
+.saturate(1.01)
+
+.out()

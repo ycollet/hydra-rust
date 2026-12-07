@@ -1,0 +1,12 @@
+
+noise(5, 1)
+	.modulateRotate(osc([5, 10, 20, 30], 0.001))
+	.mult(osc(10, 0.001, 5))
+	.add(
+		osc(100, 0.01)
+		.rotate([1, 1.5, 2.5, 2], 0)
+		.thresh()
+		.diff(
+			osc(100, 0.01)
+			.thresh()))
+	.out()

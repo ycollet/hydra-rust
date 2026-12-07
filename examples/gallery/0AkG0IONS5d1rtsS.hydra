@@ -1,0 +1,75 @@
+s0.initCam()
+
+
+
+
+
+
+
+s1.initImage ("https://media2.giphy.com/media/Z5awr84TAk6d2/giphy.gif?cid=ecf05e47x66cv0lnlwhvpddrqt3nhxjokh8guukcg4jeuq65&rid=giphy.gif&ct=g")
+
+
+
+
+
+
+
+s2.initCam()
+
+
+
+
+
+
+
+s3.initVideo("https://media0.giphy.com/media/73IyB1Zp0LESv2Eu0d/giphy360p.mp4?cid=ecf05e4726176li4hsr084d2mrm6bmq10mtlgi1mgf6b83fq&rid=giphy360p.mp4&ct=v")
+
+
+
+
+
+
+
+render()
+
+
+
+
+
+
+
+
+src(s0)
+.modulate(src(s3), 0.5)
+.out(o0)
+
+
+
+
+
+
+
+src(s1)
+.modulate(src(s3), 0.3)
+.out(o1)
+
+
+
+
+
+
+
+src(s2)
+.modulate(src(s3), 0.3)
+.out(o2)
+
+
+
+
+
+
+
+src(s3)
+.brightness( () => Math.sin(time) )
+.modulate(src(s3), 0.1)
+.out(o3)

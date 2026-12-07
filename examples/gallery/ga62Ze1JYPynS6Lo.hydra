@@ -1,0 +1,6 @@
+
+ // DRUNK AT SPACE // 
+//HOLA MUNDX// @TERCER.MUNDISTX
+
+
+osc(3,3,3).mask(osc().kaleid(99).modulateRotate(osc(9,9,9))).add(noise(3)).diff(osc(1,1,1)).out()

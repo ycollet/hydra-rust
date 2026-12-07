@@ -1,0 +1,13 @@
+//dunknown.user  Crime ligths
+
+a.show()
+
+shape(20,0.2,0.3)
+.color(0.5,8000,87)
+  .scale(()=>a.fft[3]*2)
+  .repeat(()=>Math.sin(time)*9999)
+  .modulateRotate(o0)
+  .modulate(noise(2,2))
+  .rotate(1, .2)
+.out(o0)
+

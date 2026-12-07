@@ -1,0 +1,17 @@
+s0.initCam()
+src(s0)
+  .brightness()
+.contrast().luma()
+.layer(src(o0)
+       .mask(shape(4,2)
+             .scale(0.7,0.7)
+                    .scrollX(0.25,[-.3,.3].fast(1.5))
+            )
+       .scrollX(0.001) // can be on and off
+      )
+  .modulate(o0,0.001) // play with the value here for diff effect of feedback
+
+
+.modulateScale(o0,0.008) // love this effect
+.contrast(1.01)
+  .out()

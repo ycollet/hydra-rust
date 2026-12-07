@@ -1,0 +1,28 @@
+//the fall?
+//by EMe
+
+//based in: Drunk in Taipei
+
+speed = 10;
+
+noise(1)
+  .mult(noise(2).modulatePixelate(o0, 2, 10))
+  .add(o0, 0.9)
+  .modulate(o0, 0.2)
+  .mask(shape(4, 0.3).modulate(src(o0).scale(2)))
+  .contrast([0, 0.8].smooth().fast(0.1))
+  .modulateRotate(
+    shape(3, 2).kaleid(),
+    [0, 1].smooth().fast(0.1)
+  )
+  .add(
+    voronoi(1000)
+      .thresh(0.1)
+      .luma()
+      .modulatePixelate(osc(100, 1))
+      .invert()
+      .contrast(0.3)
+      .color(1, 0, 0),
+    0.2
+  )
+  .out();

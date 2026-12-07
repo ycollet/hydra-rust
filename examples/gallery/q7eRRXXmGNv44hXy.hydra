@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Lucas Jaramillo
+// https://instagram: picturebones
+
+osc([2,4].fast(0.05), 0.1, 8)
+	.rotate()
+	.kaleid(3)
+	.posterize(30,3)
+	.colorama(3)
+	.modulate(noise(5))
+	.modulateRotate(osc(2).kaleid(6))
+	.color(1,0,1)
+	.kaleid([1,4,1,1].ease().fast(0.2))
+	.colorama(6)
+	.luma(0,0.2)
+	.modulate(noise([0,2].smooth().fast(0.2)),0.1)
+
+	.out()

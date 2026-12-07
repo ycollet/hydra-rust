@@ -1,0 +1,11 @@
+shape(3, 0.03)
+  .scale(() => 0.3 + Math.sin(time * 0.4) * 0.1)
+  .rotate(() => -time * 0.2)
+  .repeat(() => 4 + Math.sin(time * 0.6) * 2, 2.5)
+  .modulateScale(osc(6, 0.1, 1).rotate(1))
+  .color(0.2, 0.8, 0.4)
+  .luma(0.4)
+  .blend(o0, 0.7)
+  .out(o1)
+
+render(o1)

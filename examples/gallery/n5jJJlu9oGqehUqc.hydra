@@ -1,0 +1,5 @@
+osc(50,0.0081,1.2).hue(0.2).color(1.4,0.13,0.16).modulateScale(osc(35,-0.024)).kaleid(7).modulateRotate(noise(20),0.3)
+.mult(shape(200,0.5,0.5))
+.modulateRotate(noise(2,0.031),0.6)
+.modulateHue(src(o0).scale(1.1).rotate(2).modulate(noise(3),0.03).hue(-0.2).kaleid(5),52)
+ .out()

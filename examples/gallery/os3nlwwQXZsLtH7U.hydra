@@ -1,0 +1,16 @@
+p5 = new P5({mode: 'WEBGL'})
+p5.cam = p5.createCapture("VIDEO");
+p5.cam.hide();
+p5.hide()
+
+s0.init({ src: p5.canvas } )
+osc(30,0.25).modulateKaleid(o0,5).rotate(0,0.005).brightness(0.4).luma(0.1).layer(src(s0).colorama(1.,0.753,0.796).scale(()=> 1 + a.fft[2]).modulate(src(s0).luma(0.9)))
+.out()
+
+s0.init({src:p5.canvas})
+p5.draw = () => {
+  p5.rotateX(time*0.5);
+  p5.rotateY(time*0.5);
+p5.texture(p5.cam);
+  p5.box(150,150);
+}

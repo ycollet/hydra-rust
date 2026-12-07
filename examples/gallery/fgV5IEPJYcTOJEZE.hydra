@@ -1,0 +1,6 @@
+
+
+
+osc(8, 0, 1.5).modulate(
+  noise(1, 0.2).blend(noise(3, 0.02)).color(1.1).sub(gradient(),1)
+).color(0.99,0.99,0.99).posterize(11).posterize(7).modulate(noise(1, 0.01)).rotate(1).out()

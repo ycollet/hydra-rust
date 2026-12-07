@@ -1,0 +1,18 @@
+// mostra i livelli audio in basso a destra
+a.show()
+
+// shape quadrato
+shape(4)
+  .out(o0)
+
+//dimensione assegnata con () => 
+shape(4)
+.scale(()=>1)
+.out(o1)
+
+//dimensione dipende dal volume () => 
+shape(4)
+.scale(()=> (a.fft[0]*2))
+.out(o2)
+
+render()

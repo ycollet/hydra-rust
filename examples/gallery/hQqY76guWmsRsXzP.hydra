@@ -1,0 +1,22 @@
+/* osc(40,.2)
+.thresh(.5)
+.kaleid(4)
+.out(o0)7
+*/
+
+//noise(10,.1) .out(o0)
+
+//voronoi(2,1) .out(o0)
+
+osc(50,0.1,30).modulate(noise(100,.2),.05).rotate(0) .pixelate(400,100).out(o1)
+n = 5
+a = () => shape(50,0.3).repeat(n,n)
+  	.scrollX(0.1/n,[-.1,0,.1,0])
+  	.scrollY(0.5/n,[0,.1,0,-.1])
+a().add(a()
+        .scrollX(0.1/n,[.2,0,-.2,0])
+        .scrollY(0.5/n,[0,-.2,0,.2])
+        ,1)
+  .out(o2) 
+  
+  solid() .sub(src(o1),1) .add(src(o2),1) .out(o0)

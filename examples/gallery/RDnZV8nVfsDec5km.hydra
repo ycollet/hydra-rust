@@ -1,0 +1,10 @@
+//Inspired by @naoto_hieda's sketch. Check him out y'all. 
+
+setFunction({name: 'sphere',type: 'coord',
+inputs: [{name: 'radius', type: 'float', default: 3.0},{name: 'rot', type: 'float', default: 0.0}],
+glsl: `vec2 pos = _st-0.5; vec3 rpos = vec3(0.0, 0.0, -10.0); vec3 rdir = normalize(vec3(pos * 2.0, 1.0)); float d = 0.0;
+for(int i = 0; i < 8; ++i){d = length(rpos) - radius;rpos += d * rdir;if (abs(d) < 0.001)break;}
+if(d > 0.5) return _st;
+else return vec2(atan(rpos.z, rpos.x)+rot, atan(length(rpos.xz), rpos.y));`})
+
+osc(100,0.2,0.3).sphere(5.0,()=>time*0.1).thresh().out()

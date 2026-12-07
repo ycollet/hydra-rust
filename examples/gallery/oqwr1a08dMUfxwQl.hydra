@@ -1,0 +1,1 @@
+gradient(0).colorama(3).add(o0,0.2).repeat().rotate(0.9,0.05).out()

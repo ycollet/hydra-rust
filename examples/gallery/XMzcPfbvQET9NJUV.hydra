@@ -1,0 +1,5 @@
+
+ shape(100).repeat(4,4)
+   .mult(osc(6,0.5,1))
+   .add(shape(6).repeat(4,8).rotate(1.57))
+   .out()

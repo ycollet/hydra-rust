@@ -1,0 +1,7 @@
+// attack of the blobs by ellie pritts
+// https://twitter.com/elliepritts
+
+osc(.8).add(noise(3, .07)).color(5, 3, .3).colorama(23).out()
+
+
+

@@ -1,0 +1,14 @@
+// Tie dyed anxiety
+// By Khoparzi
+// https://khoparzi.com
+// Twitter/Instagram/github: khoparzi
+
+let speed = 0.125
+osc(10,-speed,1)
+  .mult(osc(10, speed))
+  .mult(osc(10, speed).rotate(0.7).scrollX(0, -speed))
+  //.kaleid([1,4].fast(speed).smooth())
+  .rotate(()=>(Math.random() * 2))
+  .saturate(1.5)
+  .blend(o0, 0.99)
+  .out()

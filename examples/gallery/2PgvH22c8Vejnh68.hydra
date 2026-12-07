@@ -1,0 +1,43 @@
+
+ 
+//ferdoropeza
+ 
+voronoi(200,0.1,10).out()
+
+solid()
+.layer(src(o3))
+.add(shape(100,0.9).scale(1,0.6).color(1,0.5,0))
+.mask(shape(100,2).scale(1,0.6).layer(
+    shape(100, 0.85, 0.19)
+      .scale(1, 0.6)
+      .r()
+      .mult(
+        noise(0.5, 0.03)
+          .brightness(0.5)
+          .mult(
+            osc(
+              5,
+              0.1,
+              () => 0.2 * Math.sin(time * 3) + 0.5
+            ).color(1,1,0)
+          ).diff(noise(100,0.1)
+      ))
+  ))
+.diff(shape(100,0.85,0.25).scale(1,0.6).color(1,0.5,1))
+.out(o1)
+
+osc(3,0,20).hue(-.15).saturate(1.2)
+.blend(gradient(10),.05)
+.modulateScale(noise(2,.1))
+.modulatePixelate((noise(2,.05)),10)
+.blend(src(o3).scale(1.01))
+.blend(src(o3).scale(1.02))
+.blend(src(o3).scale(1.03))
+.blend(src(o3).scale(1.04))
+.layer(noise(2,.05).luma(.5,.1).invert().thresh().color(0,0,1))
+.blend(o3,0.6)
+.diff(src(o0))
+.out(o3)
+
+
+render(o1)

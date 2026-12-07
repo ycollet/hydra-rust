@@ -1,0 +1,34 @@
+w = (i,amp) => () => {
+  	return a.fft[i]*amp;
+}
+y = function(q){
+  a.setBins(q);
+  x = solid(0,0,0,0); 
+  step = 1/q; amp = 25;
+  op = (x,i,y)=> x.layer(
+    shape(4,.009,.015).scale(1,1,w(i,amp)).scrollX(.5-(y)).luma());
+  for(i=0;i<q;i++){
+    x = op(x,i,step*i);
+    x = op(x,i,step*i+(step/2))
+  }
+  return x;
+}
+solid().layer(
+  src(o0)
+  	.modulatePixelate(o0,256,8)
+  	.color(()=>.6+(a.fft[1]/5),.5,.75,.8)
+	.layer(y(20))
+  	.add(o0,.1)
+  	.scale(1.07)
+).out()
+
+a.setCutoff(.45)
+a.setScale(2.2)
+
+//BAR SPECTROGRAM
+//BY RITCHSE
+//instagram.com/ritchse
+
+
+
+

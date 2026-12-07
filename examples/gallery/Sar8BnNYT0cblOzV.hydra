@@ -1,0 +1,7 @@
+// Airpaint
+
+osc(1,2,.2).diff(noise(()=>Math.sin(time)+2,.5,10)).diff(src(o1)).out()
+
+shape(6,.99).kaleid(()=>6+Math.sin(time)*4).scrollX(0,.1).scrollY(.9).modulate(src(o1).scale(1.01), 0.3).blend(o0).out(o1)
+
+src(o1).out(o2)

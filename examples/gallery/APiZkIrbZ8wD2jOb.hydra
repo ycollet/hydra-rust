@@ -1,0 +1,30 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+
+//El sueño del pibe digital
+
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/0/02/Aquarium_fishes_%281%29.ogv")
+s1.initVideo("https://upload.wikimedia.org/wikipedia/commons/9/98/Waves_on_the_Thames.webm")
+//s2.initVideo("https://upload.wikimedia.org/wikipedia/commons/8/86/Scalloped_hammerhead-tokyosealifepark-2019-1-8.webm")
+
+var b=-10
+var pixelA=() =>Math.cos(time/5*Math.PI)*((Math.random()*2000)+150)
+var pixelB=() =>Math.cos(time/5*Math.PI)*((Math.random()*2000)+150)
+var fastnoise = () => Math.cos(time*0.05*Math.PI)*0.05
+var shapev=1000000
+var opacidadpeces=2//() => mouse.y / height * 10
+var fade=0
+
+//Bastidor
+//shape(4,0.6,0.1).out()
+shape(shapev,1.58,-1.2).color(0.8,0.8).saturate(2).modulate(noise(1.8,0.05)).blend(src(s1),0.5).add(shape(shapev,1,0.885)
+  .scale(0.4,1.2,0.8)
+  .modulate(noise(1.8,fastnoise)).color(0.8,0.8)
+//Agrego Agua
+  .mult(src(s1).saturate(0.5)
+        //agrego peces
+        .add(src(s0)
+              .pixelate(pixelA,pixelB),opacidadpeces)
+        ),0.5)
+  .out()

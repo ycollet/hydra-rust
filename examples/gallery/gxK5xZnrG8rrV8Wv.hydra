@@ -1,0 +1,13 @@
+// default
+noise(3,0.1)
+  .modulateRepeat(osc(10), 3.0, 3.0, 0.5, 0.5)
+  .thresh(0.5,0.04)
+  .kaleid(50).modulate(osc(10).kaleid(80))
+.modulateKaleid(voronoi(5,0.3,0.3),50)
+  .modulateScrollX(voronoi(95,0.3,1).pixelate(mouse.x,mouse.y))
+  .rotate( () => mult(osc(11),2) )
+.posterize( [1, 5, 15, 30] , 0.5 )
+.color([1,0,0,1,0].fast(mouse.x),[0,1,0,1,0].fast(mouse.y),[0,0,1,1,0].fast(a.fft[0]))
+.saturate( () => Math.sin(time) * 10 )
+  .out(o0)
+

@@ -1,0 +1,16 @@
+
+s0.initVideo("https://media.giphy.com/media/Rm3cJx7OmvFWld8bM0/giphy.mp4")
+
+src(s0).scrollY([0,0.25,0.5,0.75,1].fast(7),0).modulate(o0).diff(noise()
+.pixelate(1,3).rotate([0,0.25,0.5,0.75,1].fast(2)))
+
+
+.out(o0)
+
+s1.initVideo("https://media.giphy.com/media/Rm3cJx7OmvFWld8bM0/giphy.mp4")
+
+src(s1).scrollY([0,0.25,0.5,0.78,1].fast(10),0)
+
+  .out(o1)
+
+render(o0)

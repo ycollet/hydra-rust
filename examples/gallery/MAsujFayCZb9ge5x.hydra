@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://hydra-antlia-2-0.glitch.me/antlia-shapes.js")
+
+
+
+solid()
+  .layer(triangle(.5))
+  .out(o0)
+

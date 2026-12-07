@@ -1,0 +1,44 @@
+await loadScript(
+  'https://cdn.jsdelivr.net/npm/hydra-midi@latest/dist/index.js'
+)
+
+//init midi
+await midi.start().show()
+orbita = midi.input('*').channel('*')
+
+
+// define scenes
+square = () => osc(20, -0.1, 1.2).rotate(0, 0.1).kaleid().repeat().out()
+
+stripes = () =>  osc(23, 0.04, 1.2).modulateScale(shape(4, 0.3, 0.4), -0.4).out()
+
+spots = () => osc(20, 0.02, 1.2).kaleid().modulateScale(noise(3)).out()
+
+feedback = () => src(o0).scale(1.04).out()
+
+// trigger scenes based on notes
+orbita.onNote('*', ({ note, velocity, channel }) => {
+  console.log('note', note, velocity, channel)
+  switch (note) {
+    case 59: { 
+      stripes();
+      break; 
+    }
+    case 57: { 
+      square();
+      break; 
+    }
+    case 50: {
+      spots();
+      break;
+    }
+    default: {
+      feedback();
+    }
+  }
+})
+
+// create circle
+src(o0).mask(shape(100, 0.9)).scale(1, () => innerHeight/innerWidth).out(o1)
+render(o1)
+

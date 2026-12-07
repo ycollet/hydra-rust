@@ -1,0 +1,38 @@
+// EILSEQ
+// Error, Illegal Sequence
+// eilseq.gihub.com
+// @illegalsequence
+// 2024 (BY-NC-SA 4.0)
+
+const sketch = () => {
+  const r = (n) => n * Math.random();
+  const ri = (n) => Math.floor(r(n));
+
+  const b = () => ['add', 'sub', 'layer', 'blend', 'mult', 'diff', 'mask'][ri(7)]
+  const c = () => ['color', 'saturate', 'hue', 'colorama'][ri(4)];
+  const s = () => [osc, noise][ri(2)];
+
+  osc(r(70), r(0.08), r(0.5))
+    .rotate(r(2), r(3))
+    .modulate(s()(r(1.5))[b()](o0, r(0.2)))
+    [b()](osc(r(3), r(0.03), r(0.8)))
+    .out(o1);
+  
+  s()(r(100), r(0.8), r(0.5))
+    .rotate(r(0.2), r(0.3))
+    .modulate(s()(r(1.5))[b()](o0, r(0.2)))
+    [b()](osc(r(3), r(0.03), r(0.8)))
+    .out(o2);
+
+  osc(r(55), r(0.04), r(0.6))
+    [c()](r(0.7), r(0.5), r(0.4))
+    .diff(o0)
+    .modulate(o1, r(0.06))
+    .modulate(o2, r(0.06))
+    .out(o0);
+
+  render(o0);
+}
+
+sketch();
+setInterval(sketch, 3000);

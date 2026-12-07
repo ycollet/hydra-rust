@@ -1,0 +1,12 @@
+osc(.5, 0.2, 0.5).rotate(2, -0.3, 2)
+  .kaleid(-9, [1, 10, 100])
+  .colorama([0.05, 0.01], 1)
+  .invert()
+    .out(o0)
+s1.initImage("https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Urbit_Logo.svg/1200px-Urbit_Logo.svg.png")
+src(s1).invert()
+.scale(.3, ()=>mouse.x/150,()=>mouse.y/150)
+.out(o1)
+src(o1).add(o0, [5, 4, 3, 2, 1]).out(o3)
+render(o3)
+

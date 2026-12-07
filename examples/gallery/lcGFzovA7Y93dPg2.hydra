@@ -1,0 +1,49 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by SAGA3K
+// https://www.instagram.com/saga_3k
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-wrap.js")
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-cond.js")
+
+hydraWrap.setNoWrap()
+setResolution(1920, 1080)
+
+//final compostition
+solid(0.055, 0.02, 0.1)
+  .layer( //background color layer
+src(o1).invert([1,0]).mask(src(o3)).scrollY(.28).scrollX(()=>Math.sin(time/2) * .42)//top
+.diff(
+src(o1).invert([0,1]).mask(src(o2)).scrollY(.1).scrollX(()=>Math.sin(time/2.3) * -.2)//2nd
+)
+.diff(
+src(o1).invert([1,0]).mask(src(o3)).scrollY(-.2).scrollX(()=>Math.cos(time/2.5) *.2)//3rd
+) 
+.diff(
+src(o1).invert([0,1]).mask(src(o2)).scrollY(-.36).scrollX(()=>Math.cos(time/2.7) * -.4)//bottom
+)
+.rotate(-.5)
+            )// end of layer
+.out()
+
+//fill text manipulation
+fillStrokeText( '反工尺上乙士合','sans-serif' )
+  .luma()
+  .modulateScrollX(osc(100),()=>Math.cos(time/2) * .1)
+  .out(o2)
+
+//stroke text manipulation
+strokeText( '反工尺上乙士合','sans-serif' )
+  .luma()
+  .modulateScrollX(osc(10, 0.2),()=>Math.cos(time/2) * .3)
+  .out(o3)
+
+//uderlying color
+osc(3.288, 0.598, 2.29)
+	.color(0.671, 0.486, 0.193)
+	.hue(()=>Math.abs(Math.sin(time/1.5))/3 * 0.952)
+	.modulate(osc(19.663, 0.072)
+		.rotate(Math.PI / 4.843)
+		.modulate(noise(3.206)), 1.419)
+       
+.out(o1)

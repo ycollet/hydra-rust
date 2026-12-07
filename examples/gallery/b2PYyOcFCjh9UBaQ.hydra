@@ -1,0 +1,4 @@
+
+ 
+osc(79,0.2,50).rotate(600).pixelate(60,400).kaleid(30).saturate(0).hue(60).out()
+s0.initCam()

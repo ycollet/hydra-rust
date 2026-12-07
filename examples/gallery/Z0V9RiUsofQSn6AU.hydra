@@ -1,0 +1,12 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+s0.initCam()
+//src(s0).pixelate(100,100).add(osc(25).rotate( () => time%.1 )).colorama(100).out()
+
+//src(s0).pixelate(100,100).add(osc().rotate( () => time%.01)).colorama(.2).out()
+
+src(s0).pixelate(200,200).add(osc(12).modulate(o0,()=>a.fft[1]*5).rotate( () => time%.01)).colorama(5).out()
+a.show()

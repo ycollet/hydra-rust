@@ -1,0 +1,8 @@
+
+voronoi(25).color(200,20,110)
+.add(shape([3,4,25]).color(0,150,150).thresh(5,5).modulateRepeat(voronoi(15)))
+.modulateKaleid(noise(5,15))
+.mask(osc(1,1,1).rotate(10,2).modulatePixelate(noise(5,0.5)))
+.mask(osc(1,0.5,0.5).rotate(5,1))
+  
+  .out()

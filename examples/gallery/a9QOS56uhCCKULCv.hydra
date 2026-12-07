@@ -1,0 +1,11 @@
+a.show();
+a.setBins(4);
+a.setScale(2.424);
+a.setSmooth(0.7);
+osc(37.486, 0.03, 2)
+	.kaleid(() => 3 + a.fft[0] * 12)
+	.modulateScale(osc(10, 0.9)
+		.rotate(0.5), () => a.fft[2] * 4)
+	.color(1, 0.5, 1.679)
+	.contrast(() => 1 + a.fft[1] * 2)
+	.out();

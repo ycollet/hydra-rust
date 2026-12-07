@@ -1,0 +1,7 @@
+// mask is transparent; compare with mult
+noise(4, 0.5)
+  .colorama(Math.PI)
+  .modulate(osc(99, -0.05, 2))
+  .modulate(solid(4).layer(gradient(8).mask(shape(1).repeat(10).rotate(0, 1).kaleid(4))))
+  .saturate(() => Math.sin(time) +1)
+  .out(o0)

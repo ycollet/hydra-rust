@@ -1,0 +1,22 @@
+
+//2022_0612_94
+//modulateは処理を掛け合わせる
+//modulate( texture, amount)
+//textureのsource関数
+//当たり前だけどsourceを変えればエフェクトが変わる
+//amountは具合の調整、０にすると反映されない
+
+//timeはシステム変数
+//自動で処理時間が代入される.秒数？？
+//初期値に戻すにはリロードが必要
+
+
+speed = 1
+shape( sides =3, 0.3, 0.01 ).modulate(noise(),[0,0.125,0.25,0.5,1]).out(o0)
+
+//timeを使った場合。リロードせずに処理をするたびにmodulateのamoutが大きくなる
+//shape( sides =3, 0.3, 0.01 ).modulate(noise(),time*0.01).out(o0)
+
+
+//oscでモジュレートした場合はゆらゆらする
+//shape( sides =3, 0.3, 0.01 ).modulate(osc(),time*0.001).out(o0)

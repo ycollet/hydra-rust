@@ -1,0 +1,20 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+a.show()
+a.setBins(6)
+
+x = () => mouse.x/width
+
+rotate = [0,0.1,1,12,12.5,15,18,20,35,14,18,2]
+r=[0.3,0.3,0.2,0.1,0.8,0.11]
+g = [0.1,0.17,0.8,0.3] 
+osc([5,8,10,1,4,2],1,() => a.fft[0]*1).brightness(1)
+.posterize(1.5)
+.diff(shape(1,12).color(0.6,0.7,0.7).rotate(rotate.smooth()))
+	.modulate(shape(1).color(0,0,0),0.6)
+	.diff(shape(1),0.1).rotate(() => a.fft[0])
+	.repeat(1)
+	.modulate(osc(2,0.2,1),4)
+	//.diff(src(o0),0.001)
+  .out()

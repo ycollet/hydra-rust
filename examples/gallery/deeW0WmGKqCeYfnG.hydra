@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+osc( 16, 0.1, 1.8)
+.pixelate(16)
+.add(
+osc( 4, 1, 5).rotate(() => Math.cos(time) * 2).pixelate(1)
+)
+.modulate(src(o0).rotate(() => Math.sin(time) * 1.5))
+  .kaleid(3)
+.out()

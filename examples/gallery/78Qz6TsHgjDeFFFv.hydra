@@ -1,0 +1,9 @@
+
+ 
+ //Space violet
+
+shape (4,0,0.25)
+.repeat(1000,1000,56,7)
+.color(5,1,10.20)
+.rotate(2.0)
+.out()

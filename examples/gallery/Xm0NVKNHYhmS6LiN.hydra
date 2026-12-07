@@ -1,0 +1,5 @@
+amount = 10
+
+shape(100, 0.2, 0).scale(1, 5).repeatX(amount).scroll(0, 0.75).modulateScrollY(o1).out(o0)
+osc(10, 1).pixelate(amount, amount).out(o1)
+render(o0)

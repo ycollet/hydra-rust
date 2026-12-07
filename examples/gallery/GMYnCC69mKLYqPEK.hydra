@@ -1,0 +1,7 @@
+src(o0)
+    .scrollY(-0.05)
+	.layer(osc(2, 0.01, 1.8)
+		.mask(shape(300, 0.2, 0.03))
+        .contrast(40)
+	)
+	.out()

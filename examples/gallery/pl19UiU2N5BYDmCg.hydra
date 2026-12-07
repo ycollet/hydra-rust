@@ -1,0 +1,11 @@
+n=3
+osc(7,0,1.5).modulate(noise(n).sub(gradient()),1)
+  .modulatePixelate(
+  noise(n).thresh(0,0).color(32,32)
+  .add(noise(n).thresh(0.25,0),32)
+  .add(noise(n).thresh(0.5,0),64)
+  .add(
+    noise(n).thresh(.75,0),1000)
+  .pixelate(128,128),1,0)
+.out(o0)
+

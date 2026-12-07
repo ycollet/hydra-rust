@@ -1,0 +1,4 @@
+// mask is transparent; compare with mult
+osc(100, 0.05, 12)
+  .layer(osc(1,-0.1,1.2).mask(shape(2).repeat(10).rotate(0, 1).kaleid(8).modulateScale(solid().kaleid(8))))
+  .out(o0)

@@ -1,0 +1,5 @@
+osc(10, .50, 5)
+.add(solid(1, 0, 1),.5)
+.kaleid(10)
+.modulatePixelate(solid(1, 0, 1), 50)
+.out()

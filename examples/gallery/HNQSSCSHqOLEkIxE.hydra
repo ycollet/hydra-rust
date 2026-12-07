@@ -1,0 +1,4 @@
+osc(5,0, () => (a.fft[0]*2))
+  .blend(noise(1,3.5,()=>(a.fft[1]*2))).out()
+
+speed = 0.125

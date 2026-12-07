@@ -1,0 +1,16 @@
+// default
+s0.initImage("https://images.hola.com/imagenes/mascotas/20221130221948/datos-curiosos-sobre-gatos-dn/1-171-637/datos-curiosidades-gatos-m.jpg?tx=w_680")
+src(s0).out()
+
+src(o0)
+  .modulateScale(osc(9,.2),0.9)
+  .layer(
+  src(s0).mask(shape(3,0.5,0.6))
+  ).out(o0)
+
+/*src(o0)
+  .scroll(.003,.006)
+  .layer(
+  src(s0).mask(shape(4,0.3,0.01))
+  ).out(o0)*/
+//hush()

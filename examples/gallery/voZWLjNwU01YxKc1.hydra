@@ -1,0 +1,5 @@
+//nostalgia
+s0.initVideo("https://media.giphy.com/media/4vNTZZtxlLGofAvgYc/giphy.mp4")
+src(s0)
+//   .modulate(noise(2.5))
+  .out(o0)

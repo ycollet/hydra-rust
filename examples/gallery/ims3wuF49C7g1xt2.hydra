@@ -1,0 +1,11 @@
+
+
+
+s0.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZDc0NGIzZWU4NzRmOWI3NjU4Njc2ZTcwMDdjMDY3MGI0ZDlhZGVhNCZlcD12MV9pbnRlcm5hbF9naWZzX2dpZklkJmN0PXM/JvMYIuddjeA8f3ghxH/giphy.mp4")
+src(s0).rotate(5).kaleid(4).modulate(o1).scroll(0.8,-0.1).out(o0)
+
+
+
+s0.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYWQ3OTM3Yjg5MzBiZjVkY2U4ZWI2MTNiNjgxZTc4NjlmNDk0ZWZiMyZlcD12MV9pbnRlcm5hbF9naWZzX2dpZklkJmN0PXM/3d0Fj9M0y1l0iwJCyh/giphy.mp4")
+src(s0).rotate(4).kaleid(400).modulate(o1).scroll(0.01,-0.1).out(o0)
+

@@ -1,0 +1,9 @@
+osc(15,1.8,9)
+.modulate(voronoi(23,3,3))
+.kaleid(5,2,2)
+.modulateScale(osc(5,0.5,3))
+.hue()
+.saturate()
+.pixelate(100,100,100)
+
+  .out()

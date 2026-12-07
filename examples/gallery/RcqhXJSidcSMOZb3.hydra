@@ -1,0 +1,2 @@
+ s0.initVideo("https://player.vimeo.com/external/444262178.sd.mp4?s=2226bfa5c152929d8ed8545cd36fb2e4cffb913c&profile_id=165&oauth2_token_id=57447761")
+src(o0).layer(src(s0).modulateScale(1).luma(0.5)).out()

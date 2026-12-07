@@ -1,0 +1,11 @@
+// by Prosperoh
+
+osc(5, 0.02, ({time}) => Math.sin(time * 0.02) * 10)
+	.rotate(10, 0.1)
+	.pixelate(200, 1000)
+	.posterize(10, 0.2)
+  	.rotate(0, 0.1)
+	.modulatePixelate(o0, 0.1, 2.0)
+	.modulateRotate(noise(), 0.5)
+	.scale(0.85)
+  	.out(o0)

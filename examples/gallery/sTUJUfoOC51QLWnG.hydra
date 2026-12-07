@@ -1,0 +1,15 @@
+hush();
+s0.initCam();
+src(s0)
+	.out(o0);
+src(s0)
+	.saturate(0.835)
+	.brightness(0.1)
+	.contrast(3.306)
+	.color()
+	.mask(shape(99, 1)
+)
+	.diff(src(o0)
+		.scroll(() => Math.sin(time) * 0.001, 0.001))
+	.luma(0.546, 0.1)
+	.out();

@@ -1,0 +1,94 @@
+const cancion = "https://raw.githubusercontent.com/neurobotanicalnetwork/HYDRA/main/Soham_Shivoham.mp3"
+
+s0.initImage("https://raw.githubusercontent.com/Saralunarm1/Natalia/main/natalia%20(3).png")
+s1.initImage("https://raw.githubusercontent.com/Saralunarm1/Natalia/main/natalia%20(4).png")
+
+// audio (se crea una sola vez aunque re-evalúes el patch)
+if (!window.song) {
+  window.song = new Audio(cancion)
+  song.crossOrigin = "anonymous"
+  song.loop = true
+  window.actx = new AudioContext()
+  window.srcNode = actx.createMediaElementSource(song)
+  window.gainNode = actx.createGain()
+  window.anS = actx.createAnalyser()
+  anS.fftSize = 512
+  anS.smoothingTimeConstant = 0.92
+  srcNode.connect(anS)
+  anS.connect(gainNode)
+  gainNode.connect(actx.destination)
+  window.dataS = new Uint8Array(anS.frequencyBinCount)
+  window.addEventListener("click", () => { actx.resume(); song.play() }, { once: true })
+}
+
+// muy sensible a sonidos suaves
+anS.minDecibels = -100
+anS.maxDecibels = -65
+
+window.bassS = window.bassS || 0
+window.energyS = window.energyS || 0
+window.peakB = window.peakB || 0.05
+window.peakE = window.peakE || 0.05
+
+// normaliza contra el pico reciente, con un piso para ignorar el silencio
+norm = (v, peak) => {
+  const floor = peak * 0.15
+  const n = Math.min(Math.max((v - floor) / (peak - floor), 0), 1)
+  return Math.pow(n, 0.8)
+}
+
+update = () => {
+  anS.getByteFrequencyData(dataS)
+  let b = 0
+  for (let i = 0; i < 8; i++) b += dataS[i]
+  b /= 8 * 255
+  let e = 0
+  for (let i = 0; i < dataS.length; i++) e += dataS[i]
+  e /= dataS.length * 255
+  peakB = Math.max(b, peakB * 0.9995, 0.02)
+  peakE = Math.max(e, peakE * 0.9995, 0.02)
+  bassS += (norm(b, peakB) - bassS) * 0.04
+  energyS += (norm(e, peakE) - energyS) * 0.04
+}
+
+// proporción original de cada imagen (cover, sin estirar)
+imgA = (s) => (s.src && s.src.width) ? s.src.width / s.src.height : 16 / 9
+xm = (s) => () => Math.max(imgA(s) / (width / height), 1)
+ym = (s) => () => Math.max((width / height) / imgA(s), 1)
+
+// deformación de ruido reactiva, sin romper la textura
+fluid = (s) => src(s)
+  .modulate(noise(2.5, 0.08), () => 0.03 + bassS * 0.03)
+  .modulate(noise(6, 0.12), () => 0.005 + energyS * 0.012)
+  .scale(1.08, xm(s), ym(s))
+
+// t va de 0 a 1 y vuelve, con pausas largas en cada imagen
+ease = (x) => x * x * (3 - 2 * x)
+t = () => ease(ease(0.5 - 0.5 * Math.cos(time * 0.03)))
+m = () => Math.sin(Math.PI * t())
+
+// cada textura se deforma levemente hacia la otra
+A = () => fluid(s0).modulate(fluid(s1), () => m() * 0.06)
+B = () => fluid(s1).modulate(fluid(s0), () => m() * 0.06)
+
+// llave: onda amplia que recorre la pantalla + bandas de la imagen, borde muy suave
+key = () => A()
+  .blend(noise(0.6, 0.015), 0.65)
+  .thresh(() => 1.3 - t() * 2.2, 0.35)
+
+// interpolación directa: A × (1 − llave) + B × llave
+A().mult(key().invert())
+  .add(B().mult(key()))
+  .out(o1)
+
+// halo: mezcla con una copia difusa (no suma, no quema)
+soft = src(o1)
+  .scale(1.025)
+  .modulate(noise(30, 1), 0.003)
+
+src(o1)
+  .blend(soft, () => 0.5 + energyS *2)
+  .blend(src(o0).scale(1.004), () => 0.1 + energyS * 0.9)
+  .out(o0)
+
+render(o0)

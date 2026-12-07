@@ -1,0 +1,6 @@
+// default
+shape(8).scrollY(.2).scrollX([-0.2,0.2])
+  .add(
+  shape(9).scrollY(-.2).scrollX([-0.2,0.2].offset(0.5))
+  ).out(o0)
+

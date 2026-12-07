@@ -1,0 +1,8 @@
+osc(({time}) => (Math.sin(time) * 50.0), 0.0)
+
+
+.modulate((osc(100.0).rotate(({time}) => (Math.sin(time) * 0.5))).kaleid(() => (mouse.y / 20))).kaleid(() => (mouse.x / 100))
+.modulate(noise(10.0)).kaleid()
+.rotate( ({time}) => time%360)
+.scale( ({time})=>Math.sin(time/5)*0.5 )
+.out(o0)

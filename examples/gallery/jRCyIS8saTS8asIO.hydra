@@ -1,0 +1,23 @@
+a.setSmooth(.95)
+speed=17
+shape(2,.82,.01)
+  .modulateScale(voronoi(60))
+  .scrollX([-0.03,0.115].fast(.2).smooth(),0)
+.sub(o0,.4).scale(-.99,-.99)
+.luma(.7)
+// .scrollY(-1,-1) //transition
+.sub(shape(2,.2).mult(noise(13).colorama(1))
+.sub(shape(2,.038).mult(voronoi(200)).add(osc(8)
+.rotate(1.58))
+))
+.scale(.8).modulateScrollY(osc(1).rotate(1.58).kaleid(2))
+.blend(shape(2,()=>a.fft[2]).mult(noise(13)).colorama(1))
+// .kaleid(2).kaleid(4)
+.out(o0)
+src(o0)
+.sub(shape(99,.06).blend(shape(99,.06)))
+.rotate(3.14)
+.scale(1.14)
+.out(o1)
+render(o1)
+

@@ -1,0 +1,24 @@
+//şarkıbot
+//--ozora
+s0.initCam()
+voronoi(10,5,1)
+	.color(0.89803921568, 0.20392156862, 0)
+	.layer(
+		src(s0)
+		.color(0.89803921568, 0.20392156862, 0)
+		.mask(shape(3)
+			//SHORT GUIDE ON HOW THIS SKETCH WORKS:
+			//this sketch is *supposed* to be reponsive to your voice, but sometimes hydra isn't able to access a device's microphone or any audio streams, therefore i've added a second function for devices whose audio streams refuse to connect with hydra.
+			//if hydra CAN detect and access your device's audio stream(s), delete the 2 slashes on the line that says:
+			//"//.scale(() => a.fft[0] * 3)" below.
+			//if hydra CANNOT detect and access your device's audio stream(s), delete the 2 slashes on the line that says:
+			//"//.scale(() => -(Math.sin(time*3)*Math.sin(time*3+3))+0.6)" below.
+			//you can delete the 2 slashes on the line that says "//.pixelate(37)" if you prefer, it is not necessary for the functioning of this sketch. have fun! :D
+              
+			//.scale(() => -(Math.sin(time * 3) * Math.sin(time * 3 + 3)) + 0.6)
+			//.scale(() => a.fft[0] * 3)
+			//.pixelate(37)
+			.color(1, 1, 1)
+			.rotate(0, -5))
+	)
+	.out()

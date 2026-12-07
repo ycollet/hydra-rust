@@ -1,0 +1,4 @@
+s0 . initCam ( )  // inicializa una cámara web en el búfer de origen s0 
+src ( s0 ) . out ( o0 )  // establece la fuente de o0 para representar el búfer que contiene la cámara web 
+osc ( 10 ,  0.2 ,  0.8 ) . diferencia ( o0 ) . out ( o1 )  // inicializa un degradado en el búfer de salida o1, compuesto con el contenido de o0 
+render ( o1 )  // renderiza o1 en la pantalla

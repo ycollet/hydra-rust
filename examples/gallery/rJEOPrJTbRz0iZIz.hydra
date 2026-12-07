@@ -1,0 +1,11 @@
+// Try at a angle
+// by Shescirca aka Emma Osman
+osc(100,-0.01245,1).pixelate(50).kaleid(()=>(Math.sin(time/8)*9+3)).rotate(0,0.125)
+osc(11, 0, 0.677)
+	
+	.modulateScale(osc(34))
+	.modulateKaleid(osc(2.212), 0.3, 1.504)
+	.rotate(0.601, 0.752)
+	.color(4, 5.736, 10.922)
+.modulateRotate(shape(3).scale(()=>(Math.cos(time)*2)).rotate(0,-0.25)).diff(src(o0).brightness(0.3))
+  .out()

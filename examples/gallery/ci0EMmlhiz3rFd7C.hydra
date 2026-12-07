@@ -1,0 +1,6 @@
+// Diffused into the pixel world
+///(use your mouse to diffuse yourself)
+////by Evankelos --> instagram.com/evankelos_
+
+s0.initCam();
+src(s0).thresh(0.027, 0.711).add(o0, 0.381).colorama(0.75, 0.506, 0.001).modulateScrollY(o0, () => mouse.x * 0.002).scale(0.98).modulatePixelate(o0, () => mouse.y * 0.831).out(o0);

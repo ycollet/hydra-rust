@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+voronoi(5,0.5,0.1).color(12,1,25).
+modulate(osc(25,0.1,0.5)).
+repeatX(15, 0.5).
+rotate(1,0.5).
+mask(gradient(1,2,4)).
+kaleid(5).
+rotate(0.5,1).
+out(o0)
+//Mili Lascorts y Hebe Kim :)

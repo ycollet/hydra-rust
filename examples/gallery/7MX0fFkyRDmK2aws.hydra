@@ -1,0 +1,1 @@
+osc(20, 0.5, 32.463).repeatY(2).kaleid(50).modulate(noise(1, 0.041)).mult(voronoi(10)).out();

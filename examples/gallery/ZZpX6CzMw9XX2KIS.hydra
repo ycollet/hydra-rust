@@ -1,0 +1,124 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+let width = window.innerWidth;
+let height = window.innerHeight;
+var s = 900;
+var t = 1600;
+var w = width / s;
+var h = height / t;
+
+p5 = new P5({
+	mode: 'WEBGL'
+})
+
+p5.hide();
+s0.init({
+	src: p5.canvas
+})
+
+p5.draw = () => {
+	p5.background(0);
+	p5.rotateX(time / -10);
+	p5.rotateY(time / -10);
+	p5.box(150);
+}
+
+var plane = function(p, q) {
+	return shape(4, "st.y+st.y", p)
+		.scale(1/2 + p)
+		.rotate(1 / 10, 1 / 10)
+		.scale(q);
+}
+
+draft = () => plane(1/4, 1/2)
+	.diff(src(s0)
+		.mult(frame(30, 1 / 8, 300, 4, 1 / 10)))
+	.layer(solid(0, 0, 0, 1 / 2)
+		.sub(frame(30, 1 / 8, 300, 4, 1 / 10)
+			.thresh())
+		.invert())
+	.repeat(1 / 2, 1 / 2)
+
+synth = () => draft()
+
+function frame(r, s, t, u, v) {
+	return osc(r, s, t)
+		.kaleid(u)
+		.rotate(Math.PI / u)
+		.scale("st.y")
+		.rotate(v, v);
+}
+
+function convert(geo) {
+	if (geo === "x0") {
+		return "st.x+st.x";
+	} else if (geo === "x1") {
+		return "st.x*st.x";
+	} else if (geo === "y0") {
+		return "st.y+st.y";
+	} else if (geo === "y1") {
+		return "st.y*st.y";
+	} else if (geo === "z0") {
+		return "st.x+st.y";
+	} else if (geo === "z1") {
+		return "st.x*st.y";
+	};
+};
+
+function modulator(name0, name1, a, b, c, d, e, f) {
+	if (name0 === Math.atan2 || name0 === Math.hypot || name0 === Math.imul || name0 === Math.max || name0 === Math.min || name0 === Math.pow) {
+		func0 = (a, f) => name0(time / a, time % f);
+		func1 = (e) => name1(time % e);
+		func2 = (a, b, c, d, e, f) => func0(a, f) ** b > c ? d : -func1(e);
+		return () => func2(a, b, c, d, e, f);
+	} else if (name1 === Math.atan2 || name1 === Math.hypot || name1 === Math.imul || name1 === Math.max || name1 === Math.min || name1 === Math.pow) {
+		func0 = (a) => name0(time / a);
+		func1 = (e, f) => name1(time % e, time / f);
+		func2 = (a, b, c, d, e, f) => func0(a) ** b > c ? d : -func1(e, f);
+		return () => func2(a, b, c, d, e, f);
+	} else {
+		func0 = (a) => name0(time / a);
+		func1 = (e) => name1(time % e);
+		func2 = (a, b, c, d, e) => func0(a) ** b > c ? d : -func1(e);
+		return () => func2(a, b, c, d, e);
+	}
+};
+
+var transition = function(axis, slow) {
+	if (axis === "x0") {
+		return synth()
+			.scrollX(() => (time / slow))
+			.scale(convert(axis))
+			.scale(h, width / height, w);
+	} else if (axis === "x1") {
+		return synth()
+			.scrollX(() => (time / -slow))
+			.scale(convert(axis))
+			.scale(h, width / height, w);
+	} else if (axis === "y0") {
+		return synth()
+			.scrollY(() => (time / slow))
+			.scale(convert(axis))
+			.scale(h, width / height, w);
+	} else if (axis === "y1") {
+		return synth()
+			.scrollY(() => (time / -slow))
+			.scale(convert(axis))
+			.scale(h, width / height, w);
+	} else if (axis === "z0") {
+		return synth()
+			.scroll(() => (time / slow), () => (time / slow))
+			.scale(convert(axis))
+			.scale(h, width / height, w);
+	} else if (axis === "z1") {
+		return synth()
+			.scroll(() => (time / -slow), () => (time / slow))
+			.scale(convert(axis))
+			.scale(h, width / height, w)
+      .rotate(modulator(Math.tan,Math.sin,100,0.01,0.01,0.01,100))
+      .scale(modulator(Math.cos,Math.tan,100,0.01,0.01,0.01,100));
+	};
+};
+
+transition("z1",10)
+	.blend(o0)
+	.out()

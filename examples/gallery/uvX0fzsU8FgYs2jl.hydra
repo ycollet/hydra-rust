@@ -1,0 +1,14 @@
+await loadScript('https://cdn.jsdelivr.net/npm/hydra-midi@latest/dist/index.js')
+
+// Use midi messages from all channels of all inputs.
+await midi.start().show()
+
+// Use specific inputs or channels
+//seaboard = midi.input(1).channel('*')	
+//faderfox = midi.input(2)
+
+s0.initCam()
+
+src(s0)
+.contrast(cc(12).range(0,50) )
+  .rotate(cc(15).range(0,Math.PI*2)).pixelate(cc(14).range(0,400),cc(14).range(0,400)).out(o0)

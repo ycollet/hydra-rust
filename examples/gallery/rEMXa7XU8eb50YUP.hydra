@@ -1,0 +1,6 @@
+// https://soundcloud.com/mangangs/mangangs-meilur-cprogressfthuntress-janos
+A = window.innerHeight/window.innerWidth
+s1.initImage("https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Govaert_Flinck_%28%3F%29_-_Head_of_a_Black_Man_-_Google_Art_Project.jpg/220px-Govaert_Flinck_%28%3F%29_-_Head_of_a_Black_Man_-_Google_Art_Project.jpg")
+src(s1).rotate(()=>time/20).scale(2,A,1).modulateRotate(src(s1).scrollX(0,.01),.25)
+src(s1).rotate(()=>-time/20)
+.out()

@@ -1,0 +1,23 @@
+// clockwise gravity sundown
+// @cediorio 2021-06-14
+
+solid(0.3, 0.5, 1)
+  .add(
+    osc(2)
+      .rotate(Math.PI / 2)
+      .kaleid(2)
+      .pixelate(60, 60)
+  )
+  .diff(
+    shape(64, 0.1, 0.001)
+      //       .rotate(Math.PI / 2)
+      .modulateScale(solid().diff(noise(100)))
+      .diff(o0).rotate(()=>time/8)
+  )
+  .scale(
+    1,
+    1,
+    () => window.innerWidth / window.innerHeight
+  )
+
+  .out();

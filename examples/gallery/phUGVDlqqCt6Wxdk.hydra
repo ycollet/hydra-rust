@@ -1,0 +1,14 @@
+// how hawks really fly by billysean
+// thanks to Anthony92931, CC BY-SA 3.0 <https://creativecommons.org/licenses/by-sa/3.0>, via Wikimedia Commons
+// for the video
+
+s0.initVideo('https://upload.wikimedia.org/wikipedia/commons/4/4e/Hawk_hovers.ogv')
+
+src(s0).repeat(1,1,0,0)
+	.modulate(shape(6, 0.2,0.2)
+		.blend(voronoi(9, 5, 1)
+        	.modulate(noise(99,0)
+            , 0.5)
+        , 0.5)
+    , 0.2)
+	.out()

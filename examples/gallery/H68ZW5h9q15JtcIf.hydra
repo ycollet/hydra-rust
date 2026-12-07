@@ -1,0 +1,122 @@
+// ==========================================
+// 1. INIZIALIZZAZIONE AUDIO E GAMEPAD
+// ==========================================
+a.show()
+a.setSmooth(0.4)
+
+window.gamepad = { 
+  x1: 0, y1: 0, x2: 0, y2: 0, 
+  b1: 0, b2: 0, bX: 0, bY: 0, 
+  lt: 0, rt: 0 
+}
+
+let noiseVal = 0.001
+let lbPressed = false
+let rbPressed = false
+let liquidIntensity = 0 
+
+const updateGamepad = () => {
+  const gp = navigator.getGamepads()[0]
+  if (gp) {
+    // Levette
+    window.gamepad.x1 = gp.axes[0] || 0
+    window.gamepad.y1 = gp.axes[1] || 0
+    window.gamepad.x2 = gp.axes[2] || 0
+    window.gamepad.y2 = gp.axes[3] || 0
+
+    // Tasti Frontali (A=0, B=1, X=2, Y=3)
+    window.gamepad.b1 = gp.buttons[0]?.pressed ? 1 : 0 
+    window.gamepad.b2 = gp.buttons[1]?.pressed ? 1 : 0 
+    window.gamepad.bX = gp.buttons[2]?.pressed ? 1 : 0 // Bottone X (Invert)
+    window.gamepad.bY = gp.buttons[3]?.pressed ? 1 : 0 // Bottone Y (Deformazione Liquida Nativa)
+
+    // Grilletti Analogici (LT=6, RT=7)
+    window.gamepad.lt = gp.buttons[6]?.value || 0 
+    window.gamepad.rt = gp.buttons[7]?.value || 0 
+
+    // Dorsali (LB=4, RB=5)
+    if (gp.buttons[5]?.pressed) {
+      if (!rbPressed) { noiseVal += 2.0; rbPressed = true }
+    } else { rbPressed = false }
+
+    if (gp.buttons[4]?.pressed) {
+      if (!lbPressed) { noiseVal = Math.max(0.001, noiseVal - 2.0); lbPressed = true }
+    } else { lbPressed = false }
+
+    // Click Levetta SX (L3 = tasto 10): RESET
+    if (gp.buttons[10]?.pressed) {
+      noiseVal = 0.001
+      liquidIntensity = 0
+    }
+
+    // Interpolazione morbida per la deformazione liquida (Tasto Y)
+    if (window.gamepad.bY) {
+      liquidIntensity = Math.min(1, liquidIntensity + 0.08)
+    } else {
+      liquidIntensity = Math.max(0, liquidIntensity - 0.08)
+    }
+  }
+}
+
+// ==========================================
+// 2. RILEVAMENTO PICCHI AUDIO (PEAK DETECTION)
+// ==========================================
+let currentColor = 0
+let currentSides = 2
+let lastAudioVal = 0
+
+const checkPeak = () => {
+  let bass = a.fft[0]
+  if (bass - lastAudioVal > 0.35) {
+    currentColor = (currentColor + 0.25) % 1
+    currentSides = Math.floor(Math.random() * 6) + 3
+  }
+  lastAudioVal = bass
+  return currentColor
+}
+
+// ==========================================
+// 3. CODICE VISUALE HYDRA
+// ==========================================
+noise(() => noiseVal)
+  .colorama(() => {
+    updateGamepad()
+    return checkPeak() + window.gamepad.x1 
+  })
+  .posterize(2)
+  .kaleid(() => Math.floor(50 + window.gamepad.y1 * 30))
+  .mask(
+    shape(() => currentSides, 0.25).modulateScale(
+      noise(21, 0.05)
+    )
+  )
+  .mask(shape(400, 1, 2.125))
+  .modulateScale(
+    osc(14, 0.125, 0.05).kaleid(50), 
+    () => (a.fft[0] * 1.5) + (window.gamepad.b1 * 3.0)
+  )
+  .mult(osc(20, 0.05, 2.4).kaleid(50), 0.25)
+  .scale(() => 1.5 + a.fft[1] * 0.8 + window.gamepad.x2)
+  .modulate(noise(2), () => a.fft[2] * 2)
+
+  // --- DEFORMAZIONE LIQUIDA / VORTEX NATIVA (TASTO Y) ---
+  .modulate(
+    noise(3, 0.2).rotate(1.57),
+    () => liquidIntensity * (0.5 + a.fft[1] * 1.5)
+  )
+
+  .saturate(6)
+  .invert(() => window.gamepad.bX)
+  .color(() => (window.gamepad.b2 || a.fft[2] > 0.6 ? -0.6 : 1), 0.5, 0.5)
+  .posterize(4, 0.2)
+
+  // Pixelate (Grilletto DX RT)
+  .pixelate(
+    () => 1000 - (window.gamepad.rt * 960), 
+    () => 1000 - (window.gamepad.rt * 960)
+  )
+  .scale(1.5)
+
+  // Motion Blur / Feedback (Grilletto SX LT)
+  .blend(o0, () => window.gamepad.lt * 0.85)
+  .out();

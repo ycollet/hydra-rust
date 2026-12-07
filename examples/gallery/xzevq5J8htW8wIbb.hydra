@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Aqautic blubs
+// By Khoparzi
+// https://khoparzi.com
+
+// 1. The Geometry (The "Cube")
+shape(4, 0.8) 
+// 2. The Deformation (The "Bevel/Extrude")
+// We use an oscillator to warp the shape's coordinates
+  .modulate(
+    osc(10, 0.1, 1.5), // The "Tool" (a fast oscillator)
+    0.5                // The "Strength" of the deformation
+  )
+// 3. The Smoothing (like "Subdivide")
+// We rotate it slowly to see the 3D-like effect
+  .rotate(0.2, 0.05)
+  .out()
+.out()

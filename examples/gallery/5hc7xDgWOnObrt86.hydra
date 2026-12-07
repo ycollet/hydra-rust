@@ -1,0 +1,2 @@
+s0.initImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTq0CuMU8wpHHsXSFF5lWJlh2G1MhouIdwnCg&s")
+src(s0).modulate(noise()).modulateKaleid(osc(.75,0.5,0),50).modulateScrollX(osc(10), .1).modulateRotate(noise(4)).out(o0)

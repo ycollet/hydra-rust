@@ -1,0 +1,9 @@
+//@ahippiecante
+//https://github.com/vgiraldos
+//Feliz cumpleaños, Chantal Akerman, nos despertaremos en un minuto, de este sueño roto de la vida vivìsima, con los pies calientes por las cobijas y los ojos entrecerrados por la luz del sol, las babas en las comisuras y el patrón de la colcha tejida impreso en los muslos  💜 💜
+s0.initImage('https://upload.wikimedia.org/wikipedia/commons/d/dc/Chantal_Akerman_-_video_still.jpg')
+shape(0.2,.03).scrollY(()=>(time/10)).mult(src(s0).colorama([0,01].smooth())).add(o0,0).diff(src(o0).scale(.99).diff(src(o0).scale(0.2))).add(src(s0).diff(src(s0).scale(2)).modulate(src(s0).thresh())).out()
+
+
+
+

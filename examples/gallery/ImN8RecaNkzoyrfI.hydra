@@ -1,0 +1,39 @@
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-blend.js")
+
+
+null
+
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-color.js")
+
+// Initialize a new p5 instance It is only necessary to call this once
+// {width: window.innerWidth, height:window.innerHeight, mode: 'P2D'}
+p5 = new P5();
+// draw a rectangle at point 300, 100
+p5.rect(100, 200, 50, 200);
+// Note that P5 runs in instance mode, so all functions need to start with the variable where P5 was initialized (in this case p5)
+// reference for P5: https://P5js.org/reference/
+// explanation of instance mode: https://github.com/processing/P5.js/wiki/Global-and-instance-mode
+// When live coding, the "setup()" function of P5.js has basically no use; anything that you would have called in setup you can just call outside of any function.
+p5.clear();
+for (var i = 0; i < 600; i++) {
+	p5.fill(i * 10, i % 30, 100);
+	p5.rect(i * 20, 200, 10, 200);
+}
+// To live code animations, you can redefine the draw function of P5 as follows:
+// (a rectangle that follows the mouse)
+p5.draw = () => {
+	p5.fill(p5.mouseX / 5, p5.mouseY / 5, 47.355, 100);
+	p5.rect(p5.mouseX, p5.mouseY, 30, 100);
+};
+// To use P5 as an input to hydra, simply use the canvas as a source:
+s0.init({
+	src: p5.canvas
+});
+// Then render the canvas
+src(s0)
+	.repeat()
+	.out();
+
+

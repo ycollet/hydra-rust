@@ -1,0 +1,7 @@
+//Lupita Quispe   Ig: La_Lupx
+
+s0.initCam()
+
+src(s0).diff(osc(9).kaleid(9))
+              .modulateRotate(src(o0).diff(voronoi(0.008)))
+.out()

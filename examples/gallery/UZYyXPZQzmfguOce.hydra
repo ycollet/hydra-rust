@@ -1,0 +1,13 @@
+
+//ANA G 
+s0 .initCam()
+src(s0) 
+  .modulate(o0, 0.09) 
+//.scale(0.2)
+.out(o0)
+ s1.initImage("https://64.media.tumblr.com/7fdc484f0f732f05af70b4791c7c4f11/eaf21e3f41d05a80-98/s2048x3072/558ce9216c21bfc811e0f640401b0841885a987d.png")
+src(s1) 
+  .out(o1)
+
+src(s1) .modulateKaleid(o0, 0.5) .out(o2)
+render(o2)

@@ -1,0 +1,42 @@
+s0.initCam() // initialize a webcam in source buffer s0
+
+osc( 115, 0.1, 2 )
+.modulate(
+  osc( 2, -0.3, 100 )
+  .rotate(15)
+)
+.mult(
+  osc( 215, -0.1, 2)
+  .pixelate( 50, 50 )
+)
+.color( 0.4, 0.5, 0.2 )
+.modulate(
+  osc( 6, -0.1 )
+  .rotate( 9 )
+)
+.add(
+  osc( 10, -0.9, 200 )
+  .color(0,1,1)
+)
+.mult(
+  shape(300, 0.2, 1)
+  .luma()
+  .repeatX(10)
+  .repeatY(10)
+  .colorama(30)
+)
+.modulate(
+  osc( 9, -0.3, 900 )
+  .rotate( 16 )
+)
+.add(
+  osc(14, 1, 30)
+  .color(0.2,0,1)
+)
+.blend(
+  noise( scale = 20, offset = 0.1 ).luma().modulate(osc(10, 0.3, 100))
+)
+.add(
+src(s0).posterize(12))
+.out() // render the webcam to a kaleidoscope
+

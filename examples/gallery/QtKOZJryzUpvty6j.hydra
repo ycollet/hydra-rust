@@ -1,0 +1,2 @@
+s0.initCam()
+src(s0).modulateScale(osc(50, 0, 1).kaleid(10.0)).repeat(9,9).modulateKaleid(osc(5, 0.1, 0.5).kaleid(3).rotate(1,0.5),3).out(o0)

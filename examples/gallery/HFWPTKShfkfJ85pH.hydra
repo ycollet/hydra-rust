@@ -1,0 +1,6 @@
+osc(20, 0.5, 1)
+  .diff(voronoi(100, 0.3, 1.5))
+  .add(gradient(1, 5, 7))
+  .add(shape(3))
+  .rotate(3)
+  .out()

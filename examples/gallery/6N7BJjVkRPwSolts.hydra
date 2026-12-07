@@ -1,0 +1,33 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+s0.initCam()
+
+src(s0)
+  .saturate(1.9)
+  .blend(
+    gradient(0.6)
+      .color(1,0.2,0.8)
+      .blend(
+        gradient(0.4)
+          .color(0.2,0.6,1), 
+        0.5
+      ),
+    0.4
+  )
+
+  .add(
+    noise(80,50)
+      .brightness(0.1)
+      .scale(1,[1,80])
+  )
+  
+  .modulate(
+    noise(100,0.1)
+      .scale(() => 1 + Math.sin(time)*0.2)
+  )
+  .scrollX(() => Math.sin(time*.008)*0.01) 
+  .out()
+

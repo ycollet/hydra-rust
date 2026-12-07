@@ -1,0 +1,11 @@
+//CREATIVE DATAVIS
+//LIVE coding example : : : by /<avi::
+
+osc(.2,12)
+  .diff(osc(.2,12,1).rotate(3))
+  .scrollY( ()=>Math.sin(1*time)*-20)
+  .modulate(o0,.3)
+  .colorama(.0380128)
+  .scale(2)
+  .diff(o0)
+  .out()

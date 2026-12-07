@@ -1,0 +1,8 @@
+s0.initVideo("https://files.catbox.moe/7c6zhn.mp4")
+src(s0)
+  .posterize( 5, .7 )
+  .colorama(0.01)
+  .mult(osc(1,4,2))
+  .modulateScale(osc(2,.4,1),1,.4)
+  .scale(.6,.6,1.5,.5,2.5)
+  .out()

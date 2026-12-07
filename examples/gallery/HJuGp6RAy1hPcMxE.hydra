@@ -1,0 +1,10 @@
+
+ 
+ // Ty
+//ANA G 
+s0 .initCam()
+src(s0) 
+  .modulate(s0) 
+  .invert(0) 
+  .colorama(0.01) 
+  .out(o0)

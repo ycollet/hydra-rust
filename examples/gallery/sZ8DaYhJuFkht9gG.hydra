@@ -1,0 +1,8 @@
+a.show() 
+a.setCutoff(4)
+s0.initVideo("https://media.giphy.com/media/l2JhL0Gpfbvs4Y07K/giphy.mp4")
+src(s0)
+  .pixelate(() => (a.fft[0]*100),100)
+  .rotate(function(){return 100 * Math.sin(time * 0.1)},function(){return 100 * Math.sin(time * -0.1)})
+  .diff(osc(100,0.1,15))
+  .out()

@@ -1,0 +1,4 @@
+//initcam-feedback-modulate
+//@magdaarques
+s0.initCam(1)
+src(s0).modulateHue(o0,()=>mouse.x).modulateRepeat(o0,.001).blend(o0,1).modulate(s0,.01).out(o0)

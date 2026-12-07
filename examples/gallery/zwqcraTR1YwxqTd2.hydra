@@ -1,0 +1,37 @@
+//flor de fuego
+
+p1 = new P5()
+p1.clear();
+p1.textSize(900);
+p1.fill(300,13,310);
+p1.textFont('helvetica');
+p1.text('donde', p1.displayWidth/10, p1.displayHeight/4+150);
+p1.text('stoy', p1.displayWidth/30, p1.displayHeight/4+250);
+p1.hide();
+s0.init({src:p1.canvas})
+
+shape(200,0.3).scale(1.2,0.45).scrollY(0.1).scrollX(0.01)
+.add(shape(4,0.1).scale(1,0.2).scrollX(0.1).scrollY(0.06).rotate(0.2))
+.add(shape(4,0.1).scale(1.2,0.8).scrollX(0.1).scrollX(-0.07).scrollY(0.01).rotate(-0.2),2)
+.add(shape(4,0.1).scale(1,0.8).scrollY(-0.08).rotate(-0.1))
+.add(shape(200,0.3).scale(1,0.5).scrollX(0.01).scrollY(-0.27)
+.add(shape(200,0.3).scale(1,0.5).scrollX(-0.04).scrollY(-0.27)).scale(1,1.17))
+.add(shape(4,0.2).scale(1,1.4).scrollY(-0.35),-2)
+.add(shape(200,0.2).scale(0.5,0.5).scrollX(-0.071).scrollY(-0.02),-2)
+.scale(0.8)
+  .out(o1)
+
+
+osc(30).rotate(11).modulate(osc(20))
+.modulate(noise(3))
+.modulate(o0,0.05)
+.color(0,0.8,1)
+.layer(noise(100,1).mask(src(o1)).color(0,1,0).saturate(3).scrollX(0.1))
+.layer(noise(100,1).mask(src(o1)).color(0.8,0.6,1).saturate(3))
+.layer(noise(100,1).mask(src(o1)).color(1,0,0).saturate(3).scrollX(-0.1))
+.out()
+
+
+
+noise(4,0.02).color(394,237,88).blend(noise(2,0.08).contrast(80).rotate(90)).color(14,27,88).modulate(noise(2,0.02))
+  .layer(src(s0).mult(osc(20,0.2,2).modulate(noise(()=>mouse.x*0.004,0.3))).modulate(noise(1.5,0.05))).out()

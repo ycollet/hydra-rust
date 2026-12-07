@@ -1,0 +1,7 @@
+pattern = () => osc(10, 0.045)
+	.kaleid(333)
+	.scale(0.09, 0.0014);
+pattern()
+	.scrollX(10.91, 1.302)
+	.mult(pattern())
+	.out();

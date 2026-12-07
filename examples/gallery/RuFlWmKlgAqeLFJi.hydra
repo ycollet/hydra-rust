@@ -1,0 +1,6 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(10, 0.1, 1.2).blend(shape(8,0.7,0.25),0.6).rotate([1,0.5,2,4].ease()).diff(shape(8,0.6)).rotate(2,0.4).blend(noise(0.1,0.1)).out(o0)
+gradient([1,5,2,4].smooth(0.06)).diff(shape(4,0.6,0.2)).out(o1)
+render(o0)

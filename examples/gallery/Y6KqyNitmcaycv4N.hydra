@@ -1,0 +1,7 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+speed=0.5
+s0.initImage("https://64.media.tumblr.com/d9ced11e0d18a46fea246ee48d7cc967/10d943ae633c4add-6c/s540x810/f2894762f60babcaad375c849c73b69310a09036.gifv")
+src(s0).modulate(o0, () => mouse.x *0.0001).diff(noise(10, 0.6,0.2).repeat().scale(() => mouse.y*0.01).thresh(0.7, 0.04).diff(o0).invert(() => Math.sin(time))).out(o0)

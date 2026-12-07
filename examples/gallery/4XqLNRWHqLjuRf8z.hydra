@@ -1,0 +1,11 @@
+s0.initImage("https://bild.glitches.me/images/2022/09/22/40095F29-9E0B-461A-878D-4AF52B6C7AF7.jpg")
+s1.initImage("https://bild.glitches.me/images/2022/09/22/20200218_Naoto_Portrait0251.png")
+
+
+src(s0)
+  .modulateScale(shape(30,.1,.2).scrollX(.2).scrollY(-.001).luma(.1).modulate(noise(20),0),[.02,-.02].smooth().fast(3))  
+  .layer(src(s1).mask(shape(4,1,0)).rotate([.1,-.1].smooth().fast(2)).scale(.4,.5).scroll(-.3,-.07))
+  .layer(osc().mask(shape(4,1,0)).scale(.1,1,.3)
+         .modulateScale(gradient().r().color(0,1),3,1)
+         .modulateScale(gradient().r().color(0,1),3,1)
+         .rotate(.3).scroll(-.05,-.3)).out()

@@ -1,0 +1,12 @@
+// Fran Piaggio
+shape([2,3, 60])
+.scale(0.5)
+.diff(
+  osc(15, ({time}) => Math.sin(time/100) * 0.01, 2).blend(osc(1, 0.5, 4))
+  .kaleid(20)
+)
+.modulate( osc(100, 0.02) )
+.scale(0.6)
+.blend(o0).blend(o0).blend(o0)
+.scale(0.9)
+.out()

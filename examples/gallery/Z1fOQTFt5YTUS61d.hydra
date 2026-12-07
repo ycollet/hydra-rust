@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+osc(12,.2,1.5).modulate(noise(2,0.01).sub(gradient()),1)
+  .modulateKaleid(
+  osc(13,0,3.14)
+  .modulatePixelate(
+    noise(2,0.01).add(solid(1,1)).color(.5,.5).posterize(4,1)//.pixelate(8,8)
+    .contrast(4).sub(gradient()),1)
+  ,24,2)
+  .out()

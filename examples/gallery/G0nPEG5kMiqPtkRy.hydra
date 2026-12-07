@@ -1,0 +1,4 @@
+solid(20,30, 50)
+.layer( src(o0).scroll(0.02,0.05,0.08).scale(1.23))
+.diff(noise(4))
+.out(o0)

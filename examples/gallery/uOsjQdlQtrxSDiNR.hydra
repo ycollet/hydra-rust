@@ -1,0 +1,15 @@
+
+
+osc(2, 0.2, 0.2)
+.modulateScale(osc(40,0,1)
+.kaleid(8))
+.color(0.8, 0.9, 1)
+.modulate(o0,0.05)
+.modulateKaleid(shape(4,0.1,1))
+.scale(1,1,2).colorama()
+.add(shape(3),[0.25])
+
+
+
+
+.out(o0)

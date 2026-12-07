@@ -1,0 +1,11 @@
+s0.initImage("https://i.ibb.co/Qp8p1Tj/mito.png")
+s1.initImage("https://i.ibb.co/TbRKK3W/m.jpg")
+
+
+var f=0
+src(s1).layer(
+src(o0).modulate(noise(1000).color(1,0),0.01)
+  .mask(src(s0).luma(0.7,0).a().invert())
+).layer(
+src(s1).mask(src(s0).luma(0.01,0).a().invert())
+).layer(src(s1).color(1,1,1,()=>f++>=1&&f<3?1:0)).out()

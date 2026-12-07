@@ -1,0 +1,5 @@
+osc(23.433, 0.046, 1.5)
+	.blend(noise(2))
+	.out(o0);
+// render output o0
+render(o0);

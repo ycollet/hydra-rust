@@ -1,0 +1,27 @@
+// swimming pool
+// @zaneschaffer
+
+voronoi(2)
+.modulate(o2)
+.rotate(time)
+.scale(time/200)
+.color(2,2,1)
+  .out(o1)
+
+osc(100)
+.diff(noise(20))
+.out(o2)
+
+
+
+osc(10)
+.diff(o0)
+.modulateRepeat(src(o1),100,20,2)
+.modulate(o1)
+.modulate(o2)
+.color(0,1,2)
+.out(o0)
+
+
+
+render(o0)

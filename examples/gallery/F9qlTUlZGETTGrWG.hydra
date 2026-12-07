@@ -1,0 +1,52 @@
+sp=4008
+noise(({time}) => Math.sin(time/sp) )
+	.colorama(15,0.5)
+  	.posterize(20,4.5) // BINS + GAMMA
+  	.thresh(0.25)
+// 	gradient(0)
+      .luma(0.2,0.4)
+  .color(0.4,0.3,0.2) 
+  .rotate(({time}) => Math.sin(time/sp/4) )
+  .scale(0.25)
+  .out(o1)
+//
+// render(o1)
+//
+solid()
+	.add
+	((src(o1)
+     .scale(1.8)
+	.luma(0.2,0.5))
+    .diff
+	(src(o1)
+     .diff(1.78)
+// 	.luma(0.8,0.0015)
+    ))
+.out(o0)
+render(o0)
+
+
+
+// NOISE MASK ! ! !
+noise(2,0.08)
+.saturate(1)
+.posterize(8,0.8)
+.brightness(0.4)
+.thresh(0.4)
+.contrast(8)
+.out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

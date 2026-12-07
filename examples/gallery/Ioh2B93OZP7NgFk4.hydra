@@ -1,0 +1,21 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// disintegration
+// by Ritchse
+// instagram.com/ritchse
+
+ var img = document.createElement('img');
+
+img.crossOrigin = "anonymous";
+img.src = 'https://cdn.glitch.global/ba8e58a1-ef8e-4e16-be0d-36335d503f78/importedImage21112_header.jpg?v=1699891471885';
+img.onload = function() {
+  // use dynamic: true for videos
+  s0.init({ src: img, dynamic: false });
+
+  src(s0)
+//osc(5,.1)
+    //.modulate(noise(6),.22)
+    .diff(o0)
+  	.modulateScrollY(osc(1).modulate(osc().rotate(),.11))
+	.scale(.72).color(0.99,1.014,1)
+  	.out()
+};

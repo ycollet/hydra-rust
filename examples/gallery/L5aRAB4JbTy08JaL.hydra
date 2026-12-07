@@ -1,0 +1,8 @@
+// Nick System
+// @nickysystem
+
+solid(0.4,1,1)
+	.mask(shape(3))
+	.rotate(0.1,0.1,0.1)
+	.repeat(2,1)
+.out()

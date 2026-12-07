@@ -1,0 +1,33 @@
+// by Bruce LANE https://sophiadigitalart.com/
+
+setFunction({
+  name: 'bruce',
+  type: 'src',
+  inputs: [{
+    name: 'radius',
+    type: 'float',
+    default: 4.0
+  }, {
+    name: 'rot',
+    type: 'float',
+    default: 0.0
+  }],
+  glsl: `vec2 st = _st - 0.5;
+  float t = sin(time *0.9) * 14.0;
+float l = length(st);
+float r = l * exp2( t * .1);
+float  f = sin(r * r) * sin(t);
+float   g = st.x / l;
+      return vec4(.1 / abs(f - g));`
+});
+bruce()
+.scale(0.5,0.5)
+.color([0.7,1.6].smooth(1),0.3,0)
+.repeat(3,3)
+.modulateScale(osc(1.2+a.fft[0]*1000.0,0.5),-0.16)
+.add(o0,0.15)
+.diff(o0,0.4)
+.scale(0.9).out();
+
+
+

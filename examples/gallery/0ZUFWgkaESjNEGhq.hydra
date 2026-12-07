@@ -1,0 +1,33 @@
+p = new P5();
+//
+function preload() {
+  // Ensure the .ttf or .otf font stored in the assets directory
+  // is loaded before setup() and draw() are called
+  font = loadFont('assets/SourceSansPro-Regular.otf');
+}
+p.setup = () => {
+  textFont(font);
+  textSize(fontsize);
+  textAlign(CENTER, CENTER);
+};
+  //
+function drawWords(x) {
+  fill(255);
+  text('shi', x, 290);
+}
+//
+p.draw = () => {
+	p.background(0,0,0,0)
+    textAlign(RIGHT);
+  	drawWords(width * 0.25);
+ 	textAlign(CENTER);
+ 	drawWords(width * 0.5);
+ 	textAlign(LEFT);
+	drawWords(width * 0.75);
+};
+//
+p.show();
+//
+s0.init({ src: p.canvas });
+//
+src(s0).out()

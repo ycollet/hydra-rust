@@ -1,0 +1,21 @@
+
+ 
+p1 = new P5()
+p1.textSize(90);
+p1.fill(252, 3, 248);
+p1.stroke('pink');
+p1.strokeWeight(8);
+p1.textFont('monospace');
+p1.text('hola mundo', (p1.displayWidth/4), (p1.displayHeight/4)+50); //posición
+p1.textSize(120);
+p1.fill('orange');
+p1.stroke('grey');
+p1.strokeWeight(5);
+p1.textFont('helvetica');
+p1.text('cym', (p1.displayWidth/4), (p1.displayHeight/9))+100; //posición
+
+p1.hide()
+
+s1.init({src: p1.canvas})
+
+src(o0).scale(1.01).layer(src(s1).scale([1,2,0.5])).out()

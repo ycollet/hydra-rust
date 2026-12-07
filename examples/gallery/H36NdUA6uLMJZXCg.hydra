@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+gradient()
+.rotate(1,4)
+.color(1,4,5)
+.kaleid(2,5)
+.out()

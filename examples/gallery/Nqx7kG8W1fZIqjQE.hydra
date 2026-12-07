@@ -1,0 +1,1 @@
+noise(64.703, 0.897, 2.785).pixelate(4.416, 1.527).rotate(0.215, 0.001).color(0.986, 0.376, 0.623).blend(gradient(0.119, 3.829, 0.645).colorama(0.448), 0.368).blend(voronoi(171.785, 0.841).modulatePixelate(noise(85.958, 0.08), 0.457)).out();

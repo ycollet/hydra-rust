@@ -1,0 +1,7 @@
+
+scale = 3
+
+x = ()=> ((-mouse.x/innerWidth)+.5 )/scale
+y = ()=> ((-mouse.y/innerHeight)+.5)/scale
+
+shape(4,.25).scale(1/scale).scrollX(x).scrollY(y).scale(scale).out()

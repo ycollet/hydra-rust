@@ -1,0 +1,18 @@
+// "aiura"
+// MCrux25
+
+speed=12
+shape(99,.15,.5).color(0,1,2)
+
+.diff( shape(452,.99,78).scrollX(.05).rotate( ()=>time/15 ).color(1,0,.99) )
+.diff( shape(45,.8,.002).scrollX(.10).rotate( ()=>time/50 ).color(1,0,.75) )
+.diff( shape(45,.3,.002).scrollX(.15).rotate( ()=>time/50 ).color(1,0,.75) )
+.diff( shape(45,.7,.002).scrollX(.20).rotate( ()=>time/150 ).color(1,0,.75) )
+.diff( shape(157,.5,.002).scrollX(.25).rotate( ()=>time/12 ).color(1,0,.75) )
+
+.modulateScale(
+  shape(452,.5,0).scrollX(.05).rotate( ()=>time/10 )
+  , ()=>(Math.sin(time/.5)*.4)+.3 )
+
+.scale(1.6,.6,1)
+.out()

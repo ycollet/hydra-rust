@@ -1,0 +1,8 @@
+osc(4, 0.1, 0.001)
+.mult(osc(4, 0.05, 1)
+      .rotate(0.5, 2, 0.1))
+  .blend(o0)
+  .blend(o0)
+  .colorama(0.2)
+  .saturate(0.3)
+.out()

@@ -1,0 +1,6 @@
+//Nishioka Diddley
+
+osc(2,0).color(0,0,1.5).rotate(Math.PI/2).scrollY(-1.1)
+.diff(shape(300,.2).mult(osc(40,.05,1).color(5,-.9,-2).rotate(Math.PI/2)).scrollY(.3).scale(1,.6))
+.diff(shape(300,1.9).mult(osc(60,0,).thresh().add(osc(60,0.01,).thresh().rotate(Math.PI/2)).modulateRotate(osc(1,0),-6,-1.85).colorama(1).color(1,0,5)).scrollY(-1.1))
+  .out(o0)

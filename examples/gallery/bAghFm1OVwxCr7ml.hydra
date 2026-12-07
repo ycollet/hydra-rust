@@ -1,0 +1,12 @@
+// diamond shards
+// ~ twitter.com/cymatist
+
+diamondSize=0.12
+shape(3,diamondSize,0).scale(1,()=>0.5+0.4*Math.sin(time*0.5),1).rotate(Math.PI)
+.add(shape(3,diamondSize,0).scale(1,()=>0.5+0.4*Math.sin(time*0.5),1).scrollY(-diamondSize))
+.scrollX(()=>-0.3*Math.sin(time*0.1),0)
+.scrollY(()=>0.3*Math.cos(time*0.05),0)
+.diff(src(o0).scale(0.9,1,1).scrollY(()=>0+0.03*Math.sin(time*0.001)).rotate(()=>time*0.02))
+.diff(src(o0).scale(0.9,1,1).scrollY(()=>0-0.03*Math.sin(time*0.001)).rotate(()=>-time*0.02))
+.mult(osc(1,0.02,6.5),0.2)
+.out(o0)

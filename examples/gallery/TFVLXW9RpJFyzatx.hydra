@@ -1,0 +1,7 @@
+
+//s0.initScreen()
+osc(2, 24, 25)
+.diff(s0)
+.diff(shape(242))
+.scale([1,2].smooth(5))
+	.out();

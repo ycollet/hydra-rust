@@ -1,0 +1,7 @@
+noise()
+	.colorama(919306.786)
+	.modulatePixelate(osc(0.167, 0.018, 0.02))
+	.modulatePixelate(voronoi(197.151))
+	.add(gradient()
+		.modulatePixelate(noise(138.864)))
+	.out();

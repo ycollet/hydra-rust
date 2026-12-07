@@ -1,0 +1,11 @@
+(async() => {
+    osc(20, 0.1, () => Math.sin(time * 0.21) * 0.25)
+//.pixelate(() => (Math.abs(Math.cos(time * 1))*50 + 25), 2)
+.rotate(() => Math.sin(time * 0.55))
+.pixelate(150,() => Math.abs((Math.cos(time * 0.13) * 80)) + 20)
+.rotate(() => Math.cos(0.34))
+.kaleid(3)
+.diff(osc(() => (Math.cos(time * 0.001) * 20)))
+//.diff(osc(20))
+.out()
+})().catch(err=>log(err.message,"log-error"))

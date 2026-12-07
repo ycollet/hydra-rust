@@ -1,0 +1,5 @@
+rb=()=>gradient().g().color(-1,0,1).luma(0,0)
+
+src(o0).modulate(
+  osc(6,0,1.5).brightness(-.5).pixelate(4).modulate(osc(1,1),1).pixelate(1,1),.05)
+  .layer(rb().mask(shape(4,1,0)).scale(.3).scroll(0,0,.1,.1)).out()

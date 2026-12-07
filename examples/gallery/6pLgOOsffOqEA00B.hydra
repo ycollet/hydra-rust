@@ -1,0 +1,12 @@
+// TrashArt
+// OoakosiMo
+// twitter.com/OoakosiM
+
+s0.initImage("https://i.imgur.com/uP15Czr.gif")
+src(s0)
+    .mult(osc(10.5, 0.2))
+    .rotate(0.5, 0.5, 0.3)
+    .blend(osc(0.9))
+    .diff(osc(0.5))
+    .luma(0.10,0.5)
+    .out();

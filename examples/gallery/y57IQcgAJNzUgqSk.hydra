@@ -1,0 +1,20 @@
+// rainy windshield
+
+osc(3, 0.01, 0.4)
+	.diff(noise(13, 0.1, 1))
+	.diff(osc(3)
+		.rotate(Math.PI, 0.2))
+	.thresh(0.6)
+	.colorama(1.8)
+	.modulate(src(o2)
+		.mult(src(o0), -2))
+	.out(o1)
+
+osc(80, 0.1, 0.1)
+	.diff(voronoi(23, 0.1)
+		.rotate(2, 0.1))
+	.modulate(src(o1)
+		.diff(osc(0.001, 0.01, 1)), 10)
+	.out(o2)
+
+render(o1)

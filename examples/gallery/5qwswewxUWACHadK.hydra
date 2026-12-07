@@ -1,0 +1,8 @@
+
+//rotate patern
+//@florsoff
+s0.initCam(1)
+src(s0).out()
+src(s0) 
+ .kaleid().repeat().colorama().saturate(1).invert(.1).luma(0.53).rotate(()=> Math.PI/.5 + Math.sin(time*.5)*1.5).blend(o0,.1).modulate(o0,.1)
+  .out(o0)

@@ -1,0 +1,97 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ s0.initCam()
+
+src(s0)
+  .contrast(2.2) 
+  .saturate(1.8)  
+  .brightness(0.15)
+  .luma(0.4, 0.15) 
+  .out(o0)  
+
+src(o2)
+  .scale(() => 1 + a.fft[0] * 0.02)
+  .hue(() => 0.1 + a.fft[1] * 0.2)
+  .blend(o2, 0.65)
+  .out(o1)           
+
+
+const aura = () => {
+  const m = src(o0).luma(0.36, 0.28)                 
+  return m.color(1.25, 1.10, 0.98)                  
+          .saturate(1.25).brightness(0.06)
+          .add(m.scale(1.006), 0.32)                
+          .add(m.scale(1.012), 0.22)
+          .add(m.scale(1.018), 0.16)
+}
+
+src(o1).mult(src(o0))                                 
+  .blend(aura(), 0.60)                               
+  .out(o2)                                            
+
+osc(4, 0.02, 0.9)
+  .color(1.3, 1.1, 1.7)  
+  .modulate(noise(3).thresh(0.3, 0.1)) 
+  .rotate(() => time * 0.02) 
+  .blend(o1, 0.7) 
+  .out(o2)  
+
+
+src(o2)
+  .scale(() => 1 + a.fft[0] * 0.02) 
+  .hue(() => 0.1 + a.fft[1] * 0.2)
+  .blend(o2, 0.65) 
+  .out(o1) 
+
+
+src(o3)
+  .scale(() => 2.01 + a.fft[1] * 0.03) 
+  .modulate(o1, 4.14 + a.fft[3] * 3.2) 
+  .blend(o1, 0.8) 
+  .scale(1.02)
+  .modulate(o1, 0.4) 
+  .blend(o2, 0.638) 
+  .blend(o3, 0.86 + a.fft[2] * 0.2) 
+  .out(o3) 
+
+
+src(o3)
+  .scale(1.01)  
+  .modulate(o1, 0.4)  
+  .blend(o3, 0.9) 
+  .blend(o3, 0.9) 
+  .out()  
+
+src(o3)
+  .scale(() => 1.01 + a.fft[1] * 0.04) 
+  .modulateRotate(osc(3, 0.1, 0.1), 0.2 + a.fft[1] * 0.02) 
+  .modulate(noise(2), 0.2)  
+  .blend(o1, 0.47) 
+  .out(o3)  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,21 @@
+//Arisca
+//@ari5ca
+
+noise(180)
+  .colorama(5)
+  .posterize(2)
+  .kaleid(50)
+  .mask(
+    shape(250, 0.25).modulateScale(
+      noise(39, 0.10)
+    )
+  )
+  .mask(shape(400, 1, 2.125))
+  .modulateScale(osc(6, 0.125, 0.05).kaleid(50))
+  .mult(osc(2, 0.05, 2.4).kaleid(50), 0.25)
+  .scale(1.75, 0.65, 0.5)
+  .modulate(noise(0.05))
+  .saturate(6)
+  .posterize(4, 0.2)
+  .scale(1.5)
+  .out();

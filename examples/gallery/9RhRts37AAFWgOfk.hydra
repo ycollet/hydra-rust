@@ -1,0 +1,12 @@
+
+//xadrez
+//ig: @vfracto
+//tt: @printnaosome
+
+shape(4, 0.6)
+.scrollX(0, 0.5)
+.repeat(10,10)
+.diff(shape(4, 0.6)
+.scrollY(0, -0.1)
+.repeat([2, 5, 10].smooth().fast(0.1),[10, 5, 2].smooth().fast(0.1)))
+.out()

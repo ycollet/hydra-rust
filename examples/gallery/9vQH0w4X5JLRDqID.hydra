@@ -1,0 +1,12 @@
+//Cam V
+
+s0.initCam();
+
+src(s0)
+  .contrast(3)
+  .invert(1)
+  .diff(src(s0))
+  .contrast(2)
+  .blend(src(s0))
+  .contrast(3)
+  .out(o0);

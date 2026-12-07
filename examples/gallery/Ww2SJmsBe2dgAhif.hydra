@@ -1,0 +1,11 @@
+(async() => {
+    //Kukuti
+
+osc(11, 0.1, 0.8).color([1,2,3],[0,-1,-2], [-1,1]).rotate(1, 0.1).pixelate(333, 20)
+.modulate(noise(12), () => 1.5 * Math.sin(0.008 * time))
+.modulate(noise(1), () => 1.5 * Math.cos(0.001 * time))
+.blend(o1)
+.blend(o1)
+.blend(o1)
+  .out(o0)
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,37 @@
+//dnlsmm. 
+//instagr.am/dnlsmm.studio
+//2021
+
+s0.initImage("https://live.staticflickr.com/3398/4598001135_6e4c6a179d_o_d.jpg")
+A = window.innerHeight/window.innerWidth
+
+
+
+src(s0).scale(1,A,1).scrollX(.34)
+.pixelate(1,1000)
+
+.layer(src(s0).scale(1,A,1).scrollX(.14)
+ .mask(shape(4,1,.1).scale(1,.65,1).scrollX(.149))
+       )
+
+.modulateRotate(src(o0),[1,0].fast(.2).ease('easeInOutQuint'))
+.blend(src(o0),.5)
+// 
+.mult(src(s0).saturate()).brightness(.1)
+
+.modulateScale(src(o0).scale(.95),[1,0].fast(.2).ease('easeInOutQuint'))
+.scale([.9,1].fast(.2).ease('easeInOutQuint'))
+
+.modulate(src(o0),[-.05,0].fast(.2).ease('easeInOutQuint'))
+                
+       
+.saturate(1.3)
+
+.scale([1,.95].fast(.2).ease('sin'))
+
+.out()
+
+
+
+
+// hush()

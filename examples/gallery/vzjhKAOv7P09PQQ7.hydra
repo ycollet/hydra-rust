@@ -1,0 +1,15 @@
+
+ 
+shape(4,0.4,0.02)
+.color(-0.1,0.8,0.5)
+.add(o0,0.6)
+.repeat(2,2)
+.rotate(2.4)
+.scrollY(10,0.01)
+.modulateScale(shape(4,0.5)
+               .rotate(2.4)
+               .modulate(shape(4,0.1)
+                         .scale(() =>Math.cos(time))
+                         ,0.1),() =>Math.sin(time*1)*1+0.5)
+.luma(0.1)
+.out()

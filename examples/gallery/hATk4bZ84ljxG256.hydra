@@ -1,0 +1,47 @@
+hush()
+
+a.show()
+a.setSmooth(.95)
+a.setScale(3)
+
+s0.initImage("https://sun9-47.userapi.com/impg/1R5SWoxut6Qzzk7wvEb_S00i0jo5QoUsc0GBRA/I1XhKx15yJE.jpg?size=1280x960&quality=95&sign=deab82fa92dc054ed7467397beba7cca&c_uniq_tag=KSZv9Ufh_fvTTCFnjucvSjFV2xNDVgEmVZGDaXgoMZM&type=album") // light paint
+src(s0)
+.scale(.2)
+.modulateKaleid(o1)
+//.mask(osc(200,.01))
+//.kaleid(4)
+//.luma(()=>a.fft[1]*2)
+.colorama()
+.out(o0)
+s1.initImage("https://sun9-28.userapi.com/impg/umzSmq_nnzPIJavD8j9UKdhKqoX6rJbraedYoQ/GMB4RdwndcI.jpg?size=960x1280&quality=95&sign=9acb7ceac6fe5d78f7771519a12194ed&type=album") // electric light
+src(s1)
+.luma(.4)
+.scrollX(0,.1)
+.modulateKaleid(o1)
+.modulate(osc(2,.1))
+.brightness(()=>a.fft[1]) //more saturation
+.colorama(()=>a.fft[3]/10)
+.out(o1)
+s2.initCam()
+src(s2)
+.brightness(()=>a.fft[0]*2)
+.scrollX(0,.23)
+.sub(s2) //off takes away camera that doesn't scroll
+//.add(o0) //more texture
+.blend(o1)
+.contrast(2)
+//.repeat(2,2)
+.repeat(4, //()=>a.fft[1]/.18) //remove the decimal point to travel through space lol
+  4) //alt of repeat(2,2) or in addition
+.kaleid(2)
+.rotate(1.58)
+.hue(() => Math.sin(time)/3)
+.colorama(.2)
+.out(o2)
+render()
+//a.hide()
+
+
+
+
+// TRACK - i_o 404 Anonymous

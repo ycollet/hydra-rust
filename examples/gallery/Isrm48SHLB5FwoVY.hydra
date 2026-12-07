@@ -1,0 +1,7 @@
+let x = 60
+osc(x,0).scrollX(.08).thresh(.7)
+	.modulate(osc(x,0).rotate(Math.PI/2).mult(osc(x,0)))
+	.diff(solid(-.8,0,-.25))
+	.modulate(osc(x/2,0))
+	.modulateScrollY(osc(x/4,0.02),-.07)
+	.out()

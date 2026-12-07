@@ -1,0 +1,43 @@
+//Intentos
+//Eme
+
+var myImage = document.createElement("img");
+myImage.crossOrigin = "Anonymous";
+myImage.src =
+  "https://e.rpp-noticias.io/normal/2017/10/25/385038_507760.jpg";
+
+s0.init({ src: myImage, dynamic: false });
+
+osc(40, 0.3, 0.5)
+  .diff(noise(4, () => Math.random() * 0.1))
+  .out(o0);
+
+shape(30, 0.4, 0.01)
+  .mult(solid(0, 0.7, 0.8), 0.8)
+  .scale(
+    [1.1, 1.4, 0.8, 1.2].smooth().fast(5),
+    0.5
+  )
+  .modulate(o0, 0.025)
+  .mult(o0, 0.9)
+  .hue()
+  .scrollX(0.12)
+  .scrollX(() => mouse.x * -0.0001)
+  .modulate(o1, 0.01)
+  .contrast(0.9)
+  .out(o1);
+
+src(s0)
+  .scale(1, 0.88)
+  .invert()
+  .hue(2)
+  .modulate(voronoi())
+  .blend(o1, 1.5)
+  .invert()
+  .diff(o1)
+  .invert()
+  .blend(o1, [0, 2].smooth().fast(10))
+  .contrast()
+  .out(o2);
+
+render(o2);

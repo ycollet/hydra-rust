@@ -1,0 +1,8 @@
+
+
+
+s0.initImage("https://scontent.fscl12-1.fna.fbcdn.net/v/t31.18172-8/13071896_104021160004755_5466934765675042131_o.jpg?_nc_cat=107&ccb=1-7&_nc_sid=5f2048&_nc_eui2=AeEzUt66CxCqU9xHY5YxIySCeGeBP_qu5Bd4Z4E_-q7kFw7vyc2i5FFjhg16rLqncwlbRNE0Z8zOmkPwgJvcKNyl&_nc_ohc=i3hgnWwkhhQQ7kNvgEyL5I0&_nc_ht=scontent.fscl12-1.fna&oh=00_AYAQ9MC2TZaseDi3FePuiK2Iben8uOMtcNweOEmL2KcgEw&oe=667752D1")
+osc(6,0.1).thresh(0.1,0).modulate(src(s0).colorama(10).sub(gradient()),1).out(o1)
+
+src(o0).saturate(1.2)
+.modulate(osc(6,0,1.5).brightness(-0.5).modulate(noise(3,0.1).sub(gradient()),1),0.01).layer(src(s0).mask(o1).scale(0.9)).out(o0)

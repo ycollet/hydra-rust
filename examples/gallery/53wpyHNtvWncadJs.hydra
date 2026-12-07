@@ -1,0 +1,13 @@
+// ee_3 //LINES
+// e_e // @eerie_ear
+//
+//based on
+//@naoto_hieda
+//https://naotohieda.com/blog/hydra-book/
+//
+n = 1
+a = () => shape(20,0.36,0.09).rotate(()=>time/-10).repeat(n,n)
+a().add(a().scrollX(0.5/n).scrollY(0.5/n),1).modulate(o1,0.21).modulate(src(o1).color(30,40).add(solid(-67,-74)).rotate(()=>time/60),0.005).add(src(o1).scrollY(0.012,0.02),0.5).out(o1)
+src(o1).colorama(60).posterize(10).saturate(0.1).contrast(5).mult(solid(),0.65).out(o0)
+
+

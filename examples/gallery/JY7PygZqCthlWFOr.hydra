@@ -1,0 +1,19 @@
+ //Ángel Jara
+p5 = new P5()
+p5.hide()
+
+s0.init({src:p5.canvas})
+
+src(s0)
+  .modulate(osc().modulateScale(voronoi(50)),[0.01,0.03,0.05,0.02,0.005].smooth())
+.modulate(src(o0).scrollX(0.1,0.1),0.00211)
+  .out()
+  p5.textSize(190)
+  p5.textAlign(p5.CENTER)
+p5.draw =()=>{
+  p5.background(0);
+  p5.fill(255,0,0);
+p5.text("instalación",p5.width/2,p5.height/2);
+}
+
+//hush()

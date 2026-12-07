@@ -1,0 +1,25 @@
+setFunction({
+  name: 'scrollXCrop',
+  type: 'coord',
+  inputs: [
+    {
+      type: 'float',
+      name: 'scrollX',
+      default: 0.5,
+    },
+{
+      type: 'float',
+      name: 'speed',
+      default: 0,
+    }
+  ],
+  glsl:
+`   _st.x += scrollX + time*speed;
+   return _st;`
+})
+
+
+x = ()=> (-mouse.x/innerWidth)+.5 
+y = ()=> (-mouse.y/innerHeight)+.5 
+
+shape(4,.25).scale(0.99).scrollXCrop(x).scrollY(y).out()

@@ -1,0 +1,10 @@
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-text.js")
+
+hydraText.font = "sans-serif"
+hydraText.lineWidth = "12%"
+str = " toshiib4_! "
+solid(.1,.82)
+	.blend(src(o0).scale(4.02).colorama(.1))
+	.layer(text(str))
+	.diff(strokeText(str).modulateScale(noise(0.1,0.1), .2))
+	.out()

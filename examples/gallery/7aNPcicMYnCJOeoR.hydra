@@ -1,0 +1,38 @@
+speed = 0.4
+
+shape(6, 0.3, 0.5)
+  .color(0, 1, 0.2)
+  .repeat(6, 6)
+  .rotate(() => time * 0.05)
+  .scale(() => 0.8 + 0.2 * Math.sin(time * 0.3))
+  .modulate(osc(10, 0.1, 1).rotate(1.57).scale(0.5))
+  .kaleid(7)
+  .out(o1)
+
+shape(6, 0.3, 0.5)
+  .color(1, 0.05, 0)
+  .repeat(6, 6)
+  .rotate(() => -time * 0.04)
+  .scale(() => 0.6 + 0.2 * Math.sin(time * 0.5 + 2))
+  .modulate(osc(8, 0.12, 1).rotate(0.8).scale(0.4))
+  .kaleid(7)
+  .out(o2)
+
+shape(6, 0.3, 0.5)
+  .color(1, 0.85, 0)
+  .repeat(6, 6)
+  .rotate(() => time * 0.03)
+  .scale(() => 0.7 + 0.15 * Math.sin(time * 0.4 + 4))
+  .modulate(osc(12, 0.08, 1).rotate(2.3).scale(0.45))
+  .kaleid(7)
+  .out(o3)
+
+src(o1)
+  .add(src(o2), 0.5)
+  .add(src(o3), 0.5)
+  .modulate(src(o0).scale(1.006).rotate(0.002), 0.004)
+  .blend(src(o0), 0.75)
+  .colorama(() => 0.003 * Math.sin(time * 0.2))
+  .out(o0)
+
+render(o0)

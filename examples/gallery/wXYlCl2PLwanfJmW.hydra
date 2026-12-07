@@ -1,0 +1,13 @@
+//Ieva Viksne
+//ievaviksne.com
+
+
+s0.initCam()
+src(s0).thresh().kaleid(5).rotate(10,1)
+.modulatePixelate(noise(100,0.5),15)
+.mask(shape(4,0.1,() => (a.fft[0]*4)))
+.mult(osc(4,1,1).scale(0.1))
+.out(o1)
+
+render(o1)
+

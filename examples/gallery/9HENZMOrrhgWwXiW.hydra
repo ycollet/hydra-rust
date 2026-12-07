@@ -1,0 +1,62 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Happy Mandala
+// By Abhinay Khoparzi
+// twitter/github/instagram: @khoparzi
+// ===========================
+
+// PARAMETROS EDITABLES
+// ===========================
+
+// Colores base (entre 0 y 1)
+let r = 0.7;
+let g = 0.2;
+let b = 0.9;
+
+// Parámetros del voronoi
+let vor_speed = -0.2;
+let vor_cells = 8;
+let vor_smooth = 3;
+
+// Oscilador
+let osc_freq = 2;
+let osc_amp = 0.7;
+
+// Kaleidoscopio
+let kalei_num = 15;
+
+// Escala
+let scaleX = 1;
+let scaleY = 1;
+let scaleZ = 2;
+
+// Intensidad de modulación
+let mod_amount = 50;
+
+// Multiplicador final
+let mult_mix = -0.4;
+
+
+// ===========================
+// TEXTURA PRINCIPAL (o1)
+// ===========================
+voronoi(vor_cells, vor_speed, vor_smooth)
+.scale (()=>Math.sin(time)*0.5 +0.65  )
+  .add(osc(osc_freq, 0, osc_amp))
+  .kaleid(kalei_num)
+  .scale(scaleX, scaleY, scaleZ)
+  .color(1, 0.7, 0.9)// Cambia el color aquí
+  .saturate(2)
+  .out(o1);
+
+
+// ===========================
+// SALIDA FINAL (o0)
+// ===========================
+src(o1)
+  .mult(
+    src(s0)
+      .modulateRotate(o1, mod_amount),
+    mult_mix
+  )
+  .out(o0);
+

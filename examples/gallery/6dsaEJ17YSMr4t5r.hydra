@@ -1,0 +1,31 @@
+//by @cy2
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-color.js")
+
+
+gradient (1).colorama(0.5).colboost(gradient(1)).hue([1,0.6,-0.1]. smooth ()).colorama(0.2).colcross(osc(1.0,1,2).colorama(3)).scale(0.2).kaleid(99).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

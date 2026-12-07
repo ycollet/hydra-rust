@@ -1,0 +1,21 @@
+
+
+osc(10).kaleid().out(o1)
+
+src(s0).out(o0)
+
+src(s0)
+  .modulate(osc().kaleid())
+  .mult(osc(6))
+  .diff(gradient())
+  .repeat()
+  .out(o3)
+
+render(o3)
+
+
+
+src(o0)
+  .modulate(o1, 0.2).color(1, -0.5).out(o2)
+
+

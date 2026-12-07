@@ -1,0 +1,65 @@
+
+ // JESUCRISTO CRUCIFICADO ANIMADO
+ // HYDRA SYNTH
+
+// FONDO ANIMADO
+osc(3, 0.03, 0.8)
+  .color(0.08, 0.035, 0.025)
+  .brightness(-0.35)
+  .out(o0)
+
+// CRUZ
+solid(0.28, 0.12, 0.045)
+  .add(
+    solid(0.28, 0.12, 0.045)
+      .mask(shape(4, 0.75, 0.01)
+        .rotate(1.5708)
+        .scrollY(0.19))
+  )
+  .mask(
+    shape(4, 0.12, 0.01)
+      .add(shape(4, 0.75, 0.01)
+        .rotate(1.5708)
+        .scrollY(0.19))
+  )
+  .out(o1)
+
+// HALO LUMINOSO
+shape(99, 0.15, 0.01)
+  .color(1, 0.65, 0.2)
+  .scale(() => 1 + Math.sin(time * 2) * 0.04)
+  .scrollY(0.30)
+  .out(o2)
+
+// FIGURA
+solid(0.82, 0.68, 0.54)
+  .add(
+    shape(99, 0.065)
+      .scrollY(0.30)
+  )
+  .add(
+    shape(4, 0.13)
+      .scale(1, 2)
+      .scrollY(0.03)
+  )
+  .add(
+    shape(4, 0.70)
+      .scale(1, 0.12)
+      .scrollY(0.15)
+  )
+  .add(
+    shape(4, 0.12)
+      .scrollY(-0.23)
+  )
+  .out(o3)
+
+// COMPOSICIÓN FINAL
+src(o0)
+  .blend(src(o1))
+  .blend(src(o2), 0.7)
+  .blend(src(o3))
+  .modulateScale(osc(2, 0.05), 0.015)
+  .out(o0)
+
+render(o0)
+

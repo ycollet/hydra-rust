@@ -1,0 +1,18 @@
+osc().constructor.prototype.hexcolor = function(hex="FFFFFF") {
+	var r = parseInt(hex.substring(0,2),16);
+	var g = parseInt(hex.substring(2,4),16);
+	var b = parseInt(hex.substring(4,6),16);
+	r = 1*r/255; g = 1*g/255; b = 1*b/255;
+	return this.color(r,g,b);
+}
+window.hexsolid = function(hex="FFFFFF") {
+	var r = parseInt(hex.substring(0,2),16);
+	var g = parseInt(hex.substring(2,4),16);
+	var b = parseInt(hex.substring(4,6),16);
+	r = 1*r/255; g = 1*g/255; b = 1*b/255;
+	return solid(r,g,b);
+}
+hexsolid("FF20AA")
+	.layer(shape(4).luma().hexcolor("00bbff"))
+	.out()
+//BY RITCHSE

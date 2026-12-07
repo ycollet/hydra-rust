@@ -1,0 +1,18 @@
+window.mouseX = () => ((-mouse.x/window.innerWidth)+.5);
+window.mouseY = () => ((-mouse.y/window.innerHeight)+.5);
+osc().constructor.prototype.followMouse = function(amp=1){
+  return this.scroll(()=>mouseX()/10*amp,()=>mouseY()/10*amp)
+}
+window.screenratio = window.innerHeight/window.innerWidth
+thingie = (rgb=[0,0,0])=> solid(...rgb).mask(shape(4,.15,0).scale(1,screenratio))
+solid(1,1,1)
+	.sub(src(o0).scale(1,1,.9).followMouse(-1).invert(),.8)
+	.layer(thingie())
+	.out()
+solid()
+	.layer(shape(64,.2,1).followMouse(8))
+	.sub(src(o0).invert())
+	.layer(thingie([1,0,0]))
+	.out(o1)
+render(o1)
+//ritchse

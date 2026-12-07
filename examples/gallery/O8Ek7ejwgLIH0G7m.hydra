@@ -1,0 +1,9 @@
+//Lovecraftian Gaze --Lunarsight
+// alonetone.com/AMUC
+
+noise(({time}) => Math.random(time)*50,({time}) => Math.random(time/100)*1).out(o1)
+noise(({time}) => Math.random(time)*10,({time}) => Math.random(time/1000)*1).out(o2)
+noise(({time}) => Math.random(time)*10,({time}) => Math.random(time/10000)*1).out(o3)
+
+voronoi(({time}) => Math.random(time/1000)*10,({time}) => Math.random(time/100)*6,({time}) => Math.random(time/100)*6 ).mask(src(o1),({time}) => Math.random(time/1000)).mask(src(o2),({time}) => Math.random(time/1000)).pixelate(({time}) => Math.random(time)*40,({time}) => Math.random(time/.1)*40).blend(src(o3),({time}) => Math.random(time/1000)).luma(({time}) => Math.random(time)*0.5,({time}) => Math.random(time)*1.5).modulateKaleid(src(o2),({time}) => Math.random(time/0.5)*50).modulate(voronoi(10,3,4),12).out()
+

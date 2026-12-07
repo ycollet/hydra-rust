@@ -1,0 +1,43 @@
+// Zhuzhed by Gemini | Based on @eerie_ear & @naoto_hieda
+// Interactive Psychedelic Grid
+n = 8;
+// Mouse X controls the number of sides (shape)
+// Mouse Y controls the thickness of the lines
+a = () => shape(() => mouse.x / 100 + 3.765, 0.25, () => mouse.y / 1053.418 + 0.001)
+	.rotate(() => time / -23.042)
+	.repeat(n, n);
+a()
+	.add(a()
+		.scrollX(0.055 / n)
+		.scrollY(0.797 / n), 1)
+	.modulatePixelate(o2, () => mouse.y * 0.00001)
+	.modulateRotate(src(o1)
+		.color(95, 100)
+		.add(noise(0, -7.753))
+		.rotate(() => time / 0.81), 0.05)
+	.add(src(o1)
+		.modulateScale(noise, 2)
+		.scroll(0.000002, 0.002), 0.0008)
+	.out(o1);
+// MODULATION: The grid now warps itself based on the previous frame
+// Increased intensity for more "melt"
+// FEEDBACK LAYER: Adds a ghostly "zoom" effect
+src(o1)
+	.colorama(() => Math.sin(time * 0.17) * 2)
+	.kaleid(5653)
+	.saturate(0.85)
+	.contrast(1)
+	.layer(noise(144, 1, 0.05)
+		.blend(o0)
+		.blend(o2)
+		.diff(o3)
+		.color(1000, 10.922, 0)
+		.luma(60)
+		.shift(() => mouse.x / height - 5, () => mouse.y / height - 0.5))
+	.modulate(osc(-5.891, -0.05, 6.66 * 8.9)
+		.rotate(11.52), 0.098)
+	.out(o0);
+// Slow shifting rainbow
+// Added a center "eye" that follows the mouse
+// Liquid screen shake
+speed = 0.5;

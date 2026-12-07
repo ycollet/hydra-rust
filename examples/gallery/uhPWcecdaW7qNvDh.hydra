@@ -1,0 +1,13 @@
+noise(() => a.fft[3] * 9, -0.2)
+	.blend(voronoi(() => a.fft[3] * 10, 3.993, 4.867))
+	.diff(noise(() => a.fft[3] * 5, 5)
+		.luma(0.711)
+		.modulateScale(noise(22.238, 0.9)
+			.modulateRotate(voronoi(), 10, 10)
+			.modulateKaleid(shape(1.471), 5, 1.834)
+			.brightness(() => a.fft[-0.])
+			.modulateHue(gradient(5, 0.9))
+			.layer(noise(4, 0.5, 1.987)
+				.mask(shape(3, 0.5, 0.114)))
+			.color(0.589, 0.1, 0.2)))
+	.out(o0);

@@ -1,0 +1,35 @@
+noise(10,.4)
+.thresh(0.8 ,0.45)
+  .color(3,4,4.2)
+  .modulateScale(
+    osc(8, 0.2).modulateScale(osc(9, 0.3))
+  )
+  .kaleid(4)
+  .rotate(() => time / 8)
+  .kaleid(4)
+  .rotate(() => time / 9)
+  .kaleid(4)
+  .rotate(() => time / 10)
+  .kaleid(4)
+.modulateScrollX(noise(1, 0.1))
+.modulateScrollY(noise(1, 0.21))
+  .scale(1,-1,0.9)
+  .out(o1)
+
+p1 = new P5( {width: width*2, height: height*2} )
+p1.textSize( Math.floor(width/12) )
+p1.textFont("Arial")
+p1.smooth()
+p1.textAlign(p1.CENTER, p1.CENTER)
+p1.fill("white")
+p1.text("Vago por el mundo \nenamorado de la múltiple forma \nde los rostros \nque preservan la esperanza \n\nJesús Montoya", width*1, height*1)
+s1.init({ src: p1.canvas })
+p1.remove()
+
+src(o1)
+  .add(solid(.1,.1,.1))
+  .layer(src(s1).scale(0.8).modulateScale(osc(3)).add(src(o1)))
+  .out(o0)
+
+speed = 0.7
+

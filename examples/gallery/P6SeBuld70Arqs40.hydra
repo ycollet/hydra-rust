@@ -1,0 +1,12 @@
+//
+//
+//
+
+osc(20).kaleid(3).kaleid(3).rotate(1,.25).kaleid(3)
+  .add(shape(6).luma(0.125,3).rotate(1,2).pixelate(15,15)
+.rotate(1,.75).repeat(6,6).rotate(1,-2).kaleid(6).scale(.25)
+  ).diff(gradient(12)).kaleid(3)
+  .out(o1)
+// add before .out .diff(src(o1))//
+shape(3,.1,.5).rotate(1,5,20).scale(.5).repeat(3).scale(.75).kaleid(9).rotate(1,-2).scrollX(0,-.25).scrollY(0,-.25)
+  .diff(src(o1)).out(o0)

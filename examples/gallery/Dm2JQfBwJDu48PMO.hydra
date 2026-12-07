@@ -1,0 +1,21 @@
+(async() => {
+    //curse me to sleep
+//RITCHSE
+//instagram.com/ritchse
+//instagramc.com/ritchse_jp
+n = 6
+r = 1.6
+off = ()=> (time/8)
+voronoi(n,r)
+	.diff(voronoi(n,r,-.9).color(1.8,-1,1))
+	.diff(voronoi(n,r,.9).color(.9,.9,-.9))
+	.hue(off).luma().hue(()=>1-off())
+	.out()
+src(o1)
+  	.scale(.99).modulateRotate(noise(1.5),.08)
+	.layer(solid(0,0,0,.05))
+	.layer(o0)
+	.out(o1)
+render(o1)
+setResolution(innerWidth/2,innerHeight/2)
+})().catch(err=>log(err.message,"log-error"))

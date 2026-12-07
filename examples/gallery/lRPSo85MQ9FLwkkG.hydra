@@ -1,0 +1,24 @@
+//@estepar_ia
+
+solid(0.23,0.41,0.75)
+.mult(
+  noise(50,.7)
+  .luma(0.8,.12)
+  .rotate(()=>time*0.1)
+)
+.modulate(osc(2,0.02,.6),.5,.3)
+.saturate(4)
+.out()
+shape(200, 0.091,.1)
+.modulateScrollX(osc(-.25)).saturate(-6)
+//.scrollX(-.1,[-.001,.0001,-.002].smooth())
+//.scrollX(-.1,[-.0001,.0001,-.0002])
+  .scrollY(-.31,.03)
+.scrollX(-.001)
+//.diff(o0)
+.layer(
+  src(o0)
+)
+.diff(src(o1))
+.out(o1)
+ render(o1)

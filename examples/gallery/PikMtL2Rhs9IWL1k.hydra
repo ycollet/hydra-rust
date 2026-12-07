@@ -1,0 +1,2 @@
+noise(() => Math.sin(time / 1.987) * 58.07, () => Math.sin(time / 1.105) / 260.566)
+	.out(o0);

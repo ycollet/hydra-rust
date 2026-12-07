@@ -1,0 +1,17 @@
+fps = 2.5
+speed = 0.01
+src(o0)
+	.modulateScrollX(osc(Math.PI / Math.E, 1)
+		.scale(.99))
+	.modulateScrollY(osc(Math.E / Math.PI, 1)
+		.scale(1.01))
+	.layer(noise()
+		.colorama(3)
+		.posterize(2, 2)
+		.saturate(10)
+		.contrast(2)
+		.hue("st.x+st.y")
+		.pixelate(5, 5)
+		.mask(noise()
+			.pixelate(5, 5)))
+	.out()

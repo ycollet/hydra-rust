@@ -1,0 +1,10 @@
+
+osc(20, 0.168, 0.75).color(0.912, 1, 1.375).out(o0)
+
+osc(2,0.1, 2).color(2.5,2.3,1.7).modulateRepeat(o0,5).modulate(voronoi(1,0.5,50)).out(o1)
+
+osc(2,0.1, 2).color(2.5,2.3,1.7).modulateKaleid(o0,5).modulate(noise(1,0.5)).mask(shape(500,0.25,0.5)).out(o2)
+
+osc(20, 0.168, 0.75).color(0.912, 1, 1.375).modulate(o3).mask(shape(500,0.25,0.5).invert()).add(o2).modulatePixelate(o2,10).out(o3)
+
+render()

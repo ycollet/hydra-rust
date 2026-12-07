@@ -1,0 +1,2 @@
+//@HirotoshiUchida
+osc(1,2,300).kaleid(1).add(osc(2,1,300).thresh().kaleid(3/2),.9).scale(1/10).add(osc(60,1/8,300).luma().kaleid(2),.9).scrollX(()=>(time/2)).add(src(o0).scrollX(()=>(time/-2)),.9).invert().out()

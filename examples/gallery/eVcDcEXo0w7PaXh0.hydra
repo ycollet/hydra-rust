@@ -1,0 +1,30 @@
+ shape(3)
+  .scrollX([0.2].smooth())
+  .scrollY( () => mouse.y * 0.001 )
+  .repeat(10, 10)
+  .color([0, 0.2, 0.5].fast(1).smooth(), [0.4, 0, 0.1].fast(0.6).smooth(), [0.9, 0.6, 0.3].fast(0.2).smooth())
+  .rotate(0, 0.1)
+  .out(o0)
+
+ shape(999).scrollY(.2).scrollX([-0.2,0.2].smooth())
+  .add(
+  shape(4).scrollY(-.2).scrollX([-0.2,0.2].offset(0.5).smooth())
+  ).out(o1) 
+
+osc([1,5,7].fast(0.5).smooth(),0,1.5).kaleid(5).out(o2)
+
+src(o1).sub(src(o2)).out(o3)
+
+render(o0) 
+
+/* shape(4).rotate(45, 0.5).out(o0)
+
+shape(5).mask( osc() ).rotate(45, 0.5).repeat(30, 22).scrollY(0.5, 0.0).out(o1)
+
+shape(3).rotate(45, 0.5).out(o2)
+
+shape(99).rotate(45, 0.5).out(o3) // este codig
+
+render(o1) //esta funcion sirve para exportar la imagen de distintas...
+
+//Trabajo hecho por Mauro */

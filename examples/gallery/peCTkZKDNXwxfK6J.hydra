@@ -1,0 +1,10 @@
+//alaina
+
+lfo = [.8,.16,.126,.1270].fast(.2)
+noise(.5,-0.1,5)
+.add(voronoi(1.1,.02,.1)).blend(osc(1.231,lfo,.91),.035).pixelate(1366,1331).kaleid(31,lfo)
+.scale(()=> Math.sin(time*.024),1,2).colorama(.053).out(o1)
+src(o1,.75).mult(o0,.989).scale(()=> Math.sin(time*.0024/Math.sin(.03)),1,2).mult(s0,.4).modulateRotate(o1,2, 0.5)
+
+  .add(o1,.725)  .out(o0)
+speed=.5

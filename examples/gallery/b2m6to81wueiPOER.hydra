@@ -1,0 +1,25 @@
+// reversible morning oscillants
+// @cediorio 2021-05-27
+
+osc(112)
+  .add(
+    osc(112)
+      .color(0.2, 0.1, 0.4)
+      .rotate(() => Math.PI / (time % 24))
+      .pixelate(112, 112)
+  )
+  .add(osc(7).kaleid(() => Math.PI / (time % 7)))
+  .diff(
+    osc(17).add(
+      osc(1220)
+        .colorama()
+        .rotate(() => Math.PI / (time % 7))
+    )
+  )
+  .blend(
+    noise(
+      [100, 1112].ease("sin")
+    ).modulateScale(osc(2)), 0.2
+  )
+  .out();
+

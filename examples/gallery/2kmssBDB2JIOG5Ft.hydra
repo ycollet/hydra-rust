@@ -1,0 +1,11 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+
+s0.initImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRd4NUk_h97uVCgBt3AYPsysJQ0DeqnwuApNQ&s")
+src(s0).out()
+
+
+render(o3)

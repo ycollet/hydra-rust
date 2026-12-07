@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// "egg of the phoenix"
+// Alexandre Rangel
+// www.alexandrerangel.art.br/hydra.html
+osc(67,0.1,0.89)
+.add(shape(4.4,0.2))
+.rotate(22,0.8)
+.add(voronoi(2.9,0.6,0.7))
+.add(noise(1,2))
+.add(gradient([0.7,0.0,0.4]))
+.out()

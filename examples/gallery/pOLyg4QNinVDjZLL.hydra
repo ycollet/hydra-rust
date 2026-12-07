@@ -1,0 +1,7 @@
+
+
+osc( ({time}) => Math.sin(time/10) * 100 ).color(.6,.4,.7) .rotate(0.30, 0.1) .out(o0)
+
+
+
+render(o0)

@@ -1,0 +1,5 @@
+osc(30,.1,1.5)
+  .modulatePixelate(noise(10,.01).pixelate(1,2000).add(solid(1,1)).color(.5,.5),10,4)
+  .rotate(Math.PI/2)
+  .modulateScale(gradient().g().color(1,0),4,.1)
+  .out()

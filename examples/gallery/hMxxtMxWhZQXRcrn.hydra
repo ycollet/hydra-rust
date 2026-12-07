@@ -1,0 +1,14 @@
+//endless wave
+//by Lucas Jaramillo
+//instagram.com/picturebones](https://instagram.com/picturebones)
+ 
+voronoi(25,10,18).shift(0.8)
+.modulateRepeat(osc(8),3.5,2,.45,.9)
+.pixelate(500,500).shift(0.2)
+.posterize( 10,10,22)
+.diff(voronoi(3).shift(0.8))
+.scale(.7)
+	.out()
+speed = 0.3
+
+

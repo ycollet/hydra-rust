@@ -1,0 +1,4 @@
+osc()
+  .modulateKaleid(voronoi(2).modulateScale(osc(80).repeat(30)))
+.diff(osc(40).modulate(shape(2).modulateScale(noise(60)).repeat(20)))
+  .out()

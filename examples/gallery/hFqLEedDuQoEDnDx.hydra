@@ -1,0 +1,21 @@
+a.setSmooth(0.5)
+a.setScale(2) 
+a.setCutoff(3)
+
+s0.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbGtnNzY5YjN6eHJzbXJ2OTJrc253bWdybXVsdGZ5eWl1bDA0aGUzciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/X4fPTLm2TCtkNiJnhE/giphy.mp4")
+ src(s0)
+.out(o0)
+
+shape(4,0.9)
+  .mult(voronoi(350,0.15,0.3))
+  .modulateRepeatY(osc(10), 5.0, ({time}) => Math.sin(time)*5,()=>a.fft[0])
+  .scale(1,0.5,0.05)
+  .add(noise(3,0.1).thresh(0.5,0.04))
+  .colorama([0.005])
+           
+  .diff(o0)
+  .out(o1)
+
+render(o1)
+
+a.show()

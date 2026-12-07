@@ -1,0 +1,3 @@
+(async() => {
+    osc().kaleid(8).color(5).out()
+})().catch(err=>log(err.message,"log-error"))

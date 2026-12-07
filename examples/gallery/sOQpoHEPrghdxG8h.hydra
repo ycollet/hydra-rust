@@ -1,0 +1,21 @@
+sin = (amp=1,freq=1) => Math.sin(time*freq)*amp
+cos = (amp=1,freq=1) => Math.cos(time*freq)*amp
+// size, amplitude
+c = (s=1,a=0,g=1) => 
+	shape(64,s,.005).scroll(()=>sin(a),()=>cos(a)).luma().color(g,g,g)
+o = solid(.9,.9,.9)
+cant = 20
+for(i=0;i<cant;i++){
+  switch(i%3){
+    case 0: g=.2; break;
+    case 1: g=.5; break;
+    case 2: g=.7; break;
+  }
+  a = .55/cant;
+  o = o.layer(c(.12,a*i/2,g))
+}
+o.out()
+
+//Psychokinematic Objects
+//by Ritchse
+//based on https://michaelbach.de/ot/mot-psychokin/index.html

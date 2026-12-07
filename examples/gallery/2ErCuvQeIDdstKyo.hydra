@@ -1,0 +1,15 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-gif.js")
+
+s0.initImage("https://64.media.tumblr.com/d61aebd8f78a0ab6d5e855f2d0c70f60/a300425295a6c46a-20/s1280x1920/a54595b656b825ad085ac133c56102554d29a985.jpg")
+
+osc(2,2,1)
+src(s0)
+.modulate(s0)
+.modulate(osc(2,2,1))
+.modulate(o0)
+.add(src(s0), 0.9)
+.mask(shape(4,0.2,0.4))
+.modulate(voronoi(1,1,4))
+.modulate(noise(0.01,0.01))
+.mask(shape(4,0.2,0.4))
+  .out(o0)

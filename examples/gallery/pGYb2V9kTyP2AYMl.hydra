@@ -1,0 +1,21 @@
+await loadScript('https://cdn.jsdelivr.net/npm/textmode.js@0.1.0/dist/textmode.umd.min.js')
+
+window.textmodifier = window.textmodifier || await textmode.create(document.querySelector("canvas#hydra-canvas"));
+window.brightnessConverter = textmodifier.converter('brightness');
+
+// Update textmodifier options
+textmodifier.fontSize(9);
+
+// Update brightness converter options
+brightnessConverter.characters("comingl0w");
+brightnessConverter.characterColor(255, 255, 255, 255);
+brightnessConverter.characterColorMode("sampled");
+brightnessConverter.cellColor(0, 0, 0, 255);
+brightnessConverter.cellColorMode("fixed");
+brightnessConverter.invert(false);
+brightnessConverter.rotation(0);
+brightnessConverter.flipHorizontally(false);
+brightnessConverter.flipVertically(false);
+
+s0.initVideo("https://cdn.discordapp.com/attachments/737629310596284436/1554268482789711994/IMG_0275.mp4?ex=6abc44d3&is=6abaf353&hm=7d5b172455e421f7d7613232b3597274fff606021dfc4a001c4112ccaa31512e&")
+src(s0).out()

@@ -1,0 +1,1 @@
+osc(10,0,0.1).color(0, 0, 3).colorama(1).out()

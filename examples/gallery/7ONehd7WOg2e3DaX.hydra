@@ -1,0 +1,26 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by nervousdata
+
+height = window.innerHeight*0.06
+
+p5 = new P5();
+
+p5.draw = () => {
+  p5.background(200,200,220);
+  p5.fill(0,0,0);
+  p5.textSize(height);
+  p5.textLeading(height * 1.5);
+  p5.textFont("serif");
+  p5.text("The effect of improvements in machinery, seems incidentally to increase production, through a cause which may be thus explained. A manufacturer making the usual profit upon his capital, invested in looms or other machines in perfect condition, the market price of making each of which is a hundred pounds, invents some improvement. But this is of such a nature, that it cannot be adapted to his present engines. He finds upon calculation, that at the rate at which he can dispose of his manufactured produce, each new engine would repay the cost of its making, together with the ordinary profit of capital, in three years: he also concludes from his experience of the trade, that the improvement he is about to make, will not be generally adopted by other manufacturers before that time. On these considerations, it is clearly his interest to sell his present engines, even at half-price, and construct new ones on the improved principle.", p5.windowWidth*0.03, 30, p5.windowWidth, p5.windowHeight);
+} // Text: Charles Babbage
+
+p5.hide();
+
+s0.init({ src: p5.canvas });
+
+txt = () => src(s0)
+o = () => osc(6,0.06,0).posterize(8).pixelate(10,1)
+txt()
+  .modulateScrollY(o().modulateScrollX(o().rotate(Math.PI*0.5),0.1),0.36)
+  .modulateScrollX(o().rotate(Math.PI*0.125).scale(0.62),0.26)
+.out(o0);

@@ -1,0 +1,18 @@
+(async() => {
+    //select a texture from an array of textures
+//ritchse
+window.select = function(arr,l=0){
+  	const clamp = (num, min, max) => Math.min(Math.max(num, min), max);
+  	const blending = (l,i)=> (clamp(l-(i-1),0,1))
+    const isFunction = (typeof l === 'function')
+	tex = arr[0]
+	for(let i = 1; i < arr.length; i++){
+      	tex = tex.blend(arr[i],
+                        isFunction ? ()=>blending(l(),i) : blending(l,i))
+	}
+	return tex
+}
+vs = [noise(), osc(), voronoi(), gradient()];
+select(vs,()=>Math.floor(mouse.x/innerWidth*4))
+	.out()
+})().catch(err=>log(err.message,"log-error"))

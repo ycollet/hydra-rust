@@ -1,0 +1,8 @@
+s0.initCam()
+src(s0)
+
+.modulatePixelate(osc(10,0.2),20).invert(-1.5)
+
+.out(o2)
+
+render(o2)

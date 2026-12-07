@@ -1,0 +1,5 @@
+osc(191.444, 3, 0.967)
+	.color(0, 50, 467.781)
+	.diff(noise(10, 45))
+	.brightness(.5)
+	.out(o0);

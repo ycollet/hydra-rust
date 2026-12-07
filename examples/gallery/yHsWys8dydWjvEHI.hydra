@@ -1,0 +1,10 @@
+
+
+noise()//noise es la fuente que esta detras de los pentagonos.
+ .modulateScale(shape)//esta funcion hace que haya pentagonos al frente del noise
+ .repeat(7,7)//el repeat hace que el pentagono se repita 7 veces horizontal y 7 veces vertical
+ .color(.2,.3,.1)// el color cambia de color la fuente en funcion al RGB que significa red, green y blue
+ .rotate(.1,.2)// esto hace que la fuente y los pentagonos giren
+ .out()
+// trabajo de pablo y sebastian
+// y explicado por axel y nicolas

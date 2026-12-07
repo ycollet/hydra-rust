@@ -1,0 +1,4 @@
+osc(360,0).thresh().rotate(Math.PI/2).kaleid(25).diff(src(o3).mult(o0,0.01).invert().scale(0.99),0.9).modulate(noise(1),0.1).out(o3)
+osc(80,0).luma(0.8).thresh().rotate(Math.PI/2).kaleid(20).blend(o3,0.3)
+.diff(shape(4,0.8).thresh().diff(shape(4,0.6).thresh().diff(shape(4,0.4).thresh().diff(shape(4,0.2).thresh()))))
+  .out()

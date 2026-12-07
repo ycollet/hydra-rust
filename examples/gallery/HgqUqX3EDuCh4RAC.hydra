@@ -1,0 +1,21 @@
+
+//Ángel Jara
+//Basado en un dato/sketch de Flor de Fuego
+imgEl = document.createElement('img');
+imgEl.crossOrigin = 'anonymous';
+imgEl.src = 'https://cdnb.artstation.com/p/assets/images/images/015/856/799/large/angel-jara-nave-hovercraft-1.jpg'
+
+s0.init({src: imgEl});
+
+src(s0)
+.scale(2)
+.scrollX(()=>Math.sin(time))
+.scrollY(()=>Math.sin(time))
+.modulate(osc(12))
+  .kaleid(3)
+  .repeat(2,2)
+  .kaleid(5)
+  .repeat(2,2)
+  .kaleid(3)
+.modulate(osc(2))
+  .out()

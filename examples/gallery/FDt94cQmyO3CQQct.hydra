@@ -1,0 +1,36 @@
+//by @cy2: cyCam30
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-noise.js")
+s0.initCam()
+setFunction({
+    name: 'switchColors',
+    type: 'color',
+    inputs: [],
+    glsl: `
+        return _c0.brga;
+    `
+})
+src(s0).invert().switchColors().hue(-0.2).hue(0.5).modulateScrollX(turb(4,5,5).scale(1,1000).repeat(9,1),-0.1).scale(1,-1).layer(src(s0).modulateScrollX(turb(4,5,5).scale(1,1000).repeat(9,1),0.1).blend(src(s0)).invert().hue(0.5).mask(shape(1,0,0).rotate(Math.PI/2.0))).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

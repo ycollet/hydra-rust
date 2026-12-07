@@ -1,0 +1,32 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+setResolution(2160, 3840)
+
+src(o0)
+	.modulate(osc(6.25, 0.1, 1.2)
+		.rotate(Math.PI / 2)
+		.modulate(voronoi(12, 0.25), 1.15)
+		.brightness(-.5)
+		.color(1.28, .5), 0.0018)
+	.thresh(.258)
+	//.contrast()
+	//.color(.0,0,1.4)
+	.layer(osc(4, 0, 0.8)
+		.color(0.15, 0.25, 1)
+		.contrast()
+		.brightness(.18)
+		//.hue(.4)
+		.rotate(Math.PI / 2)
+		.scrollY(.88)
+		.mask(shape(4)
+			.scale(1, 1.7778)
+		))
+	.out(o0)
+
+solid(1, 1, 1)
+	.layer(src(o0))
+	.out(o1)
+
+render(o1)

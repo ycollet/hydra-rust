@@ -1,0 +1,9 @@
+
+
+ // Type some code on a new line (such as "osc().ou)
+shape(6,9,5,7,9)
+.add(gradient(1,1,1))
+.out()
+.add(voronoy(1,4,5,7,5))
+.out(0.0)
+shake(22222)

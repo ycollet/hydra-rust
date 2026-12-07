@@ -1,0 +1,45 @@
+// ==========================================
+// RED NEURONAL - SETUP DE VARIABLES (Ejecutar primero)
+// ==========================================
+var epocas = 1.0;           // Iteraciones de aprendizaje (organiza el caos)
+var ruido_dataset = 5.0;    // Cantidad de datos crudos/caos inicial
+var peso_sinaptico = 0.2;   // Fuerza con la que la red intenta conectar formas
+var sobreajuste = 0.0;      // Overfitting: fuerza a la red a "alucinar"
+
+// ==========================================
+// SKETCH PRINCIPAL: ARQUITECTURA DEL MODELO (Dejar corriendo)
+// ==========================================
+// Base de datos cruda (Ruido)
+noise(() => ruido_dataset, 0.1)
+  // La red intentando encontrar patrones geométricos en el ruido
+  .modulate(osc(() => epocas * 4, 0.05, 1), () => peso_sinaptico)
+  // Capas ocultas (Feedback loop que retiene el "aprendizaje" en la memoria)
+  .blend(src(o0).scale(() => 1.02 - (sobreajuste * 0.03)).rotate(() => sobreajuste * 0.1), 0.8)
+  // Cristalización: A mayor número de épocas, mayor simetría logra encontrar
+  .kaleid(() => epocas > 2 ? epocas * 2 : 1)
+  // Colores fríos analíticos, que se descontrolan si hay sobreajuste
+  .color(0.2, 0.5, 1)
+  .colorama(() => sobreajuste * 0.5)
+  
+  // ========================================
+  // ZONA DE INTERVENCIÓN (Descomentar en vivo)
+  // ========================================
+  
+  // 1. Limpieza de Ruido (El modelo empieza a entender los datos)
+  // .luma(0.2, 0.1)
+  
+  // 2. Fragmentación de tensores (Análisis profundo de la red)
+  // .diff(shape(4, 0.8).repeat(() => epocas, () => epocas))
+  
+  // 3. Error de Gradiente (El sistema matemático colapsa)
+  // .pixelate(() => 100 / (sobreajuste + 1), 100)
+  
+  .out(o0)
+
+// ==========================================
+// PERFORMANCE EN VIVO (Ejecutar línea por línea)
+// ==========================================
+epocas = 1.0;         // Súbelo progresivamente a 3.0, 5.0, y 8.0 para crear geometrías complejas
+ruido_dataset = 5.0;  // Bájalo a 1.0 para "limpiar" los datos o súbelo a 20.0 para puro caos
+peso_sinaptico = 0.2; // Súbelo a 1.5 para ver cómo el modelo deforma la imagen intentando conectar
+sobreajuste = 0.0;    // Súbelo a 1.0 o 2.0; la rotación interna explotará y los colores "alucinarán"

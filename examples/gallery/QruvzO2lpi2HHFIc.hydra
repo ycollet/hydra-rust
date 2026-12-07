@@ -1,0 +1,24 @@
+// e_e @sebzabs
+//based on // @naoto_hieda
+// https://hydra-editor.glitch.me/?sketch_id=naoto_0
+//
+osc(2, 0.6, 0)
+  .color(0, 1, 2)
+  .rotate(1.57/2)
+  .out(o1)
+osc(3, 0.01, 0)
+  .color(2, 0.7, 1)
+  .modulate(o1, 0)
+  .mult(o1,0.25)
+  .add(o1,[0.25, 0.5, 0.75, 0.5].smooth(0.8))
+  .modulatePixelate(o1,0.1,100)
+  .modulateRotate(src(o1))
+	.layer(solid(1,1,1)
+           .diff(gradient(0.5))
+          )
+  .modulateScale(noise(0.5))
+  .posterize(200)
+  .scale(0.4)
+  .out(o0)
+//
+// speed(0.5)

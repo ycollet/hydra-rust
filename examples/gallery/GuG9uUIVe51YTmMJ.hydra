@@ -1,0 +1,9 @@
+// by Débora Falleiros Gonzales
+// https://www.gonzalesdebora.com/
+osc(50).kaleid(() => (4+a.fft[0]*15)).add(shape(() => (4+50*a.fft[0]), () => (0.1+a.fft[0]))).color(() => (0.1*a.fft[0]), 0, 0.8, 0.4).colorama(0.7, 0.5).out();
+a.setSmooth(0.93);
+a.setCutoff(6);
+a.setScale(3);
+a.setBins(6);
+a.settings[0].cutoff = 1.6;
+a.settings[0].scale = 9;

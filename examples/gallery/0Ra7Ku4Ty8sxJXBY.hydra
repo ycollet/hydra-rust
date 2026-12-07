@@ -1,0 +1,67 @@
+await loadScript("https://hydra-extensions.glitch.me/hydra-canvas.js")
+
+setResolution(window.innerWidth/4,window.innerHeight/2)
+//setResolution(Math.floor(384/3*2*4/3),Math.floor(384/2*4/3))
+canvas.setRelativeSize(2)
+canvas.setAlign("right")
+canvas.setNearest()
+
+
+let alphabet="123456789abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ";
+var fxhash="oo"+Array(49).fill(0).map(_=>alphabet[(Math.random()*alphabet.length)|0]).join('');
+//setear seed de fxhash
+//var fxhash = "ooBS48hyNnqqqfUX9oZv34zCrWdXQU9oKGsgLSNXG5TzZeBPWu8"
+let b58dec = str=>[...str].reduce((p,c)=>p*alphabet.length+alphabet.indexOf(c)|0, 0);let fxhashTrunc = fxhash.slice(2);let regex = new RegExp(".{" + ((fxhash.length/4)|0) + "}", 'g');let hashes = fxhashTrunc.match(regex).map(h => b58dec(h));let sfc32=(a,b,c,d)=>{return () => {a|=0;b|=0;c|=0;d|=0;var t=(a+b|0)+d|0;d=d+1|0;a=b^b>>>9;b=c+(c<<3)|0;c=c<<21|c>>>11;c=c+t|0;return(t>>>0)/4294967296}};var fxrand=sfc32(...hashes);console.log(fxhash)
+
+function rn(x=1) {return fxrand()*x;}
+function btw(min, max, x=1) {return (rn()**x) * (max - min) + min;};
+function intgr(min, max, x=1) {min = Math.ceil(min);max = Math.floor(max);return Math.floor((rn()**x) * (max - min + 1)) + min;};
+function chc(x,y=1){return x[Math.floor(btw(0, x.length * 0.99, y))];};
+function bi(x=.5) {return rn()>x?1:-1};
+function dbl(x=.5) {return rn()>x?1:2};
+function hlf(x=.5) {return rn()>x?1:.5};
+function bl(x=.5) {return rn()>x?1:0};
+
+A=()=>width/height
+B=width/height
+
+speed=.5
+
+hush()
+
+osc(10,.1,1-.5+1).rotate(Math.PI*5/3)
+.kaleid(3)
+.rotate(0,Math.PI/6)
+.kaleid(3)
+.modulate(noise(2,1))
+.rotate(0,Math.PI/2)
+.kaleid(2)
+.blend(o0,.25)
+.modulate(src(o0).brightness(-.5).color(1/width,1/height),20)
+//.repeat(3,3)
+.out()
+
+solid()
+.layer(src(o0).scale(2,1,1,0,0))
+.modulate(src(o0).scale(2,1,1,1,1).color(1,0).color(1/width,1/height),100)
+.modulate(src(o0).scale(2,1,1,()=>time%1,1).color(0,1).color(1/width,1/height),175)
+.modulate(src(o0).scale(2,1,1,1,0).color(1/width,1/height),250)
+.kaleid(4)
+.scroll(.5,.5).repeat(2,2)
+.blend(o1,.875)
+.out(o1)
+
+src(o2).hue(.0005).saturate(1.00025).modulateHue(o2,.01)
+.modulate(solid()
+.add(src(o1).brightness(-.5).scale(2,1,1,0,0).mask(noise(10,1).scale(10,1,1,rn(),rn()).thresh(.5,0).pixelate(intgr(13,35),intgr(13,35))).color(1,0),()=>time%1)
+.add(src(o1).brightness(-.5).scale(2,1,1,0,1).mask(noise(10,1).scale(10,1,1,rn(),rn()).thresh(.5,0).pixelate(intgr(13,35),intgr(13,35))).color(0,1),()=>time%1)
+.add(src(o1).brightness(-.5).scale(4,1,1,1,1).mask(noise(10,1).scale(10,1,1,rn(),rn()).thresh(.5,0).pixelate(intgr(13,35),intgr(13,35))).color(1,0),()=>time%1)
+.add(src(o1).brightness(-.5).scale(4,1,1,1,0).mask(noise(10,1).scale(10,1,1,rn(),rn()).thresh(.5,0).pixelate(intgr(13,35),intgr(13,35))).color(0,1),()=>time%1)
+//.add(src(o0).brightness(-.5).b(),5)
+.add(src(o2).mask(noise(10,1).scale(10,1,1,rn(),rn()).thresh(-.5,0).pixelate(intgr(13,35),intgr(13,35))),.025)
+.add(solid(.25,1).mask(noise(10,1).scale(10,1,1,rn(),rn()).thresh(0,0).brightness(.5).pixelate(intgr(13,35),intgr(13,35))),-.125)
+.color(1/width,1/height),1/250*width)
+.layer(shape(4,.25,.075).rotate(0,1).repeat(2*64,2*64/B).modulate(noise(3,2.5).color(1,0).mult(src(o1).add(o0))).mask(noise(1,.25).thresh(.675,0).diff(noise(1,.25).thresh(.7,0))).modulate(noise(width*12750,.000001),10/width).mult(src(o1).add(o0)))
+.out(o2)
+render(o2)
+

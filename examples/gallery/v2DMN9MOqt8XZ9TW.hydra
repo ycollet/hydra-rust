@@ -1,0 +1,5 @@
+s0.initCam()
+src(s0).mult(osc(10,5,1)).modulateRepeat(osc(20),1, 1, 1, 1).out(o0)
+osc(1,1,1).blend(o0).add(shape(0).color(0,80,100)).rotate(({time})=>0.8*time%0).out(o1)
+render(o1)
+

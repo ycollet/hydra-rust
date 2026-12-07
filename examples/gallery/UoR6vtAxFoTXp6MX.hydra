@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+shape(7.018, (0.006, () => 0.378 + a.fft[2]), 0.079)
+	.mult(osc(1.758, 1.406)
+		.modulate(osc(3.65)
+			.rotate(1.883, 1.768), 0.722))
+	.color(0.808, 1.531, 2.243)
+	.saturate(0.176)
+    .kaleid([6,8,4,5,6].fast(7))
+	.scale(0.535, () => 1.315 + a.fft[3])
+	.diff(o0)
+	.out(o0);

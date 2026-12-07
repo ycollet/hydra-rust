@@ -1,0 +1,5 @@
+osc(191.444, 3, 0.967)
+	.color(0, 50, 250)
+	.diff(noise(10, 45).diff(voronoi(5,0.3,0.01).color(0,250,250)))
+	.brightness(.5)
+	.out(o0);

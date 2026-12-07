@@ -1,0 +1,15 @@
+// DEME
+
+s0.initImage('https://images.pexels.com/photos/12568118/pexels-photo-12568118.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1')
+
+src(s0)
+.scale(1,.35)
+.hue([.1,.2].ease().fit())
+.saturate(.5)
+.brightness([.1,.15].ease())
+.contrast(1.97)
+.blend(o0).blend(o0).blend(o0).blend(o0)
+.modulateScale(o0,1,2)
+.modulateHue(o0,100)
+.shift(.01,.001,.025)
+.out(o0)

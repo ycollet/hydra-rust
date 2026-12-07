@@ -1,0 +1,7 @@
+
+//ANA G 
+s0 .initCam()
+src(s0) 
+  .modulateRepeat(o0, 1,1) 
+  //.scale(1.5)
+  .out(o0)

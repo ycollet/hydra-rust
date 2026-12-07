@@ -1,0 +1,14 @@
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Duisburg%2C_Landschaftspark_Duisburg-Nord%2C_Erzbunker_--_2024_--_4214.jpg/1280px-Duisburg%2C_Landschaftspark_Duisburg-Nord%2C_Erzbunker_--_2024_--_4214.jpg")
+src(s0)
+  .scale(() => 0.5 + 0.5*Math.sin(time*0.5)) // Pulsate scale from center
+  .rotate(() => time * 0.2) // Continuous rotation for spiral
+  .modulate(
+    osc(10, 0.1, 1.5)
+      .rotate(1.57)
+      .kaleid(1)
+      .scale(1.5)
+  , 0.2) // Modulate for extra spiral distortion
+.scale(() => 0.5 + 0.5*Math.sin(time*0.5))
+  .rotate(() => time * 0.2)
+  .mask(shape(999, 1, 0.5)) // Large-sided shape approximates a circle
+  .out()

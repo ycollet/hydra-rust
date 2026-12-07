@@ -1,0 +1,11 @@
+s0.initImage("https://raw.githubusercontent.com/STEMarts-Lab/STEMarts-live-coding-workshop/refs/heads/main/medias/hubbleimage.jpg");
+speed = 0.6;
+src(s0)
+	.modulateRotate(voronoi(2.822, 0.008, 0.2), 0.106)
+	.rotate(() => time * 0.027)
+	.mask(src(s0)
+		.rotate(() => time * -0.066))
+	.mask(shape(20, 0.01, 0.788)
+		.invert(() => Math.sin(time) * 1)
+		.modulateScale(noise(1.09, -0.5, 0.774)))
+	.out(o0);

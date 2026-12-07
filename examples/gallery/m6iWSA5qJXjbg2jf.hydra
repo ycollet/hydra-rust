@@ -1,0 +1,67 @@
+voronoi(5, 10, 5)
+  .thresh()
+.blend(shape(2)
+    
+    .modulateScale(osc(5, 2).add(noise(1000)))
+    .mult(solid([0.2, 1].smooth(), [1, 0.2].smooth(), 0))
+    .repeat(10, [2, 10].smooth())
+    .rotate(0, [10, -10].smooth(100))
+//     .scale( () => a.fft[3] )
+      )
+.blend(src(o0), 0.9)
+.modulateScale(src(o1), 0.2)
+  .out(o0)
+
+osc(5)
+.rotate(Math.PI/2)
+  .out(o1)
+
+a.setBins(8)
+a.show()
+
+
+/*https://github.com/
+tidalcycles/Dirt-Samples
+
+every y fast
+every 4 (fast 1.5)
+$ s "bd:8*3 [sn:6 cp 808] [sn 808[cp*2]]"
+# gain 1
+# end 0.05
+# silence
+every y slow
+every 4 (slow 1.5)
+$ s "bd:8*3 [sn:6 cp 808] [sn 808[cp*2]]"
+# gain 1
+# end 0.05
+# silence
+
+HYDRA
+
+osc([300, 1].smooth(1), 0.4)
+.mult(solid(1, 0, 0), [0.6, 1].smooth(2))
+.mult(shape (60), 0.8)
+  .out()
+
+voronoi(5, 10, 5)
+  .thresh()
+.blend(shape(2)
+    
+    .modulateScale(osc(5, 2).add(noise(1000)))
+    .mult(solid([0.2, 1].smooth(), [1, 0.2].smooth(), 0))
+    .repeat(10, [2, 10].smooth())
+    .rotate(0, [10, -10].smooth(100))
+//     .scale( () => a.fft[3] )
+      )
+.blend(src(o0), 0.9)
+.modulateScale(src(o1), 0.2)
+  .out(o0)
+
+osc(5)
+.rotate(Math.PI/2)
+  .out(o1)
+
+a.setBins(8)
+a.show()
+
+___________________________________________*/

@@ -1,0 +1,17 @@
+s0.initImage("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=80")
+
+s1.initImage("https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1920&q=80")
+
+src(s0)
+  .modulate(
+    noise(2, 0.15),
+    () => {
+      let t = Math.min(time / 12, 1)
+      return 0.12 * 4 * t * (1 - t)
+    }
+  )
+  .blend(
+    src(s1),
+    () => Math.min(time / 12, 1)
+  )
+  .out()

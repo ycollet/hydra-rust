@@ -1,0 +1,107 @@
+(async() => {
+    s0.initScreen()
+
+pi = Math.PI
+s = 9
+osc(pi*s).thresh()
+	.diff(osc(pi*s).rotate(pi/3).thresh())
+	.diff(osc(pi*s).rotate(pi/3).scale(1,-1))
+	.invert()
+	.out()
+src(o1).scale(1.005)
+	.layer(src(o2).brightness(-.02).luma(.2))
+	.layer(src(o0)
+           .mask(
+  			osc(pi*2).rotate(pi/4).thresh(.8)
+			)
+           	.luma(.5)
+          	.color(1.2,.8,-1,.8))
+	.out(o1)
+render(o1)
+
+src(s0).scale(1,1.00248,1.09).scroll(-.001,-.0409)
+  	.scale(.95)
+  .out(o2)
+
+setResolution(innerWidth,innerHeight)
+
+src(s1).invert().luma(.4,.1)
+	.out(o3)
+render(o1)
+
+document.styleSheets[3].cssRules[8].style.backgroundColor = "rgba(0,0,0,0)"
+document.styleSheets[3].cssRules[8].style.filter = "drop-shadow(2px 2px 2px rgba(0,0,0,0.6))"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		
+
+
+						
+			
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+})().catch(err=>log(err.message,"log-error"))

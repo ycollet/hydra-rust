@@ -1,0 +1,27 @@
+
+s0.initVideo("https://files.catbox.moe/99kfkz.mp4")
+a.show()
+
+osc(() => 30 + a.fft[0] * 120,-0.015,0.3)
+  .diff(osc(60, 0.08).rotate(Math.PI / 2))
+  .modulateScale(
+    noise(3.5, 0.25).modulateScale(
+      osc(15).rotate(() => Math.sin(time / 2))),
+    () => 0.2 + a.fft[0] * 3)
+  .color(1, 0.3, 0.2)
+//contraste video mascar tectura
+  .contrast(1)
+  .add(src(o1).modulate(o1, 0.04), 0.6)
+  .invert(1)
+  .brightness(0.1)
+  .contrast(1.2)
+  .modulateScale(osc(5), () => -0.1 - a.fft[0] * 2)
+ .modulate(voronoi(10, 2, 2))
+  .mask(shape(9, 0.3, 2)) .rotate(() => time * .5) 
+  .scale(() => 0.15 + a.fft[0] * 1.4)
+  .scale(() => window.innerHeight / window.innerWidth, 1)
+  .out(o1)
+
+src(s0)
+  .mult(src(o1), 1) 
+  .out(o0)

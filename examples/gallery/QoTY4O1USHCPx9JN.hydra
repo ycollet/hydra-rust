@@ -1,0 +1,21 @@
+shape(4).scale(1,1,1.8).repeat(10,10)
+.add(shape(4).scale(1,1,1.8).repeat(10,10).scroll(2,2))
+
+.out()
+
+render(o1)
+
+var n = 10
+var a = () => shape(4,.4).scale(1,1.005,2.025).repeat(n,n)
+var j = () => voronoi(40).diff(osc(25,-.5,15).mask(voronoi(5,5).color(0,1.6,150,1))
+                 .modulate(shape(3,.5).rotate(1,-.15)
+.diff(shape(3,.55).rotate(1,.15))))
+
+j().mask(
+a().scrollY(.4,-.065).add(a().scroll(0.5/n,0.5/n).scrollY(.4,.065)))
+  
+  
+  .out(o1)
+
+
+shape(5).scrollY(.4,.5).out(o2)

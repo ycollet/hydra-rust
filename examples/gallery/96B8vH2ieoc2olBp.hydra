@@ -1,0 +1,18 @@
+//SAN @sandra.nevermore
+
+osc(10, 0.9, 200)
+  .luma(0.125)
+.repeatX(20)
+.scale(2)
+.repeatY(4)
+.posterize([3,10,2].fast(0.5).smooth(1))
+
+  .kaleid(()=>(Math.sin(time/8)*9+3))
+.modulateRotate(o0,()=>mouse.x*0.003)
+.color([9,2].smooth(1),0.3,0)
+  .mult(pattern())
+.colorama( ()=>Math.sin(time/27)*.01222+9.89)
+.scale(2.122)
+  .blend(o0)
+  .blend(o0)
+  .out()

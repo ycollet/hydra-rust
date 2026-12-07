@@ -1,0 +1,31 @@
+(async() => {
+    // aaaaaaaaaaaaaa
+//
+// I'm on screen
+// @wispeh_ 
+noise(2, 2)
+	.add(noise([4, 10].fast(2), 2)
+		.color(1, 0, 0)
+		.pixelate(15, 5))
+	.layer(osc(20)
+		.luma([0.7, 0.99].fast(2))
+		.color(1, 0, 0)
+		.modulate(noise(2.1, 2))
+		.kaleid(2))
+	.hue([0, 1, 0, -1].smooth(1))
+	.layer(shape(4)
+		.repeat(4, 4)
+		.luma((0.3))
+		.scrollX(1, 0.5)
+		.rotate(1, 0.5)
+		.kaleid(2))
+	.blend(o0, 0.6)
+	.kaleid([2, 4].fast(2))
+	.modulateScale(o0, 0.03)
+	.colorama(0.0000006)
+	.contrast(1.03)
+	.blend(o0, 0.8)
+	.rotate(0.2)
+	.hue(0.1)
+	.out()
+})().catch(err=>log(err.message,"log-error"))

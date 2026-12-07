@@ -1,0 +1,34 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Mahalia H-R
+// IG: @mm_hr_
+// Random function for randomness
+function r(min = 0, max = 1) {
+	return Math.random() * (max - min) + min;
+}
+background = solid(0, 0, 0.5);
+pink = osc(5, 0.1, 1)
+	.color(1, 0, 0.5)
+	.scale(0.8)
+	.modulate(noise(2)
+		.scale(0.1))
+	.scrollX(-time * 0.3);
+blue = osc(5, 0.1, 1)
+	.color(0.5, 0.7, 1)
+	.scale(0.8)
+	.modulate(noise(2)
+		.scale(0.1))
+	.scrollX(time * 0.3);
+centerEffect = osc(8, 0.1, 1)
+	.color(0.7, 0.5, 1)
+	.scale(1.5)
+	.modulate(noise(2.347)
+		.scale(0.05))
+	.rotate(time * 0.1)
+	.blend(pink, 0.5)
+	.blend(blue, 0.5);
+radiatingEffect = centerEffect.scale(1 + Math.sin(time * 0.2) * 0.2)
+	.rotate(time * 0.1)
+	.modulate(noise(1)
+		.scale(0.02));
+output = background.add(radiatingEffect);
+output.out();

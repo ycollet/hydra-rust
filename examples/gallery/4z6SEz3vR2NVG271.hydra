@@ -1,0 +1,8 @@
+osc(5, 0.03, 0.2)
+	.kaleid(5)
+	.modulate(noise(3.5, 0.08), 0.2)
+	.rotate(0, 0.02)
+	.contrast(1.8)
+	.saturate(0)
+	.brightness(-0.319)
+	.out();

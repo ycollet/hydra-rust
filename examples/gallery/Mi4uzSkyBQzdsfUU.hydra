@@ -1,0 +1,19 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initCam()
+
+src(s0)
+  .saturate(3)
+.kaleid(5)
+.rotate(10,1)
+  .blend(
+    osc(50, 0.2, 4)
+      .kaleid(5)
+      .rotate(5,2)
+      .colorama(() => Math.sin(time / 5))
+      .brightness(0.1),
+    0.3
+  )
+  .out()

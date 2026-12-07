@@ -1,0 +1,16 @@
+voronoi(10,1,1)
+.pixelate(200,100)
+.shift(9.9,2,2)
+
+.blend(shape(8)
+  .contrast(1,0.5,0.5)
+  .pixelate(150,150)
+  .rotate(-50,-2))
+
+.add(noise(100,10)
+  .rotate(0.5,1)
+  .luma(0.5,0.5,0.9))
+
+  .scrollX(0.250,0.125)
+
+.out()

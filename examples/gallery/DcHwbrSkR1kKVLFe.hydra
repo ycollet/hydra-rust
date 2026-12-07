@@ -1,0 +1,9 @@
+a.setSmooth(0.96);
+osc(20, 0.01, 1.1)
+  .kaleid(12)
+  .color(2.83, 0.91, 0.693)
+  .brightness(() => a.fft[0] * 0.01)
+  .rotate(({ time }) => time % 360)
+  .scale(3.666)
+  .modulate(o0, () => a.fft[3])
+  .out();

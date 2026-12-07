@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(30,0.3,1.5).add(solid(0.8,0.7,0.9)).mask(voronoi(10,0.9,0.1))
+.kaleid(10)
+.pixelate(19,90)
+.out()

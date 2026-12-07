@@ -1,0 +1,37 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// ee_2 . MULTIVERSE . time and feedback
+// e_e // @eerie_ear
+pat = () => solid()
+	.layer(solid()
+		.diff(osc(time / 19.411 * 1, time / 1044 * 0.397)
+			.mult(osc(time / 12.654 * 1, time / 1006 * 0.2)
+				.rotate(1.586))
+			.modulate(shape(169.918, 1, 0.05))
+			.mult(shape(106, 1.652, 0.05))))
+	.modulateScale(osc(2, 0.194), 0.185);
+// 
+solid()
+	.layer(solid(1.524, 1, 1)
+		.mult(pat()
+			.diff(src(o0)
+				.scale(0.084)
+				.mult(solid(), [0.628, 0.6, 0.4, 0.365])
+				.kaleid(1.01)
+				.saturate(0.349)))
+		.layer(solid(1, 1, 1)
+			.mask(noise(2, 0.05)
+				.invert()
+				.colorama(2)
+				.posterize(0.539, 5.206)
+				.luma(0.394)
+				.thresh(0.035)
+				.modulateRotate(osc(1, 0.072)))
+			.mult(gradient(0.879)
+				.kaleid(1)
+				.colorama(2)
+				.saturate(1.1)
+				.contrast(1.529)
+				.mult(solid(), 0.45))))
+	.out();
+// 
+speed = 0.5;

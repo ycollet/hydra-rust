@@ -1,0 +1,6 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shif
+osc(1.323, 0.002, 2.257)
+	.rotate(0, 0, 0)
+	.color(5, 5.869, 2.907)
+	.diff(osc(1, 1.854, 6.496))
+	.out();

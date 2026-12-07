@@ -1,0 +1,15 @@
+//@dnlsmm
+
+osc(10,.1,10)
+.mult(osc(10,-.1,10))
+.posterize(10)
+.mult(shape(4,.5).repeat(5,5))
+.scrollX(0,.01)
+.blend(src(o0).modulate(noise(.2,.2)),.2)
+.diff(solid(0,0,1))
+.colorama([0,.1].smooth(0).fast(.2),.01)
+.contrast()
+.saturate(2)
+.out()
+
+speed=.5

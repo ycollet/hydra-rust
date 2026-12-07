@@ -1,0 +1,44 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+let ary = [];
+
+function f(min, max, step, func) {
+	for (i = min; i <= max; i += step) {
+		ary.push(func(i));
+	}
+	return ary;
+}
+
+src(o0)
+	.mult(voronoi()
+		.add(osc(15)
+			.thresh()))
+	.hue(1 / 8, 1 / 4, 1 / 2)
+	.brightness(1)
+	.r(3 / 4)
+	.g(3 / 2)
+	.b(1)
+	.a(2)
+	.posterize(3, 2)
+	.saturate(10)
+	.contrast(3)
+	.shift(1 / 2)
+	.colorama()
+	.modulateHue(src(o0)
+		.scale(1.01), 2)
+	.layer(shape(4, 0, 1)
+		.colorama()
+		.sub(osc()
+			.kaleid(4)
+			.thresh())
+		.rotate(f(-10, 10, 0.1, Math.sin)
+			.smooth(), f(-10, 10, 0.1, Math.cos)
+			.smooth())
+		.diff(src(o0)
+			.pixelate()
+			.scroll(f(-10, 10, 0.1, Math.sin)
+				.smooth(), f(-10, 10, 0.1, Math.cos)
+				.smooth())
+			.scale(1.01))
+		.mask(noise(5)))
+	.blend(o0)
+	.out()

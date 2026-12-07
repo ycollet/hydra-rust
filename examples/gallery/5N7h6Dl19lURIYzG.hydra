@@ -1,0 +1,37 @@
+//arbeit 18
+speed = 0.5
+//
+s = () => shape(3, 1, 0.6)
+	.mult(osc(4, 0, 0.1)
+		.mult(osc(2, 0, 0.1)
+			.rotate(Math.PI / 2)))
+	.scale(6.9, 0.1,0.05)
+	.repeatX(20)
+	.scrollX(0.0, 0.02)
+//
+s()
+	.repeatY(10)
+	.color([0.9,0.7].smooth(),0.5,0.3)
+	.modulateRotate(osc(13.1,0.02)
+		.mult(osc(3.3, 0.34)
+			.rotate(0.1, 0.03)
+			.mult(osc(5.2, 0.01)
+				.rotate(0.45, 0.42))), 1.5
+	)
+	.diff(
+		s()
+		.scale(1.33)
+		.scrollY(0.5)
+		.repeatY(10)
+		.rotate(Math.PI)
+		.scrollX(0.5)
+  		.modulateScale(noise(1))
+	)
+//.colorama(0.003)
+	.kaleid(22).rotate(Math.PI/2)
+.kaleid(11)
+.rotate(0,0.04)
+.modulateHue(src(o0).brightness(.9),[2,40].smooth().fast(0.12))
+.scale([0.9,1.5].smooth().fast(0.02).ease('cubicInOut'),height/width,1)
+//.mask(shape(100,0.8,0.2))
+	.out(o0)

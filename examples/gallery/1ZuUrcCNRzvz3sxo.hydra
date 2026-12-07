@@ -1,0 +1,58 @@
+voronoi(10, 0.1, 0.1)
+  .rotate(0.3, 0.1)
+  .color(
+    () => Math.sin(time * 0.1) * 0.5 + 0.8,
+    0.2,
+    () => Math.sin(time * 0.4) * 0.4 + 0.6
+  )
+  .saturate(5)
+  .posterize(4)
+  .scale(1, 2)
+  .modulateScale(
+    osc(0.5, 0.1, 1)
+      .kaleid(10)
+      .scrollX(() => Math.sin(time * 0.1) * 0.1)
+      .scrollY(() => Math.cos(time * 0.2) * 0.1)
+      .rotate(0, () => Math.sin(time * 0.2) * 0.3)
+      .modulate(osc(4, 0.2), 0.2)
+      .modulateRotate(osc(0.2), 0.5)
+      .modulateHue(osc(0.5), 0.2)
+      .colorama(0.5)
+      .repeat(3, 3)
+      .diff(src(o0).kaleid(2).scale(0.5), 0.8)
+      .modulate(
+        noise(2, 0.5),
+        () => Math.sin(time * 0.5) * 0.5 + 0.5
+      )
+  )
+  .blend(
+    gradient(0.1)
+      .colorama(0.1)
+      .contrast(1.5)
+      .saturate(1.5)
+      .rotate(0.2)
+      .scale(0.8, 1)
+      .blend(
+        gradient(0.1)
+          .modulateScale(osc(0.1, 0.5, 0))
+          .kaleid(6),
+        0.5
+      )
+      .modulateScale(osc(10, 0.2, 0).kaleid(3))
+      .color(0.8, 0.5, 1.0)
+      .contrast(2.0)
+      .saturate(2.0)
+      .brightness(1.2)
+      .pixelate(50, 50)
+      .scale(1.05, 1.05)
+      .blend(
+        shape(10, 0.5, 0.8)
+          .kaleid(10)
+          .scale(1.2, 0.7)
+          .modulate(voronoi(10, 0.3, 0))
+          .rotate(0.5)
+          .scale(1.5),
+        0.5
+      )
+  )
+  .out()

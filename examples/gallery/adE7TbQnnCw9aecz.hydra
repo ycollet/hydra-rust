@@ -1,0 +1,48 @@
+// by Zach Krall
+// http://zachkrall.online/
+osc(25, 0.1,0.5)
+	.kaleid(4)
+	.out(o1)
+
+osc( 9, 0.1, 0.4 )
+.posterize([10,1,10,20,2], 3)
+.modulate(o0)
+// .modulate(
+//   osc( 2, -3, 1000000000 )
+//   .rotate(105)
+// )
+// .mult(
+//   osc( 215, -0.1, 2)
+//   .pixelate( 10, 150 )
+// )
+// .color( 0.,1 , 1 )
+// .modulate(
+//   osc( 6, -0.1 )
+//   .rotate( 9 )
+// )
+// // .add(
+// //   osc( 10, -0.9, 900 )
+// //   .color(1,0,0)
+// // )
+// .mult(
+//   shape(900, 0.2, 1)
+//   .luma(1)
+//   .repeatX(20)
+//   .repeatY(10000)
+//   .colorama(10)
+// )
+// .modulate(
+//   osc( 9, -0.3, 900 )
+//   .rotate( 6 )
+// )
+// .modulate(
+//   osc( 9, -0, 9000 )
+//   .rotate( 60 )
+// )
+// .add(
+//   osc(4, 1, 90)
+//   .color(0.2,0,1)
+// )
+.out(o0)
+
+// // domj⚗bent

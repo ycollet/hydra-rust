@@ -1,0 +1,14 @@
+
+// opheliagame
+// 261106 large latte, onca coffee, ukg pop for girlies
+
+shape(2)
+.repeat(1,[0,1,0,1].fit(2,3))
+.modulateScrollY(
+  osc(12)
+  .scrollX(1,0.2)
+  .pixelate([32,12,32])
+  .modulatePixelate(osc([1,0,0,1,1].fit(2,12)))
+)
+.diff(osc(10,0.1,1))
+.out()

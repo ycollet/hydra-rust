@@ -1,0 +1,19 @@
+osc(150, 0.10, 0.14)
+  .modulate(
+    shape(7)
+      .rotate(0.81)
+      .modulateScale(noise(10, 0.71))
+      .luma(0.13)
+      .repeat(5, 5)
+      .kaleid(0),
+    065
+  )
+  .modulateScale(
+    gradient(4)
+      .colorama()
+      .pixelate(8, 8)
+      .rotate(0.81)
+      .modulate(o0, 0.21),
+    0.62
+  )
+  .out(o0);

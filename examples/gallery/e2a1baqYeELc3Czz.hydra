@@ -1,0 +1,27 @@
+// 録画開始のコマンドを追加
+vidRecorder.start();
+
+// フースとなる有機的なパターンを生成
+noise(3, 0.3)
+  .add(
+    noise(3, 0.3)
+      .rotate(() => time * 0.1)
+      .scale(0.8)
+  )
+  // 波形による流動的な動き
+  .modulate(
+    voronoi(35, 11.3)
+      .mult(osc(8, 0.1).kaleid(8))
+      .rotate(() => time * 0.2)
+  )
+
+  // マーブリングらしい色彩効果
+  .color(0.8, 0.3, 0.9)
+  .colorama(() => Math.sin(time * 0.1) * 0.4)
+  .saturate(0.8)
+  // 滑らかなブレンド効果
+  .blend(src(o0).scale(1.01).rotate(0.001).brightness(0.15))
+  .out();
+
+// 録画を終了するコマンド（必要なタイミングで実行）
+vidRecorder.stop();

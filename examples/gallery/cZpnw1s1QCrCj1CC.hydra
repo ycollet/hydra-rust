@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+s0.initVideo("https://cdn.glitch.me/1437ed03-455e-4d89-9755-a8e0b480d933/Untitled.mp4?v=1735957353208")
+src(s0)
+  .color(0, 0.5, 1) // Colores básicos: verde (0), cian (0.5), azul (1)
+  .modulatePixelate(s0, 1, 80)
+  .modulate(gradient([0x00FF00, 0x00FFFF, 0x0000FF]), 0.3) // Ajustamos la intensidad del degradado
+  .scale(1) // Asegura que la imagen ocupe toda la pantalla
+  .out(o0)
+

@@ -1,0 +1,10 @@
+// Noise Pool
+// Julio Gudiño
+
+osc(80, 0.015)
+  .kaleid(76)
+  .thresh(({time}) => .7 - Math.sin(time * .45) * .25)
+  .scale(2,1,() => window.innerWidth/window.innerHeight)
+  .modulate(noise())
+  .out(o0)
+

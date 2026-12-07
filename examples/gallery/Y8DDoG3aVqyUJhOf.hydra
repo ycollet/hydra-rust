@@ -1,0 +1,23 @@
+// Code by PITCHER DRONEJANS 2023 --- Enjoy!
+
+let figScale = 1;
+let figPurple = () => shape(2.061, figScale * 0.609, 0.125)
+	.diff(shape(9.669, figScale * .25, 0.029))
+	.color(0.426, 0.055, 0.191)
+	.rotate(Math.PI);
+let figOrange = () => shape(12.134, figScale * .4, 0.1)
+	.diff(shape(10.264, figScale * 0.097, 0.022))
+	.color(230.382 / 104.694, 119 / 162.282, 6.234 / 382.624)
+	.scale(0.888)
+	.rotate(Math.PI);
+
+
+figPurple()
+  .add(figOrange())
+.rotate(0,0.2).repeat().kaleid().rotate(0,-0.1).repeat().scrollY(0,0.03).repeat().rotate(0,0.028).kaleid()
+.modulate(o0,0.01).scale(1.79).rotate(0,0.05).modulateScale(figOrange().repeat().scale([0.1,2].smooth().fast(0.5)).scroll(0.2).scrollX(0,0.026))
+.scale(2).add(o0,0.27).blend(o0).blend(o0).rotate(0,-0.2).scale(2)
+		
+	//.scale(2, 0.108, 23.558 / 16.913)
+//.kaleid(1).modulate(o0,0.02)
+	.out();

@@ -1,0 +1,19 @@
+voronoi(10,1)
+.mult(osc(10,0.1,()=>Math.sin(time)*40 + Math.sin(time*0.73)*40).saturate(3))
+.modulate(o0,1)
+.add(o0,0.8)
+.scrollY(()=>0.0005*Math.sin(time/8))
+.scale(1.01)
+.modulate(src(o0).scale(1.02),0.2)
+.modulate(noise(2,0.05),0.2)
+.blend(o0,0.95)
+.luma(0.008)
+.scale(1.002)
+.out()
+
+
+speed = 0.08
+
+
+
+

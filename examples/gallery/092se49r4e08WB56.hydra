@@ -1,0 +1,11 @@
+
+
+noise(90,5)
+.add(osc(100))
+  .color(-5,3,-4)
+.kaleid(99)
+.repeat(2 ,4)
+  .out()
+
+
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

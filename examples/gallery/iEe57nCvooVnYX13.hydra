@@ -1,0 +1,21 @@
+noise(18)
+  .colorama(1) 
+  .posterize(2)
+  // FUSIÓN: Alterna entre geometría simple (3) y compleja (50) al ritmo de tu música
+  .kaleid([3, 50].fast(0.5)) 
+  .mask(
+    shape(25, 0.25).modulateScale(
+      noise(400.5, 0.5)
+    )
+  )
+  // --- LÓGICA INDUSTRIAL INSERTADA ---
+  // 1. El bajo distorsiona la forma (tu línea exacta)
+  .modulate(noise(4), () => a.fft[0] * 1.5) 
+  // 2. Rotación constante (tu línea exacta)
+  .rotate(1, 0.2) 
+  // 3. Los agudos hacen zoom (tu línea exacta)
+  .scale(() => 0.8 + a.fft[2]) 
+  // ----------------------------------
+  .saturate(6)
+  .posterize(4, 0.2)
+  .out()

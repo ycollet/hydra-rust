@@ -1,0 +1,13 @@
+voronoi(5,1,5).brightness(()=>Math.random()*0.15)
+  .modulatePixelate(noise(10,0.5),2)
+.add(osc(5, 0.9, 0.001))
+    .kaleid([3,4,5,7,8,9,10].fast(2))
+    .color(0.5, 0.3)
+    .colorama(0.4)
+    .rotate(0.009,()=>Math.sin(time)* -0.001 )
+    .modulateRotate(o0,()=>Math.sin(time) * 0.3)
+    .modulate(o0, -0.1)
+    .scale(0.9)
+  .add(noise(3,0.5), 0.4)
+
+    .out(o0)

@@ -1,0 +1,11 @@
+//No Plata
+//twt=@303f10
+speed = .093;
+osc(2.531, 0.2, 0.03).colorama(0.19, .0263, .5).scale(() => Math.sin(time) + 1 * 3.594).contrast(2.859).repeat(() => Math.cos(time) * 8).modulateRotate(osc(0.014, 0.034).colorama(.02, 5.799, 5.159).modulateKaleid(noise(.623, .4)).modulateHue(shape(2, 0.84).pixelate(32, 21.04)).scale(() => Math.sin(time) + 0.3 * 2.5).modulate(shape(3, .2)).modulatePixelate(osc(1.4, 0.5))).mult(o0, -.005).brightness(0.72).scale(.401).modulateScale(osc(0.13, 0.221)).blend(o0).diff(src(o0, .5)).modulateScale(osc(6, .3), 2).out(o0);
+src(o0)
+.invert(1)
+.add(o1,0.03)
+.repeat(()=>Math.sin(time/60))
+.diff(o0,.04)
+.out(o1);
+render(o1);

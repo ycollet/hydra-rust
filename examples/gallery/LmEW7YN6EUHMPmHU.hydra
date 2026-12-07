@@ -1,0 +1,16 @@
+s0.initCam();
+src(s0)
+	.diff(osc(75.368, 0.116)
+		.rotate(Math.PI / 3.59))
+	.modulateScale(noise(1.629, 0.507)
+		.modulateScale(osc(28.738)
+			.rotate(() => Math.sin(time / 0.359))), 0.144)
+	.color(1.867, 0.27, 0.647)
+	.contrast(2.61)
+	.add(src(o0)
+		.modulate(o0, 0.079), 1.185)
+	.invert()
+	.brightness(0.049)
+	.contrast(0.268)
+	.modulateScale(osc(0.694), -0.271)
+	.out();

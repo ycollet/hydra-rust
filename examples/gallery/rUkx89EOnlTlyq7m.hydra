@@ -1,0 +1,21 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// In Vain (Black Out)
+speed = Math.pow(10, 10);
+synth = () => osc();
+src(o0)
+	.colorama("cos(st.x/time)/sin(st.y/time)")
+	.invert("sin(st.y/time)/cos(st.x/time)")
+	.modulatePixelate(src(o0)
+		.shift("cos(st.x/time)", "sin(st.y/time)", "sin(st.x/time)", "cos(st.y/time)")
+		.hue("cos(st.x/time)")
+		.saturate("sin(st.y/time)")
+		.brightness("sin(st.x/time)")
+		.contrast("cos(st.y/time)")
+		.posterize("cos(st.x/time)*time", "sin(st.y/time)*time"))
+	.layer(synth()
+		.sub(src(o0)
+			.scale(1 - Math.pow(1 / 10, 5)))
+		.mask(src(o0)
+			.scale(1 + Math.pow(1 / 10, 5))))
+	.mult(noise(Math.pow(10, 4), Math.pow(10, 2)))
+	.out();

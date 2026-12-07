@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(33,-0.5,0) .mult( shape(6)
+.scale(() => 3 + 0.2 * Math.sin(time)*6)
+            .modulateRotate(noise(1), 0.5),0.8)
+.repeat(6, 4)
+.out(o0)

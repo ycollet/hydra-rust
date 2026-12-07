@@ -1,0 +1,8 @@
+// ;) made it kaleid SoMa8-0
+
+pattern = () => osc(200, 0).kaleid(200).scale(1, 1.4)
+//
+pattern()
+  .scrollX(0.1, 0.01)
+  .kaleid(7).color(1,0,0)
+  .out()

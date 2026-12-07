@@ -1,0 +1,7 @@
+
+ 
+shape(10,0.5)
+.add(noise(10, 2))
+.color(2, 3)
+.colorama(0.99,4)
+ .out()

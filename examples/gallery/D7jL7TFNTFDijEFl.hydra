@@ -1,0 +1,2 @@
+
+osc(osc(),() => Math.sin(time/20) * 20, () => Math.sin(time/10) * 10, () => Math.sin(time/10) * 0.4).out(o0)

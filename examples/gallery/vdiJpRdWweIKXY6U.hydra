@@ -1,0 +1,21 @@
+
+// Zzzzzzzz The WindowzzzzzzZZZZ It was half wide open -the crutains open to be played the wind
+// Play a love song and shake ur naked booty to this video score ---------
+// by @yadosch_x
+
+
+
+setResolution(1155,222)
+
+ s0.initCam()
+src(s0)
+  
+	
+	//.modulateScale(osc(3.56),4)
+.brightness(0.71)//.contrast(3.2)
+
+.brightness( () => -0.91+Math.sin(time*(1.71)) )
+//.hue(() => Math.sin(time*(0.31*2)))
+.modulateScale(osc(1,0.51,1.5))
+
+  .out(o0)

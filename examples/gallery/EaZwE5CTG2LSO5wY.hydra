@@ -1,0 +1,24 @@
+
+// Created by a.v.suals
+// http://www.instagram.com/a.v.suals
+
+a.show()
+a.setSmooth(0.9)
+
+osc(600, -0.01)
+	.kaleid(2)
+	.rotate(Math.PI / 2)
+	.diff(o1)
+  	.out(o0)
+
+shape(4, () => a.fft[2])
+	.out(o1)
+
+src(o0)
+	.mask(o1)
+	.invert()
+	.modulateScale(osc(6,.5),0.5)
+	.out(o2)
+
+
+render(o2)

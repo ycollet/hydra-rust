@@ -1,0 +1,9 @@
+
+ 
+//s0.initScreen() 
+src(s0)
+  .scale(3, 0.5,1)
+  .diff(osc(10,0.5, ({time}) => Math.sin(time/10) * 10 ))
+  .modulate(osc(0.1,0.5, ({time}) => Math.sin(time/10) * 10 ))
+  .modulatePixelate(noise(0.1,0.5),1000)
+.out(o0)

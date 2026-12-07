@@ -1,0 +1,30 @@
+//canvas fixation // @hscottroth
+voronoi(27,1)
+pattern = () => osc(1000, 0).kaleid(500).scale(1, 0.1)
+//
+pattern()
+  .scrollX(0.1, 0.01)
+  .mult(pattern())
+.mult(osc(100,0.1,()=>Math.sin(time)*3).saturate(7).kaleid(7))
+.modulate(o0,0,5)
+
+.add(o0,0.5)
+.scrollY(-0.05)
+.scale(0.9)
+.modulate(voronoi(10000,1),0.008)
+.luma(0.3)
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+.saturate(.73) 
+.contrast(1.01)
+.mult( shape(4,.7,.1).scale(1,.6,1) )
+.out()
+
+
+speed = 0.1
+
+
+

@@ -1,0 +1,24 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(5,6,600).rotate(40).modulateRotate(shape(999,0.3,0.5),1.57)
+ .modulateScrollX(osc(10),0.5,0)
+  
+  .out(o1);
+noise(3).modulatePixelate(noise(10).pixelate(8,8),1024,8)
+  .out(o0)
+
+
+osc(20, 0.4, 58)
+  .modulate(o1)
+  .modulate(o0)
+  .modulateHue(src(o0).scale(1.01),1)
+  .diff(o1)
+.kaleid(2)
+.rotate(100)
+.pixelate([1000,50,20,70].fast(0.25))
+  .out(o2);
+
+
+render(o2);

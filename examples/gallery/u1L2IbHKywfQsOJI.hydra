@@ -1,0 +1,14 @@
+//corrupted screensaver
+//by Ritchse
+//instagram.com/ritchse
+ osc(22, 0.1, 0.8).
+ kaleid(8).
+ rotate( ({time}) => time%360, ({time}) => Math.sin(time*0.1)*0.05 ).
+ pixelate(80, 10).
+ color(1,10,200).
+ 
+ kaleid(4).
+ rotate( ({time}) => time%360, ({time}) => Math.sin(time*0.1)*0.05 ).
+ 
+ out()
+

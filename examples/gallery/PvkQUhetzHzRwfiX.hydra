@@ -1,0 +1,20 @@
+s0.initCam();
+src(s0).out(o0);
+osc(
+  10,
+  () => 1 * Math.cos(10),
+  () => 5 * Math.sin(20)
+)
+  .kaleid(6)
+  .diff(o0)
+  .scrollX(
+    0.5,
+    ({ time }) => 0.1 * Math.sin(0.002 * time)
+  )
+  .scrollY(
+    0.5,
+    ({ time }) => 0.1 * Math.cos(0.01 * time)
+  ).rotate(({ time }) => time)
+  .pixelate(400, 200)
+  .out(o1);
+render(o1);

@@ -1,0 +1,17 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+bpm = 100
+
+solid(0,0,.1)
+  .add(shape(4, [.95, .8].ease("easeInOutCubic").fast(.03), 0.01))
+  .sub(src(o0)
+      .scale([.98, .5].ease("easeInOutCubic").fast(.1))
+      .rotate(0.3,.03)
+      // .add(solid(.2,.2,0))
+       // .luma(1)
+       // .mult(solid(1,.9,.5))
+       .contrast(-1)
+       .hue(.01)
+      , .95)
+.out()
+
+render(o0)

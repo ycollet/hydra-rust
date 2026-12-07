@@ -1,0 +1,20 @@
+
+ 
+ //Marco 666
+
+s0.initCam()
+
+a.show()
+
+src(s0).invert(1).colorama(()=>a.fft[0]).out()
+
+src(s0).invert(6).colorama(()=>a.fft[0]).out()
+
+
+osc(6,6,6).co(0.5,0.4,0.6,0.8).out()
+
+noise(7,6).modulate(osc(3),2).out()
+
+shape([100,22,33,6].fast(10),0.5,0.2,0.3).out()
+
+noise(7,6).modulate(o0,20000).modulate(noise(9),0.6).out()

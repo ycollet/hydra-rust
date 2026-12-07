@@ -1,0 +1,92 @@
+//C4nn4bi2
+//Eme
+
+shape(3, 0.295, 0.1)
+  .scale(0.5, 0.2)
+  .add(
+    shape(3, 0.295, 0.1)
+      .scale(0.2, 0.505, 0.5)
+      .rotate(() => Math.PI)
+      .scrollY(0.091)
+  )
+  .out(o0);
+
+solid(0.2, 0.6, 0.2)
+  .add(
+    osc()
+      .luma(1)
+      .modulate(noise(), 0.01)
+      .modulate(o1, 0.015)
+      .modulate(
+        osc(5, 0.2).rotate(Math.PI / 2),
+        0.2
+      )
+  )
+  .add(src(o0).rotate(Math.PI).scale(1, 0.8))
+  .add(
+    src(o0)
+      .rotate(Math.PI * 0.4)
+      .rotate(Math.PI)
+      .scrollX(-0.1)
+      .scrollY(-0.11)
+      .scale(1, 0.4)
+  )
+  .add(
+    src(o0)
+      .rotate(Math.PI * -0.4)
+      .rotate(Math.PI)
+      .scrollX(0.1)
+      .scrollY(-0.11)
+      .scale(1, 0.4)
+  )
+  .add(
+    src(o0)
+      .rotate(Math.PI * -0.165)
+      .rotate(Math.PI)
+      .scrollX(0.05)
+      .scrollY(-0.06)
+      .scale(1, 0.7)
+  )
+  .add(
+    src(o0)
+      .rotate(Math.PI * 0.165)
+      .rotate(Math.PI)
+      .scrollX(-0.05)
+      .scrollY(-0.06)
+      .scale(1, 0.7)
+  )
+  .add(
+    src(o0)
+      .rotate(Math.PI * -0.6)
+      .rotate(Math.PI)
+      .scrollX(0.14)
+      .scrollY(-0.22)
+      .scale(0.9, 0.3, 0.8)
+  )
+  .add(
+    src(o0)
+      .rotate(Math.PI * 0.6)
+      .rotate(Math.PI)
+      .scrollX(-0.14)
+      .scrollY(-0.22)
+      .scale(0.9, 0.3, 0.8)
+  )
+  .invert()
+  .hue()
+  .out(o1);
+
+src(o1)
+  .mask(
+    shape(20, 0.5, 0.03)
+      .scale([1, 0.9].smooth().fast(5), 0.55)
+      .modulate(o1, 0.02)
+      .modulate(noise(15, 3), 0.01)
+  )
+  .modulate(o2, 0.01)
+  .colorama([Math.random(), 1].smooth().fast(0.5))
+  .scale(1.5,[0.4,1.2].smooth().fast(0.7))
+  .repeat(4, 6, [0.5, 1].smooth())
+  .rotate([Math.PI / 2, 1].smooth())
+  .out(o2);
+
+render(o2);

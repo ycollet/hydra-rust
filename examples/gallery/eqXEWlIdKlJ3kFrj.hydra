@@ -1,0 +1,14 @@
+  sin = () => Math.sin(time);
+  cos = () => Math.cos(time);
+  tan = () => Math.tan(time);
+  tri = [sin(), cos(), tan()];
+  solid(tri.smooth()
+  		.fast(1 / 8), tri.smooth()
+  		.fast(1 / 4), tri.smooth()
+  		.fast(1 / 2), tri.smooth())
+  	.colorama([0, 1].smooth())
+  	.hue(tri.smooth()
+  		.fast(1 / 2), tri.smooth()
+  		.fast(1 / 4), tri.smooth()
+  		.fast(1 / 8))
+  	.out()

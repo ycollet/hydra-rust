@@ -1,0 +1,14 @@
+// FEEDBACK CLARO: el buffer se realimenta con zoom, giro y desplazamiento
+osc(8, 0.05, 1.2)
+  .color(0.9, 0.3, 0.6)
+  .modulate(noise(2, 0.1), 0.04)
+  .blend(
+    src(o0)
+      .scale(1.01)                       // zoom leve → túnel
+      .rotate(0.01)                      // giro acumulativo → espiral
+      .scrollX(0.002)                    // deriva lateral
+      .hue(0.003)                        // el color migra en cada vuelta
+      .modulate(osc(3, 0.02), 0.002),    // deformación orgánica
+    0.92                                 // cuánto se conserva del cuadro anterior
+  )
+  .out(o0)

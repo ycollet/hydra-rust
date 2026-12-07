@@ -1,0 +1,15 @@
+
+osc(10,.02,5.9, () => 1 + 0.01 * Math.sin(time))
+	.repeat(0.5,1)
+	.kaleid(30)
+	.modulate(gradient(25,0.01,0.05))
+	.modulateScrollX(osc(10),.001, 1.4)
+	.modulateKaleid(osc(20,0.5,1), () => 1 + 0.01 * Math.sin(time))
+	.modulatePixelate(noise (-1,0.1),100)
+	.modulateScale(noise().repeatX(-15).pixelate([100,50,5,10,3].fast(5),1),-1,1, ()=>a.fft[2])
+	//.scale(1, () => 1 + 0.01 * Math.sin(time))
+	//.invert()
+	.diff(o1, 0.2)
+.out(o1)
+
+render(o1)

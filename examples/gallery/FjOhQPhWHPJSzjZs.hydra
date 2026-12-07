@@ -1,0 +1,11 @@
+voronoi(2,2).colorama(2).hue(()=>Math.sin(time) * 1).scale(()=>Math.tan(time/2) * 0.1).luma(0.5).colorama(1).hue(10)
+.diff(
+noise(3,0.2).modulateRotate(osc(2,0.1)).luma(1).rotate(0.1,-1).pixelate(2).colorama(4).kaleid(66).scale(0.01).rotate(0.2,0.2))
+.scrollX(1,1).scrollY(1,1)
+  .blend(o0)
+.blend(o0)
+.blend(o0)
+.diff(
+noise(2,0.2).color(0.1,0,0)
+)
+ .out(o0)

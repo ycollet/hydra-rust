@@ -1,0 +1,12 @@
+s0.initCam() // Inicializa la cámara como fuente
+src(s0) // Usa la cámara como fuente
+  .rotate(1, -1, -2) // Rota la fuente
+  .mask(shape(20)) // Aplica una máscara con forma
+  .colorama(0.5) // Aplica un efecto de color
+  .modulateScale(o0) // Modula la escala con la salida
+  .modulateScale(o0, 1) // Modula la escala de nuevo con otro parámetro
+  .blend(o0) // Mezcla con la salida existente
+  .blend(o0) // Repite la mezcla
+  .blend(o0) // Otra mezcla más
+  .blend(o0) // Y otra
+  .out(o0) // Muestra la salida en la pantalla

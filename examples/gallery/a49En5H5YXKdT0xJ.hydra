@@ -1,0 +1,5 @@
+
+ 
+voronoi(350,0.15)
+  	.modulateScale(osc(8).rotate(Math.sin(time)),.5)
+	.out()

@@ -1,0 +1,5 @@
+s0.initCam(1)
+src(s0).out()
+src(s0) 
+.hue(.1).invert(.1).luma(0.5).modulate(o0,.1).blend(o0,.1).modulate(o0)
+  .out(o0)

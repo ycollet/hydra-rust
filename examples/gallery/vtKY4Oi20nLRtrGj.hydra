@@ -1,0 +1,45 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+
+a.show()
+a.setBins(8)
+a.setCutoff(3)
+a.setSmooth(0.6)
+
+osc()
+  .modulateKaleid(osc(33))
+.kaleid(3)
+  .modulateScale(noise(0.6).scroll( 
+  () => -mouse.x / width,
+  () => -mouse.y / height))//move the mouse with the beat it works somehow
+.add(shape(3,0.5,()=>a.fft[5]*0.9+0.2).color(1,0,1).mask(voronoi()))
+.add(gradient(0.5))
+.kaleid(4)
+.blend(o0,0.9)
+//.luma(()=>a.fft[2]*2.3,()=>a.fft[7]*0.7)//when the guy sings on then off
+.luma(()=>a.fft[6]*2.3,()=>a.fft[7]*0.7)//off the figure follow more the wave girls singing and drums drops
+//.contrast(0.9).brightness(0.001).saturate(1.1)
+
+.modulateScrollX(osc(5),0.9,0) // amazing effect on buffer o0!
+.out(o0)
+
+osc(13,-0.05,0)
+.kaleid(100)
+.out(o1)
+
+osc(13,-0.05,0)
+.kaleid(100)
+.out(o3)
+
+src(o0).modulateScale(o1,2,1)
+
+//.blend(o2,0.9)//melting off cool shapes
+//.kaleid()//one more kalleid :P
+//.modulateScale(o2,2,1)//noise glitch
+ .out(o2)
+
+render(o0)
+//hush()
+
+

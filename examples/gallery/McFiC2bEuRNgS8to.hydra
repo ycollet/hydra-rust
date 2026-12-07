@@ -1,0 +1,90 @@
+await loadScript("https://unpkg.com/hydra-p5")
+
+
+a.show() //a.hide()
+a.setBins(3)
+a.setCutoff(1)
+a.setMax(10)
+a.setSmooth(0.8)
+
+// line 1
+p5src(s0).setup((p) => {}).drawP(_ => {
+  	clear();
+  	let diff1 = 1.5 * a.fft[2] / (a.fft[0]+ a.fft[1]) ; 
+  
+  	strokeWeight(50 * (0.3 + diff1));
+ 	stroke(145, 224, 255);
+  	line(-100, 150, 2000, 150);
+})
+	.modulatePixelate(noise(()=> a.fft[2]/5000 + 4,1),100)
+	.mask(osc(10, 0, 300)
+        .color(0.6, 0.6, 0.7)
+        .diff(
+          osc(45, ()=> a.fft[2]/8000 + 0.2, 100)
+          .rotate(0.8)
+        )
+        .luma()
+        .repeatX(8)
+        )
+	//.mult(voronoi(1000,1).luma())
+	
+  	
+	
+  	.out(o0)
+
+
+// line 2
+p5src(s1).setup((p) => {}).drawP(_ => {
+  	clear();	
+  	strokeWeight(10* (1 + a.fft[0]));
+ 	stroke(255);
+  	line(-100, 460, 2000, 460);
+  
+  	let color2 = color((255 - a.fft[2] * 10),200,0);
+  	stroke(color2);
+  	fill(color2);
+    rect(-100, 390 - 15 * (a.fft[1]), 2000, 30 * (1 + a.fft[1]* 1.2))
+  })
+  	.modulate(osc(8,-0.5, 1)
+            .color(-1.5, -1.5, -1.5)
+            .blend(o0)
+            .rotate(-0.5, -0.5)
+            .modulate(shape(4).rotate(0.5,0.5).scale(2).repeatX(2, 2).modulate(o1, 0.5).repeatY(1.5, 1.5))
+             , ()=>(a.fft[1]/10))
+ 	//.blend(o1)
+
+  	.out(o1)
+
+
+// line 3
+p5src(s2).setup((p) => {}).drawP(_ => {
+  	clear();
+  	let diff3 = a.fft[0] - a.fft[2]; 
+    let colorLine3 = color((50 + diff3 * 40), 10 + a.fft[1] * 20,15 - diff3 * 10); 
+  
+  	strokeWeight(10* (1 + a.fft[0] * 2));
+ 	stroke(colorLine3);
+  	line(-100, 720 - a.fft[0] * 30, 2000, 720 - a.fft[0] * 30);
+  	line(-100, 820 + a.fft[0] * 30, 2000, 820 + a.fft[0] * 30);
+  
+  	let color3 = color((153 + diff3 * 40), 31 + a.fft[1] * 20,51 - diff3 * 10);
+  	stroke(color3);
+  	fill(color3);
+    rect(-100, 740 - 30 * a.fft[0], 2000, 60 * (1 + a.fft[0]));  
+  })
+  	.modulate(noise( () => (8 + (a.fft[0] - a.fft[2]) / 10)
+                    , () => 0.2 + a.fft[2]/1000)
+              , 0.1)
+	.modulate(noise(), ()=>(a.fft[2]/10))
+	.mask(voronoi(45, () => (a.fft[0]/100 + 1), 0.3),10,3)
+	.color(() => 30 + 10 * a.fft[2], () => 30 + 10 * a.fft[2], () => 30 + 10 * a.fft[2])
+	.blend(o2)
+	.blend(o2)
+  	.out(o2)
+
+
+
+src(o1).blend(o0, 0.6).blend(o2, 0.27).brightness(0.3).saturate( amount = 10).contrast(amount = 6).out(o3);
+
+render(o3);
+

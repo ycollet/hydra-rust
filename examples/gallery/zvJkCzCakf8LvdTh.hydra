@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-color.js")
+
+s0.initCam()
+
+src(s0)
+  .color(1, 0.7, 1)
+  .scale(() => 1 + Math.sin(time) * 0.15)
+  .rotate(() => time * 0.1)
+  .modulate(noise(3, 0.2), 0.3)
+  .kaleid(4)
+  .out()

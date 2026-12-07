@@ -1,0 +1,13 @@
+(async() => {
+    
+shape([40,0,60].fast(15).smooth(10),0.0000001,[0.02,0.07].smooth(10))
+.color(0,10.4,0.3)
+.scrollX(()=>Math.sin(time*1.5))
+.add(
+  shape([1.0,5,6].fast(1.1).smooth(80),01,[15.3,0.7,0.5,0.3].smooth(10))
+  .color(0,0.1,0.25)
+  .scrollY(0.35)
+  .scrollX(()=>Math.sin(time*40)))
+
+.out()
+})().catch(err=>log(err.message,"log-error"))

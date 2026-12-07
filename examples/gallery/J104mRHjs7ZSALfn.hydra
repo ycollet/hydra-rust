@@ -1,0 +1,31 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initImage("https://sun9-38.userapi.com/impg/f2HAKJoMA-kK7YTXy5rCRPGDMthMpVtJqgPw5Q/plV0ZKhR7Yk.jpg?size=2560x1440&quality=95&sign=ecb11c9233b93cf41d8a7804ab1a1184&type=album")
+src(s0)
+ // .hue(()=>time*10)
+//.saturate(0)
+.invert([1,0].fast(200))
+//.invert(({time}) => Math.sin(time) * 500)
+  .out(o0)
+
+a.setCutoff(7)
+//a.setScale(1)
+
+s1.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdGd5MmVlYjdsanp2cDllMnEydGV5a2ExcG1zMW5hMnlpdDdiOWI5cCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/9EhOhE5HmZA03JXvSg/giphy.mp4")
+src(s1)
+//.invert()
+ // .hue(()=>time*10)
+//.saturate(0)
+//.invert([1,0].fast(200))
+//.invert(({time}) => Math.sin(time) * 500)
+  .out(o1)
+
+
+//этот ок под треки - но зависит от громкости
+
+src(o1)
+//.modulate(noise(2,0.3),0.2)
+.add(src(o0),()=>a.fft[3]*5)
+.out(o3)
+render(o3)
+
+a.hide()

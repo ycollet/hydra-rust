@@ -1,0 +1,9 @@
+render(o0)
+
+solid(1,.5,[0.1,10].fast(5))
+.out(o2)
+
+osc(10,.1,2).mult(o2).rotate(2,[.1,2].fast(1.25)).kaleid(10,.2)
+.out()
+
+

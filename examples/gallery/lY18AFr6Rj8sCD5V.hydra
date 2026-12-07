@@ -1,0 +1,13 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-fractals.js")
+//await loadScript("https://hyper-hydra.glitch.me/hydra-outputs.js")
+
+//oS.setLinear()
+
+src(o0)
+	.scale(.7100)
+	.add(noise(7,1),.7)
+	.invert(1)
+	.inversion()
+	.mirrorX2()
+	.blend(o0,.3)
+	.out()

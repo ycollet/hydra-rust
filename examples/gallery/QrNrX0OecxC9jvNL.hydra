@@ -1,0 +1,11 @@
+//www.twoforlarry.com
+a.setSmooth(.95)
+a.setScale(10)
+shape(50,.8,0)
+  .diff(shape(50,.75,0))
+  .scroll(()=>a.fft[0],()=>a.fft[1],0,0)
+  .add(src(o0).scale(.85),.9)
+  .sub(solid(0,()=>a.fft[2],()=>a.fft[3],.25),1)
+  .kaleid(2)
+  .scroll(0,0,.0625,0)
+  .out(o0)

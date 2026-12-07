@@ -1,0 +1,10 @@
+
+//by: @bellatenebrosa6
+//
+osc(60,0.3,12)
+  .repeat(2,4)
+  .modulateKaleid(shape(4,0.1,1)
+  .color(30,30,333))
+.out(o0)
+           
+

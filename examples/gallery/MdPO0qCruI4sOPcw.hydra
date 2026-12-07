@@ -1,0 +1,4 @@
+// serumx64
+// ig @ol2k1
+voronoi(14.197, 1).mult(osc(10, 0.1, () => Math.sin(time) * 3).saturate(3.129).kaleid(47.452)).modulate(o0, 0.5).add(o0, 0.141).scrollY(-0.01).scale(0.99).modulate(voronoi(3.974, 1), 0.008).luma(0.137).out();
+speed = 04;

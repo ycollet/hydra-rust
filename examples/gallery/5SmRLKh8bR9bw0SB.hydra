@@ -1,0 +1,5 @@
+
+
+
+osc(8, 0.2, 2.4).color(2.05,0, -2.2).rotate(0.40, 0.2).pixelate(11, 10).modulate(noise(1.5), () => 1.5 * Math.sin(0.08 * time)).out(o0)
+

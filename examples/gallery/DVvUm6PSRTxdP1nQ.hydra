@@ -1,0 +1,1 @@
+osc(40).kaleid(5).shift(1, 0.4, 0.7).out(o0)

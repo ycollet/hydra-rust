@@ -1,0 +1,6 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initImage("https://images.squarespace-cdn.com/content/v1/5efb39433f561378a54d964d/1652473715037-SE2HFOSMITNH2Q4MX036/sponge2.jpg?format=500w")
+osc(7, -0.18, 0.7).modulate(src(s0),1).rotate(0.873).kaleid(8).repeat(8).out(o0)

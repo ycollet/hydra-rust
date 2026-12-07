@@ -1,0 +1,16 @@
+tempo = 80;
+s1 >> play("x-o-", sample = 1, dur = 1/4, amp = 0.5).spread(2, 0.5)
+b1 >> play("  o  ", dur = 1, sample = 4, amp = 0.3, lpf = 300)
+melody = "g1 g1 b1 g1 d1 e1 f1 e1";
+melody >> pluck(melody, dur = 1/2, pan = 0.5, amp = 0.3, lpf = 600)
+atmosphere = "w h q h";
+atmosphere >> ambi(melody, dur = 1, pan = -0.5, amp = 0.1, lpf = 100)
+bass = "x---";
+bass >> play(bass, dur = 1, sample = 6, amp = 0.5, lpf = 250, reverb = 0.3)
+s1.lpf = 500
+b1.lpf = 200
+melody.lpf = 700
+atmosphere.lpf = 1000
+bass.lpf = 150
+b1.dur = 1.5;
+melody.amp = 0.4

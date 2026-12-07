@@ -1,0 +1,33 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// @naoto_hieda
+solid(0.2,0.6,0.9).layer(osc(31.4,0).thresh(0.7).luma().modulate(osc(4,1).rotate(1),0.05).color(0,0,0)).layer(osc(31.4,0).thresh(0.7).luma().modulate(osc(4,1).rotate(1),0.1)).out()
+// **Intro - Visual Melankolis**
+osc(10, 0.1, 1)
+  .color(0.5, 0, 0.5)  // Warna gelap, ungu-merah yang suram
+  .out()
+// **Verse - Visual Kesedihan**
+osc(5, 0.3, 1)
+  .color(0, 0, 1)  // Warna biru untuk menciptakan kesan dingin dan penuh kesedihan
+  .out()
+// **Pre-Chorus - Meningkatkan Intensitas**
+osc(7, 0.2, 1)
+  .color(1, 0, 0)  // Warna merah untuk menambah kesan intens
+  .modulate(osc(3, 0.2, 1)) // Mengguncang visual untuk menciptakan perasaan terbebani
+  .out()
+// **Chorus - Emosional dengan Visual**
+osc(10, 0.2, 1)
+  .color(0.5, 0, 0.5) // Warna ungu untuk kesan emosional
+  .out()
+// **Bridge - Intensitas Tinggi**
+osc(8, 0.1, 1)
+  .color(1, 0.5, 0)  // Warna oranye untuk menggambarkan kerusakan dalam hubungan
+  .modulate(osc(5, 0.2, 1))
+  .out()
+// **Final Chorus - Puncak Emosi**
+osc(12, 0.1, 1)
+  .color(0, 0, 1)  // Biru yang semakin gelap untuk menggambarkan kesedihan yang dalam
+  .out()
+// **Outro - Visual Melankolis**
+osc(5, 0.1, 1)
+  .color(0.2, 0.2, 0.2)  // Warna abu-abu untuk kesan kehilangan dan kesendirian
+  .out()

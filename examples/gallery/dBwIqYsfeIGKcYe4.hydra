@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+
+noise(3,0.1)
+  .kaleid(2)
+  .thresh( ()=>Math.sin(time/3) , [0.25,1.25,0.5,1]
+  .fast(1))
+  .sub(voronoi(5,1,3).invert().thresh(.75,0.01).kaleid(2).pixelate(20,20))
+  .add(osc(.125,0.75,.75))
+  .blend(gradient([1,2,3]))
+  .luma(.25, .1)
+  .out(o0)

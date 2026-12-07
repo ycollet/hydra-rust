@@ -1,0 +1,11 @@
+var stuff = 
+    osc(10,0.1,1.5)
+	.modulateRotate(osc(10,0.5),0.9)
+	.luma(0.5,0.1)
+	.scrollX(0.5,0.1)
+	.scrollY(0.5,0.1)
+	.color(1,0,1)
+	.modulate(noise(10,0.90))
+	.brightness(()=>Math.sin(time*0.1));
+
+src(o0).blend(stuff, 0.005).out(o0);

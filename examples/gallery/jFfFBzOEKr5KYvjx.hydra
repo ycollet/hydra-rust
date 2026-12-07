@@ -1,0 +1,16 @@
+osc(130, 0, 1)
+  .modulate(
+    osc(Math.sin(time * 307) * 21, Math.tan(time * 200) * 0.16 + 0.003, Math.tan(time / 0.2))
+  )
+  .modulateScale(
+    osc(Math.sin(time / 40) * Math.sin(time / 309.4) * Math.tan(time / 79) * 931)
+  )
+  .modulateKaleid(
+    osc(Math.sin(time * 700) * 21).color(0.2, 0.7, 0.4),
+    Math.sin(time / 17.7) * 0.197,
+    Math.tan(time / 17.8)
+  )
+  .rotate(() => Math.sin(time) * 360) // Dynamic rotation
+  .repeatX(() => Math.sin(time) * 2 + 3, () => Math.sin(time) * 5 + 10) // Dynamic repeat
+  .scale(() => Math.sin(time / 2) * 0.5 + 1) // Dynamic scaling
+  .out();

@@ -1,0 +1,47 @@
+// Licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// ee_1 . EYE IN THE SKY
+// Example of mask and function modulation
+// e_e // @eerie_ear
+
+// Initialize audio context and analyser
+const audio = new AudioContext();
+const analyser = audio.createAnalyser();
+navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+  const source = audio.createMediaStreamSource(stream);
+  source.connect(analyser);
+  analyser.fftSize = 256; // Set FFT size for frequency analysis
+});
+
+// Function to get audio data
+function getAudioData() {
+  const dataArray = new Uint8Array(analyser.frequencyBinCount);
+  analyser.getByteFrequencyData(dataArray);
+  return dataArray.reduce((a, b) => a + b) / dataArray.length;
+}
+
+// Create a visual that reacts to audio
+osc(100, 0.1, 1)
+  .modulate(shape(1, 1.5, 0.1).scale(() => getAudioData() % 2 * 4))
+  .color(() => getAudioData() / 10, 0.5, 0.5)
+  .rotate(() => getAudioData() / 10)
+  .layer(
+    shape(6, 1.3, 0.1)
+      .color(1, 1, 0.9)
+      .rotate(() => getAudioData() * 5000)
+      .scale(() => getAudioData() * 300)
+  )
+  .layer(
+    osc(50, 0.2, 0.1)
+      .modulate(noise(2).scale(() => getAudioData() % 7 / 5))
+      .color(1.9, 9.5, () => getAudioData() / 10)
+      .rotate(() => getAudioData() / 200)
+  )
+  // Add a circular wave expanding from the center
+  .layer(
+    shape(100, 0.1, 0.5) // Create a circle
+      .scale(() => 1 + getAudioData() / 50) // Scale the circle based on audio data
+      .modulate(osc(10, 0.1, 1).rotate(0.5)) // Add modulation for a wave effect
+      .color(0.5, 0.8, 1, 2.9) // Set color and alpha (transparency)
+      .repeat(1, 1) // Ensure the circle stays in the center
+  )
+  .out();

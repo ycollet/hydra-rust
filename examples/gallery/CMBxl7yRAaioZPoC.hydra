@@ -1,0 +1,2 @@
+
+src(o0).blend(osc(10, .001, .9).kaleid(50).modulate(noise(4).modulate(noise(3))), .02).out()

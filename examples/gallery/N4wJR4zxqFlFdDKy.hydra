@@ -1,0 +1,13 @@
+src(o1)
+  .layer(
+  src(o1)
+  .modulate(gradient().brightness(-.5).pixelate(2,2),-.3))
+  .layer(
+  osc(60,.02,1.5).mask(shape(4,.5,0).diff(shape(4,.49,0))))
+  .out(o1)
+
+
+src(o0)
+  .modulate(
+  osc(6,0,1.5).brightness(-.5).modulate(noise(3).sub(gradient()),1),.01)
+  .layer(src(o1)).out()

@@ -1,0 +1,9 @@
+cnoise = ()=>noise(3,0.5).blend(gradient().r())
+cnoise().colorama(0.001).out(o0)
+src(o0).modulateRotate(noise(5,0.15),0.01,.001).hue(0.03).diff(
+ shape(4,0.6,1).repeat(19,19).mult(
+   osc(900,-.02,10)).rotate(
+   ({time}) => time%60 ).scrollX(-1,0.25).scrollY(1,-0.25).mult(
+   shape(3,0.22,0.0001).rotate(
+     ({time}) => time%60 ).scrollY(1,-0.25)).luma().color(0,1,1).layer(
+   voronoi(50,0.01,900).kaleid(5).luma())).out(o0)

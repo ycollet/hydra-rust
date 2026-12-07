@@ -1,0 +1,44 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-pattern.js")
+await loadScript("https://hyper-hydra.glitch.me/hydra-fractals.js")
+noise(10)
+  .posterize(-2.5)
+  
+  //.mask(
+    //shape(25, -0.25).modulateRepeat(
+      //noise(400.5, 0.5)
+    //)
+  //)
+//s0.initVideo("https://va.media.tumblr.com/tumblr_st3o44pyNq1aytrdx_720.mp4")
+s0.initVideo("https://va.media.tumblr.com/tumblr_stshueZmyB1aytrdx_720.mp4")
+src(s0)
+
+ //.mask(shape(400, 0.1, 125))
+a = () => 0.137 * time;
+spiral(2.50, .999, -0.3).rotate(() => -4.0 * a())
+//.scale(.999)
+	//.add(noise(-2,1),.4)
+	.invert(5.50)
+	.inversion()	.mirrorX2(4.5)
+
+.shift(-0.1,0.9,0.3)
+//.repeat (0.1)
+	.blend(o0,.55)
+.modulate(voronoi(.5).layer(gradient(3,5),1),1)
+.mult(s0, 1.35).luma(-1.5,0.5) .colorama(157.50,55,-65)
+ 
+  //.modulateHue(noise(1, 0.125, 0.25))//.kaleid(10))
+  //.modulatePixelate(noise(999, 0.125, 0.05))
+  //.add(voronoi(-2.0, -0.05, 2.4).kaleid(1.0), 0.25)
+  .scale(.99)
+  //.modulate(noise(1.01))
+  .saturate(8.75)
+  .posterize(144, 0.2)
+  //.scale(.999,)
+.brightness([-.65,])
+  .out();
+//bpm=140
+speed=140
+
+
+

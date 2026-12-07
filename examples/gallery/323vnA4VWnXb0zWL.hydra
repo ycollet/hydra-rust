@@ -1,0 +1,9 @@
+
+s0.initCam()
+src(s0)
+  .colorama(7.8)
+  .rotate(2,2)
+  .pixelate(99,99)
+  .kaleid(5)
+  .modulate(noise(10,0.1))
+  .scale(2).out()

@@ -1,0 +1,10 @@
+//await loadScript("https://hydra-extensions.glitch.me/hydra-gif.js")
+
+//s0.initGif('https://media.giphy.com/media/SiGjBqizFrcXWk5iBb/giphy.gif')
+
+
+shape(5)
+.diff(src(o0).scale(()=>Math.sin(time/10)))
+.diff(src(o0).scale(()=>Math.cos(time/50)))
+
+	.out()

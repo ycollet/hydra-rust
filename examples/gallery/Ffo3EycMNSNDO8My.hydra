@@ -1,0 +1,1 @@
+osc(1,1/8,"tan(st.y/st.x)").diff(gradient("atan(st.x/st.y)").colorama("pow(sin(st.x),cos(st.y))")).hue("sin(st.x)","cos(st.y)","tan(st.y/st.x)").saturate("asin(st.x)").brightness("st.x*st.y").contrast("acos(st.y)").blend(o0,9/10).out()

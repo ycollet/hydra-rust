@@ -1,0 +1,12 @@
+//Feedback osc,gradient,noise
+//@magdaarques
+//osc(freqüència, velocitat, color)
+osc(6,.5,4).out(o0)
+//gradient(velocitat)
+gradient(6).out(o1)
+//noise(tamany,velocitat)
+noise(2,.2).out(o2)
+//src(output) a més li hem afegit efectes de capes per fusionar la resta de outputs i així generar un feedback que el mateix canal es crida a ell mateixa.
+src(o3).blend(o2,10.08).layer(src(o2)).diff(o1,100.8).out(o3)
+//render()sinó posem res es veuen les quatre pantalles i sinó podem vore un output a pantalla completa render(o0)
+render(o3)

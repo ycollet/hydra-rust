@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Sumet
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+// default
+s0.initVideo("https://media.giphy.com/media/N4cGYKmgWG50s/giphy.mp4")
+src(s0).modulate(noise(3)).out(o0)

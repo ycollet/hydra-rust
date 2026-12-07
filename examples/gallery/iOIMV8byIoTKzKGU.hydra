@@ -1,0 +1,4 @@
+//Waves of Vapor
+//Francisco Vitola
+//2023
+osc(10,0.03,5).modulate(noise(10,0.04,1)).modulate(src(o0)).posterize(5).scrollX(0, () => (Math.sin(time*0.2)*0.00005) ).add(noise(5,0.03,1)).luma(1,25).scale(()=>(1.5+Math.sin(time/5)*0.2)).diff(gradient(0.2)).invert().out(o0)

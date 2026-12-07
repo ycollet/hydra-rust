@@ -1,0 +1,10 @@
+hush()
+hush()
+s0.initCam()
+
+src(o0)
+  .scale(0.97)
+  .rotate(0.005)
+  // El efecto caleidoscopio (el número define la cantidad de divisiones, probá con 4, 6 u 8)
+  .blend(src(s0).kaleid(4).color(2, 0.1, 2), 0.5)
+  .out()

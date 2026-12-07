@@ -1,0 +1,31 @@
+visual_1 = () => voronoi(500000, 0.2, 2)
+	.sub(solid(3.4))
+	.pixelate(356.369, 99.61)
+	.scale(2, 6);
+visual_2 = () => noise(v2, 4)
+	.mult(gradient(5))
+	.kaleid(v1)
+	.scroll(v2);
+visual_3 = () => voronoi(v2, 6.394, 6)
+	.add(shape(5, v1, 0.11))
+	.rotate(2.917, 1)
+	.pixelate(492.016, 168.48)
+	.color(0.4);
+visual_4 = () => gradient(1, 5)
+	.diff(osc(22.32, 2, 3))
+	.repeat(3, 7.308)
+	.kaleid(0.03)
+	.rotate(5, 2.094);
+visual_1()
+	.out(o0);
+visual_2()
+	.blend(src(o1))
+	.out(o1);
+visual_3()
+	.add(src(o3))
+  .out(o2);
+visual_4()
+	.out(o3);
+render();
+v1 = () => 16.381;
+v2 = () => 96.567;

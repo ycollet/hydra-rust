@@ -1,0 +1,15 @@
+
+s0.initImage("https://i.ibb.co/BVRWnd1y/Billie-Whitelaw-Not-I-1024x721.jpg")
+
+src(s0).out()
+
+
+voronoi(1,1,1).brightness(()=>Math.random()*0.025).colorama(3)
+  .modulatePixelate(noise(2,0),1)
+  .out(o0)
+
+
+
+
+
+

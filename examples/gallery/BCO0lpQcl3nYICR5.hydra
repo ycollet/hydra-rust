@@ -1,0 +1,19 @@
+// 2020-11-19g
+// Alexandre Rangel | www.alexandrerangel.art.br
+// instagram.com/quasecinema
+
+speed=.34
+       shape(2,.2).thresh(.1).rotate(Math.PI/8).repeat(()=>Math.sin(time/-50)*10,4)
+.mult( shape(2,.2).thresh(.1).rotate(Math.PI/8).repeat(()=>Math.sin(time/ 70)*10,[2,4,2,6,2,5]) )
+.diff( shape(2,.2).thresh(.1).rotate(Math.PI/8).repeat(()=>Math.sin(time/-90)*10,3).scale(2) )
+.mult( shape(2,.2).thresh(.1).rotate(Math.PI/8).repeat(()=>Math.sin(time/110)*10,3).scale(2) )
+.scale([1,2,1.25,1.5,2,1,1.2])
+
+.modulateScale(voronoi(2,.01).thresh(0.01),4)
+.modulateScale(voronoi(4,.03).thresh(0.01),.2)
+.scale([.3,.5,.2,.4,.7,.3,.1,.2,.4,.5,.3,.4,.7])
+.modulateScale(voronoi(7,.1),
+	[1,.3,.5,.2,.4,.7,.3,.1,.2,.4,.5,.3,.4,.7]        
+)
+
+.out()

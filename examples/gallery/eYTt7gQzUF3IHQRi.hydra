@@ -1,0 +1,6 @@
+//
+a = "https://upload.wikimedia.org/wikipedia/commons/f/f0/Facade_of_the_polyhedral_glass_building_The_Iceberg%2C_Shibuya%2C_Tokyo%2C_Japan.jpg"
+s0.initImage (a)
+src(s0)
+.modulate(voronoi(9,0.5, 0)
+.color(2, 3, 4).kaleid(5) .posterize(10)).blend(osc(5, 0.08, 2).kaleid(3)).out()

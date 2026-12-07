@@ -1,0 +1,9 @@
+//by PAO MLLRLL
+//@paol.ux
+
+osc(4,2,5).add(noise(2.099, 0.474)).color(0.905, 0.396, 2.568).colorama(0.4)
+.add(o0,0.3).modulate(o0,0.15)
+  .modulate(osc(4,1,5),0.8)
+.add(shape(5,0,0.6),)
+  .out();
+speed =0.07

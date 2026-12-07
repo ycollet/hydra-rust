@@ -1,0 +1,16 @@
+// Simple Datamosh Effect
+// Move your mouse to interact!
+
+osc(10, 0.1, 1.2)
+  .color(0.8, 0.6, 0.7)
+  .modulate(
+    noise(3, 0.1).add(solid(1,1), 0.1),
+    () => 0.1 + mouse.x * 0.001
+  )
+  .scrollX(0.1, 0.01)
+  .scrollY(0.1, -0.01)
+  .pixelate(50, 50)
+  .scale(1.05)
+  .modulate(o0, 0.1)
+  .blend(o0, 0.9)
+  .out()

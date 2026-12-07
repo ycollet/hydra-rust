@@ -1,0 +1,11 @@
+// fibonacci - xas abra
+// https://abraxas1117.bandcamp.com/album/fibonacci
+// Sound-responsive visualization
+
+osc(1,() => (a.fft[1]*1))
+.rotate( ({time}) => time%360, ({time}) => Math.sin(time*0.1)*0.05 )
+  .modulateKaleid(osc(20,0.1,1),1)
+  .scale(3,3)
+  .modulate(noise(5,0.1))
+  .mult(solid(1,2,3.1))
+.out()

@@ -1,0 +1,15 @@
+
+ 
+a = osc(30, .05, .5)
+
+for(i = 0; i < 7; i++)
+{
+  a.diff(osc(3 + i*2, -.01 * i, .1).luma())
+  a.rotate(.05 * i, .01)
+  a.scrollY(.01 * -(i % 2))
+  a.kaleid(3.3 + i / 2.53)
+  a.scale(.9 + i * .04)
+  a.hue(i * .031)
+}
+
+a.out()

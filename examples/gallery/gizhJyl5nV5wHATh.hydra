@@ -1,0 +1,10 @@
+// beamz
+//  devon
+//    who
+
+osc(12, 0.431)
+  .color(155, 23, 341)
+  .rotate(-3.3)
+  .scale(34, 0.2)
+  .diff(osc())
+  .out();

@@ -1,0 +1,19 @@
+
+ 
+ // lili
+
+s0.initCam()
+
+a.show()
+
+
+src(s0).colorama(() => a.fft[1]).out()
+
+src(s0).modulate(osc(()=> a.fft[2]),7).colorama(-0.5).out()
+
+
+osc(5,1,8).colorama(-2).out()
+noise(2,2).modulate(osc(3), 4).out(o3)
+noise(2,2).modulate(o0,0.5).modulate(noise(3), 0.3).out()
+shape([3,8,5,1,10].fast(7), 0.2, 0.5).out()
+hush()

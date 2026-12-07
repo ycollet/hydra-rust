@@ -1,0 +1,10 @@
+// default
+s0.initImage("https://raw.githubusercontent.com/AYAYAY86/ReImgDesWork/refs/heads/main/img/zhdk96_httpss.mj.run05McbqaYa7g_A_realistic_image_portraying__3abe3a26-2c2e-4702-b83b-0a2c8a0bab2f_1.png")
+
+src(o0)
+  .blend(s0, 0.05)
+   .modulate(o0, -0.0009)
+//.modulate(o0, ({time})=>Math.sin(time*.00001)*.5)
+	//.scale(({time})=>Math.sin(time*.01)*0.05-1)
+  .contrast(1.02)
+  .out(o0)

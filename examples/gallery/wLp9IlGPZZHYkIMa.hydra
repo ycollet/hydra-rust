@@ -1,0 +1,11 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+noise([3,4,2.4], [0.76,0.5,0.1])
+    .sub(osc(10,0.2,1))
+	.rotate(90,1.4)
+	.color([4,2],[3,0.5],[1,0.5])
+	.colorama([0.1,0.025,0.066])
+    .pixelate(2000,20)
+    .luma(0.1,0.5)
+    //.kaleid(2)
+    .shift(3,2,100)
+	.out();

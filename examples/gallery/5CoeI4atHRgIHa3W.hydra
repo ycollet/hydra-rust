@@ -1,0 +1,23 @@
+height = window.innerHeight*0.06
+
+p5 = new P5();
+
+p5.draw = () => {
+  p5.background(200,200,220);
+  p5.fill(0,0,0);
+  p5.textSize(height);
+  p5.textLeading(height * 1.5);
+  p5.textFont("berthold akzidenz grotesk");
+  p5.text("take 3 or 4 steps then stop look smell taste touch & hear is there anything to eat? oh look, there’s some caviar it must be my birthday, thanks i must be very old, like seventy i guess i’m falling apart, i’ll just sew myself back together but will it last? please take a piece of me back home, each piece is anti-war and don’t pay your rent, in fact remember: property is robbery, give everybody everything, other birds walk this way too", p5.windowWidth*0.03, 30, p5.windowWidth, p5.windowHeight);
+} // Text: Charles Babbage
+
+p5.hide();
+
+s0.init({ src: p5.canvas });
+
+txt = () => src(s0)
+o = () => osc(6,0.06,0).posterize(8).pixelate(10,1)
+txt()
+  .modulateScrollY(o().modulateScrollX(o().rotate(Math.PI*0.5),0.1),0.36)
+  .modulateScrollX(o().rotate(Math.PI*0.125).scale(0.62),0.26)
+.out(o0);

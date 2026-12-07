@@ -1,0 +1,24 @@
+(async() => {
+    p1 = new P5()
+p1.clear();
+p1.textSize(20);
+p1.fill(9,90,20);
+p1.textFont('Andale Mono');
+p1.text('el espacio cardinal del desplome', p1.displayWidth/6, p1.displayHeight/4+150);
+p1.hide();
+s1.init({src:p1.canvas})
+
+
+osc(13,0,1)
+  voronoi(350, 0.15).modulateScale(osc(8).rotate(Math.sin(time)), .5).thresh(.8).modulateRotate(osc(7), .4).thresh(.7).diff(src(o0).scale(1.8)).modulateScale(osc(2).modulateRotate(o0, .74)).diff(src(o0).rotate([-0.002, .01, -.002, 0]).scrollY(0, [-1 / 199800, 0].fast(0.7))).brightness([-.02, -.17].smooth().fast(.5))
+
+
+.layer(src(s1).luma(.01).saturate(0).color(2,1.9,1.7)
+           .modulate(noise(()=>mouse.x*0.004,0.3))
+          )
+  .modulate(noise(1.5,0.15)) //suma a tipografia mov e interaccion
+.out()
+speed = 0.1
+
+
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,4 @@
+noise(3)
+.colorama(2)
+.scrollX(()=>Math.sin(time)*0.2)
+.out()

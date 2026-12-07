@@ -1,0 +1,9 @@
+fps=60
+s0.initCam()
+src(s0)
+.colorama(.3)
+.modulate(osc(5,.2,.25))
+.rotate(1,.1)
+.modulateHue(src(s0).scale(1.01),1)
+.kaleid(2)
+.out()

@@ -1,0 +1,1 @@
+osc(10, 0.2, 2).kaleid(99).mult(osc(13,0.3,2).kaleid(99)).scrollY(1,0.2).blend(src(o0).modulate(noise(8,0.1)).modulateScale(src(o0))).blend(osc(10, 0.2, 1).kaleid(99).mult(osc(13,0.3,1).kaleid(99))).saturate(1).out(o0)

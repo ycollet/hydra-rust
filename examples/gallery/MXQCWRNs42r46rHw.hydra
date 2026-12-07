@@ -1,0 +1,29 @@
+// Définition des bandes audio avec fallback à 0,5 si l’audio n’est pas disponible
+const B = () => (a && a.fft && a.fft[0]  !== undefined ? a.fft[0]  : 0.5); // basses
+const M = () => (a && a.fft && a.fft[4]  !== undefined ? a.fft[4]  : 0.5); // médiums
+const H = () => (a && a.fft && a.fft[9]  !== undefined ? a.fft[9]  : 0.5); // aigus
+
+osc(140,-0.0018,0.17).diff(osc(20,0.00008).rotate(Math.PI/0.00003))
+.modulateScale(noise(1.5,0.18).modulateScale(osc(13).rotate(()=>Math.sin(time/22))),3)
+.color(3,5,-0.4, 0.9, 0.2, B() * 0.11, 0.5, 0.22,  0.5, -0.1).contrast(H() * 0.7)
+.add(src(o0).modulate(o0,.04),.6, .9)
+  //.pixelate(0.4, 0.2, 0.1)
+.invert().brightness(H() * 0.0003, 12).contrast( 0.5, 2, 0.1, 2).color(0.4, -2, 0.1)
+.modulateScale(osc(2),-0.2, 2, 1, 0.3)
+ .posterize(200) .rotate(1, 0.2, 0.01, 0.001)
+.scale(() => 1 + (M() - 0.5) * 0.4)
+.rotate( M() * 0.2) 
+.color(() => 1 + ((a&&a.fft?a.fft[1]:0.1)*0.8), () => 0.1 + ((a&&a.fft?a.fft[M]:4)*0.2), () => 0.2)
+ .color(22, -2, 0.5, 0.5, 0.0001,  0.1, 0.2, 8).contrast(0.18, 0.3, 0.1, 0.2, 0.03, 1) . brightness(0.0001, -1, 10)
+.modulateScale(o0, () => B() * 0.3)
+.color(
+  () => (a && a.fft ? a.fft[2] * 2 : 17), 
+  () => 1 + ((a && a.fft ? a.fft[0] : 0) * 2), 
+  () => 1 - (a && a.fft ? a.fft[0] : 0.2)
+)
+.color(
+  () => M1 - ((a && a.fft ? a.fft[4] : 0.5)),   // rouge inversé par les médiums
+)
+.contrast(() => 1 + (a && a.fft ? a.fft[0] * 0 : 1))
+.invert(() => (a && a.fft && a.fft[4] > 0.3 ? 1 : 0))
+	.out()

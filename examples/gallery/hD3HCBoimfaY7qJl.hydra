@@ -1,0 +1,54 @@
+await loadScript('https://hydra-extensions.glitch.me/hydra-alpha-issue-playground.js')
+await loadScript("https://hydra-extensions.glitch.me/hydra-glsl.js")
+
+setFunction({
+  name: 'clamp2',
+  type: 'color',
+  inputs: [],
+  glsl:
+` 
+	float a = clamp(_c0.a, 0.0, 1.0);
+	return vec4(_c0.rgb*a, a);`
+})
+
+setFunction({
+  name: 'add2',
+  type: 'combine',
+  inputs: [
+    {
+      type: 'float',
+      name: 'amount',
+      default: 1,
+    }
+  ],
+  glsl:
+`   vec3 c0 = _c0.rgb*_c0.a;
+	vec3 c1 = _c1.rgb*_c1.a;
+	return vec4((c0.rgb+c1.rgb)*amount + _c1.rgb*(1.0-amount), _c0.a + _c1.a);`
+})
+
+osc(10, .15, 2)
+	.mask(
+		shape(4, 0.5, .1)
+	)
+	.add2(osc(5))
+	.out(o0)
+
+osc(10, .15, 2)
+	.stmask(
+		shape(4, 0.5, .1)
+	)
+	.add2(osc(5))
+	.out(o1)
+ 
+// stmask with clamp
+osc(10, .15, 2)
+	.stmask(
+		shape(4, 0.5, .1)
+	)
+	.add2(osc(5))
+    .clamp2()
+	.out(o2)
+
+render()
+

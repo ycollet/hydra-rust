@@ -1,0 +1,11 @@
+const player = new Tone.Player({
+	url: "https://tonejs.github.io/audio/berklee/gurgling_theremin_1.mp3",
+	loop: true,
+	autostart: true,
+});
+//create a distortion effect
+const distortion = new Tone.Distortion(0.4).toDestination();
+const feedbackDelay = new Tone.FeedbackDelay(0.125, 0.5).toDestination();
+//connect a player to the distortion
+player.connect(distortion);
+player.connect(feedbackDelay);

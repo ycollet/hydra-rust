@@ -1,0 +1,5 @@
+//Oscillator that's used RGB color by WebGL
+osc()
+	.thresh(1)
+	.color("st.x-st.y", "st.y-st.x", "st.x+st.y")
+	.out();

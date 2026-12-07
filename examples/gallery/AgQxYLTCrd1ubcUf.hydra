@@ -1,0 +1,5 @@
+shape(2.48, 0.04, 0.3)
+  .kaleid(7.9)
+  .modulateScale(o0, 6.576)
+  .modulateRepeatY(noise(2.301, 8.39), 7.0, 0.5)
+.out(o0)

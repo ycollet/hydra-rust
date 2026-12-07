@@ -1,0 +1,7 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+osc(5, -0.1, 0.84).rotate(4).repeat(20, 1).kaleid().repeat(2, 2).out()
+//noise(5, -0.1, 0.7).color(-0.02).scrollX(0.6 , 0.1).colorama(0.02).pixelate(40, 40).kaleid().repeat(2, 2).out()

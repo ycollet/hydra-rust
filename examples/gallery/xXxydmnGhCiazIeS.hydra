@@ -1,0 +1,4 @@
+// Autre essai
+noise(3.4,0.1).color(1.0,0.3,0.5).scale(1,0.7).out(o1)
+noise(2.2,0.2).color(1.0,0.7,0.5).add(o1).scale(1,0.7).modulate(o1).out(o0)
+render(o0)

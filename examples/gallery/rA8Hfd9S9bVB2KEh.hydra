@@ -1,0 +1,10 @@
+//Tomás Paulos The Starry Night
+s0.initImage("https://render.fineartamerica.com/images/rendered/default/print/16/11/break/images/artworkimages/medium/1/starry-night-alex-ruiz.jpg")
+s1.initImage("https://i0.wp.com/oficinadasbruxas.com/wp-content/uploads/2014/06/estrelas.jpg")
+s2.initImage("https://st.depositphotos.com/1034582/4035/v/450/depositphotos_40356961-stock-illustration-starry-night-sky.jpg")
+src(s0)
+.modulateRotate(voronoi( scale = 13, speed = 0.5, blending = 1.9), multiple = 0.7, offset= 0 )
+.modulateRotate(noise( scale = 0.05, offset = 0 ))
+.sub( src(s1), amount = 0.3)
+.add( src(s2), amount = 0.15)
+.out(o0)

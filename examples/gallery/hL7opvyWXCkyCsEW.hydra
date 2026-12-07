@@ -1,0 +1,16 @@
+// Vibe.
+// by LaraVictory/@ferdoropeza
+// linktree.com/laravictory
+
+osc(7, 0.1,0.7)
+  .modulate(noise(10), 0.244)
+  .diff(o0).luma(0.3).rotate()
+  .modulateScrollY(
+    osc(3.445).modulate(osc().rotate(), 0.152)
+  )
+.modulateScale(osc(25).kaleid(50),0.5)
+  .color(0.59, 0.22, 1)
+.saturate(2.01).contrast(1.59)
+.scale(()=>Math.sin(time/PI))
+.blend(noise(1000000,0.5).invert(-0.5),0.35)
+  .out();

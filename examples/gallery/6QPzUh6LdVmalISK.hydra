@@ -1,0 +1,8 @@
+osc (20,0.1,1.2)
+.rotate(20,0.9)
+.kaleid ([10,9,8,7,6])
+.color(9,9)
+.pixelate(100)
+.repeat(15)
+.rotate(5,6)
+.out()

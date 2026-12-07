@@ -1,0 +1,8 @@
+// Jine Marshof  @nervousdata
+shape(4,0.6,0).scale(1,0.2,1.2).rotate(() => 0.8 * Math.sin(time % 60),2).repeat(8,6)
+  .add(src(o0).scrollX(0.005,0),0.9)
+  .modulateScale(shape(4,0.4,0).scale(1,0.75,1).repeat(8,6),1)
+  .diff(gradient(0.2).scale(0.45,1,2).posterize(12).saturate(0.5).hue(0.5),1.1)
+  .out(o0)
+
+render(o0)

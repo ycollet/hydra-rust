@@ -1,0 +1,9 @@
+// default
+s0.initVideo("https://i.imgur.com/PZ2Hr7i.mp4")
+//https://imgur.com/zzpOwwx
+             
+       src(s0).modulate(noise(3),()=>a.fft[0]).out(o0)
+             
+ // https://media.giphy.com/media/AS9LIFttYzkc0/giphy.mp4"
+//osc(6).modulate(src(s0),1).out(o0)
+//Jackisrc(s0).modulateRepeat(osc(10), 3.0, 3.0, 0.5, 0.5).out(o0)

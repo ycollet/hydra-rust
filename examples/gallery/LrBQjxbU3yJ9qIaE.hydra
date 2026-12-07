@@ -1,0 +1,41 @@
+//DANIELSAMAMA
+//instagram.com/dnlsmm.studio
+
+osc(50,0,30).modulate(noise(100,0))
+.add(solid(.75,.29,.59),.5)
+.layer(shape(4,.2).luma().invert().repeatY(3))
+
+.pixelate(1,50)
+
+.sub(gradient(0),.5)
+.saturate(1.2)
+
+.modulateScrollY(noise(20,.02).contrast(0.1)
+   .modulateRotate(noise(2,.02)    )) 
+.modulateScale(gradient())
+
+.modulateScale(noise(2.5,.01).thresh(.475))
+.layer(noise(2.5,.01).thresh().thresh().luma().invert())
+
+.modulateScale(noise(7,.01).thresh(.45),1.25)
+.layer(noise(7,.01).thresh().thresh().luma().invert())
+
+.layer(noise(7,.01).thresh(.8).thresh().luma().scrollX(.01).scrollY(.01))
+
+.modulateRotate(noise(20,0).brightness(-.1).thresh(.6))
+
+.layer(noise(7,.01).thresh().thresh()
+      .diff(noise(7,.01).thresh().thresh().scrollX(.001)).luma() )
+
+.blend(src(o0))
+.out(o1)
+
+
+src(o1)
+//.modulate(osc(5,0).rotate(),1)
+
+
+  .out(o0)
+
+
+

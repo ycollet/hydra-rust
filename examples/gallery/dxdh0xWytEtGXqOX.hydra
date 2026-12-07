@@ -1,0 +1,9 @@
+
+a.setSmooth(0.8)
+a.show()
+a.setBins(5)
+
+voronoi(100, 1, 10)
+  .rotate(() => a.fft[1] * 0.1)
+.modulateKaleid(noise(() => 0.5 + a.fft[2]*0.1), 5)
+  .out()

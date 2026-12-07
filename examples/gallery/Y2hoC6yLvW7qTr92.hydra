@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// @naoto_hieda
+osc(67,3.8,0.5)
+.scroll(34)
+.pixelate(1.8,3)
+.kaleid(13)
+.add(shape(34))
+.repeat(4,2.4)
+.scale(23)
+.add(gradient(5))
+//visual_1=()=>noise(12,5).mask(osc(54,3.9,0.2))
+//visual_1()
+.out()

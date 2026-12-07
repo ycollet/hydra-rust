@@ -1,0 +1,15 @@
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43179655/original_773117561161420a06f20641ea389b25.png?1769903687?bc=0')
+
+src(s0)
+  .modulate(
+    // Usamos ruido simple en lugar de voronoi (mucho más rápido)
+    noise(0.03, 0.01), 
+    0.03 // Intensidad de la refracción
+  )
+  .blend(
+    src(s0), 
+    0.5 // Mezcla con la original para recuperar nitidez
+  )
+  .contrast(1.2) // Aumenta contraste para look "cristal"
+  .saturate(0) // Blanco y negro puro
+  .out(o0)

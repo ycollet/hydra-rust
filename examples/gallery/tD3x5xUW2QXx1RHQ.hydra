@@ -1,0 +1,17 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Espejo
+// por marcos_vgb
+
+s0.initImage('https://i.imgur.com/rBkbXS3.jpeg');
+s1.initCam();
+
+src(s0)
+	.modulate(osc(10))
+	.modulateScale(s1)
+	.blend(
+  		src(s1)
+  			.colorama(() => a.fft[0],0,0)
+  			.scale([6,6.5,5.5].smooth())
+  			.rotate([.1,Math.random(),.3].smooth(10))
+		)
+	.out()

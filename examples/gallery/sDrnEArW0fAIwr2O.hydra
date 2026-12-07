@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+(async() => {
+    
+
+visual_1 = () => osc(210,4.5,9.2).diff(voronoi(100,3.5,1.5)) 
+gradient(100,10).mult(gradient([1,3,5]))
+osc(5).mask(osc(150,1.5,1.5))
+gradient(200,100).layer(osc(20,1.5,1.5))
+
+visual_1().out()
+
+})().catch(err=>log(err.message,"log-error"))

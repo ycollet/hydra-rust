@@ -1,0 +1,12 @@
+
+ //audio reactive spiral sketcher by Elephant Ballroom
+//https://www.instagram.com/elephant_ballroom/?hl=en
+
+
+await loadScript("https://cdn.statically.io/gh/ymaltsman/Hydra-FCS/35549eb/HydraFCS.js")
+
+iSpiral(()=>a.fft[2]).pCardioid(iCardioid()).ipCylinder(iCircle(()=>a.fft[1])).modulateScale(noise(0.9)).mask(shape(999).modulate(noise(()=>a.fft[0])).modulateScale(osc(9))).color(0.3, 0.6, 0.9).modulate(o0).modulate(o0).saturate( ()=>a.fft[0]*22 ).modulateHue(osc(9)).modulate(o0).out(o0)
+
+src(o0).modulateKaleid((o0), ()=>a.fft[0]).blend(o0).diff(o1).diff(o0).mask(shape(999, 1.02)).diff(src(o0).kaleid(9)).out(o1)
+
+render(o1)

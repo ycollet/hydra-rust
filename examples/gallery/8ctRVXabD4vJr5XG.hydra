@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Pixel Crack
+// by Alt234 - BeatMe Lab
+// https://beatmelab.com
+
+osc(30,-0.125)
+  .thresh(.5,0)
+  .kaleid(4)
+  .pixelate(100,100)
+  .diff(
+    osc(4,-0.5)
+    .kaleid(2)
+    .thresh(.5,0)
+  )
+  .out()

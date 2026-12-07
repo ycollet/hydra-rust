@@ -1,0 +1,15 @@
+
+
+
+src(o0).layer(src(o0).scale(1.02).diff(
+osc(1, 1).modulate(noise())
+  .color(1, 2.1,2).diff(
+osc(2,0.1)
+//.thresh()
+.color(1,1, 1)
+.mask(shape(999, [0.4, 0.7, 0.5, 2].fast(0.1))))))
+//.modulateRepeatX(noise(2), [0.4, 0.6, 2].fast(1))
+//.scrollY(0.001, 0.001)
+//.rotate(()=>time/70)
+.invert()
+.out()

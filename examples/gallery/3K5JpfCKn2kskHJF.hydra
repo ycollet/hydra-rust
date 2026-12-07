@@ -1,0 +1,8 @@
+
+ 
+ // SIN SEÑAL DE RETRIBUCION //
+//2025- TERCER.MUNDISTX //
+speed= 0.3
+
+solid(1).diff(noise(1,1)).colorama(6.6,).add(shape().diff(noise())).kaleid(2,2).repeat().kaleid(7)
+.diff(solid(2).add(shape(9).repeat().blend(noise().colorama(0.9)))).diff(voronoi(2,2,-3).kaleid(9)).out()

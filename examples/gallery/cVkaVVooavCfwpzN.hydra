@@ -1,0 +1,2 @@
+//Jorge Franco
+osc(3,4,75).add(shape(4)).add(noise(1,1,1)).out()

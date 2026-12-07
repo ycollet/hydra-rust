@@ -1,0 +1,25 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// @prince lucija
+solid(74/255,129/255,35/255)
+  .layer(
+    osc(20,0.01)
+      .thresh(.5)
+      .color(181/255,126/255,220/255)
+      .luma()
+      .modulate(
+        osc(1,1)
+        .rotate(1),
+        0.05)
+  ).rotate(0.2)
+  .layer(
+    osc(30,0.09)
+      .thresh(0.8,.1)
+      .luma(0.9)
+      .color(1,1,1)
+      .modulate(
+        osc(2,.1)
+        .rotate(9),
+        0.5) 
+  .rotate(2)
+  )
+  .out()

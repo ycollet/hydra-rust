@@ -1,0 +1,1 @@
+osc().mult(voronoi()).layer(shape(2).repeat(1,3).luma(0.6)).modulate(voronoi().repeat(1,10)).diff(shape(2,0.1).modulate(o0,-0.5).repeat(1,100).mult(voronoi().repeat(1,100))).scale(0.2).modulate(voronoi(100).pixelate(10,1)).saturate(2).out()

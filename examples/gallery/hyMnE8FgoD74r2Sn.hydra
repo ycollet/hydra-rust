@@ -1,0 +1,22 @@
+speed=0.2
+voronoi(1, 1, 1.4)
+.contrast(1.5)
+.brightness(0.1)
+.add(osc(4, 1, [1,2]).kaleid())
+.diff(o0)
+.modulate(voronoi(8000))
+.scale(1,1,1.2)
+.out(o0)
+
+shape(100, 0.4)
+.modulateScale(osc(10))
+.rotate(() => Math.sin(time), 0.3)
+.mult(osc(4, 0.2, 2).kaleid(12))
+.out(o1)
+
+src(o2)
+.layer(o0)
+.diff(o1)
+.out(o2)
+
+render(o2)

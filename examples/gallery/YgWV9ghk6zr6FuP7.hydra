@@ -1,0 +1,15 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+gradient([1,2,4])
+  .modulateRotate(osc(1,-0.5,0).kaleid(50).scale(0.5),15,0)
+  .out(o0)
+
+noise(10, 0.1)
+  .thresh(0.1,0.4)
+  .modulateKaleid(osc(1,0.5,10), 100)
+  .scale(0.1,0.3)
+  .blend(o0)
+  .out(o1)
+
+render(o1)

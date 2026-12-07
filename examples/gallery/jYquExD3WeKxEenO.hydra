@@ -1,0 +1,6 @@
+voronoi(5,0.3,0.3)
+.color(1,2,8)
+.rotate( ({time}) => time%360 ).blend
+
+(shape(20,0.01,1).invert(({time})=>Math.sin(time)*1)).out(o0)
+

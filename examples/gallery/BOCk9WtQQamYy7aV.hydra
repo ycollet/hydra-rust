@@ -1,0 +1,60 @@
+// --- 1. CONFIGURACIÓN DEL MICRÓFONO ---
+a.setSmooth(0.9)  // Suaviza el movimiento de las células
+a.setCutoff(0.05) // Filtra el ruido sutil de fondo
+
+// --- 2. EL MOTOR DE LA COLONIA BACTERIANA ---
+src(o0)
+  
+  // A. MOVIMIENTO DEL FLUIDO INTERNO (Bajos / Bass)
+  // El bajo distorsiona el espacio con un ruido orgánico,
+  // haciendo que las bacterias se estiren como amebas vivas.
+  .modulateRotate(
+    noise(2, 0.05)
+    .pixelate([10, 20, 30].fast(0.5), 20), // Textura de membranas rugosas
+    () => a.fft[0] * 0.15 // Fuerza de la deformación según el bajo
+  )
+
+  // B. REPRODUCCIÓN POR MITOSIS (Medios / Voces-Melodías)
+  // Los tonos medios hacen que las células se expandan y se dividan.
+  // El eje X se estira rítmicamente imitando la separación celular.
+  .scale(1.002)
+  .scrollX(() => Math.sin(time * 0.5) * (a.fft[1] * 0.02))
+  .scrollY(() => Math.cos(time * 0.3) * (a.fft[1] * 0.01))
+
+  // C. CAPA DE NUTRIENTES Y NÚCLEOS (Agudos / Highs)
+  // Extraemos las partes brillantes con .luma() y encima inyectamos
+  // pequeños "microbios" brillantes que nacen con las altas frecuencias.
+  .layer(
+    src(o0)
+    .luma(0.3, 0.1)
+    .color(0, 1, 0.8) // Tono verde/cian biológico
+    .mult(
+      shape(99, 0.02, 0.9) // Células circulares muy suaves
+      .repeat(5, 5)        // Multiplica los círculos en una rejilla
+      .modulate(noise(3, 0.2)) // Desordena la rejilla para que sea orgánica
+      .scale(() => 1 + a.fft[2] * 0.5) // Los núcleos crecen con los agudos
+    )
+    , 0.12 // Opacidad de la mezcla en cada fotograma
+  )
+
+  // D. CONTROL DE VIDA Y SANGRE (Muerte celular)
+  // Restamos una cantidad minúscula de brillo para que las bacterias viejas mueran
+  // y dejamos un tinte rojizo/púrpura de fondo.
+  .brightness(-0.003)
+  .colorama(0.001) 
+
+// --- 3. EL INYECTOR DE BACTERIAS MADRE ---
+// Esto introduce constantemente una "bacteria🧬" en el centro
+// que se mueve de forma caótica y alimenta el bucle de feedback.
+  .blend(
+    shape(4, 0.05, 0.8) // Una forma orgánica central
+    .color(1, 0.5, 0.9)  // Color rosa/magma brillante
+    .rotate(() => time)
+    .modulate(osc(10, 0.5))
+    .scrollX(() => Math.sin(time * 1.5) * 0.2) // Movimiento libre por el lienzo
+    .scrollY(() => Math.cos(time * 1.1) * 0.2)
+    , 0.05 // Velocidad de nacimiento
+  )
+
+// --- 4. RENDERIZADO ---
+  .out()

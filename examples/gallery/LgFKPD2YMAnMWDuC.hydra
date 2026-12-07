@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://glfmn.io/code/hydra-ludens.js")
+
+
+osc(3, 0.3, 2).rotate().modulate(o0).mask(
+torus(
+  [0.7, 1, 1.2].fast(0.5).smooth(),
+  [0.2, 0.6].fast(2),
+  [0.2, 0.5, 3, 5], [400, 0.1, 2].smooth(3))).fract()
+    .diff(src(o0).scale([1.01, 0.99].smooth()).layer(torus().repeat().rotate().scrollX(0.5).mult(osc(4,0.8,1.8))))
+    .diff(src(o0).saturate([0.5,1.2, 0].smooth())    .withHue(twist().bugeye(2),0.2)).sliceY(0.1).modulate(o0,0.05).saturate([0.4, 0.8, 1.1, 0.9].smooth()).hue(0.3)
+	.out();

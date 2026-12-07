@@ -1,0 +1,34 @@
+// Total Serialism - a toolbox full of methods for procedurally generating and transforming arrays
+// by Timo Hoogland, www.timohoogland.com, @tmhglnd
+// Example 1: Basics
+
+await loadScript("https://cdn.jsdelivr.net/npm/total-serialism@latest/build/ts.es5.min.js")
+// visit https://tmhglnd.github.io/total-serialism for documentation and examples
+
+// include the TotalSerialism Library in TS
+const TS = TotalSerialism;
+// assign some of the libraries to the global namespace
+// otherwise you have to type for instance TS.Generative.*
+Object.assign(window, TS.Generative, TS.Stochastic, TS.Transform, TS.Utility);
+
+bpm = 100
+speed = 1
+
+// an array with red brightness values from a cosine wave
+// wrap between 0 and 1 (a cosine goes between -1 and 1)
+red = wrap(cosineF(32), 0, 1)
+// an array with random green brightness values between 0 and 1
+// randomly generated values are different every time you evaluate
+green = randomF(32)
+// we can also use some of the Utility functions to work with time instead!
+// here the time is folded between 0 and 1 and uses as blue brightness
+blue = () => fold(time, 0, 1)
+// log the content of the arrays to the console
+console.log(red)
+console.log(green)
+
+// noise, subtracted with a solid, in which we change the Red, Green and Blue channels
+noise(2).diff( solid(red.smooth(), green.fast(0.5), blue )).out()
+
+// The functions can also be used in-line, if you want to save some time/space:
+// solid(wrap(cosineF(32), 0, 1).smooth(), randomF(32).fast(2), blue).out()

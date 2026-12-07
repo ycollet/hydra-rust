@@ -1,0 +1,16 @@
+//Ángel Jara
+p5 = new P5()
+p5.hide()
+s0.init({src:p5.canvas})
+elTexto = "UNION"
+
+src(s0).blend(osc(50,0.1,[5,0].smooth()).modulate(osc())).modulate(noise().diff(voronoi()).modulate(noise()),0.01).modulateScale(osc(3,0.5)).modulate(src(o0),0.051).out()
+
+p5.draw = () => {
+  p5.fill(255);
+  p5.textAlign(p5.CENTER);
+  p5.textSize(200);
+ p5.background(0,0,0);
+p5.text(elTexto,width/2,height/2);
+}
+//hush()

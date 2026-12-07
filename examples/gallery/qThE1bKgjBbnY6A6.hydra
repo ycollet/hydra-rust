@@ -1,0 +1,69 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Tarantula
+//Cam Mansanarez @noir_mak
+
+a.show()
+a.setBins(4)
+a.setCutoff(3)
+a.setScale(2)
+a.setSmooth(0.5)
+
+s0.initVideo("https://files.catbox.moe/wwjydn.mp4")
+
+shape(2, 0.05, 0.8)               
+    .rotate( () => time * 0.35) 
+    .kaleid([1, 2, 3, 4, 5].fast(5))
+	.rotate (0.5, -0.5)
+    .modulate(voronoi(10, 2, 10), 0.02)
+	.contrast(1.2)
+   // .scale( () => 0.5 + Math.sin(time * 0.03) * 0.02 ) //optional scale without audio
+	.scale( () => a.fft[0] *0.5)
+  	.luma(0.5, 0.25)
+.out(o0)
+
+  shape(2, 0.005, 1)
+	.scale(0.76)
+	.luma(0.1, 0.05)
+  	.modulateKaleid(osc(11,0.5,0),50)
+  	.scale(0.1,0.3)
+  .modulate(noise(5,0.1))
+    .rotate( () => time * 0.35)
+  .modulateScrollX(osc(10),0.5,0) // update 1
+	.layer(src(o0).scale(1.25))
+.out(o1)
+
+gradient(0).r(1).repeat(36,1).scrollX(0,0.1)
+  	.kaleid([2,4])
+	.scale(0.5)
+	.brightness( () => a.fft[1] * 2)
+	.contrast(2)
+	.colorama(0.124)
+	.mask(src(o1))
+.modulateScale(osc(10,-0.5,0).kaleid(50).scale(0.5),5,0) // update 4
+    .out(o2)
+
+src(o2)
+	//.modulatePixelate(noise(5,0.5),80) //option to modulatePix
+	.add(src(s0)
+         
+     // .invert(1) // deactivated to make a cooler difference around tarantula and make the silhouette better seen
+      .thresh(0.5, 0.4) // tarantula
+           // .thresh(50, 40) // upd3: tarantula not seen but shapes
+         //.thresh([0.5,0.5,50,50,50].fast(4), [0.4,0.4,40,40,40].fast(4)) // interachangeable - we see tarantula nad then we don't
+      .rotate(0.3, 0.05)
+      .pixelate(80,80) //option to pixelate - love it - works great with whole visual pixelated/threshold style
+      .mask(shape(23, 0.6, 0.3)))
+	  //.modulatePixelate(noise(3).pixelate(8,8),1024,8) //option to modulatePix
+  .contrast(2)
+
+ //.invert([0,1].fast(100)) // upd2: strobe
+ .thresh(0.6, 0.4) // upd2: to make it crisp bw
+
+//.pixelate([800,200,100,300].fast(1),[100,200,500,8].fast(1))
+
+
+  .out(o3)
+
+a.hide()
+
+render(o3)

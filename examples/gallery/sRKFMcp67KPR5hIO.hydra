@@ -1,0 +1,6 @@
+s0 = shape(3, ()=>(Math.abs(Math.sin(time)*0.5)+0.5))
+  .mult(voronoi(()=>Math.cos(time)*10))
+  .mult(gradient(2,5)).rotate(()=>Math.sin(time*6),1)
+s1 = osc().kaleid(4)
+s2 = osc().kaleid(8)
+gradient(1).diff(s2).add(s1,0.5).add(s0,3).out()

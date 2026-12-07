@@ -1,0 +1,30 @@
+s0.initVideo("https://media.giphy.com/media/26gQt9Zng07uBcV8Y/giphy.mp4")
+
+a.show()
+a.setBins(8)
+a.setSmooth(0.6)
+a.setScale(6.5)
+
+src(s0).scale(1,0.5,1).scrollX(1,0.05).out(o0)
+
+osc(7, 0.1)
+  .color(1, 0, 0)
+  .rotate(({ time }) => 0.5*time % 360)
+  .modulateRotate(osc(9,0.02))
+  .out(o1)
+
+ src(o0).modulate(o1,0.5).out(o2)
+
+osc(31,0.05,0).color(1,0,3).kaleid([3,7,5].smooth())
+shape(3,0.6,0.001)
+  .color/*(1,0,3)*/(1,[0,0.3],[0.5,3]).modulate(osc(7,0.1,0))
+  .kaleid(() => a.fft[1]*3)
+  .modulateScale(osc(133,0.1,0).kaleid(21),6,0)
+  //.colorama(() => a.fft[7]*0.05) changes in a cool way but like it more without it 
+  .mask(o2)
+  .modulateScrollX(osc(10),0.3,0)// next level effect from feedbacks for the start after min 2:20 deactivate
+  //.modulateRepeatX(osc(10), 3, ({time}) => Math.sin(time) * 0.2)//brain fried
+  .out(o3)
+
+//play with the volumen for calibration
+render(o3)

@@ -1,0 +1,32 @@
+// mixed vocations
+// By @estepar_ia
+//www.instagram.com/border.sollie
+ 
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/e/eb/The_Gallery_of_Cornelis_van_der_Geest.JPG")
+src(s0)
+	.scrollX(1,.009)
+	.modulateScale(voronoi())
+	.mult(
+		osc(3,.08,5)
+  			.kaleid(2)
+	)
+	.diff(
+		shape(4)
+  			.colorama(.075)
+  			.saturate(5)
+  			.repeatX(10)
+  			.repeatY(10)
+  			.modulateKaleid(noise())
+  			.scrollY(1,.05)
+  			.modulateScale(osc(2,.2))
+  			.modulateRotate(noise())
+	)
+	
+
+	
+	
+  
+  
+  
+  
+  .out()

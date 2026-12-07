@@ -1,0 +1,14 @@
+
+ 
+ //Ángel Jara
+osc(15,0.3,[0.5,1,1.5,2,2.5,3])
+  .mask(shape(4,0.4))
+.modulateScale(noise())
+.rotate(0.1,0.1)
+.modulate(o1)
+  .out(o1)
+
+src(o0)
+  .scale([1.05,0.99,1.01,0.97,1.2].smooth())
+.modulateScale(o0)
+  .layer(o1).out()

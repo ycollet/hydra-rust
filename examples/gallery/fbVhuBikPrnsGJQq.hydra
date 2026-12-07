@@ -1,0 +1,26 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+osc(10).color(0.3, -0.3, 0.1)
+.add(
+shape(3, 0.2, 0.001).rotate(0, 0.1)
+  .mult(
+  	shape(3, 0.2, 0.001).rotate(0, -0.2)
+	)
+	.mult(
+  		noise(100, 0.2).colorama(4)
+	)
+	.scale(() =>  2 + (Math.sin(time) * 0.1) * a.fft[3])
+	.sub(
+		shape(2, 0.06).rotate(0, 1.1).color(0, 10, 0)
+  			.add(
+             shape(2, 0.01).rotate(10, 1)
+             ).modulate(osc(10), 0.1)
+	)
+	)
+  .scale(1,1,()=>window.innerWidth/window.innerHeight)
+  .out()
+
+
+
+
+

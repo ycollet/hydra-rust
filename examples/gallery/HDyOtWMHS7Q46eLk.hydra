@@ -1,0 +1,5 @@
+// by Christian Schlensker
+osc(10, 0.1, 1).pixelate(50, 38.434).out(o0);
+s0.initCam() // initialize a webcam in source buffer s0
+src(s0).pixelate(500, 100).blend(o0).out(o1);
+render(o1);

@@ -1,0 +1,15 @@
+// 
+// 
+// OVRSL 2022
+osc(12.398, -0.645, 0.233)
+	.kaleid(1.82)
+	.mult(osc(voronoi ^ 2.706, 0.012, osc ^ 0.003)
+		.rotate(0.342))
+	.blend(o0, 0.612)
+	.kaleid(4.451)
+	.modulateScale(osc(0.463, src ^ 2.517), -0.023)
+	.scale(0.214, () => 4.642 + 0.019 * Math.sin(0.011 * time))
+	.kaleid(10.075)
+	.hue(0.895)
+	.shift(0.107)
+	.out(o0);

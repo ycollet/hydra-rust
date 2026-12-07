@@ -1,0 +1,4 @@
+
+ //liquid forms
+shape(1,0).rotate(()=> 1 + Math.sin(time*0.15)).modulate(noise()).kaleid(7).repeat(7).modulate(noise()).out()
+

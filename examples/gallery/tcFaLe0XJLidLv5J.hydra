@@ -1,0 +1,9 @@
+src(o0).modulateHue(src(o0).scale(1),1.5).layer(
+  osc(10,.2,[1,2].smooth()).mask(shape(4,.3,0))
+  .repeat([3,5,7],[3,5,7])
+  .scrollX(0,.25)
+.scrollY(0,.1)
+  .rotate(0,.4)
+  .hue([1.2,2])
+  .mult(osc(20,1,4))
+).out()

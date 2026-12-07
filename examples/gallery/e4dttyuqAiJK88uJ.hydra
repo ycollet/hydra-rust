@@ -1,0 +1,21 @@
+  osc(10,0.1, ({time}) => Math.sin(time/15) * 100
+)
+    .color(1,0,3)
+    .mult(osc(13,0.5,5)
+)
+.add(
+  noise(5, 0.5)
+     .color(1,2,0)
+)
+.add(
+  voronoi(9000000000000000,1,0.5) )
+.out(o0)
+
+
+
+
+
+
+
+
+

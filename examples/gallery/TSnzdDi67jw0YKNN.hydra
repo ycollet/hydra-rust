@@ -1,0 +1,110 @@
+// register WebMIDI
+navigator.requestMIDIAccess()
+    .then(onMIDISuccess, onMIDIFailure);
+function onMIDISuccess(midiAccess) {
+    console.log(midiAccess);
+    var inputs = midiAccess.inputs;
+    var outputs = midiAccess.outputs;
+    for (var input of midiAccess.inputs.values()){
+        input.onmidimessage = getMIDIMessage;
+    }
+}
+
+function onMIDIFailure() {
+    console.log('Could not access your MIDI devices.');
+}
+
+//create an array to hold our cc values and init to a normalized value
+var cc=Array(128).fill(0.5)
+getMIDIMessage = function(midiMessage) {
+    var arr = midiMessage.data
+    var index = arr[1]
+    console.log('cc#' + index + ' value:' + arr[2])    // uncomment to monitor incoming Midi
+    var val = (arr[2]+1)/128.0  // normalize CC values to 0.0 - 1.0
+    cc[index]=val
+    switch(index){
+      case 19:  onDrum0(val);  break;
+      case 23:  onDrum1(val);  break;
+      case 27:  onDrum2(val);  break;
+      case 31:  onDrum3(val);  break;
+      case 49:  onSynth0(val);  break;
+      case 53:  onSynth1(val);  break;
+      case 57:  onSynth2(val);  break;
+      case 61:  onSynth3(val);  break;
+    }
+}
+
+function remap( v,  min,  max)
+{
+    return min + (max - min) * v;
+}
+
+drum0 = 0
+drum1 = 0
+drum2 = 0
+drum3 = 0
+synth0 = 0
+synth1 = 0
+synth2 = 0
+synth3 = 0
+onDrum0 = function(val)
+{
+  drum0 = val;
+}
+onDrum1 = function(val)
+{
+  drum1 = val;
+}
+onDrum2 = function(val)
+{
+  drum2 = val;
+}
+onDrum3 = function(val)
+{
+  drum3 = val;
+}
+onSynth0 = function(val)
+{
+  synth0 = val;
+}
+onSynth1 = function(val)
+{
+  synth1 = val;
+}
+onSynth2 = function(val)
+{
+  synth2 = val;
+}
+onSynth3 = function(val)
+{
+  synth3 = val;
+}
+
+// posterize & remap
+function pr(val, div, min, max)
+{
+  return remap(Math.trunc(val * div)/div, min, max);
+}
+
+shape(()=>Math.trunc(remap(drum0, 2, 4)), ()=>pr(synth0, 8, .3, .5), .0)
+.rotate(Math.PI)
+.scrollY(()=>pr(drum4, 8, 0, .1))
+.modulateScale(osc(()=>16 + pr(synth2, 6, 0, .1),0).thresh(.025,0).rotate(), ()=>pr(drum1 + synth1, 16, .1, .5))
+.scrollX(()=>Math.trunc(synth0 * 6) / 6 * .8)
+.scrollY(()=> Math.trunc(drum1 * 8) / 8 * .5)
+.repeat(()=>Math.trunc(remap(drum1, 1, 3)),1)
+.rotate(()=>Math.trunc(drum0 * 4)/4 * Math.PI / 4)
+.scrollY(()=>pr(synth3, 8, -Math.PI/2, Math.PI/2))
+.scale(()=>pr(synth3, .6, .5, 1.2))
+.rotate(()=>Math.trunc(drum2 * 8)/8 * Math.PI * 2)
+.scale(()=>remap(Math.trunc(drum3 * 8)/8, .1, 1))
+.color(1,()=>.1 + drum1 * .5, ()=>pr(drum2, 6, .1, .8))
+.hue(()=>synth0 * .5 + synth1 * .7)
+.modulate(osc(60,.0).thresh(), ()=>Math.trunc(synth1*16)/16 * .5)
+.pixelate(()=>pr(synth2, 16, 48, 1024 * 4), ()=>pr(synth2, 16, 48, 1024 * 4))
+.colorama(()=>.95 + pr(synth2, 8, 0, 1) % .1)
+.hue(()=>pr(synth3, 16, 0, 1.5))
+//.kaleid(6)
+.out()
+
+render(o0)

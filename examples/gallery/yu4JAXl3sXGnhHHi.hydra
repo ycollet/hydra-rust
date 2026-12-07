@@ -1,0 +1,7 @@
+
+ 
+shape(13,0,1)
+  .modulatePixelate(osc(34))
+.modulateScale(osc(4,-0.5,0))
+.color(1,0,3)
+  .out()

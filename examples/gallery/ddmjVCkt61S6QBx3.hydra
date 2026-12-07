@@ -1,0 +1,4 @@
+
+
+src(o2).layer(osc(20,0,1).rotate(0.1).mult(osc(100,0,0).scrollX(0.01,0.01).thresh(0.95,0.01)).kaleid(3).luma(0.5,0.01)).modulateHue(src(o2).colorama(-0.3).thresh().mult(o2).hue(0.01).add(solid(0.5,0,1),0.5),4).saturate(1.03).hue(0.002).out(o2)
+src(o2).diff(src(o2).scrollX(0.001)).out()

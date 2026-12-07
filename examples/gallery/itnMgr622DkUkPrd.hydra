@@ -1,0 +1,80 @@
+
+ 
+ // // === CONTROLES RÁPIDOS ===
+BPM = 128                     // Cambia si tu tema va a otro tempo
+REACTIVIDAD = 1.0             // 0.6–1.4 según tu mezcla
+SAT_BOOST = 1.2               // Saturación global
+CONTRAST_BOOST = 1.1          // Contraste global
+KALEID_BASE = 4               // Simetría base (3–8 queda bien)
+SPEED = 1.0                   // Velocidad global (1.0 = normal)
+noiseSeed(3)
+// === AUDIO (FFT) ===
+a.setBins(6)                  // 6 bandas: 0=bajos ... 5=agudos
+a.setSmooth(0.85)             // Suavizado para evitar parpadeos
+// a.show()                   // Muestra medidores FFT si quieres
+// Helpers de ritmo
+const beatPhase = () => (time * BPM/60) % 1
+const beatSine  = () => Math.sin(beatPhase() * Math.PI*2)
+// Bandas (ajusta pesos si hace falta)
+const bass  = () => a.fft[0] * 1.2 * REACTIVIDAD
+const mids  = () => a.fft[2] * 1.0 * REACTIVIDAD
+const highs = () => a.fft[4] * 1.0 * REACTIVIDAD
+const energy = () => Math.min(1, bass()*0.9 + mids()*0.6 + highs()*0.5)
+// === ESCENA BREAKDOWN (suave/atmosférica) ===
+let breakdown =
+  gradient(0.25)
+  .hue( () => time*0.05 )
+  .posterize( () => 3 + highs()*8, 0.8 )
+  .modulate(
+    noise( () => 1.2 + mids()*2, () => 0.15 + beatSine()*0.04 )
+      .scale( () => 1.0 + bass()*0.2 ),
+    () => 0.07 + highs()*0.2
+  )
+  .kaleid( () => KALEID_BASE )
+  .rotate( () => 0.03*time + beatSine()*0.01 )
+  .brightness( () => -0.05 + energy()*0.08 )
+// === ESCENA DROP (geométrica/contundente) ===
+let dropCore =
+  osc(
+      () => 30 + bass()*90,           // pitch ligado al bombo
+      () => 0.05 + mids()*0.35,       // sync
+      0.8
+  )
+  .modulate(
+    voronoi( () => 3 + highs()*12, 1, () => 0.2 + mids()*0.8 )
+      .blend( noise( () => 2 + mids()*3 ), 0.35 ),
+    () => 0.15 + energy()*0.45
+  )
+  .kaleid( () => KALEID_BASE + Math.floor(highs()*4) )
+  .posterize( () => 4 + highs()*6 )
+  .saturate( () => SAT_BOOST + energy()*1.5 )
+  .contrast( () => CONTRAST_BOOST + energy()*0.6 )
+// Golpes/strobes (ligeros) al beat
+let strobe =
+  shape(3, () => 0.25 + bass()*0.25, 0.001)
+  .rotate( () => time*0.5 )
+  .luma( 0.4, 0.2 )
+  .modulateRotate( osc(3, 0.02, 1.2), () => highs()*0.5 )
+  .scale( () => 1.0 - bass()*0.06 )
+let drop =
+  dropCore
+  .blend(strobe, () => 0.25 + energy()*0.4)
+// === MEZCLA DINÁMICA BREAKDOWN↔DROP ===
+// Mezcla guiada por energía (cuando sube el tema, sube el drop)
+let mixAmount = () => Math.min(1, Math.max(0, energy()*1.25))
+// Cadena final + efectos globales
+breakdown
+  .blend(drop, mixAmount)
+  .scale( () => 1.0 - bass()*0.05 )                 // zoom con el bombo
+  .rotate( () => beatSine()*0.03 )                  // muy sutil con el beat
+  .pixelate( () => 80 + highs()*320, () => 60 + highs()*240 ) // textura en agudos
+  .saturate( () => 1.0 + energy()*0.4 )
+  .contrast( () => 1.0 + energy()*0.3 )
+  .colorama( () => 0.003 + time*0.02 )
+  .scale( 1, 1, () => SPEED )
+  .out(o0)
+// === TIPS RÁPIDOS ===
+// - Si no reacciona, sube REACTIVIDAD o baja a.setSmooth(0.75).
+// - Para visual más “hard”, sube KALEID_BASE y CONTRAST_BOOST.
+// - Para breakdown más largo, limita mixAmount:  .blend(drop, ()=> clamp(energy()*0.8)).
+// - En directo: mapea BPM y REACTIVIDAD a un MIDI/OSC (Hydra conn vía browser/bridge). some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

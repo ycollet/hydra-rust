@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+voronoi(2.1,0.9,1.1).mask(shape(9,0.01,0.9).repeat(5,1)).brightness(0.2).pixelate(50,25)
+ .colorama([0.005,0.33,0.66,1.0].fast(0.125)).saturate( ({time}) => Math.sin(time) * 10 )
+.hue(0.4)//.modulateScale(osc(4,-0.5,0).kaleid(50))
+.out(o0)
+

@@ -1,0 +1,2 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+noise(5).modulateRotate(o0,()=>(time/10)).colorama(3).posterize(20,2).saturate(1).sub(osc(15).kaleid(99).mask(shape(99,0,1).colorama(3)).luma()).rotate(()=>(time/-10)).out()

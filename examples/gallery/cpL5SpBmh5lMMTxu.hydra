@@ -1,0 +1,48 @@
+
+s3.initScreen()
+
+render()
+
+
+
+a.show()
+
+a.setScale(3)
+
+
+a.setSmooth(0)
+
+s0.initScreen() // supercollider
+
+
+render(o0)
+
+shape(100,0.05,1)	
+  .scrollX(()=>0.5-mouse.x/width)
+  .scrollY(()=>0.5-mouse.y/height)
+.out(o1)
+
+
+src(s3).out()
+
+s1.initScreen()// entire screen
+
+src(s0)
+  .scrollX(-0.1,0)
+  .scale(1.2)
+  .saturate(0)
+  .scrollY(0,0.1)
+//  .scrollX(()=>-mouse.x/width)
+//  .scrollY(()=>-mouse.y/height)
+  .modulate(
+//  	osc(10,0.1,1)
+//    noise(1)
+    src(o1), ()=>a.fft[3]*2*(1- mouse.y/height))
+  .add(src(o0).color(1,0.7,1).scale(()=>0.8 + 2*mouse.x/width), ()=>0.2 + 0.5*mouse.y/height)
+  .add(src(s1).scale(1.04),()=>(1-mouse.y/height)*1.5*a.fft[3]) 
+  .brightness(-0.4)
+//       .scale(()=>0.8 + 2*mouse.x/width),()=>a.fft[3])
+  .add(src(s1).scale(()=>1 + 0.3*(-0.5 + mouse.x/height )).modulate(noise(2),0.03).color(0.7,0.7,1),()=>mouse.y/height)
+//  .add(src(s3).scrollY(0.03).scale(1.1).modulate(osc(10,0.1),0.02).contrast(),0.5)
+  .out()
+

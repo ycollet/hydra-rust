@@ -1,0 +1,15 @@
+// the smaller the scale is, the bigger the output is
+//osc0
+a.setScale(2)
+osc().modulate(noise(1),()=>a.fft[0]).color(0,11,5).out(o0) //top left
+//osc1
+// select a window
+s1.initScreen()
+src(s1).colorama(0.5).out(o1)//bottom left
+//osc2
+// default
+s2.initCam()
+src(s2).color(1,0,0).out(o2) //top right
+//osc3
+osc(75, 0.6, 0.75).out(o3) //bottom right
+render() //this renders all the above outputs

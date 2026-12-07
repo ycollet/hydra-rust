@@ -1,0 +1,47 @@
+(async() => {
+    //nightmare
+s0.initCam()
+s1.initImage("https://3docean.img.customer.envatousercontent.com/files/306482862/Preview590.jpg?auto=compress%2Cformat&fit=crop&crop=top&w=590&h=590&s=2b127c9ff80f02b82575ca632b744e80")
+a.show()
+a.setBins(1)
+a.fft[1]
+a.setCutoff(1)
+//
+solid(0, 0, 0.2)
+.add(noise(100))
+.diff(src(s1).scale(0.45)
+       .add(voronoi(500, 0.3, 1))
+       .mask(shape(100)).scale(3)
+       .rotate( ({time}) => time%360, ({time}) => Math.sin(time*0.1)*.01 ).repeat(5)
+       .kaleid(10)
+      .rotate( ({time}) => time%360 * (0.1))
+  )
+.brightness(-0.5)
+//.invert()
+//.diff(noise(10, 0.1))
+  .layer(
+solid(5)
+	.layer(
+		solid(0, 0, 5)
+		.mask(shape(4)
+			.scale(0.7, 1, 2, 0.146, 0.5)))
+	.layer(
+		solid(0, 1, 0, 0)
+		.mask(shape(6)
+			.rotate(0.52)
+			.scale(.5, 1, 1, 0.5, .324))
+	)
+	.mask(shape(6, 0.1)
+		.rotate(0.52))
+	.scale(3)
+.rotate( ({time}) => time%360 * 0.5)
+.modulateRepeat(osc(10), 10, 5, 0.5, 0.5)
+.rotate( ({time}) => time%360 * (0.1))
+  .brightness(-0.8)
+  .hue(({time}) => Math.sin(time))
+)
+.brightness(({time}) => Math.sin(time))
+.luma( 0.6, 0.5 )
+	.out(o0)
+
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,14 @@
+
+
+
+s0.initCam()
+
+src(s0).repeat([2,1,2,1,2],[2,1,2,1,2]).diff(gradient().pixelate(2,2)).out(o0)
+
+
+render(o0)
+
+
+
+
+

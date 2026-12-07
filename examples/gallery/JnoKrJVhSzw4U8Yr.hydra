@@ -1,0 +1,18 @@
+// made by lole
+
+src(o1)
+	.brightness(-.00025)
+	//.hue()
+	.layer(
+		shape(2, .01, 0)
+  		.scrollY(-.2, 0.01)
+		.color([1, 0].smooth(), .2, .3)
+		.modulate(osc(24, -0.1)
+			.add(osc(12, 0.1))
+                 ,.2)
+		.luma(.1)	
+	)
+	.out(o1)
+
+src(o1)
+	.out()

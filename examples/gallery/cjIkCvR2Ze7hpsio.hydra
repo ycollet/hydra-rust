@@ -1,0 +1,8 @@
+// Genera patrones en blanco y negro con glitch
+osc(20, 0.1, 0.8)  // Onda oscilatoria como base
+  .modulate(noise(3), 0.2) // Añade distorsión tipo glitch
+  .diff(shape(4, 0.3).invert()) // Contrasta con formas geométricas
+  .mult(gradient(1).luma()) // Agrega un degradado en B/N
+  .invert()  // Invierte los colores para un efecto de alto contraste
+  .out()
+

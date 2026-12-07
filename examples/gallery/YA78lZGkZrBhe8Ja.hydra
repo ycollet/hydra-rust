@@ -1,0 +1,12 @@
+// 2021.01.18
+// @ChiakiUehira
+
+shape(3)
+  .color(0.4)
+  .mask(voronoi())
+  .scale(() => Math.tan(time))
+  .repeat(20,20)
+  .rotate(() => Math.tan(time))
+  .out()
+
+render(o0)

@@ -1,0 +1,8 @@
+
+
+
+
+// Shihpin Lin         Taipei City   May 12, 2020
+
+gradient(2).modulateRepeat(noise(0.1,2),10,10).kaleid(5).mult(voronoi(),2.02).rotate(({time})=>time%60)
+  .scale( (({time}) => Math.sin(time/6))).out()

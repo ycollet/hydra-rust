@@ -1,0 +1,7 @@
+// giacomo's audio test
+osc(10, 0)
+	.color(2, 2, -5.73 * a.fft[0])
+	.rotate(0.709, 1.849)
+	.pixelate(2, 26.17)
+	.modulate(noise(3.375), () => a.fft[0] + 1.714 * Math.sin(0.001))
+	.out();

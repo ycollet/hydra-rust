@@ -1,0 +1,17 @@
+
+                                                //A SATURNO SE LE ESCAPÓ SU ÓRBITA//
+//instragram.com/sensafona
+//SENSAFONA //XIM
+osc(1,2,9)
+.add((shape(22,0.03)
+  .repeatX([8,8,8],0.3).repeatY([8,7,8],0.9))
+  .repeat(9,9).rotate(5,0.9).color(5)).luma(0.9)
+  .add(shape(9999,0.7)
+    .scrollX(0,Math.sin(time)*0.5)
+    .scrollY(0.1,0.1).colorama(-1,.9).scale(5,3)
+     .add(shape(99,0.3).colorama([1,0])
+    .repeatX(2,0.6).rotate(0,3).color(1,0,9)
+     .add(noise(0.1,2).color(1,0,9))))
+.add(shape(9,0.009)
+  .scrollX(9,0.5).scrollY(9,0.06).repeat(.4,5))
+.out()

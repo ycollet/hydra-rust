@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initImage("https://barteraolarp.sfo3.digitaloceanspaces.com/IMAGE%202023-09-25%2009:52:32.jpg")
+
+shape(4, (0.01, .1),1.4)
+.mult(src(s0).modulate(osc(5,.2,3)))
+.color(1,2,4)
+.saturate(.4)
+.luma(.02,1.05, (1, ()=> Math.sin(time)))
+.scale(0.65, ()=> Math.sin(time*.3)+.1)
+.diff(src(o0).modulate(noise(.3)))
+.out(o0)// o1
+

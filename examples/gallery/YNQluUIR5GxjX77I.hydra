@@ -1,0 +1,4 @@
+solid(.1,.3,.8).brightness(.5)
+.add(osc(15,.3,2).modulate(noise(2)).modulate(noise(999)).kaleid(4).diff(o0))
+.mask(shape(99).scale([1.8,.4,1,.6])).rotate().scrollY(0,.4).scrollX(0,.3).diff(o0)
+  .out(o0)

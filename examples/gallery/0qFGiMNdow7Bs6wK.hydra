@@ -1,0 +1,8 @@
+osc(20,1,0.5).kaleid(2).color(0.3,0.6,0.9).colorama(-1.1)
+  .modulateScale(noise(2,1),0.6).invert().luma(0.3)
+  .modulateScale(noise(10,1),.2).blend(o0,0.9)
+  .modulateScale(o0,0.05).add(o0,0.02).contrast(1.08).modulateScale(o0,-0.04).saturate(1.03).hue(0.01).blend(o0,0.1).contrast(1.001)
+  .modulateScale(o0,-0.001).rotate(0.001).saturate(1.001).out()
+
+src(o0).color(0.8,0.9,1.4).contrast(1.1).posterize(2,1.4).invert().diff(o0).hue(-0.4).out(o1)
+render(o1)

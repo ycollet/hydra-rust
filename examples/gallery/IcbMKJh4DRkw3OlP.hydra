@@ -1,0 +1,52 @@
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+// for steps: check instructions at the bottom
+// and you can try experimenting on your own, changing values and activationg/deactivating lines of code
+
+// to check the meaning of the commands: https://hydra.ojack.xyz/api/
+// to activate code line - delete "//". To deactivate - add "//" at the beginning of the line 
+// to run the code: shift+ Control + Enter (or "Play" button in the right upper corner)
+// to hide/unhide code Shift+Control+H
+
+// loadScript - taken from Hydra Libraries (puzzle icon in the upper right corner):
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-cond.js")
+
+
+s0.initVideo("https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExdGhhaGRhYjNsa252a2Rud3VpcDl2Ym42OHBuc2FvY2RkbmhnaWhvdSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/kjEu4fOmN8G7GfN6wq/giphy.mp4")
+
+speed=1
+
+
+
+src(s0)
+
+.diff(solid(0,1,0)).mult(gradient()) // adds the red-green color
+
+.ifeven(src(s0).modulateScale(osc(10,2)).repeat().kaleid([4,2,0.5].fast(2)), // alternate branch, only when condidition is met
+         () => time*5) // change value for time* here to fit the beat // make smaller in contrast to 2nd evenif
+
+//.ifeven(src(s0).repeat([6,2].smooth(.9).fast(2)).kaleid([3,4,2].smooth(.2)), // alternate branch, only when condidition is met
+//        () => time*9) // change time here to fit the beat / can make faster for craziness
+
+.contrast(1.1)
+
+//.invert([0,1].fast(20)) // strobe
+
+//.invert()// nice
+
+ // .modulateScrollX(osc(10),0.5,0) // for dynamic
+
+	.out(o0)
+
+render(o0) 
+
+// when you started - change value in time* in .ifeven() to fit beat there
+// activate/deactivate .diff() - to have color or not
+// then activate modulateScroll() for a while
+// then deactive modulateScroll() and activate second evenif (2 lines) - good with .diff() activated
+// then play with time - make faster on drops + strobe activate (invert())
+
+
+
+

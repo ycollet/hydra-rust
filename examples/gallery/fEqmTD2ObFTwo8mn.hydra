@@ -1,0 +1,11 @@
+ // Tigaler//
+voronoi(11,.15,0.9)
+.color(5,0,4)
+.shift(.5)
+.kaleid(48)
+.scroll(.01)
+.scale(3)
+.stc(8,2,4)
+.luma(.01)
+.rotate(.8)
+	.out()

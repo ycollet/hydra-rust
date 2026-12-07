@@ -1,0 +1,5 @@
+// portin do grau
+
+s0.initCam()
+src(s0).rotate(0.2, 0.4).repeat(3, 3).kaleid().color(1, 0, -1).out()
+

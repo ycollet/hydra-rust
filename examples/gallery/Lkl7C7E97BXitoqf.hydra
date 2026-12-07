@@ -1,0 +1,45 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// krab borg
+// by Andrew Aquino
+// https://aqandrew.com
+
+myCanvas = document.createElement('canvas')
+ctx = myCanvas.getContext('2d')
+ctx.font = "30px Arial"
+ctx.fillText("🦀 🤖", 116, 85)
+
+s0.init({ src: myCanvas, dynamic: false })
+
+radius = .00001
+n = noise(1)
+
+src(s0)
+  .scroll(0,0,()=>Math.cos(time)*radius,()=>Math.sin(time)*radius)
+  .modulate(n)
+  .modulateRotate(n)
+  .modulateScale(n)
+  .out(o1)
+
+a.show()
+a.setSmooth(0.8)
+
+osc(10,()=>-.08+a.fft[3]*.1)
+  .kaleid(100)
+  .out(o2)
+
+src(s0)
+  .scale(6)
+  .saturate(.7)
+  .brightness(-.3)
+  .modulate(o2)
+  .repeat(2,2)
+  .rotate(()=>time/6)
+  .kaleid(5)
+  .repeat(2,2)
+  .rotate(()=>time/-16)
+  .modulateRepeat(n)
+  .modulateScale(voronoi(.5))
+  .layer(o1)
+  .out()
+
+render(o0)

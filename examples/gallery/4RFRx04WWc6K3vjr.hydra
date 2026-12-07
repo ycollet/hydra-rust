@@ -1,0 +1,14 @@
+
+ // Disco Lights
+// Ilana 
+
+osc(14,6,3)
+  .kaleid()
+  .mask(shape(7,0.3,8))
+  .modulateRotate(shape(1,0.5,1))
+  .modulateRotate(shape(1,0.1,0.9))
+  .modulateRotate(shape(8,0.1,0.7))
+  .scale(0.6)
+  .add(shape(4,0.2,1).color(0.1,4,7,0.6))
+  .rotate(()=>time)
+  .out()

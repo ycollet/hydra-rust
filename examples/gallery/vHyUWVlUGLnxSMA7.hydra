@@ -1,0 +1,14 @@
+
+ 
+ // you some lame ass hoes for real. murder your mom for some jordans. kill jay-z. "getting yelled at by a transphobic guy the whole way into dc and he’s apparently live-streaming me 🙏👍"-saoirsegowan
+
+s0.initCam();
+src(s0)
+.repeat(30,5)
+.saturate(9,3)
+.rotate (2,2.0)
+.modulateScale(osc(100,-5.3),66)
+ .out(o2)
+render(o2)
+
+

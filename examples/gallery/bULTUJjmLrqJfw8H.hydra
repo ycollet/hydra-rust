@@ -1,0 +1,68 @@
+let pi = Math.PI;
+let t = (x,y,fmodmax,fmodmin)=>(()=>{
+  if (typeof(x) === 'undefined') x = 1;
+  if (!y) y = 0;
+  if (!fmodmin) fmodmin = 0;
+  if (!fmodmax) fmodmax = 0;
+  if (fmodmax < fmodmin) {
+    let t = fmodmax;
+    fmodmax = fmodmin;
+    fmodmin = t;
+  }
+  let r = time*x + y;
+  if (fmodmax > fmodmin && r > fmodmax) {
+    while(r>fmodmax) r -= (fmodmax-fmodmin);
+  }
+  return r;
+});
+let s = (x,off,min,max)=>(()=>{
+  if (typeof(x) === 'undefined') x = 1;
+  if (!off) off = 0;
+  if (!min) min = 0;
+  if (!max) max = 0;
+  if (max < min) {
+	let t = max;
+    let max = min;
+    let min = t;
+  }
+  let r = Math.sin(time*x+off);
+  if (max != min) {
+    r = (r + 1) / 2;
+    r = min + r * (max - min)
+  }
+  return r;
+});
+
+//osc().rotate(t(.1)).add(o1).out();
+//osc().rotate(t(.1, Math.PI/2)).out(o1);
+
+//osc().rotate(t(1,-pi/4,pi/4)).out();
+//osc().rotate(t(1,0)).out();
+
+//osc(s(.01,0,100,200),.02,10).brightness(s(.1,0,-1,1)).rotate(s(.1,100,-pi,pi)).diff(o2).out();
+//osc(200,.2,10).brightness(s(.1,10,-1,1)).rotate(s(.1,30,-pi,pi)).out(o2);
+//osc(100,.6,2).rotate(s(1,-pi/4,pi/4)).out();
+
+noise(100,1).out(o2);
+gradient(1).mult(o2).out(o1);
+osc(200, 0, 0).brightness(-.48).contrast(1000).rotate(t(0.14)).mult(o1).out(o3);
+osc(200, 0, 0).brightness(-.48).contrast(1000).rotate(t(0.1,pi/2)).mult(o3).out();
+//osc(60, 0, 0).brightness(-.499).contrast(1000).rotate(t(.1)).mult(o1).out();
+//osc(s(1,0,1,80), 0, 0).contrast(1000).rotate(t(1,pi/2)).out(o2);
+
+//osc().out(o1);
+//osc(1000,.0001).brightness(.5).contrast(1000).out();
+
+
+
+
+
+
+
+
+
+
+
+
+
+

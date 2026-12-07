@@ -1,0 +1,91 @@
+// ==========================================
+// CORPOS EM MOVIMENTO NA ERA DIGITAL
+// Arte Generativa para HYDRA
+// Tema:
+// dança, identidade e redes sociais
+// ==========================================
+
+// velocidade global
+speed = 0.7
+
+// ------------------------------------------
+// CAMADA 1 — FLUXO DIGITAL
+// ------------------------------------------
+
+osc(12, 0.03, 1.2)
+  .kaleid(6)
+  .rotate(() => time * 0.08)
+  .color(0.2, 0.6, 1)
+  .modulate(
+    noise(3, 0.2),
+    0.25
+  )
+  .out(o0)
+
+
+// ------------------------------------------
+// CAMADA 2 — ALGORITMO / REDES SOCIAIS
+// ------------------------------------------
+
+shape(4, 0.35, 0.001)
+  .repeat(5,3)
+  .scrollX(() => Math.sin(time * 0.3) * 0.2)
+  .scrollY(() => Math.cos(time * 0.2) * 0.15)
+  .rotate(() => time * 0.05)
+  .color(1, 0, 0.7)
+  .blend(o0,0.5)
+  .modulate(o0,0.15)
+  .out(o1)
+
+
+// ------------------------------------------
+// CAMADA 3 — MOVIMENTO CORPORAL
+// ------------------------------------------
+
+osc(30, 0.01, 0.8)
+  .modulateRotate(
+    noise(2),
+    0.2
+  )
+  .pixelate(120,80)
+  .brightness(0.08)
+  .contrast(1.4)
+  .color(0,1,1)
+  .blend(o1,0.35)
+  .out(o2)
+
+
+// ------------------------------------------
+// CAMADA 4 — GLITCH DIGITAL
+// ------------------------------------------
+
+src(o2)
+  .scale(() =>
+    1 + Math.sin(time * 0.6) * 0.03
+  )
+  .modulate(
+    voronoi(8,1,2),
+    0.04
+  )
+  .add(
+    noise(20,0.03)
+      .color(1,0,1),
+    0.08
+  )
+  .rotate(() =>
+    Math.sin(time * 0.2) * 0.02
+  )
+  .out(o3)
+// ------------------------------------------
+// CAMADA FINAL
+// ------------------------------------------
+
+src(o3)
+  .blend(src(o0),0.2)
+  .saturate(1.5)
+  .contrast(1.2)
+  .out(o4)
+
+
+// render final
+render(o4)

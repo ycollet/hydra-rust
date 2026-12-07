@@ -1,0 +1,9 @@
+s0.initCam()
+s1.initScreen()
+
+
+a.setScale(2)
+a.show()
+
+src(s0).modulate(s1,()=>a.fft[1]*1)
+	.out()

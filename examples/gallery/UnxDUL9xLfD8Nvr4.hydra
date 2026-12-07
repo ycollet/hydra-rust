@@ -1,0 +1,1 @@
+osc(50,.5,10).kaleid().color(.6).hue().out()

@@ -1,0 +1,23 @@
+p = new P5()
+p.draw=()=>{
+p.clear();  
+p.noStroke()
+p.fill(255)
+if(p.keyIsPressed && p.key===')'){
+p.rect(p.width/2,p.height/2,100,100) 
+}else{  
+p.ellipse(p.width/2,p.height/2,100,100)}
+if(p.keyIsPressed){
+p.textSize(100)
+p.fill(255)  
+p.text('podria haber un texto',p.random(p.width),p.random(p.height))
+}
+}
+p.hide();
+p.mousePressed= ()=>{
+p.clear()
+}
+s0.init({src:p.canvas})
+         
+src(o0).scrollY(-0.001).blend(solid(),0.05).layer(src(s0).mult(osc(50,0.1,()=>a.fft[0]*10))).out() 
+

@@ -1,0 +1,14 @@
+//I made some changes to work below
+//@literalmeaning1 twitter
+
+// 3.0
+// by ΔNDR0M3DΔ
+// https://www.instagram.com/androm3_da/
+
+
+noise(30,0.3,3).thresh(0.3,0.03)
+gradient([0.3,0.3,3]).diff(o0).blend(o1).out(o3)
+voronoi(1,3,60).rotate(3,0.3,0).modulateScale(o2,0.3).color(-3,3,0).brightness(1).out(o0)
+shape(10,0.3,1).rotate(({time})=>Math.sin(time)*1).out(o2)
+
+render(o3)

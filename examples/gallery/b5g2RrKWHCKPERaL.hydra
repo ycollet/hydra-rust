@@ -1,0 +1,30 @@
+s0.initCam();
+src(s0)
+	.repeat(110.182, 7.38, 33.307, 29.25)
+	.hue(hue = 4)
+	.posterize(bins = 1.223, gamma = 0.656)
+	.pixelate(pixelX = 1768.41, pixelY = 2294.029)
+	.kaleid(nSides = 193.982)
+	.out(o0);
+osc(9.577, 1, 1)
+	.rotate(10)
+	.repeat(5.963, 3.018)
+	.posterize(1.255, 1.227)
+	.modulate(noise(scale = 7.553, offset = 2))
+	.out(o1);
+shape(10)
+	.scroll(() => -mouse.x / width, () => -mouse.y / height)
+	.pixelate(pixelX = 10, pixelY = 10)
+	.repeat(10, 10, 1.5, 10)
+	.posterize(10, 9)
+	.out(o2);
+s0.initCam();
+src(s0)
+	.layer(osc(4, 0.5, 2)
+		.mask(shape(3, 0.1, 0.1)))
+	.rotate(20)
+	.modulate(noise(10), 0.1)
+	.blend(shape(4), 0.018)
+	.posterize(bins = 10, gamma = 0.476)
+	.out(o3);
+render();

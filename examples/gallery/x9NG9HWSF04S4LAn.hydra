@@ -1,0 +1,24 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Luster
+//Hirotoshi Uchida
+function tempo(input) {
+	luster = (fs) => src(o0)
+		.hue(() => Math.sin(time / 10), () => Math.cos(time / 10), () => Math.tan(time / 10))
+		.saturate(1)
+		.brightness(-.1)
+		.modulateScale(src(o0)
+			.thresh("st.y", "st.x")
+			.shift("st.x-st.y", "st.y-st.x"))
+		.layer(osc(60, 1 / 8, 300)
+			.luma("st.x", "st.y")
+			.mask(shape(4, 0, 1)))
+		.scale(fs)
+		.blend(o0);
+	if (input === "on") {
+		return luster(1);
+	} else if (input === "off") {
+		return luster(-1);
+	}
+}
+tempo("off")
+	.out();

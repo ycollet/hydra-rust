@@ -1,0 +1,13 @@
+s0.initImage("https://i.postimg.cc/3N201qvs/Infantil.png")
+s1.initImage("https://i.postimg.cc/DyS9MKjN/Primaria.png")
+s2.initImage("https://i.postimg.cc/Zqf8vX89/Graduacio.png")
+
+src(s0)
+  .blend(src(s1), () => (Math.sin(time * 0.4) + 1) / 2)
+  .blend(src(s2), () => (Math.sin(time * 0.25) + 1) / 2)
+  .scale(() => 1 + Math.sin(time * 0.6) * 0.15)
+  .repeat(2, 2)
+  .kaleid(6)
+  .rotate(0, 0.03)
+  .colorama(0.01)
+  .out()

@@ -1,0 +1,10 @@
+
+
+
+osc(23,0.2, 0.8)
+  .color(10.2, 3.1,68.3).blend(o0,0.5)
+  
+  //.posterize(20, 5)
+  .mult(noise(3,0.3).thresh(0.1,0.2).rotate(1, -0.2))
+  .modulateRotate(osc(42, 0.1).pixelate(150,150).blend(o0,0.4), () => 0.2 +0.1 * 0.2)
+  .out(o0)

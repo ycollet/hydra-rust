@@ -1,0 +1,5 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// default
+s0.initImage("https://images.app.goo.g|/pDHeTkJKEFuKrjXF7").color(1).osc(30).out()

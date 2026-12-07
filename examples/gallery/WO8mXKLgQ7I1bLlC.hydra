@@ -1,0 +1,8 @@
+osc(10, 0.05, 0.5)
+  .modulate(noise(2, 0.1), 0.2)
+  .color(0.1, 0.1, 0.2) // Blu profondo, quasi nero
+  .brightness(-0.2)
+  .out()
+
+
+

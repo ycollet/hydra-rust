@@ -1,0 +1,13 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(8,-0.5, 1).color(-0.9, -1.2, -2.2).brightness(0.3).blend(o0).rotate(-0.5, -0.5).modulate(shape(2).rotate(0.5, 0.5).scale().repeatX(1, 2).repeatY(2, 2)).out(o0)
+
+
+gradient().add(solid(0,0.24,0.98)).scroll(0.1,0.75).pixelate(5,8)
+	.modulate(osc(20)
+	 .modulate(noise(2)),0.5).out(o1)
+
+voronoi(4,0.8,0.5).pixelate(80,1).color(0.2,0.6,5).brightness(0.2).contrast(1.2).rotate().modulate(noise(4), () => 1 * Math.sin(0.01* time)).out(o2)
+
+render()

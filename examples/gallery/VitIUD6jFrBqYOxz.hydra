@@ -1,0 +1,17 @@
+let sig = (x)=>1/(1+Math.exp(-x*10));
+let cs = (x)=>Math.cos(x);
+let pi = Math.PI;
+let sh = shape(100,_=>sig(cs(time/2))*0.5+0.5);
+
+sh  
+    .diff(src(o0).repeat(1,3))
+    .modulate(osc(2,.1))
+    .modulate(shape(4).rotate(0,2).repeat(10,10).scrollX(0,-1/10).scrollY(0,1/10))
+    .luma(.5)
+    .blend(solid(),.4)
+    .modulate(shape(4))
+    .modulate(noise(2).colorama())
+    .modulate(o0)
+    .rotate(0,.1)
+	//.mask(osc().blend(osc().rotate(pi/2)))
+	.out(o0)

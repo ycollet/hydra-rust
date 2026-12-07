@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Flor de Fuego
+//https://flordefuego.github.io/
+//glitch edit by elsa flohr
+osc(300,30.01,1)
+.mult(osc(20,-0.1,1).modulate(noise(35,1)).rotate(0.7))
+.posterize([33,10,2].fast(-0.5).smooth(19))
+.modulateRotate(o0,()=>mouse.x*0.009)
+.out()

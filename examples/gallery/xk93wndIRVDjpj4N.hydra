@@ -1,0 +1,23 @@
+
+ 
+ // @lalindrac
+
+
+s0.initCam()
+
+
+voronoi(10,1,0.1)
+.scrollX(0.01, ({time}) => Math.sin(time*0.001)*0.005 )
+.mask(shape(3,2))
+.modulate(s0,1)
+.contrast(5)
+.colorama(0.45)
+.modulate(noise(1,0.25))
+
+.diff(shape(4,0.5,0.01))
+
+
+
+
+
+.out(o0)

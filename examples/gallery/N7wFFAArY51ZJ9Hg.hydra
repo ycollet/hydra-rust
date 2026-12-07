@@ -1,0 +1,55 @@
+// ¡EY! aca podés escribir... probá escribir algo en el comment de aca abajo
+// 
+//
+//
+
+//Paco Álvarez Lojo
+// @pacoelayudante en muchos lados
+// (esta es la ultima version y anda bien te juro)
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+if (typeof p5 != "undefined") p5.remove();
+p5 = new P5();
+p5.textFont();
+p5.fill(255);
+p5.noStroke();
+p5.textSize(100);
+
+s0.init({src:p5.canvas})
+src(s0)
+  .add(src(o0).rotate(0.008).scale(0.985).color(0.93,0.9,0.96))
+  .out(o0)
+canchereadas = [];
+
+function* queCanchero(letra,posx,posy) {
+  for (let repeticiones=0; repeticiones<30; repeticiones++) {
+  	p5.text(letra+"",posx,posy);
+    yield true;
+  }
+}
+
+p5.draw = ()=>{
+  p5.clear();
+  for (let repeticiones=0; repeticiones<6; repeticiones++) {
+    if (p5.random(100)<100) {
+      let tam = p5.random(3,10);
+      p5.ellipse(p5.random(35,p5.width-70),p5.random(35,p5.height-70),tam,tam);
+    }
+  }
+  
+  canchereadas = canchereadas.filter(canch=>!canch.next().done);
+}
+
+p5.keyPressed = ()=>{
+  canchereadas.push(queCanchero(p5.key+"",p5.random(35,p5.width-70),p5.random(35,p5.height-70)));  
+}
+
+p5.hide()
+
+
+
+
+
+
+

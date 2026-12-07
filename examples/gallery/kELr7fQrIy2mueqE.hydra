@@ -1,0 +1,19 @@
+s0.initCam();
+src(s0)
+	.out();
+src(o0)
+	.modulate(o0, -0.001)
+	.layer(src(s0)
+		.repeat(1,1)
+		.invert(4)
+		.luma(-0.019)
+		.invert()
+		.color(1.2, 0.004, -1.056))
+	.hue(0.01)
+	.out();
+// .scrollX(0.001)
+// .scale(1.01)
+// .mult(osc(10, -.01, 0.8))
+// .Luma(0.2)
+a.setCutoff(8);
+a.show();

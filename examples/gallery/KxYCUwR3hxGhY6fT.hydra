@@ -1,0 +1,10 @@
+shape(5.18)
+	.add(osc(1.671, 0.35, 1.405), 1.5)
+	.add(o1, () => Math.sin(time / 4.449) * 0.885 + 0.1)
+	.scale(() => Math.sin(time / 6.083))
+	.rotate(0.391, -0.092)
+	.out(o1);
+// .repeat(5)
+src(o1)
+	.rotate(0.59, 0.1)
+	.out();

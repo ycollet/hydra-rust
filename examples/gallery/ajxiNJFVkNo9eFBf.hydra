@@ -1,0 +1,26 @@
+src(o0)
+
+.layer(
+	gradient(0)
+  	.hue([.4,.6].smooth(0.1))
+  	.rotate(1,1)
+  	.luma(0.6,0.9)
+)
+
+.layer(
+	osc(60,0.01)
+	.pixelate()
+	.kaleid(10)
+	.luma(.8)
+  	.brightness(-1)
+
+
+  .mask(
+ 	src(o0)
+  	.hue([0.1,0.4].smooth())
+  	.contrast()
+  	.rotate(1,1)
+  )
+  
+)
+.out(o0)

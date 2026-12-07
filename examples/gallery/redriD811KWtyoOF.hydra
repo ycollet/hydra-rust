@@ -1,0 +1,2 @@
+//@HirotoshiUchida
+shape(360).mult(osc(15,1/12,300).luma().kaleid(360)).blend(src(o0).scale(.99).scroll(()=>Math.sin(time/10),()=>Math.cos(time/10)).rotate(.1,.1)).scale(5/6).sub(voronoi(2,1,2).luma().modulate(noise(10).thresh())).out()

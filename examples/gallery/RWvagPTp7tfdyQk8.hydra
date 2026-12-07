@@ -1,0 +1,14 @@
+s0.initCam(0)
+
+src(s0)
+
+.modulateScrollY(o0,()=>a.fft[0]*2)
+.posterize(2)
+.invert(1)
+.colorama(3)
+.diff(2)
+.modulateRotate(o0)
+.modulate(o0,0.5)
+.blend(o0,0.9)
+.scale(2)
+.out()

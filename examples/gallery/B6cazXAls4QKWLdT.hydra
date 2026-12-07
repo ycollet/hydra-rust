@@ -1,0 +1,5 @@
+
+s0.initCam(s0)
+
+
+src(s0).color(-5,1,0).modulatePixelate(noise(11).pixelate(9,9),3000,12).out(0)

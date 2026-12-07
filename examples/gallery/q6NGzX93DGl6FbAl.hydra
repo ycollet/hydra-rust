@@ -1,0 +1,8 @@
+visual_1 = () => osc(0.5,0.2,0.2).diff(voronoi(10,0.3,1.5))
+visual_2 = () =>noise(0.5,0.5).mult(gradient([0.1,0.5,0.5]))
+visual_1().out(o0)
+visual_2().out(o1)
+
+
+
+render()

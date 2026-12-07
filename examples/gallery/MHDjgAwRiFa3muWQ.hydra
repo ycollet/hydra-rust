@@ -1,0 +1,12 @@
+//LaDansée
+//frosbs
+//instagram.com/fr.oba
+noise(15)
+ .color([1,0,0,1,0])
+  .colorama(1)
+  .posterize(10)
+  .kaleid(50)
+  .modulateScale(
+      noise(30.5, 2))  
+  .out();
+

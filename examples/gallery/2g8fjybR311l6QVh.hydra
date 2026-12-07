@@ -1,0 +1,25 @@
+
+// e_e / / eerieear @ sebzabs
+osc1= ()=>
+osc(100,0.005).modulateScale(gradient(8,0.5),2,1.5).rotate(1.57).luma(0.9).kaleid(300)
+// voronoi(15,0.02)
+//
+osc1()
+// 	.modulate(solid().diff(o0),0.2)
+	.pixelate(1,100)
+//   	.mult(osc1().rotate(1.57).repeat(4,0.15).modulateRotate(noise(10)),0.5)
+	.modulate(noise(0.25,0.05),[0.25,0.5,0.25].fast(0.05).smooth(0.9))
+	.diff(osc1().thresh(0.95).rotate(0.57,0.05))	
+	.modulateScale(noise(-0.18,0.05),0.25)
+// 	.modulateScrollY(noise(-0.8,0.05),0.5)
+// 	.modulateRotate(noise(-1),0.005)
+  	.scale(0.25)
+// 	.modulateScale(o0, 100.95)
+	.modulateScale(o0, 0.125)
+	.posterize(4,2)
+	.thresh(0.97)
+	.scrollY(1.75)
+	.luma(0.91)
+// 	.modulateKaleid(voronoi(1))
+// 	.mult(solid(),0.2)
+  .out()

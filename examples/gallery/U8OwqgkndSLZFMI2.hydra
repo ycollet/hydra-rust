@@ -1,0 +1,18 @@
+
+ 
+ shape(2,.00001)
+.modulatePixelate(osc(99,9))
+.repeat(3,9)
+
+.repeat(3,7)
+.repeat(3,7)
+.repeat(4,7)
+.repeat(1,7)
+.scrollY(8,.09)
+
+
+.scrollY(8,.009)
+.modulatePixelate(shape(999,0.3,0.5),1.57).diff(o1).modulate(o1, () => mouse.x * 0.0003)
+
+.out(o1)
+render(o1)

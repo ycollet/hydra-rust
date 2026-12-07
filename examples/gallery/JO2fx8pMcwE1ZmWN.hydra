@@ -1,0 +1,74 @@
+// Sfere ampie e abbaglianti tipo flash fotografico, ferme in (cx, cy), ben rotonde
+setFunction({
+  name: 'flashSfera',
+  type: 'src',
+  inputs: [
+    { name: 'cx', type: 'float', default: 0.5 },
+    { name: 'cy', type: 'float', default: 0.5 },
+    { name: 'raggio', type: 'float', default: 0.50 },
+    { name: 'potenza', type: 'float', default: 0.0 }
+  ],
+  glsl: `
+    vec2 aspect = vec2(resolution.x / max(resolution.y, 1.0), 1.0);
+    vec2 p = (_st - vec2(cx, cy)) * aspect;
+    float d = length(p);
+    float t = clamp(1.0 - (d / max(raggio, 0.0001)), 0.0, 1.0);
+    // Nucleo pieno/abbagliante e bordo esterno ampio e sfumato
+    float alone = pow(t, 2.2) * potenza;
+    return vec4(vec3(alone), 1.0);
+  `
+})
+
+const hash = (n) => {
+  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453123
+  return x - Math.floor(x)
+}
+
+// Ogni lampo fissa coordinate (x, y) e raggio grande all'attivazione:
+// attacco immediato accecante e dissolvenza graduale verso il nero
+const creaFlashAccecante = (durata, probabilita, raggioMin, raggioMax, forzaMax, seed) => {
+  let ultimoIndice = -999999
+  let x = 0.5
+  let y = 0.5
+  let raggioCorrente = raggioMin
+  let attivo = false
+
+  const valutaPotenza = () => {
+    const totale = time / durata
+    const idx = Math.floor(totale) + seed
+    const fase = totale - Math.floor(totale)
+
+    if (idx !== ultimoIndice) {
+      ultimoIndice = idx
+      attivo = hash(idx * 7 + 1) < probabilita
+      if (attivo) {
+        x = 0.12 + hash(idx * 7 + 2) * 0.76
+        y = 0.12 + hash(idx * 7 + 3) * 0.76
+        raggioCorrente = raggioMin + hash(idx * 7 + 4) * (raggioMax - raggioMin)
+      }
+    }
+
+    if (!attivo) return 0.0
+
+    // Picco accecante iniziale (fase bassa) e dissolvenza graduale in uscita
+    const fadeOut = Math.pow(Math.max(0.0, 1.0 - fase), 1.65)
+    return forzaMax * fadeOut
+  }
+
+  return flashSfera(
+    () => (valutaPotenza(), x),
+    () => (valutaPotenza(), y),
+    () => (valutaPotenza(), raggioCorrente),
+    valutaPotenza
+  )
+}
+
+// Sfere grandi e abbaglianti, rapide e frequenti su sfondo nero
+creaFlashAccecante(0.30, 0.78, 0.35, 0.72, 1.65, 11)
+  .add(creaFlashAccecante(0.24, 0.75, 0.40, 0.80, 1.55, 29), 1)
+  .add(creaFlashAccecante(0.35, 0.72, 0.32, 0.65, 1.60, 47), 1)
+  .add(creaFlashAccecante(0.21, 0.80, 0.38, 0.75, 1.50, 73), 1)
+  .color(1.08, 1.10, 1.16)
+  .out(o0)
+
+render(o0)

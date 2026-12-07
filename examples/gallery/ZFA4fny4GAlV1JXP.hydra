@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-screen.js")
+
+osc(80, 0.1, 0.8) // Cambia el 20 por 80 y presiona Ctrl+Shift+Enter
+  .color(1, 0.5, 1.2)
+  .rotate(0.2)
+  .out()
+

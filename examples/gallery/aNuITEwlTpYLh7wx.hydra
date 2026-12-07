@@ -1,0 +1,11 @@
+// @mandarinagalactica
+
+noise(10,0.1)
+.thresh(0.8,0.1)
+.rotate( ({time}) => time%160, ({time}) => Math.sin(time*0.1)*0.01 )
+ .modulateKaleid(osc(11,0.5,0),10)
+  .scale(1,0.3)
+  .modulate(noise(1,1,9))
+  .mult(solid(1,6,2))
+.out(o0)
+

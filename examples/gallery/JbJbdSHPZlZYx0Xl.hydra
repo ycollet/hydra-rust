@@ -1,0 +1,14 @@
+//color exploration 1.1
+//@estepar_ia
+//www.instagram.com/border.sollie
+
+osc(5, 0.5, 15)
+  .modulateRepeat(noise(1, 0.2), 2)
+  .rotate(() => (time * Math.PI) / 10)
+  .modulateScale(o0, 3)
+  .scrollY(10, 0.2)
+  .modulateRotate(o0, 0.5, 1)
+  .mask(shape(4, 0.4).modulateScrollY(o0, 0.2))
+  .modulateRepeat(o0, 1, 3.24, 2)
+  .modulateKaleid(o0,()=>time%30)
+  .out();

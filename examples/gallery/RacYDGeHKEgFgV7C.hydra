@@ -1,0 +1,28 @@
+//JYC: Untitled II
+
+osc(13, 0.1, 2)
+  .rotate(3, 0.2)
+  .blend(
+    noise(4)
+      .blend(
+        noise(4)
+          .kaleid(7)
+          .blend(noise(4).kaleid(13))
+      )
+      .kaleid(7)
+      .repeat(3, 3)
+      .blend(noise(4).kaleid(7))
+  )
+  .repeat(10, 10)
+  .pixelate(0.1)
+  .modulate(noise(4).kaleid(13))
+  .blend(
+    osc(13, 0.1, 2)
+      .blend(
+        noise(4)
+          .kaleid(7)
+          .blend(noise(4).kaleid(13))
+      )
+      .kaleid(13)
+  )
+  .out(o0);

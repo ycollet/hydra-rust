@@ -1,0 +1,55 @@
+pattern1 = () => gradient(0.3, 6).kaleid(200).scale(.2, 0.4)
+
+pattern2 = () => shape(100,0.1,1).invert(()=>Math.sin(time*7)*4) // flashing circle
+// try to change last value (which is *2 now) - to see how the blur of the circles changes. to change the speed of flashing - change value for (time*N)
+
+a.setSmooth(.89)
+a.setCutoff(1)
+a.setScale(3) // change this value to define how much of lines you'd like to see. makes smaller in case you don't see enough of your pattern appearing 
+
+a.show()
+//speed=0.5
+noise(5, 0.1)
+.diff(osc(1,2,4))
+.modulateRotate(o0)
+.mult(pattern1())
+.colorama(0.005).colorama(0.005)
+.scale(() => Math.sin(time)+1 *1.5)
+.rotate(({time}) => time%360*0.05)
+.scale(() => Math.sin(time)-3*1.3)
+.brightness(0.04).contrast(1.3)
+.modulate(osc(25,0.1,0.5)
+              .kaleid(100))
+.mult(gradient(() => a.fft[1] * 5, 1)
+  .color(() => a.fft[0], () => a.fft[2], () => a.fft[3])
+  .scale(() => 0.5 + a.fft[1] * 0.5)
+  .modulate(noise(3, 0.1).rotate(() => a.fft[2] * 0.1))
+     )
+
+
+
+.scrollX([0.25,0.5,0.75,1].fast(5),0) // you can add some rhythmical dynamic with scroll cuts. fut Fast() to the tempo
+
+.scrollY([0.5,1,0.75,0.25,.1].fast(5),0) // adds some nice refractions when used together with the flashing circles coming further on the code
+
+.saturate(0)
+//.invert([1,0].fast(5))
+
+//another kind of flash - with a shape:
+.diff(pattern2().modulate(o0,() => a.fft[1]*.1)) // flashing circle + modulation onto it
+.invert() // i added this invert() to make it white on black in stead of full white - too bright for screens at a club. but white can be fine for outdoor day events with LED
+
+
+.saturate(1.1)
+
+
+
+.out()
+
+a.hide()
+
+
+
+render(o0)
+
+

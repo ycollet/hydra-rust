@@ -1,0 +1,7 @@
+// By Bong Lebowski
+// Inspired from Débora Falleiros Gonzales
+
+osc(0,0.2,0.5).add(noise(5, 8)).color(0, 1, 10).colorama(0).out()
+
+
+

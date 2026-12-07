@@ -1,0 +1,28 @@
+let min = 0.5
+let amp = 2
+let bass = ()=> min + a.fft[0]*amp
+let midLo = () => min+a.fft[1]*amp
+let midHi = () => min+a.fft[2]*amp
+let high = () => min+a.fft[3]*amp
+ a.show()
+solid()
+.add(gradient().color().invert(1,0, high))
+.colorama(high)
+.kaleid(high)
+.hue(high)
+.mult(osc(min),()=>a.fft[2]*0.5)
+.modulate(osc(min),()=>a.fft[2]*0.5)
+  .out(o0)
+
+noise()
+.blend(osc().color().luma(1,0, high))
+.colorama(high)
+.colorama(high)
+.thresh(high)
+.color(high)
+.mult(voronoi(min),()=>a.fft[2]*0.5)
+.modulate(noise(min),()=>a.fft[2]*0.5)
+.posterize(midLo)
+  .out(o1)
+
+render()

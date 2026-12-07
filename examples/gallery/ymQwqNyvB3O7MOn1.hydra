@@ -1,0 +1,8 @@
+//nameless
+//
+//
+shape(4).repeat(6,6).rotate(1,.5).pixelate().scale(.25)
+
+  .diff(src(o1)).out(o0)
+osc(20,.1,4.5).rotate(1,.5).pixelate().rotate(1,-1).kaleid(6).scale(.25).colorama(-.125).rotate(2,.5)
+.out(o1)

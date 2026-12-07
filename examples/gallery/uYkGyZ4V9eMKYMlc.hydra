@@ -1,0 +1,3 @@
+
+
+osc(10,0.125,-20).rotate(10,5).kaleid(10,5).add(shape(100,-0.25,1).shift(1,1,1,1).blend(osc(10,0.125,200))).posterize(0.5,20).kaleid(10,5).rotate(45,5).repeat(5,5,0.25,0.25).scale(0.125,-5,5).kaleid(180,9).blend(noise(1,2).invert(-0.125)).repeat(5,3,1,1).kaleid(15).repeat(5,3,1,1).rotate(40,5).kaleid(10,-1).repeat(5,3,100,100).out()

@@ -1,0 +1,165 @@
+a.hide()
+a.setBins(4)
+a.setCutoff(1.5)
+a.setScale(15)
+a.setSmooth(0.2)
+
+let makeLayer = (bin, mult, offset, div, col, outId) => {
+  shape(()=>a.fft[bin]*mult+offset, 0.5)
+    .color(...col)
+    .scale(()=>a.fft[bin]/div+0.01)
+    .blend(src(outId).scale(()=>a.fft[bin]+1), 0.7)
+    .out(outId)
+}
+
+makeLayer(0, 3, 7, 3, [1,0,0], o0)
+makeLayer(1, 4, 6, 2, [1,1,0], o1)
+makeLayer(2, 5, 5, 6, [0,1,0], o2)
+
+shape(()=>a.fft[3]*6+4,0.5)
+  .color(0,0,1)
+  .scale(()=>a.fft[3]/5+0.01)
+  .blend(src(o3).scale(()=>a.fft[3]+1),0.4)
+  .add(src(o2))
+  .diff(src(o0))
+  .diff(src(o1))
+  .contrast(1.5)
+  .out(o3)
+
+render(o3)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

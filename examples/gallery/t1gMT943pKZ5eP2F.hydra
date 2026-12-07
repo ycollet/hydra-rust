@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(.3,4,4)
+  .modulateKaleid(osc(.2,.6,.4),.99)
+  .scale(0.4,0.2)
+  .modulate(noise(20,.2))
+  .mult(solid(9,.9,.9))
+  .rotate( () => time%360, () => Math.sin(time*.0000001)*0.000000001 )
+  .out(o0)

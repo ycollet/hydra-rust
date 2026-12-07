@@ -1,0 +1,36 @@
+//	gfaerny
+
+//	global
+	
+	/*
+	setResolution(3000,1080)
+	*/
+
+bpm = 78
+
+//	source 
+
+	osc(12, 1, 100)
+//	geometry
+	
+	.kaleid(1 * mouse.x / 10)
+
+	.pixelate(pixelX = 200 , pixelY = 1000)
+   	.repeat(3.0, 3.0, 2, 10)
+    
+//	color 
+
+	.color(0.02,0.02,1,1)
+	.invert(0.0001)
+
+//	modulate
+
+    .modulate(o0, () => mouse.y  * ( mouse.x / 10) * 0.0001)
+	.scale(0.7)
+
+	.add(noise(40,2).rotate( () => time%1000 ).thresh([0.9 , 0.6 , 0.7 , 0.8]).luma(0.1,1.1).hue(0.1).saturate(1))
+	
+  	.out(o0)
+
+voronoi(100).color(0,0,1,0).out(o1)
+render(o0)

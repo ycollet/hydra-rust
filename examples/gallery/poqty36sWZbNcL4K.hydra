@@ -1,0 +1,15 @@
+
+// opheliagame
+// the space of power, the power of space
+
+
+shape([100,10,100],()=> Math.abs(Math.sin(time))*1+0.1)
+  .repeat(Math.PI)
+  .invert([1,0])
+  .diff(src(o0).modulateScale(osc(0.5)))
+  .kaleid([48,12])
+  .scale(1,1,window.width/window.height)
+  .thresh(0.5)
+  .modulate(noise(2).modulate(osc()))
+  .invert()
+  .out()

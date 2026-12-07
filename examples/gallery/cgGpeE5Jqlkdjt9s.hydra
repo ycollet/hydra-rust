@@ -1,0 +1,1 @@
+voronoi(7, 1, 0.1).modulateRotate(osc(2,0.5).kaleid(20),17, 0).out(o0)

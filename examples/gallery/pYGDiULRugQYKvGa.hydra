@@ -1,0 +1,63 @@
+
+//Signal Bloom - Glitch Tunnel Sketch Mockup 2 - Vertical
+//Cam Mansanarez | @noir_mak
+
+//Video Assets
+s0.initImage("https://files.catbox.moe/4ccida.png")
+s1.initVideo("https://files.catbox.moe/xyqbu6.mp4")
+s2.initImage("https://files.catbox.moe/jw982o.png")
+
+//Base Texture Tunnel
+noise(30, 3)
+.thresh(0.1, 0.1)
+.color(
+  ({time}) => [0,1,1][Math.floor(time/4)%3],
+  ({time}) => [1,1,0][Math.floor(time/4)%3],
+  ({time}) => [1,0,1][Math.floor(time/4)%3]
+)
+//.colorama(0.01)
+.saturate([0, 1].fast(2).smooth(1))
+.scale([0.3, 1, 3].fast(0.3).smooth(1))
+.contrast(1.2)
+.rotate(({time})=>time*0.5)
+
+.modulate(
+  osc(12,0.1,0)
+    .kaleid(99)
+    .scale(({time})=>Math.sin(time)*0.5+1)
+    .modulate(noise(0.6,0.5), 0.5)
+)
+.rotate(({time})=>time*0.5)
+.add(src(o0)
+    .rotate(0.01)
+    .scale(1.01), 0.6)
+.out(o0)
+
+//Tunnel Vid Mix
+src(o0)
+.modulate(src(s1).saturate(0).mask(shape(4, 1, 0.1)).scale([1, 0.3].smooth(0.4)).scrollX(0, 0.1), 5)
+.out(o1)
+
+//Model Generation Layer
+src(o1)
+.layer(
+  src(s2)
+    .rotate(Math.PI / 2)
+    .brightness(0.1)
+    .scale([0.7, 1].fast(2).smooth(1))
+    .scrollY([0,0.25,0.5,0.75,1].fast(4))
+    .luma(0.2),
+  0.5
+)
+
+.modulate(
+  src(s2)
+    .rotate(Math.PI / 2)
+    .scale([0.8, 1.1].fast(2).smooth(1))
+    .scrollY(0.1,[0,0.25,0.5,0.75,1].fast(4)),
+  0.3
+)
+
+.out(o2)
+
+render(o2)

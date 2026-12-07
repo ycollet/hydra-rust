@@ -1,0 +1,19 @@
+A = window.innerHeight/window.innerWidth
+
+
+
+shape(4,.5,.2)
+  .modulatePixelate(noise())
+.modulateRepeatX(o0,.5).blend(o0,.5).contrast()
+.shift(()=>Math.sin(time/25),()=>Math.sin(time/5),()=>Math.sin(time/10))
+.hue(-.25)
+.blend(o0,.9)
+.mult(shape(300).repeat(3,3).rotate(Math.PI/4).scale(1,A,1).scrollX(0,.02))
+.add(gradient(.1),.05)
+.add(shape(300,.05).repeat(20,20).scale(1,A,1).mask(shape(300).repeat(3,3).rotate(Math.PI/4).scale(1,A,1).scrollX(0,.02).invert(1)),.5)
+
+
+
+  .out()
+
+//hush()

@@ -1,0 +1,7 @@
+s0.initCam(0)
+
+src(s0).modulate(osc(10).rotate(()=>time),0.1).out(o0)
+src(o1).scale(1.2).blend(o0,0.4).out(o1)
+
+render(o1)
+

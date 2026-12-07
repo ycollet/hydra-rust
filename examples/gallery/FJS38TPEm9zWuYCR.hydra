@@ -1,0 +1,2 @@
+//@h1r010sh1
+solid().layer(noise(1).diff(noise(2).shift([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth())).thresh().colorama().luma()).layer(osc().kaleid(99).invert().luma().r(3)).layer(shape(99,0,1).colorama().repeat().luma().r(3)).layer(voronoi(2,1/8,5).r(3).luma()).out()

@@ -1,0 +1,14 @@
+
+//  Mio
+// http://https://zora.co/bosquegracias.eth
+
+
+
+osc(44, 0.03, 199)
+	.color(29,29,5)
+	.rotate(0.1
+            ,0.2)
+	.pixelate(19,6)
+.luma(6,0.1)
+
+	.out(o0);

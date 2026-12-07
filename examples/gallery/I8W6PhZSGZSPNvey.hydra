@@ -1,0 +1,20 @@
+//arbeit nr. 28
+speed = 1
+//
+s = () => shape(4, 0.5, 0)
+	.mult(osc(10, 0.1, 0.3)
+		.add(noise(1000, 0.01), 0.3))
+	.scrollX(0, 0.1)
+	.repeatX(20)
+//
+s()
+	.scale(1, 1, 2)
+	.modulateScale(osc(3.45,0.14).rotate(Math.PI/2))
+	.diff(
+		s()
+		.scale(2, 0.4, 1)
+		.rotate(Math.PI)
+		.color(0.2, 0.1)
+ 	 .modulateScale(osc(3.15,0.17).rotate(-Math.PI/2))
+	)
+	.out(o0)

@@ -1,0 +1,5 @@
+noise(85, 0.25).modulate(noise(9, 8).modulateRotate(osc(2, 0.3, 10))).modulateKaleid(osc(15, 0.1, 10)).colorama(0.05).out(o0)
+osc(25, 0.1, 4096).rotate(() => Math.cos(time * 0.5 * Math.PI), 0.1).repeatX(10).repeatY(10).rotate(15, 1).add(src(o0).modulate(src(o0).repeatX(10).repeatY(10).kaleid(16))).out(o1)
+osc(15, 0.1, 750).modulate(o0).mult(o1).kaleid(35).rotate(1, 0.1).kaleid(8).out(o2)
+osc(15, 0.1, 52).repeatX(25).repeatY(25).modulateScale(o1).modulateRotate(o0).diff(o2).luma(0.4, 0.25).out(o3)
+render(o3)

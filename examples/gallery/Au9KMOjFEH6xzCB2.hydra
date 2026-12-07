@@ -1,0 +1,18 @@
+// Load your MP4 video into s0 using the Hydra UI, usually via the file picker in the UI
+s0.initImage("https://media.istockphoto.com/id/1384369742/photo/downtown-salt-lake-city-skyline-cityscape-of-utah.webp?s=2048x2048&w=is&k=20&c=eIfQB3OSeE8PcGcolo5G9jLLbPiqfi5TKt5cFynyV_0=")
+// Create a gradient background
+voronoi(.5,0.3,0.3)
+  .colorama(100).pixelate().luma(.0,.21,.1)
+  .out(o1);
+
+// Transform the video: Rotate, Scale, and set Brightness & Contrast
+src(s0)
+.add(osc(3,0.5,.1))
+  .modulateScale(osc(2,1).scale(1),0)
+  .contrast(2)
+  .out(o2);
+
+// Blend the video with the gradient background
+src(o1)
+  .diff(src(o2), 0.5)
+  .out(o0);

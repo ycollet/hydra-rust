@@ -1,0 +1,32 @@
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-screen.js")
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//corrupted screensaver
+//by Ritchse
+//instagram.com/ritchse
+s0.initImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTu8LQiQB5eTK3py-cZDZmVeSaGk6iLiTSYeA&s")
+s1.initImage("https://static01.nyt.com/images/2020/03/09/sports/09nba-topteams1/merlin_170229057_ce4be847-c57c-41fc-9a4d-70008084dff7-superJumbo.jpg?quality=75&auto=webp")
+src(s0).out(o1)
+src(s1).out(o2)
+src(o1).modulateRotate(src(o1).mult(osc(13,0.5,5)),0.1).mask(o2).out(o3)
+voronoi(350,0.15)
+  	.modulateScale(osc(8).rotate(Math.sin(time)),.5)
+  	.thresh(.8)
+	
+	.color(1,1,0)
+
+
+	.modulateRotate(osc(7),.4)
+	.thresh(.7)
+  	.diff(src(o0).scale(1.8))
+	.blend(src(s0),[0,0,0.4].smooth())
+    .blend(src(s1),[0,0.4,0].smooth())
+	.blend(src(o3),[0.4,0,0].smooth())
+	.modulateScale(osc(2).modulateRotate(o0,.74))
+	.diff(src(o0).rotate([-.012,.01,-.002,0]).scrollY(0,[-1/199800,0].fast(0.7)))
+	.brightness([-.02,-.17].smooth().fast(.5))
+
+	.out(o0)
+
+render(o0)

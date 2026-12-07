@@ -1,0 +1,5 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+noise(4,.01).color(18).colorama(1).kaleid().repeat(0,.6).out()
+//just something that I made that I happened to like. -PhantomZ2

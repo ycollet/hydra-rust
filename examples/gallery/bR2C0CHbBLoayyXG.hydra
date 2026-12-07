@@ -1,0 +1,38 @@
+s0.initCam()
+
+t=0
+update=()=>t++
+src(o0).layer(
+src(s0).mask(shape(4,1,0)).scale(.25).scroll(3/8,3/8)
+  .scroll(()=>-(t%4)/4,()=>Math.floor(t/4)*-.25)
+).out()
+
+src(o1).layer(
+src(o0).mask(shape(4,1,0).scale(.25).scroll(3/8,3/8)
+  .scroll(()=>-(t%4)/4,()=>Math.floor(t/4)*-.25))
+).out(o1)
+
+src(o2).layer(
+src(o1).mask(shape(4,1,0).scale(.25).scroll(3/8,3/8)
+  .scroll(()=>-(t%4)/4,()=>Math.floor(t/4)*-.25))
+).out(o2)
+
+src(s0).layer(
+src(o0).mask(shape(4,1,0).scale(.25).scroll(3/8,3/8)
+  .scroll(()=>-(t%4)/4,()=>Math.floor(t/4)*-.25)).scroll(-3/8,-3/8)
+  .scroll(()=>(t%4)/4,()=>Math.floor(t/4)*.25)
+  .scale(4).mask(noise(20).pixelate().thresh(0,0))
+).layer(
+src(o1).mask(shape(4,1,0).scale(.25).scroll(3/8,3/8)
+  .scroll(()=>-(t%4)/4,()=>Math.floor(t/4)*-.25)).scroll(-3/8,-3/8)
+  .scroll(()=>(t%4)/4,()=>Math.floor(t/4)*.25)
+  .scale(4).mask(noise(30).pixelate().thresh(0,0))
+).layer(
+src(o2).mask(shape(4,1,0).scale(.25).scroll(3/8,3/8)
+  .scroll(()=>-(t%4)/4,()=>Math.floor(t/4)*-.25)).scroll(-3/8,-3/8)
+  .scroll(()=>(t%4)/4,()=>Math.floor(t/4)*.25)
+  .scale(4).mask(noise(40).pixelate().thresh(0,0))
+).out(o3)
+
+
+render()

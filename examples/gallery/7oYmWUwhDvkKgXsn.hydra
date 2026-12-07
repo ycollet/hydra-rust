@@ -1,0 +1,4 @@
+// F1AS
+// By Théophile Thomas
+// https://www.instagram.com/theophilethomas/
+gradient(0.283).add(noise(24.742)).modulate(noise(0.153, 0.111)).colorama(0.407, 0.462, 0.378).pixelate(19.355, 432.371).out(o0);

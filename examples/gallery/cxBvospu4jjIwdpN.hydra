@@ -1,0 +1,8 @@
+s0.initScreen()
+src(s0)
+  .modulate(noise(10,0.1)
+            .pixelate([2,10,3],[5,3,2]))
+.modulate(src(o0).mult(src(o0).modulate(noise(5,0.1).pixelate([2,10,3],[5,3,2]))))
+
+
+.out(o0)

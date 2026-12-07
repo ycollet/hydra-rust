@@ -1,0 +1,16 @@
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/d/d6/Mosaic_depicting_the_Nereid_Thetis%2C_a_goddess_of_the_sea%2C_accompanied_by_a_Triton_playing_the_pan_flute%2C_discovered_in_the_Roman_Villa_of_Saint-Rustice_in_1833%2C_4th_-_5th_century%2C_MSR%2C_Mus%C3%A9e_Saint-Raymond_%2815636967073%29.jpg");
+voronoi(524.775, 0.15)
+	.modulateScale(osc(8)
+		.rotate(Math.sin(time)), 0.619)
+	.thresh(.8)
+	.modulateRotate(osc(8.53), .4)
+	.thresh(.7)
+	.diff(src(o0)
+		.scale(1.728))
+	.modulateScale(osc(2)
+		.modulateRotate(o0, .74))
+	//.brightness([-.02, -.17].smooth()
+		//.fast(0.812))
+	.blend(s0)
+	.blend(o0)
+	.out();

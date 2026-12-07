@@ -1,0 +1,21 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// clouds of passage
+// by Nesso
+// www.nesso.xyz
+osc(20, 0.1, 2)
+	.modulateRGB(osc(0.80, 0.1, 5), 0.705)
+	.repeat(2, 2)
+	.modulate(o0, 0.01)
+	.scale(0.251)
+	.out(o0);
+// Haz que la forma sea caleidoscopica
+// El feedbak genera el rastro
+// Haz que el color se hunda hacia adentro como en movimiento circular
+// Que aparezca la palabra "amor"
+voronoi(8, 1, 5)
+	.mult(osc(2.114, 0.9, 1)
+		.kaleid(100))
+	.modulate(o0, 0.5)
+	.threshold(100)
+	.invert(() => a.fft > 10 ? 0.031 : 0)
+	.out(o0);

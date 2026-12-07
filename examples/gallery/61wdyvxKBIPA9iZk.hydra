@@ -1,0 +1,17 @@
+s0.initImage(
+  "https://pbs.twimg.com/media/EpwhCSIVQAAi8qo?format=jpg&name=large"
+);
+
+src(o0)
+  .layer(src(o0).layer(src(s0).luma()))
+  .scrollX([0.001, 0])
+  .scrollY([0, 0.001])
+  .modulateScale(osc(1), 0.02, 0.99)
+  .contrast(1.01)
+  .modulateHue(
+    src(o0)
+      .colorama(0.005)
+      .saturate(2.1),
+    4
+  )
+  .out();

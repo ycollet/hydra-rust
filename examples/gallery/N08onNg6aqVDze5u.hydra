@@ -1,0 +1,15 @@
+osc(6,0,()=>math.tan(time)*2)
+
+noise(3,0.4)
+.mult(osc(20,0,()=>mouse.x *0.006))
+.add(voronoi(0.9,0.9,0.1))
+shape(5,0.006,0.09)
+//.pixelate(100,200)
+.color(()=>mouse.y*0.3,0.6,0.1)
+.rotate(50,100)
+//out()
+
+.add(o1).out
+voronoi(60,6,6)
+.out(o1)
+render()

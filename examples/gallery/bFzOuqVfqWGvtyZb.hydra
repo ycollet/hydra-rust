@@ -1,0 +1,11 @@
+osc(30, 0.3, 1.2)
+  .modulate(noise(3, 0.1))
+  .pixelate(100, 10)
+  .modulatePixelate(o0, 40, 80)
+  .kaleid()
+  .blend(o0, 0.8)
+  .luma(0.2)
+  .saturate(1.1)
+  .hue(0.1)
+  .modulatePixelate(o0, 10, [20, 100].fast(4))
+  .out();

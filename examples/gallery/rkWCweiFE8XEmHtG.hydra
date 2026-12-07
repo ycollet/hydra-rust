@@ -1,0 +1,23 @@
+var save = function(input, param) {
+	var func = input;
+	return func(param)
+		.colorama(1 / 10)
+		.luma(19 / 200)
+		.hue([0, 1].smooth()
+			.fit(1 / 2)
+			.fast(1 / 5))
+		.saturate([0, 1].ease('easeInOutCubic')
+			.offset(1 / 3)
+			.fast(1 / 3))
+		.brightness("st.y/st.x")
+		.contrast("st.x/st.y")
+		.posterize("atan(log(st.y),log(st.x))")
+		.shift(() => (time / 10))
+		.blend(o0, 9 / 10)
+		.modulateScale(osc(Math.PI + Math.E)
+			.modulateRotate(osc(Math.PI * Math.E)
+				.modulateScrollX(osc(Math.PI))
+				.modulateScrollY(osc(Math.E))));
+}
+save(osc, Math.PI)
+	.out();

@@ -1,0 +1,9 @@
+setFunction({
+  name: 'rainbow',
+  type: 'src',
+  inputs: [],
+  glsl: `
+   return vec4(.5*cos(6.283*(_st.x+vec3(0.,-.33333,.33333)))+.5,1.0);
+`})
+
+rainbow().scrollX(0,.1).out()

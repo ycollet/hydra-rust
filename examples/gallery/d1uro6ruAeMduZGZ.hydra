@@ -1,0 +1,13 @@
+
+
+solid()
+.layer(shape(4,0.3,0.001).scale(1,0.5).luma().mult(osc(300,0.01).thresh(0.5,0.8).modulateRotate(noise(10,0.3)),2).modulateScale(gradient().r(),-1.5).rotate(11).scrollY(-0.053).scale(1,10,3).add(shape(400,0.1,1).color(0,0,0).scale(0.7,0.5,0.2).scrollY(-0.1).scrollX(0.2).luma(0.5,0.5),-0.5).add(shape(400,0.1,1).color(0,0,0).scale(0.7,1.2,0.2).scrollY(-0.23).scrollX(-0.2).luma(0.5,0.5),-0.5))
+.add(src(o0).modulate(
+    osc(6,0,1.5).brightness(-.5).modulate(noise(3,.1).modulatePixelate(
+    noise(3,.1).thresh(),504,8).add(gradient(),-1),1)
+  .add(gradient().brightness(-.5),.5)
+  ,-.01)
+  .layer(osc(3,0,2).modulate(
+  noise(30,.1).brightness(-.3).add(gradient(),-1),1)
+         .mask(shape(4,0.3,1e-6).scale(1,0.5))))
+.out()

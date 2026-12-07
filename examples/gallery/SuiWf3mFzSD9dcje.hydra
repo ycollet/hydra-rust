@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// JP Bilowus
+
+
+osc(5, 7, 10)
+.kaleid(6).scrollX(0, () => Math.sin(time*-0.016)*0.017 )
+.blend(shape(3),[0,1,0.8,0,1,0.2]).rotate(30).scale(1.5).repeat(16,9).scrollY(0,0.05).scrollX(0,-0.08).kaleid(72).rotate(1,1)
+.out(o0)
+speed = 0.01

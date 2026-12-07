@@ -1,0 +1,7 @@
+// Código para Hydra - Visual dinâmico com oscilações e cores
+osc(20, 0.1, 1.5) // Cria uma oscilação básica com frequência, velocidade e intensidade
+  .color(1, 0.5, 0.8) // Define uma cor inicial (R, G, B)
+  .rotate(0.1, 0.05) // Adiciona rotação lenta
+  .modulate(noise(5, 0.2), 0.3) // Modula com ruído para criar texturas orgânicas
+  .blend(voronoi(10, 1, 0.5), 0.6) // Mistura com um padrão Voronoi
+  .out() // Renderiza o resultado na tel

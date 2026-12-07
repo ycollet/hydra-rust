@@ -1,0 +1,13 @@
+
+
+s0.initCam()
+
+src(s0)
+  .saturate(2) // Podbijamy kolory
+  .modulate(
+    src(s0).scale(1.5), // Używamy powiększonej kamery jako "pędzla"
+    () => mouse.x * 0.0005 // Siła zależy od pozycji X myszki
+  )
+  .blend(o0, 0.8) // Długie smugi (feedback)
+  .invert(() => mouse.y * 0.001) // Inwersja kolorów zależna od Y
+  .out()

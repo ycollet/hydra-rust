@@ -1,0 +1,11 @@
+//s0.initScreen()
+src(s0)
+.add(noise(3,2))
+.modulateHue(noise(29).modulate(osc(20,0.2,2)))
+.modulateScrollX(src(s0))
+.kaleid(1,5)
+.out()
+
+
+
+

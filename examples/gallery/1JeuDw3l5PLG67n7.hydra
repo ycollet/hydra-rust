@@ -1,0 +1,61 @@
+hush()
+// You can either use `@latest` or load a specific version with, for example, `@0.2.0`.
+await loadScript(
+  'https://cdn.jsdelivr.net/gh/arnoson/hydra-midi@latest/dist/index.js'
+)
+//
+// Use midi messages from all channels of all inputs.
+midi.start({ channel: '*', input: '*' })
+// Show a small midi monitor (similar to hydra's `a.show()`).
+midi.show()
+
+///
+
+//
+
+
+
+//
+////
+
+
+
+
+
+///
+
+
+
+////
+////
+
+
+
+
+////
+
+////
+////
+//s2.initCam() // initialize a webcam in source buffer s0
+//src(s2).out() // render source buffer s0
+
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/7/77/ZKM-CLOUD-WALK-Felix-Gruenschloss.jpg")
+s1.initImage("https://upload.wikimedia.org/wikipedia/commons/e/e6/ZKM-Richtfest-Foto-Dirk_Altenkirch.jpg")
+s2.initImage("https://upload.wikimedia.org/wikipedia/commons/0/02/Peter_Weibel.png")
+
+src(s0).layer( 
+src(o0).layer(
+osc(30,1,1).mask(shape(30,0.05).scrollX(()=> Math.sin(time)*.25).scrollY(()=> Math.cos(time)*.25)))).out(o0)
+//src(s0).out(o1)
+console.log(cc(48))
+src(s1).layer(src(o3).layer(
+ osc(3,1,1).mask(shape(40).scale(()=>_cc(48)+0.001).modulate(shape(3,0.5)).scrollX( ()=> Math.sin(time*.2)*.25).scrollY(()=> Math.cos(time)*(time*.01%1-.5))))).out(o3)
+
+
+shape(cc(48)*10,0,0).out(o1)
+render(o3)
+
+
+
+
+

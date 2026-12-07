@@ -1,0 +1,2 @@
+s2.initImage('https://64.media.tumblr.com/ca10b7cedde73c8a0e91b26579ec0b65/tumblr_oqucttcdS01um0nvro2_r1_540.jpg')
+src(s2) .modulate(noise(2,1)) .out(o0)

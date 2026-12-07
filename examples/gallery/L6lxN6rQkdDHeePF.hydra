@@ -1,0 +1,29 @@
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-color.js")
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// default
+
+ s0.initImage("https://th.bing.com/th/id/OIP.2stYdpfk62fcRZIl9Lr3HAHaFW?rs=1&pid=ImgDetMain")
+ s1.initImage("https://th.bing.com/th/id/R.cad1ba09a5482a609f99e2c06a33d4cf?rik=4OiPf5icmMeWOQ&riu=http%3a%2f%2ffarm7.staticflickr.com%2f6041%2f6265559256_2ddef4556b_z.jpg&ehk=dJOjS8RgLmpneAdhdEaRjKlpIe%2bEGu8xrE9pNq7TV5s%3d&risl=&pid=ImgRaw&r=0")
+s2.initImage("https://th.bing.com/th/id/OIP.PtTWJAKDjQS-02KNcxEEJAAAAA?rs=1&pid=ImgDetMain")
+//src(s0).blend(s1, () => Math.sin((time)) )
+src(o0)
+	//.modulate(noise(2), 0.001).scale(1.062).rotate( () => (time/5800)%360 )
+	.blend(osc(6,0.1,9.5).layer(
+  
+  src(s0)//.blend(s1, () => Math.sin((time)) )
+   .blend(s1, () => Math.sin((time)) )
+  .blend(s2, () => Math.sin((time/(3/2))) )
+  
+  
+  .luma())
+		//.scale(7.7).mask(shape(24, 7.7, 0.001))
+//.modulate(noise(2), 1.001).scale(1.552).rotate( () => (time/6000)%360 )
+ .modulate(noise(2)).pixelate(250,400)          
+       , 0.01)
+//.modulate(noise(2))
+  
+  .out(o0);
+
+

@@ -1,0 +1,2 @@
+//@HirotoshiUchida 
+noise(1).add(src(o0).scale([.9,.99].smooth()).rotate(-.1,-.1),[0,1].smooth()).diff(src(o0).scale([1.01,1.1].smooth()).rotate(.1,.1),[0,1].reverse().smooth()).out()

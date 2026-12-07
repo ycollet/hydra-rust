@@ -1,0 +1,5 @@
+osc(26,-50,-3).out()
+//voronoi(1,1,1).out()
+a.show()
+a.setBins(3)
+

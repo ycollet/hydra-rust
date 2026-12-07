@@ -1,0 +1,58 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+//Deep House Torus
+//Cam Mansanarez | @noir_Mak
+
+//Pattern Source from O Jack:
+pattern = () => shape(2, 0.1, 1).repeatY(20).kaleid(24)
+//
+
+//Audio Settings
+a.show()
+a.setScale(10)
+a.setSmooth(.89)
+a.setCutoff(2)
+
+//Base Layer & Cursor Reaction
+pattern()
+  .scrollX(0.1, 0.1)
+  .mult(pattern())
+  //.modulateScale(osc(5, 0.5), 1, 0.2) //optional ModulateScale to build
+  .add(shape(99, 0.005, 0.3)
+	.color(0, 1, 0)
+    .modulate(noise(2, 0.2))
+  .scroll( () => -mouse.x / width + 0.5, () => -mouse.y / height + 0.5))
+  //.pixelate(80, 80) //optional pixelation
+  //.modulatePixelate(noise(4, 0.5), 80) //optional modulatePixelation
+  .out(o0)
+
+//Torus Video Layer
+s0.initVideo("https://files.catbox.moe/aiuk9g.mp4")
+src(s0)
+  //.scale([1, 2].smooth().fast(0.5)) //optional Torus scale change, adjust speed to music
+  //.repeat(3, 3) //optional repetition of torus	
+//.repeat([3,1,10,5].fast(2), [3,2,1].fast(2)) // update 3
+//.scrollY(0, ({time}) => Math.sin(time*0.01)*-0.07 ) // update 3
+  .out(o1)
+
+//Lights & Modulation Layer
+noise(2, 0.5, 5)
+  .contrast(5)
+  .add(osc(0.01, 0.6, () => (a.fft[0] * 1)))
+  .hue([0, 0.25].smooth().fast(.5))
+  .rotate(() =>time/3)
+.out(o2)
+
+//Final Mix & Modulation
+src(o0)
+.add((o2),() => (a.fft[1] * 5))
+//.diff(o2).contrast() // update 1. doesn't have the second value of "amount"
+//.invert()//additional to diff
+.modulate(o1, ( () => (0.1 + a.fft[3] * .25)))
+//.colorama(1).color(1, 0, 1) //optional color shift
+//.hue(()=>time/10) // update 2: to change this beautiful color shift over time
+
+.modulateRotate(shape(99,0.2,.9).scale(()=>(Math.cos(time)*2)).rotate(0,-0.25)).diff(src(o3).brightness(0.1)) // update 4
+.out(o3)
+
+render(o3)

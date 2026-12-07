@@ -1,0 +1,6 @@
+
+osc(50,0.1,5)
+.saturate(0.5)
+.rotate(0,0.5)
+.pixelate(100,10)
+.out(o0)

@@ -1,0 +1,33 @@
+// black / white / soft pink palette
+
+osc(13, 0, 1)
+  .modulate(osc(21, 0.25, 0))
+  .modulateScale(osc(34))
+  .modulateKaleid(osc(55), 0.1, 1)
+
+  // make it harsher monochrome
+  .contrast(2.8)
+  .thresh(0.45)
+  .color(1, 1, 1)
+
+  // black/white photocopy texture
+  .layer(
+    noise(20, 0.1)
+      .pixelate(90, 50)
+      .thresh(0.55)
+      .color(0, 0, 0)
+      .luma(0.3)
+  )
+
+  // pink line/scratch layer
+  .layer(
+    osc(5, 0.05, 1.5)
+      .modulateKaleid(osc(8), 0.4)
+      .modulateScale(osc(21), 0.2)
+      .pixelate(160, 90)
+      .thresh(0.75)
+      .color(1, 0.35, 0.6)
+      .luma(0.15)
+  )
+
+  .out()

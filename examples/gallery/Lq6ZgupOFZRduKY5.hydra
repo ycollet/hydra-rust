@@ -1,0 +1,8 @@
+cast = "https://upload.wikimedia.org/wikipedia/commons/5/50/Bodiam-castle-10My8-1197.jpg?uselang=it"
+
+s0.initImage(cast)
+
+src(s0)
+.modulate(noise (10,0.5,3))
+.repeatY(2)
+.out()

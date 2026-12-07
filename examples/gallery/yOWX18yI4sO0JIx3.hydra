@@ -1,0 +1,21 @@
+// random brasília
+// Alexandre Rangel
+// www.alexandrerangel.art.br
+
+
+function loadImage() {
+  var num = Math.floor(Math.random()*Date.now())
+  var myImage = document.createElement('img');
+  myImage.crossOrigin = 'anonymous'
+  myImage.onload = ()=> s0.init({src:myImage, dynamic:false})
+  myImage.src = 'https://loremflickr.com/1280/720/brasilia?random='+num
+}
+
+loadImage() // startup
+setInterval( ()=> { loadImage() }, 9000) // repeat
+
+src(s0).scrollX(1, 0.02).kaleid(2).rotate(Math.PI/2).color(1.5,1,1)
+.diff(
+  src(s0).scale(1,-1,1).scrollY(1, -0.02).kaleid(2).rotate(Math.PI/2).color(1,1,1.5)
+)
+.out()

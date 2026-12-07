@@ -1,0 +1,27 @@
+function trig(s, t) {
+	sin = (t) => Math.sin(time * t);
+	cos = (t) => Math.cos(time * t);
+	tan = (t) => Math.tan(time * t);
+	csc = (t) => Math.csc(time * t);
+	sec = (t) => Math.sec(time * t);
+	cot = (t) => Math.cot(time * t);
+	if (s = "sin") {
+		return sin(t);
+	} else if (s = "cos") {
+		return cos(t);
+	} else if (s = "tan") {
+		return tan(t);
+	} else if (s = "csc") {
+		return csc(t);
+	} else if (s = "sec") {
+		return sec(t);
+	} else if (s = "cot") {
+		return cot(t);
+	};
+}
+osc(1, 2, "sin(st.y)/cos(st.x)")
+	.diff(gradient("tan(st.y/st.x)")
+		.diff(solid("tan(sin(st.y)/cos(st.x))", "atan(acos(st.y)/asin(st.x))", "pow(sin(st.y),cos(st.x))", "log(asin(st.x)*acos(st.y))")))
+	.scale([0, Math.PI * 2].ease(() => trig("cot", 1 / 8)))
+	.invert()
+	.out()

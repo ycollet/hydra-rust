@@ -1,0 +1,20 @@
+
+
+s1.initVideo("https://media.giphy.com/media/CbSfkyxzGfux2X70H1/giphy.mp4")
+s2.initVideo("https://media.giphy.com/media/l4pTfx2qLszoacZRS/giphy.mp4")
+src(s1)
+  .scrollX(-0.2,0.1)
+.modulate(noise(2,0.1))
+
+.out(o0)
+
+
+ src(s2)
+.rotate(0.1,0.3)
+.repeat(2)
+.mult(o0)
+ //.kaleid([1,4].smooth().fast(0.1))
+.out(o1)
+
+
+render(o1)

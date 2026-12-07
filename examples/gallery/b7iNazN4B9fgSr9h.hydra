@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// dancing pixels
+// bento
+// https://www.instagram.com/_b.e.n.t.o_/
+
+speed = 0.1
+a.setSmooth(0.9)
+
+src(s0)
+	.modulateHue(src(s0)
+		.scale(1.01), 1)
+	.layer(osc(() => (0.5 * a.fft[2] + 3), 0.5, 2)
+		.mask(shape(() => (1.5 * a.fft[2] + 3), 0.4, 0.5)
+			.modulate(noise(3, 2))))
+	.modulatePixelate(noise(1000, () => (1.5 * a.fft[2] + 2))
+		.pixelate(1300, 1300), 50)
+	.saturate(() => (8 * a.fft[0]))
+	.out()

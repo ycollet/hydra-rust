@@ -1,0 +1,14 @@
+//By Sam Iseri
+// IG @viserii
+
+src(o0)
+	.modulateHue(src(o0)
+		.scale(1.01))
+	.layer(osc(20, .3, 2)
+		.mask(shape(4, .5, 1e-6).repeat(7,7)))
+
+
+	.out(o0)
+
+src(o0).modulate(o0,.3).out(o1)
+render(o1)

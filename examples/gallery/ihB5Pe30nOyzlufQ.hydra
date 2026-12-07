@@ -1,0 +1,4 @@
+// @Steve_Angstrom
+gradient(1).out(o0);
+osc(150).contrast(2).mult(o0).kaleid(5).modulateRotate(osc(2,0.225,1)).scrollX(3.5).kaleid(50).out(o2);
+render(o2);

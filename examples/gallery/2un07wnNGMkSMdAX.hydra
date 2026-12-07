@@ -1,0 +1,10 @@
+//e_e // @eerie_ear @sebzabs
+//based on @flordefuego4 > >
+//https://hydra.ojack.xyz/?sketch_id=JZm2RQMRMynfglDw
+//
+solid(0,0,0)
+.layer(noise(2).modulateScale(noise(1,0.05),2).thresh().color([2,0].smooth(1),1,1))
+.layer(src(o0).color(3,0,0).mask(noise(3).thresh().invert()).luma().scale(2.01))
+.layer(src(o0).color(1,1,7).mask(noise(3,-0.1).thresh().invert()).rotate(()=> time/64).luma(0.9))
+.out()
+

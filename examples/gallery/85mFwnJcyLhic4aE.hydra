@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+gradient(0.9,99,2,3).diff(shape(33,9,2,6)).out()
+voronoi(13,9,3,4).layer(solid(1,5,2,2)).out()
+noise(6,5,7,4).mask(osc(4,5,2,3)).out()
+shape(0.3).mult(solid(13,8,3,6)).out()

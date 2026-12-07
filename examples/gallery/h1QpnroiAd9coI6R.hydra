@@ -1,0 +1,65 @@
+// 🎨 HYDRA ABSTRACT VISUAL PACK
+// Paste this into hydra.ojack.xyz
+// Press number keys 1–6 to switch visuals
+
+let visuals = {}
+
+// 1️⃣ Colorful Pulsating Waves
+visuals[1] = () =>
+  osc(10, 0.1, 0.5)
+    .color(1.2, 0.5, 2)
+    .rotate(0, 0.1)
+    .modulate(noise(5, 0.2))
+    .out()
+
+// 2️⃣ Digital Neon Fractals
+visuals[2] = () =>
+  shape(3, 0.5, 0.001)
+    .repeat(5, 5)
+    .scrollY(0.1, 0.02)
+    .colorama(0.5)
+    .modulate(noise(2, 0.3))
+    .out()
+
+// 3️⃣ Liquid Marble Flow
+visuals[3] = () =>
+  noise(6, 0.1)
+    .color(0.3, 0.6, 1)
+    .modulate(o0, 0.5)
+    .scrollX(0.02)
+    .out()
+
+// 4️⃣ Psychedelic Plasma Tunnel
+visuals[4] = () =>
+  osc(20, 0.1, 0.8)
+    .kaleid(5)
+    .rotate(0, 0.1)
+    .modulate(noise(3, 0.3))
+    .colorama(0.7)
+    .out()
+
+// 5️⃣ Morphing Geometry Storm
+visuals[5] = () =>
+  voronoi(5, 0.3, 0.8)
+    .color(0.8, 0.4, 1)
+    .rotate(0, 0.15)
+    .modulate(osc(10, 0.1))
+    .blend(o0, 0.3)
+    .out()
+
+// 6️⃣ Space Nebula Clouds
+visuals[6] = () =>
+  noise(3, 0.05)
+    .color(0.6, 0.4, 1)
+    .mult(osc(5, 0.02, 0.5))
+    .modulate(noise(2, 0.2))
+    .out()
+
+// ⌨ Keyboard control
+document.addEventListener('keydown', (e) => {
+  if (visuals[e.key]) visuals[e.key]()
+  console.log(`Switched to visual ${e.key}`)
+})
+
+// Start with visual 1
+visuals[1]()

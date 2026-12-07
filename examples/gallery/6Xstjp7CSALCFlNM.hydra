@@ -1,0 +1,22 @@
+// by Olivia Jack
+// https://ojack.github.io
+
+
+
+
+
+
+
+
+
+
+
+
+
+s0.initCam() // initialize a webcam in source buffer s0
+src(s0).out(o0) // set the source of o0 to render the buffer containing the webcam
+osc(100, 0.01, 1.4)
+	.rotate(0, 0.1)
+	.mult(osc(1.2, 0.1).modulate(osc(100).rotate(80, -0.1), 8.1))
+	.color(0,2.91,0.39).diff(o0).out(o1) // initialize a gradient in output buffer o1, composite with the contents of o0
+render(o1) // render o1 to the screen

@@ -1,0 +1,2 @@
+noise(384,-2).modulateRotate(osc(.11,1)).modulateScale(osc(189,2)).brightness(.23)
+.modulateKaleid(osc(.172,1)).rotate(()=>abs.time/900).diff(o0).mask(shape(100)).repeat(3,2).diff(o0).scale(.9).out()

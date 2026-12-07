@@ -1,0 +1,9 @@
+//@vaglib
+
+s0.initCam()
+src(s0).diff(shape(0.5,1.1,0.01)
+        .scale(({time})=>Math.sin(time)*0.05 + 0.9)
+        .kaleid(10)
+        .rotate(({time})=>time%360)).scale(0.8).color(1,0.8,0.5).rotate(1, 0.1).modulate(osc(() => mouse.x).add(voronoi(9).rotate(({time}) => Math.sin(time)).pixelate(() => mouse.x)))
+                                                                .out(o0)
+

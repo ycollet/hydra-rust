@@ -1,0 +1,8 @@
+gradient(1).out(o0) // render a gradient to output o0
+osc().out(o1) // render voronoi to output o1
+voronoi().out(o2) // render voronoi to output o2
+noise().out(o3)  // render noise to output o3
+
+render()  // show all outputs
+
+

@@ -1,0 +1,20 @@
+//Empatía 2.0 - #2 (Variaciones sobre el agua) 
+//Feida Wei Livecoding
+
+voronoi(4,0.6,0.3).color(0,20,300)
+  	.mask(
+ 		 (shape(9,0.4,0.2)
+			  ))
+	.shift(0,2,0)
+	.modulateRepeat(osc(1,0.1,5),8,9,100)
+  		.modulateScale(osc(100,0.1)).modulateRotate(osc(3))
+.out(o1)
+
+
+noise(20,3).color(0,4,6).scrollY(3,0.1)
+		.mask(o1)
+ 		 .modulatePixelate(osc(2,0.1,200))
+  		.modulateRotate(voronoi(0.2,0.1,0))
+  .out(o0)
+
+render(o0)

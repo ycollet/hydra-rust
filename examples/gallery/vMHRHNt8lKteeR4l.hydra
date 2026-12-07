@@ -1,0 +1,11 @@
+//Josselyn Estefany López Ponce
+s0.initCam();
+src(s0)
+  .scale(a.fft[0]*1)
+  .modulate(noise(2))
+  .rotate(a.fft[0]).blend(o1)
+.out(o0)
+  // .invert(2.4)
+osc(a.fft[0], 0.1, 0.2)              .color(1.949, 0.2, -0.4)              .add(noise(4)).mult(noise([20,-20]).mask(shape(4,0.5,0.4)).blend(src(s0)).diff(o0).pixelate([3,-100])).add(osc(5,0,3).colorama(({time})=>Math.sin(time)).rotate([3,-3]))              .out(o1)
+render(o0)
+a.show()

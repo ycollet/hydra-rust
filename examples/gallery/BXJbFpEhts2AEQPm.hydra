@@ -1,0 +1,8 @@
+(async() => {
+    // by Nelson Vera
+// twitter: @nel_sonologia
+
+osc(3,-0.5, 1).color(-150, 40).blend(o0).rotate(-0.5, -0.5).modulate(shape(4).rotate(0.5, 0.5).scale(2).repeatX(2, 2).modulate(o0, () => mouse.x * 0.0650).repeatY(2, 2)).out(o0)
+222664658
+
+})().catch(err=>log(err.message,"log-error"))

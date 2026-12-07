@@ -1,0 +1,21 @@
+
+a.setCutoff(4)
+a.setSmooth(0.8)
+
+s0.initCam()
+src(s0).invert().out(o0)
+
+shape(4,()=>a.fft[0]+.5,-.1).modulatePixelate(noise(12,1).pixelate(64,64),1024,16).invert().out(o2)
+
+osc()
+	.modulate(noise(3.745), () => a.fft[0])
+	.mult(shape(4,()=>a.fft[0]+.5,-.1))
+	.out(o1);
+src(o1)
+  .modulateHue(src(o1).scale(1.01),1)
+  .layer(osc(30,0.1,1.5).mask(shape(4,()=>a.fft[0]+.5,-.101))
+  ).out(o1)
+
+src(o3).add(o1).diff(o2).mask(o0).contrast( () => Math.sin(time) * 5 ).out(o3)
+
+render(o3)

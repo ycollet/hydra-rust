@@ -1,0 +1,14 @@
+
+s0.initVideo("https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExNzlvMzQyYTRuM3h4OWM1ejAzMXJ3NnpzaWg0bHYwZ3oydGVtaXUweCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/z5y8RhevrenFTeXQtQ/giphy.mp4")
+
+bpm = 120
+solid(0.2,0.1,1)
+.diff(shape(9)
+.modulateRepeat(osc(10,0.1))
+.repeatY(10)
+.repeatX(10)
+.scrollY([1,-0.5])
+.pixelate(100,100)
+.sub(noise(2).modulateRotate(voronoi(3),2).pixelate(100,100))
+.add(src(s0).repeat(2,2)))
+.out(o0)

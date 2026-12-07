@@ -1,0 +1,8 @@
+
+osc(6, 0, 18)
+  .color(1.14, 0.6,.80)
+  .rotate(0.92, 0.3)
+  .pixelate(1,10)
+  .modulateRotate(osc(20, 0).thresh(0.3, 0.6), () => 0.1 + time * 0.00018)
+  .mult(shape(15,0.3,0.9))
+  .out(o0)

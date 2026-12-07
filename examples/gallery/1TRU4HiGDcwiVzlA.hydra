@@ -1,0 +1,21 @@
+
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc()
+
+shape(3)
+
+	.rotate(() => time % 360)
+
+	.repeat(100.0, 100.0, 0.0, 0.0)
+
+.modulateScale(osc(4,-0.5,0).kaleid(500).scale(1),15,0)
+
+.posterize( [1, 5, 15, 30] , 0.5 )
+
+	.mult(osc(16.505, 0.5, 5))
+
+	.diff(osc(1000))
+
+.modulateRotate(osc(1,0.5,0).kaleid(1).scale(0.5),15,0)
+
+	.out();

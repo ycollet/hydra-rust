@@ -1,0 +1,18 @@
+//jose raul Saltos 
+ 
+osc(40,0.2,1).diff(osc(20,0.00008,1).rotate(Math.sin(time)).add(o0,0.8))
+.modulateScale(noise(20,0.18).modulatePixelate(gradient(({time})=>Math.sin(time),2).rotate(()=>Math.sin(time*0.0006))),0.2,0.5)
+  .modulateScale(osc(40,0,1).kaleid(8))
+  .repeat(2,4)
+  .modulate(o0,0.05)
+  .modulateKaleid(shape(4,0.1,1))
+.posterize(5) .rotate(1, 0.2, 0.01, 0.001)
+.color([5, 3,3],[5, 5,3],[5, 3,3]).diff(o0,0.9).contrast(0.18, 0.3, 0.1, 0.2, 0.03, 1) 
+              .out(o1)
+s0.initCam()
+src(s0).modulate(noise(10,()=>a.fft[0]))
+.modulate(shape(4,0.4,0.3).modulateRepeat(
+src(s0).diff(src(o1))))
+.mult(o1).out(o0) 
+
+render(o0)

@@ -1,0 +1,138 @@
+// LIQUID CHROME — CYBER EDITORIAL
+
+a.setBins(4)
+a.setSmooth(0.9)
+a.show()
+
+let bass = () => a.fft[0]
+let mid = () => a.fft[1]
+let high = () => a.fft[2]
+
+// BACKGROUND
+
+osc(
+  () => 3 + bass() * 4,
+  0.08,
+  () => 0.25 + mid() * 0.3
+)
+.color(0.65, 0.55, 0.9)
+.kaleid(() => 4 + high() * 2)
+.modulate(
+  noise(2, 0.15),
+  () => 0.08 + bass() * 0.18
+)
+.rotate(() => time * 0.035)
+.scale(() => 1.15 + bass() * 0.08)
+.blend(
+  osc(6, 0.03, 0.3)
+    .color(0.85, 0.8, 1)
+    .rotate(() => -time * 0.025),
+  0.25
+)
+.out(o0)
+
+// TEXT CANVAS
+
+let canvas = document.createElement("canvas")
+canvas.width = 1920
+canvas.height = 1080
+
+let ctx = canvas.getContext("2d")
+
+let lyrics = [
+  "plany plany plany dela",
+  "no ty ne siyala",
+  "plavno plavno plavno plyla",
+  "no tut okeany",
+  "lalalalalalala",
+  "lally zae#alo",
+  "ya skuchayu",
+  "no vremeni bylo malo"
+]
+
+s1.init({src: canvas})
+
+// SPACED TYPOGRAPHY
+
+function drawSpacedText(text, centerX, centerY, spacing) {
+  let width = 0
+
+  for (let char of text) {
+    width += ctx.measureText(char).width + spacing
+  }
+
+  let x = centerX - width / 2
+
+  for (let char of text) {
+    ctx.fillText(char, x, centerY)
+    x += ctx.measureText(char).width + spacing
+  }
+}
+
+// DRAW
+
+function drawLyrics() {
+
+  let elapsed = time
+  let index = Math.floor(elapsed / 3) % lyrics.length
+  let progress = (elapsed % 3) / 3
+  let line = lyrics[index]
+
+  ctx.clearRect(0, 0, 1920, 1080)
+
+  ctx.save()
+  ctx.translate(960, 540)
+
+  let fade = Math.min(
+    1,
+    progress / 0.2,
+    (1 - progress) / 0.15
+  )
+
+  ctx.globalAlpha = Math.max(0, fade)
+
+  ctx.scale(
+    1 + bass() * 0.025,
+    1 + bass() * 0.025
+  )
+
+  // BOLD FUTURISTIC FONT
+
+  ctx.font = 'italic 900 86px "Arial Black", "Impact", sans-serif'
+  ctx.textAlign = "left"
+  ctx.textBaseline = "middle"
+
+  // METALLIC GRADIENT
+
+  let gradient = ctx.createLinearGradient(
+    0, -55, 0, 65
+  )
+
+  gradient.addColorStop(0, "#E2DDEF")
+  gradient.addColorStop(0.3, "#B9B1D5")
+  gradient.addColorStop(0.65, "#88819F")
+  gradient.addColorStop(1, "#D0C9E2")
+
+  // SOFT DEPTH
+
+  ctx.shadowColor = "rgba(151,140,190,0.25)"
+  ctx.shadowBlur = 12 + high() * 5
+
+  ctx.fillStyle = gradient
+
+  drawSpacedText(line, 0, 0, 1.5)
+
+  ctx.restore()
+
+  requestAnimationFrame(drawLyrics)
+}
+
+drawLyrics()
+
+// FINAL
+
+src(o0)
+  .layer(src(s1))
+  .out(o2)
+
+render(o2)

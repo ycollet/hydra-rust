@@ -1,0 +1,86 @@
+
+
+// decayed rotten world
+
+
+
+
+
+
+
+
+
+
+
+
+// it's gone now
+
+
+
+
+
+
+
+
+
+
+
+
+
+// decayed rotten world
+
+
+
+ // |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+
+
+
+p1 = new P5
+p5 = new P5({mode: 'WEBGL'})
+
+s0.init({ src: p5.canvas } )
+s2.init({ src: p1.canvas } )
+
+elTexto1 = "we're been invaded by a world of someone's nightmarish delusions come to life"
+
+p1.draw = () => {
+p1.background(0,0,0);
+p1.textAlign(p1.CENTER)
+p1.textSize(30);
+p1.text(elTexto1,p1.width/1.5,p1.height/2);
+  if (p1.mouseIsPressed) {
+   p1.fill(255,100,25);
+  } else {
+	p1.fill(250,355,0);
+ }
+
+}
+
+p5.draw = () => {
+  p5.background(0,0,0,0);
+  p5.rotateX(time * 0.4);
+  p5.rotateY(time * 0.4);
+  p5.torus(420, 170);
+  p5.fill(250,5,25);
+ 
+}
+
+noise(3,0.1,1)
+ .rotate(1,-1,-5)
+ .mask(shape(20))
+ .colorama(1)
+ .modulateScale(o0)
+ .modulateScale(o0,1,11)
+ .blend(o0).blend(o0).blend(o0).blend(o0)
+.out(o0)
+
+s1.initVideo("https://media.giphy.com/media/wKbELV4RzoNGPRB5dj/giphy.mp4")
+
+
+src(s0).out()
+src(s1).out()
+
+src(o0).add(s1,0.1).colorama(0.0001).modulate(src(o0).colorama(0.1).scale(1),0.0015).blend(s0,0.1).add(s2).out()
+
+
+// tumblr : soma8-0

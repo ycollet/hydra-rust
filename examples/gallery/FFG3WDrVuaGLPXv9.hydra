@@ -1,0 +1,8 @@
+osc(10, 0.1, 0.8)
+  .color(2, 0.8, 0.5)
+  .rotate(0.2, 0.1)
+  .mult(noise(3, 0.3))
+  .modulate(o0, 0.05)
+  .add(o0, 0.5)
+  .scale(0.9)
+  .out(o0)

@@ -1,0 +1,8 @@
+osc(3,0.2,0.3)
+.diff(osc(3.2,0.2,0.7))
+.diff(shape(5,0.2,2)).kaleid(2)
+.mask(shape(2,0.03,0.2).repeat(2,20)
+     .modulateScale(osc(30,-0.2).kaleid(2).rotate(Math.PI/2)))
+
+.diff(o0,0.9)
+.out()

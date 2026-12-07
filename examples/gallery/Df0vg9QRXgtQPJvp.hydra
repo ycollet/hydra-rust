@@ -1,0 +1,4 @@
+osc()
+  .modulate(noise().modulateRotate(o0, 0.2))
+  .blend(noise(0.1, 10))
+  .out(o0)

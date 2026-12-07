@@ -1,0 +1,7 @@
+
+
+s0.initCam(0)
+src(s0)
+.modulate(o0, [0, 0.2].smooth().fast(0.15))
+.saturate(1)
+.out()

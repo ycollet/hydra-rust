@@ -1,0 +1,5 @@
+
+gradient ([0.5,1,2,])
+	.kaleid (10)
+	.add (shape(4,20).mult(noise(20,0.2)).pixelate(20,50).luma(0.5))
+.out(o0)

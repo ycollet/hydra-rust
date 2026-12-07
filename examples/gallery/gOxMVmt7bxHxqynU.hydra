@@ -1,0 +1,10 @@
+s0.initCam(1)
+src(s0)
+  .saturate(2)
+  .contrast(1.5)
+  .modulate(
+    osc(8, 0.1, 1).rotate(0, 0.1),
+    0.15
+  )
+  .kaleid(4)
+  .out()

@@ -1,0 +1,9 @@
+// Sar Gil
+osc(20, 0.1, 1.5)
+	.color(() => Math.sin(time * 0.4) * 0.036 + 0.5, () => mouse.x / window.innerWidth, () => mouse.y / window.innerHeight)
+	.rotate(() => time * 0.2 + mouse.x * 0.003)
+	.modulate(osc(10, 0.2, 2)
+		.rotate(() => mouse.y * 0.002), 0.3)
+	.kaleid(8)
+	.scale(() => 1 + mouse.y * 0.0005)
+	.out();

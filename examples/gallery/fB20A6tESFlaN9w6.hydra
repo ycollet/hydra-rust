@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+speed = 0.4
+render(o0)
+osc(10,0.2,0.2)
+
+.modulate(noise(15,0.1),0.2).kaleid()
+.modulateRotate(voronoi(15).blend(o0),0.2)
+.diff(o1)
+
+  .out(o0)
+
+s0.initScreen()
+src(s0).out(o1)
+

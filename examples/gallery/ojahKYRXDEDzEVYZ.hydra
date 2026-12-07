@@ -1,0 +1,7 @@
+solid(0,0,0)                  
+  .layer(
+   shape(2000,0,0.4)
+  .scale(() => 1, 4, window.innerHeight / window.innerWidth)
+  .modulate(noise(20,0.2), 0.5)     
+  )
+  .out()

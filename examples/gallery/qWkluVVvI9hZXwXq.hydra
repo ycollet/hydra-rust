@@ -1,0 +1,108 @@
+bpm=120/2
+
+
+s0.initImage("https://cdn.possum.city/uploads/24922af3-a227-420c-a264-4146426e2b50.webp")
+src(s0)
+  .scale(1)
+  .scrollY(0, -.4)
+  .scale([1].ease("easeInOutCubic")) // yess!
+  .diff(
+    shape(4)
+    .modulate(
+      osc(7, 1)
+      .modulate(noise(20)))
+    .scale(1.5)
+    , () => a.fft[0] * 10)
+  //.repeat(3)
+  // .mask(shape(2, .1, 0).rotate(Math.PI/2).scale(2))
+  .modulate(noise(1).modulate(noise(4))) // [1, 2].fast(.5)))
+  .add(solid(0,0,0))
+  // .add(src(o0)
+  //      .scrollX(0.005)
+  //      , .9)
+  
+  .kaleid(5)
+  //.repeat(2, 2)
+  .modulate(o0, 0.01)
+  .luma(0.1)
+  .contrast()
+  .colorama()
+  .modulate(osc(1, 0.5).modulateRotate(osc(4)))
+  .scrollX(0.1, 0.1)
+  .scale(() => Math.tan(time))
+  .out(o0)
+  //looks like a big worm
+
+//wow love these "flows"
+//reminds me of UV distorted river "scrolling" in games
+solid(0, 0, 0)
+  .add(src(o0))
+  // .modulateScale(noise([1, .5, .3].ease("easeInOutCubic").fast(.25),.02), 2)
+  // .modulateRotate(gradient(.3))
+  .rotate(0, .9)
+  .layer(src(s0)
+      .scale(.2).rotate(Math.PI/3))
+  .kaleid([4, 2, 6, 2])
+  
+  .modulate(shape(100)
+        .scale([1, 2].ease("easeInOutCubic")))
+  .modulate(shape(100)
+        .scale([3, 2].ease("easeInOutCubic")))
+  // .mask(shape(4).scale(2))
+  .add(solid(0,0,.2))
+  // .hue(.3)
+  .modulateScale(noise(10, 10), [.05, 0.01].fast(2))
+  // .modulateRotate(noise(4))
+.out(o1)
+
+src(o1)
+  .scrollX(0, .6)
+  .repeat(3, -3, .3)
+  .scale(.8)
+  .kaleid(2)
+  .mask(shape(2).rotate(Math.PI/2))
+  .add(solid(.3,.2,2).add(noise(3).thresh(.2)))
+  .modulateScale(src(o0)
+      .scale(2)
+                 , 5)
+  .layer(src(s0)
+        .scale([.9, 1, .8, 1.1, 1])
+         .colorama([0.1, 0.5].smooth())
+         // .hue(()=>time/2)
+        )
+.out(o2)
+
+voronoi(10)
+  // .brightness(.4)
+  // .contrast(3)
+  // .thresh(.2)
+  // .brightness(-.3)
+  .diff(src(o2).brightness(.4)
+  .saturate(0)
+        
+      , 1.4)
+  .colorama(1)
+  .hue(.5)
+  .layer(src(s0).rotate(.3).scale(.4))
+  .scale(0.6)
+  .mask(shape(3, .4).scale(1))
+  .add(solid(0,0,0))
+  // .scrollY(0, .4)
+  .rotate(0, .3)
+  .add(src(o3)
+       // .modulateRotate(noise(1), .1)
+       .hue(.1)
+       .scrollY(-.01), .85)
+  .scale([1].ease("easeInOutCubic")
+        )
+  // .modulate(voronoi(10, 5))
+  // .scale()
+.out(o3)
+
+// i now see how hydra is much better than raw shader, but i think we need to generate
+// the base image using a toy with uniforms, then the modulation would triggles down
+// the visuals. Need to look if the canvas from the shader iframe can be used as
+          // an hydra source
+render(o3)
+// one hap per cursor. now its more nooodles
+// we're not eatng well tonight. ok, that's better 🍽️🪑

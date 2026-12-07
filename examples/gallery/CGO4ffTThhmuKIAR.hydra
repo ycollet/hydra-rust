@@ -1,0 +1,26 @@
+noise(1, 0.1).
+thresh(0.25).
+rotate(
+  ()=> Math.sin(time * 0.1)
+).
+modulate(
+  osc()
+).
+blend(
+  noise(2,0.1).
+  thresh(0.25).
+  rotate(
+  	()=> Math.sin(time * -0.1)
+		).
+  modulate(
+    osc(), 0.2
+  )
+).
+thresh(0.5).
+blend(
+  osc(1,0.5,Math.PI / 2).
+  rotate(
+  	()=> Math.sin(time * 0.5)
+	)
+).
+out()

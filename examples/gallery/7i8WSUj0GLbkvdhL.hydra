@@ -1,0 +1,40 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Lucas jaramillo
+// sometimes i fall into coma of my own desires
+// http://instagram/picturebones
+
+speed = 0.9
+bpm = 10
+
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/transcoded/9/92/Wikivideos_demo.webm/Wikivideos_demo.webm.1080p.vp9.webm")
+osc(3, 0.7, 4)
+	.modulateKaleid(voronoi(3), 4)
+	.shift(0.1, 0.5, 0.2)
+	.repeatX(1)
+
+	.colorama(0.0008)
+
+	.luma(0.3,0.1)
+	.posterize(10,1)
+	//.thresh(0.5,0.04)
+	.blend(src(s0),0.2)
+
+	.modulateRotate(voronoi(3), 4)
+
+	.modulatePixelate(voronoi(15),200,5)
+	.kaleid([50,10,5].ease('easeInOutCubic').fast(0.1))	.add(src(s0),1)
+	.posterize(12,[0.5,7].ease('easeInOutCubic').fast(0.1))
+	.invert(0.04)
+	.modulateKaleid(src(s0).colorama(0.2),1)
+	.modulateKaleid(osc(10, 0.1, 110), 2)
+	.modulateRotate(voronoi(5, 0.2, 2), 0.2)
+
+	.rotate([4,0].ease('easeInOutCubic').fast(0.2))
+	.posterize(2,3)
+
+	.scale([1,0.5].ease('easeInOutCubic').fast(0.2))
+	.rotate(3.1)
+	.scale(1)
+
+
+	.out()

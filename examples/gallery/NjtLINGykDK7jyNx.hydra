@@ -1,0 +1,9 @@
+shape(5, 0.4, 0.4)
+	.kaleid(5)
+	.scale(0.5)
+	.rotate(0, 1)
+	.scrollX(1, 40)
+	.scrollY(1, 40)
+	.out(o0)
+
+render(o0)

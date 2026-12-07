@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+a.setSmooth(0.8)
+shape(4,.36,0.25)
+.mult(osc(11,0.25,18),5)
+.scale( ()=> a.fft[0]*2 + 1 )
+.scrollX( ()=> Math.sin(time * 1.4) * .35 )
+.scrollY( ()=> Math.sin(time + 1) * .35 )
+.add(src(o0),.993)
+//.kaleid([1.5,.2,.8,.4].smooth().fast(.01))
+.mult(osc(5,0.5,15),.1)
+.scale([.69,1.35,0.91].smooth().fast(1.1))
+.scale(.69)
+.rotate(3.14/2)
+.out()
+
+

@@ -1,0 +1,7 @@
+
+osc(40, 0,4, 2)
+	.rotate(4, 0.1)
+	.mult(osc(150, 2.1).modulate(osc(100).rotate(6,5, -0.1), 50))
+	.color(7,2.91, 49)
+  .scale(() => Math.sin(time)+1,5 *0.5)
+  .out(o0)

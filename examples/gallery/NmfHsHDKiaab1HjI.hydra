@@ -1,0 +1,22 @@
+//Alaina Johns
+//Send me an e m a i l 2
+//@303f10
+P=({time})=> Math.cos(time)*0.00932
+v=({time})=> Math.sin(time)*1.932
+s=({time}) => Math.sin(time/10)
+a=({time}) => Math.sin(time/5)
+z=({time}) => Math.sin(time/33)
+speed=.83
+osc(2.333,.02,.2).rotate(a,.002).contrast([0.25,2,.6].smooth(.2),0.83,v).color([0.15,2.2,.56].smooth(.2),0.683,.20)
+.diff(noise(2.72,.002)
+      .luma(0.49).thresh(.92)
+.modulateScale(osc(.4,P,.20))
+.diff(o0,.3)
+.scale(.9)
+      .modulateScale(noise(.02).thresh(.092).brightness(-.02)).contrast(-.92)
+.modulate(shape(3,.2),.6)
+.mult(src(o0),-.042).contrast(.72).modulate(osc(4).scale([24,50,75,95,200,400],.02),-.23)
+.mult(shape(4).scale(2),2.3))
+.layer(shape(3).scale(.9).scrollY(.1685).luma(.2))
+.scale(.75)
+  .out()

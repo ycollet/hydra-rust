@@ -1,0 +1,5 @@
+//Fire and smoke stained in spectral colors
+//@HirotoshiUchida
+setResolution(1000,1000)
+hsb=()=>osc(10,0.5,300).diff(gradient(1)).diff(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth())).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).saturate([0,10].smooth()).brightness([0,1].smooth()).contrast([1,2].smooth())
+shape(360,[0,1].smooth(),[0,1].reverse().smooth()).scale(()=>Math.tan(time)).mult(hsb()).add(o0,[0,2].smooth()).mult(o0,[1,2,0].smooth()).diff(o0,[0,2].reverse().smooth()).blend(o0,[0,2].smooth()).modulate([0,1].smooth()).out()

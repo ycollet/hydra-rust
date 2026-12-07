@@ -1,0 +1,16 @@
+a.setSmooth(0.98);
+voronoi(20, 0.9, 0.5)
+	.diff(o1)
+	.modulate(o1, 0.5, () => a.fft[0] * 0.8)
+	.out(o0);
+osc(10, 0.1, 0.9)
+	.diff(o2)
+	.rotate(1.2)
+	.out(o1);
+src(o0)
+	.diff(o1)
+	.modulate(o0, () => a.fft[3] * 2)
+	.modulateScrollY(o1, () => a.fft[1] * 0.2)
+	.thresh(0.9, 0.8)
+	.out(o2);
+render(o2);

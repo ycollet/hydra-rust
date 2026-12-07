@@ -1,0 +1,29 @@
+//Carlos_Arias: www.bioliteraturas.com
+
+osc(10, 30)
+.color(0.9, 0.7, 0.8)
+.diff(
+  osc(4, 0.3, 100)
+  .color(0.9, 0.9, 0.9)
+  .rotate(0.18)
+  .pixelate(2000)
+  .kaleid()
+)
+.scrollX(1)
+.colorama()
+.luma()
+.repeatX(3)
+.repeatY(3)
+.modulate(
+  osc(1, -0.9, 3.333)
+)
+.diff(
+  noise(100, 0.3, 0)
+  .color(0.3, 0.3, 0.3)
+
+  
+  .kaleid()
+)
+.scale(4)
+.out()
+333

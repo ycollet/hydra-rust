@@ -1,0 +1,9 @@
+s0.initCam()
+
+src(s0).out(o0)
+
+osc(1,10,-20).modulateRotate(o1,90).color(-1,1,80).kaleid(99).repeat(6).out(o1)
+src(o0).diff(o1).out(o2)
+osc(10, 0.1, 1.2).blend(noise(3)).diff(shape(9,0.8).rotate(0,10)).out()
+
+render(o2) 

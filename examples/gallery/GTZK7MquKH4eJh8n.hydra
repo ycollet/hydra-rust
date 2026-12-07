@@ -1,0 +1,5 @@
+osc(30,-0.3,8)
+ .out()
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

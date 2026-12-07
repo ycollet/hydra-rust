@@ -1,0 +1,27 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// "eye of the beholder"
+// Alexandre Rangel
+// www.alexandrerangel.art.br/hydra.html
+noise(6, 0.007)
+	.mult(osc(9, 0, () => Math.sin(time / 1.5) + 2))
+	.mult(noise(3.837, .03)
+		.brightness(1.2)
+		.contrast(1.452)
+		.mult(osc(4.271, 0.983, () => Math.sin(time / 5.054) + 13)))
+	.diff(noise(25.042, 0.061)
+		.brightness(.2)
+		.contrast(2.517)
+		.mult(osc(11.172, 0, () => Math.sin(time / 5) + 13))
+		.rotate(() => time / 46.833))
+	.scale(() => Math.sin(time / 6.2) * 0.216 + 0.094)
+	.modulateScale(osc(3, 0, 0.443)
+		.mult(osc(0.51, 0, 0.062)
+			.rotate(3.14 / 2))
+		.rotate(() => time / 12.294)
+		.scale(0.015)
+		.scale(0.056, 1.015, 1)
+		.invert(), () => Math.sin(time / 7.484) * 0.729 + 1.874)
+	.rotate(() => time / 22)
+	.mult(shape(195.225, 0.864, 0.017)
+		.scale(1, 0.559, 1.131))
+	.out();

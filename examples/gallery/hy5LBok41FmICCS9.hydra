@@ -1,0 +1,23 @@
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-outputs.js")
+
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-noise.js")
+
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-color.js")
+
+shape (95,0.3,0.45)
+.repeat(9,10)
+//Modifica los parametros del comando "scrollX" y agrega la funcion "scrollY"
+//Modify the parameters of the "scrollX" command and add the "scrollY" function
+.scrollx(29,100)
+.color(12,15,4)
+.out()
+src(o0)
+ .layer(osc(30,.2,1).mask(shape(4,.1,0)))
+ .scale(1.01).rotate(.01)
+ .out(o0)
+
+
+

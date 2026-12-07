@@ -1,0 +1,24 @@
+// pseudopseudorandomish - @wispeh
+
+var qColour = [1,1,1]
+
+let req = new XMLHttpRequest();
+req.addEventListener("load", function () {
+ qColour = JSON.parse(this.responseText).data.map((x) => 1-(x/255.0)*0.2)
+});
+req.open("GET", "https://qrng.anu.edu.au/API/jsonI.php?length=3&type=uint8");
+req.send();
+osc(20)
+  .colorama(0.21)
+  .posterize(4, 1)
+  .invert()
+  .kaleid(3)
+  .rotate(1, 0.3)
+  .diff(src(o0).hue(0.5).scale(1.1).kaleid(6))
+  .blend(o0)
+  .contrast(1.03)
+  .add(o0, 0.05)
+  .saturate(1.05)
+  .color(qColour[0],qColour[1],qColour[2])
+  .modulateScale(src(o0).luma([0.7,0.5].fast(2)), [0.1,-0.1].smooth(0.5))
+  .out();

@@ -1,0 +1,16 @@
+gradient(2).out()
+
+solid(0.5, 1, 0).out()
+
+voronoi(2,0.5).out()
+
+noise(500).out()
+
+shape(10).color(0.4,0.7,0.4)
+	.scale(4)
+  .mult(osc().color(1,1,1))
+  .mult(voronoi(100,3).color(0.2,0.8,1)).repeat(3,4).kaleid(3).add(noise(1,0))
+  .out()
+
+// s0.initImage('https://i.ibb.co/LdnQNgY/Cat.png')
+// src(s0).color(1,[0,1],1).mult(gradient(3)).add(noise(1,0)).out(o0)

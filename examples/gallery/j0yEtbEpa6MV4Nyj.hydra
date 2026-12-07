@@ -1,0 +1,85 @@
+let pi=Math.PI;
+let lerp=(v,a,b)=>((b-a)*v+a);
+let unlerp=(v,a,b)=>((v-b)/(a-b));
+let cf=(v)=>((typeof v)==='function'?v():v);
+let def=(v,def)=>((typeof v)==='undefined'?def:v)
+let r=(min,max)=>{
+  let _min=def(min,1); let _max=def(max,0);
+  if(_max<_min){ let tmp=_min;_min=_max;_max=tmp; }
+  return Math.random()*(_max-_min)+_min
+};
+let t=(scl,off,min,max)=>(()=>{
+  let _scl=cf(def(scl,1)); let _off=cf(def(off,0)); let _min=cf(def(min,0)); let _max=cf(def(max,0));
+  if(_max<_min){ let tmp=_min;_min=_max;_max=tmp; }
+  let ret = (time+_off)*_scl;
+  if (_max!=_min && ret>_max) {while(ret>_max) ret-=(_max-_min);}
+  return ret;
+});
+let s=(scl,off,min,max)=>(()=>{
+  let _scl=cf(def(scl,1)); let _off=cf(def(off,0)); let _min=cf(def(min,0)); let _max=cf(def(max,0));
+  if(_max<_min){ let tmp=_min;_min=_max;_max=tmp; }
+  let ret = Math.sin((time+_off)*_scl);
+  return (_max==_min)?r:lerp(unlerp(ret,-1,1),_min,_max);
+});
+
+
+
+
+
+
+
+
+let a20=(()=>.1+r(-.03,.03));
+let ar=(v,s)=>(t(a20(),0,v+r(s),v-r(s)))
+shape(3)
+	.scale(ar(1,.1),ar(.8,.1),ar(1,.1))
+	.rotate(ar(0,.3))
+	.diff(shape(3).scale(ar(1,.1),ar(.8,.1),ar(1,.1)).rotate(ar(pi,.05)).scrollX(ar(.1,.01)))
+	.diff(shape(3).scale(ar(1,.1),ar(.8,.1),ar(1,.1)).rotate(ar(pi,.05)).scrollX(ar(-.1,.01)))
+	.scale(1.8)
+	.repeat(20,20)
+	.out();
+
+osc(300,0.0091,.1)
+	.rotate(t(.1))
+	.add(osc(280,0.0083,.1).rotate(t(.12,13)))
+	.modulate(o0,10)
+	.out(o1)
+
+
+render(o1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

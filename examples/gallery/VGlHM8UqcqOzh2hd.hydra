@@ -1,0 +1,5 @@
+shape(360, ()=>0.2+(mouse.x+mouse.y)/10000)
+.mult(osc(10, 0.7, 0.5))
+.modulateRepeat(osc(()=>5+(mouse.x)/100), 1.569, 1.0, 0.5, 0.5)
+.modulatePixelate(noise(1500,0.5),100)
+.out();

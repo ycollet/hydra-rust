@@ -1,0 +1,12 @@
+//DUNKNOWN.USER  WEAPPRECIATEPOWER 
+a.show(3)
+
+shape(() => Math.sin(time))
+.rotate(() =>a.fft[2]*2)
+.scale(()=>a.fft[1]*2)
+.blend(src(o0).color(1,.95,1))
+.modulate(osc(400,0,.4))
+.kaleid(6)
+ .out(o0)
+
+render(o0)

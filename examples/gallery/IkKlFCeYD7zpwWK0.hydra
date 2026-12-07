@@ -1,0 +1,51 @@
+
+let ciclo = () => (Math.sin(time * 0.02) * 0.5 + 0.5)
+let cicloRápido = () => (Math.sin(time * 0.1) * 0.5 + 0.5)
+
+let estaciones = [
+  [0.945, 0.894, 0.717], // Primavera (#f1e4b7)
+  [0.71, 0.36, 0.027],   // Verano (#b55c07)
+  [0.298, 0.106, 0.165], // Otoño (#4c1b2a)
+]
+
+let colorMusgo = [0.53, 0.506, 0.18] 
+let colorEstacional = () => estaciones[Math.floor((time / 30) % 3)]
+
+
+
+impresionista = () =>
+  noise(2, 0.3)
+    .colorama(0.2)
+    .saturate(1.5)
+    .contrast(1.2)
+    .brightness(0.1)
+    .modulate(noise(1.5).rotate(0.1), 0.2)
+
+cubista = () =>
+  shape(6, 0.3 + ciclo() * 0.2, 0.05)
+    .repeat(3 + cicloRápido(), 3 + cicloRápido())
+    .scrollX(0.01 * ciclo(), 0.005)
+    .scrollY(0.005, 0.01 * ciclo())
+    .rotate(() => time * 0.015)
+    .pixelate(20 + ciclo() * 30, 20 + ciclo() * 30)
+    .contrast(1.5)
+
+
+veloMusgo = () =>
+  osc(10, 0.05, 0.2)
+    .color(...colorMusgo)
+    .rotate(0.2)
+    .modulate(noise(2), 0.05)
+    .blend(o0, 0.15)
+
+
+fusionMarca = () =>
+  impresionista()
+    .blend(cubista(), ciclo())
+    .color(...colorEstacional())
+    .modulate(noise(1).scale(1.5), 0.05)
+
+fusionMarca()
+  .blend(veloMusgo(), 0.2)
+  .out()
+

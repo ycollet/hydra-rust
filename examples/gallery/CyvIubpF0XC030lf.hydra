@@ -1,0 +1,8 @@
+//OES3
+//https://www.instagram.com/aka.ceroestres/
+
+s0.initCam()
+osc(03,2).color(1,3,0).invert(7.1)
+  .luma(9,4).pixelate(8,5).repeatX(2,3).rotate(1,3/6).scrollX(1,0099)
+  .modulateKaleid(o0,4).rotate(2,3).modulateRepeat(s0,6,1,3,3,3).modulatePixelate(s0,4,3)
+  .out(o0)

@@ -1,0 +1,31 @@
+//by @cy2
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-softpattern.js")
+
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-noise.js")
+osc(5,.1,0.1).modulate(noise(6),.22).diff(o0)
+  	.modulateScrollY(osc(2).modulate(osc().rotate(),.11))
+	.scale(.9).color(0.99,1.014,1).modulate(cwarp(1,0.02,1).add(sdfmove().repeat(9,9).color(-1)),0.2).rotate("(1.0-length(st-0.5))*sin(time*0.5+length(sin(st*40.0))*0.5)*30.0",0.3).modulateScale(uturb().scale(5.9)).blend(o0,0.8).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

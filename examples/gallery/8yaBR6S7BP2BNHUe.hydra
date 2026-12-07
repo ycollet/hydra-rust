@@ -1,0 +1,9 @@
+
+ 
+ // ninerowblooms
+solid(1,0,0)
+.sub(osc(11,0.,0))
+.sub(noise(3))
+.pixelate(40)
+.rotate(1,0.1)
+  .kaleid(10).out()

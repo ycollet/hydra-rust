@@ -1,0 +1,7 @@
+// kenneth
+osc(30,-0.25,7)
+  .color(2,0,2)
+  .modulate(shape(6,0.8,0.01).rotate(11).repeat(4,3,0.5))
+  .out()
+
+setResolution(1000,1000)

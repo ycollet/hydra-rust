@@ -1,0 +1,6 @@
+osc(100 , 0.5 , 2.5)
+
+. rotate(10 , 0.2)
+. kaleid(5 )
+.scrollX(0.5)
+	.out()

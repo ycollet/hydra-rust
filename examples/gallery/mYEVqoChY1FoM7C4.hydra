@@ -1,0 +1,10 @@
+shape(3,.02,.2)
+.modulateScrollX(osc(5,4))
+.blend(osc(8,2,2))
+.diff(noise(.3,0.5,5))
+.color(3,10,4)
+.colorama(.8)
+ .posterize(7)
+//.kaleid(2)
+
+ .out(o0)

@@ -1,0 +1,1 @@
+osc(120).rotate(1, 0.02).color(59, 0.5).kaleid(19.02, 5, 0.21).invert(0.3, 8).add(noise(110000)).pixelate(2000).out()

@@ -1,0 +1,9 @@
+
+
+osc(3,.07,()=>time/9)
+.colorama(.0006)
+.modulate( noise(2020,.55))
+.modulateRotate( osc(20,.1,1), 1 )
+
+
+.out()

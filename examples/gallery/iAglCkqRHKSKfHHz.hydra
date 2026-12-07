@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-arithmetics.js")
+a.setBins(5)
+speed = .35
+osc(100, 0.015, 0.63)
+	.diff(osc(103, 0.08)
+		.rotate(Math.PI/4))
+	.modulateScale(noise(1.5, 0.65))
+		.modulateScale(osc(.5, .2).modulate(o0,()=>a.fft[4]*0.5)
+			.rotate(.5), 0.6)
+	.color(2.4, 1.1, 1.4)
+	.invert()
+	.contrast(.82)
+	.add(src(o0)
+		.modulate(o0, ()=>a.fft[0]*.5), .616)
+	.modulateScale(osc(1), -0.2)
+	.contrast(.3)
+	.out();
+

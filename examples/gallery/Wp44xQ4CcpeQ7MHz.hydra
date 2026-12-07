@@ -1,0 +1,69 @@
+
+// @dnlsmms  , 2022
+
+A=window.innerHeight/window.innerWidth
+
+
+x = ()=> (((-mouse.x/innerWidth)+.5 )/A )/3
+y = ()=> ((-mouse.y/innerHeight)   +.5  )/3
+
+
+
+i = 0
+ii = 0
+setInterval( ()=> {
+  yy = (-mouse.y/innerHeight)+.5;
+  xx = (-mouse.x/innerWidth)+.5;
+  
+  // xxx = (e.touches[0].clientX/-innerWidth)+.5;
+  // yyy = (e.touches[0].clientY/-innerHeight)+.5;
+
+ if (yy < 0) {
+  i = (i -=.001);   }
+  else   { i +=.001  };
+
+  if (xx < 0) {
+    ii = (ii -=.001);   }
+    else   { ii +=.001  };
+
+}, 10); 
+
+
+
+window.document.body.addEventListener('touchmove', function(e) {
+
+
+
+
+    },false);
+
+
+AR1 = [1,2,5,10 ]
+
+              
+
+shape(4,.5,.95).repeat(5,5).scrollY(()=>i).scrollX(()=>ii)
+
+
+
+.layer(shape(100,.0005,2).luma(.5,.99).scale(1/10)
+.scrollX(x).scrollY(y)
+
+.scale(3,A)
+      )
+
+      .mult(shape(4,.95,.1))
+
+
+.contrast(750)  
+
+.color(-.1,.075,-1)
+  
+  .posterize(.75)
+
+  .blend(o0).blend(o0).blend(o0).blend(o0).blend(o0).blend(o0)
+.add(noise(innerWidth*2),.15,.25)
+
+  .out()
+
+

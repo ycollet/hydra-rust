@@ -1,0 +1,50 @@
+voronoi(6)
+  .color(0.2, 0.1, 0.8)
+  .posterize(22)
+  .modulateScrollX(osc(4, () => a.fft[0] / 1000))
+  .out(o1);
+
+p1 = new P5();
+
+p1.draw = ()=> {
+  p1.clear();
+  p1.textSize(60);
+  p1.fill("#fefffe");
+  p1.textFont("monospace");
+  p1.text(
+    `a false sheen,
+    some peace
+   safely 
+disassembled`,
+    window.innerWidth / 2,
+    window.innerHeight / 2
+  );
+};
+
+p1.hide();
+s1.init({ src: p1.canvas });
+
+src(o1)
+  .modulatePixelate(src(o1), 0.3)
+  .blend(src(o0).modulateScrollY(osc(11)))
+  .add(
+    voronoi(24)
+      .pixelate(2)
+      .invert()
+      .mask(
+        src(o0).blend(
+          shape(4)
+            .modulateScrollX(osc(40, 0.2))
+            .repeat(10)
+        )
+      )
+  )
+  .layer(src(s1).scrollX(() => time / 10))
+  .scale(
+    0.4,
+    1,
+    () => window.innerWidth / window.innerHeight
+  )
+  .out();
+
+a.show();

@@ -1,0 +1,17 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// "neon rapids" by filened
+// https://toot.si/@fileneed
+
+s0.initCam()
+
+src(o0).luma(.41)
+  .modulate(src(s0).contrast(1),-.01)
+.layer(
+  shape(40,.1).luma(.9)
+	.scale(1,1,width/height)
+	.scroll(()=>.5-mouse.x/width, ()=>.5-mouse.y/height)
+	.color(.5)
+  	)
+.hue(1/256)
+.out()
+

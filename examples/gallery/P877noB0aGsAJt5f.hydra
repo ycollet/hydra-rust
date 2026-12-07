@@ -1,0 +1,9 @@
+(async() => {
+    A = innerHeight/innerWidth
+solid(.91,.85,.71)
+
+.layer(shape(400,.5,.25).luma())
+
+  .scale(1,A)
+.out()
+})().catch(err=>log(err.message,"log-error"))

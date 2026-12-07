@@ -1,0 +1,5 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+noise(15,0.08).kaleid(15).rotate(0.1,0.1).colorama(() => (a.fft[3]*2)).out()
+

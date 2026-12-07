@@ -1,0 +1,12 @@
+shape(7, 0.5, 0.4)
+	.rotate(() => Math.tan(time))
+	.mult(voronoi()
+		.rotate( () => 2* Math.tan(time) )
+        .color(0.4, 0.4, 1) 
+         .luma(0.2, 1)
+         .colorama(() => 0.2 * Math.sin(time) -1 ))
+		 .modulate(shape(7, () => Math.min(0.1 * Math.tan(time), 0.4), 0).rotate(() => Math.tan(time) * -1))
+	.out(o1)
+
+	
+render()

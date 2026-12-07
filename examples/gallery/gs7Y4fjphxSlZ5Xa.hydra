@@ -1,0 +1,9 @@
+pi = Math.PI
+
+navigator.mediaDevices.getDisplayMedia({ video: true, audio: true }).then((desktopStream) => {
+  desktopSource = a.context.createMediaStreamSource(desktopStream);
+  a.meyda.setSource(desktopSource);
+})
+
+solid(() => a.fft[0], ()=> a.fft[1], ()=>a.fft[2]).out()
+a.show()

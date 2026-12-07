@@ -1,0 +1,12 @@
+//alaina
+//@303f10
+//Based on >>> Aqautic blubs By Khoparzi
+
+speed=.05
+voronoi(1.25,2)
+.add(noise(1), ()=>Math.cos(time))
+.modulateRotate(src(o0).rotate(0, -0.52), 1.2).mult(osc(.360), 0.8)
+.color(.12,.54,.5).repeat(1,5).blend(shape(360).brightness(.72).luma(.92).color(.72,.64,.34).scale(1,()=>Math.sin(time)), 0.8).rotate(0, 0.2)
+.diff(src(o0).rotate(0, -1.2).contrast(.92), 1.2)
+.rotate(0,()=>Math.cos(time/60)).scale(1.25,()=>Math.cos(time))
+  .out()

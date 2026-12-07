@@ -1,0 +1,9 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(13,1)
+.rotate(3,8)
+.kaleid(4)
+.repeat(32)
+.score(7)
+.out()

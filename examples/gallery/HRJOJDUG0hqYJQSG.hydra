@@ -1,0 +1,4 @@
+
+speed = 1
+
+osc(10, 1, 1).add(gradient(4)).color(0.01, 1).kaleid(6).rotate(0.05, 0.05).scrollY(2).scrollX(2).out()

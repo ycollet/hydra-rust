@@ -1,0 +1,2 @@
+//@h7t2u1d
+shape(2,0,1).repeatY([1,5].smooth().fast(1/6)).diff(osc([6,30].smooth().fast(1/36),1/48,300).luma()).modulateRotate(shape(4,[-.5,.625].smooth().fast(1/6),1).repeat([1,5].smooth().fast(1/6),[1,5].smooth().fast(1/6)).scrollX(()=>(time/48)).thresh(),Math.PI/2).diff(gradient(1/6).hue(()=>Math.sin(time/6),()=>Math.cos(time/6),()=>Math.tan(time/6))).diff(gradient(1/6).thresh()).invert().out()

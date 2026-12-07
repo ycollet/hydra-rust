@@ -1,0 +1,4 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Hydra BPM Tools is loaded below
+// by @beatmelab
+await loadScript("https://link.beatmelab.com/hydra-bpm-tools")

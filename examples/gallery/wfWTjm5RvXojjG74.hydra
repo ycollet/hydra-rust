@@ -1,0 +1,13 @@
+s0.initCam();
+src(s0)
+	.brightness(() => Math.random() * 0.129)
+	.modulatePixelate(noise(25, 0.5), 100)
+	.modulateScrollX(osc(10), 0.126, 0)
+	.hue(() => Math.sin(time))
+	.color([0.895, 0, 0, 1.483, 0], [0, 1, 0, 1, 0], [0, 0, 1, 1, 2])
+	.colorama([0.005, 0.33, 0.66, 0.699].fast(0.15))
+	.out();
+a.setScale(5)
+	.modulate(noise(3), () => a.fft[0])
+	.modulate(noise(3), () => a.fft[0])
+	.out(o0);

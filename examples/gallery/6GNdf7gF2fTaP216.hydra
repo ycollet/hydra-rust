@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(100,.08,80).out()
+osc(10, -0.126, 0.614).out()
+osc(5,-0.126,0.514).rotate().out()
+osc(50,-0.126,0.14).rotate(0, 0.2).kaleid().repeat(10).out()
+noise(10,3,21).kaleid().repeat(10).out()

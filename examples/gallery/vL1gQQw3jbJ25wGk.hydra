@@ -1,0 +1,26 @@
+// Kaosfera
+// by Eme
+
+/*---------> Cada vez que se ejecuta (ctrl + shift + enter)
+genera una forma diferente <-----------------*/
+
+
+var counter = 0;
+var xx = 0;
+var rr = 0;
+var cc = 0;
+
+function fractal() {
+  if (counter > 20) return solid();
+  counter++;
+  xx = xx + Math.random() * 0.02;
+  rr = rr + Math.random();
+  cc = cc + Math.random();
+  return shape(100, 0.3, 0.1)
+    .scrollX(xx)
+    .rotate(rr)
+    .color(cc, cc, cc)
+    .diff(fractal());
+}
+
+solid(0.1, 0, 0).add(fractal()).out();

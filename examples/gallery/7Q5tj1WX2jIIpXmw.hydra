@@ -1,0 +1,11 @@
+//@vaglib
+
+ s0.initCam(1)
+   src(s0).mult(voronoi(505,1700))
+     .add(shape(97,0.007,0.5))
+     .thresh(0.07)
+     .blend(o0)
+     .blend(o0)
+
+     
+     .out()

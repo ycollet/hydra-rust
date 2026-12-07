@@ -1,0 +1,7 @@
+
+shape(3,.4,.4).mult(gradient())
+	.rotate(1,1)
+	.diff(src(o0).scale(.95,.95).rotate(.1,.1))
+.out()
+
+//solid().out()

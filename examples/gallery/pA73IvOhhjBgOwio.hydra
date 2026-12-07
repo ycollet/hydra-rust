@@ -1,0 +1,14 @@
+
+
+  noise(3)
+    .color(252, 200).colorama()
+    .scale(0.5, 10, 10, 0.2, 0.8)
+  .modulateHue(noise(3)
+                  .color(252, 200).colorama())
+  .modulateRotate(shape(3, 0.4, 0.001)
+                  .scale(1.5, 20, 20, 0.3, 0.6))
+  .diff(shape(3, 0.3, 0.001))
+  .diff(shape(3, 0.4, 0.001))
+  .diff(shape(3, 0.5, 0.001))
+  .posterize(40, 0.5)
+.out()

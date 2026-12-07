@@ -1,0 +1,14 @@
+  // Miss Virgacs
+
+
+osc(2, .2, 1.5)
+.diff(shape(4, .9, 1)).modulateRepeatX(osc(10), 1, .5).modulate(noise(3), .02, 0.01) 
+.diff(o1, .09).modulateRepeat(src(o1), 2, .2).modulate(osc(2), .2, .2)
+.blend(o1, .01).modulateScale(noise(10), 2, .2)
+  .modulateScrollY(osc(10), .5, .5)
+.out(o0)
+
+osc(10, 1, .01).kaleid(6).modulateRotate(osc(20), .2, .2)
+.out(o1)
+
+render(o0)

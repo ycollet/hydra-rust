@@ -1,0 +1,19 @@
+
+// Sonnet 4.5 + Jérémie Lumbroso
+// lumbroso@seas.upenn.edu
+// Étude 5: Chromatic Injection
+
+// Building on Étude 4: Tidal Pendulum, we now layer noise that has
+// been filtered to only have the brightest spots. You should see a
+// (subtle) drop distortion around the Tidal Pendulum.
+//
+// Try changing:
+//   noise(3, 0.1) -> noise(10, 1.14)
+// for more effect.
+
+osc(40, 0.1, 1)
+  .modulate(src(o0), 0.05)
+  .scale(1.005)
+  .rotate(() => Math.sin(time * 0.5) * 0.3)
+  .layer(noise(3, 0.1).luma(0.9, 0.1))
+  .out(o0)

@@ -1,0 +1,33 @@
+//cc0
+//mood ring
+//empress trash
+//empresstrash.glitch.me
+
+a.show();
+a.setSmooth(0.8);
+
+
+osc(50, .01, 1)
+  .modulate(voronoi(10, 0.003, 2))
+  .mult(osc(10, () => .0001 * a.fft[0], 1).luma(() => 0.1 + .69* a.fft[0]))
+  .color(1, 01, 1.6) 
+  .out(o0);
+
+
+osc(13, 0.02, () => 13 * a.fft[1]) 
+  .modulate(noise(3))
+  .mult(voronoi(.1,() => 42069 + 100000000 * a.fft[2]) )
+  .color(.4, 0.8, 2) 
+  .blend(o0, .32)
+  .out(o1);
+
+
+src(o1)
+  .blend(o0, 0.2) 
+  .modulateScale(osc(1, 0.1), () => .01 * a.fft[0]) 
+  .hue(() => 0.2 * Math.sin(time * 0.1)) 
+  .saturate(1.6)
+  .contrast(1.5)
+  .out(o2);
+
+render(o2);

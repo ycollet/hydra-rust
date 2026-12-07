@@ -1,0 +1,13 @@
+// Ludens "eye experiments"
+await loadScript("https://glfmn.io/code/hydra-ludens.js")
+osc(3,0.3,2).rotate().saturate().hue(0.3)
+	.diff(osc(0.01, 0.3, 0.016).kaleid().modulateRotate(dist().bugeye()))
+	.modulate(sphere().diff(dist()))
+	.diff(src(o0).rotate(0.001))
+	.scale(1.01)
+	.modulate(voronoi().diff(dist().repeat()),0.01)
+	.blend(o0).modulate(o0,0.5)
+	.layer(eye([0.747, 1, -1].smooth(4), () => a.fft[0]
+			.smooth(3))
+		.repeat())
+	.out();

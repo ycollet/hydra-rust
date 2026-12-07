@@ -1,0 +1,1 @@
+(osc(333,88,5)).add(gradient(2,3)).diff(noise(100,4)).diff(voronoi(1000000,6)).add(gradient(2,3)).kaleid(8).out()

@@ -1,0 +1,11 @@
+// @fipiaggio
+noise(100,0)
+.rotate(0, 0.2)
+.mask(shape(2).scale(1.5).modulate(noise(3)).repeat(2))
+.modulate(noise(2).rotate(0, 0.1))
+.diff(osc(1, 0.8, 1))
+.blend(o0).blend(o0)
+.modulate(o0, 0.005)
+.kaleid(2)
+.rotate(0, 0.1)
+.out()

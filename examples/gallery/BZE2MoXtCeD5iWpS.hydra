@@ -1,0 +1,11 @@
+//@odd_spiral ttoommmmiiee
+
+s0.initImage("https://raw.githubusercontent.com/ttoommmmiiee/spiraljetty/main/spiralJetty_BLACK-01.png")
+
+aspect = (source) => source.src.width / source.src.height * innerHeight / innerWidth
+
+scaledSrc = (source, scaleAmount = 1) => src(source).modulate(osc(1,1,0.5))
+	.scale(scaleAmount, aspect(source))
+		.scale(scaleAmount, aspect(source))
+
+osc(1,1,0.5).diff(scaledSrc(s0, 1).diff(src(o0).rotate(3.141,0.01),0.2),0.2).out(o0)

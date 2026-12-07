@@ -1,0 +1,1 @@
+src(o0).modulateHue(src(o0).scale(1.01),8).layer(osc(Math.PI*2,0.1,2).modulate(shape(4,0.17,0.1).color(0.5,0.5,0.5).add(gradient(),-1),1).mask(shape(4,0.2,0.001))).out()

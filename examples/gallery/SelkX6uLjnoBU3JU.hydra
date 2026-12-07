@@ -1,0 +1,29 @@
+// Base wavy water
+osc(10, 0.05, 1.0)
+	.rotate(0.01, 0.02)
+	.modulate(osc(6.601, 0.02, 0.5), 0.2)
+	.color(1.2, 0.8, 0.5)
+	.brightness(0.05)
+	.contrast(1.1);
+// slow rotation
+// gentle wave modulation
+// sunset yellow-orange
+// Palm leaf fractal shapes
+let leaves = shape(0.28, 0.056)
+	.repeat(5, 5)
+	.scrollX(() => Math.sin(time * 0.1) * 0.2, 0.819)
+	.scrollY(() => Math.cos(time * 0.052) * 0.2, 0)
+	.color(0.2, 0.8, 0.3)
+	.modulate(noise(3, 0.02), 0.1)
+	.brightness(0.05);
+// tropical green
+// Combine and add feedback for smooth flow
+osc(10, 0.05, 1.0)
+	.rotate(0.01, 0.02)
+	.modulate(osc(6, 0.02, 0.29), 0.008)
+	.add(leaves, 0.6)
+	.blend(o0, 0.629)
+	.brightness([-0.02, 0.05].smooth()
+		.fast(0.5))
+	.scale(() => 0.757 + Math.sin(time * 0.006) * 0.005, () => 1.01 + Math.cos(time * 0.1) * 0.005)
+	.out(o0);

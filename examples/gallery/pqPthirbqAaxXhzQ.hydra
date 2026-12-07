@@ -1,0 +1,17 @@
+p1 = new P5()
+p1.frameRate(1)
+textArray= ["📚","➗","📏", "➕",
+"📘", "➖", "🧮", "🔢"]
+p1.draw = () =>{
+          p1.textSize(p1.random(50, 500));
+          index = Math.floor(time % textArray.length);
+//p1.clear()
+p1.text(textArray[index], p1.random(width), p1.random(height));
+
+}
+p1.hide()
+
+s0.init({src:p1.canvas})
+s1.initVideo("https://c.tenor.com/CowGNQSUsOYAAAPo/confused-math.mp4")
+src(s1).repeat(8,8).mult(src(s0),0.9).brightness(0.1).out()
+

@@ -1,0 +1,126 @@
+// ── AUDIO · música a alto volumen ─────
+// calibrar · a.hide() para ocultar
+a.show();
+// 0 bajos · 1 medios-bajos · 2 medios · 3 altos
+a.setBins(4);
+// más rápido, para que los golpes se sientan
+a.setSmooth(0.6);
+// ignora el ruido de fondo
+a.setCutoff(4);
+// más alto = menos sensible
+a.setScale(10);
+// ── DETECTOR DE GOLPES ────────────────
+const det = (bin, k, gap) => ({
+	bin,
+	k,
+	gap,
+	avg: 0,
+	cool: 0,
+	env: 0
+});
+const D = {
+	kick: det(0, 1.35, 180),
+	snare: det(2, 1.4, 140)
+};
+const hit = (d, dt) => {
+	const v = a.fft[d.bin];
+	d.avg = d.avg * 0.97 + v * 0.03;
+	d.cool -= dt;
+	d.env *= Math.pow(0.01, dt / 1000);
+	if (v > d.avg * d.k && v > 0.15 && d.cool <= 0) {
+		d.cool = d.gap;
+		d.env = 1;
+		return true;
+	}
+	return false;
+};
+// ── RAYOS: nacen al azar, cruzan y se apagan ──
+const pool = n => Array.from({
+	length: n
+}, () => ({
+	ang: 0,
+	y: 0,
+	v: 0,
+	life: 0
+}));
+// prismáticos · bombo
+const P = pool(4);
+// blancos · caja / medios
+const W = pool(5);
+let pi = 0,
+	wi = 0;
+const spawn = (r, speed) => {
+	r.ang = Math.random() * Math.PI;
+	r.y = (Math.random() - 0.5) * 0.9;
+	r.v = (Math.random() < 0.5 ? -1 : 1) * speed * (0.5 + Math.random());
+	r.life = 1;
+};
+update = dt => {
+	if (hit(D.kick, dt)) {
+		spawn(P[pi], 0.6);
+		pi = (pi + 1) % P.length;
+	}
+	if (hit(D.snare, dt)) {
+		spawn(W[wi], 1.2);
+		wi = (wi + 1) % W.length;
+	}
+	const s = dt / 1000;
+	P.forEach(r => {
+		r.y += r.v * s;
+		r.life *= Math.pow(0.03, s);
+	});
+	W.forEach(r => {
+		r.y += r.v * s;
+		r.life *= Math.pow(0.005, s);
+	});
+};
+const line = (r, off, w, sm) => shape(2, w, sm)
+	.scrollY(() => r.y + off())
+	.rotate(() => r.ang);
+// rayo prismático: al apagarse se ensancha y separa en rojo, verde y azul
+const prismRay = r => {
+	const L = () => r.life;
+	const f = () => 1 - r.life;
+	const w = () => 0.002 + f() * 0.012;
+	const sm = () => 0.008 + f() * 0.06;
+	const s = () => 0.003 + f() * 0.03;
+	return line(r, () => 0, w, sm)
+		.color(L, () => L() * 0.15, () => L() * 0.35)
+		.add(line(r, s, w, sm)
+			.color(() => L() * 0.25, L, () => L() * 0.4))
+		.add(line(r, () => 2 * s(), w, sm)
+			.color(() => L() * 0.4, () => L() * 0.3, L))
+		.add(line(r, s, () => 0.0008, () => 0.004)
+			.color(L, L, L))
+		.add(line(r, s, () => 0.05, () => 0.15)
+			.color(() => L() * 0.12, () => L() * 0.08, () => L() * 0.18));
+	// núcleo blanco
+	// glow
+};
+const whiteRay = r => {
+	const L = () => r.life;
+	return line(r, () => 0, () => 0.0008 + (1 - r.life) * 0.004, () => 0.004 + (1 - r.life) * 0.03)
+		.color(L, L, L);
+};
+const rays = [...P.map(prismRay), ...W.map(whiteRay)].reduce((acc, t) => acc.add(t));
+// ── ESTRELLAS: pocos puntos que titilan con los altos ──
+const stars = noise(500, 0)
+	.thresh(0.82, 0.01)
+	.mult(noise(30, 0.8)
+		.thresh(() => 0.7 - a.fft[3] * 0.5, 0.2))
+	.color(1, 0.95, 0.9);
+// ── HALO DE COLOR: pulsa con el bombo ──
+const glow = () => 0.08 + D.kick.env * 0.5;
+const haze = osc(3.954, 0.03, 2.4)
+	.modulate(noise(1.5, 0.05), 0.5)
+	.mult(shape(2, 0.35, 0.6)
+		.rotate(-0.9)
+		.scrollX(-0.25))
+	.saturate(1.8)
+	.color(glow, glow, glow);
+// ── COMPOSICIÓN + ESTELA ──────────────
+haze.add(rays)
+	.add(stars)
+	.blend(src(o0)
+		.scale(() => 1.003 + D.kick.env * 0.02), 0.5)
+	.out(o0);

@@ -1,0 +1,32 @@
+(async() => {
+    await loadScript('https://hydra-extensions.glitch.me/hydra-alpha-issue-playground.js')
+
+    A = innerHeight/innerWidth
+
+
+shape(400,.76,0).stluma(.9,.125).color(.1,.25,.9)
+.stlayer(shape(400,.4,1).stluma(.9,.125).color(.96,.56,.55))
+.modulateScale(noise(3,0).thresh(.1),.125)
+         
+         
+
+.stlayer(shape(400,.8,0).stluma(.9,.125).color(.9,.85,.05)
+        .stmask(shape(400,.5,.25).invert())
+        .modulateScale(noise(2,0),.125)
+         .modulateScale(osc(10,0,1),.1)
+        )
+.scale(.9)
+
+.out(o1)
+
+
+
+solid(.91,.85,.71) 
+.layer(src(o1).mult(shape(4,1).luma()))
+
+.add(noise(innerWidth,0),.05)
+  .scale(1,A)
+
+
+.out()
+})().catch(err=>log(err.message,"log-error"))

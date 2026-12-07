@@ -1,0 +1,15 @@
+s0.initImage("https://c.files.bbci.co.uk/AEA6/production/_109001744_gettyimages-83290870.jpg")
+
+osc(10).out(o0) // render an oscillator to output o1
+
+src(s0).out()
+
+src(o0).modulateRotate(o1, 2).color(1, 0, 0).out(o2)
+
+s3.initVideo("https://i.giphy.com/3o6ZsVLEnhslyoSkg0.mp4")
+
+s1.initCam()
+src(s1).invert().out(o1)
+
+
+render()

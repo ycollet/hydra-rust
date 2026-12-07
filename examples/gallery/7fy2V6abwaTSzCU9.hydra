@@ -1,0 +1,2 @@
+await loadScript("https://nodegl.glitch.me/function-list.js");
+form(4,2,0,1,15,1/8,0).colorama(3).luma().hue(()=>Math.sin(time/10),()=>Math.cos(time/10),()=>Math.tan(time/10)).diff(gradient(1)).invert().scale(Math.PI).repeat().out()

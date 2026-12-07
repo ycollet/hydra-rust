@@ -1,0 +1,55 @@
+//by @cy2:cyWaves39
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/all.js")
+
+
+await loadScript("https://unpkg.com/hydra-nodegl")
+
+setFunction({
+  name: 'saw2',
+  type: 'src',
+  inputs: [
+    {
+      type: 'float',
+      name: 'frequency',
+      default: 10,
+    },
+    {
+      type: 'float',
+      name: 'speed',
+      default: 0.1,
+    },
+  ],
+  glsl: `
+  float d = fract((_st.x + time * speed) * frequency);
+  return vec4(d, d, d, 1.0);
+`})
+saw2(1).rotate(Math.PI/2.0).polar().swirl(99).color(1,0,0).rotate(0.0,-5).add(saw(9).modulate(osc().add(osc().rotate(Math.PI/2.0)).add(gradient (),-10)).scale(1,0.5,Math.PI/2.0).polar().color(0,1,0)).scale(0.5).modulateScale(osc(1,0).scale(0.5,1,1,1.1).modulate(chaos(1).scale(9).repeat(9,9),0.02).polar().mult(gradient ().r().polar()).add(chaos(1).scale(9).repeat(9,9),0.01),10).add(solid(0,0,0.5)).colboost(solid(1)).hue("time*0.3").color(-1,-0.9).modulate(osc(50,0).color(0,1,0).add(osc(60,0).rotate(Math.PI/2.0).color(1,0,0)).scale(0.5),0.01).hue("time*0.1").color(-1,1.2,"sin(time)").hue("time*0.1").out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

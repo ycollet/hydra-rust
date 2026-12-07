@@ -1,0 +1,18 @@
+
+//instagram.com/dnlsmm.studio
+//danielsamama.nl
+
+
+A = window.innerHeight/window.innerWidth
+
+shape(()=>Math.sin(time/2)*50)
+.diff(shape(()=>Math.sin(time/2)*55))
+.thresh()
+  .scale(1,A,1)
+.add(src(o0).color(0,0,1).scale(1.1))
+.blend(src(o0),.5)
+.add(shape(300,0).scale(1,A,1).modulate(noise(2)))
+.hue([0,.2].ease('sin').fast(.2))
+  .out()
+
+//hush()

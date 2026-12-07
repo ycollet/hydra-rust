@@ -1,0 +1,4 @@
+
+
+
+osc(12, 2, [8, 9, 10, 11, 12].fast(2)).modulate(osc(1, 12, 18)).pixelate(60).kaleid(12).modulateRepeatY(osc(0.1, 2, 8),7, 0.5 ).modulateRepeatX(osc(0.1, 2, 8),2, 0.5 ).out(o0)

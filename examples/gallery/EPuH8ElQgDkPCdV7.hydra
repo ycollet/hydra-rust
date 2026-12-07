@@ -1,0 +1,14 @@
+(async() => {
+    // reversal
+// @devonwho
+
+osc(15,0.1,0.7)
+  .diff(osc(1,1,1).rotate(Math.PI/4))
+  .modulate(osc(70).diff(osc(20,0.1,1).mult(osc(30,0.1,1))).diff(osc(500,0.1)).rotate(Math.PI/3))
+  .thresh(0.2)
+  .colorama(1.1)
+  .posterize()
+  
+  .out()
+
+})().catch(err=>log(err.message,"log-error"))

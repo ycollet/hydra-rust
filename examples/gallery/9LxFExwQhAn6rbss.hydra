@@ -1,0 +1,3 @@
+
+
+osc(2,3,4).diff(voronoi(50,1).scrollX(0,0.1)).kaleid([3,4,5,4]).add(shape([3,4,5,4])).out()

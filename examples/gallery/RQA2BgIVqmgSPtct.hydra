@@ -1,0 +1,19 @@
+//Nai's first Hydra sketch. Please steal ;) @naimah_fomo
+
+s0.initCam()
+osc(10, 0.06, 1.8)
+	.rotate(0, 0.)
+	.color(1, 0, 0)
+	.add(
+		osc(30, -0.08)
+		.color(0, 0, 1))
+	.add(
+		osc(20, -0.008)
+		.color(0, 0.6, 0))
+	.kaleid()
+	.blend(src(s0)
+		//.rotate(0, 1.2)
+		.modulateRotate(osc(5)))
+		.out()
+
+speed = 1

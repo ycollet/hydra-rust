@@ -1,0 +1,3 @@
+(async() => {
+    voronoi(7,9,6).repeat(5).color(4,3,7).out()
+})().catch(err=>log(err.message,"log-error"))

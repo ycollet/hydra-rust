@@ -1,0 +1,13 @@
+s0.initCam();
+src(s0)
+  .posterize(
+    ({ time }) => Math.cos(time * 0.2) + 2
+  )
+  .repeat(5, 5)
+  .kaleid(6)
+  .blend(o0)
+  .repeat(2, 2)
+  .kaleid(10)
+  .blend(o0)
+  .kaleid(4)
+  .out();

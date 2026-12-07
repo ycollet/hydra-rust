@@ -1,0 +1,7 @@
+//Rodrigo Acevedo IG:@royacevedo0
+//Panal 2024
+a.fft[0]
+a.show(4)
+sonido=a.fft[2]
+s0.initCam()
+shape(10,0.8).diff(osc(-4,0.25,-1)).modulateRepeatY(osc(2,0.8),3, ({time}) => Math.sin(time) * 5).scale(0.4,0.5,0.25).diff(src(s0).repeat(2,2,2,2).scrollY(0.8,[0.1,-0.3]).scrollX(0.2,0.2)).layer(src(s0).saturate(3).colorama(0.3).mask(shape(10,0.1,1).rotate(3,10).scrollX(0.3,-0.5))).out(o0)

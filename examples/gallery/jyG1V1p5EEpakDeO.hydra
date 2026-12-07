@@ -1,0 +1,14 @@
+osc(5,0.1,0.5)
+.rotate(() => time%360)
+.kaleid()
+.repeat()
+.out()
+osc(10,0.2,0.8).rotate(0,0.2).kaleid(3).out()
+
+
+
+
+noise(() => time%360 * 0.1) 
+.color(-4,4)
+.colorama()
+.out()

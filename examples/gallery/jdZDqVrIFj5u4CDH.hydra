@@ -1,0 +1,6 @@
+osc(100,0,1.5).rotate(Math.PI/4)
+  .modulate(noise(3,.01).thresh(-.5,.1).invert().color(1,0),.03)
+  .modulatePixelate(
+  noise(3,.01).pixelate(32,32).add(solid(1,1)).color(.5,.5)
+  ,
+  500,32).out()

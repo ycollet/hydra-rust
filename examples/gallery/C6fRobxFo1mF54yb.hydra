@@ -1,0 +1,17 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+//Title: Temporary Mixes
+//Artist:Chris Rivera
+//Created on March 25, 2023
+//
+
+
+voronoi(12,5,8)
+//noise( () => Math.sin(time/10)*50 , () => Math.sin(time/2)/500 )
+.rotate( () => time%360, () => Math.sin(time*0.01)*0.01 )
+.modulateScale(osc(1,1.5,1).rotate(180))
+.color([1,0,0,1,0],[0,1,0,1,0])
+.invert([1,0].fast(16))
+
+.out()

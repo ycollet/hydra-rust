@@ -1,0 +1,16 @@
+osc(50)
+  .modulateScrollX(noise(5).pixelate(1, 5))
+  .modulatePixelate(noise(3, 0.01).pixelate(8,8), 512, 8).layer(
+noise(2, 0.2)
+  .thresh(0.1, 0.2)
+  .colorama(2)
+  .color(1, 0, [0, 1].smooth())
+  .scale(1, innerHeight/innerWidth)
+  .mask(shape(999, 0.7, 0.01, 0.1).scrollY(()=>Math.sin(time/2)))
+  ).layer(
+  shape(999, 0.4)
+  .luma()
+  .mult(osc(80, 0.03).kaleid(999).thresh())
+  .scale(1, innerHeight/innerWidth))
+.out()
+

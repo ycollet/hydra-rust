@@ -1,0 +1,6 @@
+osc(10., 0.2, 0.8)
+	.rotate(180)
+	.repeat(2, 50)
+	.modulate(noise(3.2))
+    .kaleid(50)
+	.out();

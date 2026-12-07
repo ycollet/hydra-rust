@@ -1,0 +1,17 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(99.20)
+.out(o0)
+
+voronoi(18)
+.rotate(10.10)
+.colorama(18)
+.kaleid(6)
+.add(o0)
+//.out(o1)
+//.ModulateRotate() + mouse X (8)
+.out(o1)
+
+render(o1)

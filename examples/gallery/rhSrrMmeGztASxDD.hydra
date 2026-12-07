@@ -1,0 +1,9 @@
+////HOLX MUNDX ------ @TERCER.MUNDISTX////MAGMA 4FUN ////l7NXV2x22
+////HOLX MUNDX ------ @TERCER.MUNDISTX////MAGMA 4FUN ////l7NXV2x22
+////HOLX MUNDX ------ @TERCER.MUNDISTX////MAGMA 4FUN ////l7NXV2x22
+
+solid(5,0.2).
+add(voronoi().modulateRepeatX(gradient(), 1.5, ({time}) => Math.sin(time) * -3)
+.scroll(() => -mouse.x / width,() => -mouse.y / height)
+.modulateRepeat(noise(1,0.2), 1))
+.out(o0)

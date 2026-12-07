@@ -1,0 +1,10 @@
+
+ 
+ // Ángel Jara
+osc(40,0.2,10)
+.modulate(osc().rotate(3,0.1))
+.colorama(30,0.2,8)
+.luma()
+.modulate(noise(4,0.5).mask(noise()))
+.kaleid(5)
+.out()

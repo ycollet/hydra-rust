@@ -1,0 +1,9 @@
+//feedback moon 
+shape(200,1)
+.scale(0.5,0.5)
+.mult(gradient().modulate(voronoi(20),0.5).saturate(0.1).modulate(o0))
+.add(shape(200,1).scale(0.5,0.5).scrollX(()=>Math.sin(time)*0.26),-1).scale(1.2)
+.modulate(o0)
+.scale(1.01)
+.modulate(noise(2),0.005)
+.out()

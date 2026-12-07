@@ -1,0 +1,5 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(30, 0.1).s0.initImage("https://images.app.goo.gl/kfJ6K7TcQ45tHzQu5").modulate(noise(3)).out(o0)

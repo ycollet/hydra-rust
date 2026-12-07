@@ -1,0 +1,40 @@
+//pixel boy
+
+
+speed=0.35
+solid(0.01,0,0)
+
+.color(5)
+//.rotate(9)
+//PELOTA rosas
+.blend(shape(2).color(2,0.5,1).scrollY(0.2,1,1).rotate([1,0].ease("easeInOutCubic"))
+       .modulate(noise(4)).pixelate([1,20].ease("easeInOutCubic"))   )
+
+
+
+
+//.mult(osc().modulate(osc(4,0.2)).mult(osc(10).modulate(osc(4,0.2))) )
+
+//PELOTA roja
+.blend(shape(200).color(10,0,0).scrollY(0.2,1).scrollX(1,3)
+       .modulate(noise(10)).pixelate([8,20].ease("easeInOutCubic"))   )
+
+//PELOTA AZUL
+.diff(shape(20).repeat(2,1).color(0.5,0.5,0).scrollY(0.1,1,0.1).scrollX(1,2)
+       .modulate(noise(1))
+       .scale(1,[1,2],[1,2].ease("easeInOutCubic"))
+      .pixelate([8,20].ease("easeInOutCubic"))   )
+//PELOTA AZUL 2
+.diff(shape(20).repeat(2,1).color(0.5,0.5,0).scrollY(0.17,1,0.17).scrollX(1.2,2.4)
+       .modulate(noise(1))
+       .scale(1,[1,2],[1,2].ease("easeInOutCubic"))
+      .pixelate([8,20].ease("easeInOutCubic"))   )
+
+
+
+.diff(shape(20).repeat(2,1).color(0,0,10).scrollY(0.1,1,0.1)
+       .modulate(noise(1)).pixelate([1,40].ease("easeInOutCubic"))   )
+
+
+
+.out()

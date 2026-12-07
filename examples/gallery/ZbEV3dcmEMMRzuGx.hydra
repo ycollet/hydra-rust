@@ -1,0 +1,11 @@
+s0.initCam()
+
+noise(40,0.1)
+  .blend(osc(15,0.2,1.2))
+  .blend(noise(20,0.6))
+  .diff(src(o0)
+        .scale(0.9,1.1))
+.diff(src(s0)
+      .contrast(3)
+             .scale(5.5,0.8))
+  .out(o0)

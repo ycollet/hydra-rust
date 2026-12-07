@@ -1,0 +1,29 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+noise().
+thresh(0.5).
+modulate(
+  osc(), 0.005
+).
+out(o0)
+
+voronoi().
+mask(
+  noise().
+  rotate(()=> Math.PI * time * 0.1), 0.05
+).
+scale(() => 1.5 + Math.sin(time * 0.5)).
+out(o1)
+
+osc(1,1,Math.PI / 4).
+diff(
+  noise().
+  rotate(() => Math.sin(time * 0.1))
+).
+out(o2)
+
+src(o0).diff(o1).mult(o2).out(o3)
+
+render(o3)

@@ -1,0 +1,5 @@
+speed = 2.756;
+noise()
+	.color(1.019, 0.832, 5.473)
+	.modulate(osc(5).kaleid())
+	.out();

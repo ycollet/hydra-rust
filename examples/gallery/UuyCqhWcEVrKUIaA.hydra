@@ -1,0 +1,44 @@
+// Initialize a new p5 instance It is only necessary to call this once
+p5 = new P5()
+
+colors = [p5.color(255, 0, 0, 255), p5.color(0, 255, 0, 255), p5.color(0, 0, 255, 255), p5.color(255, 255, 0, 255), p5.color(0, 255, 255, 255)]
+
+p5.draw = () => {
+  	//p5.noStroke()
+// 	if(p5.touches.length > 3) 
+      p5.clear(0, 0, p5.width, p5.height)
+	if (p5.touches.length > 0) {
+		for (var i = 0; i < p5.touches.length; i++) {
+			// One color per finger
+			p5.fill(colors[i]);
+			// Draw a circle at each finger
+			p5.rect(p5.touches[i].x, p5.touches[i].y, 40, 40);
+		}
+	} else {
+        p5.fill(p5.mouseX/5, p5.mouseY/5, 255, 100)
+		p5.rect(p5.mouseX, p5.mouseY, 30, 15)
+	}
+}
+
+p5.show()
+// To use P5 as an input to hydra, simply use the canvas as a source:
+s0.init({src: p5.canvas})
+
+// Then render the canvas
+src(o0)
+ .scrollY(() => {
+  if(p5.touches.length > 2 && p5.touches.length <= 3) return -0.01
+  return 0.00
+})
+ .scrollX(() => {
+  if(p5.touches.length > 1 && p5.touches.length <= 2) return -0.01
+  return 0.00
+})
+  .modulate(o0, () => {
+  if(p5.touches.length > 3) return 0.010
+  return 0.00
+}).layer(src(s0)).out()
+
+// prevent zooming the canvas
+document.querySelector("meta[name=viewport]")
+	.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no')

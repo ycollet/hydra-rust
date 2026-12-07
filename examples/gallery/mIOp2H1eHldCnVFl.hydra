@@ -1,0 +1,5 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//combina los comandos que has aprendido para generar una nueva visualización
+//combine the commands you have learned to generate a new visualization
+osc(5,0.25,1.25).add(gradient(0.8)).rotate(1,5708,1).add (shape(5,0,0.25).scale([0.5,0.6,0.7,0.8,0.5].fast(20),1,1,0.3,0.5)).mask(voronoi(10,10)).pixelate(1000,100)
+	.out()

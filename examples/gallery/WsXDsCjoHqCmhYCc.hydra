@@ -1,0 +1,44 @@
+a.show()
+bpm = 138;
+s1.initVideo("https://media.giphy.com/media/tczJoRU7XwBS8/giphy.mp4")
+
+src(o0)
+	.mask(shape(4)
+		.scale(3))
+	.scrollX(0.001)
+	.layer(solid(0, 1, 0)
+		.mask(shape(99)
+			.scale(0.02)
+			.scrollX(-1.4)
+			.scrollY(() => a.fft[0] / 4)))
+	.layer(solid(0, 0.8, 1)
+		.mask(shape(99)
+			.scale(0.02)
+			.scrollX(-1.4)
+			.scrollY(() => 0.1+a.fft[1] / 4)))
+	.layer(solid(1, 0, 0)
+		.mask(shape(99)
+			.scale(0.02)
+			.scrollX(-1.4)
+			.scrollY(() => -0.1+a.fft[2] / 4)))
+	.out(o0)
+
+
+src(o0)
+	.layer(src(o0)
+		.rotate(3.14))
+	.scale(1.25)
+	.repeat(1, 1)
+	.out(o1)
+
+src(o1)
+	.layer(src(o1)
+		.rotate(3.14 / 2))
+	.out(o2)
+
+
+src(s1)
+	.add(src(o1).rotate(0, 0.2))
+	.out(o3)
+
+render(o3)

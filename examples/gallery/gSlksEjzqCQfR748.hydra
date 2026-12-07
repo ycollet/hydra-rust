@@ -1,0 +1,13 @@
+
+ //Brenda Jessica Contreras Avalos
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+voronoi(10)// Categoria de generadores de señal: osc, shape,gradient,voronoi, solid
+.color(30,20,73)//Categoria de color: shift, posterize,scroll, repeat, pixelate, Kaleid
+.rotate(20)//Categoria geometria: scale, luma, invert, contrast
+
+//.blend()// pertenece a la categoria Fusion: layer, blend,suit, diff, mask
+//.modulaterepeatx()// pertenece a la categoria de modulacion: modulaterepeatX, modulaterepeatY,modulatekaleid
+.out()
+
+

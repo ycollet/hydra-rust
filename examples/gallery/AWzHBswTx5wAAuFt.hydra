@@ -1,0 +1,7 @@
+osc(2,5,0.5).add(voronoi(3,0.3,2,7)).repeat(3,9,7,2)
+.rotate(0.2,0.3,3).add(gradient(1,1,1))
+.kaleid([2,0.2,1,1,2,9]).add(voronoi(1,9,4)).add(solid(2))
+.pixelate(0.1).add(voronoi(3,2,4)).add(gradient(9,2,9)).repeat(2,2,1)
+
+.out()
+

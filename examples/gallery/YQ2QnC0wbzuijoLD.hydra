@@ -1,0 +1,23 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// @naoto_hieda
+// Setup 4 audio bands with smooth tracking
+a.show()
+a.setBins(4)
+a.setSmooth(0.75)
+
+// Audio-Reactive Visual Pipeline
+osc(12, 0.08, 1.2)
+  .kaleid(() => Math.floor(3 + a.fft[0] * 10)) // Geometry multiplies on kick drum / bass
+  .rotate(() => time * 0.15, () => a.fft[1] * 0.4) // Drives rotation with synth arpeggios
+  .color(0.9, () => a.fft[2] * 2, () => 0.2 + a.fft[0] * 2) // Shifts electric blue/magenta/cyan
+  .modulateScale(
+    shape(4, 0.5, 0.2).rotate(() => time * -0.1),
+    () => 0.2 + a.fft[0] * 1.5
+  )
+  .modulatePixelate(
+    noise(3, 0.1),
+    () => 10 + a.fft[2] * 60 // Digital pixelation spikes on vocal bursts ("WHY?")
+  )
+  .saturate(2)
+  .contrast(1.5)
+  .out(o0)

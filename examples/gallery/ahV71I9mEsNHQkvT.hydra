@@ -1,0 +1,61 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+osc(408, 0.1, () => Math.sin(time), 0.8)
+  .saturate(({time}) => Math.sin(time*0.2))
+  .modulate(noise(1,({time}) => Math.sin(time*0.1)*0.5+1))
+  .mult(shape([2, 4, 6, 8, 10].fast(0.25)).scrollY(({time}) => Math.sin(time*0.1)*0.05), 0.9)
+  .modulateHue(osc([2, 3, 5, 7].fast(0.125)), 0.3)
+  .colorama([3, 5, 7].fast(0.5))
+  .modulateScale(osc(3, 0.1), () => Math.sin(time*0.2))
+  .out()
+
+
+
+
+

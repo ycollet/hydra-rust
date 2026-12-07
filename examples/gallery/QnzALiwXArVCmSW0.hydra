@@ -1,0 +1,7 @@
+
+ s0 .initCam()
+src(s0) 
+  .saturate(1)
+  .add(osc(1111,1,0))
+  .modulate(noise(4, () => mouse .x/999))
+  .out()

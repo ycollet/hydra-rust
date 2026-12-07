@@ -1,0 +1,19 @@
+//by Andrei Slach
+
+//twitter: @HypnagogiaTV
+
+//instagram: @hypnagogic_states
+
+osc(45,5.2,2.4)
+.rotate(0, 0.01)
+.mult(osc(5,0.01).rotate(0,-0.1).modulate(osc(35),1))
+.modulate(noise(1,0.9).rotate(0,0.9))
+.color(2.84,2.19,1.9)
+.luma()
+.diff(o0)
+.blend(o0,0.1)
+.brightness(-0.01)
+.contrast(1.01)
+.scale(1.01)
+.blend(o0,0.2)
+.out(o0)

@@ -1,0 +1,18 @@
+//
+//Basada en Mahalia H-R
+// IG: @jenn_castl
+
+noise(9,1)
+  .scale(9)
+  .scale(1.1)
+  .modulate(shape(9,0,438,254,7947)).color(0.1).blend(o0)
+  .rotate(0.1,1,4,-6).blend(o0)
+  .blend(o0)
+  .out(o0)
+
+src(o0)
+.modulateKaleid(osc(() => Math.sin(time)*1,0.01),() => Math.sin(time)*9)
+.scale(1.1).colorama(0).blend(o0).blend(o0).brightness(0.3).contrast(4).blend(o0).out(o2)
+
+render(o2)
+speed=1

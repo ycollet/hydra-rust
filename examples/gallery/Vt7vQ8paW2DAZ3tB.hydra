@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+
+
+src(o0).modulateHue(src(o0).scale(1.01)).layer(
+
+osc(45, 0.8, [2, 0].smooth())
+.mask(shape(459, [0.1,0.3]))
+.scrollY(0.1, 0.9)
+.scrollX(0.05, 0.01)
+.rotate(1,2))
+.scale(.09)
+.out()

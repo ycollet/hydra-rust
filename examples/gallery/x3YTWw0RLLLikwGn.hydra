@@ -1,0 +1,21 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// "Turquoise Ripple"
+// Mairk
+// mairk.bandcamp.com
+
+speed=4.2
+shape(99,.15,.5).color(1,1,1)
+
+.diff( shape(240,.5,0).scrollX(.05).rotate( ()=>time/10 ).color(.2,.1,.1) )
+.diff( shape(99,.4,.002).scrollX(.10).rotate( ()=>time/20 ).color(.2,.1,.1) )
+.diff( shape(99,.3,.002).scrollX(.15).rotate( ()=>time/30 ).color(.2,.1,.1) )
+.diff( shape(99,.2,.002).scrollX(.20).rotate( ()=>time/40 ).color(.2,.1,.1) )
+.diff( shape(99,.1,.002).scrollX(.25).rotate( ()=>time/50 ).color(.2,.1,.1) )
+
+
+.modulateScale(
+  shape(240,.5,0).scrollX(.05).rotate( ()=>time/10 )
+  , ()=>(Math.sin(time/3)*.2)+.2 )
+
+.scale(1.1,3.1,2)
+.out()

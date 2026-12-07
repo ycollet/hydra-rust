@@ -1,0 +1,5 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(15,0.4,0.5).add(noise(3,9.1)).add(gradient(3,4,0.1)).out()

@@ -1,0 +1,58 @@
+// ═══════════════════════════════════════════
+//  BREAKCORE × HYDRA
+//  1. Recarga la página (F5) y ejecuta TODO:  Ctrl + Shift + Enter
+//  2. Oculta el código:  Ctrl + Shift + H
+//  3. Barra espaciadora = play / pausa / play / pausa…
+//  Para editar el patch: vuelve a mostrar el código (Ctrl + Shift + H)
+// ═══════════════════════════════════════════
+
+// ── SETUP: se ejecuta solo la primera vez ──
+if (!window.audioReady) {
+  window.audioReady = true
+
+  // 1 · cargar la canción
+  let song = new Audio("https://raw.githubusercontent.com/saralunarm-cpu/Gartner-song/main/breakcore%20mpc%20.mp3")
+  song.crossOrigin = "anonymous"
+  song.loop = true 
+
+  // 2 · conectar la canción al analizador
+  let ctx = new (window.AudioContext || window. webkitAudioContext)()
+  let source = ctx.createMediaElementSource(song)
+  let analyser = ctx.createAnalyser()
+  analyser.fftSize = 256
+  analyser.smoothingTimeConstant = 0.6
+  source.connect(analyser)
+  source.connect(ctx.destination)
+  let data = new Uint8Array(analyser.frequencyBinCount)
+  update = () => { analyser.getByteFrequencyData(data) }
+
+  // 3 · barra espaciadora: activa y desactiva la canción cada vez que la pulsas
+  window.addEventListener('keydown', (e) => {
+    if (e.code !== 'Space') return
+    // si estás escribiendo en el editor, el espacio solo escribe un espacio
+    if (e.target.closest && e.target.closest('.CodeMirror, .cm-editor')) return
+    e.preventDefault()
+    if (song.paused) {
+      ctx.resume()
+      song.play()
+    } else {
+      song.pause()
+    }
+  })
+
+  // 4 · las cuatro variables de audio (0 a 1)
+  bass   = () => (data[1]+data[2]+data[3]+data[4]+data[5]) / (255*5)
+  mids   = () => (data[10]+data[11]+data[12]+data[15]+data[18]) / (255*5)
+  highs  = () => (data[30]+data[35]+data[40]+data[50]+data[60]) / (255*5)
+  energy = () => { let s=0; for(let i=0;i<60;i++) s+=data[i]; return s/(255*60) }
+}
+
+// ── PATCH: edita y re-ejecuta esto cuanto quieras ──
+osc(() => bass() * 60 + 10, 0.05, () => mids() * 3)
+  .kaleid(() => Math.floor(highs() * 6 + 3))
+  .rotate(() => time * 0.05)
+  .modulate(noise(3, 0.1), () => energy() * 0.4)
+  .scale(() => 1 + bass() * 0.3)
+  .contrast(() => 1 + energy() * 1.5)
+  .colorama(() => highs() * 0.08)
+  .out()

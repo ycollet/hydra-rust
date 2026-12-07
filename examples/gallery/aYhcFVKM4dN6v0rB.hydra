@@ -1,0 +1,17 @@
+
+ voronoi()
+  .diff(src(o0).scale(0.3))
+  .mult( noise(30,8).thresh(0.5).invert() )  // máscara aleatoria
+  .color(0.6,0.62,0.6)
+  .rotate(({time})=>(time%360)/5)
+  .modulate(
+      osc(25,0.005,5)
+        .kaleid(50)
+        .modulate(noise(0.8)),
+      2.5)
+//  .repeat(10,10)
+ .diff(src(o0).scale(0.3))
+  
+  .out(o0)
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

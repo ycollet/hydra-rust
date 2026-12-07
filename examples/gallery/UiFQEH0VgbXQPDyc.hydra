@@ -1,0 +1,17 @@
+osc(200,0.04,1)
+  .rotate(1)
+  .kaleid()
+  .modulateScrollX(
+  	osc(30,0.02,2)
+  		.luma(Math.sin(time*100),0.05)
+  		.modulate(
+          noise(5,0.5),
+          2,
+          0.5
+          )
+	)
+.kaleid(20)
+.diff(
+  	solid(1.5,1,1.5,0.5)
+  )
+  .out(o0)

@@ -1,0 +1,11 @@
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/all.js")
+
+checker(() => ( 3 + 8 * Math.sin(time * 0.125) ))
+  .scrollX([0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].ease('easeInOutCubic').fast(0.06125))
+  .rotate([0.125, 0.5, 1, 1.5].ease('easeIn').fast(0.125))
+  .blend(concentric(100, [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].ease('easeInOutCubic').fast(0.0125), 0.5).layer(solid(0.29, 0, 0)), .2)
+  .mult(osc(40,-0.01,1).hue(-0.1))
+  .kaleid(20)
+  .scale(1, 1, ()=>(window.innerWidth/window.innerHeight))
+  .blend(o0, 0.9)
+  .out()

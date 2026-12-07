@@ -1,0 +1,20 @@
+// Masked camera
+
+s0.initCam()
+
+osc()
+.modulate(noise(5,0.5))
+.color(1,1,0)
+.colorama(0.1)
+.layer(
+  src(s0)
+  .mask(
+	src(s0).luma().invert()
+  )
+)
+.blend(o0)
+.blend(o0)						
+.saturate(1.22)
+.brightness(2)
+.colorama(0.003)
+.out()

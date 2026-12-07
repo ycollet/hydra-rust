@@ -1,0 +1,4 @@
+s0.initCam();
+src(s0)
+	.scale([0.443, 0.869, 0.611, 4.265, 0.748].smooth()).pixelate([5,500,5000,500,5].smooth())
+	.out();

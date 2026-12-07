@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+x = () => mouse.x/width // 0→1
+y = () => mouse.y/height // 0→1
+
+
+osc(10, 0.9,1.2)
+  .blend(noise(.5))
+
+
+
+  .scale(()=>1+x()*.02)
+        .modulate(noise(.8),()=>y()/.4)
+
+
+  .out()

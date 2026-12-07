@@ -1,0 +1,28 @@
+// audio noiseeeee
+// adapted from https://hydra.ojack.xyz/?sketch_id=example_15
+// functions explored kaleid, arrays, fft *(audio reactivity)
+// helful link for fft https://hydra.ojack.xyz/docs/docs/learning/sequencing-and-interactivity/audio/
+// title: song soup
+
+a.setBins([2, 4, 6, 8, 10, 20, 40, 60, 100]) // amount of bins (bands) to separate the audio spectrum
+
+osc([10, 50, 100], [0.1, .2, .3, .4, .5], [1.4, 2.4, 2.7, 4.5, 90])
+	.rotate(4, 0.1)
+	.diff(osc(10, 0.1).modulate(osc(10).rotate(0, -0.1), 1))
+	.color(2.83,0.91,0.39)
+//.pixelate(80, 40)
+	.saturate( () => Math.sin(time) * 10 )
+	.colorama( () => ease("easeInOutCubic"))
+	.kaleid( [1, 2, 3, 4, 5, 6] )
+	.contrast( () => Math.tan(time) * 10)
+	.modulate(o0,()=>a.fft[fast(20)]*5) // listening to the 2nd band
+	.out()
+
+a.setSmooth([.2, .4, .6, .8, .9]) // audio reactivity smoothness from 0 to 1, uses linear interpolation
+a.setScale([0.1, 1, 7, 6, 3])    // loudness upper limit (maps to 0)
+a.setCutoff([0.01, .1, .5, .9])   // loudness from which to start listening to (maps to 0)
+
+//a.show() // show what hydra's listening to
+ //a.hide()
+
+render(o0)

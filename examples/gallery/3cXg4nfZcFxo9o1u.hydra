@@ -1,0 +1,28 @@
+// Noise Pond
+//@estepar_ia
+// www.instagram.com/border.sollie
+
+
+voronoi(3000,.2).color(.02,.2,.7).saturate(8)
+.kaleid(100).scale(100).modulateKaleid(osc(10)).modulateRotate(noise(1000))
+.mult(
+	voronoi(3000,.2).color(.5).saturate(8)
+	.kaleid(100).scale(100).modulateKaleid(osc(10)).modulateRotate(noise(1000))
+)
+.mult(
+	voronoi(3000,.5).color(()=>Math.sin(time*.25)).saturate(8)
+	.kaleid(100).scale(100).modulateKaleid(osc(10)).modulateRotate(noise(1000))
+)
+.add(
+	voronoi(3000,.5).color(.5).saturate(8)
+	.kaleid(10).scale(100).modulateKaleid(osc(10)).modulateRotate(noise(1000))
+)
+.modulate(noise(()=>Math.sin(time)*Math.sin(.7))).rotate(Math.sin(time))
+.modulateRotate(osc(2,-1.5),.2)
+.modulateScale(osc(-1,.0002))
+.mask(
+	voronoi(3000,.5).color(.5).colorama(3)
+	.kaleid(100).scale(100).modulateKaleid(osc(10)).modulateRotate(noise(1000)).scrollY(.002)
+)
+.modulate(noise(.2,.1)).scale(-1.2)
+.out()

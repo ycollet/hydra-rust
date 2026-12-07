@@ -1,0 +1,9 @@
+//@title "noche de buenos aires"
+//@by "Ángel Jara"
+    solid()
+        .blend(osc(10, 0.031, 1)
+        .pixelate()
+        .kaleid([1,2,3,4,2].smooth())   
+        //.rotate(0.3)
+        .modulate(noise(2), 0.052),0.1)
+    .out()

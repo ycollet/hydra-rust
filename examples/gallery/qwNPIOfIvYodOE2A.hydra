@@ -1,0 +1,5 @@
+s0.initCam()
+src(s0).pixelate(1000,1000)
+.color(4,2,3)
+.colorama(9)
+.out()

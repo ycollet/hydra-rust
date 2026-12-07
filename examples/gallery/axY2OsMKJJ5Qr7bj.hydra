@@ -1,0 +1,2 @@
+//@KaiserKnuckle (modified from: @h1r010sh1)
+src(o0).layer(osc(1,1,15).modulate(shape(2,0,2).repeatY(25)).luma()).scrollY(()=>(time/10)).invert().out()

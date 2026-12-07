@@ -1,0 +1,3 @@
+voronoi(8,-0.1,6)
+.add(osc(3,0,1)).kaleid(22)
+.out()

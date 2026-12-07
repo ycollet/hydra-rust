@@ -1,0 +1,23 @@
+speed=.340
+
+osc(20,-.1, 6).pixelate(5).kaleid(48)
+
+.diff(
+  osc(20,-.1, 6).pixelate(100).kaleid(50)
+  )
+
+.thresh( .5,2)
+
+.mult( 
+ osc(20,-.1, 6).pixelate(5).kaleid(48)
+)
+
+.add(
+  voronoi (3,.1,1)
+  )
+
+.scale( ()=>Math.sin(time) )
+
+.out()
+
+

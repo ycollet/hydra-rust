@@ -1,0 +1,32 @@
+// ArrowFunctionPalooza
+// domj // @domjancik
+const speed = () =>
+  Math.sin(time) * 0.001
+
+const scene1 = () => {
+osc(30, 0.1, 4)
+// .rotate([0.8, 2])
+// .pixelate(10,80)
+.kaleid([4,2])
+.mult(osc(200, 4).pixelate(50))
+.modulate(osc(10).rotate(()=>{return Math.sin(time * speed())}))
+.modulate(osc(12).rotate(()=>{return Math.sin(time*2*speed())}))
+.out()
+}
+
+const scene2 = () => {
+osc(10)
+.modulate(noise(10,0.1))
+.pixelate(1000,20)
+.mult(gradient(1))
+.modulate(osc(10), 0.01)
+.out()
+}
+
+let counter = 0;
+
+const scenes = [scene1, scene2];
+const stepCounter = () => {counter = (counter + 1) % scenes.length}
+const updateScene = () => scenes[counter]()
+
+setInterval(() => {stepCounter(); updateScene()}, 500)

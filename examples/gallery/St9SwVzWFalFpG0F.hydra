@@ -1,0 +1,23 @@
+
+ 
+shape(()=>Math.sin(time)+3*3, .9,.3)
+.repeat(5,3, ()=>a.fft[0]*2, ()=>a.fft[1]*2)
+.scrollY(.0,1.1)
+.layer(
+  src(o1)
+  .mask(o0)
+  .luma(.19, .1)
+  .invert(.0)
+)
+.modulate(o1,.11)
+.out(o0)
+
+osc(40, 0.9, 0.9)
+.color(.0,3,3)
+.color(.0,06,6
+      )
+  .modulate(osc(11).rotate(1, 0.5))
+.rotate(0, 1.9)
+.out(o1)
+noise ()
+render(o0)

@@ -1,0 +1,10 @@
+// illbegone
+// by TINA FRANK
+// twitter.com/tinafrank
+
+osc(10.263, 0.2, 0.21).kaleid(4).rotate(2.667, 0).repeat(0.319, 0.2).scrollX(0, ({time}) => Math.sin(time * 0.05) * 0.0005)
+.diff(osc(9.52, 0.09, 0.1).kaleid(3).repeat(0.418, 0.5).rotate(1.57, 0).scrollX(0.884, ({time}) => Math.cos(time * -0.0006) * 0.012))
+.mult(osc(70, 0.007, 0.01).scale(20,1,1).pixelate(200,0.1).modulateRepeat(voronoi(5,0.3,0.3))  
+	.scale(2,2.1)
+    .luma(0.7,0.1))
+.out()

@@ -1,0 +1,5 @@
+
+ 
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Supposed_UFO%2C_Passaic%2C_New_Jersey_%28cropped%29.jpg/1158px-Supposed_UFO%2C_Passaic%2C_New_Jersey_%28cropped%29.jpg?20221230211242")
+osc(2).modulate(src(s0),1).pixelate(120,100
+                                  ).out(o7)

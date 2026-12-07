@@ -1,0 +1,16 @@
+// Base agresiva tipo glitch-ondas
+osc(30, 0.05, 1.5)
+  .modulate(noise(4).rotate(1.5), 0.4)
+  .color(1, 0.1, 0.1) // rojo dominante
+  .kaleid(9)
+  .pixelate(30, 20)
+  .rotate(() => time % Math.PI)
+  .out()
+// Capa 2 - interferencia tipo Aphex Twin
+shape(999, 0.5, 0.01)
+  .mult(noise(5).color(0, 0.5, 0.8))
+  .scrollX(0.01, 0.03)
+  .scrollY(0.03, 0.005)
+  .modulateRotate(osc(2).kaleid(3), 0.3)
+  .blend(o0, 0.5)
+  .out()

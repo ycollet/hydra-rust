@@ -1,0 +1,6 @@
+//PEREGRINA
+
+ gradient().diff(voronoi([90,90,90]))
+   .scrollY(.2,.2).modulate(o0)
+   .diff(noise(1).color([6,6,6]))
+   .out()

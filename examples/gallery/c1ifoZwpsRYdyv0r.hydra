@@ -1,0 +1,15 @@
+R=()=>gradient().r().repeatX(2).invert().kaleid(4).rotate(Math.PI/4)
+N=()=>osc(6,0,1.5).brightness(-.5).modulate(noise(16,0.1).sub(gradient()),1)
+M=3
+osc(72.5,0).thresh(0.1,0.2).kaleid(4).rotate(Math.PI/4)
+  .repeat(M,M)
+  .modulate(
+  N().pixelate(M,M).mult(
+    R().repeat(M,M).modulate(
+      N().pixelate(M,M).mult(
+        R().repeat(M,M).modulate(
+      N().pixelate(M,M).mult(
+        R().repeat(M,M)))))),.1)
+  .scale(1,9/16)
+  .out()
+

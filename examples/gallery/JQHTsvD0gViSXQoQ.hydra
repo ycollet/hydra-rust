@@ -1,0 +1,5 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initImage("https://i.postimg.cc/wBVRd21F/IMG-0425.jpg")
+src(s0).modulate(noise(3),0.2).kaleid(3).colorama(2).contrast(0.15).saturate(2).out()

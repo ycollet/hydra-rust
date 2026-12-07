@@ -1,0 +1,7 @@
+voronoi(10, 0.5).pixelate(500, 500).rotate(0.1,0.1)
+.blend(o0,.95).scrollX(0.0005).scrollY(-0.0005).color(1,0.1,0.9).colorama(0.0025).modulateKaleid(o0)
+.add(shape(2,0.05).rotate(0.1,0.1).modulate(osc(50)).kaleid([1,2].smooth().fast(0.1))
+     //.repeat(5)
+    )
+  .out(o0)
+render(o0)

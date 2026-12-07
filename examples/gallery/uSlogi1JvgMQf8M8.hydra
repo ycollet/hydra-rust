@@ -1,0 +1,51 @@
+// Magia para hacer andar la lib de Sound de p5.js
+// DEMO : para empezar a escuchar algo de entrada, volver a ejecutar todo el codigo con Ctrl+Shift+Enter
+// HACER : para hacer cosas con lo de audio... ir hasta abajo del todo, mas abajo... ahí
+// STOP : para frenar el sonido ejecutar audioOsc.stop(); (abajo del todo, eh!)
+
+// esto de acá arriba es para la incializacion... no habría que tocarlo en lo posible
+// y para toquetear el oscilador... ir hasta abajo del todo...
+if (!P5.SinOsc) {// esto es un truquito para que lo cargue solo una vez
+  // (mas especificamente, para que lo cargue si es que no existe aún)
+  p5 = P5;//esto de acá es un truquito para engañar a la libreria de sound, es una mentirita piadosa
+  cosoDeAudio = document.createElement('script');//esto para preparar el script
+  cosoDeAudio.src = "https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.1.9/addons/p5.sound.min.js";
+  cosoDeAudio.onload = ()=>{//esto es para esperar a que el script de sonido cargue
+    //esto es importante porque si tratamos de hacer algo con el audio antes que cargue, no va a andar nada
+    cosoDeAudio.yaCargó = true;//esto para saber que está cargado
+    audioOsc = new P5.SinOsc();//esto es para generar un oscilador, lo asignamos a una variable para usarlo
+  }
+  document.head.appendChild(cosoDeAudio);// esto para activar el script!
+}
+
+// acá puede ir el hydra de lo mas bien
+noise(8).color(0.5,3,1).modulateScale(
+osc(7,0.85).color(1,5,2).scale(1,-1).kaleid(2).rotate(()=>time*0.82),0.1
+  ).add(src(o0).invert().colorama(0.4),0.5).out(o1)
+src(o0).color(.96,0.96,0.96).add(src(o1).rotate(()=>time*0.001).scrollY([0,0.2,0,-0.2].smooth()).scrollX([-0.2,0.0,.2,0.0].smooth()),0.05).scale(1.05).out()
+
+// la idea es poner todo lo del audio aqui para que no rompa otras cosas
+// en realidad es solo importante al iniciar la movida, pero por las dudas dejar todo lo de audio aqui
+// por ejemplo si hay que reiniciar la pagina o algo... esto evitara problemas futuros
+if (cosoDeAudio.yaCargó) {//ver más arriba, pero esto sirve para no hacer nada con audio sin que haya cargado
+  audioOsc.stop(); // para frenarlo, esta bueno tener a mano ya escrita la funcion, para caso de emergencia
+  
+  audioOsc.freq(170);//asignar alguna frecuencia
+  audioOsc.amp(0.1);// la amplitud... mejor arrancar bajito
+  audioOsc.start();// ejecutar
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//fin

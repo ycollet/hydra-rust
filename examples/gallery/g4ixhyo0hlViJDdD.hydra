@@ -1,0 +1,20 @@
+
+// acid bus seat
+// by Will Humphreys
+// https://github.com/TheWispy
+// Hi, I'm Joselyn @gucci_bagel and I work at Duke.
+// this is Hydra - a live coding platform that's easy to use.
+// the app to the right playing music is Korg's iKaossilator by Korg (now free).
+// I can change simple settings in both the Kaossilator and Hydra to great effect!
+// I'm sharing via my Zoom
+// let's mess with this code by changing a few variables (numbers)
+// I'm just changing the variable after osc()
+// not much difference after 1000000 - let's go smaller
+// I'm liking the swirly look to the 200 osc range. let's move on to other variables
+// ok go on color variable!
+// had to switch up music! let's go!
+// OK i'm loving this. I want to see what you make. Mess aroudn with the shape, color and add it
+// to IG with #colabatHome :)
+osc(22).color(200, 255, 20).rotate(0.11, 0.1).modulate(osc(1).rotate(0.1).add(o0, 0.1)).add(osc(20, 0.015, 1).color(0, 0.8, 1)).out(o0);
+osc(50, 0.05, 1.01).color(1, 0.7, 0.5).diff(o0).modulate(o1, 0.05).out(o1);
+render(o1);

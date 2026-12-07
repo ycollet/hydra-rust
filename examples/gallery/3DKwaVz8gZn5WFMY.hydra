@@ -1,0 +1,13 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(100,0.01,1.8).kaleid(3).mult(osc(200,-0.01,0.8).kaleid(5).scrollX(0.5)).out(o0)
+
+
+src(o1).scale(1.01).modulate(osc(60,0.01)).layer(src(o0).mask(shape(5,0.4).repeat(1,44).rotate(-1,0.5))).out(o1)
+
+src(o1).kaleid(3).rotate(-0.3,0.2).modulate(noise(10)).out(o2)
+
+src(o1).mask(osc(55,0.1).modulateScale(osc(100))).diff(solid(1,1,1)).out(o3)
+render(o3)

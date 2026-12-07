@@ -1,0 +1,2 @@
+//@h1r010sh1
+osc(1,1,1).diff(gradient(1).hue(()=>Math.sin(time/100),()=>Math.cos(time/100),()=>Math.tan(time/100))).luma().scale(1/10).invert().add(src(o0).rotate(Math.PI/2),.9).sub(src(o0).rotate(-.00001,-.00001).sub(src(o0).rotate(.00001,.00001))).out()

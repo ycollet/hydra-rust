@@ -1,0 +1,9 @@
+a.show()
+a.setBins(6)
+s0.initCam()
+src(s0).out(o0);
+osc(Math.PI*2*2, 0.1).rotate(0.1,0.1).kaleid().repeat(2).pixelate(10).out(o1)
+
+src(o0).modulate(o1).out(o2)
+src(o2).modulate(osc(Math.PI*2*3, a.fft[1]*0.1)).out(o3);
+render();

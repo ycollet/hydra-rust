@@ -1,0 +1,19 @@
+
+await loadScript("https://cdn.jsdelivr.net/gh/Scrawlink/scrawlink-extension@latest/scripts/hydra-extension/hydra-scrawlink.js")
+
+
+await loadScript("https://cdn.jsdelivr.net/gh/Scrawlink/scrawlink-extension@latest/scripts/hydra-extension/hydra-scrawlink.js")
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// moire
+// by Olivia Jack
+// twitter: @_ojack_
+pattern = () => osc(200, 0.229)
+	.kaleid(385.968)
+	.scale(1, 0.522);
+// 
+pattern()
+	.scrollX(0.1, 0.01)
+	.mult(pattern())
+	.out();
+

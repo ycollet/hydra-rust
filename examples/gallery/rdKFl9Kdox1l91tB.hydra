@@ -1,0 +1,22 @@
+await loadScript("https://hydra-extensions.glitch.me/hydra-text.js");
+hydraText.font = "serif";
+hydraText.lineWidth = "2%";
+num = "n";
+str = " 第6回 e-sports大会\nまであと\n" + num + "日";
+solid()
+	.layer(text(str)
+		.brightness(1)
+		.contrast(3)
+		.mult(osc(1, 0, 300)
+			.diff(gradient(1, speed = 0))
+			.scale(.1)
+			.invert()))
+	.diff(strokeText(str)
+		.pixelate(50, 50))
+	.mult(shape(4, 0, 1)
+		.repeat(50, 50)
+		.invert())
+	.sub(osc(60, 0, 300))
+	.invert("pow(st.x-st.y,st.x)")
+	.invert()
+	.out();

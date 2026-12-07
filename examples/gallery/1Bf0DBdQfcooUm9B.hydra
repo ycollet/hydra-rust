@@ -1,0 +1,14 @@
+//Ángel Jara
+osc(20,0.2,20)
+.modulate(osc().rotate())
+.modulate(o0, 0.1)
+.kaleid(3)
+.rotate(1,1)
+.scale(0.5)
+.out()
+
+
+
+
+
+

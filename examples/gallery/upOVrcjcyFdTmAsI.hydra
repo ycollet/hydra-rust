@@ -1,0 +1,18 @@
+//le futbol
+s1.initVideo("https://media.giphy.com/media/3dpTOf8VIdlR7sOWmk/giphy.mp4")
+src(s1)
+
+s2.initVideo("https://media.giphy.com/media/3o7TPzOsO3Ep0fgFYA/giphy.mp4")
+src(s2)
+
+.scale(2.2)
+.scrollY(-0.07)
+//.modulate(s2)
+.layer(src(s1).mask(shape(18).scale(2.4).rotate(0.2,0.1)).scrollY(0.3,()=>(time/79)))
+//.scrollX(0.1,0.3)
+ // .scale(2)
+.contrast()
+
+.out(o2)
+
+render(o2)

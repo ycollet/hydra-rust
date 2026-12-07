@@ -1,0 +1,18 @@
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//CNDSD
+//http://malitzincortes.net/
+//crazy squares versus DIAMOND ♦
+// ♦ BOSQUEGRACIAS - NFT FAM - TYSM ZOEN CALLEGA ♦
+// ♦ DIAMOND ♦
+
+shape(5, (0.01, ()=> 0.2 + a.fft[2]),1)
+//here's the messup
+.mult(osc(1, 1, 0.05).modulate(osc(()=>Math.cos(time)*3).rotate(1,200),3))
+.color(1,2,4)
+.saturate(0.4)
+//play with this
+//.luma(1.2,0.05, (5, ()=> 2 + a.fft[3]))
+
+.diff(o0)// o0
+.out(o0)// o1

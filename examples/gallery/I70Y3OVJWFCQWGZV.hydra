@@ -1,0 +1,18 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+//Pantalla 1
+noise(4).color(2).pixelate().out(o0)
+
+//Pantalla 2
+s0.initCam()
+src(s0).rotate(2,-0.5,0.5).out(o1)
+
+//Pantalla 3
+src(s0).blend(o0).out(o2)
+
+//Pantalla 4
+src(o0).out(o3)
+
+render()

@@ -1,0 +1,12 @@
+// movement
+// by Lucas Wohlhart
+// github.com/lwohlhart
+
+noise(5,1)
+  .pixelate(2000,20)
+  .shift(0.1,0.1,0.5)
+  .repeatY(3)
+  .luma(1,1)
+.colorama(0.2,0.1,0.1)
+.blend(gradient(1).repeat(13,1).scrollX(0,0.05))
+.out()

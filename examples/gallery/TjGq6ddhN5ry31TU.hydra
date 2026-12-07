@@ -1,0 +1,26 @@
+k=()=>100
+d=()=>Math.PI/2/k()
+
+src(o1).colorama(.001)
+  .modulate(
+  osc(6,0,1.5).brightness(-.5).modulate(noise().sub(gradient()),1),.003)
+  .layer(
+  osc(5,0,1.5)
+  .modulateScale(osc(1,0),-.2,1)
+  .pixelate(5)
+  .scrollX(.3)
+  .scale(1,1.25)
+  .mask(
+  shape(2,()=>d(),0)).scrollY(()=>d()/2).rotate(()=>Math.atan2(d(),1))
+  .scrollY(()=>-d()/2-.5)
+  .kaleid(()=>k()*.25).scale(.25)
+  .mask(shape(8,.5).rotate(Math.PI/8)).scale(2)
+)
+//   .modulateScale(osc(1,0),.6,1)
+//   .modulate(
+//   noise(8,.01,0).add(solid(1,1)).color(.5,.5)
+//   .sub(gradient()),1)
+  .out(o1)
+
+solid().layer(o1).out()
+

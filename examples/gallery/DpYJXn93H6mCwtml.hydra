@@ -1,0 +1,20 @@
+(async() => {
+    //cross
+//based on a sketch from CNDSD
+//@depalmami
+
+
+osc(3, 0.01, 0.8)
+.color(1.2,1.4,1.3)
+.saturate(0.4)
+.modulateRepeat(osc(2),1, 2, 4, 3)
+.modulateKaleid(osc(18,0.05,0),1)
+.luma (0.12)
+.rotate(8, 0.3,0)
+.modulate(o0, () => mouse.x *0.00009)
+.scale(12).diff(o1)
+.pixelate(512)
+.kaleid(2)
+.out(o0)
+
+})().catch(err=>log(err.message,"log-error"))

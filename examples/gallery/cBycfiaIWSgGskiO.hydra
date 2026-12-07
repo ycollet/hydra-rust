@@ -1,0 +1,25 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initCam()
+src(s0)
+.modulate(src(s0))
+.modulate(noise(9.9,0.1),0.01)
+.modulateRepeat(voronoi(9,9))
+.modulateKaleid(osc(9,2,0.1))
+.modulateScale(90,9)
+  .repeat()
+   .colorama()
+.out(o0)
+render(o2)
+
+s0.initCam()
+src(s0)
+.modulateRepeat(voronoi())
+.modulate(2,2,2)
+.invert()
+.out(o1)
+
+s1.initScreen()
+.out(o2)

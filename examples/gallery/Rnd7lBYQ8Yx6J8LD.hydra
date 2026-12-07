@@ -1,0 +1,5 @@
+// surfando na web
+// @flavioamieiro
+
+s0.initScreen(1)
+src(s0).scale(1.01, 0.99, 0.99).modulate(noise(0.01, 0.01)).modulate(osc(5, 0.2, 2)).out()

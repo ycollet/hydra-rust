@@ -1,0 +1,34 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initCam()
+let func = Math.exp;
+let num = 1;
+let fx = num + 1;
+let amount = 1;
+let entire = 10;
+
+function xpos(func, fx) {
+	return () => func(time / fx);
+}
+
+function ypos(num) {
+	return num;
+}
+synth = () => src(s0)
+glitch = (amount, entire, xpos, ypos) => shape(2, amount / entire)
+	.scrollY(ypos / entire)
+	.mult(synth())
+	.scrollX(xpos)
+solid()
+	.add(glitch(amount, entire, xpos(func, fx), ypos(num)))
+	.add(glitch(amount, entire, xpos(func, fx + 1), ypos(num + 1)))
+	.add(glitch(amount, entire, xpos(func, fx + 2), ypos(num + 2)))
+	.add(glitch(amount, entire, xpos(func, fx + 3), ypos(num + 3)))
+	.add(glitch(amount, entire, xpos(func, fx + 4), ypos(num + 4)))
+	.add(glitch(amount, entire, xpos(func, fx + 5), ypos(num + 5)))
+	.add(glitch(amount, entire, xpos(func, fx + 6), ypos(num + 6)))
+	.add(glitch(amount, entire, xpos(func, fx + 7), ypos(num + 7)))
+	.add(glitch(amount, entire, xpos(func, fx + 8), ypos(num + 8)))
+	.add(glitch(amount, entire, xpos(func, fx + 9), ypos(num + 9)))
+	.modulateScale(osc("st.x"))
+	.blend(o0, "st.y")
+	.out()

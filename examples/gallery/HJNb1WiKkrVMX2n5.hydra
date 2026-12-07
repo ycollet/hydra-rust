@@ -1,0 +1,9 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initScreen()
+src(s0).color([2,0,0,2,0],[0,2,0,2,0],[0,0,2,2,0])
+  .colorama([0.002,0.11,0.66,1.0].fast(0.125))
+.repeat(10, 10)
+  .scale(5)           
+  .scrollX(() => Math.sin(time * 0.1)).out(o0)

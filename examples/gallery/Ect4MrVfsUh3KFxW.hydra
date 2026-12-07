@@ -1,0 +1,5 @@
+noise(1, .13)
+  .color(1.0, 0.5, 0.0)
+  .rotate(90)
+  .modulate(osc(8, 0.3, .3))
+  .out();

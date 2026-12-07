@@ -1,0 +1,11 @@
+osc(2, -0.79)
+	.modulate(noise(22.253), 6)
+	.modulateScrollY(osc(0.99)
+		.modulate(osc(0.8 * 2)
+			.modulateHue(osc(90)
+				.scale(7.941), 90 / 4)
+			.modulatePixelate(noise(-0.526, 0), 100 / 2)
+			.rotate(0.724), 5))
+	.scale(1.5)
+	.color(9, 5, 15)
+	.out();

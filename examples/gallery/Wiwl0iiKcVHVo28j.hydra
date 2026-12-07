@@ -1,0 +1,16 @@
+
+            
+          eye =()=>     shape(300,0.5,0).scale(1,0.5).add(shape(300,0.1,0).scale(1,0.5).scrollX([0.1,-0.1].smooth()),-2)   
+         cloud = ()=> noise(2) 
+           chaos= ()=> solid().invert([1,0].fast(8))
+         var empty = 1
+         var complete = 0
+           //this is the eye that looks at you 
+           eye()
+           .add(cloud())
+            //.blend(chaos())
+           //.luma([empty,complete].smooth().fast(0.5))
+           .scrollY(0,-0.1)
+           .out()
+
+

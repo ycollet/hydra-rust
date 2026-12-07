@@ -1,0 +1,1 @@
+shape(2,[0.001,0.01].smooth(),[0.005,0.05].smooth()).mult(osc(10,1,300).diff(gradient(1)).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time))).modulate(noise([0,2].smooth().offset())).repeat(1).scrollY(()=>Math.tan(time/10)/10).modulateScale(osc([0,100].smooth().fast(1/(2^5)))).blend(o0,[0,1/2].smooth()).out()

@@ -1,0 +1,90 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Asdrúbal Gomez
+
+// Basic quantum noise - multiple frequencies interfering
+noise(3, 0.1)
+  .color(255, 255, 0)
+  .out()
+
+// Layer 1: Base quantum field
+noise(3, 0.1)
+  .color(255, 255, 0)
+  
+// Layer 2: Interference pattern
+  .blend(
+    noise(10, 0.05)
+      .color(255, 255, 0),
+    0.5
+  )
+  
+// Add drift effect
+  .modulateScale(
+    osc(2, 0.1, 1),
+    0.3
+  )
+  .out()
+
+// Complex quantum field
+noise(5, 0.05)
+  .color(255, 255, 0)
+  
+// Add multiple interference layers
+  .blend(
+    noise(10, 0.1)
+      .color(255, 255, 0),
+    0.4
+  )
+  
+// Quantum drift - slow morphing
+  .modulateRotate(
+    osc(1, 0.1),
+    () => Math.sin(time * 0.1) * 0.5
+  )
+  
+// Spatial indeterminacy
+  .modulateScale(
+    noise(2, 0.2),
+    0.5
+  )
+  
+// Subtle kaleidoscope for symmetry breaking
+  .kaleid(3)
+  .scale(0.9)
+  
+  .out()
+
+// Main quantum field
+solid(0.1, 0.1, 0.2)
+  .diff(
+    noise(8, 0.1)
+      .color(255, 255, 0)
+      .thresh(0.5, 0.1)
+  )
+  
+// Interference layer
+  .blend(
+    noise(20, 0.2)
+      .color(0, 47, 187)
+      .pixelate(
+        () => 20 + Math.sin(time * 2) * 15,
+        () => 20 + Math.cos(time * 2) * 15
+      ),
+    0.3
+  )
+  
+// Quantum drift
+  .modulate(
+    noise(3, 0.15),
+    () => 0.05 + Math.random() * 0.02
+  )
+  
+// Random error bursts
+  .invert(
+    () => Math.random() > 0.97 ? 1 : 0
+  )
+  
+  .out()
+
+
+
+

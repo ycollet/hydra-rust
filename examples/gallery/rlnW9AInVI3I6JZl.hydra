@@ -1,0 +1,29 @@
+speed = 0.4
+	shape(100,0.3,0.01)
+
+.diff
+	(noise(5,0.3,0.3)
+     .kaleid(0.001).scale(0.1)
+     
+     .luma()
+     )
+.add(voronoi(2000,0.3,13))
+.add(voronoi(4000,0.3,13).brightness(0.1))
+
+.add
+	(shape(100,0.3,0.01))
+.add
+	(shape(100,0.3,0.01))
+.add
+	(shape(100,0.3,0.01))
+.add
+	(shape(100,0.3,0.01))
+.add
+	(shape(100,0.3,0.01))
+.add
+	(shape(100,0.3,0.01))
+
+
+
+.out()
+

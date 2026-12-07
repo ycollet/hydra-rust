@@ -1,0 +1,16 @@
+//by @lea_arafah
+//https://linktr.ee/blua_discordia
+
+voronoi(1,0.1)
+.add(o0,0.008)
+.scale(1)
+.modulate(o0,0.008)
+  .colorama(0.7,0,3)
+.out()
+
+
+speed = 0.6
+
+
+
+

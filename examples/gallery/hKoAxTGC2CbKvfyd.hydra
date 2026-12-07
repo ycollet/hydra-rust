@@ -1,0 +1,24 @@
+
+ 
+shape(100,0.1,0.04)
+	.shift(0)
+	.modulate(osc(()=>Math.sin(time*0.05)*1.1))
+	.luma()
+	.invert()
+	//.contrast(()=>Math.sin(time*0.3))
+
+  .scale(1,1,()=>window.innerWidth/window.innerHeight)
+  .out(o0)
+
+//--------------------------//
+
+src(o1)
+	.scrollX(()=>Math.sin(time/2)*0.015)
+	.scrollY(0.009)
+	.layer(o0)
+	
+
+.out(o1)
+
+
+render(o1)

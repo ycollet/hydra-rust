@@ -1,0 +1,20 @@
+window.triangle = function (s = .3, smooth = .007) {
+    if (typeof s === 'function')
+        yoffset = () => (0 - s() / 4);
+    else
+        yoffset = (0 - s / 4);
+    return solid(1, 1, 1, 1).mask(shape(3, s, smooth).rotate(Math.PI).scrollY(yoffset).scale(1, innerHeight/innerWidth));
+}
+window.sx = 0; window.sy = 0;
+t = ()=> triangle(.03,.01)
+src(o0)
+	.blend(osc(8,.1,.2).hue(.3),-.015)
+  	.scale(1.01)
+  	.rotate(.01).mult(solid(0,0,0),.006)
+	.layer(t().scroll(()=>sx,()=>sy))
+	.layer(t().scroll(()=>-sx,()=>-sy))
+	.out()
+update = (dt)=> {
+  window.sx += (Math.random()-.47)/100
+  window.sy += (Math.random()-.47)/100
+}

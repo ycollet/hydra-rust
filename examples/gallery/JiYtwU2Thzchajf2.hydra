@@ -1,0 +1,62 @@
+// Iniciar cámara
+s0.initCam()
+
+// Efecto visual en tonos rosas y verdes
+osc(30, 0.05, 1.5)
+  .kaleid(9)
+  .rotate(9.0, 0.03)
+  .modulate(noise(5).rotate(0.9), 0.9)
+  .color(1.0, 0.3, 0.6)       // tono rosa
+  .add(osc(10, 0.1, 0.8).color(0.3, 1.0, 0.6), 0.4) // verde
+  .saturate(2)
+  .brightness(0.05)
+  .scale(1.01)
+  .out(o1)
+
+// Composición: cámara con efecto encima
+src(s0)
+  .blend(o1, 0.4) // ajustá intensidad del efecto
+  .out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

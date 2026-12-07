@@ -1,0 +1,14 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+speed=1
+pi=3.14
+
+osc(3.934,0,1)
+.rotate(0,0.073)
+.kaleid([8,2])
+//.pixelate(10,.2)
+.scrollX([-.5,0,.5])
+.hue(0.4)
+.saturate(10)
+.out()

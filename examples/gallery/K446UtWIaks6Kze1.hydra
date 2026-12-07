@@ -1,0 +1,36 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+a.show()
+
+osc(5, -0.126, 0.514).rotate(0,
+                             0.2).kaleid().out()
+
+//the parameters are frequency, sync, color offset
+//add another function: rotate
+
+//sources - always connect to out()
+osc().out()
+shape().out()
+noise().out()
+
+s0.initCam() //init webcam as external source '0' 
+src(s0) //use external source 's0' inside hydra
+
+//transformations - always connect to out()
+
+.rotate(30)
+.kaleid()
+.pixelate()
+.color()
+.colorama()
+.repeat()
+.scrolX()
+
+//
+
+a.show()
+
+osc(60,0.01).rotate(60).color( ()=>a.fft[0]*4, 0, 0 ).out()
+

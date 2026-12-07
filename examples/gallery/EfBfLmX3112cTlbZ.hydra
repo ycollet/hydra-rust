@@ -1,0 +1,26 @@
+a.show()
+
+osc(2,0.3,2.3)
+
+.mult(shape([4,3,7],1))
+
+.scale(() => a.fft[0])
+
+.blend(20,100)
+
+.rotate(1.7,0.03)
+
+.out(o1)
+
+
+src(o0)
+
+.modulateHue(src(o0).scale(1.02),3)
+
+.blend(22,145)
+
+.layer(src(o1)
+
+.luma(0.1,1e-6))
+
+.out()

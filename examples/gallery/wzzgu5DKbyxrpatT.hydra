@@ -1,0 +1,17 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// @vaglib  > testep
+
+s0.initCam()
+src(s0)
+.add(shape(-10, -0.1)
+       .mult(noise(100,0).blend(o0).diff(voronoi(0.1)).modulate(voronoi())))
+
+  .luma(0.5).add(shape(10,1).luma(10))
+  .modulate(osc(-100,-1)
+            .modulate(osc(0.1).luma(2)))
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+.out()
+

@@ -1,0 +1,56 @@
+hush() // for black out with alt+enter
+
+
+speed =.1 // good that you use speed to control the visual!
+
+a.setSmooth(0.8) // well done!
+
+a.setCutoff(5) 
+
+s0.initVideo("https://media.giphy.com/media/4GXZUdLJPWlVUQ7PFD/giphy.mp4") // nice gif choice!
+
+ src(s0)
+ .rotate( () => time%360*4 ) 
+
+//.modulateRotate(osc(20,1,)) 
+
+//.kaleid(1)  
+
+//.add(gradient(100)) 
+
+.color(2,0,0)
+
+//.hue(0.1) 
+
+.invert(()=>a.fft[1]*9) 
+
+.contrast(2) 
+
+.hue(() => Math.sin(time)) 
+   .out(o0)
+ 
+
+ s1.initVideo("https://media.giphy.com/media/QjuFNYKiGXZpTA1mQe/giphy.mp4") 
+ src(s1)
+//.modulate(noise(3,0.5),()=>a.fft[1]*1)
+
+.modulateScale(osc(25,-0.5,)) 
+
+ .rotate(() => time%360*8) //.modulatePixelate(osc(10,0.5),20)   
+
+ //.modulatePixelate(noise(1,0.5),20)
+
+ .luma(0.2) 
+
+.modulateRepeatY(osc(10,.5), 5.0, ({time}) => Math.sin(time) * 5)  
+
+ .out(o1)
+
+
+src(o0)
+ .mask(o1,1)
+//.modulateRepeatY(osc(10,.5), 5.0, ({time}) => Math.sin(time) * 5) 
+ .out(o2)
+    render()
+
+a.show()

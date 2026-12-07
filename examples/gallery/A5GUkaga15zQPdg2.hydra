@@ -1,0 +1,9 @@
+ //Ángel Jara
+
+osc(20,0.2)
+.luma(0.2)
+.thresh(0.2,0.2)
+.modulate(osc(10,0.2).rotate(1.57,0.1).diff(o0))
+.modulate (noise(2))
+.modulate(osc(4,0.2).rotate(1.57,0.1).diff(o0))
+.out()

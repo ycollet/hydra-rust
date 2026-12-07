@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//cellulapazziante
+s0.initVideo("https://media.giphy.com/media/OZ0G7yCbsTNC73Wxu5/giphy.mp4")
+src(s0)
+//   .pixelate(1020,170)
+//   .colorama([1.5,0.013,1.66,.1].fast(.3))
+//   .modulateRotate(osc(1.1,.3,3.9),5)
+//   .modulateKaleid(osc(.1,.3,3.9),2)
+//   .repeat(3.0, 3.0, 1, 0.0)
+  .out(o0)
+

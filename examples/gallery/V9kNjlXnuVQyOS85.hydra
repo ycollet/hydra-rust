@@ -1,0 +1,10 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+hydraText.font = "Arial"
+hydraText.lineWidth = "3%"
+str = "BARBARS & SALVAJES"
+solid(1.5,.2)
+	.blend(src(o0).scale(.5).colorama(.1))
+	.layer(text(str))
+	.diff(strokeText(str).modulateScale(noise(0.1,0.1), .4))
+	.out()

@@ -1,0 +1,16 @@
+
+src(o0).scale(1.01)
+  .rotate(0.01,0)
+.contrast(1.1)
+.brightness(-0.03)
+  .layer(
+    shape(3, 0.3, 0)
+    .mult(osc(30, .1, 0.4).modulate(osc().kaleid()))
+    .brightness(.1)
+    .contrast(1.1)
+    .rotate(1, 0.1)
+    .luma()
+  .modulateRotate(
+voronoi(1,0.1,9).kaleid(9)
+))
+  .out(o0)

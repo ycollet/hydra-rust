@@ -1,0 +1,49 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+function rn(x=1) {return Math.random()*x;}
+function btw(min, max, x=1) {return (rn()**x) * (max - min) + min;};
+function intgr(min, max, x=1) {min = Math.ceil(min);max = Math.floor(max);return Math.floor((rn()**x) * (max - min + 1)) + min;};
+function chc(x,y=1){return x[Math.floor(btw(0, x.length * 0.99, y))];};
+function bi(x=.5) {return rn()>x?1:-1};
+function dbl(x=.5) {return rn()>x?1:2};
+function hlf(x=.5) {return rn()>x?1:.5};
+function bl(x=.5) {return rn()>x?1:0};
+s0.initImage("https://cdn.discordapp.com/attachments/739885917472292907/1174921820319785032/path_to_final_long_image_with_smooth_edges.png?ex=65695a36&is=6556e536&hm=bdd670a17dfa5b24b630651d42028b87e2cfd39fd355ff012eea202bc1c1c7eb&", {min:'linear', mag:'linear'})
+B = height/width
+fps=120
+speed=.25
+src(o0)
+.layer(src(s0).scale(1,10*B).modulate(solid(1,0),()=>time/5)
+    .mask(shape(4,.9875,0).invert()
+        .mult(solid(),[1,0].fast(10*.25))))
+.modulate(solid()
+.add(solid()
+.add(noise(23,-1).color(0,1).add(noise(26,.666).color(1,0)).scale(8,B,1,rn(),rn()))
+.sub(noise(19,-1).color(0,1).add(noise(29,.666).color(1,0)).scale(8,B,1,rn(),rn()))
+.add(noise(14,-1).color(0,1).add(noise(33,.666).color(1,0)).scale(8,B,1,rn(),rn()))
+.sub(noise(11,-1).color(0,1).add(noise(37,.666).color(1,0)).scale(8,B,1,rn(),rn()))
+.pixelate(1,1)
+    )
+,.001)
+.scrollX(()=>time/300*-.0025)
+.modulateHue(o0,()=>time/200*1)
+.out()
+
+
+solid()
+.add(src(o0).r().color(1,0,0).scale(btw(1,1.075,1,rn(),rn())))
+.add(src(o0).g().color(0,1,0).scale(btw(1,1.075,1,rn(),rn())))
+.add(src(o0).b().color(.5,.5,0).scale(btw(1,1.075,1,rn(),rn())))
+.out(o1)
+
+
+
+src(s0).scale(1,10*B,1,rn()).modulate(src(o1).mask(noise(6,-.05).pixelate(width,1).thresh(0,0)),()=>time/600)
+.layer(src(s0).scale(1,10*B,1,rn()).mask(noise(3,.1).pixelate(width,1).thresh(0,0)))
+.modulate(osc(50*Math.PI,.005).brightness(-.5).color(0,1).mask(noise(3,.1).thresh(.5,.1)).mult(osc(170*Math.PI,.0375).rotate(.00125)),()=>time/300)
+  .modulate(solid(1,0),()=>Math.sin(time/5))
+.layer(src(s0).scale(1,10,1,rn()).modulate(solid(1,0),()=>time)
+       .mask(shape(400,.9999,.0001)).rotate(0,1).modulateScale(shape(400,0,1).modulateScale(noise(2,1),()=>time/100*Math.sin(time)),()=>time/5*Math.sin(time/2.5)).scale(.5,B)
+       .modulate(noise(18,-.5).color(0,1).add(noise(26,.2666).color(1,0)).scale(8,B,1,rn(),rn()).pixelate(1,1),.5))
+.out(o2)
+
+render(o2)

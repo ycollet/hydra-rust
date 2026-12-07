@@ -1,0 +1,6 @@
+noise(3,1).add(noise(1,1)).add(noise(2)).add(noise(5)).brightness(-0.5).contrast(0.5).diff(gradient(2).hue(0.5).scale(0.2))
+  .blend(o0,0.6).scale(1.1)
+  .modulateRotate(osc(35,0.03),0.25)
+.blend(o0,0.6).scale(1.1)
+  .modulateRotate(osc(25,0.01).rotate(Math.PI/2),0.25)
+  .out()

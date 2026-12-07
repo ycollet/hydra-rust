@@ -1,0 +1,18 @@
+//20250602. Florencia Contreras
+//Audio settings (Check the documentation for help. https://hydra.ojack.xyz/docs/docs/learning/sequencing-and-interactivity/audio/)
+a.setBins(4)
+a.setCutoff(2.3)
+a.setSmooth(0.1)
+a.setScale(1.3)
+a.show()
+//Visuals
+noise(3,0.3,1)
+.rotate(10,-1,-2).mask(shape(10))
+.modulateRepeat(osc(10),1.0,7.0,1.5,1.0)
+.modulateKaleid(osc(1,1.2,()=>a.fft[0]),8)
+.pixelate(100,100)
+.rotate(2,-2.5,-1.2)
+.colorama(1)
+.hue(()=>a.fft[2])
+.out(o0)
+

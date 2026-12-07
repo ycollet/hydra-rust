@@ -1,0 +1,35 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+	//by 		
+	//			Ernst A
+
+						//  a.k.a
+	//			Yl-lz
+
+						//  a.k.a
+	//			Aesk
+
+
+osc(100, 0.01, 1.4)
+	.mult(osc(10, 0.1).modulate(osc(10).rotate(0, -0.1), 1))
+	.color(2.73,0.91,0.39).color(1.01,1.01,2.01)
+ 	.modulateHue(src(o1).hue(.03).posterize(-1).contrast(.7),2)
+  	.modulateKaleid(osc(12,0.05,0),1)
+	.layer(src(o1))
+
+.add(
+ 	 osc(4, 1, 90)
+ 	 .color(0.2,0,1)
+  	 .modulateScale(osc(3,0.5),-0.6)
+	)
+
+	.kaleid().mult(osc(20, 0.001, 0)
+		.rotate(1.58))
+  		.blend(o0, 0.9)
+  		.modulateScale(osc(10, 0),-0.03)
+  		.scale(0.8, () => (1.05 + 0.1 * Math.sin(0.05*time)))
+
+
+
+
+  .out(o0)

@@ -1,0 +1,38 @@
+
+a.show()
+a.setBins(5)
+a.setSmooth(0.5)
+a.setCutoff(0.01)
+
+gradient([1,2,4]).out(o0)
+// o1 ellipse
+shape(100,0.6).repeat(5, 5, 0.0, 0.0).rotate(() =>(a.fft[4]/5), 0.1)
+	.modulate(noise(() => {
+        if(a.fft[0] > 0.4) return (a.fft[1]*10)
+        return  0
+      }),() => (a.fft[0]/2))
+	.modulateRotate(osc(() => (a.fft[1]/2),0.5,0).kaleid(50).scale(0.5),15,0)
+	.modulateScale(osc(() => (a.fft[1]/20),-0.5,0).kaleid(10).scale(() => (a.fft[4]/5)),0.7,0.7)
+	.out(o0)
+
+//o1
+voronoi()
+  .color(() => (a.fft[1]*3),() => (a.fft[3]*5),() => (a.fft[2]*5))
+  .rotate(() => (a.fft[1]/10))
+  .modulate(osc(() => {
+        if(a.fft[0] > 0.4) return 5
+        return  1
+      }
+    	,0.1,0.5)
+  .kaleid(100)
+  .scale(() => (a.fft[1])))
+  .out(o1)
+
+
+src(o0).mult(o1).out(o2)
+src(o2).add(o0).out(o3)
+
+		
+
+render(o3)
+

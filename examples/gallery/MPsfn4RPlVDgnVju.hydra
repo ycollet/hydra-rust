@@ -1,0 +1,6 @@
+// by Cameron Alexander (emptyflash)
+// https://emptyfla.sh
+
+s0.initCam()
+osc(6).brightness(0.001).thresh(1.0, 0.0000001).out(o1)
+src(s0).mask(src(o1)).layer(src(o0).mask(src(o1).invert())).out()

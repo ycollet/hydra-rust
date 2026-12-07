@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//rizoma-invisivel
+//cochilofrito
+
+a.setBins(5)
+voronoi(10,0.3,5).
+color([1,0,0,1,0],[0,1,0,1,0],[0,0,1,1,0]).
+colorama([0.5,0.3,0.66,1.0].fast(0.0125)).
+//hue(() => Math.sin(time)).
+modulatePixelate(noise(500),()=>a.fft[2]*3).
+modulateScale(voronoi(4,-0.2,-2)).
+luma(0.6).
+out()
+

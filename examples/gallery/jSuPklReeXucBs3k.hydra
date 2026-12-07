@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+   noise(69,01) // es una funcion de ruido
+  .color(0.3,0,0.5) //  es un modificador que cambia el color 
+  .kaleid(77)//
+  .add(voronoi(77,0.7,0.7)// es una funcion que une varias funciones
+  .color(0,0,0.9)) //es un modificador que cambia el color
+  .rotate(77,-45) //es una variable que rota sobre la eje x y la eje y
+  .sub(osc(77))// es una fuente de oscilacion 
+  .mult(voronoi(7,0.5,5))// es una fuente que 
+  .out()//

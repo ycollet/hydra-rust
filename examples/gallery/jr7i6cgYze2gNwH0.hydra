@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+
+s0.initCam()
+src(s0)
+	.mult(osc(40, 0.1).modulate(osc(4).rotate(.1, 0.1), 1))
+	.color(1.0,0.0,2.0)
+.modulateHue(src(o0).scale(1.01),1)
+.modulate(shape(4).repeat(3.0, 3.0, 0.0, 0.0))
+.colorama(.5)
+  .out(o0)

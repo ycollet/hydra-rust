@@ -1,0 +1,18 @@
+// joaquin't
+
+speed = 1
+
+gradient(.5)
+  .colorama(-2)
+.hue(() => Math.sin(time))
+.color(1.5,1,1)
+  .scale(.3)
+.saturate(0.7)
+  .rotate(3.93)
+.luma(.4)
+.mask(shape(3,.6,.3))
+  .out(o1)
+
+
+
+render(o1)

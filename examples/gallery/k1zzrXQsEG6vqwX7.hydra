@@ -1,0 +1,28 @@
+// Cargar librería GIF
+loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-gif.js")
+
+// Esperar a que cargue
+setTimeout(() => {
+
+  const gif = "https://i.giphy.com/media/Im2nDLkpOASw8/giphy.gif"
+
+  s0.initGif(gif)
+
+  src(s0)
+    .scale(2)              // imagen un poco más pequeña para dejar ver el marco
+    .color(1, 0.9, 0.6)
+    .contrast(2)
+
+    .repeat(2,2)              // crea sensación de borde alrededor
+
+    .add(
+      shape(4)
+        .scale(1.2,1.2)
+        .color(1, 0.4, 0.8)   // rosa
+        .scrollX(0.01)
+        .scrollY(0.01)
+    )
+
+    .out()
+
+}, 2000)

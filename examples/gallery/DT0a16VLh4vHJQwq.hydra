@@ -1,0 +1,2 @@
+//@HirotoshiUchida 
+shape(4).mult(osc(10,1/2,300).luma().kaleid(4).rotate(1.57/2)).rotate(.001,.001).scroll(()=>Math.sin(time)/6,()=>Math.cos(time)/6).diff(src(o0).scale([.99,1.01].smooth().fast(1/2))).rotate(-.001,-.001).out()

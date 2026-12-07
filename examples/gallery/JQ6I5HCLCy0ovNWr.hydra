@@ -1,0 +1,26 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Spectral Spin
+// Gonzalo Ovejero // @alt234vj
+// @beatmelab // https://www.beatmelab.com/
+
+osc(10)
+	.diff(
+		osc(10)
+		.rotate(Math.PI / 2)
+	)
+	.rotate(() => time / 2)
+	.thresh(.5, [0, 1].ease("sin")
+		.fast(1 / 16))
+	.diff(
+		shape(99)
+		.scale(1, 1, width / height)
+		.modulate(src(o0))
+		.modulateScale(src(o0))
+	)
+	.mult(
+		gradient(0)
+  		.invert()
+  		//.color(1,0,0)
+  		.kaleid(2)
+	)
+	.out()

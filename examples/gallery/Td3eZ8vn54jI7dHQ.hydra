@@ -1,0 +1,6 @@
+osc(20)
+.rotate(()=>time*0.3)
+.kaleid(20)
+.modulateRotate(noise(5))
+.colorama(6)
+.out()

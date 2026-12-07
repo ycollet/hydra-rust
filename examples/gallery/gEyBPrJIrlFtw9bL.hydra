@@ -1,0 +1,27 @@
+(async() => {
+    // @awarua
+let msgs = ["IF NOT NOW, WHEN?","STAND UP SLOW","HANDS AND KNEES","WIND ON BACK","BENT DOWN LOW",];
+let state = [0, 0, 0, 0, 0]; let lMsg = [0, 0, 0, 0, 0]; let rMsg = [0, 0, 0, 0, 0]
+let tw, sw, enterX, exitX, transitions, cols;
+p5 = typeof(p5) === 'undefined' ? new P5({width: 960, height: 540}) : p5
+p5.noStroke(); p5.fill(255); p5.textSize(135)
+tw = p5.textWidth(msgs[0] + " " + msgs[0]); sw = p5.textWidth(" ") / 2
+cols = [p5.color(255, 255, 200), p5.color(255, 0, 0),p5.color(0, 255, 255),p5.color(255, 0, 255)]
+enterX = p5.width / 2; exitX = p5.width / 4
+const pickMsg = (ary, idx, nextState) => {ary[idx] = p5.random() > 0.1 ? p5.floor(p5.random(msgs.length)) : 0; return nextState}
+const resetMsg = (ary, idx, nextState) => {ary[idx] = 0; return nextState}
+transitions = [(p, idx) => (p < -enterX ? pickMsg(lMsg, idx, 1) : p > enterX ? pickMsg(rMsg, idx, 4) : 0),(p, idx) => p > 0 ? 2 : 1,(p, idx) => p < -enterX ? resetMsg(lMsg, idx, 3) : 2,(p, idx) => p > -exitX ? 0 : 3,(p, idx) => p < 0 ? 5 : 4,(p, idx) => p > enterX ? resetMsg(rMsg, idx, 6) : 5,(p, idx) => p < exitX ? 0 : 6]
+p5.draw = () => {
+  p5.clear();
+  p5.translate(p5.width / 2, 0)
+  for (let y = 20; y < p5.height + 100; y += 108) {
+    let idx = ((y - 20) % 540) / 108; let ox = p5.map(p5.noise((y - 20) % 540 * 1000, p5.frameCount * 0.0005), 0, 1, -tw, tw)
+    state[idx] = transitions[state[idx]](ox, idx)
+    p5.textAlign(p5.LEFT); p5.text(msgs[rMsg[idx]], ox + sw, y);
+    p5.textAlign(p5.RIGHT); p5.text(msgs[lMsg[idx]], ox - sw, y);
+  }
+}
+p5.hide()
+s0.init({src: p5.canvas})
+src(s0).rotate(() => p5.map(p5.sin(p5.frameCount * 0.001), -1, 1, -p5.HALF_PI / 3, p5.HALF_PI / 3)).repeat(4, 3).modulateRotate(noise(), () => (p5.map(p5.sin(p5.frameCount * 0.001 + p5.HALF_PI), -1, 1, 0, 0.2))).out()
+})().catch(err=>log(err.message,"log-error"))

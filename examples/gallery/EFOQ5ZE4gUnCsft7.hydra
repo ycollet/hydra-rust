@@ -1,0 +1,11 @@
+a.show()
+a.setBins(6)
+a.setSmooth(0.85)
+
+shape(3,0.4)
+  .scale(()=>1+a.fft[0]*0.8,0.3)
+  .repeat(2,1)
+  .rotate(()=>Math.sin(time)*0.4+a.fft[1])
+  .modulateRotate(noise(2),0.1)
+  .color(1,1,1)
+  .out()

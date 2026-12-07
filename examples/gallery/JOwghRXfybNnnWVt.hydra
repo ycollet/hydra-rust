@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// default
+noise(100)
+  .pixelate(20,15)
+  .modulatePixelate(shape(4).modulatePixelate(src(o0)))
+  .blend(src(o0))
+  .add(src(o0))
+  .diff(src(o0))
+  .modulateScale(src(o0),0.5,1)
+  .saturate(1.5)
+  .out(o0)

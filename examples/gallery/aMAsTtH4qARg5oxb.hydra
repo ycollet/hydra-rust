@@ -1,0 +1,42 @@
+A = ()=> innerHeight/innerWidth
+AA = innerHeight/innerWidth
+
+src(o0)
+
+.layer(
+shape(2,[.05,.1,.1,.25].fast(.5),0)
+.mult(osc([50,250,1000,500],.005,[2,1,5])
+      .modulate(osc([5,2,1],.0125))
+      .saturate(2).luma())
+  //.repeat(2,2)
+)
+
+
+.scale(1.1,A)
+
+//.rotate(0,.1)
+
+.scrollY(.05)
+.out()
+
+
+src(o0)
+  .kaleid([2,4,4,4,2,2].ease('easeInOutQuint'))
+.scrollY([-.25,0,0,-1,-.25].ease('easeInOutQuint').fast(.5))
+.scrollX([0,0,1,1,.25,.25,-.25].ease('easeInOutQuint').fast(1))
+  .scale([.5,2,2,2,.85,1,1,1].ease('easeInOutQuint').fast(.25))
+
+
+
+.saturate(1.1)
+.modulateScale(src(o1),.5)
+.blend(o1).blend(o1).blend(o1).blend(o1)
+.pixelate(50,50*AA)
+
+.out(o1)
+
+src(o1)
+.add(noise(innerWidth/2,0),.05)
+.out(o2)
+
+render(o2)

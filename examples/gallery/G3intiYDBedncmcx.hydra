@@ -1,0 +1,8 @@
+(async() => {
+    //kpocius.bandcamp.com
+//TieDye Waves
+
+osc(12,0.2,2).modulate(src(o0).mask(noise(12,0.2))).out(o0)
+src(o0).kaleid(3).diff(src(o0).mask(noise(16,0.2).pixelate(1,160).luma())).modulateRotate(o0).modulateKaleid(noise(120,0.2).luma().pixelate(16,16).diff(src(o0).rotate(-1,0))).out(o1)
+render(o1)
+})().catch(err=>log(err.message,"log-error"))

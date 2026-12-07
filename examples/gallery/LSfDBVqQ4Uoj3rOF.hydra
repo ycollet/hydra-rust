@@ -1,0 +1,40 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// @vaglib test02
+
+src(o0)
+.scale(1.25,1.8,.5)
+.blend(
+shape(40,.2,.6)
+  .modulate(noise(500,.5).scrollX(0,-.01),.1)
+)
+.out(o0)
+voronoi(41,0.03)
+.mult(osc(0.7,0.1,()=>Math.sin(time)*0.1).saturate(-0.3).kaleid(50))
+.modulate(o0,-0.3)
+.add(o0,0.001)
+.scrollY(-0.1)
+.scale(0.99)
+.modulate(voronoi(10,0.1),0.08)
+.luma(0.007)
+.out()
+
+
+ src(o0)
+.scale(1.05,2,2)
+.brightness(-0.3)
+.color (-1.7,-1.7,0.0007)
+.blend(
+shape(700)
+.modulate(noise(0,0).scrollX(0,.03),70)
+  ,.7)
+.mask(src(o0))
+.modulateRotate(
+   shape(99,0.5,.25).rotate(1,.5).scale(0.7,9/19)
+   ,1)
+.brightness(.05)
+.contrast(1.1)
+.layer(solid(0).scale(0,9/16).mask(shape(99,.45,.15).scale(0.7,9/16)))
+.out(o1)
+
+render(o1)
+

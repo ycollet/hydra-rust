@@ -1,0 +1,8 @@
+//flordefuego
+s0.initImage('https://pbs.twimg.com/media/DG6DKSQWsAI5ULw.jpg')
+
+solid(0,0,0).layer(src(s0))
+.layer(shape(4,0.3,0.001).luma().mult(osc(300,0.01).thresh(0.5,0.8).modulateRotate(noise(10,0.3).pixelate(100,150)),2).modulateScale(gradient().r(),-1.5).rotate(11).scrollY(-0.053).scale(1,10,3).add(shape(400,0.1,1).color(0,0,0).scale(0.7,0.5,0.2).scrollY(-0.1).scrollX(0.2).luma(0.5,0.5),-0.5).add(shape(400,0.1,1).color(0,0,0).scale(0.7,1.2,0.2).scrollY(-0.23).scrollX(-0.2).luma(0.5,0.5),-0.5))
+.layer(shape(4,0.3,0.001).luma().mult(gradient(2).repeat(20,40).rotate(0.79).kaleid(4).modulateScale(osc(30,0.1).thresh(0.1,0.5),-0.2)).modulateScale(gradient().r(),-1).scrollX(0.2).scrollY(-0.01))
+.layer(shape(4,0.3,0.001).luma().mult(gradient(2).hue(0.3).repeat(40,40).rotate(0.79).kaleid(4).modulateScale(osc(40,0.1).thresh(0.1,0.5),-0.2)).modulateScale(gradient().r(),1).scrollX(-0.15))
+.out()

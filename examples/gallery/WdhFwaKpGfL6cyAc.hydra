@@ -1,0 +1,10 @@
+noise(5,0.5).color(1, 2, 2).modulateKaleid(shape(50,0.5,0.1).color(2,1,1).modulateRepeat(o0)).rotate(0,0.25)
+.add(gradient(0.1)).color(1,0.5,3).mask(shape(500,0.1,1.9)).diff(shape(250,0.15,0.25)).scale(0.715,0.715)
+  .out(o0)
+
+s1.initVideo("https://media.istockphoto.com/videos/school-of-fish-video-id474275548")
+src(s1)
+  .diff(o0)
+  .out(o1)
+
+render(o1)

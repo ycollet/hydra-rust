@@ -1,0 +1,15 @@
+(async() => {
+    //Alienated Entity
+//IG: alienatedentity
+shape(3.2,0.1,0.2)
+.repeat(2,15)
+.kaleid(2)
+.modulate(osc(1900))
+.kaleid(10)
+.kaleid(20)
+.kaleid(4)
+.mult(osc(1250).kaleid(4))
+.invert(0.02)
+.out(o0)
+
+})().catch(err=>log(err.message,"log-error"))

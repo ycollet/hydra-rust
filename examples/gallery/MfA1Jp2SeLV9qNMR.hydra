@@ -1,0 +1,7 @@
+solid([1,.5,.4,0].fast(2))
+.hue([.3,.2,.6,.1].fast(8))
+.brightness([0,-.5,-.2,-.4].smooth.fast(16))
+.saturate([.4,.3,.7,.1].smooth().fast(4))
+.out()
+
+bpm=120

@@ -1,0 +1,77 @@
+
+// s0.initScreen()
+
+s0.initVideo(
+"https://upload.wikimedia.org/wikipedia/commons/transcoded/9/97/Drone_video_of_the_the_Town_of_Ypsilanti%2C_MI._-_03.05.22.webm/Drone_video_of_the_the_Town_of_Ypsilanti%2C_MI._-_03.05.22.webm.1080p.vp9.webm"
+)
+
+shape(3, 0.65, 0.03)
+  .repeat(12, 8)
+  .diff(
+    shape(3, 0.65, 0.03)
+      .rotate(Math.PI)
+      .repeat(12, 8)
+      .scrollX(0.04)
+      .scrollY(0.06)
+  )
+  .modulateScale(
+    noise(3.5, 0.25)
+      .modulateScale(
+        osc(15)
+          .rotate(() => Math.sin(time / 2))
+      ),
+    0.6
+  )
+
+  
+  
+  .blend(
+    src(s0)
+      .contrast(1)
+      .saturate(1),
+    0.8
+  )
+
+  .color(1, 0.5, 0.4)
+  .contrast(1.4)
+  .add(
+    src(o0).modulate(o0, 0.08),
+    0.6
+  )
+  .invert()
+  .brightness(0.1)
+  .contrast(1.2)
+  .modulateScale(osc(2), -0.2)
+  .out(o0)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

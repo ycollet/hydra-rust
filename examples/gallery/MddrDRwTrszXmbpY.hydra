@@ -1,0 +1,19 @@
+// Alexandre Rangel
+// instagram.com/quasecinema
+
+osc(4.5,.01).brightness(.15)
+.mult( voronoi(12,.01,0).thresh(.5,0).invert() )
+.diff(
+osc(4.5,-.01).brightness(.15).invert()
+.mult( voronoi(12,.01,0).thresh(.5,0) )
+.invert()
+)
+.diff(
+osc(4.5,.01,3).brightness(.25)
+.mult( voronoi(12.5,.01,0).thresh(.5,0) )
+.mult( voronoi( ()=>Math.sin(time/7)*2+11 ,.01,0).thresh(.5,0) )
+)
+.modulateRotate( voronoi(2,.013,0) , 3.14/2)
+.modulateScale( voronoi(2,-.01,0) , 2)
+
+.out()

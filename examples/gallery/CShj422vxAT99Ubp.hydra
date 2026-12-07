@@ -1,0 +1,9 @@
+hush()
+
+voronoi(scale=300,speed=0.15,blending=0.9)
+	.thresh(.8)
+	.modulateScale(osc(8,sync=0.9).rotate(() =>2*time),.5)
+	.modulateRotate(osc(7),.4)
+	.thresh(.7)
+	.diff(src(o0).scale(() =>(1+0.1*Math.sin(10*time))))
+	.out(o0)

@@ -1,0 +1,17 @@
+
+null
+
+
+null
+
+
+null
+
+
+null
+
+s0.initCam() //initialize webcam as external source 's0'
+src(s0).out() // use external source 's0' inside Hydra
+
+
+

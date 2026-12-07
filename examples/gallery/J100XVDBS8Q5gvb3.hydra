@@ -1,0 +1,16 @@
+// 9) Datamosh suave + fricción por ruido (animado, estable)
+function InitImage(url){ s0.initImage(url) }
+InitImage('https://d2w9rnfcy7mm78.cloudfront.net/43214261/original_96ec142a855640b943770773cd9ae512.png?1769996468?bc=0')
+
+src(s0)
+.modulate(noise(2.4,0.05), () => 0.008 + 0.008*(0.5+0.5*Math.sin(time*0.18)))
+.blend(
+  src(o0)
+    .scale(() => 1.004 + 0.004*Math.sin(time*0.16))
+    .rotate(() => 0.0008 + 0.0009*Math.sin(time*0.11))
+    .modulate(noise(1.1,0.08), () => 0.006 + 0.006*(0.5+0.5*Math.cos(time*0.15))),
+  () => 0.10 + 0.08*(0.5+0.5*Math.sin(time*0.14))
+)
+.hue(() => 0.008*Math.sin(time*0.22))
+.saturate(0.98)
+.out(o0)

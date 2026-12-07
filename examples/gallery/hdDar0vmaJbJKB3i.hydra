@@ -1,0 +1,31 @@
+// surveillance state
+// by dinefining
+
+voronoi(12,0.2,5)
+.pixelate(180,90)
+.diff(osc(1.001,0.01,0.1),0.1)
+.pixelate(200,600)
+.mask(shape(999,0.9))
+.diff(o1)
+.color(1,2,3)
+.invert()
+.add(o1)
+.add(o1)
+.add(o2)
+.add(o2)
+.out(o0)
+
+shape(2,0.005,0)
+.color(0,1,0)
+.rotate(30,0.1)
+.mask(shape(999,0.9))
+.sub(shape(4,0.8,0).scrollX(0.4,0).rotate(30,0.1).scale(2.5))
+.out(o1)
+
+shape(999,0.01,0)
+.scale(2)
+.color(0,1,0)
+.mask(shape(999,0.9))
+.out(o2)
+
+render(o0)

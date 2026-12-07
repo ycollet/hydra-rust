@@ -1,0 +1,28 @@
+// Resaka
+// @_g4ellee_
+
+osc(20,1,Math.PI*.5)
+.diff(
+	osc(21,1.1,Math.PI)
+	.rotate(1)
+)
+.modulateScale(
+	osc(20,1,2).thresh(.7)
+  	.blend(osc(20,1,2).thresh(.7).rotate(1))
+)
+.out(o1)
+
+src(o1)
+.mask(
+	shape(4,()=>Math.sin(time)/10,.15)
+	.modulateScale(src(o1),.5)
+)
+.blend(
+	src(o0).rotate(()=>Math.sin(time/2),.001)
+)
+.modulateRepeat(voronoi().thresh(0.2))
+.saturate(1.5)
+.blend(src(o1).invert())
+.modulateScale(src(o1).thresh())
+  .out(o0)
+render(o0)

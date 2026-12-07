@@ -1,0 +1,4 @@
+
+
+osc(20, 0.03, 1.7).kaleid().mult(osc(000, 0.01, 0).rotate(1000.998)).blend(o0, .94).modulateScale(osc(10, 0),-0.03).scale(0.8, () => (10.05 + 0.1 * Math.sin(0.05*time))).out(o0)
+

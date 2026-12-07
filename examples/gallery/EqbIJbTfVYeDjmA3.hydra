@@ -1,0 +1,5 @@
+osc(40,0.05)
+.modulate(noise(10))
+.pixelate(30,30)
+.colorama(4)
+.out()

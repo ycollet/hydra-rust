@@ -1,0 +1,1 @@
+osc(3, 0.5, 0.6).kaleid(100).modulate(noise(5)).hue(1).invert(2).out()

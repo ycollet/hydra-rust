@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Sumet Edit
+// By Jpg
+// Originally by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+osc(0.4, 0.008)
+	.mult(shape(1, 0.02)
+		.rotate(0))
+	.diff(gradient())
+	.add(shape(2, 1.612)
+		.blend(gradient(1)))
+	.modulate(noise()
+		.modulate(noise()
+			.scrollY(1.241, 0.0625)))
+	.blend(o0)
+	.color(0.067, -0.5, -0.25)
+	.saturate(0.2)
+	.out();

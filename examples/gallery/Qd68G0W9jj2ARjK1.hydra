@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Eclipse Sands
+// by skiffle
+
+shape(60).diff(shape(60, 0.29)).modulate(noise(1600, 2), 0.01)
+  .sub(src(o0).scale(0.9).scroll(1, 1, 0.1, 0.1))
+  .add(src(o0).scale(1.01))
+  .sub(noise(1000, 2).modulate(osc(1000)), 0.1).modulate(noise(2400, 2), 0.001)
+  .out()

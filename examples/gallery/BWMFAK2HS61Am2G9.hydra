@@ -1,0 +1,27 @@
+
+//// by Andrei Slach
+
+// twitter: @HypnagogiaTV 
+
+// instagram: @hypnagogic_states
+
+noise(5,0.1,0.1)
+	.thresh(0.5,0.4).brightness(0.03)
+	.color(1,0,0)
+	.blend(o1)
+	.out(o1)
+
+osc(7,0.1,30)
+	.modulateRotate(osc(30,0.05).thresh(0.5,0.4).modulate(o0))
+	.modulateRepeat(osc(10), 2.5, 2.5, 0.5, 0.5)
+	.brightness(0.01).luma(0.3)
+	.modulateScale(o1)
+	.diff(o1)
+	.modulate(o1)
+	.out(o0)
+
+
+
+
+
+

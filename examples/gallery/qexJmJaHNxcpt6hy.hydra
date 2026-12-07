@@ -1,0 +1,22 @@
+A = window.innerHeight/window.innerWidth
+s1.initImage("https://live.staticflickr.com/4141/4929557626_4d95b2e3f3_o.jpg")
+R= .05
+
+src(s1).scale(2,A,1).modulateRotate(src(s1).scrollX(0,.01),.25)
+
+.modulate(noise(10),[.01,.10].ease('sin').fast(.125))
+
+.add(shape(300,.4,.03).scale(1,A,1).color(.33,0,0).scrollX([R,-R].ease('easeInOutCubic')))
+.add(shape(300,.4,.03).scale(1,A,1).color(.33,.33,0).scrollX([R,-R].ease('easeInOutCubic').offset(.1)))
+.add(shape(300,.4,.03).scale(1,A,1).color(.33,.33,.33).scrollX([R,-R].ease('easeInOutCubic').offset(.2)))
+.add(shape(300,.4,.03).scale(1,A,1).color(.0,.33,.33).scrollX([R,-R].ease('easeInOutCubic').offset(.3)))
+.add(shape(300,.4,.03).scale(1,A,1).color(.0,.0,.33).scrollX([R,-R].ease('easeInOutCubic').offset(.4)))
+.hue(.5)
+
+.out()
+
+
+//hush()
+
+setResolution(20,20)
+

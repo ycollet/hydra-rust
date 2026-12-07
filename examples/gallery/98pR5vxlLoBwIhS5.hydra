@@ -1,0 +1,30 @@
+//instagram.com/sensafona
+
+s0.initVideo("https://media.giphy.com/media/ih4LEuyOPD1tUiaYJd/giphy.mp4")
+src(s0)
+.repeat(2,2)
+.mult(src(s1).colorama())
+.blend(src(s3).rotate(0.2,0.2))
+.out(o0)
+
+s1.initVideo("https://media.giphy.com/media/LoGh1t5iGxFOE/giphy.mp4")
+src(s1)
+.rotate(()=>time*0.5)
+.blend(o3, 0.1)
+.colorama(0.1)
+.out(o1)
+
+s2.initVideo("https://media.giphy.com/media/dTlyIvBdEzIQM/giphy.mp4")
+src(s2)
+  .color(.2,6)
+  .rotate(2,0.6,-3)
+  .mult(o0)
+  .out(o2)
+
+s3.initVideo("https://media.giphy.com/media/xTiTnIuKP1BLsMTerS/giphy.mp4")
+src(s3)
+  .modulate(noise(2,4))
+  .colorama(0.09)
+  .out(o3)
+
+render()

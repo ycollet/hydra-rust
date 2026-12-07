@@ -1,0 +1,86 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+function hsv(h, s, v) {
+	return src(o0)
+		.hue(() => Math.sin(time / h), () => Math.cos(time / h), () => Math.tan(time / h))
+		.saturate([0, s].smooth()
+			.fast(1 / s))
+		.brightness([-v, v].smooth()
+			.fast(1 / v / 2));
+};
+
+function rgba(r, g, b, a) {
+	return src(o0)
+		.r([0, r].smooth()
+			.fast(1 / r))
+		.g([0, g].smooth()
+			.fast(1 / g))
+		.b([0, b].smooth()
+			.fast(1 / b))
+		.a([0, a].smooth()
+			.fast(1 / a));
+}
+
+function flash(t, i, c1, c2, c3, c, l, p0, p1, c0, x, y) {
+	return src(o0)
+		.thresh([0, t].smooth()
+			.fast(1 / t))
+		.invert([0, i].smooth()
+			.fast(1 / i / 2))
+		.color([0, c1].smooth()
+			.fast(1 / c1), [0, c2].smooth()
+			.fast(1 / c2), [0, c3].smooth()
+			.fast(1 / c3))
+		.colorama([0, c].smooth()
+			.fast(1 / c))
+		.luma([0, l].smooth()
+			.fast(1 / l))
+		.posterize([0, p0].smooth()
+			.fast(1 / p0), [0, p1].smooth()
+			.fast(1 / p1))
+		.contrast([0, c0].smooth()
+			.fast(1 / c0))
+		.shift([0, x].smooth()
+			.fast(1 / x), [0, y].smooth()
+			.fast(1 / y));
+}
+
+function form(f, z0, z1, j, k, n) {
+	if (f % 2 === 1) {
+		return shape(f, z0, z1)
+			.mult(osc(j, k, n)
+				.kaleid(f)
+				.rotate(Math.PI / 2));
+	} else if (f % 2 === 0) {
+		if (f % 4 === 0) {
+			return shape(f, z0, z1)
+				.mult(osc(j, k, n)
+					.kaleid(f)
+					.rotate(Math.PI / f));
+		} else {
+			return shape(f)
+				.mult(osc(j, k, n)
+					.kaleid(f)
+					.rotate(Math.PI / (f / 2)));
+		}
+	}
+}
+
+function modulator(name0, t0, name1, t1) {
+	func0 = (name0, t0) => name0(time / t0);
+	func1 = (name1, t1) => name1(time / t1);
+	return () => func0(name0, t0) * func1(name1, t1);
+}
+delta = (d, e, f) => gradient(d)
+	.diff(solid("st.x", "st.y", () => Math.sin(time * e), f))
+
+synth = (m, m0, m1, m2, m3, m4, q, q0, q1, w, w0, w1) => form(m, m0, m1, m2, m3, m4)
+	.mult(delta(q, q0, q1)
+		.scale([w, w0].smooth()
+			.fast(1 / w1)))
+
+synth(99, 0, 1, 30, 1 / 8, 300, 10, 9, 1, 0, 1, 10)
+	.modulate(hsv(10, 10, 1))
+	.modulateRepeat(rgba(3, 2, 2, 1))
+	.modulateScale(flash(1, 1, 1 / 2, 1 / 4, 1 / 8, 3, 3 / 5, 2, 2, 3, 1 / 2, 1 / 2))
+	.modulateRotate(osc("st.x+st.y"), modulator(Math.sin, 2, Math.cos, 4))
+	.out()

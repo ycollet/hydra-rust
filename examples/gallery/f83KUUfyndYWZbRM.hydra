@@ -1,0 +1,5 @@
+osc(10 , 0.2 , 2.9)
+ .pixelate(5)
+.color(1.83,0.91,0.39)
+
+.scrollX(10)  .out()

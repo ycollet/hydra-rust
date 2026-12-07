@@ -1,0 +1,21 @@
+// Heat
+//@estepar_ia
+//www.instagram.com/border.sollie
+
+solid(2.7,.5,0,.01)
+  .mult(
+  	shape([4,5,7].smooth(.2)).repeat([5, 10].smooth(.3),[5,10].smooth(.3)).scrollX(.1,-.1)
+  )
+.blend(
+  src(o0,.008).scrollX(0.0001,.001)
+  )
+.blend(
+  src(o0,.008).scrollX(0.1,.1)
+)
+.modulateScale(osc(3))
+
+
+
+
+.out()
+speed = 0.3

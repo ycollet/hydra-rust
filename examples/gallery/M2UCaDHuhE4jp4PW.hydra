@@ -1,0 +1,31 @@
+//"Brote tecnologico"
+//@buda.mc
+setResolution(400,400)
+
+noise(5)
+.diff(
+  osc(9,0.6,5)
+  .kaleid(4)
+  .colorama([1,5,2].smooth(1))
+  .saturate(0)
+)
+.pixelate(50,50)
+.modulateRepeat(
+  shape(
+    () => Math.random()+8, () => Math.sin(time)+0.5, 0.2
+  )
+  , 2, 2
+)
+.modulateRotate(
+  voronoi(25,3,1), () => Math.sin(time)+2
+)
+.pixelate(150,300)
+.blend(
+  voronoi(8,0.5,0.3)
+  .modulatePixelate(shape(8, 0.5), () => time+1)
+  .scrollY( () => time+5)
+  .colorama([1,2,3,4,5,6,7,8,9].fast(0.33))
+  ,0.75
+)
+.modulateRepeatY(osc(7),2.5,0.5)
+.out()

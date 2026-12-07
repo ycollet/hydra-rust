@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+voronoi(350,0.15)
+s0.initVideo("https://va.media.tumblr.com/tumblr_ssznp9f5vl1aytrdx_720.mp4");
+src(s0)
+  	.modulateScale(osc(18).hue(Math.sin(time)),.5)
+  	.thresh(.8)
+	//.modulateRotate(osc(7),.4)
+	.thresh(.7)
+  	.add(src(o0).scale(1.8))
+	.modulateScale(noise(2).modulateRotate(o0,.74))
+	.diff(src(o0).rotate([-.012,.01,-.002,0]).scrollY(0,[-1/199800,0].fast(0.7)))
+	//.colorama([-10130, -15,- 0.7].smooth(5), 29.479, -30) 
+  .invert([1,15]) 
+  //.brightness([-.02,-.17].smooth().fast(.5))
+.add(o0, -25.50) 
+  .scale(1)
+
+	.out()
+speed=1.00

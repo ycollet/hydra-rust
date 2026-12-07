@@ -1,0 +1,4 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Débora Falleiros Gonzales
+// https://www.gonzalesdebora.com/
+gradient(1).diff(noise(4, 0.5)).repeat(4, 4).scale(0.5).color(0, 0.5, 1).modulateScale(osc(10)).out()

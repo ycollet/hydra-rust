@@ -1,0 +1,7 @@
+osc(52,0.1,200).blend(voronoi(-1,0.2,10).repeatY(4,0.3,1).repeatX(-4,-0.3, -9).modulateKaleid(voronoi(0.1,0.1),10).repeatY(1,5,34).repeatX(-2,-5,-3)).out(o0)
+src(o0).blend(voronoi(800,8,20).layer(o1).diff(o0).add(o2)).modulateKaleid(voronoi(2,2),8).out(o1)
+src(o1).diff(o1).modulateKaleid(src(o0),3,1,20).out(o2)
+src(o3).add(o1).diff(o2).out(o3)
+src(o3).mult(noise(200,0.3,200),10).mask(o0).blend(o1).diff(o0).add(o0).out(o3)
+
+              render(o3)

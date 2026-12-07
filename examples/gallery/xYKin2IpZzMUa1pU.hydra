@@ -1,0 +1,19 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// vortex
+// by marcos_vgb
+
+speed = .4
+
+src(o0)
+  .scale(1.01)
+  .layer(
+  	osc(44,0.4, 1)
+    .thresh(.5)
+    .color([.32,.64,.74],[0,0,.24],[.64,.32,.74])
+    .mask(shape([2,3,4,3,2]).scale([.8,1.2]))
+  )
+  .out()
+
+
+
+

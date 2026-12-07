@@ -1,0 +1,6 @@
+osc(10, 0.15)
+  .modulate(noise(3, 0.8))
+  .thresh(0.52, 0.0)
+  .color(0.25, 0.65, 1.0)
+  .out();
+

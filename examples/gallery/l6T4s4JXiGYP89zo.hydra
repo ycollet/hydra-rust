@@ -1,0 +1,28 @@
+
+const belowWater = gradient().g().thresh(0.5,0)
+const oceanPlane = gradient().g().contrast(4).brightness(-0.25)
+// Stars
+noise(50,0.01)
+.rotate(1,0.005)
+.scale(1,height/width)
+.thresh(0.85,0.01)
+// Sky color
+.add(osc(5,0,0).scrollX(0.4,0).color(0.2,0.4,0.7).rotate(Math.PI/2).contrast(0.2).brightness(-0.5).saturate(5))
+// Reflection
+.kaleid(1,0)
+// Moon
+.add(
+  shape(128,0.2,0.7).scale(1,height/width)
+  .add(shape(128,0.4,0.05).scale(1,height/width))
+ )
+// Water
+.add(solid(0,0.3,0.4).mask(belowWater))
+.modulate(
+noise(2,0.5).color(0.2,0,0) // modulate X
+.add(noise(2,0.51).color(0,0.2,0)) // modulate Y
+.scale(1,0.5,0.02)
+.modulateScale(oceanPlane)
+.mult(oceanPlane)
+.mask(belowWater)
+)
+.out()

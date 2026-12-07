@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-canvas.js"),setResolution(550,550),canvas.setRelativeSize(1),canvas.setAlign("center"),canvas.setLinear(),rn=()=>Math.random(),A=height/width
+fps=30
+ns=(f=1,v=.5,x=rn(),y=rn())=>noise(f,v).scale(1,A).modulate(solid(width*x,height*y),1)
+speed=1
+shape(4,.25/2,0).repeat(width/8/2,height/4/2,.5)
+.modulate(osc(Math.PI*width/2,1/width).brightness(-.5).color(0,1).mult(osc(Math.PI*2,.25).pixelate(8,8),8),.025)
+.out()
+
+//screencap()

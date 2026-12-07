@@ -1,0 +1,6 @@
+
+var ar = window.innerHeight / window.innerWidth - 0.02;
+var rs = 1.1;
+var sh = shape(4, 0.5, 0.02).scale(rs, ar);
+osc(30, -0.05).modulate(noise(1.75)).scale(1.2 * rs, ar).mask(shape(80, 0, 0.5).scale(1.125 * rs, ar)).out(o2);
+osc(179 / rs, -0.01, 0.2).rotate(Math.PI / 2).mult(osc(10, 0.2, 1), 0.413).contrast(1.1).modulate(o2).add(solid(0.07, 0.07, 0.12), 1).mult(noise(500, 1), 0.1).mask(sh).add(noise(501, 2), 0.03).add(solid(0.03, 0.03, 0.04), 1).out(o0);

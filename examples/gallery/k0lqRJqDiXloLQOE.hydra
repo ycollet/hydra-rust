@@ -1,0 +1,23 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s1.initCam(1)
+
+shape(99,.6,.2).color(.3,.01,.4)
+
+//.modulateScale(noise(() => a.fft[1,2]*000))
+.blend(src(s1).mult(o0))
+.blend(shape(8,.006,.2).color(.3,.01)
+       .repeat()
+
+.modulateScale(noise([1,2,4,2]))
+       .modulateHue(() => a.fft[2,1,0]*200)
+)
+  .modulateRepeat(noise(2,.2,20))
+  .rotate(() => time/6 )
+
+.blend(gradient(a.fft[1]).mult(shape(4,.94,.4),.004),.19)
+
+
+
+.out(o0)

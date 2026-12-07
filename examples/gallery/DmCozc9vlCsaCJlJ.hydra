@@ -1,0 +1,7 @@
+visual_1 = () => osc(10,0.1,2).mask(voronoi(0.4,7,0.6)).diff(noise(100,10))
+visual_2 = () => osc(10,0.1,2).add(voronoi(0.4,7,0.6)).add(noise(100,10))
+visual_3 = () => osc(10,0.1,2).add(noise(50,0.8,0.9))
+
+//visual_1().out()
+visual_2().out()
+//visual_3().out()

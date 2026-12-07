@@ -1,0 +1,38 @@
+//by @cy2 :bw spiral feedback 
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/all.js")
+
+shape(4, 0.9)
+	.diff(src(o0)
+		.scale(0.9)
+		.mask(shape(4, 0.9, 0.01))
+		.rotate(() => 0.1 * time))
+	.out(o1)
+src(o1)
+	.blurmore()
+	.out(o0)
+render(o0)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

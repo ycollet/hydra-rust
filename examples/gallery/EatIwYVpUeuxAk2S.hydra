@@ -1,0 +1,2 @@
+//@HirotoshiUchida 
+shape(99,()=>Math.sin(time),()=>Math.cos(time)).diff(shape(99,()=>Math.cos(time/2),()=>Math.sin(time/2)).scale(.9)).diff(shape(99,()=>Math.sin(time/3),()=>Math.cos(time/3)).scale(.9)).diff(shape(99,()=>Math.cos(time/4),()=>Math.sin(time/4)).scale(.9)).diff(shape(99,()=>Math.sin(time/5),()=>Math.cos(time/5)).scale(.9)).diff(shape(99,()=>Math.cos(time/6),()=>Math.sin(time/6)).scale(.9)).mult(osc(60,1/8,300).diff(gradient(1)).luma().kaleid(99),[0,1].smooth()).out()

@@ -1,0 +1,4 @@
+(async() => {
+     shape().repeat(001).color(00,46,86).out()
+
+})().catch(err=>log(err.message,"log-error"))

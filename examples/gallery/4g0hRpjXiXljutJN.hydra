@@ -1,0 +1,17 @@
+
+//zoen calega
+//CTY GLD
+solid(0.9,0.6,0)
+
+.sub(noise(10,0.3).scale(2,1,1).rotate(1,0.1).scrollY(1,0.1).pixelate([20,30,20],1).modulateScrollX(noise(2)))
+.thresh()
+.diff(shape(40).color(0,1,0.6).scale(2.3,0.7  ,1).scrollY(-0.1).scrollX(0.2))
+.sub(shape(40,0.2,0.1).color(0,1,0.6).scale(2,0.6,1).scrollY(-0.1).scrollX(0.2).mask(osc(10).kaleid(2)))
+.sub(shape(40,0.2,0.1).color(1,0.2,0.4).scale(4,0.6,1).scrollY(-0.1).scrollX(0.2).mask(osc(10).kaleid(2)))
+
+.diff(shape(3,0.2,0.).color(0,1,0.6).scale(4.5,0.1,0.8).rotate(1).repeat(10,10).scrollX(1,0.4).scrollY(1,-0.4).mask(osc(1).modulate(noise(3))))
+
+//.diff(shape(4).scale(1,0.6,1).scrollX(0).scrollY(1,0.4))
+
+.out()
+

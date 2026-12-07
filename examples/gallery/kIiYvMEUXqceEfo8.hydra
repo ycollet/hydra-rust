@@ -1,0 +1,20 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+//p5=new P5();
+p5.frameRate(10);
+textArray =["a", "b", "c"]
+p5.draw =()=>{
+  p5.textSize(p5.random(5,500));
+  p5.text(p5.random(textArray),p5.mouseX,p5.mouseY);
+}
+
+p5.mousePressed =()=>{
+  p5.clear();
+}
+
+p5.hide();
+s0.init({src:p5.canvas})
+
+osc().layer(src(s0).invert([0,1].fast(4))).modulate(noise(2)).out()

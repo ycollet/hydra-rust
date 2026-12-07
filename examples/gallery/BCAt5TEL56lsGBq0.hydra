@@ -1,0 +1,12 @@
+
+  // colors that react to the voice
+ // julia 
+ // ig: sj_dropzone or sj_draw23
+
+a.show()
+a.setBins(6)
+
+osc(5, 0.05, 1)
+  .scale(() => a.fft[0] * 2 + 1)
+  .color(0.7, 0.8, 1)
+  .out()

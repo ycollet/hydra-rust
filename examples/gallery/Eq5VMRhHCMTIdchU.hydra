@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// 3.0
+// by ΔNDR0M3DΔ
+// https://www.instagram.com/androm3_da/
+noise(3,0.3,3).rotate(120,1).add(shape(30))
+osc(65,2.54,1).pixelate(45,87).add(gradient(900))
+voroi(78,6,67).repeat(76,8).add(solid(7))
+gradient(89).pixelate(899).add(shape(45))
+ .out()

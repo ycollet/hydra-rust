@@ -1,0 +1,27 @@
+
+// by @cy2 : cyTiles09
+s0.initImage("https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/b4bcee9e-5cb6-447d-a1f9-2676b44d17d2/dchx7px-598de3a5-5338-43e9-be55-2f658dd78246.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiJcL2ZcL2I0YmNlZTllLTVjYjYtNDQ3ZC1hMWY5LTI2NzZiNDRkMTdkMlwvZGNoeDdweC01OThkZTNhNS01MzM4LTQzZTktYmU1NS0yZjY1OGRkNzgyNDYucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.k1NIRhsnq5MBk1lrprQrapYvyWfFRyPl9QQm7xKxkbY")
+src(s0).repeat(9,9).scroll(0,0,0.1,0.1).modulateScale(noise(1)).out(o0)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

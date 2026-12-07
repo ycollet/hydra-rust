@@ -1,0 +1,34 @@
+	//s0.initScreen()
+pb.setName('rendezvouz')
+src(s0)
+
+	.layer(src(s0)
+	
+          .luma(.9))
+
+  .color(() => -mouse.x / width * 1, () => -mouse.y / height, () => -mouse.y / height)
+
+	//	.pixelate(() => -mouse.x / width * 230, () => -mouse.y / height * 500)
+
+	.colorama(() => -mouse.x / width * 1)
+
+	.posterize(() => -mouse.y / height * 10)
+//	.hue(() => Math.sin(time))
+
+	//.invert()
+	.blend(src(o0))
+	.contrast(1.1)
+	.saturate(1.1)
+	.out(o0)
+
+src(o0)
+
+	.mask(s0)
+
+
+	.out(o2)
+
+
+
+
+render(o2)

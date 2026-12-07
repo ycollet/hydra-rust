@@ -1,0 +1,12 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+shape(2,0.6,0)
+.kaleid(2)
+.out()
+gradient(1)
+.colorama(1)
+.out()
+a.show()
+osc(10, 0, () => (a.fft[0]*4))
+.out()

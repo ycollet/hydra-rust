@@ -1,0 +1,2 @@
+speed = 0.8
+voronoi(20,2,10).color(1,0.5,2).color(2, 0.5, 1).pixelate(100,100).out(o0)

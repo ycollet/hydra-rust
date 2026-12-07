@@ -1,0 +1,14 @@
+
+ 
+ 
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initImage("https://i.imgur.com/lKrGLs8.jpg")
+
+osc(1, 5.10, () => a.fft[1] * 10)
+
+  .blend(src(s0), -5.10).thresh(2.10,20.10).modulateScale(o0,1.10)
+
+ .out()
+
+//solid(0,0,0,0).out()

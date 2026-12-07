@@ -1,0 +1,1 @@
+osc(10,1).blend(gradient(1),[0,1].smooth().fast(1/2)).blend(noise(1),[0,1].smooth().fast(1/3)).blend(shape(3),[0,1].smooth().fast(1/5)).blend(solid([0,0,0,0,1,1,1,1].smooth(),[0,0,1,1,0,0,1,1].smooth(),[0,1,0,1,0,1,0,1].smooth()),[0,1].smooth().fast(1/7)).blend(voronoi(1,1,1),[0,1].smooth().fast(1/11)).out()

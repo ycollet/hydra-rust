@@ -1,0 +1,14 @@
+// standard kinetic situation
+// @cediorio @tsc67 2021-05-09
+
+osc(10, 0.1, 0.1)
+  .color(0.1, 0.3, [5, 0.79].ease("sin"))
+  .modulatePixelate(
+    shape(2, 0.8)
+      .repeat(10, 10)
+      .rotate(() => Math.sin(time / 4))
+      .modulateRotate(
+        noise([0.11, 1.2].ease("sin").fast(0.2))
+      )
+  )
+  .out();

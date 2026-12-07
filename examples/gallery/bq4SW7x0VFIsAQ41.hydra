@@ -1,0 +1,16 @@
+osc(50,0)
+.thresh(.0001)
+.posterize(1)
+//.repeat(2)
+  .out(o0)
+
+osc(50,0)
+.thresh(.1)
+.rotate(1.58)
+//.repeat(.1)
+//.repeat(2)
+  .out(o1)
+
+src(o0).mult(src(o1)).out(o3)
+
+render(o3)

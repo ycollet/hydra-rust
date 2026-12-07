@@ -1,0 +1,3 @@
+s0.initCam()
+
+src(s0).saturate(30).repeat(10).kaleid(1).scale(0.35).scrollX(0,0.1).blend(osc(0.8,0.7,0)).blend(noise(90,20)).blend(gradient(0).r(1.4).repeat(2,0)).out()

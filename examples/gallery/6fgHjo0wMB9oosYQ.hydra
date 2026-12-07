@@ -1,0 +1,3 @@
+//Safe driving by steering wheel operation
+//@HirotoshiUchida
+osc(1,2,300).diff(gradient(1)).luma().scale(1/2).invert().sub(shape(360,.6,.4).luma().modulateScale(src(o0).thresh(),1/5).mask(src(o0).luma().sub(shape(360,.7,.3).colorama()))).scale([1/2,3/4].smooth()).rotate(.1,.1).out()

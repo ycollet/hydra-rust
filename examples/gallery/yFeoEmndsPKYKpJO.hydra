@@ -1,0 +1,31 @@
+osc(6, 0.02, 1.2)
+  .color(1, 2, 2)
+  .modulate(noise(3, 0.4), 0.6)
+  .modulateRotate(osc(2, 0.1), () => Math.sin(time * 3) * 2)
+  .contrast(2.2)
+  .mult(
+    shape(3, 0.8, 0.01)
+      .rotate(() => time * 0.4)
+      .scale(() => 1 + Math.abs(Math.sin(time * 2.5)) * 0.4)
+      .repeat(2, 2)
+      .modulate(noise(8, 0.8), 0.15)
+      .invert(),
+    0.7
+  )
+  .diff(
+    voronoi(12, 3, 1.5)
+      .color(0.6, 0, 0)
+      .thresh(0.55, 0.02)
+  )
+  .add(
+    src(o0)
+      .scale(1.01)
+      .rotate(0.01)
+      .modulate(noise(4, 0.5), 0.01)
+      .brightness(-0.02),
+    0.55
+  )
+  .modulateScale(noise(1.5, 0.6), () => 0.2 + Math.abs(Math.sin(time * 4)) * 0.5)
+  .saturate(3)
+  .color(1, 0, 0)
+  .out()

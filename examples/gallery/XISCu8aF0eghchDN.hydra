@@ -1,0 +1,13 @@
+
+
+
+osc(30, 0, 10) // Base oscillator
+  .color(1, 0.1, 0.5) // Initial color manipulation
+  .modulate(noise(3, 0.5)) // Modulation with noise
+  .mult(osc(10, 0.1, 1).rotate(0.3)) // Layered oscillation with slight rotation
+  .blend(shape(3, 0.4, 0.8).color(0.5, 0.2, 0.7).modulateScale(osc(2, 0.2)), 0.3) // Geometric blending
+  .modulate(osc(15, 0.05).diff(gradient()), 0.2) // Extra dynamic modulation with a gradient
+  .diff(noise(5, 0.1).colorama(0.3)) // Adding depth with color variation
+  .modulatePixelate(osc(4, 0.2), 15) // Pixelated modulation
+  .add(src(o0).scale(1.01).diff(o0).rotate(0.1), 0.5) // Recursive feedback for texture
+  .out()

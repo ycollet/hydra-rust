@@ -1,0 +1,7 @@
+s0.initCam()
+osc(15,0.5,1.5).modulateScale(noise(2,0.5).modulate(osc(20,0.8),0.1)).diff(osc(15,0.2,2).rotate(()=>time))
+.out(o1)
+src(o0).scrollY([0.01,0]).scrollX([0,0.01]).colorama(0.005).modulate(o0,0.002)
+.layer(src(o1).mask(shape(8,[0.8,2].ease(),1e-6).scale(0.5,0.5).modulate(s0)))
+.blend(o0,[0,0.9].smooth(8))
+.out()

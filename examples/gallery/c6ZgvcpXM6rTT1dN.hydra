@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(50,-0.1,1).kaleid(4).kaleid(8).out(o0)

@@ -1,0 +1,7 @@
+// Basic moving gradient
+osc(10, 0.1, 1.5)  // Generate oscillating colors
+  .color(0.8, 0.2, 0.5)  // Set RGB color
+  .rotate(0.1, 0.2)  // Add a slight rotation for movement
+  .out()  // Output to screen
+
+

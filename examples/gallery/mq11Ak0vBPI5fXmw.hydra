@@ -1,0 +1,30 @@
+(async() => {
+    // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initImage("https://cdn.spacetelescope.org/archives/images/wallpaper5/heic0611b.jpg")
+s1.initImage("https://images.theconversation.com/files/223729/original/file-20180619-126566-1jxjod2.jpg")
+
+src(s1)
+	.modulate(
+		src(s0)
+		.modulate(
+			osc()
+			.thresh(.8)
+			.kaleid()
+			.scale(3, .5, 1)
+		)
+	)
+	.modulate(
+		shape([1, 2, 3, 5, 7, 9, 11].fast(2))
+		// 		shape(() => Math.sin(-time) + 3)
+		.rotate(() => time / 20)
+		.scale(1, .6, 1)
+	)
+	.modulate(src(o0))
+	.modulate(osc(() => Math.tan(time - 1000) ** 4)
+		.thresh()
+		.rotate(() => time))
+	.modulate(src(o0))
+	.blend(o0)
+	.out()
+})().catch(err=>log(err.message,"log-error"))

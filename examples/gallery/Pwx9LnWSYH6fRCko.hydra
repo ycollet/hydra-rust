@@ -1,0 +1,19 @@
+//@estepar_ia
+
+src(o0).scale(1.01)
+.layer(
+osc(2, 0.5, 5)
+.mask(
+	shape(2,.001,.2)
+  	.modulate(noise(1000),.03)
+)
+.repeat()
+.modulateRotate(osc(1).luma(.3).thresh(.2))
+.kaleid(-2)
+  )
+.diff(o0)
+.scrollY(.01,.01)
+.modulate(voronoi(100,.5,2).thresh(.42))
+.out()
+
+speed = 4;

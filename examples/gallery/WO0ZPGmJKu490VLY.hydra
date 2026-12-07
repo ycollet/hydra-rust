@@ -1,0 +1,8 @@
+shape(1)
+  .add(shape(1))
+  .add(osc(10, 0, 0.1))
+  .scrollX(0, 0.3)
+  .color(0.2,0.3, 0.3)
+  .rotate(1, 1)
+  .kaleid(5.5)
+  .out()

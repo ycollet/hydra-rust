@@ -1,0 +1,27 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+//visual reacts to external audios
+a.show()
+a.setBins(10)
+//sensitivity of the sound input
+a.setCutoff(3)
+
+//generate oscilators for a hundred, and this color. output it.
+osc(100)
+//changing multiple visuals in one scene
+  .mult(osc(3,3,3))
+  .color(1,1,()=> a.fft[0]*60)
+//downgrade your color of your choice
+  .saturate(2)
+//degree of the rotation and speed
+  .rotate(100, ()=> a.fft[0]*80)
+//.rotate(100,0.2)
+//to split your visuals into parts
+  .kaleid(10)
+//the  higher the value, the more high quality will it be
+  .pixelate(100,100)
+//subtract textures into bits
+  .sub(osc(20),0.5)
+  .blend(noise(100),0.4)
+  .out()

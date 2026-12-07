@@ -1,0 +1,1 @@
+osc().modulate(noise(1,0.3)).color(0, 1, 2).rotate(Math.PI/2).out()

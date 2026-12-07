@@ -1,0 +1,24 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initCam()
+src(s0)
+
+//s1.initScreen()
+src(s1)
+.modulateScale(osc(9,8,8)
+               .add(src(s1).modulateScale(12,23)))
+          .pixelate(20,20)
+          .repeat()
+          .add(src(s0)
+          .scrollX(8,9)
+          .scrollY(9,9)
+              .colorama())
+.modulate(s0)
+.out(o2)
+
+
+
+
+

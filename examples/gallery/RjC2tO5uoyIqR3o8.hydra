@@ -1,0 +1,20 @@
+
+ // pixeles sobre pantalla plana
+//Pamela Limón
+//@luzefimero
+
+voronoi(5,.1)
+.mult(osc(10,.3,5))
+
+.modulate(o0,.3)
+.rotate(2,2)
+.blend(o0,.3)
+.scrollX(-.01)
+.brightness(.2)
+.contrast(4)
+.saturate(1)
+.scale(.70)
+.modulate(voronoi(2,.3),.008) 
+.repeat(1.6,1.6)
+.out()
+speed=.1////

@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//corrupted screensaver
+//by Ritchse
+//instagram.com/ritchse
+//Fondo de pantalla PC Gamer
+visual_1 = () => osc(20,0.6,1.4).diff(voronoi(10,0.7,2.5))
+visual_2 = () =>noise(10,26).mult(gradient([1,3,5]))
+visual_3 = () =>shape(8).mask(osc(160,1.9,1.4))
+visual_4 = () =>noise(200,100).layer(osc(40,2.9,2.4))
+
+visual_1().out()

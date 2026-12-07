@@ -1,0 +1,7 @@
+// Velvet Pool
+// by Mahalia H-R
+// IG: mm_hr_
+noise().color(() => a.fft[2] * 2, 0.487, .6).modulate(noise(() => a.fft[0] * 12.116)).scale(() => a.fft[2] * 6.504).layer(src(o0).mask(osc(10).modulateRotate(osc(), 118.462, 0.231)).scale(() => a.fft[0] * 2.937).luma(0.2, 0.114)).blend(o0).out(o0);
+osc().modulate(noise(() => a.fft[1] + 5)).color(1, 0.855, 0.003).out(o1);
+src(o0).modulate(o1).layer(src(o1).mask(o1).saturate(13.002)).modulateRotate(o1).rotate(({time}) => time % 360 * 0.05).out(o2);
+render(o2);

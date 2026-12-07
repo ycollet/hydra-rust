@@ -1,0 +1,2 @@
+osc(1,0.3,2).colorama(0.95).posterize(10, 1).modulate(src(o1).rotate(1), 1).out(o0)
+src(o0).brightness(-0.5).out(o1)

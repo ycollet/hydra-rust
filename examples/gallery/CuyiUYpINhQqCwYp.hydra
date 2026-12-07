@@ -1,0 +1,11 @@
+
+
+ // TDS
+// por Hugo Moreira
+
+
+osc(5,0,5)
+  .modulate(osc(5,0.2,4))
+  .modulateScale(osc(25))
+  .modulateKaleid(osc(33),0.2,3)
+  .out()

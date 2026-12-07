@@ -1,0 +1,9 @@
+osc(95.697, -0.001, () => 10.198 + Math.sin(time * 0.783) * 10.703)
+	.luma(0.258)
+	.kaleid(28.633)
+	.modulateScale(osc(22.505, -0.014)
+		.add(osc(75.042, -0.018)
+			.rotate(() => 1.88)))
+	.modulateScale(osc(21.929)
+		.kaleid(16.622))
+	.out();

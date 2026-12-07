@@ -1,0 +1,30 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+// === Purple Bubble Universe ===
+
+// make a bubble pattern
+const bubbles = () =>
+  voronoi(10, 0.2, 0.5)           // bubbly cells
+    .thresh(0.5)                  // keep just the cell outlines
+    .invert()
+    .luma(0.5, 0.3)                // soft edges
+    .scale(() => 0.8 + 0.2*Math.sin(time*0.4)) // breathing effect
+    .modulate(osc(3, 0.05, 1.5), 0.2)          // warp for movement
+
+// purple palette function
+const purpleTint = () =>
+  gradient(1)
+    .hue(0.78) // base purple
+    .colorama(() => 0.2 + 0.15*Math.sin(time*0.3)) // subtle variation
+    .saturate(2)
+    .contrast(1.1)
+
+// combine bubbles + purple tint
+bubbles()
+  .mult(purpleTint())
+  .modulateRotate(osc(2, 0.05, 0.5), 0.15) // slow swirl
+  .modulateScale(noise(2, 0.2), 0.2)       // drifting size variation
+  .add(src(o0).scale(1.005), 0.2)          // faint feedback trail
+  .out()

@@ -1,0 +1,4 @@
+// default
+
+voronoi(25,1,1).color(.1,0.6,3).out(o0)
+

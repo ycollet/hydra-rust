@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// CNDSD
+// http://malitzincortes.net/
+// sand spirals
+osc(5.43, 0.005, 0.574)
+	.color(1.008, 1.2, 2.468)
+	.saturate(0.798)
+	.modulateRepeat(osc(2), 1, 0.082, 6.743, 3.259)
+	.modulateKaleid(osc(12.869, 0.05, 0.604), 1.599)
+	.luma(0.4)
+	.rotate(6.346, 0.062, 0.119)
+	.modulate(o0, () => mouse.y * 0)
+	.scale(0.732)
+	.diff(o1)
+	.out(o0);

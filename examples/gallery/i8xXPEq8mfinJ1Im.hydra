@@ -1,0 +1,27 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-convolutions.js")
+await loadScript("https://hyper-hydra.glitch.me/hydra-outputs.js")
+await loadScript("https://hyper-hydra.glitch.me/hydra-colorspaces.js")
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-noise.js")
+
+oS.setLinear()
+
+edge(o0, [1, 2].smooth(), 1)
+	.saturate(.8).hue(.01)
+  	.repeat(1,1)
+	.modulate(o0, .0005)
+	.sub(src(o0)
+		.pixelate(64 / 2, 64 / 2), 5)
+	.wrap()
+	.scale([1,1.5,1.5])
+	.blend(noise(4), .12)
+	.blend(blur(o0).add(colornoise(1,1),.001), .4)
+	.out(o0);
+src(o0)
+	.hsv.hMult(.5).yuv(1,-1,1)
+	.blend(o0,.1)
+	.rgb.aSet(1)
+	.out(o1)
+render(o1)
+
+//instagram.com/geikha_
+//social.toplap.org/@geikha

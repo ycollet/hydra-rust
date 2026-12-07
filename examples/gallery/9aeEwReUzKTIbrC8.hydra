@@ -1,0 +1,13 @@
+//explorasi hydra ngakan anandhya
+
+noise(2, 0.5)
+  .saturate(()=>a.fft[0]+2).modulatePixelate(noise(25,0.5),100)
+  .modulate(shape([3, 6, 12]).scale(()=>a.fft[1]*0.5))
+  .modulateKaleid(osc(11,0.5,0),2)
+  .modulate(noise(2)
+            .blend(shape([3,4,6]),10)
+            .scale(2)
+            .modulate(osc(25,0.1,0.5)
+                      .kaleid(()=>a.fft[3]*2)))
+  
+ .out(o0)

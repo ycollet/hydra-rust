@@ -1,0 +1,37 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+//zonder zwart vakje werkt code niet 
+//met punt moet je beginnen om iets toe te voegen
+//osc = lijnen
+//door [] toe te voegen tussen de () maak je een lijst aan
+//.fast kan je de functie sneller laten gaan
+//.smooth kan je het een mooie overgang geven
+//functie aanmaken ()
+speed = 0.23
+
+a.show()
+
+osc(15,1,100)
+  .color(100,5,1000)
+  .rotate(.9,.2)
+  //.repeat(2,-10,.1,.5)
+  .scrollX(0,0.5)
+  .kaleid(2)
+  .scrollY(0,0.2)
+  .scale(1.4,2)
+  //.scale([1,.5,2].fast(5))
+  .scale( () => mouse.y / width)
+  .repeat( () => mouse.x / width)
+  //.color( () => mouse.x / width)
+  .color( () => a.fft[2])
+  .mult(src(o1))
+  .out(o0)
+
+osc(10, 1, 100)
+.mask(shape(4).scale(3).repeat(4,2))
+.rotate( () => a.fft[3]*.1)
+.modulateScale (osc(1000,-0.05,0))
+.out(o1)
+

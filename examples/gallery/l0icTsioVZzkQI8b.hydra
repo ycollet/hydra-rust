@@ -1,0 +1,31 @@
+(async() => {
+    
+p5 = new P5({mode: 'WEBGL'})
+p5.hide()
+
+mushroom = p5.loadModel('https://cdn.glitch.com/1f5ee0d0-3d1a-417e-a872-da212b34b334%2Fhongo.obj', true);
+
+s0.init({ src: p5.canvas } )
+
+osc().layer(src(o0).mask(shape(4,0.6,0).scrollX(0.1)).scrollX(0.001)).layer(src(s0)).out()
+
+p5.draw = () => {
+  p5.background(0, 0, 0, 0);
+  p5.push();
+  p5.scale(4);
+  p5.rotateX(time * -0.5);
+  p5.normalMaterial();
+  p5.model(mushroom);
+  p5.pop();
+  p5.scale(3);
+  p5.rotateX(time * 0.1);
+  p5.rotateY(time * 0.1);
+  p5.rotateZ(time * 0.1);
+  p5.ambientLight(180);
+  p5.directionalLight(255,80,0);
+  p5.specularMaterial(255,0,0);
+  p5.noStroke();
+  p5.translate(50,10,0);
+  p5.model(mushroom);
+}
+})().catch(err=>log(err.message,"log-error"))

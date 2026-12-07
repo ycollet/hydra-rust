@@ -1,0 +1,9 @@
+// VID
+// by HABBITAR
+// https://www.instagram.com/habbb.tv
+
+osc().modulateRotate(o0,6).out()
+osc(669,0.3,0.3).diff(o3,3).out(o1)
+osc(6,0.3,39).modulateKaleid(o6,9).diff(o0).out(o2)
+src(o1,9).mult(o1,3).kaleid(6).out(o3)
+render(o2)

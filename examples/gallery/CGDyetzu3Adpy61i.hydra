@@ -1,0 +1,26 @@
+
+ 
+ // mixtzin
+
+s0.initCam()
+
+a.show()
+
+src(s0).modulate(noise(-5),0,5).colorama(() => a.fft[0]).out()
+
+src(s0).modulate(o0,0.2).colorama(() => a.fft[0]).out()
+
+
+osc (1,1,5).colorama([3,0.2,0.05]).out()
+
+noise(10,3).modulate(osc(4),2).out()
+
+noise(5,5).modulate(o0,0.1).modulate(noise(4),0.3).out()
+
+shape([8,20,5,10,20].fast(50),0.1,0.2).out()
+
+
+hush()
+render()
+
+

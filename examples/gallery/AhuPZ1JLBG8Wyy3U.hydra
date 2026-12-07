@@ -1,0 +1,9 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(8,.1,1)
+.kaleid(3)
+.modulate(noise())
+.repeat(2,2)
+.out()

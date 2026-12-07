@@ -1,0 +1,6 @@
+noise(4,5).color(-50,50,10).out(o0)
+shape(100).scale(5).color(0.2,0,90).out(o1)
+render()
+src(o0).diff(o1).out(o2)
+
+

@@ -1,0 +1,2 @@
+//@h1r010sh1
+shape(4).mult(osc(60,1/8,300).diff(gradient(1).contrast(2)).luma()).scale(1,[1/2,1].reverse().ease('easeInOutQuart').fit(1/4).offset(4).fast(4)).diff(src(o0).scale([1.005,1.01].smooth()),-.9).out()

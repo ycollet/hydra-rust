@@ -1,0 +1,10 @@
+
+
+ // @musenartistx
+// Trinkets|Delusion
+
+gradient([6,8,4,5,10,7])
+  .colorama()
+  .mult(osc(99))
+  .kaleid(199)
+  .out()

@@ -1,0 +1,25 @@
+// SUPER SENSITIVE VERTICAL SOUND LINES
+a.show()
+a.setBins(6)
+a.setSmooth(0.5) // mazāka izlīdzināšana => ātrāka reakcija
+
+osc(120, 0, 0)                   // daudz šauru vertikālu līniju
+  .rotate(1.57)                  // pagriež vertikāli
+  .color(1, 1, 1)                // baltas līnijas
+  .contrast(2)
+  .brightness(-0.4)
+  .thresh(0.55)                  // tīras baltas svītras
+  .invert()                      // melns fons
+  .modulate(
+    noise(2, 0.4)
+      .scale(1 + a.fft[0] * 1.5) // daudz spēcīgāka jutība uz bass
+  )
+  .modulateScrollX(
+    noise(3, 0.2).rotate(0.5),
+    () => a.fft[1] * 0.6         // kustība reaģē uz skaņu
+  )
+  .modulateRotate(
+    noise(1, 0.3),
+    () => a.fft[2] * 1.2         // skaņas deformācija (augstākas frekvences)
+  )
+  .out()

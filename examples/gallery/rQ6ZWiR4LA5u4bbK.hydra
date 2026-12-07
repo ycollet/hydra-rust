@@ -1,0 +1,11 @@
+
+ 
+//Código de prueba Ivana hehe.
+
+
+osc([10,5,30,50].fast(2),-0.2,2).out(o0)
+noise(6,0.65).colorama([0.5,0.7,1,0.01]).out(o1)
+voronoi(60,5,2).kaleid(20,2).colorama([0.55,0.65,0.75]).out(o2)
+shape(12,0.5,0.08).rotate(45,4).out(o3)
+render()
+

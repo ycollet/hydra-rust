@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ // Puertas II
+// por Celeste Betancur
+// https://github.com/essteban
+
+solid(1,1,1).diff(osc(12,0.1,1.5).diff(noise(12)).saturate(2)).kaleid(12).rotate(()=>time/2).out(o0)

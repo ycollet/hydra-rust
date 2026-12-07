@@ -1,0 +1,10 @@
+
+ 
+osc(5, .2, .8)
+	.diff(shape(20, .5, .3)
+          
+          .repeat(4,2)
+          //.scrollX(.5, .2)
+          .modulate(o0, () => mouse.x * .0005)
+         )
+  .out()

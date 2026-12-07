@@ -1,0 +1,12 @@
+
+s1.initCam()
+src(s1)
+.repeat (3.0)
+.pixelate(70)
+.contrast(2)
+.kaleid(()=> (a.afft[0]*0.5))
+.rotate(0.5, 0.3, 0.4)
+.add(osc(120, 0.5, 1))
+.add(noise(0.3))
+.out(o1)
+render(o1)

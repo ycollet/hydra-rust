@@ -1,0 +1,70 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+a.setBins(4)
+a.setSmooth(0.85)
+
+scenes = [
+ // 1 uprzejmość: miękko, minimalistycznie
+ o => gradient(0.1).color(0.9,0.8,0.7)
+  .modulate(noise(2,0.05),0.1)
+  .add(shape(40,()=>0.2+a.fft[0]*0.1,0.5).color(1,0.9,0.8),0.3).out(o),
+
+ // 2 kaszubska oaza: organicznie, zieleń i woda
+ o => voronoi(5,0.3,()=>a.fft[0]).color(0.1,0.6,0.5)
+  .modulate(noise(3,0.1),0.2).out(o),
+
+ // 3 portal: tunel
+ o => shape(60,()=>0.15+a.fft[0]*0.2,0.05).color(0.4,0.6,1)
+  .add(src(o).scale(1.04).rotate(0.03).brightness(-0.02),0.9).out(o),
+
+ // 4 życie: pulsujące, ciepłe
+ o => osc(3,0.05,0.5).modulate(voronoi(3,0.5),0.4)
+  .color(1,0.4,0.5).scale(()=>1+a.fft[0]*0.2).out(o),
+
+ // 5 arras: tkanina, powtarzalny wzór
+ o => shape(4,0.3,0.01).repeat(8,8).color(0.8,0.2,0.3)
+  .modulate(osc(10),()=>a.fft[1]*0.1).out(o),
+
+ // 6 piątka: symetria 5
+ o => osc(6,0.1,1).kaleid(5).rotate(()=>time*0.1)
+  .modulate(noise(2),()=>a.fft[1]*0.5).out(o),
+
+ // 7 pacman: retro, piksele
+ o => shape(40,()=>0.25+a.fft[0]*0.1,0.01).color(1,0.9,0)
+  .scrollX(()=>Math.sin(time)*0.3).pixelate(32,18)
+  .add(osc(60,0,0).thresh(0.9,0.01).color(0,0,1),0.5).out(o),
+
+ // 8 kostka: geometria
+ o => shape(4,()=>0.3+a.fft[0]*0.15,0.01).rotate(()=>time*0.3)
+  .color(0.9,0.9,0.9)
+  .add(shape(4,0.35,0.01).rotate(()=>-time*0.2).color(0.3,0.6,1),0.5).out(o),
+
+ // 9 partita: złożone, rozwijające się
+ o => osc(12,0.05,1.2)
+  .modulateScale(osc(4,0.1),()=>0.3+a.fft[1])
+  .colorama(()=>0.1+a.fft[2]*0.3).out(o)
+]
+
+mix = 0
+onO2 = false
+scenes[0](o1)
+scenes[0](o2)
+src(o1).blend(src(o2), () => mix).out(o0)
+
+go = (n, sec = 4) => {
+  scenes[n](onO2 ? o1 : o2)
+  var target = onO2 ? 0 : 1
+  var start = mix
+  var t0 = Date.now()
+  var id = setInterval(() => {
+    var k = Math.min((Date.now() - t0) / (sec * 1000), 1)
+    mix = start + (target - start) * k
+    if (k === 1) { clearInterval(id); onO2 = !onO2 }
+  }, 30)
+}
+
+document.addEventListener('keydown', e => {
+  var n = parseInt(e.key)
+  if (n >= 1 && n <= 9) go(n - 1)
+})

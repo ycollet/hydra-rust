@@ -1,0 +1,6 @@
+// vortex
+voronoi([2,2,20,60,100,50].smooth().fast(.2),.2,1)
+  .modulateRotate(osc(1,0.1,0).kaleid(50).scale(0.02),5,0)
+  .mult(osc(10,-0.1,8).kaleid(9))
+  //.brightness(.5).saturate(2)
+  .out(o0)

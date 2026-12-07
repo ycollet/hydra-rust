@@ -1,0 +1,13 @@
+gradient(3). mask(voronoi(), 8, 0.5 ).invert ([1, 2]).
+out(o0)
+
+osc(0, 2, 4). add (noise (10, 8, 0.5)). color(() => -mouse.y / 700)
+.out(o1)
+
+voronoi (1,2,3). add (shape(5). scrollX(0.5,0))
+.out(o2)
+
+osc(25,-0.1,0.5).kaleid(50). diff(shape(5))
+.out(o3)
+
+render()

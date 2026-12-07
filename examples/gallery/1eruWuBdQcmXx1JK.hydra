@@ -1,0 +1,14 @@
+(async() => {
+    a.show()
+a.setBins(15)
+a.setSmooth(0.01)
+let react = v => () => (a.fft[0]*v)
+
+noise(2, 0.5)
+  .modulate(shape(5).color(100,50,80).rotate(0, 1))
+  .rotate(0, react(0.3))
+  .kaleid(20)
+  .modulateRepeat(osc(10, 0.08, 0))
+  .rotate(0, [0.3, -0.3])
+  .out()
+})().catch(err=>log(err.message,"log-error"))

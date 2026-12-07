@@ -1,0 +1,10 @@
+osc(100,0.01,1.6)
+.blend(o0,.1)
+.modulateScale(shape(60,0.01,1.3).invert(),3)
+.modulateHue(o0,10)
+.modulate(shape(60,0.1,0.2).scrollX(0,0.1))
+.modulate(osc(5,0.3))
+.modulateRotate(shape(60,0.01,1.3),5)
+  .hue(0.03)
+  
+  .out()

@@ -1,0 +1,6 @@
+lfo=(s)=>gradient(s).scrollX(-0.5).scrollY(-0.5).pixelate(1,1)
+lfo(2).add(lfo(2).hue(1/3),1).add(lfo(2).hue(2/3),1).out(o1)
+
+src(o0).modulatePixelate(noise(3,0).pixelate(4,4).mult(gradient()).add(src(o1),1020),-1,1024).layer(osc(3,0,2).modulate(noise(3,0).add(gradient(),-1),1).mask(src(o1).posterize(5,0.5).pixelate(1,1).thresh(0.9,0.1))).out()
+
+render(o0)

@@ -1,0 +1,6 @@
+s0.initImage('https://i.ibb.co/XJm7ff5/ea14cfb03ee856fbb60d5c8c778c3487.jpg') 
+osc(0).modulateScale(osc(4,-0.5,0).kaleid(50).scale(0.5),15,0)
+src(s0).colorama(-0.3).add(voronoi(5,0.3,0.7).modulate(noise().add(gradient(),-0),0))
+  .out(o0)
+    
+    

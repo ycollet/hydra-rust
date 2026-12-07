@@ -1,0 +1,72 @@
+// DNLSMM
+// @dnlsmms
+//instagram.com/dnlsmm.studio
+//  H=N henext.xyz/o/421891
+
+
+   x = 0
+   y = 0
+   window.document.body.addEventListener('touchmove', function(e) {
+        x = (e.touches[0].clientX/innerWidth+.5)/-25,
+        y = (e.touches[0].clientY/innerHeight+.5)/-25
+     },false);
+     
+
+
+A = ()=> window.innerHeight/window.innerWidth
+
+
+osc(5,0).color(.45,0,.55).invert()
+.layer(osc(5,0).color(.35,.15,.05).scale(1,-1,1).invert().mult(shape(2,.5).thresh().luma().scrollY(0,.1)))
+.repeat(2,2)
+.layer(osc(75,0).color(.15,.45,.25).scale(1,-1,1).invert().mult(shape(2,.4).rotate(Math.PI/2).thresh().luma().repeat(3,1).thresh())
+
+
+
+)
+
+.scale(.75)
+
+
+
+.layer(osc(2,0).color(.05,.15,.95).scale(1,.5,1).invert().mult(shape(2,.35).thresh().luma().scrollY(0,-.025)))
+
+.layer(osc(75,0).color(.125,.45,.125).scale(1,-1,1).invert().mult(shape(2,.3).rotate(Math.PI/2).thresh().luma().repeat(2,1))
+      .scrollX(0,-.025)
+
+
+      )
+
+  .modulateScale(osc(4,0),-.5)
+
+
+.rotate()
+.modulateScale(osc(1))
+
+.add(noise(800,1),.05)
+
+
+.mult(shape(4,[.9,.5].ease('sin').fast(.125).offset(.5))
+
+.scrollX( ()=> ((-mouse.x/innerWidth)+.5)/10 )
+.scrollY( ()=> ((-mouse.y/innerHeight+.5)/10 ))
+
+.scrollX (()=> x)
+.scrollY (()=> y))
+
+
+
+
+.mult(shape(4,.95))
+
+ .scale(1,A,1) 
+  .out()
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,8 @@
+
+ osc(15,0.3,8)
+.modulateKaleid(osc(0,10,0.4),9)
+.scale(2,2,2)
+.modulate(noise(4,0.1))
+.mult(solid(1.5,1,1))
+
+   .out(o0)

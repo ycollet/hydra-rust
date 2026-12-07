@@ -1,0 +1,19 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-outputs.js")
+
+/*o0.setNearest()
+o1.setLinear()
+
+src(o0)
+ .layer(osc(30,.2,1).mask(shape(4,.1,0)))
+ .scale(1.01).rotate(.01)
+ .out(o0)*/
+
+src(o0)
+ .layer(osc(3,.1,1).mask(shape(360,.5,0.1)).repeat(10,5))
+ .scale(1.0).rotate(.5,0.5).scrollY(0.0,0.0) 
+ .out(o0)
+
+//render()
+

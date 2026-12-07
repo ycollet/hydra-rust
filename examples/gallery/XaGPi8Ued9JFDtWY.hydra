@@ -1,0 +1,36 @@
+await import("https://local.emptyfla.sh/bundle-global.js")
+
+flameEngine.setConfig(
+	flame()
+	.screenInitScale(.2)
+	.screenInitVal(.8)
+	.colorful(0.4)
+	.mapExposure(1.6)
+	.addTransform(
+		transform()
+		.fisheye()
+		.x(({
+			time
+		}) => [.2, 1.5 * Math.sin(time / 5)])
+		.build()
+	)
+	.addTransform(
+		transform()
+		.fisheye()
+		.y(({
+			time
+		}) => [.2, 1.5 * Math.cos(time / 3)])
+		.build()
+	)
+	.view([1.1, 1.1, 0, 0])
+)
+flameEngine.render()
+
+s0.init({
+	src: flameEngine.canvas
+})
+src(o0)
+	.layer(src(s0)
+		.luma())
+	.modulateScale(noise(1), .1)
+	.out()

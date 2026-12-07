@@ -1,0 +1,19 @@
+osc(-44,99).modulate(noise(999))
+.color(12,4).brightness(0.9).contrast(0.6)
+.luma(0.7,0.1)
+.blend(
+shape(100,0.3)
+.repeat(2)
+  .scrollX(0.2,0.1)
+  .scrollY(0.4,0.3)
+  .rotate(2,0.2))
+.blend(
+shape(100,0.3)
+.repeat(2)
+  .scrollX(0.1,0.1)
+  .scrollY(4,0.2)
+  .rotate(2000,0.3)
+  .brightness(0.2))
+  .colorama(2105).brightness(0.06)
+  .out(o0)
+

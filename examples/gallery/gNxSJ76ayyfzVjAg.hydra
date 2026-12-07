@@ -1,0 +1,23 @@
+// Asegúrate de permitir el acceso a la cámara cuando el navegador lo solicite
+
+// Usar la cámara como fuente de entrada
+s0.initCam()
+
+// Aplicar algunos efectos a la entrada de la cámara
+src(s0)
+  .contrast(1.5)          // Aumentar el contraste
+  .saturate(1.2)          // Aumentar la saturación
+  .modulate(osc(10, 0.1)) // Modulación con un oscilador
+  .color(1, 0.5, 0.8)     // Aplicar un tinte de color
+  .out()                  // Enviar la salida a la pantalla
+
+// Crear una segunda capa con efectos diferentes
+src(s0)
+  .pixelate(20, 20)       // Efecto de pixelado
+  .invert()               // Invertir colores
+  .modulate(osc(5, 0.2, 1.5))
+  .add(src(o0).scale(0.5), 0.5) // Mezclar con la primera capa escalada
+  .out(o1)                // Enviar la salida a la segunda capa
+
+// Renderizar la segunda capa
+render(o1)

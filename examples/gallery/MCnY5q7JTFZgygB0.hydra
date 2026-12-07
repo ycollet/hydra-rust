@@ -1,0 +1,20 @@
+// Powlow's quad split
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-screen.js")
+s0.initCam()
+pattern = () => osc(200, 0.001).kaleid(20000).scale(0.03, 1.4).luma(0.03,0.1)
+pattern()
+  .scrollX(0.3, 0.3)
+  .scrollY(0.3, -0.1)
+  .mult(pattern())
+  .out(o0)
+src(o0).modulate(noise(2),0.05).blend(shape(4),0.01).out(o0)
+colornoise(time*0.003).scrollX(4, 0.1).scrollY(30, -0.2)
+  .blend(warp(3, 0,  () => 6 * ((0.5 * time) % 1.0), () => 6 * ((0.5 * time) % 1.0))
+  .scrollX(0.3, 0.3)).out(o1);
+warp(4, 0,  () => 6 * ((0.3 * time * Math.sin(0.3)) % 3.0), () => 80 * ((0.5 * time) % 1.0))
+  .scrollX(30, -0.1).scrollY(3, 0.3).out(o2);
+ncontour(3, 4, 3, 5 * Math.sin(0.5), 6 * Math.sin(0.9))
+  .blend(colornoise(0.4).scrollX(Math.sin(0.9)).scrollY(Math.sin(0.3)), 0.7)
+  .blend(src(s0).kaleid(100), 0.9).out(o3)
+src(s0).modulate(noise(2000),0.05).blend(shape(400),0.1).out(o3)

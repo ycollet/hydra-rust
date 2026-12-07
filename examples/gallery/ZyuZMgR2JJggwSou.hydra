@@ -1,0 +1,20 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// เปิดตัวจับสัญญาณเสียง (ปรับความไวได้ที่ setScale)
+a.show()
+a.setBins(4)
+a.setScale(5)
+
+// ตัวสร้างภาพที่ขยับตามย่านเสียงเบส a.fft[0]
+shape(6, () => 0.2 + a.fft[0] * 0.5, 0.01)
+  .repeat(3, 3)
+  .color(9.3, 0.8, 4)
+  .modulatePixelate(noise(4, 0.5), () => 10 + a.fft[1] * 100)
+  .add(
+    osc(30, 0.1, 2)
+      .thresh(() => 0.8 - a.fft[2] * 0.5)
+      .color(1, 5, 2.3)
+  )
+  .scale(() => 1 + a.fft[0] * 0.3)
+  .out(o0)

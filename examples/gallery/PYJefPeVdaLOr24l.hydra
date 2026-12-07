@@ -1,0 +1,31 @@
+function glitch(synth, amount) {
+	return synth.modulatePixelate(osc()
+		.thresh()
+		.colorama(1)
+		.shift("cos(st.x*time)", "sin(st.y*time)"), amount, amount);
+}
+
+function slice(synth, init, limit, func) {
+	let layers = limit;
+	let basePattern = synth;
+	for (let i = init; i < layers; i++) {
+		basePattern = basePattern
+			.modulateScrollX(shape(2, i / layers)
+				.scrollY(1 / i)
+				.thresh(), () => func(time / i))
+	}
+	return basePattern;
+}
+src(o0)
+	.shift("st.x", "st.y")
+	.hue("st.x+st.y")
+	.posterize(2, 2)
+	.modulateRotate(osc()
+		.scale(1.01), .01)
+	.layer(slice(noise()
+			.thresh()
+			.pixelate(), 1, 3, Math.sin)
+		.mask(glitch(voronoi()
+			.luma()
+			.pixelate(), 20)))
+	.out()

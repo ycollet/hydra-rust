@@ -1,0 +1,46 @@
+
+//No Kings Data Mosh
+//Cam Mansanarez
+//@noir_mak
+
+//Voroni Mix
+voronoi(200,50, 1)
+  	.modulateScale(osc(8).rotate(Math.sin(time)),.5)
+  	.thresh(.8)
+	.modulateRotate(osc(7),.4)
+	.thresh(.7)
+  	.diff(src(o0).scale(1.8))
+	//.modulateScale(osc(2).modulateRotate(o0,.74))
+	.diff(src(o0).rotate([-.012,.01,-.002,0]).scrollY(0,[-1/199800,0].smooth(0.7)))
+	.brightness([-.02,-.17].smooth().fast(.5))
+	.out(o0)
+
+//Load Video
+s1.initVideo("https://files.catbox.moe/bnlpok.mp4")
+src(s1)
+    .posterize(5)
+    .brightness(0.1)
+    .modulatePixelate(noise(13,0.5),1000, .5)
+    .out(o1)
+
+//Glitch Effect
+noise(5, 0.8)
+  .pixelate(120, 60)       
+  .thresh(0.5, 0.1)        
+  .modulate(noise(3), 0.1) 
+  .diff(
+    osc(10, [-10,-1,-0.1,0,0.1,1,10], 0)
+      .rotate(() => Math.sin(time * 10) * 0.1)
+  )
+  .contrast(3)             
+  .scrollX(() => (Math.random() - 0.5) * 0.2)  
+  .out(o2);
+
+src(o0)
+  .layer(src(o0))
+  .diff(src(o1), .75)
+  .rotate(Math.PI / 2)
+  .scale(1,1,2,1)
+  .out(o3);
+
+render()

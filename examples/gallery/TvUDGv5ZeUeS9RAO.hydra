@@ -1,0 +1,23 @@
+//e_e @sebzabs
+//based on 
+//bit.ly/3kzp6Vt by @laguirrepop
+
+
+shape(3, 0.5-.15, 0.01)
+	.invert()
+	.add(shape(3, 0.45-.15, .01), 1)
+	.mult(o1,0.75)
+	.add(shape(3,.5-.15,.01).invert())
+	.rotate(0 , .105)
+  	.scale(0.75)
+  	.out(o1)
+
+src(o1)
+	.scale(1,1,width/height)
+	.color(.03,.012,.086)
+	.colorama(7)
+	.mult(src(o0).scale(0.9),1.2)
+	.blend(src(o0).scale(1.1),0.4)
+	.saturate(3.8)
+	.posterize(20,3)
+	.out(o0)

@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// @_ojack_
+
+osc(30,0.3,3)
+  .modulateRotate(noise(14).
+mult(shape(700,0.4,0.4)),Math.PI*6,0
+)
+.out()

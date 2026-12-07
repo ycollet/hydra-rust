@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+gradient(5).mask(voronoi(),3,0.5).invert([0,1]).out(o0)

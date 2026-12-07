@@ -1,0 +1,4 @@
+osc(40)
+.color(0,0.5,1)
+.scrollX(()=>time*0.1)
+.out()

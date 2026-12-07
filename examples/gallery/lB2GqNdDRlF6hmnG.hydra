@@ -1,0 +1,10 @@
+osc(25,0.02,1.2).add(
+  osc(10,0.01,1.5).colorama(4).rotate(12).
+  mult(
+    osc(30,0.041,2.3).rotate(90)
+  ).modulate(
+    noise(5)
+  ).diff(
+    shape(3,0.3,0.06).modulate(noise(5).modulate(osc(4,0.4,0))).pixelate(150,180)
+  )
+).out()

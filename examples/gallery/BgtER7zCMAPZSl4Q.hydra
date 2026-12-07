@@ -1,0 +1,16 @@
+
+// Sonnet 4.5 + Jérémie Lumbroso
+// lumbroso@seas.upenn.edu
+// Étude 1: Stable Traveling Wave
+//
+// Explanation:
+// - osc(40) creates 40 vertical sine waves
+// - Each frame, modulate uses the previous frame's red channel to push coordinates horizontally
+// - Red/orange areas push right, blue areas push left
+// - This creates the rightward drift you're seeing
+// - scale(1.005) is so subtle it's almost invisible at this timescale
+
+osc(40, 0.1, 1)
+  .modulate(src(o0), 0.05)
+  .scale(1.005)
+  .out(o0)

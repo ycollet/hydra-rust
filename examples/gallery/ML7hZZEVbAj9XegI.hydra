@@ -1,0 +1,8 @@
+noise(4).brightness(.12)
+  	.diff(solid(-.2,-.5,0))
+	.posterize(12)
+	.modulate(osc(30,0).modulate(o0,.05),.8).rotate()
+		.scale(.6)
+	.mult(osc(60,0).thresh(.15))
+	.invert()
+	.out()

@@ -1,0 +1,23 @@
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-screen.js")
+
+s0.initCam()
+
+noise(5,1)
+.thresh(0.7,0)
+.pixelate([10,20].fast(3),[6,10].fast(15))
+.out(o1)
+
+src(o1)
+.edge()
+.mask(src(o3).invert())
+.out(o2)
+
+src(s0)
+.thresh(0.3,0)
+.out(o3)
+
+src(s0)
+.contrast(1)
+.add(src(o2))
+.out()
+

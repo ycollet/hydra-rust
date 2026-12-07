@@ -1,0 +1,53 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-canvas.js")
+
+setResolution(window.innerHeight,window.innerHeight)
+canvas.setAlign("center")
+canvas.setRelativeSize(1)
+
+rn=()=>Math.random(),A=height/width,fps=60,speed=.25
+ns=(f,q=.1,x=rn(),y=rn())=>noise(f,q).scale(1,A).modulate(solid(x*width,y*height),1)
+
+s0.initVideo("https://cdn.glitch.me/368706e9-fcba-47d3-b7e7-01dd83a7efb1/3.mp4?v=1742045217398",{min:'linear',mag:'linear'});;
+
+
+src(o2)
+.scrollX(-1/width)
+.modulate(osc(Math.PI/2,.5).brightness(-.5).color(0,1/height),[0,4*0])
+.modulateHue(src(s0).scale(1,A*16/9,1,.5,0),[0,4*0])
+.modulateRotate(ns(.2,.5).pixelate(width,1).color(1/width,1/height),[0,Math.PI*2*0])
+.layer(src(s0).scale(1,A*16/9,1,.5,0)
+.diff(solid(1,1,1).mask(ns(.4,.875).pixelate(width,1).thresh(.75,0)))
+.mask(solid()
+.layer(ns(.5,.5).thresh(0,0).pixelate(width,1)
+     /*.mask(shape(4,1,0).scale(.25,1,1,0,0).repeat(width/4,height/4,0,.5))*/
+    )
+.layer(ns(.5,.5).thresh(0,0).pixelate(1,height)
+     /*.mask(shape(4,1,0).scale(.25,1,1,.5,.5).repeat(width/4,height/4,0,.5))*/
+    )
+.layer(src(s0).scale(1,A*16/9,1,.5,0).mask(ns(.4,.875).thresh(0,0)).thresh(.5,0)
+/*.mask(shape(4,1,0).scale(.5,1,1,0,0).repeat(width/2,height/2,0,.5))*/
+))
+)
+.out(o2)
+
+src(o0).scrollX(-1/width)
+.modulate(osc(Math.PI/2,2).brightness(-.5).color(0,1/height),[0,2*0])
+.modulate(src(s0).scale(1,A*16/9,1,.5,0).color(1/width,1/height),[0,1*0])
+.modulateRotate(ns(.2,.5).pixelate(width,1).color(1/width,0),[0,Math.PI*2*0])
+.layer(src(s0).scale(1,A*16/9,1,.5,0)
+.mask(solid()
+.layer(shape(4,1,0).scale(.5,2,1,0,0).repeat(width/2,height/2)
+.mask(osc(Math.PI*2,-.5).blend(ns(1,.25),.375).thresh(.5,0))
+)
+.layer(ns(1,.25,1,1).thresh(.75,0).diff(ns(1,.25,1,1).thresh(.675,0)))
+.layer(ns(1,.25).thresh(.75,0))
+.layer(solid())
+.layer(ns(.5,1)/*.mask(shape(4,1,0).scale(.125,1,1,0,0).repeat(width/8,height/8,0,.5))*/.thresh(.5,0))
+))
+.out()
+
+src(o1)
+.layer(src(s0).scale(1,A*16/9,1,.5,0))
+.out(o1)
+
+render(o0)

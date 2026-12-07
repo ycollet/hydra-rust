@@ -1,0 +1,18 @@
+	//SANDRA
+
+speed = 0.3
+
+shape(20,0.2,0.3)
+.color(3.5 ,0, -1.1)
+  .luma(0.125).add(shape(1,0.5).luma(2).diff(gradient(1)))
+  .scale(() => Math.sin(time)+1*2)
+  .repeat(() => Math.sin(time)*10)
+  .modulateRotate(o0)
+  .scale(() => Math.sin(time)+1 *1.5)
+  .modulate(noise(2,2))
+.kaleid(13)
+.rotate(0.30, 0.1)
+.colorama( ()=>Math.sin(time/27)*.01222+9.89)
+  .luma(0.125).add(shape(1,0.5).luma(2).diff(gradient(1)))
+  // .invert(2.4)
+.out(o0)

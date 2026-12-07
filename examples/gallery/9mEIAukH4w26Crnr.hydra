@@ -1,0 +1,34 @@
+
+
+
+A=window.innerWidth/window.innerHeight
+s0.initImage('https://pbs.twimg.com/media/FtnnXfzaMAEt2G4?format=jpg&name=4096x4096',{ min: 'linear', mag: 'linear' })
+s1.initImage('https://pbs.twimg.com/media/FtXeS9xacAALmDY?format=jpg&name=large',{ min: 'linear', mag: 'linear' })
+rn=()=>Math.random()
+src(s1).scale(2,A,1,rn(),rn())
+.modulateScale(osc(10,0),-.25)
+.modulate(src(s0).scale(10.75,A,1,rn(),rn()).brightness(-.5).color(1,0).hue(()=>time/6%1),.1)
+.modulateScale(src(s1).scale(10.75,A,1,rn(),rn()).brightness(-.5).color(0,1).hue(()=>time/7%1),.5)
+.modulateHue(src(s0).scale(10.75,A,1,rn(),rn()).brightness(-.5).color(1,0).hue(()=>time/8%1),100)
+.modulate(src(s1).scale(10.75,A,1,rn(),rn()).brightness(-.5).color(0,1).hue(()=>time/9%1),.1)
+.modulateScale(src(s0).scale(10.75,A,1,rn(),rn()).brightness(-.5).color(1,0).hue(()=>time/10%1),.5)
+.modulateHue(src(s1).scale(10.75,A,1,rn(),rn()).brightness(-.5).color(0,1).hue(()=>time/11%1),100)
+.modulateScrollX(s1,.999).luma().luma().posterize(30,1)
+//.mult(shape(4,1,.001)).scale(1/A,A)
+.blend(o0,.9)
+.out()
+
+solid()
+.add(src(s0).color(0,0,1))
+.add(src(s0).color(0,1,0))
+.add(src(s0).color(1,0,0))
+.scale(2,1,1,rn(),rn())
+.modulate(src(o0),1)
+.diff(o0).scrollX(0.001).add(o0,0.3)
+.brightness(-1.10)
+.shift(1,0,0)
+.blend(o1,.9)
+.out(o1)
+
+speed=.1
+render(o1)

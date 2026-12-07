@@ -1,0 +1,15 @@
+// carga taller.js, siempre primero
+await loadScript("https://cdn.jsdelivr.net/gh/" +
+  "saralunarm-cpu/HYDRA-STREAM@main/taller.js")
+
+// tu foto de GitHub
+s0.initImage(
+  "https://raw.githubusercontent.com/saralunarm-cpu/" +
+  "Cartografias_de_lo_comun/main/tech%20(1).jpg")
+
+// muéstrala
+src(s0)
+  .out()
+
+// comparte tu pantalla como usuario1
+compartir("usuario1")

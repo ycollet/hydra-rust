@@ -1,0 +1,30 @@
+//Genuary, Day 15 - Create an invisible object where only the shadows can be seen.
+//Cam Mansanarez | @noir_Mak
+
+pattern = () => noise(20, 1).repeatY(1)
+//
+speed=0.5
+//Base Layer & Cursor Reaction
+pattern()
+  .scrollX(0.1, 0.1)
+  .add(pattern(), 0.7)
+  .modulateScale(osc(5, 0.5), 1, 0.2) //optional ModulateScale to build
+  .color(1, 1, 1, 1)
+  .modulate(noise(2, 0.5))
+  .brightness(0.7)
+  .contrast(2)
+  .out(o0)
+
+//Torus Video Layer
+s0.initVideo("https://files.catbox.moe/3nmutm.mp4")
+src(s0)
+  .rotate(Math.PI/2)
+.out(o1)
+
+//Final Mix & Modulation
+src(o0)
+  .modulate(src(o1), [0, 1].fast(2).smooth(0.1))
+  .contrast(1.2)
+.out(o2)
+
+render(o2)

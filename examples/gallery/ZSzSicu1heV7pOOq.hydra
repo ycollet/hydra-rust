@@ -1,0 +1,8 @@
+x = () => mouse.x/width // 0→1
+y = () => mouse.y/height // 0→1
+// wormhole
+voronoi(100,3,5)
+  .modulateRotate(osc(y,x,5).kaleid(50).scale(1),20,10)
+  .mult(osc(50,-0.1,8).kaleid(20))
+  .out(o0)
+

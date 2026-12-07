@@ -1,0 +1,9 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc() 
+.rotate(4,3)
+.kaleid()
+.scrollx()
+.render()
+.out()

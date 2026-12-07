@@ -1,0 +1,4 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Elle Fiorentino-Lange
+// https://art.ellelm.com
+osc(10, 0.3, 1).blend(src(o0).pixelate(30).rotate(0, 0.25).modulate(src(o0)), 0.5).colorama(0.06).hue(-Math.PI / 8).out()

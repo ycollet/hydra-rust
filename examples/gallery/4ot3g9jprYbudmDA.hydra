@@ -1,0 +1,13 @@
+//Bloody
+//By Eme
+
+osc(14)
+  .add(osc(100)
+       .rotate(1.5), 0.5
+      )
+  .diff(osc(10))
+  .diff(noise())
+  .modulateRotate(o0, 0.1)
+  .mult(solid(0.5))
+  .modulate(o0)
+  .out();

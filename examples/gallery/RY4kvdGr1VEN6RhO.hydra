@@ -1,0 +1,6 @@
+press = false
+onpointerdown = () => { press = true }
+onpointerup = () => { press = false }
+pressedTime = 0; sensitivity = 0.02;
+osc(15,.1,()=>pressedTime += press ? sensitivity : 0)
+	.out()

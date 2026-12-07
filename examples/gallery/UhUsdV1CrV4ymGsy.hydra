@@ -1,0 +1,23 @@
+pb.setName('deme')
+a.show()
+
+// s0.initCam()
+
+src(s0)
+	.scale(1.5,2)
+	.modulate(osc([5, 10, 15].smooth(), .1))
+	.blend(noise(()=>a.fft[0]*1000), ()=>a.fft[0]*10)
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.modulateHue(o0, 10)
+	.add(s0, .198)
+// 	.blend(noise(1000, .95), .05)
+// 	.contrast([1.0601,1.19].smooth())
+	.out(o0)
+
+
+speed=.001
+
+setResolution(1920,1080)

@@ -1,0 +1,4 @@
+
+osc(20, 0.1, 0).color(0, 1, 2).out(o1)
+osc(1,2).color().modulate(o1, 0).add(o1,1).out(o0)
+osc(56,0,30).out(o2)

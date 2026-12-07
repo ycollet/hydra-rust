@@ -1,0 +1,21 @@
+
+s0.initCam() // initialize a webcam in source buffer s0
+//src(s0).out() // render source buffer s0
+
+src(s0)
+  .blend(o0, 0.4)
+  //.saturate(1.01)
+  .modulate(o0, 0.03)
+	.modulate(o0,0.1)
+.brightness(0.5)
+.blend(shape(6, 0.1, 0.5)
+       .modulate(o0,0.1)
+     	.repeat(2)
+       .modulateRepeat(osc(10))
+       .modulateRotate(osc(20))
+       , () => a.fft[0]*2)
+.modulate(o0, 0.5*a.fft[0])
+.blend(solid(0,[1,0,0.5],[1,0,0.5]),0.1)
+  .out()
+
+a.show()

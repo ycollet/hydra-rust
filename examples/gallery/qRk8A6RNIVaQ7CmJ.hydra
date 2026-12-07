@@ -1,0 +1,9 @@
+setFunction({"name":"mapHue","type":"color","inputs":[{"type":"float","name":"h1","default":0.7},{"type":"float","name":"s1","default":1},{"type":"float","name":"v1","default":1},{"type":"float","name":"h2","default":0.88},{"type":"float","name":"s2","default":0.75},{"type":"float","name":"v2","default":1}],"glsl":"   vec3 c = _rgbToHsv(_c0.rgb);\nvec3 color1 = pow(_hsvToRgb(vec3(h1, s1, v1)), vec3(2.2));\nvec3 color2 = pow(_hsvToRgb(vec3(h2, s2, v2)), vec3(2.2));\n\nvec3 color = mix(color1, color2, c.b);\n// Convert color from linear to sRGB color space (=gamma encode).\ncolor = pow((color), vec3(1.0 / 2.2));\n// Add gradient noise to reduce banding.\n// vec3 magic = vec3(0.06711056, 0.00583715, 52.9829189);\n// float dither = 1.0;\n// color += (dither/255.0) * fract(magic.z * fract(dot(st, magic.xy))) - (dither*0.5/255.0);\nreturn vec4(color, 1.0);"});
+setFunction({"name":"fishEye","type":"coord","inputs":[{"type":"float","name":"strength","default":1}],"glsl":"   vec2 st = _st;   \n    st -= 0.5;\n    float r = sqrt(dot(st, st)); // distance of pixel from center\n    float power = 3.141592 * strength;\n\n    float bind = 1.0;\n    \n\n    //Weird formulas\n    vec2 uv;\n    if (power > 0.0)//fisheye\n      uv = normalize(st) * tan(r * power) / tan(power);\n    else if (power < 0.0)//antifisheye\n      uv = normalize(st) * atan(r * -power * 10.0) / atan(-power * 10.0);\n    else uv = st;//no effect for power = 1.0\n\n   return uv;"});
+
+var imgEl = document.createElement('img');
+imgEl.crossOrigin = 'anonymous';
+imgEl.src = 'https://i.imgur.com/6fwK2DF.png';
+s1.init({src: imgEl});
+noise(0.1,0.9).rotate(0.6,0.069).fishEye(0.8).posterize(2,1).mapHue(0.6,0.3,1,0.7,0.7,1).brightness(0.1).layer(  src(s1).scale(2,0.25,0.25,0.5,0.45).fishEye(0.33).mask(  shape(7,0.1,1))).out(o0);
+render(o0);

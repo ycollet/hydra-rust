@@ -1,0 +1,24 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+voronoi().
+modulate(
+  osc().
+  modulate(
+    noise()
+  )
+).
+mask(
+  noise().
+  thresh(0.5).
+  modulate(
+    osc(), 0.01
+  ).
+  rotate(()=> time * 0.05)
+).
+scale(()=> 1.5 + Math.sin(time * 0.1)).
+diff(
+  osc(0.5,1,Math.PI/4)
+).
+out()

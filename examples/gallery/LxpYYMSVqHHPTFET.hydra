@@ -1,0 +1,9 @@
+s0.initCam()
+
+src(s0)
+  .pixelate(1000, 2000)
+  .modulate(noise(.10,0.2), 0.5)
+  .colorama(500)
+  .out(o0)
+
+render(o0)

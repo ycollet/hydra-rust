@@ -1,0 +1,16 @@
+speed=.24
+fps=30
+
+src(s0)
+osc(4,1.1,2).hue(() => Math.sin(time)*2).mask(shape(3,0.3,0.07)).repeat([1,2,3,4],[2,3,6,5]).rotate(-2,.8).modulate(osc(100,2.2,3))
+.scrollX(2,()=>mouse.y/ width/1000)
+.scrollY(3,()=>mouse.x/ heigth/500)
+.pixelate(140,80)
+.kaleid([2,3,4,5,6,7,8].fast(6.6))
+.scale(()=>a.fft[1]*1.71+0.39)
+.modulateHue(gradient([1,2,4,6,8,10,12].fast(3).smooth())).add(shape(5,0.4,0.03).scrollX(1.2,()=>mouse.y/ width/1000).rotate(.3,-4).scale(()=>a.ftt[0]*1.2+.39).modulate(osc(8,2.1,2.04)))
+.colorama([-9,-8,-7,-6,-5,-4,-3,-2,-1,0,2,3,4,5,6,7,8].fast(31.3).smooth(1000))
+
+.out()
+
+

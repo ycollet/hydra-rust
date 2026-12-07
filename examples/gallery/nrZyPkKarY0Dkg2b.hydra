@@ -1,0 +1,12 @@
+
+
+// iniciar webcam en buffer s0
+s0.initCam()
+//  webcam --> kaleid --> out
+
+src(s0).modulateRepeatX(osc(1.903), 1)
+.modulateRepeatY(osc(2), 1)
+.color(1,0.6, 0.248)
+.kaleid(6  ).rotate(25, 0.05)
+.luma(0.3,0.3).invert([0,1,0.5,-1,-0.5])
+ .out();

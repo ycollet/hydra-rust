@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// disintegration
+// by Ritchse
+// instagram.com/ritchse
+// modded and made audioreactive by instagram.com/away_from_people
+a.setBins(16)
+a.show()
+a.setCutoff(0)
+a.setScale(10)
+a.setSmooth(0.17)
+osc(5,.1, () => a.fft[0] * 5).modulate(noise(6),() => a.fft[0] * 10 + .5).diff(o0)
+  	.modulateScrollY(osc(2).modulate(osc().rotate(),.11))
+	.scale(.72).color(0.99,1.014,1)
+  	.out()
+
+//a.show()

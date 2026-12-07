@@ -1,0 +1,23 @@
+var bpm=120
+var speed=0.5
+
+
+osc(100,0.1,[0,6])
+.mult(shape(6,()=>a.fft[0]*0.2))
+.out(o0)
+
+
+src(o0)
+.modulateHue(src(o0).scale(1.01),10)
+.layer(src(o0).luma(0.1,.03).scrollX([0.4,-0.3]).scrollY([0.4,-0.3]))
+.scrollY([0,0,-0.001])
+.scrollX(0.001)
+.contrast(2.1)
+.scale([1,5,1,-3,0.1,-1,1.01])
+.out(o1)
+
+
+src(o1)
+.diff((src(o1).mask(o1).scale(0.9)))
+.out(o2)
+render()

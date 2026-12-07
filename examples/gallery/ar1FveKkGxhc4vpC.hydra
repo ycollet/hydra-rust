@@ -1,0 +1,15 @@
+s0.initCam();
+voronoi(20, 0.2, 1)
+	.add(src(s0)
+		.invert()
+		.kaleid(() => Math.sin(Math.pow(1, time)) * 10), 1.453)
+	.pixelate(100, 100)
+	.add(src(o0), 0.162)
+	.modulateRotate(osc(2, 0.5, 0.607)
+		.rotate(0.165, [1.594, 1.996, -0.34].fast(0.511)), 0.1, 0)
+	.blend(osc(0.353, 1, 0)
+		.color(0.2, 0.2, 1.002, 0.6)
+		.rotate(1.661, -0.142), 0.697)
+	.layer(noise(() => Math.sin(time))
+		.color(0.7, 0.555, 0, 0.19))
+	.out(o0);

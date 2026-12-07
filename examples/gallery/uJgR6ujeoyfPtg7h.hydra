@@ -1,0 +1,28 @@
+solid(0.132, 0.417, 0.663)
+  .mask(noise(0.5,1))
+  .add(
+    shape(4, 0.5, 0)
+  	.mult(solid(0.557,-0.221,-0.392,1))
+  	.scale(0.75, 3, 1)
+  )
+  .add(
+    shape(4, 0.2, 0)
+  	.mult(solid(0.311,0.719,0.330,1))
+    .scrollX(1, -0.5)
+    .mask(shape(4, 0.5, 0).scale(0.75, 3, 1), 3, 0.5)
+  )
+  .add(
+    shape(4, 0.4, 0)
+  	.mult(solid(0.311,0.719,0.330,1))
+    .repeat(2,2,-0.4, -0.4)
+    .scrollX(1, -0.5)
+    .mask(shape(4, 0.5, 0).scale(0.75, 3, 1), 3, 0.5)
+  )
+  .rotate( ({time}) => (time%314)*0.005, 0.25 )
+  .scale(
+    ({time}) => Math.sin(time*1.3)+2.5,
+    ({time}) => Math.sin(time*1.3)+2.0)
+  .add(noise(0.4,2).color(1,0,-1), 0.05)
+  .mask(osc(4, 0, 0).rotate(3.14*1.5, 0), 0.75)
+  .blend(noise(250,20), 0.04)
+  .out(o0);

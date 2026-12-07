@@ -1,0 +1,4 @@
+setResolution(1600,1600);
+await loadScript("https://unpkg.com/hydra-nodegl");
+zebra(osc().swirl(10).modulateSpiral(o0,5).diff(chaos()).diff(huecircle()).diff(osc(60,1/8,300).kaleid(99)).diff(visual().polar()),2,1,Math.sin,0.1).collapseGlitchIllusion(o0).hue("cos(st.x+time)*sin(st.y+time)").blend(src(o0).echo().vibrato().ringModulate().modulateRingModulator(o0).chaosDistort(o0).scale(1.01)).jigsawPauseShift(o0).out();
+screencap();

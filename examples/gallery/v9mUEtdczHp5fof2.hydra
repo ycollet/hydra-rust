@@ -1,0 +1,27 @@
+
+// spirals by ojack
+
+// based on
+// polar feedback V3
+// by geikha
+// instagram.com/geikha
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-convolutions.js")
+
+
+sharpen(o0,.08,80)
+	.blend(osc(10, 0.1, 0.8), 0.2)
+  	//.luma(.16,.01)
+	//.yuv709(.73,1.1,1.079).invert(1).contrast(.96).amp(.94)
+	.scrollX(0.001)
+	.modulate(noise(20), 0.01)
+	//.rotate(Math.PI/8)
+	.scale(0.99)
+  	.modulateScrollY(src(o0),-.001) // .modulate is good too
+	.modulateHue(sharpen(o0, -0.2),-8.2)
+.blend(src(o0),.62)
+	.out()
+
+
+render(o0)
+

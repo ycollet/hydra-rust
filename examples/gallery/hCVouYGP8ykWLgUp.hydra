@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// radianceX
+// by Jade
+// instagram.com/fendiabuse
+ 
+osc(6,8.1,2).mult(osc(3,0.5,7)).out()
+shape(4,7)
+  .mult(osc(4,0.25,5))
+  .modulateRepeatX(osc(21.1111), 8.8 , ({time}) => Math.sin(time) * 2.222)
+  .colorama([1,5.33,5.66,0].fast(0.125))
+.kaleid(30)
+  .scale(8,3.5,2.05)
+  .color(1,2,3)
+  .out(o0)

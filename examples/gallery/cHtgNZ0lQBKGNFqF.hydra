@@ -1,0 +1,19 @@
+//@dnlsmm
+//instagr.am/dnlsmm.studio
+
+s0.initImage('https://i.imgur.com/twdXgPA.png')
+A = window.innerHeight/window.innerWidth
+
+
+src(s0)
+.modulate(src(s0),[2,3].ease('sin').fast(.01))
+
+.diff(src(s0))
+.layer(src(s0).contrast().brightness(-.1).contrast())
+.modulateRotate(voronoi(10,0),.5)
+.modulateScale(noise(.1),-.05)
+
+.layer(src(s0).modulate(noise(.1)).scale(.8))
+
+
+.out()

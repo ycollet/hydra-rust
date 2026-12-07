@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Fausto Senyk y Àngel
+osc(() => a.fft[0]*20+10).out()
+
+s0.initVideo("https://media.giphy.com/media/iDJQRjTCenF7A4BRyU/giphy.mp4")
+
+noise()
+.out(o1)
+
+src(o3)
+.blend(solid(1))
+.color(1,0,0)
+.blend(o1)
+.blend(s0)
+.blend(o0)
+.modulate(osc(.1))
+.out(o3)
+
+render (o3)
+

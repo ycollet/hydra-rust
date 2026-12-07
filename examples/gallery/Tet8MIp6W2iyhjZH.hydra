@@ -1,0 +1,1 @@
+gradient().colorama(1).posterize(Math.E,Math.E).saturate(10).modulatePixelate(voronoi(Math.PI),5,5).out()

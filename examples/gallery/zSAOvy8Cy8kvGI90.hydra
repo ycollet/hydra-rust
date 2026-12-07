@@ -1,0 +1,20 @@
+// song setup · click = play · Esc = pause
+await loadScript("https://cdn.jsdelivr.net/gh/Saralunarm1/Hydra@main/audio-setup.js")
+loadSong("https://raw.githubusercontent.com/Saralunarm1/Hydra/main/My%20Song.mp3")
+
+// space switch (only for this): Ctrl+Shift+H, then Space turns the sound off / on
+await loadScript("https://cdn.jsdelivr.net/gh/Saralunarm1/Hydra@main/keys-setup.js")
+listen = () => on.Space ? 0 : 1
+
+// your video and your color (red, green, blue, from 0 to 1)
+s0.initVideo("https://raw.githubusercontent.com/Saralunarm1/Hydra/main/11954257_1280_720_24fps.mp4")
+R = 1; G = 0.45; B = 0.25
+
+// pulse: the kick zooms, the melody waves, the hi-hats light up  
+src(s0)
+  .saturate(0).contrast(1.5)  // black and white, more contrast
+  .color(R, G, B)  // then your color
+  .scale(() => 1 + bass() * 0.2 * listen())  // bass: zoom
+  .modulate(osc(6, 0.05), () => mids() * 0.1 * listen())  // mids: a soft wave
+  .brightness(() => highs() * 0.15 * listen())  // highs: light
+  .out()

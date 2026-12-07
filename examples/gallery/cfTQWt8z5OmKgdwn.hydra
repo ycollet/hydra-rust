@@ -1,0 +1,28 @@
+(async() => {
+    // DANCING POLKA DOT
+// by Stvz (@absurdum)
+
+//shape
+shape(50,0.25,0)
+	.out(o0)
+
+//red
+src(o0).color(1,0,0).scrollX(0.25,0).scrollY(0.25,0)
+.modulate(osc(1,10,10))
+	.out(o1)
+
+//blue
+src(o0).color(0,0,1).scrollX(-0.25,0).scrollY(-0.25,0)
+.modulate(osc(1,10,20))
+	.out(o2)
+
+//mix
+src(o1).add(o2).repeat(4,4)
+.modulate(osc(0.25,10,0))
+.colorama(0.210)
+.scrollY(1,0.1)
+.mult(noise(400,2),0.1)
+	.out(o3)
+
+render(o3)
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,5 @@
+voronoi(5,-0.1,5)
+.add(osc(4,0.2,5)).kaleid()
+.scale(1,1,2).colorama()
+.diff(osc(4,0.2,5).kaleid())
+.out()

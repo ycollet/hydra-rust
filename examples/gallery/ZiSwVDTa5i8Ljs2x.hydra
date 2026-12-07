@@ -1,0 +1,17 @@
+// new patch — aurora ribbons
+osc(3, 0.02, 0)
+  .thresh(0.3, 0.4)
+  .modulate(
+    noise(2.5, 0.15).rotate(0.2),
+    0.5
+  )
+  .color(0.3, 1.2, 0.9)
+  .rotate(0.15, 0.03)
+  .add(
+    osc(5, 0.01, 0.3).color(0.4, 0.7, 1.2),
+    0.4
+  )
+  .modulateScale(osc(1, 0.02), 0.15)
+  .saturate(1.2)
+  .brightness(0.08)
+  .out()

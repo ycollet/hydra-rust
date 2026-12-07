@@ -1,0 +1,6 @@
+a=10
+b=0.1
+c=0.5
+d=5
+
+osc(a,b,c).repeat(d,d).kaleid(a).scrollX(c,b).scrollY(b,c).out()

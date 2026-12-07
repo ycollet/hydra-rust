@@ -1,0 +1,14 @@
+(async() => {
+    // @naoto_hieda
+osc(14.233, 5.234, 0.943)
+	.color(1.528, 0.649)
+	.rotate(2.13 / 1.297)
+	.out(o1)
+osc(65.265, 0.063, 0.552)
+	.color(0.388, 0.577, 1.915)
+	.modulate(o1, 60.197)
+	.add(o1, 1.623)
+	.modulatePixelate(o1, 5.828, 61.986)
+	.out(o0)
+
+})().catch(err=>log(err.message,"log-error"))

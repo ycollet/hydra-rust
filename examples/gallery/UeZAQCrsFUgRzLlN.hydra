@@ -1,0 +1,81 @@
+hush()
+
+osc(0,0,0).color(0,0,0).out(o0)
+
+shape(3, 0.3, 0.01)
+  .repeat(6,4)
+  .scale(() => 0.6 + Math.sin(time*0.7)*0.2)
+  .rotate(() => time*0.3)
+  .scrollX(() => Math.sin(time*0.5)*0.3)
+  .scrollY(() => Math.cos(time*0.4)*0.3)
+  .modulate(noise(3,0.2), 0.3)
+  .color(1,0.5,0.7)
+  .out(o1)
+
+shape(99, 0.2, 0.02)
+  .repeat(5,3)
+  .scale(() => 0.4 + Math.sin(time*1.5)*0.3)
+  .rotate(() => time*0.2)
+  .scrollX(() => Math.cos(time*0.6)*0.4)
+  .scrollY(() => Math.sin(time*0.6)*0.4)
+  .modulateRotate(noise(4,0.1),0.5)
+  .color(0.4,0.8,1)
+  .out(o2)
+
+shape(4, 0.4, 0.01)
+  .repeat(8,2)
+  .scale(() => 0.3 + Math.sin(time*2)*0.2)
+  .rotate(() => Math.sin(time)*2)
+  .scrollX(() => time*0.3)
+  .scrollY(() => -time*0.2)
+  .modulate(noise(5,0.3),0.4)
+  .color(1,0.2,0.2)
+  .out(o3)
+
+src(o1)
+  .add(src(o2))
+  .add(src(o3))
+
+
+  .blend(
+    voronoi(12,1.5,8)
+      .modulate(noise(6,0.4),0.6)
+      .color(1,0.1,0.2)
+      .contrast(2),
+    () => smoothstep(8,18,time)
+  )
+
+
+  .blend(
+    osc(4,0.2,3)
+      .rotate(() => time*4)
+      .modulateRotate(noise(10,0.6),1)
+      .kaleid(18)
+      .color(0.8,0.1,1),
+    () => smoothstep(10,20,time)
+  )
+
+ 
+  .add(
+    shape(4.7,0.9,0.0005)
+      .scale(() => 0.8 + Math.sin(time*3)*0.4)
+      .rotate(() => time*2 + 1.5)
+      .scrollX(() => time*1.2)
+      .scrollY(() => -time*1.1)
+      .repeat(4,2)
+      .color(1,1,1)
+      .modulateRotate(noise(5,0.5),0.8)
+      .contrast(2)
+  )
+  
+.add (
+ shape (4, 0.9 , 12)
+.scale(() => 0.2 + Math.sin(time*6)*0.2)
+      .rotate(() => -time*4)
+      .scrollX(() => -time*2)
+      .scrollY(() => time*1.8)
+
+)
+
+//.out()
+

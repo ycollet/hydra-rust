@@ -1,0 +1,14 @@
+a = 0.8
+
+pattern = () => osc(400, 0).kaleid(200).scale(1, 0.4).color(a,a,a)
+
+pattern()
+ .scrollX(0.1, 0.01)
+  .mult(pattern())
+.add(voronoi().diff(solid(0.4, () => 0.5 + Math.sin(time/3)/2, () => 0.5 + Math.cos(time/2)/2)))
+ .modulateScale(noise(4), 0.2)
+.modulateRotate(voronoi(),0.9)
+.scrollX(0,0.08)
+.rotate(10)
+.modulateScale(osc(5,0.1).rotate(Math.PI/2))
+.out()

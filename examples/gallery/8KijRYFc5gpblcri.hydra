@@ -1,0 +1,13 @@
+// by Olivia Jack
+// https://ojack.github.io
+// Edit: Anitus
+
+osc(10, 0, 0.8)
+  .color(1.9, 3, 9)
+  .rotate(50, 0.3)
+  .pixelate(5, 4)
+  .mult(osc(40, 0.03).thresh(0.4).rotate(0, -0.02))
+  .modulateRotate(osc(5, 0)
+  .thresh(0.3, 0.6), () => 0.1 + mouse.x * 0.0500)
+  .scrollX(0.5, 0,4, 0.3)
+  .out(o0)

@@ -1,0 +1,21 @@
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-screen.js")
+
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-color.js")
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//CNDSD
+//http://malitzincortes.net/
+//ameba
+
+osc(3, 0.04, 0.1).mult(osc(1, -0.1).modulate(osc(77).rotate(4,1), 7))
+.color(0,7.9,5)
+.saturate(0.4)
+.luma(4,0.7, (6, ()=> 1 + a.fft[6]))
+.scale(0.7, ()=> 4.7 + a.fft[7])
+.diff(o0)// o0
+.out(o0)// o1
+
+
+

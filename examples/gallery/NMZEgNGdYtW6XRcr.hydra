@@ -1,0 +1,10 @@
+setFunction({
+  name: 'gyaboGlsl',
+  type: 'src',
+  inputs: [],
+  glsl: `
+float s,t;vec4 e,d,p;e.z=time;vec4 k=vec4(1000.0);d=(2.9*vec4(_st.x*1000.0,(1.0-_st.y)*1000.0,1.0,1.0)-k)/k;for(int i=0;i<20;i++){p=e-d*s;s+=t=min(2.+p.y,length(mod(p.xz,2.)-1.)-.3);};e+=.1;{p=e+d*s;s+=t=min(2.+p.y,length(mod(p.xz,2.)-1.)-.2);};return vec4((.2*d+s*.1).xyz+t,2.0);
+`})
+gyaboGlsl().saturate(0.2).modulate(osc(7).rotate()).diff(o0).scale(.99).rotate(-.01)
+	.blend(gyaboGlsl(),-.1).mask(gyaboGlsl().modulate(osc(7).rotate()).thresh(),.6)
+  .out()

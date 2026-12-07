@@ -1,0 +1,6 @@
+// Faraday waves 1
+// Mariusz Klochowicz
+
+noise(10).modulate(o1).modulate(o2).blend(o0, 0.8).out(o0)
+voronoi(10).colorama(3).out(o1)
+osc(50).rotate(50).modulate(noise(2).thresh(0.8)).luma(0.5,0.5).out(o2)

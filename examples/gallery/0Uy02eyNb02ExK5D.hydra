@@ -1,0 +1,17 @@
+
+ s0.initCam()
+
+// Create a smooth, dynamic visual effect
+src(s0)
+  .saturate(20)
+  .contrast(1)
+  .layer(
+    src(o0)
+      .mask(shape(5, 2)
+        .scale(() => 0.5 + Math.sin(time * 0.2) * 0.1, 0.7) // Smooth scaling over time
+        .scrollX(() => Math.sin(time * 0.3) * 0.25) // Smooth horizontal scrolling
+      )
+      .scrollX(() => Math.sin(time * 0.001) * 0.0005) // Subtle overall movement
+  )
+  .modulate(o0, 0.0052) // Gentle modulation for a slight ripple effect
+  .out(o0)

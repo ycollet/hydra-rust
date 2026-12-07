@@ -1,0 +1,11 @@
+// default
+s0.initCam();
+src(s0)
+	.invert()
+	.out(o0);
+src(s0)
+	.modulate(noise(7.445))
+	.out(o0);
+osc(5)
+	.modulate(src(s0), 5.571)
+	.out(o0);

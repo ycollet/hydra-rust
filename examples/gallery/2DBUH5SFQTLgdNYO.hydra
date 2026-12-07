@@ -1,0 +1,13 @@
+
+ // The Green Machine
+// Ilana 
+
+osc(14,6,3)
+  .mask(shape(5,0.7,6))
+  .modulateRotate(shape(1,0.8,1))
+  .modulateRotate(shape(4,0.3,0.2))
+  .modulateRotate(shape(8,0.1,0.4))
+  .scale(0.2)
+  .add(shape(4,0.2,1).color(0.8,10,3,0.2))
+  .rotate(()=>time)
+  .out()

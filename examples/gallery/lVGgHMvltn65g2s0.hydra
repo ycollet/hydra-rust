@@ -1,0 +1,28 @@
+
+
+
+a.setBins(5)
+speed = 0.6
+
+voronoi(5, 0.35, () => a.fft[0] * 0.8 + 0.2)
+  .kaleid(8)
+  .color(0.65, 0.25, 1)
+  .saturate(1.6)
+  .modulate(
+    osc(6, 0.12, 0.8).kaleid(8).rotate(0.15, 0.1),
+    0.55
+  )
+  .add(
+    shape(4, 0.35, 0.02)
+      .kaleid(8)
+      .scrollY(0, 0.12)
+      .color(1, 0.75, 0.25)
+      .brightness(() => a.fft[2] * 0.9 + 0.15)
+      .luma(0.45, 0.1),
+    0.7
+  )
+  .diff(src(o0).scale(0.998).rotate(0.0015))
+  .contrast(1.15)
+  .out(o0)
+
+render(o0)

@@ -1,0 +1,23 @@
+hush()
+s0.initCam()
+src(s0).out()
+s0.initCam()
+
+src(o0)
+  .scale(0.95)
+  .blend(src(s0), 0.4)
+  .out()
+// 1. Inicializamos la cámara
+s0.initCam()
+
+// 2. Generamos una textura de ruido para usar como mapa de desplazamiento
+// (Esto crea las "ondas" invisibles)
+const ruidoAgua = noise(3, 0.1).modulate(noise(1, 0.05), 0.5)
+
+// 3. Aplicamos la distorsión a la cámara
+src(s0)
+  // modulate, pixelate y posterize son claves para el efecto
+  .modulate(ruidoAgua, 0.15) // Deforma la imagen usando el ruido de arriba
+  .pixelate(50, 50)        // Baja la resolución para simular refracción
+  .posterize(3)             // Reduce la cantidad de colores a tonos planos
+ñ

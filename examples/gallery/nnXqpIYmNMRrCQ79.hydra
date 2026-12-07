@@ -1,0 +1,8 @@
+s1.initImage('https://64.media.tumblr.com/ca10b7cedde73c8a0e91b26579ec0b65/tumblr)_oqucttcdS01um0nvro2_r1_540.jpg')
+src(s1) 
+    .out(o0)
+s0.initImage('https://64.media.tumblr.com/baae487cd9ae4a7cad1d09210fe9a8b0/bed7d89812fcba73-e7/s540x810/182d9759ba2cbfcd866c21c2835b97b5504f812f.jpg')
+src(s0)
+. out(o1)
+src(o0) .diff(src(s0)) .out(o2)
+ render(o2)

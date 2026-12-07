@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-color.js")
+
+osc(7, 0.5, 1)
+	.rotate(() => -0.17 * time)
+	.colreflect(osc(77, 9.29, 1)
+		.rotate(() => 7.7 * time), 0.1)
+	.out(o0)
+render(o0)

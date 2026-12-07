@@ -1,0 +1,10 @@
+(async() => {
+    
+//lucas y su computadora
+//traveling deep
+// https://lucasysucomputadora.github.io/lysuc-web
+
+src(o0).layer(noise(40,0.1).pixelate(150,200).add(gradient().kaleid(8)).hue([0,1].smooth().fast(0.01)).modulateHue(osc(5,0.1,1).hue([0,1].smooth().fast(0.3)).kaleid(30),30).mask(shape(33,0.4,0.6)).luma(0.1)).scale([1.01,1.09].smooth().fast(0.01)).scrollY(0.00).out()
+
+hush()
+})().catch(err=>log(err.message,"log-error"))

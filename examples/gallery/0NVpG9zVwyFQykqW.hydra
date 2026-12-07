@@ -1,0 +1,23 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-canvas.js")
+
+
+setResolution(window.innerHeight,window.innerHeight)
+canvas.setRelativeSize(1)
+canvas.setAlign("center")
+canvas.setNearest()
+
+src(o0)
+.modulate(solid()
+.add(noise(3,1).color(1,0).mask(noise(.5,1).thresh(.5,0)))
+.add(noise(3,-1).color(0,1).mask(noise(.5,-1).thresh(.5,0)))
+//.pixelate(3,3)
+.add(gradient().rotate(Math.PI/-2).brightness(-.5).mask(shape(400,0,2).scroll(.5,.5)).scale(.25),.25)
+.color(1/width,1/height),20)
+.add(shape(4,.125,0).diff(shape(4,.1,0)).modulateScale(noise(3,1).pixelate(8,height).scrollX(0,1).pixelate(1,1),8)
+.mask(shape(4,1,0).scale(.25,1,1,0,0).repeat(width/4,height/4)),.25)
+.out()
+
+src(o0)
+//.mask(shape(4,1,0).scale(.25,1,1,0,0).repeat(width/4,height/4))
+.out(o1)
+render(o1)

@@ -1,0 +1,11 @@
+//Acid Wall
+//by Tul AP
+//IG: tul.ap
+
+noise(0.5, 2)
+.kaleid()
+.repeat(150, 60, 1, 1)
+.color(0, 1, 0)
+.modulatePixelate(10, 10, 0.5)
+.scale(3000, 5, 5, 1, 1)
+.out()

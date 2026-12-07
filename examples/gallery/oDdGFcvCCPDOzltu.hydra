@@ -1,0 +1,11 @@
+// Memadukan osilator cepat dengan derau (noise) acak yang terdistorsi kuat
+osc(40, 0.5, 2)
+  .modulateScale(noise(6, 1).mult(osc(10)), 3)
+  .color(1, -0.5, 2)
+  .colorama(0.4)
+  .rotate(() => time * 0.5)
+  .pixelate(20, 20)
+  .modulate(noise(3, 0.8).scrollX(0.2), 1.5)
+  .blend(o0, 0.7) // Efek feedback untuk menciptakan jejak visual yang kacau
+  .out()
+

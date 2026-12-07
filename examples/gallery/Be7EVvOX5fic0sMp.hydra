@@ -1,0 +1,22 @@
+shape(100, 0.32, 0.003)
+  .diff(shape(100, 0.29, 0.003))
+  .repeat(3, 2)
+  .rotate(() => time * 0.08)
+  .color(1, 0.2, 0.05)
+  .add(
+    osc(40, 0.01, 1)
+      .color(0.05, 1, 0.4)
+      .pixelate(100, 60),
+    0.25
+  )
+  .modulateRotate(
+    src(o0).scale(1.005),
+    0.15
+  )
+  .diff(
+    src(o0)
+      .rotate(0, -0.08)
+      .scale(0.99),
+    0.5
+  )
+  .out()

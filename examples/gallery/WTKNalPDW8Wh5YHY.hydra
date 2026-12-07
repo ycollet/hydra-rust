@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+//CNDSD
+//Happy Mandala 
+//Puertas
+osc(90, 0.03, 1.7).kaleid().mult(osc(20, 0.001, 0).rotate(1.58)).blend(o0, 0.100).modulateScale(osc(10, 0),-0.03).scale(0.2, () => (1.04 + 0.9 * Math.sin(0.08*time))).out(o0)

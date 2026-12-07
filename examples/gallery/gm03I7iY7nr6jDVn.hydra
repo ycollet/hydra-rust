@@ -1,0 +1,14 @@
+//JYC: Untitled I
+
+osc()
+  .blend(noise(4).kaleid(7))
+  .color(2,0.2,2)
+  .kaleid(7)
+  .blend(noise(4).kaleid(13))
+  .modulate(noise(4).kaleid(23))
+  .modulate(
+    noise(4)
+      .modulate(noise(8).invert(1))
+      .kaleid(7)
+  )
+  .out(o0);

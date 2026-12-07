@@ -1,0 +1,6 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initCam()
+src(s0).color(-1,1).kaleid().blend(osc(() => 10 * Math.sin(time * -0.001)).kaleid().color(-3,2)).colorama().out(o0)
+render(o0)

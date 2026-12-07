@@ -1,0 +1,1 @@
+shape([3,7].smooth(),[0.1,0.5].smooth(),[0.5,0.1].smooth()).modulate(voronoi([1,10].ease(),2,75).scale([0,1].smooth().fit().fast(0.25)).blend(o0).diff(gradient(1)).add(o0)).scale(3).blend(noise(10,1).brightness(0.75).color(0,0,1).modulateScale(osc(10,0.1,30)).rotate(()=>Math.PI*0.7)).out()

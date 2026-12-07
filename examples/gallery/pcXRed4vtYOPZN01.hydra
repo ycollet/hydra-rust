@@ -1,0 +1,6 @@
+//ttoommmmiiee
+// Feedback Marbled Cam
+// If the screen is black, control-enter one line at a time 
+s0.initCam(), osc(10).out()
+src(o0).modulate(osc(0.1,0,0).diff(src(s0),1),-0.01).out(o0)
+//Can you see yourself?

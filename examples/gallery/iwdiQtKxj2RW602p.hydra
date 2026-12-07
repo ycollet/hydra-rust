@@ -1,0 +1,12 @@
+s0.initVideo("https://media.istockphoto.com/videos/-video-id129186564")
+src(s0).scale(1,0.7,0.7,0.6,0.75,0.75).invert()
+.out(o3)
+
+osc(1600,0.15,0.5).modulate(o1,0.5).add(o1,0.5).color(7,0.5,1.5)
+.out(o0)
+
+noise(10,0.25).modulate(o1).diff(o1,0.25).mult(o2)
+.out(o1)
+
+shape(4,0.4,0.15).mask(o3)
+.out(o2)

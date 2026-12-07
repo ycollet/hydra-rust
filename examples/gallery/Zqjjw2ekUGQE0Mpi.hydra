@@ -1,0 +1,5 @@
+osc(10, 0.1, 1.2)   // oscillateur : crée des lignes qui bougent
+  .color(1, 0.3, 0.8) // couleur RGB
+  .rotate(0.5)        // rotation
+  .out()              // affiche sur l’écran
+

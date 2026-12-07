@@ -1,0 +1,8 @@
+
+
+
+osc(300, 0.01, 2).diff(osc(200, 0.1, 2)).modulate(noise(0.5), 8)
+.brightness(-0.2)
+.saturate(2)
+.luma(0.5)
+.out()

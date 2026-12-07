@@ -1,0 +1,5 @@
+osc(500,9).modulate(src(o1)).scale(0.8,0.8)
+  .out()
+osc(3,0.1,2).rotate(10).mask(shape(4).scale(3,2)).diff(o1,05).modulate(noise(3))
+  .out(o1)
+speed = 0.002

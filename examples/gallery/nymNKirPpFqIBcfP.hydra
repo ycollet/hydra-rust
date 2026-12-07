@@ -1,0 +1,18 @@
+//www.zachbrose.com
+
+a.setSmooth(0.8)
+
+solid()
+.add(
+  shape(4)
+  .mult(gradient(4))
+  .modulate(
+    noise(10000), 
+    () => a.fft[1]
+  ).rotate(() => time%360)
+  .modulate(src(o0)
+            .modulate(noise(10, 0.1))
+            .blend(shape(3),0.01))
+)
+.out(o0)
+

@@ -1,0 +1,17 @@
+a.show();
+a.setBins(6);
+a.setScale(2.5);
+a.setSmooth(0.9);
+const buffer 	= 10;
+const freq 		= 0.05;
+const bass 		= () => 1000 - (a.fft[0]  * 300);
+const treble 	= () => 1 + (a.fft[2] / 5);
+const tweeter   = () => Math.max(0.5, a.fft[5]);
+osc(buffer,freq,tweeter)
+  .repeat(2)
+  .modulateScale(osc(buffer / 2,freq * 2, tweeter).kaleid(2))
+  .modulate(o0, 0.05)
+  .modulateKaleid(shape(2,0,10))
+  .scale(treble)
+  .pixelate(bass, bass)
+  .out(o0)

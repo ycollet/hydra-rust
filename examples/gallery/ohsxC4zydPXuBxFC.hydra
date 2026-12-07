@@ -1,0 +1,10 @@
+s0.initCam()
+src(s0).
+modulate(voronoi(2)).
+add(gradient(() => a.fft[0]*0.4)).
+color(0.5,0.5, () => a.fft[0]*4 ).
+rotate(2,1).
+kaleid(5).
+out()
+
+// () => a.fft[0]

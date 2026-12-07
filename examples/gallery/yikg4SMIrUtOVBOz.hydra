@@ -1,0 +1,16 @@
+//x gioti y manu
+//salu2
+
+
+osc(1,2,40)
+    .rotate(0,0)
+    .kaleid(120)
+    .colorama(57,99)
+    .modulateScale(osc(1,.7,5).add(osc(1,12)))
+    .modulatePixelate(osc(1,2,40))
+    // .mult(gradient(6))
+    // .invert(({time}) => Math.log(time*19)*.9)
+	.modulate(o0, ({time}) => Math(time) * 0.0003)
+    .diff(o0)
+	.brightness(.2)
+    .out(o0)

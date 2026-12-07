@@ -1,0 +1,44 @@
+A = window.innerHeight/window.innerWidth
+B =.12; C=-.25; D=.34; E=.19; F=-.41; EASE= 'easeInOutCubic'; FST= .25; G =-.2; H=-.5; I=.14; J=.9; K=-.11; L= 0;
+
+solid(0,0,1)
+.mask(shape(300,.47).scale(1,A,1)
+      .scrollX([B,C,D,E,F].ease(EASE).fast(FST)) .scrollY([G,H,I,J,K,L].ease(EASE).fast(FST))
+     .mult(shape(2,.5).scrollY(.25).rotate(Math.PI/2).thresh(.75)))
+.out(o1)
+
+solid(0,0,1)
+.mask(shape(300,.35,.5).scale(1,A,1)
+   .scrollX([B,C,D,E,F].ease(EASE).fast(FST)).scrollY([G,H,I,J,K,L].ease(EASE).fast(FST))
+     .mult(shape(2,.5).scrollY(-.25).rotate(Math.PI/2).thresh(.75)))
+.out(o2)
+
+solid(1,1,.7)
+.layer(shape(300,.2,1).luma(.9).scale(1,A,1).color(1,.2,0)
+       .scrollX([G,L,E,B].ease(EASE).fast(FST/2))
+       .scrollY([F,I,D,H,B].ease(EASE).fast(FST/2)))
+.layer(src(o1)).layer(src(o2))
+
+.blend(shape(300,.6,1).scale(1,A,1).color(1,1,0)
+       .scrollX([L,G,F,C].ease(EASE).fast(FST/5))
+       .scrollY([F,H,D,I,F].ease(EASE).fast(FST/5)),.2)
+
+.blend(shape(300,.6,1).scale(1,A,1).color(1,0,1)
+       .scrollX([B,C,G,J].ease(EASE).fast(FST/7))
+       .scrollY([H,I,B,F,K,L].ease(EASE).fast(FST/7)),.1)
+.saturate(1.2).brightness(.2)
+
+.diff(src(o0).invert())
+
+.modulate(noise(2000),.001)
+.blend(src(o0).scrollX(.005,0).scrollY(.005,0),.25)
+.layer(noise(200,100).scale(1,A,1).luma(.75).invert())
+.layer(shape(4,.95).thresh().mult(shape(4,.945).thresh().invert()).luma().repeat(2,1))
+
+.layer(osc(150,0).thresh().rotate(()=>(time/50)).modulate(noise(3,0)).mask(shape(300,.6).scale(1,A,1))
+     .scrollX([G,J,D,B].ease(EASE).fast(FST/3))
+       .scrollY([C,L,D].ease(EASE).fast(FST/3))    
+      )
+
+.out(o0)
+

@@ -1,0 +1,27 @@
+s1.initImage("https://i.ibb.co/YjHhzXb/Museo-Vivo-del-Heneque-n-3.jpg")
+s0.initImage("https://i.ibb.co/FXLyjXS/El-arte-del-Henequen.jpg")
+  
+ src(o0)
+   .layer(src(s1).mask(shape([3,5,7,9,11,13,15,17], [0.1,0.3,0.6,0.9], 0)).scrollX(0.9, [0.005,0.05, 0.5,0.9], 0.01,0.2))
+  .blend(o0, [0, 1].smooth().fast(0.5).ease('easeInOutCubic'))
+	.modulate(o1,0.2)
+   .out(o0)
+
+ src(o2)
+   .layer(src(s1).mask(shape(3, [0.33,0.333,0.33333333], 0)).scrollX(0.9, [0.005,0.05, 0.5,0.9], 0.01,0.2))
+   .blend(o1, [0, 1].smooth().fast(0.5).ease('easeInOutCubic'))
+	.modulate(o1,0.2)
+   .out(o1)
+
+ src(o2)
+   .layer(src(s1).mask(shape([3,5,7,9,11,13,15,17], [0.1,0.3,0.6,0.9], 0)).scrollX(-0.9, [0.005,0.05, 0.5,0.9], 0.01,0.2))
+  .blend(o2, [0, 1].smooth().fast(0.5).ease('easeInOutCubic'))
+	.modulate(o3,0.2)
+   .out(o2)
+
+ src(o2).layer(src(s0).mask(shape([3,5,7,9,11,13,15,17], [0.1,0.3,0.6,0.9], 0)).scrollX(-0.9, [0.005,0.05, 0.5,0.9], 0.01,0.2))
+  .blend(o3, [0, 1].smooth().fast(0.5).ease('easeInOutCubic'))
+	.modulate(o0,0.2)
+   .out(o3)
+ 
+render(o2)

@@ -1,0 +1,36 @@
+osc()
+	.add(noise())
+	.out()
+	
+solid()
+	.layer(osc()
+	.add(noise()))
+	.out(o1)
+	
+src(o0)
+	.out(o2)
+	
+src(o1)
+	.out(o3)
+
+render()
+
+/*setFunction({
+    name: 'add',
+    type: 'combine',
+    inputs: [
+      {
+        type: 'float',
+        name: 'amount',
+        default: 1,
+      }
+    ],
+    glsl:
+        `
+        float a = max(min(_c0.a+(_c1.a*abs(amount)),1.0),0.0);
+        vec3 color = max(min(_c0.rgb+(_c1.rgb*amount),1.0),0.0);
+        return vec4(color,a);
+        `
+})*/
+
+

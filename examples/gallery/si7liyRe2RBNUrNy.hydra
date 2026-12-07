@@ -1,0 +1,4 @@
+s0.initCam()
+src(s0).diff(src(o0).scale(0.9)).out(0)
+
+

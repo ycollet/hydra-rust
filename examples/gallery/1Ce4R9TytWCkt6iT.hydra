@@ -1,0 +1,10 @@
+
+ 
+ // Valeria RS
+
+osc(5, 1, 12) 
+  .color(0.29,  0.6, 27) 
+  .kaleid(15) 
+.rotate(35, 15)
+.pixelate(30, 20)
+  .out()

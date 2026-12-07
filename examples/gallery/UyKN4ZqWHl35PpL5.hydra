@@ -1,0 +1,6 @@
+voronoi(1,1).diff(src(o0).scale(0.99))
+  .mask(voronoi(1.5,0.3).invert().mask(voronoi(2,0.2).invert()))
+.brightness(0.65)
+.blend(o0,.9)
+.modulate(osc(5).modulateRotate(o0,0.35),0.2)
+  .out()

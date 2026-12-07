@@ -1,0 +1,9 @@
+s0.initScreen()
+
+gradient(0.25).blend(noise(1).modulate(src(o0)))
+  .add(shape(100,0.125,0.5).scale(1.2,0.25,1).modulateHue(src(o0)))
+  .add(shape(4,0.125,0.5).scale(0.5,0.35).modulateScale(src(o0).invert()))
+  .sub(src(s0))
+  .scrollX(10)
+  .modulateRotate(src(s0),0.75)
+  .out(o0)

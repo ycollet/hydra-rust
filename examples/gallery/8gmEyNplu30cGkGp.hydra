@@ -1,0 +1,38 @@
+s0.initImage('https://live.staticflickr.com/4052/4672245784_0f518cf0f3_b.jpg')
+A = window.innerHeight/window.innerWidth
+
+
+
+src(s0).scale(1,A,1)
+  .brightness(0.05)
+.modulateScale(src(s0).g().scrollX(.1),[1,5].ease('sin').fast(.25))
+.modulateScale(src(o1).scale(.25),-25)
+.saturate()
+.blend(o1).scrollX(0,.02)
+.out(o1)
+
+
+src(o1).saturate(2)
+.blend(src(s0)
+      .modulateRotate(s0) )
+.saturate().scrollX(.2)
+
+.layer(src(o1).scale(.5).saturate(20).mult(shape(300).color(1,1,1).modulateScale(noise(2,.1))).luma(0,.1)
+      .modulateRotate(gradient())
+        )
+
+.modulatePixelate(src(s0),200)
+.add(src(o0),.2)
+
+//.layer(shape(300).scale(.25).repeat(10,10).luma())
+.layer(noise(300,.125).luma(.91))
+
+.hue()
+.out()
+
+
+//hush()
+
+
+
+

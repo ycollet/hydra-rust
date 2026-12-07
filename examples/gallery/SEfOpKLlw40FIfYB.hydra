@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// some experiment by Ju
+osc(() => mouse.y / 20, 0.9).color(0.8, 0.1, 0.5).rotate(() => Math.random() / 2).kaleid(4.255).out(o0);
+shape(3).color(() => mouse.x / 1000, 0.1, 0.5).rotate(() => Math.random(), mouse.x).repeatX(100, 0.03).color(0.8, mouse.x / 1000, 0.2).out(o1);
+src(o0).add(o1).diff(noise(1, mouse.x).color(0.8, mouse.x / 1000, 1)).add(o1).modulate(o0).mult(shape(3, .3, .01).scale(1, .3, 1)).rotate(() => time).scale(1.5).out(o2);
+// render(o2)
+src(o2).rotate(0, 0.1).saturate(0.5).out();
+src(o1).rotate(0.3, 0.2).mult(o2).add(src(o2).rotate(0.3, 0.2).mult(o2)).out(o3);
+render(o3);

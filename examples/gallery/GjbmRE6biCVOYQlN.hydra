@@ -1,0 +1,8 @@
+// warp pipes
+shape(4,.4).diff(shape(4,.4,.4).scale(.5,1))
+  .scale(2.5)
+  .repeat(10,10)
+  .color(1,0.2,.9)
+	.scrollX(1,.2)
+	.modulateScale(noise(1,.1).kaleid(100).scale(()=>.1+Math.abs(Math.sin(time/2))))
+.out(o0)

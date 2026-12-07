@@ -1,0 +1,24 @@
+A=()=>100
+B=()=>10
+
+visual_1 = () => osc(2,2,A).diff(voronoi(B,0.3,2)).pixelate(20,6).add(noise(B,5))
+
+visual_2 = () =>osc(3,2,50).mult(gradient([B,0.3,0.5])).rotate(500,3).diff(noise(3,2)).kaleid(5)
+
+visual_3 = () =>shape(5).mask(osc(150,1.5,1)).diff(gradient(3,0.5,5)).add(noise(2,0.3)).kaleid(2)
+
+visual_4 = () =>noise(200,A).layer(osc(20,1.5,1.5)).scroll(5)
+
+
+
+visual_1().out(o0)
+
+visual_2().out(o1)
+
+visual_3().out(o2)
+
+visual_4().add(src(o2)).mult(src(o1).diff(o0)).out(o3)
+
+
+
+render()

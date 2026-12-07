@@ -1,0 +1,68 @@
+// Exploraciones de la naturaleza digital · Gartner · "Boreal": una imagen o gif tras otro, cada uno se modula con el siguiente
+// Ctrl + Shift + Enter corre todo · recarga la pestaña (F5) antes de pegarlo
+const repo = "https://raw.githubusercontent.com/Saralunarm1/gartner/main/"
+const material = ["IMG_01873-1.jpg.jpeg", "luna2.gif", "180806_49477x9621466.jpg.jpeg", "sanfelizgif.gif", "IMG_8637.jpg.jpeg", "pt.gif", "paso3.gif"].map(m => repo + m)
+
+if (!window.gart) {
+  const audio = new Audio(repo + "DiTP-Boreal.mp3"); audio.crossOrigin = "anonymous"; audio.loop = true
+  const ctx = new AudioContext(), an = ctx.createAnalyser(); an.fftSize = 1024
+  ctx.createMediaElementSource(audio).connect(an); an.connect(ctx.destination)
+  const d = new Uint8Array(an.frequencyBinCount), prom = (a, b) => d.slice(a, b).reduce((s, x) => s + x, 0) / (b - a) / 255
+  const suave = [0, 0, 0], base = [0, 0, 0]
+  window.f = [0, 0, 0]
+  const lienzos = [document.createElement("canvas"), document.createElement("canvas")]
+  s0.init({ src: lienzos[0], dynamic: true }); s1.init({ src: lienzos[1], dynamic: true })
+  window.gart = { audio, ctx, ranuras: [{}, {}], i: 1, activa: 0, mezcla: 0, ultimo: performance.now(), pasando: false }
+  const cargar = async (r, i) => {
+    const url = material[i % material.length], datos = await (await fetch(url)).arrayBuffer()
+    const dec = new ImageDecoder({ data: datos, type: url.endsWith(".gif") ? "image/gif" : "image/jpeg" }); await dec.tracks.ready
+    gart.ranuras[r] = { dec, n: dec.tracks.selectedTrack.frameCount, cuadro: 0, sig: 0 }
+  }
+  const dibujar = async () => {
+    const ahora = performance.now()
+    for (let r = 0; r < 2; r++) {
+      const s = gart.ranuras[r]
+      if (s.dec && ahora >= s.sig) {
+        s.sig = Infinity
+        const { image } = await s.dec.decode({ frameIndex: s.cuadro % s.n }), k = Math.min(1, 1280 / image.displayWidth, 720 / image.displayHeight)
+        const c = lienzos[r]; c.width = image.displayWidth * k; c.height = image.displayHeight * k
+        c.getContext("2d").drawImage(image, 0, 0, c.width, c.height)
+        s.sig = s.n > 1 ? performance.now() + Math.max(30, (image.duration || 60000) / 1000) : Infinity; s.cuadro++; image.close()
+      }
+    }
+    requestAnimationFrame(dibujar)
+  }
+  setInterval(() => {
+    an.getByteFrequencyData(d)
+    ;[[1, 5], [10, 60], [80, 250]].forEach(([x, y], i) => {
+      suave[i] += (prom(x, y) - suave[i]) * 0.3; base[i] += (suave[i] - base[i]) * 0.01
+      f[i] = Math.max(f[i] * 0.9, Math.min(1, Math.max(0, (suave[i] - base[i]) * 8)))
+    })
+    const g = gart, espera = performance.now() - g.ultimo
+    if (!g.pasando && (espera > 34000 || (f[0] > 0.9 && espera > 20000))) { g.pasando = true; g.ultimo = performance.now() }
+    if (g.pasando) { 
+      const meta = 1 - g.activa
+      g.mezcla += (meta - g.mezcla) * 0.012
+      if (Math.abs(meta - g.mezcla) < 0.01) { g.mezcla = meta; g.pasando = false; cargar(g.activa, ++g.i); g.activa = meta }
+    }
+  }, 16)
+  cargar(0, 0); cargar(1, 1); dibujar()
+}
+gart.ctx.resume(); gart.audio.play()
+
+const llena = (s) => () => { const c = s.src; return c && c.width ? (innerWidth / innerHeight) / (c.width / c.height) : 1 }
+const transicion = () => Math.sin(Math.PI * gart.mezcla)
+
+src(s0).scale(1, 1, llena(s0))
+  .modulate(src(s1).scale(1, 1, llena(s1)), () => 0.02 + f[0] * 0.06 + transicion() * 0.5)
+  .blend(src(s1).scale(1, 1, llena(s1)).modulate(src(s0).scale(1, 1, llena(s0)), () => 0.02 + f[0] * 0.06 + transicion() * 0.5), () => gart.mezcla)
+  .out(o1)
+
+src(o0)
+  .modulate(src(o1), () => 0.005 + f[1] * 0.03)
+  .scale(() => 1.003 + f[0] * 0.02)
+  .blend(src(o1), () => 0.35 + f[0] * 0.3)
+  .saturate(() => 0.15 + f[2] * 1.8) 
+  .contrast(() => 1.1 + f[1] * 0.5)
+  .out(o0)
+render(o0)

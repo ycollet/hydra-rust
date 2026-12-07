@@ -1,0 +1,2 @@
+Hydra 
+shape(12, 0.3, 1.7).colorama(4.968,10, -8.5).scroll(0.3, 0.4).pixelate(5, 2).modulate(voronoi(23,01), () => 1.5 * Math.sin(2.20 * time)).out(o0)

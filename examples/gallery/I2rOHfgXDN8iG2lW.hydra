@@ -1,0 +1,12 @@
+speed = 0.6
+
+osc(2, 0.5, ({time}) => 0.5*Math.sin(time)+1).kaleid(4).pixelate(20, 20).modulate(o1).modulateScrollY(o0).out(o0)
+
+// increase contrast in o0 for slower, clearer 'transistions' e.g. (but i prefer without) 
+// osc(2, 0.5, ({time}) => 0.5*Math.sin(time)+1).kaleid(4).pixelate(20, 20).modulate(o1).modulateScrollX(o0).contrast(3).out(o0)
+
+noise(3, 0.75, 0.5).modulateKaleid(o0, 6).out(o1)
+
+render(o1)
+
+// why does o1 look sicker than o0

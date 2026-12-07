@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Hydra Lasers: Waving Blades
+// IG: @beatmelab
+
+shape(4, .1, 0)
+	.scale(1, .25, .01)
+	.repeat(12, 1)
+	.add(
+		shape(4, .1, 0)
+  		.color(0,0,1)
+		.scale(1, 5, .01)
+		.repeat(6, 1)
+	)
+	//.scrollY([.15,-.15].ease("sin"))
+	//.modulate(osc(6,.2))
+	.out()

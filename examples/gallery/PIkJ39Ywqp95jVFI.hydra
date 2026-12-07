@@ -1,0 +1,9 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+noise(2,1,1,4)
+.rotate(12,1)
+.color(1,() => (a.fft[0]*4))
+.out()
+
+a.show()

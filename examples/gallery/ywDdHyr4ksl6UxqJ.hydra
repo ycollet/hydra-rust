@@ -1,0 +1,69 @@
+//Three.js Basic Example by mr.doob and Flor de Fuego
+//CORRUPTED BY CHEMOTROPH
+//GO TO A FREE NOISE SHOW
+//PLAY AT A FREE NOISE SHOW
+//PROJECT EXPERIMENTAL VIDEO IN PUBLIC
+//CORRUPT YOUR BRAIN
+//PLAY RAVE MUSIC AT A NOISE SHOW
+//CORRUPT THE NOISE SHOW WITH RAVE MUSIC
+//DISRUPT ALL CULTURE
+//LISTEN TO MY MUSIC
+//https://splifffingers.bandcamp.com/album/3-1-5-2-4-3-7-5-2-4
+const THREE = await import("https://unpkg.com/three@0.163.0/build/three.module.js")
+
+scene = new THREE.Scene()
+camera = new THREE.PerspectiveCamera(95, window.innerWidth / window.innerHeight, 0.1, 1000)
+
+renderer = new THREE.WebGLRenderer({
+	alpha: true
+}) //Three.js background transparent
+renderer.setSize(width, height)
+geometry = new THREE.IcosahedronGeometry();
+material = new THREE.MeshNormalMaterial()
+icosahedron = new THREE.Mesh(geometry, material);
+scene.add(icosahedron)
+camera.position.z = 1.8
+
+// 'update' is a reserved function that will be run every time the main hydra rendering context is updated
+update = () => {
+
+	icosahedron.rotation.x += 0.01;
+	icosahedron.rotation.y += 0.015;
+	icosahedron.rotation.z += 0.003;
+	icosahedron.scale.set(mouse.x / innerWidth + 1, mouse.y / innerHeight + 1, 1) //resize x & y with Hydra mouse.x and mouse.y function
+	renderer.render(scene, camera);
+}
+
+s0.init({
+	src: renderer.domElement
+})
+
+//THIS IS THE ONLY BLOCK OF CODE THAT HAS BEEN CHAGED FROM THE THREE.JS DEMO. WELL I CHANGED A TINY BIT WHO CARES
+//THE ICOSAHEDRON IS MYTHICAL
+//THE FEEBACK, VILE
+s1.initImage("https://webstockreview.net/images/clipart-skull-lace-7.gif")
+//osc(6).modulate(src(s0),1).out(o0)
+
+src(o0)
+	.scale(1.005)
+	.rotate(.01)
+	.add(src(s0)
+		.contrast(() => Math.sin(time) + 0.83)
+		.hue(() => a.fft[1])
+		.mult(src(s1)
+			.scale(Math.sin(time / 5 % 360), () => Math.sin(time / 10 % 360)), .8)
+		.rotate(() => -time % 360 / 100), .87)
+	.diff(src(o1), .3)
+	.sub(noise(3, 0.1)
+		.thresh(0.5, 0.4)
+		.diff(src(o1), .1)
+		.pixelate(30 * Math.sin(time / 10))
+		.thresh(() => .5 * a.fft[3], .1), () => a.fft[2] * 2)
+	.out(o0);
+
+src(o0)
+	.rotate(.03)
+	.mult(src(o0)
+		.hue(() => a.fft[0]), .5)
+	.thresh(.5, () => Math.sin(time / 10 % 360) * .35)
+	.out(o1);

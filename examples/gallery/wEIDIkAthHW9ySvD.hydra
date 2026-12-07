@@ -1,0 +1,3 @@
+(async() => {
+    osc(9).rotate(4).contrast(5).pixelate(7,4,3).out()
+})().catch(err=>log(err.message,"log-error"))

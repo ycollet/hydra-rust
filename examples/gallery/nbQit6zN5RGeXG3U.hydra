@@ -1,0 +1,7 @@
+s0.initImage("https://media.licdn.com/dms/image/C5603AQF1aOQmzKODfQ/profile-displayphoto-shrink_800_800/0/1516321837534?e=2147483647&v=beta&t=2vtVCD6N4Mhjgw07fduXVSX0CQYor0cpCKJdvXFh_v8")
+src(s0)
+.modulate(noise(2,0.2))
+.rotate( () => time%360 )
+.repeatX(1,7,9)
+
+  .out(o0)

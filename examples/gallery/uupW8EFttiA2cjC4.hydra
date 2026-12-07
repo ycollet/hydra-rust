@@ -1,0 +1,27 @@
+
+ s0.initImage("https://i.postimg.cc/Ls1RS2CV/IMG-20251218-150627.jpg")
+
+src(s0)
+  // micro vibración (no deforma el dibujo)
+  .modulate(
+    osc(6, 0.03, 0)
+      .rotate(0, 0.05),
+    0.02
+  )
+
+  // desplazamiento tipo trip
+  .scrollX(() => 0.01 * Math.sin(time * 0.7))
+  .scrollY(() => 0.01 * Math.sin(time * 0.6))
+
+  // leve respiración geométrica
+  .scale(() => 1 + 0.01 * Math.sin(time * 0.9))
+
+  // color trip pero controlado
+  .colorama(0.08)
+  .contrast(1.2)
+  .saturate(1.3)
+
+  .out()
+
+
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

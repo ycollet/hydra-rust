@@ -1,0 +1,5 @@
+voronoi(100,3,5)
+  .modulateRotate(osc(100 ,0.5,0).kaleid(50).scale(0.5),15,0)
+  .mult(osc(80,-0.1,8).kaleid(9))
+  .blend(shape(3,0.3,0.001))
+  .out(o0)

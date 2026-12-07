@@ -1,0 +1,10 @@
+// by montee
+
+noise(100, .1)
+  .scale(40)
+  .kaleid(2)
+  .color(.4, .8, 2)
+  .diff(osc(1, 1))
+  .colorama(.1)
+  .modulate(noise(50).rotate(1, () => (mouse.x - 500) / 1200))
+  .out()

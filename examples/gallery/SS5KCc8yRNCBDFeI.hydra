@@ -1,0 +1,48 @@
+// Initialize a new p5 instance It is only necessary to call this once
+p5 = new P5() // {width: window.innerWidth, height:window.innerHeight, mode: 'P2D'}
+
+aX = 0
+aY = 0
+deviceOrientation = { alpha: '', beta: '', gamma: '' }
+
+
+window.addEventListener("devicemotion", (event) => {
+  aX = event.acceleration.x
+  aY = event.acceleration.y
+});
+
+window.addEventListener("deviceorientation", (event) => {
+  deviceOrientation = event
+  console.log(`${event.alpha} : ${event.beta} : ${event.gamma}`);
+});
+
+for(var i = 0; i < 100; i++){
+  p5.fill(i*10, i%30, 255)
+  p5.rect(i*20, 200, 10,200)
+}
+
+// To live code animations, you can redefine the draw function of P5 as follows:
+// (a rectangle that follows the mouse)
+spacing = 40
+lineStart = 80
+leftMargin = 80
+p5.draw = () => {
+  p5.background('black');
+  p5.textSize(22);
+  //p5.fill('yellow');
+ // p5.text('rainbows', 6, 20);
+  p5.fill('cornflowerblue');
+  p5.text('alpha: '+ deviceOrientation.alpha, leftMargin, lineStart)
+  p5.text('beta: '+ deviceOrientation.beta, leftMargin,lineStart + spacing*1)
+  p5.text('gamma: '+ deviceOrientation.gamma, leftMargin, lineStart + spacing*2)
+  p5.fill('tomato');
+  p5.text('accelerationY: '+ aY, leftMargin, lineStart + spacing*3)
+  p5.fill('limegreen');
+  p5.text('accelerationX: '+aX, leftMargin, lineStart + spacing*4)
+}
+
+// To use P5 as an input to hydra, simply use the canvas as a source:
+s0.init({src: p5.canvas})
+
+// Then render the canvas
+src(s0).out()

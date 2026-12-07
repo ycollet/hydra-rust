@@ -1,0 +1,5 @@
+s0.initCam()
+s1.initImage("https://smarthistory.org/wp-content/uploads/2022/06/spiral-jetty-robert-smithson.jpg")
+osc(6 ,0.1,100).modulate(src(s0),1).rotate(0,-0.5).modulate(osc(25),0.01).modulate(src(s1),0.1).out()
+
+

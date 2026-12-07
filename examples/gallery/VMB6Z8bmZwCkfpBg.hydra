@@ -1,0 +1,68 @@
+await loadScript("https://unpkg.com/tone")
+
+
+const sources = [
+  "https://cdn.freesound.org/previews/873/873536_12880153-lq.mp3",
+  "https://cdn.freesound.org/previews/873/873531_12880153-lq.mp3",
+  "https://cdn.freesound.org/previews/873/873535_9034501-lq.mp3",
+  "https://cdn.freesound.org/previews/873/873230_8945166-lq.mp3"
+]
+
+
+
+const reverb = new Tone.Reverb({
+  decay: 8,          // long, watery tail
+  preDelay: 0.02,    // slight early reflection gap
+  wet: 0.55          // 0 = dry, 1 = fully wet
+}).toDestination()
+
+const chorus = new Tone.Chorus({
+  frequency: 2,    // slow LFO — gentle drift
+  delayTime: 2,      // base delay in ms
+  depth: 1.5,        // modulation depth
+  spread: 360,       // stereo width
+  wet: 0.8
+}).connect(reverb)
+chorus.start()       // Chorus LFO needs to be started manually
+
+// ============================================
+// LAYERS — per-layer timing personality
+// ============================================
+const layers = [
+  { rate: 0.66, offset: 0, loopStart: 0, loopEnd: 8, volume: 0  }, // slow water
+  { rate: 1, offset: 0, loopStart: 0, loopEnd: 8, volume: 2  }, // layer 2
+  { rate: 0.33, offset: 0, loopStart: 0, loopEnd: 8, volume: -2 }, // quieter
+  { rate: 0.17, offset: 0, loopStart: 0, loopEnd: 8, volume: 0  }  // layer 4
+]
+
+const players = sources.map((url, i) => {
+  const cfg = layers[i]
+  const player = new Tone.Player({
+    url,
+    loop: true,
+    loopStart: cfg.loopStart,
+    loopEnd: cfg.loopEnd,
+    playbackRate: cfg.rate,
+    volume: cfg.volume,
+    fadeIn: 0.5,
+    fadeOut: 0.5
+  }).connect(chorus)   // ← route into the FX bus instead of straight toDestination
+  return player
+})
+
+// ============================================
+// START — wait for buffers, then fire together
+// ============================================
+await Tone.loaded()
+players.forEach(p => p.start())
+
+// ============================================
+// VISUAL SYNTHESIS
+// ============================================
+osc(10, -0.1)
+  .blend(solid(0, 0, 1), 0.2)
+  .color(0.4, 0.8, 1)
+  .kaleid(999)
+  .modulate(noise(100), 0.01)
+  .modulate(o0)
+  .out()

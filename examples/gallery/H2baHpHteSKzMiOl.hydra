@@ -1,0 +1,24 @@
+noise(0.8,-1)
+	.colorama(2)
+	.rotate(0, -2)
+	.posterize(7)
+  .out(o0);
+
+
+noise(2,0.8)
+	.colorama(4)
+  	.out(o1);
+
+osc(2, 2, 5)
+  	.out(o2);
+
+src(o0)
+  .add(o1, 0.5)
+  .mult(o2, 0.5)
+  .colorama(0.2)
+	.colorama(0.2)
+	.pixelate( 256, 256 )
+
+  .out(o3);
+
+render(o3)

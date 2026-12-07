@@ -1,0 +1,9 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+voronoi(8, 0.3, 0.5)
+  .kaleid(6)
+  .color(0.2, 0.9, 1)
+  .modulate(osc(10, 0.1), 0.2)
+  .colorama(0.2)
+  .out()

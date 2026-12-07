@@ -1,0 +1,12 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// Inicializa la cámara web en la fuente s0
+s0.initCam();
+// src(s0).kaleid(4).out() // Dibuja la fuente s0 en la salida principal
+src(s0)
+	.modulate(noise(0.064), 0.01)
+	.colorama(1);
+src(s0)
+	.add(voronoi(0.3)
+		.scrollX(0.767), 0.109)
+	.repeat(24, () => Math.sin(time) * 2.5)
+	.out;

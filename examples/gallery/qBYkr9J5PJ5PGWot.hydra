@@ -1,0 +1,8 @@
+
+//ANA G//
+ s0 .initCam ()
+src(o0) 
+  .blend(s0, 0.007)
+.colorama()
+  .saturate(-2)
+  .out(o0)

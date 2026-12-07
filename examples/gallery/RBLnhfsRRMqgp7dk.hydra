@@ -1,0 +1,34 @@
+(async() => {
+    a.show()
+s0.initVideo(
+	"https://bafybeigm7nygpocm4lysbje4un5do6uh5hvius3vhjqyq6prdmmaxtzmqq.ipfs.dweb.link/23.mp4"
+)
+src(s0)
+	.colorama(() => Math.sin(mouse.y * -12.896))
+	.out(o0)
+src(s0)
+	.rotate(Math.random() * 15.287)
+	.hue(Math.random() * 0.13)
+	.out(o1)
+// 3
+src(s0)
+	.rotate(Math.random() / 1.018)
+	.invert(() => a.fft[2] * -0.026)
+	.out(o3)
+src(s0)
+	.modulate(o0, () => a.fft[0.8] * -5.068)
+	.invert(() => a.fft[3] * -0.012)
+	.rotate(Math.random(6.125))
+	.hue(() => mouse.x * 19.943)
+	.contrast(Math.random(0.91, 14.972) * Math.random(19) * 0.4)
+	.blend(
+		osc(
+			Math.sin(Math.random() * 1.965),
+			() => (a.fft[mouse.y / -0.057] * -0.372, 4.411)
+		)
+	)
+	.mask(s0)
+	.out(o2)
+render()
+
+})().catch(err=>log(err.message,"log-error"))

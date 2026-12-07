@@ -1,0 +1,16 @@
+(async() => {
+    // first attempt
+// hamptonio
+shape(()=>(Math.sin(time)*2 + 6),.7)
+  .modulate(o0,0.01)
+  .modulateScale(o0,0.2,1)
+  .color(()=>(Math.sin(time/10.0)/3.0 + 0.5), ()=>(Math.sin(time/8.0)/4.0 + 0.2),()=>(Math.sin(time/15.0)/2.0 + 0.5), ()=>(Math.sin(time)/10))
+  .rotate(()=>time/10.0)
+  .repeat(()=>(Math.sin(time/4.0 + Math.sin(time/11.0)/5.0)*2 + 6))
+  .rotate(()=>(time/1.5 + 2*Math.sin(time/5.0 + Math.sin(time/7.0) )))
+  .blend(o0,0.8)
+    .mult(noise(10),.1)
+  .add(osc(1,.1,2).rotate(()=>time/1.9),.1)
+  .out(o0)
+
+})().catch(err=>log(err.message,"log-error"))

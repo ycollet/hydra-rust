@@ -1,0 +1,22 @@
+
+ //by Andrei Slach
+
+//twitter: @HypnagogiaTV
+
+//instagram: @hypnagogic_states
+
+x = () => osc(10,0.1,.8).kaleid().repeat()
+
+
+x()
+.saturate(-1.1)
+.modulate(o0,0.02)
+.modulateScale(osc(1,0.3),0.8).rotate(0,0.01)
+.scrollX(2.1)
+.scale(()=> -0.7* Math.cos(time)*0.8)
+.diff(osc(1,-.2,-0.3))
+.modulateRotate(osc(1,0.1),0.1)
+.scale(()=> 0.1* Math.cos(time)*3.8)
+.rotate(-0.3,-0.0001)
+.modulate(osc(5,-0.2),0.1)
+.out(o0)

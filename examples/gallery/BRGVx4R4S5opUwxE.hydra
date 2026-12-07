@@ -1,0 +1,28 @@
+// by Rey
+// @hoynoestarey
+
+solid(1, 0,.3)
+  .add(osc(20,.2,5))
+.rotate (0,.1)
+.diff(o1)
+  .out(o0);
+
+osc(15,-2)
+.kaleid(10)
+.diff(o0)
+.out(o1)
+
+
+shape(50)
+.add(solid(0,.3,1))
+     .diff(osc(9,.1))
+          
+           .rotate(0,.3)
+     . pixelate (30,30)
+     .out(o2)
+     
+     render (o2)
+
+
+
+

@@ -1,0 +1,5 @@
+noise(60,0.8,1).color(0.9,0.8,0.2).saturate(2).contrast(0.8).rotate(10,0.9).kaleid(8).scale(0.5,2,4).
+repeat(4,4,0.6,0.2).rotate(10,0.5).kaleid(12).out()
+
+
+

@@ -1,0 +1,23 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Asdrúbal Gomez
+// modified by trsctr
+
+let c = 0.001
+update = () => {
+  c += 0.001
+  if (c > 300) {
+	c*= 0.0000001
+  }
+}
+voronoi(95985.1, 0.1, 7)
+	.rotate(1, -.1, -.1)
+	.mask(shape(4).modulate(voronoi(c)))
+	.colorama(()=>c)
+	.modulateScale(o0,4)
+	.modulateScale(o0, .1)
+	.blend(src(o0).brightness(-.1).shift(1,c,1).modulate(voronoi()))
+	.blend(src(o0).shift(-1,9,-c))
+	.blend(o0)
+	.sub(shape(5).scale(1.5, 2).color(c,0.1,c*2.).shift(c,.1,c).modulate(osc(5)).rotate(0,.3))
+	.blend(o0)
+	.out(o0);

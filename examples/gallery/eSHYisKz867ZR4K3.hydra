@@ -1,0 +1,31 @@
+// Initialize P5 canvas in variable p1
+// It is only necessary to call this once
+p1 = new P5() // {width: window.innerWidth, height:window.innerHeight, mode: 'P2D'}
+
+
+
+// To live code animations, you can redefine the draw function of P5 as follows:
+// (a rectangle that follows the mouse)
+p1.draw = () => {
+  p1.fill(p1.mouseX/5, p1.mouseY/5, 255, 100)
+  p1.rect(p1.mouseX, p1.mouseY, pl.mouseX, pl.mouseY)
+}
+
+
+
+// To use P5 as an input to hydra, simply use the canvas as a source:
+s0.init({src: p1.canvas})
+// By default, the P5 canvas is rendered on top of the hydra buffers. You can hide it by calling:
+//p1.hide()
+
+//p1.show() // show the canvas
+
+// using feedback
+
+//
+src(s0)
+  .hue(0.04)
+.diff(shape(4,.2,()=>mouse.x/10000))
+.diff(o0)
+.out()
+

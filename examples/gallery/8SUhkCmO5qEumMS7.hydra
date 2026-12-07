@@ -1,0 +1,28 @@
+s0.initScreen(0)
+solid().out()
+a.show(8)
+
+
+
+
+
+src(o0).layer(src(s0).luma(0.3, 0.00001)).scale([1.1, 1.2, 1.4, 1.6, 2].fast(0.5)).scrollX(0, -0.01).scrollY(0, 0.0001).add(src(s2)).colorama(0.1).out()
+
+src(o0).layer(src(s0).luma(0.0001, 0.1)).scale([1.1, 1.2, 1.4, 1.6, 2].fast(0.3)).scrollX(0, -0.1).scrollY(0, 0.01).add(src(s2)).colorama(() => (a.fft[1]*0.5)).out()
+
+src(o0).layer(src(s0).luma(0.0001, 0.1)).scale([1.1, 1.2, 1.4, 1.6, 2].fast(0.3)).scrollX(0, () => (a.fft[2]*0.0001)).scrollY(0, () => (a.fft[2]*0.001)).add(src(s2)).colorama(() => (a.fft[1]*0.5)).out()
+
+
+src(o0).layer(src(s0).luma(0.01, 0.00001)).add(src(s2)).hue(() => (a.fft[0]*2)).colorama().modulateScale(noise(0.4)).scale(() => (a.fft[0]*2)).rotate(() => (a.fft[3]*2)).colorama(() => (a.fft[1])).out()
+
+
+
+
+
+
+
+src(o0).layer(src(s0).luma(0.3, 0.00001)).scale([1.1, 1.2, 1.4, 1.6, 2].fast(0.3)).scrollX(0, -0.1).scrollY(0, 0.00001).add(src(s2)).colorama(0.1).out()
+
+src(o0).layer(src(s0).luma(0.0001, 0.00001)).modulateScale(noise(0.1)).scale(() => (a.fft[0]*2)).rotate(() => (a.fft[3]*2)).scrollX([0, 1,0.4, 0.6, 0.8].fast(0.7), 0.01).scrollY([0, 1,0.4, 0.6, 0.8].fast(0.3), 0.01).add(src(s2)).hue(() => (a.fft[1]*3)).colorama() .out()
+
+src(o0).layer(src(s0).luma(0.01, 0.00001)).add(src(s2)).hue(() => (a.fft[0]*2)).colorama().modulateScale(noise(0.1)).scale(() => (a.fft[0]*2)).rotate(() => (a.fft[3]*2)).scrollX([0, 1,0.4, 0.6, 0.8].fast(0.8), 0.1).scrollY([0, 1,0.4, 0.6, 0.8].fast(0.3), 0.1).colorama(() => (a.fft[1])).out()

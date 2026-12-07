@@ -1,0 +1,8 @@
+noise(10)
+  .modulateRotate(osc(400, 0.02))
+  .modulateScale(voronoi(100))
+  .rotate(1,0.2)
+  .posterize(100).luma(.5)
+  .modulateScale(osc(2, 0.5))
+  .blend(noise(1000), 0.2)
+  .out()

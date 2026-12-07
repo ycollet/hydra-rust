@@ -1,0 +1,29 @@
+//Geometric Dissolution
+//@Vak.ancy
+
+speed = .4
+s0.initCam()
+osc(24,.24,.5)
+.diff(osc(12,.3).modulateScale(o0))
+.mult(osc(22,.2,1.2))
+.sub(src(o0).scale(.7))
+.kaleid(1)
+.sub(src(o0).scale(.87))
+.mask(shape(2,.25).luma().rotate(0,.25))
+
+.add(src(o0).rotate(1.572))
+.sub(shape(3,[4,4,4,0].smooth(.6).fast(.5),0).rotate(0,.25).invert(),.1)
+.layer(o1,0)
+.out()
+
+shape(3,.2,.2).mask(shape(3,.4,.3))
+.mult(o0)
+.rotate(0,.2)
+.scroll(() => Math.sin(time)/100,()=> Math.cos(time)/4)
+.thresh()
+  .luma(.1)
+.scale(1.3)
+.mult(o0,[0,1].smooth())
+.out(o1)
+
+render(o0)

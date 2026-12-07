@@ -1,0 +1,18 @@
+visual1().out(o0)
+
+shape(5,0.5,0.1).repeat(19,19)
+  .mult(osc(10,1,2))
+  .rotate( ({time}) => time%360 )
+  .scrollX(1,-0.25)
+  .mult(shape(15,0.3,0.01)
+  .rotate( ({time}) => time%360 )
+  .scrollX(1,-0.25))
+  .out()
+
+voronoi(10,0.9,1.5)
+   .mult(noise(1000)).out()
+
+shape(5)
+  .rotate(1,-1,-2)
+  .colorama(0,0,255)
+  .modulate(voronoi(15,0.4,2.7),()=>a.fft[0]).out()

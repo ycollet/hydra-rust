@@ -1,0 +1,2 @@
+s0.initScreen();
+src(s0).rotate(10,0.3).mult(osc(2, 10, 0.2).rotate(3, -2, 0.02)).out(o0);

@@ -1,0 +1,4 @@
+// by Giulio Contessi
+// https://ojack.github.io
+
+osc(6, 0.1, 4).color(7,5, -1).rotate(9, 0.1).pixelate(2, 4).modulate(noise(2.5), () => 5 * Math.sin(0.8 * time)).out(o0)

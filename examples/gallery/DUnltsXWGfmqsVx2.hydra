@@ -1,0 +1,26 @@
+//Daniel Oropeza
+//www.ferdoropeza.wixsite.com/danieloropeza
+
+src(o0)
+osc(10,0.1,2)
+.luma(0.4,0.5)
+.rotate(1000,0.01)
+.pixelate(10)
+.scrollX(-0.01,0.01)
+.repeat(10)
+.scale(100)
+.scrollY(() => Match.sin(time),0.1)
+.modulate(
+  shape(3,0.5,0.1)
+    .blend(o0,2)
+  .rotate(100)
+  .repeat(1)
+.scrollX([10,-100],0.1))
+.modulate(
+  shape(3,0.5,0.1)
+  .blend(o0,2)
+  .rotate(100)
+  .repeat(10)
+.scrollY(10,0.1)
+.scale([-2.5]))
+.out(o0)

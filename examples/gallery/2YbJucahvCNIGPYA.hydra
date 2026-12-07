@@ -1,0 +1,38 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Mahalia H-R
+// IG: mm_hr_
+// The 'mx' variable is the mouse x position (0 to 1)
+// The 'my' variable is the mouse y position (0 to 1)
+shape(() => Math.sin(time) + 1 * 3, .5, .01)
+	.repeat(() => 5.891 + mx * 15.42, () => 3.718 + my * 10, () => a.fft[0] * 3.313, () => a.fft[1] * 2)
+	.scrollY(() => 0.236 + mx * 7.379, 0.039)
+	.scrollX(() => 0.06 + my * 1.5, 0.1)
+	.layer(src(o1)
+		.mask(o0)
+		.luma(0.0037, 0.00051)
+		.invert(0.12))
+	.modulate(o1, .02)
+	.out(o0);
+// 🌀 Mouse Morphing on Repeat and Scroll
+// We use mx and my to control the repetition count and scroll offset
+// Repeat X: Base (5) + mouseX scaled (mx * 10)
+// Repeat Y: Base (3) + mouseY scaled (my * 10)
+// Scroll Y: Base (.5) + mouseX scaled (mx * 1.5)
+// ScrollY controlled by mouseX
+// Scroll X: Base (.1) + mouseY scaled (my * 1.5)
+// ScrollX controlled by mouseY
+noise(50000, 1000.386, 9)
+	.blend(o1)
+	.diff(o2).blend(o0)
+	.out(o2);
+render(o1);
+osc(50.617, 71.692, 1.187)
+	.color(1.051, 0, 0.075)
+	.modulate(osc(18.944)
+		.rotate(() => 0.556 + mouse.x * 3.816, 0.202))
+	.rotate(() => 10 + mouse.y * 0.304, 2)
+	.out(o1);
+// 🎨 Mouse affects Modulation and Rotation Speed
+// Rotation speed controlled by mouseX
+// Rotation speed controlled by mouseY
+render(o2);

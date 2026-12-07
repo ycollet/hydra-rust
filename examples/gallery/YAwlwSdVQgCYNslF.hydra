@@ -1,0 +1,17 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+
+osc(4, 0.1, 0.8).color(122/255, 23/255, 221/255).rotate(0.30, 0.1).pixelate(2, 20).modulate(noise(2.5), () => 1.5 * Math.sin(0.08 * time)).out(o1)
+
+// bleu-violet #442CC0 (renforce le violet)
+osc(4, 0.1, 0.8).color(68/255, 44/255, 192/255).rotate(0.30, 0.1).pixelate(2, 20).modulate(noise(2.5), () => 1.5 * Math.sin(0.08 * time)).out(o3)
+
+// rouge #DF1042 (juste un accent discret)
+osc(4, 0.1, 0.8).color(223/255, 16/255, 66/255).rotate(0.30, 0.1).pixelate(2, 20).modulate(noise(2.5), () => 1.5 * Math.sin(0.08 * time + 1)).out(o2)
+
+solid(0, 0, 0)
+  .add(o1)
+  .add(o3, 0.7)
+  .add(o2, 0.15)
+  .out(o0)

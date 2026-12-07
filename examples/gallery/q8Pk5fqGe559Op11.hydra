@@ -1,0 +1,66 @@
+//helper functions for parametrizing
+function rn(x=1) {return Math.random()*x;}// gives a random number between 0 and 1
+function btw(x, y) {return rn() * (y - x) + x;}; // gives a random number between x and y
+function intgr(x, y) {x = Math.ceil(x);y = Math.floor(y);return Math.floor(rn() * (y - x + 1)) + x;}; // gives a randon integer between x and y
+function bi(x=.5) {return rn()>x?1:-1}; // gives 1 or -1, to change the polarity of a parameter
+function dbl(x=.5) {return rn()>x?1:2}; // gives 1 or 2, to duplicate a value
+function hlf(x=.5) {return rn()>x?1:.5}; // gives 1 or .5, to half a value
+function bl(x=.5) {return rn()>x?1:0}; // gives 1 or 0, to negate a value
+
+//half resolution or lower, for crunchy pixel fun
+setResolution(width/3,height/3)
+
+//set A and B for keeping the square ratio always
+//use A as .scale(1,A) and B as .pixelate(16/B,16)
+//for some reason u cant use A always, if it glitches use B
+A = ()=>height/width
+B = height/width
+
+// first set a 'empty' shape
+shape(shpini=intgr(3,7),.2,shpsmooth=btw(.025,.1)).mult(shape(shpini,btw(.175,.19),shpsmooth).invert()).scale(1,A)
+//then make it move around the canvas with scroll 3rd and 4th arg
+.scroll(0,0,(.5+rn(.5))*.2*bi(),(.5+rn(.5))*.2*bi())
+//some modulation to make it less lineal, less predictable(?
+//here im using a little trick to get different noises from the same one or something like that
+//u have a noise(1) and it will always be the same, but u can do noise(4).scale(4,1,1,rn(),rn()) and u gill get different 'seeds' of the same noise
+//useful when wanting a lot of noises/voronois of the same frequency and speed but different
+.modulateScrollY(osc(2*4,.25*.1).scale(4,A,1,rn(),rn()).brightness(-.5).modulate(noise(3*4,.5,.2).scale(4,A,1,rn(),rn())))
+//color settings
+//multiplying an oscilator to the shape will leak its colors to it, randomize a litle the oscilators for fun
+.mult(solid()
+.add(osc(osc1freq=btw(1.5,3),osc1vel=btw(.0875,.175),2).rotate(rn(1)*bi()).color(0,0,1))
+.add(osc(osc1freq,osc1vel,2).rotate(rn(1)*bi()).color(0,1,0))
+.add(osc(osc1freq,osc1vel,2).rotate(rn(1)*bi()).color(1,0,0))
+)
+//modulation to the shape
+//post color, modulate the shape to make it less predictable, more alive(?
+//randomize stuff for fun
+.modulate(noise(1.3*4,.1,1).scale(4,A,1,rn(),rn()),1*hlf()*hlf())
+.modulateRotate(noise(1.4*4,.1,1).scale(4,A,1,rn(),rn()),.1)
+.modulateScrollX(noise(2*4,-.1,1).scale(4,A,1,rn(),rn()),.03)
+.out(o1)
+
+
+//feedback chain
+//heres the most fun
+//first call the shape from src(o1), then add it .add(o0), to start feeding itself back
+//then scroll a 'little' inside .add(o0), parametrize
+src(o1)
+.add(src(o0).scroll(scrlx=.002*bi()*bl(.1)*(rn(.5)+1)*B,scrly=.002*bi()*bl(.1)*(rn(.5)+1)),0.999)
+//modulation inside the feedback, with feedback
+//change a litle the feedback inside the modulation for more fun, with .hue(), .saturate(), .color(), etc.
+.modulateHue(src(o0)
+.scroll(bl()/width,bl()/height)
+.pixelate(width/2,height/2)
+.saturate(btw(1.5,2.5))
+.hue(-btw(.01,.025))
+,modhuearr=bi()*2.5)
+.out()
+
+
+//any questions @lilcode_ or @hypereikon on tw-ig
+//angel fire
+//colab with aster1ai from a pattern from 2019
+//published as an NFT on FXHash
+//code by sebi, agosto 2022
+//have fun <3

@@ -1,0 +1,23 @@
+// Reset
+hush()
+
+// Start camera to s0 and route to o0
+s0.initCam()
+src(s0).out(o0)
+
+// Main chain
+src(s0)
+  .saturate(0)               // Grayscale
+  .brightness(0.1)           // Slightly brighter
+  .contrast(3)               // Higher contrast
+  .mask(
+    shape(99, 0.35)          // Circle-like shape (99 sides)
+      .scrollX(() => -mouse.x / width - 0.7)   // Move with mouse
+      .scrollY(() => -mouse.y / height - 0.5)
+  )
+  .diff(
+    // Subtle drifting copy of the output buffer
+    src(o0).scroll(() => Math.sin(time) * 0.001, 0.001)
+  )
+  .luma(0.5, 0.1)            // Keep bright areas
+  .out(o0)

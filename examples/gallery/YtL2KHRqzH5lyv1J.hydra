@@ -1,0 +1,16 @@
+
+
+shape(200,[0.0001,0.5].smooth(1))
+.add(src(s0),2)
+.color([(1,0,0),(0,1,0),(0,0,1)].smooth(1))
+
+  .diff(src(o0).scrollX(0.01,0.01).rotate(0.02).modulate(osc(),0.01).scrollY(()=>Math.sin(time)*0.01))
+  . colorama(0.001)
+  .luma()
+
+  .out()
+fps=20
+speed= 0.5
+
+s0.initCam()
+

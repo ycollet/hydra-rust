@@ -1,0 +1,10 @@
+
+//Eph3mme textures in eclipse tonal
+osc(15, 0.01, 0.1).mult(osc(1, -0.9).modulate(osc(1).rotate(3,1), 90))
+.color(2,1.4,5)
+.saturate(0.4)
+.modulate(noise(() => a.fft[0]*10))
+.luma(1,0.1, (6, ()=> 1 + a.fft[3]))
+.scale(0.9, ()=> 0.2 + a.fft[2])
+.diff(o0)// o0
+.out(o0)// o1

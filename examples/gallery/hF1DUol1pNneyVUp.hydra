@@ -1,0 +1,10 @@
+s0.initImage("https://sun9-east.userapi.com/sun9-31/s/v1/ig2/Jrz4inS7OpwZ6kdlG3aytkXHvb8Z8iCHZ9I5enaW5_lbcO1aFnxRV-ZNRXUIjnUGILcGw56n-_OmkXhEgDS-3ONK.jpg?size=1080x1080&quality=96&type=album");
+s1.initImage("https://sun9-west.userapi.com/sun9-46/s/v1/ig2/Vw96YBONmE43BB6MJOQTIdjX7mzAE6nIEuXQnnwMbd9Q4qs-9ernApJ6YXguWLGZmAwxMEfFlXIAdGDJ6f-BmI32.jpg?size=273x260&quality=96&type=album")
+src(s0)
+  .modulateRepeat(s0, 5, 4.169, () => Math.sin(time * 1), () => Math.sin(time * 1))
+  .thresh(() => (mouse.x / width) + (mouse.y / height))
+  .blend(noise(() => 20))
+  .blend(src(s0)
+    .hue(() => Math.sin(time)))
+  .diff(src(s1).modulateRepeatY(src(s1, 2,0)))
+  .out();

@@ -1,0 +1,11 @@
+//shape(4,04)
+osc(2,01,4)
+noise(2,1)
+//.invert()
+s0.initVideo("https://media3.giphy.com/media/lfw26aouRwmzKG43n6/giphy360p.mp4?cid=ecf05e47d1acv0aqyhm0wd28tqlqt7xkzrlina3kx1csdmfa&rid=giphy360p.mp4&ct=v&cc=en")
+             
+src(s0)
+.saturate(1)
+.repeat(4)
+.out()
+

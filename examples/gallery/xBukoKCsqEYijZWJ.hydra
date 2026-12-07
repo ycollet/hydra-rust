@@ -1,0 +1,80 @@
+(async() => {
+    
+A = ()=> window.innerHeight/window.innerWidth
+
+x = ()=> ((-mouse.x/innerWidth)+.5 )/100
+y = ()=> ((-mouse.y/innerHeight)+.5 )/100
+xx = ()=> ((-mouse.x/innerWidth)+.5 )/20
+yy = ()=> ((-mouse.y/innerHeight)+.5 )/20
+
+
+p1 = new P5({mode: 'WEBGL'}) 
+s0.init({src: p1.canvas}) 
+mymodel = p1.loadModel('https://cdn.glitch.me/fd55b150-3668-41d0-9622-d8b353506d69%2FBLADEREN.obj', true);
+p1.hide()
+p1.draw = () => {
+   p1.push()
+  p1.background(0, 0, 0, 0) 
+  p1.rotateX(time /5);
+  p1.rotateY(time /5);
+    p1.scale(5);
+p1.model(mymodel);
+  p1.pop()
+   p1.orbitControl(1,1,0)
+}
+
+
+// orange shape
+shape([3,5,7,11].fast(.5).smooth(.1),1)
+  .thresh().color(.95,.25,.1)
+.sub(src(o1).scale(.95))
+.blend(o1)
+.out(o1)
+
+
+// noise shape
+noise(10,0).scrollY(0,.0125)
+.modulateScale(gradient(),20).invert().thresh(1.1).thresh().luma()
+.mult(gradient().colorama(7.5).thresh().color(.5,.125,.1))
+// .mult(shape(4,1.5))
+//   .scale(1,A,1)
+.out(o2)
+      
+
+
+//orange shape stack
+src(o1).scale(.25).luma(.5,-.1).color(5,2,0)
+.mult(shape(4,.49).invert())
+.scale(.901)
+.mult(shape(4,.9))
+// .blend(src(o3).scale(.9),.5)
+.luma().scale(1,A,1)
+.scroll(x,y)
+.out(o3)
+
+//composite
+
+
+noise(200).scale(1,A,1).luma(.9).thresh().color(1,.25,0)
+.layer(src(o2).scale(.95).mult(shape(4,.945)))
+.layer(src(o3).scale(.96))
+.layer(src(s0).scroll(xx,yy))
+
+//loep
+// .layer(shape(300,.25,.25).luma(1.025).scroll(.25,.25).rotate(0,.1).mult(shape(4,1)).scale(1,A,1))
+.modulateScale(shape(300,.25).scroll(.25,.25).rotate(0,.1).mult(shape(4,1)).scale(1,A,1))
+// .modulatePixelate(src(o0),window.innerWidth,10)
+
+
+.out()
+
+
+
+//hush()
+
+
+
+
+
+
+})().catch(err=>log(err.message,"log-error"))

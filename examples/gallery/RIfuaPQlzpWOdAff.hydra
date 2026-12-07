@@ -1,0 +1,23 @@
+
+
+var myImage = document.createElement("img");
+myImage.crossOrigin = "Anonymous";
+myImage.src =
+  "https://66.media.tumblr.com/6caf6e9ca28a0d0690320461f2c74c75/tumblr_mvfnupxiYO1sq8elfo1_500.jpg";
+
+s0.init({ src: myImage, dynamic: false });
+
+src(s0)
+.scale(1,1,3)
+.scrollY(1.1,0)
+.add(osc(20,0.6,3.33).rotate(89.55,0).color(1,0,1))
+.blend(osc(40,0.6,0).rotate(89.55,0).color(1,1,0).scrollY(0,-0.5).saturate())
+
+  .brightness(-0.3)
+
+  .contrast(2)
+  .out()
+
+
+
+

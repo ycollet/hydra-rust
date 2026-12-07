@@ -1,0 +1,26 @@
+// Cara de Glitch
+// instagram.com/patopagliari
+
+// based on:
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Hydra Glitchy Slit Scan
+// Flor de Fuego
+// https://flordefuego.github.io/
+
+s0.initCam();
+src(s0)
+	.saturate(3.776)
+	.contrast(0.75)
+	.layer(src(o0)
+		.mask(shape(4, 3)
+            .scale(0.12, 1.7)
+			.scrollX(-0.022))
+		.scrollX(-0.01))
+	.modulate(o0, 0.004)
+	.layer(src(o0)
+		.mask(shape(5, 1)
+            .scale(0.1, 1)
+			.scrollX(0.022))
+		.scrollX(1))
+	.modulate(o0, 0.01)
+	.out(o0);

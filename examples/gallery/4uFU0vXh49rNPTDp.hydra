@@ -1,0 +1,29 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// @_ojack_
+voronoi(15, 0.01, 1.1)
+  	.kaleid(5)
+	.color(1, () => cos(time), () => sin(time))
+	.rotate(0, -0.1)
+	.modulateHue(src(o0).scale(1.5),9)
+  .layer( osc(0.1, .1, 1.1).mask(osc(0.1,0.3,0.5))  )
+  .scroll(.3,.06)
+  .layer( osc(16, 0.01, 1.1).mask(noise(4,0.3))  )
+	.scale(1.5)
+  .repeat(3.118, 3.0, 0.0, 0.0)
+	.kaleid(5)
+	.out(o0);
+noise(5, 0.1)  
+	.modulateKaleid(shape(4.698, 0.1), 2).layer(  osc(6, 0.1,1.5).mask(osc(0.3,0.3,0.3))  )
+  .rotate(0.667, -0.2)
+	.scale(1.01)
+	.kaleid(10)
+	.rotate(0, 0.1)
+.color(0.83, 0.5, 1)
+	.out(o1);
+src(o1)  
+  .scroll(2,2)
+  .layer( osc(0.1, .1, 1.1).mask(shape(8,0.3,0.2))  )  
+	.blend(o0, 0.5)
+	.out(o2);
+render(o2);

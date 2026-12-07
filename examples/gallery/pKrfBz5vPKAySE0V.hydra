@@ -1,0 +1,2 @@
+s0.initImage("https://sig.catastrobogota.gov.co/arcgis/rest/directories/arcgisoutput/aplicaciones/pm_imprimir_GPServer/_ags_9f0dc4ca-e28f-11ec-817e-000d3a100512.jpg")
+osc(200,0.1, ({time}) => Math.sin(time/20) * 2  ).modulate(src(s0),2).out(o0) 

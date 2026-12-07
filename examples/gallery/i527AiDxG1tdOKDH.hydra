@@ -1,0 +1,18 @@
+
+
+
+
+
+
+
+
+
+
+osc(10, 0.1, 10)
+	.colorama(0.1)
+	.repeat(3, 3)
+.rotate(1,0.2)
+	.saturate(1)
+	.pixelate(50, 50)
+	.out(o0)
+render(o0)

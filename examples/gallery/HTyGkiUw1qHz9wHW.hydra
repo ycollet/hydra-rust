@@ -1,0 +1,18 @@
+
+ 
+// bumpy »»» @zaneschaffer
+
+s0.initStream("zane")
+pb.setName("dev")
+
+speed = 0.2;
+osc(2000)
+.add(shape(4).scale(1,0.5,1))
+.mult(shape(4))
+.modulate(s0)
+.mask(shape(4).scale(2))
+.out(o0)
+
+
+
+render(o0)

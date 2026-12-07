@@ -1,0 +1,27 @@
+// Setup for rhythmic sound
+src(s0)
+	.sin(0.5, 0.032)
+	.kaleid(2)
+	.color(0.953, 0.1, 0.3)
+	.rotate(0.05, 0.05)
+	.out(o0)
+	.speed(0.3);
+// Low frequency sine wave
+// Kaleidoscope effect
+// Dark colors (R, G, B)
+// Slow rotation
+// Slow down the rhythm to increase duration
+// Additional rhythmic effects with longer duration
+osc(6, 0.1)
+	.rotate(0.1)
+	.color(0.2, 0.1, 0.5)
+	.modulate(o0)
+	.out(o1)
+	.speed(0.3);
+// Generate rhythm using sine wave
+// Small rotation
+// Dark colors
+// Combine effects
+// Slow down the rhythm to increase duration
+// Combine both with longer duration
+render(o0, o1);

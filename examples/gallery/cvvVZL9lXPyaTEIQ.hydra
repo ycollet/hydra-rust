@@ -1,0 +1,2 @@
+//@h1r010sh1
+osc([15,60].smooth(1/5).fast(1/60),1/8,[0,300].smooth().fast(1/30)).kaleid().diff(src(o0).scroll([0,1/2].reverse().smooth(1/64),[0,1/2].smooth(1/64))).out()

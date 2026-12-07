@@ -1,0 +1,14 @@
+// gradient sequence at speeds of 1, 2 & 4
+gradient([1,4]).out(o0)
+// default
+
+//s0.initCam()
+//src(s0).out(o1)
+//src(o0).diff(o1).pixelate(500,500).
+//color(()=>a.fft[0]*2,()=>a.fft[0]/2,3).
+//contrast( () => Math.sin(time) * 100 ).scrollX(0, () => Math.sin(time*0.05)*0.05 ).
+//repeat(3.0, 3.0, 0.0, 0.0).
+//shift(0.8,0.8,0.9).
+//out(o2)
+
+render(o2)

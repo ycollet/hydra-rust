@@ -1,0 +1,73 @@
+// "rotting nest"
+// By Delphine Brantschen
+// https://www.instagram.com/dd3lf/
+s0.initVideo("https://raw.githubusercontent.com/delphinehobby/rottingnest/main/chambre1alpha.webm");
+src(s0)
+	.out();
+// === Mouvement dynamique inspiré du 1er code ===
+noise(1, 0.1)
+	.rotate(0, 0)
+	.scrollX(() => Math.sin(time * 0) * 0.1)
+	.scrollY(() => Math.cos(time * 0) * 0.1)
+	.color(0.5, 0.6, 1.2)
+	.saturate(0)
+	.out(o1);
+// noir et blanc
+// === Gradient psyché ===
+gradient(6.159)
+	.add(noise(), () => Math.cos(time))
+	.mult(shape(360), 0.8)
+	.repeat(10, 5)
+	.mult(shape(360)
+		.scale(() => Math.sin(time)), 0.8)
+	.rotate(0, 0.2)
+	.diff(src(o0)
+		.rotate(0, -0.2), 0.2)
+	.saturate(0)
+	.out();
+// .modulateRotate(src(o0).rotate(0, -0.52), 0.2)
+// noir et blanc
+// === Voronoi glitch en mode "exclusion négatif" ===
+vor = voronoi(100, 0.3)
+	.modulateScale(osc(9)
+		.rotate(Math.sin(time)), 0.3)
+	.modulateScale(noise(1.5, 0.1)
+		.modulateScale(osc(1)
+			.rotate(() => Math.sin(time / 2))), 0.6)
+	.modulate(o1, 0.01)
+	.thresh(30)
+	.modulateRotate(osc(6), 10)
+	.thresh(5)
+	.diff(src(o0)
+		.scale(0.1))
+	.modulateScale(osc(2)
+		.modulateRotate(o0, 0.74))
+	.invert()
+	.saturate(0)
+	.blend(o0, -1)
+	.modulate(osc(0.2, 0, 10), 5);
+// inversion = "négatif"
+// noir et blanc
+// blend en mode soustractif / exclusion-like
+// === Vidéo avec bruit + modulations ===
+// noir et blanc
+src(s0)
+	.add(noise(500), () => Math.cos(time))
+	.saturate(0);
+// noir et blanc
+moved = src(s0)
+	.modulateScrollX(vor, 0.1)
+	.modulateScrollY(vor, 0.1)
+	.modulate(o1, 3)
+	.scale(1.5)
+	.invert(10)
+	.add(noise(), () => Math.cos(time))
+	.saturate(0);
+s0.speed = 0.2;
+// === Sortie finale pixelisée ===
+src(s0)
+	.modulatePixelate(vor, 300, 300)
+	.modulate(vor, 0.05)
+	.saturate(0)
+	.out(o0);
+// noir et blanc global

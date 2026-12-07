@@ -1,0 +1,2 @@
+osc(3.501, 0.304, ([time]) => 3.766 * math.abs(math.sin(0.446 * time))).diff(shape(2.261, ([time]) => 0.203 * Math.abs(Math.sin(0.023 * time))).diff(shape(1.302, ([time]) => 0.332 * Math.sin(0.649 * time)))).out(o0);
+speed = 3.047;

@@ -1,0 +1,4 @@
+shape(1380,0.1,1).repeat(12,2,3,4).out(o0)
+osc([1,3,5,9,1000].fast(2.5)).out(o0)
+osc(32).layer(osc(17).rotate(1.3).luma()).out(o0)
+solid(1.5,1.2,10.3,1.4).layer(shape(4.2).color(0.1,1.4,0.2,({time})=>Math.sin(time*1.2))).out()

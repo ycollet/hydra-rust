@@ -1,0 +1,26 @@
+
+// Vitaly Pavlenko
+
+noise(4,1).thresh(0.2).pixelate(40,40).out(o1)
+
+osc(40,0.01,() => 7.5 + Math.sin(time)*0.5)
+  .modulateScale(noise(10,0.1).pixelate().modulateKaleid(noise(0.1,0.03)))
+  .brightness(0.1)
+  .posterize(2)
+  .kaleid(() => 2 + Math.sin(time/10))
+  .color(() => Math.sin(time),() => Math.sin(time + 2 * Math.PI/3), () => Math.sin(time + 4 * Math.PI / 3))
+    .contrast(2)
+  .mult(o1)
+  .add(
+  	osc(10,0.01,2.3)
+    .mult(osc(15,0.02,3.4).rotate(Math.PI/3))
+      .mult(osc(20,0.05,5.6).rotate(3*Math.PI/4))
+  		.colorama()
+  		.scale(5)
+  		.color(() => Math.sin(time + 2 * Math.PI/3), () => Math.sin(time + 4 * Math.PI / 3),() => Math.sin(time))
+  		.modulate(voronoi(30,0.1))
+  		.modulateHue(gradient()).mult(src(o1).invert()))
+  .brightness(0.2)
+  .out(o0)
+
+speed = 0.3

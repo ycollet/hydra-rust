@@ -1,0 +1,11 @@
+
+//Daniel Oropeza
+//ferdoropeza
+
+s0.initCam()
+src(s0)
+osc(20, 0.1, 0.4)
+  .color(1, 0.9, -0.5)
+  .modulatePixelate(s0,1,2)
+  .diff(o0,0.1).modulateScale(noise(0.1),[0.5,1.5].smooth())
+  .out(o0)

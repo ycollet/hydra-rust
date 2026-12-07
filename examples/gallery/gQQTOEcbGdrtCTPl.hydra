@@ -1,0 +1,2 @@
+//@h1r010sh1
+osc([10,20].smooth().fast(1/10),1/8,300).diff(src(o0).rotate(Math.PI/2)).diff(gradient(1)).out()

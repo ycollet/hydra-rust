@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc( ({time}) => Math.sin(time/1000) * 100, 0.05, 5000)
+  .blend(noise(10, 0.1))
+  .add(shape(4, 0.1).mult(osc(1,1,5)).repeat(10, 10).rotate( ({time}) => Math.sin(time/2500) * 100).luma(0.001, 2))
+  .posterize()
+  .colorama(({time}) => Math.sin(time/100000) * 100)
+  .out(o1)
+render(o1)

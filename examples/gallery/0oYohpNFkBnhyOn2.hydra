@@ -1,0 +1,12 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(15, 0.1, 2).rotate(0).pixelate(20, 30).out()
+
+s0.initImage("https://superprix.vteximg.com.br/arquivos/ids/178639/Tomate-1-unidade-aprox-250g.png?v=636868090295370000")
+src(s0).pixelate( ({time})=>Math.sin(time/4)*400 ).colorama( ({time}) => Math.sin(time) * 2 ).diff(shape(3,1.1,0.01)
+        .scale(({time})=>Math.sin(time)*0.05 + 0.9)
+        .kaleid(5)
+        .rotate(({time})=>time%360)
+		.pixelate( ({time})=>Math.sin(time/5)*400 )).out(o0).out()

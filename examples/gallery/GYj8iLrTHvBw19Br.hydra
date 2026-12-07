@@ -1,0 +1,27 @@
+//Created By Yung Jul 30/06/25
+ s0.initCam()
+a.show()
+a.setBins(6)
+a.setSmooth(0.8)
+
+src(s0)
+  .scrollX(() => a.fft[1] * 0.1 + 0.002)
+  .scrollY(() => a.fft[2] * 0.1 + 0.002)
+  .modulate(noise(3, 0.2), () => a.fft[4] * 0.6)
+  .modulateScale(osc(() => a.fft[2] * 10 + 1), 0.2)
+  .kaleid(() => 3 + a.fft[3] * 10) 
+  .rotate(() => a.fft[1] * 0.1)
+  .colorama(() => a.fft[0] * 0.8)
+  .posterize(() => 6 + a.fft[2] * 4)
+  .contrast(() => 1 + a.fft[0] * 2)
+  .saturate(() => 1 + a.fft[1] * 1.5)
+  .blend(
+    shape(3, 0.5, 0.1)
+      .scrollX(() => Math.sin(time * 2) * 0.3)
+      .scrollY(() => Math.cos(time * 2) * 0.3)
+      .color(1, 0, 0)
+      .invert()
+      .luma(0.5),
+    0.15
+  )
+  .out()

@@ -1,0 +1,13 @@
+//@dnlsmm
+
+
+A = window.innerHeight/window.innerWidth
+
+shape(300,.5)
+ .mult(osc(.5,2,2).color(2.5,.5,2.5)
+      .diff(noise(2,.2))) 
+.diff(src(o0).scrollX(2,.05),.1)
+.modulate(src(o0).scrollX(.5,.1).scale(1.5).modulate(noise(2,.2)))
+.scale(1,A,1)
+.scrollY(-.2)
+  .out()

@@ -1,0 +1,13 @@
+
+osc(20, 0.01, 1.1)
+    .kaleid(5)
+    .color(2.83, 0.91, 0.39)
+    .rotate(0, 0.1)
+    .modulate(o0, () => mouse.x * 0.0003)
+    .scale(1.01)
+    .modulate(noise(3), 0.3)
+    .blend(osc(10).rotate(0, 0.5).thresh(0.5))
+    .mask(shape(4).scrollY(-0.1, 0.1))
+    .modulateScale(solid(1, 1, 1), () => Math.sin(time) * 0.2 + 1)
+    .blend(o0, 0.7)
+    .out();

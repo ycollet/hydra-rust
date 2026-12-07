@@ -1,0 +1,19 @@
+//Rect perspective
+//@HirotoshiUchida
+shape(4,2).color(1,0,1).hue(0.1)
+  .diff(osc(100, 2 / 8).thresh())
+  .diff(
+    shape(3,1).color(-1,0,-1).hue().modulateScale(gradient().g(-2).repeat(2,1)
+  .add(osc(100, 2 / 8).thresh(0.25))))
+  .modulateScale(osc(1 / 5, 0, 1).scale(1 / 10))
+  .modulateScale(osc(1 / 8, 0).scale(1 / 8))
+  .scale(0.8)
+  .rotate(1.57)
+  .scale(
+    [1 / 3, 9 / 10]
+      .reverse(4 / 8)
+      .smooth(5 / 6)
+      .fast(7 / 8)
+  )
+.modulateScale(gradient().g(-9,3))
+  .out();

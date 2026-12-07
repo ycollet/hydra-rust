@@ -1,0 +1,5 @@
+let strudel = await import('https://cdn.skypack.dev/@strudel.cycles/core'); 
+let {mini} = await import('https://cdn.skypack.dev/@strudel.cycles/mini');
+strudel.Pattern.prototype['value'] = function () {return this.query(new strudel.State(new strudel.TimeSpan(window.time,window.time)))[0].value};
+
+shape(() => mini('3 [6 0] [3 5 8]').slow(2).value()).out(o0)

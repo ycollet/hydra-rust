@@ -1,0 +1,17 @@
+a.setSmooth(.9)
+src(o0)
+	.scale(1.01)
+	.blend(osc(30, .2)
+		.color(1.1, .4, 9), .01)
+	.blend(
+  		shape([3, 8].smooth(), () => a.fft[1] + .2, 1e-6)
+		.mult(osc(10, .1, 2)
+			.color(1.1, .4, 9)
+			.luma(-.4)
+			.kaleid(40)
+		)
+		//.repeat()
+		, .017)
+	.out(o0)
+
+speed = .5

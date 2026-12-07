@@ -1,0 +1,6 @@
+s0.initImage("https://i.imgur.com/X9MF9gK.jpg")
+
+src(s0).
+modulate(voronoi(10000,11,1)).
+modulate(src(s0).diff(osc(0,0.1))).
+out()

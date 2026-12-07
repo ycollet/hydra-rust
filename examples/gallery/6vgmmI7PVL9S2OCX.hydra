@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//trying to get closer
+//by Ritchse
+//instagram.com/ritchse
+ 
+voronoi(4,25,10).add(noise(10,100)).add(osc(20,79,1.2)).add(osc(8,7,6)).out()

@@ -1,0 +1,16 @@
+osc()
+	.kaleid()
+	.out(o1);
+src(o0)
+	.thresh(1.319, 1.38)
+	.diff(o1, o0)
+	.rotate(0.452, 0.051)
+	.kaleid(0.075)
+	.diff(o0)
+	.modulateRotate(o0)
+	.modulateHue(o1)
+	.color(0.042, 0.021, 0.009)
+	.invert(0.759, 0.065)
+	.contrast(0.42)
+	.colorama(0.731)
+	.out(o0);

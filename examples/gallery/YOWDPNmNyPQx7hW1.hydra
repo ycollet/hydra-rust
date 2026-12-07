@@ -1,0 +1,9 @@
+
+ // All-Seeing Eye
+
+osc(60, 0.1, 0.5)
+  .hue(() => 1 * Math.cos(time/4))
+  .pixelate(() => 90 + 70 * Math.sin(time/3),1)
+  .blend(o0, 0.25)
+  .kaleid(4)
+  .out(o0)

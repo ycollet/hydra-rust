@@ -1,0 +1,10 @@
+// looking into the sun, from the sea
+// yaoguaai
+
+osc(10, 0.01, 1.4)
+.rotate(0, 0.7)
+.mask(shape(10,0.4,1))
+  .modulateRotate(shape(5,0.1,1))
+.modulateRotate(shape(5,0.1,0.9))
+  .add(shape(5,0.2,1).color(0.3,1,1,0.5))
+  .out(o0)

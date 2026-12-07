@@ -1,0 +1,9 @@
+// corrupted screensaver
+// by Ritchse
+// instagram.com/ritchse
+osc(80,-.01,0).thresh()
+.diff( osc(100,.01,1).rotate( ()=>time/5 ) )
+.diff( osc(100,.01,20).rotate( ()=>time/-5 ) )
+.saturate(3.5)
+.out()
+

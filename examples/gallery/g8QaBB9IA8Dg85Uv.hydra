@@ -1,0 +1,20 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc (30,0.2)
+  .mult (osc(40, 0.1)
+  . rotate (50))
+  .add(noise(2))
+  .color(1,0.4,0)
+  .out (o0)
+
+osc(20,0.5)
+  .blend(osc(5,0,0.3,5))
+  .modulateKaleid(osc(0.5,2))
+  .modulatePixelate(noise(0.5,0.5),100)
+  .color(0.7,0.42,0.30)
+  .out(o1)
+
+solid(0.37,0.15,0.07).layer(osc(20,0).thresh(0.5).luma().modulate(osc(2,1).rotate(1),0.05).color(0.48,0.25,0)).layer(osc(50,0).thresh(0.2).luma().color(0.98,0.92,0.84).modulate(osc(5,1).modulateKaleid(osc(15,0.5,0),50).add(noise(2,0.5)).rotate(1),0.1)).out(o2)
+
+render()

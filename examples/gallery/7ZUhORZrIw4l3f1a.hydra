@@ -1,0 +1,24 @@
+osc(30, ({ time }) => Math.sin(time) * 0.00001, 1)
+  .pixelate(({ time }) => time * 0.05)
+  .blend(o1)
+  .kaleid(3)
+  .kaleid(5)
+  .pixelate(100, 100)
+  .blend(o1)
+  .modulate(noise(3))
+  .out(o0);
+
+osc(
+  30,
+  ({ time }) =>
+    Math.acos(Math.cos(time)) * 0.00001,
+  0.3
+)
+  .color(2, 1, 3)
+  .pixelate(({ time }) => time * 0.005)
+  .rotate(Math.PI / 2)
+  .kaleid(5)
+  .modulatePixelate(noise(3, 0.1).kaleid(5), 3)
+  .out(o1);
+
+render(o0);

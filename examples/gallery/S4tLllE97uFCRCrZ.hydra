@@ -1,0 +1,18 @@
+//get wild throbbing visuals or simulate pulsars by subtly tweaking values
+//sketch by: OTK
+
+
+shape(120,0.5,12)
+  	osc(1.95,-1.5,1.09).color(1.09,.09,1.01).colorama(.02)
+  	.kaleid(55.1).scale(-.001).repeatX(-.25,1.013).repeatY(-0.7,1.52)
+	.scrollX(-0.052,.52).scrollY(.02,-1.061)
+	.rotate(1,.05)
+		.modulateRotate(osc(-10.1,-.05,.09))
+.modulate(osc(0.3,0.5,-10.3))
+      .kaleid(90.8)
+      .scale(.56)
+	
+
+.out(o0)
+
+render(o0)

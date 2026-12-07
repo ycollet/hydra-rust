@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Sparking Zero
+// by Vidal 
+// @mrroma.v portfolio
+
+osc(10,0.3,[0.8,1,1.2]).mask(shape(30,0.4,0.3).modulateScrollX(noise(3,0.03))).rotate(5,0.2).add(voronoi(170,0.3,500),0.2).modulateScale(osc(50,0.01).modulate(noise(0.3,0.2),0.5),0.05).add(osc(20,0.02).modulateKaleid(noise(3))).out()

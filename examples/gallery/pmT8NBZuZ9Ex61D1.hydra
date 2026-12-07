@@ -1,0 +1,50 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Ángel Jara
+p1= new P5()
+
+p1.hide()
+s0.init({src:p1.canvas})
+let laCantidad = 50
+class Rectangulo {
+  constructor() {
+this.tamanoX=p1.random(10,50);
+    this.veloY = p1.random(2,9);
+
+    this.tamanoY=p1.random(30,250);
+    this.posX = p1.random(p1.width);
+        this.posY = p1.random(-p1.height,-120);
+  }
+
+  unRectang = ()=>{
+        this.semueve= p1.random(-2,2);
+  p1.rect(this.posX+this.semueve,this.posY,this.tamanoX,this.tamanoY);
+    this.posY+=this.veloY;
+    if(this.posY>p1.height){
+    this.posY=p1.random(-p1.height,-120);
+    }
+  }
+} 
+
+  p1.noStroke();
+
+
+src(s0)
+  .modulate(noise(),0.01)
+
+.modulateScale(osc(),0.7)
+.modulate(src(s0).scrollX(0.1,0.5))
+.modulate(src(s0).kaleid([2,3,5,6,7,8]).scale([0.1,0.5,1,2,3].smooth()))
+  .out()
+
+
+
+otroRec = [laCantidad]
+for(let i = 0; i <laCantidad; i++){
+otroRec[i] = new Rectangulo()}
+p1.draw = ()=> {
+  p1.background(0,50,255)
+  p1.fill(255,0,100);
+  for(let i = 0; i <laCantidad; i++){
+otroRec[i].unRectang();}
+
+}

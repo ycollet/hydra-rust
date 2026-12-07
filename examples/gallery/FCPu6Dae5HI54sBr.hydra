@@ -1,0 +1,10 @@
+
+ 
+osc(30,0.1,2.14)
+.kaleid(4)
+.pixelate(100,100)
+//.brightness(0.5)
+.saturate(10)
+.rotate(-1,0.6)
+.pixelate(30,30)
+.out(o0)

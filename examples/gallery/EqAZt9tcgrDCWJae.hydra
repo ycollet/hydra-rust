@@ -1,0 +1,16 @@
+s0.initCam()
+
+a.show()
+
+a.setBins(4)
+
+a.setSmooth(.5)
+
+osc(()=> a.fft[0]*200,1,1.5).out()
+
+osc(( )=> mouse.x,1,( )=> mouse.y*4).out()
+
+noise(0.8,1).modulate(voronoi(),( )=> mouse.x).out()
+
+src(s0).colorama([1.5,1.8,1.9].fast(15)).out()
+

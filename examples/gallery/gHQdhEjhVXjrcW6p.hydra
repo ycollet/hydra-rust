@@ -1,0 +1,2 @@
+//@HirotoshiUchida 
+shape(4).luma().colorama([0,1].smooth().fast(1/10)).rotate(()=>Math.tan(time/5)).scroll(()=>Math.sin(time)/5,()=>Math.cos(time)/5).blend(src(o0).scale(.99),.99).add(src(o0).scale(1.01),-.1).sub(src(o0).scale(1.1)).contrast(.99).brightness([0,1].smooth().fast(1/5)).out()

@@ -1,0 +1,19 @@
+// deme //  p r i m i t i v a s
+pb.setName("deme // primitivas")
+shape(64,.8,.001)
+  .scale(1,.25,0.50)
+  .color(.1,.8,.10)
+.add(
+  shape(4,.8,.001)
+  .scale(1,.25,0.50)
+  .scrollX(0.3)
+  .color(1,0,0))
+.add(
+  shape(3,.8,.001)
+  .rotate(1.05)
+  .scale(.70,.25,0.50)
+  .scrollX(-0.3)
+  .scrollY(-0.05)
+  .color(0,0,10))
+  .hue(.15)
+  .out(o0)

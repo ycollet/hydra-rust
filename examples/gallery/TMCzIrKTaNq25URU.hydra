@@ -1,0 +1,12 @@
+
+//@ferdoropeza
+
+shape(100,1,0.1)
+  .repeat(1,1)
+  .modulate(o0,0.99)
+  .color(0.96,0.71,0.69)
+  .modulateRotate(osc(0.01),-100)
+  .diff(shape(100,0.81,0.3).add(o0,0.1).contrast().repeat(1,1).modulate(o0,0.125).scrollY([1],0.06))
+  .invert()
+ .modulateScale(o0,({time}) =>Math.round(Math.sin(time)*0.5))
+  .out()

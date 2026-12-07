@@ -1,0 +1,4 @@
+s0.initVideo("https://media.giphy.com/media/Z2c8XmTRx7VZvmcdwt/giphy.mp4")
+src(s0).colorama([3.2,.5,1
+]).saturate(1.5)
+.out(o0)

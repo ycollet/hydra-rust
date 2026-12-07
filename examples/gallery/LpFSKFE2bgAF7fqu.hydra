@@ -1,0 +1,4 @@
+osc()
+.modulateScale(osc(5).rotate(Math.PI/2))
+.modulateScale(o0)
+  .out()

@@ -1,0 +1,18 @@
+(async() => {
+    
+ 
+ // Mandala #1 
+ // IG: @DesmondOsiris
+ // HEN: hic.af/dsmnd
+
+
+
+osc(0.5,1,24.4)
+  .hue(1,44,99)
+  .modulateRotate(noise(4,0.0009),99)
+  .modulate(lfo = [0.1,0.1,0.1,0.1].fast(0.5))
+  .modulate(osc(0.5,0.5,.05).pixelate(lfo,lfo))
+  .modulate(noise(1,0.1))
+  .kaleid(99)
+.out(o0)
+})().catch(err=>log(err.message,"log-error"))

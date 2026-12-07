@@ -1,0 +1,29 @@
+
+
+
+
+
+
+
+s0.initScreen()
+src(s0)
+.invert()
+	.modulate(src(o0)
+		.luma(1)
+		.invert()
+		.invert()
+		.modulate(noise(10, 1).thresh()))
+	.mask(src(s0)
+		.luma()
+		.invert())
+	.add(src(s0)
+		.luma()
+		.invert()
+		.invert()
+		.saturate([0, 2, 4, 6, 8, 10, 20].smooth()), .2)
+
+	.modulate(src(o0)
+		.luma(1)
+		.invert()
+		.invert())
+	.out()

@@ -1,0 +1,11 @@
+// Cameron Alexander (emptyflash)
+// Fractalscape
+
+src(o0)
+	.mask(shape(4, 10.0, 0.0001))
+	.diff(osc(20,0.1,126).kaleid())
+	.scale(0.9)
+	.scrollX(0.2,0.01)
+	.rotate(Math.PI/4,0.001)
+	.kaleid(6)
+	.out()

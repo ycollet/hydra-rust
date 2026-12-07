@@ -1,0 +1,16 @@
+osc(3,.5,.31)
+.modulateRotate(osc(3,2,1))
+.scale(.198)
+.diff(o0)
+.rotate(-.4)
+.modulateScale(o0)
+.scrollX(()=>mouse.x*102)
+.brightness(.2)
+.blend(o0)
+.blend(o0)
+.scale(.9)
+
+  
+  
+  .out(o0)
+

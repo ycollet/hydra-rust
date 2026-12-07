@@ -1,0 +1,25 @@
+//more rain
+//by Ritchse
+//instagram.com/ritchse
+voronoi(150,0.1,0.1) // super tiny voronoi as source
+    .repeat(2.5) // just makes it even more tinier (i could have just used a higher number than 150, but voronoi() starts looks weird for some reason)
+  	.scrollY(0,-.25) // making it go down
+  	.modulate(osc(1),.09) // just a little randomness
+  	.thresh(.85) // makes only the brightest voronoi shapes appear, creating lots of lost dots
+  	.add(o0,.5) // adds delay
+  	.scrollY(0,.01).modulateScrollY(osc(1)).scrollX(-.05) // more downwards motion with some randomness + it will affect every iteration of delay
+	.mult(shape(1,.42,.8)) // adds the black gradient at the top of the screen
+	.add(o0,.4) // more delay
+	.out(o0)
+src(o0) // shows what we just did up here
+		.add( // adds the thunder
+  			solid(1,1,1.1) // base of the thunder : a full white solid with a pinch of blue 
+  			.brightness(()=>Math.random()-1) // randomizes the brightness, going from -1 to 0 (full black to original)
+  			,[0,0,0,0,0,0,1.15].smooth().fast(2)) // makes the thunder smoothly appear once every 7 cycles
+	.out(o1)
+render(o1) // show the o1 buffer that we just did up here
+
+// as the voronoi shapes change, every now and then a lot of shapes will turn bright enough to appear on screen (see where i use the thresh function)
+// that's why sometimes the screen gets flooded with rain, it wasn't intentional but i like that it sometimes happen
+// if you don't like that you could make the second parameter of the voronoi generator be 0, so that the shapes don't change at all
+// // but you might need to modulate them or something to get it to be more random and organic-like

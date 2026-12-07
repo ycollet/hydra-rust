@@ -1,0 +1,13 @@
+//set,place
+osc(133, 0.1, 0)
+  .thresh()
+  .kaleid(41)
+  .color(300, 1, 30)
+  .rotate(100.57 / 2)
+  .out(o1);
+osc(19, 0.01, 0)
+  .color(3, 17, 1)
+  .modulate(o1, 2)
+  .add(o1, 1)
+  .modulatePixelate(o1, 3, 10)
+  .out(o0);

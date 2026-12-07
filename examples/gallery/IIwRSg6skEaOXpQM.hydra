@@ -1,0 +1,8 @@
+
+osc(20, 0.12, 1.1)
+	.kaleid(7, 2)
+	.color(2.83,1.70,0.80)
+	.rotate(4, 0.4)
+	.modulate(o0, () => mouse.x * 0.0004)
+	.scale(1.01)
+  	.out(o0)

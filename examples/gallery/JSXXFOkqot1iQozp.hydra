@@ -1,0 +1,66 @@
+solid(0).mask(shape(3, 0.0001))//dummy alpha layer
+//broom
+.layer(
+  solid(1, 1, 0).mask(shape(8).scale(0.5).scrollX(-0.28).scrollY(-0.27))
+)
+//broom 3 spikes
+.layer(solid(1, 1, 0).mask(shape(3).scale(0.2).scrollX(-0.34).scrollY(-0.225)))
+.layer(solid(1, 1, 0).mask(shape(3).scale(0.2, 1, -1).scrollX(-0.34).scrollY(-0.316)))
+.layer(solid(1, 1, 0).mask(shape(3).rotate(0.5).scale(0.2).scrollX(-0.34).scrollY(-0.27)))
+.modulate(osc(5, -3).color(0.2, 0.2, 0))
+//broom stick
+.layer(solid(1, 1, 1).mask(shape(4).scale(1, 1.6, 0.07).scrollX(0.03).scrollY(-0.27)))
+.scrollY(()=>Math.sin(time*2)*0.01)
+//body
+.layer(solid(0).mask(shape(3).scale(1, 0.7, -0.3).scrollY(-0.20).modulate(osc(10, -1, 0).rotate(1).color(0.3, 0, 0))))//dress
+//head (all faceparts and hat will be childs of head)
+//head
+.layer(solid(0,1,0).mask(shape(20, 0.3).scrollY(0.01))
+  //eyes
+  .layer(solid(1,1,1).mask(shape(10, 0.2).scale(0.8, 0.7, 1)).scrollX(0.08))
+  .layer(solid(1,1,1).mask(shape(10, 0.2).scale(0.8, 0.7, 1)).scrollX(-0.08))
+  //pupils
+  .layer(
+    solid(0, 0, 0).mask(shape(10).scale(0.4, 0.7, 1)).scrollX(0.08 + 0.01)
+    .layer(
+      solid(0).mask(shape(10).scale(0.4, 0.7, 1)).scrollX(-0.08 + 0.01))
+      .scale(1, 1, ()=> (Math.random() > 0.02 ? 1 : 0.5)))
+  //mouth
+  .layer(solid(0).mask(shape(20).scale(0.4, 0.5, 1).mask(shape(20).scale(0.4, 0.55, 1).scrollY(0.005).invert(1))))
+  //hat
+  .layer(solid(0).mask(shape(3).scale(1, 0.52, -0.7).scrollY(0.20).scrollX(-0.004).modulate(osc(6, -2, 0).rotate(1).color(0.1, 0, 0))))
+  .layer(solid(0).mask(shape(4).scale(1, 1.2, 0.05).scrollY(0.10)))
+  // transform to whole head
+  .scrollY(()=>Math.sin(time*4)*0.01)
+  .scrollX(0.04)
+  .scrollY(()=>Math.sin(time*8)*0.01)
+)
+.rotate(()=>Math.sin(time*6)*0.04)
+.modulate(noise(30, 2), 0.005)
+.scale(1, window.innerHeight/window.innerWidth, 1)
+.scrollY(()=> Math.sin(time*3)*0.1)
+.scale(()=> 0.7 + Math.sin(time)*0.1)
+.add(src(o1).scale(1.05), 0.4)
+.out(o1)
+//compo
+solid(0.15,0.16,0.36).add(osc(1, -1, 1).color(1, 0))
+.diff(shape(3).scale(1.4).mask(shape(3).scale(1.38).invert()).rotate(0, 1).scale(1, window.innerHeight/window.innerWidth, 1))
+.diff(shape(3).scale(1.4).mask(shape(3).scale(1.38).invert()).rotate(0, 1.2).scale(1, window.innerHeight/window.innerWidth, 1))
+.diff(shape(3).scale(1.4).mask(shape(3).scale(1.38).invert()).rotate(0, 1.4).scale(1, window.innerHeight/window.innerWidth, 1))
+.add(shape(3, [0.02, 0.03]).color(1,1,1).repeat(5, 5).rotate(0.3).scrollX(0, -0.4), 0.8)
+.add(shape(6, [0.04, 0.03]).color(1,1,1).repeat(3, 3).rotate(-0.3).scrollX(0, -0.8), 1)
+.add(shape(2, ()=>Math.random()*0.01).color(1,1,1).scrollY(()=>Math.random()), ()=>Math.random()*0.3)
+.modulate(shape(20, 0.4, 1), 0.05)
+.mult(shape(4, 0.4, 1))
+.layer(solid(0, 0, 1).mask(src(o0).scrollX( ()=>(Math.sin(time*20)+1)/2*-0.01-0.01) ), 0.1)
+.layer(solid(0, 1, 0).mask(src(o0).scrollX( ()=>(Math.sin(time*20)+1)/2*-0.01-0.001) ), 0.1)
+// .diff(o0)
+.layer(src(o1).scale(0.6).scrollX(0.2).scrollY(0.03).hue(0.6), 0.8)
+.layer(src(o1).scale(0.7).scrollX(-0.2).scrollY(0.1).hue(0.4), 0.8)
+.layer(o1, 0.8)
+.add(solid(1, 0, 1).mask(noise(350, 20)), 0.3)
+.add(osc(8, 0.2).color(0.2, 0, 0).rotate(-Math.PI/2), 0.1)
+.add(osc(20, 1, 23).color(0, 0.2, 0.8).rotate(-Math.PI/2), 0.2)
+.modulate(shape(2, 0.001, 0.2).scrollY(()=> Math.sin(time)*0.5).color(1, 0, 0), -0.02)
+.out(o0)
+render(o0)

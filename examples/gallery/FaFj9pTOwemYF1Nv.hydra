@@ -1,0 +1,9 @@
+shape(6.254, () => Math.sin(time) / 2.12 + 0.856)
+	.rotate(() => time % 168.144)
+	.diff(shape(8.546, () => Math.cos(time) / 2 + 0.078)
+		.rotate(() => -time % 360))
+	.diff(o0, 0.431)
+	.kaleid(3)
+    .modulate(o0)
+    //rotate(() => (time/9)%360)
+	.out();

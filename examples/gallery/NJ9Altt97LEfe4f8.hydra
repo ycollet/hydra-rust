@@ -1,0 +1,30 @@
+voronoi().
+diff(
+  voronoi().
+  scale(0.67).
+  diff(
+  	voronoi().
+  	scale(0.33)
+  )
+).
+mask(
+  shape(
+  	() => Math.tan(time) + 5
+  )
+).
+scale(3).
+diff(
+  src(o0).
+  scale(0.9)
+).
+rotate(
+  () => time * 0.1
+).
+kaleid().
+rotate(
+  () => time * 0.1
+).
+mult(
+	solid(0.88235294117, 0.90588235294, 0.13725490196)
+).
+out()

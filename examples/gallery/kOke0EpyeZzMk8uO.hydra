@@ -1,0 +1,37 @@
+
+// Holofrenia
+// instagram.com/holofrenia
+
+p5 = new P5({mode: 'WEBGL'})
+p5.hide()
+
+s0.init({ src: p5.canvas } )
+
+src(o0).layer(s0) 
+  .layer(src(s1).mask(src(s0)
+  .luma().saturate(0.21).mult(src(s0)
+  .luma(0.5, 0).rotate(0)).rotate(0)
+  .modulate(osc(Math.PI,.2,Math.PI/2)
+  .color(1,0)
+  .add(osc(Math.PI,.2).color(0,1))
+  .brightness(-.5),.5)).shift())
+  .modulateRotate(osc(5, .01), .001, .004)
+  .modulate(o0, 0.001)
+  .hue(0.004)
+  .out() //  <- @ferdoropeza
+
+p5.draw = () => {
+  p5.background(0, 1, 1, 0)
+  p5.rotateX(time * 0.4)
+  p5.rotateY(time * 0.4)
+  p5.push();
+  p5.translate(100,0,100)
+  p5.stroke(0)
+  p5.push()
+  p5.normalMaterial()
+  p5.torus(innerHeight/3,innerHeight/33,33,)
+  p5.pop() 
+
+}
+
+render(o0)

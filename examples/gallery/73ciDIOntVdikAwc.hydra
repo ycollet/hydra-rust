@@ -1,0 +1,7 @@
+noise(3,0.1,3)
+.rotate(() => time*0.4)
+.color(() => Math.cos(time)*0.3)
+.invert()
+.hue(0.9,0.4,0.2)
+.modulateScale(o0,3,0)
+.out(o0)

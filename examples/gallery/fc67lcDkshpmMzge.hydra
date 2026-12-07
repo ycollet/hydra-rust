@@ -1,0 +1,10 @@
+
+shape(40, 0.8, 0.6)
+  .color(40, 0.4, 0)
+.scale(() => Math.sin(time)+1*0.2)
+  .repeat(3, 3)
+.modulateRotate(noise(2, 0.25))
+.kaleid(1)
+.out()
+src(o0).colorama(0.01).blend(o1, 0.3)
+  .out()

@@ -1,0 +1,2 @@
+noise(1).rotate(180).posterize(24).colorama( ()=>time/180 ).out()
+

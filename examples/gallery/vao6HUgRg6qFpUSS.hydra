@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Mahalia H-R
+// IG: @mm_hr_
+
+s0.initCam()
+src(s0)
+  .invert()
+  .rotate(() => time%360)
+  .pixelate(20)
+  .out(o0)

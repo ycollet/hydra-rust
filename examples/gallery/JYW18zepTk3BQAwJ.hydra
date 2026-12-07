@@ -1,0 +1,8 @@
+// Mittnavnermike
+// https://www.instagram.com/mittnavnermike/
+
+osc(20,.1,300)
+.kaleid(30)
+.modulate(osc(5).pixelate(() => (Math.max(Math.sin(time / 4), .5)) * 5))
+.modulate(noise(() => (Math.max(Math.cos(time / 4), .5)) * 6))
+.out()

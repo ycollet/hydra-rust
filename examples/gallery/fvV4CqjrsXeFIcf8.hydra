@@ -1,0 +1,41 @@
+// licensed with CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+// "rotting nest"
+// By Delphine Brantschen
+// https://www.instagram.com/dd3lf/
+
+
+s0.initVideo("https://raw.githubusercontent.com/delphinehobby/rottingnest/main/Composition%203.mp4");
+
+a.setCutoff(200); // Définit le seuil de sensibilité audio
+vor = voronoi(50, 0.15)
+  .modulateScale(osc(9).rotate(Math.sin(time)), 0.3)
+  .thresh(0.2)
+  .modulateRotate(osc(2), 0.2)
+  .thresh(10)
+  .diff(src(o0).scale(0.2))
+  .modulateScale(osc(2).modulateRotate(o0, 0.3))
+  .diff(src(o0).rotate([-.012, .01, -.002, 0]).scrollY(0, [-1/199800, 0].fast(0.3)))
+  .modulate(osc(0.5, 0, 0.5), 0.1);
+
+
+
+moved = src(s0)
+  .modulateScrollX(vor, 0)
+  .modulateScrollY(vor, 0)
+  .scale(1.5)
+  .modulate(o0, () => mouse.x * 0.02)
+  .invert(10);
+
+
+a.show() // show what hydra's listening to
+// a.hide()
+
+render(o0)
+
+moved
+  .mask(vor); // ou .out()
+
+src(s0)
+  .modulatePixelate(vor, 200, 200)
+  .modulate(vor, 0.1)
+  .out(o0);

@@ -1,0 +1,17 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// Initialize a time-based variable that grows slowly
+osc(10, 0.2, 1)
+  .rotate(() => time * 0.1)           // slow rotation
+  .modulate(osc(() => 5 + time * 2), 0.1)  // modulate with oscillation getting faster over time
+  .color(1, () => Math.sin(time * 0.5), () => Math.cos(time * 0.3)) // shifting colors
+  .modulateRotate(
+    noise(() => time * 0.1),          // noise-driven rotation increasing with time
+    () => time * 0.05                  // slowly increasing modulation amount
+  )
+  .blend(
+    shape(4, 0.3).scale(() => 0.5 + Math.sin(time)*0.3)
+      .modulate(noise(() => time * 0.3), 0.3 + Math.sin(time * 0.5) * 0.3),
+    0.4 + 0.3 * Math.sin(time * 0.7) // blending oscillates to add complexity
+  )
+  .out()

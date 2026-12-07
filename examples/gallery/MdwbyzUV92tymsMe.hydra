@@ -1,0 +1,23 @@
+
+ 
+// @_ojack_ + xtra feedback spincycle @ffd8
+// using p5 3d in hydra
+
+p5 = new P5({mode: 'WEBGL'})
+p5.hide()
+
+
+s0.init({ src: p5.canvas } )
+
+src(o0).layer(s0)
+  .modulate(osc(2), 0.002)
+  .modulateScale(voronoi(100, .1), 0.01)
+  .modulateRotate(osc(5, .01), .001, .004)
+  .out()
+
+p5.draw = () => {
+  p5.background(0, 0, 0, 0);
+  p5.rotateX(time * 0.4);
+  p5.rotateY(time * 0.4);
+  p5.torus(180, 50);
+}

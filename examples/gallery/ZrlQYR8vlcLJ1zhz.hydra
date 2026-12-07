@@ -1,0 +1,23 @@
+// camera input
+s0.initCam();
+// base face layer
+src(s0)
+	.scale(1.02)
+	.contrast(1.62)
+	.saturate(1.2)
+	.modulate(noise(5, 0.2)
+		.pixelate(20, 20), 0.1)
+	.modulateScrollX(osc(0.5, 0.2), 0.3)
+	.modulateScrollY(osc(0.39, 0.2, Math.PI / 2), 0.3)
+	.out(o0);
+// liquid feedback distortion layer
+src(o0)
+	.scale(1.01)
+	.rotate(0.002)
+	.modulate(noise(4, 0.1), 0.6)
+	.modulate(src(o0)
+		.scale(1.02), 0.3)
+	.hue(() => Math.sin(time * 0.2) * 0.04)
+	.out(o1);
+// final render
+render(o1);

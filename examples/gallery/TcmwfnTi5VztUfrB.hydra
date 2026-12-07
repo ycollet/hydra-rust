@@ -1,0 +1,33 @@
+//@literalmeaning1 twitter
+//I made changes to the below work
+//spin it :):):):)
+
+
+
+// by Zach Krall
+// http://zachkrall.online/
+
+osc(1, 1, 300)
+.color( 0.7, 0.8)
+.diff(
+  osc(4, 3, 100)
+  .color(0.9, 0.9, 0.9)
+  .rotate(0.18)
+  .pixelate(2, 10, 9)
+  .kaleid(666)
+)
+.scrollX(9)
+.colorama()
+.luma()
+.repeatX(4)
+.repeatY(4)
+.modulate(
+  osc(1, -0.9, 300)
+)
+.scale(2)
+
+.out()
+
+noise(1)
+   .pixelate(1, 10)
+   

@@ -1,0 +1,4 @@
+osc(100,0.2,4).pixelate(20,20).rotate( () => time%360 )
+  .kaleid(50)
+  .out()
+// hush() // Questo cancella quello che c'è sopra. 

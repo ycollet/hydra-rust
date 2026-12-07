@@ -1,0 +1,6 @@
+A=height/width
+solid()
+.diff(shape(4,1,0).scale(1/128).repeat(5/A,5))
+.modulate(voronoi(15,1).scale(1,A).color(A,0).add(voronoi(15,-1).scale(1,A).color(0,1)).pixelate(5/A,5),.125)
+.add(o0)
+.out()

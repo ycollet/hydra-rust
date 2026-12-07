@@ -1,0 +1,24 @@
+(async() => {
+    
+voronoi(300,0.15)
+    .modulateScale(osc().rotate(Math.sin(time)),.1)
+    .thresh(.1)
+    .diff(src(o0).scale())
+    .brightness([-.01,-.17].smooth(-1).fast(.1))
+    .modulatePixelate(noise(2,15.5),10)
+ .mask(
+    shape(20, 0.25).modulateScale(
+      noise(400.5, 0.5)
+    )
+  )
+  .mask(shape(400, 1, 2.125))
+  .modulateScale(osc(6, 0.125, 0.05).kaleid(50))
+  .mult(osc(20, 0.05, 2.4).kaleid(50), 0.25)
+  .scale(1.5, 0.65, 0.5)
+  .modulate(noise(0.1))
+  .saturate(6)
+  .posterize(4, 0.2)
+  .scale(0.8)
+  
+  .out()
+})().catch(err=>log(err.message,"log-error"))

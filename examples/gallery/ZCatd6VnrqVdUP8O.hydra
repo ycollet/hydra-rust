@@ -1,0 +1,21 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+noise(5,2)
+.color(85,55,75)
+.mult(osc(11,.2352,.3733))
+.kaleid(15)
+.pixelate(355,675)
+.rotate(()=> time%360)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.repeatX(1.05)
+.modulate(o0, () => mouse.y *0.00001)
+	.modulateScale(noise(3.1,0.15).modulateScale(osc(1).rotate(()=>Math.sin(time/1))),0.2)
+.blend(o0)
+.mask(shape(0.3,0.3,1))
+.out()
+

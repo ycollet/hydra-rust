@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// tool: https://hydra.ojack.xyz/
+osc(15, 0.02, 265)
+	.modulateScale(osc(10, 0.1, 300)
+		.kaleid(1.1))
+	.modulateScale(osc(10, 0.1, 300))
+	.repeat(0.2, 10)
+	.modulate(o0, 0.5)
+	.modulate(o0, 0.5)
+	.modulateKaleid(shape(1, 1, 0))
+	.out(o0);

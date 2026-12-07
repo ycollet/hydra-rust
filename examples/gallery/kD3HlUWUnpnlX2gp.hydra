@@ -1,0 +1,13 @@
+// Acid House
+// by Zosia Hołubowska
+
+
+osc(1,0.125)
+  .add(osc(3,0.9).luma(1).diff(gradient(2)))
+  .diff(osc(-10,-0.5)).blend(o0).color(0.9,0.9,0.9)
+.mult(shape(2, 0.9)).blend(shape(2, 0.5))
+.blend(osc(1, 0.06))
+.mult(noise(1,0.7))
+.saturate(100)
+.rotate(0.1, -0.01)
+  .out()

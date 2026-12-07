@@ -1,0 +1,8 @@
+osc(7,0.1,1.4).hue(0.18).modulateHue(o0,200)
+.modulateRotate(noise(1,0.007))
+.diff(gradient().kaleid())
+.kaleid(2.5)
+.diff(src(o0).scale(1.3).contrast(0.5))
+.kaleid(7.75)
+.blend(src(o0).scale(0.9))
+.out()

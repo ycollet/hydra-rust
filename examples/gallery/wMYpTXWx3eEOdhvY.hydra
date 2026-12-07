@@ -1,0 +1,20 @@
+
+
+s = (b, res) => noise(res,b);
+n1 = (b, res) => (-res/3+a.fft[b]*res);
+
+s0.initImage("https://party.opheliagame.xyz/public/ruraljp/PXL_20260719_021847524.jpg")
+
+s(() => a.fft[1]*200,() =>a.fft[0]*1).out(o1)
+
+src(s0)
+  .scale(1,window.innerHeight/window.innerWidth/1.5)
+  .pixelate(() => n1(1,800),() =>n1(2,300))
+  .modulateHue( src(s0).scrollX(()=>time*50), 0.01)
+  .modulate( src(o1).thresh(), 0.1)
+  .scrollX(() => time*0.1 + a.fft[2] * 0.5)
+  .out()
+
+
+
+

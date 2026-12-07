@@ -1,0 +1,4 @@
+speed=1/512
+osc(()=>Math.sin(time)*10,()=>Math.cos(time)*0.5,()=>Math.tan(time)*300).diff(gradient(1)).diff(solid([0,0,0,0,1,1,1].smooth(),[0,0,1,1,0,0,1].smooth(),[0,1,0,1,0,1,0].smooth())).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).invert([0,1].smooth()).colorama([0,1].smooth().fast(64)).luma([0,0.9].smooth().fast(512)).modulateScale(o1).modulateRotate(o2).out(o0)
+shape([3,7].smooth(),[0,1].smooth(),[1,0].smooth()).repeat(()=>Math.sin(time),()=>Math.cos(time)).scroll(()=>Math.cos(time),()=>Math.sin(time)).rotate([-1,-1,1,1,1,-1,1,-1].smooth(),[-1,1,-1,1,1,1,-1,-1].smooth()).scale(()=>Math.tan(time)).modulateKaleid(o2).modulateScale(o0).out(o1)
+voronoi([0,5].ease('sin'),()=>Math.tan(time),[0,1].ease('easeInOut')).contrast([1,2].smooth().offset()).modulate(noise([0,1].smooth()),[3,7].smooth()).modulateRotate(o0).modulateKaleid(o1).out(o2)

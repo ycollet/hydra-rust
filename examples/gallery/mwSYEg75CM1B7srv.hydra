@@ -1,0 +1,10 @@
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43201749/original_e0f890cbde3201171fd4a68c4d720c80.png?1769986321?bc=0')
+
+src(s0)
+  .modulateScrollX(
+    osc(20, 0.0).thresh(0.5, 0), // Bandas duras estáticas
+    () => 0.002 * Math.sin(time * 2.1) // Desplazamiento oscilante
+  )
+  .contrast(1.1)
+  .saturate(0.7) // Estilo documental
+  .out(o0)

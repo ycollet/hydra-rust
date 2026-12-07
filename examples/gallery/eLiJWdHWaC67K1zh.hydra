@@ -1,0 +1,5 @@
+shape(2,.1).diff(shape(2,.09)).modulateScale(
+	osc(60,0).modulate(osc(60).modulate(osc())))
+	.add(src(o0).scale(1.2).modulateScale(osc(5),.4),.7)
+	.out()
+//Ritchse

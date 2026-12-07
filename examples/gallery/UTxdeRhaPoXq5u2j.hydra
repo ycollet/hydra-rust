@@ -1,0 +1,3 @@
+shape(3,0.3,0.2).rotate(time/2).modulateScale(noise(0.5, 0.5))
+.diff(src(o0).scale(0.9).modulateKaleid(osc(0.5, 2))).modulateScrollX(noise(0.4)).modulateScale(osc(0.5), 0.5, 1).blend(src(o0, 0.5))
+.out()

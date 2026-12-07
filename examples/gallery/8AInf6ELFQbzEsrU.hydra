@@ -1,0 +1,24 @@
+(async() => {
+    
+    o0.constructor.prototype.setMode = function(mode='nearest'){
+    mode == 'nearest' ? mode :
+		(mode == 'linear' ? mode : 'nearest');
+    this.fbos = (Array(2)).fill().map(() => this.regl.framebuffer({
+		color: this.regl.texture({
+		mag: mode,
+		min: mode,
+		width: width,
+		height: height,
+		format: 'rgba'
+		}),
+		depthStencil: false
+  	}));
+}
+
+o0.setMode('linear')
+src(o0)
+	.modulate(osc(20,.01))
+	.layer(noise().luma(.5,.03).mult(osc(20,.1,2)))
+	.out()
+
+})().catch(err=>log(err.message,"log-error"))

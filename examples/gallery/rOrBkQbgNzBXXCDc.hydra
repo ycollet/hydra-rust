@@ -1,0 +1,9 @@
+
+ 
+ //Ángel Jara
+osc(10,0.2,2)
+.luma()
+.diff(osc(10,0.2).luma().diff(osc(5).luma().diff(osc(5).luma().rotate(Math.PI/2)).rotate(Math.PI/2)).rotate(Math.PI/2))
+  
+  
+  .out()

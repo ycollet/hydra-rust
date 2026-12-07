@@ -1,0 +1,5 @@
+shape(4, 0.5, 0.001).out(o1)
+a=()=>src(o1).rotate(1,.1).repeat(4, 4)
+a().layer(a().scrollX(.125).scrollY(.125).luma()).out()
+
+render(o0)

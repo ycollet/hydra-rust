@@ -1,0 +1,29 @@
+// Audio + VIDEO IN
+a.show()
+a.setSmooth(0.65) // Suavizado
+a.setBins(6)
+s0.initCam()
+
+
+// Visual
+src(s0) // La webcam
+.invert(
+    () => Math.round(
+      (a.fft[4] + a.fft[5])
+    )
+  )
+  .color(
+      () => a.fft[0] * 5,
+      () => a.fft[1] * 5,
+      () => a.fft[2] * 5,
+      () => a.fft[3] * 5
+    )
+  .rotate(
+    () => (a.fft[0] + a.fft[1] + a.fft[2] + a.fft[3]) * 5,
+
+    () => smooth(
+      (a.fft[4] + a.fft[5] > 1) ? 1 : -1
+    )
+  )
+  .modulatePixelate(noise(() => 10 * a.fft[3] ,0.5),120)
+  .out()

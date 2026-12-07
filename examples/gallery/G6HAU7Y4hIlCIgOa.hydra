@@ -1,0 +1,53 @@
+setFunction({
+  name: 'tri',
+  type: 'src',
+  inputs: [
+    {
+      type: 'float',
+      name: 'frequency',
+      default: 60,
+    },
+    {
+      type: 'float',
+      name: 'sync',
+      default: 0.1,
+    },
+  ],
+  glsl: `   vec2 st = _st;
+   float c = (2. / 3.14) * asin(sin(3.14 * (st.x + time * sync) * frequency / 3.14)) * 0.5 + 0.5;
+   return vec4(c, c, c, 1.0);`
+})
+
+setFunction({
+  name: 'sq',
+  type: 'src',
+  inputs: [
+    {
+      type: 'float',
+      name: 'frequency',
+      default: 60,
+    },
+    {
+      type: 'float',
+      name: 'sync',
+      default: 0.1,
+    },
+  ],
+  glsl: `   vec2 st = _st;
+   float c = floor(sin((st.x + time * sync) * frequency) * 0.5 + 1.);
+   return vec4(c, c, c, 1.0);`,
+});
+
+osc().out(o0);
+
+tri().out(o1);
+
+sq().out(o2);
+
+src(o2).modulate(src(o0).rotate(Math.PI/2)).out(o3)
+
+src(o2).modulate(src(o1).rotate(Math.PI/2)).out(o3)
+
+src(o2).modulate(src(o1).sub(src(o0)).rotate(Math.PI/2)).out(o3)
+
+render()

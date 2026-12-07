@@ -1,0 +1,14 @@
+//@h1r010sh1
+p5=new P5({mode : 'WEBGL'})
+p5.hide()
+s0.init({src : p5.canvas})
+p5.draw = () => {
+  p5.background(0,0,0,0)
+  p5.rotateX(time/10)
+  p5.rotateY(time/10)
+  p5.rotateZ(time/10)
+  p5.push()
+  p5.sphere(100)
+  p5.pop()
+}
+solid(0,0,0,0).layer(src(s0).modulateScale(osc().luma().kaleid(99).mult(shape(2,1/16).add(shape(2,1/16).rotate(Math.PI/2))).add(src(o0).rotate(.1,.1).scale(1.01),.9).mask(shape(99,0,1/2).rotate(-.1,-.1)).thresh([0,1].smooth().fast(1/10)).colorama().luma().invert([0,1].smooth()).scale(2),()=>Math.sin(time)).thresh(),()=>Math.cos(time)).diff(osc(1,2,300).mult(gradient(1)).luma().scale(1/10)).add(src(o0).scale(1.01),.9).out()

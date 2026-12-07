@@ -1,0 +1,16 @@
+s1.initVideo("https://media.giphy.com/media/2vmQDpXSK35pJHGXwf/giphy.mp4")
+
+a.setBins(2)
+
+src(s1)
+.contrast(3)
+.modulate(o0,0.01)
+  .out(o0)
+osc(10,0,() => (a.fft[20]*500)).out(o2)
+
+noise(1,0.4,9000)
+  //.pixelate(300,0.2,0.23)
+  .out(o1)
+
+src(o0).modulate(o1,0.5).invert(2).out(o2)
+render(o2)

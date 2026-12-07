@@ -1,0 +1,14 @@
+// MOJO-LIMBO
+//By MONO
+// I would recommand playing around with 'Pixalate' function (ex;add 20 next to 19 to get 1920) 
+//Have Fun XD
+osc(0.5,-0.03,0.2).mask(voronoi(),0.001,0.1).invert([-0.1,0.2])
+.add(osc(30,0.5,0.2).rotate(2).modulateKaleid(osc(0.1,0.5,0.3),20)
+  .scale(1,0.3)
+  .modulate(noise(0.02,0.01))
+  .mult(solid(1,0.4,0.3)))
+.add(shape(3,0.1,1).modulateRepeat(osc(1), 20,40,0.3,0.5).invert(()=>Math.sin(time)*2))
+.color(0.3,0,-0.4).hue(() => Math.sin(time)*0.2)
+.rotate(1.4)
+.pixelate(1080,19)
+.out()

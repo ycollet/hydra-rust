@@ -1,0 +1,10 @@
+
+visual_1=()=> osc(10,0.9,1.5)
+visual_2=()=> voronoi(10,0.9,1.5)
+visual_3=()=> shape(7)
+
+visual_1().out(o0)
+visual_2().out(o1)
+visual_3().out(o2)
+
+render()

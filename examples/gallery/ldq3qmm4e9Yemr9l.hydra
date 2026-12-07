@@ -1,0 +1,2 @@
+// デフォルト
+gradient("(st.x-st.y)/time").colorama().mult(src(o0).modulateHue(src(o0).scale(1.01),2).layer(shape(4,0,1).colorama(5).mask(voronoi()))).rotate([0,Math.PI].ease('easeInOutCubic').fit(Math.sin(time/10),Math.tan(time/20)).smooth().offset(()=>Math.cos(time)).ease(()=>Math.tan(time/30)).fast(time)).blend(o0,9/10).out(o0)

@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+src(o0)
+	.scale(1.01)
+	.blend(osc(10, .1, ({time})=>Math.sin(time*10)+2)
+		.mult(shape(4, .7, 1e-6)
+        .modulateKaleid(osc(()=>Math.sin(time*.5)+.1)).rotate(1,80)
+        .modulateScrollX(osc(()=>Math.sin(time*.4)),.01)
+        .rotate(.01,3.1)
+        .scale(()=>Math.sin(time*.52)*.5)
+        //.color(1.12,-1.04,-1.31)
+        .modulateScale(noise(.1))), .02)
+	.modulate(o0,.01)
+	.out(o0)
+
+speed=.05

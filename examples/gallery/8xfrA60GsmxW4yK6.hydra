@@ -1,0 +1,3 @@
+speed=0.2
+
+osc(-11,0.5,-0.2).kaleid(3,2,4).modulate(osc(11,9,0.4)).rotate(-1,0.8,-1.5).scrollX(2,3,1).colorama(100,6,5).out()

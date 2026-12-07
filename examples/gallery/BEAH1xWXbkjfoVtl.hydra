@@ -1,0 +1,17 @@
+// by Macarena Roca
+
+osc(2, 0.2, 4.5)
+  .rotate(0.2)
+  .pixelate(30,30)
+  .rotate(0.2,0.3)
+
+.add(osc(15,0.5,10),0.5)  
+  .rotate(-2,0.3)
+  .pixelate(20,100)  
+
+.add(o1).out()
+
+voronoi(70,0.5,100)
+  .color(1,4,10)
+  .out(o1)
+

@@ -1,0 +1,17 @@
+(async() => {
+    // Pulsating sunflower
+// by Powlow
+// https://Powlow.com
+voronoi(3,3,3)
+.modulateKaleid(osc(11,0.5,0),50)
+.scale(0.03,0.03)
+.modulate(noise(3,0.01))
+.mult(noise(3,1))
+.scrollY(0.1,0.05)
+.scrollX(0.1,0.1)
+.saturate( ({time}) => Math.sin(time) * 10 )
+.kaleid(20)
+.invert(0)
+.color(200,13,0)
+  .out(o0)
+})().catch(err=>log(err.message,"log-error"))

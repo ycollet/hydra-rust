@@ -1,0 +1,11 @@
+// by Alexandre Rangel
+// instagram.com/quasecinema
+
+osc(555,.001).thresh(.9,.1)
+.modulateRotate( voronoi(.9,.05,0).pixelate(100), Math.PI/2 )
+.modulateRotate( voronoi(.7,.05,0).pixelate(100), Math.PI/3 )
+.modulate( voronoi(5,.025,0).pixelate(100), 1 )
+.mult(
+  voronoi(5,.025,0).colorama(3.009).pixelate(100)
+)
+.out()

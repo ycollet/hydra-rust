@@ -1,0 +1,6 @@
+//200._.OK
+
+osc(1, 0.3, 0.8)
+  .diff(noise(2, 0.8, 0.2).kaleid(5).modulateRepeat(o0, [1, 2, 3]))
+.mult(shape(4, 0.3).scrollX(() => mouse.x / width, 0.4).repeat(1, () => mouse.y * 0.003).scrollY(3, 0.4).blend(osc(2, 0.3, 0.7)))
+  .out()

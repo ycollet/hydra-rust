@@ -1,0 +1,24 @@
+speed=.5
+shape(()=>Math.sin(time)*2)
+// .kaleid() //squares
+.scale(()=>Math.sin(time)/5)
+.repeat()
+.kaleid() //creates x
+//.color(.65, 0.28,0) //dark amber
+   .color(0.36,.1,.6) //violet
+// .modulateKaleid(o0).rotate(2.35) //more 
+ // .modulateRepeatY(o0) //house of glitch mirrors
+.out(o1)
+osc(8, 0.4,0)
+ .modulate(shape(106,1,0.05))
+  .color(.9,0,7).luma(.4)
+  .blend(o2)
+  .scrollX(()=>Math.sin(time*0.33))
+  .scale(0.8, () => (1.05 + 0.1 * Math.sin(0.05*time)))
+//   .blend(o1)
+//   .modulate(o1)
+//   .colorama(.0001).hue(.9)//speed is fun at .3 with colorama on
+//   .pixelate(300,100)//kind of fun variation
+.modulateKaleid(o1) //VERY FUN VARIATION
+.out(o2)
+render(o2)

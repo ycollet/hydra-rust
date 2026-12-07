@@ -1,0 +1,2 @@
+//@h1r010sh1
+shape(99,[0,1].smooth(),[0,1].reverse().smooth()).mult(osc(60,1/8,300).diff(gradient(1)).luma().hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).saturate([0,1].smooth()).brightness([-1,1].smooth()).contrast([0,2].smooth().fast(1/2)).kaleid(99)).modulate(src(o0).scale(.99).thresh(-1),[-1,1].smooth()).diff(src(o0).rotate(.001,.001).scale(.999)).out()

@@ -1,0 +1,15 @@
+(async() => {
+    // by Nelson Vera
+// twitter: @nel_sonologia
+osc(5.299, -0.636, 1)
+	.color(-1.5, -2.694, -1.192)
+	.blend(o0)
+	.rotate(-0.602, -0.189)
+	.modulate(shape(0.046)
+		.rotate(0.926, 0.578)
+		.scale(0.569)
+		.repeatX(0.206, 2.567)
+		.modulate(o0, () => mouse.x * 0.001)
+		.repeatY(3.231, 0.135))
+	.out(o0);
+})().catch(err=>log(err.message,"log-error"))

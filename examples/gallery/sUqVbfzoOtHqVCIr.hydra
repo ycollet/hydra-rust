@@ -1,0 +1,23 @@
+osc().modulateRotate(o0, 0.006).out();
+osc(24.697, 0.164, 0.039).diff(o3, 0.422).out(o1);
+osc(0.892, 0.2, 148.032).modulateKaleid(o3, 5.899).diff(o0).out(o2);
+src(o0, 10.074).mult(o1, 6.62).kaleid(6.875).out(o3);
+render(o2);
+osc().modulateRotate(o0, 0.004).out();
+osc(48.648, 0.05, 0.298).diff(o3, 0.453).out(o1);
+osc(5.765, 0.001, 20.495).modulateKaleid(o3, 7.743).diff(o0).out(o2);
+src(o0, 1.708).mult(o1, 3.867).kaleid(6.789).out(o3);
+render(o2);
+osc().modulateRotate(o0, 0.689).out();
+osc(4.411, 0.974, 0.122).diff(o3, 4.832).out(o1);
+osc(2.923, 0.495, 30.691).modulateKaleid(o3, 4.064).diff(o0).out(o2);
+src(o0, 1.437).mult(o1, 1.66).kaleid(0.911).out(o3);
+render(o2);
+osc().modulateRotate(o0, 0.272).out();
+osc(8.561, 0.255, 0.262).diff(o3, 3.322).out(o1);
+osc(2.494, 0.359, 93.267).modulateKaleid(o3, 5.043).diff(o0).out(o2);
+src(o0, 7.042).mult(o1, 4.857).kaleid(1.942).out(o3);
+render(o2);
+pattern = () => osc(167.283, 0.933).kaleid(211.221).scale(1.475, 0.601);
+// 
+pattern().scrollX(0.094, 0.025).mult(pattern()).out();

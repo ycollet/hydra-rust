@@ -1,0 +1,2 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+osc(100).kaleid(30).thresh(()=>mouse.x* 0.0001, 0.0001, 0.001).color(0.0034).out()

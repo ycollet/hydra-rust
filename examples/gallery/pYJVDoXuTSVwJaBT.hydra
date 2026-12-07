@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(100,-0.2,200).kaleid([-90,-80,-70,-60]).kaleid([40,30,20,10]).out(o0)
+src(o0).blend(osc(3,0.2,30).kaleid([50,10,7,3]).kaleid([-10,69,4,-8]).pixelate(-10,-104)).out(o1)
+voronoi(4,1,-50).mult(src(o0).mult(osc(210,0.1,52).add(noise(-10,-0.2,100).add(src(o1)).color(-10,3,60)))).color(21,50,10).out(o2)
+render(o2)

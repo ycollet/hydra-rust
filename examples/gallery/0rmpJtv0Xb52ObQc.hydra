@@ -1,0 +1,36 @@
+
+//microscope By Yude
+shape(200, 0.5, 0.1)
+.scale(1.2,0.5,1)
+.mult(
+      src(o2)
+     .modulate(o1,0.5)
+     .add(noise(400,20,2))
+  	 .rotate(0.1,0.05)
+)
+.out()
+
+//o1 
+osc(10,0.2,1)
+  .modulateScale(osc(20,0,0).kaleid(8))
+  .modulate(o1,0.05)
+  .modulateKaleid(shape(9,1,1))
+  .mask(shape(2,0.3))
+  .scrollY(0.5)	
+  .modulate(noise(4),2)
+  .out(o1)
+
+// o2 
+// original from
+// Puertas III
+// por Celeste Betancur
+// https://github.com/essteban
+osc(4,0.2,0)
+  .modulateScale(osc(40,0.1,1).kaleid(1))
+  .repeat(2,4)
+  .modulate(o1,0.8)
+  .modulateKaleid(shape(4,1,1))
+  .out(o2)
+
+
+

@@ -1,0 +1,17 @@
+noise().
+kaleid().
+modulate(
+  osc().
+  rotate(
+  ()=> time * 0.1
+  ), 0.05
+).
+kaleid(3).
+scale(
+  ()=> 1.5 + Math.sin(time * 0.5)
+).
+thresh(0.1).
+sub(
+  solid(0,0,1)
+).
+out()

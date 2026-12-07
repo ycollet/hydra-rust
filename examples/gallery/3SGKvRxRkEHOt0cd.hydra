@@ -1,0 +1,10 @@
+src(o0)
+	.modulateHue(src(o0)
+		.scale(1.647), 1.156)
+	.hue(1.032)
+	.layer(osc(113.64)
+		.mask(shape(108.747)
+			.scale(1.508))
+		.modulate(noise(4.728)))
+	.color(28.702, 0.3, 0.955)
+	.out(o0);

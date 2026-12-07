@@ -1,0 +1,28 @@
+// instagram.com/dnlsmm.studio
+// twitter.com/dnlsmm
+
+A = ()=> window.innerHeight/window.innerWidth
+
+shape(300,.15,0)
+.scale(()=>Math.sin(time)+2)
+
+.diff(shape(300,.05,.25)
+.scale(()=>Math.sin(time/2)+2).contrast().luma())
+
+.diff(shape(300,.05,0)
+.scale(()=>Math.sin(time/5)+2).contrast().luma())
+
+.add(osc(2,.5,2).kaleid(10))
+
+.pixelate()
+
+.scale(1,A,1)
+.blend(src(o0).scale([1,5].ease('sin').fast(.25)))
+
+.mult(shape(4,.975))
+.out(o0)
+
+
+     0
+
+

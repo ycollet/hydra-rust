@@ -1,0 +1,11 @@
+//by Rohit based on Asdrúbal Gomez
+
+s0.initImage('http://1.bp.blogspot.com/_LgF7ePXTRlA/TTXdqhZLHcI/AAAAAAAAAEg/M2ya6KBz61E/s1600/apple_logo_rainbow.gif')
+src(s0)
+.rotate(1,-1,-1).mask(shape(1,0.02,0.04))
+.modulateScale(o0)
+.modulateScale(o0,1,2,4)
+.blend(o0,0.9)
+.blend(o0,0.2)
+.blend(o0)
+.out(o0)

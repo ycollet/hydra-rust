@@ -1,0 +1,7 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(42.448, 18.335, 29.829)
+    .kaleid(3)
+.rotate(0, 01)
+.blend(12, 16)
+.out()
+

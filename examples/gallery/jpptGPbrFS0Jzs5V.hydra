@@ -1,0 +1,17 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// pepitas
+// by obanmarcos
+// IG: obanmarcos_
+s0.initCam();
+src(s0)
+	.mask(noise())
+	.diff(shape(7.091, () => Math.sin(time) * Math.sin(time)))
+	.rotate(() => time)
+	.colorama([5,0.33,0.66,1.0].fast(0.125))
+	.repeatX(8.665)
+	.repeatY(5)
+	.hue(() => Math.sin(time))
+	.posterize(bins = 2.227, gamma = 0.167)
+	.scrollX(()=>0.2*Math.sin(0.3*time))
+	.scrollY(()=>0.2*Math.cos(0.3*time))
+	.out(o0);

@@ -1,0 +1,65 @@
+// ================================
+// FRACTAL GEOMÉTRICO ANIMADO
+// Forma base: hexágono
+// ================================
+
+shape(6, 0.35, 0.08)
+  .repeat(3, 3)
+  .kaleid(6)
+  .rotate(() => time * 0.12)
+  .scale(() => 0.9 + Math.sin(time * 0.7) * 0.08)
+  .modulate(
+    osc(2, 0.15, 0.5)
+      .rotate(() => time * 0.1),
+    0.25
+  )
+  .out(o0)
+
+
+// ================================
+// SEGUNDA GENERACIÓN
+// ================================
+
+src(o0)
+  .scale(0.72)
+  .rotate(() => time * -0.18)
+  .kaleid(5)
+  .modulate(
+    noise(2, 0.3),
+    0.12
+  )
+  .blend(
+    src(o0)
+      .scale(0.55)
+      .rotate(() => time * 0.25),
+    0.45
+  )
+  .out(o1)
+
+
+// ================================
+// FEEDBACK / AUTOSIMILITUD
+// ================================
+
+src(o1)
+  .scale(() => 0.97 + Math.sin(time * 0.5) * 0.015)
+  .rotate(() => 0.01 + Math.sin(time * 0.3) * 0.005)
+  .blend(o1, 0.82)
+  .out(o2)
+
+
+// ================================
+// RESULTADO FINAL
+// ================================
+
+src(o2)
+  .color(
+    1.2,
+    0.7 + Math.sin(time * 0.4) * 0.2,
+    1.4
+  )
+  .saturate(1.4)
+  .contrast(1.2)
+  .out(o3)
+
+render(o3)

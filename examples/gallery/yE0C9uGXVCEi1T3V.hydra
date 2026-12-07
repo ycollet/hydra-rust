@@ -1,0 +1,6 @@
+//Enterable color modulation
+//@HirotoshiUchida
+
+value = window.prompt("Enter value.(Range of enterable value is  -1 < value < 0 , and 0 < value < 1.)", "");
+
+osc(10,0.5,300).diff(gradient(1)).diff(solid([0,0,0,0,1,1,1,1].smooth(),[0,0,1,1,0,0,1,1].smooth(),[0,1,0,1,0,1,0,1].smooth())).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).saturate([0,5].smooth()).brightness([0,1].smooth()).invert().contrast(5).scale(value).out();

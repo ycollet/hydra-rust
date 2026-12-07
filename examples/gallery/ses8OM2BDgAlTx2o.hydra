@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+src(o0)
+  .scale(1.1)
+  .blend(
+	osc(10,.1,2).mult(shape(4,.3,1e-6).rotate(.01,.01).modulate(o0,.102).color(1.12,4.04,1.31))
+  	.modulate(osc(11,.1))
+    .blend(o0,0.1)
+  ,.05)
+  .out()
+
+speed=.4

@@ -1,0 +1,21 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// rohrschach test on 400µg
+ osc(.2, .8, 1.24)
+	.mult(osc(4, 1, 0))
+	.modulateRepeat(shape([3,8].smooth())
+		.scale(1, height / width, 1), repeatX = [1, 10].smooth()
+		.fast(.07), repeatY = [9, 1].smooth()
+		.fast(.07))
+	.modulateRotate(noise(1), 1.1, 0)
+	.modulateHue(src(o0)
+		.scale(1,height / width, 1), [10, 80].smooth()
+		.fast(.5))
+	.scale(
+  		[.5, 2.4].smooth()
+		.fast(.02), 
+		[width / height * .5, width / height * 2.4].smooth()
+		.fast(.02))
+	.kaleid(1).rotate(() => Math.PI/2)
+
+	.out();
+speed = 0.4;

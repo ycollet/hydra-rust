@@ -1,0 +1,7 @@
+osc(21,0.3,6).add(solid(0.8,0.7,0.9)).mask(shape(8,2,0.2)).diff(voronoi(10,1,0.4))
+  .rotate(10,0.3)
+  .pixelate(120,30)
+  .kaleid(10)
+
+  .out()
+

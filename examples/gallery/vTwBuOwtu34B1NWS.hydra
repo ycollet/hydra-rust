@@ -1,0 +1,31 @@
+osc(10,10,10)
+.kaleid()
+//.repeat(1,4,4)
+.colorama()
+
+//.rotate(({time})=>time/100)
+//.scale(({time})=>time/1000)
+	.out(o1);
+
+
+osc(2000)
+  .color(({time})=>(time/3)%255,({time})=>(time/300)%255,({time})=>(time/400)%255)
+	.kaleid(11)
+	.out(o2);
+
+src(o1)
+	.diff(o2)
+	.out(o3);
+
+var o4 = osc(10,100);
+
+var o5 = o4
+  .mask(o3,1)
+  .kaleid(({time})=>1+time/100000000000000000)
+  .color(({time})=>(time/30)%255,({time})=>(time/20)%255,({time})=>(time/10)%255)
+.repeat(3,2,3)
+.rotate(({time})=>time)
+.colorama();
+
+o5.diff(osc()).kaleid(20).rotate(({time})=>time/10000).repeat(30,30,30).out();
+

@@ -1,0 +1,32 @@
+if(typeof p5 == "undefined"){
+p5=new P5({mode:"WEBGL"})
+p5.hide()
+s0.init({src:p5.canvas})
+tex=new Array(12).fill().map(_=>p5.createGraphics(400,400))}
+
+osc(3,0,2).modulate(src(s0).add(gradient(),-1),1).out()
+
+arr=new Array(12).fill().map(
+  _=>({x:(Math.random()-.5)*p5.width,y:(Math.random()-.5)*p5.height,z:(Math.random()-.5)*p5.height}))
+p5.draw=()=>{
+  i=0
+  for(t of tex) {
+    t.fill((i++ +1)*255/arr.length)
+  t.background("black")
+  t.textSize(60)
+  for(j=0;j<4;j++)
+  t.text("hello hydra", 100, (time*40+100*j)%t.height)
+  }
+  p5.noStroke()
+  p5.background(0);
+  i=0
+  for(el of arr) {
+    p5.push()
+   p5.texture(tex[i++])
+   p5.translate(el.x,el.y,el.z);
+    p5.rotateX(time*(el.x%2)+el.y)
+    p5.rotateZ(time*((el.z%2)-1)+el.x)
+    p5.torus(100,30)
+    p5.pop()
+  }
+}

@@ -1,0 +1,14 @@
+// Compus
+// ig: obanmarcos
+
+s0.initVideo("https://media.giphy.com/media/xThuWu82QD3pj4wvEQ/giphy.mp4")
+
+src(s0)
+  .rotate(() => Math.tan(0.3*time))
+  .mult(noise()
+       .colorama(1, 2)
+       .kaleid([1, 5, 10, 20].fast(0.125))
+       .modulate(osc(10))
+       .repeat(2)) 
+  .out()
+

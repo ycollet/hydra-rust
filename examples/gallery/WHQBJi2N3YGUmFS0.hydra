@@ -1,0 +1,4 @@
+//9x9 без курсора фидбек
+
+s0.initImage("https://sun9-35.userapi.com/impg/2F_TqeHFao8HdezhaMMA5BPRGu-1CYKQFAHvUg/JbXddLMqPKg.jpg?size=2122x2032&quality=95&sign=5655e5ef8bead34f7c9e3b9084aeb882&type=album")
+src(o0).scale(1.1).layer(src(s0).mask(shape(4))).scrollY(-0.01,0.1).scale(-1).out()

@@ -1,0 +1,28 @@
+A = window.innerHeight/window.innerWidth
+
+
+solid(.05,.05,.05)
+
+.layer(solid(.98,.9,.02)
+.mask(shape(300,.8).repeatX().invert()))
+
+.layer(shape(4,.4).scale(1,1.2,1.04).thresh().luma().color(0,0,1)
+      .scrollX([-1,1].ease('easeInOutQuart').fast(.5))
+       
+       .layer(shape(300,.7).scale(.6).thresh().luma().repeatX(2).color(0,0,1)
+ .scrollX([-1,1].ease('easeInOutQuart').fast(.5)))  
+           )
+
+
+.layer(solid(.98,.9,.02)
+.mask(shape(300,.8).repeatX().invert())
+       .scrollX([.5,-.5].ease('easeInOutQuart').fast(.5))
+       
+)
+
+
+.modulateRotate(gradient().r(.5))
+
+
+
+.out()

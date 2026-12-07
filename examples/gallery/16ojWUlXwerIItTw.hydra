@@ -1,0 +1,11 @@
+
+ 
+ // "idk" by Jeremy Parker
+osc( 215, 0.1, 2)
+.pixelate()
+.add(
+osc( 200, 0.1, 5).rotate( 3.14 / 4).pixelate(30, 30)
+)
+
+.mask(noise(125, 2).thresh())
+.out()

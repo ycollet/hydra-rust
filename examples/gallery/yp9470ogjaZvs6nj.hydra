@@ -1,0 +1,8 @@
+shape(5).mult(osc(.2,2,2)).rotate(()=>(time)/5)
+.scale(1,.53,1).scale(()=>a.fft[1])
+.modulateScale(osc(.2,2))
+.diff(src(o0).scale(.999))
+.repeat(2,2).hue(.2)
+.layer(shape([300,4,2].smooth(0).fast(2)).luma())
+.mult(osc(2,2,2))
+  .out()

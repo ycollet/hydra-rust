@@ -1,0 +1,6 @@
+shape(300,0.5)
+.modulate(noise(5,0.5))
+.mult(osc(10,0.1,1).kaleid(100))
+.modulateScale(noise(2,0.1))
+.color(1,0,2)
+.out()

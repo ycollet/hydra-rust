@@ -1,0 +1,23 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//@alice_ahora
+//saturated singularity
+
+noise(1.4,0.02,1).scale(1,.5)
+.kaleid(4,.002).scale(1,.5)
+.rotate(0.3,0.01).scrollY(.5,.008).scrollX(.3,-.004,-.02)
+.rotate(1.5,-0.01,-0.2).scale(1,.5).mask(shape([3,8],45,1))
+.colorama(3.3,0.01).saturate(0.9).contrast(25).brightness(0.4)
+//.pixelate(16,16)
+.modulateScale(o0)
+.modulateScale(o0,0.04,)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.blend(o0).scale(.95,.98)
+.blend(o0).scale(.95,.98)
+.blend(o0)
+.blend(o0)
+.out(o0)
+

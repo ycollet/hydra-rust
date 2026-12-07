@@ -1,0 +1,15 @@
+// Hexed Kaleider by Andrew Aaron / Zero
+gradient()
+  .blend(shape(6, 0.9).repeat(10, 10), 0.1)
+  .invert()
+  .diff(solid(0.7, 0.5, 0.5))
+  .scrollX(0, 0.08)
+  .kaleid(6)
+  .scrollX(0, 0.03)
+  .kaleid(6)
+  .scrollX(0, 0.02)
+  .kaleid(6)
+  .scrollX(0, 0.01)
+  .kaleid(6)
+  .scale(0.4, 0.5)
+  .out();

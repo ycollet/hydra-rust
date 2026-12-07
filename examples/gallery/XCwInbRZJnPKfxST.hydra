@@ -1,0 +1,4 @@
+osc(13, 0.5)
+    .thresh()
+    .modulate(gradient(13), () => a.fft[3])
+    .out()

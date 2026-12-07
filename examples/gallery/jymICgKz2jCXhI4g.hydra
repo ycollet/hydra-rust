@@ -1,0 +1,8 @@
+
+voronoi(55.5,2)
+  .luma(0.5).add(shape(10,1).luma(100))
+  .modulate(osc(10,1)
+            .modulate(osc().luma()))
+ 
+
+  .out()

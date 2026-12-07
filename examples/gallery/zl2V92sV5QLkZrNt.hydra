@@ -1,0 +1,28 @@
+speed = 0.5
+var TEXT   = "HollyShorts MENA"
+var FIT    = 0.80
+var WEIGHT = 800   // 700 = Bold, 800 = ExtraBold
+
+var link = document.createElement('link')
+link.rel = 'stylesheet'
+link.href = 'https://fonts.googleapis.com/css2?family=Montserrat:wght@' + WEIGHT + '&display=swap'
+document.head.appendChild(link)
+
+var c = document.createElement('canvas'); c.width = 1920; c.height = 1080
+var x = c.getContext('2d')
+var FONT = '"Montserrat", Arial, sans-serif'
+
+function drawText() {
+  x.fillStyle = '#000'; x.fillRect(0, 0, c.width, c.height)
+  x.font = WEIGHT + ' 200px ' + FONT
+  var fs = Math.min(Math.floor(200 * (c.width * FIT) / x.measureText(TEXT).width), Math.floor(c.height * 0.30))
+  x.font = WEIGHT + ' ' + fs + 'px ' + FONT
+  x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'
+  x.fillText(TEXT, c.width / 2, c.height / 2)
+}
+
+drawText()
+s0.init({ src: c, dynamic: true })
+document.fonts.load(WEIGHT + ' 100px "Montserrat"').then(drawText)
+
+src(s0).out()

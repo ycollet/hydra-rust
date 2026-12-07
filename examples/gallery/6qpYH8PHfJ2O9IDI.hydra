@@ -1,0 +1,19 @@
+//Ángel Jara
+
+
+shape(30,0.8)
+.diff(shape(30,0.5)
+      .diff(shape(4,0.5).kaleid(6).scale(0.4)).diff(shape(4,0.5).rotate(0.1,-1).kaleid(8).scale(0.4)))
+.rotate(0.1,1)
+.scrollX(0.1,-0.1)
+.colorama(0.5)
+  .out(o1)
+
+osc(1,0.1,2)
+.diff(src(o1).repeat(3))
+.colorama(0.5)
+/*.colorama(3)//con esto se pone áspero*/
+.modulate(src(o0).scrollX(0.5,0.1).scale([0.8,1.5].smooth()))
+.modulateScale(src(o1))
+
+  .out()

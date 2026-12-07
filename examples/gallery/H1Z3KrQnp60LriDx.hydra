@@ -1,0 +1,54 @@
+//heaven or las vegas
+//ritchse //instagram.com/ritchse
+
+await loadScript("https://hydra-extensions.glitch.me/hydra-nowrap.js")
+await loadScript("https://hydra-extensions.glitch.me/hydra-canvas.js")
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-noise.js")
+
+setResolution(512,512)
+canvas.setRelativeSize(1.5)
+canvas.setAlign('right')
+canvas.setLinear()
+
+s0.initImage('https://media.istockphoto.com/id/603266098/photo/lens-flare-on-black.jpg?s=170667a&w=0&k=20&c=Vq-XuXyZh85CKYASXwPBUHEPn_PnpkOco8W_51C9_dg=',{mag:'linear',min:'linear'})
+
+gS = osc().constructor.prototype
+gS.modulateMulti = function(tex,mod,rot) { return this.modulate(tex,mod).modulateRotate(tex,rot) }
+
+setFunction({
+    name: 'screen',
+    type: 'combine',
+    inputs: [
+      {
+        type: 'float',
+        name: 'amount',
+        default: 1,
+      }
+    ],
+    glsl:
+        `
+        vec4 screen = 1.0 - ((1.0 - _c0) * (1.0 - _c1));
+        return mix(_c0, screen, amount);
+        `
+})
+
+bg = ()=> solid(67 / 255, 70 / 255, 121 / 255).sub(osc(1).rotate(Math.PI/2).add(noise(9,5).color(.9,1.2,1),.3),.04)
+blob = ()=> solid(237 / 255, 37 / 255, 10 / 255).mask(shape(1,-.1,.3).modulateScrollY(noise(2,.06),.18).add(noise(2,.2),.2)).rotate(-.2)
+_part = (scale)=> src(s0).mult(shape(32,.01,1.2)).scale(scale,1.5).saturate(-1.8)
+part = (scale=.12,nscale=.2,rate=.56,mod=1,rot=-2)=> _part(scale).modulateMulti(noise(nscale,rate),mod,rot)
+bg()
+	.layer(src(o0).scale(1.05,1,1,.6,1).luma(.2).color(1,1,1,.2))
+	.layer(blob())
+	.brightness(.01).contrast(.99).hue(.01).saturate(1.01)
+	.blend(src(o0).modulateScale(whitenoise(1,1),-.1),.2)
+	.screen(o1,1.1)
+	.out()
+src(o1)
+  .brightness(-.01).saturate(.98)
+  .screen(part(.12,.2,.5),.7)
+  .screen(part(.16,.4,.5,-1,2.25).scrollX(-.2).saturate(0).color(.5,.4,.9),.9)
+  .screen(part(.1,.3,.4,.9,-3).scrollY(-.2).rotate(.2).saturate(0).color(1,.5,.8),.8)
+  .out(o1)
+render(o0)
+
+speed = 1

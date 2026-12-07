@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initCam()
+src(s0).color(-2,4).kaleid().blend(osc(() => 20 * Math.sin(time * -0.001)).kaleid().color(-4,4,2)).colorama().out(o0)
+render(o0)

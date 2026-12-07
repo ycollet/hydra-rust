@@ -1,0 +1,12 @@
+await s0.initCam()
+await s1.initScreen()
+src(s0)
+  .contrast(2.5)
+  .layer(
+    src(s1)
+      .luma(0.15, 0.05)
+      .contrast(0.6)
+      .color(0.5, 1.0, 0.7)
+  )
+  .out(o0)
+render(o0)

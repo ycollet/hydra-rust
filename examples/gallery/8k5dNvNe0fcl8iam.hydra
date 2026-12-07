@@ -1,0 +1,22 @@
+//tropical juice
+//by Ritchse
+//instagram.com/ritchse
+ 
+voronoi(2,0.3,0.2).shift(0.5)
+.modulatePixelate(voronoi(4,0.2),32,2)
+.scale(()=>1+(Math.sin(time*2.5)*0.05))
+.diff(voronoi(3).shift(0.6))
+.diff(osc(2,0.15,1.1).rotate())
+.brightness(0.1).contrast(1.2).saturate(1.2)
+	.out()
+speed = 0.8
+
+s0.initCam() // initialize a webcam in source buffer s0
+src(s0).out(o0) // set the source of o0 to render the buffer containing the webcam
+voronoi(2,0.3,0.2).shift(0.5)
+.modulatePixelate(voronoi(4,0.2),30,2)
+.scale(()=>1+(Math.sin(time*2.5)*0.05))
+.diff(voronoi(3).shift(0.6))
+.diff(osc(8,0.12,1.1).rotate())
+.brightness(0.1).contrast(1.2).saturate(1.2).diff(o0).out(o1) // initialize a gradient in output buffer o1, composite with the contents of o0
+render(o1) // render o1 to the screen

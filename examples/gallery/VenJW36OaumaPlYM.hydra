@@ -1,0 +1,4 @@
+shape(5,0.079,.019).out(o0)
+osc(11,0.5,1).luma(0.6,0.2).out(o0)
+osc(25).rotate(({time})=>time%360).out(o0)
+osc(35,0.2,2).hue(({time})=>Math.sin(time)).out(o0)

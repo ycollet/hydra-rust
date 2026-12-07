@@ -1,0 +1,4 @@
+(async() => {
+    s0.initCam() // initialize a webcam in source buffer s0
+src(s0).modulatePixelate(osc(25,0.5),100).out()
+})().catch(err=>log(err.message,"log-error"))

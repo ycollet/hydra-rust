@@ -1,0 +1,29 @@
+a.show()
+a.setBins(6)
+a.setCutoff(1.2)
+a.setScale(4.5)
+a.setSmooth(0.3)
+
+timeMod = ()=>a.fft[3]*0.002
+
+sens = 0.82
+trail = 0.995
+
+
+shape(4).scale(1, 0.5, 0.1).scroll(0.41, -0.47).mult(solid(()=>a.fft[0],()=>a.fft[0],()=>a.fft[0]))
+.add(shape(4).scale(1, 0.5, 0.1).scroll(0.25, -0.47).mult(solid(()=>a.fft[1],()=>a.fft[1],()=>a.fft[1])))
+.add(shape(4).scale(1, 0.5, 0.1).scroll(0.09, -0.47).mult(solid(()=>a.fft[2],()=>a.fft[2],()=>a.fft[2])))
+.add(shape(4).scale(1, 0.5, 0.1).scroll(-0.07, -0.47).mult(solid(()=>a.fft[3],()=>a.fft[3],()=>a.fft[3])))
+.add(shape(4).scale(1, 0.5, 0.1).scroll(-0.23, -0.47).mult(solid(()=>a.fft[4],()=>a.fft[4],()=>a.fft[4])))
+.add(shape(4).scale(1, 0.5, 0.1).scroll(-0.39, -0.47).mult(solid(()=>a.fft[5],()=>a.fft[5],()=>a.fft[5])))
+ .out(o0)
+
+
+src(o0).add(src(o1).scrollY(()=>a.fft[0]*0.03), trail).out(o1)
+
+solid(1, 0.5).color(3, ()=>a.fft[2]*0.1+0.3, 0).mask(src(o1), 0.8).rotate(()=>time * 0.5+(a.fft[3]*0.2)).add(o2, 0.2).luma(sens).modulate(o2, 9).out(o2)
+
+
+src(o2).add(src(o2).rotate(Math.PI).scrollX(sens)).kaleid(2).rotate(Math.PI).sub(src(o2).repeat(5).kaleid(4), 0.9).add(src(o3).scale(0.9), 0.4).saturate(0.8).add(src(o3), trail*0.5).out(o3)
+
+render(o3)

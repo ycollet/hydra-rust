@@ -1,0 +1,22 @@
+//@rugireruido
+setResolution(2560,1440)
+noise(4,0.18).thresh(0.25)
+  .posterize().colorama(() => -mouse.x / width,() => -mouse.y / height)
+
+  .pixelate(10,100).luma(0.25,0.1)
+.add(noise(4,0.18).thresh(0.25)
+  .posterize().colorama(0.85).pixelate(10,100).luma(0.55,0.5).scale(2).modulateScale(o0))
+.scrollY(0.5,-0.2)
+
+.add(
+  shape(4,0.5).scrollY(0.3,0.5).scrollX(-0.2)
+  .add(
+  shape(4,0.5).scrollY(-0.2,-0.5).scrollX(0.3)
+  ))
+  .repeat(20)
+  .scrollX(() => -mouse.x / width)
+  .scrollY(() => -mouse.y / height)
+
+.modulateScale(o0,0.05)
+
+  .out(o0)

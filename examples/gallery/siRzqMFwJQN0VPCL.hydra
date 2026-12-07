@@ -1,0 +1,5 @@
+osc(160,0,1.5).rotate(Math.PI/4)
+  .modulatePixelate(
+  noise(3,.01).pixelate(8,8).add(solid(1,1)).color(.5,.5)
+  .posterize(16,1),
+  120*16/15,8).out()

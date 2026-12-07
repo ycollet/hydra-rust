@@ -1,0 +1,25 @@
+// Activar entrada de micrófono
+a.setSmooth(9)
+a.show()
+
+// Capa base: forma fina como una rama, que vibra con graves
+shape(4, 0.01, 0.01) // línea casi recta
+  .repeat(() => 2 + a.fft[1]*5, () => 1 + a.fft[2]*2) // se bifurca con el audio
+  .scale(() => 0.5 + a.fft[0]) // escala con graves
+  .rotate(() => time * 0.05 + a.fft[3]) // vibra con medios
+  .modulate(noise(3, 0.3), () => a.fft[0] * 0.5) // distorsión orgánica
+  .color(() => 0.1 + a.fft[0], 0.5, 0.2 + a.fft[2])
+  .out(o0)
+
+// Capa secundaria: ramas finas que crecen y se superponen
+shape(4, 0.008, 0.001)
+  .rotate(() => -time * 0.05 - a.fft[4])
+  .scale(() => 0.6 + a.fft[3])
+  .repeat(() => 4 + a.fft[4]*4, 2)
+  .modulate(noise(4), () => a.fft[2] * 0.3)
+  .color(() => 0.2, 0.6 + a.fft[4], 0.2)
+  .blend(o0, 0.5)
+  .out(o1)
+
+render(o1)
+

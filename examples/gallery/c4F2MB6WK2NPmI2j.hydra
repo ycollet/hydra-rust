@@ -1,0 +1,39 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// spiraling in my sphere 
+// By Khoparzi
+// https://khoparzi.com
+
+osc(1,1,2)
+
+.modulateRotate(src(o0).rotate(0, -0.52), 0.2).mult(shape(4,0.3,0.2), 0.8)
+.repeat(10,5).mult(shape(360).scale(()=>Math.sin(time)), 0.1).rotate(0, 0.2)
+.add(src(o0).rotate(0, -0.2),1.7).scale(0.9).color(0.5,0.5,0.5).layer(solid(1).hue("log(length(st-0.5))*2.0+time+atan(st.x-0.5,st.y-0.5)/6.1590").mask(shape(3,-0.2,0.9).add(src(o0).scale(1,1,1,"time*9.0").scale("pow(length(st-0.5),2.0)*0.3","pow(length(st-0.5)*0.0,1.0)",1,"sin(time+st.x*0.9)")))).sub(src(o0).modulateScale(shape(9,0,1),-0.3),0.9).color(1.5,1.5,1.5).blend(o0,0.55).hue(0.02)
+.out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

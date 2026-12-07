@@ -1,0 +1,19 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+
+
+solid(1,0.4,0.1)
+	.mask(shape(8, 0.7, 0.3))
+	.rotate(5.599, 0.4)
+	.kaleid(4)
+	.pixelate(20, 20)
+	.contrast(16)
+	.repeat(8, 7, 0.1, 0.1)
+	.scrollX(0.1, 0.1)
+	.rotate(3, 0.1)
+	.mult(shape(24, 0.7, () => (Math.sin(time * 6) + 1) * 0.03 + 0.1)
+		.scale(1, height / width))
+	.add(shape(24, 0.9, () => (Math.sin(time * 6) + 1) * 0.05 + 0.15)
+		.color(1,0.4,0.1)
+		.scale(1, height / width))
+	.out(o0);

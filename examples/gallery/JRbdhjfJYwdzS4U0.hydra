@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Flor de Fuego
+
+shape(360,0.7,1.5)
+.scale(0.5,0.5)
+.color([1.0,0.2, 1.0].smooth(1),0.3,0)
+.rotate(0.5)
+.modulate(osc(2,0.5),0.6)
+.blend(o0,0.5)
+.scale(0.6)
+.hush(0.2)
+.out()

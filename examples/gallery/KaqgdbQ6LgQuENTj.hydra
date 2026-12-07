@@ -1,0 +1,8 @@
+// gradient sequence at speeds of 1, 2 & 4
+gradient([2,9,1]).
+  diff(osc(15,0.5,9)).
+  mask(voronoi(),2,0.9).
+  modulateKaleid(osc(11,0.5,0),50).
+  mult(solid(1,1,0.3)).
+  scrollX([-0.2,0.2]).
+  out(o0)

@@ -1,0 +1,16 @@
+//@dnlsmm
+
+
+shape(4)
+.scale(Math.random,Math.random,Math.random)
+  .modulate(osc(200,15)).repeat(4,4).scrollY(1,.5)
+.diff(o0)
+.diff(osc(1,2)).thresh(.65).posterize().color(1,0,0)
+.add(o1)
+.out()
+
+shape(3).scale(1,.65,1).color(1,1,1)
+.diff(shape(3).scale(.6,.65,1).color(1,1,1))
+.scale(1.4).scrollY(.06)
+.modulatePixelate(noise(.2,.2),[25,200].smooth(1).fast(.01))
+.out(o1)

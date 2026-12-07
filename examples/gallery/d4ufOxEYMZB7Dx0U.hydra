@@ -1,0 +1,13 @@
+// CNDSD
+// http://malitzincortes.net/
+// ameba
+osc(15, 0.01, 0.1)
+	.mult(osc(1, -0.007)
+		.modulate(osc(2)
+			.rotate(4, 1.126), 20))
+	.color(9, 2.4, 5)
+	.saturate(0.4)
+	.luma(1, 0.1, (99, () => 1 + a.fft[3]))
+	.scale(0.9, () => 1.17 + a.fft[3])
+	.diff(o0)
+	.out(o0);

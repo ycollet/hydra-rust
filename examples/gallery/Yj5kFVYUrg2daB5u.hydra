@@ -1,0 +1,8 @@
+noise(10, 0.1)
+	voronoi(5,0.3,0.3)
+	.modulate(o0, () => mouse.x * 0.004)
+	.saturate (1)
+	.color(2.5,2.4,2.9)
+	.out(o0)
+ 
+  

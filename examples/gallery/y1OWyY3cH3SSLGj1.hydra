@@ -1,0 +1,2 @@
+shape (15,0.5).diff((o1)).add(noise(1).colorama(200)).rotate(0.0,0.1).out(o0)
+shape (15,0.4).color(125,0,0).thresh(0.5).rotate(10,-0.1).pixelate(40).out(o1)

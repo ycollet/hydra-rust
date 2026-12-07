@@ -1,0 +1,5 @@
+//@HirotoshiUchida
+src(o1).sub(src(o1).kaleid([3,7].smooth())).out()
+src(o2).modulate(src(o2).rotate(50,50)).out(o1)
+src(o3).add(src(o3).scale([1/2,2].smooth(1/2).fast(1/2)),1/2).out(o2)
+shape([3,7].smooth()).out(o3)

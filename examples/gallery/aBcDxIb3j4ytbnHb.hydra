@@ -1,0 +1,20 @@
+
+ 
+ //Ángel Jara
+
+voronoi(3,0.1,2)
+.luma()
+.mult(osc(25,0.2,5))
+
+.scale(0.5)
+.out(o1)
+
+src(o0)
+  .modulate(o0)
+  .layer(o1)
+
+.scrollX(0.01)
+.scale([1.01,0.99,1.02,0.8].smooth())
+.rotate(0.0001,0.0001)
+  .modulate(osc(),0.01)
+  .out()

@@ -1,0 +1,2 @@
+//@HirotoshiUchida 
+osc(40,1/8,300).luma().kaleid(360).diff(gradient()).modulate(shape(2,.3,.7).repeat().thresh().kaleid(360)).kaleid(360).out()

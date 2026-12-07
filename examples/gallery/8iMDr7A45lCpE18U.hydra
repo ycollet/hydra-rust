@@ -1,0 +1,37 @@
+s0.initImage("https://spag.cc/crow2")
+
+src(o0).layer(
+
+  shape(3).invert()
+  .kaleid(3)
+  .rotate(.1,1)
+  .diff(shape([1,2].smooth()).repeat(50,50).rotate(.1,.1).luma())
+  .blend(src(o1).modulateScale(noise(.3)))
+  .mask(shape(5).invert().modulatePixelate(noise(10,2)).modulateScale(noise(.2,.1)).modulateKaleid(src(o0))) 
+  .mask(src(s0)
+        .invert()
+        .scale(()=>1+(fft(0,8)*.1))
+        .rotate(0,-.3))
+//  .luma(.2) 
+//  .repeat(2,2)
+  .a(.8)
+)
+//.modulateScrollY(voronoi())
+  // also could someone fix up the indenting, idk, "=="  in vim works
+  .scale(.9)
+  .rotate(.1,.1)
+  .scrollX(1,.1)
+  .modulateHue(o1,10)
+.add(s0,()=>Math.sin(time))
+  .scale(()=>1+(fft(0,8)*.1))
+  .out(o1)
+
+render(o1)
+
+//afk
+
+//holy shit
+// We should submit this to hydra, to put up as an example
+// anyone want to actually post this to hydra s an example?
+// this is a phenomenal shitpost
+//definitely, it's beautifull oh wow it's even more beautifull now

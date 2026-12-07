@@ -1,0 +1,8 @@
+// Made on International Women's Day 2025!
+// This work is public domain.
+
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Feminism_symbol.svg/480px-Feminism_symbol.svg.png")
+src(s0).rotate(()=>-time).repeat(10, 10).out(o2)
+src(s0).modulateRotate(osc(10, 0.0002)).out(o0)
+src(o0).blend(o2).modulate(noise(10)).diff(o2).diff(src(s0).sub(o1)).out(o1)
+render(o1)

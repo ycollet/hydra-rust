@@ -1,0 +1,49 @@
+const cancion = "https://raw.githubusercontent.com/neurobotanicalnetwork/HYDRA/main/Soham_Shivoham.mp3"
+
+s0.initImage("https://raw.githubusercontent.com/Saralunarm1/Natalia/main/natalia%20(3).png")
+
+// audio (se crea una sola vez aunque re-evalúes el patch)
+if (!window.song) {
+  window.song = new Audio(cancion)
+  song.crossOrigin = "anonymous"
+  song.loop = true
+  window.actx = new AudioContext()
+  window.srcNode = actx.createMediaElementSource(song)
+  window.gainNode = actx.createGain()
+  window.anS = actx.createAnalyser()
+  anS.fftSize = 512
+  anS.smoothingTimeConstant = 0.92
+  srcNode.connect(anS)
+  anS.connect(gainNode)
+  gainNode.connect(actx.destination)
+  window.dataS = new Uint8Array(anS.frequencyBinCount)
+  window.addEventListener("click", () => { actx.resume(); song.play() }, { once: true })
+}
+
+window.bassS = 0
+window.energyS = 0
+
+update = () => {
+  anS.getByteFrequencyData(dataS)
+  let b = 0
+  for (let i = 0; i < 8; i++) b += dataS[i]
+  b /= 8 * 255
+  let e = 0
+  for (let i = 0; i < dataS.length; i++) e += dataS[i]
+  e /= dataS.length * 255
+  bassS += (b - bassS) * 0.08
+  energyS += (e - energyS) * 0.08
+}
+
+// proporción original de la imagen (cover, sin estirar)
+imgA = () => (s0.src && s0.src.width) ? s0.src.width / s0.src.height : 16 / 9
+canA = () => width / height
+xm = () => Math.max(imgA() / canA(), 1)
+ym = () => Math.max(canA() / imgA(), 1)
+
+// la imagen, con el ruido moviendo sus píxeles
+src(s0)
+  .modulate(noise(2.5, 0.08), () => 0.035 + bassS * 0.05)
+  .modulate(noise(6, 0.12), () => 0.008 + energyS * 0.015)
+  .scale(1.06, xm, ym)
+  .out()

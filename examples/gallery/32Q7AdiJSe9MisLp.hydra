@@ -1,0 +1,4 @@
+
+ 
+ s0.initCam()
+src(s0).kaleid(6).saturate(2).color(1,0.8,0.4).out()

@@ -1,0 +1,15 @@
+
+ 
+ // @lalindrac
+
+
+osc(40,0.1)
+.pixelate(150,0)
+  .mult(osc(100,-0.2,15))
+.repeat(2,2)
+ .diff(osc(50,0.1))
+.modulateRepeatY(osc(5,-0.1), 2.0, ({time}) => Math.sin(time) * 4)
+.blend(noise(1,0.5))
+.modulatePixelate(noise(3,0.1),5)    
+
+  .out()

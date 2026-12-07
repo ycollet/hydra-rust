@@ -1,0 +1,11 @@
+//camara
+s0.initCam()
+
+src(s0).modulate(shape(9)).color(-1,0.9).out()
+
+osc(10).out(o1)
+src(o0).diff(o1).out(o1)
+
+src(o0).blend(o1).out(o1)
+
+render() 

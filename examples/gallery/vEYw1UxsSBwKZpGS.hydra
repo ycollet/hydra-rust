@@ -1,0 +1,9 @@
+// Cloudy Moon
+// by emptyflash
+
+src(o0)
+	.blend(shape(99, 0.05, 0.6)
+		.scrollY(() => -mouse.x / width - width / 2)
+		.scrollX(() => -mouse.y / height - height / 2)
+		.luma(), .01)
+	.out()

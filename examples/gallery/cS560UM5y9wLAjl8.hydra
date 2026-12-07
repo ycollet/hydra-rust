@@ -1,0 +1,13 @@
+osc(9,-0.35).diff(voronoi(7).mult(gradient(-3).luma(0.900)))
+  .luma(0.125)
+  .add(shape(7, 0.5)
+       .mult(voronoi(15,5).blend(o0).diff(gradient(9)).modulate(voronoi())))
+  .scrollX(0.140)
+  .blend(o0)
+  .out(10)
+noise(scale=6,offset=1.00)
+gradient()
+  .colorama([-1,1].fast(.1).smooth())
+  .out()
+kaleid(1)
+

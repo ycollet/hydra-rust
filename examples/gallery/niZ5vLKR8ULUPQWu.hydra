@@ -1,0 +1,23 @@
+// cellular notomata RGB
+// Dophei
+
+noise(11, 1)
+    .thresh(0.007)
+    .pixelate(64, 5)
+    .invert()
+    .add(noise(6, 2)
+        .thresh(0.007)
+        .pixelate(64, 5)
+        .rotate(Math.PI / 2))
+    .color(0, 1, 0)
+.diff(
+noise(10, 1)
+	.thresh(0.005)
+	.pixelate(64, 5)
+	.invert()
+	.add(noise(7, 2)
+		.thresh(0.005)
+		.pixelate(64, 5)
+		.rotate(Math.PI / 2))
+    .color(1, 0, 0))
+	.out()

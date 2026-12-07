@@ -1,0 +1,15 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(8, 0.05, 3) // Aggressive oscillation
+  .color(1, 0, 0.1) // Neon red & deep shadows
+  .modulate(noise(4, 0.2).mult(osc(6, 0.1).saturate(4))) // Chaotic, mechanical distortion
+  .diff(osc(15, 0.02, 5).color(1, 0, 0.3).rotate(0.2)) // Sharp, glitchy, aggressive movement
+  .modulateKaleid(7) // Djenty sharp kaleidoscope
+  .blend(shape(3, 0.3, 0.7).color(1, 0, 0.2).modulateScale(noise(1.5)), 0.5) // Djent-style triangular patterns
+  .modulatePixelate(osc(0.8, 0.2), 10) // Sharp pixelation for glitch aesthetics
+  .contrast(2).saturate(2) // High contrast for metallic, neon effect
+  .add(src(o0).scale(1.02).contrast(1.3).invert().rotate(0.1), 0.6) // Recursive feedback for evolving depth
+  .luma(0.35, 0.25) // Deep shadows and neon-red glowing edges
+  .out()

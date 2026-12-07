@@ -1,0 +1,13 @@
+// README.MD
+// How to use hydra ?
+
+osc(10, 0.1, 0)
+	//.rotate(0,0.1)
+	//.scrollY(6, 0.5)
+	//.rotate(() => time % 360, 0.01)
+	//.scale(0.1)
+	//.pixelate(200, 80)
+	//.repeat(50,50)
+	//.kaleid()
+	//.scrollX(20)
+	.out()

@@ -1,0 +1,15 @@
+
+osc(2,4)
+.kaleid(5)
+.add(osc(18,1,-8))
+.kaleid(8)
+.scale(1.05)
+.diff(shape(4,0.8).color(0,1,1))
+.scrollX(1.04)
+.modulateKaleid(osc(1,8))
+.modulate(o0,0.1)
+.kaleid(8)
+// .thresh()
+.out()
+
+hush()

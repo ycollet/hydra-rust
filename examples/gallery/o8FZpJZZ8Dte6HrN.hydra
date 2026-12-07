@@ -1,0 +1,6 @@
+noise(5)
+.rotate(0, 0.2)
+.kaleid()
+.repeat(2,2)
+.color(2,5,6)
+.out()

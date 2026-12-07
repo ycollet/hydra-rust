@@ -1,0 +1,7 @@
+noise(0.6,0.1,0.4)
+.add(osc(4,0.2,2))
+.modulateKaleid(voronoi(1,1,6))
+.repeatY(8,6)
+.scroll(0.1,0.9)
+.modulateRotate(shape([5,8,10,2],[0.7,0.3,0.1],[0.9,0.8,0.7,0.6]))
+.out()

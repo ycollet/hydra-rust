@@ -1,0 +1,9 @@
+let s = .04
+shape(64,s,.01).diff(shape(64,s+.008,.01)).scale(1,innerHeight/innerWidth)
+	.modulate(o0,-.9)
+	.color(1,.15,.5)
+	.add(src(o0).hue(.1),.965)
+	.scale(1.09)
+	.modulateRotate(osc(40,.12).kaleid(6),.07)
+	.modulateScale(o0,-.08).saturate(1.2).luma(.123)
+	.out()

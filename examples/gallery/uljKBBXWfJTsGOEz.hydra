@@ -1,0 +1,11 @@
+//Karen-OOMS
+
+osc(2,0.5,2)
+.colorama(1)
+.modulate(noise(2,.5),0.5)
+
+a.show()
+
+a.fft[0]
+shape(20, 0, () => (a.fft[2]*4)).modulate(noise(2,0.5),0.5).colorama(1).modulate(o0,2)
+  .out()

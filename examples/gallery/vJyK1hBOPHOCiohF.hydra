@@ -1,0 +1,47 @@
+// heart of fire @wispeh_
+// Image code by @ritchse
+window.initImg = function (
+  source,
+  url,
+  isVideo = false
+) {
+  var img = document.createElement("img");
+  img.crossOrigin = "anonymous";
+  img.src = url;
+  img.onload = function () {
+    source.init({ src: img, dynamic: isVideo });
+  };
+};
+osc().constructor.prototype.correctScale = function (
+  source
+) {
+  return this.scale(
+    1,
+    ((source.src.width / source.src.height) *
+      innerHeight) /
+      innerWidth
+  );
+};
+initImg(
+  s0,
+  "https://giphy.com/gifs/6wpHEQNjkd74Q/html5",
+  true
+);
+
+noise(2, 1)
+  .color(0.4, 0.4, 0)
+  .diff(src(s0).scale(1.0))
+  .add(o0, 0.4)
+  .modulateScale(noise(1, 0.4).kaleid(2), 0.3)
+  .luma(0.3)
+  .modulate(o0, 0.05)
+  .out();
+src(o0)
+  .mult(
+    shape(2, 0.8)
+      .repeat(4, 9)
+      .scrollY(-0.1, 0.05)
+      .kaleid(2)
+  )
+  .out(o1);
+render(o1);

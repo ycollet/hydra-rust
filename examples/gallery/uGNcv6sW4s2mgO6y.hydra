@@ -1,0 +1,6 @@
+const { datamosh } = await import("https://emptyfla.sh/hydra-datamosh/datamosh.js")
+
+s1.initCam()
+s = await datamosh(s1)
+
+src(s).saturate(1.8).hue(0).out()

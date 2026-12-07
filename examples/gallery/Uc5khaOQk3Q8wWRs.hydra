@@ -1,0 +1,4 @@
+osc(10,-.5).out(o0)
+voronoi().out(o1)
+src(o1).modulate(o0).out(o3)
+render()

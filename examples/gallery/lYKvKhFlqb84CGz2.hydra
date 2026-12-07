@@ -1,0 +1,39 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Well, vaporwave has always been one of my favortie aesthetics, and is one that works perfectly for this assignment, as many of the color palettes used for it are ones that share many of the characteristics of color-blind friendly palettes.
+
+//Some of my favorite color pairings come from one of Microsoft's biggest creations, Word Art. The idea behind the palette, was using something that could be seen by color-blind people correctly, but also used in a Word Art-like effect.
+
+//I love adding noise to stuff, it is one of the greatest ways of adding texture to an image of render, so I am using it in 2 different parts of the visual loop.
+
+//There is a commented part of the code, which is a mult layer, this one adds a more CRT-like effect to the whole loop. It is commented as I think it affects the readability to color-blind people.
+  osc(15,.1,1)
+  	.scrollY(10,-.100)
+	.rotate(-1.6)
+    .modulate(noise(Math.PI*2,1))
+  	.mask(shape(100,0.5, 0))
+
+.add(
+  noise(1000,.001)
+  	.scrollY(10,-.100)
+  	.mask(shape(100,0.5, 0))
+    .modulate(osc(1000,.1,Math.PI*2))
+    .modulate(noise(Math.PI*2,1))
+)
+
+/*.mult(
+  shape(4,.8,0)
+    .repeat(100,100)
+    .scrollY(10,-.100)
+    .mask(shape(100,0.5, 0))
+     
+  )*/
+
+
+
+	.scale(2,.6)
+	.hue(.9)
+	.saturate(1.25)
+    .out(o0) 
+
+
+

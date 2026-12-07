@@ -1,0 +1,24 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+ //PaCO - CODIGO
+
+
+osc([20,300,2,50].fast(20),0.5,20).add(o3).out(o0)
+
+noise(4,0.8).colorama([2,0.4,-3]).out(o1)
+
+voronoi(40,0.5,1).kaleid(20,2).colorama(-0.4).out(o2)
+
+shape(5,0.6,0.09).rotate(45,2).diff(o1).out(o3)
+
+render()
+
+
+
+
+
+hush()
+
+
+

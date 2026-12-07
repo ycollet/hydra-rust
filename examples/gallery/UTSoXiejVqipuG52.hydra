@@ -1,0 +1,9 @@
+// 過度刺激眼睛
+// c_baaaaas_tian
+// https://www.instagram.com/c_bass_tiaaaaan?avpt=MW5tOGlmczRyYmg4cQ==
+shape(64, () => 0.4 + a.fft[0] * 0.047)
+	.add(shape(64, () => 0.4 + a.fft[0] * 0.355)
+		.color(1, 0, 4.468)
+		.scale(() => 2.1 + a.fft[0] * 0.4))
+	.color(1, 1, 0.195)
+	.out();

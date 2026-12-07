@@ -1,0 +1,30 @@
+// morphic retinal prosthetic
+// by @tsc67
+// 2021-02-17
+
+scaleAdj = () =>
+  window.innerHeight / window.innerWidth;
+
+shape(7)
+  .rotate(() => time)
+  .scale(1, scaleAdj())
+  .out(o1);
+
+solid(0.4, 0.3, 0.9)
+  .diff(
+    shape(3, 0.4)
+      .modulate(noise(0.02), ()=>(time/3)%5)
+      .repeat(6)
+      .kaleid(6)
+      .scale(1, scaleAdj())
+  )
+  .mult(o1, 0.2)
+  .add(
+    noise(124)
+      .diff(noise(120).rotate(() => time))
+      .thresh(0.4)
+      .posterize(4, 0.4)
+      .mask(o1),
+    0.04
+  )
+  .out();

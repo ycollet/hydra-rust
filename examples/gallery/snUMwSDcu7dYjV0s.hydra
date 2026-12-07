@@ -1,0 +1,29 @@
+osc(4,.1,2).
+diff(noise()).
+scale(3).
+mask(
+  shape(3).
+	rotate(({time}) => time*.1).
+  	modulateRotate(o0).
+  	modulateScale(noise(6,.03))
+  	.diff(shape(4))
+  	.diff(shape(4).
+         scale(.5))
+).
+out(o0)
+
+
+src(o1).
+modulateScale(osc(2,.05)).
+scale(.85).
+modulateRotate(noise(.1,.01)).
+//shift(1,.01,-.01).
+//colorama(.001).
+blend(o1,.2).
+//blend(o1,.5).
+layer(
+	src(o0)
+).
+out(o1)
+
+render(o1)

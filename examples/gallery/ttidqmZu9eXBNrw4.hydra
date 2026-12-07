@@ -1,0 +1,15 @@
+// by Revlis Huang
+// 0416
+// pixel cloud
+noise(1,0.3).add(
+  
+  shape(4,0.8,0.5)
+      .rotate(({time})=>Math.sin(time)*0.2)
+      .mult(osc(2,0.3,0.5))
+	  .modulateRepeat(osc(5),2,2, 0.5,0.1)
+	,0.9)
+ 	.pixelate(6,4)
+	.modulate(noise(1,0.1),1)
+	.modulate(voronoi(7,0.3,1),0.3)
+	.out(o0)
+

@@ -1,0 +1,6 @@
+// Cellular & Blobular
+// by Mahalia H-R
+// IG: mm_hr_
+
+s0.initScreen()
+src(s0).colorama(1,2,3,6).rotate(3).out()

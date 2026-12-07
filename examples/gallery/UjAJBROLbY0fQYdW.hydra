@@ -1,0 +1,28 @@
+// https://richardnias.com/wavy-dot-field
+// inspired by this〈 Berger | Dillon 〉tweet: https://twitter.com/InertialObservr/status/1242904827845201920
+
+var output = solid()
+
+var vPoints = 4
+var hPoints = 8
+var margin = 0.2
+var radius = 0.025
+var speed = 2
+var frequency = 2.5
+var waveRadius = 0.02
+
+for (let i = 0; i < hPoints; i++) {
+	for (let j = 0; j < vPoints; j++) {
+        let thetaOffset = (i/hPoints + j/vPoints) * Math.PI * frequency;
+    	output = output.add(
+          shape(40)
+          .mult(solid((i + 1) / (hPoints + 2), 0.5, (j + 1) / (hPoints + 2)))
+          .scale(1, 9/16)
+          .scale(radius)
+          .scrollX(() => -0.5 + margin + i/(hPoints - 1) * (1 - 2*margin) + waveRadius * Math.cos(thetaOffset + time*speed), 0)
+          .scrollY(() => -0.5 + margin + j/(vPoints - 1) * (1 - 2*margin) + waveRadius * Math.sin(thetaOffset + time*speed), 0)
+      	)
+	}
+}
+
+output.add(src(o0), 0.7).modulateScale(osc(1, 0.1)).out(o0)

@@ -1,0 +1,11 @@
+visual_1 = () => osc(20,0.5,0.2).diff(voronoi(100,0.3,1.5))
+visual_2 = () =>voronoi(15,5).mult(gradient([3,3,2]))
+visual_3 = () =>shape(5).mask(osc(150,1.5,1.5))
+visual_4 = () =>noise(200,100).layer(osc(20,1.5,1.5))
+
+visual_1().out(o0)
+visual_2().out(o1)
+visual_3().add(src(o0)).diff(src(o1)).out(o0)
+visual_4().add(src(o1)).mult(src(o1).diff(o0)).out(o1)
+
+render()

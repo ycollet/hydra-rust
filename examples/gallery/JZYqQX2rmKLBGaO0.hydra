@@ -1,0 +1,10 @@
+(async() => {
+    // ee_1 . EYE IN THE SKY
+//example of mask and function modulation
+// e_e // @eerie_ear
+gradient(3)
+  .colorama(1)
+  .posterize(2)
+  .kaleid(50)
+  .out();
+})().catch(err=>log(err.message,"log-error"))

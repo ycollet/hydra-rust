@@ -1,0 +1,32 @@
+(async() => {
+    await loadScript('https://unpkg.com/tone@next/build/Tone.js')
+let vol;
+let oot;
+let max;
+let loopBeat = new Tone.Loop(song, '4n');
+var bassSynth = new Tone.MembraneSynth()
+	.toDestination();
+meter = new Tone.Meter();
+Tone.Destination.connect(meter);
+Tone.Transport.bpm.value = 120;
+Tone.Transport.start();
+loopBeat.start(0);
+let counter = 1;
+
+function song(time) {
+	if (counter % 2 === 0) {
+		bassSynth.triggerAttackRelease('C1', '4n', time, 1)
+		console.log(vol * -10)
+	}
+	counter = ((counter + 1) % 8)
+}
+x = (vol * 0.6)
+
+shape(3, () => {
+		console.log(meter.getValue())
+		return Math.abs(meter.getValue()) / 100
+	}, 0.08)
+	.out(o0)
+
+render(o0)
+})().catch(err=>log(err.message,"log-error"))

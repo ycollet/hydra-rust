@@ -1,0 +1,27 @@
+// VIDEO SEQUENCER
+// By @eerieear and @hay
+
+const videos = [
+    'https://media.giphy.com/media/kudIERso2pFiE/giphy.mp4',
+    'https://media.giphy.com/media/Hc8PMCBjo9BXa/giphy.mp4',
+    'https://media.giphy.com/media/xT9Igo1EV0JT9jtRQI/giphy.mp4'
+];
+
+const speed = 1;
+
+videos.forEach((src, index) => {
+    let vid = document.createElement('video');
+    vid.autoplay = true;
+    vid.loop = true;
+    vid.crossOrigin = 'anonymous';
+    vid.src = src;
+
+    let source = window[`s${index}`];
+    source.init({ src : vid });
+});
+
+solid()
+    .add(s0, [1,0,0].fast(speed))
+    .add(s1, [0,1,0].fast(speed))
+    .add(s2, [0,0,1].fast(speed))
+    .out()

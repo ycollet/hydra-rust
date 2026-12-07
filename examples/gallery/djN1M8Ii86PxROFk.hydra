@@ -1,0 +1,69 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+src(o0)
+	.rotate(10, 0.1)
+	.shift(0.285, 0.36, 0.082, 0.25)
+	.modulatePixelate(osc(0.911, 1.134, 5), .17)
+	.out(o1);
+src(o0)
+	.color(0.949, 0, 1.764)
+	.add(o1, 0.108)
+	.modulatePixelate(voronoi(10, 1, .129), 101.179)
+	.shift(0.612, 0.307, 0.047, 0.46)
+	.out(o2);
+osc(1.99, 1.282, 0.156)
+	.modulateHue(o0, 0.023)
+	.shift(0.323, 0.273, 0.066, 0.473)
+	.modulateRotate(o1, 0.069)
+	.out(o3);
+noise(6.605, 0.183)
+	.add(o1, 0.506)
+	.shift(0.176, 0.241, 0.1, 0.323)
+	.sub(o2, 0.25)
+	.modulate(o1, 0.014)
+	.modulateRotate(o3, 7.757)
+	.out(o0);

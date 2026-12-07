@@ -1,0 +1,87 @@
+//hello I am hotdad69 and this is my hydra
+//you can find my music at https://soundcloud.com/coconono
+//this is a cool sphere function I found stumbling the docs
+setFunction({
+  name: 'sphere',type: 'coord',
+  inputs: [
+    {name: 'radius', type: 'float', default: 4.0},
+    {name: 'rot', type: 'float', default: 0.0}
+  ],
+  glsl: `
+  vec2 pos = _st-0.5;
+  vec3 rpos = vec3(0.0, 0.0, -10.0);
+  vec3 rdir = normalize(vec3(pos * 3.0, 1.0));
+  float d = 0.0;
+  for(int i = 0; i < 16; ++i){
+    d = length(rpos) - radius;
+    rpos += d * rdir;
+    if (abs(d) < 0.001)break;
+  }
+  return vec2(atan(rpos.z, rpos.x)+rot, atan(length(rpos.xz), rpos.y));
+`})
+
+//a polar thing by NAOTO
+setFunction({
+  name: 'polar',
+  type: 'coord',
+  inputs: [
+    { name: 'repeat', type: 'float', default: 1 }
+  ],
+  glsl:
+`   vec2 st = _st - 0.5;
+   float r = length(st);
+   float a = atan(st.y, st.x);
+   float pi = 2./repeat*3.1416;
+   a=mod(a+3.1416,pi*2.);
+   if(a>pi)a=pi*2.-a;
+   return vec2(r*2., a/pi);`
+}) //POLAR FUNCTION BY NAOTO
+
+//audio input
+a.setBins(4)
+a.setScale(10)
+a.setCutoff(2.5)
+a.show()
+i=0
+xc = (i)=> ()=> {
+ 	return a.fft[i%4]*-0.2;
+}
+
+//initialize the cam, make it jump around in time to the music
+s0.initCam()
+src(s0)
+	.hue(xc(i))
+	.modulateRotate(s0,xc(i))
+  	.out(o0)
+
+//make a thing
+osc(2,1)
+	.color(xc(i),xc(i),xc(i))
+	.sphere()
+  	.repeat(3,3)
+	.color(1,xc(i),1)
+  .out(o1)
+
+//another thing
+osc(2,1000)
+	.color(xc(i),1,1)
+	.hue(xc(i))
+	.polar()
+	.invert(-.5)
+	.repeat(4,4)
+	.blend(o1,xc(i))
+	.sphere()
+  .out(o2)
+
+//combine
+osc(2,1)
+	.polar(xc(i))
+	.color(255,1,xc(3))
+	.polar()
+	.modulate(o2,xc(i))
+	.sphere(2,xc(1))
+	.modulate(o0,.2)
+  .out(o3)
+//render to screen
+
+render(o3)

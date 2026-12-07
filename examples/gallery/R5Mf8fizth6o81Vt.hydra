@@ -1,0 +1,13 @@
+// gases tóxicos
+// by chigüire
+// https://instagram.com/chigui.re
+
+osc(10,0.1,2.5)
+  .modulate(noise(6))
+  .blend(solid(1,0,0),0.55)
+  .modulateRotate(osc(6,0.001),2)
+  .modulate(osc(10,0.1).rotate(-3))
+  .modulate(osc(30,0.2).rotate(1.2))
+  .modulateRotate(src(o0),0.3)
+  .pixelate(256,256)
+  .out()

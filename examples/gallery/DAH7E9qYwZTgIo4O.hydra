@@ -1,0 +1,7 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// Changing second paramter to osc
+let freq = 35;
+// osc Output
+osc(20, freq, 0.5).kaleid(5).out(o0)

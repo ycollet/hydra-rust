@@ -1,0 +1,6 @@
+// what lies beneath
+voronoi(15,1,6)
+  .brightness(() => Math.random() * 0.15)
+  .scrollY(0, () => time / -40000)
+  //.modulatePixelate(noise(25,0.5),100)
+  .out(o0)

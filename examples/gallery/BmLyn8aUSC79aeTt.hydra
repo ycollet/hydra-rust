@@ -1,0 +1,35 @@
+// Osnovna postavka za Hydra
+// Kreiramo vizualne efekte inspirirane snježnom olujom
+
+// Pozadina sa snježnim efektom
+osc(10, 0.05, 1)
+  .modulate(noise(3).scale(1.5), 0.3)
+  .color(0.2, 0.5, 1) // Plavi tonovi za hladan efekt
+  .add(
+    osc(30, 0.1, 0.5)
+      .modulate(noise(1))
+      .color(1, 1, 1)
+      .luma(0.8)
+      .scale(1.2),
+    0.5
+  )
+  .out()
+
+// Pulsirajući efekt svjetla, sinkroniziran sa zvukom
+osc(40, 0.05, 1)
+  .modulate(noise(2).rotate(0.3), 0.4)
+  .mult(osc(5, 0.1, 1).kaleid(50))
+  .colorama(0.5)
+  .modulate(noise(() => Math.sin(time) * 2 + 1), 0.3)
+  .blend(o0, 0.7) // Miješanje s osnovnim efektom
+  .out(o1)
+
+// Promjene boja ovisno o dinamici glazbe
+gradient()
+  .hue(() => Math.sin(time * 0.5))
+  .saturate(() => Math.cos(time * 0.2))
+  .add(o1, 0.4)
+  .out(o2)
+
+// Prikaz konačnog efekta
+render(o2)

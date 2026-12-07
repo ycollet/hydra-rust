@@ -1,0 +1,17 @@
+
+ osc(57,0.1).color(0,1,1).colorama(0.1)
+.modulate(voronoi(1,0.5,10),1)
+.diff(shape(100,0.1,0.3).pixelate(60,50))
+.modulate(osc(20,0.1).pixelate(200,100))
+
+.diff(shape(98,0.1,0.3).pixelate(109,80))
+.modulate(osc(20,0.1).pixelate(200,100))
+.modulate(o0)
+
+.diff(shape(100,0.1,0.3))
+.modulate(osc(20,0.1).pixelate(200,100))
+.modulate(o0)
+
+.diff(shape(100,0.01,0.3))
+
+.out()

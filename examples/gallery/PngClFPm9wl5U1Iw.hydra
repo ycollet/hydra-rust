@@ -1,0 +1,8 @@
+noise(10)
+  .modulateKaleid(noise()
+            .kaleid())
+  .colorama()
+  //.rotate(1, 1)
+  //.scrollY(1, 0.1)
+  //.scrollX(1, 0.1)
+  .out()

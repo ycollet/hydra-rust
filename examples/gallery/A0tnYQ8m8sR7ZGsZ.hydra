@@ -1,0 +1,8 @@
+
+ speed=0.04
+noise(100).thresh(0.7999999, 0.8).color(0, 1, 0).scrollX(1, -2).kaleid(32)
+.add(shape(2).rotate(1.57).color(0, 1, 1).scrollX(1, -4).kaleid(16))
+  .blend(shape(2).rotate(1.57).scale(0.5).color(0, 0, 1).scrollX(1, -4).kaleid(16)).repeat(4, 4).kaleid(16).repeat(3, 3).kaleid(12)
+  .add(noise(14).thresh(0.4, 0.5).color(0, 1, 0). rotate(1, 1).kaleid(32).repeat(3, 3).kaleid(16))
+  .add(noise(38).thresh(0.6, 0.65).color(0, 1, 1). rotate(2, -4).kaleid(16).repeat(2, 2).kaleid(24).repeat(3, 3).kaleid(4))
+  .add(osc(34, 1, 0).thresh(0.95).rotate(1.1, 4).color(0, 0, 1).kaleid(12)).out()

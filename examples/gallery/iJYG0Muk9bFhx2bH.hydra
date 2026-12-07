@@ -1,0 +1,7 @@
+osc(10,0.08,0.65)
+.pixelate().kaleid(3)
+.modulateRotate(shape(3).modulateScrollY(shape(3).rotate(()=>time*0.1)))
+.blend(src(o0).modulateScrollX(osc(2,0.02,0.3).scale(3.7)))
+.mask(shape(3).scale(1.9).modulateRotate(osc(0.3,0.3, 0.1)))
+
+.out()

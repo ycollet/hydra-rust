@@ -1,0 +1,5 @@
+//shape()
+shape(3, .3, 0)
+.scale(2, 1,1)
+.rotate(1,.1)
+.out()

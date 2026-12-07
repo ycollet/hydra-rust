@@ -1,0 +1,71 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// 1. las fuentes: dos texturas de fondo y el Shiva con fondo negro
+s0.initImage("https://raw.githubusercontent.com/Saralunarm1/Natalia/main/natalia%20(3).png")
+s1.initImage("https://raw.githubusercontent.com/Saralunarm1/Natalia/main/natalia%20(4).png")
+s2.initVideo("https://raw.githubusercontent.com/neurobotanicalnetwork/HYDRA/main/NBN_Shiva-Rotation-Black-BG.mp4")
+
+// 2. la canción: Hydra la escucha en vez del micrófono
+if (window.musica instanceof Audio) musica.pause()  // si vuelves a ejecutar, para la canción anterior
+musica = new Audio("https://raw.githubusercontent.com/neurobotanicalnetwork/HYDRA/main/Soham_Shivoham.mp3")
+musica.crossOrigin = "anonymous"
+musica.loop = true
+await new Promise((listo) => { const t = setInterval(() => { if (a.meyda) { clearInterval(t); listo() } }, 100) })
+suena = a.context.createMediaElementSource(musica)
+volumen = a.context.createGain()  // control de volumen: solo afecta lo que oyes, no lo que Hydra escucha
+suena.connect(volumen)
+volumen.connect(a.context.destination)
+a.meyda.setSource(suena)  // Hydra escucha la canción antes del volumen
+onclick = () => { a.context.resume(); musica.play() }  // haz clic en la pantalla para que suene
+
+// 3. espacio: silencia o vuelve a escuchar (esconde el código con Ctrl+Shift+H)
+oculto = () => { let e = document.querySelector(".CodeMirror"); while (e && e.style.opacity !== "0") e = e.parentElement; return !!e }
+onkeydown = (e) => { if (e.code === "Space" && oculto()) { e.preventDefault(); volumen.gain.value = 1 - volumen.gain.value } }
+
+// 4. el oído de Hydra: oido(0) graves, oido(1) medios, oido(2) agudos, siempre entre 0 y 1
+a.setBins(3)
+a.setSmooth(0.9)  // mucha inercia: reacción suave, como respiración
+a.setCutoff(2)    // umbral: sube si reacciona en silencio
+a.setScale(6)     // más bajo = más sensible (no bajes de 3 o los colores se disparan)
+a.hide()          // a.show() muestra las barras
+oido = (i) => Math.min(Math.max(a.fft[i], 0), 1)
+
+// 5. el fluido: cada textura ondula con ruido, los graves la mueven más
+fluido = (fuente) => src(fuente)
+  .modulate(noise(2.5, 0.08), () => 0.03 + oido(0) * 0.03)   // ondulación grande, con los graves
+  .modulate(noise(6, 0.12), () => 0.005 + oido(2) * 0.012)   // temblor fino, con los agudos
+  .scale(1.08)                                               // zoom mínimo para que no se vean los bordes
+
+// 6. el tiempo del cambio: t va de 0 a 1 y vuelve, m es fuerte en el punto medio
+t = () => 0.5 - 0.5 * Math.cos(time * 0.03)   // 0.03 = velocidad del cambio entre texturas
+m = () => Math.sin(Math.PI * t())
+
+// 7. las dos texturas se deforman una hacia la otra durante el cambio
+A = () => fluido(s0).modulate(fluido(s1), () => m() * 0.06)
+B = () => fluido(s1).modulate(fluido(s0), () => m() * 0.06)
+
+// 8. la llave: una onda lenta que recorre la pantalla y decide dónde se ve cada textura
+llave = () => A()
+  .blend(noise(0.6, 0.015), 0.65)               // 0.65 = cuánto manda la onda frente a la imagen
+  .thresh(() => 1.3 - t() * 2.2, 0.35)          // 0.35 = suavidad del borde del cambio
+
+// 9. la mezcla: A donde la llave es negra, B donde es blanca 
+A().mult(llave().invert())  
+  .add(B().mult(llave()))
+  .out(o1)
+
+// 10. el halo: una copia difusa y un eco suave que respiran con los medios
+src(o1)
+  .blend(src(o1).scale(1.025).modulate(noise(30, 1), 0.003), () => 0.3 + oido(1) * 0.3)
+  .blend(src(o0).scale(1.004), () => 0.1 + oido(1) * 0.3)
+  .out(o0)
+
+// 11. el Shiva encima: el negro del video se vuelve transparente
+src(o0)
+  .layer(
+    src(s2) 
+      .scale(() => 0.7 + oido(0) * 0.02)        // 0.7 = tamaño, los graves lo hacen respirar
+      .luma(0.08, 0.06)                         // sube el 0.08 si queda un halo oscuro alrededor
+  )
+  .out(o2)
+
+render(o2)

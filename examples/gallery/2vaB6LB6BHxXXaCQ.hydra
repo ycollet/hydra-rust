@@ -1,0 +1,60 @@
+//Santabro Remix_Cherub
+//Cam Mansanarez | @noir_mak
+
+//AUDIO SETTINGS
+a.setSmooth(.9)
+a.setCutoff(3)
+a.setScale(8)
+a.setBins(5)
+//a.show()
+
+//GOTHIC BASE LAYER
+speed=1 //start slow and add as needed to music
+noise(1) 
+  .scale([0.2, 0.5].smooth(0.4)) //always on
+  .scrollX(0.5, 1) //always on
+
+//MODULATE
+  .modulateScale(o0,2) // general
+  //.modulateScale(o0,[0,5].fast(5)) // nice strobic
+
+//ALWAYS ON
+  .modulateScale(gradient(),8,.1)
+  .repeatX(.2)
+  .repeatY(.9)
+
+//KALEID
+  //.kaleid(1) // nice for pause (without kaleid)
+  .kaleid([1,2,4,1,2, 1, 4].fast(1).smooth(.4))
+
+  //.scale(1,1,.2,1) //bring down size
+  //.scale(() => 1.1 + a.fft[0] * 0.1 * Math.sin(time * 10)) //sound reactive scale with bass
+  .invert([0.1, 0, 0, 0].fast(1)) // invert array
+  .contrast(1.2) //always on
+.out(o0)
+
+//CHERUBS
+s1.initVideo("https://files.catbox.moe/h4ih3u.mp4") //STATIC VID
+s2.initVideo("https://files.catbox.moe/1vqnoj.mp4") //WITH TURN
+
+src(o0) //switch between s1 and s2
+  .saturate(0)
+  .scale([1, 1, 2, 1].fast(0.5).smooth(0.4))
+
+  .scrollX(0, 0.5) //add background movement
+  .modulate(src(s2).rotate(Math.PI/2), [0, 1].fast(0.5).smooth(1)) //always on
+  //.blend(src(s2).saturate(0).rotate(Math.PI/2), [0, 0.8].smooth(1).fast(2)) //add solid blend overlay
+  //.layer(src(s2).saturate(0).rotate(Math.PI/2), [0, 0.8].smooth(1).fast(2)) //add chrome overlay
+  .contrast(1.2)
+
+//Triggers
+//.modulateScale(o1, 0.3) //add zoom blur
+//.scale(() => 1 + a.fft[0] * 0.5 * Math.sin(time * 10)) //add audio scale
+//.add(osc(3, 0.1, 1), 0.7) //add color
+.out(o1)
+
+a.hide()
+render(o0) 
+
+
+

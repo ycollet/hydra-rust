@@ -1,0 +1,33 @@
+function glslAry(){
+  let array=["st.x","st.y","st.x*2.0","st.y*2.0","st.x/2.0","st.y/2.0","st.x*(-1.0)","st.y*(-1.0)","st.x+st.y","st.x-st.y","st.y-st.x","st.x*st.y","st.x/st.y","st.y/st.x"];
+  let sinarray=["sin(st.x)","sin(st.y)","sin(st.x*2.0)","sin(st.y*2.0)","sin(st.x/2.0)","sin(st.y/2.0)","sin(st.x*(-1.0))","sin(st.y*(-1.0))","sin(st.x+st.y)","sin(st.x-st.y)","sin(st.y-st.x)","sin(st.x*st.y)","sin(st.x/st.y)","sin(st.y/st.x)"];
+  let cosarray=["cos(st.x)","cos(st.y)","cos(st.x*2.0)","cos(st.y*2.0)","cos(st.x/2.0)","cos(st.y/2.0)","cos(st.x*(-1.0))","cos(st.y*(-1.0))","cos(st.x+st.y)","cos(st.x-st.y)","cos(st.y-st.x)","cos(st.x*st.y)","cos(st.x/st.y)","cos(st.y/st.x)"];
+  let tanarray=["tan(st.x)","tan(st.y)","tan(st.x*2.0)","tan(st.y*2.0)","tan(st.x/2.0)","tan(st.y/2.0)","tan(st.x*(-1.0))","tan(st.y*(-1.0))","tan(st.x+st.y)","tan(st.x-st.y)","tan(st.y-st.x)","tan(st.x*st.y)","tan(st.x/st.y)","tan(st.y/st.x)"];
+  array.push(...sinarray);
+  array.push(...cosarray);
+  array.push(...tanarray);
+  ary=array[Math.floor(Math.random() * array.length)];
+  return ary;
+};
+function setLoop(speed0 = 1, speed1 = 1, speed2 = 1, speed3 = 1, ms = 1000) {
+  let count = 0;
+  let sf = [speed0, speed1, speed2, speed3];
+  let o = [o0, o1, o2, o3];
+  const countUp = () => {
+    count++;
+  };
+  const intervalId = setInterval(() => {
+    countUp();
+    for (let i = 0; i < o.length; i++) {
+      if (count % o.length == i) {
+        speed = sf[i];
+        render(o[i]);
+      }
+    }
+  }, ms);
+};
+solid(glslAry(),glslAry(),glslAry()).color(glslAry(),glslAry(),glslAry()).hue(glslAry(),glslAry(),glslAry()).out();
+solid(glslAry(),glslAry(),glslAry()).color(glslAry(),glslAry(),glslAry()).hue(glslAry(),glslAry(),glslAry()).out(o1);
+solid(glslAry(),glslAry(),glslAry()).color(glslAry(),glslAry(),glslAry()).hue(glslAry(),glslAry(),glslAry()).out(o2);
+solid(glslAry(),glslAry(),glslAry()).color(glslAry(),glslAry(),glslAry()).hue(glslAry(),glslAry(),glslAry()).out(o3);
+setLoop();

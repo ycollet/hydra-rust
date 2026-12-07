@@ -1,0 +1,12 @@
+
+src(o0)
+  .blend(src(o1), 0.5) 
+  .out(o2)
+
+
+src(o2)
+  .diff(src(o0)) 
+  .out(o3)
+
+
+render()

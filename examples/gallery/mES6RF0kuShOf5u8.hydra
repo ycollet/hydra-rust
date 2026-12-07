@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+
+shape(5)
+.blend(src(o0).scale(()=>Math.sin(time/40)))
+.diff(src(o0).kaleid(3).rotate(1,.1).scale(()=>Math.cos(time/50)))
+.luma(.2)
+.blend(osc(1,2,20),.3)
+
+.out()

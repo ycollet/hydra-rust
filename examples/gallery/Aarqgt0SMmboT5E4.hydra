@@ -1,0 +1,8 @@
+osc(250,0.01).luma(0.9).invert()
+.layer(shape(1).color(0.922,0.749,0.278).luma())
+.layer(shape(4,0.475).luma(0.9).scale(1,9/16).scrollY(0.25).scrollX(0.359).color(0.851,0.22,0.192).modulateScale(noise(0.025).scrollY(0.001,0.001).modulatePixelate(o0,1)))
+.layer(shape(250,0.35).luma(0.9).scale(1,9/16).color(0.141,0.349,0.647).modulateScale(osc(1)))
+//.layer(shape(4,0.5).luma(0.9).scale(1,9/16).scrollY(0.25).scrollX(0.359).color(0.851,0.22,0.192))
+//.layer(shape(3).luma().rotate(Math.PI/3))
+.modulateKaleid(osc(10)).layer(src(o0).scale(0.25).pixelate(20,10).blend(o0,.75).modulate(o0,0.005).mask(shape(4,0.9).invert().rotate(Math.PI/4)))
+  .out()

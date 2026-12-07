@@ -1,0 +1,10 @@
+osc(30)
+
+.color(2,1,0)
+.mult(osc().rotate(12))
+.modulateScale(gradient().g(2))
+.add(noise(-3).modulate(o0))
+
+.modulate(osc(40))
+
+.out()

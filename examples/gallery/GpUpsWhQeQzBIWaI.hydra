@@ -1,0 +1,6 @@
+//Rhombus swirl
+//@HirotoshiUchida
+setResolution(1000,1000)
+hsb=()=>osc(10,0.5,300).diff(gradient(1)).diff(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth())).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).saturate([0,10].smooth()).brightness([0,1].smooth()).contrast([1,2].smooth())
+osc(10,1).mult(osc(10,1).rotate(1.57)).modulateKaleid(o1).mult(hsb().scale([0,1].smooth())).out(o0)
+shape(4,[0,1].smooth(),[0,1].reverse().smooth()).rotate(1,1).modulateKaleid(shape(4,[0,1].smooth(),[0,1].reverse().smooth()),4).kaleid(4).rotate(()=>Math.tan(time)).modulateRotate(shape(4,[0,1].smooth(),[0,1].reverse().smooth()),()=>Math.tan(time*-1)).rotate(-1,-1).out(o1)

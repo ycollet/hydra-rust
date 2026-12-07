@@ -1,0 +1,87 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// delayed canvas by ritchse
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-canvas.js")
+
+shape(4,.1).scrollX(0,-.1).out()
+
+function getDelayedCanvas(hydraCanvas, latency) {
+    // Create a new temporary canvas
+    const tempCanvas = document.createElement("canvas");
+    const tempContext = tempCanvas.getContext("2d");
+
+    // Set the dimensions of the temporary canvas to match the hydraCanvas
+    tempCanvas.width = hydraCanvas.width;
+    tempCanvas.height = hydraCanvas.height;
+
+    // Create a new canvas to hold the delayed stream
+    const delayedCanvas = document.createElement("canvas");
+    delayedCanvas.width = hydraCanvas.width;
+    delayedCanvas.height = hydraCanvas.height;
+    const delayedContext = delayedCanvas.getContext("2d");
+
+    // Number of frames to keep in the buffer (adjust as needed)
+    const bufferLength = Math.floor(latency / (1000 / 60)); // Assuming 60fps
+
+    // Buffer to store the frames
+    const framesBuffer = [];
+
+    // Function to render frames with the specified delay
+    function renderDelayedFrames() {
+        if (framesBuffer.length > 0) {
+            // Take the oldest frame from the buffer
+            const frameToShow = framesBuffer.shift();
+
+            // Render the frame on the delayed canvas
+            delayedContext.clearRect(0, 0, delayedCanvas.width, delayedCanvas.height);
+            delayedContext.putImageData(frameToShow.image, 0, 0);
+        }
+
+        // Render the next frame after the latency period
+        setTimeout(renderDelayedFrames, 1000 / 60);
+    }
+
+    // Function to capture and store frames from the hydraCanvas
+    function captureFrames() {
+        // Clear the temporary canvas before rendering a new frame
+        tempContext.clearRect(0, 0, tempCanvas.width, tempCanvas.height);
+
+        // Render the latest frame from the hydraCanvas onto the temporary canvas
+        tempContext.drawImage(hydraCanvas, 0, 0);
+
+        // Store the frame in the buffer with a timestamp
+        framesBuffer.push({ timestamp: Date.now(), image: tempContext.getImageData(0, 0, tempCanvas.width, tempCanvas.height) });
+
+        // Keep the buffer size limited to the specified length
+        if (framesBuffer.length > bufferLength) {
+            framesBuffer.shift();
+        }
+
+        // Continue capturing frames
+        requestAnimationFrame(captureFrames);
+    }
+
+    // Start capturing frames
+    requestAnimationFrame(captureFrames);
+
+    // Start rendering delayed frames
+    renderDelayedFrames();
+
+    // Return the canvas with the delayed stream
+    return delayedCanvas;
+}
+
+dc = getDelayedCanvas(_hydra.canvas,300);
+s0.init({src:dc},{mag:'linear',min:'linear'})
+
+s1.initCam()
+
+src(s0)
+	.scale(1.1).scrollX(.1)
+	.layer(
+  		src(s1).mask(shape(2,.2,0).rotate(Math.PI/2))
+	)
+	.out()
+
+
+

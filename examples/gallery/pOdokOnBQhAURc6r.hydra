@@ -1,0 +1,15 @@
+function clutter(synth, src, amount) {
+	return synth.modulate(src, amount);
+}
+colorize = (sr, sg, sb, sa, px, py, cm, h, s, b, co, cr, cg, cb) => solid(sr, sg, sb, sa)
+	.posterize(px, py)
+	.colorama(cm)
+	.hue(h)
+	.saturate(s)
+	.brightness(b)
+	.contrast(co)
+	.color(cr, cg, cb);
+clutter(noise(5), o0, .1)
+	.add(colorize(1, 0, 1, 1, 20, 2, 1, 0.5, 2, .5, 2, 1, 0, 1))
+	.blend(o0, .99)
+	.out();

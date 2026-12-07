@@ -1,0 +1,13 @@
+(async() => {
+    (async() => {
+    s0.initImage("https://64.media.tumblr.com/6dc33b0e0675f6299b2c3b8dd282b885/9e7cb5e97e0bde74-fd/s640x960/486fef495f481802c3065bc7734e8efe4effddc5.jpg")
+
+osc( ({time}) => Math.sin(time/300) * 100 )
+  .diff(src(s0).saturate(2))
+  .modulateRotate(osc(0, 0).thresh(0.3, 0.6), () => 0.1 + mouse.x * 0.002)
+.modulatePixelate(o2,10,100)
+
+.out()
+
+})().catch(err=>log(err.message,"log-error"))
+})().catch(err=>log(err.message,"log-error"))

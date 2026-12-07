@@ -1,0 +1,8 @@
+
+visual_1 = (a) =>noise(1,9,0).diff(osc(4,1,4)).diff(voronoi(777,1,1)).kaleid(99).rotate(200,5).pixelate(2000,2000)
+//Hola profe
+
+
+
+
+.out()

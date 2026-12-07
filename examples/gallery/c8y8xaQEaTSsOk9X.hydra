@@ -1,0 +1,37 @@
+shape(() => 30 - Math.sin(time) * 25)
+.scrollX(0.5)
+.scrollY(0.5)
+.kaleid()
+.out(o1)
+
+shape(4)
+.scale(10)
+.mult(gradient())
+//.diff(o2)
+.modulate(noise().scale(5))
+//.scrollX([0.01, -0.01].fast(3.14 / 5))
+//.scrollY([0.01, -0.01].fast(2.17 / 5))
+.rotate(0,0.000001)
+.out(o2)
+
+mult = 0.02;
+times = 5;
+
+root = solid()
+for (let i = 0; i < times; i++) {
+  root = root.add(src(o1).scrollX(-mult * i).scrollY(mult * i), i % 2 === 0? 1 : -1)
+}
+root.out(o3)
+
+solid()
+.invert()
+.mult(o2)
+.invert()
+.add(o3)
+.modulatePixelate(noise().scale(10))
+.diff(o0)
+//.scrollX([0.01, -0.01].fast(0.2))
+//.scrollY([0.01, -0.01].fast(0.7))
+.out()
+
+render(o0)

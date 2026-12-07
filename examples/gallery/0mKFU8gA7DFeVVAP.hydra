@@ -1,0 +1,9 @@
+noise( () => mouse.x*100 , 3)
+  .color(() => mouse.x*0.01, () => mouse.y*0.01, () => mouse.y*0.01)
+  .add(osc(1, 0.3, 5))
+  .mask(o2)
+  .out(o0)
+
+osc(120, 4, 500).rotate(1, () => mouse.y*0.021).out(o2)
+
+render(o0)

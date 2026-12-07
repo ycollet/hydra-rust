@@ -1,0 +1,34 @@
+s0.initImage("URL_DA_IMAGEM")
+
+src(s0)
+
+  // zoom respirando
+  .scale(() => 1 + Math.sin(time * 0.8) * 0.03)
+
+  // rotação lenta
+  .rotate(() => Math.sin(time * 0.3) * 0.01)
+
+  // distorção líquida
+  .modulate(
+    noise(3, 0.1),
+    0.02
+  )
+
+  // brilho neon
+  .color(1, 0.7, 1)
+
+  // saturação forte
+  .saturate(1.6)
+
+  // contraste
+  .contrast(1.2)
+
+  // feedback infinito
+  .blend(
+    src(o0)
+      .scale(1.01)
+      .rotate(0.002),
+    0.08
+  )
+
+  .out()

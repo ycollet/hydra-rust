@@ -1,0 +1,3 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initCam()
+src(s0).scale(2).rotate(0,-1).modulateRotate(shape(1,0).rotate(0.1).scale(0.5,1,1,-0.5,-0.5).kaleid(15),0.2).modulateRotate(osc(30,0).thresh().kaleid(360),0.3).modulate(osc(30,0.1,1).kaleid(50),0.2).rotate(0,1).scale(0.5).out()

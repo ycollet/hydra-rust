@@ -1,0 +1,7 @@
+
+b = 0
+update = () => b += 0.01 * Math.sin(time)
+
+shape(4,0.5).repeat(4,4).scrollY([0,0,-0.249,0].smooth())
+.add(shape(4,0.5).repeat(4,4).scroll(0.124,0.124).scrollX([-0.249,0,0,0,].smooth()))
+  .out()

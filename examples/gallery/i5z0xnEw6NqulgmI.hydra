@@ -1,0 +1,1 @@
+shape(99,.01).scroll(({time})=>Math.sin(time),({time})=>Math.cos(time)).rotate(1,1).scale(1/4).scroll(window.innerWidth/1200,window.innerHeight/1000).diff(src(o0).scale(.99).diff(src(o0).scale(1.01))).out()

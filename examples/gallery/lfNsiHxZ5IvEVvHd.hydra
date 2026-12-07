@@ -1,0 +1,27 @@
+//The Growth of the Universe
+//by Ali Azca
+//https://linktr.ee/aliazcaa
+
+ s0.initImage("https://static01.nyt.com/images/2020/10/29/style/28MOON-01/oakImage-1603985177355-superJumbo.jpg?quality=90&auto=webp")
+
+src(s0)
+  .scale(1)
+  //.colorama(0.125)
+  .modulateRepeat(osc(0.5),1,0.25)
+  .kaleid(6)
+  .rotate(45)
+  .blend(osc(0.5,1,0.8).kaleid(5))
+  .modulateRotate(osc(0.1,0.5,0).kaleid(50).scale(0.125),5,0)
+  .out(o3)
+
+render()
+
+src(s0)
+  .scale(1)
+  .colorama(0.125)
+  .modulateRepeat(osc(0.5),1,0.25)
+  .kaleid(6)
+  .rotate(45)
+  .blend(osc(0.5,1,0.8).kaleid(5))
+  .modulateRotate(osc(0.1,0.5,0).kaleid(50).scale(0.125),5,0)
+  .out(o0)

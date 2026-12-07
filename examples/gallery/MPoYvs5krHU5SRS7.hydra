@@ -1,0 +1,4 @@
+
+osc(9, 1, 1.9)
+.add(voronoi(5,2,2,5,2))
+.kaleid(70)	.out()

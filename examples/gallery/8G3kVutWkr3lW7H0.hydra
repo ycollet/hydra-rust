@@ -1,0 +1,105 @@
+
+hush()
+speed = 0.5
+
+// BIBBERRR 10 — TOTAL POSSESSION
+
+var b10rage = () =>
+  Math.pow(Math.abs(Math.sin(time*3.7)),12)
+
+var b10eye = (x) =>
+  shape(99,0.11,0.18)
+    .scale(1,0.5,.75)
+    .scrollX(x).scrollY(0.03)
+    .color(0.7,0,0)
+    .add(
+      shape(99,0.052,0.065)
+        .scale(1,1.25,0.45)
+        .scrollX(x).scrollY(0.03)
+        .color(1,0.05,0.02)
+    )
+    .add(
+      shape(99,0.018,0.016)
+        .scrollX(x).scrollY(0.03)
+        .color(1,0.65,0.35)
+    )
+    .scale(
+      () => 1+0.1*Math.sin(time*6)
+    )
+
+// Original corrupted face
+solid(0,0,0)
+  .add(
+    shape(99,0.28,0.045)
+      .scale(1,0.85,1.2)
+      .color(0.015,0.55,0.17)
+      .modulate(noise(12,0.2),0.045)
+  )
+
+  // Broken skull plates
+  .add(
+    voronoi(12,0.3,0.12)
+      .posterize(4,0.3)
+      .color(0.02,1,0.28)
+      .mask(shape(99,0.27,0.08)),
+    0.4
+  )
+
+  // Crown fragments
+  .add(
+    shape(3,0.21,0.015)
+      .scrollY(0.27)
+      .color(0.02,0.9,0.2)
+  )
+  .add(
+    shape(3,0.16,0.015)
+      .rotate(-0.25)
+      .scrollX(-0.19).scrollY(0.22)
+      .color(0.04,0.85,0.3)
+  )
+  .add(
+    shape(3,0.16,0.015)
+      .rotate(0.25)
+      .scrollX(0.19).scrollY(0.22)
+      .color(0.04,0.85,0.3)
+  )
+  .out(o1)
+
+// Feedback and digital possession
+src(o0)
+  .scale(1.015)
+  .rotate(
+    () => 0.005*Math.sin(time*11)
+  )
+  .brightness(-0.10)
+  .blend(src(o1),0.62)
+
+  // Sudden horizontal corruption
+  .modulate(
+    osc(85,0.02,0)
+      .rotate(Math.PI/2)
+      .pixelate(100,16),
+    () => 0.015+0.11*b10rage()
+  )
+
+  // Severe fragmentation
+  .modulatePixelate(
+    noise(5,0.25).pixelate(22,15),
+    70,12
+  )
+
+  // Red corruption sparks
+  .add(
+    noise(38,0.4)
+      .thresh(0.88,0.02)
+      .color(1,0.005,0.02),
+    () => 0.05+0.2*b10rage()
+  )
+
+  // Eyes survive the corruption
+  .add(b10eye(-0.105))
+  .add(b10eye(0.105))
+
+  .out(o0)
+
+render(o0)

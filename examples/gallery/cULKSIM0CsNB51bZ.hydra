@@ -1,0 +1,20 @@
+s0.initCam();
+src(s0)
+  .saturate(({ time }) => Math.cos(time) * 3 + 5)
+  .contrast(
+    ({ time }) => Math.cos(time) * 0.33 + 1
+  )
+  .posterize([4, 5, 15, 30], 0.5)
+  .scrollX(
+    ({ time }) =>
+      time * 0.17 * Math.cos(time * 0.0001) + 0.4
+  )
+  .repeat(
+    ({ time }) => Math.cos(time * 0.17) * 0.3 + 2,
+    ({ time }) => Math.sin(time * 0.4) * 0.4 + 3
+  )
+  .repeat(2, 2)
+  .scrollY(
+    ({ time }) => Math.sin(time * 0.3) * 0.24
+  )
+  .out(o0);

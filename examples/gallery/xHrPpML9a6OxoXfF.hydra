@@ -1,0 +1,22 @@
+s0.initCam()
+//s0.initImage("https://64.media.tumblr.com/68daeec06a487d2a5b8f7713982f0f01/7ab4679011a31a15-48/s1280x1920/bb32cc20067b664b958677cdd30e5f087a795bc9.jpg")
+src(s0)
+.layer(noise(555, 0, 0.001).luma(.971) )
+    .posterize([3.00,4,5,7,8,9,10].fast(0.1))
+    .color(0.5, 0.8)
+//.saturate(.3)
+//.invert(-.93)
+    //.colorama(0.4)
+    .colorama(0.309,()=>Math.cos(time)* 1.031 )
+    //.modulateRotate(o0,()=>Math.sin(time) * .9)
+    .modulate(o0, 0.9)
+   // .invert(-.56) 
+ 
+  //.scale(0.9)
+
+    .out(o0)
+
+
+
+
+

@@ -1,0 +1,21 @@
+//IG: @gacho.narea
+osc(10,.2).
+diff(shape(8,({time})=>.5*Math.abs(Math.sin(.11*time)),.2)).
+diff(shape(4,({time})=>.25*Math.abs(Math.sin(.37*time)),.3)).
+out(o1)
+//
+osc(2, 0.5, 8)
+.kaleid()
+.rotate(({time})=>.3*Math.abs(Math.sin(.3*time)),.3)
+  .out(o3)
+//
+s0.initCam()
+src(s0)
+.blend(o0,0.9)
+.modulate(o0,0.01)
+src(o3).modulate(s0, 5)
+.out(o0)
+//
+src(o0).modulate(o1, 0.8).out(o2)
+speed=2
+render(o2)

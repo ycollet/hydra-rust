@@ -1,0 +1,21 @@
+s0.initCam();
+
+src(o0)
+ .scale(1.01)
+  .scrollX(() => -a.fft[2]*0.01)
+ .modulate(o0, () => a.fft[0]*0.01)
+  .scrollY(() => 0.01 - a.fft[1]*0.005)
+  .layer(
+    src(s0)
+   .scale(1.01)
+      .modulateScale(osc(2, 0.23).rotate(0, 0.2), 0.4)
+      .invert()
+     .luma()
+      .invert()
+      .color(1.2, 0.7, -1)
+  )
+  .hue(0.001)
+ .out();
+
+a.setCutoff(4)
+a.show()

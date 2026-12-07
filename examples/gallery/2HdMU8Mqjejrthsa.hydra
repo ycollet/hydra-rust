@@ -1,0 +1,2 @@
+noise().out()
+osc().kaleid(2).add(o3).out(o0)

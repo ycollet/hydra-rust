@@ -1,0 +1,10 @@
+osc(147.48, -0.014, 0.058)
+	.pixelate(4.109)
+	.kaleid(() => Math.sin(time / 7.302) * 4.903 + 5.048)
+	.rotate(0.404, 0.016)
+	.modulateRotate(shape(5.853)
+		.scale(() => Math.cos(time) * 1.049)
+		.rotate(0.423, -0.042))
+	.diff(src(o0)
+		.brightness(0.273))
+	.out();

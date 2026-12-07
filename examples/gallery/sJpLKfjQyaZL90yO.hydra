@@ -1,0 +1,1 @@
+noise(2,3).thresh(0.4).colorama(2).diff(osc(1,2,2).rotate(1,2,3)).kaleid(4).repeat(4).rotate(1,0.5).kaleid(3).out()

@@ -1,0 +1,18 @@
+a.show()
+let min = 0.8
+let amp = 4
+
+let bass = ()=> min + a.fft[0] * amp
+let mid = ()=> min + a.ff[1] * amp
+let midhi = ()=> min + a.fft[2] * amp
+let high = ()=> min + a.fft[3] * amp
+
+voronoi(8,mid,0.2)
+  .kaleid(high)
+  .add(osc(2,0.4,midhi)).hue(0.4)
+ .modulateRotate(shape(6,bass).rotate(0.5,bass))
+.modulateKaleid(noise(3,0.2,0.7).scrollX(0.9))
+.modulateKaleid(shape(4,0.2,0.3).rotate(midhi).repeat(3,6,0.4).color(0,0.9,0))
+.add(shape(8,0).invert([0.2,0.7]))
+  .out()
+

@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// ee_1 . EYE IN THE SKY
+//example of mask and function modulation
+// e_e // @eerie_ear
+osc(15, -1, 0.5).kaleid(31.4).out(o1)
+
+voronoi(()=>(
+  	10*
+	Math.sin(time)
+    + 20
+), 5, 10)
+  .color(()=>osc(), ()=>(noise()), 2)
+  .scrollX(()=>time/2)
+  .sub(noise(1, 1.5).scale(0.1))
+  .modulate(o1, 0.01)
+  .out(o2);
+
+src(o2).add(src(o1), 0.5).out()

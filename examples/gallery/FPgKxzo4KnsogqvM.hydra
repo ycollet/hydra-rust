@@ -1,0 +1,42 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// Configuración inicial con osciladores y modulaciones de color
+osc(30, 0.1, 0.68)
+	.color(1.5, 0.3, 2.0)
+	.rotate(0.3, 0.2)
+	.kaleid(7)
+	.modulate(osc(20, 0.1, 0.8), 0.5)
+	.out(o0);
+// Efecto de patrón de rejilla giratoria
+voronoi(10, 0.3, 0.8)
+	.rotate(0.2, 0.1)
+	.modulateScale(osc(5)
+		.rotate(0.5), 0.3)
+	.mult(osc(10, 0.05, 1.5)
+		.modulate(noise(3), 0.5))
+	.color(2.0, 0.5, 1.5)
+	.out(o1);
+// Efecto de distorsión con feedback
+src(o0)
+	.modulate(voronoi(3)
+		.rotate(0.3), 0.4)
+	.mult(src(o1)
+		.rotate(-0.1)
+		.scale(1.1))
+	.blend(o0, 0.6)
+	.out(o2);
+// Efecto de zoom infinito
+src(o2)
+	.scale(1.01)
+	.rotate(0.1, 0.03)
+	.modulate(noise(3), 0.2)
+	.colorama(0.415)
+	.out(o3);
+// Combinación final de capas para crear la ilusión óptica
+src(o3)
+	.diff(osc(10, 0.05, 0.7)
+		.modulateScale(noise(5), 0.3))
+	.blend(src(o3)
+		.invert(), 0.4)
+	.layer(src(o1)
+		.luma(0.5))
+	.out(o0);

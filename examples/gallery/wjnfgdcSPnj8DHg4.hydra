@@ -1,0 +1,9 @@
+  shape(999)
+    .color(0,0,0.8)
+.repeat(100,70)
+    .rotate(0, )
+    .kaleid(60)
+   .modulate(
+       noise(1),0.1
+  )
+    .out()

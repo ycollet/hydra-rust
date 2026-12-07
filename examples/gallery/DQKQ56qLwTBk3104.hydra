@@ -1,0 +1,6 @@
+palette = () => osc(Math.PI,0,2).scrollX(-0.5).scale(1,1,1000)
+intensity = () => osc()//noise().color(0.5,0.5,0.5).add(solid(1,1,1),1)
+palette().modulate(intensity().color(1,0,0).add(gradient(),-1),1).out(o0)
+palette().out(o1)
+intensity().out(o2)
+render()

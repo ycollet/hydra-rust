@@ -1,0 +1,36 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+speed = .1
+
+const wave = _x => osc(100)
+  .scale(1.25)
+  .rotate(3.14)
+  .kaleid(1000)
+  .scrollX(_x)
+
+wave(.25)
+  .out()
+
+wave(-.25)
+  .out(o1)
+
+src(o0)
+  .diff(gradient())
+  .mask(src(o1))
+  .diff(gradient())
+  .out(o2)
+
+render(o2)
+
+
+
+
+
+
+
+
+
+
+

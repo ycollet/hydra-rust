@@ -1,0 +1,24 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initImage("https://img.glitches.me/images/2022/08/23/IMG_2025_sq.jpg");
+s1.initImage(NaN);
+src(o1)
+	.modulate(osc(12, 0, 1.5)
+		.brightness(-.5)
+		.modulate(src(s0)
+			.layer(src(s1)
+				.mask(osc(1, 1)))
+			.sub(gradient()), 1), 0.004)
+	.layer(src(s1)
+		.mask(osc(.5, 1)
+			.mult(src(s0)
+				.r(), .25)
+			.thresh(.8, 0.246)))
+	.layer(src(s0)
+		.mask(osc(.25, 0.611)
+			.mult(src(s0)
+				.r(), .25)
+			.thresh(.8, 0)))
+	.out(o1);
+src(o1)
+	.scale(1, () => window.innerHeight / window.innerWidth)
+	.out();

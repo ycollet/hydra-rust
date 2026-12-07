@@ -1,0 +1,11 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+voronoi(34, -0.143)
+	.add(osc(11,0.3,0.3).rotate(90).add(osc(11,0.3,0.3).brightness(-0.4)))
+	.shift(0.6, 0.002, 0.4)
+    .brightness(-0.4)
+.rotate(()=>time*0.3)
+	.out(o0);
+
+src(o1)
+  .brightness(-0.9)
+  .out(o0)

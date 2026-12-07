@@ -1,0 +1,9 @@
+
+//Ikeda on lsd
+
+voronoi(10,1,1.5)
+.pixelate(1000,20)
+.saturate( 6)
+.color(0.1,14, 30)
+.diff(osc(2,0.8,1))
+.out(o0)

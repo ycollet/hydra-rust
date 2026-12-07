@@ -1,0 +1,8 @@
+s0.initCam()
+
+src(s0)
+	.color(2.83,4.91,3.39)
+	.modulate(o0, 0.3)
+	.scale(0.9)
+	.blend(o0, 0.9)
+  	.out(o0)

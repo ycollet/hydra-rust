@@ -1,0 +1,28 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+let xPos = [];
+let yPos = [];
+let f = (func, x) => {
+	const y = func(x);
+	return y;
+};
+
+function axis(l, m) {
+	for (n = l; n <= m; n++) {
+		xPos.push(n);
+	};
+	return xPos;
+};
+
+function fx(j, k) {
+	for (i = j; i <= k; i++) {
+		yPos.push(f(Math.cos, i));
+	};
+	return yPos;
+};
+paint = (form, amount, min, max) => shape(form, amount)
+	.scroll(axis(min, max)
+		.smooth(), fx(min, max)
+		.smooth())
+paint(99, 1 / 1000, -1, 1)
+	.add(o0)
+	.out()

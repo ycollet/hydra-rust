@@ -1,0 +1,53 @@
+// 2021-06-11
+// @cediorio
+
+solid(0.2, 0.1, 0.1)
+  .brightness(0.75)
+  .layer(
+    shape(64)
+      .scale(
+        1,
+        1,
+        window.innerWidth / window.innerHeight
+      )
+      .modulateScale(
+        voronoi([20, 200].ease("sin").fast(0.1))
+          .pixelate(60, 40)
+          .scale(0.3)
+          .diff(
+            src(o0)
+              .repeat(14, 14)
+              .diff(
+                src(o0)
+                  .rotate(
+                    [Math.PI / 2, Math.PI / 4]
+                      .smooth()
+                      .fast(0.1)
+                  )
+                  .repeat(10)
+              )
+          )
+      )
+      .color(
+        0.3,
+        0.4,
+        [0, 0.3].ease("sin").fast(0.12)
+      )
+      .color(
+        1,
+        1,
+        1,
+        [0.1, 0.75].ease().fast(0.1)
+      )
+  )
+  .diff(
+    src(o0).scrollX(
+      [0.1, 0.8].ease("sin").fast(0.2)
+    )
+  )
+  .diff(
+    src(o0).scrollY(
+      [0.7, 0.1].ease("sin").fast(0.4)
+    )
+  )
+  .out();

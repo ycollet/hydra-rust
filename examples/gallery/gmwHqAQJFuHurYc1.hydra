@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+voronoi(25,0,0)
+  .modulateScrollY(osc(10),0.5,0).mult(osc(3,0.5,1)).color(0,0,1)
+  .modulateRepeat(osc(10), 3.0, 3.0, 0.5, 0.5).modulateScale(osc(4,-0.5,0).kaleid(50).scale(0.5),15,0).rotate(({time})=>(time%360)/2)
+  .modulate(osc(25,0.1,0.5).color(0,0.98,1)
+              .kaleid(50)
+              .scale(({time})=>Math.sin(time*1)*0.5+1)
+              .modulate(noise(0.6,0.5)),
+              0.5).out(o0)
+ 

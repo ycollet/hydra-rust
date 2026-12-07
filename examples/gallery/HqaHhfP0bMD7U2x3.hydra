@@ -1,0 +1,21 @@
+// https://richardnias.com/sine
+// inspired by this〈 Berger | Dillon  tweet: https://twitter.com/InertialObservr/status/1234227684537860097
+
+var output = solid()
+
+var numPoints = 79
+var radius = 0.025
+var speed = 0.08
+
+for (let i = 0; i < numPoints; i++) {
+  output = output.add(
+    shape(40)
+    .mult(solid((i + 1) / (numPoints + 2), 0, 1 - (i + 1) / (numPoints + 2)))
+    .scale(1, 9/16)
+    .scale(radius)
+    .scrollX(-0.5 + i/(numPoints - 1), 0)
+    .scrollY(() => Math.sin(time * speed * (i - (numPoints + 1)/2)) / 2, 0)
+  )
+}
+
+output.out()

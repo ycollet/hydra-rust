@@ -1,0 +1,17 @@
+const { datamosh } = await import("https://emptyfla.sh/hydra-datamosh/datamosh.js")
+
+const newSource = await datamosh((h) => 
+                                 h.osc(10,0.3,[2,0,3].smooth().fast(0.5))
+                                 .modulate(noise([1,5,10].smooth().fast(0.1)))
+                                 .out()
+                                )
+src(newSource)
+  .mask(src(o1))
+  .modulateScale(noise(8).pixelate(2,2).modulate(noise(40).pixelate(2,2)))
+  .out(o0)
+
+shape(4,0.9)
+  .scale(2.9)
+  .repeat(40,40)
+  .modulateScale(noise(40,40).pixelate(2,2))
+  .out(o1)

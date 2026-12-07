@@ -1,0 +1,6 @@
+osc(8.75,0,1999990).luma(.5,-.05)
+	.modulate(osc(20,0).rotate())
+	.modulateRotate(noise(10),.4)
+	.modulateScale(noise(5,.1).modulateScale(o0,-.5),-.5)
+	.out()
+//ritchse

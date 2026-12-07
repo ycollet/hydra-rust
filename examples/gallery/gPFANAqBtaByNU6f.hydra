@@ -1,0 +1,13 @@
+(async() => {
+    
+
+shape(3,0.3, 0.1)
+	.repeat(2,2)
+	.rotate(()=>time*0.5)
+	.modulate(noise(3))
+	.diff(src(o0).scale(1.1).scrollX(0.01).rotate(()=>time))
+	.scrollY(()=>time*0.4)
+	.modulate(noise(2))
+	.mult(shape(6,0.6, 0.2).modulate(noise(3)))
+  .out()
+})().catch(err=>log(err.message,"log-error"))

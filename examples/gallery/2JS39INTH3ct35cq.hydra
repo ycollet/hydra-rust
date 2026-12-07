@@ -1,0 +1,9 @@
+//BUGS
+//BY; SEYMOUR IRONS
+
+s0.initCam()
+src(s0).color(2,.7,-3).kaleid(3,3).repeat (6,5).out()
+
+
+
+

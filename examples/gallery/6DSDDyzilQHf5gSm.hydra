@@ -1,0 +1,11 @@
+bpm = 130
+
+s0.initCam()
+src(s0).thresh(0.3,0.2)
+  .colorama([0,0.6,0.7,1])
+  .pixelate(1080,50)
+.scale(1.4,-2)
+  //.rotate(0,-0.3)
+  .repeat(3,2)
+.kaleid(2).kaleid(5).rotate(0,0.1)
+  .out(o0)

@@ -1,0 +1,13 @@
+noise(3, 0.2)
+	.mult(osc(10, 0.149, 0.938)
+		.thresh(0.6)
+		.invert())
+	.color(0, 0, 2)
+	.pixelate(6000, 20)
+	.scrollX(3, -9.175)
+	.modulate(noise(25.704, 0.2), 0.161)
+	.diff(src(o0)
+		.scale(1.01))
+	.out();
+// Crea textura tipo agua
+// Agrega contraste en las olas

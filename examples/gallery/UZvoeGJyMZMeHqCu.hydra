@@ -1,0 +1,6 @@
+var x = "st.x";
+var y = "st.y";
+gradation = (v, w) => solid(v, w)
+gradation(x, y)
+	.diff(gradient())
+	.out()

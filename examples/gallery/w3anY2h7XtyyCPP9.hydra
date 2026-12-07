@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by @wrongg
+
+speed=.05
+osc(10,1,30)
+.mult(noise(1,10),.1)
+.colorama(.1)
+.modulateScale(shape(1000,1).kaleid(80000000),5)
+.blend(src(o0).scale(0.7).rotate(200))
+
+.out()
+

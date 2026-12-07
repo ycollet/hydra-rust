@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// @naoto_hieda
+osc(31.353, 1.257, 0.5)
+	.color(8.897, 2.499, 1.076)
+	.rotate(2.319 / 0.143)
+	.out(o1);
+osc(58.847, 0.007, 0.892)
+	.color(1.475, 0.263, 1.996)
+	.modulate(o1, 0.371)
+	.add(o1, 0.662)
+	.modulatePixelate(o1, 1.661, 15.029)
+	.out(o0);

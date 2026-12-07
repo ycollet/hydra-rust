@@ -1,0 +1,5 @@
+//Asdrúbal Gomez
+
+osc( 10,2 ,() => (a.fft[0]*10))
+  
+  .out()

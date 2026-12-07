@@ -1,0 +1,6 @@
+shape(3)
+  .mult(gradient(4, 0.3))
+  .add(noise()
+       .colorama(0.3)
+       .pixelate(20,))
+  .out()

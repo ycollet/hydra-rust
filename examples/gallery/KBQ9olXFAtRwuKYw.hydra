@@ -1,0 +1,5 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(20,0.1, 14).add(voronoi(5,0.2,0.5)).kaleid(6).rotate(100,0.6).scale(0.5)
+.out()

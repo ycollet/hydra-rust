@@ -1,0 +1,17 @@
+
+
+
+
+
+
+
+osc(20,0.2,7.2).rotate(10,0.3).kaleid([1,1,1,1,1]).out(o0)
+src(o0).diff(o2).out(o1)
+shape(3).add(src(o0)).out(o2)
+
+osc(20,0.2).modulateHue(o3,0).out(o3)
+
+render()
+
+
+

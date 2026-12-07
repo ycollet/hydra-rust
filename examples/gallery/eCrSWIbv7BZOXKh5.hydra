@@ -1,0 +1,17 @@
+voronoi()
+  .color(.25,.75,.15)
+  .hue([0,.05,.1,.15,.2,.15,.1,.05].smooth(1))
+  .modulate(src(o0).scale(.96),.25)
+.layer(voronoi(10,.3)
+       .color(.75,.15,.25)
+       .hue([.2,.1,0,.1].smooth(1))
+       .luma(.15)
+       .rotate(({time})=>time%360/4))
+	   .modulate(noise(10,.25))
+.modulateScale(osc(2))
+.modulate(src(o0).luma(.35).scale(1.1),[0,0.05,0.1,.15,.2,.25,.2,.15,.1,.05].smooth(1))
+.out(o0)
+render(o0)
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

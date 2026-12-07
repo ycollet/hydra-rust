@@ -1,0 +1,12 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(50, .125, .65)
+  .blend(noise(10,.1))
+  .kaleid(6)
+  .repeat(4)
+  .invert()
+  .mask(noise(3,.25).invert(),3,0.5)
+  .posterize(1, .6)
+  .out()

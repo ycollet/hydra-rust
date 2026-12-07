@@ -1,0 +1,22 @@
+function quantize(x, q){Math.floor(x*q)/q}
+
+osc(92, 0.05, 0.6).rotate(Math.PI/16).modulateScrollY(osc(4, 0.2).rotate(Math.PI/2).modulate(noise(31, 0.6, 12)), 0.3)
+  .modulateScrollY(o0)
+  //.modulateHue(noise(64))
+  .mask(shape(4, 0.3, 0.12).mult(noise(3, 0.3).thresh().pixelate(16, 9)).modulateScale(noise(3, 0.5).thresh().pixelate(7, 7)).modulateScale(noise(16, 0.2).thresh().pixelate(8, 8)))
+  .out(o0)
+
+src(o1)
+  //.repeat(2, 2, 0.5)
+  .mult(noise().thresh(()=>0.11 + 0.41*quantize(Math.abs(Math.sin(quantize(time*0.31, 5))), 64)).pixelate(16, 16))
+  .diff(src(o0))
+  .diff(src(o1).scrollY(0.01).rotate(()=>0.01*(2*Math.floor(Math.sin(quantize(time*0.2, 5)))+1)).mult(noise(()=>5*quantize(Math.sin(time*quantize(Math.sin(quantize(0.5*time, 4)), 3)), 4)*0.125, 0.11).thresh().pixelate(64, 48)).scale(1.001))
+  //.invert(0)
+  //.luma(0.6)
+.out(o1)
+
+
+
+render(o1)
+
+speed = 0.25

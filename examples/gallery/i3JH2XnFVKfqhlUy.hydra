@@ -1,0 +1,36 @@
+//MARLENE FONT - EXPANSIVA SEPTIEMBRE 2023 - @bellatenebrosa6
+//eclipse
+s0.initVideo("https://media.giphy.com/media/X4gvuV65rF4xG/giphy.mp4")
+src(s0).modulate(noise(9,8,9))
+ //.modulateKaleid(osc(1,5,9),50)
+.rotate( () => time%360 )  
+.invert([0,1])
+//.add(o1)
+//.diff(osc(13,0.5,5))
+//.add(o2)
+//.add(o3)
+        .out(o0)
+//Sailor
+s1.initVideo("https://media.giphy.com/media/TsR0FijtCjpzW/giphy.mp4")
+src(s1).modulate(noise(2))
+ .hue(() => Math.sin(time))
+  .out(o1)
+
+
+//otro
+s2.initVideo("https://media.giphy.com/media/10YWqUivkQPeeJWD3u/giphy.mp4")
+       src(s2).modulate(noise(5))
+  
+         .out(o2)
+
+//alien
+s3.initVideo("https://media.giphy.com/media/UbGeaG4oy5sqSHNhc6/giphy.mp4")
+  src(s3).modulate(noise(2))
+ //.modulatePixelate(noise(25,0.5),100)
+          
+  .out(o3)
+  
+  
+render(o0)
+
+

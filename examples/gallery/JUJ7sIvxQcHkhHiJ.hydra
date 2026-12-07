@@ -1,0 +1,15 @@
+//Thats why you dont ask the fey for advice.
+//by Nebel
+
+speed = .3
+
+osc(90,.1,1).rotate(0,.9)
+
+.sub (osc(80,.1,1.5).rotate(0,-.2))
+.modulateRotate(noise(2,.7))
+.modulatePixelate(noise(.7,.7).thresh(1,1.5))
+.modulateKaleid(osc(10))
+.posterize(8)
+
+.scale(1,1,2)
+.out()

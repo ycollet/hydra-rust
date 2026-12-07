@@ -1,0 +1,2 @@
+//@HirotoshiUchida 
+src(o0).sub(gradient(1).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time))).layer(shape(360,.4,.9).thresh().colorama(2).shift([0,1].reverse().smooth(),[0,1].reverse().smooth().fast(1/2),[0,1].reverse().smooth().fast(1/4),[0,1].reverse().smooth().fast(1/8)).invert().luma()).diff(src(o0).rotate(.0005,.0005).scale(1.01)).out()

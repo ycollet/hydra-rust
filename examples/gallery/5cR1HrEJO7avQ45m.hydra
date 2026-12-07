@@ -1,0 +1,14 @@
+//Ángel Jara
+solid([1,0].smooth(),[0,1].smooth(),[0.7,0,0.2].smooth())
+.mask(shape(4))
+.modulateRotate(osc(),0.3)
+.kaleid(4)
+.scale([0.3,0.5,0.7,0.2].fast(3))
+
+.out(o1)
+
+src(o0)
+.layer(o1)
+.scrollX(time/[10])
+.rotate(()=>time/100)
+.out()

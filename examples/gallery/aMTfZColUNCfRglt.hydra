@@ -1,0 +1,11 @@
+// DUPI
+// By Théophile Thomas
+// https://www.instagram.com/theophilethomas/
+osc(4.377)
+	.add(noise(1.763, 0.163), 3.481)
+	.color(0.4, 5.0823, 5.375)
+	.modulatePixelate(gradient(0.0119, 0.02629), 11.067)
+	.modulateHue(src(o0), 0.628)
+	.colorama(1.06)
+	.pixelate(1000, 16.226)
+	.out();

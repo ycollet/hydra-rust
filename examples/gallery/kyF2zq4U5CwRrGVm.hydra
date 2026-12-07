@@ -1,0 +1,9 @@
+// default
+s0.initCam()
+src(s0).invert(4).kaleid(5)
+
+out(o0)
+// default
+noise(10, 0.1).out(o0)
+    
+

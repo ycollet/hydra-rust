@@ -1,0 +1,7 @@
+//INTRO A LA PROGRAMACIÓN
+//IC-101
+//PROF ABZYNTCITO
+
+
+s0.initCam()
+osc(3,10,0.5).modulate(s0,1 ).out()

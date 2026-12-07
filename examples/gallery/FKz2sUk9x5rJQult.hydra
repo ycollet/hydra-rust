@@ -1,0 +1,3 @@
+(async() => {
+    solid(255,0,255).invert([0,2].fast(7)).out(o0)
+})().catch(err=>log(err.message,"log-error"))

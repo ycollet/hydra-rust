@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+//snowflake
+//osc(5,0.2,100).repeat(5,100,0.9,0.9).kaleid(5).hue(()=>Math.sin(Time)).out()
+
+osc(5,0.2,100).repeat(5,100,0.9,0.9).kaleid(5).hue(5).out()

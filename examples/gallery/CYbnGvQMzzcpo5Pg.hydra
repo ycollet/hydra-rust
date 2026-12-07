@@ -1,0 +1,58 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// for the P5.js part
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+//try with a nice tech psytrance, super fast beat hahaha or play with the speed :)
+a.setSmooth(0.5)
+p5 = new P5() 
+p5.draw =()=>{
+  p5.clear();
+  p5.fill(0,0,0);
+  p5.textSize(220)
+  p5.stroke(255,0,0,0.9);
+  p5.strokeWeight(5.5)
+  p5.textFont('Perpetua');
+  p5.text("MinusBaph",p5.windowWidth/3.63, p5.windowHeight/2.535,1000)
+}
+p5.hide();
+s0.init({src:p5.canvas}) 
+src(s0)
+.color(()=>a.fft[0]*3,0,0)
+.modulateScale(noise(2,0.241),()=> a.fft[2]*2+1.25)
+.blend(o0,0.9)
+  .out(o0)
+//----------------------------------------
+osc(20,0.35,1)
+.thresh(()=>a.fft[2]*2)
+.layer(osc(13,0.002+Math.sin(time),2).rotate(1).luma())
+.color(()=>a.fft[0]*2,()=>a.fft[0]*0.125,0.6)
+.modulateKaleid(osc(1,0,0),15)
+.luma(()=>a.fft[2]*0.01,0.5)
+.blend(o1,()=>a.fft[3]*0.5)
+.modulate(noise(1,0.02))
+.blend(o1,0.69)
+.modulateRotate(shape(9,0.3,0.5),1.57)
+ .add(o0)
+.luma(()=>a.fft[2]*0.019,0.1)
+.modulate(src(o2).scale(1.01))
+.modulateHue(src(o1).scale(2.01),0.51)
+.modulateScrollY(src(o1),0.0019,0.000001)
+.out(o1)
+//--------------------------------------------
+gradient(1).modulate(noise(),1)
+.kaleid(50)
+.layer(shape(3).scale(()=>2.5+a.fft[2]*0.2).rotate(1,0.2).luma())
+ .invert()
+.modulate(src(o2)).rotate(1,-0.25).blend(o2,0.9)
+.modulateScale(noise(3,0.32))
+.scale(1.25)
+  .out(o2)
+//---------------------------------------------
+src(o1)
+.sub(o2,0.51)
+.add(src(o0),1)
+  .modulateScale( osc(13,-0.25,0).kaleid(100))
+  .modulateHue(src(o3).scale(200),15)
+  .modulateScrollY(src(o3),0.0019,0.000001)
+  .out(o3)
+render(o3)

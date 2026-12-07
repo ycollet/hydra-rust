@@ -1,0 +1,6 @@
+//Hirotoshi Uchida
+sin=(a,b,c,d)=>Math.sin(time/a)*b-c+d
+cos=(e,f,g,h)=>Math.cos(time/e)*f-g+h
+tan=(i,j,k,l)=>Math.tan(time/i)*j-k+l
+func=()=>Math.pow(sin(10,1,.1,.5),2)+cos(10,1,-.01,.05)
+voronoi([3,4].ease(func).fast(tan(10,1,0,0)*Math.PI/2)).out()

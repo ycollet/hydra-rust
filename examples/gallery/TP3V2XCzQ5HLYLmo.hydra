@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// You make Me SICK
+// Lucas jaramillo
+// http://instagram/picturebones
+
+s0.initImage("https://images.steamusercontent.com/ugc/1691654041387790601/D94EB0648091B12722B17ABFAC4A489AFDE554A7/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true")
+osc(3, 1, 100)
+	.modulate(src(s0), 1)
+	.modulateKaleid(voronoi(3), 4)
+	.shift(0.1, 0.5, 0.2)
+	.repeatX(3)
+	.colorama(0.6)
+	.modulatePixelate(voronoi(15),300)
+
+	.modulateRotate(voronoi(3), 4)
+	.modulateKaleid(osc(10, 0.1, 110), 2)
+	.modulateRotate(voronoi(5, 0.2, 2), 0.2)
+	.scale(1)
+	.rotate(3.1)
+	.out()

@@ -1,0 +1,19 @@
+//video synths are weird
+
+s0.initVideo('https://ipfs.io/ipfs/QmUhkQcSRr9Y5yzApsxoZaVv1HL3zhJioA4tbUk4pXYQQ2');
+src(s0)
+	.blend(src(o1))
+	.kaleid(4)
+	.out(o0);
+
+osc(20, 0.1, 0.8)
+	.blend(src(o2))
+	.rotate(0.5)
+	.color(0,25,0)
+	.modulate(noise(12))
+ 	.out(o1)
+
+osc(10)
+  	.rotate(0.5)
+  	.diff(osc(200))
+  	.out(o2)

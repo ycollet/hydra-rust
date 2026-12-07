@@ -1,0 +1,25 @@
+// Raining...
+// @_g4ellee_
+
+osc(10,2,1.5)
+.diff(osc(20,2,4).rotate(()=>Math.sin(time)))
+.modulate(src(o0).rotate(()=>Math.sin(time/1.5)))
+.diff(
+	shape(99,.6,0.2)
+	.mask(noise(25).thresh(.2,.5))  
+   .scrollX(.1,.5)
+	.modulateRepeat(noise(4,1))
+)
+.modulateScrollX(noise(4).thresh())
+.out(o1)
+
+src(o1)
+  .mask(
+    shape(99).modulateScale(src(o1),1)
+)
+.modulateScale(src(o0),.5)
+
+  .out(o0)
+render(o0)
+
+

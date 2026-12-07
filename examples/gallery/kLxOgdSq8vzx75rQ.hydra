@@ -1,0 +1,27 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// Fondo con formas tipo plantas/florales en tonos pastel
+// Colores base pastel
+color1 = (rosado) => vec3(0.8, 0.9, 0.8)
+color2 = (lila) => vec3(1.0, 0.8, 0.9)
+// Forma orgánica oscilante como fondo vegetal
+osc(10, 0.03, 1.5)
+  .rotate(0.2, 0.1)
+  .color(color1().x, color1().y, color1().z)
+  .kaleid(3)
+  .scale(() => Math.sin(time) * 0.05 + 1)
+  .modulate(noise(3).rotate(0.5), 0.3)
+  .out(o0)
+// Capas más finas tipo enredaderas
+shape(3, 0.3)
+  .rotate(() => time * 0.2)
+  .repeat(5, 3)
+  .scrollY(() => Math.sin(time) * 0.01)
+  .color(color2().x, color2().y, color2().z)
+  .blend(o0, 0.7)
+  .out(o0)
+// Si querés glitch, podés sumar esto:
+src(o0)
+  .modulate(osc(20, 0.1).rotate(1), 0.05)
+  .out(o0)

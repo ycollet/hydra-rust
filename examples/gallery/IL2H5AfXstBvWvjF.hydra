@@ -1,0 +1,8 @@
+s0.initCam(0) //initialize webcam as external source 's0'
+src(s0)
+.color(0.5,0,1)
+.add(shape(3,0.9,-1))
+.modulate(noise(-0.9,1,1))
+.scale(1.8)
+  .out(o0) // use external source 's0' inside Hydra
+

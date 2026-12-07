@@ -1,0 +1,14 @@
+// El Bee - Der ting
+
+
+s0.initCam()
+shape(120, (() =>a.fft[0]*1.2))
+  .mult(src(s0).invert(1).scale(()=>mouse.x/350),2,1)
+
+.out(o0)
+
+a.show()
+
+a.setSmooth(0.4)
+
+a.setCutoff(0.6)

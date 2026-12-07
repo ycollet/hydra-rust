@@ -1,0 +1,32 @@
+shape(4).out()
+
+osc(8, 0.05, 1)
+  .color(1, 0.8, 0.2)
+  .modulate(noise(3), 0.2)
+  .out(o0)
+
+render(o0)
+
+noise(2, 0.15)
+  .color(1, 0.75, 0.2)
+  .brightness(-0.6)
+  .contrast(2)
+  .modulate(noise(8, 0.02), 0.1)
+  .out()
+
+noise(4,0.08)
+  .pixelate(220,120)
+  .color(1,0.8,0.3)
+  .brightness(-0.7)
+  .contrast(3)
+  .modulate(osc(6,0.03),0.08)
+  .out()
+
+
+noise(8,0.03)
+  .scrollX(()=>Math.sin(time*0.1)*0.01)
+  .modulateRotate(osc(3,0.05),0.2)
+  .color(1,0.75,0.2)
+  .brightness(-0.75)
+  .contrast(2.8)
+  .out()

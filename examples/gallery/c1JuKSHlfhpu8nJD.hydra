@@ -1,0 +1,14 @@
+/*
+
+@lucasuait  /  @_ojack_ / @KaiserKnuckle remix
+
+<<El gordo vintage>>
+
+*/
+
+osc(1, 0.5, 1.5)
+  .hue(() => time *0.2)
+  .modulateScale(noise(20))
+  .rotate(5)
+  .luma(0.01, 0.5)
+  .out(o0);

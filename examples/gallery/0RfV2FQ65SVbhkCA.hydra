@@ -1,0 +1,5 @@
+noise()
+	.pixelate(21, 36.943)
+	.out(o0);
+(osc(), colorama(0.085)
+	.out());

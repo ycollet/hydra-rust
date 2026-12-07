@@ -1,0 +1,4 @@
+osc(10, 0.5).color(0, 2, 1).hue(0.001)
+  .mask(voronoi(500, 0.2))
+.modulateScale(osc(40))
+  .out()

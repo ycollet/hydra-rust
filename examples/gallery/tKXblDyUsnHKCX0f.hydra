@@ -1,0 +1,11 @@
+
+osc(8, 0.9, 0.001) // Oscillator with adjusted parameters
+  .color(0.3, 0.6) // Rearranged colors
+  .colorama(() => Math.sin(time) * 0.4 + 0.5) // Dynamic colorama effect
+  .modulateRotate(o0, () => Math.sin(time) * 0.005) // Dynamic rotation modulation
+  .kaleid([3, 5, 7, 9, 11, 13, 15].fast(0.1)) // Random kaleidoscope with a fast variation
+  .modulate(o0, 0.8) // Adjusted modulation strength
+  .rotate(0.01, () => Math.sin(time) * 0.002) // Dynamic rotation
+  .scale(() => Math.sin(time * 0.2) * 0.8 + 0.5) // Dynamic scaling
+  .out(o0);
+

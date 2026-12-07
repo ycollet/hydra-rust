@@ -1,0 +1,13 @@
+
+
+osc( ({time}) => Math.sin(time/991) *9)
+.modulateRotate(o0,-881,9)
+  .thresh(0.99,0.09)
+.scroll(-10,910)
+  .blend(o0,0.5)
+.add(voronoi(1,0.5,0.5).color(0.1,0.5,2)) 
+.diff(src(o0).rotate([-5,10,55]).scrollY([-9,51,7].fast(-2)))
+   .out(o0)
+
+
+

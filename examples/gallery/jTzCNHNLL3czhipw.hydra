@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// By the Glow of the Void Gate
+// by DePingus
+
+bpm=128
+screenRatio = innerHeight/innerWidth
+voronoi(200, 10, () => Math.random() / 0.01)
+    .blend(osc())
+	.blend(shape(2, 0.001, 0.75))
+	.color(2, 0, [3, 2, 3].smooth().fast(0.25))
+	.sub(shape(4, .5, 0.55).scale(1, 1 / screenRatio, 1))
+	.add(shape(3, .25, 0.01).color(0.6, 0, 0.5))
+	.add(shape(3, .25, 0.01))
+	.sub(shape(3, .24, 0.01))
+	.add(shape(3, .20, 0.01))
+	.sub(shape(3, .16, 0.01))
+	.mask(shape(3, .12, 0.01).invert())
+	.blend(voronoi(200, 10, 400).brightness(4).mask(shape(3, .12, .01)))
+	.scale(1, screenRatio)
+	.out()

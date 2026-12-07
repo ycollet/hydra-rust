@@ -1,0 +1,4 @@
+
+ 
+a.show()
+shape(4).color(1,0,1).scale( () =>a.fft[0] *4).out()

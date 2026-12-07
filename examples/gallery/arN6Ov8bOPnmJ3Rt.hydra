@@ -1,0 +1,114 @@
+//Rocky Mountain Arsenal Logo Modulation
+//by Cam Mansanarez | @noir_mak
+
+//AUDIO SETTINGS
+a.setScale(10)
+a.setBins(5)
+a.setCutoff(2)
+a.hide()
+
+//IMAGE SRC
+s0.initImage("https://files.catbox.moe/q1wy5r.png") //Logo
+s1.initImage("https://files.catbox.moe/y3bxl6.png") //Archival layer
+
+//TOPOGRAPHY / CONTAMINATION MAP BUFFER
+osc(10, 0.1, 0)
+  .mult(
+    osc(20, -0.1, 0)
+      .modulate(noise(1, 1), 0.2)
+      .rotate(60)
+  )
+  .posterize([4, 6, 8].fast(0.7).smooth(1))
+  .thresh(0.35, 0.08)
+  .contrast(2.5)
+  .brightness(-0.15)
+  .modulateRotate(
+    src(o0),
+    [0, 0.003].fast(0.2).smooth(0.05)
+  )
+  .modulate(
+    noise(4, 0.2),
+    () => 0.02 + a.fft[2] * 0.02
+  )
+  .add(
+    src(o0)
+      .scale(1.01)
+      .rotate(0.002),
+    0.08
+  )
+  .out(o0)
+
+//ARCHIVAL IMAGE BUFFER
+solid(0, 0, 0)
+  .add(
+    src(s1)
+      .saturate(0)
+      .brightness(-0.02)
+      .contrast(1.65)
+      .invert()
+      .scrollX(-0.04, 0)
+      .modulate(src(o1), 0.055),
+    () => 0.38 + a.fft[0] * 0.45
+  )
+  .modulateScale(
+    src(o0),
+    () => 0.006 + a.fft[1] * 0.025
+  )
+  .contrast(1.3)
+  .brightness(0.04)
+  .out(o1)
+
+//FINAL MIX: ARCHIVE + TOPOGRAPHY + LOGO
+src(o1)
+  .brightness(0.06)
+  .contrast(1.45)
+
+  // Survey-map / contamination-line disruption
+  .diff(
+    src(o0)
+      .saturate(0)
+      .contrast(2.2)
+      .brightness(-0.12)
+      .thresh(0.45, 0.08),
+    0.28
+  )
+
+  // Subtle magenta feedback glow
+  .add(
+    src(o0)
+      .saturate(0)
+      .contrast(1.8)
+      .color(1, 0.05, 0.45)
+      .brightness(-0.25),
+    () => 0.06 + a.fft[2] * 0.12
+  )
+
+  // NIMBY logo as disruptive human mark
+  .layer(
+    src(s0)
+      .scale(1.2)
+      .scrollX(0.001, -0.05)
+      .saturate(0)
+      .contrast(2.2)
+      .brightness(0.02)
+      .invert([0, 1].fast(0.25).smooth(0.8))
+      .luma(0.2, 0.05)
+  )
+.scale([1, 1.3].fast(0.2).smooth(0.4))
+  // Recursive instability / feedback memory
+  .modulate(
+    src(o2)
+      .scale(0.97)
+      .rotate(0.001),
+    () => 0.015 + a.fft[0] * 0.035
+  )
+  .modulateRotate(
+    src(o1),
+    () => a.fft[2] * 0.012
+  )
+  .contrast(1.28)
+  .brightness(0.04)
+  .scale(1.08)
+  .out(o2)
+
+render(o2)

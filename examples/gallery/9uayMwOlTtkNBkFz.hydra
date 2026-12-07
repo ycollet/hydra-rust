@@ -1,0 +1,32 @@
+// Licensed with CC BY-NC-SA 4.0
+// https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack | Modified for audio reactivity
+// https://ojack.github.io
+
+// inicia análisis de audio
+a.show()
+
+// Código visual adaptado
+osc(
+    4 + a.fft[1]*2, // frecuencia del osc cambia con medios
+    0.1 + a.fft[2]*0.2, // velocidad de oscilación cambia con agudos
+    0.8 + a.fft[0]*0.5 // brillo varía con graves
+  )
+  .color(
+    1.04 + a.fft[2]*0.5, 
+    0 + a.fft[1]*0.3, 
+    -1.1 + a.fft[0]*0.5
+  )
+  .rotate(
+    0.30 + a.fft[1]*0.5, 
+    0.1 + a.fft[0]*0.3
+  )
+  .pixelate(
+    () => 2 + Math.floor(a.fft[0]*10), 
+    () => 20 + Math.floor(a.fft[2]*30)
+  )
+  .modulate(
+    noise(2.5 + a.fft[1]*2), 
+    () => (1.5 + a.fft[3]) * Math.sin(0.08 * time)
+  )
+  .out(o0)

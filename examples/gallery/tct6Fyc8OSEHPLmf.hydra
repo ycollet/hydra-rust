@@ -1,0 +1,18 @@
+
+// Diwali 2025
+// By Khoparzi
+// Masto/Insta/Github: @khoparzi
+// https://khoparzi.com
+
+setResolution( 1080, 1920 )
+
+await loadScript("https://cdn.statically.io/gh/ymaltsman/Hydra-FCS/35549eb/HydraFCS.js")
+
+iCardioid(0.25,(Math.PI/2))
+  //.scale(1.5)
+  .repeat()
+  .mult(gradient().scrollY(0, 0.02)).scrollX(0, 0.021).rotate(0, 0.002)
+  .add(voronoi())
+  .kaleid(24).scale(1, 1, 9/16)
+  .mult(o0, 0.8)
+  .out()

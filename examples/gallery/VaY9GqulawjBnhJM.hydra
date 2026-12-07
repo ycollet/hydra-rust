@@ -1,0 +1,12 @@
+voronoi(67.726, 1.419)
+	.luma(0.118)
+	.add(shape(1.602, 0.393)
+		.luma(1.804))
+	.modulate(osc(-1515.468, -1.299)
+		.modulate(osc()
+			.luma()))
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.out();

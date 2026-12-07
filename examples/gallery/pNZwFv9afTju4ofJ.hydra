@@ -1,0 +1,38 @@
+
+//  IG : Guidoxmartina
+ 
+let s = 2
+noise(1,0.1,1).modulatePixelate(noise(80,0.01,1))
+.modulateRepeat(noise())
+.add(osc(s,0.01,10))
+.saturate()
+.contrast()
+.out(o0)
+noise().modulatePixelate(noise(80,0.01,1))
+.modulateRepeat(osc())
+.add(noise(s,0.01,10))
+.blend(o0)
+.scale(2)
+.pixelate(1000,10000)
+.add(o0).rotate(1,1)
+.diff(osc(10,2,19))
+.pixelate(100000,10000000)
+.thresh()
+.invert()
+.out(o1)
+speed= 0.07
+
+
+
+
+
+
+
+
+
+
+
+
+
+render(o1)
+speed=0.07

@@ -1,0 +1,39 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-canvas.js")
+setResolution(1024,1024)
+canvas.setRelativeSize(1)
+canvas.setAlign("center")
+canvas.setNearest()
+
+function rn(x=1) {return Math.random()*x;}
+function btw(min, max, x=1) {return (rn()**x) * (max - min) + min;};
+speed=1
+fps=60
+ofst=btw(.125,.375)
+
+ns=(freq=3,spd=0,nsx=rn(),nsy=rn())=>noise(freq,spd).modulate(solid(nsx*width,nsy*height),1)
+multi=(px,spd,nsx=rn(),nsy=rn())=>ns(px*4,0,nsx,nsy).brightness(1).scrollX(0,spd*.0875).pixelate(1,1)
+speed=1
+fps=60
+A=height/width
+
+solid().diff(o0)
+.modulate(solid()
+.add(osc(Math.PI*2,1).pixelate(1,1).color(1,0).mult(multi(7,1).contrast(.5).brightness(.5)).mult(osc(Math.PI*8,.125/2).modulate(solid(rn(),0)).thresh(.875,.25).pixelate(1,1)),-50)
+.add(shape(4,1,1).rotate(0,.1).scale(.125,A).modulateScale(ns(3,1).pixelate(1,1),4).diff(osc(Math.PI,.25).pixelate(1,1).diff(osc(Math.PI,0))).mult(multi(9,1)).mult(osc(Math.PI*8,.125/2).modulate(solid(rn(),0)).thresh(.875,.25).pixelate(1,1)),50)
+.add(gradient().rotate(Math.PI/2).mult(ns(10,1,nsx1=rn(),nsy1=rn()).thresh(.25,.5).pixelate(1,1)).mult(osc(Math.PI*2,.25).modulate(solid(oscx=rn(),0)).thresh(.875,.25).pixelate(1,1)),250)
+.add(gradient().rotate(Math.PI/-2).mult(ns(10,1,nsx1,nsy1).thresh(.25,.5).invert().pixelate(1,1)).mult(osc(Math.PI*2,.25).modulate(solid(oscx,0)).thresh(.875,.25).pixelate(1,1)),-250)
+.color(1/width,1/height)
+,.1)
+.layer(src(o1).mask(shape(4,1,0).scale(1,1/width,1,0)))
+.out()
+
+
+solid(0,0,0)
+.add(osc(Math.PI*2,1).modulate(solid(1,0),0).color(1,0,0))
+.add(osc(Math.PI*2,1).modulate(solid(1,0),ofst/2*btw(.75,1.25)).color(0,1,0))
+.add(osc(Math.PI*2,1).modulate(solid(1,0),ofst*btw(.75,1.25)).color(0,0,1))
+.modulate(solid(rn()*width,rn()*height),1)
+.out(o1)
+
+
+render(o0)

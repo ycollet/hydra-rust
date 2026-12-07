@@ -1,0 +1,7 @@
+
+
+osc(4, 0.1, 0.2).color(1.04,0, -5).rotate(0.30, 0.1).pixelate(2, 10).modulate(noise(5), () => 0.6 * Math.sin(0.08 * time))
+//shape(4).rotate([-3.14,3.14].ease('easeInOutCubic'))
+//gradient([1,2,4])
+
+  .out(o0)

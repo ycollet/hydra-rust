@@ -1,0 +1,10 @@
+(async() => {
+    //Li
+osc(300, 0).kaleid(3).scrollX(1.2,0.02)
+ .modulate(o0,0.3).rotate(0.2,0.03)
+.color(2,3,3)
+.thresh()
+.colorama(0.3)
+
+ .out(o0)
+})().catch(err=>log(err.message,"log-error"))

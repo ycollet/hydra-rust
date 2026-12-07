@@ -1,0 +1,145 @@
+//Sources:
+s0.initImage("https://static.independent.co.uk/s3fs-public/thumbnails/image/2016/09/22/15/lightning.jpg")
+s1.initImage("https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/643edae9-3cde-4d0b-886e-fc833ffe82d8/dkslri-c7a14241-17fa-4490-8255-a96a3494fa1a.jpg/v1/fill/w_1307,h_611,q_75,strp/tribal_tatoo_by_nigram.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwic3ViIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl0sIm9iaiI6W1t7InBhdGgiOiIvZi82NDNlZGFlOS0zY2RlLTRkMGItODg2ZS1mYzgzM2ZmZTgyZDgvZGtzbHJpLWM3YTE0MjQxLTE3ZmEtNDQ5MC04MjU1LWE5NmEzNDk0ZmExYS5qcGciLCJ3aWR0aCI6Ijw9MTMwNyIsImhlaWdodCI6Ijw9NjExIn1dXX0.T7TnPXmUYSN_HCwCe-wScYcfGlECBmdw90_9JB01N_c")
+s2.initImage("https://upload.wikimedia.org/wikipedia/en/c/cc/Wojak_cropped.jpg")
+
+//background:
+solid(0)
+
+//pattern1
+.add(
+	shape(333)
+.scale(1.8, 0.6)
+.sub(voronoi(50, 1, 1).modulateRotate(o0))
+.add(noise(4, 0.6).rotate(-0.7), 0.3)
+.color(0.8, 1, 0.8)
+	,[1,0,0,0,0,0,0,0,0,0].fast(0.1))
+
+//pattern2
+.add(
+	osc(24, 0.2, 4)
+.kaleid(2)
+.diff(osc(12, 0.21, 3))
+.modulateRotate(osc(12, 0.2, 4).rotate(0,0.4),0.5, 5)
+.color(1.1, 1, 1.3)
+.modulate(o0, 0.06)
+.scale(0.98)
+	,[0,1,0,0,0,0,0,0,0,0].fast(0.1))
+
+//pattern3
+.add(
+noise(4)
+.kaleid(2)
+.colorama(5)
+.color(0,0.7,1.5)
+.luma(0.44)
+.scrollX(0, 0.1)
+.blend(shape(4, 0.2, 0.03).scrollX(0.5).scale(1, 0.1, 2)
+       .modulate(osc(3,1,1),0.01),[0.03,0.3].smooth().fast(0.3)
+      )
+.add(src(s0).scale(1.4)
+     .modulate(o0).modulateScale(noise(0.1, 0.24),0.3),0.9)
+.scale(1.1)
+.modulate(osc(1,5,4),0.01)
+	,[0,0,1,0,0,0,0,0,0,0].fast(0.1))
+
+//pattern4
+.add(
+noise(4, 0.4)
+.color(3, 0, 6.6)
+.mult(noise(2))
+.blend(o0, 0.4)
+.kaleid(2)
+.scale(1.5, 0.5)
+.modulate(o0, 0.5)
+.rotate(6)
+	,[0,0,0,1,0,0,0,0,0,0].fast(0.1))
+
+//pattern5
+.add(
+noise(15,1.5)
+.thresh(0.3)
+.pixelate(192,108)
+.sub(osc(9,0.5,2).modulate(noise(15,1.5)))
+	,[0,0,0,0,1,0,0,0,0,0].fast(0.1))
+
+//pattern6
+.add(
+osc(11,0.1)
+.color(0.3,0.4)
+.colorama([0.12,0.24]
+.smooth())
+.kaleid([0.1,2])
+.modulateKaleid(o0,[0.1,2])
+.scale(2.4)
+.pixelate(108,192)
+.saturate(3)
+.luma(0.04)
+.blend(o0)
+	,[0,0,0,0,0,1,0,0,0,0].fast(0.1))
+
+//pattern7
+.add(
+osc(66, 0.1, 2)
+.rotate(1, 1)
+.mult(osc(10,0.1).kaleid(20))
+.modulate(o0, 0.12)
+.add(o0, 0.4)
+.luma(0.2)
+	,[0,0,0,0,0,0,1,0,0,0].fast(0.1))
+
+//pattern8
+.add(
+osc(3,3,9)
+.scale(0.1)
+.color(1, 0.1, 1)
+.blend(o0)
+.modulateKaleid(shape(3, 0.2, 2))
+.colorama(0.003)
+.modulateRotate(o0, 0.2, 2)
+.sub(shape(33, 0.1, 0.21))
+.color(1, 0, 1)
+.diff(shape(4, 0.2)
+     .scrollX([0.1,0.9].smooth().fast(0.676))
+     .scrollY([0.87, 0].ease('easeInOutCubic').fast(0.437))
+     .scale(1,[0.3, 1.8].smooth().fast(1.13),[0.2, 1.2].smooth().fast(0.97))
+     .modulate(o0, 0.02)
+    )
+	,[0,0,0,0,0,0,0,1,0,0].fast(0.1))
+
+//pattern9
+.add(
+  shape(44, 0.1, 0.4)
+.add(
+	voronoi(200)
+	.luma(0.7)
+	.modulateRotate(noise(1))
+  )
+.rotate(0, -1)
+.color(2,0,1.2)
+.hue([0,0.13].smooth())
+  .add(shape(4, 0.1, 0.5)
+       .mask(osc(24,0.3,0).kaleid(44)),0.7)
+.add(shape(44, 0.08, 0.1)
+     .repeat(2, 3).scrollY(2, 1))
+.scale(1, 0.8, 1.2)
+.modulate(o0)
+.add(shape(4).scrollX(0.72).scale(1, 2, 4)
+     .mask(src(s1).rotate(1.57)
+           .scrollX(0.5).scale(0.9, 0.28))
+    )
+	,[0,0,0,0,0,0,0,0,1,0].fast(0.1))
+
+//pattern10
+.add(
+src(s2)
+.modulate(noise(44,4),0.02)
+.pixelate(192,108)
+	,[0,0,0,0,0,0,0,0,0,1].fast(0.1))
+
+
+
+//out
+.out()
+
+speed = 1

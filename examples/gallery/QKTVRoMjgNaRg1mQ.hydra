@@ -1,0 +1,2 @@
+//@h7t2u1d
+shape(4,[0,1].smooth(),[0,1].reverse().smooth()).sub(shape(4,[0,1].smooth(),[0,1].reverse().smooth()).scale(.99).scroll(1/2,1/2),1/2).modulateScale(shape(4,[0,1].smooth(),[0,1].reverse().smooth()).thresh()).scroll(-1/2,-1/2).modulate(shape(4,[0,1].smooth(),[0,1].reverse().smooth()).thresh()).modulateRepeat(shape(4,[0,1].smooth(),[0,1].reverse().smooth()).thresh(),2,2).add(gradient(1),1/2).invert([0,1].smooth(1/2).fast(1/2)).out()

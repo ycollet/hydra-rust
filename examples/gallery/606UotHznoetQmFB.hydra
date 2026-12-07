@@ -1,0 +1,22 @@
+(async() => {
+    s0.initScreen()
+
+src(s0).invert().thresh(.73)//.scale(.9)
+ // .add(src(o2).colorama(()=>(time)/5),.125)
+//.blend(o2)
+//.mult(src(o2) .scrollX(()=>(time)*.0052) ,.2)
+//.blend(src(s0).invert().thresh(.73).colorama(.02),.12)
+//.blend(src(o2).colorama(.0512))
+.diff(o2)
+  .modulate(osc(2).modulate(voronoi(2)),.01)
+.add(s0,.102)
+//.add(src(o2).diff(o2),.12)
+//.layer(src(o2))
+//.add(src(o2)
+//.diff(src(o2).scale(3).rotate(.90),.2),.0012)
+//.brightness(.511)
+  .out(o2)
+
+render(o2)
+
+})().catch(err=>log(err.message,"log-error"))

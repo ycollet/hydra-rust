@@ -1,0 +1,13 @@
+//MDN Doge sketch
+s0.initVideo("https://media3.giphy.com/media/YQuJHR6M7GT1S94xYa/giphy.mp4")
+src(s0)
+	.pixelate()
+	.repeat(1, 1)
+	.kaleid()
+	.scale(0.5, 0.5)
+	.rotate(time, 1)
+	.pixelate(100, 100)
+	.add(s0)
+	.modulate(o0)
+	.out(o0)
+render(o0)

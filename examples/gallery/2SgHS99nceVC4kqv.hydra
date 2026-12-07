@@ -1,0 +1,14 @@
+// Mittnavnermike
+// instagram.com/mittnavnermike
+
+noise(50)
+	.color(() => Math.min(Math.max(Math.sin(time) + .9, .1)),.5,.1)
+	.luma(.0001)
+	.diff(
+  		noise(80)
+	)
+	.modulate(noise(3))
+	.modulate(src(o0), .01)
+	.scrollX(() => time / 8)
+	.rotate(() => time / 8)
+	.out()

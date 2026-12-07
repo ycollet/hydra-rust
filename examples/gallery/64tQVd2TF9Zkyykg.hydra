@@ -1,0 +1,23 @@
+
+ 
+ //s1.initScreen()
+a.show()
+src(s1)
+.modulate(src(s1)
+         
+        .layer(src(s0)  
+               .posterize(()=>Math.sin(time*4)/3 )
+         .colorama(()=>Math.sin(time*2)*2 )
+.blend(osc().colorama(1,0,()=>a.fft[0]*2))))
+.colorama(()=>Math.sin(time*1)/2 )
+.add(gradient(()=>Math.sin(time/2)/2 ))
+.mask(gradient(()=>a.fft[0]*3))
+
+.layer(src(s0)
+
+.mask(osc(()=>a.fft[0]*2)))   
+.invert()
+.modulate(noise(0.9,1))
+
+.out()
+

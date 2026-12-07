@@ -1,0 +1,12 @@
+
+myPattern = '1 10 [2 91]*46'.slow(2)
+
+
+note(myPattern)
+	.play()
+
+
+src(s0)
+	.repeat(P(myPattern))
+	.out()
+

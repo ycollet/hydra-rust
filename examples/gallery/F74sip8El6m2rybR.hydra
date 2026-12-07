@@ -1,0 +1,25 @@
+
+ 
+//instagram.com/dnlsmm.studio
+
+
+
+
+A = window.innerHeight/window.innerWidth
+
+shape(4,.3).scale(1,A,1).scrollX(()=>Math.sin(time)/2.5).scrollY(.34)
+.add(shape(4,.3).scale(1,A,1).scrollX(-.4).scrollY(()=>Math.sin(time)/2.95))
+.add(shape(4,.3).scrollX(-.635).scrollY(()=>Math.sin(time)/2.95).rotate(Math.PI).scale(1,A,1))
+.add(shape(4,.3).scrollX(()=>Math.sin(time)/1.57).scrollY(.34).rotate(Math.PI).scale(1,A,1))
+.repeat(2,2)
+.mult(osc(1,0,2).hue(()=>Math.sin(time)/5).add(noise(500,2),.2))
+.add(solid(.1,.2,.1),.2)
+.scrollX(0,.05)
+.add(shape(300,.3,2).color(1,1,0),.1)
+.add(noise(500),.05)
+.diff(src(o0).scale(.9))
+.blend(src(o0).scrollX(0,-.2),.2)
+.scale([.5,.5,1,1].ease('sin').fast(.2))
+.out()
+
+//hush()

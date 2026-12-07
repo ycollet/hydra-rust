@@ -1,0 +1,15 @@
+x = () => (-mouse.x/width)+.5 // 0.5→-0.5
+y = () => (-mouse.y/height)+.5 // 0.5→-0.5
+solid(0, 255)
+    .diff(
+        shape(4,.1).color(127, 255, 255, 255)
+        .scroll(()=>x(),()=>y())
+    ).out(o3)
+
+
+
+src(o2).scale(1).blend(o3).out(o2)
+
+src(o1).scale(1).blend(o2).out(o1)
+
+src(o0).scale(1).blend(o1).out()

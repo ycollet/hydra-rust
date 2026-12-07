@@ -1,0 +1,12 @@
+
+noise(1.801, 0.045, 7)
+	.rotate(0.412, -0.271, -2)
+	.mask(shape(16.25))
+	.colorama(()=>Math.sin(time/40)*20 )
+	.modulateScale(o0)
+	.modulateScale(o0, 0.363)
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.out(o0);

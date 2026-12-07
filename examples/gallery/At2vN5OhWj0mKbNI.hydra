@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// +1+ (f)
+//by caalma
+//instagram.com/c_a_a_l_m_a
+ 
+
+speed = 0.2
+let n = 57
+osc(n,0.01,1).diff(osc(n, 0.01, 0.1).rotate(Math.PI / 2))
+    .scale(0.2).rotate(0.3)
+    .modulateScale(shape(n, 0.1, 0.6),()=>Math.sin(time)*n*n)
+	.scale(0.3, innerHeight/innerWidth)
+    .out()

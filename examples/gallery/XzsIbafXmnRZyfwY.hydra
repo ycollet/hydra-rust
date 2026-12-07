@@ -1,0 +1,5 @@
+M=10
+A=0.1
+V=5
+K=0.5
+osc(M,A,K).repeat(V,V).kaleid(M).scrollX(K,A).scrollY(A,K).out()

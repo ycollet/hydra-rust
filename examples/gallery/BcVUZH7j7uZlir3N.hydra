@@ -1,0 +1,1 @@
+voronoi(25,2,10).add(gradient([7,110,4])).color(3,0,6).brightness(0.15).out(o0)

@@ -1,0 +1,9 @@
+a.show()
+a.setSmooth(0.99)
+//a.hide()
+
+let fb = (bucket, scale = 1) => () => a.fft[bucket] * scale; 
+
+let moving_gradient = osc(3, 0.1).color(0.3,0.5,0.7).saturate(fb(0,1.2));
+
+src(o0).rotate(fb(1,5)).modulate(gradient(fb(2,10))).blend(moving_gradient, 0.05).out()

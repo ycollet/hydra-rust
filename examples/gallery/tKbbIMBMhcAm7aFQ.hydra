@@ -1,0 +1,128 @@
+
+/*
+Kinetic Bubble
+by Daniel Oropeza
+Tw: @ferdoropeza
+*/
+
+function d(min = 0, max = 1) {
+	return Math.random() * (max - min) + min;
+}
+
+function hue1(min = 1, max = 200) {
+	return Math.random() * (max - min) + min;
+}
+
+function myrot(min = 0, max = 900) {
+	return Math.random() * (max - min) + min;
+}
+
+
+const colourGap = random(0.25, 1)
+const r = random(colourGap, colourGap + 1);
+const g = random(colourGap, colourGap + 1);
+const b = random(colourGap, colourGap + 1);
+
+solid()
+	.layer(shape(400, 0.8, 0.0)
+		.scale(1, innerHeight / innerWidth)
+		.scroll(0, 0))
+	.diff(shape(100, 0.70, 0.25)
+		.scale(1, innerHeight / innerWidth)
+		.color(r, g, b))
+	.out()
+
+
+
+src(o1)
+	.layer(voronoi(8, 1)
+		.mult(osc(10, 0.0, () => Math.sin(time) * 3)
+			.color(r, g, b)
+			.saturate(3)
+			.kaleid(200)))
+	.modulate(o1, 0.5)
+	.add(o1, 1)
+	.scrollY(-0.01)
+	.scale(0.99)
+	.modulate(voronoi(8, 1), 0.008)
+	.luma(0.3)
+	.out(o1)
+
+src(o1)
+	.mask(src(o0)
+		.posterize(8))
+	.diff(
+		osc(260, .03)
+		.thresh(.9, .02)
+		.rotate(Math.PI / 2)
+		.mult(noise(2)
+			.pixelate(5)
+			.thresh(.3, 0)
+			.invert()
+			.rotate(() => time / 9))
+		.mask(shape(400, 0.8)
+			.scale(1, innerHeight / innerWidth)
+			.invert())
+	)
+	.diff(o0)
+	.add(solid(0, 0, 1))
+	.mult(src(o3), -1)
+	.mult(gradient()
+		.hue(random(0.1, 200))
+		.rotate(myrot())
+		.posterize(8, 1)
+		.thresh()
+		.hue(hue1())
+		.invert(), 0.5)
+	.mult(shape(4, .9925, 0.015)
+		.thresh(.2, 0.9)
+		.brightness(-0.9), 0)
+	.add(noise(innerWidth, 0)
+		.modulateRotate(noise(100, 0)), .25)
+	.colorama(d() * 0.2 + 0.7)
+	.out(o2)
+
+osc(3, 0.0, 20)
+	.hue(-.15)
+	.pixelate(1, 1)
+	.saturate(1.2)
+	.blend(gradient(0), .05)
+	.blend(src(o3)
+		.scale(1.01))
+	.blend(src(o3)
+		.scale(1.02))
+	.blend(src(o3)
+		.scale(1.03))
+	.blend(src(o3)
+		.scale(1.04))
+	.blend(o3, 0.1)
+	.out(o3)
+
+render(o2)
+
+function random(min, max) {
+	let rand = Math.random();
+	if (typeof min === "undefined") {
+		return rand;
+	} else if (typeof max === "undefined") {
+		if (min instanceof Array) {
+			return min[Math.floor(rand * min.length)];
+		} else {
+			return rand * min;
+		}
+	} else {
+		if (min > max) {
+			const tmp = min;
+			min = max;
+			max = tmp;
+		}
+
+		return rand * (max - min) + min;
+	}
+}
+
+function map(current, in_min, in_max, out_min, out_max) {
+	return (
+		((current - in_min) * (out_max - out_min)) / (in_max - in_min) + out_min
+	);
+}

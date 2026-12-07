@@ -1,0 +1,5 @@
+
+ 
+ // hexascope00 by |ɪnd.ˈfi.nɪ.si.θi| instagram.com/invinixity
+
+shape(6.0, 1.0).rotate(()=> time/2.0).mult(shape(6.0, 0.75).rotate(()=> -time/1.0).invert().add(shape(6.0, 0.5).rotate(()=> time/0.5).mult(shape(6.0, 0.25).rotate(()=> -time/0.25).invert()))).scale(0.5, 1.0, 16/9).out()

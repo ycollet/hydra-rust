@@ -1,0 +1,4 @@
+osc(9, 0.5, 2).out(o2)
+noise(1,0.1).thresh(0.4).diff(noise(1,0.1).thresh(0.3)).modulateScale(osc(1,1),5).out(o1)
+src(o3).hue(0.01).modulate(src(o3).posterize(2).add(solid(1,1,1),-0.5),0.02).layer(src(o2).mult(src(o1).saturate(0)).luma(0.2,0.2)).out(o3)
+src(o3).color(0,1,1).colorama(0.1).out(o0)

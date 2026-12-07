@@ -1,0 +1,12 @@
+
+ 
+//ANA G 
+osc(4, 0.01, 1)
+.color(1,12,3)
+.saturate(1)
+.modulateKaleid(osc(2,0.01,0),5)
+.luma (0.4)
+.rotate(1, 0.1,1)
+
+.scale(1).diff(o1)
+.out(o0)

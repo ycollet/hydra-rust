@@ -1,0 +1,12 @@
+//By DosShrimp
+s0.initImage("https://pbs.twimg.com/media/Es9-8utUUAExEFl?format=jpg&name=small")
+s1.initCam()
+
+src(s0).scroll(1, 0.4, -0.1)
+  .add(voronoi(30, 1, 0.1).color(0.4, 0.1, 0.8).scrollY(0, 0.2))
+  .diff(shape(()=>Math.abs(Math.sin(time))*10, 0.7).modulate(noise(10)).color(0.3, 0.9, 0.8).repeat(4, 4, 0.5).scrollX(0, 0.1).scrollY(()=>Math.sin(time/3)*0.2))
+  .diff(shape(10, 0.1).repeat(4, 4, 0.5).scrollX(0.125, 0.1))
+  .kaleid(6).rotate(3.14/2, 0.5).color(0.9,0.8,0.8).invert().modulate(src(s1))
+  .out(o1)
+
+render(o1)

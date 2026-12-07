@@ -1,0 +1,6 @@
+    osc(.4, 4, 1.2).rotate(.4).out(o2)
+    noise(.9, .44).out(o1)
+    // o1.diff(o0)
+
+    s0.initCam(0) // initialize a webcam in source buffer s0
+    src(s0).diff(o1).modulate(o0).diff(o2).out(o0) 

@@ -1,0 +1,15 @@
+
+ 
+ //Ángel Jara
+
+x=0
+update = () =>{
+  x += 0.01
+osc(10, 0.001)
+.modulate(osc(10, 0.001)
+.rotate(Math.PI/2))
+.blend(src(o0).rotate(Math.PI/2))
+.color(()=>Math.sin(x))
+.colorama(0.2)
+.out(o0)
+}

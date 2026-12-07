@@ -1,0 +1,16 @@
+//Composição v.0.0.1
+//Teo Augusto
+//www.teoaugusto.com.br - @teoaugusto.art
+
+osc([2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20].fast(.06),0.03,4)
+  .rotate(-1,1)
+  .blend(osc(100,0.01,4).rotate(()=>Math.sin(time/4)*0.5).kaleid())
+  .add(noise(10,0.1,10))
+  .modulate(shape(3).rotate(()=>Math.sin(time/2)*0.2)).scale(1.02).kaleid(12)
+  .out(o1)
+
+voronoi(10,10).color(10,2,1).kaleid(12).out(o2)
+
+osc(4,0.1,10).layer(src(o2).mult(o1).mult(shape(12).scale(2.9).rotate(180,-180)).add(voronoi(2,5,1).color(1,2,2))).out(o3)
+
+render(o3)

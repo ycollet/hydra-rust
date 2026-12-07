@@ -1,0 +1,18 @@
+speed = 1;
+hush();
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43201616/original_939ca1e8c4717d8f1b269cac48a5a2ba.png?1769986232?bc=0');
+src(s0)
+	.out(o0);
+src(o0)
+	.scale(() => 1.012 + 0.032 * Math.sin(time * 0.196))
+	.rotate(() => 0.005 * Math.sin(time * 0.3))
+	.scrollX(() => 0.005 * Math.sin(time * 0.27))
+	.scrollY(() => 0.015 * Math.cos(time * 0.123))
+	.blend(src(s0), 0.25)
+	.layer(shape(2, 0.017, 0.25)
+		.scale(1.623, 12.552)
+		.scrollX(() => 0.629 * Math.sin(time * 0.10))
+		.color(1, 1.433, 1, 0.059))
+	.saturate(1.49)
+	.contrast(0.693)
+	.out(o0);

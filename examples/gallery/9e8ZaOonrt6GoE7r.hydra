@@ -1,0 +1,14 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+
+osc(2,0.1,0.8984).add(noise(1,0.5))
+  .rotate(10)
+  .kaleid(2)
+  .colorama(1)
+  .out()
+
+
+

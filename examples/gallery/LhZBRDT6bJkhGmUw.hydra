@@ -1,0 +1,32 @@
+(async() => {
+    setResolution(width/3,height/3)
+speed=2
+//@lilcode_
+//feedback patch explaining the process behind ▧▦▨ //https://www.fxhash.xyz/generative/1852
+//using only one buffer, u can use up to 4 to create some crazy feedback chains
+/*
+flickering shape
+>repeat()
+>feedback from out()
+>movement of pixels in x axis with pixelated noise
+>movement of pixels in y axis with other pixelated noise
+>repeat() post feedback
+>out()
+*/
+//try changing every value and the order of the functions, its prety fun learning intuitively how and what each thing does
+//put sequences [] in things and play with their speed [].fast()
+//i used a funcion for the pixelated noise but u can just put the noise().pixelate()... inside the modulates
+//modulate(..color(1,0) moves in x axis, is the same as doing modulateScrollX(..)
+//modulate(..color(0,1) moves in y axis, is the same as doing modulateScrollXY(..)
+
+n=(a,b,c,d,e)=>noise(a,e).thresh(b).pixelate(c,c).color(d,d==1?0:1)
+shape(4,[.5,.1,.2,.1],0).luma(.5,[.1,1,-1,-.1])
+.repeat([1,2,1,2,1,3].fast(2.5),[1,2,1,3,1].fast(2))
+.diff(o0)
+.modulate(n(3,.5,15,0,.1))
+.modulate(n(5,.7,12,1,-.1))
+.repeat(1,[1,1,1,1,1,1,1,1,1,1,2])
+.out()
+      
+ 
+})().catch(err=>log(err.message,"log-error"))

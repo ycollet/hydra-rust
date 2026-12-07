@@ -1,0 +1,6 @@
+s0.initCam()
+src(s0).out(o0) 
+s0.initImage("https://upload.wikimedia.org/wikipedia/en/1/10/Winniethepooh.png")
+osc(6).mult(src(s0),1).out(o0)
+src(o0).mult(o1).out(o2) 
+render(o2) 

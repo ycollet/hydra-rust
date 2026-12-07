@@ -1,0 +1,10 @@
+
+osc(20, 0.2,0.2)
+.repeat(2,3)
+.modulateRepeat(osc(10),0.5)
+.add(o0,0.4).luma(0.1)
+.kaleid(40)
+.modulateKaleid(voronoi(3,0.5),0.7).diff(voronoi(6,0.25),0.2).scale(1) .modulateScale(noise(5),0.05)
+.modulate(osc(2))
+.scrollY(1).modulateScrollY(o0,0.1)
+.out(o0)

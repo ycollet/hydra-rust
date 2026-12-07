@@ -1,0 +1,5 @@
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/transcoded/6/67/Spider_Moving_on_Silk_Strands-_night_camera.mpg/Spider_Moving_on_Silk_Strands-_night_camera.mpg.480p.vp9.webm")
+src(s0).modulate(noise(3,0.1).thresh(0.9,0.3))
+.diff(osc(1,0.1,5))
+.color(232,1,1)
+.out(o0)

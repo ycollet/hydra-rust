@@ -1,0 +1,1 @@
+shape(5, 0.3, 0.2).color(1, 0, 255).rotate(4, 5).out()

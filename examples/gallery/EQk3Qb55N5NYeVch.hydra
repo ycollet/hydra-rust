@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Marta Robiglio
+// gianlucamarta.net
+s0.initCam();
+src(s0)
+	.saturate(() => Math.sin(time) * 0.251)
+	.brightness(0.114)
+	.modulateScale(o0)
+	.blend(o0, 0.157)
+	.blend(o0, 0.894)
+	.out(o0);

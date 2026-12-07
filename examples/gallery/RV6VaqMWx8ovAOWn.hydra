@@ -1,0 +1,22 @@
+// default
+s0.initImage("https://img.br.de/c9f78c25-0ae7-4ff4-994b-76ce6c3760d7.jpeg")
+src(s0)
+	.hue(() => Math.sin(time * 5))
+	.blend(shape(3)
+		.scale([1, 5, 1].smooth(1))
+		.rotate(0, -0.5)
+		.pixelate(300)
+		.color(0.1, 0.3, 0.2)
+		.colorama([0.005,0.33,0.66,1.0].ease('easeInOutCubic')))
+	.out(o0)
+
+noise(10, 1)
+	.pixelate(1000)
+	.color([1, 0, 0, 1, 1].smooth(1), [0, 1, 0, 1, 0].smooth(1), [0, 0, 1, 1].smooth(1))
+	//colorama(-0.5)
+	.out(o1)
+
+src(o0).modulate(o1,0.04).out(o2)
+
+render(o2)
+

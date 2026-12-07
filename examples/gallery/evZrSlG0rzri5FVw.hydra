@@ -1,0 +1,15 @@
+s0.initImage('https://inspiredimperfection.com/wp-content/uploads/2017/06/flat-irons-chautauqua-park-boulder-colorado.jpg')
+
+osc(90,0.1).thresh(0.1,0).modulate(src(s0),1).out(o1)
+
+src(o0).saturate(1.2)
+ .modulate(osc(6,0,1.5).brightness(-0.5).modulate(noise(3).sub(gradient()),1),0.01).layer
+(src(s0).mask(o1).scale(2,9/16)).out(o0)
+
+osc(10, 0.1, 1)
+  .rotate(0.1)
+  .pixelate(20, 20)
+  .diff(o0) // Diff against itself
+  .scale(0.99)
+  .layer
+osc(6,0.1).thresh(0.1,0).modulate(src(s0),1).out(o1)

@@ -1,0 +1,7 @@
+// default
+s0.initCam();
+src(s0)
+	.invert()
+	.mult(voronoi(0.873))
+	.modulateRepeat(noise(1.112), 4.656, 0.525, 0.858, 0.964)
+	.out(o0);

@@ -1,0 +1,14 @@
+
+ // @vaglib
+
+osc(-0.1,-0.1).modulate(voronoi(-0.1)).diff(noise(1.5).mult(gradient(-0.5).luma(0)))
+  .saturate(-0.13).contrast( ({time}) => Math.sin(time) * 1 )
+  .mult(osc(4, 0.03).thresh(0.4).rotate(0, -1.02))
+.modulateRotate(noise(10, 2.9).thresh(0.3, 0.6), () => 0.1 + mouse.x * 0.005)
+  .add(shape(70, 0.4)
+       .mult(voronoi(100,7).blend(o0).diff(voronoi(2)).modulate(voronoi())))
+  .scrollY(0.1)
+  .scrollX(0.1)
+  .blend(o0)
+  .blend(o0)
+  .out()

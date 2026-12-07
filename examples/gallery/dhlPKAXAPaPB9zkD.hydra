@@ -1,0 +1,11 @@
+// by Olivia Jack
+// https://ojack.github.io
+
+
+
+
+osc(44, 4.4, 4.4).color(4.44,4, -4.4).rotate(0.40, 0.4).pixelate(4, 44).modulate(noise(4.4), () => 4.4 * Math.sin(4.448 * time)).out(o0)
+
+//language 
+//is the most exciting form 
+//learning how to mean.

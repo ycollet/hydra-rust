@@ -1,0 +1,8 @@
+// 3.0
+// by ΔNDR0M3DΔ
+// https://www.instagram.com/androm3_da/
+noise(4.318, 0.352, 0.665).thresh(0.464, 0.006).diff(o3, 0.125).out(o1);
+gradient([0.197, 0.059, 4.961]).diff(o0).blend(o1).out(o3);
+voronoi(14.235, 4.081, 31.716).rotate(4.851, 0.349, 0.15).modulateScale(o2, 0.442).color(-0.914, 1.646, 0.519).brightness(4.344).out(o0);
+shape(37.314, 0.55, 1.61).invert(({time}) => Math.sin(time) * 5.766).out(o2);
+render(o3);

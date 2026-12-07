@@ -1,0 +1,43 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// spyyky stuff 2 by margarita granat
+window.T = () => performance.now() / 1000
+
+window.starPos = (i, axis, d) => { const t = T() * 0.4 - (d || 0); const step = Math.floor(t); const f = Math.min(1, (t - step) * 1.6); const e = f < 0.5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2; const a = (i + 2 * step) % 5; const b = (i + 2 * step + 2) % 5; const ang = k => Math.PI / 2 + k * 2 * Math.PI / 5; const r = axis === 'x' ? 0.36 : 0.4; const trig = axis === 'x' ? Math.cos : Math.sin; return r * (trig(ang(a)) * (1 - e) + trig(ang(b)) * e) + Math.sin(T() * 3 + i) * 0.008; }
+
+window.gpos = (i, d) => [() => starPos(i, 'x', d), () => starPos(i, 'y', d)]
+
+window.fade = () => 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(T() * 1.3))
+
+window.face = () => shape(3, 0.1, 0.01).scroll(0.11, -0.07).add(shape(3, 0.1, 0.01).scroll(-0.11, -0.07)).add(shape(3, 0.05, 0.01).scroll(0, 0.02)).add(shape(40, 0.3, 0.01).scale(1, 1, 0.12).modulateScrollY(gradient().repeatX(18).diff(solid(0.5, 0.5, 0.5)), 0.06).scroll(0, 0.13))
+
+window.faceWisp = () => shape(20, 0.016, 0.01).scroll(0.009, 0.012).add(shape(20, 0.016, 0.01).scroll(-0.023, 0.012)).add(shape(20, 0.012, 0.01).scroll(-0.007, -0.02))
+
+window.faceZippy = () => shape(20, 0.03, 0.01).scroll(0.018, 0.028).add(shape(20, 0.03, 0.01).scroll(-0.018, 0.028)).diff(shape(20, 0.012, 0.01).scroll(0.022, 0.032).add(shape(20, 0.012, 0.01).scroll(-0.014, 0.032))).add(shape(20, 0.05, 0.01).scale(1, 1.2, 0.7).scroll(0, -0.022))
+
+window.faceGrumble = () => shape(3, 0.035, 0.01).rotate(0.4).scroll(0.018, 0.02).add(shape(3, 0.035, 0.01).rotate(-0.4).scroll(-0.018, 0.02)).add(shape(20, 0.045, 0.01).scale(1, 1.2, 0.2).scroll(0, -0.025))
+
+window.xEye = (x, y) => shape(4, 0.035, 0.01).scale(1, 1, 0.22).rotate(0.785).add(shape(4, 0.035, 0.01).scale(1, 1, 0.22).rotate(-0.785)).scroll(x, y)
+
+window.faceDizzy = () => xEye(0.017, 0.02).add(xEye(-0.017, 0.02)).add(shape(20, 0.045, 0.01).scale(1, 1.2, 0.2).modulateScrollY(osc(200, 0.5, 0), 0.015).scroll(0, -0.025))
+
+window.faceSnooze = () => shape(20, 0.03, 0.01).scale(1, 1, 0.2).scroll(0.017, 0.015).add(shape(20, 0.03, 0.01).scale(1, 1, 0.2).scroll(-0.017, 0.015)).add(shape(20, () => 0.01 + 0.02 * Math.max(0, Math.sin(T() * 0.8)), 0.01).scale(1, 1, 1.3).scroll(0, -0.022))
+
+window.g0 = () => src(o3).mult(faceWisp().invert()).scale(0.9).rotate(() => Math.sin(T() * 1.5) * 0.15).color(() => 0.7 * fade(), () => 0.85 * fade(), () => fade()).scroll(...gpos(0, 0))
+
+window.g1 = () => src(o3).mult(faceZippy().invert()).scale(() => 0.7 + 0.05 * Math.sin(T() * 20)).rotate(() => Math.sin(T() * 12) * 0.3).color(1, 0.55, 0.85).scroll(0, () => Math.abs(Math.sin(T() * 8)) * 0.025).scroll(...gpos(1, -0.12))
+
+window.g2 = () => src(o3).mult(faceGrumble().invert()).scale(1.35).rotate(() => (Math.random() - 0.5) * 0.12).color(1, 0.4, 0.35).scroll(...gpos(2, 0.05))
+
+window.g3 = () => src(o3).mult(faceDizzy().invert()).rotate(() => T() * 3).color(0.5, 1, 0.55).scroll(...gpos(3, 0))
+
+window.g4 = () => src(o3).mult(faceSnooze().invert()).scale(1.05, () => 1 / (0.85 + 0.15 * Math.sin(T() * 0.8)), () => 0.85 + 0.15 * Math.sin(T() * 0.8)).rotate(() => 0.25 + 0.1 * Math.sin(T() * 0.5)).color(0.7, 0.65, 1).scroll(...gpos(4, 0.25))
+
+noise(2.5, 0.08).color(0.35, 0.08, 0.55).modulate(noise(1.2, 0.15), 0.35).add(voronoi(6, 0.4, 0.2).thresh(0.85, 0.02).color(0.25, 0.9, 0.35), 0.15).brightness(-0.15).out(o2)
+
+shape(40, 0.12, 0.05).scale(1, 0.7, 1.3).modulate(noise(3, 0.5), 0.02).color(0.85, 0.95, 1).out(o3)
+
+shape(64, 0.42, 0.015).scale(1, 1.15, 0.95).color(1, 0.42, 0.02).mult(osc(18, 0, 0).add(solid(0.6, 0.6, 0.6))).add(shape(4, 0.08, 0.01).scale(1, 0.5, 1.4).color(0.25, 0.45, 0.1).scroll(0, -0.21)).mult(face().invert()).add(face().color(1, 0.85, 0.15), () => 0.8 + Math.random() * 0.4).add(shape(64, 0.55, 0.35).color(0.9, 0.25, 0), 0.25).scroll(0, () => Math.sin(T() * 1.5) * 0.03).rotate(() => Math.PI + Math.sin(T()) * 0.05).out(o1)
+
+src(o2).layer(src(o1).luma(0.08, 0.05)).add(g0().add(g1()).add(g2()).add(g3()).add(g4()), 0.85).brightness(() => Math.random() > 0.985 ? 0.35 : 0).out(o0)
+
+render(o0)

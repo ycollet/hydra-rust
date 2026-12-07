@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+noise(23,()=>a.fft[0],0.2).sub(osc(68,0.3,()=>a.fft[0])).out()

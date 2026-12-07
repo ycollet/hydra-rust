@@ -1,0 +1,7 @@
+s0.initImage("https://i.ibb.co/94kyYm1/4.jpg")
+src(s0)
+  .scale(1,1,1.5)
+  .modulate(noise(1.5,0.5).mask(shape(4,0.65,0.275).invert()))
+	.diff(osc(5,0.25,0.25).luma(0.5,0.75).modulate(noise(25,0.5)).mask(shape(4,0.55,0.175)))
+.modulate(s0,0.015)
+  .out()

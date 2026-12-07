@@ -1,0 +1,22 @@
+// ghost crt
+//
+// @zaneschaffer
+
+osc(1)
+.diff(shape(4,0.3))
+.modulateRepeat(noise(100),()=>Math.sin(time),100)
+.repeat(20,1)
+.mult(osc(10))
+.modulateRotate(noise(1),()=>Math.sin(time),10)
+.scale(0.5)
+.modulatePixelate(src(o0),10,10)
+.mask(shape(4).scale(2))
+.mask(osc(800).rotate(Math.PI/2))
+.color(1,1,2)
+.brightness(0.1)
+
+
+
+
+
+.out()

@@ -1,0 +1,27 @@
+osc(50, 0.1, 1)
+  .thresh(0.5)
+  .pixelate(40, 40)
+  .modulate(
+    osc(2, 0.2)
+    .thresh(0.5)
+    .saturate(3)
+    .color([1, 0.5, 0], [0, 0.5, 1])
+  )
+  .modulatePixelate(
+    osc(5, 0.2)
+    .thresh(0.5)
+    .rotate(0.1)
+    .kaleid(4)
+  )
+  .out(o0)
+
+voronoi(20, 0.5, 1)
+  .colorama([0.1, 0.4, 0.8], [0.2, 0.6, 1])
+  .mult(osc(2, 0.2, 2))
+  .modulate(
+    osc(3, 0.5)
+    .thresh(0.5)
+    .rotate(1)
+    .color([1, 0, 0], [0, 1, 1])
+  )
+  .out(o1)

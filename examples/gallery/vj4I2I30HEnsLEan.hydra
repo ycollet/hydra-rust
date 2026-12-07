@@ -1,0 +1,12 @@
+// 06/03/2025
+// Interactive Media Design
+// Anabel Miryana
+
+var n = 50;
+var func = ()=> osc(30,0.1,4).modulate(noise(8,0.9))
+var pix = ()=> shape(4,0.4).scale(1,1,3).repeat(n,n).rotate(-0.2,0.9)
+pix().mult(func().color(1,0,1).pixelate(n,n)).out(o1)
+pix().mult(func().color(0,1,0).pixelate(n,n)).scrollX(2/n/3).out(o2)
+pix().mult(func().color(0,0,1).pixelate(n,n)).scrollX(2/n/3).out(o3)
+
+solid().add(src(o1),1).add(src(o2),1).add(src(o3),1).out(o0)

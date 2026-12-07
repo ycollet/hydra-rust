@@ -1,0 +1,12 @@
+// s0.initScreen()
+src(s0)
+	.out(o1);
+noise()
+	.add(osc())
+	.out(o1);
+voronoi()
+	.out(o2);
+osc()
+	.out(o2);
+osc()
+	.out(o3);

@@ -1,0 +1,2 @@
+//@carltesta
+osc(10,0.1,2).add(noise(1,0.1).rotate(15).modulate(src(o0),0.2)).out(o0)

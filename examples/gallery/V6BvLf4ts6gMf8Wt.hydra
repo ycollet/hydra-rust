@@ -1,0 +1,16 @@
+(async() => {
+    // Farther Out
+// Aidan Taylor
+
+noise(10,0.01,0.7)
+.rotate(1,-1,-2)
+.colorama(1.5)
+.modulateScale(o0)
+.modulateScale(o0,5,)
+.blend(o0).pixelate(30,30)
+.blend(o0).rotate(0.01,0.01).colorama(0.01)
+.blend(o0).rotate(0.02,0.01).colorama(0.01)
+.blend(o0).rotate(0.03,0.01).colorama(0.01)
+.out(o0)
+
+})().catch(err=>log(err.message,"log-error"))

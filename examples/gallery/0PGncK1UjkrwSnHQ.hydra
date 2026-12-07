@@ -1,0 +1,12 @@
+// Licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Amsterdam Pride Session (2021)
+// by Boyan Mihaylov (TheKnowDough)
+// theknowdough.com
+
+shape(2, 0.00125)
+ .scrollY(0.5)
+ .kaleid(36)
+ .mask(noise(14, 8).thresh(0.05))
+ .mask(noise(() => a.fft[0]*15+5).thresh(0.05))
+ .add(solid(1,0,() => Math.cos(time*0.254)).mask(shape(2, 0.05)).rotate(() => Math.sin(time%2.1)*Math.PI))
+.out()

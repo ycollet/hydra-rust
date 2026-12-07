@@ -1,0 +1,14 @@
+//Beso 
+//Mahpeyker 
+
+osc(1, 0.9, 0.001)
+    .kaleid([5,4,5,3,3,9,11].fast(0.5))
+s0.initImage("https://64.media.tumblr.com/d4572c7c4b62ecfd34fdc06917e20fc5/tumblr_o5z0ny9UuU1uz2g97o1_1280.jpg")
+src(s0)
+    .rotate(0.009,()=>Math.sin(time)* -0.001 )
+    .modulateRotate(o0,()=>Math.sin(time) * 0.003)
+    .modulate(o0, 0.1)
+    .scale(0.8)
+
+    .out(o0)
+

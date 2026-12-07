@@ -1,0 +1,15 @@
+
+
+
+osc(3, 0.01, 0.9)
+.color(1.2,1.2,1.3)
+.modulateKaleid(osc(12,0.05,0),1)
+.luma (0.4).diff(o1)
+.modulate(o0, ()=>Math.sin(time)*.02)
+//.diff(o0).scale(.99).scrollY([.2,.8])
+//  .modulatePixelate(o0,[100,10])
+.scrollX(.2)
+  .scale([.9,.5].fast(.2))
+//.layer(src(s0).invert([0,1]).luma(.5).scrollX(0,.02))
+.modulate(src(s0).scale(.8),()=> time*.2)
+  .out(o0)

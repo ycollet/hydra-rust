@@ -1,0 +1,4 @@
+noise([20, 10])
+  .colorama(2.306)
+  .modulate(o0, 0.03)
+  .out(o0);

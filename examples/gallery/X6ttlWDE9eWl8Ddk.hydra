@@ -1,0 +1,7 @@
+
+// "TV Glitch but its 4:20"
+// ig: @nawito_
+
+osc(10,.5,2)
+.kaleid([2]).pixelate(32,48).modulate(osc(12,.2,2).blend(osc(10,.3,0).pixelate(24,48).modulate(osc(20,.2))))
+  .out()

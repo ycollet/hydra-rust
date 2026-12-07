@@ -1,0 +1,15 @@
+//frrrrnk0cn
+//wwksr
+
+s0.initImage("https://ia903101.us.archive.org/34/items/FrankOceanblond/%21blond.png")
+src(s0).out(o0);
+
+src(o0)
+//         .scrollX(-10)
+//         .scale(5)
+
+  .blend(s0, 0.3)
+  .scale(3, 0.7, 1)
+
+  .posterize(10, 0.2)
+  .out(o0)

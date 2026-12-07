@@ -1,0 +1,18 @@
+pb.setName('dmtxt 2026 - HYDRABOOK')
+
+osc(10,1,[1,10,5,50].ease().smooth())
+.rotate(.333,-1)
+.modulate(o0,.0001)
+.blend(o0).blend(o0)
+.blend(o0).blend(o0)
+.blend(o0).blend(o0)
+.modulateHue(o0,[1,10,5,50,100].ease().smooth())
+//.hue(.275)
+//.saturate(1.25)
+//.diff(osc(100,10,1))
+.out(o0)
+
+
+screencap()
+setResolution(1920,1080)
+speed=.01

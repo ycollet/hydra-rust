@@ -1,0 +1,25 @@
+
+noise()
+  .color(() => a.fft[2] * 2, () => Math.max(0.014, a.fft[1] * 2), () => Math.max(0.624, a.fft[2])) // Adjust for blue-green shades
+  .modulate(noise(() => a.fft[0] * 8.072))
+  .scale(() => a.fft[2] * 5)
+  .layer(src(o0)
+    .mask(osc(10)
+      .modulateRotate(osc(), 90, 0.573))
+    .scale(() => a.fft[0] * 1.064)
+    .luma(0.285, 0.3))
+  .blend(o0)
+  .out(o0);
+osc()
+  .modulate(noise(() => a.fft[1] + 0.334))
+  .color(0, () => Math.max(0.156, a.fft[1]), () => Math.max(0.238, a.fft[0])) // Adjusted for green shades
+  .out(o1);
+src(o0)
+  .modulate(o1)
+  .layer(src(o1)
+    .mask(o1)
+    .saturate(0.604))
+  .modulateRotate(o1)
+  .rotate(({ time }) => time % 667.938 * 0.05)
+  .out(o2);
+render(o2);

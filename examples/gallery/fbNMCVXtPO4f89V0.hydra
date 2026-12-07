@@ -1,0 +1,9 @@
+//by Habian
+//instagram @habian666
+osc(9, 2)
+.modulate(voronoi(400, 4))
+.rotate(0, 0.2)
+.modulate(osc(2, 2))
+.kaleid(8)
+.modulate(noise(2,0.8))
+	.out()

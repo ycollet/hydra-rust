@@ -1,0 +1,4 @@
+osc( ({time}) => Math.sin(time / 4)*4000, 0.2, ({time}) => Math.sin(time / 8)*1.5).kaleid(({time}) => Math.sin(time / 6) * 30).out(o0)
+noise(2).diff(noise(10)).modulate(o1).out()
+noise(20).diff(noise(()=> mouse.y)).blend(gradient( ({time}) => Math.sin(time / 4)*(() => mouse.x), 0.1, ({time}) => Math.sin(time / 8)*1.5)).modulate(o0).out(o1)
+

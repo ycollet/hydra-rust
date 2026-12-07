@@ -1,0 +1,23 @@
+
+s0.initCam()
+
+src(s0)
+.out(o0)
+
+src(s0)
+.diff(o0)
+.add(o1, .9)
+.luma(.001)
+.out(o1)
+
+src(o1)
+.saturate(1.9).hue(()=>time*3)
+.out(o2)
+
+src(s0)
+.blend(src(s0).diff(o2), .4)
+.add(src(o2).scale(1.03), .2)
+.add(src(o2).scale(1.06).hue(.4), .2)
+.out(o3)
+
+render(o3)

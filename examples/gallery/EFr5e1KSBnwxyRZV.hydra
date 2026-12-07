@@ -1,0 +1,22 @@
+(async() => {
+    
+osc(100,-.05).modulateScale(osc(25,.0),.125).rotate().thresh().color(.95,.01,.15)
+
+.add(osc(80,-.025).modulateScale(osc(10,.0),.125).rotate().thresh().color(.02,.1,.5))
+
+.modulateScale(gradient().pixelate(4,8),2)
+
+.modulatePixelate(src(o0),1000,1)
+.modulateScale(src(o0))
+.blend(o0).blend(o0)
+.out()
+
+src(o0)
+.layer(osc(25,0).thresh(.9975).thresh().rotate(-1).luma()
+      .modulateScale(src(o0))
+      )
+.out(o1)
+
+
+render(o1)
+})().catch(err=>log(err.message,"log-error"))

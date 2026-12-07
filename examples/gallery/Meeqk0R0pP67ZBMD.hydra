@@ -1,0 +1,7 @@
+shape(() => time * .002).modulateScrollY(noise(2), .1).scale(.2).rotate(1.55).repeatX(2.5).modulate(voronoi(() => time * .0002, .2), .8).modulate(noise(.3)).luma(.7, .2).colorama(() => time * .002).mult(o2, .3).scrollX(() => time * .02).scrollY(() => time * .002).add(o2, .4).scrollX(2, .02).modulate(src(o2), .81).shift(0.18).mult(shape(() => time * .002)).modulateScale(voronoi(3)).blend(o2).scrollX(2, .02).modulateRotate(voronoi(() => Math.sin(time) * .0002, .02)).add(o2, .3).invert().brightness(.5).scale(1.4).blend(o2, .9).scrollX(2, () => time * .000002).blend(o2, .8)//.mult(o2,.02)
+  .out(o2)
+// .diff(o2)
+
+render(o2);
+
+screencap();

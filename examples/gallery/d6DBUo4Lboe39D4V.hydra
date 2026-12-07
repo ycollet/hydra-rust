@@ -1,0 +1,3 @@
+//Pseudo pixelation
+//@HirotoshiUchida 
+osc(10,1/2,300).diff(gradient(1)).diff(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth())).luma().mult(shape(4).repeat(75,75)).out()

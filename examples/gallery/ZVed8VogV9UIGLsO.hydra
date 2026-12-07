@@ -1,0 +1,30 @@
+// blinds by @hellocatfood
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-wave.js")
+
+osc(48,0.1,0)
+  .modulate(noise(4,0.9)
+            .rotate(0,0.4)
+            )
+.thresh(0.7)
+.out(o2)
+
+osc(65,0,[1,2.5].smooth())
+.modulate(osc(10,0.2,0)
+          .rotate(Math.PI/180*30)
+          )
+.modulate(osc(20,0.1,0)
+          .rotate(Math.PI/180*-39)
+          )
+.modulate(osc(30,0.18,0)
+          .rotate(Math.PI/180*-94)
+          )
+.mask(src(o2))
+.out(o1)
+
+osc(40,0.1,[1,2.5].smooth())
+.mult(squ(4,0.4))
+.rotate(Math.PI/180*90)
+.layer(o1)
+.modulate(src(o1))
+.out(o0)

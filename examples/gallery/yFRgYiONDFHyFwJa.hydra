@@ -1,0 +1,15 @@
+
+await loadScript('https://hydra-extensions.glitch.me/hydra-text.js')
+
+https://github.com/geikha/hyper-hydra/blob/main/doc/hydra-text.md
+
+hydraText.font = "Arial"
+hydraText.lineWidth = "2%"
+str = " hi ASH "
+anotherText= "HOW R U?"
+
+gradient(1,0.6,1)
+.hue()
+	.layer(text(str))
+.layer(text(anotherText,{fontSize: "90"}).scrollY(0,-0.1).mult(osc(100)))
+	.out()

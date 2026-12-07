@@ -1,0 +1,12 @@
+src(o0)
+	.scale(1.01)
+	.add(noise(2, 0.5), 0.25)
+	.add(osc(2, 0.5, 4), 0.05)
+	.blend(
+		shape(3, 0.5)
+		.rotate(9.425)
+		.repeat(10, 10)
+		.scrollX(0, 0.05)
+		.kaleid(3), 0.1)
+		.posterize(10)
+	.out(o0)

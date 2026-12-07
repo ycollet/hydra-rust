@@ -1,0 +1,12 @@
+(async() => {
+    // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(() => Math.tan(time ** 1 / 2), 10, 100)
+	.blend(noise(() => time)
+		.rotate(() => time ** 1 / 100)
+		.scrollX(1, () => Math.tan(time) / time ** 2))
+	.mult(osc([1, 10, 100, 1000])
+		.rotate(2 * (22 / 7)))
+	.colorama(1)
+	.out()
+})().catch(err=>log(err.message,"log-error"))

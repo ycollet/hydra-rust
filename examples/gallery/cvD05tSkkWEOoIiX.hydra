@@ -1,0 +1,3 @@
+//Confusion of the herd
+//@HirotoshiUchida 
+osc().mult(shape(2,.1,.5)).repeatY(8).scrollY(()=>(time/10)).sub(shape(4,.3,.7).repeat(10,8).luma().scrollY(()=>(time/-10))).layer(voronoi(10,1,5).luma().mask(noise(Math.PI).thresh())).modulate(gradient(1).diff(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth())).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).colorama([0,1].smooth().fast(1/10))).out()

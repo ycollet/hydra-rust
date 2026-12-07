@@ -1,0 +1,8 @@
+osc(20008,0,2)
+  .rotate(Math.PI/15)
+  .modulate(noise(1,0.01),0.021)
+.diff(osc(200,0,0.4))
+.diff(osc(100,0,0.15).modulateScale(osc(2).rotate(2,1)))
+
+
+  .out() 

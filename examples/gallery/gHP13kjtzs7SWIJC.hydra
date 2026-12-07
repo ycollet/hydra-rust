@@ -1,0 +1,10 @@
+// by 0lisol
+// IG: @0lisol
+// default
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/2/25/Hydra-Foto.jpg");
+osc(86)
+	.modulate(src(s0), 0.084)
+	.color(7, 0.75, 7.66)
+	.kaleid(3)
+	.out(o0);s0.initImage("https://upload.wikimedia.org/wikipedia/commons/2/25/Hydra-Foto.jpg");
+osc(86)

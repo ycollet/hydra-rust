@@ -1,0 +1,22 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// moire
+// by Olivia Jack
+// Edited by Fabian Flores
+// twitter: @_ojack_
+
+pattern = () => osc(200, 0).kaleid(200).scale(4, 0.4)
+//
+pattern()
+  .scrollX(0.02, 0.002)
+  .mult(pattern())
+  .out()
+
+
+.color(0,2.4,5)
+.saturate(0.4)
+.luma(1,0.1, (6, ()=> 2 + a.fft[3]))
+
+.modulateScale(noise(5,0.18).modulateScale(osc(2000).rotate(()=>Math.sin(time/200))),3)
+
+.saturate(4)
+.saturate(0.4)

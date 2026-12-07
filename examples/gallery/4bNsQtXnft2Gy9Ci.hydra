@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initVideo("https://media.giphy.com/media/AS9LIFttYzkc0/giphy.mp4")
+src(s0).out(o0)
+gradient([10,10,11]).diff(o0).out(o1)
+voronoi(100,1,5).brightness(()=>Math.random()*0.15)
+  .modulatePixelate(noise(100,0.5),200)
+  .diff(o0).out(o2)
+render(o1).render(o2)

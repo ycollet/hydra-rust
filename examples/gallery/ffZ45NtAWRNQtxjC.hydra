@@ -1,0 +1,23 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// EYE IN THE SKY TOO
+// by @JPBilowus
+// based on "EYE IN THE SKY" by @eerie_ear
+noise(500)
+  .colorama(100)
+  .posterize(20)
+  .kaleid(100)
+  .mask(
+    shape(25, 0.25).modulateScale(
+      noise(400.5, 0.5)
+    )
+  )
+  .mask(shape(400, 1, 2.125))
+  .modulateScale(osc(20, 0.0001, 10).kaleid(100))
+  .mult(osc(100, 0.7, 2.4).kaleid(50), 0.25)
+  .scale(20, 0.65, 0.5)
+  .modulate(noise(1))
+  .saturate(100)
+  .posterize(10, 0.2)
+  .scale(1.5)
+  .out();
+

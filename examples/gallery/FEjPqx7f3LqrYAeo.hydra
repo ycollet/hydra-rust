@@ -1,0 +1,11 @@
+(async() => {
+    
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(18, 0.1, 0).color(2, 5.1, 2)
+.mult(osc(20, 0.01, 0)).repeat(2, 20).rotate(1.5).modulate(o1)
+.scale(4, () =>  (a.fft[0]*0.9 + 2)).diff(o1).out(o0)
+osc(2, 0.2, 0).color(6, 3.7, 2.1).mult(osc(3)).modulateRotate(o0, 3.2)
+.rotate(0.2).out(o1)
+
+})().catch(err=>log(err.message,"log-error"))

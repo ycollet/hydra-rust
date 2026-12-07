@@ -1,0 +1,10 @@
+osc(0.564, 1.975, 0.1)
+	.kaleid(51.269)
+	.mask(voronoi(1.715, 0.15, 0.392)
+		.mask(gradient(0.89, 3.239, 2.01)
+			.kaleid(52.627)
+			.colorama()))
+	.diff(src(o0)
+		.modulate(noise(() => a.fft[3])))
+	.hue([3.075, 1.285, 0.229])
+	.out();

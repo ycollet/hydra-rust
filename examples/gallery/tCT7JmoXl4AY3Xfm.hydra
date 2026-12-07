@@ -1,0 +1,14 @@
+
+osc(30,0.1,2)
+.modulate(noise(30),
+          ()=>a.fft[0])
+.modulateKaleid(osc(10,0.2,3),150)
+.scale(3,3)
+.modulate(noise(4,2)
+         .kaleid(7)
+         .add(shape(11), [0,0.34,0.5,0.40,2]
+            ))
+
+
+.out(o0)
+

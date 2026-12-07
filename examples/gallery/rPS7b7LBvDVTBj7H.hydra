@@ -1,0 +1,9 @@
+solid(1,.8).blend(src(o0).thresh(.4).scrollY(-.012),.2)
+	.layer(solid(.23,0,.8).mask(shape(64,1).scale(1,.89,.6).repeat(24,1)
+	.modulateScale(osc(30).modulateRotate(osc(15).rotate(-.5),-.8),.7)
+	.modulateRotate(noise(3),.2)
+    ))
+	.out()
+speed=.5
+//ritchse
+//github.com/ritchse

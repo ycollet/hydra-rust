@@ -1,0 +1,20 @@
+function spiral(f, s, o, h) {
+	src(h)
+		.layer(osc(f, s, o)
+			.mask(shape(4, .1, 0)))
+		.scale(1.01)
+		.rotate(.01)
+		.out(h);
+	return osc(f, s, o)
+		.kaleid(99)
+		.mult(h);
+}
+spiral([1, 10].reverse()
+		.ease(() => Math.tan(time / 10))
+		.fit(5)
+		.offset(1 / 3)
+		.fast(1 / 7), Math.E / Math.PI, "st.x+st.y", o1)
+	.hue(.5)
+	.invert()
+	.blend(o0, .9)
+	.out()

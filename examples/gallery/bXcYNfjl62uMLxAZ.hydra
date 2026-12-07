@@ -1,0 +1,26 @@
+//untitled by genesis rogue 
+//insta @ supernaturalbxh
+
+var img = document.createElement('img') 
+
+img.crossOrigin = "anonymous";
+
+//purple
+img.src = 'https://i.imgur.com/pjVUdWG.jpg'
+
+img.onload = function() {
+  s0.init({ src: img, dynamic: false});
+
+  src(s0)
+  .kaleid([1,2.5,3].fast(2)) 
+  .scrollX()
+  .colorama([1/5,3,6,2].fast(6))
+  .kaleid([9,2.5,3])
+  .contrast( () => Math.sin(time) * 5 )
+  .scale(1.5)
+  .scrollY(()=>Math.cos(time) / 3)
+
+  
+  .out(o0);
+};
+

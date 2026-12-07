@@ -1,0 +1,7 @@
+osc()
+.rotate(1120,-120)
+.colorama(-90)
+.pixelate(-10,50)
+.kaleid(-9)
+
+  .color(70,2,-954).out()

@@ -1,0 +1,7 @@
+a.show()
+a.setBins(2)
+
+shape().repeat(() => (a.fft[0]*1000)).rotate(0.5,0.5)
+  .blend(shape([4, 8, 16].fast(0.5)).repeat(100)
+        .rotate(-0.5, -0.2).pixelate(3,4)
+        .color(255, 0, 0)).out()

@@ -1,0 +1,2 @@
+//@h7t2u1d
+src(o0).rotate(Math.PI/2).modulateScale(osc([1,5].smooth().fast(1/5)).rotate(Math.PI/2).thresh()).layer(osc([6,60].smooth().fast(1/10),1/8,300).luma().mask(shape(4,[0,1].smooth(),[0,1].reverse().smooth()))).modulate(shape(4,0,1).thresh()).out()

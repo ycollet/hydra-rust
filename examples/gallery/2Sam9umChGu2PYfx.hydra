@@ -1,0 +1,15 @@
+(async() => {
+    s0.initCam(o0) 
+src(s0).kaleid(3).out(o0)
+
+s1.initVideo("https://ipfs.io/ipfs/QmT8dHy3MmridpM6MJA4Q8Q8SY2Vubt4oYHycmMffBcBE2")
+src(s1).out(o1)
+
+s2.initVideo("https://ipfs.io/ipfs/QmT8dHy3MmridpM6MJA4Q8Q8SY2Vubt4oYHycmMffBcBE2")
+src(s2).out(o2)
+
+s3.initScreen()
+src(s3).out(o3)
+
+render()
+})().catch(err=>log(err.message,"log-error"))

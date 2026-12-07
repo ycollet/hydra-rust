@@ -1,0 +1,8 @@
+// Nick Liu
+
+const rotate = true;
+
+gradient().r().luma(0.5).color(1, 0, 0)
+.add(gradient().r().luma(0.5).color(0, 1, 0).rotate(2 * Math.PI / 3))
+.add(gradient().r().luma(0.5).color(0, 0, 1).rotate(4 * Math.PI / 3))
+.mask(shape().rotate(Math.PI/6)).rotate(() => rotate ? -Math.PI / 2 + time : -Math.PI / 2).scale(1, height / width, 1).out()

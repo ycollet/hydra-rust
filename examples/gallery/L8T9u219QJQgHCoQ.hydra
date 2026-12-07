@@ -1,0 +1,16 @@
+//Alexandre Rangel
+//www.instagram.com/quasecinema
+
+a.setSmooth(.9)
+noise(3,.5)
+.scrollX( ()=>a.fft[1]*.03 )
+.scrollY( ()=>a.fft[3]*.03 )
+.kaleid(4)
+.diff(
+  noise( ()=>Math.sin(time/12)*2+4 ,.1)
+  .colorama( ()=>Math.sin(time/9999)*1.5+3 )
+  .rotate( ()=>time/20 + a.fft[3]*1.5 )
+  .modulate( noise( ()=>a.fft[3]*2+2 ) )
+  .kaleid(8)
+  )
+.out()

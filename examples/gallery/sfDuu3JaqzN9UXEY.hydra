@@ -1,0 +1,51 @@
+//by tommi v
+//PARAMETERS
+dec=.005 //typ .001-.01
+md=1 //decay variation multiplier
+DES=.001 //destroyas (0-.001-.1)
+TRED=.9
+
+setResolution(1920,1080)
+speed=1
+
+/*
+b=0
+if (.2*a.fft[1]<.02) b=.2*a.fft[1]
+else b=.02
+
+dec=.02-b
+*/
+f=1
+osc(100,.025,1.57)
+  .posterize(1.0013)
+  .modulate(noise(5,1),.3)
+  .mult(noise(100))
+  .out(o1)
+
+src(o2)
+  .add(src(o1))
+  .sub(solid(
+  [dec,dec*md].fast(f),
+  [dec,dec*md].fast(f),
+  [dec,dec*md].fast(f)))
+//  .modulate(src(o2).invert(),.001) //color!!
+  .modulate(noise(),DES) //destroyas
+  .rotate(.005)
+  .scale(1.008)
+  .scale([1,1,20].fast(.3))
+.out(o2)
+
+src(o2)
+  .saturate(1)
+  .contrast(1)
+  .modulate(noise(), ()=>.02*a.fft[1])
+  .color(0,1,0)
+//  .saturate(()=>.5+2*a.fft[1])
+  .rotate(0,.02)
+  .scale(()=>1-.6*((time/40)%1))
+  .rotate([0,1,4,2].fast(.06))
+  .modulate(o0,()=>TRED/100)
+.out()
+
+
+render(o0)

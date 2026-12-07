@@ -1,0 +1,17 @@
+
+
+
+
+
+
+
+osc(9,0.1,0)
+
+.modulate(src(o0).rotate(()=>time%360).scale(0.4))
+.modulate(noise(3,0.5))
+.posterize(113,3)
+.colorama(39,39)
+.modulate(src(o0).scale(0.14))
+.modulate(voronoi(1,1,0))
+.diff(shape(3).scale(0.6))
+.out(o0)

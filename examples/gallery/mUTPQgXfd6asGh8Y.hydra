@@ -1,0 +1,7 @@
+// Fourth
+// by AnaBiaCoeho
+
+osc(2.039, -0.1, 1.224)
+.color (1.7,1,1.78).rotate (7,.1,8)
+.pixelate(0.777,.77).modulate(noise(0.7), () => 3.9 * Math.sin(0.09 * time/70))
+.out(o0);

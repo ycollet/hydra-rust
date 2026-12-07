@@ -1,0 +1,11 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(100,.55,-.2).diff(osc(99,-9).rotate(Math.PI/9))
+.modulateScale(noise(99,1).modulateScale(osc(15).rotate(()=>Math.sin(time/2))),0.6)
+.color(1,1,1).contrast(1000000000)
+.add(src(o0).modulate(o0,.04),.10000000)
+.invert().brightness(.1).contrast(1.8)
+.modulateScale(osc(60),-0.2)
+
+.out(o0)

@@ -1,0 +1,19 @@
+(async() => {
+    
+shape(9999999, 0.01, 0.01)
+	.scale(() => Math.sin(time) * 7)
+	.repeat(() => Math.sin(time) * 99902)
+	.modulateRotate(o0)
+	.scale(() => Math.sin(time) * 6)
+	.modulate(noise(9999, 0))
+	.rotate(99, 0.9)
+	.out(o0);
+src(o0)
+	.modulate(osc(8, 99))
+	.out(o1);
+src(o1).modulateKaleid(voronoi(() => Math.sin(time) * 9, 9999999, 06
+                         ), () => Math.sin(time) * 66)
+	.scale(() => Math.sin(time) * 6)
+	.out(o2);
+render(o2);
+})().catch(err=>log(err.message,"log-error"))

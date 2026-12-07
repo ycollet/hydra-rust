@@ -1,0 +1,8 @@
+solid()
+.diff(shape(4).color(1,0,1).scale(2.5).repeat(10,2).scrollY(1,1).mask(osc(60,0.1,30))
+      )
+
+
+.modulateScale(gradient().g(2))
+
+.out()

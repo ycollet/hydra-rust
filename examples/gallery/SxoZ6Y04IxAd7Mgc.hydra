@@ -1,0 +1,11 @@
+
+ shape([2,4,8,1,3,90,4,5].smooth(),0.3)
+.scrollX(0.3,0.5)
+.scale([2,0.3].smooth())
+.rotate(-0.5,1.5)
+.pixelate(2000)
+.colorama(0.7)
+   .out(o0)
+
+
+render(o0)

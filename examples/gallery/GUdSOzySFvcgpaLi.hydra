@@ -1,0 +1,11 @@
+// acid bus seat
+// by Will Humphreys
+// https://github.com/TheWispy
+// by Olivia Jack
+// @_ojack_
+s0.initCam();
+// send webcam image to buffer o0
+src(s0).out(o0);
+// osc(105).color(0.5,0.1,0.8).rotate(0.11, 0.1).modulate(osc(10).rotate(0.3).add(o0, 0.1)).add(osc(20,0.01,1).color(0,0.8,1)).out(o0)
+osc(1.723, 0.02, 0.405).color(0.976, 0.405, 0.925).diff(o0).modulate(o1, 0.058).out(o1);
+render(o1);

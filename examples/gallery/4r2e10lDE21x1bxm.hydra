@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Zach Krall
+// http://zachkrall.online/
+osc(10, 0.9, 300)
+	.color(0.3, 0.9, 1.8)
+	.diff(osc(63.627, 0.3, 138.936)
+		.color(0.6, 0.6, 0.6)
+		.rotate(0.18)
+		.pixelate(12)
+		.kaleid())
+	.scrollX(15)
+	.colorama(16)
+	.luma()
+	.repeatX(5.1000)
+	.repeatY(6)
+	.modulate(osc(1, -0.25, 3333))
+	.scale(2)
+	.out();

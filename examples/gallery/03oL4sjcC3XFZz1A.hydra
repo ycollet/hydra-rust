@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// @magdaarques
+// https://www.instagram.com/magdaarques/
+a.setBins(1)
+a.setScale(1)
+osc(3,.3,4).modulateHue(o0,.8,100).hue(.9,.1).out(o0)
+src(o0).modulateKaleid(o0,[2,3,4,5].smooth()).out(o1)
+src(o1).hue(()=>a.fft[0]%360*0.05,.1)
+.kaleid(()=>a.fft[0]%360*2,.01)
+  .mask(shape([2,3,4,5,6].smooth(),.5).diff(o2,()=>a.fft[0]%360*2).modulateScrollY(o2,.01,.1).modulateScale(o2,1.1,1))
+  .shift(()=>a.fft[0]%360*.5,100,1,2).blend(o0,()=>a.fft[0]%360*0.02).modulatePixelate(o0,100,()=>a.fft[0]%360*.5).out(o2)
+src(o2).colorama(2,1,1,.9).modulateScale(src(o0).shift(1,1,.9,.1).rotate(({time})=>time%360*1).modulateRepeat(o3,.2)).hue(()=>a.fft[1].smooth()).out(o3)
+render()

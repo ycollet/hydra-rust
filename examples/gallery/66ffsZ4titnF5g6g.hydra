@@ -1,0 +1,34 @@
+//Mano multicolor
+//@inconexo_lab
+
+p0 = new P5({mode: 'WEBGL'})
+p0.hide()
+mano = p0.loadModel("https://cdn.glitch.global/fe4d1a17-c9db-41c5-af95-a458680391b0/mano-maniqui.obj",true)
+
+p0.draw = () => {
+  p0.background(0, 0, 0,0);
+  p0.scale(2)
+  p0.rotateY(p0.frameCount * 0.01);
+  p0.rotateZ(p0.frameCount * 0.01);
+  p0.normalMaterial();
+  //p0.torus(150, 50);
+  p0.model(mano);
+}
+
+s0.init({src:p0.canvas})
+
+osc(1,0.1,10).add(gradient().colorama([0.01,1].smooth().fast(0.025)))
+  .colorama(0.1).colorama(0.2).colorama(0.3).blend(o0,.95).rotate(0.005).scale(1.01).mask(shape(300,0.9,0.1).scale(1,9/16))
+.modulate(o0,0.0025).modulateScale(noise(2)).layer(src(o1).luma(0.01)).layer(src(o2).mask(shape(300,[0.9,0.5].smooth().fast(0.1),0.75).scale(1,9/16).invert()))
+.brightness(()=>Math.sin(time)/5)
+  .out(o0)
+
+src(s0).modulateScale(osc(1))
+  //.scale(()=>a.fft[0])
+.blend(o1,.975)
+  .out(o1)
+
+osc(1,0.1,10).add(gradient().colorama([0.01,1].smooth().fast(0.025)))
+  .colorama(0.1).colorama(0.2).colorama(0.3).blend(o2,.95).rotate(0.005).scale(1.01).out(o2)
+
+render(o0)

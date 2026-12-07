@@ -1,0 +1,28 @@
+// Black & White Glitch Hydra Script
+
+osc(60, -0.02, 0)
+  .diff(
+    osc(10, 0.001)
+      .rotate(() => Math.sin(time) * 2)
+  )
+  .modulate(
+    noise(3, 0.2)
+      .modulateScale(osc(5), 0.5)
+  )
+  .contrast(3)
+  .luma(0.4, 0.2) // crush to B&W threshold
+  .color(1, 1, 1) // enforce grayscale
+  .add(
+    src(o0)
+      .scale(1.01)
+      .rotate(0.002)
+      .modulate(noise(2), 0.02),
+    0.7
+  )
+  .modulateScrollX(osc(2), 0.1)
+  .modulateScrollY(osc(3), 0.1)
+  .pixelate(80, 80)
+  .posterize(5)
+  .contrast(4)
+  .invert(() => Math.sin(time * 0.5) > 0 ? 1 : 0) // flicker invert
+  .out()

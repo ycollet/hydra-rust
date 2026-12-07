@@ -1,0 +1,9 @@
+
+//afalfl
+speed=2
+osc(0.2,0.2,1,20).colorama(40).color(3)
+//.modulateScale(osc(40,0,1).kaleid(8))
+.repeat(2,4)
+.scrollY(3)
+.modulateKaleid(shape(4,0.1,1))
+.out(o0)

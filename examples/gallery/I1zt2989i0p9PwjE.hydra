@@ -1,0 +1,23 @@
+//initial code by @hypereikon
+
+//modified by Andrei Slach
+//twitter: @Hypnagogia.TV
+//instagram: @hypnagogic_states
+
+
+pattern = () => osc(4.5, 0.1052,1.2)
+  .modulateRotate(osc(14.21,-0.0002,-0.9))
+  .kaleid(20)
+  .scale(1.071, 0.5)
+  .color(0.9,0.9,0.9)
+  .invert(-0.2)
+  .brightness(0.5)
+
+pattern()
+  .scrollY(0.4, -0.0091)
+  .mult(pattern())
+.colorama(1.1).color(1,0.89,0.55)
+.modulateScale(pattern(),1.5,0.5)
+.blend(o0,-0.1).luma(0.05,0.7)
+.blend(o0,0.21).luma(0.3).scale(0.944)
+.out()

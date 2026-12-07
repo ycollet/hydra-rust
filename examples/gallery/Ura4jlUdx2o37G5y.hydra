@@ -1,0 +1,12 @@
+gradient(10,.2)
+.color(.1,.88).add(osc(10,.45,4).rotate(2,.45)).luma(-.6)
+.scale(.09).scrollX(1,.2).repeat(2)
+
+.modulate(osc(-20,.3,4).rotate(-4).thresh(.4).scale([.001,.01,.1,.4,.8,20].smooth()))
+
+.luma([3.1,4.2]).add(o0,.45).scrollY(.5).color(.7)
+
+
+
+
+	.out()

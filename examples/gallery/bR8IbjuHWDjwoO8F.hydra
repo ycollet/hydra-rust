@@ -1,0 +1,18 @@
+// JESICA MONTECINO
+// señales generadoras
+// osc(frecuencia,velocidad,fase)
+// voronoi(cantidaad,velocidad,contraste)
+// noise(cantidad,velocidad)
+// gradiente(velocidad)
+// solid(r,g,b)
+// shape(cantidad de lados,escala,difuminado)
+// salidas
+// .out()
+shape(S)
+	.out();
+voronoi()
+	.out(01);
+noise()
+	.out(3.289);
+gradiente()
+	.out(03);

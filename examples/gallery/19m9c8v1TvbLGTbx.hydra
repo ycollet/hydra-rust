@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// DUNKNOWN.USER  WEAPPRECIATEPOWER
+a.show(4.446);
+shape(() => Math.sin(time))
+	.rotate(() => a.fft[2] * 1.049)
+	.scale(() => a.fft[1] * 2.731)
+	.blend(src(o0)
+		.color(1, 1.661, 0.343))
+	.modulate(osc(112.48, 0.603, 0.164))
+	.kaleid(2.3)
+	.out(o0);
+render(o0);

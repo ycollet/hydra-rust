@@ -1,0 +1,11 @@
+// by Rodrigo Velasco
+// https://yecto.github.io/
+
+osc(200, 0, 0.7).color(4, 2, 3).rotate(0, -0.10).modulateRotate(o2, 0.9)
+voronoi(9,9,1).color(4,5,3).brightness(0.15)
+.modulate(o0, () => mouse.x * 0.0003)
+	.scale(1.01)
+  .out(o2) 
+
+
+

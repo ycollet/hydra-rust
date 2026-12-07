@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initVideo("https://giphy.com/gifs/pretty-4PjjOgU3Pj236").modulate(noise(3)).out(o0)

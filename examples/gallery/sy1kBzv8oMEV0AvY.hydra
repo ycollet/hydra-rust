@@ -1,0 +1,2 @@
+s0.initImage("https://www.shutterstock.com/image-vector/human-skull-illustration-monochrome-handdrawn-600nw-2313590931.jpg")
+osc(4).modulateKaleid(src(s0).repeat(1,1, 0.5, 0.5),4).color([1,0,0,1,0],[0,1,0,1,0],[0,0,1,1,0]).colorama([0.005,0.33,0.66,1.0].fast(0.125)).out(o0)

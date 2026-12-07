@@ -1,0 +1,78 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// --> hold click <--
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// why've you come?
+
+  // why've you come?
+
+//||||||||||||||||||||||||||||||||||||||
+
+
+
+elTexto = "you've finally found me..."
+
+p1 = new P5()
+p2 = new P5({mode: 'WEBGL'})
+p1.hide()
+p2.hide()
+s0.init({src:p1.canvas})
+s3.init({src:p2.canvas})
+
+s1.initVideo("https://media.giphy.com/media/xUPGcxkltip545hjMc/giphy.mp4")
+s2.initVideo("https://media.giphy.com/media/3miTzGnnk2ujW97BMi/giphy.mp4")
+
+solid(1,0,0,1).layer(shape(0).color(0)).out()
+
+src(s3).add(s1,0.5).diff(s2,0.9).contrast(5.6).blend(src(s0).diff(o0)).blend(src(s0).add(src(s0).diff(o0)).diff(o0)).out()
+
+
+p1.draw = () => {
+p1.background(0,0,0);
+p1.textAlign(p1.CENTER)
+p1.textSize(30);
+p1.text(elTexto,p1.width/2,p1.height/10);
+  if (p1.mouseIsPressed) {
+   p1.fill(255);
+  } else {
+	p1.fill(255,0,0);
+ }
+
+}
+
+p2.draw = () => {
+  p2.background(0, 0, 0, 0);
+  p2.rotateY(time * 0.2);
+  p2.sphere(180,15,18);
+   if (p2.mouseIsPressed) {
+   p2.fill(255);
+  } else {
+	p2.fill(155,10,10);
+ }
+ 
+}
+
+// tumblr: soma8-0

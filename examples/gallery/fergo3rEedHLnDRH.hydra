@@ -1,0 +1,2 @@
+osc(25,0.025).kaleid([2,4,6,8].ease(() => Math.sin(time/10) * 1))
+  .modulate(o0, () => mouse.x * 0.0003).scale(1.01).colorama(0.9).add(shape(300).scale(()=>Math.sin(time/5)*1.5,0.6).scrollX(1,0.1).diff(gradient(0.1))).brightness(0.01).contrast(2.5).saturate(2.5).diff(shape(4,0.6).scrollY(1,0.1)).out(o0)

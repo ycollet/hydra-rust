@@ -1,0 +1,1 @@
+osc(100, .01, .18).rotate(330.45).modulate(noise(20.3,2.10)).out()

@@ -1,0 +1,10 @@
+
+ 
+ // Ángel Jara
+
+osc()
+.modulate(osc().modulate(osc().modulate(osc())).rotate(Math.PI/2))
+ .color(1.01,0.01,1.01)
+. modulate(o0)
+.kaleid(2)
+  .out()

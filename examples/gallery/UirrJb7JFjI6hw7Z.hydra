@@ -1,0 +1,2 @@
+// @mujerhojalata
+osc(13.46, 0.012, 1.11).modulateHue(src(o0).modulateRotate(src(o0).saturate(0.825).hue(0.439), 3.588).rotate(Math.PI / 2.117), 330.983).saturate(0.666).modulateScale(shape(77.908, 0.184, 1.204), 0.22).shift(0.465).saturate(2.195).modulateScale(shape(26.118, 0.377, 0.191), -0.901).diff(osc(7.785)).saturate(0.524).hue(0.206).saturate(0.053).out();

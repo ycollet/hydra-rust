@@ -1,0 +1,5 @@
+osc(3, 0.1).out()
+
+s0.initScreen()
+
+src(s0).out()

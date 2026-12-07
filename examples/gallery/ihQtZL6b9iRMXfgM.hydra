@@ -1,0 +1,15 @@
+points = 5;
+
+solid([.33,.6].smooth().fast(.084),0,[.2,.8].smooth().fast(.08)).diff(
+noise(16)
+  	.thresh(-.01,.2)
+  	.color(3,0,.5)
+	.modulateScale(noise(6), .2)
+	.modulateScale(shape(points,.36,.2), .5)
+  	.add(shape(points,.43,.18).invert(1))
+	.mask(shape(points, .5))
+  ).scale(1,1,width/height)
+	.rotate(()=>time/3)
+	.modulateRepeat(osc(3,-.3), 1, .5, .1)
+.mult(src(o0).scale(.95), [.93, .6].smooth().fast(.01))
+  .out()

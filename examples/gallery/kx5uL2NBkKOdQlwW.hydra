@@ -1,0 +1,16 @@
+//rodrigo acevedo. tzompantli
+s0.initCam()
+s1.initVideo("https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExNmMybTJucTUwdDM4a2Y2c3AxcWwxcmMxZnlsczFjc28xZGxzcjcyOSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l3V0yA9zHe5m29sxW/giphy.mp4")
+src(s0).diff(noise(3,1,7))
+.rotate(1,-1,[-2,2,-3,1]).mask(shape(5))
+.colorama(1.5)
+.modulateScale(o0)
+.modulateScale(o0,1,3)
+.blend(o0)
+.diff(src(s0).scrollY([-8,-1,0.5]).repeat([3,2],2,1,1))
+
+.add(src(s1))
+.out(o0)
+
+
+

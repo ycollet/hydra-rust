@@ -1,0 +1,9 @@
+s0.initCam()
+src(s0).color(-1, 1, -2).out(o1)
+
+noise(9).kaleid(2).rotate(4,4).scrollY(1,1).out(o0)
+noise(10).repeat(6).kaleid().colorama(-100,-4).rotate(0,1).out(o2)
+
+src(o1).modulate(o1).out(o3)
+
+render(o3)

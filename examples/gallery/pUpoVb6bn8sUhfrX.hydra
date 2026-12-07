@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+
+
+s0.initCam()
+s1.initScreen()
+
+src(s0).color(1,0,0).repeat([2,1,2,1,2],[2,1,2,1,2]).add(src(s0).color(0,1,1).scrollX([0,0.03,0.06])).out(o0)
+src(s1).out(o1)
+src(s1).out(o2)
+src(s0).out(o3)
+
+render()
+
+
+

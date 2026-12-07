@@ -1,0 +1,20 @@
+(async() => {
+    await loadScript("https://cdn.glitch.me/9e599a83-412e-4ba6-937c-0894bdcbb740%2Fantlia%5B1%5D.js?v=1637727089671")
+
+p = hexpalette('e63946','f1faee','a8dadc','457b9d','1d3557')
+solid_(p[1])
+.layer(grid(7,5,.2,p[2])).modulateRotate(o0,.2)
+.modulateKaleid(circle(.31,white,0,0,.9).diff(osc(3)),3)
+.layer(osc().thresh(.7).luma().color_(p[3]).modulateRotate(o0))
+.blend(src(o0).applyColor2(p[4]),-.7).blend(o0,.3).scale(1.01)
+.layer(
+  	solid_(p[0])
+  	.mask(circle(.95).invert().kaleid(12)
+          .mask(star(.8,12).invert())
+ 	)
+  	.opacity(.95)
+  	.modulateScale(src(o0).rotate(()=>sin(time,.03)),-.3)
+)
+	.out()
+render(o0)
+})().catch(err=>log(err.message,"log-error"))

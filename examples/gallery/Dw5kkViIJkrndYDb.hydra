@@ -1,0 +1,8 @@
+setFunction({name: 'sphere',type: 'coord',
+inputs: [{name: 'radius', type: 'float', default: 4.0},{name: 'rot', type: 'float', default: 0.0}],
+glsl: `vec2 pos = _st-0.5; vec3 rpos = vec3(0.0, 0.0, -10.0); vec3 rdir = normalize(vec3(pos * 3.0, 1.0)); float d = 0.0;
+for(int i = 0; i < 16; ++i){d = length(rpos) - radius;rpos += d * rdir;if (abs(d) < 0.001)break;}
+if(d > 0.5) return _st;
+else return vec2(atan(rpos.z, rpos.x)+rot, atan(length(rpos.xz), rpos.y));`})
+
+noise(3,0.1,1).colorama(-0.5).hue(0.1).sphere(7.0,()=>time*0.1).out()

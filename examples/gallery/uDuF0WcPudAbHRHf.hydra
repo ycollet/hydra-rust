@@ -1,0 +1,9 @@
+noise(50,1)
+.kaleid(50)
+.color(5,5,0)
+.mult(osc(5,4)).color(3,5,4)
+
+.rotate(2,.1)
+.mult(shape(5,2,1))
+.diff(osc(2,3))
+.out()

@@ -1,0 +1,14 @@
+
+
+// Ramas adicionales, más finas y con más detalle
+osc(30, 0.02, 1.5)
+  .modulate(noise(4, 0.3).rotate(-1))
+  .modulateRepeat(noise(2).rotate(0.5), 5, 2)
+  .rotate(() => -time * 0.08)
+  .scale(() => 1 + Math.sin(time * 0.4) * 0.2)
+  .color(0.2, 0.7, 0.3)
+  .contrast(1.2)
+  .blend(o0, 0.5)
+  .out(o1)
+
+render(o1)

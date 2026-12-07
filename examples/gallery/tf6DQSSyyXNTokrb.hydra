@@ -1,0 +1,6 @@
+// by Rodrigo Velasco
+// https://yecto.github.io/
+osc(10,0.8,1.8)
+.rotate(40,8.4)
+.kaleid(2)
+.out();

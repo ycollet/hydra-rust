@@ -1,0 +1,10 @@
+osc(14.136, 0.082, 1.526)
+	.rotate(1.29)
+	.layer(osc(34.614, 0.651, 0.137)
+		.luma(0.297, 0.003))
+	.modulateKaleid(osc(11, 0.5, 0), 50)
+	.scale(0.1, 0.3)
+	.modulate(noise(7.119, 0.167))
+	.modulatePixelate(noise(0.5, 0.5), 100)
+	.mult(solid(1, 1, 0.3))
+	.out(o0);

@@ -1,0 +1,5 @@
+
+osc(2,4,6).out(3)
+osc(1,2,2).thresh().kaleid(2.5).out(o0)
+src(o0).modulateRotate(noise(1,0),0.03).hue(0.003).layer(shape(8,0.125).luma().color(1,0.5,0.8)).out(o0)
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

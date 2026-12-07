@@ -1,0 +1,11 @@
+//RAV230779_
+
+s0.initCam(1)
+src(s0)
+ .blend(o0, 0.09)
+ .modulate(o0, 0.2)
+ .repeat(2,3, ()=>a.fft[0]*6, ()=>a.fft[1]*2)
+ .modulateScale(o0,()=>mouse.x*0.0005)
+ //.kaleid(1)
+ .colorama(0.3)
+ .out()

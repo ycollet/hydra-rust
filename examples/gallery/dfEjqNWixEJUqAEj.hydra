@@ -1,0 +1,61 @@
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-text.js")
+await loadScript("https://hydrated.savamala.top/hydra-gradient.js")
+
+hydraText.lineWidth = "4%"
+loveStroke = strokeText(" i love you ")
+
+hydraText.lineWidth = "2.5%"
+mumStroke = strokeText(" mum ")
+
+gradient2(
+  1, 0.25, 0.65,
+  0.55, 0.15, 1,
+  0.2
+)
+  .kaleid(6)
+  .layer(
+    loveStroke
+      .scale(0.7)
+      .scrollY(0.1)
+      .color(0, 0, 0)
+      .modulateScale(
+        osc(1, 0.2, 0)
+          .kaleid(2),
+        0.08
+      )
+  )
+  .layer(
+    text(" i love you ")
+      .scale(0.7)
+      .scrollY(0.1)
+      .modulateScale(
+        osc(1, 0.2, 0)
+          .kaleid(2),
+        0.08
+      )
+  )
+  .layer(
+    mumStroke
+      .scale(0.7)
+      .scrollY(-0.2)
+      .color(0, 0, 0)
+      .modulateScale(
+        osc(1, 0.2, 0)
+          .kaleid(2),
+        0.08
+      )
+  )
+  .layer(
+    text(" mum ")
+      .scale(0.7)
+      .scrollY(-0.2)
+      .modulateScale(
+        osc(1, 0.2, 0)
+          .kaleid(2),
+        0.08
+      )
+  )
+  .pixelate(400, 400)
+  .saturate(1.1)
+  .brightness(0.03)
+  .out()

@@ -1,0 +1,37 @@
+// Landlord
+// by Justin Kuhn
+
+p1 = new P5()
+
+s0.init({src: p1.canvas})
+p1.hide()
+p1.clear()
+
+let poem = 
+"generative art \n" +
+"is my passive income \n\n" +
+"breathe the sediment \n" +
+"beneath my tentacle \n" +
+"you funge you absolute \n" +
+"human being \n\n" +
+"you're just a number\n" +
+"my gpu can crunch"
+
+osc().diff(osc().rotate(0.2).modulate(o0)).layer(src(s0)).out()
+
+hc = document.getElementById('hydra-canvas')
+// hg = p1.createGraphics(hc.width, hc.height)
+p1.draw = () => {
+    p1.background(0, 0, 0, 0)
+  	p1.textSize(30);
+  	p1.fill(255,0,255);
+    p1.text(poem, 550,200);
+  	p1.fill(255, 255, 255);
+  	p1.text("Landlord", 550, 125);
+}
+
+
+
+
+
+

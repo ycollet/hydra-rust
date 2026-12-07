@@ -1,0 +1,15 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+speed = 0.3
+
+osc(60,-0.015,0.3).diff(osc(60,0.08))
+.modulateScale(osc(1.5, .02).rotate(()=>Math.sin(time/2)), [60, 6].smooth())
+.color(20,5.5,.4).contrast(1.4)
+.invert()
+  .brightness(0.001).contrast(1.50)
+.scale(0.3)
+//.color(0, 8, 1)
+
+.out()
+

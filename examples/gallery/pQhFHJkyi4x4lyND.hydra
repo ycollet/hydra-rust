@@ -1,0 +1,7 @@
+//Code by KidSuga, ig = @kid_suga
+
+osc(25,0.25,50.4).repeatX([2,3,4,5],3).repeatX([1,2],3).rotate(1,0.25,3).kaleid(5)
+.pixelate(256,256).brightness(-0.25).rotate(1,1,1).blend(o0)
+.color(1,[0.3,0,0.2],0.65).blend(o0,.5).kaleid([3,4,5,6,7,8,9,10,11,12])
+.rotate(1,0.5,7)
+.out()

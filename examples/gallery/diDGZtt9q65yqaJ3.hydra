@@ -1,0 +1,18 @@
+
+
+pattern=()=>osc(10,0) 
+ .scale(3,0.4) //
+pattern(o0) .scrollX(0.1,0.01) .mult(pattern(o0))
+voronoi(350, 0.15)
+
+noise(3,0.1,7)
+.rotate(1,-1,-2).mask(shape(0.001))
+.colorama(7,0.04,3)
+.modulateScale(osc(8).rotate(Math.sin(time)),.5).thresh(.7)
+.modulateScale(o0)
+.modulateScale(o0,9,)
+
+.blend(o0)
+.blend(o0)
+
+.out(o0)

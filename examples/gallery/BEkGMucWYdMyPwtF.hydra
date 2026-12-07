@@ -1,0 +1,49 @@
+// Custom Shader Effect - "WaveScape" 
+// Inspired by Pixelscape by Marianne Teixido
+// CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+// Primary output with dynamic hue modulation and scale adjustments
+src(o0)
+  .scale(1.002)
+  .color(1.02, 0.98, 1.01)
+  .hue(0.03)
+  .modulateHue(
+    src(o1)
+      .hue(0.4)
+      .posterize(3)
+      .contrast(0.8), 1.5
+  )
+  .modulate(
+    noise(2, 0.1)
+      .rotate(0.5)
+      .kaleid(4), 
+    0.02
+  )
+  .layer(
+    src(o1)
+      .luma()
+      .mult(gradient(0.8)
+        .saturate(1.2)
+        .invert())
+  )
+  .out(o0);
+
+// Secondary noise-based layer for wave distortion
+noise(0.8, 0.3)
+  .scrollY(0.1)
+  .modulateScale(
+    osc(10, 0.1, 1.2)
+      .rotate(0.3)
+      .hue(0.1), 
+    0.5
+  )
+  .layer(
+    src(o0)
+      .scrollX(0.3)
+      .scrollY(-0.2)
+      .color(1.01, 1.03, 1.02)
+  )
+  .out(o1);
+
+// Render the final composite
+render(o0);

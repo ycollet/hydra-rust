@@ -1,0 +1,7 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+voronoi (30,0.2,10,)
+	.color (11,11,5)
+     .out()

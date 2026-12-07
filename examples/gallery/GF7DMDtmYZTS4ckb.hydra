@@ -1,0 +1,51 @@
+speed = .3
+a.show()
+a.setScale(3)
+a.setCutoff(2)
+shape(2, .7, .1)
+	.rotate(2 * time % 240)
+	.scroll(.2, .1, () => Math.tan(-.0005 * time), () => Math.sin(.0005 * time) * 1.5)
+	.mult(osc(36, .2, () => 2 + (time % 2)))
+	.modulateRepeat(o0, .4, .4, .5, .5)
+	.kaleid(1)
+	.mult(noise(10, .1, .4), .1)
+	.blend(o0, .1)
+	.scale(.2)
+	.saturate(.7)
+	.contrast(2)
+	.sub(src(o0).repeat(2,2,0,0),.2)
+	
+	//.scrollX(() => Math.sin(.02*time),.2)
+	.modulateRotate(osc(.4),() => Math.cos(.02*time),.1)
+	.add(o1)
+	.invert(1)
+.brightness(-.75)
+	.out(o0)
+
+osc(20,.7,1.200).scale(() => .2*time % 4,.25,1,0)
+.mask(shape(2,.4,0,0).rotate(() => Math.sin(3.14/4))).scrollY(0,.2)
+.kaleid(7)
+.rotate(0,() => Math.sin(time/200))
+.modulate(noise(2,.1,.1))	
+.scroll(() => Math.sin(.05*-time), () => Math.cos(.15*time), 0, 0)
+.out(o1)
+
+voronoi(8,1)
+.mult(osc(10,0.1,()=>Math.sin(time)*3).saturate(3).kaleid(200))
+.modulate(o0,0.5)
+.add(o0,0.8)
+.scrollY(-0.01)
+.scale(0.99)
+.modulate(voronoi(8,1),0.008)
+.luma(0.5)
+.kaleid(2)
+.add(shape([6,5,4,3,2].smooth(),.7,0).rotate(0,2).kaleid(8))
+.out(o2)
+
+src(o0).sub(o1,.2)
+.out(o3)
+
+render(o2)
+
+//-Neut 26.2.25, 
+	//Eye Sores

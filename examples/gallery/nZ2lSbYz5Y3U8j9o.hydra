@@ -1,0 +1,13 @@
+s0.initCam()
+
+src(s0)
+.contrast(3)
+.color(0.7,0.5,1)
+	.layer(src(o0)
+		.scrollX(0.002)
+		.mask(osc(20)
+			.thresh(0.5, 0)
+			.modulateRotate(osc(10),2)))
+	.out()
+
+document.getElementById("editor-container").style.display = "none";

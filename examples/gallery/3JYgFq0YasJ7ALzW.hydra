@@ -1,0 +1,13 @@
+// @Sahar Sajadieh
+
+shape()
+.rotate(1, .1)
+.scale(2,1,1)
+//.repeatY(20)
+.repeatX(20)
+//.scrollY(1,1.5)
+.kaleid(4)
+.invert(.7)
+.blend(shape(5,.3,.02).scale(2).rotate(1,1))
+.invert()
+.out()

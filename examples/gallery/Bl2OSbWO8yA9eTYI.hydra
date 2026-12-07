@@ -1,0 +1,8 @@
+// default
+voronoi(10,10,1)
+	.contrast(1)
+	.kaleid(20)
+
+
+
+.out(o0)

@@ -1,0 +1,59 @@
+// ===== AUDIO =====
+a.show()
+a.setBins(8)
+a.setSmooth(0.92)
+a.setScale(12)
+
+speed = 0.35
+
+// ===== MAIN STRUCTURE =====
+base =
+osc(10, 0.02, 0.8)
+  .kaleid(() => 3 + Math.sin(time * 0.15) * 2)
+  .rotate(() => time * 0.08 + a.fft[1] * 0.12)
+  .modulate(
+    noise(3, 0.08)
+      .rotate(0, 0.1),
+    0.12
+  )
+  .scale(() => 1 + a.fft[0] * 0.22)
+  .thresh(0.45)
+  .contrast(2)
+
+
+// ===== SMALL FLOATING PARTICLES =====
+particles =
+shape(99, 0.015, 0.4)
+  .repeat(12, 8)
+  .scrollX(() => Math.sin(time * 0.12) * 0.03)
+  .scrollY(() => Math.cos(time * 0.15) * 0.03)
+  .rotate(() => time * 0.05)
+  .modulate(
+    noise(2,0.03),
+    0.02
+  )
+  .brightness(0.15)
+
+
+// ===== MICRO DETAILS =====
+micro =
+noise(120, 0.015)
+  .thresh(0.75)
+  .brightness(0.02)
+
+
+// ===== COMPOSITION =====
+base
+  .add(particles, 0.35)
+  .add(micro, 0.04)
+  .color(1,1,1)
+  .invert()
+  .blend(
+    src(o0)
+      .scale(1.003)
+      .brightness(-0.0015),
+    0.9
+  )
+  .out(o0)
+
+render(o0)

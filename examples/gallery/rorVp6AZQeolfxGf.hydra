@@ -1,0 +1,15 @@
+
+// Primeiro padrão
+osc(40,0).thresh().kaleid(3).rotate(1,2).repeat(2,6).out(o0);
+
+// Usar o padrão em o0 como entrada para o próximo padrão
+src(o0).scale(1, 0.1).rotate(2,6).out(o1)
+
+//Usar o padrão em o1 como entrada para o próximo padrão 
+src(o1).color(3,0).out(o2)
+
+//Usar o padrão em o2 como entrada para o próximo padrão 
+src(o2).kaleid(2).color(1,0,0).out(o3)
+
+// Renderizar o último padrão
+render()

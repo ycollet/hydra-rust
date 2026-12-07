@@ -1,0 +1,15 @@
+// by CRWSH
+// @CRWSHmusic
+n = 200
+
+a = () =>shape(3,0.035,0).repeat(n,n/1.6).luma(0.5,0)
+a().layer(a().color(1,0,0)
+         .rotate(1,0.01)
+      )
+.layer(a().color(0,1,0)
+         .rotate(-3,0.01)
+      )
+.layer(a().color(0,0,1)
+         .rotate(5,0.01)
+      )
+  .out()

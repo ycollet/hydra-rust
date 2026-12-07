@@ -1,0 +1,13 @@
+osc(80, .1, 0.51)
+	.rotate(.01, .1)
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.modulateHue(o0, 25)
+	.mult(osc(100, .01, .005).blend(voronoi(1000,.1,.1)))
+	.out(o0);
+speed = 1;
+
+
+// by dmtxt 2023

@@ -1,0 +1,9 @@
+
+// @karajarak
+
+osc(35).add(noise(5,1,1)).color(1,2,2,65).colorama(11.86).out(0)
+
+
+
+
+

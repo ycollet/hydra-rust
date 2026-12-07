@@ -1,0 +1,9 @@
+
+      noise(4,5)
+
+      .invert(1)
+        .colorama(2)
+        .posterize(6,9)
+          .kaleid(2)
+          .contrast(8)
+  .out(7)

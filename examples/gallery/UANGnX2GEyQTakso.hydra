@@ -1,0 +1,11 @@
+
+ osc(20, -.02, 1)
+.luma(.6)
+.hue(()=>time*.05)
+.pixelate(20)
+.kaleid(4)
+.layer(osc(5, .05, 1).luma(.85).pixelate(30).kaleid(60).modulate(noise(1, .2), .09).hue(()=>time*5))
+.layer(osc(30, -.01, 1).luma(.6).hue(()=>time*-.05).pixelate(80).kaleid(()=> 5.23 + Math.sin(time * .3) * 3.1).rotate(()=> time * .08).kaleid(4))
+.blend(src(o0).repeat(), .7)
+.brightness(-.05)
+.out()

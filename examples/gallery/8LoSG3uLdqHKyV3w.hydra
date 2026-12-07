@@ -1,0 +1,7 @@
+//musenartistx
+
+s0.initCam()
+
+a.show()
+
+src(s0).colorama(0.8,()=>a.fft).modulate(o0,()=>a.fft[0]).out()

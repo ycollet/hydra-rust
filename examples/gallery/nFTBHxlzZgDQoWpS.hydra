@@ -1,0 +1,32 @@
+a.setBins(8)
+
+a.show()
+
+a.setSmooth(0.8)
+
+ 
+
+ 
+
+shape(2).scale(1, 1, 0.05)
+
+  .rotate(  ()=> a.fft[7]*2 )
+
+  .blend(o0)
+
+voronoi(2,0,0.5)
+
+.modulateKaleid(o0,0.1)
+
+.modulate(noise(2,0.1),0.1)
+
+.rotate(2,2)
+
+.colorama(()=>Math.sin(time))
+ 
+
+//.rotate(a.fft[0]*0.5)
+
+ 
+
+  .out()

@@ -1,0 +1,7 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+noise(73.343, 0.691)
+	.color(0.351,.8)
+	.mult(noise(3.202, 2.701))
+.kaleid(6,13)
+.rotate(()=>time%360)
+	.out();

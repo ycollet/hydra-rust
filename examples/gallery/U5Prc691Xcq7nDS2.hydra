@@ -1,0 +1,7 @@
+
+osc(40,0.2,1).color(-1.8,-1.8,-1.8)
+  .modulateScale(osc(30,0,1).kaleid(3))
+  //.repeat(2,4)
+  .modulate(o0,0.01)
+ // .modulateKaleid(shape(4,1,4))
+  .out(o0)

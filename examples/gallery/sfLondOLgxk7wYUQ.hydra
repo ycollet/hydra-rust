@@ -1,0 +1,49 @@
+//_luiszayas
+// ruido triángulo
+// 20201121
+
+solid(0.9, 0, 0.3)
+  .modulate(noise(8))
+  .layer(
+    shape()
+      .scrollX(() => Math.random())
+      .scrollY(() => Math.random())
+      .rotate(() => Math.random())
+      .scale(
+        1,
+        () => Math.random(),
+        () => Math.random()
+      )
+      .diff(
+        shape()
+          .scrollX(() => Math.random())
+          .scrollY(() => Math.random())
+          .rotate(() => Math.random())
+          .scale(
+            1,
+            () => Math.random(),
+            () => Math.random()
+          )
+      )
+      .diff(
+        shape()
+          .scrollX(() => Math.random())
+          .scrollY(() => Math.random())
+          .rotate(() => Math.random())
+          .scale(
+            1,
+            () => Math.random(),
+            () => Math.random()
+          )
+      )
+      .luma()
+      .color(0.5, 0, 0.15)
+  )
+  .modulate(o0, 0.5)
+  .blend(noise(window.innerHeight, 1), 0.02)
+  .blend(o0)
+  .out();
+
+
+
+

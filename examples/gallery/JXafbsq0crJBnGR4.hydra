@@ -1,0 +1,9 @@
+
+
+ //MIGUEL MORALES 
+s0.initCam()
+src(s0).brightness(0.01).pixelate( ()=>a.fft[0]*20).modulate(noise(20,0.18))
+.out(o0)
+osc(100,-0.0018,0.17)
+.diff(osc(20,0.00008,1).rotate(Math.sin(time)).add(s0,0.8)).modulateScale(noise(20,0.18).modulatePixelate(gradient(({time})=>Math.sin(time),2).rotate(()=>Math.sin(time*0.0006))),0.2,0.5).posterize(5) .rotate(1, 0.2, 0.01, 0.001).color([5, 3,3],[5, 5,3],[5, 3,3]).diff(s0,0.9).contrast(0.18, 0.3, 0.1, 0.2, 0.03, 1)  .blend(o0)             .out(o1)
+render(o1)

@@ -1,0 +1,44 @@
+// otro feedback más 
+// by geikha
+// instagram.com/geikha
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-canvas.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-outputs.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-arithmetics.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-colorspaces.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-wrap.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-src.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-fractals.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-convolutions.js")
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-noise.js")
+
+setResolution(1080,1080)
+canvas.setLinear()
+oS.setLinear()
+canvas.setRelativeSize(1)
+canvas.setAlign('right')
+
+window.gS = osc().constructor.prototype
+
+gS.tvglass = function(amp=.2){
+  	return this.modulateScale(shape(64,0,2.25).amp(.6),amp)
+}
+
+sharpen(o0,.325,1).mirrorWrap()
+  	.luma(.15,.01)
+	.yuv.uMultFrom(noise(1,.4).unipolar(.3).add(.86),1)
+	.sub(.0035)
+	.rotate(Math.PI/2)
+	.scale(1.005)
+	.blend(src(o0),.42)
+  	.modulateScrollY(src(o0),-.001) // .modulate is good too
+	.modulateHue(src(o0).hue("mod(time*0.03,0.2)"),-1.2)
+	.tvglass([.01,.02,.02,.024].smooth().fast(2))
+	.add(colornoise(1,1).bipolar().add(.1).color(1,1,1.2).mult(shape(64,0,.1).r()),.12)
+	.rotate([.005,0].fast(2.2))
+// 	.modulateRotate(noise(1.4,.1).sub(.2),.004)
+	.out()
+render(o0)
+
+bpm = 7
+fps = 0

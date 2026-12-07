@@ -1,0 +1,16 @@
+
+ 
+//Daniel Oropeza
+//Mar de sangre
+speed
+voronoi()
+.colorama([0.5],[0.9]).rotate(0.5,0.01).repeat(0.5,0.1)
+  .modulateKaleid(osc(-0.9,-1))
+  .modulate(noise(9,0.1).rotate(Math.PI/2))
+  .mask(src(s0).brightness(0.9))
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+  .out()
+
+speed=0.3

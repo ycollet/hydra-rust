@@ -1,0 +1,13 @@
+
+
+osc(20, 0.1, 20)
+	.kaleid(5)
+	.color(2.83,0.91,0.39)
+	.rotate(0, 0.1)
+	.scale(1.01)
+.scrollX(10)
+.colorama()
+.luma()
+.kaleid(()=>(Math.sin(time/8)*9+3)).rotate(0,0.125)
+  	.out(o0)
+

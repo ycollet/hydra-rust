@@ -1,0 +1,17 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Amergent ender shulkers
+noise(1000)
+	.scale(0.439, 1.967)
+	.scale(2)
+	.pixelate(10.79, 1000.759)
+	.pixelate(37.763, 15.561)
+	.rotate(0.455, 0.157)
+	.scrollX(0.242, 0.17)
+	.kaleid(50.049)
+	.kaleid(4.835)
+	.kaleid(5.487)
+	.kaleid(2.69)
+	.kaleid(3.458)
+	.scrollX(0.605, 0.148)
+	.colorama(0.2)
+	.out();

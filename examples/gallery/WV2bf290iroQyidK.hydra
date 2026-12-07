@@ -1,0 +1,17 @@
+speed=0.3
+osc(15,0.3).color(()=>0.3+Math.sin(time/4)*0.3,0.2,0.8)
+.kaleid(1).repeat().pixelate(100,100)
+.scrollX(0,0.39).scrollY(0,-0.1713)
+.diff(shape(3,0.3,0.3).repeat(7).scrollX(0,0.1).pixelate(1200,1000)).rotate(0,0.8)
+.out(o3)
+src(o3)
+.mult(src(o3).luma(0.75).brightness(4).saturate(10).thresh().pixelate(700).modulate(noise(2).rotate(Math.PI/2)).contrast(2)).kaleid(2.01).out(o2)
+
+src(o3)
+.diff(o2,-0.4)
+.modulateRotate(o2,-0.3)
+.modulateScale(o2,0.1)
+.modulateRotate(noise(2,0).scrollX(0,0.2),0.3)
+.modulate(noise(2,0).scrollX(0,0.05),0.03)
+.out(o0)
+render(o0)

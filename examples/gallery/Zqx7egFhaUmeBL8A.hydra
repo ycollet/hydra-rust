@@ -1,0 +1,45 @@
+
+vel = 1;
+r = 1;
+g = 0.6;
+b = 1;
+
+r2 = 1;
+g2 = 1;
+b2 = 1;
+reps = () => Math.sin(time/10) * 100;
+rotspeed = 1
+
+
+osc(215, 0.1, 1)
+	.modulate(
+		osc(2, -0.3, 100)
+		.rotate(vel)
+	)
+	.mult(
+		osc(215, -0.1, 2)
+		.pixelate(50, 50)
+	)
+	.color(r, g, b)
+	.modulate(
+		osc(6, -0.1)
+		.rotate(9)
+	)
+	.add(
+		osc(10, -0.9, 900)
+		.color(r2, g2, b2)
+	)
+	.mult(
+		shape(900, 0.2, 1)
+		.luma()
+		.repeatX(reps)
+		.repeatY(reps)
+		.colorama(10)
+	)
+	.modulate(
+		osc(9, -0.3, 900)
+		.rotate(vel)
+	)
+	.rotate(10, rotspeed)
+
+	.out()

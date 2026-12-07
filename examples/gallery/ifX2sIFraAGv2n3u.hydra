@@ -1,0 +1,2 @@
+osc(4, 0, 1).hue().out(o1)
+src(o1).layer(src(o1).luma(0.8,0.2).pixelate(16,16)).out(o0)

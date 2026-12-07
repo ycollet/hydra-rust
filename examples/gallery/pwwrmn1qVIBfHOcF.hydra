@@ -1,0 +1,3 @@
+//Utiliza distintos tipos de blend para crear diferentes cisualizaciones.
+//Use different blend types to create different visualizations.
+noise(100,10).mult(gradient(1,2,5)).out()

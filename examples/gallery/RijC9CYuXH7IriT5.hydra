@@ -1,0 +1,12 @@
+
+ 
+// Emmanuel Martínez
+
+shape(2,0.3,0).scale(1,1).repeat(1,1).scrollY(0,-0.5)
+.add(shape(6,0.5,0.6).scale(2.5,0.5,0.5).repeat(1,1).scrollY(0,0.5))
+.mult(osc(10,20,0.1))
+.repeat(20,20)
+.rotate(()=>time*0.8).scale(2) //aqui modificas el zoom
+//.color(0.2,0.3,0.4) //cambias el color en función RGB
+.kaleid(40)//aquí controlas el kaleidoscopio
+.out()

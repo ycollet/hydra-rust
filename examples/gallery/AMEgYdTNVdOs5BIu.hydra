@@ -1,0 +1,17 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Sumet Temus
+// by El Bee via Rangga Purnama Aji
+osc(3.05, 0.25)
+	.mult(shape(99, 0.617)
+		.rotate(0.555))
+	.diff(gradient(0.85))
+	.add(shape(5.613, 3.078)
+		.blend(gradient(0.192)))
+	.modulate(noise()
+		.modulate(osc(3.762)
+			.scale(5, 0.0625)))
+	.blend(o0, 0.1)
+	.color(0.856, -0.149, -0.09)
+	.kaleid(3.091)
+	.luma(0.101)
+	.out();

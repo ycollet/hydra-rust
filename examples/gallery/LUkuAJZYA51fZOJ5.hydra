@@ -1,0 +1,8 @@
+
+ 
+ // DOPELGANGER
+//www.instagram.com/hyperbolico_0/
+fps=30
+
+voronoi(3,.6,1.4).colorama(-4,-10,-10).modulate(o1,.2).out(o0)
+src(o0).modulateScale(noise(2,.6,2),.3).out(o1)

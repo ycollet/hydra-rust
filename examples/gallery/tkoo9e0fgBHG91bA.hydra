@@ -1,0 +1,30 @@
+// Ejercicio  FEEDBACKS -- JOSEHEADZ
+//feed1
+
+osc(10,0.5,8).mult(shape(4,0.8)).out()
+src(o0).rotate (0.004).out()
+
+// feed2
+
+osc(6,0.03,2).mult(shape(4,0.8)).out(o1)
+
+src(o0).modulateHue(src(o0).scale(1.02),3).blend(o1,0.01).out()
+
+// feed3
+osc(60,0.1,2).mult(shape(4,0.8)).out(o1)
+src(o0).modulate(src(o0).scale(-1.02),0.02).blend(o1,0.1).out()
+
+// feed4
+osc(60,0.1,2).mult(shape(4,0.8)).out(o1)
+
+src(o0).modulate(src(o0).scale(1.02),0.02).blend(o1,0.1).out()
+
+// feed 5 codigo propio
+osc(60,0.1,2).mult(shape(4,0.8)).out(o1)
+src(o0).modulate(src(o0).scale(-.02),0.02).rotate(1).blend(o1,0.1).out()
+
+
+
+
+
+

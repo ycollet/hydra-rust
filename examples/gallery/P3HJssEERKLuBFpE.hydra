@@ -1,0 +1,5 @@
+osc(20,0.5,1.7)
+   .rotate(20,1.3)
+   .kaleid(10)
+   .pixelate(100.10)
+   .out()

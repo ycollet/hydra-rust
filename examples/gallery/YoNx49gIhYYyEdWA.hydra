@@ -1,0 +1,19 @@
+heart=(a,b)=>
+shape(4,a,b).rotate(Math.PI/4)
+
+n=()=>osc(50,0).thresh().modulateScale(gradient().g().color(1,0),1.5,.5).scale(1,2)
+solid()
+  .layer(n().brightness(.5).color(.5,.5,1).modulate(solid(0,-.1)))
+  .layer(solid(1,1,1).mask(n().brightness(.5)).color(.5,.5,1))
+  .modulate(noise(999,0),0.003)
+  .layer(
+  heart(.3,0.005).mult(heart(.1,.2)).r()
+  .mult(gradient().repeat(3,3).contrast(2).colorama(0.5).modulate(noise(999,0),0.03))
+  .color(1,1,1,.5).scrollY(.2).scale(1,1,-1)
+  .modulateScale(gradient().g().color(1,0))
+  .mult(n(),.25)
+)
+  .layer(
+  heart(.3,0.005).r().mult(heart(.1,.2),.5)
+  .mult(gradient().repeat(3,3).contrast(2).colorama(0.5)).scrollY(.2))
+  .out()

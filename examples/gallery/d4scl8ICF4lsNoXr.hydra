@@ -1,0 +1,11 @@
+speed = .3 
+
+shape(3,.5,.01).modulateScale(voronoi(1)).modulateRepeatX(osc(10)).scale(.1).modulateScrollY(osc(3),0.5,0).rotate(120).colorama(.0079)
+.kaleid(5).modulateRotate(osc(.1,0.5,0).kaleid(50).scale(0.5),15,0).colorama(.09).kaleid(50).modulateScale(osc(10)).invert().pixelate(80,500).diff(voronoi(10).modulateScale(o0).modulateRepeatX(osc(10).kaleid(5))).color(1,0,3).pixelate(500,500).scale(3)
+
+
+
+
+
+
+.out()

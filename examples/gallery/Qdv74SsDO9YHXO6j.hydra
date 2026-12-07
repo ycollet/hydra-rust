@@ -1,0 +1,50 @@
+
+//Daniel Oropeza
+
+/*
+
+Cisne redondo en el río,
+ojo de las catedrales,
+alba fingida en las hojas
+soy; ¡no podrán escaparse!
+¿Quién se oculta? ¿Quién solloza
+por la maleza del valle?
+La luna deja un cuchillo
+abandonado en el aire,
+que siendo acecho de plomo
+quiere ser dolor de sangre
+
+*/
+
+
+window.initImg = function(source,url,isVideo=false){
+  var img = document.createElement('img');
+  img.crossOrigin = 'anonnymous';
+  img.src = url;
+  img.onload = function(){
+    source.init({ src: img, dynamic: isVideo});}
+}
+
+osc().constructor.prototype.correctScala = function(source){
+  return this.scale(1,source.src.width/source.src.height*innerHeight/innerWidth)
+}
+
+initImg(s0,'https://pbs.twimg.com/media/EcMLW8lXgAMtN5x?format=jpg&name=medium')
+src(s0).correctScala(s0)
+.scale(1.5)
+.saturate(2.5)
+ .diff(osc(4, 0.1, 2))
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+  .diff(src(s0).saturate().hue(0.9))
+  .out()
+
+
+
+src(o0)
+.modulate(noise(3.0,0))
+.out(o1)
+
+render(o1);
+

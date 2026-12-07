@@ -1,0 +1,2 @@
+src(o0).modulateScale(src(o1).scale(1.01).hue(),.1,0.95)
+  .layer(osc(29,0.1,2).modulate(osc(1,1),0.5).kaleid(999).mask(shape(999,0.3,0.001)).scale(1,0.5,1)).out(o0)

@@ -1,0 +1,19 @@
+//Ángel Jara
+osc()
+.modulate(osc())  
+.modulate(osc([4,3,25,10]).rotate(Math.PI/2))
+.kaleid(3)  
+ .repeat(3) 
+ .modulateScale(osc())
+ .mask(shape(12)) 
+ .kaleid(3)  
+.scale([0.2,0.4,0.1,0.7,0.5].smooth(1))
+ .modulateScale(osc())
+  .out(o1)
+
+src(o0)
+.layer(o1)
+.scrollX(time/100)
+.out()
+
+speed = 0.3

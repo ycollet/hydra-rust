@@ -1,0 +1,20 @@
+
+acceleration = { x: 0, y: 0 }
+deviceOrientation = { alpha: 0, beta: 0, gamma: 0 }
+
+window.addEventListener("devicemotion", (event) => {
+ acceleration = event.acceleration
+})
+
+window.addEventListener("deviceorientation", (event) => {
+  deviceOrientation = event
+})
+
+src(o0)
+	.scale(1, () => 1 + acceleration.x*0.1, () => 1 + acceleration.y*0.1)
+	.scrollY(() => -deviceOrientation.beta/3000)
+	.scrollX(() => -deviceOrientation.gamma/3000)
+	.layer(osc(4, 0.1, 0.8).mask(shape(4, 0.3, 0)))
+.out()
+
+

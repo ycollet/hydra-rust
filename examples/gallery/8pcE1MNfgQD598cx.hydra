@@ -1,0 +1,17 @@
+
+//tree in blue flames
+//@ferdoropeza
+
+s0.initImage("https://www.yossimilo.com/content/1-artists/17-myoung-ho-lee/3-works/myoung_ho_lee-tree_3-9.jpg")
+src(s0)
+.scrollX(0.0001,0.01)
+.modulate(shape(4).repeat(1).scale(2).scrollX(0.1))
+.layer(src(o0)
+       .modulateHue(src(s0).scrollY(0.002,0.2),80)
+       
+)
+.luma(0.3,0.5)
+.saturate(1.99)
+.out(o0)
+
+a.show()

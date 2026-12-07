@@ -1,0 +1,7 @@
+
+osc(() => mouse.x, 1.739, 1)
+  .repeat(10,50)
+  .rotate(3.374,1)
+  .pixelate(100, 200)
+  .kaleid(() => mouse.y)
+  .out();

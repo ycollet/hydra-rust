@@ -1,0 +1,8 @@
+// Marta de Souza Borges
+// Gato (Abraham Palatnik)
+              
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initImage("https://www.wikiart.org/pt/abraham-palatnik/cat")
+
+osc(20,0.5,2)

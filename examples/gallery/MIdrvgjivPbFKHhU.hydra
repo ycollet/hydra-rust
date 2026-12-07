@@ -1,0 +1,1 @@
+gradient(1).colorama(1/100).scale("st.x/pow(2.0,0.5)").modulatePixelate(osc(5),5,5).modulateScale(osc(5).shift("st.x/2.0").contrast("st.y*2.0")).out()

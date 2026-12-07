@@ -1,0 +1,14 @@
+mx = ()=> ((-mouse.x/window.innerWidth)+.5)
+my = () => ((-mouse.y/window.innerHeight)+.5)
+y = function(q=5){
+    x = solid(0); step=1/q;
+	for(i=1;i<=q;i++)
+    x = x.add(shape(4,step*i,.01),step)
+  			.scroll(()=>mx()/q,()=>my()/q)
+  			.rotate(()=>mx()/4)
+	return x
+}
+y(30).scale(1,innerHeight/innerWidth)
+  .out()
+//by RITCHSE
+//instagram.com/ritchse

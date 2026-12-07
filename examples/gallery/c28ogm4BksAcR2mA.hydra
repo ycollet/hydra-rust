@@ -1,0 +1,6 @@
+(async() => {
+    // by amina0101010101
+osc(3, 1, 5.7).color(1,5, 2).rotate(3, -1).modulateRotate(o1, 1.1).out(o0)
+osc(2).rotate(1, 0.3).modulateRotate(o0, () => (a.fft[1]*1)).out(o1)
+
+})().catch(err=>log(err.message,"log-error"))

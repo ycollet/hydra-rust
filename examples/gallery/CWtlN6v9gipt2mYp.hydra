@@ -1,0 +1,7 @@
+(async() => {
+    
+//lucas y su computadora
+//another fire
+
+src(o0).blend(noise(9).thresh().color(0,1,0.5).colorama(2).kaleid(3).mask(shape(6,0.5,0.01)),0.2).scale(1.03).out()
+})().catch(err=>log(err.message,"log-error"))

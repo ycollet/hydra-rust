@@ -1,0 +1,17 @@
+src(s0)
+voronoi(()=>a.fft[0]*1+2,0.5,25).color(22,4,5).add(osc(2,2,6)).modulate(src(o0))
+.out(o0)
+
+src(s1)
+osc(2,2,0.4).kaleid(()=>a.fft[0]*0.1+6).add(src(o0)).repeat(()=>a.fft[0]*1+6).modulate(src(o1))
+.out(o1)
+
+src(s2)
+shape(()=>a.fft[0]*0.1+1,0.1,1).blend(src(o1)).modulateKaleid(src(o2),1).rotate(0,0.25)
+.out(o2)
+
+shape(3,0,0.6).rotate(0,()=>a.fft[1]*1+1).mask(src(o2))
+.out(o3)
+
+render()
+a.show()

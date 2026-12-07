@@ -1,0 +1,5 @@
+// Завантажуємо зображення у слот s0 (потрібно вставити пряме посилання на фото)
+s0.initImage("https://drive.google.com/drive/u/1/folders/1L4tLPi4R_GVhwPXwJLRVXXEEg63TsZIX")
+
+// Показуємо це джерело на екрані
+src(s0).out()

@@ -1,0 +1,21 @@
+// acuatic trance
+// lucas y su computadora
+// based on https://twitter.com/hydra_patterns/status/1371536286935306241
+
+osc(55)
+  .color(0.2,1.9,0.8)
+  .rotate(0.11, 0.1)
+  .modulate(
+  	osc(29)
+  	.rotate(0.9)
+  	.add(o0, 0.1))
+  	.add(
+  		osc(60,0.01,1)
+  		.rotate(-0.1,0.009)
+  		.color(0.9,0.9,0.8))
+  		.out(o0)
+osc(15,0.05, 0.1)
+  .color(1,0.7,0.5)
+  .diff(o0)
+  .modulate(o1,0.013).out(o1)
+render(o1)

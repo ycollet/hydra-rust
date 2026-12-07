@@ -1,0 +1,4 @@
+
+src(s0)
+.posterize(2)
+.out(o0)

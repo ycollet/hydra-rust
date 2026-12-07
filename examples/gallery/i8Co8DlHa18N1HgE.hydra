@@ -1,0 +1,12 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(100, 1, 20)
+  .kaleid(3)
+  .color(0.2, 8, 0.9)
+.rotate (9,2)
+.scale (0.2)
+.modulate (o0,0.3)
+.repeat (2,4)
+  .out()

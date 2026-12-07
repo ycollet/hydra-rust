@@ -1,0 +1,12 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+hydraText.font = "sans-serif"
+hydraText.lineWidth = "2%"
+str2 = " 9.11. "
+str = " 9.nov.sausé "
+solid(1,.2)
+	.blend(src(o0).scale(1.6).colorama(2))
+.rotate(0.4,1)
+	.layer(text(str,str2))
+	.diff(strokeText(str).modulateScale(noise(1,1), .4))
+	.out()

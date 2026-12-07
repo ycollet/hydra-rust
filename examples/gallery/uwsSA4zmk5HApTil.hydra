@@ -1,0 +1,25 @@
+const {
+	sculptToHydraRenderer
+} = await import("https://livecode.emptyfla.sh/hydra/all.js")
+
+sculptToHydraRenderer(() => {
+		let f = fresnel(10)
+		let s = getSpace()
+		let n = fractalNoise(s)
+		color(vec3(f))
+		rotateX(time)
+  		mirrorN(1,.3)
+		torus(nsin(time / 2), .08)
+		expand(n * .05)
+	})
+	.out(o0)
+
+src(o1)
+	.blend(solid(1, 0, 0)
+		.mask(osc(10, .1))
+		.modulate(src(o0)
+			.invert()
+			.luma(), 10), [.1, .5].smooth())
+	.modulateScale(warp(1,.1), .05)
+	.out(o1)
+render(o1)

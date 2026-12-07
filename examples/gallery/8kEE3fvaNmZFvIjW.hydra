@@ -1,0 +1,1 @@
+gradient(7,5,8).kaleid().invert(1).add(voronoi(9)).mask(osc(2,1)).out()

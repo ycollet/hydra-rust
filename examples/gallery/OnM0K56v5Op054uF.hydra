@@ -1,0 +1,11 @@
+//JYC
+
+noise(3)
+  .kaleid(10)
+  .modulate(noise(5).kaleid(10))
+  .add(shape(5, 1, 0.5).color(3, 0.42, 2.4))
+  .modulate(noise(5).kaleid(10))
+  .contrast(2)
+  .diff(shape(35))
+  .modulate(noise(5))
+  .out(o0);

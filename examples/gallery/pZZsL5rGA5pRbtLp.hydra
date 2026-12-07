@@ -1,0 +1,29 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// the inside of my soul and everything around it
+// by Lucas Jaramillo
+// http://instagram/picturebones
+
+s0.initCam()
+
+osc(10,.4,.7)
+.modulate(voronoi(2,1.2,10).add(s0))
+.shift(0.2)
+  
+  .out(o0)
+voronoi(60,2,1)
+.modulateRepeat(osc(5).mult(s0))
+ .kaleid(2).modulate(src(s0))
+ .color(0.2,0.8,.1)
+ .shift(0.2)
+  .out(o1)
+
+src(s0).modulateKaleid(noise(10))
+
+src(o0).rotate(90).modulate(src(s0).rotate(180)).add(src(o1)).diff(src(s0))
+  .out(o2)
+
+
+
+src(s0).out
+
+render(o2)

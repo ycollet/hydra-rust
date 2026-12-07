@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// pitzels
+// JP Bilowus
+
+
+osc(5, 7, 10)
+.kaleid(6).scrollX(0, () => Math.sin(time*-0.016)*0.017 )
+.blend(shape(4),[0,1,0.8,0,1,0.2])
+.pixelate(5,5)
+.out()

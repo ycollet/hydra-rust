@@ -1,0 +1,13 @@
+
+noise(()=>a.fft[0])
+  .rotate(()=>a.fft[0.9])
+  .kaleid(3) .sub(noise(()=>a.fft[0]))
+.kaleid(10) .sub(osc(()=>a.fft[0],0,1))
+  .blend(noise(30))
+.add(noise(()=>a.fft[0]))
+  .rotate(()=>a.fft[0.9])
+  .kaleid(3) .sub(noise(()=>a.fft[0]))
+.rotate([90],[180],[240],[360])
+ .sub(osc(()=>a.fft[0],0,1))
+  .blend(noise(30))
+  .out(o0)

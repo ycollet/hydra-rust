@@ -1,0 +1,9 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter\javascript
+osc(250, 0.004, 0.08)
+	.rotate(0.004)
+	.modulateRotate(osc(6.156, 0.108)
+		.kaleid(0.146), 0.1)
+	.contrast(1.5)
+	.luma(0.87)
+	.saturate(0.238)
+	.out();

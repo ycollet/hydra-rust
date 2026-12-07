@@ -1,0 +1,5 @@
+osc(()=>mouse.x,100,50)
+  .pixelate(5, 1)
+  .rotate(14, 50)
+  .repeat(1)
+  .out();

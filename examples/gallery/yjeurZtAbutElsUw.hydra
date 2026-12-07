@@ -1,0 +1,28 @@
+// Load the image to a separate source buffer (s0)
+s0.initImage("https://media.tenor.com/ntw19Tfi_PgAAAAM/spinning-cat-ethel-cat.gif")
+s1.initImage("https://plus.unsplash.com/premium_photo-1664299631876-f143dc691c4d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8ZnVubnl8ZW58MHx8MHx8fDA%3D")
+
+src(s0)
+	//.rotate(10, () => a.fft[2] * .001 -.11)
+	.saturate(() => a.fft[2] * 1 + 0.2)
+	.color(() => a.fft[0] * 1+1,
+		() => a.fft[3] * 1+1,
+		() => a.fft[2] * 1+1
+	)
+	.modulate(osc(() => a.fft[1] * .001))
+	.modulate(noise(.5, .1))
+	.blend(src(o2), .1)
+	.out(o1)
+
+src(s1)
+	.rotate(10, 1)
+	.modulate(noise(1, .5))
+	.modulateScale(osc(2, 0.25, 0)
+		.kaleid(20)
+		.scale(0.5), 15, 0)
+	.posterize(24, 6)
+	.out(o2)
+
+
+
+render(o1)

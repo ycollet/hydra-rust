@@ -1,0 +1,18 @@
+// Ángel Jara @bruveping@mastodon.art
+p5 = new P5()
+s0.init({src:p5.canvas})
+
+p5.fill(255)
+p5.textSize(120)
+p5.textAlign(CENTER)
+p5.text("vigilar, \nmonetizar \ny explotar",p5.width/2,p5.height/2)
+
+src(s0)
+.modulate(osc(),0.021)
+.blend(src(o0).scrollX(1,0.11))
+.modulate(osc(),0.01)
+.blend(src(o0).scrollY(1,0.11).modulate(osc(),0.021))
+.blend(src(o0).kaleid())
+.add(src(s0)
+.modulate(osc(),0.021))
+.out()

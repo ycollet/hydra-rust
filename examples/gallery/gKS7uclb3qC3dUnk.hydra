@@ -1,0 +1,7 @@
+osc(20, 0.1, 0.5)
+.kaleid([2, 4, 8, 16]).brightness(-0.9)
+.hue(()=> time * 10.2).saturate(()=>Math.sin(time*0.22))
+.add(shape([3, 4], 2, 0.5).repeat().rotate(()=> -time*0.2 + 0.2), 0.4)
+.modulatePixelate(osc().modulate(osc().thresh().rotate(()=> time * 0.2)).thresh())
+.modulate(src(o0).scrollX(-0.1).scale(0.9))
+  .out()

@@ -1,0 +1,20 @@
+// RAPTOR SUN
+// By PLN
+s0.initImage("https://i.imgur.com/ZZlnVVp.jpeg") // Sun shot of a lifetime, by Andrew McCarthy
+s1.initImage("https://images.uncyclomedia.co/desencyclopedie/fr/2/27/RaptorJesus.jpg") // RaptorJesus with his crown
+src(s0)
+	.scale(1,2.84)
+//   .scale(() => (5 + 3 * Math.sin(time/19)) + 0.5 * Math.sin(time/42))
+  .scale(0.3,0.3).scale(4).out(o0)
+src(s1).out(o1)
+src(o1).modulate(src(o2).scale(() => 0.995 + 0.001 * Math.sin(time/200))).out(o2)
+src(o0)
+  .diff(src(s0).scale(2).mask(shape(4).scale(() => 2+ Math.sin(time/35))))
+  .blend(src(s0).diff(src(o3).scale(() => 1 + 0.1 * Math.sin(time / 93)),() => 0.2 + 0.4 * Math.sin(time/400)))
+  .mult(src(s1).scale(0.85,0.35).scroll(() => 1.2 + (time / 38), 0)
+        .modulate(s1).scale(() => 1 + 0.1 * Math.sin(time/20))
+       )
+  .colorama(0.03)
+  .out(o3)
+render()
+render(o3)

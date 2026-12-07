@@ -1,0 +1,7 @@
+noise(10) //fuente de ruido, el argumento 10 modifica la escala , es decir, que tan lejos o cerca este//
+  .color(0.3,0.7,0) // modificador de color, RGB (rojo,verde y azul), como se ve hay mas verde (0.7) que rojo (0.3) pero vemos que hay violeta en ves de rojo, esto sucede por la convinacio de ambos, y por ultimo, no hay azul por lo cual no se modifica nada//
+  .pixelate(100,100) //modificador de pixeles, el primer argumento (100) es la cantidad de pixeles que hay en el eje y e el otro argumento (100) es la cantidad de pixeles que hay en el eje x y tambien se puede ver que cambia la escala//
+.add( osc() ) // fu que agrega una fuente a los anteriores codigos, el osc que esta adentro es una funcion y crea lineas que se ven en la pantalla, como ven, no tiene ningun argumento pero la computadora interpreta un numero//
+.out() //modificador que ejecuta los codigos escritos , esto es super importante ya que si no esta la computadora no podra ejecutar los codigos//
+
+//Serena y Sheyla//

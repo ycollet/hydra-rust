@@ -1,0 +1,70 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Track: Butschi - Continuing Like Always
+// https://open.spotify.com/intl-de/track/7HAaWRkmv06fNhWUVewrqd?si=3b716abb3f604941
+
+a.setSmooth(0.44)
+
+a.setScale(5) // changes the scale of the reaction of the visual to sound. the lower the value - the more reaction there comes. be default the reaction is around 5. try out different values here (from 1 to 10 for example) to see difference
+a.setCutoff(3) // you can set the threshold which has to be reached by the frequency to trigger the visual. the higher the value - the higher the freqiency must just to trigger the visual. if you set the value quite high like 10 - the visual will be truggered very rarely only if the frequency reaches it. it's a nice setting to control the sound reaction so that it doesn't trigger the visual all the time :)  try out different values here in different combination with setScale to get a hand of this sound reaction control :)
+
+
+// this visual in o0 looks also amazing on its own!! you definitely can play with it also separately as another full visual!
+	noise(2.5,0.1,1.1)
+.modulateRepeat(osc(1),1, 2, 3)
+.modulateKaleid(osc(8,0.05,0),3)
+.rotate(4,0.2,0)
+.modulateScrollX(osc(10),0.5,0)
+	.out(o0)
+
+
+
+	shape(66,.4)
+.modulate(noise(6),()=>a.fft[0]*3)
+.kaleid(50)
+.color(1.5,0.88,0)
+//.color(1.5,()=>a.fft[0]*.9,()=>a.fft[0]*.5) // you can use sound functions also in values for color so it will change to the beat!
+//.hue(()=>time) // easy way how to change colors on a loop - by command hue + time ;) or with Mathsin function also possible!
+//.hue(()=>Math.sin(time*2))//  or with Mathsin function also possible!
+	.out(o1)
+
+
+
+	src(o0)
+.modulate(noise(3),0.005,)
+.blend(shape(4),0.01)
+.modulateScale(osc(4,-0.5,0).kaleid(30).scale(0.2),15,0,) // love this command and look!
+.color(1.1,0.3,1.9) // beautiful color and looks amazing with yellow in combo! also this visual looks nice when this line is deactivate and visual is balck-white + yellow ;)
+.add(o1) // nice combo!
+
+// some updates from me you can try out:
+
+//upd 1:
+
+.modulate(o0) // to make visual even more interesting and assymetric - you can modulate it by your other buffers you got, sometimes it can give really nice look, especially nice when you got bored of a symmetrical visual and want to add some new feel to it without much work ;) 
+
+.add(o1) // to have both the modulated yellow pattern but still keep the structure of this rhythmical circles i recommend to add them again - so you got it blended into the modulated pattern but also keep the structure that keeps it understandable for the eye ;)
+
+
+// upd 2:
+
+//.hue(()=>time/20) // during the performance you might want to quickly change the color - on the drop for example or just when you got bored with one color scheme. so this command can help you do it fast and easy ;) try out different values between 0 and 1 for different colors or just give time fuction to make them change on loop
+
+
+// upd 3:
+
+//.colorama(2)
+//.luma()
+
+//.add(src(o1).saturate(0))
+
+// upd 4:
+
+//.modulateScale(o2,.07) // again gives this sandy feedback feeling
+//.add(o1) // to keep the structure and dynamic feel of the rhythmic circles from o1 (without this line circles move a bit slower/delayed because of modulateScale)
+
+	.out(o2)
+
+render(o2)
+
+a.show() // to show audio-analysis frequencies in the corener
+a.hide() // to hide them when you are finished with cheking audio analysis

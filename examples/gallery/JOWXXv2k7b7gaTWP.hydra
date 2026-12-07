@@ -1,0 +1,25 @@
+
+ 
+ // Carbon fiber. Made by Ángel Monsalve.
+
+hex = shape(6)
+  .rotate(30, -1)
+  .kaleid(2)
+  .repeat(6)
+  .modulateKaleid(osc(2000, .1, 1))
+  .rotate(30, -.1)
+
+sq = shape(4)
+  .rotate(2, 1)
+  .modulate(osc())
+  .repeat()
+  .colorama()
+
+osc(10, .1, 1)
+  .modulate(osc().rotate(30, .1))
+  .modulate(hex)
+  .add(hex.luma(1))
+  .luma()
+  .add(sq)
+  .kaleid()
+  .out()

@@ -1,0 +1,6 @@
+//Nacho
+osc().color(0,0,1)
+.layer(osc(50,0.2,5).modulate(noise(2.5,0.2)).modulate(o0,0.05).modulate(voronoi(8),0.2).luma(0.09)
+.mult(shape(4,0.6).repeat(8).kaleid([1,8,5,9,2].smooth()))).color(1,0.2)
+
+.out()

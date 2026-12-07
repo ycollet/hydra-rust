@@ -1,0 +1,6 @@
+//s2.initScreen()
+//@kardaver2
+src(s0).scrollX(0,.1)
+  .modulateKaleid(src(s0).scale(.9),2)
+  .out()
+

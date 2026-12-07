@@ -1,0 +1,25 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc()
+.color(6,7)
+.rotate(0,2)
+.out(o0)
+
+voronoi(9)
+.color(6,2)
+.rotate(1,1)
+.out(o1)
+
+gradient(3)
+.color(0,6)
+.rotate(0,2)
+.out(o2)
+
+shape(9)
+.scrollX(5,1)
+.color(9,3)
+.rotate(0,1)
+.out(o3)
+
+render()

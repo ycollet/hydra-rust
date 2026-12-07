@@ -1,0 +1,8 @@
+osc(7,.5,15)
+.mult(shape(4))
+.out()
+
+src(o0).rotate(.01).modulate(src(o3)).out()
+
+render(o0)
+osc(10,50, 3).brightness(-.6).out(o3)

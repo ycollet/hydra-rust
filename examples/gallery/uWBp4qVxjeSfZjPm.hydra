@@ -1,0 +1,104 @@
+
+ 
+/*
+Noisy Station
+by Daniel Oropeza
+*/
+
+const x = 10;
+const y = 10;
+window.frame = 100
+f = ()=> gradient((x,y) + (((~(x + x)) % (~(~y))) & (~(~(-x)))) % 5)
+
+src(o0)
+.modulateScale(
+  shape(4,0.6,0)
+  .scale(1,0.55,1)
+  .add(o0,0.5)
+    .repeat()
+)
+.modulatePixelate(f())
+.modulateRotate(noise(3, 0)
+				.pixelate(4, 4)
+				.thresh(.5, 0), Math.PI / 2)
+			.modulateScale(
+				noise(20, 0)
+				.pixelate(64, 64)
+				.thresh(-.2, -0.4)
+				.modulatePixelate(
+					noise(10, .0)
+					.pixelate(16, 16)
+					.thresh(), 2000, 8)
+				.modulatePixelate(
+					noise(5, .0)
+					.pixelate(4, 4)
+					.thresh()
+					.invert(), 2000, 2).invert(-1))
+  .posterize(() => {return ((frame % 300) == 0) ? 1 : 100+Math.sin(frame % 300)*200;},2)
+.colorama(() => {return ((frame % 300) == 0) ? 1 : 0.001;})
+.invert().luma().invert()
+.diff(noise(8, .8)
+      .scale(4)
+		.thresh(.8)
+        .rotate()
+		.pixelate()
+		.color(1,0,1).invert(), .5)
+	.scrollY(-.005)
+	.brightness(-.005).saturate(1.01)
+	.modulate(o0, .005)
+.layer(src(s0))
+.out()
+
+await loadScript("https://unpkg.com/tone")
+p = new P5();
+
+const chorus = new Tone.Chorus(2, 1.5, 0.1).toDestination();
+const filter = new Tone.AutoFilter(4).toDestination();
+const pingPong = new Tone.PingPongDelay("12", 0.75).toDestination();
+const reverb = new Tone.JCReverb(0.3).toDestination();
+const dist = new Tone.Distortion(1.15).toDestination();
+const delay = new Tone.FeedbackDelay(0.75).toDestination();
+
+
+var synth1 = new Tone.FMSynth({
+    "volume": 1,
+	oscillator: {
+      type: "sine",
+    },
+	"envelope": {
+    "attack": 0.1,
+    "decay": 0,
+    "sustain": 0,
+    "release": 1.1,
+    }
+}).chain(chorus, delay, pingPong, filter, dist, reverb);
+synth1.volume.value = -25;
+var pattern1 = new Tone.Pattern(function(time, note){
+synth1.triggerAttackRelease(note, '12n');
+}, ["A2","Es3","A3","Bb2","Cs4","G5","Cb4","Bb2","Bs3","Bs4"], "random");
+pattern1.loop = true;
+pattern1.interval = "8n";
+pattern1.loopEnd = "32n";
+
+
+p.draw= ()=>{
+ Tone.Transport.start();
+  pattern1.start(0);
+}
+
+p.hide();
+
+s0.init({src:p.canvas})
+
+
+
+
+
+
+
+
+
+
+
+
+

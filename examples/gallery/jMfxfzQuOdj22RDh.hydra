@@ -1,0 +1,29 @@
+a.setSmooth(0.6)
+a.show()
+
+osc(100, -0.015, 0.5)
+  .diff(
+    osc(50, 0.00)
+      .rotate(Math.PI / 2)
+      .rotate(() => a.fft[0] * 2)
+  )
+  .modulateScale(
+    noise(3.5, 0.25)
+      .modulateScale(
+        osc(10).rotate(() => Math.sin(time / 2) + a.fft[0]), 0.5 + a.fft[0] * 0.5
+      ),
+    0.6 + a.fft[0] * 0.4
+  )
+  .color(
+    0.1 + a.fft[0] * 5,
+    2 + a.fft[0] * 3,
+    0.4 + a.fft[0] * 0.2
+  )
+  .contrast(1 + a.fft[0] * 0.6)
+  .add(src(o0).modulate(o0, 0.04 + a.fft[0] * 0.2), 0.6 + a.fft[0] * 0.4)
+  .invert()
+  .brightness(0.1 + a.fft[0] * 0.1)
+  .contrast(1.2 + a.fft[0] * 0.5)
+  .modulateScale(osc(2), -0.2 + a.fft[0] * 0.1)
+  .scale(() => 1 + a.fft[0] * 1)
+  .out(o0)

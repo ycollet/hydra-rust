@@ -1,0 +1,29 @@
+// instagram.com/haute.rod
+
+a.show()
+a.setBins(6)
+a.setSmooth(0.8)
+
+osc(12, 0.2, () => (a.fft[5]*5))
+.pixelate(50, 50)
+.modulateRotate(
+  osc(2, 0.1, 0.1).hue(-0.2),
+  4
+)
+.kaleid(6)
+.modulate(
+  noise(10, 1, 2).rotate(25)
+)
+.modulateRotate(
+  osc(4, 0.01),
+  4
+)
+.mult(
+  shape(3, 0.7, 0.5)
+  .luma(0.1)
+  .scale(() => a.fft[0] * 1.8)
+)
+.modulate(
+  osc(10, 0.5, () => a.fft[2] / 200)
+)
+.out()

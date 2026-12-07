@@ -1,0 +1,17 @@
+
+
+noise(5, 50)
+  	.out(o0);
+
+osc(29.5, 2)
+	.out(o1) // render voronoi to output o1
+
+
+osc(30, 3)
+	.modulate(o1)
+	.modulate(o0)
+	.scale(1.5)
+  	.out(o2) // render voronoi to output o2
+
+
+render(o2)  // show only output o2

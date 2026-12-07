@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(-30,0.3,7)
+.kaleid(0.36)
+.color(-3)
+
+.out()

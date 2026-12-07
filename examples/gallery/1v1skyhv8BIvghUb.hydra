@@ -1,0 +1,14 @@
+// vortex to hell
+// by Rob CX
+voronoi(30, 0.3, 2.5)
+  .rotate(3, -1, -2)
+  .mask(shape(800,1,0.9))
+  .shift(0.1,1,0.5)
+.saturate(1.55)
+  .modulateScale(o0,2)
+  .modulateScale(o0, 1, 2)
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+.layer(osc(50,0.1).thresh().modulate(noise(2).rotate(()=>time)).mask(shape(2,[0.02,0.4].smooth(),0.01).rotate(()=>time).modulate(noise(3))))
+  .out(o0);

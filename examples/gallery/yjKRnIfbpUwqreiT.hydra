@@ -1,0 +1,4 @@
+osc(4,1,2).rotate(1,1)
+.modulateScrollY(osc(12,1,5).rotate(1,-1))
+.scrollY(0.5, 0.1).rotate(0.5).scale(0.1)
+.out()

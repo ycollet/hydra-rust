@@ -1,0 +1,13 @@
+s0.initScreen()
+src(s0)
+.rotate([30,10,90])
+.repeatX([1,2,3,4], ({time}) => Math.sin(time))
+.color(1,20,30)
+.colorama([5,15,30,15])
+.modulate(noise(5,1))
+.out()
+
+osc(5,0,1)
+  .rotate(1.57)
+  .repeatX([1,2,5,10], ({time}) => Math.sin(time))
+  .out()

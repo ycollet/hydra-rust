@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Rodrigo Velasco
+// https://yecto.github.io/
+
+var ripl = Math.sin(time / 2) * 50
+
+osc(ripl, 0, ripl / 20).rotate(0, -.2).modulateRotate(o1, 0.4).hue( ({time}) => Math.sin(time) / 2 ).out(o0)
+osc(99).rotate(80, 0.8).modulateRotate(o0, () => (a.fft[0]*.1)).out(o1)
+

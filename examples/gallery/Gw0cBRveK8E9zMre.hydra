@@ -1,0 +1,12 @@
+
+
+
+src(o0).modulateHue(src(o0).scale(1.01)).layer(
+
+osc(100, 0.1, [2, 0].smooth())
+.mask(shape(999, [0.2,0.5]))
+.scrollY(0.3, 0.3)
+.scrollX(0.01, 0.01)
+.rotate(0,3))
+.scale(0.9)
+.out()

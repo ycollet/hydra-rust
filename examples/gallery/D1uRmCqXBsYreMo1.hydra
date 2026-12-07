@@ -1,0 +1,44 @@
+// Lanzón 3k22
+// By CocoBnl
+s0.initImage('https://upload.wikimedia.org/wikipedia/commons/4/46/AucaraI.JPG');
+src(s0)
+	.scale(({
+		time
+	}) => Math.sin(time * 0.05) * 0.377 + 1)
+	.scrollX(1.474, 0.081)
+	.scrollY(0.318, 0.05)
+	.rotate(({
+		time
+	}) => Math.sin(time) * 0.15)
+	.modulate(voronoi(({
+		time
+	}) => Math.sin(time * 0.2) * 4, 0.052, 0.1))
+	.layer(voronoi(48.175, 0.08, 50)
+		.color(1, 5, 0.782)
+		.luma(0.389))
+	.layer(voronoi(5, 0.8, 25.533)
+		.color(1.938, 0.44, 0.5)
+		.luma(0.3))
+	.out();
+
+
+
+p1 = new P5()
+//write your own poem here
+textArray = ["mirando por encima", "una piedra de lux", "iridiscente"]
+
+
+p1.draw = () => {
+ if (p1.mouseIsPressed){
+ p1.fill(p1.random(0),p1.random(0),p1.random(0));
+ } else {
+  p1.fill(p1.random(255),p1.random(255),p1.random(255));
+  }
+  p1.clear()
+  index = Math.floor(time%textArray.length)
+  p1.textSize(90)
+  p1.stroke(p1.random(0),p1.random(255),p1.random(255));
+  p1.strokeWeight(0)
+  p1.textFont('Mono');
+  p1.text(textArray[index],p1.mouseX,p1.mouseY)
+}

@@ -1,0 +1,17 @@
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-noise.js")
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Really Love
+// by Abhinay Khoparzi
+// http://khoparzi.com
+osc(190.975, -0.01245, 1)
+	.pixelate(10)
+	.kaleid(() => Math.sin(time / 13.173) * 9 + 3)
+	.rotate(0, 0.125)
+	.modulateRotate(shape(12)
+		.scale(() => Math.cos(time) * 2)
+		.rotate(0, -0.25))
+	.diff(src(o0)
+		.brightness(0.586))
+	.out();

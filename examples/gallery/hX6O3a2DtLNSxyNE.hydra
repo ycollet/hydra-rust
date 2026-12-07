@@ -1,0 +1,5 @@
+shape(1.144)
+	.rotate(() => time % 360)
+	.mult(osc(10)
+		.colorama(0.5))
+	.out();

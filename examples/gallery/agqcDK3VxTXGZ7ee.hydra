@@ -1,0 +1,27 @@
+var k = 200;
+var d = Math.PI / 2 / k;
+s0.initCam(0);
+bpm = 35;
+osc(3.025, .05, 0.4)
+	.pixelate(4)
+	.kaleid(0)
+	.modulateScale(d * Math.PI)
+	.modulate(o0, .25)
+	//.thresh()
+	.out(o1);
+src(o0)
+	.color(Math.random(), [0, .5, .75], [0, .25, 0.363, .75, 1])
+	.scale(.9, .1)
+	.scrollX(d )
+	.layer(src(s0)
+		.modulateRotate(noise(0.774, .15))
+		.modulateScale(voronoi(5.611, .01, .5), .5)
+		.modulate(src(o0), .1)
+		.luma([.33, .5], .5))
+	.kaleid(5)
+	.rotate(11)
+	.kaleid(8)
+	.brightness(.25)
+	.scale(1, 1, 16 / 9)
+	.out(o0);
+// .pixelate(200, 100)

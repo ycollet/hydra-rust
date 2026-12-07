@@ -1,0 +1,29 @@
+osc(10)
+	.out(o1);
+
+src(o1)
+	.kaleid(10)
+	.out(o2);
+
+
+voronoi()
+	.out(o3);
+
+src(o3)
+	.mult(solid(200))
+	.add(src(o2))
+	.colorama()
+//	.color(10,10,10)
+	.repeat(({time})=>time/1000)
+//	.scale(({time})=>time*10%100)
+
+	.kaleid(({time})=>(Math.sin(time)+1 + 10))
+
+//	.rotate(({time})=>Math.sin(time/1000),0.1)
+	.mult(gradient(({time})=>time%100).scale(({time})=>time%100).rotate(({time})=>time/1000))
+//	.rotate(({time})=>time/100)
+	.mult(solid(10,({time})=>time%100,10),0.0001 * (time%100)*10)
+	.out();
+
+
+

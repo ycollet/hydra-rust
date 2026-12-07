@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+oscrotate = () => osc(100, 0.01, 1.4).rotate(0, 0.1)
+oscmodulate = () => osc(10, 0.1).modulate(osc(10).rotate(0, -0.1), 1)
+
+oscrotate().out(o0)
+oscmodulate().out(o1)
+
+full = () => oscrotate().mult(oscmodulate()).color(2.83,0.91,0.39)
+
+full().out(o2)
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-gif.js")
+
+s0.initGif('https://i.giphy.com/media/kZqbBT64ECtjy/giphy.gif')
+
+src(s0).scale(0.25).modulate(noise(1.0)).diff(full()).out(o3)
+
+render()
+

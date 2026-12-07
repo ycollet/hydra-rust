@@ -1,0 +1,21 @@
+noise(5,.08)
+.mult( osc(12,0, ()=>Math.sin(time/1.2)+1 ) )
+.mult(
+noise(2,.10).brightness(1.8).contrast(2)
+.mult( osc(11,5, ()=>Math.sin(time/8)+11 ) )
+)
+.diff(
+noise(1,.0).brightness(.2).contrast(1.3)
+.mult( osc(9,0, ()=>Math.sin(time/5)+12 ) )
+.rotate( ()=>time/33 )
+)
+.scale( ()=>Math.sin(time/7.2)*.10+.15 )
+.modulateScale(
+osc(8,0,0).mult( osc(3,2,1).rotate(3.14/2) )
+.rotate( ()=>time/15 ).scale(.39).scale(2,.6,2).invert()
+, ()=>Math.sin(time/5.3)*1.5+2 )
+.rotate( ()=>time/20 )
+.mult( shape(192,.8,.02).scale(5,.2,1) )
+.out()
+
+

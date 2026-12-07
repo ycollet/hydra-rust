@@ -1,0 +1,11 @@
+a.show()
+
+osc(2,1,1)
+.rotate(0.1, 0.0)
+.scrollX( () => a.fft[0]*0.1 )
+.rotate( () => a.fft[2]*0.9)
+.repeat(-2,1)
+.repeat(0.7,1.7)
+.out(o0)
+
+render(o0)

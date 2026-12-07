@@ -1,0 +1,5 @@
+src(o0).modulate(gradient().pixelate(2,2).brightness(-.5),-.01)
+  .colorama(.003)
+  .layer(src(o0).mask(src(o0).b().sub(src(o0).r()).thresh(.9,0)).rotate(.003))
+  .layer(
+  osc().mask(shape(2,.003,0).rotate(Math.PI/4))).out()

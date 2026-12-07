@@ -1,0 +1,11 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+src(o0).scale(01).modulate(noise(6),0.005).blend(shape(4),0.01)
+  .colorama(-.1)
+.rotate ( () => time%360)
+
+
+
+
+  .out(o0)

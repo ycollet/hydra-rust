@@ -1,0 +1,30 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Strobe River
+// by Cameron Alexander (emptyfla.sh)
+
+await loadScript("https://livecode.emptyfla.sh/hydra/all.js")
+
+src(o0)
+	.blur()
+	.out(o1)
+
+src(o1)
+	.sharpen()
+	.out(o2)
+
+let frame = 1;
+src(o1)
+	.sub(o2)
+	.blend(
+		osc(200, 0)
+		.diff(osc(200, 0)
+			.rotate(Math.PI / 2)).modulate(warp(1,0.1),0.01),
+		()=>1/frame++
+	)
+	.scale(1, 0.99, 1.01)
+	.contrast(1)
+	.brightness(0.5)
+	.modulateScale(noise(10,.01), .01)
+	.out(o0)
+
+render(o0)

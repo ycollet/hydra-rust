@@ -1,0 +1,9 @@
+voronoi(10,0.2,0.2)
+	.rotate(60, Math.PI/20, 2)
+	.kaleid(2)
+	.pixelate(500,500)
+	.diff(src(o0).scale(1.8))
+	.mult(shape(4,0.6))
+	.modulate(noise(0.5))
+
+.out()

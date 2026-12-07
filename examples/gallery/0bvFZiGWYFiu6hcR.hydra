@@ -1,0 +1,45 @@
+// === TECHNO REMIX AUDIO-RÉACTIF (Base: Mahalia H-R) ===
+a.setBins(4)
+a.setScale(10)
+a.setSmooth(0.8)
+
+// Sécurités audio anti-écran noir
+bass = () => (a.fft && a.fft[0] ? a.fft[0] : 0)
+mids = () => (a.fft && a.fft[1] ? a.fft[1] : 0)
+highs = () => (a.fft && a.fft[2] ? a.fft[2] : 0)
+
+// Buffer 0 : Grille géométrique réactive aux basses & médiums
+shape(20, 0.1, 0.01)
+  .scale(() => 0.6 + bass() * 2.5)
+  .repeat(() => 2 + Math.floor(mids() * 6), () => 2 + Math.floor(highs() * 6))
+  .modulateRotate(o0, () => 0.1 + bass() * 0.8)
+  .scale(() => 0.8 + Math.abs(Math.sin(time * 0.5)) * 0.4)
+  .modulate(noise(2, 0.1), () => 0.05 + bass() * 0.35)
+  .rotate(0.1, () => 0.2 + bass() * 0.6)
+  .color(0.95, 0.05, 0.25) // Teinte industrielle rouge sang
+  .out(o0)
+
+// Buffer 1 : Injection de scanlines et glitch haute fréquence
+src(o0)
+  .modulate(osc(() => 80 + highs() * 350, 0, 0), () => 0.02 + mids() * 0.08)
+  .layer(
+    osc(35, 0.05, 1.2)
+      .mask(shape(4, () => 0.1 + bass() * 0.6))
+      .color(0.0, 0.85, 1.0) // Injecte des accents cyan néon
+  )
+  .out(o1)
+
+// Buffer 2 : Voronoi Kaleid sur les Drops & Stroboscope
+src(o1)
+  .modulateKaleid(
+    voronoi(() => 2 + bass() * 6, 0.1, 0.01),
+    () => 1 + Math.floor(bass() * 4)
+  )
+  .scale(() => 0.95 + bass() * 0.25)
+  .contrast(2.2)
+  .posterize(5)
+  .invert(() => (bass() > 0.65 ? 1 : 0)) // Flash négatif au Drop
+  .out(o2)
+
+render(o2)
+speed = 1.2

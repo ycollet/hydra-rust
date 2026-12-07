@@ -1,0 +1,6 @@
+s1.initImage("https://i.ibb.co/9YhTDfp/Esc-ner-20210830-4.jpg")
+solid(0.537,0.812,0.941).add(noise(2.5).luma(0.25,1.5).modulateScale(osc(2.5).modulate(noise(10).rotate(1,0.5).blend(o0,0.5))))
+  .modulateRotate(osc(5)).modulateHue(noise(5))
+  .contrast(0.85)
+.brightness(-0.15) 
+.add(src(s1).modulateScale(osc(0.5).rotate(1,0.25).repeat(20,20)),0.2).modulateRotate(src(s1).scrollY(1,0.001).scrollX(1,0.001),0.05).modulateScale(osc(0.5).scrollY(1,0.9)).out()

@@ -1,0 +1,29 @@
+// Digital Art Club
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/2/25/Hydra-Foto.jpg")
+time = "Wednesdays after school" //15:30 - 16:30 after Christmas
+idea = "Make Digital Art to be displayed online and around school"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+hydraText.font = "serif"
+hydraText.lineWidth = "2%"
+str = " digital art club \n wednesdays CL2 "
+
+osc(10,-0.1,0.5).kaleid(500).modulate(src(s0),1)
+	.blend(src(o0).scale(1.02))
+	.layer(text(str, {fillStyle:"red"}))
+	.out()

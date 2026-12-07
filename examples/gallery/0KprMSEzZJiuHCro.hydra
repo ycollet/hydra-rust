@@ -1,0 +1,23 @@
+s0.initCam();
+src(s0)
+	.blend(o0, 0.154)
+	.colorama(1.962)
+	.out();
+shape(199, 0.084, 0.944)
+	.color(0.154, 0.087, 0.159)
+	.repeat(10, 10)
+	.rotate(1, 1)
+	.blend(o0, 0.6)
+	.invert()
+	.out(o1);
+s2.initVideo("https://media.giphy.com/media/AS9LIFttYzkc0/giphy.mp4");
+src(s2)
+	.modulate(noise(0.022))
+	.colorama(2)
+	.invert()
+	.out(o2);
+src(s2)
+	.colorama(2)
+	.blend(o0, 0.8)
+	.out(o3);
+render();

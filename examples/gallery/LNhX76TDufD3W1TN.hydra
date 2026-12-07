@@ -1,0 +1,4 @@
+//Hirotoshi Uchida
+n=1
+k=[0,1].smooth()
+shape(n,0,1).colorama(k).mult(osc().kaleid(n).rotate(Math.PI/n)).luma().scale(.5).rotate(.1,.1).diff(src(o0).scale(-.5).rotate(-.1,-.1),.5).blend(o0).out()

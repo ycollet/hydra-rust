@@ -1,0 +1,20 @@
+(async() => {
+    //SquareShifter
+//Elijah melanson @elmelanson
+//
+
+
+osc(3,.5,1).luma(.5)
+.modulateRotate(o0,.4)
+.modulateScale(o0,.1)
+.diff(gradient(4,5,5))
+.blend(src(o0).modulateRepeat(o0,2))
+.modulate(noise(.1))
+.modulatePixelate(o0,2)
+
+
+
+
+.out(o0)
+
+})().catch(err=>log(err.message,"log-error"))

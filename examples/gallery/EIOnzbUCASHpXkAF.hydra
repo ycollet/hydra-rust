@@ -1,0 +1,20 @@
+
+
+osc(9)
+	.blend(noise()
+		.color(1)
+		.colorama())
+	.out(o1);
+
+
+
+osc(5)
+	.blend(noise(5, 2))
+	.color(9)
+	.colorama(9.94)
+	.modulate(noise(9))
+	.modulate(noise()
+		.color()
+		.colorama(9))
+	.blend(o1)
+	.out();

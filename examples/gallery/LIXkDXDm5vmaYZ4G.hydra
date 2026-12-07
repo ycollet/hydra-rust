@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+fps = 10
+prevTime = 0
+flashInterval = 1
+shouldFlash = 0
+
+solid()
+	.add(osc(), () => {
+        shouldFlash = 0
+        if(time - prevTime >= flashInterval) {
+          shouldFlash = 1
+          prevTime = time
+        }
+  		return shouldFlash
+     })
+	.add(shape(4).color(1,0,0))
+	.out()

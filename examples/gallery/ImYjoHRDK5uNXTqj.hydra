@@ -1,0 +1,23 @@
+// by noicht
+// https://github.com/noicht/
+var x = 2
+osc(10, 0.9, 300)
+.color(0.1, 0.1, 1)
+.diff(
+  osc(45, 0.3, 100)
+  .color(10, 0.1, 9)
+  .rotate(8)
+  .pixelate(24)
+  .kaleid(x**0.00001)
+)
+.scrollX(9)
+.scrollY(9)
+.colorama()
+.luma()
+.repeatX(9)
+.repeatY(0)
+.modulate(
+  osc(1, -0.9, 300)
+)
+.scale(2)
+.out()

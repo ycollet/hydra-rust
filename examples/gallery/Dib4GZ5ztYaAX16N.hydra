@@ -1,0 +1,6 @@
+// acid bus seat
+// by Will Humphreys
+// https://github.com/TheWispy
+osc(12).color(23, 12.7, 96).rotate(2, 0.1).modulate(osc(43).rotate(0.3).add(o0, 0.1)).add(osc(21.948, 0.01, 1).color(0, 0.8, 0.147)).out(o0);
+osc(50, 0.05, 0.).color(6, 72, 19).diff(o0).modulate(o1, 0.05).out(o1);
+render(o1);

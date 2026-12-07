@@ -1,0 +1,15 @@
+
+ 
+ // Ixi Gomz
+
+osc (270,28,90).colorama(34,68,0.6).out(o0)
+
+noise().kaleid(16).colorama(87,41,80).rotate(78,45).out(o1)
+
+shape().pixelate(38,79).scale(4,45,67).colorama(0.4,9,459).rotate(46,68).out(o2)
+
+voronoi().rotate(48,32).colorama(0.1,78,32).pixelate(45,78).out(o3)
+
+render()
+
+hush()

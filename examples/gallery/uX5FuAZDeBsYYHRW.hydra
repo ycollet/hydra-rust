@@ -1,0 +1,23 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+await loadScript("https://hyper-hydra.glitch.me/hydra-mouse.js")
+
+speed = .3
+shape(3,.5)
+.scale([1,2])
+.rotate([-.4,-.2,0,.2,.4].ease())
+	.mult(solid(.6, 0.117, .7))
+	.sub(src(o0)
+		.scale(.99))
+	.rotate(0,.05)
+	.out()
+
+solid(.5,.3,.4).modulate(noise(3),.2)
+.diff(o0)
+.blend(src(o1).scale(.99))
+.add(src(o2).diff((text("The Worst Part of Town").scrollX(0,.15).scrollY([-.15,0,.15].ease()).modulateScale(osc(3)))))
+.sub(text("The Worst Part of Town").scrollX(0,.15).scrollY([-.15,0,.15].ease()).modulateScale(osc(3)).scale(() => Math.abs(((Math.sin(time)*.2)+.5))))
+.out(o1)
+
+solid(0,0,0)
+.out(o2)
+render(o1)

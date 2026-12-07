@@ -1,0 +1,15 @@
+
+//Movement in Squares 
+//@ferdoropeza 
+
+
+shape(4,0.6,0)
+.repeat(30,20)
+.modulateScale(osc(2,0.1),2,0.8)
+.kaleid(1).scroll(-2,0.5)
+.add(o0,0.90)
+.modulateScale(shape(1,0.000001,0.4)
+      .scale(2.0)
+      .rotate(300),({time}) =>Math.cos(time*0.1)*2.5)
+  .luma(0.4,0.9)
+  .out()

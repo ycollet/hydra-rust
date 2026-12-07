@@ -1,0 +1,7 @@
+// Efecto líquido que responde al movimiento del mouse en Hydra
+
+osc(10, 0.3, 1)               // Oscilador base, ajusta velocidad y brillo
+  .modulate(noise(10, 0.3), () => mouse.x / width * 0.5)  // Distorsión horizontal con ruido y posición del mouse en X
+  .modulate(noise(10, 0.3), () => mouse.y / height * 0.5) // Distorsión vertical con ruido y posición del mouse en Y
+  .color(0.2, 0.5, 1)          // Ajusta colores azulados
+  .out();

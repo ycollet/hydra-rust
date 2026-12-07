@@ -1,0 +1,12 @@
+// iniciar webcam en buffer s0
+s0.initCam(0)
+//  webcam --> kaleid --> out
+src(s0).kaleid([1,2,3].fast(1.5))
+.rotate(8.8)
+.color(5.-5.1)
+.out()
+
+osc(6.6) 
+
+
+

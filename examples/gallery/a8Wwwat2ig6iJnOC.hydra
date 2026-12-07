@@ -1,0 +1,7 @@
+
+a.setScale(5)
+s0.initCam()
+
+src(s0)
+  .modulate(noise(0.01,90).add(src(s0)),()=>a.fft[2])
+  .out(o0)

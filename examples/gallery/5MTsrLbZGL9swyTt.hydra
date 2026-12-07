@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// "TACHA~2"
+// TACHA~
+
+
+speed=.222
+
+
+s0.initCam() // initialize a webcam in source buffer s0
+src(s0).kaleid(5) // render the webcam to a kaleidoscope
+.mult(osc(20, 0.1, 0.4).rotate(0.2).pixelate(20, 30).rotate(time*3))
+  .out()
+

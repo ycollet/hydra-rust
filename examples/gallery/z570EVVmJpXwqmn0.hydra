@@ -1,0 +1,7 @@
+speed=1/4
+fps=30
+frame=3000
+time=3/10
+smooth=100
+linear=10
+shape([3,7].smooth(),[0,1].ease('sin'),[1,0].ease('easeInOut')).mult(osc(10,0.5,300).diff(gradient(1)).diff(solid([0,0,0,0,1,1,1,1].smooth(),[0,0,1,1,0,0,1,1].smooth(),[0,1,0,1,0,1,0,1].smooth())).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).invert([0,1].smooth()).kaleid([3,7].smooth())).scale(0.5).rotate(1,1).modulateScrollY(osc(1).repeat(()=>Math.cos(time),()=>Math.sin(time)).scroll(()=>Math.tan(time),()=>Math.tan(time))).repeat(2,2).modulateScrollY(osc(1).repeat(()=>Math.cos(time),()=>Math.sin(time)).scroll(()=>Math.sin(time),()=>Math.cos(time))).repeat(2,2).modulateScrollY(osc(1).repeat(()=>Math.cos(time),()=>Math.sin(time)).scroll([0,2].smooth(),[2,0].smooth())).repeat(2,2).modulateScrollY(osc(1).repeat(()=>Math.cos(time),()=>Math.sin(time)).scroll([2,0].smooth(),[0,2].smooth())).repeat(2,2).modulateScrollY(osc(1).repeat(()=>Math.cos(time),()=>Math.sin(time)).scroll([0,2].smooth(),[0,2].smooth())).repeat(2,2).modulateScrollY(osc(1).repeat(()=>Math.cos(time),()=>Math.sin(time)).scroll([2,0].smooth(),[2,0].smooth())).modulateScale(osc(16)).scale(8).out()

@@ -1,0 +1,25 @@
+//Edificio
+//by marcelo mellado
+//escapesonoro.bandcamp.com
+
+osc(30)
+	.add(gradient(10)).saturate(0.4).luma(0.9,0.01).color(0.3,0.3,0)
+	.add(shape(4)).modulateKaleid(noise(20),3)
+  	.rotate(4.28,0.02)
+	.add(shape(2).scale(0.6).repeat(20,20).modulate(osc(4)).modulateScale(noise(6)).color(1,0,0))
+            
+.out(o0)
+
+
+osc(30)
+	.add(gradient(4).pixelate(20,20)).luma(0.3,0.01)
+	.add(shape(3)).modulate(noise(3),0.4).color(0.2,0.2,0.1)
+  	.rotate(4.28)
+.out(o2)
+
+shape(99).luma(0.5,0.03).scale(1,1,16/9).color(1,1,7).scale(1.7).mult(o0).mult(o2).modulatePixelate(osc(9, 0.0009),10,22)
+
+	.saturate(0.02).scale(2).scrollX(1.2)
+  .out(o1)
+
+render(o1)

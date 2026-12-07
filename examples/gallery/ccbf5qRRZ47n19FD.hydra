@@ -1,0 +1,22 @@
+//@nachoal2090
+p1 = new P5()
+
+p1.textSize(235);
+p1.fill('#32cb00');
+p1.stroke('#76ff03');
+p1.strokeWeight(3);
+p1.textFont('Courier New');
+p1.text('destroy', p1.displayWidth/9+90, p1.displayHeight/2);
+p1.hide()
+
+s1.init({src: p1.canvas})
+
+osc(5,0.1,1).hue(0.8).thresh()
+.modulatePixelate(noise(2,1).pixelate(15,15).thresh(0.02),0.5)
+.colorama().hue(0.16).brightness(-0.6).contrast(3)
+
+.layer(src(s1)
+.modulate(osc(15,-0.01,1).thresh()
+.modulatePixelate(noise(4,1).pixelate(25,25).thresh(0.2),0.5)
+.colorama().hue(0.3)).mult(osc(80,0.002).thresh(0.2).modulate(voronoi(8,0.2).colorama(5))))
+.out()

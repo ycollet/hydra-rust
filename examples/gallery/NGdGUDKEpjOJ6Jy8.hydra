@@ -1,0 +1,31 @@
+// instagram.com/odd_spiral
+let pace = 0.05
+let xx = 2,yy = 1
+let size = 0.8
+shape(100,0.4,0.5)
+   	.repeat(10.0, 10.0, 0.0, 0.0)
+	.modulateScrollX(noise(1,pace))
+   	.modulateRotate(osc(pace,-1))
+	.repeat(xx, yy, 0.0, 0.0)
+  .out(o0)
+
+src(o0)
+  	.diff(src(o0)
+    .rotate(3.141))
+  .out(o1)
+
+src(o1)
+  	.diff(osc(pace,1,1))
+  	.mask(shape(100,size,0.02)
+    .repeat(xx, yy, 0.0, 0.0))
+  .out(o2)
+
+src(o1)
+  	.add(osc(pace,1,1))
+  	.mask(shape(100,size,0.02)
+    .repeat(xx, yy, 0.0, 0.0))
+  .out(o3)
+
+render(o0) // take a look
+render(o1)
+render(o2)

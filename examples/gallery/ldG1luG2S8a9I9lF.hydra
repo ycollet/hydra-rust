@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Rodrigo Velasco
+// https://yecto.github.io/
+
+osc(18, 0, 100).color(0, 5, 1).kaleid(2).modulateRotate(o1, 2).out(o0)
+osc(100).rotate(0.8).modulateRotate(o0, () => (a.fft[2]*5)).out(o1)
+

@@ -1,0 +1,9 @@
+
+noise(5,0.1,2)
+//.rotate(2,-1,-3)
+  .mask(shape(2))
+.colorama(0.3)
+.modulate(o0)
+.modulateScale(o0,3,)
+.mask(shape(2).scale(2.5))
+.out()

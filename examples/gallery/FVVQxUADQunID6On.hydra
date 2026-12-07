@@ -1,0 +1,11 @@
+// Fire and water 
+//by Everything is waves
+// https://www.instagram.com/everything.is.waves/
+osc(30, 0.2, 0.9)
+  .kaleid(3)
+  .rotate(() => Math.cos(time/3)*2)
+  .modulate(o0, 0.066)
+  .scale(0.8, 0.8)
+  .modulate(noise(2))
+  .saturate(3)
+  .out()

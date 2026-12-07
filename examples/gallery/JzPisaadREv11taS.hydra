@@ -1,0 +1,12 @@
+// tendril warp
+// @zaneschaffer
+
+
+setResolution(400,400)
+
+osc(10,1,1)
+.diff(o0)
+.rotate()
+.scale(0.9)
+.blend(o0)
+.out()

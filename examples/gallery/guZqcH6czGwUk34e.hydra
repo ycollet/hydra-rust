@@ -1,0 +1,9 @@
+// giacomosss
+
+osc(3,.01,() => {
+  //console.log(a.fft)
+  return  (a.fft[0] * 0.5)
+})
+  .color(10,10,10)
+  .colorama()
+  .out(o0)

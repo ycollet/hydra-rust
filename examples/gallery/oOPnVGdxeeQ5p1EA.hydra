@@ -1,0 +1,11 @@
+// dream crystals -- avatar
+// @cymatiste
+
+solid()
+.add(osc(8,0.01,2).modulate(noise(3,0.1)))
+.blend(o2,0.95)
+.repeat(()=> 0.259+1*Math.sin(time*0.05),()=>2+1.2*Math.cos(time*0.0413))
+.modulate(noise(1))
+.rotate(()=>time*0.005)
+.kaleid(1).rotate(Math.PI/2)
+.out()

@@ -1,0 +1,6 @@
+
+ 
+//s0.initScreen()
+src(s0)
+.modulateKaleid(src(o0).modulate(noise(0.4,0.05).kaleid(4)),0.2)
+ .out() 

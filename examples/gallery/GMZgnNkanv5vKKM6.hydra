@@ -1,0 +1,10 @@
+//WARM @florsoff
+s0.initCam(1)
+src(s0).luma(.05)
+  .diff(noise(.3, .6,.9))
+  .colorama(0.23)
+.hue()
+.invert()
+.modulate(o0,.034)
+.blend(o0,.09)
+  .out()

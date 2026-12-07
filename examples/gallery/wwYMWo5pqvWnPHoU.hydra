@@ -1,0 +1,14 @@
+osc(3.126, 1.292, 2.701)
+	.rotate(10, 0.9)
+	.scrollX(.10)
+	.out(o0);
+osc(10, 0.9, 2.209)
+	.rotate(10, 0.172)
+	.kaleid(5)
+	.scrollX(.5)
+	.out(o1);
+noise(10, 10)
+	.out(o2);
+voronoi(10, 0.1, -0.349)
+	.out(o3);
+render();

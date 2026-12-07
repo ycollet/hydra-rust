@@ -1,0 +1,11 @@
+
+ 
+//SAN IG: @sandra.nevermore 
+
+voronoi(5,-0.1,5)
+.add(osc(1,0,1)).kaleid(21)
+
+  .add(shape(4,0.2,1).color(0.3,1,1,0.5))
+.modulateRotate(o0,()=>mouse.x*0.003)
+  .rotate(()=>time)
+  .out()

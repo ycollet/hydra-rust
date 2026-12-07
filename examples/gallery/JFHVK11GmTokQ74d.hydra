@@ -1,0 +1,66 @@
+function hsv(h, s, v) {
+	return src(o0)
+		.hue(() => Math.sin(time / h), () => Math.cos(time / h), () => Math.tan(time / h))
+		.saturate([0, s].smooth()
+			.fast(1 / s))
+		.brightness([-v, v].smooth()
+			.fast(1 / v / 2));
+};
+
+function rgba(r, g, b, a) {
+	return src(o0)
+		.r([0, r].smooth()
+			.fast(1 / r))
+		.g([0, g].smooth()
+			.fast(1 / g))
+		.b([0, b].smooth()
+			.fast(1 / b))
+		.a([0, a].smooth()
+			.fast(1 / a));
+}
+
+function flash(t, i, c1, c2, c3, c, l, p0, p1, c0, x, y) {
+	return src(o0)
+		.thresh(t)
+		.invert(i)
+		.color(c1, c2, c3)
+		.colorama(c)
+		.luma(l)
+		.posterize(p0, p1)
+		.contrast(c0)
+		.shift(x, y);
+}
+
+function form(f, j, k, n) {
+	if (f % 2 === 1) {
+		return shape(f)
+			.mult(osc(j, k, n)
+				.kaleid(f)
+				.rotate(Math.PI / 2));
+	} else if (f % 2 === 0) {
+		if (f % 4 === 0) {
+			return shape(f)
+				.mult(osc(j, k, n)
+					.kaleid(f)
+					.rotate(Math.PI / f));
+		} else {
+			return shape(f)
+				.mult(osc(j, k, n)
+					.kaleid(f)
+					.rotate(Math.PI / (f / 2)));
+		}
+	}
+}
+delta = (d, e, f) => gradient(d)
+	.diff(solid("st.x", "st.y", () => Math.sin(time * e), f))
+src(o0)
+	.modulatePixelate(osc(Math.PI * Math.E)
+		.modulateScale(osc(Math.PI + Math.E)), 5, 5)
+	.layer(delta(1, 2, 3)
+		.add(hsv(1, 2, 3)
+			.sub(rgba(1, 2, 3, 4)
+				.add(flash(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11))))
+		.sub(shape(4, 0, 1)
+			.repeat(5, 5)
+			.mask(form(4, 30, 1 / 8, 300))))
+	.out()

@@ -1,0 +1,14 @@
+/*
+Create by Bisdro 
+https://github.com/Bisdro
+
+
+
+*/
+
+
+voronoi(10,0.9,2)
+.color([0.4,0,0.5],[0.7,0,0.5])
+.kaleid(10)
+.pixelate(20,100)
+.out()

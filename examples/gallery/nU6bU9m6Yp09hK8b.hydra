@@ -1,0 +1,11 @@
+// default
+s0.initCam();
+
+src(s0) 
+.diff(osc()) 
+	.color(-1,1,4) 
+.pixelate(2000,750) 
+.diff(noise(1,2,3)) 
+
+
+	.out(o0);

@@ -1,0 +1,26 @@
+
+// @_ojack_ glitch diff
+// using p5 3d in hydra
+
+setResolution(300, 200)
+fps = 20
+speed = 0.4
+
+p5 = new P5({mode: 'WEBGL'})
+p5.hide()
+
+s0.init({ src: p5.canvas } )
+
+src(o0)
+  .diff(src(s0).repeat(3, 1).scrollX(0, 0.1))
+   .scale(1, [1.1, 1, 0.95, 1], [1, 0.95, 1, 1.04], [0.3, 0.7].fast(2), [0.3, 0.7].fast(2))
+ // .scrollX(-0.02)
+  .out()
+
+p5.draw = () => {
+ p5.strokeWeight(6)
+  p5.background(0, 0, 0, 0);
+  p5.rotateX(time * 0.4);
+  p5.rotateY(time * 0.4);
+  p5.torus(50, 50, 10, 4);
+}

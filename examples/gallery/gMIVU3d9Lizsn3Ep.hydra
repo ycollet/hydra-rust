@@ -1,0 +1,12 @@
+// library
+
+//@zaneschaffer
+
+shape(4)
+.modulate(noise(40))
+.modulateRotate(noise(1))
+.diff(o0)
+.scale(0.5)
+.modulateScale(noise(1000))
+.diff(osc(100).modulateRotate(osc(1)))
+.out()

@@ -1,0 +1,42 @@
+//by @cy2:cyWaves20
+setFunction({
+  name: 'hue2',
+  type: 'color',
+  inputs: [
+    {
+      type: 'float',
+      name: 'hues',
+      default: 0.4,
+    }
+  ],
+  glsl:
+`   const vec3 k = vec3(0.57735, 0.57735, 0.57735);
+    float cosAngle = cos(hues);
+    return vec4(_c0.rgb * cosAngle + cross(k, _c0.rgb) * sin(hues) + k * dot(k, _c0.rgb) * (1.0 - cosAngle),1);
+ `
+})
+osc(30,0.02).modulateRotate (osc(10).kaleid(500),0.8).diff(osc(30,0.02).rotate(1.56)).color(1,0,0).add(osc().diff(osc(30,0.05).rotate(1.56)).color(0,1,0)).color(0.2,0.2,0.2).add(osc(60,0.02).diff(osc(30,0.05).rotate(1.56)),0.1).colorama(0.2).scale(6,2).hue2("time"). modulateRotate (gradient().r().add(osc(7),0.6).kaleid(99),0.5).rotate(0,0.4).scale(0.5,1,1,-0.5,-0.5).modulateKaleid(osc(9,0).scale(0.5,1,1,0.6,0.5).scale(2).kaleid(99).mult(gradient().kaleid(999).invert().color(2,2.0,2.0)),4). modulateRotate (osc(5,0.19).kaleid(360),2.5).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

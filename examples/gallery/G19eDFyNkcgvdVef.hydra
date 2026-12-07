@@ -1,0 +1,15 @@
+a.show()
+a.setScale(6)
+a.setBins(6)
+a.setSmooth(0.8)
+
+shape(2,
+      ()=>a.fft[1]
+     )
+  .color(
+  .7,
+  ()=>a.fft[2],
+ ()=>a.fft[5])
+  .modulateRotate(voronoi(()=>a.fft[4] * -5 + 7))
+  .modulatePixelate(()=>a.fft[4] * -2 + 5)
+  .out()

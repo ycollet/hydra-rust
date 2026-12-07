@@ -1,0 +1,13 @@
+voronoi(12, 0.8) // Enhance voronoi cells
+  .mult(osc(12, 0.15, () => Math.sin(time) * 4).saturate(3).kaleid(300)) // Dynamic oscillation
+  .modulate(o0, 0.6) // Add modulation for a textured overlay
+  .add(o0, 1.2) // Intensify the base layer
+  .scrollY(() => Math.sin(time * 0.5) * -0.02) // Add vertical scrolling motion
+  .scrollX(() => Math.cos(time * 0.3) * 0.02) // Add horizontal scrolling motion
+  .rotate(() => Math.sin(time * 0.2) * 0.4) // Dynamic rotation
+  .scale(() => Math.sin(time * 0.1) * 0.02 + 0.98) // Add dynamic scaling
+  .modulate(voronoi(12, 0.8), 0.01) // Introduce modulation with another voronoi layer
+  .luma(0.4) // Adjust luminance
+  .out()
+
+speed = 0.15 // Increase the overall speed

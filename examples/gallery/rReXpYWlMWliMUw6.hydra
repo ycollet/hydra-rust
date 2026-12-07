@@ -1,0 +1,14 @@
+// By @Mutex_Lock
+
+shape([2, 1, 2, 3]
+  .fast(0.25), () => a.fft[3] * 1, 0.25)
+  .repeatY([2, 4, 8, 5, 6, 3, 9].fast(0.5))
+  .modulate(osc([40, 100, 80, 60].fast(0.25), 0.5)
+  .rotate(1, 5))
+  .kaleid([8, 4, 6, 2, 12].fast(4))
+  .out()
+
+
+a.show()
+a.setCutoff(6)
+a.setScale(8)

@@ -1,0 +1,7 @@
+// by Rey
+// @hoynoestarey
+voronoi(1.282, 0.403, 19.602)
+  .diff(osc(20, 0.8, .6))
+  .mult(osc(6.102, .1, 5))
+.kaleid (10)
+  .out();

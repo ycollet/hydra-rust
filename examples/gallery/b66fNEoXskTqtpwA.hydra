@@ -1,0 +1,7 @@
+osc(14,.7,11)
+.pixelate(864)
+.kaleid(9)
+//.saturate (0)
+//.scrollX(0.5,0)
+.rotate(64,5)
+.out(o0)

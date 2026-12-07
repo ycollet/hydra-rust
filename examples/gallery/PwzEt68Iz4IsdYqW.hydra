@@ -1,0 +1,12 @@
+(async() => {
+    shape(100.0, 0.5, 0.01)
+  .scale(1,() => height/width,1) 
+  .out()
+
+
+window.onresize = function(){
+     setResolution(innerWidth,innerHeight);
+ 	 console.log(innerWidth, innerHeight, height, width)
+}
+
+})().catch(err=>log(err.message,"log-error"))

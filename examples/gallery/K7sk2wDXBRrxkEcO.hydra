@@ -1,0 +1,165 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9e/Life_In_Qom%2C_Free_Video_License_Creative_Commons_-_IRAN_08.ogv/Life_In_Qom%2C_Free_Video_License_Creative_Commons_-_IRAN_08.ogv.1080p.vp9.webm?download")
+
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3c/White-cheeked_Honeyeater_cool.ogv/White-cheeked_Honeyeater_cool.ogv.240p.vp9.webm?download")
+
+
+s0.initScreen()
+
+
+a.setBins(8)
+
+
+
+src(o0)
+.scale(()=>a.fft[7]*4+1.2-2.9)
+.modulateHue(src(o0).color(1,0,0.1,1),1)
+.diff(src(o0,0.9).scrollY(-0.007).hue(0.4),0.1)
+  .layer(src(s0).mask(shape(4,()=>a.fft[7]*0.9+.0,0).scale(1.02)
+.scrollX(-0.1,0.5).modulateRotate(osc(1,8),0.03)
+                     ))
+.diff(src(o0,0.9).scrollY(-0.0001).hue(0.4),40)
+.scale(0.9)
+    .out(o1)
+
+hush()
+
+src(o0)
+.scale(()=>a.fft[7]*1+1.2-2.5)
+.modulateHue(src(o0).color(1,0,0.1,1),50)
+.diff(src(o0,0.9).scrollY(-0.007).hue(0.4),0.1)
+  .layer(src(s0).mask(shape(4,()=>a.fft[7]*0+.01,0).scale(1.02)
+.scrollX(-0.1,0.5).modulateRotate(osc(1,8),0.0)
+                     ))
+  .modulateRotate(osc(1,2,2))
+.diff(src(o0,0.9).scrollY(-0.0001).hue(0.4),0.001)
+      .mask(shape(4,0.9,0.0)
+//        .modulateScrollY(osc(()=>Math.sin(2*time)*8,()=>a.fft[0]*1.4+0.1)
+//                         .color(1,0.8,0.8)
+        .scale(4,(2/16))
+//                        )
+//                         .scale(0.9)
+//             .repeat(16,11)
+                        ,0.009)
+//            )
+.scale(1.001)
+// .blend(o0,0.01)
+    .out(o2)
+
+
+src(s0)
+.scroll(0.0001,0.01)
+  .rotate(()=>a.fft[7]*0.4+.8)
+  .modulateScrollX(osc([10],0.1,8))
+//                    .thresh(0.5)
+//   ,0.99)
+//   .pixelate(900,240)
+//  .scale(()=>Math.sin(time)+8 /4)
+// .kaleid(8)
+// .posterize( 6, ()=>a.fft[0]*1-.4 )
+// .scrollX(0.8,[0.2,-1,-.1,0.4])
+.layer(src(s0).mask(shape(4,()=>.0)
+//              .scale(1,8/1/([1]))
+//          .modulateKaleid(osc(10).rotate(0,1),2.8)
+//         .scrollX(0.2,0.1).scrollY(0.05,0.5).pixelate(80,8).luma(0.1).color(1,1,1)
+)
+  .scale(()=>a.fft[7]*8.2+0.1+4)
+       )
+//   .colorama(0.09)
+// .modulate(o0,0.01)
+.pixelate(20,4)
+.kaleid([1,23,4,5,6])
+  .out(o3)
+
+
+AA=()=>
+src(s0)
+.scroll(0.0001,0.01)
+  .rotate(()=>a.fft[7]*0.4+.8)
+  .modulateScrollY(osc([10],0.1,8))
+//                    .thresh(0.3)
+//   ,0.99)
+  .pixelate(4,8)
+ .scale(()=>Math.sin(time)*1+ 1.4)
+// .kaleid(8)
+// .scrollX(1,0.1)
+.layer(src(s0)
+  .mask(shape(4,()=>.0)
+//   .scrollX(0.2,0.1).scrollY(0.1,0.1).pixelate(04,40).luma(0.1).color(1,1,1)
+)
+//   .repeat(2).scale(()=>a.fft[7]*4+1)
+       )
+// .posterize( 3, [0.5] )
+// .diff(src(o0).hue(0.45).scrollX(0.01,.00).rotate(),0.01)
+// .modulateRepeatX(osc(64), 0.1, ({time}) =>Math.sin(time) * 1/4)
+//   .luma(0.3)
+// .modulate(o0)
+// .kaleid([8])
+// .scrollX(0.1,-4)
+// .modulateKaleid(osc(1),0.01)
+// .rotate(1,4)
+// .modulateRotate(noise(1),.1)
+  .colorama(1.09)
+// .modulate(s0,0.01)
+//   .out(o0)
+// 
+
+hush()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+src(o1)
+.add(AA().mask(shape(4,()=>a.fft[0]*16+.0,1).scale(()=>a.fft[7]*4+.4)))
+.layer(src(o0).hue(0.45).mask(shape(4,0.1)).thresh()).pixelate(500,()=>a.fft[0]*4+1)//.kaleid()
+.layer(src(o1).mask(shape(4,()=>Math.sin(8*time)+0.8,.1)))
+.layer(src(o3).mask(shape(4,()=>Math.sin(16*time)).kaleid(1)))
+.kaleid([1,3,2,7,5,8])
+.modulate(osc(1,1),0.01)
+.out()
+
+                hush()     
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,36 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s1.initImage("https://i.ibb.co/DKrf0jT/Captura-de-pantalla-2022-07-24-a-la-s-15-39-04.png")
+
+src(s1)
+	.blend(o3, 1.9, 0.3)
+	.modulate(o0,0.3333)
+	.modulateScale(osc(10, 0.3,0.53),0.3)
+	.scale(0.8, () => (1 + 0.5 * Math.sin(0.075*time)))
+	.mult(osc(0.9, 0.1, 10).rotate(1.58))
+ .out(o0)
+
+src(s1)
+	.modulateScrollX(osc(0.4,0.5,0.6))
+	.modulate(noise([0.33,0.66,0.99]),()=>a.fft[0])	
+	.modulate(o2,[3.3,6.6,9.9].smooth().fast(0.1))
+	.blend(o1, 0.9)
+  .out(o1)
+
+ src(s1)
+   .layer(src(o2)
+    .mask(shape(9, 0.8, 0.3))
+    .scrollX(1, 0.05))
+    .blend(o2, [0, 0.11, 0.3].smooth().fast(0.5).ease('easeInOutCubic'))
+	. modulate(o0, 0.7)
+   .out(o2)
+
+src(s1)
+	.modulate(o1,0.100,0.2)
+    .scale(({time})=>Math.sin(time*1)*0.3+1)
+	.kaleid([0,5.333,5.333,5.333,3.333,4.333,5.333,6.666,7.666].smooth().fast(0.04))
+  .out(o3)
+
+render(o1)
+
+
+

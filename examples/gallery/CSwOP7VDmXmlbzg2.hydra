@@ -1,0 +1,3 @@
+a.show()
+shape(10/3,() => a.fft[0],() => a.fft[0]).invert([0,1]).mult(voronoi(13,.5,8)).colorama(10,2,3).blend(osc(2,() => a.fft[0])).diff(noise(3,0.1).colorama( ({time}) => Math.sin(time/5) ))
+.out()

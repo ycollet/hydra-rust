@@ -1,0 +1,8 @@
+osc(19.467, 0.012, 1.1)
+	.thresh(0.286)
+	.color(2, 4, 8)
+	.rotate(5.176, 0.908)
+	  .modulate(noise(2, 0.3), 0.3)  
+	.modulate(o0, () => mouse.x * 0.001)
+	.scale(0.59)
+	.out(o0);

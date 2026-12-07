@@ -1,0 +1,31 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Beams
+// Hirotoshi Uchida
+s0.initCam();
+timbre = () => shape(3.56, 0.001)
+	.modulate(osc())
+	.invert();
+synth = mix => solid()
+	.add(timbre(), mix);
+modulator = moderate => osc(0.316, 1.976, 347.418)
+	.diff(gradient(0.856)
+		.diff(solid([0.393, 0.021].smooth()
+				.fast(1.256 / 11.284), [0.637, 1.765].smooth()
+				.fast(1.28 / 0.639), [0.585, 1.338].smooth()
+				.fast(1.116 / 3.637), [0.34, 1.347].smooth())
+			.colorama([0.067, 0.039].smooth()
+				.fast(1.219 / moderate / 1.185))))
+	.invert()
+	.scale(0.085)
+	.hue(() => Math.sin(time / 4.47), () => Math.cos(time / 0.577), () => Math.tan(time / 2.58));
+beam = (mix, moderate, amount, strength) => solid()
+	.add(synth(mix))
+	.invert()
+	.luma(0.988)
+	.posterize(1.22, 2)
+	.mult(modulator(moderate))
+	.blend(src(o0)
+		.pixelate(amount, amount)
+		.scale(strength), 0.162);
+beam(1.671, 0.102, 788.746, 1.385)
+	.out();

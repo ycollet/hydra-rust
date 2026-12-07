@@ -1,0 +1,20 @@
+// @mattiwheels
+
+s0.initImage("https://ae01.alicdn.com/kf/Hcab54039a63448b3b002d89273355882H/Laeacco-Pink-Balloons-Watercolor-City-Shop-Street-Birthday-Party-Baby-Portrait-Photo-Background-Photography-Backdrop-Photostudio.jpg_640x640.jpg")
+
+src(s0)
+  .pixelate(20,20)
+  .modulatePixelate(o0)
+  .modulate(o0, .1)
+  .add(o1).invert()
+  .out(o0)
+
+noise(2,.51)
+  .sub(shape([3.3,2.8,9.2,1.5,0.2].smooth()).rotate(.1,.51))
+  .kaleid(3).rotate(.1,[.007,.01,.02,-.002,-.001,.01].smooth())
+  //.kaleid()
+  .modulateScale(o0, () => Math.sin(5))
+  .add(gradient(.21))
+  .out(o1)
+
+render(o0)

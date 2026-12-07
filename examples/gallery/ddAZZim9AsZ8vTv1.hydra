@@ -1,0 +1,4 @@
+
+ osc(34).
+color(12,34,16,98).rotate(23,12).kaleid(45).
+out()

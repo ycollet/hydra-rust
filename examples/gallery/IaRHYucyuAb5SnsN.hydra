@@ -1,0 +1,29 @@
+s0.initScreen();
+
+osc(12 * Math.PI, 0)
+  .add(osc(12 * Math.PI, 0).rotate(0.5 * Math.PI))
+  .add(noise(0.3, 0.05), 0.3)
+  .color(
+    [0.1, 0.4].ease("sin").fast(0.1),
+    [0.4, 0.1].ease("sin").fast(0.2),
+    0
+  )
+  .rotate(0.5, 0.1)
+  .scale(1, 1, width / height)
+  .scale(5)
+  .mask(shape(4, 0.6, 0.7))
+  .out(o0);
+
+src(s0)
+  .out(o1);
+
+src(o1)
+  .modulate(src(o0), 0.07)
+  .blend(
+    src(o1).modulate(o0, -0.07),
+    [0.2, 0.5].ease().fast(0.1)
+  )
+  .scale(1.1)
+  .out(o2);
+
+render(o2);

@@ -1,0 +1,6 @@
+osc(15 , 0.45 ,8.50)
+.kaleid(7 )
+.pixelate( 60, 30)
+.rotate(2, 0.70)
+.posterize(5)
+.out()

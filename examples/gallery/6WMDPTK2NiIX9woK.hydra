@@ -1,0 +1,79 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//5.31.2025 - Ian and Gabby - Part 1
+//Cam Mansanarez
+//@NoirMak
+
+a.setSmooth(0.8)
+
+//VIDEO SOURCE
+s1.initVideo("https://videos.pexels.com/video-files/10667654/10667654-sd_960_506_25fps.mp4")
+let videoBW = src(s1)
+  .scale(1)
+  .contrast(1.5)
+  .saturate(0)
+
+//PALETTE AND HELPERS
+let palette = [
+  [0.6, 0.9, 0.9], //Light Turquoise
+  [1.0, 0.45, 0.5], //Pink
+  [0.25, 0.8, 0.75], //Bright Turquoise
+  [0.95, 0.75, 0.45] //Gold
+]
+
+function getColor(i) { return palette[i % palette.length] }
+
+function fadeColor(palette, t) {
+  let index = Math.floor(t) % palette.length
+  let next = (index + 1) % palette.length
+  let frac = t % 1
+  return [
+    palette[index][0] * (1 - frac) + palette[next][0] * frac,
+    palette[index][1] * (1 - frac) + palette[next][1] * frac,
+    palette[index][2] * (1 - frac) + palette[next][2] * frac
+  ]
+}
+
+//MAIN CHAIN
+solid(...fadeColor(palette, time * 0.008))
+  .mult(noise(3, 0.1).brightness(0.2).contrast(1.2), 0.5)
+
+  // TRIANGLE
+  .add(
+    shape(3, () => 0.3 + a.fft[1] * 0.2, 0.2)
+      .color(...fadeColor(palette, time * 0.012 + 1))
+      .rotate(() => a.fft[0] * 0.25)
+      .modulate(noise(2, 0.2), 0.2),
+    0.3
+  )
+
+  // VORONOI
+  .add(
+    voronoi(5 , () => a.fft[3], 1.5)
+      .color(
+        () => fadeColor(palette, time * 0.015 + 2)[0] + a.fft[0] * 0.2,
+        () => fadeColor(palette, time * 0.015 + 2)[1] + a.fft[0] * 0.2,
+        () => fadeColor(palette, time * 0.015 + 2)[2] + a.fft[0] * 0.2
+      )
+      .modulate(noise(3, 0.1), () => a.fft[1] * 0.2)
+      .contrast(1.5),
+    0.2
+  )
+
+  // VID WARP & MULTIPLY
+  .mult(videoBW, () => a.fft[0] * 0.8)
+  .modulate(videoBW, () => a.fft[1] * 0.3)
+
+  // MOTION & OPTIONS
+  .scrollX(() => Math.sin(time * 0.5) * 0.05)
+  .scrollY(() => Math.cos(time * 0.7) * 0.5)
+  //.modulateScrollX(osc(10),0.5,.2)
+  //.kaleid(5)
+  //.rotate(5, .02)
+  //.repeat(2,3)
+
+  //FINAL OUTPUT
+  //.blend(osc(10,0,1)).saturate( () => Math.sin(time) * 10) 
+  .saturate(1.2)
+  .contrast(1.3)
+  .out()
+

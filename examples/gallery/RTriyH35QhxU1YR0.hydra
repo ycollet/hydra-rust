@@ -1,0 +1,13 @@
+(async() => {
+    
+ 
+ // psychedelic selfie kaleidoscopic v1
+s0.initCam(0)
+
+
+src(s0).rotate(0,0.1).repeat()
+.kaleid().out()
+  osc().out(o1)
+ 
+.out()
+})().catch(err=>log(err.message,"log-error"))

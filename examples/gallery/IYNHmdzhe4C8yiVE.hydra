@@ -1,0 +1,4 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Crea un código como el del ejemplo
+//Create a code like the example
+shape().repeat(5, 3, 0.0, 0.0).out()

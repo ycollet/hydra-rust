@@ -1,0 +1,16 @@
+//Title : Purple sludge with mutant zombies swimming in it.
+//(Sorry - can't think of a good name. It felt liked it needed mutant zombies to be complete.)
+//Author : (reluctantly signed by) Lunarsight
+
+noise(10,0.1)
+.shift()
+.modulateRotate(noise([1,5,10],0.3).scale(0.5),0.125)
+.modulate(voronoi(10,0.2,0.2),1.1)
+.modulateScale(src(o1),1,2)
+.color(0.2,0,0.5)
+.contrast(1)
+.out(o1)
+
+src(o1)
+.modulate(voronoi(((time) => Math.random(time) * 100),1,2))
+.out()

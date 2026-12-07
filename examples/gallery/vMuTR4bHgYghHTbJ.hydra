@@ -1,0 +1,4 @@
+// Vibe.
+// by LaraVictory.
+// linktree.com/laravictory
+osc(7, .1).modulate(noise(10), 0.244).diff(o0).modulateScrollY(osc(3.445).modulate(osc().rotate(), 0.152)).scale(.52).color(0.59, 0.22, 1).out();

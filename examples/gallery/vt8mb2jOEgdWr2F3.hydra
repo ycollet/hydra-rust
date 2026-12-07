@@ -1,0 +1,5 @@
+shape (3,0,0.25).add(osc(1,0.2,1)).rotate(1,1)
+//Modifica el vector para que las figuras se muevan
+//Modify the vector so that the figures move
+.repeat(5,5,[22,22,22,22].fast(12),12)
+.out()

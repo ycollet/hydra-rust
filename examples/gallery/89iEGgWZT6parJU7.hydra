@@ -1,0 +1,20 @@
+// tu repositorio, una sola vez, y los nombres de tus fotos (edita)
+const repo = "https://raw.githubusercontent.com/saralunarm-cpu/hydra-fotos-videos/main/"
+const fotos = [
+  repo + "social/mano.jpg",
+  repo + "social/multitud.jpg",
+  repo + "social/retrato-antiguo.jpg"
+]
+
+// velocidad: fotos por segundo, súbela para que pasen más rápido (edita)
+const velocidad = 1
+
+// código patrón: elige la foto según el tiempo (cópialo igual)
+let actual = -1
+update = () => {
+  const n = Math.floor(time * velocidad) % fotos.length
+  if (n !== actual) { actual = n; s0.initImage(fotos[n]) }
+}
+
+src(s0)
+  .out()

@@ -1,0 +1,52 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// CRRDR x ENTROPIA FIX3D
+// <3 
+
+s1.initCam();
+src(s1)
+	.colorama(20)
+	.contrast(103)
+	.layer(src(o0)
+		.mask(voronoi(0.001,0.1,()=>Math.sin(time)*3)
+			.scale(200, 0.7)
+			.scrollX(0.307))
+		.scrollX(0.1))
+	.modulate(o0, 0.01)
+	.out(o0)
+voronoi(10,1)
+.mult(osc(10,0.1,()=>Math.sin(time)*3).saturate(-3).kaleid(0.005))
+.modulate(o0,0.8)
+.add(o1,0.8)
+.scrollY(-0.01)
+.scale(0.99)
+.modulate(voronoi(10,1),0.008)
+.luma(0.3)
+.out(o1)
+
+s0.initVideo("https://media.giphy.com/media/qBjTzoitt5einQsfoP/giphy.mp4")
+src(s0)
+	.colorama(2)
+	.contrast(103)
+	.layer(src(o0)
+		.mask(voronoi(0.001,0.1,()=>Math.sin(time)*3)
+			.scale(200, 0.7)
+			.scrollX(0.307))
+		.scrollX(0.1))
+	.modulate(o0, 0.01)
+	.out(o3)
+
+voronoi(10,1)
+.mult(osc(10,0.1,()=>Math.sin(time)*3).saturate(-3).kaleid(0.005))
+.modulate(o0,0.8)
+.add(o1,0.8)
+.scrollY(-0.01)
+.scale(0.99)
+.modulate(voronoi(10,1),0.008)
+.luma(0.3)
+.out(o2)
+
+render(o1)
+
+
+speed = 0.05
+

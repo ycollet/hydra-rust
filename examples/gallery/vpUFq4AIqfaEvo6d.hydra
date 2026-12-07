@@ -1,0 +1,4 @@
+shape(8).out()
+osc().color( () => mouse.x * 0.01 , 0.50, 0.020).out()
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

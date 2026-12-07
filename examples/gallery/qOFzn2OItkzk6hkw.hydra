@@ -1,0 +1,2 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(-14.5, 540, 8.12).rotate(5,-1).kaleid(2.5).repeat(3,2).rotate(0.5,0.5).kaleid(2.4,0.333333).repeat(1,1).kaleid(0.4,0.8).out(o0)

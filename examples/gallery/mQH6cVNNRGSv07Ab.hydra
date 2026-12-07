@@ -1,0 +1,118 @@
+// Variables globales
+let pixelSize = 20;
+let chromaShiftX = 0; // Desplazamiento en X
+let chromaShiftY = 0; // Desplazamiento en Y
+let gradientShift = 0.5;
+let distortionAmount = 0;
+let dynamicPixel = false;
+let useMouse = true; // Control del ratón
+
+// Inicializar la entrada de pantalla
+s0.initScreen();
+
+// Visual principal
+src(s0)
+  .pixelate(
+    () => (useMouse ? mouse.x * 100 : pixelSize), // Control con ratón o estático
+    () => (useMouse ? mouse.x * 100 : pixelSize)
+  )
+  .modulate(noise(3, 0.1).scale(() => distortionAmount), 0.1)
+  .scrollX(() => chromaShiftX, 0) // Desplazamiento controlado en X
+  .scrollY(() => chromaShiftY, 0) // Desplazamiento controlado en Y
+  .colorama(() => (useMouse ? mouse.y : gradientShift)) // Gradiente dinámico o estático
+  .out();
+
+// Funciones auxiliares
+function resetAll() {
+  pixelSize = 20;
+  chromaShiftX = 0;
+  chromaShiftY = 0;
+  gradientShift = 0.5;
+  distortionAmount = 0;
+  dynamicPixel = false;
+  useMouse = true;
+}
+
+// Asignación de teclas para interacción
+window.addEventListener("keydown", (event) => {
+  switch (event.key) {
+    // Pixelado
+    case "q":
+      pixelSize = Math.min(pixelSize + 5, 100); // Aumentar pixelado
+      useMouse = false; // Deshabilitar control del ratón
+      break;
+    case "w":
+      pixelSize = Math.max(pixelSize - 5, 1); // Reducir pixelado
+      useMouse = false; // Deshabilitar control del ratón
+      break;
+    case "e":
+      dynamicPixel = !dynamicPixel; // Activar/desactivar pixelado dinámico
+      useMouse = false; // Deshabilitar control del ratón
+      break;
+    case "r":
+      pixelSize = 20; // Resetear pixelado
+      break;
+
+    // Gradiente
+    case "a":
+      gradientShift = Math.min(gradientShift + 0.1, 1); // Gradiente cálido
+      useMouse = false; // Deshabilitar control del ratón
+      break;
+    case "s":
+      gradientShift = Math.max(gradientShift - 0.1, 0); // Gradiente frío
+      useMouse = false; // Deshabilitar control del ratón
+      break;
+    case "d":
+      gradientShift = Math.random(); // Gradiente aleatorio
+      useMouse = false; // Deshabilitar control del ratón
+      break;
+    case "f":
+      gradientShift = 0.5; // Resetear gradiente
+      break;
+
+    // Desplazamiento controlado
+    case "z":
+      chromaShiftX = Math.min(chromaShiftX + 0.01, 0.1); // Incrementar desplazamiento en X
+      break;
+    case "x":
+      chromaShiftX = Math.max(chromaShiftX - 0.01, -0.1); // Reducir desplazamiento en X
+      break;
+    case "c":
+      chromaShiftY = Math.min(chromaShiftY + 0.01, 0.1); // Incrementar desplazamiento en Y
+      break;
+    case "v":
+      chromaShiftY = Math.max(chromaShiftY - 0.01, -0.1); // Reducir desplazamiento en Y
+      break;
+
+    // Efectos adicionales
+    case "1":
+      distortionAmount = distortionAmount > 0 ? 0 : 2; // Alternar distorsión
+      break;
+    case "2":
+      distortionAmount = 1; // Modulación suave
+      break;
+    case "3":
+      distortionAmount = 3; // Modulación agresiva
+      break;
+    case "4":
+      resetAll(); // Resetear todo
+      break;
+
+    default:
+      console.log("Tecla no asignada:", event.key);
+  }
+});
+
+// Asignación de eventos del ratón
+window.addEventListener("mousedown", (event) => {
+  if (event.button === 0) {
+    // Clic izquierdo: Activar/desactivar distorsión dinámica
+    distortionAmount = distortionAmount > 0 ? 0 : 2;
+  } else if (event.button === 2) {
+    // Clic derecho: Resetear todo
+    resetAll();
+  }
+});
+
+// Previene el menú contextual del navegador en clic derecho
+window.addEventListener("contextmenu", (event) => event.preventDefault());

@@ -1,0 +1,53 @@
+// ===== SETUP =====
+setResolution(1280,720)
+speed = 0.7
+
+// ===== BPM =====
+bpm = 128
+beat = () => Math.sin(time * (bpm/60) * Math.PI)
+
+// ===== ASFALTO (BASE) =====
+asfalto = noise(3,0.2)
+  .contrast(1.5)
+  .brightness(-0.4)
+  .color(0.25,0.25,0.25)
+
+// ===== LÍNEAS DE CARRETERA =====
+lineas = osc(40,0,0)
+  .thresh(0.8)
+  .scale(0.2,2)
+  .scrollY(0.5)
+  .color(1,1,1)
+
+// ===== BORDE ROJO/BLANCO (CURBS) =====
+curbs = osc(6,0,0)
+  .thresh(0.5)
+  .scale(1,0.15)
+  .scrollY(0.5)
+  .color(1,0,0)
+  .add(
+    osc(6,0,0)
+      .thresh(0.5)
+      .scale(1,0.15)
+      .scrollY(0.5)
+      .color(1,1,1),
+    0.5
+  )
+
+// ===== EFECTO CURVA (DISTORSIÓN) =====
+curva = noise(2,0.3)
+  .modulateRotate(osc(3),0.2)
+
+// ===== ENERGÍA TRIPPY (AMARILLO) =====
+energia = osc(10,0.1,0)
+  .kaleid(4)
+  .color(1,1,0)
+  .brightness(() => beat()*0.3)
+
+// ===== COMPOSICIÓN FINAL =====
+asfalto
+  .add(lineas, 0.6)
+  .add(curbs, 0.4)
+  .modulate(curva, 0.3)
+  .add(energia, 0.25)
+  .out()

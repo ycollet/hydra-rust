@@ -1,0 +1,21 @@
+s0.initCam()
+
+src(s0)
+  .modulate(src(o0).scale(1.01), 0.02)
+  .contrast(1.6)
+  .saturate(0.3)
+  .brightness(0.1)
+  .color(1, 1, 1)
+  .add(
+    osc(2, 0, 1)
+      .hue(() => time * 0.15)
+      .saturate(0.6)
+      .brightness(0.05),
+    0.35
+  )
+  .layer(
+    src(o0)
+      .modulate(noise(2, 0.1), 0.04)
+      .mult(solid(1, 1, 1, 0.88))
+  )
+  .out()

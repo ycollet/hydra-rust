@@ -1,0 +1,15 @@
+// lily cells 1
+// ~ Sarah Imrisek
+
+solid(0,0,0)
+.add(shape(100,()=>0.6+0.3*Math.cos(time*0.2),0.1).repeat(()=>10 + 6*Math.sin(time*0.01),()=>5 + 2*Math.sin(time*0.01)).modulate(noise(()=>4+0.3*Math.sin(time*0.01),0.075,0)),()=>0.5+0.3*Math.sin(time*0.1))
+.mult(osc(2,1,5),()=>0.8 + 0.1*Math.sin(time*0.5))
+.add(shape(100,0.05+0.07*Math.cos(time*0.5),0.1).repeat(()=>10 + 6*Math.sin(time*0.01),()=>5 + 2*Math.sin(time*0.01)).modulate(noise(4+0.2*Math.sin(time*0.01),0.075,0)),0.9)
+.contrast(1.1)
+.add(o0,0.4)
+.rotate(()=>Math.PI*2*Math.sin(time*0.001))
+.blend(o0,0.97)
+.out()
+
+
+

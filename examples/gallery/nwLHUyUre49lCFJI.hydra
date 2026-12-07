@@ -1,0 +1,2 @@
+
+osc(10,.3,200).blend(noise(2,.2),50).rotate(800).kaleid(90,-10).repeat(40).pixelate(100).scrollX(500,.003).scrollY(.3,-.05).posterize(10,70).out()

@@ -1,0 +1,13 @@
+ 
+
+// inverting blurry circle
+// cycling through red, green and blue
+shape(15,0.3,1)
+.invert(()=>Math.sin(time)*2)
+.modulateRepeat(osc(10), 3.0, 3.0, 0.5, 0.5)
+.modulateKaleid(osc(0.1,0.1,0),5)
+.modulatePixelate(noise(25,0.5),100)
+.color(1,0,3).out(o0)
+.smooth()
+
+

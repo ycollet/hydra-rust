@@ -1,0 +1,6 @@
+
+s0.initCam()
+src(s0)
+	.repeat(1,1)
+	.pixelate(100000,100000).out()
+

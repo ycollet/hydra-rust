@@ -1,0 +1,16 @@
+
+
+voronoi(50,1)
+  .luma(0.5).add(shape(7,1).luma(1))
+  .modulate(osc(-1000,-1)
+            .modulate(osc().luma()))
+noise(9,0.5,9)
+.rotate(1,-1,-2).mask(shape(20))
+.colorama(0.5)
+.modulateScale(o0)
+.modulateScale(o0,9,)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+  .out()

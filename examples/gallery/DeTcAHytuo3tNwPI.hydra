@@ -1,0 +1,38 @@
+a.show()
+a.setScale(6)
+
+s0.initImage("https://upload.wikimedia.org/wikipedia/en/e/ed/Nyan_cat_250px_frame.PNG?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled")
+
+shape(100,0.35,0.25)
+  .scale(1.2,() => 0.18 + a.fft[0])
+  .out(o0)
+
+osc(40,0.1,1)
+  .modulate(noise([0,1,2,3,4,5].fast(1/4),0),0.5)
+  .modulateRotate(
+  		osc(() => 0.01 * a.fft[3], 0.1)
+                  ,4)
+  .out(o1)
+
+src(o2)
+//  .modulateHue(o1,4)
+  .blend(o0,0.3)
+//  .pixelate([4,8,16,32,64,128])
+  .out(o2)
+
+src(o2).contrast(2)
+  .mult(src(o1),() => 1 + a.fft[2])
+  .brightness(-0.8)
+  .rotate(()=> ( time/20 % 360))
+  .scale(0.8,() => 0.5 + 0.25 * Math.sin(time/30) + 2 * a.fft[0])
+  .scale(1,0.91)
+  .add(noise(100,0.02))
+  .blend(src(s0).scale([0.1,0.2,0.4,0.8,1,2,4,8].fast(1/8))
+        .scrollY(-0.2)
+        .scale(0.8,0.5)
+        .scale(() => 1 + (2 * a.fft[0]))
+        .scroll(() => (-time/20 % 360),0.2), () => 0.5 + 0.5 * a.fft[3])
+  .luma(() => 0.9 - 0.3 * a.fft[0] - 0.3 * a.fft[1] - 0.3 * a.fft[2] - 0.1 * a.fft[3])
+  .out(o3)
+
+render(o3)

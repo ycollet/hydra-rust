@@ -1,0 +1,4 @@
+// "Pixel Wars"
+///by Evankelos--> instagram.com/evankelos_
+////(tip: continue playing with "random" button for the full effect)
+src(s0).saturate(0.934).contrast(2.508).layer(src(o0).diff(shape(1.966, 5.353).scale(0.005, 0.201).scrollX(0.175)).scrollX(0.001)).modulate(o0, 0.001).out(o0);

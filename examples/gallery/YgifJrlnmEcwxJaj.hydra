@@ -1,0 +1,18 @@
+//Some nice disks (move your mouse to the left :>)
+
+osc(10,0.2,14)
+	.rotate( ({time}) => Maths.sin(time))
+	.repeat(0.45)
+	.modulateScrollY(osc(.02,3,4))
+	.modulateRotate(osc(.45,3,4))
+	.modulatePixelate(voronoi(1000))
+	.modulateKaleid(osc(.006,2,10))
+	.saturate(()=>mouse.x*0.003)
+	.mask(shape(56))
+	.modulateScale(noise(100).diff(osc(.002,3)))
+	.scale(2)
+	.brightness(-0.5)
+	.saturate(0.25)
+	.kaleid(200)
+
+ .out(o0)

@@ -1,0 +1,46 @@
+
+
+
+solid(0).out(o0)
+render(o0)
+
+solid(0).out(o1)
+render(o1)
+
+
+osc(30, 0.1).rotate(5,0,1).out(o0)
+
+
+shape(2)
+.scale()
+  .blend(o0)
+  .modulateScale(o0)
+  .out(o1)
+
+
+a.show()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

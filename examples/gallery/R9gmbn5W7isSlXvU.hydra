@@ -1,0 +1,73 @@
+// Subconscious Portal - A gateway to inner awareness
+// Slow, breathing fractals with theta-wave rhythms (4-8 Hz oscillations)
+// Designed to induce meditative states and access deeper consciousness
+
+// Theta wave frequency (5 Hz) - associated with deep meditation and subconscious access
+theta = () => Math.sin(time * Math.PI * 2 * 0.08) // ~5 Hz oscillation
+
+// Alpha wave frequency (10 Hz) - relaxed awareness
+alpha = () => Math.sin(time * Math.PI * 2 * 0.15) // ~10 Hz
+
+// Very slow breathing rhythm - 6 breaths per minute (optimal for meditation)
+breath = () => Math.sin(time * 0.1) * 0.5 + 0.5
+
+// Deep fractal tunnel with organic pulsing
+osc(3, 0, 0)
+    // Extremely slow rotation like consciousness spiraling inward
+    .rotate(() => time * 0.03)
+    // Sacred geometry - 12-fold symmetry (associated with completeness)
+    .kaleid(12)
+    // Self-modulation creates infinite regress - like looking into the mind
+    .modulateRotate(o0, () => theta() * 0.4)
+    .modulateScale(o0, () => 0.3 + breath() * 0.3)
+    // Layer with gentle mandala patterns
+    .mult(
+        shape(8, () => 0.6 + alpha() * 0.2, 0.01)
+            .repeat(2, 2)
+            .rotate(() => -time * 0.02)
+            .scale(() => 1.0 + theta() * 0.2)
+            .kaleid(6)
+    )
+    // Add flowing voronoi - like neural networks or thoughts forming
+    .add(
+        voronoi(5, () => 0.2 + breath() * 0.15, 0.5)
+            .modulateScale(
+                osc(2, 0.1),
+                () => theta() * 0.3
+            )
+            .brightness(-0.3)
+            .contrast(1.3)
+            .kaleid(8),
+        0.4
+    )
+    // Very strong feedback for persistent afterimages (hypnotic effect)
+    .blend(o0, 0.92)
+    // Organic noise modulation - like unconscious currents
+    .modulate(
+        noise(2, 0.3)
+            .rotate(() => time * 0.01)
+            .modulateScale(
+                osc(1, 0),
+                () => breath() * 0.5
+            ),
+        () => 0.02 + alpha() * 0.02
+    )
+    // Deep purple to indigo - colors associated with third eye and intuition
+    .colorama(() => 0.5 + breath() * 0.3)
+    // Very slow hue drift through purple-blue spectrum
+    .hue(() => 0.7 + time * 0.01)
+    // Shift toward blue/purple spectrum
+    .saturate(1.4)
+    // Gentle pulsing brightness synced to theta waves
+    .brightness(() => -0.2 + theta() * 0.05)
+    // Breathing scale - synchronized with breath rhythm
+    .scale(() => 0.95 + breath() * 0.1)
+    // Soft contrast for comfortable extended viewing
+    .contrast(1.15)
+    // Subtle periodic inversion - like crossing a threshold
+    .invert(() => Math.sin(time * 0.05) > 0.98 ? 1 : 0)
+    .out(o0)
+
+// Note: For best results, view in a dimly lit room, relax your gaze,
+// and focus on your breathing. Let your eyes soften and your mind wander.
+// The slow rhythms are designed to entrain brainwaves toward meditative states.

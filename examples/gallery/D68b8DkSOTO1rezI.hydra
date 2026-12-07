@@ -1,0 +1,9 @@
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/%D9%85%D8%A7%D9%86%DA%A9%D9%86_%D9%87%D8%A7_%D8%AF%D8%B1_%D9%85%D8%B1%DA%A9%D8%B2_%D8%AE%D8%B1%DB%8C%D8%AF_%D8%AF%D8%A8%DB%8C_%D9%85%D8%A7%D9%84_the_dubai_mall_Mannequins_06.jpg/800px-%D9%85%D8%A7%D9%86%DA%A9%D9%86_%D9%87%D8%A7_%D8%AF%D8%B1_%D9%85%D8%B1%DA%A9%D8%B2_%D8%AE%D8%B1%DB%8C%D8%AF_%D8%AF%D8%A8%DB%8C_%D9%85%D8%A7%D9%84_the_dubai_mall_Mannequins_06.jpg?20170408102932")
+
+osc(10, 0.2, ()=>Math.sin(time/2)*2).luma(0.75).add(noise(2,0.15)).modulateRotate(osc(2,0.05))
+  .modulate(src(s0),1).modulateScrollX(voronoi(3, 0.1, 0.75)).modulateScrollY(osc(2, 0.1))
+  .luma().sub(src(o1), 0.5).out(o0)
+
+osc(100, 0.1, 2).add(voronoi(50, 0.1), 0.3).modulateRotate(osc(3, 0.5)).out(o1)
+
+screencap()

@@ -1,0 +1,113 @@
+// ==========================================
+// INDUSTRIAL EYE
+// Hydra visual / still image
+// ==========================================
+
+setResolution(1280, 720)
+
+// --- Industrial background ---
+// 金属板のような細かいグリッド
+grid = osc(180, 0, 0.15)
+  .rotate(Math.PI / 2)
+  .modulate(
+    noise(3, 0.15),
+    0.02
+  )
+  .contrast(1.8)
+  .brightness(-0.45)
+
+// --- Large mechanical structures ---
+metal = shape(4, 0.7, 0.03)
+  .scale(1.8, 0.35)
+  .rotate(Math.PI / 4)
+  .repeat(3, 2)
+  .scrollX(0.12)
+  .scrollY(-0.08)
+  .color(0.22, 0.24, 0.23)
+
+metal2 = osc(14, 0.03, 0.5)
+  .kaleid(2)
+  .scale(0.8, 2)
+  .contrast(2)
+  .brightness(-0.55)
+
+// --- Eye white / mechanical shell ---
+// 横長の巨大な眼
+eyeShell = shape(100, 0.48, 0.08)
+  .scale(1.65, 0.48)
+  .color(0.72, 0.70, 0.64)
+  .contrast(1.7)
+
+// --- Iris ---
+// 同心円を重ねて機械的な虹彩を作る
+iris = osc(22, 0.01, 1.2)
+  .kaleid(8)
+  .modulate(
+    noise(6, 0.3),
+    0.12
+  )
+  .scale(0.55, 1.15)
+  .color(0.28, 0.30, 0.27)
+  .contrast(2.5)
+
+// --- Pupil ---
+pupil = shape(100, 0.18, 0.03)
+  .scale(1.0, 1.0)
+  .color(0.015, 0.012, 0.01)
+  .contrast(3)
+
+// --- Mechanical pupil slit ---
+slit = shape(100, 0.12, 0.01)
+  .scale(0.18, 1.8)
+  .color(0.005, 0.005, 0.005)
+
+// --- Rust / warning signal ---
+rust = osc(3, 0.05, 0.3)
+  .modulate(noise(4, 0.4), 0.25)
+  .color(0.65, 0.18, 0.035)
+  .contrast(2.5)
+  .mask(
+    shape(4, 0.65, 0.02)
+      .rotate(Math.PI / 4)
+  )
+
+// ==========================================
+// Composition
+// ==========================================
+
+grid
+  .layer(metal)
+  .layer(metal2)
+  .layer(
+    eyeShell
+      .mask(
+        shape(100, 0.5, 0.08)
+          .scale(1.65, 0.48)
+      )
+  )
+  .layer(
+    iris
+      .mask(
+        shape(100, 0.34, 0.06)
+          .scale(1.0, 0.75)
+      )
+  )
+  .layer(
+    pupil
+      .mask(
+        shape(100, 0.19, 0.03)
+      )
+  )
+  .layer(slit)
+  .layer(
+    rust
+      .mask(
+        shape(4, 0.7, 0.02)
+          .rotate(Math.PI / 4)
+      )
+  )
+  .contrast(1.6)
+  .brightness(-0.08)
+  .out(o0)
+
+render(o0)

@@ -1,0 +1,21 @@
+//prova mare con livello di audio in basso a destra
+a.show()
+noise(8,0.4,0.6)
+.kaleid(5)
+  .color(1,1,1)
+  .out(0)
+
+
+//forma con colori assegnati con () =>
+gradient(8,0.4,0.6)
+.kaleid(5)
+.color(6, 3, () => 4)
+.out(o1)
+
+//forme con colori che cambiano con l'audio
+voronoi(8,0.4,0.6)
+.kaleid(5)
+.color(4, 3, () => (a.fft[0]*2))
+.out(o2)
+
+render()

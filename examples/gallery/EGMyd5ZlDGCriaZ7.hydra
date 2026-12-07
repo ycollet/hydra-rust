@@ -1,0 +1,19 @@
+scaleMin = 1.5
+scaleMax = 2.5
+
+function getRandomInRange(min, max) {
+  min = Math.ceil(min);
+  max = Math.ceil(max);
+  return Math.floor(Math.random() * (max - min + 1) + min);
+}
+
+a.setCutoff(1.5)
+a.setBins(3)
+a.setScale(5)
+
+osc(()=>a.fft[0]/0.5, ()=>a.fft[0]/30000, ()=>a.fft[0]*0.1)
+	.modulateScale(noise(()=>getRandomInRange(scaleMin, scaleMax)), ()=>a.fft[0]*25, ()=>a.fft[0])
+	.modulateRotate(osc(0.1, 0.5, 0), 1)
+	.modulateRotate(noise(2, 0.01), 1)
+	.invert(()=>a.fft[0])
+  	.out(o0)

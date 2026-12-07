@@ -1,0 +1,11 @@
+// the smaller the scale is, the bigger the output is
+a.setScale(100);
+osc(10,0.8,10000)
+	.hue(() => Math.sin(time))
+	.modulate(noise(1.643), () => a.fft[3])
+	.modulatePixelate(noise(25,0.5),100)
+	.posterize( 2 , 0.9)
+	.invert().brightness(0.03, 2).contrast( 0.5, 5, 0.1, 2).color(4, -2, 0.1)
+	.out(o0);
+
+

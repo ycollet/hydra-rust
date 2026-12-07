@@ -1,0 +1,44 @@
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+let arde  = {
+        font: "arial",     // the font-family
+        fontStyle: "italic",    // normal, bold, etc
+        fontSize: "80%",       // must be either "auto", a percentage like "90%", or pixels like "100px" 
+        textAlign: "center",    // center, left or right
+        fillStyle: "pink",     // a css color, CanvasGradient or CanvasPattern
+        strokeStyle: "#ff44a7",   // a css color, CanvasGradient or CanvasPattern
+        lineWidth: "2%",        // a percentage of the final fontSize
+        lineJoin: "miter",      // miter, bevel or round
+        canvasResize: 4,        // a factor by which to resize the canvas that displays the text
+        interpolation: "linear",// linear or nearest. represents the interpolation used inside hydra for the text's canvas
+    };
+
+let espacio = "\n"
+let como = "coincidencia"
+let memoria = "consistencia"
+
+
+
+
+strokeText(como, arde)
+  	.modulateScale(noise(2,0.5),0.2)
+	.out(o0)
+
+text(memoria, arde)
+	.scrollY(0, ({time}) => Math.sin(time*0.001)/0.3)
+	.repeatY(2)
+	.modulateRotate(noise(1,0.2),1)
+	.out(o2)
+
+
+src(o0)
+	.blend(o2)
+	.out(o3)
+
+osc(2,0.3,1)
+	.add(o3)
+	.out(o1)
+
+render(o1)
+

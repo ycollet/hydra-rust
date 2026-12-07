@@ -1,0 +1,8 @@
+//hyperspace
+//chromaseer
+a.setSmooth(.97)
+voronoi(477,0.7,0.7)
+.thresh(.7,.17)
+.scrollY(0.7,.007)
+.modulateScale(osc(6.7,.07,0).kaleid(77).rotate(.07,.07).scale(0.7),()=>a.fft[2]*2.7+.7,1)
+.out(o0)

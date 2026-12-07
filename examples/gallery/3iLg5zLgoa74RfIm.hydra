@@ -1,0 +1,19 @@
+// @woshibide
+
+let ch1 = ()=>a.fft[0]
+let ch2 = ()=>a.fft[1]
+let ch3 = ()=>a.fft[2]
+let ch4 = ()=>a.fft[3]
+
+a.show()
+a.setSmooth(0.9)
+a.setCutoff(0.3)
+a.setScale(10)
+
+osc(4, 0.3, 1)
+  .modulate(osc(4,0,0))
+  .modulateScale(voronoi(ch4))
+  .modulateKaleid(noise(Math.cos(Math.cos(time/2))),20,3)
+  .modulateRepeat(osc(Math.tan(time)), 30)
+  .modulateKaleid(noise(Math.cos(Math.sin(time/2))),20,3)
+  .out()

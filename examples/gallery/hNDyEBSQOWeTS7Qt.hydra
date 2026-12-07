@@ -1,0 +1,30 @@
+// Inicializar cámara
+s0.initCam()
+
+// Cámara procesada
+src(s0)
+  .saturate(0.12) // imagen grisácea
+  .contrast(1.15)
+  .brightness(-0.05)
+
+  // Distorsión suave
+  .modulate(
+    noise(20, 2),
+    0.04
+  )
+
+  .modulateScale(
+    osc(1, 0.1),
+    0.015
+  )
+
+  // Mezclar con frames anteriores
+  .blend(
+    src(o0)
+      .scale(1.001),
+    0.25
+  )
+
+  .out(o0)
+
+render(o0)

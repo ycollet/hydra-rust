@@ -1,0 +1,8 @@
+
+s0.initCam()
+noise(0.03)
+  .diff(osc(2,0.1,1))
+	.diff(gradient(0.1))
+	.diff(osc(3).modulate(o0, 1))
+	.diff(s0).modulate(s0,0.03)
+  .out()

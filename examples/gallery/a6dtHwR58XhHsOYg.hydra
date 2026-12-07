@@ -1,0 +1,4 @@
+noise(7).pixelate(2,0.2). out()
+osc(10,8,1).rotate(10,0.9). out()
+gradient ([6,9,7,10,10]). ou()
+solid(8,8,10).out()

@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Rodrigo Velasco
+// https://yecto.github.io/
+s0.initImage(NaN);
+osc(9.98)
+	.modulate(src(s0), 0.205)
+	.out(o0);

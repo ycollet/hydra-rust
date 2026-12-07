@@ -1,0 +1,8 @@
+osc(30, 0.01, 1.1)
+  .thresh(0.2)                           // líneas de partículas
+  .color(2.83, 0.91, 0.39)
+  .rotate(5, 0.2)
+  .modulate(noise(2, 0.3), 0.3)          // distorsión siguiendo el noise
+  .modulate(o0, () => mouse.x * 0.0005)
+  .scale(0.3)
+  .out(o0)

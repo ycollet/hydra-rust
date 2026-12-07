@@ -1,0 +1,15 @@
+
+ 
+shape(40, 0.2, 0.6)
+	.mult(
+  		osc(10, 0.02, 0.8)
+  		.color(-1, 0.8)
+  		.modulateScale(osc(3, -0.02), -0.5)
+        .modulateRotate(
+          osc(4, 0.02).rotate(0, 0.1)
+          .kaleid(400)
+         // .scrollY(0, 0.04)
+          , Math.PI*10)
+   )
+   .modulate(o0, 0.01)
+    .out()

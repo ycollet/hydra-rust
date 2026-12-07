@@ -1,0 +1,31 @@
+//Flor de Fuego
+
+p1 = new P5()
+//write your own poem here
+textArray = ["el perú es la poesía", "la poesía es internet", "el internet es cc arenales", "y nosotros somos el internet"]
+
+
+p1.draw = () => {
+ if (p1.mouseIsPressed){
+ p1.fill(p1.random(255),p1.random(255),p1.random(255));
+ } else {
+  p1.fill(p1.random(255),p1.random(255),p1.random(255));
+  }
+  p1.clear()
+  index = Math.floor(time%textArray.length)
+  p1.textSize(80)
+  p1.stroke(p1.random(255),p1.random(255),p1.random(255));
+  p1.strokeWeight(7.5)
+  p1.textFont('Courier');
+  p1.text(textArray[index],p1.mouseX,p1.mouseY)
+}
+
+
+shape(200,0.5,1.5)
+.scale(0.5,0.5)
+.color([0.5,2].smooth(1),0.3,0)
+.repeat(2,2)
+.modulateScale(osc(3,0.5),-0.6)
+.add(o0,0.5)
+.scale(0.9)
+.out()

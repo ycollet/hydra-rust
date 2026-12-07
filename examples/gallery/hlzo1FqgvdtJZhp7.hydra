@@ -1,0 +1,11 @@
+//www.twoforlarry.com
+osc(100,.05,3.33)
+  .rotate(0,-.125)
+  .mult(
+  	osc(100,.05,1.9875)
+        .rotate(0,.125)
+	)
+  .modulate(noise(.9375,.0125),1.5)
+  .kaleid([2,20].fit(20,20))
+  .rotate(.0125)
+  .out(o0)

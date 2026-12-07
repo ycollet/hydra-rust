@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+const { sculptToHydraRenderer } = await import("https://livecode.emptyfla.sh/hydra/all.js")
+
+sculptToHydraRenderer(() => {
+		rotateX(time / 5)
+		rotateZ(time / 3)
+		displace(sin(time), 1, 0)
+		mirrorN(3, 3)
+		torus(0.8, 0.38 + 0.1 * sin(time))
+	})
+	.out(o0)
+
+render(o0)

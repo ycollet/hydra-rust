@@ -1,0 +1,30 @@
+osc(40, 0.02, 1)
+  .color(1, 0, 0.3)
+  .layer(
+    osc(30, 0.04, 2)
+      .color(0, 0.8, 1)
+      .luma(0.4)
+  )
+  .layer(
+    osc(20, 0.06, 3)
+      .color(1, 0.9, 0)
+      .luma(0.5)
+  )
+  .modulate(
+    osc(8, 0.1)
+      .rotate(1.57),
+    1.2
+  )
+  .modulateScrollY(
+    noise(3, 0.05)
+  )
+  .modulateRepeat(
+    noise(5, 0.2)
+      .pixelate(16, 16)
+  )
+  .modulateScale(
+    osc(5, 0.08)
+      .rotate(() => time * 0.2),
+    0.9
+  )
+  .out()

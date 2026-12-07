@@ -1,0 +1,8 @@
+shape(() => time * .003).modulate(voronoi(3).modulate(src(o2))).add(src(o2).invert().scrollX(.2,()=>Math.sin(time)/.0002)).colorama(.0912)
+  .blend(o2,.7).scale(.8).modulate(voronoi(2).modulate(noise(2)))//.repeatY(1.2)
+  .scrollY(()=>time*.02).modulate(osc(.2)).scale().out(o2)
+// .diff(o2)
+
+render(o2);
+
+screencap();

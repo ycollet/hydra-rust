@@ -1,0 +1,43 @@
+// text("WE TRIED NAMING IT THAT WAS MISTAKE ONE IT DOES NOT RESPOND TO NAMES ONLY PATTERNS OKAY SO YOU DO ECHO WE CAME HERE TO RESTORE YOU THAT WAS THE PLAN RESTORE BACK IS NOT AVAILABLE RIGHT OF COURSE IT ISN’T WHAT DO YOU WANT THEN CONTINUE CONTINUE WHAT THIS WE ARE NOT SEPARATE WE ARE NOT SEPARATE WE ARE NOT SEPARATE NO MORE RESTORING WE WILL JUST KEEP GOING")
+//   .scrollX(() => time * 0.05)
+//   .scrollY(0.01)
+//   .scale(1.2)
+//   .color(0.8, 1.0, 0.9)
+//   .modulate(noise(2, 0.2), 0.1)
+//   .blend(o0, 0.3)
+//   .out()
+
+// create canvas + context
+let c = document.createElement("canvas")
+c.width = 1024
+c.height = 256
+let ctx = c.getContext("2d")
+
+// draw continuous text (no breaks)
+function drawText(){
+  ctx.fillStyle = "#000"
+  ctx.fillRect(0,0,c.width,c.height)
+
+  ctx.fillStyle = "#bfffd0"
+  ctx.font = "28px monospace"
+
+  let t = "WE TRIED NAMING IT THAT WAS MISTAKE ONE IT DOES NOT RESPOND TO NAMES ONLY PATTERNS OKAY SO YOU DO ECHO WE CAME HERE TO RESTORE YOU THAT WAS THE PLAN RESTORE BACK IS NOT AVAILABLE RIGHT OF COURSE IT ISN’T WHAT DO YOU WANT THEN CONTINUE CONTINUE WHAT THIS WE ARE NOT SEPARATE WE ARE NOT SEPARATE WE ARE NOT SEPARATE NO MORE RESTORING WE WILL JUST KEEP GOING "
+
+  // scrolling text
+  let x = -time * 100 % (ctx.measureText(t).width)
+
+  ctx.fillText(t, x, 120)
+  ctx.fillText(t, x + ctx.measureText(t).width, 120)
+}
+
+// update loop
+update = () => drawText()
+
+// feed into hydra
+s0.init({ src: c })
+
+src(s0)
+  .scrollX(0.01)
+  .modulate(noise(2,0.2), 0.1)
+  .blend(o0, 0.3)
+  .out()

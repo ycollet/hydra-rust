@@ -1,0 +1,46 @@
+//psychedelic emoji
+//@ferdoropeza
+
+p5 = new P5();
+p5.hide();
+s0.init({src: p5.canvas});
+
+p5.draw = () => {
+p5.background(0,0,0,0);
+  p5.translate(600,200)
+  p5.fill(255,238,0);
+  p5.ellipse(400,400,400,400);
+  p5.fill(150,5,5);
+  p5.ellipse(400,400,300,160);
+  p5.fill(242,141,202);
+  p5.ellipse(400,420,240,120);
+  p5.fill(255,255,255);
+  p5.ellipse(480,280,40,40);
+  p5.ellipse(320,280,40,40);
+  p5.fill(0,0,0);
+  p5.ellipse(480,280,20,20);
+  p5.ellipse(320,280,20,20);
+  p5.fill(0,0,0);
+  p5.line(400,420,400,360);
+}
+
+src(o0)
+  .blend(o0,0.97)
+  .modulate(o0, 0.004)
+  .saturate(1.05)
+  .contrast(1.01)
+.hue()
+.scrollX(-0.0005)
+.scale(1.01)
+.out(o0)
+
+src(o2).layer(o0)
+ .layer(src(s0).mask(src(s0).luma().saturate(1.21)).shift())
+  .modulate(osc(2), 0.002)
+  .modulateScale(voronoi(10, .1), 0.01)
+  .modulateRotate(osc(5, .01), .001, .004)
+  .modulate(o0, 0.002)
+  .hue(0.004)
+  .out(o2)
+
+render(o2)

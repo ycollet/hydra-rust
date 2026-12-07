@@ -1,0 +1,5 @@
+
+osc(45,20,65)
+.mult(shape(8,0.7))
+.add(noise(4,6))
+     .out()

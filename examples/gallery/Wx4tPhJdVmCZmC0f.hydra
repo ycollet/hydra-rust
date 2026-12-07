@@ -1,0 +1,12 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+a.show
+osc(1,2)
+.colorama([0.03,0.29,0.66,0.8].fast(0.10))
+.diff(shape (3) .repeat(10, ()=> Math.tan(time)*2 ) .modulateScale(osc( ()=> (a.fft[1]*4),  )))
+
+
+
+.out()

@@ -1,0 +1,38 @@
+// Initialize the webcam and audio input
+s0.initCam();
+a.show();
+a.setBins(4);
+
+// Function to generate random movement
+function randomMovement() {
+  return Math.sin(time) * 0.05 + a.fft[2] * 0.2;
+}
+
+// Function to generate random size variation
+function randomSize() {
+  return 1 + Math.sin(time * 0.3) * 0.3 + a.fft[1] * 0.3;
+}
+
+// Webcam feed with enhanced colour variation and wave modulation
+src(s0)
+  .repeat(2, 2) // Repeat the webcam feed in a 2x2 grid
+  .color(() => 0.8 + Math.sin(time * 0.1) * 0.3, () => 0.8 + Math.cos(time * 0.1) * 0.3, 1) // Enhanced colour variation
+  .modulate(osc(5, 0.1).rotate(0.2), () => a.fft[0] * 0.1)
+  .brightness(0.2)
+  .contrast(1.1)
+  .saturate(() => 1.5 + a.fft[1] * 0.5)
+  .kaleid(() => 4 + a.fft[2] * 1.5 + randomMovement()) // Random movement and high sensitivity to music
+  .scale(() => randomSize()) // Varying size of the kaleidoscope effect
+  .colorama(() => a.fft[0] * 0.5) // Add color modulation tied to the beat
+  .blend(
+    shape(4, () => 0.1 + a.fft[3] * 0.1) // Smaller shapes for more detail
+      .scale(() => 1 + a.fft[2] * 0.3) // Dynamic shape size variation
+      .repeat(5, 5) // More repetitions for higher detail
+      .rotate(() => time % 360)
+      .color(() => 0.5 + a.fft[1], () => 0.5 + a.fft[2], () => 0.5 + a.fft[3]) // Enhanced color variation
+      .modulate(noise(15, 0.2), 0.2) // More noise for more variation
+  , () => a.fft[0] * 0.3)
+  .out(o0);
+
+// Render the final output
+render(o0);

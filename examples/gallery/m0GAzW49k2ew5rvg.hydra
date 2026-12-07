@@ -1,0 +1,6 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initVideo('https://cdn.glitch.global/3c1ba38a-02e8-4577-b718-18995e083b1b/Comp%201.mp4?v=1690569449168')
+src(s0).modulate(noise(3,2),0.005).blend(shape(4,2,4),0.001).blend(shape(4),0.01).repeat(2,1).out(o0)

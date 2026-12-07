@@ -1,0 +1,4 @@
+shape(1,0.3,0.2).rotate(Math.PI/4).modulateScale(noise(3))
+.diff(src(o0).scale(0.9)).modulateScrollX(noise(1))
+ .mult(osc(1,1,1)).saturate(-0.9)
+.out()

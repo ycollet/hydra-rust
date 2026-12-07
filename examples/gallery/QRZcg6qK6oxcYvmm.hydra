@@ -1,0 +1,19 @@
+
+
+osc(0.3,1.2,0.9)
+.color([0.3,0.7].smooth(),0.6,0.9)
+.add(
+  noise(11,0.3)
+  .rotate(-0.1,0.02)
+  .modulatePixelate(noise(22.1,0.03))
+  )
+.modulateHue(noise(67.1,0.003))
+.rotate(0.4,0.058)
+.posterize([7,22].smooth().fast(0.231),1.8)
+.modulateScale(osc(0.3,-0.5,0).kaleid(41).scale(0.2),25,-3)
+.out(o0)
+
+
+
+
+

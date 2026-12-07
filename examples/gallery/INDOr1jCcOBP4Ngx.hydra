@@ -1,0 +1,9 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initImage(NaN);
+osc(6.191)
+	.modulate(src(s0), 0.728)
+	.colorama([0.001, 2.164, 0.589, 1.278].fast(0.202))
+	.repeat(2.911, 7.46)
+	.rotate(() => time % 429.312)
+	.mult(osc(3, 0.5, 1))
+	.out(o0);

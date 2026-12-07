@@ -1,0 +1,22 @@
+// morphic logo clarion
+// @tsc67 2021-05-03
+
+gradient(0.2)
+  .saturate(0.4)
+  .add(
+    shape(2)
+      .color(0.10298734, 5.574, 0.0987254)
+      .contrast(0.9)
+      .scrollX(0.1)
+      .scrollY(0.5)
+      .modulateScale(
+        shape(2, 0.01, 0.002).modulate(noise(4))
+      )
+      .repeat(
+        [1, 2, 4, 6, 10, 16].ease("sin").fast(0.3)
+      )
+      .modulate(noise(2, 0.2).modulate(src(o0)))
+  )
+  .kaleid(8)
+  .rotate(() => Math.sin(time / 4))
+  .out();

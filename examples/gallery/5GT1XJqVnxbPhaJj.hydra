@@ -1,0 +1,61 @@
+// 1. Limpiamos instancias anteriores
+if (window.myP5) { window.myP5.remove(); }
+
+// 2. Cargamos p5.js dinámicamente
+await loadScript("https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js")
+
+// 3. Creamos p5 en modo instancia
+window.myP5 = new p5((p) => {
+  let video;
+  
+  // Emojis Latinos: Café, aguacate, maíz, arepa/taco, jaguar, loro, llama, cactus, fiesta, fútbol, sol.
+  const emojis = ["☕", "🥑", "🌽", "🫓", "🐆", "🦜", "🦙", "🌵", "💃", "⚽", "☀️", " "];
+
+  p.setup = () => {
+    let c = p.createCanvas(640, 480);
+    c.elt.style.display = 'none';
+    
+    video = p.createCapture(p.VIDEO);
+    // Densidad fija: 150 columnas para un buen equilibrio entre detalle y fluidez
+    video.size(150, 112);
+    video.hide();
+  };
+
+  p.draw = () => {
+    p.background(0);
+    p.fill(255);
+    
+    if (video.loadedmetadata) {
+      video.loadPixels();
+      
+      let w = p.width / video.width;
+      let h = p.height / video.height;
+      
+      p.textFont('sans-serif'); 
+      p.textSize(w * 1.3); 
+      p.textAlign(p.CENTER, p.CENTER);
+      
+      if (video.pixels.length > 0) {
+        for (let i = 0; i < video.width; i++) {
+          for (let j = 0; j < video.height; j++) {
+            const pixelIndex = (i + j * video.width) * 4;
+            const r = video.pixels[pixelIndex + 0];
+            const g = video.pixels[pixelIndex + 1];
+            const b = video.pixels[pixelIndex + 2];
+            
+            const avg = (r + g + b) / 3;
+            const charIndex = p.floor(p.map(avg, 0, 255, 0, emojis.length - 1));
+            
+            p.text(emojis[charIndex], i * w + w * 0.5, j * h + h * 0.5);
+          }
+        }
+      }
+    }
+  };
+});
+
+// 4. Inicializamos s0 en Hydra
+s0.init({src: window.myP5.canvas})
+
+// 5. Salida con el efecto diff y oscilador que tenías
+src(s0).out()

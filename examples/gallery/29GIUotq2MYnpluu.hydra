@@ -1,0 +1,8 @@
+
+noise().
+add(osc(7,0.8,15)).
+luma(0,1.3).
+diff(voronoi()).
+//pixelate().
+blend(o0)
+.out()

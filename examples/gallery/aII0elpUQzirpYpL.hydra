@@ -1,0 +1,14 @@
+solid(.9, .7, .8);
+// gradient(1)
+shape(6, .1, 1.5)
+	.invert()
+	.layer(noise(250, 0.234)
+		.contrast(15)
+		.luma()
+		.invert())
+	.posterize(28, 1)
+	.out();
+// .layer(osc(20,.3,10).contrast(10).luma())
+// .thresh(.5,.5)
+// voronoi(1, 2, .25)
+// .saturate(20)

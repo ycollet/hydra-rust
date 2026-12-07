@@ -1,0 +1,6 @@
+//Gloss of drop and sphere escalator
+//@HirotoshiUchida
+solid().add(o3).modulateScale(src(o3).add(noise(1).thresh()),()=>Math.tan(time)).out(o0)
+shape(360,[0.1,0.5].smooth(),[0.1,0.5].reverse().smooth()).scale(0.99).repeat(8,8).scroll(()=>(time/-10),()=>(time/-10)).diff(osc(50,0.25).mult(osc(50,0.25).rotate(1.57)).thresh()).out(o1)
+voronoi(1,4,3).repeat(8,8).scroll(()=>(time/-10),()=>(time/-10)).blend(osc(50,0.25).mult(osc(50,0.25).rotate(1.57)).thresh()).out(o2)
+solid().add(o1,[1,0].fast(1/4)).add(o2,[0,1].fast(1/4)).mult(osc(10,0.5,300).diff(gradient(1)).diff(solid([0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1].smooth(),[0,0,0,0,1,1,1,1].smooth(),[0,0,1,1].smooth(),[0,1].smooth())).invert().hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).saturate([0,5].ease('sin')).brightness([0,1].smooth()).contrast([1,2].smooth())).scale([0,1].smooth().fast(1/2)).out(o3)

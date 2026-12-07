@@ -1,0 +1,6 @@
+// instagram: livacengiz_
+// author: radoiz
+// triangle with wind
+
+osc().color(1, 2, 4).repeat(2,2).kaleid(3).modulateRotate(noise(2, 0,9).rotate(0.8, 0.4).kaleid(90), 0.60).out(o2)  
+render(o2)

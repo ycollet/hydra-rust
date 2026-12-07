@@ -1,0 +1,11 @@
+
+ 
+
+osc(100, -.1, .75)
+.diff(osc(20, .1 ).rotate())
+.modulateScale(noise(1.5, .25))
+.diff(shape(5, .1, .25).modulateScale(osc(10), 1, 1)
+     .diff(shape(3, .2, .5).color(1,1,0))
+     .add(shape(6, .5, .2).rotate(()=> Math.sin(time*.2))))
+.modulatePixelate(noise(3).pixelate(8,8), 1024, 8)  
+.out(o0)

@@ -1,0 +1,12 @@
+
+ 
+s0.initCam(1)
+s1.initImage ("https://files.catbox.moe/nys56m.png")
+
+src(o0)
+.scale(1.01)
+.color(0,0,255)
+.modulate(noise(40),0.01)
+  .blend(src(s0), 0.05)
+.mask(src(s1))
+  .out(o0)

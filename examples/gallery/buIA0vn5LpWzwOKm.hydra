@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+a.show() // shows audio levels in corner
+a.setBins(4) // set number of frequency bands
+
+shape() //()=>a.fft[0]*0) // frequency controls oscillator speed*
+	.scale(()=>a.fft[0]*1) // low frequencies control rotation
+  	.rotate(()=>a.fft[1]*0.5) // high frequencies control rotation
+    .color(()=>a.fft[2], 0, 0) // highs control redness
+.out()
+
+
+
+

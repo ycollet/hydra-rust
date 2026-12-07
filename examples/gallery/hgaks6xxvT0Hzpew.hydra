@@ -1,0 +1,5 @@
+// by Liva Cengiz
+// https://www.instagram.com/livacengiz_/
+// explore to borders
+
+shape(90, 0.01, 0.4).color(2, 3, 4).modulateScale(osc(2, 0.9, 2).modulate(noise(42, 0.2, 1)).modulateRotate(o0, 0.2).modulate(o0)).out()

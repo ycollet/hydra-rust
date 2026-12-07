@@ -1,0 +1,2 @@
+//Irradiance 
+osc(44, 0.6, 1).modulate(noise(222)).rotate(0.2, 0.3).out(o0)

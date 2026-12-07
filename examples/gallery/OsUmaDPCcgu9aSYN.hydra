@@ -1,0 +1,6 @@
+shape([2,3,7,5,12,6,1000,63])
+  .rotate(() => time)
+  .color(() => 1, ()=>1 - Math.sin(time), 0.9)
+  .modulatePixelate(osc([-4,14,2,1].fast(200),0,0).rotate([1,2,3,5,8,13].fast(200),0),20)
+  .pixelate(320,240)
+  .out(o0)

@@ -1,0 +1,6 @@
+speed=0.125
+fps=speed*160
+frame=fps*5
+time=speed*8
+linear=time/5
+shape([3,7].smooth().offset(),[0.1,0.5].smooth().offset(),[0.5,0.1].smooth().offset()).mult(osc(10,1).diff(gradient(1).diff(solid([0,0,0,0,1,1,1,1].smooth(),[0,0,1,1,0,0,1,1].smooth(),[0,1,0,1,0,1,0,1].smooth()))).kaleid([3,7].smooth().offset()).rotate()).colorama([0,2].smooth().fit()).luma([0.25,0.35].ease().fast(0.5)).contrast(5).blend(o0,[0.9,0.99].smooth()).modulate(o0,0.99).scale(1).mask(osc(10,1).modulateRotate(osc(10,1)).modulate(noise(5)).modulate(voronoi(3)).color([0,0,0,1,1,1,1],[0,1,1,0,0,1,1],[1,0,1,0,1,0,1]),[0,1].smooth()).add(osc(1,2,300),[0,1].ease().offset()).out()

@@ -1,0 +1,18 @@
+// 2021-06-08
+// @cediorio
+
+voronoi(80, 0.7, 0.3)
+  .pixelate(100, 100)
+  .color(
+    0.2,
+    [8, 0.1].ease("sin").fast(0.1),
+    [2.1, 0.4].smooth().fast(0.3)
+  )
+  .diff(
+    src(o0)
+      .brightness(0.1)
+      .modulatePixelate(
+        osc(24).modulate(noise(3).thresh(0.3))
+      )
+  ).sub(src(o0).brightness(0.01))
+  .out();

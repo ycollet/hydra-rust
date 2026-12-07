@@ -1,0 +1,10 @@
+
+
+
+
+
+
+
+osc(9,0.3,0.21).luma(0.499).modulate(noise(7,1).kaleid(3)
+  .modulateRotate(noise(0.6).modulate(noise(5),0.06),2,0.21),0.3)
+  .color(-0.51,0.46,0.77).modulate(o0,0.1).contrast(2).rotate(() => Math.sin(time/2)).out()

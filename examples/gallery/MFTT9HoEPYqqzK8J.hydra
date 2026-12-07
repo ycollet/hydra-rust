@@ -1,0 +1,7 @@
+
+
+
+
+// Shihpin Lin   Taipei City   June 22, 2020
+
+noise(2,0.2).pixelate(60,60).posterize(12,0.5).modulate(o0,0.2).blend(o0,0,99).colorama(-3.2999).modulate(voronoi(2,0.01),0.13).out()

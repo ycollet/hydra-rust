@@ -1,0 +1,4 @@
+function hsb(){
+  return src(o0).hue("st.x","st.y","st.x/st.y").saturate("st.y/st.x").brightness("st.x+st.y");
+}
+osc(10,1/8,"st.x/st.y").diff(gradient(1)).diff(hsb().scale(1.01)).invert().modulateScale(osc(Math.PI+Math.E),"st.x","st.y").out()

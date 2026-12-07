@@ -1,0 +1,16 @@
+
+
+
+
+
+//s0.initScreen()
+
+src(o0)
+.shift(.01,-.03,.005)
+.scrollX(.01)
+.scale(.99)
+.diff(noise(.03).scale(.02).rotate(0.1))
+.blend(s0,.4)
+.rotate(0,.01)
+.out()
+

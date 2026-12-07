@@ -1,0 +1,39 @@
+
+fps=60
+speed=.5
+
+rn=()=>Math.random()
+ww=width>height?height/width:1
+hh=height>width?width/height:1
+//rat=8408/816//8500/816
+//hush()
+s0.initImage("https://cdn.glitch.global/dd2c647b-d387-4510-b6e0-cd366d52905c/ssfinal_long_image_with_smooth_edges.jpg?v=1699233873937",{ min: 'linear', mag: 'linear' })
+rat=12800/1024
+
+src(o0)
+//affines
+.scrollX(1/width)
+//modulation
+.modulate(solid()
+.add(src(s0).scale(1/4,rat*ww,hh,1,0).modulate(noise(6,.025).scale(1/4,1,1,rn(),rn()).scale(2).pixelate(1,8).color(1,0),1).scale([.5,1,.5,.5,.25,1,.5]).mask(noise(4,-.025).scale(1/4,1,1,rn(),rn()).scale(4).pixelate(12*2,8*2).thresh(.75,0)))
+.add(src(s0).scale(1/4,rat*ww,hh,.5,1).modulate(noise(6,-.025).scale(1/4,1,1,rn(),rn()).scale(2).pixelate(1,8).color(1,0),1).mask(noise(4,.025).scale(1/4,1,1,rn(),rn()).scale(4).scale(1,ww).pixelate(4*2,4*2).thresh(.75,0)))
+.add(gradient().brightness(-.5).mult(noise(1,-.5).scale(1/4,1,1,rn(),rn()).scale(4).scale(1,ww,hh,rn(),rn()),1),[0,0,.5,0].ease().fast(1))
+.add(noise(1,.1).color(1,0).add(noise(3,.075).scale(1/4,1,1,rn(),rn()).scale(4).color(0,1)).scale(1,ww,hh,rn(),rn()),[0,0,0,.25].ease().fast(1))
+.add(src(s0).scale(1,rat*ww,hh).modulate(solid(1,0),()=>time/10).brightness(-.5).color(1,0),[0,0,0,1].ease().fast(1).ease())
+//.pixelate(32,32)
+.color(1/width,1/height),4*0)
+//layers
+.layer(src(s0).scale(1,rat*ww,hh,.35).modulate(src(s0).scale(1,rat*ww,hh,1),()=>Math.sin(time/5)*.25*0).modulate(solid(1,0),()=>time/35)
+       .mask(solid(1,1,1).mult(solid(),[0].fast(.5))))
+.layer(src(s0).scale(1,rat*ww,hh,1).modulate(src(s0).scale(1,rat*ww,hh,0),()=>Math.sin(time/5)*.25).modulate(solid(1,0),()=>time/35)
+       .mask(osc(Math.PI,-.5).add(noise(5,-.25).scale(1/4,1,1,rn(),rn()).scale(4).scale(1,ww,hh)).thresh(.75,0)
+             .mask(noise(200,.025).scale(1/4,1,1,rn(),rn()).scale(4).thresh(.5,0))//()=>time/10%1,0))
+            ).mask(noise(2,-.075).scale(1/4,1,1,rn(),rn()).scale(4).pixelate(width,1).rotate(()=>Math.sin(time/8)*Math.PI/16).thresh(.25,0).modulate(osc(5,.1).color(0,1)))
+       .mask(solid(1,1,1).mult(solid(),[1].fast(.5))))
+.layer(src(s0).scale(1,rat*ww,hh,rn()).modulate(solid(1,0),()=>time/35).mask(osc(10,.1).diff(o0).thresh(.375,0).mask(noise(8,-.05).scale(1/4,1,1,rn(),rn()).scale(4).thresh(.75,0).pixelate(10,10)))
+       .mask(solid(1,1,1).mult(solid(),[1].fast(2))))
+.layer(src(s0).scale(1/4,rat*ww,hh,1,0).modulate(noise(13,.025).scale(1/4,1,1,rn(),rn()).scale(4).pixelate(1,4).color(1,0),1).scale([.5,1,.5,.5,.25,1,.5]).mask(noise(8,-.075).scale(1/4,1,1,rn(),rn()).scale(4).pixelate(12,16).thresh(.5,0))
+       .mask(solid(1,1,1).mult(solid(),[1])))
+.layer(src(s0).scale(1/4,rat*ww,hh,.5,1).modulate(noise(13,-.025).scale(1/4,1,1,rn(),rn()).scale(4).pixelate(1,4).color(1,0),1).mask(noise(4,.075).scale(1/4,1,1,rn(),rn()).scale(4).scale(1,ww).pixelate(4,4).thresh(.5,0))
+       .mask(solid(1,1,1).mult(solid(),[1])))
+.out()

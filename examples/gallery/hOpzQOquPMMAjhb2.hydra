@@ -1,0 +1,26 @@
+// DMTXT // Videoinstalación Controlada con una M.AUDIO X SESSION!
+
+solid(() => cc[29] * 2, () => cc[28] * 2, () => cc[27] * 2)
+	.layer(shape(() => cc[24] * 40, () => cc[25] * .5, () => cc[26] * 2)
+		.scroll(() => cc[31], () => cc[32])
+		.rotate(() => cc[33] * 2.5)
+		.luma())
+	.color(() => cc[11], () => cc[12], () => cc[14])
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.modulateHue(o0, () => cc[15] * 25)
+	.colorama(.005)
+	.diff(shape(10, .0001, .5)
+		.luma()
+		.color(0, .25, .25)
+		.scroll(() => mouse.x * -.005, () => mouse.y * -.005).modulate(osc(10,.1),.1))
+	.mult(shape(4,.75,.8).scale(1,1.1,1.2))
+	.blend(noise(1).shift(.1,.1,-.1).hue(.1),()=>cc[17]*.015)
+	.out(o0)
+
+setResolution(1280, 800)
+
+speed=-2

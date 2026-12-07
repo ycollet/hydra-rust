@@ -1,0 +1,13 @@
+(async() => {
+    
+
+//KNTSGi 金継ぎ//
+osc(100,0.5).rotate(-0.180).kaleid(23).repeat().rotate(-0.90).color(1,2,2).out(o0)
+
+shape(3,0.2).repeat(2).kaleid().out(o1)
+osc(2,0.1,0.8).out(o2)
+src(o0).diff(o1).diff(o2).out(o3)
+render(o3)
+
+
+})().catch(err=>log(err.message,"log-error"))

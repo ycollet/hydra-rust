@@ -1,0 +1,2 @@
+osc(90,1,1).layer(voronoi(60,5,10).mask(shape(4,0.2,0)))
+  .out()

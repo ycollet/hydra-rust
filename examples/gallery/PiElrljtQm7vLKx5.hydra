@@ -1,0 +1,5 @@
+noise(3.996)
+  .colorama(12.656)
+  .saturate(0.924)
+  .invert(19.473)
+  .out();

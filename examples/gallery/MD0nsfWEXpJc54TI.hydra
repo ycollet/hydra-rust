@@ -1,0 +1,11 @@
+osc()
+.color(200,0.1,0.4)
+.pixelate(0.7)
+  .mult(osc(10,1,200))
+.mult(shape(666))
+.kaleid(2)
+.scrollX([0,0.25,0.5,0.75,1].fast(5),0)
+
+
+
+  .out()

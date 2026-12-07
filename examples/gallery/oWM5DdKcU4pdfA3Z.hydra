@@ -1,0 +1,97 @@
+
+// ======================================
+// MYCELIA — ORGANIC FLOW
+// FIXED RECTANGLE SHAPES
+// MOVING GEOMETRIC FRAGMENTS
+// ======================================
+
+s0.initImage("https://i.ibb.co/fzFdKrCv/206.jpg")
+
+// SETTINGS
+const SPEED = 1.1
+const MOVE = 0.5
+const ORGANIC = 0.2
+const GREEN = 0.16
+
+// 1. CLEAR PORTRAIT
+src(s0)
+  .scale(1.04)
+  .modulate(
+    noise(1.5, 0.08).scrollX(0.015),
+    0.012
+  )
+  .contrast(1.2)
+  .saturate(0)
+  .out(o1)
+
+// 2. ORGANIC FLOW INSIDE PHOTO
+// Flow happens BEFORE the rectangular masks.
+
+src(o1)
+  .modulate(
+    noise(1.8, 0.08)
+      .scrollY(0.008),
+    ORGANIC
+  )
+  .modulate(
+    noise(2.5, 0.12)
+      .pixelate(9, 16),
+    MOVE
+  )
+  .out(o2)
+
+// 3. SOFT GREEN ORGANIC TEXTURE
+voronoi(5, 0.08, 0.15)
+  .modulate(
+    noise(2, 0.08).scrollY(0.008),
+    0.18
+  )
+  .contrast(1.5)
+  .brightness(-0.2)
+  .color(0.35, 0.55, 0.42)
+  .out(o3)
+
+// 4. COMPOSITE
+// Masks are applied AFTER organic distortion.
+// Their straight edges stay rectangular.
+
+src(o1)
+
+  // Large rectangles
+  .layer(
+    src(o2)
+      .scrollX(() => Math.sin(time * SPEED) * 0.18)
+      .scrollY(() => Math.cos(time * 0.85) * 0.12)
+      .mask(
+        noise(3, 0.15)
+          .pixelate(6, 10)
+          .thresh(0.58, 0.04)
+      )
+  )
+
+  // Small rectangles
+  .layer(
+    src(o2)
+      .scrollX(() => Math.sin(time * 1.5) * 0.12)
+      .scrollY(() => Math.cos(time * 1.2) * 0.08)
+      .mask(
+        noise(5, 0.2)
+          .pixelate(14, 24)
+          .thresh(0.7, 0.04)
+      )
+  )
+
+  // Green texture inside rectangular regions
+  .add(
+    src(o3)
+      .mask(
+        noise(3, 0.15)
+          .pixelate(6, 10)
+          .thresh(0.6, 0.05)
+      ),
+    GREEN
+  )
+
+  .out(o0)
+
+render(o0)

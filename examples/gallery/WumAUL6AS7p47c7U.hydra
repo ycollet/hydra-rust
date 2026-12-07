@@ -1,0 +1,66 @@
+//feedbacks
+ // Lili
+
+noise(3,0.5)
+.mask(shape(4))
+.colorama(0.5)
+.out(o1)
+
+src(o0)
+.rotate(0.005)
+.blend(o1)
+.modulateScale(o0,0.35)
+.out()
+
+//EJEMPLO 2
+noise(3,0.1,2)
+.mult(shape(4))
+.scale(2)
+.colorama(.8)
+.out(o1)
+
+src(o0)
+.modulate(osc(3,.5),0.01)
+.blend(o1,0.1)
+.out()
+
+
+///EJEMPLO 3
+
+osc(60,0.1,2)
+.mult(shape(4))
+.out(o1)
+
+src(o0)
+.modulate(src(o0).scale(1.02),0.02)
+.blend(o1,0.1)
+.out()
+
+///EJEMPLO 4
+
+osc(6,0.03,2)
+.mult(shape(4))
+.out(o1)
+
+src(o0)
+.modulateHue(src(o0)
+.scale(1.02),3)
+.blend(o1,0.01)
+.out()
+
+///EJEMPLO 5
+
+osc(3,0.03,2)
+.mult(shape(4))
+.out(o1)
+
+
+src(o0)
+.modulateHue(src(o0).scale(1.02),-3)
+.diff(src(o1)
+.rotate(45,0.5)
+.luma(0.1,1e-6))
+.out()
+
+hush()
+

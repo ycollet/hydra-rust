@@ -1,0 +1,15 @@
+// https://ojack.github.io
+osc(9, 0.081, 1.116)
+	.color(5.732, 0.834, 1.1)
+	.pixelate(-1, 20)
+.kaleid(Math.random(2)*10)
+	.rotate(0.30, 0.079)
+	.modulate(noise(1.828), () => 2.727 * Math.sin(0.08 * time))
+
+.scale(Math.random(5)*25)
+
+.repeatX(Math.random(2)*200)
+	.rotate(0.30, 0.079)
+.scale(Math.random(5)*0.25)
+	.modulate(noise(1.828), () => 2.727 * Math.cos(0.08 * time * 0.25))
+	.out(o0);

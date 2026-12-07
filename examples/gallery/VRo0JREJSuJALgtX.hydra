@@ -1,0 +1,4 @@
+s0.initCam()
+src(s0).scale(1,1,1).invert().luma().invert().out(o0)
+osc(10, 0.02, 1).pixelate(16,1).layer(src(o0)).out(o1)
+render(o1)

@@ -1,0 +1,8 @@
+// @ferdoropeza
+s0.initVideo("https://media.giphy.com/media/AS9LIFttYzkc0/giphy.mp4");
+src(s0).hue(1.711).saturate(2.5).luma().shift(0.9).out();
+s1.initCam();
+src(s1).add(solid().layer(src(s0).color(1.2, 0.2, 0.3).invert(0.18).posterize([0.164, 5, 15, 30], 0.5))).out(o1);
+src(o0).diff(src(o1)).out(o2);
+src(o0).thresh(0.7, 0.9).layer(src(s1).invert(-2).luma().invert().color(1.2, 0.7, -1)).blend(src(o2).color(-1, -1, 1)).hue(0.01).luma(0.1).out(o3);
+render(o3);

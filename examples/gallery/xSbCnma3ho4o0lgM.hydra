@@ -1,0 +1,21 @@
+s0.initVideo("https://mysteriouscreature-afk.github.io/code-jam-samples/pigeonorgy.mp4")
+
+s2.initVideo("https://mysteriouscreature-afk.github.io/code-jam-samples/pigeonsleeping.mp4")
+
+s3.initImage("https://d1uvxqwmcz8fl1.cloudfront.net/tes/resources/11015741/439163d3-0845-4c89-b9a2-0dbc6c643e9a/image?width=500&height=500&version=1523716959624")
+
+src(s0)
+	.modulate(noise([0.8, 0.3].smooth(), 0.5, 0.9))
+	.colorama([0.3, 0.2, 0.1, 0.01, 0.66].smooth(), 0.3, 0.4)
+.scrollX(1,0.2)
+.diff(src(s2)
+           .scale(1)
+      .contrast(2, 3.2, 3.3)
+		  .mask(shape(50).scale(3.5))
+		   .modulate(noise(1, 0.2, 0.5, 0.01, 1))
+          , 0.1)
+.out(o0)
+
+
+
+

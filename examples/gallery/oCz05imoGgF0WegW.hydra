@@ -1,0 +1,12 @@
+
+ //@area.metropolitana - E(R
+gradient(2,9)
+.mask(shape(3).modulate(voronoi()).repeat(6,6).rotate(0.01,-1))
+.out(o0)
+
+src(o0).rotate(-0.001,-0.9).brightness(0.3).diff(o1)
+  .modulate(noise(1.01,0.9,0.2))
+.modulateKaleid(voronoi())
+  .out(o1)
+
+render(o1)

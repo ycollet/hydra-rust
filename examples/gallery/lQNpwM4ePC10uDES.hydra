@@ -1,0 +1,4 @@
+
+ 
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/2/25/Hydra-Foto.jpg")
+src(s0).out()

@@ -1,0 +1,10 @@
+//Image of computing on a blurred moving circuit in a PC
+//@HirotoshiUchida
+var xpos = [0.15,0.15,0.85,0.85].smooth().fast(10)
+var ypos = [0.15,0.85,0.85,0.15].smooth().fast(10)
+substrate = () => shape(4,0.4,0.6).colorama(0.1).luma(0.99).scale(1.01).mult(solid(0,[0,1,1].reverse().smooth(),[1,0,1].reverse().smooth()).brightness([0,1].smooth()).contrast(2)).scale(1.1)
+light = () => shape(360,0,0.01).scale(2).mult(solid(0,[0,1,1].smooth(),[1,0,1].smooth()).brightness([0,1].smooth()).contrast(5)).scroll(xpos,ypos).scroll(0.5,0.5).scale(3/4*1.01).scale(1.1)
+circuit = () => solid().layer(substrate()).layer(light().luma().contrast(10))
+solid().layer(src(o1)).layer(src(o2)).blend(circuit().scroll(()=>Math.cos(time),()=>Math.sin(time))).out()
+light().contrast(10).scroll(()=>Math.sin(time),()=>Math.cos(time)).out(o1)
+substrate().scroll(()=>Math.sin(time),()=>Math.cos(time)).add(o2,[0.98,1].smooth()).blend(o2,[0,1].smooth()).out(o2)

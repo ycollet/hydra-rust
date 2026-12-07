@@ -1,0 +1,18 @@
+// e_e
+// eerie_ear @sebzabs
+
+osc(4, 0.1, 0.8)
+  .color(1.04,0, -1.1)
+  .rotate(0.30, 0.1)
+  .pixelate(12, 8)
+  .modulate(noise(2.5), () => 1.5 * Math.sin(0.0008 * time))
+  .posterize(3)
+	.blend(src(o0),0.25).color(0.4)
+	.mult(src(o0),0.35).color(0.4).scale(1.1,0.5)
+//   .diff(src(o0).scale(0.7))
+  .out(o0)
+
+
+// based on
+// by Olivia Jack
+// https://ojack.github.io

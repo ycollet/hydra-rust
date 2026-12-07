@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://hyper-hydra.glitch.me/hydra-canvas.js"),await loadScript("https://hyper-hydra.glitch.me/hydra-convolutions.js"),setResolution(window.innerHeight*16/9,window.innerHeight),canvas.setRelativeSize(1),canvas.setAlign("center"),canvas.setLinear(),rn=()=>Math.random(),A=height/width
+
+s0.initImage("https://cdn.midjourney.com/u/27be461b-b81b-4bfe-8c6c-c9c29aa9df9d/7e0efbf39c4ff4e52baca14207fcb3b9cd46e946e72fc41d5dc913737320376d.png",{min:'linear',mag:'linear'})
+s1.initImage("https://cdn.midjourney.com/u/27be461b-b81b-4bfe-8c6c-c9c29aa9df9d/12b9e64bf596317a0693e08d1a681a7852c054d379399b25cdda7326698b66c1.png",{min:'linear',mag:'linear'})
+s2.initImage("https://cdn.midjourney.com/u/27be461b-b81b-4bfe-8c6c-c9c29aa9df9d/2794f4fda1ae3e208461a17ec0b72e5bf5fb3eebe70296c5ae50b3c6e8fcb35f.webp",{min:'linear',mag:'linear'})
+
+src(s0)
+.mask(src(s1)
+//.diff(osc(Math.PI,-.25).brightness(.75).kaleid(100).scale(1,A))//.diff(osc(Math.PI*2,.1))
+      .blend(src(s2).g().blend(src(s2).r(),.75),.25).contrast(2).brightness(-.5).blend(solid(1,1,1),()=>Math.sin(time)))
+.out()
+
+

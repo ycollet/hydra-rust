@@ -1,0 +1,41 @@
+
+noise(20, 0.3)
+
+  .add(shape(4),[1,0.25,0.5,0.75,1])
+.modulateKaleid(osc(11,0.5,0),50)
+  .scale(0.1,0.3)
+ //.modulate(noise(0,0.1))
+.mask(voronoi(),3,0.5).invert([0,1])
+  .saturate( ({time}) => Math.sin(time) * 10 )
+.thresh(0.5,0.04)
+.color(0,0,1)
+//.modulatePixelate(noise(25,0.5),100)
+  .colorama([0.005,0.33,0.66,1.0].fast(0.220))
+.mult(voronoi(13,0.5,5))
+.add(shape(20))
+//.kaleid(15)
+.add(shape(50))
+ .colorama([5,0.33,0.66,1.0].fast(5))
+.hue(({time}) => Math.sin(time))
+.modulateScale(osc(4,-0.5,0))
+.modulate(osc(25,0.1,0.5)
+              //.kaleid(50)
+              .scale(({time})=>Math.sin(time*1)*0.5+1)
+              .modulate(noise(0.6,0.5)),
+              0.5)
+  .add(voronoi(5,0.3,0.3))
+  .colorama([0.005,0.33,0.66,1.0].fast(0.220))
+.scrollY(1,0)
+.saturate( ({time}) => Math.sin(time) * 10 )
+.modulate(osc(25,0.1,0.5))
+//.modulatePixelate(voronoi(10,0.5),50)
+.modulateHue(src(o0).scale(1.01),1)
+.color(0, 0 , 1)
+
+
+
+
+
+
+
+.out(o0)

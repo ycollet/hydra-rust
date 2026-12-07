@@ -1,0 +1,9 @@
+//ANA G
+shape(1, () => a.fft[0]*0.1)
+  .color(1, 1, 1)
+  .repeat(9, 5)
+  .modulateKaleid(osc(22, 3))
+  .out(o0);
+
+render(o0)
+a.show();

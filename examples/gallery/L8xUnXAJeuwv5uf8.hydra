@@ -1,0 +1,4 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+shape(1).color(-1,4).repeat(5,4).scrollX(-21,0.1).rotate(2,2).repeat(0,1).out()
+
+shape(1).color(0.5).scrollX(-2,2).rotate(12,1).out()

@@ -1,0 +1,52 @@
+s0.initCam();
+
+src(s0)
+.thresh()
+.mult(
+  osc(900, 1.0, 0)
+  .rotate( ()=>Math.PI * 90 / 180)
+)
+.blend(
+  src(s0)
+  .thresh(()=>1.0-a.fft[0])
+  .scrollX(0.01, 0)
+  .color(0,1,0)
+)
+.add(
+  shape(50, ()=>a.fft[0])
+  .color(0,1,0)
+  .scale(1.0, 0.7)
+  .repeat([5,10,2],[5,10,2])
+  .scale( ()=>a.fft[0] )
+  .modulateScale(
+    osc())
+ )
+.out(o0);
+
+
+shape(50, ()=>a.fft[0])
+  .color(0,0,1)
+  .scale(1.0, 0.7)
+  .repeat([5,10,2],[5,10,2])
+  .scale( ()=>a.fft[0] )
+  .modulateScale(
+   osc()
+	)
+.diff(gradient(1.0).color(1,0,1))
+.add(
+  solid(0.8,1,0)
+)
+.out(o1)
+render(o1);
+
+
+
+
+
+
+
+
+
+
+
+

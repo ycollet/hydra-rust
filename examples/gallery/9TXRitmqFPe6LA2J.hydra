@@ -1,0 +1,41 @@
+setFunction({
+	name: 'jigsawShift',
+	type: 'coord',
+	inputs: [{
+			type: 'float',
+			name: 'tilesX',
+			default: 4
+		},
+		{
+			type: 'float',
+			name: 'tilesY',
+			default: 4
+		},
+		{
+			type: 'float',
+			name: 'amplitude',
+			default: 0.2
+		},
+		{
+			type: 'float',
+			name: 'speed',
+			default: 1.0
+		}
+	],
+	glsl: `
+    vec2 st = _st;
+    vec2 tileSize = vec2(1.0 / tilesX, 1.0 / tilesY);
+    vec2 tile = floor(st * vec2(tilesX, tilesY));
+    float seedX = fract(sin(dot(tile, vec2(12.9898,78.233))) * 43758.5453);
+    float seedY = fract(sin(dot(tile, vec2(93.9898,67.345))) * 43758.5453);
+    vec2 offset = vec2(seedX, seedY) * amplitude;
+    float t = clamp(1.0 - (time * speed), 0.0, 1.0);
+    st += offset * t;
+    return st;
+  `
+});
+s0.initCam();
+src(s0)
+	.jigsawShift(10, 10, 10, .01)
+	.invert()
+	.out(o0);

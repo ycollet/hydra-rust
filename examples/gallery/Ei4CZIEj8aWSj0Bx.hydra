@@ -1,0 +1,6 @@
+// moire
+// by Olivia Jack
+// twitter: @_ojack_
+pattern = () => osc(200, 0.45).kaleid(152.067).scale(0.699, 0.138);
+// 
+pattern().scrollX(0.137, 0.01).mult(pattern()).out();

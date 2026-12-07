@@ -1,0 +1,42 @@
+// Entorno Sintético
+// LOGO INTERMITENTE
+
+src(s0)
+  .invert()
+  .luma(0.5, 0.1)
+
+  .mult(
+    noise(3, 0.2)
+      .thresh(
+        () =>
+          0.45 +
+          Math.sin(time * 1.5) * 0.4,
+        0.08
+      )
+  )
+
+  .scale(() =>
+    0.7 +
+    Math.sin(time * 0.8) * 0.2
+  )
+
+  .scrollX(() =>
+    Math.sin(time * 0.3) * 0.12
+  )
+
+  .scrollY(() =>
+    Math.cos(time * 0.2) * 0.12
+  )
+
+  .modulate(
+    noise(8, 0.15),
+    0.15
+  )
+
+  .color(0, 0, 0)
+
+  .add(
+    solid(1.0, 0.28, 0.015)
+  )
+
+  .out(o0)

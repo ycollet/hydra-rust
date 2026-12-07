@@ -1,0 +1,3 @@
+//@georqx
+
+noise(10,.5).kaleid(100).color(10,.5,-.5).luma(.5,.1).out()

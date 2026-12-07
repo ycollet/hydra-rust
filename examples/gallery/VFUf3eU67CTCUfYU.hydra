@@ -1,0 +1,101 @@
+// ============================================================
+// HYDRA — GENERATIVE VISUAL
+// "COSMIC FLUX"
+// ============================================================
+// 
+// Feedback + osciladores + modulación + kaleidoscopio
+// + rotación + distorsión + color dinámico.
+// 
+// Pegar TODO el código en:
+// https://hydra.ojack.xyz/
+// ============================================================
+// ------------------------------------------------------------
+// VELOCIDAD GENERAL
+// ------------------------------------------------------------
+speed = 0.85;
+// ------------------------------------------------------------
+// CAPA 1 — OSCILADORES
+// ------------------------------------------------------------
+// 
+// Creamos una estructura geométrica dinámica a partir de
+// múltiples ondas superpuestas.
+// 
+osc(6, 0.023, 1.2)
+	.modulate(osc(3, 0.15, 0)
+		.rotate(() => time * 0.02), 0.35)
+	.modulateScale(osc(2, 0.1, 1), 0.35)
+	.rotate(() => time * 0.015)
+	.out(o0);
+// Distorsión horizontal
+// Distorsión vertical
+// Rotación lenta
+// ------------------------------------------------------------
+// CAPA 2 — PATRÓN GEOMÉTRICO
+// ------------------------------------------------------------
+shape(5, 0.45, 0.08)
+	.scale(() => 1.0 + Math.sin(time * 0.7) * 0.12)
+	.rotate(() => time * 0.03)
+	.modulate(osc(4, 0.2, 0), 0.139)
+	.repeat(2, 2)
+	.color(() => 0.5 + Math.sin(time * 0.3) * 0.5, () => 0.2 + Math.sin(time * 0.5) * 0.3, 1)
+	.out(o1);
+// Pulso permanente
+// Giro
+// Deformación
+// Repetición
+// ------------------------------------------------------------
+// CAPA 3 — KALEIDOSCOPIO
+// ------------------------------------------------------------
+// 
+// Tomamos la primera capa y la convertimos en una estructura
+// radial.
+// 
+src(o0)
+	.kaleid(() => 4 + Math.floor(Math.sin(time * 0.15) * 3))
+	.rotate(() => time * -0.01)
+	.scale(() => 1.02 + Math.sin(time * 0.4) * 0.015)
+	.modulate(osc(2, 0.1, 0), 0.15)
+	.out(o2);
+// ------------------------------------------------------------
+// CAPA 4 — FEEDBACK
+// ------------------------------------------------------------
+// 
+// El feedback es uno de los recursos más potentes de Hydra.
+// 
+// La imagen vuelve a entrar en sí misma y crea una especie
+// de organismo visual que evoluciona continuamente.
+// 
+src(o2)
+	.scale(() => 1.005 + Math.sin(time * 0.3) * 0.002)
+	.rotate(() => 0.002 + Math.sin(time * 0.2) * 0.003)
+	.modulate(osc(1.5, 0.08, 0), 0.08)
+	.blend(src(o1), 0.25)
+	.out(o3);
+// ------------------------------------------------------------
+// COLOR
+// ------------------------------------------------------------
+// 
+// Aplicamos una transformación cromática independiente del
+// movimiento geométrico.
+// 
+src(o3)
+	.color(() => 1.0, () => 0.35 + Math.sin(time * 0.17) * 0.35, () => 0.55 + Math.sin(time * 0.23) * 0.45)
+	.contrast(1.4)
+	.brightness(() => -0.05 + Math.sin(time * 0.25) * 0.05)
+	.saturate(1.5)
+	.out(o4);
+// ------------------------------------------------------------
+// SEGUNDA CAPA DE FEEDBACK
+// ------------------------------------------------------------
+// 
+// Añadimos otra escala temporal para producir profundidad.
+// 
+src(o4)
+	.scale(() => 1.003 + Math.sin(time * 0.11) * 0.0015)
+	.rotate(() => Math.sin(time * 0.13) * 0.002)
+	.blend(src(o3), 0.15)
+	.out(o5);
+// ------------------------------------------------------------
+// SALIDA FINAL
+// ------------------------------------------------------------
+render(o5);

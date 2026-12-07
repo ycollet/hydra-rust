@@ -1,0 +1,29 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by nervousdata
+
+
+height = window.innerHeight*0.07
+mass = "The twisting of the largest cables, the rolling, hammering, and cutting large masses of iron, the draining of our mines. "
+
+p5 = new P5();
+
+p5.draw = () => {
+  p5.background(230,240,230);
+  p5.fill(0,0,0);
+  p5.textSize(height);
+  p5.textLeading(height * 1.5);
+  p5.textFont("serif");
+  p5.text(mass + "\n" + mass + "\n" + mass + "\n" + mass, 5, 100, p5.windowWidth, p5.windowHeight);
+} // Charles Babbage
+
+p5.hide();
+
+s0.init({ src: p5.canvas });
+
+mill = () => osc(22,0.02,0).posterize(8).thresh(0.5)
+text = () => src(s0)
+text()
+  .scrollX(0.1,-0.011).mask(mill())
+  .add(text().scrollX(0.1,0.012).mask(mill().invert(1)))
+.layer(src(o0).mask(mill().diff(mill().rotate(Math.PI*0.25)).scale(0.75),0.01))
+.out(o0);

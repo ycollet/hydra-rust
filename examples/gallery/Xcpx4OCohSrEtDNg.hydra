@@ -1,0 +1,19 @@
+// load an image into a source object
+s0.initImage("https://i.imgur.com/Sst6qcR.jpeg")
+src(s0).out(o0)
+
+
+s3.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExczZhZmx4a2tocWRtMm1xN2V0OGIycGptcm9oZHNjdHE1ZTA0OHJpOSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/fCnHxeDrUCwxxCLi2l/giphy.mp4")
+src(s3).out(o3)
+
+s2.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOTRxbDUzem1wMTBvcXJueTRza3VwaWtpNHVscmY3NmhkZzd3OTg0MCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/fS2w3PPpE9nMCo08eq/giphy.mp4")
+src(s2).out(o2)
+
+
+
+s1.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMHU1eWNwMWI1dDZoazlvMG9maGo3d2ppMGgxdWk4Z2pwZ3Bidm96cCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/nAzI7DkpUMyDskGJR9/giphy.mp4")
+src(s1).out(o1)
+
+
+
+render()  // show all outputs

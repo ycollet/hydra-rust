@@ -1,0 +1,77 @@
+a.setBins(6)
+audio = new Audio()
+audio.src = "https://res.cloudinary.com/dtfkif4uo/video/upload/v1780801091/Erasure_-_Always_Official_4k_Video_sjyigs.mp3"
+audio.crossOrigin = "anonymous"
+audio.loop = true
+
+source = a.context.createMediaElementSource(audio)
+source.connect(a.meyda._m.spn)
+source.connect(a.context.destination)
+
+a.setBins(6)
+a.setSmooth(0.8)
+a.setScale(2)
+a.show()
+
+audio.play()
+
+// --- VISUALS ---
+const gifs = [
+  "https://media.giphy.com/media/xjSf5gmqjE1asZx2SN//giphy.mp4",
+  "https://media.giphy.com/media/apEXJ9jzYnSWv5YzcM//giphy.mp4",
+  "https://media.giphy.com/media/epBmrwbLld4IVeizf3//giphy.mp4",
+  "https://media.giphy.com/media/IhBNczc4LeTrq//giphy.mp4",
+  "https://media.giphy.com/media/xjSf5gmqjE1asZx2SN//giphy.mp4",
+  "https://media.giphy.com/media/KtM3PLQBpguaI//giphy.mp4",
+  "https://media.giphy.com/media/Zaej3GIZTzCI8//giphy.mp4",
+  "https://media.giphy.com/media/HyUtD3Dx0VQk0//giphy.mp4",
+  "https://media.giphy.com/media/OhkMiKX0uMmLC//giphy.mp4",
+  "https://media.giphy.com/media/brEis8EBTBO4flSV8i//giphy.mp4",
+  "https://media.giphy.com/media/xThuWu82QD3pj4wvEQ//giphy.mp4",
+  "https://media.giphy.com/media/6LygV2CaXxxaDDCopf//giphy.mp4",
+  "https://media.giphy.com/media/AS9LIFttYzkc0//giphy.mp4",
+  "https://media.giphy.com/media/xjSf5gmqjE1asZx2SN//giphy.mp4",
+  "https://media.giphy.com/media/xjSf5gmqjE1asZx2SN//giphy.mp4",
+  
+]
+
+let i = 0
+setInterval(() => {
+  i = (i + 1) % gifs.length
+  s0.initVideo(gifs[i])
+}, 5000) // 
+
+const oscs = [
+  () => osc(10, 0.1, () => a.fft[4] * 2)
+          .color(1, 0.5, () => a.fft[4] * 3)
+          .rotate(() => a.fft[0] * 2)
+          .modulate(noise(3, 0.2)),
+  () => osc(20, 0.05, () => a.fft[2] * 3)
+          .color(() => a.fft[1], 0, () => a.fft[3])
+          .kaleid(4),
+  () => osc(5, 0.2, () => a.fft[0] * 4)
+          .color(0, () => a.fft[2], 1)
+          .rotate(0.1)
+          .modulate(noise(2, 0.5)),
+]
+
+let j = 0
+setInterval(() => {
+  j = (j + 1) % oscs.length
+  oscs[j]().out(o1)
+}, 5000)
+
+// Extract bright pixels from gif as a mask
+src(s0)
+  .luma(0.5, 0.1)  // threshold at 0.5 brightness, 0.1 smoothing
+  .out(o2)
+
+
+// OR simpler: multiply oscillator by the luma mask, then blend
+src(o1)
+  .mult(src(s0).luma(0.5, 0.1))  // oscillator visible only in bright areas
+  .blend(src(s0), 0.3)           // blend back some original gif
+  .out(o0)
+
+render(o0)
+

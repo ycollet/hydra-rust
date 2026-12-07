@@ -1,0 +1,9 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-canvas.js"),await loadScript("https://hyper-hydra.glitch.me/hydra-convolutions.js"),setResolution(window.innerHeight,window.innerHeight),canvas.setRelativeSize(1),canvas.setAlign("center"),canvas.setLinear(),smtstp=2/height,rn=()=>Math.random(),A=height/width,ns=(f=1,v=.1,x=rn(),y=rn())=>noise(f,v).modulate(solid(width*x,height*y),1)
+
+shape(width,.5,smtstp).mask(shape(width,.25,smtstp).invert()).mask(shape(4,1,smtstp).scale(1,1,.5,.5,0)).modulate(solid(0,1),.125)
+.modulate(ns().color(1,0).add(ns().color(0,1)).pixelate(1,1))
+.layer(shape(width,.5,smtstp).mask(shape(width,.25,smtstp).invert()).mask(shape(4,1,smtstp).scale(1,1,.5,.5,1))
+    .modulate(ns().color(2,0).add(ns().color(0,1)).pixelate(1,1)))
+.layer(shape(width,.5,smtstp).mask(shape(width,.25,smtstp).invert()).mask(shape(4,1,smtstp).scale(1,1,.5,.5,1)).modulate(solid(0,1),-.25)
+    .modulate(ns().color(1,0).add(ns().color(0,1)).pixelate(1,1)))
+.out()

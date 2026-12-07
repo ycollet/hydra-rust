@@ -1,0 +1,9 @@
+//Kaleid #01
+//by Marto
+//https://www.instagram.com/marto.___/
+
+osc(10,0.1,8)
+.modulateScale(osc(8,0.06,8).kaleid(8))
+.modulate(o0,0.1)
+.modulateKaleid(shape(1,0.7,1))
+.out()

@@ -1,0 +1,12 @@
+
+s0.initVideo("https://cdn.glitch.global/c3b47f2f-df51-44d8-88fa-3d80edae5b75/painting.MOV?v=1670337056958")
+src(s0)
+    .modulateScrollX(noise(), 0.01, 0.1)
+    .diff(osc(5,-0.04,0.9).kaleid(50))
+    .modulateScrollY(voronoi(0.05, 0.2, 0.3), -1.9, 0.9)
+    .scrollX(0, ({time}) => Math.sin(time*0.5)*0.0005 ) //movement
+    .scrollY(0, ({time}) => Math.cos(time*0.1)*-0.00007 ) //movement
+    .diff(noise(0.8,0.2).luma(0.5,0.1).invert().colorama(0.8)) //vibrant oil drops
+	.modulateRotate(shape(50,0.3,07),0.0057)
+	.luma(.2)
+  .out(o0)

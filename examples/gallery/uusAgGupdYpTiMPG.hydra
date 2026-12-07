@@ -1,0 +1,3 @@
+//kaleid2
+s0.initCam()
+src(s0).scale(0.5).rotate("floor(atan(st.y-0.5,st.x-0.5)*3.141)/3.141+time").out()

@@ -1,0 +1,1 @@
+shape(4, 0.998).mult(osc(6.825, 0.25, 0.064)).modulateRepeatX(osc(10), 5.0, ({time}) => Math.sin(time) * 5).scale(1.266, 0.5, 0.05).out(o0);

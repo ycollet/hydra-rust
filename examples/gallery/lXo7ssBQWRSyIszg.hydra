@@ -1,0 +1,32 @@
+setFunction({
+  name: 'polar',
+  type: 'coord',
+  inputs: [
+    { name: 'repeat', type: 'float', default: 1 }
+  ],
+  glsl:
+`   vec2 st = _st - 0.5;
+   float r = length(st);
+   float a = atan(st.y, st.x);
+   float pi = 2./repeat*3.1416;
+   a=mod(a+3.1416,pi*2.);
+   if(a>pi)a=pi*2.-a;
+   return vec2(r*2., a/pi);`
+})
+osc().thresh()
+	.diff(osc().thresh().kaleid(2))
+	.diff(osc(30).thresh().rotate(Math.PI/4))
+	.scale(2).thresh()
+	.polar().kaleid(6).scale(1,innerHeight/innerWidth)
+	.pixelate(512,64)
+	.scale(.75)
+	.out(o0)
+src(o0)
+	.diff(src(o1).scale(1.01).luma(.8).blend(o1,.2).pixelate(512/.75,64/.75))
+	.out(o1)
+render(o1)
+speed=.12
+//ritchse
+//instagram.com/ritchse
+
+

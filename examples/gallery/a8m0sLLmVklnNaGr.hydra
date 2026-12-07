@@ -1,0 +1,178 @@
+// ===============================
+// TONESOON V7
+// Hydra + p5 Cyber Data Flow
+// ===============================
+
+p5 = new P5()
+
+chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789汤泉松松"
+
+particles = []
+
+W = 1920
+H = 1080
+
+
+// 创建文字
+for (i = 0; i < 45; i++) {
+
+  particles.push({
+
+    x: Math.random() * W,
+
+    y: Math.random() * H,
+
+    size: Math.random()*120 + 40,
+
+    speed: 7,
+
+    char: chars[
+      Math.floor(
+        Math.random()*chars.length
+      )
+    ]
+
+  })
+
+}
+
+
+// ==================
+// p5 DRAW
+// ==================
+
+p5.draw = () => {
+
+
+  p5.clear()
+
+
+  p5.fill(255)
+
+
+  p5.textAlign(
+    p5.CENTER,
+    p5.CENTER
+  )
+
+
+  p5.textFont("Arial Black")
+
+
+  particles.forEach(p=>{
+
+
+    p.x += p.speed
+
+
+    if(p.x > W + 200){
+
+      p.x = -Math.random()*700
+
+
+      p.y = Math.random()*H
+
+
+      p.size =
+        Math.random()*180+30
+
+
+      p.char =
+        chars[
+          Math.floor(
+            Math.random()*chars.length
+          )
+        ]
+
+    }
+
+
+    p5.textSize(p.size)
+
+
+    p5.text(
+      p.char,
+      p.x,
+      p.y
+    )
+
+
+  })
+
+}
+
+
+// ==================
+// p5 -> Hydra
+// ==================
+
+s0.init({
+  src:p5.canvas
+})
+
+
+
+// ==================
+// BACKGROUND
+// ==================
+
+speed = 1.2
+
+
+shape(99,0.15,0.5)
+.color(0,1,2)
+
+.diff(
+shape(240,.5,0)
+.scrollX(.05)
+.rotate(()=>time/10)
+.color(1,0,.75)
+)
+
+.diff(
+shape(99,.4,.002)
+.scrollX(.10)
+.rotate(()=>time/20)
+.color(1,0,.75)
+)
+
+.diff(
+shape(99,.3,.002)
+.scrollX(.15)
+.rotate(()=>time/30)
+.color(1,0,.75)
+)
+
+.diff(
+shape(99,.2,.002)
+.scrollX(.20)
+.rotate(()=>time/40)
+.color(1,0,.75)
+)
+
+.diff(
+shape(99,.1,.002)
+.scrollX(.25)
+.rotate(()=>time/50)
+.color(1,0,.75)
+)
+
+.modulateScale(
+
+shape(240,.5,0)
+.scrollX(.05)
+.rotate(()=>time/10),
+
+()=>Math.sin(time/3)*.2+.2
+
+)
+
+.scale(1.6,.6,1)
+
+.layer(
+src(s0)
+.contrast(1.2)
+)
+
+.out()
+

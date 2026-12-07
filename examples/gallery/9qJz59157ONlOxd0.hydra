@@ -1,0 +1,22 @@
+speed=0.02
+
+osc(64,-0.02,0).thresh([0.2,0.9].fast(0.3),0).color(0,0,0)
+
+.add(osc(20,0.2,0).thresh([0.4,0.5].fast(0.1),0).color(0,0,0.8).rotate(2.5/3))
+
+
+.diff(osc(78,0.2,0).thresh([0.6,0.5].fast(0.7),0).color(0.1,0,0).rotate(1.5/3))
+	.modulateScale(osc(13,-0.01,0).thresh([0.3,.7].fast(0.75),0))
+.modulateScale(osc(56,0.01,0).thresh([0.3,0.7].fast(0.4),0))
+
+
+.diff(osc(300,0.009,0).thresh([0.9,0.8].fast(0.4),0).rotate(1.57)).pixelate(2,80).blend(o0).blend(o0)
+.mask(shape(10).scale(100).repeat(10))
+.scrollX(1,2)
+
+
+.mask(osc(2,0.11,0).thresh([0.1,0.3].fast(0.0),0).scale(0.085).scrollX(1.57))
+
+
+  
+  .out()

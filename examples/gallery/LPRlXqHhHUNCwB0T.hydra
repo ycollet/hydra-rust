@@ -1,0 +1,11 @@
+s0.initImage('https://pbs.twimg.com/media/Fd9QR_IUAAABuqr?format=jpg&name=medium');
+src(s0)
+	.modulateHue(src(o0)
+		.scale(0), 1.591)
+	.modulateRepeat(osc(0.088), 2.0, 0.411, 2.022, 4.063)
+	.diff(src(o0)
+		.scale(0.9))
+	.layer(osc(30, 0.002, 0.185)
+		.mask(shape(4, 0.325, 0))
+		.modulateRepeat(osc(10), 3.0, 3.0, 0.5, 0.5))
+	.out(o0);

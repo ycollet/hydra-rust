@@ -1,0 +1,8 @@
+osc(10,0.5,2)
+.layer(solid())
+.layer(osc(10,0.1,2).luma().rotate(Math.PI))
+.pixelate(4).blend(osc(5,0.5,5).pixelate(4).scrollX(0.3))
+.layer(osc(20,.1,9).luma().brightness(.9).rotate(Math.PI)).pixelate().luma()
+.mask(shape(4,[0.3,0.5,0.7]).scrollX(1,[0.1,-0.2]))
+.modulateRotate(o0,-.91).blend(o0)
+.out()

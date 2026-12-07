@@ -1,0 +1,2 @@
+osc(() =>mouse.y). colorama(5, 2, 3).blend(osc(40, 0.1).kaleid(3).colorama(3)).blend(osc(41,0.099).thresh().kaleid(3).rotate(0.5).colorama(2)).out(o0)
+

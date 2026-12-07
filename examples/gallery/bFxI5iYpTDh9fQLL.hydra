@@ -1,0 +1,8 @@
+
+ 
+src(s0)
+  .mult(osc()) 
+  .mult(osc(30,-0.1,3).kaleid(20))
+//.add(shape(3))
+//.color(1,1,0)
+.out()

@@ -1,0 +1,43 @@
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-color.js")
+
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-color.js")
+
+// Fondo oscuro con texturas nebulosas
+osc(10, 0.05, 0.8)  // Oscilador lento para un movimiento fluido
+  .color(0.2, 0.1, 0.5)  // Tonos oscuros (azules/morados)
+  .modulate(osc(5, 0.02).rotate(0.5), 0.3)  // Modulación para un efecto nebuloso
+  .kaleid(3)  // Simetría sutil
+  .layer(
+    noise(3, 0.2)  // Ruido como textura base
+      .modulate(osc(2).rotate(0.2), 0.1)  // Movimiento suave en el ruido
+      .colorama(0.3)  // Cambio sutil de colores oscuros
+  )
+  .out()
+
+// Pulsos de luz oscuros que se mezclan con el fondo
+shape(4, 0.3, 0.8)  // Forma básica con bordes suaves
+  .scale(() => Math.sin(time * 0.3) * 0.3 + 1)  // Respiración lenta
+  .rotate(() => Math.sin(time * 0.1) * 0.5)  // Rotación lenta
+  .modulate(noise(5).rotate(0.3), 0.2)  // Textura dinámica
+  .blend(o0, 0.6)  // Combina con la capa base
+  .color(0.1, 0.1, 0.3)  // Colores oscuros
+  .out(o1)
+
+// Destellos metálicos sutiles que emergen ocasionalmente
+src(o0)
+  .layer(
+    shape(3, 0.05)  // Triángulos pequeños como destellos
+      .scale(() => Math.sin(time * 0.5) * 0.2 + 1)
+      .rotate(() => time * 0.1)
+      .color(0.7, 0.7, 0.9)  // Tonos metálicos
+      .modulate(osc(10, 0.1), 0.2)
+      .luma(0.2, 0.3)  // Suavidad en el brillo
+  )
+  .blend(o0, 0.8)  // Combina con la base para mantener coherencia
+  .out(o2)
+
+// Mezcla final con oscilación para un efecto inquietante
+render(o2)
+

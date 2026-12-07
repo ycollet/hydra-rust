@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// trying to get closer
+// by Ritchse
+// instagram.com/ritchse
+// remix from Ritchse by Badel
+osc(0.646, -0.015, 0.103)
+	.diff(osc(166.935, 0.8)
+		.rotate(Math.PI / 0.2));
+noise(scale = 153.413, offset = 0.165)
+	.modulateScale(noise(3.5, 0.25)
+		.modulateScale(osc(8)
+			.rotate(() => Math.sin(time / 0.2))), 0.1)
+	.color(9.333, 10.6, 3.833)
+	.contrast(2.2)
+	.add(src(o0)
+		.modulate(o0, .4), .6)
+	.modulateScale(osc(0.0001), 200.017)
+	.out();

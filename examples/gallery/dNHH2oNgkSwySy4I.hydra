@@ -1,0 +1,53 @@
+//Lights and Music
+//Cam Mansanarez | @noirmak
+
+a.setScale(6)
+a.setCutoff(2)
+a.setBins(5)
+a.setSmooth(0.89)
+a.show()
+speed = 0.5
+//Green
+shape(23, 0.01, [0.2,0.7].smooth(1))
+.color(0.1, 0.7, 0.3)
+.scrollX( () => Math.sin(time*0.27))
+.scrollY( () => a.fft[1])
+
+//Red
+.add(shape(23, 0.01,[0.2, 0.7, 0.5, 0.3].smooth(1))
+  .color(0.6, 0.2, 0.6)
+  .scrollY(0.35)
+  .scrollX( () => 0.33 + a.fft[0]))
+
+//Blue
+.add(shape(23, 0.01,[0.2,0.7,0.3].smooth(1))
+  .color(0.2,0.3,0.8)
+  .scrollY(-0.35)
+  .scrollX( () => -0.33 + a.fft[4]))
+
+//Blend
+.add(
+      src(o0).shift(0.001,0.01,0.001)
+      .scrollX([0.05,-0.05].fast(0.1).smooth(1))
+      .scale([1.05,0.9].fast(0.3).smooth(1),[1.05,0.9,1].fast(0.29).smooth(1))
+      , 0.75)
+
+//.modulate(voronoi(10,2,2))
+//.modulate(noise(3, 0.3), 0.5)
+//.scale([0.1, 1].fast(2).smooth(1))
+//.rotate(5, () => a.fft[0] * 0.001)
+  //.scrollY(0.1,() => a.fft[0]+0.03)
+  //.modulateScrollX(osc(10),0.5,0.1)
+//.modulateRepeatX(shape(3, 0.3, 0.1).repeat(3, 3).rotate(0.5, 0.5), 5.0, ({time}) => Math.sin(time) * 15)
+//.modulate(shape(3, 0.5, 0.1).scrollY(0.1, 0.2), 0.1)
+//.invert()
+.contrast(1.2)
+//.color(0.5, 0.7, 0)
+  .out(o0)
+
+src(o0)
+
+.mask(shape(4, [0.3, 1.1].fast(2).smooth(0.4), 0.5).luma())
+.out(o1)
+
+render(o0)

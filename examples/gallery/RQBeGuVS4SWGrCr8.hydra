@@ -1,0 +1,3 @@
+//At the night
+//@HirotoshiUchida 
+src(o0).modulateScale(shape(360,.4,.9).repeat(2,2).luma().colorama([0,1].smooth().fast(1/10))).modulateHue(src(o0).scale([.99,1.01].smooth()),2).modulateScrollY(voronoi(2,3/2,2).rotate(1.57/2).luma()).layer(osc(5).diff(osc(5).rotate(1.57)).sub(noise(Math.PI).thresh()).mask(shape(4,[0,1].smooth(),[0,1].reverse().smooth())).luma()).scale([1/2,1].smooth()).mult(osc(10,1/2,300).diff(gradient(1)).diff(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth())).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).saturate([0,10].smooth()).brightness([0,1].smooth())).out()

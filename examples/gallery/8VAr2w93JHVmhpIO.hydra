@@ -1,0 +1,7 @@
+
+s0.initCam(0)
+src(o0)
+  .blend(s0, 0.2)
+.contrast(1.1)
+.saturate(1.1).mult(solid(1,0))
+.out()

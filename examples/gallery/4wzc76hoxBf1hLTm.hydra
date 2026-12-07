@@ -1,0 +1,82 @@
+//Fatima Yanine Arzate Ortega 
+
+bpm = 115;
+speed = 1;
+
+// Escena 1
+s0.initCam()
+src(s0)
+m1 = 0.454; m2 = 0.696; rot = 0.059;
+osc(2.952, 0.425, 0.45)
+.rotate(rot, () => time * 0.005)
+.modulate(osc(0.558, 0.008)
+.kaleid(0.387), m1)
+.color(0.743, 1.237, 0.44)
+.brightness(0.033)
+.contrast(0.963)
+.modulate(noise(3.73, 0.1), m2)
+.out(o0);
+
+// Escena 2 con feedback
+s1.initCam()
+a.setBins(7) // más bandas para mayor sensibilidad
+
+shape(
+  ()=>3 + Math.floor(a.fft[6]*6 + mouse.x*8), // graves + X → número de lados
+  ()=>0.7+0.3*a.fft[1],                       // medios → tamaño
+  0.001
+)
+  .repeat(
+    ()=>5+Math.floor(a.fft[5]*7 + mouse.y*3), // agudos + Y → mosaico
+    ()=>2+Math.floor(a.fft[4]*5 + mouse.y*4)
+  )
+  .rotate(()=>time*0.1 + a.fft[4]*9)        // rotación con agudos altos
+  .scale(()=>1 + a.fft[6]*1)                // zoom con energía total
+  .color(
+    ()=>0.3+0.4*a.fft[3],                     // rojo con medios
+    ()=>0.4+1*a.fft[1],                     // verde con agudos
+    ()=>0.9+5*a.fft[1]                      // azul con agudos altos
+  )
+  .blend(
+    osc(40,0.1,0.2)
+      .kaleid(8)
+      .rotate(()=>time*0.5 + mouse.x*0.7),    // overlay psicodélico controlado por X
+    0.80
+  )
+  .out(o1)
+
+// Escena 3 camara 
+src(s2)
+  .kaleid(8)                           // espejo múltiple
+  .scale(()=>1 + a.fft[0]*0.3)         // zoom con graves
+  .rotate(()=>time*0.1 + a.fft[1]*0.2) // rotación con medios
+  .modulate(noise(5,0.2), ()=>a.fft[2]*0.4) // distorsión con agudos
+  .blend(src(o2).scale(1.), 0.6)     // feedback infinito
+  .out(o2)
+
+// Escena 4 
+
+s3.initCam()
+a.setBins(4)
+
+src(s3)
+  .contrast(1.1)
+  .brightness(()=>a.fft[0]*0.3) // graves → brillo pulsante
+  .color(
+    ()=>0.6+0.4*Math.sin(time*0.8),   // tono rojo oscilante
+    ()=>0.4+0.6*a.fft[1],             // medios → verde dinámico
+    ()=>0.5+0.5*Math.sin(time*0.5)    // azul que late
+  )
+  .layer(
+    osc(15,0.1,0.3)                   // halo más rápido
+      .rotate(()=>time*0.3)           // rotación veloz
+      .modulate(noise(3,0.2), ()=>a.fft[2]*0.5) // agudos → vibración
+      .color(0.9,0.5,0.7)
+      .brightness(0.3)
+      .mask(shape(100,()=>0.7+0.2*Math.sin(time*0.5),0.001)) // círculo que respira
+  )
+  .blend(src(o3).scale(1.01), ()=>0.3+0.3*a.fft[3]) // feedback dinámico
+  .out(o3)
+
+
+render()

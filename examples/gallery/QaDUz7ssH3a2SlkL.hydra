@@ -1,0 +1,33 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+//osc(5, -0.5, 0.499).rotate(0.5, 0.2).repeat(1,20).rotate().kaleid(2).repeat().pixelate().out()
+s0.initCam()
+//src(s0).color(1,2).repeat(1,5).kaleid(10).rotate().out()
+
+src(o3)
+	.blend(o1, 2)
+	.mult(shape(5, .5, 1e-6)
+		.scale(2)
+		.repeat(10, 10),.02)
+	.out(o0)
+osc(5, -0.5, 0.499)
+	.rotate(0.5, 0.2)
+	.repeat(1, 20)
+	.rotate()
+	.kaleid(2)
+	.repeat()
+	.pixelate()
+	.out(o1) // render voronoi to output o1
+voronoi(5)
+	.repeat(5, 5)
+	.color(-5, 3)
+	.out(o2) // render voronoi to output o2
+src(s0)
+	.color(1, 2)
+	.modulate(o2, 0.7)
+	.repeat(1, 2)
+	.kaleid(5)
+	.rotate()
+	.out(o3)
+
+render() // show all outputs

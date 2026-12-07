@@ -1,0 +1,23 @@
+// Firefly
+// By Pichion 
+// www.instagram.com/_pichion_/
+
+render(o0)
+render(o1)
+render(o2)
+
+voronoi(14,(3* Math.sin (time*3)),4)
+.blend(o1)
+  .out(o0)
+
+osc(10,0.2, 1).color(-1.5, -1.5, -1.5).blend(o1).rotate(-0.05, -0.05).modulate(shape(4).rotate(-0.3,- 0.3).scale(.02).repeatX(2, 2).modulate(o0, () => mouse.x * 0.0005).repeatY(5, 5)).out(o1)
+
+s0.initCam()
+src(s0)
+.add(o0)
+.diff(o1)
+.out(o2)
+
+noise(50,1)
+.mask(o2)
+.out(o3)

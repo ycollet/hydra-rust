@@ -1,0 +1,14 @@
+let nombre=0.9
+let otro= osc().modulate(noise(),nombre)
+let cuadrado= 4
+let cuadradodoble =8
+let cuadradotriple= 12
+
+s0.initVideo('https://flordefuego.github.io/nadar/imgs/redsun.mp4')
+
+src(s0).kaleid(6).add(o2).out(o0)
+solid(1,0,0).diff(otro).out(o1)
+shape([cuadrado,cuadradodoble,cuadradotriple].fast().smooth()).mult(o1).out(o2)
+gradient(1).diff(o0).brightness( ({time}) => Math.sin(time) ).out(o3)
+
+render(o3)

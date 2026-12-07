@@ -1,0 +1,22 @@
+// bodie
+speed = .5
+bpm = 136
+corrector = 1 / speed
+rec = shape([4, 8,3.4].fast(.5), [.3, .4, .5].fast(corrector))
+		.scale(1, innerHeight / innerWidth)
+
+osc()
+	.mask(shape(.9))
+	.mask(shape(4,.9))
+	.thresh(.6)
+	.color([1,1.2,4,.8,.5].smooth(.8), 0, 0)
+	.modulate(noise(2.5))
+	.modulate(o0, () => .1 + Math.sin(time) * .04)
+	.blend(src(o0)
+		.scrollY(() => Math.sin(time) * 1e-4), () => .8 + Math.sin(time * .1) * .1)
+	.modulate(o0)
+	.blend(o0)
+	.modulateScale(rec, [-.2, -.1, -.1, -.1, -.5, -.4 ].fast(.33 * corrector)
+		.smooth(1))
+	.blend(src(o0).scrollY(.1).brightness(-.1).blend(o0,.9).modulate(o0,.3),.2)
+  .out()

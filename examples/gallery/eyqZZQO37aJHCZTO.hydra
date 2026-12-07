@@ -1,0 +1,1 @@
+src(o0).scrollX(0.01).brightness(0.06).layer(osc(40,0,2).mask(osc(40,0).thresh()).modulatePixelate(noise(2,0).pixelate())).out(o0)

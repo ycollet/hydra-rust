@@ -1,0 +1,28 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// "it's that same dream again" remixed by @d01
+s0.initImage("https://wickedhorror.com/wp-content/uploads/2016/08/alien-3-weaver.jpg");
+s1.initImage("https://wickedhorror.com/wp-content/uploads/2016/08/alien-3-weaver.jpg");
+src(o1)
+	.modulate(osc(0.006, 1.671, 3.05)
+		.brightness(-1.33)
+		.modulate(src(s0)
+			.layer(src(s1)
+				.mask(osc(2.011, 1.402)))
+			.sub(gradient()), 0.632), 0.76)
+	.layer(src(s1)
+		.mask(osc(0.832, 1.437)
+			.pixelate(1.2, 1.2)
+			.mult(src(s0)
+				.r(), 0.054)
+			.thresh(0.743, 1.40)))
+	.layer(src(s0)
+		.mask(osc(0.352, 1)
+			.mult(src(s0)
+				.r(), 0.415)
+			.thresh(.8, 0.8)))
+	
+	.out(o1);
+src(o1)
+	.scale(1.8, () => window.innerHeight / window.innerWidth)
+	.modulate(osc(1.1, .1022, .04))
+	.out();

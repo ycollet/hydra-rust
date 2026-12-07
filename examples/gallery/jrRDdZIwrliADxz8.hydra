@@ -1,0 +1,8 @@
+
+osc(10,1,1)
+s0.initCam() // initialize a webcam in source buffer s0
+src(s0).out()
+.out()
+
+
+hush()

@@ -1,0 +1,17 @@
+osc(18, 0.1, 0)
+	.mult(osc(5.057, 0, 1.41))
+	.repeat(1.517, 0.4)
+	.rotate(0.5)
+	.modulate(o1)
+	.scale(.01, () => a.fft[0] * .6 + 7.552)
+	.diff(o1)
+	.luma()
+	.thresh(1)
+	.out(o0);
+osc(2, 0.2, 0.365)
+	.mult(osc(40))
+	.modulateRotate(o0, 0.545)
+	.rotate(0.1)
+	.luma()
+	.thresh(0.004)
+	.out(o1);

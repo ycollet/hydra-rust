@@ -1,0 +1,8 @@
+s0.initCam()
+src(s0).kaleid(4).out()
+osc(10, 40, 30).diff(o0).out(o1)
+render(o1)
+voronoi(15,0.3,0.3)
+.diff(o0)
+
+.out(o1)

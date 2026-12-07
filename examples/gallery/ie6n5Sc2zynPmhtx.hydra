@@ -1,0 +1,3 @@
+//sth
+s0.initVideo("https://media.giphy.com/media/4vNTZZtxlLGofAvgYc/giphy.mp4")
+src(s0).modulateKaleid(osc(.1,.1,.3)).out(o0)

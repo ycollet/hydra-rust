@@ -1,0 +1,35 @@
+mouseX = () => -mouse.x / window.innerWidth - 0.5;
+mouseY = () =>
+  -mouse.y / window.innerHeight - 0.5;
+cos = (amp = 1, freq = 1) =>
+  Math.cos(0.2 * freq) * amp;
+// size, displacement, amplitude
+c = (s = 1, d = 0, a = (1 - s) / 2 - d) =>
+  shape(64, s, 0.05)
+    .scroll(
+      () => Math.sin(-mouseX() * Math.PI) * a,
+      () => Math.cos((mouseY() * Math.PI) / 2) * a
+    )
+    .luma();
+circles = function (amt = 10, flip = 1) {
+  s = solid(0, 0, 0, 0);
+  div = 1 / amt;
+  is_yellow = false;
+  for (i = 1; i >= div; i -= div) {
+    if (i <= div * flip)
+      circ = c(i, div * flip - i);
+    else circ = c(i);
+    if (is_yellow) circ = circ.color(1, 1, 0);
+    else circ = circ.color(0, 0, 1);
+    is_yellow = !is_yellow;
+    s = s.layer(circ);
+  }
+  return s;
+};
+circles(17, 7).colorama(.2).luma(.7,-.01)
+  .modulateScale(shape(64, 0.05, 0.9), -.95)
+  .out();
+
+//Stereokinetic Effect
+//by Ritchse
+//based on https://michaelbach.de/ot/mot-ske/index.html

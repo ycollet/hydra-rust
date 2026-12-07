@@ -1,0 +1,10 @@
+// Aqautic blubs
+// By Khoparzi
+// https://khoparzi.com
+
+gradient(5.25)
+.add(noise(), ()=>Math.cos(time))
+.modulateRotate(src(o0).rotate(7, -3.52), 4.2).mult(shape(576), 6.1)
+.repeat(1,9).mult(shape(2).scale(()=>Math.sin(time)), 4.3).rotate(3, 1.7)
+.diff(src(o0).rotate(4, 1), 5.8)
+.out()

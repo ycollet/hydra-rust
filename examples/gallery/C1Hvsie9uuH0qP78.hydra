@@ -1,0 +1,17 @@
+// Initialize P5 canvas in variable p1
+// It is only necessary to call this once
+p1.remove()
+p1 = new P5({width: window.innerWidth, height:window.innerHeight, mode:'WEBGL'}) // {width: 
+p1.draw = () => {
+    p1.background(0)
+    p1.rotateY(p1.frameCount*0.1)
+    p1.rotateX(p1.frameCount*0.101)
+    p1.box(150)
+}
+p1.hide()
+s0.init({src: p1.canvas})
+src(s0)
+  .add(o0, 0.01)
+  .modulate(o0, 0.1)
+  .modulateScale(noise(2))
+  .out()

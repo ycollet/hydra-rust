@@ -1,0 +1,16 @@
+
+
+// Notificaciones las 2 AM
+// Febrero de 2024
+// ionsolo
+
+osc(10,.1,.7)
+  	.pixelate(10,10)
+	.modulateRotate(
+  		osc(10,0,1)
+  		.pixelate(4,4)
+		.modulate(
+          voronoi(
+			()=>Math.sin(time/10)*10,.08),
+			()=>Math.cos(time/100) * 100),100)
+.out()

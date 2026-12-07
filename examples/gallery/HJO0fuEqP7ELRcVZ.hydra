@@ -1,0 +1,1 @@
+solid("asin(st.x)","acos(st.y)","atan(st.x/st.y)").color("st.x","st.y","st.x/st.y").hue("pow(st.x,st.y)").brightness(.1).contrast(2).out()

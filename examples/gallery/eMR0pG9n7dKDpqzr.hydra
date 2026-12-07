@@ -1,0 +1,6 @@
+s0.initCam();
+src(s0).modulate(src(s0), 2).repeatX(7.996).repeatY(1.346).out();
+// .diff(
+// src(s0)
+// )
+// .posterize(({time})=>Math.sin(5)*3)

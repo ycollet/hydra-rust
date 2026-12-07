@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//JP Bilowus
+
+
+setResolution(5,5)
+osc(5, 1, 9).kaleid(6)
+.out()

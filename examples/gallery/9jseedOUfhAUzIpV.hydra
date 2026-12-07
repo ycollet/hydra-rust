@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+(async() => {
+    
+ 
+noise(10,70,9).add(osc(50,4,7)).out()
+
+
+
+
+})().catch(err=>log(err.message,"log-error"))

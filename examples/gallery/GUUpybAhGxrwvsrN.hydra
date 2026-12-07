@@ -1,0 +1,32 @@
+
+ osc(9, 0.1, () => Math.sin(time * 0.1) * 30 + 50)
+  .modulateRotate(osc(50, 0.2).rotate(0, -0.25))
+  .colorama(() => Math.sin(time * 0.5) * 0.5 + 0.5)
+  .scale(0.5)
+  .modulate(voronoi(23, 2, 1))
+  .diff(src(o0).scrollX(0.1))
+  .scrollX(() => Math.sin(time * 0.1) * 0.5)
+  .rotate(() => Math.sin(time) * 0.1 - 0.05)
+  .repeat(2, 2)
+  .modulatePixelate(osc(30, 0.1, () => Math.random() * 60 + 20))
+  .modulateRotate(osc(50, 0.2).rotate(0, () => Math.sin(time * 0.1) * 0.25 + 0.25))
+  .modulateRotate(osc(4, 0.1).colorama(2))
+  .out()
+  
+// turn on audio and set up fft
+a.show()
+a.setBins(4)
+
+// use fft to modulate feedback effect
+osc(9, 0.1, () => Math.sin(time * 0.1) * 30 + 50)
+  .scrollX(() => a.fft[3] * 0.5)
+  .rotate(() => a.fft[3] * 0.1 - 0.05)
+  .colorama(() => Math.sin(time * 0.5) * 0.5 + 0.5)
+  .scale(0.5)
+  .modulate(voronoi(23, 2, 1))
+  .diff(src(o0).scrollX(0.1))
+  .repeat(2, 2)
+  .modulatePixelate(osc(30, 0.1, () => Math.random() * 60 + 20))
+  .modulateRotate(osc(50, 0.2).rotate(0, () => a.fft[0] * 0.25 + 0.25))
+  .modulateRotate(osc(4, 0.1).colorama(2))
+  .out()

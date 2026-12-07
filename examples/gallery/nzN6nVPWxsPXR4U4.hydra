@@ -1,0 +1,146 @@
+
+
+
+
+
+await loadScript(
+	"https://metagrowing.org/extra-shaders-for-hydra/lib-pattern.js"
+)
+
+shape(6, 0.31, 0.001)
+
+	// Hot red core
+	.color(
+		() => 0.9 + Math.sin(time * 0.23) * 0.1,
+		0.025,
+		0
+	)
+	.blend(
+		voronoi(
+			() => 12.529 + Math.sin(time * 0.636) * 1.8,
+			0.25,
+			() => 0.7 + Math.sin(time * 0.12) * 0.2
+		)
+			.rotate(() => -time * 0.035)
+			.scale(() => 1.05 + Math.sin(time * 0.18) * 0.08)
+			.color(
+				() => 0.6 + Math.sin(time * 0.17) * 0.2,
+				0.03,
+				1
+			),
+		0.18
+	)
+	.mult(
+		spiral(
+			() => 3 + Math.sin(time * 0.21) * 0.6,
+			() => 7 + Math.sin(time * 0.17) * 2,
+			() => 0.18 + Math.sin(time * 0.31) * 0.04
+		)
+			.rotate(() => -time * 0.18)
+			.scale(() => 0.9 + Math.sin(time * 0.14) * 0.15)
+			.color(1, 0.25, 0.85),
+		0.65
+	)
+	.diff(
+		concentric(
+			() => 20 + Math.sin(time * 0.25) * 7,
+			() => 0.14 + Math.sin(time * 0.2) * 0.04,
+			0.12
+		)
+			.rotate(() => time * 0.07)
+			.scale(() => 0.8 + Math.sin(time * 0.19) * 0.15)
+			.color(0.05, 0.2, 1),
+		0.25
+	)
+	.kaleid(6)
+	.repeat(
+		() => 2 + Math.sin(time * 0.11) * 0.4,
+		() => 2 + Math.sin(time * 0.13) * 0.4
+	)
+	.modulateRotate(
+		noise(2.618, 0.1)
+			.scale(1.5)
+			.rotate(() => time * 0.025),
+		() => 0.18 + Math.sin(time * 0.31) * 0.06
+	)
+	.modulateScale(
+		osc(5, 0.025, 1.4)
+			.rotate(() => time * -0.03),
+		() => 0.12 + Math.sin(time * 0.24) * 0.06
+	)
+	.modulate(
+		osc(35, 0.015, 0)
+			.rotate(Math.PI / 2),
+		() => 0.012 + Math.sin(time * 0.4) * 0.007
+	)
+	.rotate(
+		() =>
+			time * 0.07 +
+			Math.sin(time * 0.17) * 0.12
+	)
+	.blend(
+		src(o0)
+			.scale(
+				() => 0.42 + Math.sin(time * 0.25) * 0.06
+			)
+			.rotate(
+				() => 0.016 + Math.sin(time * 0.22) * 0.008
+			)
+			.hue(() => Math.sin(time * 0.12) * 0.08)
+			.saturate(1.08),
+		0.24
+	)
+	.add(
+		src(o0)
+			.scale(
+				() => 1.018 + Math.sin(time * 0.15) * 0.006
+			)
+			.rotate(
+				() => -0.004 + Math.sin(time * 0.1) * 0.002
+			)
+			.scrollX(
+				() => Math.sin(time * 0.23) * 0.008
+			)
+			.scrollY(
+				() => Math.cos(time * 0.19) * 0.008
+			)
+			.luma(0.35, 0.12),
+		0.12
+	)
+	.layer(
+		src(o0)
+			.scrollX(0.006)
+			.color(1, 0, 0)
+			.luma(0.45, 0.08)
+	)
+	.layer(
+		src(o0)
+			.scrollX(-0.006)
+			.scrollY(0.003)
+			.color(0, 0.1, 1)
+			.luma(0.48, 0.08)
+	)
+	.mult(
+		osc(2, 0.025, 0)
+			.rotate(Math.PI / 4)
+			.luma(0.12, 0.3)
+			.brightness(0.25),
+		0.38
+	)
+
+	.colorama(
+		() => Math.sin(time * 0.07) * 0.035
+	)
+	.contrast(
+		() => 1.55 + Math.sin(time * 0.3) * 0.2
+	)
+	.saturate(
+		() => 1.15 + Math.sin(time * 0.18) * 0.25
+	)
+	.brightness(
+		() => 0.02 + Math.sin(time * 0.41) * 0.035
+	)
+
+	.out(o0)
+
+render(o0)

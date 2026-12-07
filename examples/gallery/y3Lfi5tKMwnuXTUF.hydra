@@ -1,0 +1,14 @@
+(async() => {
+    osc(1.509, 0.165)
+	.modulate(noise(1.186), 0.131)
+	.diff(o0)
+	.modulateScrollY(osc(2.882).modulate(osc().rotate(), 0.01))
+	.scale(0.125)
+	.color(0.273, 0.442, 1.522)
+	.diff(osc(20.244, 0.053, 4.502))
+	.blend(osc(13,0.05,5))
+.scrollY(0.5,0)
+.saturate(3)
+	.out()
+
+})().catch(err=>log(err.message,"log-error"))

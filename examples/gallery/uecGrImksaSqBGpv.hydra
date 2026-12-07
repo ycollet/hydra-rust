@@ -1,0 +1,1 @@
+osc(() => mouse.x).color(() => mouse.y).rotate(({time})=>(time)/30).pixelate(100, 2).modulate(noise(2), () => 0.1 * Math.sin(0.008 * time)).colorama([0.1,2,0.2].fast(0.00003)).kaleid(5).out(o0)

@@ -1,0 +1,12 @@
+//soy un ser marino(audio)
+// dominic loretti
+
+s0.initCam()
+src(s0).out(o0)
+osc(8,-1, -1.9).color(1.7,8.5,-9.9).blend(o0).rotate(0.1, -0.5).repeat(2).modulate(o0, () => a.fft[0]*0.4).out(o1)
+render(o1)
+
+
+
+
+

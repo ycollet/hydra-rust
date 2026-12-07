@@ -1,0 +1,81 @@
+function random(min, max) {
+  let rand = Math.random();
+  if (typeof min === "undefined") {
+    return rand;
+  } else if (typeof max === "undefined") {
+    if (min instanceof Array) {
+      return min[Math.floor(rand * min.length)];
+    } else {
+      return rand * min;
+    }
+  } else {
+    if (min > max) {
+      const tmp = min;
+      min = max;
+      max = tmp;
+    }
+
+    return rand * (max - min) + min;
+  }
+}
+
+function map(current, in_min, in_max, out_min, out_max) {
+  return (current - in_min) * (out_max - out_min) / (in_max - in_min) + out_min;
+}
+
+const rStart = random(10)
+const gStart = random(10)
+const bStart = random(10)
+
+s1.initCam();
+
+// osc(random(240, 320), random(0.1), random(100))
+src(s1)
+  .color(
+    ({time}) => map(Math.abs(Math.sin(Math.sin(time % 360 * 0.01) * Math.PI * 1 + rStart)), 0, 0.5, 0.4, 1),
+    ({time}) => map(Math.abs(Math.cos(Math.sin(time % 360 * 0.02) * Math.PI * 1 + gStart)), 0, 0.5, 0.4, 1), 
+    ({time}) => map(Math.abs(Math.tan(Math.sin(time % 360 * 0.03) * Math.PI * 1 + bStart)), 0, 0.5, 0.4, 1)
+  )
+  .invert()
+//   .rotate(Math.PI/2)
+//   .rotate(({time}) => map(Math.sin(time), -1, 1, -Math.PI, Math.PI))
+  .modulateRotate(
+    osc(random(40, 80), random(0.1), random(10))
+      // .modulate(osc(random(), random()))
+      .modulate(osc(random(60, 80), random(0.1), random(10)))
+      .modulate(
+        osc(random(10, 20), random(0.2, 0.8), random())
+          .modulate(osc(random(), random()))
+      )
+      .scale(1.5)
+      .scale(
+        ({time}) => map(Math.sin(time * 0.1), -1, 1, 1, 20),
+        ({time}) => map(Math.cos(time * 0.1), -1, 1, 1, 20)
+      )
+  )
+  .modulate(
+    src(o1)
+    // .rotate(({time}) => Math.sin((time * 0.1) * Math.PI/2) * 0.5)
+    // .modulate(osc(random(-20, -1), random(-10, -1), random()))
+    ,
+    0.1
+  )
+  .mult(o1,0.9)
+  .out(o1)
+
+shape(4, 1)
+  .color(0,0,0)
+  .layer(o1)
+//   .mult(
+//     src(s1)
+//       .modulate(s1)
+//     ,
+//     0.5
+//   )
+  .out(o0)
+
+
+
+
+
+

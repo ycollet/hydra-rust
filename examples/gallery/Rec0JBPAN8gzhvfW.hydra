@@ -1,0 +1,6 @@
+osc(64,-.02,0).thresh()
+.diff(
+  osc(64,.02,0).scale(5,5).rotate( 3.14/4 ).thresh()
+)
+.modulate(o0,[-0.8,2.8] )
+.out()

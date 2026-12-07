@@ -1,0 +1,41 @@
+
+speed = 1 // to control the speed of the visual. 1 - general speed. <1 - slower, >1 - faster
+
+//Step 1 - shape of the mask rectangle (activate code line by line to see the logic)
+shape(4,2)
+  //.scale(.2,0.9) // deactivate this line after you activate the next one (scale with array)
+  .scale([-.9,.2,0.3].smooth().fast(2),0.9)
+ .scrollX(0.2,[-.9,.9].fast(2))
+  .out(o0)
+
+
+
+// Step 2 - rectangle mask from o0 used as mask on osc()
+osc(60,0.2,0)
+  .mask(shape(4,2).scale([-.9,.2,0.3].smooth().fast(2),0.9).scrollX(0.2,[-.9,.9].fast(2)))
+.out(o1)
+
+
+//Step 3 - rectangle mask from o0 used as mask on the same source + used as .layer() on the osc()
+osc(60,0.2,0)
+  .layer(src(o2).mask(shape(4,2).scale([-.9,.2,0.3].smooth().fast(2),0.9).scrollX(0.2,[-.9,.9].fast(2))))
+ // .scrollX(0.001) // so everything keeps moving
+.out(o2)
+
+
+//Step 4 - same effect with .layer() but applied to my initial base visual. Activate line by line to see the logic
+//Base visual:
+osc(60,0.2,0)
+//.modulateScale(osc(8,0.5),10,0.4)
+//.kaleid([1,2,4].smooth().fast(0.5))
+// .modulateRepeatY(osc(3), 1.0, ({time}) => Math.sin(time/10) * 6)
+
+//layer effect:
+ // .layer(src(o3).mask(shape(4,2).scale([-.9,.2,0.3].smooth().fast(2),0.9).scrollX(0.2,[-.9,.9].fast(2))))
+//  .scrollX(0.001) // so everything keeps moving
+//.modulateScale(o3,0.02)
+.out(o3)
+
+//osc(8,0.5).out(o3) // texture used in ".modulateScale(osc(8,0.5),10,0.4)" in Step 4 - just for you to see it on its own and see how it affects the osc(60,0.2,0) in Step 4
+
+render()

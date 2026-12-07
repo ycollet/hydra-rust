@@ -1,0 +1,58 @@
+// track: Gamesofluck - Parcels 
+
+a.setSmooth(0.95) // to make the sound reaction smoother and less jumpy
+a.setScale(1) // to control the scope/scale of the sund reaction. the smaller the number - the bigger the scale. try out different values from 1 to 10 to see the difference :)
+a.setCutoff(4.5) // to set threshold/barrier that the freuqency should reach to trigger the visual - makes the reaction more precise and lets you cutoff reaction to frequencies of lower height
+
+osc(10,0.5,5)
+  .modulateRepeatY(osc(100))
+.modulate(noise(5,0,0))
+.color(0,0.5,0.7)
+.hue(8)
+ .modulateRepeatX(osc(25))
+.out()
+
+s0.initVideo("https://media.giphy.com/media/l2R0ej84aywofAkEM/giphy.mp4")
+  src(s0)
+.rotate(2,0.2)
+.repeat(3.0, 3.0, 0.0, 0.0)
+    .out(o1)
+
+a.setBins(8) // be careful - in Atom it will not work so if you would like to use this code in Atom you have to delete or deactivate this line and use numbers of bins 0-4 - for Atom only
+
+
+src(o1)
+.add(osc(5,0.5,5))
+.modulate(noise(3),()=>a.fft[4]) // you can try bin 4 - it works more strongly in this track at least on my computer :)
+.color(0,0.5,0.7)
+  .contrast(10)
+.modulateRepeatY(osc(20)
+.kaleid(8))
+ .modulateScrollX(osc(10),0.5,0) // nice look!
+.rotate(2,0.2) // nice both with on and off!
+
+// some more options you can try - try switching all of them first off and then go line by line activating them to see the development of the visual:
+
+//.contrast( () => Math.sin(time*80)) // another way how to quickly create strobe flashing - through using Math.sin with higher time, for exmple multiplied by 80-100. This track of course has another tone, but you might find this command useful on tracks with harsh drops :)
+
+  .brightness( () => Math.sin(time*5) ) // some nice touch of flashing - not like strobes, so matches well with your track :) and you can change the value of multiply for time to match the rhythm of the track. time*5 was quite good fot that but you can also go higher, like time*10 for example 
+
+//.hue(() => Math.sin(time/4)) // easy gradual change of colors with same fucntion :)
+
+
+.luma(1.2,2) // helps to make stronger contrast between moments when there's flash from .brightness(). try changing second value which is now 2 - to higher and lower values to see the difference. 
+
+.diff(o2) // creates nice feedback effect + makes visual more contrast and black & white (when used with lumas after it)
+
+  .luma(1.2,2) // when you add more lumas - they make visual more black with more crispt light parts
+.luma(1.2,2) // i really love this effect of using more lumas! :)
+.luma(1.2,2) 
+
+.modulateKaleid(o2,3) // creates beautiful patterns and feedback effect as if there are small particles! value after o2 defines the number of sides of kaleidoscope
+
+.out(o2)
+
+
+
+a.show()
+render(o2)

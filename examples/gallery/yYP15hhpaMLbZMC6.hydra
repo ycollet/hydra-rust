@@ -1,0 +1,19 @@
+
+
+osc(5,-0.4,0.9)
+.color(0.82,0.2,0.6)
+.pixelate(18,19)
+.modulate(
+  noise(8,0.51)
+  .thresh(0.05,0.8)
+)
+.brightness(0.2)
+.add(osc(0.5,1,1))
+.mask(shape(4,1)
+    .scale(0.8,1.5,1)
+    .repeat(6,7))
+.modulate(noise(0.2,0.03))
+.luma(0.4,0.6)
+.colorama([0.002,0.5,1])
+.blend(voronoi())
+.out();

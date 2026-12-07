@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+shape(9).repeat(2.0,2.0,2.0).color(1,0,3).rotate(10,10).blend(noise(10,0.1)).color(34,56,21).out()

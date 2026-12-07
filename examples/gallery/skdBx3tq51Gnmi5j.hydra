@@ -1,0 +1,8 @@
+//by M05TE
+
+s0.initCam ()
+
+src(s0)
+  .invert(0)
+  .color(0.6,0.1,5)
+  .out(o0)

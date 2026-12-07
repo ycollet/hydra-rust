@@ -1,0 +1,14 @@
+
+ 
+ 
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initVideo("https://i.imgur.com/9qnn40n.mp4")
+
+osc(1, 1.5, () => a.fft[0] * 3)
+
+  .blend(src(s0), 5.20)
+
+ .out()
+
+//solid(0,0,0,0).out()

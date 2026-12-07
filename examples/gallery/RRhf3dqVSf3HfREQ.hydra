@@ -1,0 +1,35 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//zoen calega [Enzzo Callegari]
+//fideos soup
+
+speed=1
+solid(0.1,0,0)
+//amarillo
+.diff(shape(4).scale(1,2,0.3)  .rotate([2,3,4,5,6,7,89]).scrollX(1,-0.1).color(2,1,0).scrollY(-0.1))
+
+
+//.diff(shape(4).scale(1,2,0.3).scrollY(0.3).scrollX(1,2).color(1,0,1))
+//rosa
+.diff(shape(4).scale(1,2,0.4).scrollY(0.35).scrollX(1,2).color(1,0,0.5))
+
+.diff(shape(4).scale(1,2,0.1).scrollY(0.15).scrollX(1,-2).color(1,0,0).modulate(noise(20,0.5,50).pixelate([30,10].smooth())))
+.brightness(0.01)
+
+.modulate(osc(20,0.5,50).pixelate([30,10].smooth()))
+.modulate(osc(20).diff(o0))
+.modulate((osc()))
+
+
+.diff(shape([4].smooth(),0.2,0.3)
+     .scale([0.2,0.6,1,2].smooth())
+   .mask(noise(2))
+      .modulate(noise(20))
+        .scrollY(0)
+      .scrollX(1,-0.2)
+       
+      .modulateScrollY(voronoi(10,6,2))
+     )
+
+
+
+.out()

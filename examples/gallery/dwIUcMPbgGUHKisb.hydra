@@ -1,0 +1,6 @@
+//stolen code
+solid([0.4,-0.3].smooth(1).fast(0.5),[0,0.8].smooth(1).fast(0.7),[0,0.3].smooth(1).fast(0.3))
+.scrollX(0.001).colorama(-0.001).scrollY(-0.03)
+.modulateScale(osc(3,0.1), -0.008).hue(0.01).colorama(0.03)
+.layer(src(o0).mask(shape(4,[1,0.5].smooth(1).fast(0.3))).scrollX([0.007,-0.005].smooth(1).fast(0.2)).modulate(noise(8,0.5),0.005).scale([0.99,1.01]))
+  .modulate(o0,0.002).out()

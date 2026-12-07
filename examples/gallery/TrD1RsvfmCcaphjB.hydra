@@ -1,0 +1,5 @@
+osc(1,0.01,0.01).mask(shape(2)).mask(noise(1)).mask(osc(20,0.02,0.2)).add(shape(5000,0.03,0.001).rotate(100,2).scrollX(-2,0.2).scrollY(0.05).kaleid(2))
+.add(shape(5,0.3,0.01).rotate(100,2).scrollX(-19,2).scrollY(-0.07).kaleid(5)).add(shape(500,0.002).scrollX(300,2).kaleid(8))
+  .add(shape(3,0.3,0.01).rotate(100,2).scrollX(-190,0.2).scrollY(-0.07).kaleid(3)).diff(shape(300,0.3))
+  .colorama(2)
+.out(o0)

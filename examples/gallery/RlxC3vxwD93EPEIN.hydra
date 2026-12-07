@@ -1,0 +1,2 @@
+//@h1r010sh1
+gradient(1).layer(src(o0).modulatePixelate(src(o0).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).saturate([0,10].smooth()).brightness([-1,1].smooth()).colorama(5).luma().thresh().posterize(10).rotate(-1,-1).scale([.9,1.1].smooth(),[.9,1.1].smooth()).blend(src(o0).rotate(1,1).scale([.9,1.1].reverse().smooth(),[.9,1.1].reverse().smooth()),[.99,1.01].smooth()),75,75).luma().colorama([0,1].smooth(1/2))).out()

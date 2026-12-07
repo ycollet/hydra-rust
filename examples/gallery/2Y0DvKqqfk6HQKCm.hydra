@@ -1,0 +1,8 @@
+noise(50)
+	.color(0.8, 1, 1)
+	.rotate(2, 0.2)
+	.modulateScale(shape(100, 0.3, 0.4), 2, 1)
+	.blend(shape(100, 0.2, 0.4).color(0.8, 1, 1))
+	.sub(shape(100, 0.01, 0.3))	
+	.diff(noise(12).color(0.6, 0.6, 0.5).rotate(2, -0.5))
+	.out()

@@ -1,0 +1,10 @@
+// by Sophia Stueven
+
+osc(100,-0.1,1)
+osc(33).rotate(2,0.5)
+.modulate(noise(() => a.fft[1]+5))
+.color(1,0.5,2)
+
+.out()
+
+

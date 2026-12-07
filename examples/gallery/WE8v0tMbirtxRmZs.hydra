@@ -1,0 +1,17 @@
+// by Zach Krall
+// http://zachkrall.online/
+osc(10, 0.229, 952281799.738)
+	.color(0.9, 1.204, 0.8)
+	.diff(osc(45787907, 0.3, 100)
+		.color(0.9, 0.9, 1.024)
+		.rotate(0.18)
+		.pixelate(12)
+		.kaleid())
+	.scrollX(10)
+	.colorama()
+	.luma()
+	.repeatX(4)
+	.repeatY(4)
+	.modulate(osc(1, -0.205, 30000))
+	.scale(2)
+	.out();

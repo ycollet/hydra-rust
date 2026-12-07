@@ -1,0 +1,4 @@
+//that which i am won't be for long
+
+osc(1).modulate(noise(6),.22).blend(o0).modulateScrollY(osc(1)).scale(.72).color(0.99,.9,.75)
+  	.out()

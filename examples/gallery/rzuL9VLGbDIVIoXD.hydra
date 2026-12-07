@@ -1,0 +1,6 @@
+(async() => {
+    
+
+osc(12,12,43)
+.out()
+})().catch(err=>log(err.message,"log-error"))

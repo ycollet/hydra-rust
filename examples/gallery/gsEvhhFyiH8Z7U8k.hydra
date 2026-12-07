@@ -1,0 +1,27 @@
+
+
+voronoi(10,2)
+  //.modulateHue(o0,500)
+  .blend(o0)
+  .contrast("sin(st.y*2.5)*2.5")
+  //.rotate("-abs(length(-st.x*15.)-7.5)",1.)
+  //.rotate("abs(length(-st.x*15.)-7.5)",1.)
+  .rotate("abs(length(st.xy*2.-1.)+2.)*4.")
+  .rotate("-st.x*15.",1.)
+  //.add(src(o0).rotate("-st.y*15.",0.5),0.2)
+  //.diff(src(o0))
+  .color("(length(st.xy*2.0)-cos(time)/2.0)/1.6",0.2,"abs(length(st.xy*2.)-0.5)")
+  //.color("(length(st.xy*(cos(time)*2.)-(cos(time)))-0.3)*2.",0.2,"abs(length(st.xy*2.)-0.5)")
+  .out()
+
+src(o0)
+  .thresh(0.15)
+  .add(src(o0).colorama(0.7))
+  .blend(src(o0).colorama(0.5),0.2)
+  .mult(o0,0.8)
+  .luma(0.5,2)
+ 
+.out(o1)
+
+render(o1)
+

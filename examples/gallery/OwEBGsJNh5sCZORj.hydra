@@ -1,0 +1,11 @@
+// light: wave or paricle? by billysean
+ shape(2,0.00001,0.2).rotate(-0.5,0)
+	.color(()=>0.25*Math.cos(time/4)+0.25,0,()=>0.25*Math.sin(time/4)+0.25)
+	.brightness(0.05)
+	.modulate(voronoi(30,2,3)
+        .colorama(0.01)
+    	.modulate(noise(30,1)
+        ,0.1)
+	,0.1)
+    
+    .out()

@@ -1,0 +1,14 @@
+// nebulae
+// by d3br1s
+// @d3br1s
+noise(2, -0.66)
+	.luma(0.022, 0.669)
+	.brightness(0.28)
+	.color(0.099, 0.077, 0.32)
+	.modulateScale(osc(-1.801, 3.5, 0)
+		.kaleid(110)
+		.scale(0.1), 15, 0.05)
+	.repeat(1.124)
+	.modulateScrollY(osc(15), 1.5, 0)
+	.modulateScale(osc(34, -2.5, 1.088))
+	.out(o0);

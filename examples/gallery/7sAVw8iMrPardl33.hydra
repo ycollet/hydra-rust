@@ -1,0 +1,11 @@
+//@CuddleFudge
+s1.initImage("https://i.ibb.co/2Y5QbJF/generativ-projekt1-v1-terst-lld2.png")
+src(s1).scale(1,1.1,1).scrollX(-0.01).scrollY(-0.005).modulateScale(osc(8,-0.5,8), 0.1).out(o1)
+v0 = ({time}) => Math.sin(time)
+
+shape(v0,[0,1].smooth(),[0,1].reverse().smooth()).diff(gradient(1).rotate(Math.PI/10)).diff(src(o0).rotate(1.57)).diff(osc(6,1/8,300).diff(osc(6,1/8,300).rotate(1.57))).rotate(.1,.1).scale([7/8,9/8].smooth()).blend(osc(10,-0.25,1).color((( (v0), (v0)))).kaleid(90).modulateScale(noise(v0),v0).modulateScale(osc(6,-0.3,2).kaleid(50)).mult(osc(3,-0.25,2).kaleid(1)).scale(0.5,0.5,0.75).blend(osc(0.1,0.9,9).add(shape(2,0.3,0.6).kaleid(8).repeat(3.0, 3.0, 0.0, 0.0).rotate(3,0.5,0.5).modulate(noise(0.9,0.1,0.1),() => 1 * Math.sin(0.1 * time)),( ({time}) => Math.sin(time/20))),(v0)),v0*0.5).mask(src(o1).blend(src(o0),0.3)).out(o2)
+
+s0.initImage("https://i.ibb.co/zJLYPBk/ansikte-terst-lld.png")
+src(s0).layer(o2).out(o3)
+
+shape(v0,[0,1].smooth(),[0,1].reverse().smooth()).diff(gradient(1).rotate(Math.PI/10)).diff(src(o0).rotate(1.57)).diff(osc(6,1/8,300).diff(osc(6,1/8,300).rotate(1.57))).rotate(.1,.1).scale([7/8,9/8].smooth()).blend(osc(10,-0.25,1).color((( ( v0),( v0)))).kaleid(90).modulateScale(noise(v0),v0).modulateScale(osc(6,-0.3,2).kaleid(50)).mult(osc(3,-0.25,2).kaleid(1)).scale(0.5,0.5,0.75).blend(osc(0.1,0.9,9).add(shape(2,0.3,0.6).kaleid(8).repeat(3.0, 3.0, 0.0, 0.0).rotate(3,0.5,0.5).modulate(noise(0.9,0.1,0.1),() => 1 * Math.sin(0.1 * time)),( ({time}) => Math.sin(time/20))),(v0)),v0*0.5).layer(o3).out()

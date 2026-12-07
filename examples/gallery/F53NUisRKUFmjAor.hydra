@@ -1,0 +1,83 @@
+// delayed canvas by ritchse
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-canvas.js")
+
+shape(4,.1).scrollX(0,-.1).out()
+
+function getDelayedCanvas(hydraCanvas, latency) {
+    const tempCanvas = document.createElement("canvas");
+    const tempContext = tempCanvas.getContext("2d");
+
+    // Set the dimensions of the temporary canvas to match the hydraCanvas
+    tempCanvas.width = hydraCanvas.width;
+    tempCanvas.height = hydraCanvas.height;
+
+    // Create a new canvas to hold the delayed stream
+    const delayedCanvas = document.createElement("canvas");
+    delayedCanvas.width = hydraCanvas.width;
+    delayedCanvas.height = hydraCanvas.height;
+    const delayedContext = delayedCanvas.getContext("2d");
+
+    // Number of frames to keep in the circular buffer (adjust as needed)
+    const bufferSize = 50;
+    let bufferIndex = 0;
+    const framesBuffer = new Array(bufferSize);
+
+    // Function to render frames onto the temporary canvas with a delay
+    function renderFrames(timestamp) {
+        // Clear the temporary canvas before rendering a new frame
+        tempContext.clearRect(0, 0, tempCanvas.width, tempCanvas.height);
+
+        // Render the latest frame from the hydraCanvas onto the temporary canvas
+        tempContext.drawImage(hydraCanvas, 0, 0);
+
+        // Store the frame in the frames buffer with a timestamp
+        framesBuffer[bufferIndex] = { timestamp, image: tempContext.getImageData(0, 0, tempCanvas.width, tempCanvas.height) };
+
+        // Calculate the time when the delayed frame should be shown
+        const showTime = timestamp - latency;
+
+        // Find the frame that should be shown at this time
+        let frameToShow;
+        for (let i = bufferIndex; i >= 0; i--) {
+            if (framesBuffer[i] && framesBuffer[i].timestamp <= showTime) {
+                frameToShow = framesBuffer[i];
+                break;
+            }
+        }
+
+        // If a frame is found, render it on the delayed canvas
+        if (frameToShow) {
+            delayedContext.clearRect(0, 0, delayedCanvas.width, delayedCanvas.height);
+            delayedContext.putImageData(frameToShow.image, 0, 0);
+        }
+
+        // Increment the buffer index in a circular manner
+        bufferIndex = (bufferIndex + 1) % bufferSize;
+
+        // Continue rendering frames with a delay
+        requestAnimationFrame(renderFrames);
+    }
+
+    // Start rendering frames
+    requestAnimationFrame(renderFrames);
+
+    // Return the canvas with the delayed stream
+    return delayedCanvas;
+}
+
+
+dc = getDelayedCanvas(_hydra.canvas,100);
+s0.init({src:dc},{mag:'linear',min:'linear'})
+
+src(s0)
+	.scale(1.1).rotate("sin(time)*0.1")
+	.layer(
+  		osc(20,.1,2)
+  			.mask(
+              	shape(4,.1).scrollX("sin(time*0.3)*0.4")
+            )
+	)
+	.out()
+
+

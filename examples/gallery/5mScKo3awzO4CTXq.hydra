@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+
+// 1. Inicializa a câmera do celular
+s0.initCam()
+
+// 2. Cria o pipeline de efeitos generativos responsivos ao toque/mouse
+src(s0)
+  // Distorção modulada pela posição horizontal do dedo na tela
+  .modulate(
+    osc(6, 0.1, 1.5).rotate(() => mouse.x * 0.002),
+    () => (mouse.x / window.innerWidth) * 0.35
+  )
+  // Modulação de cor e posterização controlada pela posição vertical do dedo
+  .color(1.1, 0.9, 1.3)
+  .kaleid(() => Math.floor((mouse.y / window.innerHeight) * 4) + 1)
+  .contrast(1.2)
+  .blend(src(s0), 0.3)
+  .out()

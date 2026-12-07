@@ -1,0 +1,18 @@
+// m
+osc(3, 1, 4)
+.modulate(noise(2,2,2))
+.colorama(3,2)
+.posterize(4,2)
+.out(o0)
+
+src(o0)
+.blend(voronoi(3,2),0.005)
+.saturate(3,2)
+.modulate(noise(1,2),0.2)
+.rotate( () => time%1 )
+.colorama(9,2)
+.saturate(2,5)
+.blend(osc(3,1,5),0.1)
+.luma(0.4,0)
+.out(o0)
+HH

@@ -1,0 +1,17 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+var rep = [2, 8, 4]
+//shape(2)
+shape(99, [0.3, 0.6, 0.45], .3)
+	//.colorama(.28)
+	//.hue(0.3)
+
+	.repeat(rep, rep, () => time)
+	.modulateScrollX(noise(3), 0.04)
+	.modulateScale(gradient()
+		.g(), [.2, .4, .6])
+	.modulateRotate(osc(8, 0.1)
+		.kaleid(99))
+
+	.saturate(2)
+	.contrast(1.6)
+	.out()

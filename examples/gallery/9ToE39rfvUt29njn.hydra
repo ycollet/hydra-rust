@@ -1,0 +1,11 @@
+//Alexandre Rangel
+//www.alexandrerangel.art.br
+
+speed=0.1
+osc(444,-.005,0).thresh(.995,.005)
+.modulateRotate( osc(5.5,.01,0)
+  , ()=>Math.sin(time/5)*.5+1 )
+.modulateScale( osc(4,.01,0)
+  , ()=>Math.sin(time/7.5)*.5+1.2)
+.modulate( osc(2,.5,0).rotate(time/-4) )
+.out()

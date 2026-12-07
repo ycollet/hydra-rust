@@ -1,0 +1,38 @@
+
+a.setScale(10) 
+
+ speed=0.3
+ osc(30,0.1,0)
+.modulateScale(noise(1,-0.5))
+.modulateKaleid(osc(5,-0.2,13))
+.contrast(0.5)
+.modulate(o1)
+.out()
+noise(3,0.7)
+.modulateScrollY(o0)
+.color(0,6,10)
+.modulateScrollX(noise(0.2),0.5,0)
+.kaleid(0.02)
+.modulate(o0).modulate(o0)
+//.modulate(osc(1000,0.1,0))
+.modulate(o0)
+.blend(o0).blend(o0).blend(o0)
+
+
+
+//variations to try out:
+
+.modulateRepeatY(osc(5), 1.0, ({time}) => Math.sin(time))
+//.hue(()=>time/5) // to make colors change if you like
+  //.saturate(1.9)
+
+.modulateScale(osc(20),-0.5) // some geometry change
+
+.scrollX([0,0.25,0.5,0.75,1].fast(15),0) // nice when you pick the value for the fast() to the beat of the track
+
+
+
+.out(o2)
+render(o2)
+
+a.show()

@@ -1,0 +1,14 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+voronoi (6,0.3,10)
+.rotate( () => time%100 )
+  .add(shape(3,0.125))
+.color(0.56,0.66,0.97)
+.kaleid(nSides=666)//funcion de caleidoscopio cuyos argumentos se pueden trabajar con funciones oscilatorias
+.repeat(5.7, 1, 80)//cuantas veces se va a repetir
+//.pixelate(200,76)
+
+.saturate(7)
+.out()

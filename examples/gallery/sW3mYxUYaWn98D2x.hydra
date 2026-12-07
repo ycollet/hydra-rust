@@ -1,0 +1,12 @@
+//VJX remix of:
+// by Olivia Jack
+// https://ojack.github.io
+
+osc(100, 0.01, () => (a.fft[0])*1.4)
+	.rotate(0, 0.1)
+	.mult(osc(10, () => (a.fft[1])*0.001).modulate(osc(10).rotate(0, -0.1), 1))
+	.color(() => (a.fft[0])*2.83,() => (a.fft[1])*0.91,() => (a.fft[2])*0.39)
+  .out(o0)
+
+a.setScale(2)
+a.setSmooth(0.7)

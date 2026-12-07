@@ -1,0 +1,8 @@
+//your voice, the glitch machine
+//by León De la Rosa Carrillo
+//u/Leon_Dlr in Reddit
+a.show()
+src(o0)
+  .modulateRepeat(src(o0).scale(()=>Math.random),Math.sin(time),Math.cos(time),Math.sin(time),Math.cos(time))
+  .layer(osc(()=>Math.random,()=>Math.sin(time),()=>a.fft[0]*2).mask(noise(()=>a.fft[2]*5,Math.cos(time))))
+  .out(o0)

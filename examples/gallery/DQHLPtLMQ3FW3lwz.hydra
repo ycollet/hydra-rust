@@ -1,0 +1,4 @@
+voronoi(5).rotate(({time})=>(time%360)/3).out(o1)
+osc().out(o2)
+src(o1).modulate(o2).kaleid().color(1,-1,-1).hue(() => Math.sin(time/4)).modulate(noise()).out(o3)
+render(o3)

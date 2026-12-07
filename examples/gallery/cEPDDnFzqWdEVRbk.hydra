@@ -1,0 +1,11 @@
+s0.initCam(0)
+
+
+src(o0)
+.colorama(0.001)
+.layer(src(s0).mask(shape(4,0.3,0).scrollX(0,0.05)))
+.layer(src(s0).mask(shape(4,0.3,0).scrollX(0.5,0.05).scrollY(0.25,0.033)))
+.layer(src(s0).mask(shape(4,0.3,0).scrollX(0.5,0.05).scrollY(0.5,0.1)))
+.scrollX([0.001,0.005].smooth(0.9).fast(0.6))
+.modulateHue(o0, 20)
+.out()

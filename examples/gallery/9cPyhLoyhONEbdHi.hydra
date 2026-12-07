@@ -1,0 +1,9 @@
+
+ 
+render(o0)
+
+osc(60,0.1,24).modulate(noise(3),4).out(01)
+
+
+
+

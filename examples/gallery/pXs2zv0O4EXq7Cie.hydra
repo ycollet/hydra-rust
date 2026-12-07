@@ -1,0 +1,10 @@
+//@ferdoropeza
+
+osc(30, 0.01, 2)
+      .kaleid(5)
+      .mask(shape(300).luma().invert().luma())
+.kaleid(15)
+ .modulateHue(src(o0).contrast(1.1),30)
+.rotate(0.03,0.1)
+.saturate(1.09)
+  .out(o0);

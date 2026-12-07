@@ -1,0 +1,41 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Débora Falleiros Gonzales
+// https://www.gonzalesdebora.com/
+// Basic animation loop
+osc(1,0.1,2)
+  .rotate(0.2)
+  .modulateScale(osc(10))
+  .out()
+
+// Create the psychedelic crystals effect
+solid(0.1, 0.1, 0.1)
+  .layer(
+    voronoi(50, 0.2, 0.2)
+      .color(0.7, 0.3, 0.7) // set the color of the crystals
+      .brightness(0.5) // adjust the brightness of the crystals
+      .scale(3) // scale the size of the crystals
+      .modulateScale(osc(1, 0.1, 1)) // apply an oscillation effect to the size of the crystals
+      .kaleid(5) // mirror and repeat the crystals in a pentagonal pattern
+      .mult(osc(10, 0.1, 1)) // apply an oscillation effect to the repetition of the crystals
+      .diff(osc(5, 0.1, 1)) // subtract a pattern of circles to create more intricate details in the crystals
+      .colorama(20) // apply a color shift effect to the crystals
+  )
+  .layer(
+    shape(5) // create a pentagon shape
+      .scale(10) // scale the size of the shape
+      .rotate(1.57) // rotate the shape by 90 degrees
+      .color(0.9, 0.2, 0.2) // set the color of the prism
+      .modulateScale(osc(0.5)) // apply an oscillation effect to the size of the prism
+      .modulatePixelate(osc(3, 0.1, 1)) // apply an oscillation effect to the resolution of the prism
+      .blend(o1, 0.5) // blend the prism with the crystals
+  )
+  .out() // output the final result
+
+
+
+
+
+
+
+
+

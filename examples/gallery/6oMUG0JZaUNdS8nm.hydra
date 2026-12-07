@@ -1,0 +1,32 @@
+start = time
+duration = 10
+progress = () => ((time - start) / duration)
+ar = (window.innerHeight / window.innerWidth)
+s = 0.07
+
+shape(4,0.15,0.05)
+	.mult(gradient(0,0.1).scale(0.4).scrollX(-0.1))
+	.hue(0.65)
+	.color(1.3,0,0.7)
+	.scale(1,1.5,0.1)
+	.rotate(-0.1)
+	.scrollX(0.2)
+	.scrollY(0.504)
+	.kaleid(40)
+	.rotate(0,s)
+	.out(o1)
+
+noise(200,1)
+	.mask(shape(200,0.370))
+	.color(1,0,0.2)
+	.rotate(0,-s*0.75)
+	.out(o2)
+	
+solid(0,0,0)
+	.add(o1,1)
+	.layer(o2,0.1)
+	.scale(1,ar)
+	.mask(shape(4,1).scale(1,ar,progress))
+	// .add(o0,0.3)
+	// .scrollY(0.05)
+	.out(o0)

@@ -1,0 +1,12 @@
+s0.initImage(NaN);
+src(o0)
+	.modulateScrollX(noise(3.408)
+		.thresh(0.561, 0.841)
+		.pixelate(10.879, 14.758), 0.082)
+	.modulateScrollY(noise(6)
+		.thresh(0.587, 0.028)
+		.pixelate(12.578, 13.319), 0.253)
+	.layer(src(s0)
+		.mask(shape(4.141, 0.908, 0.014))
+		.scale(0.012, 9 / 1.044 / (2.994 / 9.568)))
+	.out();

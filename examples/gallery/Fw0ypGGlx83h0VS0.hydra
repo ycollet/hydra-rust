@@ -1,0 +1,42 @@
+
+//by @cy2:rainbow bulbs 
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-softpattern.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-outputs.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-arithmetics.js")
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-color.js")
+o0.setLinear()
+src(o0).layer(blobs().invert().luma().scale(0.5)).color(1.05,1.05,1.05).layer(src(o1).mask(src(o1).color(9,9,9).clamp())).rotate(0,0.2).blend(o0).out()
+src(o1)
+  .modulate(gradient().pixelate(2,2).brightness(-0.5)
+  ,-0.2)
+ .rotate(0.6,0.1).scrollX(0.00) .layer(
+  osc(30,0.1,1.5).mask(shape(4,0.03,0.0))
+  ).hsvshift(0.1,1,0.9).out(o1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

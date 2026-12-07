@@ -1,0 +1,20 @@
+// Visualizador de espectro con múltiples bandas
+a.setBins(8)
+
+osc(30, 0.01, 0.5)
+  .modulate(
+    noise(3),
+    () => a.fft[0] * 0.5
+  )
+  .rotate(() => a.fft[2] * 2)
+  .mult(
+    osc(20, -0.1, 1)
+      .brightness(() => a.fft[1] * 0.5)
+      .contrast(() => 1 + a.fft[3] * 2)
+  )
+  .color(
+    () => Math.sin(time * 0.001) * 0.5 + 0.5,
+    () => a.fft[4] * 8,
+    () => a.fft[5] * 3
+  )
+  .out()

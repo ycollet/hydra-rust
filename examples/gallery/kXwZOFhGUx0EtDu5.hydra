@@ -1,0 +1,26 @@
+// This makes the 'a' object available to react to sound
+a.show()// Shows the frequency spectrum at the bottom
+a.setBins(4) // Splits audio into 4 bins: Bass, Low-Mid, High-Mid, Treble
+
+//The Visual Synthesis Chain
+osc(20, 0.1, () => a.fft[0]*5) // Oscillator frequency reacts to Bass
+  .color(0.9, 0.3, 0.6)
+  .rotate(0, 0.1)
+  .pixelate(() => mouse.x / 10, () => mouse.y / 10) //Mouse controls "Digital Grain"
+  .modulate(
+    noise(3), 
+    () => a.fft[1] //Modulation strength reacts to Low-Mid frequencies
+  )
+  .kaleid(() => 3 + a.fft[2] * 10) // Number of segments reacts to High-Mid
+  .mult(shape(4, 0.5, 0.1).scrollX(0.1))
+  .out(o0) // Output to the main buffer
+
+//Loop (Creates that "trailing" effect)
+src(o0)
+  .scale(1.01) //Slightly zoom in every frame
+  .layer(src(o0).mask(shape(4, 0.4)))
+  .modulateRotate(osc(1, 0.5), 0.05)
+  .out(o1)
+
+render(o0) //Render the main buffer
+

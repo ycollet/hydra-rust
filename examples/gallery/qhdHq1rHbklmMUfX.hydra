@@ -1,0 +1,21 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// dragonfly
+// by Dominik Jancik / Meital
+// instagram.com/domjancik
+
+shape(3, 0.3, 0.02)
+	.rotate(() => Math.PI + Math.sin(time * 3) * 0.2)
+	.scrollX(0.3)
+	.scrollY(0.2)
+	.kaleid(1)
+	.rotate(Math.PI / 2)
+	.mult(noise(10)
+		.colorama(() => 3 + Math.sin(time/10)*0.1))
+	.add(shape(6, 0.3, 0.4)
+		.mult(osc(10, 0)
+			.invert()
+			.add(solid(1)))
+		.scale(1, 0.1, 1)
+		.scrollY(() => Math.sin(time * 3) * 0.05 + 0.1))
+	.modulateScale(noise(0.2))
+	.out()

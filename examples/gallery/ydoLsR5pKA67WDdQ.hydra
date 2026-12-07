@@ -1,0 +1,7 @@
+
+ 
+voronoi(120, 0.1, 0.8)
+  .colorama(1.04,0, -1.1)
+  .repeat(0.30, 0.1)
+.modulateKaleid(gradient(2.5), () => 5 * Math.sin(0.08 * time))
+  .out(o0)

@@ -1,0 +1,16 @@
+
+//afalfl
+speed = 0.0008
+ a.fft[0]
+// a.setBins()
+// a.setSmooth(0)
+voronoi(1, 2, -0.5).saturate(1,-20,-1.3)
+.modulate(shape(10, 2, 5)).color(-10, -2, -0.02) 
+.modulate(voronoi(10,3,0.05))
+.diff(osc(13,0.5,5)).colorama(-1,3,0.5)
+.modulateScale(osc(6,-0.5,2).kaleid(50, 32,1))
+.mult(osc(3,-0.25,2).kaleid(-50))
+.scale(0.5,5.5,0.75)
+.brightness(1,0.2)
+.hue(100, -3)
+.diff(o0).rotate(1, 4).out()

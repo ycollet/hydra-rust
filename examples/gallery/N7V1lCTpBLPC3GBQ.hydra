@@ -1,0 +1,15 @@
+/*
+
+@lucasuait
+
+<<El gordo vintage>>
+
+*/
+
+osc(80, 0.01, 1)
+  .hue(0.5)
+  .modulate(noise(2))
+  .rotate(0.5)
+  .luma(0.1, 0.01)
+  .kaleid(1)
+  .out(o0);

@@ -1,0 +1,17 @@
+// HACK 2 FREE THE GRID
+// shape(7, 0.5).out()
+a.setSmooth(.85);
+shape(7, 0.5)
+	.rotate(() => time / 5 + a.fft[3] / 0.649)
+	.sub(voronoi(() => 10 - a.fft[1], () => a.fft[3])
+		.thresh(.2, 0.06)
+		.diff(gradient(1.25))
+		.mult(src(o0)
+			.scale(.7)))
+	.scrollY(() => time / 5 + a.fft[0])
+	.scrollX(() => a.fft[3] * Math.sin(time / 3.335 + a.fft[1]))
+	.add(src(o0), () => a.fft[2] * (time / 24.019 % 60) / 70)
+	.add(src(o0)
+		.rotate(() => time / 6 + a.fft[0])
+		.scale(.9), () => 0.763 + a.fft[0])
+	.out(o0);

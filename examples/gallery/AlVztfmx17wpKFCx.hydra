@@ -1,0 +1,5 @@
+
+ 
+ // mei
+
+osc(19,-0.9,-350).colorama(-0.05).modulate(noise(),[0.2,0.8,10,5].fast(100)).out()

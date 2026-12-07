@@ -1,0 +1,90 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// Primer bloque
+osc(50)
+  .rotate(() => time % 360)
+  .color(9, 1, 1) // Rojo
+  .out(o0);
+
+// Segundo bloque
+src(o0)
+  .modulate(noise(3), 0.005)
+  .blend(shape(4), 0.01)
+  .color(8, 2, 3) // Verde
+  .out(o0);
+
+// Tercer bloque
+voronoi(18, 9, 7)
+  .brightness(() => Math.random() * 0.25)
+  .modulatePixelate(noise(30, 0.9), 100)
+  .color(5, 4, 7) // Azul
+  .out(o1);
+
+// Cuarto bloque
+shape(999)
+  .scrollY(0.2)
+  .scrollX([-0.2, 0.2])
+  .add(
+    shape(4)
+      .scrollY(-0.2)
+      .scrollX([-0.2, 0.2].offset(0.5))
+  )
+  .color(1, 1, 0) // Amarillo
+  .out(o2);
+
+// Quinto bloque
+shape(1, 1)
+  .mult(
+    voronoi(1000, 2)
+      .blend(o0)
+      .luma()
+  )
+  .add(
+    shape(3, 0.125)
+      .rotate(1, 1)
+      .mult(voronoi(1000, 1).luma())
+      .rotate(1.5)
+  )
+  .scrollX([0.1, -0.0625, 0.005, 0.00001], 0)
+  .scrollY([0.1, -0.0625, 0.005, 0.00001], 0)
+  .color(1, 0, 1) // Magenta
+  .out();
+
+// Sexto bloque
+shape(20, 0.1, 0.01)
+  .scale(() => Math.sin(time) * 3)
+  .repeat(() => Math.sin(time) * 10)
+  .modulateRotate(o0)
+  .scale(() => Math.sin(time) * 2)
+  .modulate(noise(2, 0))
+  .rotate(0.1, 0.9)
+  .color(0, 1, 1) // Cian
+  .out(o0);
+
+// Séptimo bloque
+src(o0)
+  .modulate(osc(500, 0, 0))
+  .color(1, 0.5, 0) // Naranja
+  .out(o1);
+
+// Octavo bloque
+src(o1)
+  .modulateKaleid(
+    voronoi(() => Math.sin(time) * 3, 0.1, 0.01),
+    () => Math.sin(time) * 3
+  )
+  .scale(() => Math.sin(time) * 3)
+  .color(0.5, 0, 1) // Morado
+  .out(o2);
+osc(50).rotate( () => time%360 ).out(o0)
+src(o0).modulate(noise(3),0.005).blend(shape(4),0.01).out(o0)
+voronoi(18,9,7).brightness(()=>Math.random()*0.25)
+  .modulatePixelate(noise(25,0.5),100)
+  .out(o3)
+osc(20,0,2)
+  .brightness( () => Math.sin(time) )
+  .out(o3)
+
+// Noveno bloque (Asumiendo que deseas renderizar o3 en lugar de o2)
+src(o3).out(o2);

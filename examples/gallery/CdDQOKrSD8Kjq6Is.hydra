@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(30,0,5)
+.add(shape(5,10,0.1))
+.modulatePixelate(noise(10,3))
+
+.out()
+

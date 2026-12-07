@@ -1,0 +1,5 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by la peanut
+
+s1.initScreen()
+src(s1).mask(gradient()).modulateScale(noise(1).brightness(-0.8)).blend(src(s1).modulateScale(osc(10).pixelate(20,20).scrollX(0,0.05).scrollY(0,-0.05))).out()

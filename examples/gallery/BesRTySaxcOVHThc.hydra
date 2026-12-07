@@ -1,0 +1,21 @@
+p1 = new P5();
+
+p1.draw = () => {
+ p1.background(0);
+ p1.fill(200,255,20);
+ p1.textAlign(p1.CENTER, p1.CENTER);
+ p1.textSize(80);
+ p1.textStyle(p1.BOLD);
+ p1.text(["k a n g e n"], 0, 0, p1.width, p1.height);
+}
+
+p1.hide()
+
+s1.init({src: p1.canvas})
+
+src(s1).modulate(s1, [1,0.05,0.025]).diff(osc(5,0.5,100)).modulate(o1).rotate(0.5,-0.5).out(o1)
+
+
+s0.initScreen()
+
+src(s0).modulate(osc(1,1,2),0.25).mult(gradient(1).modulate(voronoi().scrollX(1,1)).diff(gradient().modulatePixelate(gradient(1)))).saturate(1).blend(o0).colorama(0.02).diff(s0, 0.1).pixelate(1000,100).colorama(0.0125).luma(0.05).out()

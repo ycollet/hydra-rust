@@ -1,0 +1,12 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+speed = .5
+osc(1, 1.5,5.5)
+.pixelate(8,8)
+.kaleid([8,2])
+.scrollX([-25,-25].smooth(2))
+.rotate(2,2,1)
+// .saturate()
+.out()
+

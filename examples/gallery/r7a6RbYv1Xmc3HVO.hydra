@@ -1,0 +1,46 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript( // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+          "https://hydra-extensions.glitch.me/hydra-arrays.js"
+)// das brauchts am anfang um die random funktion zu bekommen!
+/************************************************************/
+// hoi ella!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+// alles nach de // sind kommentärs wommer chann ignorieren :)
+/* das gleiche gilt für /*, bruched aber so eins am schluss */
+speed = 1 // das isch de speed, also wie schnell sich das bild
+// bewegt insgesamt. eingebaut von hydra, also nöd vo mir, das
+// beeinflusst allall bewegungen und animationen wo vorchömmed
+groesse = 0.01 // ich nenne da die grösse vode kreis, di zweit
+// zahl wo ide shape chunnt: (size = grösse), eigentlich meist
+// grösser als 0.01, aber so chammer die trick bruchen mit den
+// skalierungsfaktoren um es einzeln zu sehen anstatt mehrfach
+skaliere = 0.2 / groesse // das brauchi zum skalieren damit me
+// nur die kreise gseht und ned mehreri, das ist leider eifach
+// so, wenn das bild skaliert wird werden angeschnittene kreis
+// wieder eingefügt am bildrand, und so hätte man mehrere doof
+move_bereich_x = groesse * 3 // wie weit sich d kreis bewegend
+move_bereich_y = groesse * 1.5 // gleich wie oben aber vertikalo
+wechsel_speed = 0.6 // wie schnell die wert ide array wechslen
+/************************************************************/
+shape(64 , groesse, 0).color(1,0.6,0.2)// kreis inklusiv farb
+    .scrollX(Array.random(10, -move_bereich_x, move_bereich_x)
+        .smooth().fast(wechsel_speed)) // bewegung horizontale
+    .scrollY(Array.random(11, -move_bereich_y, move_bereich_y)
+        .smooth().fast(wechsel_speed)) // bewegung ufen u aben
+.diff(shape(64 , groesse, 0).color(0.3,0.2,0.7)
+    .scrollX(Array.random(10, -move_bereich_x, move_bereich_x)
+        .smooth().fast(wechsel_speed))
+    .scrollY(Array.random(11, -move_bereich_y, move_bereich_y)
+        .smooth().fast(wechsel_speed)))
+.scale(skaliere, window.innerHeight / window.innerWidth)
+.modulate(src(o3), Array.random(5, 1, 2).smooth())
+ .out(o2)
+
+noise(0.9).out(o3)
+
+
+render(o2)
+// de code obendra brauchts damit d kreis tatächlich rund sind
+// und nicht oval, u damit sie nicht mehrfach angezeigt werden
+/************************************************************/
+// de shortcut zum code hiden ist wirkli ctrl + shift + h !!!!
+/************************************************************/

@@ -1,0 +1,92 @@
+var reinoCanvas = document.createElement("canvas");
+reinoCanvas.width = 1280;
+reinoCanvas.height = 720;
+var reinoCtx = reinoCanvas.getContext("2d");
+var reinoInicio = performance.now();
+
+update = () => {
+  var t = (performance.now() - reinoInicio) / 1000;
+  var c = reinoCtx;
+
+  // Fondo rojo profundo.
+  c.fillStyle = "#480009";
+  c.fillRect(0, 0, 1280, 720);
+
+  // Ondas rojas que se expanden y giran.
+  c.save();
+  c.translate(640, 360);
+  c.rotate(t * 0.12);
+
+  for (var i = 22; i > 0; i--) {
+    var radio = i * 44 + 22 * Math.sin(t * 2 - i * 0.6);
+    c.beginPath();
+
+    for (var j = 0; j <= 120; j++) {
+      var a = j / 120 * Math.PI * 2;
+      var r = radio + 26 * Math.sin(a * 8 + t * 2 + i);
+      var x = Math.cos(a) * r;
+      var y = Math.sin(a) * r;
+      if (j === 0) c.moveTo(x, y);
+      else c.lineTo(x, y);
+    }
+
+    c.closePath();
+    c.fillStyle = i % 2 === 0 ? "#ee1237" : "#850019";
+    c.fill();
+  }
+  c.restore();
+
+  // COLOSO: pulsación, inclinación y estelas.
+  c.save();
+  c.translate(
+    640 + 7 * Math.sin(t * 8),
+    290 + 10 * Math.sin(t * 3)
+  );
+  c.rotate(0.035 * Math.sin(t * 2));
+  c.scale(
+    1 + 0.06 * Math.sin(t * 3),
+    1 + 0.09 * Math.sin(t * 2.5)
+  );
+  c.transform(1, 0, -0.12, 1, 0, 0);
+  c.textAlign = "center";
+  c.textBaseline = "middle";
+  c.lineJoin = "round";
+  c.font = '900 170px Impact, "Arial Black", sans-serif';
+
+  for (var k = 7; k > 0; k--) {
+    c.globalAlpha = 0.12;
+    c.fillStyle = k % 2 === 0 ? "#ff87b5" : "#ff4020";
+    c.fillText(
+      "COLOSO",
+      Math.sin(t * 3 - k * 0.4) * k * 10,
+      Math.cos(t * 2 - k * 0.4) * k * 5,
+      1060
+    );
+  }
+
+  c.globalAlpha = 1;
+  c.strokeStyle = "#000000";
+  c.lineWidth = 18;
+  c.fillStyle = "#ffffff";
+  c.strokeText("COLOSO", 0, 0, 1060);
+  c.fillText("COLOSO", 0, 0, 1060);
+  c.restore();
+
+  // Subtítulo estable para mantener la lectura.
+  c.save();
+  c.textAlign = "center";
+  c.textBaseline = "middle";
+  c.lineJoin = "round";
+  c.font = '900 94px Impact, "Arial Black", sans-serif';
+  c.strokeStyle = "#000000";
+  c.lineWidth = 13;
+  c.fillStyle = "#ffffff";
+  c.strokeText("DEL 4TO REINO", 640, 455, 1080);
+  c.fillText("DEL 4TO REINO", 640, 455, 1080);
+  c.restore();
+};
+
+update();
+s0.init({ src: reinoCanvas });
+src(s0).out(o0);
+render(o0);

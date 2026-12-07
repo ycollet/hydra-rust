@@ -1,0 +1,15 @@
+(async() => {
+    // Asdrúbal Gomez
+noise(8.064, 7.0, 1)
+	.rotate(9, -3, -50)
+	.mask(shape(20))
+	.colorama(4.361)
+	.modulateScale(o0)
+	.modulateScale(o0, 3988)
+	.blend(o0)
+	.blend(o0)
+	.blend(o6)
+	.blend(o0)
+	.out(o0)
+
+})().catch(err=>log(err.message,"log-error"))

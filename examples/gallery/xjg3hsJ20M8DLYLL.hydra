@@ -1,0 +1,2 @@
+// fireflies
+voronoi(25,2,10).rotate( () => time%360 ).out(o0)

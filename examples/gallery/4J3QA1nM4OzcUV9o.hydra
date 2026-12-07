@@ -1,0 +1,2 @@
+s0.initCam()
+src(s0).add(noise(3),0.2).rotate(-50).invert(Math.sin(time)).modulateRotate(src(o0)).modulateScale(src(o0),0.3).saturate( () => Math.sin(time) * 10 ).out(o0)

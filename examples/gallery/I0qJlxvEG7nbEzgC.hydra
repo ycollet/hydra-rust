@@ -1,0 +1,8 @@
+(async() => {
+    voronoi(98,57).scale(-45).color(44,56).out()
+noise().rotate(132,899).brightness(-1,5).add( shape(8) ).out()
+osc().saturate(9,2,51).repeat(8).mask( noise (99,7) ).out
+shape(45).contrast(-5,88,111).rotate(99).diff( osc(45,77).scale(-3) ).out()
+voronoi().scale(98,67).color(7,235).out()
+osc().saturate(55,111,56).kaleid(84).add( color(78,91) ).out()
+})().catch(err=>log(err.message,"log-error"))

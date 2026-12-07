@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Héctor
+// https://www.gonzalesdebora.com/
+
+osc(5).add(noise(3.50, 2)).color(22222222222222222222222222222222222222222222222222, 33333, 3).colorama(223.4).out()
+
+
+
+

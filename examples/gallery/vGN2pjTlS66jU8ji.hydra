@@ -1,0 +1,19 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// 3.3
+// by SERIES
+// https://twitter.com/53R135
+
+noise(10,1)
+  .kaleid(400)
+  .thresh(0.2,0)
+  .modulatePixelate(noise(3,1))
+  .modulateScale(osc(4,-0.5,0)
+  .pixelate(50,20)
+  .scale(0.8),1,0)
+  .rotate(90, 0)
+  .color(
+    () => Math.sin(time * 2) * 0.5 + 0.5,
+    () => Math.sin(time * 2 + 2.094) * 0.5 + 0.5,
+    () => Math.sin(time * 2 + 4.188) * 0.5 + 0.5
+  )
+  .out(o0)

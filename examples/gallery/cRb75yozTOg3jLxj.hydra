@@ -1,0 +1,47 @@
+a.show()
+a.setBins(4)
+a.setSmooth(0.9)
+
+// Añadir una forma y combinarla con el oscilador
+shape(50000000000, 0.3, 0.5) // Forma cuadrada
+  .modulate(noise(2, 0.3)) // Textura rugosa aplicada a la forma
+  .scrollX(() => a.fft[2] * 0.05) // Movimiento horizontal afectado por el sonido
+  .rotate(0.05) // Rotación estática
+  .scale(1.1) // Escalado ligeramente mayor
+  .brightness(0.1) // Brillo bajo
+  .contrast(1.3) // Contraste para resaltar las luces y sombras
+  .modulateHue(osc(3, 0.05, 0.5),  () => a.fft[3] *100000) // Modulación del tono sutil
+  .color(0, 0.7, 2) // Colores cálidos, poco saturados
+  .saturate(0.5) // Saturación baja
+  .blend(osc(10, 0.05, 0.5), 0.3) // Combinar con oscilador
+  .out(o0)
+
+shape(6, 0.3, 0.5)  // Hexágono con borde difuso
+  .modulate(noise(2, 0.3)) // Textura rugosa aplicada
+  .scrollX(() => a.fft[2] * 0.03) // Movimiento horizontal muy sutil afectado por sonido
+  .rotate(0.05)  // Rotación estática
+  .scale((1.5),  () => a.fft[3] *5)  // Escalado para mayor amplitud
+  .brightness(0.2)  // Brillo moderado
+  .contrast(1.2)  // Aumento de contraste para resaltar la forma
+  .color(1, 0.7, 0.5)  // Tonos cálidos
+  .saturate(0.4)  // Saturación baja
+  .out(o1)  // Renderizar en buffer o0
+
+// Añadir una forma y combinarla con el oscilador
+shape(50000000000, 0.3, 0.5) // Forma cuadrada
+  .modulate(noise(2, 0.3)) // Textura rugosa aplicada a la forma
+  .scrollX(() => a.fft[2] * 0.05) // Movimiento horizontal afectado por el sonido
+  .rotate(0.05) // Rotación estática
+  .scale(1.1) // Escalado ligeramente mayor
+  .brightness(0.1) // Brillo bajo
+  .contrast(1.3) // Contraste para resaltar las luces y sombras
+  .modulateHue(osc(3, 0.05, 0.5),  () => a.fft[3] *100000) // Modulación del tono sutil
+  .color(0, 0.7, 2) // Colores cálidos, poco saturados
+  .saturate(0.5) // Saturación baja
+  .blend(osc(10, 0.05, 0.5), 0.3) 
+.add(o1)// Combinar con oscilador
+  .out(o3)
+
+render(o3)
+
+

@@ -1,0 +1,12 @@
+// Olaf B. & Torsten R. 
+// IG: @real_ruediger_lebemann
+
+a.show()
+a.setBins(8)
+s0.initCam()
+src(s0)
+.modulate(noise(()=>a.fft[3]*10,.7),0.03)
+.color(.5,1,1)
+.colorama(()=>a.fft[6]*0.76)
+.blend(osc(3,.1,()=>a.fft[2]*2).kaleid(()=>a.fft[7]),.65)
+.rotate(() => (a.fft[0] * .0075) * 0.5 * time%720)  .out(o0)

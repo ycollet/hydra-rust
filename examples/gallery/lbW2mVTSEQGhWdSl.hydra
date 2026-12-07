@@ -1,0 +1,12 @@
+// Daydream
+// ALAN REN
+// Twitter @alanjren
+
+osc(10)
+.scrollX(1)
+.scrollY(1)
+.color(1.04,3, -1)
+.rotate(0.30, 0.1)
+.pixelate(100, 100)
+.modulate(noise(4), () => 5 * Math.sin(time))
+.out(o0)

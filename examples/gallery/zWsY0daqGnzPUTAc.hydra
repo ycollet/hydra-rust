@@ -1,0 +1,29 @@
+//by @cy2: what name:netgnrid?
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/all.js")
+blinking(5).abslog().kaleid(9999).invsqrt().centermag().diff(src(o0).scale(0.5).rotate(0,0.5)).blend(o0).scale(1.01).hsvshift(0,1,1.25).blend(o0).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

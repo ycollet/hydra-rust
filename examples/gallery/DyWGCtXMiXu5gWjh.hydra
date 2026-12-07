@@ -1,0 +1,10 @@
+speed = -0.25
+randminmax = (scale, mini) => Math.random() * scale + mini
+
+noise(5, 0.025)
+  .color(randminmax(0.2, 0.85), 0, 0)
+  .modulate(o0, () => Math.sin(time/6) * 0.75)
+  .modulateKaleid(voronoi([10, 5, 1, 7].fast(0.125), 0.25, 1.25)
+                  .mult(o0, 0.5), 0.5, 0.4)
+  .blend(o0, randminmax(0.2, 0.8))
+  .out()

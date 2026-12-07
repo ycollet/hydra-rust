@@ -1,0 +1,12 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(1,2,7)
+   .add(noise(1.5))
+   .rotate(-1,0.5)
+   .modulate(osc(600))
+.color(9)
+.repeat(1,1)
+.mult(osc(10,0.1,()=>Math.sin(time)*3).saturate(1).kaleid(200))
+.kaleid(3)
+.out()

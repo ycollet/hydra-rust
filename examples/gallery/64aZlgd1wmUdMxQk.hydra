@@ -1,0 +1,12 @@
+bpm = 300;
+shape([3, 6.474, 5,8].fast())
+	.color(1,1,1)
+	.out(o0);
+
+osc([3, 6.474, 5].fast())
+	.color(0,0,0)
+    .kaleid()
+    .diff(o0)
+	.out(o1);
+
+render(o1)

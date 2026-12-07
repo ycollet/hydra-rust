@@ -1,0 +1,3 @@
+s0.initImage("https://i.imgur.com/adDNTmo.jpg")
+
+src(s0).out()

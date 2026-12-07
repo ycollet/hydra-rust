@@ -1,0 +1,19 @@
+// not a painter
+// @estepar_ia
+shape([3,4,200].smooth(1.5),()=>Math.sin(time%4)*0.5,.3)
+.repeatX([1,2,3,].smooth(.9)).modulateScrollY(osc([1,5,-3],[.3,-.6].smooth(.0021)))
+.repeatY([1,2,3,7,5,6].smooth(.9)).scrollX(.001,[.5,-.3].smooth(.00012)).modulateScrollX(noise(-.2))
+  .color(.2,.001,.86).saturate(1.5)
+  .modulateScale(
+  noise(.1,.35),.6)
+.blend(src(o1).luma(.3).scrollX(.01,.1))
+.modulate(voronoi(100,.2,.2))
+.hue(()=>Math.cos(time%10)*.92).posterize(()=>time*.72).luma(.13,.6)
+.modulate(o1,.2)
+.diff(src(o1))
+
+
+  .out(o1)
+render(o1)
+
+speed = .4

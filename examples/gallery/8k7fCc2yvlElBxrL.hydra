@@ -1,0 +1,18 @@
+// Espejo Cromático Base 12 (Versión estable para móvil)
+osc(12, 0.3, 2.8)
+  .rotate(() => 3.8 + time * 0.1)
+  .modulateRotate(
+    shape(99, 0.1, 0.9),
+    () => 15 + Math.sin(time) * 5
+  )
+  .contrast(0.7)
+  .color(1.9, 3.5, 3)
+  .hue(() => time * 0.08) // Rota todo el espectro cromático de forma continua
+  .luma(0.2, 0.1)
+  .invert(1) // Mantiene el fondo oscuro y los nodos brillantes
+  .thresh(0.1, 0.08)
+  .kaleid(6) // Estrella hexagonal de 12 facetas
+  .pixelate(24, 48)
+  .blend(o0, 0.4)
+  .out(o0)
+

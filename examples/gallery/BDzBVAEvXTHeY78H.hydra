@@ -1,0 +1,18 @@
+s0.initCam()
+src(s0)
+.modulate(o0)
+  //.modulate(noise(10,0.2,10))
+//.modulate(osc(200,0.2))
+.colorama(0.5)
+.invert()
+
+
+
+
+  .blend(o0,0.2)
+
+
+//modulatePixelate(osc(400,0.02,10))
+//.modulateScrollX(noise(3,2))
+.scale(1,1,()=> window.innerWidth/window.innerHeight)
+  .out()

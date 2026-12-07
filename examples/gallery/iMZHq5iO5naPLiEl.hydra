@@ -1,0 +1,25 @@
+
+ // Set up a pulsating background with a neon purple hue
+osc(10, 0.1, 0.5)
+  .color(0.7, 0, 1)  // Purple color
+  .modulate(noise(3, 0.2))
+  .out(o0)
+
+// Generate a chrome-like texture using feedback and modulations
+shape(4, 0.4, 0.1)
+  .color(0.8, 0.8, 1)
+  .modulate(o0, 0.5)
+  .rotate(0.3, 0.1)
+  .scale(1.2)
+  .blend(osc(20, 0.1, 0.8).color(0.8, 0.3, 1), 0.5)
+  .out(o1)
+
+// Add a cosmic warrior energy effect with a shifting glow
+voronoi(10, 0.2, 0.8)
+  .color(0.6, 0.2, 1)
+  .modulateScale(osc(15, 0.05, 0.5), 0.5)
+  .mult(o1)
+  .out(o2)
+
+// Combine all layers for a final neon-futuristic effect
+render(o2)

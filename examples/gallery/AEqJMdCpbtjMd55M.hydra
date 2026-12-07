@@ -1,0 +1,20 @@
+(async() => {
+    // trying to get closer
+// by Ritchse
+// instagram.com/ritchse
+osc(104.545, -0.023, 0.36)
+	.diff(osc(10.45, 0.08)
+		.rotate(Math.PI / 1.642))
+	.modulateScale(noise(1.54, 0.002)
+		.modulateScale(osc(15.623)
+			.rotate(() => Math.sin(time / 2))), 1.025)
+	.color(0.754, 0.809, 0.859)
+	.contrast(0.876)
+	.add(src(o0)
+		.modulate(o0, 0.013), 0.57)
+	.invert()
+	.brightness(0.024)
+	.contrast(1.849)
+	.modulateScale(osc(0.377), -0.145)
+	.out();
+})().catch(err=>log(err.message,"log-error"))

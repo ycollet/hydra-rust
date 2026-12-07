@@ -1,0 +1,23 @@
+// Tag & Sweep
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+s0.initCam() // initialize a webcam in source buffer s0
+src(s0).out(o0) // set the source of o0 to render the buffer containing the webcam
+osc(5,0.125).colorama(1)
+  .luma(0.125).add(shape(13,0.5).luma(21).diff(gradient(12)))
+  .diff(osc(-1,-0.25)).blend(o0).color(110,3.5,0.9).diff(o0).out(o1) // initialize a gradient in output buffer o1, composite with the contents of o0
+render(o1) // render o1 to the screen

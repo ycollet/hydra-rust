@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Cellular & particell
+
+// by Mahalia H-R
+// IG: mm_h2r_
+
+speed = 0.1
+
+shape(20,0.2,0.3)
+.color(22.25,0.11,50)
+  .scale(() => Math.sin(time)+9*2)
+  .repeat(() => Math.sin(time)*20)
+  .modulateRotate(o1)
+  .scale(() => Math.sin(time)+1 *1.5)
+  .modulate(noise(22,2))
+  .rotate(1, .2)
+  // .invert(22.4)
+
+.out(o10)
+

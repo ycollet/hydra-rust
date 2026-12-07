@@ -1,0 +1,23 @@
+(async() => {
+    noise(0.1, 0.8, 0.3)
+	.diff(osc(0.2, 0.2, 0.1))
+	.kaleid(10)
+	.thresh(0.2, 0.1)
+	.modulateScale(
+		osc(({ time }) => Math.arcTan(Math.PI / time), 0.4, 0.7),
+		0.4
+	)
+	.layer(
+		gradient(0.5).hue(
+			({ time }) => Math.arcTan(time*Math.PI),
+			({ time }) => time * Math.PI,
+			0.2 * Math.PI,
+			0.1 * Math.abs(({ time }) => time * Math.PI)
+		)
+	)
+.mult(noise(7*Math.PI,0.9))
+.mult(osc().modulateScale(shape(82,0.2,0.5)))
+  .mask(shape(3, 0.5,0.83)).hue(({time})=> time/Math.PI)
+
+	.out(o0)
+})().catch(err=>log(err.message,"log-error"))

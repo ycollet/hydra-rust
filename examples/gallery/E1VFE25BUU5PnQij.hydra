@@ -1,0 +1,25 @@
+
+ 
+// 00
+osc(18,2.1)
+  .modulateScale(osc(45,0,-.4567),4,.12)
+  .out(o0)
+// 03
+noise(1.9,1.05,.5)
+  .modulatePixelate(osc(5),.4,0.5)
+  .modulate(osc(5.2,0,.51))
+  .out(o3)
+// 01
+noise(18,2.1)
+  .modulatePixelate(osc(3,.5,-1.8999),5)
+  .scrollY(.9,12)
+  .out(o1)
+// 02
+noise(.9,1.05)
+  .modulateKaleid(osc(3.2,10,.45),5.5)
+.scroll(.9,.12)
+  .out(o2)
+
+// render
+setResolution(250,250)
+render()

@@ -1,0 +1,18 @@
+// Happy Diwali 2026
+// opheliagame
+
+
+voronoi(()=>Math.sin(time*0.1)*12
+        ,()=>Math.sin(time*0.0001),20)
+.diff(osc(20,0.1,1))
+.kaleid([4,2,1,0,1,2,4].fast(1.5))
+.scale(1,1,2)
+.colorama(0.2,0.2,0.2).out(o1)
+
+
+src(o1)
+.mult(src(s0)
+.modulateRotate(o1,10), ()=>Math.sin(time*0.1)*0.01)
+.out(o0)
+
+

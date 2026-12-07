@@ -1,0 +1,25 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+
+
+
+// Camera source
+s3.initCam()
+
+// Shutter buffer
+src(s3).out(o3)
+
+// Click to capture a frame
+function openShutter() {
+  src(s3).out(o3)     // write current camera frame into o3
+}
+
+// Hold a frozen frame when mouse up
+function closeShutter() {
+  src(o3).out(o3)     // keep last frame in o3 (freeze)
+}
+
+document.addEventListener("pointerdown", openShutter)
+document.addEventListener("pointerup", closeShutter)
+
+src(o3).modulate(src(o3), () => mouse.x / 1000).out(o0)

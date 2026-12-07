@@ -1,0 +1,5 @@
+// @naoto_hieda
+// kpocius.bandcamp.com
+osc(20, 0.1, 0).color(0, 1, 2).diff(noise(20,0.20).scrollY(0.1,0.01)).rotate(1.57/2).pixelate(120,16).out(o1)
+osc(30, 0.01, 0).color(2, 0.7, 1).modulate(o1, 0).add(o1,1).modulatePixelate(o1,1,10).diff(src(o1).scale(1.1,1.1).modulateRotate(o1,2,2)).diff(src(s0)).out(o0)
+render(o0)

@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// "magic portal"
+// by captain quasar
+// twitter.com/cptnqusr
+
+osc(70,0.1,0.1)
+  .modulate(noise(10, 0))
+  .modulate(osc(20,0.1,0.02))
+  .modulateKaleid(osc(11,0.00,0),2)
+  .color(0.7,0,1)
+  .out(o0)
+

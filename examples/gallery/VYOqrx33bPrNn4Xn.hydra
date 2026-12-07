@@ -1,0 +1,75 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+const THREE = await import("https://unpkg.com/three@0.163.0/build/three.module.js");
+
+// Scene, Camera, Renderer
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(
+  75,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  1000
+);
+const renderer = new THREE.WebGLRenderer();
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+// Lighting
+const light = new THREE.PointLight(0xffffff, 3, 100);
+light.position.set(1, 1, 1);
+scene.add(light);
+
+// Animating Plane (Background)
+const bgGeometry = new THREE.PlaneGeometry(10, 10);
+const bgMaterial = new THREE.ShaderMaterial({
+  uniforms: {
+    time: { value: 0.0 },
+    resolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
+  },
+  vertexShader: `
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: `
+    uniform float time;
+    uniform vec2 resolution;
+    varying vec2 vUv;
+    void main() {
+      vec2 uv = vUv;
+      vec3 color = 0.5 + 0.5 * cos(time + uv.xyx + vec3(0, 2, 4));
+      gl_FragColor = vec4(color, 1.0);
+    }
+  `,
+});
+const bgMesh = new THREE.Mesh(bgGeometry, bgMaterial);
+bgMesh.position.z = -5; // Move the background plane behind the scene
+scene.add(bgMesh);
+
+// Animating Sphere
+const sphereGeometry = new THREE.SphereGeometry(0.5, 32, 32);
+const sphereMaterial = new THREE.MeshStandardMaterial({ color: 0x0077ff });
+const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
+sphere.position.set(0, 0, 0);
+scene.add(sphere);
+
+// Animation Loop
+camera.position.z = 3;
+function animate() {
+  requestAnimationFrame(animate);
+
+  // Update uniforms for the background
+  bgMaterial.uniforms.time.value += 0.01;
+
+  // Animate sphere (e.g., rotation and oscillation)
+  sphere.rotation.x += 0.01;
+  sphere.rotation.y += 0.01;
+  sphere.position.y = Math.sin(bgMaterial.uniforms.time.value) * 0.5;
+
+  renderer.render(scene, camera);
+}
+
+animate();
+
+

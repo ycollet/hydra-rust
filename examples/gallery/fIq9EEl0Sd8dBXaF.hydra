@@ -1,0 +1,76 @@
+setFunction({
+	name: 'pattern',
+	type: 'src',
+	inputs: [{
+		type: 'float',
+		name: 'r',
+		default: '0.5'
+	}, {
+		type: 'float',
+		name: 'g',
+		default: '0.5'
+	}, {
+		type: 'float',
+		name: 'b',
+		default: '0.5'
+	}, {
+		type: 'float',
+		name: 'a',
+		default: '0.5'
+	}],
+	glsl: `
+  vec2 st = _st;
+  float hsb = fract(sin(st.y+time)*cos(st.x+time));
+  mat2 rgba = mat2(r,g,b,a);
+  return vec4(vec3(rgba*hsb), 1.0);
+  `
+})
+
+function synth() {
+	return pattern("cos(st.x+time)", "sin(st.y+time)", "sin(st.x+time)", "cos(st.y+time)")
+		.repeat(1, 1)
+		.scale(.1)
+		.pixelate(10, 10);
+}
+
+function modulation(base) {
+	return base.diff(gradient(1))
+		.scale(.1)
+		.pixelate()
+		.posterize()
+		.repeat(10, 10)
+		.invert();
+}
+
+function hsbrgba(base, n = 1) {
+	if (!base || typeof base.hue !== 'function') {
+		console.warn('Invalid base object provided to hsbrgba function');
+		return base || osc();
+	}
+	const safeN = Math.max(1, Math.abs(n) || 1);
+	const createModArray = (offset = 0) => {
+		const divisor = safeN + offset;
+		return divisor > 0 ? [0, 1].reverse()
+			.smooth(1 / divisor)
+			.fit(1 / (divisor + 1))
+			.offset(1 / (divisor + 2))
+			.fast(1 / (divisor + 3)) : [0, 1];
+	};
+	try {
+		return base
+			.hue(createModArray(1))
+			.saturate(createModArray(2))
+			.brightness(createModArray(3))
+			.r(createModArray(4))
+			.g(createModArray(5))
+			.b(createModArray(6))
+			.a(createModArray(7));
+	} catch (error) {
+		console.error('Error in hsbrgba function:', error);
+		return base;
+	}
+}
+
+hsbrgba(modulation(synth()), 1)
+	.invert()
+	.out();

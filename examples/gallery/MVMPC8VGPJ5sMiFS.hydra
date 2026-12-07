@@ -1,0 +1,10 @@
+
+shape(4,0.5)
+  .scale(2,0.01)
+  .repeat(10,10)
+  .color(0.61,1,0.61)
+  .add(o0,0.97)
+  .hue(0.09)
+  .scrollX(0,0.005)
+  .kaleid(4)
+  .out()

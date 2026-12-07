@@ -1,0 +1,14 @@
+
+ // by Ángel Jara
+osc(5,0.02)
+.diff(osc(20,0.04).posterize(5)
+   .diff(osc(40,0.06).posterize(5))  
+     )
+.add(osc(20,0.1).posterize(5)
+   .diff(osc(40,0.06).posterize(5))  
+     )
+.posterize(5)
+.modulate(noise([1,0,2,4,10]))
+ .colorama([0.1,0.2,0.3,0.4,0].fast(2))
+.repeat(2,2)
+  .out()

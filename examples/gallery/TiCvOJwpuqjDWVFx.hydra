@@ -1,0 +1,12 @@
+//librenauta
+//https://copiona.com
+
+osc(5.2,() => (2.5 * Math.cos(time * 2.1)),1510)
+  .add(voronoi(1.5,1.01))
+  .diff(src(o0).scale(0.67))
+  .modulate(o0,() => (0.2 * Math.sin(time*0.1)))
+  .blend(o0,0.93)
+.modulateHue(o0,0.9)
+.scale(Math.cos(time*0.0002))
+  .contrast(1.091)
+  .out()

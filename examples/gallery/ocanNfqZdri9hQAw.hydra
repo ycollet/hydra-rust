@@ -1,0 +1,8 @@
+
+//---------------------------
+// released under love, peace and happieness licence by TRXY :)
+//---------------------------
+
+noise(5, 0.8).out(o1);
+osc(24,.1,5.2).rotate(3.4).blend(o0,.9).color(1.2,.94,.935).scale(1.06).modulate(o1,.2).out();
+

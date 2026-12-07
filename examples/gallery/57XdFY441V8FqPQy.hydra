@@ -1,0 +1,4 @@
+function piece(){
+  return voronoi(1,0.2,0).pixelate("cos(time*0.2+st.x)","sin(time*0.2+st.y)").scale(.1)
+}
+src(o0).shift("sin(st.x*time)","cos(st.y*time)").posterize().saturate().contrast(Math.PI).modulateHue(src(o0).scale(1.01).rotate(Math.PI/4),4).layer(piece().mask(shape(4,0.25,0.75).colorama())).out()

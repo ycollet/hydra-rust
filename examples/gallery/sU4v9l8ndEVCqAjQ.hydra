@@ -1,0 +1,44 @@
+// ChristalinaBRx ==> bruxariadigital@gmail.com
+// triangulação vermelha com câmera //// red triangulation with camera ///
+// https://chrstlnsz.wixsite.com/home/umvaisemvolta
+
+
+s0.initCam();
+
+
+
+voronoi(6)
+  .blend(voronoi(6, 2), .8)
+  .mult(voronoi(5, 2, 0.2), 6).colorama(5, 10, 5)
+  
+.mult(voronoi(5, 0.1, 0.1).color(3, 0.1, -2))
+  .mult
+ (osc(80, 8, 5))
+ .mask(shape(1, [0.4, 0.5, 0.6, 0.9, 1].fast(2).smooth(0.9)).modulate(osc(1, 0.5, 21)))
+  .mask(shape(3, [1].fast(1).smooth(1)))
+.blend(shape(3, [0.4, 0.5, 0.6, 0.9, 1].fast(2).smooth(0.9)).modulate(osc(1, 5, 9).colorama(5, 0.5, 8)).scrollY(050, 1))
+.blend(shape(3, [-1, -0.9, -0.6, -0.5, -0.4].fast(1).smooth(2)).modulate(osc(0, 0.5, 0.7)))
+.add(src(s0).saturate(-2).pixelate(50,50).blend(solid(5, 0.5, 0)), [0.4, 0.5, 0.6, 0.9, 1].fast(9).smooth(10)).modulate(osc(0.5, 3, 6))
+
+
+  .out(o0);
+
+src(o0).scrollX(1, 0.5).blend(s0, 0.5).out(o1);
+
+src(o1).scrollX(1, 0.5).blend(s0, 0.5).blend(o0, [0.2, 0.5, 0.7]).modulateHue(src(o0), 50).out(o2);
+
+src(o0).scrollY(3, 0.5).blend(s0, 0.5)
+  .add(noise(20, 3).scrollY(1, 0.5).blend(s0, 0.9).scrollX(0.25, 0.2).scale(0.5, 2))
+    .blend(src(o0).scrollY(1, 0.5).blend(s0, 0.5).scrollX(0.5, 0.2).scale(0.5, 2)).out(o3);
+render(o0)
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,99 @@
+//runamora.github.io
+//@runamora
+
+//C O D E
+
+//FUENTES INTERNAS
+osc(60,.05,0)//( frecuencia, vel, offset )
+//solid(1, 1, 0) //(r,g,b,a)
+//gradient(1) //(vel)
+//shape(3,.3,.1) //( lados, radio, suavizar )
+//noise(10,.1) //( escala, vel)
+//voronoi(5,.3,.3) //( escala, velocidad, fusión)
+
+//GEOMETRÍA
+//.scale(1.5,1.1,.9,.5,.5) //( cantidad, xMult, yMult, offsetX, offsetY)
+//.rotate (10,1) //( angulo, vel)
+//.pixelate (20,20)//( pixelX, pixelY)
+//.kaleid (4) //( lados)
+//.scroll(.5,.5,1,1) //(scrollX,scrollY,velX,velY)
+//.scrollX(.5,1) //( scroll, vel)
+//.scrollY(.5,1) //( scroll, vel)
+//.repeat(3,3,.5,.5) //( repsX, repsY, offsetX, offsetY )
+//.repeatX(3,.5) //( reps, offset )
+//.repeatY(3,.5) //( reps, offset )
+
+//MODULAR
+//.modulate(noise(10),.1) //( fuente, cantidad)
+//.modulateScale(noise(),2,.1) //( fuente, multiplicar, offset)
+//.modulatePixelate(noise(),10,10) //( fuente, multiplicar, offset)
+//.modulateRotate(noise(),5,.1) //( fuente, multiplicar, offset )
+//.modulateScrollX(noise(),.5,2) //( fuente, scrollX, velocidad)
+//.modulateScrollY(noise(),.5,2) //( fuente, scrollY, velocidad)
+//.modulateKaleid(noise(),3) //( fuente, lados)
+//.modulateRepeat(noise(),3,3,.5,.5) //( fuente, reps, reps, offsetX, offsetY)
+//.modulateRepeatX(noise(),3,.5) //( fuente, reps, offset)
+//.modulateRepeatY(noise(),3,.5) //( fuente, reps, offset)
+
+//FUSIÓN
+//.add(osc(),.5) //( fuente, cantidad)
+//.sub(osc(),.5) //( fuente, cantidad)
+//.blend(osc(),.5) //( fuente, cantidad)
+//.mult(osc(),.5) //( fuente, cantidad)
+//.diff(osc(),.5) //( fuente)
+//.layer(osc()) //( fuente) -> fuente().luma(umbral:.2,tolerancia:.9)
+//.mask(osc()) //( fuente) -> [r,g,b]
+
+//COLOR
+//.color(1,1,0) //(r,g,b,a)
+//.shift(.1,.1,0) //(r,g,b,a)
+//.contrast(2) //(cantidad)
+//.saturate(2) //(cantidad)
+//.brightness(.5) //(cantidad)
+//.invert(1) //(cantidad) 0 ó 1
+//.hue(.9) //(cantidad) matiz de 0 a 1
+//.colorama(.01) //(cantidad) de RGB a HVS
+
+//.posterize(3,.6) //(contenedores,gamma)
+//.thresh(.5,1) //(umbral,tolerancia) segmentación en blanco y negro
+
+//.r() //devuelve la versión monocromática de un canal
+//.g()
+//.b()
+//.a()
+
+//FUENTES MATEMÁTICAS
+//()=>(time)
+//()=>Math.sin(time) //sin cos tan
+//()=>Math.random()
+
+//FUNCIÓN DE INTERACCIÓN
+//()=>mouse.x
+//()=>mouse.y
+
+//()=>(a.fft[0]*.001)//(a.fft[caja:0-3]*intensidad)
+
+//a.show()
+//a.hide()
+
+//a.setBins(cajas) //0-3
+//a.setCutoff(1) //valor mínimo 
+//a.setScale(2)  //cambia el rango
+//a.setSmooth(0.8) // suaviza
+
+.out()
+
+//FUENTES EXTERNAS
+//1.inicializar
+//s0.initCam()
+//s0.initVideo(“url”)
+//s0.initImage(“url)
+//s0.initScreen()
+
+//2.renderizar
+//src(s0) //(text)
+//.out()
+
+//TIPS
+//setResolution(innerWidth/2,innerHeight/2)
+

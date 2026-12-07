@@ -1,0 +1,31 @@
+s0.initImage("https://freight.cargo.site/t/original/i/cdb24354df51deff56727167d974b8017fb2dd71e292b621c7b81a5a7b93f2c1/IMG_0343.jpg")
+	src(s0)
+	.repeat(5, 3.715, () => a.fft[0] * 2, () => a.fft[1] * 2)
+	.scrollY(0.742, 0.169)
+	.layer(src(o1)
+		.mask(o0)
+		.luma(.01, 0.181)
+		.invert(0.107))
+	.modulate(o1, 0.008)
+	.out(o0);
+src(s0)
+	.scale(0.9)
+	.out(o0);
+osc(16.131, 0.066, 1.848)
+	.modulate(noise(4.59, 0.037))
+	.rotate(() => Math.sin(time * 0.2) * 0.5)
+	.kaleid(4)
+	.mult(gradient(0.78)
+		.luma())
+	.color(0.358, 1.14, 0.5)
+	.blend(o0, 0.494)
+	.out(o1);
+
+src(o1)
+	.modulate(noise(5, 0.2)
+		.rotate(0.187))
+	.scale(1.1)
+	.blend(o0, 0.058)
+	.out(o2);
+
+render(o2);

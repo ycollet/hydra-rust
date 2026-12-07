@@ -1,0 +1,3 @@
+// by catra : warna spiral
+s0.initCam()
+src(s0).hue("sin(length(st-0.5)*90.0-time*2.0)*0.05").rotate("atan(st.y-0.5,st.x-0.5)*4.0+sin(length(st-0.5)*90.0-time*2.0)*1.0+sin(length(st-0.5)*4.0+time)*5.0").out()

@@ -1,0 +1,11 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initImage("https://i.ibb.co/N92ssVK/swinga-copy.jpg") 
+ src(s0)
+   .layer(src(s0).mask(shape(3, 0.5, 0)).scrollX(0, 0.05))
+  .blend(o1, [0, 1].smooth().fast(0.5).ease('easeInOutCubic'))
+   .out(o2)
+
+ 
+render(o2)

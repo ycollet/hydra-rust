@@ -1,0 +1,14 @@
+bpm = 140
+
+osc(10,.01,[1.8,2])
+.pixelate([8,2])
+.rotate(0,-.1)
+.scale(1,2,1)
+.pixelate(8)
+.scrollX(0,.05)
+.kaleid(6)
+.posterize([256,1.002])
+.diff(src(o0).scale(1.02).hue(.03).saturate([1.05,2,3]))
+.modulateScale(shape(12, .05, .3), [.2,  -.1].fast(.5))
+.rotate([0,0,0,.1].fast(.5))
+.out()

@@ -1,0 +1,14 @@
+/*holograma digital, 
+visión gráfica.
+@luzefimero*/
+
+osc(3,.3,4)
+.rotate(10,.36)
+.modulatePixelate(osc(7,.3,1),7)
+.rotate(2,.1)
+.blend(o0)
+.scale(.96,.2)
+.scrollX(.2,.08)
+
+
+.out()

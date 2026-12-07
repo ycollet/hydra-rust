@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(6,6,4) //fuente,osc shape noise, 1er parametro es la frecuencia, 2 sync, 3 offset
+.rotate(-555,55)
+.color(2,2,1)
+.out() //out es salida . conecta salida y fuente

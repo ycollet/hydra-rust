@@ -1,0 +1,10 @@
+osc(40,-.1)
+.thresh(.5, 0)
+.kaleid(6)
+.rotate([0,Math.PI*2].smooth().fast(.25))
+.diff(src(o1).rotate(0,.2).diff(src(o1).scale(.5).kaleid(6).scale(()=>1.1-time*.2%1).rotate(0,-.5)))
+.diff(osc(20, .05).thresh(.25,.0).kaleid(6).rotate(Math.PI/2).mask(shape(2, .5, 0).rotate(0,.3).pixelate(16,16).kaleid(2)))
+.out()
+
+shape(3, .3, .0).diff(shape(3,.3,.0).rotate(Math.PI))
+.out(o1)

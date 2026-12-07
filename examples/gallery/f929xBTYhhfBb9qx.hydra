@@ -1,0 +1,7 @@
+//created by Nebel
+
+
+osc(50,-.1,1.8).kaleid(50).mask(shape(3))
+.modulateScale(osc(90,3),.5,.3).modulateRotate(osc(20,.1),2,9)
+.rotate(1,1)
+.out()

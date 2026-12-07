@@ -1,0 +1,12 @@
+// Windows 12
+osc(90,0,0.11).diff(osc(90,-0.05,0.5).rotate(Math.PI/2.9))
+.repeat(2,2).blend(gradient(0.5))
+.modulateScale(noise(1.5,0.05)
+.modulateScale(osc(15).rotate(()=>Math.sin(time/2.9))),0.64)
+.color(0.3,0.7,0.8).contrast(1.4)
+.modulate(noise(2,0)
+.modulate(noise(2,0).scrollY(1,0.0625)))
+.diff(gradient(0.75))
+.color(-1,-0.5,-0.75)
+.hue()
+.out()

@@ -1,0 +1,15 @@
+vid = document.createElement('video');
+vid.crossOrigin = 'anonymous';
+vid.autoplay = true;
+vid.loop = true;
+vid.src = 'https://media.giphy.com/media/orTEFD4GoRufhL7ex0/giphy.mp4'
+
+s1.init({src: vid});
+
+src(s1)
+  .modulate(o0,[.01,.05,.1,.25,.5,.25,.1,.05].smooth(1))
+  .saturate(0)
+  .diff(osc(.1,5,0.8))
+  .out(o0)
+
+render(o0)

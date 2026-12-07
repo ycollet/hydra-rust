@@ -1,0 +1,12 @@
+s0.initImage("https://raw.githubusercontent.com/Saralunarm1/Natalia/main/natalia%20(3).png")
+s1.initImage("https://raw.githubusercontent.com/Saralunarm1/Natalia/main/natalia%20(4).png")
+
+const mezcla = () => Math.sin(time * 0.1) * 0.5 + 0.5
+const cruce = () => Math.sin(Math.PI * mezcla()) * 0.3
+
+src(s0)
+  .modulate(src(s1), cruce)
+  .blend(src(s1).modulate(src(s0), cruce), mezcla)
+  .modulate(noise(1.5, 0.04), 0.05)
+  .scale(1.08)
+  .out(o0)

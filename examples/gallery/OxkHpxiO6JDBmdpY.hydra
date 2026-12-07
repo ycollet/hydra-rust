@@ -1,0 +1,3 @@
+// bodie
+osc(Math.PI,.1,Math.PI*.5).rotate(0,.1).mask(shape(99, .3)).scale(1,innerHeight/innerWidth).blend(o1).rotate(0,[0,.0001,.001,.0001,0].map(e=>e*-.1).smooth(1)).modulate(o1).modulate(o1).blend(o1,.8).scale(1.01).colorama([0,.02,.025].smooth(1)).saturate([0,.5,1,1.1,1,1,1,1,1].smooth(1)).modulate(o0,.001).scale(1.01).luma(0.01).blend(o1,.8).out(o1)
+render(o1)

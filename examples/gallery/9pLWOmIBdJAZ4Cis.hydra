@@ -1,0 +1,7 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+noise(10, 0.1)
+.color(5,2,6)
+.contrast([7,10,1,5].smooth())
+  .out(o0)

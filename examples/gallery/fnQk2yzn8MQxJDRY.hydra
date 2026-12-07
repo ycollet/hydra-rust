@@ -1,0 +1,5 @@
+s0.initCam()
+ src(s0).diff(osc(54,0.08).rotate(Math.PI/100))
+.modulateScale(noise(0.4,0.1).modulateScale(osc(15).rotate(()=>Math.sin(time/10))),0.7)
+.color(5,1,0.6)
+ .out(o0)

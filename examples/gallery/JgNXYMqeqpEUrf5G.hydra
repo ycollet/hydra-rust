@@ -1,0 +1,8 @@
+voronoi (40, 0.8).color(0,0.9,0.4).out(o1)
+shape(4, 0.5).color(0.9,0.6,0).out(o3)
+noise(2,1).color(0.9,0,0.4).out(o2)
+osc(40,0.2,1.2).out(o0)
+
+render()
+
+

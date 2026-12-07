@@ -1,0 +1,11 @@
+src(o0)
+.shift(.01,-.1,.005)
+.rotate(.01,-.91)
+.scrollX(.002)
+.scale(.99)
+.diff(noise(.04).scale(.02).rotate(.2,.1))
+.modulateScale(o0,.1)
+.blend(o0,.4)
+.out()
+
+speed=.003

@@ -1,0 +1,37 @@
+//s0.initImage("https://images.pexels.com/photos/13069709/pexels-photo-13069709.jpeg") src(s0).out()
+//s1.initVideo("https://media.giphy.com/media/AS9LIFttYzkc0/giphy.mp4") src(s1).out()
+
+// 1. CARGAR LA IMAGEN
+// Se guarda en s0 (el primer espacio para medios externos).
+
+//s0.initVideo("https://media.giphy.com/media/AS9LIFttYzkc0/giphy.mp4") src(s0)
+//s0.initImage("https://images.pexels.com/photos/13069709/pexels-photo-13069709.jpeg?auto=compress&w=1280")
+          // traemos la foto desde s0
+
+  // 2. DISTORSIÓN LÍQUIDA
+  // El noise empuja los píxeles de la foto, como si estuviera bajo el agua.
+  // noise(3, 0.2): 3 = tamaño de las manchas, 0.2 = velocidad
+  // 0.06 = fuerza de la distorsión (prueba entre 0.02 y 0.2)
+  .modulate(noise(3, 0.2), 0.06)
+
+  // 3. MEZCLA CON UNA COPIA DE SÍ MISMA
+  // Dentro del diff va otra copia de la foto convertida en caleidoscopio.
+  // Donde las dos se cruzan, los colores se invierten.
+  .diff(
+    src(s0)
+      .kaleid(4)                       // 4 espejos (prueba 6 u 8)
+      .scale(0.6)                      // más pequeña que la original
+      .rotate(() => time * 0.1)        // gira lento todo el tiempo
+  )
+
+  // 4. FEEDBACK: LA IMAGEN DEJA ESTELA
+  // Mezcla cada cuadro con el anterior (o0 = lo que hay en pantalla).
+  // 0.7 = largo de la estela (0.4 corta, 0.9 muy larga)
+  .blend(o0, 0.7)
+
+  .out(o0)                  // mostramos el resultado en la salida o0
+
+// PARA JUGAR:
+// cambia .diff por .add  → más luminoso
+// cambia .diff por .mult → más oscuro y recortado
+// cambia noise(3, 0.2) por osc(10, 0.1) → distorsión en ondas

@@ -1,0 +1,39 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+shape(1000,()=>Math.sin(time)*0.2,0.5)
+//osc(22,-0.05,0)
+//.kaleid(100)
+//.invert()
+.scroll( 
+  () => -mouse.x/width + 0.5,
+  () => -mouse.y/height+ 0.5)//pixels with * movement with /
+//.modulateRepeatY(osc(5), 1, ({time}) => Math.sin(time) * 1)
+//.modulateScrollY(osc(3,0,0))
+
+.out(o0)
+
+osc(30)
+.layer(osc(15)
+.rotate(1)
+.luma())
+.modulate(src(o3))
+.mult(gradient())
+.colorama().luma()
+//.modulateScale(osc())
+.out(o1)
+
+src(o1).modulate(o0,0.3)
+.modulateScrollY(osc(3,0.5,0))
+.out(o2)
+
+
+voronoi(10, 0).modulate(o3).blend(o3,0.9)
+
+.out(o3)
+
+
+render()
+//a.hide()
+//hush()

@@ -1,0 +1,17 @@
+// PSYCHICK TRANSMISSION
+// by Frater Novem
+// lifep9th.info@gmail.com
+
+s0.initCam() 
+
+src(s0)
+  .invert()
+  .pixelate(270,270)
+  .saturate(5)
+  .posterize(1)
+
+.repeat(3,3)
+
+.modulateScale(osc(3,6))
+
+  .out(o0)

@@ -1,0 +1,5 @@
+(async() => {
+    //First go with Hydra
+noise(6).out(o1)
+voronoi(2,0.9,.6).modulateKaleid(o1).modulatePixelate(o1).color(-5,2,2).out(o0)
+})().catch(err=>log(err.message,"log-error"))

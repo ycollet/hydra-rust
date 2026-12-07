@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// LunariiMaad
+// frying
+
+voronoi( time/30 )
+	.modulateHue(noise(10, .1) )
+	.diff(
+  		  gradient(() => Math.sin(time * .0001))
+		 )
+	.saturate(.7)
+	.modulateScale(src(o0)
+  				   .kaleid(time/1000)
+  				   .blend(noise())
+                  )
+	.out();

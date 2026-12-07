@@ -1,0 +1,17 @@
+noise((Math.round(time%9)))
+	.modulateKaleid(osc(2,0.1,0),50)
+	.modulate(noise(10))
+	.thresh(.3, 0.07)
+	.modulateKaleid(noise(2),1)
+	.rotate(() => (time/14))
+	.out(o1)
+
+src(o1)
+	.mult(osc(10, 0.1, Math.PI/2)
+        .modulateKaleid(osc(2,0.1,0),50)
+      	.modulate(noise(10))
+      	.modulateKaleid(noise(2),1)
+        .rotate(() => (time/14))
+    )
+	.out()
+

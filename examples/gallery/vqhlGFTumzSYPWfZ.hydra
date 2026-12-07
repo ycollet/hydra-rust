@@ -1,0 +1,14 @@
+
+ 
+//SAN
+voronoi(5,-0.1,5)
+
+ .kaleid()
+  .mask(shape(4,0.3,1))
+.rotate(0.5, 0.5).scale(2).repeatX(2, 2)
+  .modulateRotate(shape(4,0.1,1))
+	.modulateScale(noise(3.5,0.25).modulateScale(osc(19).rotate(()=>Math.sin(time/2))),0.6)
+	.color(1,0.7,0.4)
+.colorama(0.5)
+  .out(o0)
+

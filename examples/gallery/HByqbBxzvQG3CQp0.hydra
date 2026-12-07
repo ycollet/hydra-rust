@@ -1,0 +1,11 @@
+
+
+
+osc(20, 0.01, 1)
+  .rotate(1.57) // Líneas verticales
+  .modulate(noise(2, 0.1)) // Las deforma para que parezcan tallos
+  .kaleid(2) // Crea la ramificación
+  .color(1.0, 0.5, 0.0) // *** NUEVO COLOR: Naranja neón vibrante ***
+  .contrast(1.5)
+  .modulateScale(osc(2), 0.5) // Hace que "crezcan" y se muevan
+  .out()

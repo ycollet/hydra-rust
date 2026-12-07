@@ -1,0 +1,6 @@
+osc(7,0.13,0.9)
+.rotate(Math.PI/-2).modulateRotate(noise(5))
+.modulate(o0,0.05)
+.hue(0.93)
+.modulateHue(o0,10)
+.out()

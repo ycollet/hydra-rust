@@ -1,0 +1,13 @@
+
+//@abigailfuentesp
+
+
+solid(1,1,1)
+  .diff(noise([365],[1].fast(1)).luma(1))
+.add(noise(56).luma(0.9).color(0.7,0.5,0.1))
+.modulateScale(osc(1,1),2)
+.add(noise(40).luma(2).color(1,1,1))
+.blend(noise(1,0.2).hue(0.9).color([2,2],[2,2,2].fast(2)),2)
+  .out()
+
+speed=100

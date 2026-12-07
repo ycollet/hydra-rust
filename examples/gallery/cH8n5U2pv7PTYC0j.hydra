@@ -1,0 +1,6 @@
+//Rodrigo Acevedo IG:@royacevedo0
+//Escáner 2024
+
+s0.initCam()
+src(s0).saturate(3).contrast([3,2]).layer(src(o0).mask(shape(4,6.5,[3,2]).scale(0.2,0.65).scrollX(0.5,[1,-2,3,-4,5])).scrollY([1,-0.0022,-0.008,0.005]).colorama([0.0002,0.008,1]))
+  .out(o0)

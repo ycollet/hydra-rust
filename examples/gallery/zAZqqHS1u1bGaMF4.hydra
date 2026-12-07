@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Growing Space
+// by lucas jaramillo
+// instagram.com/picturebones
+
+osc(4, 0.1)
+	.modulate(noise(1,0.1), 0.1).shift(0.2,0.1,0.5)
+	.diff(o0)
+	.kaleid(1).modulate(voronoi(2,0.2,30).rotate()).diff(osc(1,0.2,0.02))
+	.modulateScrollY(osc(1,0.1,10).modulate(osc(5,0.2,10), .2)).modulateRotate(solid(2))	
+	.repeatY(3)
+	.color(0.99, 1.014, 1).rotate(90,0.02)
+	.out()

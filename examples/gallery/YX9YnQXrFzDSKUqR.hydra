@@ -1,0 +1,14 @@
+pb.setName('dmtxt / agosto se lo lleva')
+
+osc(50,.333,.222)
+.rotate(.999,.666)
+.blend(o0).blend(o0).blend(o0)
+.modulateHue(o0,20)
+.saturate(.888)
+.rotate(.1,10*[.000001].smooth())
+.out(o0)
+
+
+// screencap()
+
+setResolution(1920,1080)

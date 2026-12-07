@@ -1,0 +1,7 @@
+shape(4.0, 0.39, 0.57)
+  .blend(shape(3.8, 0.34, 0.85), 0.1)
+  .blend(shape(0.3, 0.16, 0.86), () => Math.tan(time * 0.37))
+  .kaleid(4.0)
+  .mult(osc(4.9, 3.3, 3.0), 0.7)
+  .contrast(3.11)
+.out(o0)

@@ -1,0 +1,21 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//by Ángel Jara
+// homenaje a Robert Wiene
+//File:Das Cabinet des Dr. Caligari ITA.webm. (2023, September 18). Wikimedia Commons. Retrieved 14:44, June 3, 2024 from https://commons.wikimedia.org/w/index.php?title=File:Das_Cabinet_des_Dr._Caligari_ITA.webm&oldid=802591776.
+
+if(s0.src == null)s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/transcoded/b/ba/Das_Cabinet_des_Dr._Caligari.webm/Das_Cabinet_des_Dr._Caligari.webm.720p.vp9.webm")
+
+src(s0)
+.modulate(osc(5))
+.repeat(2,2)
+.blend(src(s0).mask(shape(4,0.7)).scrollX(0.3),0.3)
+.blend(src(s0).mask(shape(4,0.7)).scrollX(0.5),0.3)
+.blend(src(s0).mask(shape(4,0.7)).scrollY(0.1,0.1),0.3)
+// .kaleid(3)
+.out()
+
+// s0.src.currentTime = (s0.src.duration/25)*0.5
+
+// s0.src.pause()
+
+// s0.src.play()

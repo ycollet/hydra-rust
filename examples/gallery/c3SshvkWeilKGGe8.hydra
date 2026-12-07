@@ -1,0 +1,3 @@
+//Face
+//@HirotoshiUchida 
+shape(360).scroll(-.25,.25).add(src(o0).scale(1,-1)).add(shape().scale(-.5)).add(shape(4).scale(.5,2).scroll(0,-.375)).out()

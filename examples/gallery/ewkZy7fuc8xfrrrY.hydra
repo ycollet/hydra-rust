@@ -1,0 +1,15 @@
+//Kaos
+//by Eme
+
+shape(() => 4 + Math.sin(time) * 0.04)
+  .rotate(() => 0.2 + Math.sin(time) * 0.1)
+  .color(
+    () => Math.sin(time) * 0.5,
+    () => Math.random() * 0.1,
+    () => Math.random() * 0.1
+  )
+  .add(gradient(), 0.05)
+  .modulateKaleid(osc(25))
+  .modulate(o0, () => mouse.x * -0.0001)
+  .modulate(o0, () => Math.sin(mouse.y) * -0.1)
+  .out();

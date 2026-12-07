@@ -1,0 +1,30 @@
+await loadScript("https://hydra-extensions.glitch.me/hydra-outputs.js")
+function rn(x=1) {return Math.random()*x;}
+function btw(min, max, x=1) {return (rn()**x) * (max - min) + min;};
+function intgr(min, max, x=1) {min = Math.ceil(min);max = Math.floor(max);return Math.floor((rn()**x) * (max - min + 1)) + min;};
+function chc(x,y=1){return x[Math.floor(btw(0, x.length * 0.99, y))];};
+function bi(x=.5) {return rn()>x?1:-1};
+function dbl(x=.5) {return rn()>x?1:2};
+function hlf(x=.5) {return rn()>x?1:.5};
+function bl(x=.5) {return rn()>x?1:0};
+
+o0.setFbos()
+o1.setFbos({width:width1=intgr(3,11),height:height1=intgr(3,11)})
+o2.setFbos({width:width2=intgr(3,11),height:height2=intgr(3,11)})
+o3.setFbos({width:width3=intgr(3,11),height:height3=intgr(3,11)})
+
+noise(2,1).scale(1,width1/width,height1/height,rn(),rn()).out(o1)
+noise(2,1).scale(1,width2/width,height2/height,rn(),rn()).out(o2)
+noise(2,1).scale(1,width3/width,height3/height,rn(),rn()).out(o3)
+
+
+solid()
+.diff(src(o1))
+.diff(src(o2))
+.diff(src(o3))
+.modulate(solid()
+       .add(src(o1).color(1,0,0).pixelate(intgr(3,11),intgr(3,11)))
+       .add(src(o2).color(0,1,0).pixelate(intgr(3,11),intgr(3,11)))
+       ,.25)
+.out()
+render(o0)

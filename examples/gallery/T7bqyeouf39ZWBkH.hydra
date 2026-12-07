@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Nelson Vera
+// twitter: @nel_sonologia
+
+osc().modulate(noise(3),()=>a.fft[0])
+  .blend( osc(()=>a.fft[0],0.1,1.2))
+  .kaleid()
+  .out(o0)
+
+
+
+
+
+

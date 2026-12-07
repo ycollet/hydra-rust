@@ -1,0 +1,2 @@
+src(o0)
+osc(9, -.1, .1).modulateKaleid(osc(8,0.1),50).scale(0.1,.5).modulate(noise(5,0.1)).mult(solid(.5,.3,1)).pixelate(350, 350).out(o0)

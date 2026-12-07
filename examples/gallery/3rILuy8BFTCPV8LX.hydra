@@ -1,0 +1,7 @@
+//Ángel Jara
+osc(20,0.1)
+.modulateScale(osc(10).rotate(Math.PI/2),2).thresh()
+.diff(osc().modulateScale(osc(10).rotate(Math.PI/2),2).thresh().rotate(Math.PI/2))
+.scale(0.5)
+.kaleid(4)
+.out()

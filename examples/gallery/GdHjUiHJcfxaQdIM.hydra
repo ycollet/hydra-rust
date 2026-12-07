@@ -1,0 +1,5 @@
+shape(200,0.2).scale(0.5,1,4)
+.diff(shape(200,0.5).rotate(2))
+.repeat(2,1)
+.color(0,0.4,0.1).saturate(0.6)
+.out()

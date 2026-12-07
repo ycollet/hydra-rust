@@ -1,0 +1,15 @@
+//Nacho
+//instagram.com/nachoal2090/
+
+solid()
+.add(shape(100).scale(2,0.5).color(255, 0, 0).scrollX(0,0.5))
+.add(shape(100).scale(2,0.5).color(0, 0, 255).scrollY(0,0.5))
+.add(shape(100).scale(2,0.5).color(0, 255, 0).scrollX(0,0.8).scrollY(0,0.5))
+.blend(o0,0.1)
+.repeat(3)
+.kaleid(15)
+.modulate(noise(5,0.2))
+.diff(o0,0.001)
+.modulate(noise(0.5,0.1).contrast(() => mouse.x *0.02))
+
+.out()

@@ -1,0 +1,4 @@
+
+//_ب_ 
+
+voronoi(200, 0.5).luma(0.5).add(shape(1, 1).luma(2)).color(10,2,3).add(noise(50,1)).modulateRotate(osc(200)).modulate(osc(-1000, -1).modulate(osc().luma(1))).blend(o0).modulateRotate(noise(4,0.12),0.012).blend(o0).blend(o0).add(voronoi(12,1),0.1).modulateRotate(noise(2,2),0.01).blend(o0).blend(o0).blend(o0).out();

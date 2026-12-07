@@ -1,0 +1,12 @@
+shape(4)
+  .modulate(osc(20,.2,.1).pixelate())
+.scale([.2,2].smooth(.1).fast(2))
+.diff(o0)
+
+.kaleid(2).diff(o0).scale(.8).kaleid(2)
+// .blend(osc(2,2,2))
+.layer(gradient().luma(.8))
+// .thresh(.81)
+  .out()
+
+speed=.1

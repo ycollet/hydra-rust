@@ -1,0 +1,19 @@
+//zipper storm
+//based on sketch by @devonwho
+//@zaneschaffer
+
+
+osc(100)
+.add(o0)
+.thresh(1)
+.diff(noise(1))
+.out(o0)
+
+osc()
+.modulate(osc().modulate(shape(3)))
+.mask(src(o0).mask(src(o0).colorama(34)))
+.thresh(0.4)
+.colorama(2.4).modulateKaleid(src(o0).diff(osc(222)).luma(1.1), 2.2, 2).modulateScale(src(o0))
+.out(o1)
+
+render(o1)

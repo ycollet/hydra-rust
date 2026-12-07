@@ -1,0 +1,10 @@
+
+ 
+s0.initVideo("https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExaGg2bXZkdzFndGp3bHZzYWI2cWd3YTRoMnlla2l3Znh5ZDUyd2hlbSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/SAdYeoDgERUmQ/giphy.mp4")
+src(s0)
+.out()
+render()
+
+
+src(s0).modulate(noise(3,1),()=>a.fft[0])
+.out(o2)

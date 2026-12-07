@@ -1,0 +1,19 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Foto de Rebecca Swafford de Pexels: https://www.pexels.com/es-es/foto/foto-de-primer-plano-del-ojo-humano-801867/
+ 
+ //Ángel Jara
+s0.initImage("https://images.pexels.com/photos/801867/pexels-photo-801867.jpeg")
+
+osc([50,2,13,120],0.1,2)
+.modulate(noise(),0.1)
+.pixelate(10,10) 
+.modulate(noise(),0.1)
+.modulate(o0)
+.modulate(o0)
+.blend(o0)
+.blend(o0)
+.out(o1)
+
+src(s0)
+  .modulate(o1)
+  .out()

@@ -1,0 +1,15 @@
+(async() => {
+    
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+shape(3,0.1,0.5).scale(2,0.5,0.5).repeatX(6.0,1.0).repeatY(6.0,0.1)
+  .color(4,2,9)
+  .pixelate(64,64)
+  .posterize([8,64,256,1024],320)
+  .add(shape(4),[0.5,1,1,1,0.2]).repeatX(12.0,1.0)
+  .pixelate(64,64)
+  .scrollX(1.0,0.5)
+  .out()
+})().catch(err=>log(err.message,"log-error"))

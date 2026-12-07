@@ -1,0 +1,25 @@
+/////OBLIGATORIO PROGRAMACI{ON INTERACTIVA AUDIOVISUAL
+/////MARTINA QUEIROLO 268119
+///////EJERCICIO 1, CÓDIGO 1
+
+osc(3, 0.2, 1.2)
+  .kaleid( () => Math.floor(Math.sin(time * 0.5) * 6 + 6) )
+  .modulate(noise(4).pixelate(30,30), 0.4)
+  .add(
+    shape(6, 0.5, 0.2)
+      .rotate(() => Math.cos(time * 0.3))
+      .scale(() => Math.sin(time * 0.5) * 0.3 + 1)
+      .color(
+        () => Math.abs(Math.sin(time * 0.4)) * 0.2 + 0.3, // gris oscuro
+        () => Math.abs(Math.sin(time * 0.5)) * 0.2 + 0.3, // gris medio
+        1 // azul fuerte como color base
+      )
+  , 0.3)
+  .posterize(6)
+  .colorama(0.4)
+  .color(
+    () => Math.floor(Math.sin(time * 0.2)) * 0.2 + 0.8, // casi blanco
+    () => 0,
+    () => Math.abs(Math.sin(time * 0.25)) > 0.95 ? 1 : 0 // destello rojo muy ocasional
+  )
+  .out()

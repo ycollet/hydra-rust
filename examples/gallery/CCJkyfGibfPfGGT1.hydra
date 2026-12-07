@@ -1,0 +1,52 @@
+// the base patch, still
+osc(20, 0.1, 1).color(1, 0.5, 0.8).rotate(0).out()
+
+// ---------- time
+osc(20, 0.1, 1).color(1, 0.5, 0.8).rotate(() => time * 0.2).out()           // turns forever
+osc(20, 0.1, 1).color(1, 0.5, 0.8).rotate(() => -time * 0.2).out()          // turns the other way
+osc(20, 0.1, 1).color(1, 0.5, 0.8).rotate(() => time * 6.28 / 10).out()     // one full turn every 10 seconds
+osc(20, 0.1, 1).color(1, 0.5, 0.8).rotate(() => (time % 4) * 0.5).out()     // turns a bit and resets every 4 seconds
+
+// speed: run the turning patch above, then these lines one by one
+speed = 3
+speed = 0.3
+speed = 0
+speed = 1
+
+// ---------- Math formulas
+//osc(20, 0.1, 1).color(1, 0.5, 0.8).rotate(() => 0.5 * Math.sin(time)).out()          // swings from side to side
+//osc(20, 0.1, 1).color(1, 0.5, 0.8).rotate(() => 0.5 * Math.cos(time)).out()          // the same, starting somewhere else
+//osc(20, 0.1, 1).color(1, 0.5, 0.8).rotate(() => Math.abs(Math.sin(time))).out()      // bounces, never crosses to the other side
+//osc(20, 0.1, 1).color(1, 0.5, 0.8).rotate(() => Math.floor(time) % 4 * 0.785).out()  // jumps 45 degrees every second
+//osc(20, 0.1, 1).color(1, 0.5, 0.8).rotate(() => Math.random() > 0.95 ? 0.5 : 0).out() // a shake now and then
+//osc(20, 0.1, 1).color(1, 0.5, 0.8).rotate(() => Math.min(3.14, time * 0.3)).out()    // turns half a circle and stays
+osc(20, 0.1, 1).color(1, 0.5, 0.8).rotate(() => Math.pow(0.5 + 0.5 * Math.sin(time * 3), 8)).out() // beats, still and then a push
+
+// ---------- lists
+//osc(20, 0.1, 1).color(1, 0.5, 0.8).rotate([0, 0.785, 1.57, 2.35]).out()                // jumps through 4 angles
+//osc(20, 0.1, 1).color(1, 0.5, 0.8).rotate([0, 0.785, 1.57, 2.35].fast(4)).out()        // the same, 4 times faster
+//osc(20, 0.1, 1).color(1, 0.5, 0.8).rotate([0, 1.57].offset(0.5)).out()                  // changes halfway through the beat
+//osc(20, 0.1, 1).color(1, 0.5, 0.8).rotate([0, 1.57].smooth()).out()                     // slides between the two angles
+//osc(20, 0.1, 1).color(1, 0.5, 0.8).rotate([0, 1.57].smooth().ease('easeInOutCubic')).out() // slides, soft start and stop
+//osc(20, 0.1, 1).color(1, 0.5, 0.8).rotate([0, 1, 2, 3].fit(0, 1.57).smooth()).out()     // 0 to 3 turned into 0 to 90 degrees
+
+// bpm: run one of the lists above, then these lines one by one
+//bpm = 120
+//bpm = 30
+
+// ---------- inputs
+//osc(20, 0.1, 1).color(1, 0.5, 0.8).rotate(() => mouse.x / width * 6.28).out()   // move the mouse from left to right
+//osc(20, 0.1, 1).color(1, 0.5, 0.8).rotate(() => a.fft[0] * 3).out()            // turns with the bass, needs a microphone
+
+// ---------- organise
+//vel = 0.2
+//osc(20, 0.1, 1).color(1, 0.5, 0.8).rotate(() => time * vel).out()   // run this one, then change vel
+//vel = 1
+
+//window.pulse = (v = 1, min = 0, max = 1) => () => min + (max - min) * (0.5 + 0.5 * Math.sin(time * v))
+//osc(20, 0.1, 1).color(1, 0.5, 0.8).rotate(pulse(2, 0, 1.57)).out()   // your own function, goes from 0 to 90 degrees and back
+//
+//x = 0
+//update = () => { x += (Math.random() - 0.5) * 0.05 }
+//osc(20, 0.1, 1).color(1, 0.5, 0.8).rotate(() => x).out()            // random walk, step by step
+//update = () => {}                                                    // stops the update

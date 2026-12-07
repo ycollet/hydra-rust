@@ -1,0 +1,21 @@
+await loadScript("https://unpkg.com/hydra-nodegl");
+setResolution(1600,1600);
+synth = (amount) => osc(amount, 1/8, 300)
+                .kaleid(99)
+                .diff(gradient(1)
+                        .polar())
+                .diff(visual()
+                        .swirl(10));
+synth(60)
+  .diff(chaos())               .posterize(20, 2)
+                .ringModulate()
+                .modulateRingModulator(o0)
+                .pixelate(window.innerWidth, window.innerHeight)
+                .jigsawPauseShift(o0, 64, 1, 1, 1, 1)
+                .chaosDistort(o0, 0, 0, 0, 1, () => Math.sin(time), 1)
+                .totalVisualChaos(o0, 64, 1, 1, 1, 1)
+        .blend(src(o0)
+                .echo()
+                .chorus(), 1 / 10)
+        .out();
+screencap();

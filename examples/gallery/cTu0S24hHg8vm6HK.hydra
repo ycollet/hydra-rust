@@ -1,0 +1,30 @@
+
+//@marianneteixido
+//geometric mess
+p5 = new P5({mode: 'WEBGL'})
+
+
+p5.draw = ()=> {
+p5.background(0);
+p5.fill(255);
+  p5.push();
+  p5.translate(p5.mouseX-500,p5.mouseY-500); 
+  p5.sphere(200);
+  p5.pop();
+   for (let j = 0; j < p5.windowWidth; j+=100) {
+    for (let i = 0; i < p5.windowHeight; i+=100) {
+      p5.translate(j,i );
+      p5.rotateZ(time * 0.02);
+      p5.push();
+      p5.box(60);
+      p5.pop();
+    }
+  }
+
+}
+p5.hide();
+
+s0.init({src:p5.canvas})
+
+
+solid().layer(src(s0).mult(osc(10,0.01,10))).modulate(o0,0.9).out(o0)

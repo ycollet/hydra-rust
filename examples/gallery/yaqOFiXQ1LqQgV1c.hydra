@@ -1,0 +1,23 @@
+
+speed = 2
+src(o1)
+ .blend(o0)
+ .modulateKaleid(o1, 8)
+ .contrast(1.3)
+ .out(o0)
+noise(-2, -.2)
+ // .thresh(.1).brightness(-.3).contrast(.4).saturate(-3) //more ice-like texture
+ .out(o1)
+osc(60)
+ .modulateRepeat(o1, .5, 3)
+ .modulateRotate(o2, () => Math.sin(time * 4) / 3)
+ .out(o2)
+osc(1, .2, .5)
+ .blend(o0)
+ .modulateKaleid(o3, 8)
+ .mask(o2)
+ .diff(o0)
+ .modulateScale(o0)
+ .add(o0)
+ .out(o3)
+render(o3)

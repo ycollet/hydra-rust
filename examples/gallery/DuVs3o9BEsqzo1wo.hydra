@@ -1,0 +1,13 @@
+(async() => {
+    // 3.3
+// by ΔNDR0M3DΔ
+// https://www.instagram.com/androm3_da/
+// Remix by kpocius
+// kpocius.bandcamp.com
+
+osc().modulateRotate(o0,3).out()
+osc(33,0.03,0.3).diff(o3,3).out(o1)
+osc(3,0.3,33).modulateKaleid(o3,1).diff(o0).mask(noise(120,0.2).luma().pixelate(1,120).modulate(o3).diff(src(o2).scale(0.9,0.9).rotate(-1,0))).out(o2)
+src(o0,3).mult(o1,3).kaleid(3).out(o3)
+render(o2)
+})().catch(err=>log(err.message,"log-error"))

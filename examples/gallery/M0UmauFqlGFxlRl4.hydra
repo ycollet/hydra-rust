@@ -1,0 +1,38 @@
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-color.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-outputs.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-arithmetics.js")
+o0.setLinear()
+
+
+src(o0).modulateScale(shape().scrollX(0,0.4),-0.01).hsvshift(0.0,1.03,1.03).scale(1.02).rotate(()=>a.fft[2]*0.05).blend(o0).add(solid(1,1,1),0.005).clamp().layer(osc(9,0.3,2).mask(shape(30,0.0,0.09).scroll(0.3,0.5).kaleid(6).rotate(0.0,0.9).scale(1,height/width))).layer(src(o0).scale(0.75,width/height).rotate(0,0.05).scale(1,height/width).mask(shape(400).scale(1.15, height/width))).out(o0)
+src(o0).mult(src(o0).scale(1,-1).hsvshift(0.5).rotate(0.01),0.9).out(o1)
+src(o1).blend(src(o1).scale(1,-1)).hsvshift(0,1,1.5).out(o2)
+render(o2)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

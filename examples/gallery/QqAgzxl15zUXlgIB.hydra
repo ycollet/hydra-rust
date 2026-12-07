@@ -1,0 +1,19 @@
+// moire
+// by Olivia Jack
+// twitter: @_ojack_
+
+pattern = () => osc(200, 0).kaleid(20.9).scale(12, 220.4)
+//
+pattern()
+  .scrollX(0.01, 0.0331)
+  .mult(pattern())
+  .out()
+
+s0.initCam() // initialize a webcam in source buffer s0
+src(s0).out(o0) // set the source of o0 to render the buffer containing the webcam
+pattern = () => osc(500, 0).kaleid(800).scale(1, 0.4)
+//
+pattern()
+  .scrollX(0.1, 0.01)
+  .mult(pattern()).diff(o0).out(o1) // initialize a gradient in output buffer o1, composite with the contents of o0
+render(o1) // render o1 to the screen

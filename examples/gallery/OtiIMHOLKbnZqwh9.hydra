@@ -1,0 +1,58 @@
+//Three.js Basic Example by mr.doob and Flor de Fuego
+const THREE = await import("https://unpkg.com/three@0.163.0/build/three.module.js")
+
+scene = new THREE.Scene()
+camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000)
+
+renderer = new THREE.WebGLRenderer({alpha:true}) //Three.js background transparent
+renderer.setSize(width, height)
+geometry1 = new THREE.TorusKnotGeometry(1.9,0.1, 10, 3, 13, 9);
+material1 = new THREE.MeshNormalMaterial()
+torusknot1 = new THREE.Mesh(geometry1, material1);
+geometry2 = new THREE.TorusKnotGeometry(.8,0.05, 46, 9, 10, 45);
+material2 = new THREE.MeshNormalMaterial()
+torusknot2 = new THREE.Mesh(geometry2, material2);
+scene.add(torusknot1)
+//scene.add(torusknot2)
+
+camera.position.z = 3.8
+let scale = 1
+let scalemod = .1
+// 'update' is a reserved function that will be run every time the main hydra rendering context is updated
+update = () => {
+	
+	torusknot1.rotation.x += 0.005;
+	torusknot1.rotation.y += 0.005;
+ 	torusknot1.rotation.z -= 0.002;
+  	torusknot2.rotation.y += 0.005
+  	torusknot1.scale.set(Math.sin(time)*.1+1,1) //resize x & y with Hydra mouse.x and mouse.y function
+	renderer.render(scene, camera);
+}
+
+s0.init({
+	src: renderer.domElement
+})
+
+src(o0)
+  	.layer(src(s0).hue(()=>time*0.2).modulateRotate(o0))
+	.layer(src(s0).hue(()=>time*.01).modulateRotate(s0))
+	//.layer(src(s0).hue(()=>time*0.5).scale(1.1).add(src(o0).brightness(-.9)))
+	.diff(src(o1))
+	//.diff(src(o0).scale(1.01).saturate(1.2).modulateRotate(s0))
+	//.saturate(1.7)
+	
+  .out(o0)
+
+
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+bpm = 85
+//a.show()
+a.hide()
+a.setBins(6)
+osc(2.4, 0.9)
+	.blend(osc(3.4, 1.0)
+		.rotate(Math.PI * .5))
+	.sub(gradient(2.1).blend(src(o1).scale(9)))
+	.modulate(osc(1.1,2.,2).modulate(osc(3.1,1.2,.2)))
+  .out(o1)
+

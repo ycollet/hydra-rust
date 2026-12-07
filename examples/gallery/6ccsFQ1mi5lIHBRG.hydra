@@ -1,0 +1,8 @@
+//Ángel Jara
+
+
+osc()
+  .mult(solid([2,3,5,1,0.2,6,4].smooth(1),[2,3,5,1,0.2,6,4].smooth(1)))
+  .mult(osc().rotate(Math.PI/2))
+.modulateScale(osc(parseInt([20,30,5,12,2,6,40].smooth(1))),0.7)
+  .out()

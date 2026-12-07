@@ -1,0 +1,5 @@
+// default
+voronoi()
+  .kaleid([8,12,100].fast(0.2))
+  .color(2,0,0)
+  .out()

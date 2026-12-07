@@ -1,0 +1,6 @@
+s0.initImage('https://i.imgur.com/sMVbvXn.jpg')
+voronoi(5,-0.1,5)
+.scale(1,1,2).colorama().diff(s0).out(o1)
+src(o1).mult(src(s0).modulateRotate(o1,100), -0.5)
+  .out(o0)
+

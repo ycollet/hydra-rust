@@ -1,0 +1,8 @@
+noise(10,0.25)
+  .modulate(o0,0.05)
+  .modulate(o1,0.05)
+  .diff(o1)
+  .out(o0)
+osc(6,0.066,0.75)
+  .out(o1)
+render(o0)

@@ -1,0 +1,21 @@
+let R = 0.75;
+let sig = x=>1/(1+Math.exp(-10*x));
+let c = _=>(1+sig(Math.cos(2*Math.PI*time/2))/10)*R;
+shape(1000,c)
+ .diff(shape(100,R/4)
+        .scrollY(R/2)
+        .rotate( _=>(new Date).getHours() / 12 * 2 * Math.PI)
+      )
+ .diff(shape(100,R/7)
+        .scrollY(R/2)
+        .rotate( _=>(new Date).getMinutes() / 60 * 2 * Math.PI)
+      )
+ .diff(shape(100,R/20)
+        .scrollY(R/2)
+        .rotate( _=>(new Date).getSeconds() / 60 * 2 * Math.PI)
+      )
+ .diff(shape(100,0.705).kaleid(12).scale(_=>c()*0.81))
+ .diff(src(o0).scale(1.01).blend(solid(),.1))
+ //.modulate(src(o0).blend(solid(),.95))
+ //.colorama()
+ .out(o0)

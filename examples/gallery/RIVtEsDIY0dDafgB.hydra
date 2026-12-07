@@ -1,0 +1,9 @@
+//visiones(Hildegard me aplaude)
+// IG: Lupa_the_cyberspace_plant
+osc([2,6,9,12,5],0.9,[0,3,7,2,6].smooth())
+
+.diff(voronoi().modulateScale(o0).modulate(osc(2,0.5,9)))
+.add(shape(2,0,0.6).scrollY([0.4,-0.3,0.1].smooth()).mult(src(o0).rotate(0,0.4,9)).modulate(o0) .kaleid([3,8,12,34,4]))
+
+
+.out()

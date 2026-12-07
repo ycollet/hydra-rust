@@ -1,0 +1,9 @@
+shape(3, 0.9, 0)
+gradient(1)
+.rotate(1,0)
+.colorama(12)
+.kaleid(1)
+.color(1,1,6)
+   .out()
+
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

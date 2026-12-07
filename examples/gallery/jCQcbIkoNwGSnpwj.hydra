@@ -1,0 +1,7 @@
+//@HirotoshiUchida @ hscottroth remix
+osc(460,1/8,300).luma().diff(osc(60,1/8,300).luma().rotate(Math.PI/2)).diff(shape(4,.4,.9).repeat(10,10)).rotate(-.1,-.1).diff(gradient().thresh().rotate(Math.PI/10).rotate(.1,.1)).modulateScale(osc(5).luma()).rotate(Math.PI*3/2).saturate(.22)
+
+.mult( shape(3,.9,.01).scale(1,.6,1) )
+  .blend(o0)
+  .blend(o0)
+  .blend(o0).out()

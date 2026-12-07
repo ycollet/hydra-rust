@@ -1,0 +1,2 @@
+s0.initCam() // initialize a webcam in source buffer s0
+src(s0).kaleid( nSides = 2 ).colorama( amount = 0.05 ).rotate( angle = 10, speed = -.70 ).kaleid( nSides = 5 ).colorama( amount = 0.125 ).rotate( angle = -10, speed = .70 ).kaleid( nSides = 5 ).rotate( angle = -10, speed = -.20 ).kaleid( nSides = 5 ).rotate( angle = -10, speed = -.20 ).contrast( amount = 0.9 ).color( r = 1, g = 1, b = 1, a = 1 ).out()

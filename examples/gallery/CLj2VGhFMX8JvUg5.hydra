@@ -1,0 +1,7 @@
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/f/fd/20201212_172130_Christmas_tree.webm?utm_source=commons.wikimedia.org&utm_campaign=api&utm_content=original");
+src(s0)
+	.repeatY(4, 1)
+	.rotate(1.221, 0.1)
+	.kaleid(0.6)
+	.modulate(osc())
+	.out();

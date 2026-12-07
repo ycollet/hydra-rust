@@ -1,0 +1,31 @@
+(async() => {
+    s0.initVideo("https://media.giphy.com/media/Kg2m6dUxdpv8I/giphy.mp4")
+
+gradient()
+	.invert()
+	.modulate(
+		noise(500)
+		.diff(
+			voronoi(500)
+		)
+		.scrollX(1, .02)
+		.scrollY(1, -.1)
+	)
+
+	.diff(
+		src(s0)
+// 		.scale(1, .4, 1)
+		.invert()
+		// 		.repeatX(2, -1.3)
+	)
+	// 	.modulate(
+	// 		src(o0)
+	// 		.scale(1, -.6, 1)
+	// 	)
+	// 	.modulate(
+	// 		noise(100,.1)
+	// 		.thresh()
+	// 	)
+	// 	.kaleid()
+	.out()
+})().catch(err=>log(err.message,"log-error"))

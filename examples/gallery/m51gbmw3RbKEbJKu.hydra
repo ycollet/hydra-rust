@@ -1,0 +1,12 @@
+//s0.initCam()
+//src(s0).mult(
+noise(18)
+  .colorama(9)
+  .posterize(11)
+  .kaleid(0.2)
+  .mask(
+    shape(0.2, 1)
+    .modulateScale(
+      noise(42,7)))
+//)
+  .out();

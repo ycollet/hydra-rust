@@ -1,0 +1,28 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+shape(4.865, 0.034, 0.457)
+	.mult(voronoi(207.675, 0.977))
+	.scale(1.373, 0.0125)
+	.modulate(voronoi(10000, 0))
+	.color(39.612, 2.473, 0.435)
+    .colorama(0.2)
+	.repeat(4044.456, 0.25)
+	.add(noise(900, 0.2)
+		.luma(0.942, 0.8))
+	.diff(shape(4, 0.2, 0.05)
+		.mult(osc(2650.489, -0.006)
+			.modulate(noise(-0.005, 0.056)))
+		.rotate(0, 0.026)
+		.mult(voronoi(900, 0.01)
+			.luma(0.33))
+		.scroll(0.513, 0.577)
+  .scrollY([0.01,-0.0625,0.005,0.00001],0.2)
+         .modulateRotate(o0,()=>Math.sin(time) * 0.00001)
+    .modulate(o0, 0.75)
+         	.thresh(0.2))
+  .scrollY([0.01,-0.0625,0.005,0.00001],-0.15)
+	.out();
+
+
+
+

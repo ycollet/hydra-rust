@@ -1,0 +1,4 @@
+
+osc().color(10,0,10).modulateRotate(osc(10))
+.modulate(osc().modulateRotate(noise(1)))
+  .out();

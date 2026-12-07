@@ -1,0 +1,65 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+voronoi(8,1)
+  .mult(osc(10,0.1,()=>Math.sin(time)*3).saturate(3).kaleid(200))
+  .modulate(o0,0.5)
+  .add(o0,0.8)
+  .scrollY(-0.01)
+  .scale(0.99)
+  .modulate(voronoi(8,1),0.008)
+  .luma(0.3)
+  .out();
+
+speed = 0.1;
+
+textArray = [
+  "le code est la pensée", 
+  "open source et collectif", 
+  "pixelliser le futur", 
+  "imaginez que vous êtes à l'intérieur de la peinture surréaliste", 
+  "tu es le son qui déborde sur la piste de danse", 
+  "emmène-la danser", 
+  "imagine que tu fragmentes", 
+  "dessines des cartes sonores", 
+  "écoutez le bruit de la mer qui bat avec les rochers", 
+  "Plongez dans le monde des animaux marins", 
+  "reçois l'amour interspécifique", 
+  "entrer dans le champ aurique", 
+  "mange ces champignons qui attendent tes visions", 
+  "dissout la langue", 
+  "Je veux voir ton logiciel", 
+  "nous sommes tous des programmeurs", 
+  "Donna Haraway et Mark Fisher sont là", 
+  "tu es dans le cyberverse", 
+  "imaginez d'autres mondes possibles", 
+  "éveille la conscience psychédélique", 
+  "retournes à l'origine réveille ton être du futur", 
+  "volez et imaginez des êtres fluides dans un rituel sidéral", 
+  "la fête est la transe de l'éveil collectif", 
+  "c'est facile d'imaginer la fin du monde", 
+  "que la fin du capitalisme", 
+  "Organisons-nous en cellules cybernétiquement et territorialement", 
+  "occupons les espaces publics", 
+  "et outils technologiques", 
+  "permettons la redistribution des moyens de production", 
+  "et démocratisation technologique", 
+  "sans minéraux, il n'y a pas de technologie", 
+  "Les extractivistes n’auront plus d’autre monde", 
+  "où exploiter les ressources naturelles", 
+  "les cyborgs révolutionnaires réclament de l'eau et de la terre", 
+  "les pratiques communautaires sont horizontales", 
+  "coopératif et solidaire", 
+  "les connaissances ancestrales ont une technologie visionnaire", 
+  "pour la libération", 
+  "reçoit les rayons du tayta inti", 
+  "de maman killa", 
+  "et l'énergie immanente de l'apus", 
+  "dans nos sonkos", 
+  "ritualisons le début de l'ère acide", 
+  "la dissolution de l'auteur", 
+  "programmons ensemble", 
+  "une écriture hyperliée et communautaire", 
+  "désapproprie et étend"
+];
+
+p1.setup 

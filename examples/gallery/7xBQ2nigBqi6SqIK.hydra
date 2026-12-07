@@ -1,0 +1,26 @@
+//by @cy2 :trippy drawings 
+solid("sin(0.05/(max(abs(st.x-0.5),abs(st.y-0.5))+0.2)*99.0*abs(atan(st.x-0.5,st.y-0.5))+time*9.0)*0.5+0.5").r().color("0.0-length(st-0.5)*2.0").hue("max(abs(st.x-0.5),abs(st.y-0.5))*0.6+time*0.2").out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

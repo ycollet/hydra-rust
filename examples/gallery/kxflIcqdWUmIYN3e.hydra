@@ -1,0 +1,50 @@
+// Load the hydra text extension
+await loadScript("https://hydra-extensions.glitch.me/hydra-text.js")
+hydraText.font = "serif"
+hydraText.fontSize = "75px"
+hydraText.lineWidth = "2%"
+
+// Set the API endpoint URL and parameters
+const apiUrl = "https://min-api.cryptocompare.com/data/price";
+const params = {
+  fsym: "BTC",
+  tsyms: "USD",
+};
+
+// Define the mapping function
+function map(value, start1, stop1, start2, stop2) {
+  return start2 + (stop2 - start2) * ((value - start1) / (stop1 - start1));
+}
+
+// Define the Hydra sketch
+shape(6, .6)
+  .color(0.8, 0.2, 0.1)
+  .out();
+
+// Fetch new data and update the visuals every 10 seconds
+setInterval(() => {
+  fetch(apiUrl + "?" + new URLSearchParams(params))
+    .then(response => response.json())
+    .then(data => {
+      // Extract the Bitcoin price from the data
+      const bitcoinPrice = data.USD;
+      
+      // Map the Bitcoin price to a visual parameter
+      const price = map(bitcoinPrice, 29100, 29300, 0.1, 1);
+      
+      // Update the visuals
+      shape(6, .6)
+        .color(0.8, 0.2, 0.1)
+        .scale(price)
+        .layer(text(bitcoinPrice.toString()))
+        .out();
+       console.log(bitcoinPrice);
+    })
+
+    .catch(error => {
+      // Handle errors
+      console.error(error);
+    });
+    console.log("called");
+   
+}, 10000); // Update every 10 seconds (10000 milliseconds)

@@ -1,0 +1,31 @@
+s0.initCam()
+
+src(s0)
+  // Rojo y aspecto nostálgico
+  .color(1, 0.15, 0.15)
+  .saturate(0.3)
+  .contrast(1.1)
+  .brightness(-0.08)
+
+  // Estela del movimiento
+  .blend(
+    src(o0)
+      .scale(1.001)
+      .color(1, 0.1, 0.1)
+      .brightness(-0.04),
+    0.45
+  )
+
+  // Segunda capa de estela
+  .blend(
+    src(o0)
+      .scale(1.002)
+      .brightness(-0.08),
+    0.25
+  )
+
+  .out(o0)
+
+render(o0)
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

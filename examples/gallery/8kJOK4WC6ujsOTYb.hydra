@@ -1,0 +1,8 @@
+// Basic Hydra inputs
+// input().out()
+
+osc(1,2,3).out()
+noise(2,2).out()
+voronoi(2,2).out()
+shape(1,2).out()
+gradient(3,3).out()

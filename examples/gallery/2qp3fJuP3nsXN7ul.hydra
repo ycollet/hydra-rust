@@ -1,0 +1,11 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initScreen()
+s1.initCam()
+src(s0).kaleid().out(o0)
+osc().blend(osc()).kaleid().out(o1)
+src(o0).mult(osc()).kaleid().out(o2)
+src(o0).diff(osc()).blend(osc()).kaleid().out(o3)
+render()

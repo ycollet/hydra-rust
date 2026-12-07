@@ -1,0 +1,21 @@
+// Alexandre Rangel
+// www.alexandrerangel.art.br
+
+speed=.2
+noise(50,.1).luma().color(2,0,3).contrast(5).pixelate(16).scrollX(0,-.09)
+
+.layer(
+noise(5,.1).luma().color(1,0,2).pixelate(16).scrollX(0,-.06)
+)
+
+.layer(
+noise(5,.1).luma().color(1,.5,2).pixelate(16).scrollX(0,-.03)
+)
+
+.kaleid(2).pixelate(32)
+.modulate(noise(2,.2).pixelate(12).scrollY(.2,.1))
+.modulateScale( noise(6,.1).pixelate(12).scrollY(.2,.1), .5 )
+.modulateRotate( noise(3,.1).pixelate(3).scrollY(.2,.1), ()=>time/-7000 )
+.add( src(o0).color(0,2,0).scale(1.2,1,-1) )
+
+.out()

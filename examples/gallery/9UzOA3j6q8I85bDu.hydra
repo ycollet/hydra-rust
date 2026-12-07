@@ -1,0 +1,8 @@
+//JYC
+
+osc()
+  .blend(noise(4).kaleid(7))
+  .blend(osc())
+  .blend(o0)
+  .blend(noise(4).kaleid(7))
+  .out(o0);

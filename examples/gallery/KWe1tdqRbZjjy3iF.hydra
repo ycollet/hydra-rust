@@ -1,0 +1,91 @@
+// @dnlsmms
+// SURFACE F
+
+
+A=  window.innerHeight/window.innerWidth
+
+xx = 0
+yy = 0
+x=.5,y=.5, xr= 0
+
+
+x = ()=> (((-mouse.x/innerWidth)+.5 )/A )/5
+y = ()=> ((-mouse.y/innerHeight)   +.5  )/5
+
+xr = ()=> (((-mouse.x/innerWidth)+.5 )/A )
+y2 = ()=>  (mouse.y/innerHeight)  +.25
+
+
+
+window.document.body.addEventListener('touchmove', function(e) {
+xx = 0,
+yy = 0,
+x=.5,y=.5,
+
+
+xx = (((e.touches[0].clientX/-innerWidth)+.5)/A)/5,
+yy = ((e.touches[0].clientY/-innerHeight)+.5)/5
+
+
+  },false);
+
+
+
+  i = 0
+
+  ys = 0
+  setInterval( ()=> {
+  
+    
+    ys = (-mouse.y/innerHeight)   
+
+
+  
+   if (ys > -1 && ys < -.9) { i = (i +=.0002);   }
+else if (ys > -.9 && ys < -.8) { i = (i +=.0004);   }
+else if (ys > -.8 && ys < -.7) { i = (i +=.0006);   }
+else if (ys > -.7 && ys < -.6) { i = (i +=.0008);   }
+else if (ys > -.6 && ys < -.5) { i = (i +=.0011);   }
+else if (ys > -.5 && ys < -.4) { i = (i +=.0015);   }
+else if (ys > -.4 && ys < -.3) { i = (i +=.0017);   }
+else if (ys > -.3 && ys < -.2) { i = (i +=.0019);   }
+else if (ys > -.2 && ys < -.1) { i = (i +=.0023);   }
+else if (ys > -.1 && ys < -0) { i = (i +=.0025);   }
+
+    else   { i +=.001 };
+  
+
+  
+  }, 10); 
+  
+
+
+
+shape(2,.001,1).repeat(1,10).scrollY(()=>i)
+
+.modulateScale(gradient().g(),2)
+.modulateRotate(gradient().g(),xr)
+
+
+
+.layer(shape(3,.0001,2).scale(y2).rotate(Math.PI/3).luma(.5,.75).scale(1/15).scrollX(x).scrollY(y)
+ .scrollX(()=>xx).scrollY(()=>yy)
+ .scale(10)
+
+      
+      )
+
+
+
+.contrast(750)  
+
+.color(-.1,.05,-1)
+  
+  .posterize(.75).scale(.75)
+
+  .blend(o0).blend(o0).blend(o0).blend(o0).blend(o0).blend(o0)
+.add(noise(innerWidth*2),.15,.25)
+
+  .out()
+
+

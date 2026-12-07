@@ -1,0 +1,27 @@
+B=width/height
+s0.initImage('https://scontent.cdninstagram.com/v/t51.39111-15/315070347_865792207763704_4341144074792278902_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=5a057b&_nc_ohc=cyyKo3jha5MAX8RBQTR&_nc_ad=z-m&_nc_cid=0&_nc_ht=scontent.cdninstagram.com&oh=02_AVCnldCT81cwxGXdlKdoMY08kX5kjq0iJQmtawjgyW5SNw&oe=63709251',{ min: 'linear', mag: 'linear' })
+s1.initImage('https://scontent.cdninstagram.com/v/t51.39111-15/314733578_170181662327355_1543452909163428640_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=5a057b&_nc_ohc=1_MFt2pOuScAX_2koYs&_nc_ad=z-m&_nc_cid=0&_nc_ht=scontent.cdninstagram.com&oh=02_AVBKpmh0uOiqyii49Ep_1J11Ikm_OonuMrmBloZwrsUrnQ&oe=63710F9D',{ min: 'linear', mag: 'linear' })
+rn=()=>Math.random()
+src(s1).scale(2,1,1,rn(),rn())
+.modulateScale(osc(10,.25),-.25)
+.modulate(src(s0).scale(1.75,1,1,rn(),rn()).brightness(-.5).color(1,0).hue(()=>time/6%1),.1)
+.modulateScale(src(s1).scale(1.75,1,1,rn(),rn()).brightness(-.5).color(0,1).hue(()=>time/7%1),.5)
+.modulateHue(src(s0).scale(1.75,1,1,rn(),rn()).brightness(-.5).color(1,0).hue(()=>time/8%1),100)
+.modulate(src(s1).scale(1.75,1,1,rn(),rn()).brightness(-.5).color(0,1).hue(()=>time/9%1),.1)
+.modulateScale(src(s0).scale(1.75,1,1,rn(),rn()).brightness(-.5).color(1,0).hue(()=>time/10%1),.5)
+.modulateHue(src(s1).scale(1.75,1,1,rn(),rn()).brightness(-.5).color(0,1).hue(()=>time/11%1),100)
+//.mult(shape(4,1,.001)).scale(1/B,B)
+//.blend(o1,.1)
+.out()
+speed=.1
+solid()
+.add(src(s0).color(0,0,1))
+.add(src(s0).color(0,1,0))
+.add(src(s0).color(1,0,0))
+.scale(2,1,1,rn(),rn())
+.modulate(src(o0),1)
+.blend(o1,.5)
+.out(o1)
+
+
+render(o1)

@@ -1,0 +1,15 @@
+
+ 
+//@ferdoropeza
+
+s0.initCam()
+src(s0)
+.repeat(1,1)
+  .add(o0,0.3)
+  .diff(shape(3,0.5).color(0.1,0.4,0.7).repeat().scale(2).scrollX(0.1,0.1),.9)
+.luma(0.2)
+ .modulate(solid(0.5),1)
+.scale(0.4)
+  .diff(shape(3,0.5).repeat(2,2).kaleid(2).scale(1).rotate(100).scrollY(0.1,0.1).luma(0.5,1.3),0)
+.color(0.7,0.8,0.9)
+  .out()

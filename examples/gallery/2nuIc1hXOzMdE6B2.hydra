@@ -1,0 +1,2 @@
+
+"https://coolors.co/f04e56-e97a55-d9e868-6eec7f-79f169".split("/")[3].split("-").reduce((a,v,i)=>a.layer(solid(...([0,2,4].map(r=>parseInt(`0x${v.substring(r,r+2)}`)/255))).mask(shape(2,0.2,1e-6).scrollY((1-i)*0.2))),solid()).out()

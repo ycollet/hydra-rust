@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ // Puertas II
+// por Celeste Betancur
+// https://github.com/essteban
+
+screen = turtle.Screen()
+screen.bgcolor("black")
+colors = ["blue", "cyan", "deepskyblue", "dodgerblue", "lightseagreen"]

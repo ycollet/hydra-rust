@@ -1,0 +1,1 @@
+gradient(2).color(2).mask(osc(50,-0.05).diff(noise().blend(voronoi(50,0.75,1.5)).modulateRotate(osc(1))).kaleid(12)).out()

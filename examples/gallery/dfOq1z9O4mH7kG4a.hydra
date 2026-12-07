@@ -1,0 +1,23 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+speed = 1
+hush()
+
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43511087/original_9c27759979baeea7353dae35b0a6196f.png?1770781823?bc=0')
+src(s0).out(o0)
+
+src(o0)
+  // Zoom respirante y deriva visibles
+  .scale(() => 1.02 + 0.01*Math.sin(time*0.18))
+  .scrollX(() => 0.006*Math.sin(time*0.22))
+  .scrollY(() => 0.006*Math.cos(time*0.19))
+  // Mezcla con la imagen base para preservar legibilidad
+  .blend(src(s0), 0.35)
+  // Feedback adicional (rastro suave)
+  .blend(
+    src(o0).scale(() => 1.006 + 0.004*Math.sin(time*0.14)),
+    0.32
+  )
+  .saturate(0.84)
+  .contrast(1.03)
+  .out(o0)

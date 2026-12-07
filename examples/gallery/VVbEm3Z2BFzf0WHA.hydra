@@ -1,0 +1,23 @@
+// Ángel Jara
+osc(60)
+.luma(0.9).layer(
+osc(60)
+.luma(0.9)
+  .rotate(Math.PI/2)
+)
+.layer(
+osc(60)
+.luma(0.9)
+.layer(
+osc(60)
+.luma(0.9)
+  .rotate(Math.PI/2)
+)
+  .rotate(Math.PI)
+)
+.modulate(osc(3,0.02,12).rotate(1,0.1).scale(0.2).scrollX(0.3))
+.kaleid(3)
+.repeat()
+.out()
+
+speed = 0.03

@@ -1,0 +1,10 @@
+//Ángel Jara
+osc(40,0)
+.luma(0.5)
+.pixelate()
+.diff(osc(40,0)
+.luma(0.5)
+.pixelate().rotate(Math.PI/2))
+.modulate(osc().rotate(Math.PI/8,1).modulateScale(osc()))
+
+.out()

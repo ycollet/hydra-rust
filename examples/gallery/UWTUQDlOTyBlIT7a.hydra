@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(8, 0.1, 35000).rotate(200).kaleid(100).repeat(2).out()

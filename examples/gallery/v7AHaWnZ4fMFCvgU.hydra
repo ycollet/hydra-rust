@@ -1,0 +1,23 @@
+ //lucas y su computadora 
+ //Wichol vision
+
+osc(22,0.01,0.4)
+  .rotate(1)
+  .pixelate(80,80)
+  .modulate(
+    osc(22,-0.01,0.9)
+    .rotate(-3)
+    .pixelate(80,80)
+  )
+  .modulate(
+    osc(22,0.01)
+    .rotate(-4)
+    .pixelate(30,80)
+  )
+  .diff(noise(1).color(0.9,0.2,0.2).pixelate(90,90))
+  .kaleid(2)
+  .repeat(2,2)
+  .rotate(0,0.01)
+  .kaleid(4)
+  .diff(osc(2,0.1,0.7).kaleid(10))
+  .out()

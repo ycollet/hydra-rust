@@ -1,0 +1,23 @@
+osc(8,0.1,[80,100].smooth())
+.mult(osc(2,0.1).rotate(0.1,0.5))
+  .modulate(o0,[0.5,1].smooth().fast(0.1))
+.blend(o0,0.5)
+.mult(
+src(o1)
+  .modulate(src(o1),[0,0.2].smooth())
+)
+.out()
+
+speed=0.1
+
+shape(4)
+.rotate(0.31,0.1)
+  //.mult(osc(80,0).mult(osc(80,0).rotate(Math.PI/2)).thresh())
+  .scale([2,0.5].smooth())
+  .modulateScale(osc([200,100,50,10],0).rotate(0.1,0.1))
+  .modulate(osc([2,6,8,12,30]))
+  //.scrollY([-0.3,0.3].smooth())
+.blend(o1,0.01)
+.out(o1)
+
+

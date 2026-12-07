@@ -1,0 +1,74 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript('https://cdn.jsdelivr.net/npm/hydra-midi@latest/dist/index.js')
+await loadScript("https://hydra-extensions.glitch.me/hydra-outputs.js")
+height=window.innerHeight
+width=window.innerWidth
+// Use midi messages from all channels of all inputs.
+await midi.start({ input: '*', channel: '*' }).show()
+
+
+function rn(x=1) {return Math.random()*x;}
+function btw(min, max, x=1) {return (rn()**x) * (max - min) + min;};
+function intgr(min, max, x=1) {min = Math.ceil(min);max = Math.floor(max);return Math.floor((rn()**x) * (max - min + 1)) + min;};
+function chc(x,y=1){return x[Math.floor(btw(0, x.length * 0.99, y))];};
+function bi(x=.5) {return rn()>x?1:-1};
+function dbl(x=.5) {return rn()>x?1:2};
+function hlf(x=.5) {return rn()>x?1:.5};
+function bl(x=.5) {return rn()>x?1:0};
+
+oS.setNearest()
+speed=1
+A = ()=> height/width
+B = height/width
+s0.initImage("https://cdn.glitch.global/80d25f89-f262-4a52-9c30-d9844f5362d1/hypereikon_No_Prompt_842587e2-c622-44e2-8e90-5db41f9114f1.png?v=1689130776859")
+src(s0)
+.scale(A,1/2)
+.modulateRotate(noise(3,.025).pixelate(1,1),1)
+.modulateScale(noise(1.75,.25).brightness(.25),.25)
+.scale(A,1/B)
+.rotate(Math.PI/-2)
+.modulate(src(o0).brightness(-.5).blend(o0,.875)
+,.0125).blend(o0,.125)
+.out()
+
+solid(0,0,0,0)
+.diff(o1)
+.modulate(src(o0).brightness(-.5),.001)
+.modulate(solid()
+.add(noise(8,.5).scale(4,1,1,rn(),rn()).color(0,1))
+.add(noise(8,.5).scale(4,1,1,rn(),rn()).color(1,0))
+.color(1/width,1/height)
+,2.5)
+.layer(src(o0)
+.mask(solid()
+.add(shape(40,1,0).scale(.1,A,1,rn(),rn())
+.modulate(solid()
+.add(noise(18,.5).scale(4,1,1,rn(),rn()).color(0,1))
+.add(noise(18,.5).scale(4,1,1,rn(),rn()).color(1,0))
+.pixelate(1,1)
+,.5))
+.add(shape(40,1,0).scale(.1,A,1,rn(),rn())
+.modulate(solid()
+.add(noise(18,.5).scale(4,1,1,rn(),rn()).color(0,1))
+.add(noise(18,.5).scale(4,1,1,rn(),rn()).color(1,0))
+.pixelate(1,1)
+,.5))
+.add(shape(40,1,0).scale(.1,A,1,rn(),rn())
+.modulate(solid()
+.add(noise(18,.5).scale(4,1,1,rn(),rn()).color(0,1))
+.add(noise(18,.5).scale(4,1,1,rn(),rn()).color(1,0))
+.pixelate(1,1)
+,.5))
+)
+.mask(noise(3).pixelate(1,1).thresh(0,0)))
+
+//.saturate(1.025).hue(.0001)
+.out(o1)
+
+
+solid()
+.layer(o0)
+.layer(o1)
+.out(o3)
+
+render(o3)

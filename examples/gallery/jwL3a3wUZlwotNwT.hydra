@@ -1,0 +1,18 @@
+setResolution(500, 500)
+
+//s1.initScreen()
+a.setSmooth(0.8)
+
+src(s1).scrollX(()=>a.fft[0]*0.18).color(1,0.5,0).add(src(s1).color(0,0.5,1)).repeat(1,1,0.5).mask(shape(6,0.8)).out(o2)
+
+src(o3).scroll(-.5,0.5).scale([1.1,.99].smooth()).layer(src(o2).scale(0.8)).out(o3)
+
+
+	src(o2).modulateScrollX(voronoi(15, -0.3).pixelate(100,100)
+		.kaleid(6)
+		.modulate(voronoi()), () => (a.fft[0] + 0.001))
+	.blend(osc(25, 0.5, 2)
+		.modulate(voronoi())
+		.kaleid(2), 0.1)
+	.out(o1)
+render(o3)

@@ -1,0 +1,5 @@
+osc(10, .1, ({time}) => (1+ Math.sin(time / 10)) * 2)
+.modulate(noise(() => a.fft[0] * 10, 2))
+.modulate(osc(50, .1,1))
+//.hue(() => a.fft[0] / 2)
+  .out()

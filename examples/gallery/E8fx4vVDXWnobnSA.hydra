@@ -1,0 +1,18 @@
+// silting 
+// 		touchabsence 
+voronoi(10,1)
+.mult(osc(10,0.1,()=>Math.sin(time)*3).saturate(0.1).kaleid(2e3))
+.modulate(o0,1.0)
+.add(o0,0.8)
+.scrollY(-0.01)
+.scale(0.99)
+.modulate(voronoi(1,1),0.008)
+.luma(0.3)
+.out()
+
+
+speed = 0.01
+
+
+
+

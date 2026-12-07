@@ -1,0 +1,20 @@
+//by @ritchse
+screenratio = window.innerHeight/window.innerWidth
+sh = function(div,sc,rot=0) { return shape(128/div,0.7*sc,0).rotate(rot).scale(1,screenratio); }
+solid(0.45,0,.9).add(osc(6).rotate(),-.1)
+	.diff(sh(1,1))
+	.diff(sh(4,.993))
+	.diff(sh(8,.98))
+	.diff(sh(16,.905))
+	.diff(sh(32,.64))
+	.diff(sh(32,.455,Math.PI/4))
+	.diff(sh(16,.4))
+  	.modulateScale(o0,()=>Math.sin(time/4)/2)
+	.diff(sh(16,.3,Math.PI/8))
+	.diff(sh(32,.2,Math.PI/4).modulateScale(sh(1,.6)))
+	.diff(sh(32,1,Math.PI/4).modulateScale(shape(64,.2,1).scale(1,screenratio),-.5).scale(.25).rotate(()=>Math.sin(time*.75)*Math.PI))
+	.modulateScale(shape(64,.3,1).scale(1,screenratio),()=>a.fft[0]*1.2-.3)
+	.blend(src(o0).hue(()=>Math.sin(time/8)*.15),.62)
+	.out()
+
+a.show()

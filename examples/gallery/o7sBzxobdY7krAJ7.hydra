@@ -1,0 +1,47 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initImage("https://i.ibb.co/1dwkN55/DALL-E-2023-01-13-20-40-07-a-3d-melting-amorphic-colorful-shape-futuristic-style-transparent-backgro.png")
+s2.initImage("https://i.ibb.co/w6gZfQ0/limbosmaller.png")
+speed = .3
+a.setBins(6)
+let x = 0
+
+
+osc(10)
+
+.add(shape(6,.05,0.1).scrollX(2).repeat(10),1)
+.mask(osc(1000,.5,9),-70).brightness(.1)
+
+  //
+
+.blend(src(s0).repeat(3).scrollX(5,.03).scrollY(1,.01).blend(noise(3,3),0.1).rotate(7,.3),1.5).modulate(noise(()=>cc[02]*2,0.1),()=>cc[00]/6)
+
+// need to solve the IF issue:
+// .blend(shape(), () => {
+ 
+.modulate(osc(()=>cc[05]*5,0).modulatePixelate(noise(50,10),()=>cc[06]*.5),()=>cc[04])
+ 
+
+//  .invert(() => {
+//       if(mouse.x > width/2) return 1
+//     return 0
+//    })
+
+// .modulatePixelate(() =>
+// if (()=>cc[04] > 0) return
+//   noise(50,10),()=>cc[06]*.5
+// })
+
+//.modulate(osc(()=>cc[04]*10).modulatePixelate(noise(200,10),()=>cc[06]*10))
+
+
+// Show Limbo text:
+.add(src(s2).repeat(9).modulate(osc(9)),()=>cc[01])
+.modulate(osc(1,1,100),.1)
+
+// Limbo shows with time:
+//.add(src(s2),()=>1+Math.sin(time)*1).modulate(noise((1,2),1),0.1)
+
+.out(o0)
+
+
+

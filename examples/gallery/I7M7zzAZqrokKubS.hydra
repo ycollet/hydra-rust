@@ -1,0 +1,4 @@
+osc(100,0.01,0.7).kaleid(1).pixelate(100,100)
+  .rotate(0.5, 0.1)
+  .diff(osc(100)).pixelate(10000,10000)
+  .out()

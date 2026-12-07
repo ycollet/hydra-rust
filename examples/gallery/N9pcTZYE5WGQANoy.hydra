@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// floating squares
+// by TACHA~
+/*await loadScript("https://cdn.jsdelivr.net/gh/Scrawlink/scrawlink-extension@latest/scripts/hydra-extension/hydra-scrawlink.js")*/
+
+//change the code to get the QR of current visuals
+shape(4,.21,0.3).scroll([.1, .03]. smooth (), [2,.14,.1].fast(.5).smooth()).blend(src(o0).scale(1.1)).color(1.5,1.9,1.5).scrollX(0.5).scrollY(0.5).kaleid(5).hue(()=>time).out(o0)

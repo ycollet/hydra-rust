@@ -1,0 +1,6 @@
+osc(100, 0.1, 0)
+	.modulate(noise(0.2).modulate(src(o0), 0.1), 10)
+	.thresh()
+	.out(o0)
+
+render(o0)

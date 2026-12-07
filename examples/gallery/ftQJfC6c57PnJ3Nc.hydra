@@ -1,0 +1,6 @@
+osc(2,3,4).mask(shape(6))
+.repeat(30,40)
+.rotate(180,3,6)
+.color(.2,.1,.6)
+.saturate(2,4,8)
+  .out()

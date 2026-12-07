@@ -1,0 +1,41 @@
+
+osc(21, 0.01).modulate(o1).out(o0)
+osc(20).rotate(0.57).out(o1)
+pb.setName("myGraphics")
+
+a.show()
+a.setBins(6)
+a.setSmooth(0.8)
+a.setScale(10)
+
+src(o0)
+  .scale(() => 1 + a.fft[0] * 6)
+  .rotate(()=> 1 + a.fft[1] * 10)
+  .pixelate(20,()=> 1 + a.fft[2] * 40)
+ .colorama(() => a.fft[3] * 5)
+.out(o2)
+
+
+p5 = new P5() 
+p5.draw = () => {
+  p5.background(0)
+  p5.fill(255)
+  p5.ellipse(
+    p5.width/4,
+    p5.height/4,
+    200 + Math.sin(time)*400
+  )
+}
+
+p5.draw = () => {
+  p5.fill(p5.mouseX/5, p5.mouseY/5, 255, 100)
+  p5.rect(p5.mouseX, p5.mouseY, 30, 150)
+}
+
+s0.init({ src: p5.canvas })
+
+src(s0)
+  .modulate(noise(10), 0.3)
+  .out(o3)
+
+render()

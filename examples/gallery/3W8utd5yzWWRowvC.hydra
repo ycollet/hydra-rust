@@ -1,0 +1,1 @@
+osc(10,1).diff(gradient(1)).mult(noise(3).colorama()).mult(shape([3,4,5,6,7,8,9,10,11,12],0.1,0.5).thresh(0.1).modulate(voronoi(5,0.75))).repeat(2,2).rotate(0.1,0.1).modulateHue(osc(1).scrollX(2,2).scrollY(2,2).repeat(2,2)).out()

@@ -1,0 +1,72 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+ // quibole con lc
+//fuentes que no se mueven
+
+s0.initCam()
+
+s1.initScreen()
+
+a.show()
+
+a.setBins(3)
+
+//fuentes 
+
+src(s0).modulate(o0,0.6).colorama(2).out()
+
+FRIJOL= osc(s2).modulate(o0,0.6).colorama(2)
+
+
+FRIJOL.out()
+
+
+CEBOLLAROMANA= voronoi(()=>mouse.x,2).color(10,0.1,10,({time})=> Mathcos(time))
+
+CEBOLLAROMANA.out()
+
+
+
+ESCOBA= osc([2,7,90].fast(30),5,12).modulateKaleid(noise(),32)
+
+ESCOBA.out(o0)
+
+
+BOBESPONJA=shape(4).rotate(()=> Math.tan(time)).pixelate(14,35).color(255,255,0)
+
+BOBESPONJA.out()
+
+
+
+AVER= osc(29,43,56).mult(shape(5)).modulateRotate(osc(3,2,4).kaleid(40).scale(0.8),4,0.3).scale(56,8,5)
+
+AVER.out()
+
+
+CAMA= noise(5,7).modulate(o0,()=>mouse.x*80).color(54,76,0)
+
+CAMA.out()
+
+
+src(s1).thresh(()=>a.fft[2]*3).diff(FRIJOL).out()
+
+
+
+src(s0).modulateScale(o0,()=>a.fft[0]*4).modulateRotate(osc(4),5).out()
+
+
+
+osc(()=>a.fft[2]*20,()=>a.fft[1]/2,()=>a.fft[0]*40).out()
+
+
+
+
+noise(5,7).modulate(o0,()=>mouse.x*80).out()
+
+
+shape(7).rotate(()=> Math.tan(time)).out()
+
+//callar este pedo
+
+hush()

@@ -1,0 +1,9 @@
+// https://www.instagram.com/mittnavnermike/
+
+osc(6,1,.7)
+  .rotate(({time})=>(time%360)/2)
+  .modulate(osc(5,0.1,0.5)
+            .kaleid(4)
+            .modulate(noise(.8,0.5), ({time}) => Math.sin(time) * 1)
+            ,0.5)
+  .out()

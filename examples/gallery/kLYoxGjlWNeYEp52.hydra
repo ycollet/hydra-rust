@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+osc([1,20,40,50].fast(3)) //la funcion de la primera linea es cumplir una variacion de lineas y darle una velocidad de 3, ademas la velocidad altera al osc 
+  .out(0) //termina la funcion de arriba
+osc(1, 5, 7)//este osc con el color hace el efecto de colores que desparecen y aparecen 
+  .color(0.70,0.50,0.50)//los colores son 0.7 de red, 0.50 de green y 0.50 de blue
+  .out(o0)//punto final 

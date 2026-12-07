@@ -1,0 +1,15 @@
+s0.initCam(0)
+
+src(s0)
+.layer(
+  src(o0)
+ .pixelate(600,600)
+  .luma([1,.4,.2,.3].smooth().fast(1), .0)
+  .modulateScale(noise(3), .001)
+  .scrollY(-.0003)
+  .brightness(-.0015)
+  .colorama(-.00015)
+  .hue(.005)
+  .saturate(1.0001)
+)
+.out()

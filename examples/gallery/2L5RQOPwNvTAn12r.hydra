@@ -1,0 +1,5 @@
+osc().kaleid()
+.out(o1);
+src(o0)
+.diff(o1).rotate().kaleid().diff(o0).modulateRotate(o0).modulateHue(o1).color(5,10,9).invert()
+.out(o0)

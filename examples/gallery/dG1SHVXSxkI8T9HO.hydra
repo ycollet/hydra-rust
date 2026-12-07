@@ -1,0 +1,25 @@
+
+//@ferdoropeza
+
+shape([35,55]
+      .smooth()
+      .ease())
+.color(0,0.1,0.9)
+  .modulate(noise(1),[0.1,20]
+            .smooth(9)
+            .ease(200000))
+  .scale([2,10]
+         .ease())
+  .scale([0.5,3.5]
+         .ease())
+  .modulate(o0,9)
+  .diff(shape([35,55]
+              .smooth()
+              .ease())
+        .color(0.8,0.1,0.2)
+        .modulate(noise(1)
+                  ,[1,1]
+                  .smooth()
+                  .ease(1000000))
+        .scale(3.5))
+  .out()

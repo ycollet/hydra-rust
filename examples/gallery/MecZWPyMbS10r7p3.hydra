@@ -1,0 +1,8 @@
+s0.initCam()
+src(s0)
+.rotate(1.1,0.2)
+.kaleid([12,4,8])
+.color(0.9,0.6,0.3)
+.colorama(2.2)
+.saturate()
+.out()

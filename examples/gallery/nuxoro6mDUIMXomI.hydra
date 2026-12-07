@@ -1,0 +1,6 @@
+// @rayitodesombra
+osc(15, 5.3, 12)
+  .repeatX([8], ({time}) => Math.sin(time))
+  .rotate(({time}) => time % 360, ({time}) => Math.sin(time * 0.1) * 0.05);
+osc(50, 0.1, 20)
+  .color([1, 5.137, 5]).modulatePixelate(noise(25, 100), 200).out();

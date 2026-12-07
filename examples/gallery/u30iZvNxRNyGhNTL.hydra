@@ -1,0 +1,28 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+// CH MOSQUERA
+
+//SEÑALES GENERADORAS
+	// osc (frecuencia , velocidad, fase)
+	// voronoi( cantidad, velociadad, contraste)
+	//noise(cantidad , velocidad)
+	//gradient(velocidad)
+	// solid (r,g,b)
+	// shape( cantidad de lado, escala, difuminado)
+
+//SALIDAS
+
+		//rende()
+	//.out
+
+shape()
+  .add(o3)
+  .out()
+
+voronoi().out(o1)
+noise().out(o2)
+gradient().out(o3)
+
+render()

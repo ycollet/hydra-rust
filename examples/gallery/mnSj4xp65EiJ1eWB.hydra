@@ -1,0 +1,12 @@
+//Lamiendo heridas - déjenme dormir
+
+s0.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZXY3NmhlM3d3ZTdyaTVjZXc3Mm10NnI5dGFwazlpdHNlcGY1bWtsdCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ZDgXvr2vpsgZG/giphy.mp4")
+noise(1).modulateScale(osc(10)).color(()=>Math.sin(time)).add(gradient(0.01).colorama(()=>a.fft[0]*0.01)).blend(o0,.99)
+  .mult(src(s0),0.025)
+ .out()
+
+src(s0).modulate(o1,[0.1,0].smooth().fast(0.5).ease("sin")).diff(src(o1).rotate(()=>a.fft[0]/10)).blend(o1,.9).colorama(0.005).brightness(0.025).out(o1)
+
+src(o0).blend(src(o1),[1,1,1,1,1,0,0,0].smooth()).out(o2)
+
+render(o2)

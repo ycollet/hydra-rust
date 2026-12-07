@@ -1,0 +1,27 @@
+// Psilocybin 
+// Por Pablo Guchuvo
+
+shape(3).color(1,0.4).modulate(osc().brightness(6).color(0,1),-0.03)
+  
+.add(shape(3).color(0.5,0.1,0.7).modulate(osc().brightness(0).color(0,1),-0.03))
+
+.add(shape(3).color(1,0.4).modulate(osc().brightness(-6).color(0,1),-0.03))
+
+.add(shape(3).scrollY().rotate(3,0.9,4,).color(1,0.4).modulate(osc().brightness(-1).color(1,0),-100))
+
+.modulate(noise(3),0.4)
+
+.modulateScale(noise(50).rotate(Math.sin(time)),5)
+
+.modulateScale(osc(.9).rotate(Math.sin(time)),5)
+
+
+.out()
+
+
+
+
+
+
+
+

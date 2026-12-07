@@ -1,0 +1,18 @@
+
+
+
+
+
+
+
+s0.initCam() // initialize a webcam in source buffer s0
+src(s0).out(o0) // set the source of o0 to render the buffer containing the webcam
+voronoi(500,1,0.1)
+  .mult(o0,1)
+  .pixelate(240,1080)
+  .thresh(.5,0)
+  .color(1,1,1)
+  
+  .out(o1)
+  
+render(o1)

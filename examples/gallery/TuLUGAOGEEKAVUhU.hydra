@@ -1,0 +1,10 @@
+
+osc(30,0).invert().thresh(.5,0).kaleid(4).rotate(Math.PI/4)
+  .repeat(8,8)
+//   .modulate(
+//   noise(8,0).pixelate(8,8))
+  .mult(noise(8,0).pixelate(8,8).thresh(-.2,0))
+  .modulateScale(noise(4,0).thresh(.1,.2).pixelate(64,64))
+  .modulatePixelate(noise(3,0).thresh(-0.5,.2).pixelate(64,64),1024,64)
+  .scale(1,9/16)
+  .out()

@@ -1,0 +1,53 @@
+
+a.show()
+a.setSmooth(0.6)
+a.setScale(.8) 
+a.setCutoff(5)
+
+s0.initCam()
+src(s0)
+  .out(o0)
+
+voronoi(350,0.15)
+   .modulateScale(osc(8).rotate(Math.sin(time)),.5)
+   .thresh(.8)
+ .thresh(.7)
+   .diff(src(o0).scale(2))
+ .modulateScale(osc(5).modulateRotate(o0,.7))
+ .diff(src(o0).rotate([-.012,.01,-.002,0]).scrollY(0,[-10/10,0].fast(0.8)))
+ .brightness([-.02,-.17].smooth().fast(.5))
+.out(o1)
+
+src(s0)
+ .modulate(o1)
+ .color(0,1,0.8)
+//.colorama(0.4)
+//.hue(0.4)
+// .add(gradient(2).hue(0.3))
+// .mult(o1)
+ .invert(()=>a.fft[0]*5) // i recommend to use it sometimes on the track but not all the time because of the flashing - just to make it more special
+.invert()
+
+.saturate(2) // just to make color a bit more rich
+
+
+
+.out(o2)
+
+src(o2)
+	.diff(src(o2).rotate([-.012,.01,-.002,0]).scrollY(0,[-1/199800,0].fast(0.7))) // interesting outline effect. task: try to find why it switches to dark sometimes and try to fix it or make it switch on/off to the beat :)
+
+//Playing with feedback:
+
+.blend(o3,.4) // for ghosty effect (longer trails)
+.saturate( () => Math.sin(time/2) * .9 ) // to change colorscheme continuously (took from API Hydra)
+.saturate(1.2).contrast(1) // just to make brighter
+.modulateScale(o3,.9) // to get feedback from center
+
+
+
+.out(o3)
+
+
+render(o3)
+

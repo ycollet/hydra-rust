@@ -1,0 +1,16 @@
+//[====================]
+//[Birth Of The Network]
+//[  By Silicon Empire ]
+//[====================]
+
+osc(133, 0.01).thresh()
+	.mult(voronoi(1000))
+  	.mult(voronoi(100))
+  		.blend(osc(66, 0.01, 0).thresh())
+  	.blend(osc(133, 0.0001, 0.2).thresh().diff(voronoi(1000,2))).luma()
+	.kaleid(2).kaleid(2)
+		.mult(shape(4).rotate(3.14/4).blend(osc(133).thresh()))
+  //.pixelate(500, 500)
+
+
+  .out()

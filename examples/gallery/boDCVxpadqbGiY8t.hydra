@@ -1,0 +1,38 @@
+
+ 
+// source 00
+bpm = 60
+
+osc(67,0,3)
+.contrast( () => Math.sin(bpm) * 5 )
+.modulateKaleid(osc(71,5.5,35),100)
+  .scale(0.51,0.3)
+  .modulate(noise(1,5.1))
+  .mult(noise(10, 0.1))
+.out(o0)
+
+// source 01
+osc(70,5,0)
+
+noise(.3, 0.8)
+.posterize( [1, 5, 30, 30] , 0.5 )
+  .out(o1)
+
+// source 02
+bpm = 160
+osc(75,5,-3.6)
+.contrast( () => Math.sin(bpm) * 2)
+.modulateKaleid(osc(90,5.5,7),50)
+  .scale(0.51,0.3)
+  .modulate(noise(1,5.1))
+
+.out(o2)
+
+// source 03
+// static gradient posterized, varying bins
+gradient(5).posterize( [1, 5, 7, 30] , 0.9 )
+
+.out(o3)
+// render
+setResolution(100,100)
+render()

@@ -1,0 +1,9 @@
+
+noise(2)
+  .modulate(voronoi(2))
+  .diff(gradient(2).modulate(voronoi(2).thresh(0.2)))
+  .blend(o0)
+  .brightness(-0.3)
+  .modulate(o0, 0.5)
+  .out()
+

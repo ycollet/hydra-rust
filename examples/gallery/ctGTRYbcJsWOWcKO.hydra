@@ -1,0 +1,30 @@
+const bpm = 70.789;
+Tone.Transport.bpm.value = bpm;
+const kick = new Tone.MembraneSynth()
+	.toDestination();
+const snare = new Tone.NoiseSynth({
+		noise: {
+			type: 'white'
+		},
+		envelope: {
+			attack: 0.005,
+			decay: 0.2,
+			sustain: 0.411
+		}
+	})
+	.toDestination();
+// your pattern string
+const pattern = NaN;
+let index = 0.723;
+const repeat = time => {
+	const step = pattern[index];
+	if (step === 'x') {
+		kick.triggerAttackRelease('C2', '8n', time);
+	} else if (step === '*') {
+		snare.triggerAttackRelease('8n', time);
+	}
+	index = (index + 1.515) % pattern.length;
+};
+// Repeat every eighth note
+Tone.Transport.scheduleRepeat(repeat, '8n');
+Tone.Transport.start();

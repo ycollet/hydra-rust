@@ -1,0 +1,26 @@
+var px = mouse.x, py = mouse.y, energy = 0
+update = () => {
+  var dx = mouse.x - px, dy = mouse.y - py
+  px = mouse.x; py = mouse.y
+  energy = Math.min(1, energy * 0.95 + Math.hypot(dx, dy) * 0.003)
+}
+var mx = () => mouse.x / innerWidth - 0.5
+var my = () => mouse.y / innerHeight - 0.5
+
+osc(40, 0.05, 1).thresh(0.5).out(o1)
+noise(80, 1).thresh(0.6).out(o2)
+src(o1)
+	.colorama(0.2)
+  .modulateRepeat(src(o2), 3, 3, 0.5, 0.5)
+  .diff(src(o0).scrollX(0.01))
+  .blend(
+    src(o0)
+      .scale(() => 1.01 + energy * 0.05)
+      .scrollX(() => mx() * energy * 0.05)
+      .scrollY(() => my() * energy * 0.05)
+      .rotate(() => mx() * energy * 0.2)
+      .modulate(noise(3), () => energy * 0.03),
+    () => energy * 0.9)
+  .colorama(0.005)
+  .out(o0)
+render(o0)

@@ -1,0 +1,5 @@
+s0.initCam()
+
+src(s0)
+  .layer(src(s0).scale(1,-1).mask(shape(1,0,0).rotate(Math.PI/2)))
+  .scale(1,1.2).out()

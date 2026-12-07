@@ -1,0 +1,5 @@
+s0.initCam();
+src(s0)
+	.reprat(0.227, 0.681)
+	.pixelate(147.189, 45.863)
+	.out();

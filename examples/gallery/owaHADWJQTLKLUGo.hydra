@@ -1,0 +1,8 @@
+
+// exploring feedbacks 
+
+// run this line first
+osc([10,20,30,50,70,100], .1, [2,3,4,5,6,7,8,9]).mult(shape(6, .2)).contrast(1).out(o1)
+
+// then this one
+src(o0).modulateHue(src(o0).scale(1.02), 1.5).layer(src(o1).luma(.2, 1e-6)).scale(1.001).out()

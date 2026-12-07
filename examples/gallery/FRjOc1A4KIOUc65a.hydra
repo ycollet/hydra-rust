@@ -1,0 +1,1 @@
+shape(9.273, 0.906).thresh(0.595, 0.969).diff(src(o0).scale(0.745)).out();

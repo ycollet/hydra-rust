@@ -1,0 +1,10 @@
+//Snakes
+//by @SocietyOnSoma
+
+osc(3,0.1,0.7)
+.blend(osc(11,0.1,0.1).rotate(5,0),10)
+.blend(osc(3,-0.2,200),40)
+
+.rotate(3,0.07)
+
+.out()

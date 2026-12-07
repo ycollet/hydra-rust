@@ -1,0 +1,27 @@
+// reptiles2
+// poisone444
+hush();
+s0.initCam();
+src(s0)
+	.out(o0);
+// camera silhouette mask
+let camMask = src(s0)
+	.luma(0.5, 0.2)
+	.invert()
+	.scale(0.171);
+// "code pixels" pattern (simulate 0s and 1s)
+let codeRain = shape(2, 0.4)
+	.repeat(60, 40)
+	.scrollY(() => time * 0.4)
+	.modulate(noise(3, 0.3), 0.1)
+	.color(0.1, 1, 0.1)
+	.brightness(() => Math.random() > 0.5 ? 1 : 0);
+// small vertical rectangles
+// columns x rows
+// falling
+// random flicker
+// Matrix green
+// simulate 0/1 flicker
+// apply camera silhouette mask
+codeRain.mask(camMask)
+	.out();

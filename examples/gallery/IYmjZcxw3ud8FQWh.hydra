@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+bpm = 30
+s1.initImage("https://i.ibb.co/Npd4THF/326454623-565851078725934-6778274536080196849-n.jpg")
+s0.initImage("https://i.ibb.co/0y31XVc/325484919-2691490047648822-6566057753429587330-n.jpg")
+src(s1).scale(.5)
+.diff(osc(5,.1,10),[1,10])
+.diff(src(s0).modulate(src(s0),.1),10)
+.add(noise(10000),.3)
+
+  
+  
+  .out()
+

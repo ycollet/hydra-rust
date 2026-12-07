@@ -1,0 +1,4 @@
+noise(30)
+.kaleid(2).rotate(2, () => mouse.x)
+.out()
+

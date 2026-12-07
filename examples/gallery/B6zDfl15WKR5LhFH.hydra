@@ -1,0 +1,22 @@
+// Stephanie Wang
+// Projected Hallucinations
+
+shape(()=>Math.sin(time)+1*2, 0.5,.06)
+.repeat(1,1, ()=>a.fft[0]*4, ()=>a.fft[1]*2)
+.layer(
+  src(o1)
+  .mask(o0)
+  .luma(.03, .3)
+  .invert(.1)
+)
+.modulate(o1,.12)
+.out(o0)
+
+osc(20, 0.12, 0.1)
+.color(.9,8,11)
+.modulate(osc(10).rotate(1, 0.5))
+.rotate(1, 0.2)
+.out(o1)
+
+render(o0)
+

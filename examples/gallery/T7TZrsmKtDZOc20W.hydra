@@ -1,0 +1,12 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+//osc0
+osc(2,1,5).rotate(10).out(o0)//top left
+//osc1
+osc(2,1,5).kaleid(50).out(o1)// bottom left
+//osc2
+osc(2,1,5).pixelate(10,10).out(o2)//top right
+//0sc3
+osc(2,1,5).scale().out(o3)//bottom right
+render()

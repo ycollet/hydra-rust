@@ -1,0 +1,41 @@
+// Track: DJ Sonnenbrand - Peace
+// https://open.spotify.com/intl-de/track/21WECJeSs8oQgZhiFuDzZL?si=90e3307fc07f4f61
+
+a.setSmooth(0.99) // great that you use it already from your first visuals!
+
+speed=1 // try different values here to make visual fast / slower according to the track speed
+
+src(o0)
+  	.modulate(noise(8),0.005)
+ 	.blend(shape(3),0.01).color(1,0,0.99)
+  	.modulate(osc(12,0.1,0),()=>a.fft[0])
+ 	.out(o0)
+
+src(o1)
+  	.modulate(noise(3),0.005)
+ 	.blend(shape(3),0.01)
+	.kaleid(3)
+	.hue(() => Math.sin(time))
+	.contrast(1)
+	.modulate(osc(2,1,2),()=>a.fft[3])
+ 	.out(o1)
+
+
+noise(1,0.1)
+	.color(1,0.88,0)
+	.modulate(osc(25,0.2,0.5)
+              .kaleid(50))
+// 	.modulate(osc(100,0.1,0),()=>a.fft[0])
+	.out(o2)
+
+src(o0)
+	.add(o1)
+	.blend(o2)
+	.contrast(3)
+	.kaleid()
+	.out(o3)
+
+
+render(o3)
+
+a.show()

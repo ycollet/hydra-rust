@@ -1,0 +1,40 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-screen.js")
+// HAPPY MODE1111111
+//  https://splifffingers.bandcamp.com/album/3-1-5-2-4-3-7-5-2-4
+//CHEMOTRPOHS THINGIE
+window.frame = 0
+render(o3)
+
+osc(() => a.fft[0] / 2 + 35, 0.1, 2)
+	.sub(osc(2, .3, 7))
+	.kaleid(4)
+	.add(src(o2)
+		.scale(()=>a.fft[1]*.35+.2, 1, 1))
+
+
+	.out(o2)
+src(o3)
+	.pysort(0.2,
+		// increment the index for the ping pong feedback buffers
+		() => {
+			return frame++;
+		},
+		// control the direction
+		() => {
+			return Math.sin(0.3 * time);
+		})
+
+	.blend(o2, () => {
+		return (() => a.fft[0] / 2 * (Math.sin(frame / 30) / 10 + .5));
+	})
+	.contrast(() => a.fft[2] / 2 + .7)
+	.sub(
+		src(o2)
+		.dither()
+		.modulateKaleid(osc(25))
+		.contrast(3), .01)
+	.add(src(o3)
+		.scale(.25, -1, -1), .01)
+	//	.dither()
+	.out(o3)

@@ -1,0 +1,5 @@
+
+//Hastur-Loopbn
+
+s0.initScreen()
+src(s0).invert([0,1]).thresh(0.5,0.04).pixelate(500,50000).out(o0)

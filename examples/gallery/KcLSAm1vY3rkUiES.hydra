@@ -1,0 +1,60 @@
+a.show()
+a.setSmooth(0.85)
+a.setBins(6)
+a.setScale(8)
+
+s0.initCam()
+
+src(s0)
+  .scale(1.04)
+  .color(
+    () => 0.6 + a.fft[0] * 0.8,
+    () => 0.3 + a.fft[2] * 0.5,
+    () => 0.9 + a.fft[1] * 0.4
+  )
+  .modulate(noise(() => a.fft[0] * 6 + 1), 0.12)
+  .diff(src(o0).scale(0.99).rotate(0.003))
+  .blend(o0, 0.72)
+  .out(o0)
+
+osc(() => 20 + a.fft[1] * 40, 0.3, 0.8)
+  .rotate(() => a.fft[0] * 3.14) 
+  .modulate(
+    osc(() => a.fft[2] * 30, -0.1)
+      .rotate(Math.PI / 3),
+    () => a.fft[3] * 0.4
+  )
+  .color(
+    () => a.fft[0] * 1.5,
+    0.1,
+    () => 1 - a.fft[2]
+  )
+  .out(o1)
+
+src(s0)
+  .thresh(() => 0.45 + a.fft[1] * 0.3, 0.05)
+  .color(
+    () => a.fft[0] * 3,
+    () => a.fft[3] * 2,
+    () => a.fft[5] * 3
+  )
+  .saturate(() => 4 + a.fft[2] * 8)
+  .modulate(src(o1), () => a.fft[0] * 0.3)
+  .out(o2)
+
+src(o0)
+  .layer(
+    src(o2)
+      .mask(src(o2))
+      .blend(o1, () => 0.3 + a.fft[1] * 0.4)
+  )
+  .modulate(src(o1), () => a.fft[0] * 0.08)
+  .modulateRotate(
+    src(o1),
+    () => a.fft[0] * 1.2
+  )
+  .rotate(({ time }) => Math.sin(time * 0.1) * 0.15)
+  .scale(() => 0.95 + a.fft[1] * 0.12)
+  .out(o3)
+
+render(o3)

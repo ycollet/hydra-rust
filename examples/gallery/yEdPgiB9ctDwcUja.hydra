@@ -1,0 +1,13 @@
+// Dreamy Oblitherated
+// by Rangga Purnama Aji and then Oblitherated by @un1crom
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+osc(7,-0.125).modulate(noise(1)).diff(noise(1).mult(gradient(-1).luma(0.125)))
+  .luma(0.125)
+  .add(shape(3, .9)
+       .mult(voronoi(4,2).blend(o0).diff(gradient(1)).modulate(noise())))
+  .scrollY(-0.1)
+  .scrollX(0.125)
+  .blend(o0)
+  .blend(o0)
+  .out()

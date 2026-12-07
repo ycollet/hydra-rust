@@ -1,0 +1,14 @@
+a.show()
+a.setBins(4)
+
+const baseColor = () => a.fft[0] * 1.5 % 1
+const colorOffset = () => a.fft[1] * 2 % 1
+const modulator = () => a.fft[2] * 0.05
+
+osc(0.8, 0.8, () => a.fft[0] * 10)
+  .color(baseColor, () => baseColor() + colorOffset(), () => baseColor() - colorOffset())
+  .rotate(0, ({time}) => Math.sin(time) * modulator())
+  .modulateRotate(osc(10), () => a.fft[0] * 0.1)
+  .modulateScale(osc(10), () => a.fft[0] * 0.1)
+  .mult(osc(50, 0.1, 1).thresh(0.5, 0.1).color(1, 1, 1, 0.5))
+  .out(o0)

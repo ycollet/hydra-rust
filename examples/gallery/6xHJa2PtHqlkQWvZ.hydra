@@ -1,0 +1,67 @@
+// Vak.ancy 9/12/26
+// Data center Mosh Pit
+// Recreation of a datamosh effect using classic holographic colors
+
+speed = 1
+var clink = 0
+var toggle = 0
+var lapse = 0
+var elapsedTime = 0
+update = dt => {
+	elapsedTime += dt
+	if (elapsedTime >= 10) {
+		elapsedTime = 0
+		clink += .003
+	}
+	lapse = (clink % 2)
+}
+
+//
+
+osc(40, 0.02, [1.6, 1.9, 2.1].smooth()
+		.fast(.2))
+	.pixelate(200)
+	.modulateScale(src(o0)
+		.luma([0, .2, .4, .4].smooth()), 1)
+	.rotate(0, 0.1)
+
+
+	.mult(osc(10, 0.1)
+		.modulateRotate(noise([1, 3].smooth()
+				.fast(.1), .24)
+			.rotate(0, -0.1), 1))
+
+	.color(4, 0.51, 0.519)
+	.blend(src(o1), [.1, .6].smooth())
+	.out(o0)
+src(o0)
+	.blend(gradient()
+		.mult(solid(.6, .26, .97)
+			.luma(.45), [.78, .99, 1.01].smooth()
+			.fast(.42)))
+.repeat(-2,-2).rotate(0,.04).pixelate(110,110)
+	.out(o1)
+
+//
+
+src(o1)
+	.sub(src(o1), [1, .2].smooth()
+		.fast(.17))
+	.add(
+		osc(40, 0.02, [1.6, 1.9, 2.1].smooth()
+			.fast(.2))
+		.pixelate(200)
+		.modulateScale(src(o0)
+			.luma([0, .2, .4, .4].smooth()), 1)
+		.rotate(0, 0.1), [.2, 1].smooth()
+		.fast(.31))
+	.blend(o2)
+
+	.luma([.07, .21].smooth()
+		.fast(.13))
+	.out(o2)
+
+//
+
+
+render(o2)

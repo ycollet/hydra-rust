@@ -1,0 +1,4 @@
+
+
+noise(10, 0.1).out(o0)
+src(s0).invert().out(o0)

@@ -1,0 +1,6 @@
+
+ 
+ // by Nicolas narvasta 
+osc (50,0.5,1.2)
+.rotate(20,0.9)
+.out()

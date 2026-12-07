@@ -1,0 +1,14 @@
+// Mahalia H-R
+// IG: @mm_hr_
+
+shape(() => Math.sin(time)+1*2)
+.rotate(() => Math.PI * mouse.x /20)
+.repeatX(7)
+.repeatY(()=>Math.sin(time)*3)
+.scale(() => Math.PI/4)
+.blend(src(o0).color(14,32,12))
+.modulate(osc(10, 6,.2))
+.kaleid(5)
+ .out(o0)
+
+render(o0)

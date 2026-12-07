@@ -1,0 +1,23 @@
+voronoi(300, 0.15, 0.3)
+  .thresh(0.45, 0.01)
+  .scrollY(0, 0.04)
+  .mask(shape(4, 0.4, 0.01).rotate(Math.PI/4))
+  .pixelate(150, 150)
+  .modulate(voronoi(40, 0.4, 0.1), 0.03)
+  .modulate(noise(3, 0.08), 0.025)
+  .add(
+    noise(6, 0.05)
+      .thresh(0.6, 0.01)
+      .scrollY(0, -0.08)
+      .pixelate(80, 80)
+      .color(1.5, 0.4, 0.0)
+      .mask(shape(4, 0.5, 0.3).rotate(Math.PI/4)),
+    0.5
+  )
+  .color(1.6, 0.5, 0.08)
+  .modulateScale(o0, 0.015)
+  .blend(o0, 0.55)
+  .contrast(1.6)
+
+
+  .out(o0)

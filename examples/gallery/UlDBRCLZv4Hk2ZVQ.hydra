@@ -1,0 +1,14 @@
+// Fran Piaggio
+// https://twitter.com/fipiaggio
+osc(10, 0.1, 1)
+.diff(solid(({time}) => Math.sin(time) + 1 ,0,0))
+.modulate(osc(100, 0.01))
+.modulate(noise(5, 0.2))
+.rotate(0, 0.1)
+.modulateKaleid(osc(4, 0.1, 0), 15)
+.rotate(0, 0.1)
+.mask(shape(2).scale(3).modulate(noise(5, 0.2)).rotate(0, 0.1))
+.scale(0.3)
+.modulateScale(osc(1))
+.modulate(o0, 0.15)
+.out()

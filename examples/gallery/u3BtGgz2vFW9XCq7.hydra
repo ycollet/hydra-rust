@@ -1,0 +1,33 @@
+// Visual 1: ondas cálidas y psicodélicas
+visual_1 = () => osc(30, 0.1, 1.2)
+  .color(1, 0.5, 0)  // naranja
+  .rotate(0.3)
+  .kaleid(5)
+  .pixelate(50, 50)
+
+// Visual 2: patrón voronoi con mezcla cálida
+visual_2 = () => voronoi(25, 0.3, 0.9)
+  .color(1, 0.2, 0.2)  // rojo fuerte
+  .repeat(2, 3)
+  .scrollX(0.03)
+
+// Visual 3: forma geométrica con máscara psicodélica
+visual_3 = () => shape(6, 0.6, 0.3)
+  .scale(1.5)
+  .mask(noise(3, 0.4).color(1, 1, 0))  // amarillo psicodélico
+
+// Visual 4: mezcla general de todo
+visual_4 = () => noise(20, 0.5)
+  .color(1, 0.4, 0.2)  // mezcla cálida
+  .layer(src(o0).diff(o1))
+  .add(src(o2).mult(osc(10, 0.5, 0.2)))
+  .rotate(0.2)
+
+// Salidas
+visual_1().out(o0)
+visual_2().out(o1)
+visual_3().out(o2)
+visual_4().out(o3)
+
+// Mostrar todo
+render()

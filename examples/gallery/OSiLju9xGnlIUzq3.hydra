@@ -1,0 +1,22 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+shape(() => Math.sin(time)).
+modulate(
+  noise(), 0.5
+).
+kaleid(() => Math.sin(time * 0.01)).
+sub(
+  voronoi().
+  modulate(
+    noise(), 0.05
+  ).
+  blend(
+    gradient()
+  )
+).
+modulate(
+  osc(), 0.05
+).
+out()

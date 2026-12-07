@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Ascended starfish and bubbles
+osc(8.847)
+	.repeat(1)
+	.scrollX(0.071, 0.055)
+	.scrollX(0.319, 0.047)
+	.scrollY(0.26, 0.164)
+	.kaleid(171.877)
+	.modulate(noise(31.748))
+	.kaleid(4.985)
+	.repeat()
+	.out();

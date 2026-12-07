@@ -1,0 +1,13 @@
+osc(10.281, 0.059, 1.2)
+	.blend(noise(1.376, 0.561)
+		.thresh(0, 156)
+		.add(noise(21.33, 0.712)
+			.brightness(-1)
+			.color(0, 0.551)), -.003)
+	.color(-1.641, 1.862)
+	.colorama()
+	.blend(noise(1.272))
+	.color(-2, 1)
+	.colorama()
+	.diff(noise(0.213, 0))
+	.out();

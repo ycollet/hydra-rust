@@ -1,0 +1,16 @@
+a.setCutoff(2.761);
+voronoi(0.282, 0.375, () => a.fft[0])
+	.mult(osc(21.723, 0.088, () => Math.sin(time / 2.588) * 2.896)
+		.saturate(6.633)
+		.kaleid(263.747))
+	.modulate(o0, 0.787)
+	.add(o0, 0.051)
+	.scrollY(-0.01)
+	.scale([2.501, 2.058, 0.793].smooth(13.374))
+	.modulate(voronoi(6.906, 0.016), 0.013)
+	.luma(0.203)
+	.layer(src(o0)
+		.scale(0.608)
+		.mask(shape(0.95))
+		.modulate(noise(() => a.fft[2]))).layer(osc(2,2,2).mask(shape(3)).modulateKaleid(noise(2).modulate(noise(4))))
+	.out();

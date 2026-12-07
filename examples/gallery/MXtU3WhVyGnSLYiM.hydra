@@ -1,0 +1,36 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//CNDSD
+//http://malitzincortes.net/
+// sand spirals
+//CLASE 1 - HYDRA
+
+//OSC
+// osc(20,-0.1, Math.PI*1.5).thresh().kaleid(100).out()
+
+//NOISE
+//noise(1, 0.7).thresh(0).colorama(100).out()
+
+//GRADIENTE
+//gradient(5).repeat(5,5).kaleid(4).out()
+
+//VORONOI
+//voronoi(2,1,0).thresh().colorama(8).out()
+
+//SHAPE
+//shape(60,0.2,0.4).colorama(()=>time%2).out()
+
+//SOLID
+//solid([1,0,0],[0,1,0],[0,0,1],1).out()
+
+// s0.initImage("https://upload.wikimedia.org/wikipedia/commons/2/25/Hydra-Foto.jpg")
+// src(s0)
+// 	.scale(0.5)
+// 	.repeat(2, 2)
+// 	.color(1, 0.5, -1)
+//  	//.rotate(Math.PI * 3, 0.1)
+//  	.rotate(() => time % 360)
+// 	.scrollX(0.5, 1)
+// 	.scrollY(1, 1)
+// 	.colorama(() => time % 360)
+// 	.out(o0)
+// //fps=1

@@ -1,0 +1,10 @@
+(async() => {
+    // Sumet
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+
+
+
+
+})().catch(err=>log(err.message,"log-error"))

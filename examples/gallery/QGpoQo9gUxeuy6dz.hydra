@@ -1,0 +1,6 @@
+mina=37
+gatos=100
+cosmic=888
+
+noise(gatos,mina).add(gradient(cosmic))
+.out()

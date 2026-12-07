@@ -1,0 +1,8 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+n = 80;
+func = () => osc(20, 0.05, 3).modulate(noise(2, 0.5));
+pix = () => shape(8, 0.3).scale(1, 1, 3).repeat(n, n);
+pix().mult(func().color(1, 0, 0).pixelate(100, 187.758)).out(o1);
+pix().mult(func().color(0, 1, 0).diff(50).pixelate(200, 200)).scrollX(1 / n / 3).out(o2);
+pix().mult(func().color(0, 0, 1).pixelate(400, 400)).scrollX(2 / n / 3).out(o3);
+solid().add(src(o1), 1).add(src(o2), 1).add(src(o3), 1).out(o0);

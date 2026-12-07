@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//qza_lli. Prueba 1, primera animacion//
+ 
+
+s0.initVideo('https://cdn.glitch.global/7762081c-8b8a-4a65-8e56-ebc0cd656cfb/dismorfo.MP4?v=1689903119913')
+src(s0).modulate(noise(0.03)).repeat(4).out(o0)
+src(s0).modulate(noise(0.03),0.005).colorama(1,001).blend(shape(4),0.01).repeat(2,1).out(o0)
+shape()
+
+
+

@@ -1,0 +1,13 @@
+
+ 
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// 3.0
+// by ΔNDR0M3DΔ
+// https://www.instagram.com/androm3_da/
+noise(23,0.9,33).thresh(24.667,30.09).diff(o3,0.3).out(o1)
+gradient([0.9,23.27,20]).diff(o50).blend(o22).out(o55)
+voronoi(90,30,90).rotate(9,7.10,9).modulateScale(o7,0.9).color(-7,3,0).brightness(23).out(o100)
+
+
+render(o3)
+

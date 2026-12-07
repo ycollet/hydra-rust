@@ -1,0 +1,19 @@
+// Lupita Quispe
+// Lab Bonsai
+
+noise(8,0.8, 1)
+.modulate(gradient(3,6))
+.mult(osc(-1.20,0,10.008)
+.modulateKaleid(osc(16,0,-1.4),70))
+.modulate(o0)
+.modulateScale(osc(1,0,3))
+.kaleid(56)
+.repeatX(2,-14)
+.scale(5,-0.7,1)
+.scrollX([0.3,0.4,0.5,0.6,0.7],07,8)
+.color(1,1,10)
+.modulate(o0)
+.rotate(2,0.9)
+.diff(shape(()=>  math.Random(1,4,9)).rotate(0.2,02).modulate(o0))
+.out(o0)
+

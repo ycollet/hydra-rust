@@ -1,0 +1,12 @@
+
+
+noise(6,0.1,1)
+.rotate(1,-1,2).mask(shape(0.5))
+.colorama(2,2,2)
+.modulateScale(o0)
+.modulateScale(o0,1,)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.out(o0)

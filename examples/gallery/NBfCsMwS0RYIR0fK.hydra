@@ -1,0 +1,8 @@
+//  ig : guidoXmartina
+
+noise(1,0.1,1).hue([0,1].smooth()).modulate(noise(3).blend(noise(100000).scrollX(0.3)))
+.colorama(10)
+.shift(1,0,0.1,0.9)
+.out()
+
+speed= 0.6

@@ -1,0 +1,38 @@
+//CHEMOTROPHS LAZER PORTAL GET UR BRAINS MINCED BY LAZERS. LISTEN TO MY MUSIC
+//MAKE SHIT MUSIC WRITE CODE PARTY HARD HAVE FUN ALL THE TIME
+//HERES TO HAVING FUN ALL OF THE TIME
+//https://splifffingers.bandcamp.com/album/3-1-5-2-4-3-7-5-2-4
+//THIS PROGRAM IS CONTROLLED BY AUDIO SIGNAL, AND BY MOSUE POSITION. PLAY SOME BANGING TRACKS LOUD AND WIGGLE THE MOUSEY
+
+src(o0)
+	.scroll(
+		() => -mouse.x / width,
+		() => -mouse.y / height)
+	.scale(.85)
+	.layer(src(o0)
+		.scale(.5)
+		.modulateScale(osc(() => a.fft[0] / (mouse.y), () => mouse.x / 75, () => mouse.y / 200)))
+	.contrast(1.05)
+	.brightness(-.11)
+	.blend(osc(() => mouse.x / 200, () => 10 / mouse.y, 15)
+		.rotate(() => mouse.x / 100), .35)
+
+	.blend(noise(3, 0.8)
+		.thresh(() => a.fft[0], 0.204), () => a.fft[0] / 3)
+
+	.blend(src(o0)
+		.scale(.5, 1, 1)
+		.rotate(() => time % 360 * a.fft[1]), .25)
+
+	.mult(src(o0)
+		.saturate(1.15)
+		.contrast(1.11)
+		.hue(1.75), () => a.fft[3] / 3)
+
+	//try commenting out the next line for a more chaotic time
+	//mess with this brightness level and contrast too
+	.contrast(1.45).brightness(0.058)
+
+	.rotate(() => (time / 100) % 360)
+
+	.out(o0)

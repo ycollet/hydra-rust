@@ -1,0 +1,16 @@
+
+
+a.setBins(4)
+a.setSmooth(0.6)
+a.setCutoff(1)
+
+shape(100, 0.4, 0.4)
+  .scale(1.1, () => 5 + a.fft[3] * 1)
+  .kaleid(() => 8 + Math.floor(a.fft[1] * 2))
+  .rotate(() => time * 100 + a.fft[3] * 10)
+  .modulateRotate(osc(1), () => a.fft[1] * 18)
+  .brightness(() => a.fft[3] * 0.5)
+  .saturate(15)
+  .color(1.6, 0.6, 0.05)
+  .out()
+

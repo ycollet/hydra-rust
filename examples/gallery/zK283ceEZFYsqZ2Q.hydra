@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//random trypophobia - changes everytime you load it!
+//by Ritchse
+//instagram.com/ritchse
+shape(4,0.9)
+.modulateRepeatY(osc(10), 5.0, ({time}) => Math.sin(time) * 5)
+.modulateRepeatY(osc(10), 5.0, ({time}) => Math.sin(time) * 5)
+.modulateHue(src(o0).scale(1.01),1)
+.layer(osc(4,0.5,2)
+.mask(shape(4,0.5,0.001).modulateRepeatY(osc(10), 5.0, ({time}) => Math.sin(time) * 5)))
+.posterize( [1, 5, 15, 30] , 0.5 )
+.out(o0)

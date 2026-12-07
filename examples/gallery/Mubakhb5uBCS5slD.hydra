@@ -1,0 +1,18 @@
+//ItaDoNorte
+//@itadonorte
+osc(500,-0.01245,1).pixelate(50).kaleid(()=>(Math.sin(time/8)*9+3)).rotate(0,0.125).modulateRotate(shape(2).scale(()=>(Math.cos(time)*2)).rotate(0,-0.25)).diff(src(o0).brightness(0.3)).out(o1)
+
+
+src(o1)
+  .scale(-1.009)
+  .blend(o1)
+  .diff(o0)
+  .rotate(0.01)
+  .scale(-1.009)
+
+.out()
+
+
+osc(150,0.01,15)
+  .mult(shape(2).scale([0.01,1].fast(1).smooth(0.5)))
+  .out(o1)

@@ -1,0 +1,31 @@
+//danielsamama
+//instagram/dnlsmm.studio
+
+A = window.innerHeight/window.innerWidth
+
+s0.initImage("https://live.staticflickr.com/2467/3611385223_68007aeed7_o.jpg")
+  
+
+src(s0).scale(1,A,1).scrollY(-.1)
+.rotate(()=>time/25)
+.modulate(src(o1))
+.modulateRotate(src(o1))
+.mult(src(o1),.1)
+.mult(shape(300,.45,.3).scale(1,A,1),.6)
+.mult(shape(300,.5,.2).scale(1,A,1))
+.brightness(.05)
+.saturate(1.5)
+.modulateScale(src(o0),.5,[1,1.5].ease('sin').fast(.1))
+
+
+  .out(o0)
+  
+
+shape(2,.75,.2).repeat(1,5).diff(shape(2,.75,.2).repeat(1,10).rotate(Math.PI/3).diff(shape(2,.75,.2).repeat(1,10).rotate(Math.PI/-3)))
+  .modulateScale(osc(10,.1))
+.modulate(noise(20000),.005).scale(.5)
+
+  .out(o1)
+  
+ 
+render(o0)

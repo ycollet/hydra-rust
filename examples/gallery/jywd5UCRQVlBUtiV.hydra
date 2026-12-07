@@ -1,0 +1,3 @@
+//Enlargement and contraction of the inner and outer diameters of a circle
+//@HirotoshiUchida
+voronoi(20,1,5).color([0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth()).mult(osc(10,1/2,300).diff(gradient(1)).diff(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth())).brightness(10)).mask(shape(360,[0,1].smooth(),[0,1].reverse().smooth()).scale([1/2,2].smooth(1/2)).rotate(()=>(time)).invert().colorama(10)).out()

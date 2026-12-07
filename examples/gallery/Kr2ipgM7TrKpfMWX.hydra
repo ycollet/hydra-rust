@@ -1,0 +1,49 @@
+// planetary disco elision
+// @tsc67
+
+scaler = window.innerHeight / window.innerWidth;
+f = (sizes, speed, xAdj = 0, yAdj = 0) => {
+  let mover = Math.random();
+  return shape(80, sizes)
+    .color(
+      Math.random(),
+      Math.random(),
+      Math.random(),
+      Math.random()
+    )
+    .scale(1, () => scaler)
+    .scrollX(() => xAdj + Math.sin(time) / speed)
+    .scrollY(
+      () => yAdj + Math.sin(time * 0.4) * mover
+    );
+};
+
+noise(450, 0.0001, 1.8)
+  .color(1, 1, 1)
+  .brightness(0.15)
+  .color(0.2, 0.2, 0.15)
+
+  .modulateScale(osc(2, 0.02))
+  .diff(f([0.02, 0.04, 0.08], 3))
+  .diff(f([0.05, 0.01, 0.04], -4, -0.8))
+  .diff(f([0.05, 0.01, 0.04], 8, 0.8, 0.2))
+  .diff(f([0.15, 0.03, 0.04], 18))
+  .add(
+    f(
+      [...Array(20).keys()].map((i) => i * 0.01),
+      -8,
+      0.9,
+      0.4
+    )
+  )
+  .add(
+    f(
+      [0.001, 0.002, 0.006, 0.009, 0.01],
+      1.13,
+      0.02,
+      0.8
+    )
+  )
+  .add(f([0.1, 0.15, 0.2], 24, 0.2, 0.4))
+  .diff(o0)
+  .out();

@@ -1,0 +1,26 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by El Bee via by Rodrigo Velasco
+
+osc(20, 0.1, 0.2)
+	.color(0, 1, 0.8)
+	.mult(osc(25, 0.01, 0))
+	.repeat(2, 20)
+	.rotate(0.5)
+	.modulate(o1)
+	.scale(3, () => (a.fft[0] * 1.95 + 1.5))
+	.diff(o1)
+	.out(o0)
+osc(15, 0.2, () => (a.fft[1] * 1.5))
+	.color(0.2, 0.7, () => (a.fft[2] * 1.95))
+	.mult(osc(40))
+	.modulateRotate(o0, 0.2)
+	.rotate(() => (a.fft[0] * 1))
+	.out(o1)
+
+a.show()
+
+a.setCutoff(0.75)
+
+a.setScale(3)
+
+a.setSmooth(0.2)

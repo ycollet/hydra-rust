@@ -1,0 +1,10 @@
+speed=0.1
+bpm=75
+m=bpm/120/speed
+osc().modulate(noise(1.5))
+.blend(solid().invert().color([...Array(7).keys()].map((e)=>e*1/7).fast(1.5*m),0,1), [...Array(5).keys()].map((e)=>e*1/5).fast(0.75*m)).modulate(o0)
+	.scale([...Array(6).keys()].map((e)=>1-e*0.1).fast(0.5*m))
+.mult(osc().modulate(noise(2.5)), 0.1).modulate(o0)
+.modulateScale(shape([...Array(4).keys()].fast(m)).invert().thresh(),0.1)
+ .mask(shape(4, 0.8)).blend(src(o0).scale(1.01))
+  .out()

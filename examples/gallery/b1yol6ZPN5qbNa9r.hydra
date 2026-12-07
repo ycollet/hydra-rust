@@ -1,0 +1,21 @@
+osc(5, 4)
+  .mask(shape(30, 0.01, 0.2))
+  .modulateRotate(o1)
+  .luma()
+  .out(o0);
+
+src(o0)
+  .diff(
+    src(o1)
+      .scrollX([-0.015, 0.015].smooth())
+      .scrollY([-0.15, 0.015].smooth())
+  )
+  .modulate(
+    src(o1)
+      .scrollX([-0.015, 0.015].smooth())
+      .scrollY([-0.15, 0.015].smooth()),
+    0.001
+  ) //Cambiale este 0.1 por 0.0001
+  .out(o1);
+
+render(o1);

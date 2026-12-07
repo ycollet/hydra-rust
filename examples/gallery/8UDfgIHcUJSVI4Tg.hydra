@@ -1,0 +1,10 @@
+// by Olivia Jack
+// https://ojack.github.io
+
+a.show()
+a.setBins(8)
+a.setScale(10)
+osc(()=>(a.fft[6]+1),()=>(Math.cos(a.fft[5])/100), ()=>(a.fft[5] * 4 ))
+.rotate(a.fft[4])
+.kaleid(4)
+.out()

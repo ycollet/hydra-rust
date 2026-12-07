@@ -1,0 +1,31 @@
+// CAMTUBULATOR
+// @verysleepy.flac on IG
+
+s0.initCam()
+s1.initImage("https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/ISS065-E-445446_-_View_of_Earth.jpg/800px-ISS065-E-445446_-_View_of_Earth.jpg?20220724090635")
+
+src(s0)
+  .modulateRepeat(voronoi(5,1,0))
+  .modulateScale(noise(0.5,0.1,1))
+  .modulate(src(o0)
+           .color(-1,1,-1,0.1))
+  .blend(src(s0)
+      .modulateRepeat(voronoi(5,1,0))
+         .invert(1)
+         .color(-1,1,-1)
+         .colorama(0.5)
+         .modulateScale(osc(10,0.1,1)),
+        0.25)
+  .diff(src(s1))
+  .layer(src(s0)
+         .scale(0.1)
+         .mult(gradient(01),0.75)
+         .colorama(0.1)
+         .modulatePixelate(osc(6,0.1,0),250)
+         .mask(shape(500,0.5,0)
+               .scale(1,0.75,1)
+              .repeat(7,5)
+              )
+        .scrollX(1,0.05)
+        )
+  .out(o0)

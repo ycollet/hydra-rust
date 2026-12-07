@@ -1,0 +1,24 @@
+// this is what i wanted my bedroom to look like in middle school.
+
+// by Clara
+// twitter.com/clarabellum
+
+noise(100, 2.5)
+.thresh(0.2, 0.4)
+.mult(
+  shape(4, 0.8)
+)
+.modulateScale(gradient(),  10, 1)
+.scrollX(0.5)
+.mult(
+  shape(4, 0.8)
+)
+.repeat([3, 2, 3, 4, 3, 2, 4], [2, 2, 3, 3, 4, 3, 3,4])
+.add(
+	shape(4, 0.3,0).scale(1, 10, 1).scrollY([-0.6, 1, 0, 0.25].fast()).color(0.1, 0.6, 0)
+)
+.add(
+	shape(4, 0.3, 0).scale(1, 1, 10).scrollX([0.3, 1, -0.25]).color([0.1, 1, 0.8].fast(), 0.3, [0.5, 0.7])
+)
+
+.out()

@@ -1,0 +1,17 @@
+s0.initCam(0)
+src(s0)
+  	.pixelate(40, 25)
+  	.blend(o0, .26)
+	.contrast (1.01)
+	.modulate (o0, .01)
+	.rotate(.01)
+	.pixelate(40, 40)
+.modulate (o0, .025)
+  .out()
+
+
+//osc(2.685)
+//	.pixelate(10.83)
+//	.rotate(0.126)
+
+

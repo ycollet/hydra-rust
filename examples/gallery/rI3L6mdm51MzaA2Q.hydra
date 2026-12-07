@@ -1,0 +1,13 @@
+(async() => {
+    osc(20, 1, 2)
+  .repeat()
+  .repeat()
+  .repeat()
+  .pixelate()
+  .kaleid()
+  .rotate(({time}) => (time%360) * 4)
+  .repeat()
+  .kaleid()
+  .rotate(({time}) => (time%360) * -1)
+  .out()
+})().catch(err=>log(err.message,"log-error"))

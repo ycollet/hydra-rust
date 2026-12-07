@@ -1,0 +1,9 @@
+
+osc(7, 0.1, 8)
+  .color(6,1, -6)
+  .rotate(0.40, 0.1)
+  .pixelate(2, 20)
+   .saturate(500)
+
+  .out()
+

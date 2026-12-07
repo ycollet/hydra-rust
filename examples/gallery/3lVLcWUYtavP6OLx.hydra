@@ -1,0 +1,16 @@
+render(o0)
+
+//s0.initCam() // initialize a webcam in source buffer s0
+
+
+
+src(o0)
+  .blend(shape([2,1,3]).color([1,2,1,2, -3]), 0.4)
+	//.blend(s0,0.9)
+  .modulate(o0, 0.2)
+  .repeatY(0.8)
+  .rotate(0.04)
+  .modulateRotate(osc(0.21,0.53,0))
+  .modulateScale(osc(0.21,1,0))
+  .scale(0.8)
+  .out()

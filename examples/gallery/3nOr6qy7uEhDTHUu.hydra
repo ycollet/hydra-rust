@@ -1,0 +1,14 @@
+a.show() // 右下角顯示麥克風聲音輸入
+a.setBins(5) // 頻譜分段
+a.setSmooth(0) // 音訊平滑
+
+
+src(o0).scale(1.001,1.02,1.001)
+.blend(
+	shape(999,()=>a.fft[3]+0.2,.01).scale(1,9/16)
+	.mult(osc(5,0.3,1).hue(()=>a.fft[1]))
+	.add(shape(999,()=>a.fft[3]+.01).scale(1,9/16),()=>a.fft[0]*.8)
+  	.scrollX([0.35,-0.35].fast(0.3).smooth())
+    .scrollY([0.25,-0.25].fast(0.8).smooth())
+  ,.035)
+.out()

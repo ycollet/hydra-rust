@@ -1,0 +1,11 @@
+
+ 
+osc(30, .1, .8)
+.color(1.7, 1.2, .83)
+.modulate(osc(()=>Math.sin(time*.2) * 3 + 10, 0.03).rotate(.12), .101)
+.blend(src(o0).colorama(.01).scale(1.1), .79)
+.scale(.95)
+.hue(.021)
+.rotate(.02)
+.blend(src(o0).diff(noise(2, .53)), .2)
+.out()

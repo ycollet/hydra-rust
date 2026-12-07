@@ -1,0 +1,3 @@
+s0.initImage("https://cors-anywhere.herokuapp.com/https://www.rafaelpuyana.com/public/images/deer.jpg")
+src(s0)/*BREATHING IN DARKNESS*/.contrast([-4,2].ease("easeOutQuad").fast(1)).mult(noise(1000),.3).add(src(o0).scale(10,1),[.9,.3]/*BREATHING OUT DARKNESS*/.ease("easeOutQuad").fast(1)).mult(solid([0,1.4].ease("easeOutQuad"),0)).add(src(s0)/*BREATHING IN DARKNESS*/.luma().thresh([.99,.7].smooth()).mult(o0,0.4).modulatePixelate(noise(100,.1),666),[1,0].ease()).blend(o0,[.1,.5,.4,.6].fast(.5)).scale([1,1.08]/*BREATHING OUT DARKNESS*/.ease("easeOutQuad"),[1,1.08]/*BREATHING IN DARKNESS*/.ease("easeOutQuad")).out()
+//@rfpuyana - rafapuyana

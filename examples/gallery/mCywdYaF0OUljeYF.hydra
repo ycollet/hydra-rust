@@ -1,0 +1,7 @@
+
+ 
+osc(4,1,0)
+  .modulateRepeatY(noise(10),3,1)
+  .mask(noise(10)).kaleid(10)
+  .scale(1,9/16)
+  .out(o0)

@@ -1,0 +1,25 @@
+// danielsamama
+// instagr.am/dnlsmm.studio
+// 2021
+
+s0.initImage("https://i.imgur.com/ihZOJVU.jpg")
+A = window.innerHeight/window.innerWidth
+
+
+src(s0).scale(.8,A,1)
+.modulate(src(s0).b().pixelate([5,4],[5*A,4*A].ease('easeInOutQuart')),[5,1].ease('sin').fast(.1))
+.scrollX(0,-.1)
+
+.modulatePixelate(gradient(20),[10,.1,.2].fast(.2).ease('sin'))
+.modulateScrollY(src(o0))
+.hue([0,1].fast(.2).ease('sin'))
+
+.out(o1)
+
+src(o1)
+.layer(src(s0).scale(.5,A,1.25)
+      .mult(shape(4).scale(1,A,1.25).luma()).b().contrast().color(1,1,0))
+
+.out()
+
+speed=.1

@@ -1,0 +1,40 @@
+
+//IG @vak.ancy
+//Cats Eye  - March 9, 2025
+// Vak.Ancy
+
+
+noise(15,.2).color(1,.2,.3)
+.modulateScale(osc()).kaleid(1).scale(1.3,2,2.5)
+.add(gradient(.75))
+.luma(.4)
+.colorama()
+
+.blend(o0)
+.modulate(o0)
+.add(o1)
+.blend(o0)
+.mult(o2,.4)
+  .out(o0)
+
+shape(14,.2,.04).scale(1,1.6,.9).color(1,0,.2).rotate(0,.25).repeatX(-2)
+.scale(1.2,1.1, () => Math.cos(time/3)+1.7)
+.add(shape(14,.03,0).scale(1,() => (.25*Math.sin(time))+1.25,4).color(1,.3,.2).repeatX(2)
+     .scale(1.2,1.1,1))
+
+.out(o1)
+
+
+osc(24,.1,2.4).colorama(.9).kaleid(2).repeatY(7)
+.modulate(osc(24).kaleid(6))
+.blend(o1)
+.blend(o0)
+.brightness(.1)
+.saturate(1.8)
+.colorama(() => time/100 % -3)
+.modulate(o1)
+.add(o1)
+  .out(o2)
+render(o2)
+
+

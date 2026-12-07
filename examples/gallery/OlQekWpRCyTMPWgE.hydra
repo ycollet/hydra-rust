@@ -1,0 +1,8 @@
+
+//X+Y//todosefuealcañou_u
+
+voronoi(2,0.5,1.8).color(0.025,6)
+  .modulate(o0,5)
+  .blend(voronoi(8.5,0.2,1.3).modulateKaleid((o0))
+  .colorama(5,0.4,55,445).modulateRotate(osc(3,0.4,4)).invert(0.002)).out()
+

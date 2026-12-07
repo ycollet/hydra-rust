@@ -1,0 +1,12 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+voronoi(100, 1, 10)
+	.rotate(100, 0.2)
+	.colorama(10)
+	.out(o0)
+	.pixelate(100, 100)
+
+
+
+

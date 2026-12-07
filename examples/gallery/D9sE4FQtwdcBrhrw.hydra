@@ -1,0 +1,16 @@
+
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initCam()
+src(s0).invert(100).out(o0)
+
+s1.initImage("https://cdn.pixabay.com/photo/2013/05/30/18/21/cat-114782_1280.jpg")
+osc(6).modulate(src(s1),1).out(o1)
+
+s2.initVideo("https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExbnhrYXp3MzVwaW80MDlzeHMxemo2cnBlejllazlvNTk4Y2xneGZrdSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/IRFQYGCokErS0/giphy.mp4")
+src(s2).modulate(noise(3)).out(o2)
+
+render()
+
+s3.initScreen()
+src(s3).colorama(0.5).out(o3)

@@ -1,0 +1,12 @@
+
+shape(4, .3, .2)
+.color(1,0.2,0.2)
+.repeat()
+.rotate(0,.05)
+.scrollY(0,.02)
+.colorama(.003)
+.diff(src(o0).scale(.95).hue().brightness(-.02))
+.kaleid(2)
+.modulateScale(osc(5,.05).kaleid(2), .01)
+.add(shape(2).color(0,0,1).repeat(1,1),.125)
+.out()

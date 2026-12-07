@@ -1,0 +1,28 @@
+// Sentinel
+// by @Kilvox
+
+// texture width and mutation speed/smoothness
+voronoi(()=>Math.sin(time*0.2)*25+50,()=>Math.sin(time*0.02)*0.02,()=>Math.sin(time*0.3)*0.25+0.25)
+//modulation on top of texture width
+  .scale(()=>Math.sin(time*0.03)*1.7+2)
+//kaleid for shapes. smaller values give "flowers"
+  .kaleid(()=>Math.sin(time*0.01)*25+28)
+//spinny boi
+  .modulateRotate(osc(8,.2).kaleid(50),0.5,4)
+//make it a real circle
+  .scale(1,()=>window.innerHeight/window.innerWidth)
+//random colors!
+  .color([0.2,0.4,0.8,0.4,0.2,0.4].fast(0.3).smooth(),[0.6,0.2,0.1,1,0.2,0.1].fast(0.2).smooth(),[0.1,0.2,0.4,1,0.4,0.8].fast(0.5).smooth())
+  .mult(o0,()=>Math.sin(time*0.1)*0.5+1)
+//self modulate.
+  .modulate(src(o1),()=>Math.sin(time*0.1)*0.2)
+//feedback is fun
+  .blend(src(o1).colorama(0.5),()=>Math.sin(time*0.1)*0.1+0.1)
+  .blend(src(o1),()=>Math.sin(time*0.4)*0.1+0.1)
+  .out(o1)
+
+//color modulation
+osc(1,0.1,1).sub(osc(30,0.1).color([0.2,0.4,0.6,0.4,0.2,0].fast(0.6).smooth(),[0.6,0.2,0.1,1,0.2,1].fast(0.4).smooth(),[0,0.2,0.4,1,0.4,0.2].fast(1).smooth()).kaleid(()=>Math.sin(time*0.01)*25+28).mult(osc(1,0.1,2)).scale(1,()=>window.innerHeight/window.innerWidth),-1).out(o0)
+
+
+render(o1)

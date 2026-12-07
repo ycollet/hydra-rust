@@ -1,0 +1,22 @@
+(async() => {
+    //12:53
+solid(({
+			time
+		}) => Math.sin(time * 0.4435) * 0.2 + 0.7, ({
+			time
+		}) => Math.cos(time) * 0.3 + 0.6,
+		({
+			time
+		}) => Math.sin(time * 0.65) * 0.4 + 1, 1)
+	.blend(noise(2.5, 0.1)
+		.mult(osc(0.4, 1, 0.5)
+			.modulateRepeat(osc(0.2, 1, 1)
+				.rotate(10, ({
+					time
+				}) => Math.sin(time * 0.1) * 0.05), 3, 3)
+			.diff(osc(1.5, 0.3, 1)
+				.mult(noise()
+					.kaleid(100, 20)))))
+
+	.out()
+})().catch(err=>log(err.message,"log-error"))

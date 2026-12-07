@@ -1,0 +1,15 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and preosc(120, 0.1, 0.8).out(5)ss CTRL+shift+enter
+osc(30, 0.5, 0.9).rotate(0.9).out(5)
+osc(30, 0.1, 0.9).rotate(0.18).out(1)
+osc(30, 0.1, 0.9).rotate(0.9).pixelate(150, 15).out(25)
+osc(30)
+  .rotate(85.6)
+  .diff(osc(500))
+  .out()
+osc().out(o3)
+render(o3) // render the contents of o3
+render()
+osc(21, 0).modulate(o1).out(o0)
+osc(30).rotate(1.97).out(o3)

@@ -1,0 +1,18 @@
+pi = 3.14
+a.show() 
+
+
+osc(() => a.ftt[4], 1, 6)
+  .pixelate(8, 12)
+  .kaleid(5)
+  .hue(100)
+  .saturate([1, 2, 4, 8, 16])
+  .mask(shape([3], [.1, .2, .3, .4, .5],0).invert(()=>Math.sin(time)*2))
+  .repeat(4,3)
+  .scrollX(.5, 0.1)
+  .out()
+
+
+
+osc(60, 0.1, () => a.ftt[0] * 1)
+.out()

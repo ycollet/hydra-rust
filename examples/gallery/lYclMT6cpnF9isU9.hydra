@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// created by Abismal
+// @dertodlebt_99
+pattern = () => voronoi(20, 0.5)
+	.rotate(2, 2)
+	.scale(2, 0.4)
+	.modulate(o0)
+//
+pattern()
+	.colorama(1, 1, 1)
+	.scrollX(1, 1)
+	.invert()
+	.mult(pattern())
+	.modulateRotate(osc(2, 0)
+		.thresh(0.3, 0.6))
+	.add(noise(0.0002, 0.5))
+	.mult(shape(3).scale()).rotate(0.2,0.2).diff(shape(180).scale(2).colorama())
+	.out()

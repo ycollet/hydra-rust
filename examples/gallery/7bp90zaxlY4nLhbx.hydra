@@ -1,0 +1,18 @@
+p0 = .22
+p1 = .34
+p2 = 1.
+down = .00005
+update = ()=> {
+  p0 = Math.max(0, p0 - down)
+  p1 = Math.max(0, p1 - down)
+  p2 = Math.max(0, p2 - down)
+}
+
+shape(9999,.005,.0)
+.scale(1,()=>height/width)
+.scroll(()=>Math.sin(time * .85) * p0, ()=>Math.sin(time * .64) * p1)
+.rotate(()=>Math.sin(time * .97) * p2)
+.add(src(o0), 1)
+.out()
+
+speed=1

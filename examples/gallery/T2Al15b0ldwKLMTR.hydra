@@ -1,0 +1,9 @@
+s0.initVideo("https://cdn.glitch.global/4ec4a4db-57f9-48c8-b2dd-39bfccb3226e/Blooming%20Flowers%20Timelapse.mp4?v=1696895965047")
+s1.initImage("https://cdn.glitch.global/4ec4a4db-57f9-48c8-b2dd-39bfccb3226e/TimeLapse%20Planta.mp4?v=1696894965309")
+src(s0).repeat(6,1).saturate(400).rotate(-1,-1).kaleid(5,3).rotate(1,1).repeat(4,4).rotate(-1,-1).kaleid(10,10).out()
+
+
+
+
+
+

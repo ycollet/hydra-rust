@@ -1,0 +1,17 @@
+osc(10, 0.1, 0.8)
+	.rotate(() => time % 1.2)
+	.kaleid(5)
+	.color(1, 0, 1)
+	.modulate(noise(3, 0.4)
+		.scale(1.2), 0.3)
+	.pixelate(40, 40)
+	.luma(0.3)
+	.add(osc(5, 0.1)
+		.color(0, 0.67, 1)
+		.rotate(() => Math.sin(time * 0.8))
+		.modulate(noise(2), 0.5), 0.386)
+	.scrollX(() => Math.sin(time * 0.5) * 0.1)
+	.scrollY(() => Math.cos(time * 0.3) * 0.1)
+	.contrast(1.8)
+	.out();
+// magenta puro

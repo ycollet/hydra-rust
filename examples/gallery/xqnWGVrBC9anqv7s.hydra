@@ -1,0 +1,6 @@
+voronoi(15,-0.1,5)
+.add(osc(12,0,1)).kaleid(10)
+.scale(5,5)
+  .out(o0)
+
+

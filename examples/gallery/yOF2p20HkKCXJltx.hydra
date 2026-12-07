@@ -1,0 +1,6 @@
+shape(4)
+.scale(1.5)
+.colorama([10,0,0.1,0,0.1,10])
+.diff(src(o0))
+.modulatePixelate(noise(25,0.5),100)
+.out()

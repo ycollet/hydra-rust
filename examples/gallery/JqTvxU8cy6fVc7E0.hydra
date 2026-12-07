@@ -1,0 +1,33 @@
+let mic;
+let sensitivity;
+let sens;
+let volHistory = [];
+
+function setup() {
+  createCanvas(400, 400);
+  mic = new p5.AudioIn;
+  mic.start();
+}
+
+function draw() {
+  background(220);
+  sensitivity = document.querySelector('#sensitivity').value;
+  sens = map(sensitivity, 0, 1, 1, 0);
+  volHistory.push(mic.getLevel());
+  strokeWeight(4);
+  translate(width / 2, height / 2);
+  beginShape();
+  for (let i = 0; i < 360; i++){
+    r = map(volHistory[i], 0, sens, 10, 100);
+    x = r * cos(i);
+    y = r * sin(i);
+    colorMap = map(volHistory[i], 0, sens, 130, 0);
+    colorMode(HSL);
+    stroke(colorMap,81,57);
+    vertex(x,y);
+    if (volHistory.length >= 360){
+    volHistory.splice(0, 1);
+    }
+  }
+  endShape();
+}

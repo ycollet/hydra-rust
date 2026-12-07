@@ -1,0 +1,2 @@
+s0.initCam()
+src(s0).modulateScale(s0, ()=>Math.sqrt(Math.sin(time)) || Math.sin(time)).out()

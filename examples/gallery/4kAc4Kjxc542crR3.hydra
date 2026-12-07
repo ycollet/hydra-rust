@@ -1,0 +1,4 @@
+voronoi(1.5, 5, 1)
+  .pixelate(10, 20)
+  .scrollX(10, 0.4)
+  .out(o0)

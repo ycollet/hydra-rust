@@ -1,0 +1,7 @@
+
+s0.initScreen()
+src(s0)
+  .scrollX(0, 0.05 )
+  .layer(osc(20,0.1,8).rotate(10).mask(shape(8)))
+.out()
+

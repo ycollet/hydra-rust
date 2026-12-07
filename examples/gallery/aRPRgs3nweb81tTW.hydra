@@ -1,0 +1,12 @@
+
+setResolution(1920,1080)
+shape(4,0.5,0.1)
+.color(2,0.3,3)
+.modulate(noise(30, 5))
+.modulate(o0,0.1)
+.scale(0.99)
+.out()
+
+
+
+

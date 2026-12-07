@@ -1,0 +1,23 @@
+noise().colorama(3)
+  .diff(
+    shape(6, 0.4, .05)//4, 6
+      .rotate(0, 0.2)//change to .4
+		.color(2, 1, .1))
+.rotate(0,-0.2)
+  .out(o1)
+
+voronoi(5, 0.4, .4).color(() => Math.sin(time) , () => Math.sin(time*.5), () => Math.sin(time*.3)).rotate(35, -.2, 000).diff(voronoi(2, 0.4, .4) .color(() => Math.sin(time*.8) , () => Math.sin(time*.6), () => Math.sin(time*.4))).repeat(3, 4).rotate(-59, .1).kaleid(4).rotate(2,.1).out(o0)
+//.diff(osc(20, .1, .5).rotate(45, 0.1))
+//.diff(voronoi(2, 0.4, .4) .color(() => Math.sin(time*.8) , () => Math.sin(time*.6), () => Math.sin(time*.4)))
+render(o1)
+
+
+
+
+
+
+
+
+
+//osc(10, 0.1, 0.6).color(0.6, 0.2, 0.7)
+//voronoi(10, 0.4, .4) .color(() => Math.sin(time) , () => Math.sin(time*.5), () => Math.sin(time*.3))

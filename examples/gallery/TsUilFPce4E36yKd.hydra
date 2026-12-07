@@ -1,0 +1,15 @@
+// messing with moiré patterns
+// josh giesbrecht
+
+osc(200)
+.diff(osc(215, 0.1, 0.1)
+     .rotate(5,0.1,0.1)
+)
+.rotate(.1,.1,.1)
+.diff(osc(200, 0.1, 0.1))
+.modulateScrollY(noise(2, 0.1))
+.shift(.2, .2, .2)
+  .contrast(0.5)
+.blend(osc(10, 0.1, () => (a.fft[2] + 0.3))
+      	.kaleid(4))
+  .out()

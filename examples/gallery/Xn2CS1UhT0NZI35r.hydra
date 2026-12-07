@@ -1,0 +1,45 @@
+(async() => {
+    // based Aqautic blubs - // By Khoparzi - // https://khoparzi.com
+// new by dy$k3 - ¿Dónte está Tehuel?
+// IG @isma___rodriguez / http://ismaelrodriguez.com.ar 
+
+
+
+
+osc(30,0.01,1)
+.mult(osc(1,-0.1,1).modulate(noise(3,1)).rotate(0.9))
+.posterize([1,1,1].fast(0.1).smooth(1))
+.modulateRotate(o0,()=>mouse.x*0.003)
+.out()
+
+gradient(0.25,0.26, 0.30)
+.add(noise(), ()=>Math.cos(time / 3))
+.modulateRotate(src(o0).rotate(0, -0.52), 0.3).mult(shape(360), 0.9)
+.repeat(10,5).mult(shape(360).scale(()=>Math.sin(time)), 0.8).rotate(0, 0.9)
+.diff(src(o0).rotate(0, -0.2), 0.2)
+.out(o1)
+
+s0.initImage("https://media.infonews.com/p/998798536178295b6ae5b92ba70c904f/adjuntos/280/imagenes/000/426/0000426811/tehuel-la-torre.jpg")
+src(s0).out(o0)
+
+p1 = new P5()
+//write your own poem here
+textArray = ["¿Dónde","carajo", "está", "Tehuel?"]
+
+
+p1.draw = () => {
+ if (p1.mouseIsPressed){
+ p1.fill(p1.random(255),p1.random(255),p1.random(255));
+ } else {
+  p1.fill(p1.random(255),p1.random(255),p1.random(255));
+  }
+  p1.clear()
+  index = Math.floor(time%textArray.length)
+  p1.textSize(80)
+  p1.stroke(p1.random(255),p1.random(255),p1.random(255));
+  p1.strokeWeight(7.5)
+  p1.textFont('Courier');
+  p1.text(textArray[index],p1.mouseX,p1.mouseY)
+}
+render(o1)
+})().catch(err=>log(err.message,"log-error"))

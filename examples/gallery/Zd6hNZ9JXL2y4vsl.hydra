@@ -1,0 +1,2 @@
+osc().kaleid(7).color(3,5,5).out(o0)
+

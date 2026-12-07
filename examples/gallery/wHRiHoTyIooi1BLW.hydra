@@ -1,0 +1,4 @@
+osc()
+.diff(s0)
+.kaleid(2)
+  .out()

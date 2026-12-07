@@ -1,0 +1,2 @@
+// default
+noise().pixelate(20,20).out(o0)

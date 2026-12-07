@@ -1,0 +1,40 @@
+//Genuary Day 8, A City. Create a generative metropolis.
+//C Mansanarez | @noir_mak
+
+s0.initVideo("https://files.catbox.moe/qs1nop.mp4") // grid
+s1.initImage("https://files.catbox.moe/14noqj.png") // skyline
+
+speed = 0.5
+
+grid = src(s0).rotate(Math.PI/2).contrast(1.4).brightness(-0.03)
+
+skyBase = src(s1)
+  .rotate(Math.PI/2)
+  .contrast(1.6)
+  .brightness(-0.06)
+  .luma(0.35, 0.15)
+
+skyTint = skyBase
+  .color(0.7, 0, 0.6)
+  .brightness(0.05)
+
+grid
+  // faint tinted silhouette that doesn't fully obstruct
+  .blend(
+    skyTint
+      .scale(() => 1 + 0.5 * (0.5 + 0.5 * Math.sin(time * 0.25))) // swell up + back down
+      .scrollY(0, 0.1),
+    0.35
+  )
+  // crisp skyline highlight on top
+  .layer(
+    skyBase
+      .scale(() => 1 + 0.5 * (0.5 + 0.5 * Math.sin(time * 0.25)))
+      .scrollY(0, 0.1)
+  )
+  .contrast(1.7)
+  .modulate(noise(2, 0.15), 0.03)
+  .scale(1.1)
+  .out(o2)
+
+render(o2)

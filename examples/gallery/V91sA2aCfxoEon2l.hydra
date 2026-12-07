@@ -1,0 +1,11 @@
+
+voronoi(30)
+.color(2,3,2)
+.repeat(5)
+.mult(osc(12,0.3,24))
+.modulate(noise(2,0.1))
+.kaleid(30)
+.scale(()=> a.fft[1]*2+0.5)
+.out()
+
+a.show()

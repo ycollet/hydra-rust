@@ -1,0 +1,35 @@
+
+osc( 215, 0.1, 2 )
+.modulate(
+  osc( 2, -0.3, 100 )
+  .rotate(15)
+)
+.mult(
+  osc( 215, -0.1, 2)
+  .pixelate( 50, 50 )
+)
+.color( 3, 9, 9 )
+.modulate(
+  osc( 6, -0.1 )
+  .rotate( 9 )
+)
+.add(
+  osc( 20, -0.9, 900 )
+  .color(15,133,51,3)
+)
+.mult(
+  shape(950, 1, 9)
+  .luma()
+  .repeatX(2)
+  .repeatY(1)
+  .colorama(25)
+)
+.modulate(
+  osc( 9, -0.3, 900 )
+  .rotate( 6 )
+)
+.add(
+  osc(4, 1, 90)
+  .color(2,0,1)
+)
+.out()

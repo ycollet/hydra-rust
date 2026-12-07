@@ -1,0 +1,44 @@
+// Activate camera input
+s0.initCam()
+
+// Display the camera feed with enhanced contrast for better silhouette detection
+src(s0)
+  .contrast(1.8)  // Strong contrast to make silhouette visible
+  .saturate(1.2)  // Maintain color accuracy
+  .brightness(0.1)
+  .luma(0.4, 0.15) // Extract bright areas (your body)
+  .out(o1) // Store processed camera feed
+
+// Base light wave pattern (will blend with silhouette)
+osc(10, 0.05, 0.85)
+  .color(0.48, 0.75, 0.5)  // Warm natural hues
+  .modulate(noise(1.72).thresh(0.5, 0.1))
+  .rotate(() => time * 0.12)
+  .diff(osc(5, 0.2, 2).color(0.9, 0.6, 0.3)) // Subtle glow effect
+  .blend(o1, 0.2) // Merge with silhouette
+  .out(o0) // Store light wave layer
+
+// Add camera feedback and color warping
+src(s0)
+  .contrast(1.8)  
+  .saturate(1.5)
+  .brightness(0.2)
+  .luma(0.3, 0.1) // Extract and blend only body movement
+  .modulate(o0, 0.6) // Mix camera with noise patterns
+  .blend(o0, 0.6) // Merge colors into silhouette
+  .out(o2) // Store color-reactive silhouette layer
+
+// Audio-reactive glow
+osc(10, 0.1, 1)
+  .color(0.5, 1, 0.8)
+  .modulate(o2, 0.5) // Camera feedback warps the noise dynamically
+  .scale(() => 1 + a.fft[0] * 0.2) // Sound-reactive size pulsing
+  .blend(o2, 0.6) // Merge with moving silhouette
+  .out(o3) // Store glow effect
+
+// Create a glowing feedback aura that evolves over time
+src(o3)  // Use previous frame for trailing effect
+  .scale(1.01)  // Slight zoom to create ghostly motion trails
+  .modulate(o1, 0.2) // Mix in noise colors with the feedback
+  .blend(o3, 0.7) // Keep evolving glow effect
+  .out() // Final visual output

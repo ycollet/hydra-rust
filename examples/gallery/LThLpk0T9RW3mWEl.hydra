@@ -1,0 +1,1 @@
+shape(2,0.005,0.025).mult(osc(10,1,300).diff(gradient(1)).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).invert().contrast(1)).rotate(()=>Math.tan(time/10)).modulate(voronoi([0,2].smooth()),[0,1].smooth()).repeat(()=>Math.cos(time)*5,()=>Math.sin(time)*5).scroll(()=>Math.sin(time),()=>Math.cos(time)).out()

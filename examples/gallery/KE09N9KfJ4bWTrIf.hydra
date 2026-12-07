@@ -1,0 +1,2 @@
+osc(160,0.1,0).out(o0)
+noise().pixelate(300,20).kaleid(5).out(o0)

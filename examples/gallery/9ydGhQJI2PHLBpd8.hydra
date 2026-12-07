@@ -1,0 +1,34 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+a.setSmooth(0.5)
+a.setScale(2) 
+a.setCutoff(3)
+
+s0.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbGtnNzY5YjN6eHJzbXJ2OTJrc253bWdybXVsdGZ5eWl1bDA0aGUzciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/X4fPTLm2TCtkNiJnhE/giphy.mp4")
+ src(s0)
+.out(o0)
+
+shape(4,0.9)
+  .mult(voronoi(350,0.3,0.1))
+  .modulateRepeatY(osc(10), 1.0, ({time}) => Math.sin(time)*2,()=>a.fft[0]) // чуть пореже сделала линии - вторая величина после текстуры + в функции math.sin вместо *5 *2 поставила
+  .scale(1,0.5,0.05)
+  .add(noise(3,0.1).thresh(0.5,0.04))
+  .colorama([0.005]) // когда всего 1 величина - не нужны квадратыне скобки)
+// .colorama([0.005,0.005,0.9,0.02,0.01].fast(2)) // пример смены несколько величин array - вот для него нужны квадратные скобки)
+     //  .colorama(()=>0.1*mouse.y/10).contrast() // вариант привязки колорамы к курсору :)
+
+  .diff(o0)
+
+.modulateScale(osc(3,0.5),-0.5) // очень классно в твоем случае работает modulateScale - потому что у тебя классные полосы создают плоскость и получается крутое развитие 
+
+.blend(src(o1).modulateScale(osc(3,0.5),.5)) // очень прикольный эффект фидбека вышел - я наложила блендом на самого себя визуал + к самому src(o1) добавила эффект  modulateScale. то есть "src(o1).modulateScale(osc(1,0.5),.5)" - это всё текстура в этой команде. и вместе дало такое сочетание - можно пробоать такой эффект на других своих визуалах)
+  .brightness(0.04).contrast(1.3)
+
+
+.scale(0.9) // просто чуть отдалиться, чтобы больше увидеть движения и геометрии
+
+
+  .out(o1)
+
+render(o1)
+
+a.show()

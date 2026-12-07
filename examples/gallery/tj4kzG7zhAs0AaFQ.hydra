@@ -1,0 +1,84 @@
+// 1. Limpieza de loops y canvas anteriores
+if (window.typeInterval) clearInterval(window.typeInterval);
+if (window.resizeHandler) window.removeEventListener('resize', window.resizeHandler);
+if (window.myCanvas) window.myCanvas.remove();
+if (window.gfLink) window.gfLink.remove();
+// 3. Canvas responsivo
+window.myCanvas = document.createElement('canvas');
+myCanvas.style.display = 'none';
+const ctx = myCanvas.getContext('2d');
+
+function resizeCanvas() {
+	myCanvas.width = window.innerWidth;
+	myCanvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.resizeHandler = resizeCanvas;
+window.addEventListener('resize', window.resizeHandler);
+// 4. Estado de la animación
+const message = "mi sexo nunca es el mismo \na veces batata \na veces dildo";
+let currentText = 0;
+let charIndex = 0;
+let showCursor = true;
+// 5. Helper: word wrap
+function getWrappedLines(text, maxWidth) {
+	const words = text.split(' ');
+	const lines = [];
+	let current = '';
+	for (let word of words) {
+		const test = current ? current + ' ' + word : word;
+		if (ctx.measureText(test)
+			.width > maxWidth) {
+			if (current) lines.push(current);
+			current = word;
+		} else {
+			current = test;
+		}
+	}
+	if (current) lines.push(current);
+	return lines;
+}
+// 6. Esperar a que Rye cargue, luego iniciar el loop
+document.fonts.load(`bold 100px 'Rye'`)
+	.then(() => {
+		window.typeInterval = setInterval(() => {
+			const W = myCanvas.width;
+			const H = myCanvas.height;
+			const fontSize = Math.min(Math.max(Math.floor(W * 0.08), 28), 130);
+			const padding = fontSize;
+			const maxWidth = W - padding * 2;
+			const lineHeight = fontSize * 1.4;
+			ctx.font = `${fontSize}px 'Rye'`;
+			// Fondo
+			ctx.fillStyle = "#ff00ff";
+			ctx.fillRect(0, 0, W, H);
+			// Tipeo
+			if (charIndex <= message.length) {
+				currentText = message.substring(0, charIndex);
+				charIndex++;
+			} else {
+				charIndex = 0;
+			}
+			// Cursor
+			showCursor = !showCursor;
+			const displayText = currentText + (showCursor ? "_" : " ");
+			// Wrap y dibujo
+			const lines = getWrappedLines(displayText, maxWidth);
+			const totalHeight = lines.length * lineHeight;
+			let startY = (H - totalHeight) / 2 + fontSize;
+			ctx.fillStyle = "#000000";
+			ctx.textAlign = 'left';
+			for (let line of lines) {
+				ctx.fillText(line, padding, startY);
+				startY += lineHeight;
+			}
+		}, 150);
+	});
+// 7. Conectar con Hydra
+s0.init({
+	src: window.myCanvas
+});
+src(s0)
+	.color(1, 0, 1)
+	.pixelate(400, 400)
+	.out();

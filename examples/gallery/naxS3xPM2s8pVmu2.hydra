@@ -1,0 +1,11 @@
+// load background image
+s0.initImage("https://i.ibb.co/5hSqvVc7/parasite-1.jpg")
+
+// background alone, clean, minimal modulation
+src(s0).contrast(1.2).saturate(1.1)
+  .out(o0)
+
+render(o0)
+
+// change overall speed
+speed = 0.8

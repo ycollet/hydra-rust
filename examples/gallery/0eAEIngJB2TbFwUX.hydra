@@ -1,0 +1,17 @@
+//ANA G 
+
+noise(30,1,1)
+ .mask(shape(200))
+ .colorama(-88)
+ .scale(3)
+ .out(o0)
+
+shape(400) 
+  .scale(1)
+  .out(o1)
+
+src(o0) 
+  .modulateKaleid(o1,0.2)
+  .out(o2)
+
+render(o2)

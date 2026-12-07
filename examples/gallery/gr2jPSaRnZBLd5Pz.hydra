@@ -1,0 +1,12 @@
+voronoi(6, 0.05)
+  .kaleid([3, 4, 6, 9].fast(0.2))
+  .invert(({time})=>Math.sin(time)*0.02)
+  .color([0, .2, .5, 1].fast(1).smooth(), 0.3, 0.8)
+  .modulateKaleid(o0, ()=> Math.sin(time)*0.015 - 0.6)
+ // .scrollY([-1, -0.1, -0.8, -2.5, -1.5].smooth().fast(0.02))
+  .kaleid(20).saturate()
+  .out(o0)
+
+src(o0).diff(src(o0).rotate([.5, -.8, 2, 20].fast(0.2)).scale(1.2)).out(o1)
+
+render(o1)

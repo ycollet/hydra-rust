@@ -1,0 +1,4 @@
+osc(25)
+.modulateScale(noise(8))
+.colorama(1)
+.out()

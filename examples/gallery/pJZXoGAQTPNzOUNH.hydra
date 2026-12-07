@@ -1,0 +1,11 @@
+ 
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(1, 1, [0, 0.2, 0.5, 0.8, 1])
+  .color(0)
+  .saturate()
+   .modulate(noise(10), 1)
+   .modulate(src(o0), 1)
+  .out(o0)
+// hush()

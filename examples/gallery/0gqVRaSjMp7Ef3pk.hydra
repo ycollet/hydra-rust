@@ -1,0 +1,7 @@
+//v.3
+
+osc(2.5,0.255,0.255)
+.mult(osc(17,1.7,1.7).modulate(noise(0.01,0.09)).rotate(1,1))
+.posterize([255,255,255].fast(1.3).smooth(2.5))
+.modulateRotate(o0,()=>mouse.x*2.1)
+.out()

@@ -1,0 +1,9 @@
+// xas abra
+// It moves in response to sound.
+
+osc(100,() => (a.fft[1]*1))
+  .modulate(osc(1))
+  .rotate(10)
+  .kaleid(10)
+  .scale(10)
+  .out()

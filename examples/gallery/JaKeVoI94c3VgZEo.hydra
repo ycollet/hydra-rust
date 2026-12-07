@@ -1,0 +1,2 @@
+noise(3.3,3).add(voronoi(183,0.23,0.3)).add(noise(7.5,4)).add(voronoi(383,7.23,8.3)).add(noise(7.5,4)).out()
+

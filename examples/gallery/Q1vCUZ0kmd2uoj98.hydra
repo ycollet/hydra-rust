@@ -1,0 +1,16 @@
+
+//@ferdoropeza
+
+osc(500,.01,0)
+.saturate(1)
+.contrast()
+.rotate(1.9,0.03)
+.modulateScale(gradient().g(7))
+.layer(src(o0).modulate(
+    osc(6,0,1.5).brightness(-.5).modulate(noise(3,.1).modulatePixelate(
+    noise(3,.1).thresh(),504,8).add(gradient(),-1),1)
+  .add(gradient().brightness(-.5),.5)
+  ,-.1)
+  .layer(osc(3,0,2).modulate(
+  noise(30,.1).brightness(-.7).diff(gradient(),-1),0.7)))
+.out()

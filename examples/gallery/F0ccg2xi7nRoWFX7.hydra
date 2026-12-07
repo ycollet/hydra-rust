@@ -1,0 +1,10 @@
+//Kaleidoscope
+
+s0. initScreen()
+src(s0)
+  .repeat()
+  .rotate (0, 0.5)
+  .color (1, 1, 1)
+  .saturate(1)
+  .kaleid ()
+  .out()

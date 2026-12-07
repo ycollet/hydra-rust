@@ -1,0 +1,16 @@
+//liquid loop
+
+osc(10,0.1,1.9).saturate(0.6).hue(0.9)
+.modulate(voronoi(4,0.8,()=>Math.sin(time)).kaleid(10/3))
+.out(o0)
+
+src(o0)
+
+.layer(solid(1,0.4,0.1,0.4).scale(0.9).blend(shape(9,0.2).scale(3).diff(src(o0).scrollY(()=>Math.cos(time)/6).modulateKaleid(o1)).modulate(src(o0))))
+
+.scrollX(0.004)
+
+
+
+.out(o1)
+render(o1)

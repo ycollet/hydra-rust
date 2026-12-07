@@ -1,0 +1,19 @@
+// Cuadrícula Glitch
+shape(4, 0.5)                                      // base cuadrada
+  .repeat(10, 6)                                   // repite en X e Y para hacer cuadrícula
+  .mult(osc(10, 0.1, () => Math.sin(time) * 3)     // glitch interno
+    .saturate(3)
+    .kaleid(200))
+  .modulate(o0, 0.5)
+  .add(o0, 0.8)
+  .scrollY(-0.01)
+  .scale(0.99)
+  .modulate(shape(4).repeat(10, 6), 0.008)         // distorsión siguiendo la cuadrícula
+  .luma(0.3)
+  .out()
+
+speed = 0.1
+
+
+
+

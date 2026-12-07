@@ -1,0 +1,25 @@
+
+s0.initCam()
+
+src(s0)
+  .saturate(5)
+  .scale(.999)
+  .color(1.01,1.01,1.01)
+  .hue(-1)
+  .modulateHue(
+      src(o1).hue(-1).posterize(3).contrast(1),
+    0.1
+  )
+  .layer(
+    src(o1)
+      .luma(.1)
+      .mult(gradient(1).saturate(.9))
+  )
+  .out(o0)
+
+noise(1, .5)
+  .rotate(2,.3)
+  .layer(src(o0))
+  .out(o1)
+
+render(o0)

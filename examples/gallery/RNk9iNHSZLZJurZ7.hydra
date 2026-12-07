@@ -1,0 +1,12 @@
+setFunction({
+  name: 'polar',
+  type: 'coord',
+  inputs: [],
+  glsl: `
+    vec2 st = _st - 0.5;
+   float r = length(st);
+   float a = atan(st.y, st.x);
+   float pi = 2.*3.1416;
+   return vec2(r*2., a/pi);`
+})
+gradient(2).add(noise(),.4).polar().out()

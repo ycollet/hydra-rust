@@ -1,0 +1,28 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+(async() => {
+    //Example of antlia-colors
+//Learn more at: https://github.com/ritchse/hydra-antlia/blob/master/doc/antlia-colors.md
+//Ritchse
+
+await loadScript('https://hydra-antlia-2-0.glitch.me/antlia-colors.js')
+
+solid_(azure)
+  	.layer(osc().thresh().luma().color_(amber))
+	.layer(solid_(blue).mask(noise(4,1).thresh()))
+	.out()
+	
+src(o0).applyColor2(red)
+	.out(o1)
+	
+solid_(hexcolor("ab08ff"))
+	.layer(solid_(lightgreen).mask(osc().modulateRotate(o2)))
+	.out(o2)
+	
+solid_(lime)
+	.layer(solid_(lime.triad()).mask(voronoi(8,.5).thresh()))
+	.layer(solid_(lime.triad(1)).mask(src(o2).thresh()))
+	.out(o3)
+
+render()
+
+})().catch(err=>log(err.message,"log-error"))

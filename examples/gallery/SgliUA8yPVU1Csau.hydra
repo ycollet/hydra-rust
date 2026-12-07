@@ -1,0 +1,14 @@
+a.show()
+a.setCutoff(1)
+a.setScale(1)
+shape(99, 0.5)
+  .modulateScale(
+  	osc(20, 0.1, 0).kaleid(3)
+  )
+  .mult(voronoi(8, 2, 2).colorama(0.00001).kaleid(99))
+  .rotate(() => time * 0.2)
+  .diff(src(o0).rotate(1.00001).brightness(0.1))
+  .scale(1, height / width, 1)
+  .out(o0)
+
+render(o0)

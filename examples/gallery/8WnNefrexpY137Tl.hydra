@@ -1,0 +1,29 @@
+
+osc(8, 0.3, 1).kaleid(50).modulateKaleid(osc(0.009,0.13), 99).rotate(positiveSine).luma().out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function positiveSine(){
+  return Math.sin(time)*0.5 + 0.5
+} 

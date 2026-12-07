@@ -1,0 +1,5 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initCam(1)
+osc(40,0.1,0.8).rotate(0.5).pixelate(10,10).diff(src(s0)).pixelate(100,100).out()

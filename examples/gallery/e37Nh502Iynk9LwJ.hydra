@@ -1,0 +1,16 @@
+noise()
+  .modulate(
+    noise()
+      .colorama(3)
+      .modulate(noise().modulate(noise()))
+      .kaleid(3)
+      .modulate(noise().modulate(noise()))
+      .kaleid(3)
+  )
+  .color(0.1, 0.3, 30)
+  .kaleid(3)
+  .blend(o0)
+  .modulate(o0)
+  .scrollX(2)
+  .blend(o0)
+  .out(o0);

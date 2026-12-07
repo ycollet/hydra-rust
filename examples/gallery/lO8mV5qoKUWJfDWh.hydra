@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+osc(2,3,4).mask(shape(6)) //el osc (oscilador), es una fuente en el cual hay varias lineas que se mueven hacia un costado, pero en este caso hay una funcion llamada mask que permite agregar más fuentes, en este caso seria el shape.
+.repeat(30,40) //el repeat hace que el shape,la forma, se repita varias veces.
+.rotate(180,3,6) //el rotate hace que todas las fuentes roten. 
+.color(.2,.1,.6) //el color permite modificar el color de las fuentes, en este caso, el shape que estan repetidas varias veces.
+.saturate(2,4,8) // el saturate es la saturacion de los colores, podemos ver que los colores se van cambiando.
+  .out() //el out es como un punto final, que se pone al final de todo.

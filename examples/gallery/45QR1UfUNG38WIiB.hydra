@@ -1,0 +1,65 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// https://open.spotify.com/intl-de/track/41UzWFgCJdXgOk8URbpEaT?si=39497d88cce541d2
+// Stef de Haan - Whispers of a Wheeping Willow
+
+speed=1.5
+a.setSmooth(0.9) 
+a.setBins(4)
+a.setScale(8) 
+//a.setCutoff(4)  
+a.show()
+// a.hide()
+bpm = 148
+
+//Blumenstrudel
+s0.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZWpzZXMyY2Y2djFxaGZjdXcybTI2NDJkdnIyamNvbWtkZWEwM2dkcSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/gy62Rq79UNxWjnVkgc/giphy.mp4")
+src(s0).invert()
+    .out(o0)
+
+//Erbsendisko
+//s0.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExY2J6dGw5bjJqZDU3eWRmd3V0MWh0Mnk4eThhZWQ0cnJldHR6dXNpNCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/PpVajC79gKPXiaokH6/giphy.mp4")
+//src(s0).invert().modulateScale(osc(4,-0.5,0).kaleid(50))
+ // .out(o0)
+
+src(o1).modulate(voronoi(3),0.005).blend(shape(3),0.1)
+  .modulateScrollX(osc(10),0.5,0)
+//.color(0.5, 0.3) // really cool color when it's on!
+ //.modulateScrollY(osc(10),0.5,0) // this one not that obvious / creates noise which is too thin for the composition
+.modulateScale(osc(4,-2,0).scale(0.5)) // this one has nice effect of change of light and dark! cool! can also be made faster to fit the music tempo - i recommend -2 instead of -0.5 for the speed of osc here
+.modulateRotate(osc(10,0.1),()=>a.fft[0]*0.1)
+.add(o0,()=>a.fft[1]*0.1)
+    .out(o1)
+
+shape(2,0.8).kaleid(()=>6+Math.sin(time)*3)
+.diff(o1, ()=>a.fft[0]) 
+.color(0.5, 0.3)
+.hue([0.1,0.25,0.75,1].fast(0.1)) // you can also try out mapping mouse to this hue - to control color with cursor ;) try building it yourself - it'll be similar to how you did for scroll()
+.modulateScale(osc(4,-0.5,0).scale(0.5),() => (a.fft[0]*1))
+.scroll(() => mouse.x / width, () => mouse.y / height) // nice! i like that the gif shape remains not moving and only background moves with the cursor movement ;)
+.modulate(o0) // yes, good that you added it after the scroll with cursor - so it stay on its place ;)
+
+  .diff(o0).contrast() // to get nice colors both in o2 and o3
+.scale([0.2,0.2,0.5,2,1,1,1].fast(1.3))
+.out(o2)
+
+src(o2)
+.mask(o0)
+//.modulateRepeat(noise(1),3.0) // nice effect!
+//.modulateRotate(noise,(1,0.5,0)) // on this one my Chrome lags and stops ahah
+
+// more updates you can try for o3:
+.modulate(noise(1),1)
+  .diff(o0).contrast() // to get nice colors!
+	//.scale(() => 100/mouse.y) // example to change the scale with cursor
+.scale([0.2,0.2,0.5,2,1,1,1].fast(1.3)) // to add more dynamics - works good if your visual is slow and you want to fit it to the music tempo. when you repeat same value like 0.2,0.2 - it's to make it stay on the view longer = make uneven rhythm of the change with pauses
+.thresh() // for harsher edges
+//.invert()
+
+//.mult(o2) // cooool colors! very bold!
+.blend(o3)
+.blend(o3)
+.blend(o3)
+    .out(o3)
+// buffer o3 also cool on its own to use!
+
+render(o3)

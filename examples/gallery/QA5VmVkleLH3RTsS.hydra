@@ -1,0 +1,9 @@
+hush()
+s0.initCam()
+src(s0).out()
+s0.initCam()
+
+src(o0)
+  .scale(0.95)
+  .blend(src(s0), 0.4)
+  .out()

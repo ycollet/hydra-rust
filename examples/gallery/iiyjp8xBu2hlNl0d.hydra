@@ -1,0 +1,8 @@
+a = "https://upload.wikimedia.org/wikipedia/commons/9/9d/Vincent_van_Gogh_-_Sunflowers_-_VGM_F458.jpg"
+s0.initImage(a)
+src(s0).modulate(noise (2, 0.2), 0.05)
+.mult(osc(13,-0.1,1).modulate(noise(3,1)).rotate(0.7))
+.posterize([3,10,2].fast(0.5).smooth(1))
+.modulateRotate(o0,()=>mouse.x*0.003)
+.out()
+

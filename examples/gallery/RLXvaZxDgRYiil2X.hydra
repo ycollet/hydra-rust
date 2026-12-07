@@ -1,0 +1,10 @@
+
+ 
+ // Karen-NH
+
+ voronoi(2,3,10).color([1,0,0,1,0],[0,1,0,1,0],[0,0,1,1,0]).out(o0)
+osc([8, 10, 20, 38], 2 ).add(o0).colorama([0.005,0.33,0.66,1.0].fast(0.125)).out(o1)
+noise(5,40).repeat(10,10,10,10).add(o0).add(o1).out(o2)
+voronoi([7,.1,.3].fast(2),.5,12).pixelate([1,5,8,10].fast(2),20).kaleid(20,100).add(o0).add(o1).add(o2).out(o3)
+
+render()

@@ -1,0 +1,14 @@
+
+//@ferdoropeza
+
+s0.initVideo("https://media.giphy.com/media/l41YgPFbQ2TpeVQTC/giphy.mp4");
+
+src(o0)
+  .layer(src(s0).luma().saturate(1.21).thresh(0.8).invert())
+  .modulate(osc(2), 0.002)
+  .modulateScale(voronoi(10, .1), 0.01)
+  .modulateRotate(osc(5, .01), .001, .004)
+  .modulate(o0, 0.001)
+  .color(1,0.9,-1)
+  .hue(0.004)
+  .out()

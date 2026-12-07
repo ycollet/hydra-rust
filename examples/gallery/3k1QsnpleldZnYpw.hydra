@@ -1,0 +1,9 @@
+// Explorasi hydra Ngakan Anandhya #3
+
+shape(4, 0.4)
+  .modulate(noise(40,0.2)
+            .mult(noise(90, -1)))
+  .rotate(()=>time/2)
+  .modulate(osc(-1000, -1).luma(0.1,0.1))
+  .blend(o0).blend(o0).blend(o0)
+.out()

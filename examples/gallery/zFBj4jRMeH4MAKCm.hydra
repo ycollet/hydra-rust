@@ -1,0 +1,9 @@
+
+src(s0)
+  .scale(1.2)
+  .scrollY(0.08)
+  .contrast(1.4)
+  .brightness(0.05)
+  .saturate(0)
+  .modulate(noise(2, 0.03), 0.015)
+  .out()

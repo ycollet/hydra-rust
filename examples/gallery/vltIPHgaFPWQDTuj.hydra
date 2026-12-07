@@ -1,0 +1,11 @@
+//JYC
+
+osc(3, 3, 3)
+  .modulate(osc(2, 1, 1))
+  .add(o0)
+  .saturate(10)
+  .blend(noise(3))
+  .diff(osc(20, 0.1, 2).saturate(20))
+  .diff(noise(20))
+  .blend(shape(4, 0.1, 1))
+  .out(o0);

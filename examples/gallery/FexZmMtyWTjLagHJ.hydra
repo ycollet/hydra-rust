@@ -1,0 +1,23 @@
+
+//@ferdoropeza
+
+s0.initCam()
+src(s0)
+.layer(
+    src(s0)
+      .repeat(1, 1)
+      .invert()
+      .luma()
+      .invert()
+      .color(1.2, 0.7, -1)
+     .mult(osc(10, -0.1, 0.8))
+  )
+.diff(shape(4,0.3,0).scale(1.7).scroll(-.19,-.11).rotate(2.4).colorama().hue())
+.diff(shape(4,0.3,0).scale(1.1).scroll(.25,.15).rotate(2.4).colorama().hue(0.9))
+.diff(shape(4,0.3,0).scale(1.1).scroll(.25,-.20).rotate(2.4).colorama().hue(0.5))
+.diff(shape(3,0.3,0).scale(1.1).scroll(.0,-.60).rotate(-2.311).colorama().hue(0.2))
+.diff(shape(4,0.3,0).scale(1.7).scroll(-.19,.416).rotate(2.4).colorama().hue(0.3))
+.diff(shape(3,0.3,0).scale(1.2).scroll(.0,-.56).rotate(2.397).colorama().hue(0.6))
+.out()
+
+

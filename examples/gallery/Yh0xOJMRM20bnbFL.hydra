@@ -1,0 +1,18 @@
+
+ //@bread_man 
+osc(1,1,1)
+.modulateKaleid(noise(5,0.1), 6)
+.kaleid(42)
+.modulateScrollX(osc(5))
+.modulateScrollY(osc(2))
+.rotate(360)
+.modulate(noise(4))
+.kaleid(3)
+.modulate(osc(.1),4)
+.rotate(780)
+.modulate(shape(999))
+.modulateRepeat(4)
+.scale(1.5)
+.rotate(360)
+.out()
+speed=5

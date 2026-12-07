@@ -1,0 +1,20 @@
+input = document.createElement("input")
+input.type = "file"
+input.accept = "video/*"
+
+input.onchange = () => {
+  video = document.createElement("video")
+  video.src = URL.createObjectURL(input.files[0])
+  video.loop = true
+  video.muted = true
+
+  video.onloadeddata = () => {
+    video.play()
+    s0.init({ src: video })
+
+    src(s0)
+      .out(o0)
+  }
+}
+
+document.body.appendChild(input)

@@ -1,0 +1,26 @@
+const { sculptToHydraRenderer } = await import("https://unpkg.com/shader-park-core/dist/shader-park-core.esm.js")
+
+// Cargar tu logo (calavera/ouroboros) en la fuente s0
+s0.initImage("data:image/png;base64,...")  // tu imagen, incrustada
+
+// El toroide animado (igual que tu código original)
+sculptToHydraRenderer(() => {
+    rotateX(time / 5)
+    rotateZ(time / 3)
+    displace(sin(time), 1, 0)
+    mirrorN(3, 3)
+    torus(0.8, 0.38 + 0.1 * sin(time))
+})
+.out(o1)
+
+// Se combina el logo con la escultura animada
+src(s0)
+  .scale(1.15)
+  .modulate(o1, 0.35)               // el toroide distorsiona el logo orgánicamente
+  .mask(o1.luma(0.25, 0.6))         // el logo solo se ve donde el toroide es brillante
+  .layer(o1.mult(src(s0).saturate(0)).luma(0.15).invert())  // capa de contorno
+  .out(o0)
+
+render(o0)
+
+

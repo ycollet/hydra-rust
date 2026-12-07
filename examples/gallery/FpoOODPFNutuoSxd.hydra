@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Black Raven
+// CC-By Pablo Ramirez
+// @By MonoCanal~
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+osc(12, 0.05, 5).kaleid(3).rotate(3).repeat(10).kaleid(15).modulate(osc(20).kaleid(100)).modulate(shape(3).modulate(shape(5)))
+  
+  hydraText.font = "sans-serif"
+hydraText.lineWidth = "9%"
+str = " Black Raven !"
+noise(1,.2)
+	.blend(src(o0).scale(1.02).colorama(.11))
+	.diff(strokeText(str).modulateScale(noise(1,1), .4))
+.scale(() => 0.3 + a.fft[0] * 2)
+
+  .out()
+
+
+

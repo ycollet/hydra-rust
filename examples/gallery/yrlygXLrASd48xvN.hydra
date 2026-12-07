@@ -1,0 +1,24 @@
+//// by Andrei Slach
+
+// twitter: @HypnagogiaTV 
+
+// instagram: @hypnagogic_states
+
+a.setScale (15)
+a.setBins (3)
+
+a.settings[0].cutoff = 2
+a.settings[1].cutoff = 3
+a.settings[2].cutoff = 4
+
+
+osc(15,0.1,0.9)
+	.rotate(()=> a.fft[2]*10*0.5)	
+	.luma(()=> a.fft[0]*0.2*0.5)
+    .modulate(o0, () => a.fft[1]*1*0.8)
+	.scale(1.05)
+  	.out(o0)
+
+
+
+

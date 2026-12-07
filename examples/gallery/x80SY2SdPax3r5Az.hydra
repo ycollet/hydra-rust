@@ -1,0 +1,26 @@
+// 'stie event horizon
+// @tsc67 2021-05-02
+
+shape(36)
+  .color(
+    [0.42356, 0.8].ease("sin"),
+    [-0.453789, 2].ease("easeInQuart"),
+    0.8
+  )
+  .scale(
+    () => Math.min(Math.sin(time / 2), 0.3),
+    1,
+    window.innerWidth / window.innerHeight
+  )
+  .scrollX(() =>
+    Math.min(Math.sin(time / 3), 0.3)
+  )
+  .scrollY(() =>
+    Math.min(Math.sin(time / 3) / 2, 0.3)
+  )
+  .diff(
+    src(o0).modulateScale(
+      noise(10).modulatePixelate(osc(10), 4, 0.1)
+    )
+  )
+  .out();

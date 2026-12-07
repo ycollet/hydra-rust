@@ -1,0 +1,12 @@
+
+
+osc(5.833, 0.026, 0.421)
+	.kaleid()
+	.mult(osc(4.667, 0.001, 0.926)
+		.rotate(0.688))
+	.blend(o0, 0.94)
+	.modulateScale(osc(1.066, 0.634), -0.007)
+	.scale(1.456, () => 0.108 + 0.126 * Math.sin(0.092 * time))
+	.out(o0);
+
+

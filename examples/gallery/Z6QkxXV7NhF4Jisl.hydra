@@ -1,0 +1,11 @@
+ // @nervousdata
+
+o = () => osc(4,0.01,1).colorama(0.001).hue(0.1).rotate(() => Math.sin(time*4)*0.1)
+o().layer(src(o0).mask(shape(2,0.6,0).repeat(2)
+  		.modulateScrollY(osc(10,0.01,0).pixelate(4,8),1)))
+   .modulateScale(osc(8,1,0),-0.01)
+   .modulate(osc(8,0.1,0),0.0005)
+.mult(o().scrollX(0.01,0).saturate(0.1),0.02)
+.modulate(src(o0).saturate(0.1).scrollY(0.001,0),0.005)
+.saturate(1.05)
+.out(o0);

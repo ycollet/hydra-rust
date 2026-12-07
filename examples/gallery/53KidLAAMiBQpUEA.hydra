@@ -1,0 +1,42 @@
+s0.initImage("https://i.ibb.co/hJNg40Mq/Pngpng-ures.png")
+
+a.show()
+a.setBins(8)
+a.setSmooth(0.18)
+a.setCutoff(0.08)
+
+move = () => Math.max(0, a.fft[0] - 0.18) * 4
+hit = () => Math.max(0, a.fft[2] - 0.12) * 5
+
+src(s0)
+  .scale(() => 0.82 + move() * 0.18)
+  .rotate(() => Math.sin(time * 8) * move() * 0.025)
+
+  .modulate(
+    noise(() => 6 + hit() * 40, 0.25),
+    () => move() * 0.12
+  )
+
+  .scrollX(() => Math.sin(time * 30) * hit() * 0.01)
+  .scrollY(() => Math.cos(time * 25) * hit() * 0.01)
+
+  .contrast(() => 1.35 + hit() * 1.2)
+  .saturate(() => 1.0 + hit() * 1.5)
+
+  .blend(
+    src(s0)
+      .scale(0.84)
+      .scrollX(() => hit() * 0.025)
+      .color(1, 0, 0),
+    () => hit() * 0.22
+  )
+
+  .blend(
+    src(s0)
+      .scale(0.80)
+      .scrollX(() => -hit() * 0.025)
+      .color(0, 0.35, 1),
+    () => hit() * 0.22
+  )
+
+  .out()

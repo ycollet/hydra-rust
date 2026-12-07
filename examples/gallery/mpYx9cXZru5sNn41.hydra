@@ -1,0 +1,96 @@
+a.setBins(4)
+a.setCutoff(4)
+a.show()
+
+setResolution(1080,1080)
+
+solid(.992, .729, .078)
+	//yolk
+	//.layer(osc().luma())
+	.mask(shape(100, .5, .02)
+		.scale(xMult = 1.5, yMult = 0.5)
+		.scale(0.4))
+	.modulate(noise(.0001))
+	.blend(src(o0).layer(src(o0)
+		.scrollX(.9).scale(.9)),
+          () => mouse.x / width)
+	.out(o0)
+
+solid(.956, .921, .847)
+	//whites
+	//.modulatePixelate(src(o1).scale(.2))
+	.mask(shape(100, .5)
+		.scale(xMult = 1.5, yMult = 0.5)
+		.scale(1))
+	.modulate(noise(2))
+	//.modulate(src(o1).scale(0.9))
+	.modulate(src(o1)
+		.scale(.9),
+          () => -mouse.x / width)
+
+	.out(o1)
+
+solid(1, .1, .1)
+	//bacon
+	.mask(shape(4)
+		.scale(yMult = 1, xMult = .15))
+	.layer(solid(1, 1, 1)
+		.mask(shape(4)
+			.scale(yMult = 1, xMult = .1)))
+	.layer(solid(1, .1, .1)
+		.mask(shape(4)
+			.scale(yMult = 1, xMult = .07)))
+	.modulate(osc(200, .02)
+		.rotate(1)
+		.modulate(osc(.9, .001)
+			.rotate(.03), .9), .002)
+	.modulate(noise(), .003)
+	.scale(.7)
+	.layer(solid(1, .1, .1)
+		//bacon2
+		.mask(shape(4)
+			.scale(yMult = 1, xMult = .15))
+		.layer(solid(1, 1, 1)
+			.mask(shape(4)
+				.scale(yMult = 1, xMult = .1)))
+		.layer(solid(1, .1, .1)
+			.mask(shape(4)
+				.scale(yMult = 1, xMult = .07)))
+		.modulate(osc(200, .02)
+			.rotate(1)
+			.modulate(osc(.9, .001)
+				.rotate(.03), .9), .002)
+		.modulate(noise(), .003)
+		.scale(.8)
+		.scrollX(.02)
+		.rotate(.3))
+	.scale(3)
+	.scrollX(.3)
+	.modulate(osc()
+		.scrollX(.1).scale(.9),
+          () => -mouse.x / width *0.1)
+	//.rotate(.002,.7)
+	.out(o2)
+
+
+osc(.956, .221, .847)
+	.mult(noise(() => Math.sin(time / 10) * 50), .02)
+	.layer(src(o2) //bacon
+		.repeat(4, 3))
+	.layer(src(o1) //whites
+		.repeat(4, 3))
+	.layer(src(o0) //yolk
+		.repeat(4, 3))
+	.rotate(.1, .1)
+	.modulate(osc(5))
+	.blend(src(o3)
+		.scale(.98), () => a.fft[2] * 0.5 + 0.2)
+	.blend(src(o3)
+		.scrollX(.02), () => a.fft[3] * 0.5)
+	.modulate(noise(2), () => a.fft[0] * 0.09)
+	.colorama()
+	//.modulate(noise(20).mask(shape(4).scale(xMult = .7, yMult = 10).modulate(noise(3).scrollY(0.5,3),.002)),.02)
+	.add(osc(8000,0,1),-.1)
+	.out(o3)
+
+render(o3)

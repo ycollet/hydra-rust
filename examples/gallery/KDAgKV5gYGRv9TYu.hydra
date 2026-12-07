@@ -1,0 +1,21 @@
+s0.initVideo("https://media.giphy.com/media/kdWwrlvdEYf2smHdNJ/giphy.mp4")
+src(s0).out(o0)
+
+render()
+
+osc(80 ,0.1, 0)
+.rotate( () => time%90)
+.modulate(noise(3),()=>a.fft[0])
+ .out(o1)
+
+src(s0)
+  .modulate(o1)
+.out(o2)
+
+src(o1)
+.modulate(s0)
+.out(o3)
+
+render(o3)
+
+a.show()

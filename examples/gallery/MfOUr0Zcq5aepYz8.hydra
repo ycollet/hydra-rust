@@ -1,0 +1,8 @@
+gradient(5, 0.3)
+  .add(noise(10, 10))
+  .color(0, 0, 1)
+  .add(noise(5, 3))
+  .add(osc(2, 25, 0.9))
+.repeat(4)
+.gif("https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExeG93bTVnd3JyYnFnNzJ0eHpzN3kxYnR3bGR2ZHR2azM4dnVqcW9kcCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/kyLYXonQYYfwYDIeZl/giphy.gif")
+  .out()

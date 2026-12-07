@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+
+s0.initCam (0)
+
+
+src(s0).colorama(0.8).color(4,0,7)
+out(o0)
+

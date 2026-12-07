@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+bpm = 30
+s0.initImage("https://i.ibb.co/0y31XVc/325484919-2691490047648822-6566057753429587330-n.jpg")
+src(s0).scale(.3).rotate(1,.1)
+.blend(osc(2,1,10),.5)
+.modulate(osc(),.01)
+  
+  
+  .out()
+

@@ -1,0 +1,12 @@
+//simple Kaleidoscope camera with effects
+//made by paul aka cowTools
+s0.initCam();
+
+
+
+src(s0).posterize( [10, 50, 150, 300] , 0.5 ).rotate(0,0.23).pixelate(1500,100).kaleid([5,4,3,2],3).saturate(20).out()
+
+
+
+
+

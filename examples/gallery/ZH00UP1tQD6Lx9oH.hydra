@@ -1,0 +1,10 @@
+// FO NO Ri
+
+a.show()
+
+speed=0.3
+osc(20,0.3,0.8)
+.scale(5,0.5,()=> a.fft[2]*2)
+  .diff(src(o0)
+        .rotate(8,0.2),0.5)
+  .out(o0)

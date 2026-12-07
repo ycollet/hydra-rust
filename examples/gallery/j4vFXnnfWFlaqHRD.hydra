@@ -1,0 +1,22 @@
+// Rave ansiosa 
+// Eme
+
+var vivac = shape([3, 7].smooth()).modulate(
+  voronoi().modulate(osc())
+);
+
+shape([3, 7].smooth())
+  .modulate(voronoi().modulate(osc()))
+  .add(vivac)
+  .modulateRotate(vivac)
+  .mult(vivac)
+  .modulateRepeat(vivac)
+  .add(vivac.color(0.2, 0.2, 0.5))
+  .rotate([-1, 1].smooth())
+  .modulate(osc(1, 10))
+  .diff(
+    vivac
+      .scrollX([-0.1, 0.5, -1].fast(20))
+      .scale([1, 1.5].fast(4))
+  )
+  .out();

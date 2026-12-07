@@ -1,0 +1,25 @@
+s0.initVideo("https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExc2RyMW9kdG5uY3FkZmZ4MzF3eTU2N2NjaTBvdXp1c2cxNHdxY3Y1ZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/yWyYvxNaKXbzLznPVV/giphy.mp4")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-text.js")
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+hydraText.lineWidth = "0%"
+hydraText.textSize = "5%"
+str = "     . ݁₊ ⊹ . ݁ ⟡ ݁ . ⊹ ₊ ݁.     "
+str1 = "       ₊ ݁. ⊹ . ݁ ⟡ ݁ . ⊹      "
+str2 = "           . ⟡ ݁ . ⊹       "
+str3 = "        ⊹ . ݁ ⟡ ݁ . ⊹ ⟡ ݁        "
+
+
+
+
+src(s0)
+   .modulateScrollX(osc(10),0.5,0).color(0.8, 0.8, 1.5)
+   .mult(solid(1.5, 0.9, 1.4)).brightness(0)
+   .mult(noise(3).pixelate([4, 10, 20, 100, 0, 3, 10, 5, 20, 90].smooth()), 0.5) //() => Math.random(time%100)+10
+   .layer(text(str).scale(() =>Math.sin(time)*0.5).scrollX(() =>Math.sin(time)*9).modulate(noise(()=>Math.sin(time)*5), 0.01).color(1, 1, 1))
+   .layer(text(str).scale(() =>Math.sin(time)*0.5).scrollY(0.6).scrollX(() =>Math.sin(time)*-10).modulate(noise(()=>Math.sin(time)*5), 0.01).color(1, 1, 1))
+   .layer(text(str).scale(() =>Math.sin(time)*0.5).scrollY(-0.6).scrollX(() =>Math.sin(time)*-10).modulate(noise(()=>Math.sin(time)*5), 0.01).color(1, 1, 1))
+
+
+.out()
+

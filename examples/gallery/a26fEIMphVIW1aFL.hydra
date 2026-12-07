@@ -1,0 +1,21 @@
+s0.initImage("https://i.ibb.co/gbFXmdrn/andreslandero.png")
+
+src(s0)
+  .saturate(0)
+  .contrast(1)
+  //.contrast(() => Math.random() * 1.5)
+  .modulate(
+    src(s0)
+      .scale(() => 1.02 + Math.sin(time)*0.01)
+      .modulate(noise(5,0.2),0.2),
+    0.1
+  )
+  .blend(
+    src(o0)
+      .scale(1.02)
+      .scrollX(() => (Math.random()-0.5)*0.003),
+    0.85
+  )
+  .out(o0)
+
+render(o0)

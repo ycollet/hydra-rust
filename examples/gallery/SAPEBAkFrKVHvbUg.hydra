@@ -1,0 +1,2 @@
+osc(36).color(() => mouse.x * 0.62 , 0.9, 1).
+out() //si muevo el puntero del mouse en el eje x, el color azul va a aumentar.

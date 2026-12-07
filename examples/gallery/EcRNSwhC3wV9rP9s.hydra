@@ -1,0 +1,19 @@
+
+
+
+
+
+
+
+osc(7, 0.3, 0.2)
+  .color(0.2, 0.6,.80)
+  .rotate(0, 0)
+  .pixelate(20, 10)
+  .mult(osc(40, 0.03).thresh(0.4).rotate(0, -0.02))
+  .modulateRotate(osc(20, 0).thresh(0.01, 0.9), () => 0.1 + mouse.x * 0.002)
+  .modulate(noise())
+  .out()
+
+
+
+//LF

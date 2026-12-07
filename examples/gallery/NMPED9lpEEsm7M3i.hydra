@@ -1,0 +1,15 @@
+// Poema Transhumano
+
+src(o2).modulate(o2).color(3,3.33,4)
+.out(o1)
+
+
+
+s0.initCam()
+ src(s0)
+   .layer(src(s0).mask(shape(3, 0.9, 0.03)).scrollX(0, 0.05))
+  .blend(o2, [0, 1].smooth().fast(0.5).ease('easeInOutCubic'))
+   .out(o2)
+
+ 
+render(o1)

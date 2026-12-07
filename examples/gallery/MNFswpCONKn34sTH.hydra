@@ -1,0 +1,30 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// Completa el código como se ve en la imagen del reto
+// Encapsula visualizaciones y usa buffers o0 - o3
+
+visual_1 = () =>
+  osc(20, 0.5, 0.2)
+    .diff(voronoi(100, 0.3, 1.5))
+
+visual_2 = () =>
+  noise(100, 10)
+    .mult(gradient(3)) // cambié [1,3,5] por 3
+
+visual_3 = () =>
+  shape(5)
+    .mask(osc(150, 1.5, 1.5))
+
+visual_4 = () =>
+  noise(200, 100)
+    .layer(osc(20, 1.5, 1.5))
+
+// Asigna cada visual a un buffer diferente
+visual_1().out(o0)
+visual_2().out(o1)
+visual_3().out(o2)
+visual_4().out(o3)
+
+// Muestra todos los buffers a la vez
+render()

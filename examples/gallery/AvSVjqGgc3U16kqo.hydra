@@ -1,0 +1,2 @@
+//@htud127
+noise().add(src(o0).scale(.9)).sub(osc(1,2,300)).modulatePixelate(gradient(1).colorama()).out()

@@ -1,0 +1,13 @@
+osc(64, 0.005, 0).thresh(.5,0)
+.add(
+	osc(64,.006,0).thresh(.5,0)
+	.rotate( ()=>Math.sin(time/100)*10).color(.8,.1,.1)
+,1)
+.diff( shape(3,.8,0).repeat(4)
+	.scrollY( ()=>Math.tan(time/100) )
+	.color(.1,.1,.8)
+      ,1 )
+.modulateScale(osc(32,.002,2).thresh(.3,0)
+               ,.9)
+.scale(5)
+.out()

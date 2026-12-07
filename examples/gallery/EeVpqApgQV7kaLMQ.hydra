@@ -1,0 +1,3 @@
+shape(3.586)
+	.scroll(() => -mouse.x / width, () => -mouse.y / height)
+	.out(o0);

@@ -1,0 +1,12 @@
+bpm = 70
+noise(50)
+ .invert([0,1].smooth())
+ .posterize([1, 5, 15, 30])
+ .modulateScale(osc([2.5,2],-1,0).kaleid(10).scale(1),15,0)
+ .rotate( () => time%360 )
+ .modulateRotate(osc(1,0.5,0).kaleid(50).scale(0.5),15,0)
+  .mult(osc(50,-0.1,8).kaleid(9))
+ .kaleid(()=>2+Math.sin(time)*1)
+ .saturate(0)
+ .contrast(10)
+ .out()

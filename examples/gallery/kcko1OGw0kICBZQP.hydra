@@ -1,0 +1,21 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+shape(1, () =>  0.3 * Math.sin(0.2*time), 0.05)
+	.color(0, 0.5, () => (a.fft[0] + a.fft[1]) / 2 * 10)
+	.add(shape(100, 0.1, 0.01)
+		.scale(() => 1 + a.fft[0])
+		.repeatY([1, 2, 3], ({
+			time
+		}) => Math.sin(time)))
+	.out(o0);
+noise(20)
+	.out(o1);
+src(o0)
+	.modulate(o1, 0.038)
+	.color([(1, 0.353, 1), (0, 0.221, 0), (0.338, 0.5, 0.1)].fast(1))
+	.colorama([0.001, 0.01, 0.05, 1.0].fast(1))
+	.out(o2);
+src(o2).out(o3)
+
+a.setBins(8);
+a.show();
+render();

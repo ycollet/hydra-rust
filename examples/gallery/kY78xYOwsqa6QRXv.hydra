@@ -1,0 +1,14 @@
+shape(2, 0.01)
+  .repeat(4, 4)
+  .luma(0.1)
+  .layer(o0)
+  .luma(0.1)
+  .scrollY(0.01, 0.01)
+  .rotate(0.1)
+  .scale(1.1)
+  .brightness(-0.04)
+  .add(o0, 0.01)
+  .modulate(noise(1, 0.1), 0.5)
+  .kaleid(2)
+  .out();
+render(o0);

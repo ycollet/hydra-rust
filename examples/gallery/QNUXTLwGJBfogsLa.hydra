@@ -1,0 +1,25 @@
+
+ 
+ // "rainbiw immolation"
+// IG: @blastpastmusic
+xS=0.25
+yS=0.3
+blendAmt=0.15
+addAmt=0.4
+scale1=()=>Math.sin(time*0.03)*0.01+1.7
+
+shape(42,0.5,0)
+.scale(scale1)
+.scroll(()=>Math.sin((Math.PI/2)+time*xS)*Math.sin(time*0.02)*0.4,()=>Math.tan(time*yS)*Math.sin(time*0.013)*0.4,0,0)
+.color(0.2,0.3,0.4)
+.kaleid(3)
+.kaleid(2)
+.repeat(2,4)
+.scrollY(0,0)
+.sub(osc(32,[-0.06,-0.3,-.5].fast(.2),.7).scale(1.01).modulate(voronoi(88,1.8),0.05),0.7)
+.blend(o0,blendAmt)
+.blend(o0,blendAmt)
+.blend(o0,blendAmt)
+.add(src(o0).scale(1.001),addAmt)
+.add(src(o0).rotate(180).diff(osc(11,0.04,.8)).scale(.99),addAmt)
+.out(o0)

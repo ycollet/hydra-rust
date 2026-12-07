@@ -1,0 +1,9 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+bpm = 50
+
+shape(5, () => 0.2+Math.sin(time)/10, () => Math.cos(time)/5)
+  .rotate(() => time)
+  .out(o0)
+

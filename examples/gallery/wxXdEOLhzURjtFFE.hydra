@@ -1,0 +1,16 @@
+
+ 
+ s0.initCam(0)
+src(s0).saturate(1012
+                 
+                 
+                 
+                 
+                 
+                 
+                ).out(o0)
+
+
+
+
+render(o0)

@@ -1,0 +1,60 @@
+
+speed =0.1
+shape(4)
+//IG ZOEN_CALEGA
+//ENZZO CALLEGARI
+//.modulate(shape(() => a.fft[3]+1))
+
+.repeat(20,10,5)
+//.modulate(o0)
+
+
+.color(1,0,0)
+
+.modulateScale(o0)
+.hue(() => Math.sin(time))
+.modulateScale(o0,1,1)
+//.blend(o1)
+//.color(0,0,0)
+//.blend(o3)
+//.color(0,1,0)
+.blend(o0)
+//.luma(0.5,0.1)
+.invert(1)
+
+
+
+.modulate(osc(20,0.2,0.1)
+              
+.scale(({time})=>Math.sin(time*1)*0.02+4)
+.modulate(noise(0.2,0.3)),0.5)
+
+
+
+
+.mask(
+  shape(1)
+  .repeat(3,3,3)
+  
+  //.modulatePixelate(noise(10,0.5),1)
+  .modulate(noise(1,1,2)
+           .blend(o1)  
+              .scale(({time})=>Math.sin(time*0.5)*0.1+0.7)
+              .modulate(noise(0.2,)),
+              0.5)
+
+ // .brightness( () => Math.sin(time*0.1)*0.1)
+//.color(1,1,1)
+ 
+ .saturate(00)
+  .contrast(2)
+  .add(noise(1,2,50))
+
+)
+
+
+
+//.modulateRotate(o1)
+.rotate(({time}) => time%360*0.1)
+.out(o0)
+

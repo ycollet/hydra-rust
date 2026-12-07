@@ -1,0 +1,11 @@
+
+shape(5.944, 0.324, 0.002)
+  .repeatY(2.0, 5.0)
+  .repeatX(10.0, 0.4)
+  .add(osc(72.012, 0, 15.769))
+  .add(noise(10, 0.1))
+  .add(voronoi(5,0.3,0.3))
+  .modulateScale(osc(10), 5.0, 0.5)
+  .out(o0);
+
+

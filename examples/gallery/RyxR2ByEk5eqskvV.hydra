@@ -1,0 +1,60 @@
+// Receive divination numbers from Processing
+osc = new OSC({ port: 57120 })
+
+let force = 0
+let angle = 0
+let volatility = 0
+
+osc.on('/ghost', (data) => {
+  force = data[0]
+  angle = data[1]
+  volatility = data[2]
+})
+
+// WISHFUL HEAD — glowing orb of desire
+head =
+  shape(99, 0.18)
+    .color(1, 0.8 + volatility * 0.2, 1 - volatility)
+    .rotate(angle * 0.02)
+    .modulate(noise(force * 0.01), volatility * 0.4)
+    .scale(0.6 + volatility * 0.3)
+
+// WISHFUL TORSO — vertical column of hope
+torso =
+  shape(4, 0.45)
+    .scale(1, 2)
+    .color(0.7 + volatility * 0.3, 0.5, 1)
+    .rotate(angle * 0.01)
+    .modulate(noise(force * 0.02), volatility * 0.5)
+    .scale(1 + volatility * 0.2)
+
+// WISHFUL ARMS — reaching toward possibility
+arms =
+  shape(3, 0.3)
+    .scale(2.2, 0.3)
+    .color(1 - volatility, 0.6, 1)
+    .rotate(angle * 0.03)
+    .modulate(noise(force * 0.03), volatility * 0.6)
+
+// WISHFUL TAIL — drifting future paths
+tail =
+  shape(4, 0.5)
+    .scale(0.8, 2.5)
+    .color(0.5, 0.8, 1 - volatility)
+    .rotate(angle * 0.015)
+    .modulate(noise(force * 0.02), volatility * 0.7)
+    .scale(1 + volatility * 0.4)
+
+// Combine into a spirit‑form
+spirit =
+  head
+    .blend(torso, 0.6)
+    .blend(arms, 0.5)
+    .blend(tail, 0.7)
+    .modulate(noise(force * 0.005), volatility * 0.3)
+
+// Halo of wishful light
+spirit
+  .blend(src(o0).scale(1.01), 0.25)
+  .out()
+

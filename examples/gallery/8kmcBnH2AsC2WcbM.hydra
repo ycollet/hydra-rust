@@ -1,0 +1,6 @@
+// by Rodrigo Velasco
+// UXRzone remix by AENEAE
+// https://yecto.github.io/
+
+osc(9999, 0, 3.9).color(1, 1, 1).rotate(0, 0).modulateRotate(o1, 0.07).out(o0)
+osc(33).rotate(2, 0.1).modulateRotate(o0, () => (a.fft[0]*1)).out(o1)

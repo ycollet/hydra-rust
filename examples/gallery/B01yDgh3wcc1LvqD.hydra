@@ -1,0 +1,17 @@
+s0.initCam() 
+src(s0).color (2,1).blend (shape (78, 0.09, 0.01).color (1,5,6).scroll(0,0.1).
+                                                       repeatX(1, 0).repeatX(2,0). repeatX(1,0).rotate( () => time%360 ).blend (shape (3, 0.3, 0.01).color (-8,1)).blend (shape (78, 0.09, 0.01).color (9,2,1).scroll(0,-0.15).
+                                                       repeatY(1, 0).repeatY(2,0). repeatY(1,0))).repeat(3,3).pixelate(320,460).blend (osc(10, 0, () => a.fft[2]*8))
+
+
+  
+  .out() 
+ 
+
+a.setSmooth(0) 
+a.setScale(10)    
+a.setCutoff(4)   
+
+
+
+render(o0)

@@ -1,0 +1,10 @@
+osc(25,0.25,1.25)
+  .rotate(0.5)
+  .pixelate(20,30)
+  .scrollX(0.15)
+  .kaleid(12)
+  .add(
+    shape(4,0.4,0.1))
+      .scale(0.6)
+      .color(0.2,0.8)
+  .out()

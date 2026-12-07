@@ -1,0 +1,22 @@
+//coloramed
+//by babycommando
+noise(18)
+  .colorama(112)
+  .posterize(2)
+  .kaleid(50)
+  .mask(
+    shape(25, 0.25).modulateScale(
+      noise(400.5, 0.5)
+    )
+  )
+  .mask(shape(400, 1, 2.125))
+  .modulateScale(osc(6, 0.125, 0.05).kaleid(50))
+  .mult(osc(20, 0.05, 2.4).kaleid(50), 0.25)
+  .scale(1.75, 0.65, 0.5)
+  .modulate(noise(0.5))
+  .saturate(6)
+  .posterize(4, 0.2)
+  .scale(1.5)
+.modulateScale(osc(20, 0).thresh(0.3, 0.6), () => 0.1 + mouse.y * 0.0002 + mouse.x * 0.01)
+.modulateRotate(osc(220, 0).thresh(0.3, 0.6), () => 0.1 + mouse.y * 0.0002 + mouse.x * 0.0001)
+  .out();

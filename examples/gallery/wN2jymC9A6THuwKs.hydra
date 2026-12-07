@@ -1,0 +1,24 @@
+(async() => {let tam = ({time})=> .1 + Math.abs(Math.sin(time*.5)) * .25
+
+shape(4,1, .5).scale(.01,100).rotate(()=>time*.4).scrollY( () => Math.sin(time) * .5)
+//.repeat(1,1).scrollX(()=>Math.sin(time))
+.add(osc(4, 0.5, .3), .05)
+  .diff(src(o0).scrollX(.001).scale(.99, 1.005)
+        .modulate(o0, .01)
+        .modulateScale(noise(1), .1)
+        .saturate(1.05)
+        .contrast(.99)
+        , 0.5)	
+    .add(src(o0).modulate(noise(), .4).invert(),.01)
+    .blend(o0 ,.1)
+    .layer(shape(3, tam).mask(shape(3, tam).scale(.96).invert()).rotate(()=>time*.3).luma())
+  .out()
+
+src(o0)
+  .blend(src(o1) , 0.6)
+  .diff(src(o1).thresh(.69).scrollY(-.001).modulate(o1,.1))
+  .out(o1)
+
+render(o1)
+
+fps=24})()

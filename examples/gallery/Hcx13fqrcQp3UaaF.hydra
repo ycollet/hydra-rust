@@ -1,0 +1,8 @@
+osc(40,15,999997).luma()
+	.diff(osc(40,15,99999999).rotate(Math.PI/2))
+	.modulateRotate(osc(10,554),99999)
+	.modulateScale(noise(1,99999))
+	.contrast(1.2)
+	.out()
+speed = 0
+//RITCHSE

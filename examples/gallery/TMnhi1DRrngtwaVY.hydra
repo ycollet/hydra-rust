@@ -1,0 +1,19 @@
+/* Corte lego
+   @lucasuait
+*/
+
+s0.initCam()
+osc(25, .05, ({time})=>Math.sin(time)*4).modulate(noise(5))
+.hue(() => (a.fft[0]*4))
+  .mask(
+    shape(100, 0.01, 1)
+      .invert(({ time }) => Math.sin(time) * 2)
+      .kaleid(2).kaleid(2).kaleid(2).kaleid(2).kaleid(2).kaleid(2)
+  )
+.mask(src(s0).pixelate(25,20))
+  .scale(
+    .25,
+    .5,
+    () => window.innerWidth / window.innerHeight
+  )
+  .out(o0);

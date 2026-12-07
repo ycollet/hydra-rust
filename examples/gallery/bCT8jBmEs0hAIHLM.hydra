@@ -1,0 +1,33 @@
+// Enhanced base oscillator with complex color dynamics and motion
+osc(40, 0.4, 0.3)
+  .color(Math.sin(time) * 0.5 + 0.5, 0.2, 0.8) // Dynamic color changes
+  .modulateRotate(osc(10, 0.2).rotate(0, 0.2), 0.1) // Enhanced rotation modulation
+  .out(o0)
+
+// Introduce a second oscillator with dynamic glitchiness and color shifts
+osc(20, 0.02, 0.8)
+  .colorama(0.4) // Dynamic color shifts for a psychedelic effect
+  .modulate(o0, [0.03, 0.3].fast(0.1)) // Fast-changing modulation for glitchy chaos
+  .out(o1)
+
+// Create a kaleidoscopic effect with dynamic color inversions
+osc(3, 0.1, 0.5)
+  .modulateKaleid(o1, 10) // Increased kaleidoscope complexity
+  .invert([0, 1].fast(0.7)) // Fast-switching inversion for dynamic color changes
+  .out(o2)
+
+// Complex blending of sources with feedback for an enmeshed, psychedelic experience
+src(o2)
+  .modulate(o1, 0.2)
+  .kaleid(10) // Intensify the kaleidoscopic effect
+  .modulateScale(o1, 0.05) // Subtle scale modulation for depth
+  .rotate(0, 0.1) // Slow rotation for continuous motion
+  .colorama(0.3) // Additional color shifting for depth
+  .out(o3)
+
+// Apply feedback for evolving, enmeshed visuals
+render(o3)
+feedback(0.3, 0.3)
+  .modulate(o3, 0.1)
+  .scale(1.01) // Slightly zoom to enhance the feedback loop
+  .out(o0)

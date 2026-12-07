@@ -1,0 +1,7 @@
+s0.initVideo('https://upload.wikimedia.org/wikipedia/commons/transcoded/8/87/30th_Armored_Brigade_Combat_Team_%2849492891457%29.webm/30th_Armored_Brigade_Combat_Team_%2849492891457%29.webm.720p.vp9.webm')
+s1.initScreen()
+v0 = ()=> Math.sin(time/10)
+v1 = ()=> Math.cos(time/10)
+v2 = ()=> Math.sin(time/12)*.8
+
+src(o0).diff(src(s0), .05).modulate(src(s1).mask(osc(2)).color(v0, v1, v2).modulate(src(s1).mask(noise()), -.03) , .01).thresh().luma(.01).out(o0)

@@ -1,0 +1,7 @@
+
+ 
+ // crazy mandorla
+//dominic loretti
+
+      s0.initCam()
+      src(s0).modulate(osc(8,0.1,0.1), 0.1).modulateKaleid(osc(8,0.1,0.1), 18).colorama(0.02).contrast(2).out(o0)

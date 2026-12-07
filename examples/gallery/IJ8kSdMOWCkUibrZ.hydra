@@ -1,0 +1,18 @@
+//random trypophobia - changes everytime you load it!
+//by Ritchse
+//EDIT
+//instagram.com/ritchse
+ 
+solid(1,1,1)
+  	.diff(shape(4,.82,.09).repeat(16,8))
+	.kaleid(12)
+	.modulateRotate(osc(5).kaleid(64),.50)
+	.modulateScale(osc(10).kaleid(64).modulate(o0,.02),-.6)
+	.modulateScale(shape(32,.1,.5),-.2)
+	.add(
+  		src(o0).scale(0.96)
+  		.color(.9,.7,1.12)
+  		.brightness(.15)
+  		,.65)
+	.blend(src(o0).rotate(-.01))
+	.out()

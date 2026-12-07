@@ -1,0 +1,23 @@
+speed=.5
+a.setSmooth(0.9)
+osc(10,2,0.2)
+.modulateScale(osc(2,0.5),10,0.4)
+.kaleid([1,2,3,4,10].smooth().fast(2))
+ .modulateRepeatY(osc(30), 2.0, ({time}) => Math.sin(time) * 3)
+
+
+//.mult(shape(100,0.01,1).modulateScale(osc(4,-0.5,0).kaleid(50).scale(0.5),15,0),()=>a.fft[0]*2)
+//.invert()
+
+
+.repeat(10,1)
+.modulateScale(osc(4,-0.5,0).kaleid(4).scale(0.5),15,0)
+
+.contrast()
+//.modulate(noise(3))
+.out(o0)
+render(o0)
+a.hide()
+
+
+// выключи modulate(noise(3)) // включи mult()//

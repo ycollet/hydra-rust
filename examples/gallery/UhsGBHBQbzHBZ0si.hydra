@@ -1,0 +1,21 @@
+
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(23)
+voronoi(50)
+noise(10)
+shape(20)
+gradient(60)
+
+.color(2)
+//rotate()
+.colorama(32)
+.kaleid(3)
+.scrollX(2)
+.scrollY(1)
+
+ 
+ 
+ .out()

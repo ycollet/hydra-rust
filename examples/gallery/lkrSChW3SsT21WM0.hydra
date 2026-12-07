@@ -1,0 +1,8 @@
+//aguynamedvictorrt
+
+osc(62.216, 0, 0.7).out(o0)
+noise(3,0.5).out(o1)
+voronoi(10,1,2).out(o2)
+shape(0.2).out(o3)
+
+render()

@@ -1,0 +1,9 @@
+
+ osc(10, 0.1, 1.2)
+  .modulate(osc(5, -0.1, 0.5).rotate(0.5))
+  .rotate(0, 0.1)
+  .modulatePixelate(noise(3, 0.1), 100)
+  .kaleid(4)
+  .blend(o0, 0.4)
+  .out(o0)
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

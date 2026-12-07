@@ -1,0 +1,22 @@
+// dox by @hellocatfood
+
+shape(4)
+.scale([4,0.4].fast(0.25).smooth())
+.out(o1)
+
+shape(4,0.5)
+.repeat(5,5)
+.out(o3)
+
+osc(100,0,2)
+.mask(src(o1))
+.mask(src(o3)
+      .scrollX(0,0.4)
+      .scrollY(0,0.01)
+      )
+.diff(src(o0)
+      .pixelate([20,40,80].fast(0.2),[20,40,80].fast(0.2))
+      .saturate([1.2,1.6].fast(0.1))
+      .scale(1.04)
+     )
+.out(o0)

@@ -1,0 +1,8 @@
+s0.initCam()
+src(o0).modulate(osc(6,0,1.5).modulate(noise(Math.max(0,a.fft[1]-0.1)*10+3).sub(gradient())).brightness(-.5),()=>Math.max(0,a.fft[2]-0.2))
+  .hue(()=>Math.max(0,a.fft[1]-0.2)*0.1).layer(
+src(s0).invert().luma().color(1,1,0)
+  .add(src(s0).invert().luma().color(0,0,1).scrollX(()=>Math.max(0,a.fft[3]-0.2)*0.3))
+  .luma(0.3,0).saturate(10).scale(1,9/16)).out()
+
+// shape(2,()=>a.fft[0]).out()

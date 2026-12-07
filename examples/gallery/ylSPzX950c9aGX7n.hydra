@@ -1,0 +1,14 @@
+// Santiago Itzcoaltl
+
+solid().add(osc(3,0).color(-0.46,-0.92,-0.9),1)
+.add(shape(3).scale(1.2,1.5)
+.invert(0.1)).scrollY([21, 16, 9, 10, 18],1.971)
+.mult(shape(19).scale(3.3,3.5)
+.modulate(src(o0)).scale(0.5),1)
+.modulate(src(o0),0.01).mult(shape(20).scale(1.5).scrollX(-1,20.1))
+.add(o1).kaleid([1, 2, 2, 3, 4, 3, 4, 6, 6, 4, 5, 8, 9, 8, 5, 6, 10, 12, 12, 10, 6, 7, 12, 15, 16, 15, 12, 7, 8, 14, 18, 20, 20, 18, 14, 8, 9, 16, 21, 24, 25, 24, 21, 16, 9, 10, 18, 24, 28, 30, 30, 28, 24, 18, 10, 11, 20, 27, 32, 35, 36, 35, 32, 27, 20, 11, 12, 22, 30, 36, 40, 42, 42, 40, 36, 30, 22, 12]).rotate(()=>Math.sin(0.5*time)*3)
+.modulateScale(osc(()=>Math.sin(13.85*time)*200,0.01).modulate(noise(0.03)),0.5).modulate(o0,()=>Math.sin(0.05*time)*3).colorama(0.074)
+.repeat(0.7,2).scale(3.7,2.07).scrollY(0.5,5.3).modulateScale(osc(12),1).out(o1)
+
+
+

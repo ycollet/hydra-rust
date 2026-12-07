@@ -1,0 +1,7 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-arithmetics.js")
+
+osc(10,.1,2)
+	.mod(gradient().asin().cos())
+	.step(noise(7).unipolar().div(o0))
+	.blend(o0,.4)
+	.out()

@@ -1,0 +1,29 @@
+(async() => {
+    //goddamn it the kid found the magnet again
+//twitter.com/1SRVD
+
+
+osc(50,.05,.5)
+  	.modulate(noise(1.5,.2),.3)
+	.modulate(osc(10,.01).rotate(.75))
+	.modulate(o1,.005)
+	.diff(o0,.01)
+	.modulate(o0,.015)
+    .posterize(4,.5)
+	.out(o0)
+
+osc(75,.05,.5)
+	.blend(o1,.5)
+	.modulate(osc(10,.1,1),.05)
+	.modulate(o0,.015)
+	.rotate(1.57)
+	.out(o1)
+
+src(o0)
+	.add(o1,.25)
+	.blend(o1,.3)
+	.saturate(5)
+	.out(o2)
+
+render()
+})().catch(err=>log(err.message,"log-error"))

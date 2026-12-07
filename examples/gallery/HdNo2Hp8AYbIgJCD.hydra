@@ -1,0 +1,9 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-wrap.js")
+
+hydraWrap.setMirror()
+
+src(o0)
+	.layer(osc().rotate().mask(shape(4,1,0)))
+	.scale(.5)
+	.blend(noise(),.2)
+	.out()

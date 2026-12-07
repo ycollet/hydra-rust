@@ -1,0 +1,14 @@
+//GANas de joder
+//Claudix Vanesx
+
+s0.initVideo('https://media.giphy.com/media/haU4euucbfpvpyz3Wv/giphy.mp4')
+
+src(s0)
+.saturate(1.2)
+.luma(0.15)
+  .add((src(o0).scrollY(10).scrollX(10)),0.49)
+.colorama(0.30)
+.contrast(0.8)
+  .out(o0)
+
+// speed = 0.001

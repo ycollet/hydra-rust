@@ -1,0 +1,8 @@
+ osc(4,3,9)
+  .kaleid(2.4)
+  .mask(shape(4,2,4))
+  .scale(0.16)
+  .modulateRotate(shape(7,2,0.9))
+  .add(shape(8,0.,0).color(125,2,126,3))
+  .rotate(()=>time)
+  .out()

@@ -1,0 +1,14 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initCam()
+
+// (1)
+src(o0).layer(
+  src(s0).invert().luma().invert().color(0,0.9,0.2)
+).out()
+
+
+
+

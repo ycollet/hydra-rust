@@ -1,0 +1,2 @@
+a.show()
+shape(4,0.5).scale(2,0.01).repeat(10,10).modulate(osc(()=>a.fft[0]*33).rotate(11).modulate(noise(3))).add(o0,0.98).scrollX(0.001).out()

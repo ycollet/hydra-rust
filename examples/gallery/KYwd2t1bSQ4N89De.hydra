@@ -1,0 +1,2 @@
+s0.initCam()
+src(s0).pixelate(150,150).saturate(10).contrast(3).out()

@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+src(s0).invert(4).contrast(-3).blend(s1).scale(() => (a.fft[0]+1.3)).out()

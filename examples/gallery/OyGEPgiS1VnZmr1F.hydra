@@ -1,0 +1,16 @@
+
+
+//@ferdoropeza
+ 
+osc(5,0.1,100)
+.kaleid(5)
+.pixelate(10,10)
+.modulateScale(shape(4,0.9))
+.diff(shape(4,0.5).repeat(2,4).modulate(shape(4,0.4).modulateScrollY(osc(10),[1,-1].smooth(.25)).hue()))
+.scrollX(0.001,0.01)
+.modulate(o0,0.3)
+.invert(-1)
+.saturate(4.5)
+.scale([1,0.9,0.8,0.7,0.6,0.5,0.4].fit(0.5))
+.modulateRotate(shape(-4,0.7,0).repeat(2,2).modulate(osc(4)))
+.out()

@@ -1,0 +1,11 @@
+// Alexandre Rangel, 2021
+
+// base de pixels
+osc(222,-0.01/5).thresh( 0.95 ,0).color(0,1,0)
+.kaleid(100).pixelate(100).scrollY(0.02,0.1/7).scale(0.4)
+// linhas
+.diff( 
+	osc(222,-0.01/5).thresh( 0.95 ,0).color(1,0,0)
+	.kaleid(100).scrollY(0.02,0.1/7).scale(2)
+)
+.out()

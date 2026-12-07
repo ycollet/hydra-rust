@@ -1,0 +1,12 @@
+
+osc(0.655, 0.006, 0.718)
+	.color(0.989,1.2, 2.004)
+	.saturate(0.967)
+	.modulateRepeat(osc(3.981), 1, 2.128, 3.326, 2.565)
+	.modulateKaleid(osc(12, 0.049, 0.023), 0.545)
+	.luma(0.392)
+	.rotate(7, 0.036, 1.415)
+	.modulate(o0, () => mouse.y * 0)
+	.scale(.113)
+	.diff(o1)
+	.out(o0);

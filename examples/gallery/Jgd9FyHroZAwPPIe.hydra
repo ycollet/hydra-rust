@@ -1,0 +1,21 @@
+s0.initCam()
+
+s1.initScreen()
+
+
+src(s0)
+.invert()
+  .modulate(osc(5,0.1,80))
+.layer(src(s0).luma(0.3))
+.layer(src(s1)
+.modulateScale(
+  noise(0.5))
+       .scrollX([-0.3,0.3]
+                .smooth().fast(0.15))
+       .colorama()
+       .luma(0.2)
+       .modulate(src(o0, 0.2))
+       .modulate(src(s1), [0,1].smooth())
+      )
+.blend(src(o0), 0.9)
+  .out()

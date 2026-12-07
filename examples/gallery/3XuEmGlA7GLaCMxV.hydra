@@ -1,0 +1,50 @@
+def = [{
+	name: "pulse",
+	value: 1,
+	chance: 1
+}];
+var list = [0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1];
+var option = ['src', 'coord', 'color', 'modulateCoord'];
+setFunction({
+	name: def[0].name,
+	type: option[0],
+	inputs: [{
+			name: 'init',
+			type: 'float',
+			default: list[0]
+		},
+		{
+			name: 'middle',
+			type: 'float',
+			default: 0.5
+		},
+		{
+			name: 'term',
+			type: 'float',
+			default: 1
+		}
+	],
+	glsl: `
+      vec2 st = _st;
+      float r = sin(st.x+cos(init))+cos(st.y-sin(middle))-tan(term);
+      float g = acos(middle+asin(st.y))-asin(term-acos(st.x))+atan(init);
+      float b = pow(tan(term)*st.x,atan(init)*st.y)+middle;
+      r+=g*b;
+      g*=atan(sin(r),cos(b));
+      b-=pow(asin(g),acos(r));
+      return vec4(r,g,b,1.0);
+      `
+})
+src(o0)
+	.contrast("st.x/st.y")
+	.modulateRotate(src(o0)
+		.scale(1.01), 1.1)
+	.layer(
+		pulse([-1 / 100, 1 / 100].smooth()
+			.fast(1 / 4), [-1 / 4, 0].smooth()
+			.fast(1 / 2))
+		.colorama([0, 1].smooth())
+	)
+	.mask(shape(4, 0, 1)
+		.rotate("st.y/st.x"))
+	.out()

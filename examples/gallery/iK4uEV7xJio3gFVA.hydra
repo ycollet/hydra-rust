@@ -1,0 +1,25 @@
+(async() => {
+    
+
+
+//Ángel Jara
+
+p5 = new P5()
+p5.hide()
+s0.init({src:p5.canvas})
+solid()
+  .blend(s0)
+.modulate(osc(),0.03)
+.blend(
+osc(4,0.4,4).modulate(voronoi(20,3,2))
+  .luma()
+)
+  .out()
+elTexto = "el cuerpo de la tierra"
+  p5.textSize(120);
+p5.textAlign(p5.CENTER);
+p5.draw =()=>{
+p5.fill (255,0,0,0);
+  p5.text (elTexto, p5.width/2,p5.height/2);
+}
+})().catch(err=>log(err.message,"log-error"))

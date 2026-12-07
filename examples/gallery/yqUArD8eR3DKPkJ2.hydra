@@ -1,0 +1,6 @@
+s0.initCam()
+src(s0)
+.layer(noise(30,0.1,).mask(voronoi(5,1,0.3)))
+.brightness(-0.3)
+.modulate(o0,1)
+.out(o0)

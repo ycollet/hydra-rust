@@ -1,0 +1,36 @@
+//@ferdoropeza
+ 
+osc(30,0.03)
+.rotate()
+.modulateScale(osc(10,0.04))
+.scale(0.7)
+.color(-1,0,-1)
+.kaleid(2)
+.rotate(()=>time*0.1)
+.scale([5,7,3,6,2].smooth().fast(.25))
+.contrast(1)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.mask(shape(100,0.97).scale(1,0.6).layer(
+    shape(100, 0.85, 0.19)
+      .scale(1, 0.6)
+      .r()
+      .mult(
+        noise(0.5, 0.03)
+          .brightness(2.5)
+          .mult(
+            osc(
+              9,
+              0.09,
+              () => 0.2 * Math.sin(time * 3) + 0.5
+            ).color(-0.5, 0.4, 1)
+          )
+      )
+  ))
+.diff(shape(100,0.90,0.55).scale(1,0.6).invert().color(1,0,0))
+.mask(shape(100,2).scale(1,0.6).diff(src(s0)).invert(-0.5))
+ .out()
+
+
+s0.initImage('https://images.pexels.com/photos/1805402/pexels-photo-1805402.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940')

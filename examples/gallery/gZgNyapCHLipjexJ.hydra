@@ -1,0 +1,14 @@
+//corrupted screensaver
+//by Ritchse
+//instagram.com/ritchse
+ 
+voronoi(30,0.15)
+  	.modulateScale(osc(8).rotate(Math.sin(time)),.5)
+  	.thresh(.8)
+	.modulateRotate(osc(88),.4)
+	.thresh(.7)
+  	.diff(src(o0).scale(4.8))
+	.modulateScale(osc(2).modulateRotate(o0,.74))
+	.diff(src(o0).rotate([-.012,.01,-.002,0]).scrollY(0,[-1/1955555555559800,0].fast(10.7)))
+	.brightness([-.08,-.17].smooth().fast(9.9))
+	.out()

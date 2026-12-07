@@ -1,0 +1,30 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Zach Krall
+// http://zachkrall.online/
+
+
+voronoi(5,2,0.8).rotate(()=> time)
+  .scale(amount= ()=> Math.abs(Math.cos(time)))
+.color(0.8,0.1,0.2)
+.diff(
+  voronoi(5,3,0.8).rotate(()=> -time)
+  .scale(amount= ()=> Math.abs(Math.cos(time)))
+  .color(0.3, 0.5, 0.5)
+  )
+.mult(
+  shape([3,8].ease('easeInOutCubic'),0.6,0.01)
+  )
+.brightness(0.4)
+.sub(
+voronoi(6,3,0.9).rotate(()=> -time)
+  .scale(amount= ()=> Math.abs(Math.cos(time)))
+.color(0.1,0.7,0.2)
+.diff(
+  voronoi(6,4,0.9).rotate(()=> time)
+  .scale(amount= ()=> Math.abs(Math.cos(time)))
+  .color(0, 0.5, 0.5)
+  )
+)
+.pixelate(100,100)
+  .out(o0)
+

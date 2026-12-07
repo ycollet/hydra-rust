@@ -1,0 +1,30 @@
+// Pink flag (Base)
+// @domjancik
+
+// go wild
+
+const shapeoutline = (sides = 3, radius = 0.2, thickness = 0.03) => {
+  return shape(sides, radius).diff(shape(sides, radius - thickness));
+};
+
+const params_triangle = [3, 0.2, 0.03]
+const params_line = [1, -0.6]
+
+shapeoutline(...params_triangle)
+  .add
+	(
+    shapeoutline(...params_triangle)
+    .rotate(Math.PI)
+    )
+  .add
+	(
+    shape(...params_line),
+    )
+  .add
+    (
+    shape(...params_line)
+    .rotate(Math.PI)
+    )
+  .mult(solid(1,0,1))
+  .modulate(osc(6, 0.5).mult(solid(0.05,0.2)))
+.out();

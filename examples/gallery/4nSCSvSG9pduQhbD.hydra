@@ -1,0 +1,11 @@
+// recuerdo
+// por . .. . .. . .. .
+// https://www.instagram.com/puntopunto.puntopunto/
+
+voronoi(40,0.1,5.4).rotate(({Time})=> time % 160)
+.modulate(osc(10,0.7)).out(o0)
+
+src(o0).modulateScale(noise(5,1),3,2).scrollY(0.1,0.8)
+.rotate(({Time})=> time % 360).out(o1)
+
+render(o1)

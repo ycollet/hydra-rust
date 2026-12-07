@@ -1,0 +1,32 @@
+// e_e
+// e_e eerie_ear @sebzabs
+
+osc(2, 0.1, 0.8)
+//   .color(1.04,0, -1.1)
+//   .rotate(0.30, 0.1)
+	.posterize(10).thresh(0.002)
+  .pixelate(12, 19)
+  .modulate(noise(2.5), () => 1.5 * Math.sin(0.0008 * time))
+//   .modulate(gradient(2.5), () => 1.5 * Math.sin(0.0008 * time))
+  .posterize(2)
+	.blend(src(o0),0.25).colorama(0.3)
+	.mult(src(o0),0.35).color(0.4).scale(1.1,0.5)
+//   	.diff(src(o0).scale(0.7))
+	.saturate(2.2)
+	.rotate(0.2,0.01)
+	.mult(solid(1),0.4)
+.add(o0,[0.55,0.6,0.65,0.7].smooth(0.8))
+.diff(shape(4).scale(2.5))
+.diff(shape(4).scale(2))
+.diff(shape(4).scale(1.5))
+.diff(shape(4).scale(1))
+.diff(shape(4).scale(0.5))
+.diff(shape(4).scale(0.25))
+.rotate(0.01,0.002)
+	.mult(solid(),0.4)
+  .out(o0)
+
+
+// based on
+// by Olivia Jack
+// https://ojack.github.io

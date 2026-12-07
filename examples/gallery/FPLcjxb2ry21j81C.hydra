@@ -1,0 +1,23 @@
+(async() => {
+    
+ 
+gradient()
+  .color(1,0,-1)
+  .rotate(1,2)
+  .repeat()
+  .modulate((osc(10,0.2,2)))
+  .modulate((osc(10,0.2,2).rotate(1.76)))
+  .modulate(o1)
+  .pixelate(200,100)
+  .out(o0)
+
+noise(5,1).repeat().kaleid().out(o1)
+
+
+
+
+
+
+
+render()
+})().catch(err=>log(err.message,"log-error"))

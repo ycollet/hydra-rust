@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+noise(10, 0.1).modulate(osc(100, 100).modulateKaleid(osc(100, [10, 100].smooth().fast(10)))).modulateScale(noise(1, 100)).diff(o0).out(o0)
+solid(0.3, 0.4, 1).brightness(-0.25).add(noise(3, 0.1).color(0.3, 0.4, 1).contrast(0.3)).contrast(2).out(o1)
+shape(100, 0.1, 0).scale(1.8, 0.5).color(0.3, 0.8, 0.3).scroll(10, 10).scroll(0, 0, 0.4, ()=> Math.abs(Math.sin(time * 4)) / 400).scrollY(-0.15).modulateScale(o0).out(o2)
+src(o1).diff(o2).out(o3)
+render(o3)

@@ -1,0 +1,24 @@
+(async() => {
+    s0.initImage('https://i.imgur.com/nSdymYP.jpg')
+R=1
+
+src(s0)
+.modulateRotate(src(o0),2)
+.modulateScale(src(o0).repeat(4,10))
+.modulateScale(src(s0),.25)
+
+.blend(o0).blend(o0)
+
+.out()
+
+src(o0)
+.modulateRotate(noise(3,0),-.5)
+
+.add(noise(innerWidth,0).modulateRotate(noise(5,0)),.1)
+.out(o1)
+
+render(o1)
+
+
+setResolution(innerWidth*R,innerHeight*R)
+})().catch(err=>log(err.message,"log-error"))

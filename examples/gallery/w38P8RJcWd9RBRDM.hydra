@@ -1,0 +1,7 @@
+shape(8, 0.3, 0.8)
+  .modulateKaleid(shape(4), 8)
+  .repeat(4, 4)
+  .modulateKaleid(shape(8), [4,8])
+  .repeat(4, 4)
+  .modulateKaleid(shape(6), [8,4,2,1])
+  .out(o0);

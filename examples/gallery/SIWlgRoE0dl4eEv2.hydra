@@ -1,0 +1,2 @@
+//@HirotoshiUchida
+osc(6,1/8,300).luma().invert().sub(src(o0).rotate(()=>(time/10)).scale([.9,1.1].ease('easeInOutQuint').fast(1/10))).blend(o0,[0,1].smooth().fast(1/2)).add(o0,[0,1/2].ease('sin').fast(1/5)).out()

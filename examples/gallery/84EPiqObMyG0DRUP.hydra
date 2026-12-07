@@ -1,0 +1,27 @@
+// Create an oscillator-based visual
+osc(30, 0.1, 1.2)
+  .color(
+    ({time}) => Math.sin(time * 0.1) * 0.5 + 0.5,
+    ({time}) => Math.sin(time * 0.2) * 0.5 + 0.5,
+    ({time}) => Math.sin(time * 0.3) * 0.5 + 0.5
+  )
+  .rotate(({time}) => time * 0.1)
+  .kaleid(8)
+  .modulate(noise(3), 0.5)
+  .scale(({time}) => Math.sin(time) * 0.5 + 1)
+  .out(o0)
+noise(5, 0.2)
+  .colorama(({time}) => Math.sin(time * 0.5) * 0.5 + 0.5)
+  .pixelate(50, 50)
+  .scrollY(({time}) => Math.sin(time) * 0.2)
+  .scrollX(({time}) => Math.cos(time) * 0.2)
+  .rotate(({time}) => time * 0.2)
+  .out(o1)
+
+src(o0)
+  .layer(
+    src(o1).mask(shape(2, 0.3, 0.5).rotate(({time}) => time * 2))
+  )
+  .modulateRotate(osc(10, 0.1), 0.1)
+  .blend(src(o0).scale(0.8), 0.6)
+  .out()

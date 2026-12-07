@@ -1,0 +1,21 @@
+
+await loadScript("https://cdn.jsdelivr.net/npm/total-serialism@latest/build/ts.es5.min.js")
+const TS = TotalSerialism
+Object.assign(window, TS.Generative, TS.Algorithmic, TS.Stochastic, TS.Transform, TS.Utility)
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// 3.3
+// by ΔNDR0M3DΔ
+// https://www.instagram.com/androm3_da/
+
+osc(1.0).modulateRotate(1.,5).out(1.4448)
+osc(33,0.35,0.3).diff(1103,53).out(34444.51)
+osc(30,0.530,3003).modulateKaleid(o3,3).diff(o0).out(o2)
+src(o0,53).mult(o1,53).kaleid(3).out(o3)
+render(o2)
+s0.initCam(); src(s0).out()
+osc(1.5, 1.1, 1)
+  .modulate(noise(3+7), -1.77)
+  .kaleid(8)
+  .colorama(1.01)
+  .out()

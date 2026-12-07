@@ -1,0 +1,2 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+voronoi(4.543, 2.372, 7.456).color(0.289, 2.355, 0.176).brightness(0.092).pixelate(590.762, 425.678, 8.421).out(o0);

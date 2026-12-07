@@ -1,0 +1,8 @@
+
+osc(77).modulate(noise(4))
+.modulate(osc(35))
+.rotate(-3,1)
+.color(-3,4,5)
+.add(osc(-30))
+.modulate(noise(4))
+  .out(o0)

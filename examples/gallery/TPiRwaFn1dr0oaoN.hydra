@@ -1,0 +1,9 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+gradient()
+.diff(voronoi(10))
+.colorama()
+.diff(osc(10). rotate(10,0.5). kaleid())
+.out()

@@ -1,0 +1,17 @@
+// Stop all previous outputs
+hush();
+// Start camera as source s0
+s0.initCam();
+// Send camera feed to buffer o0
+src(s0)
+	.out(o0);
+// src(s0)
+// .saturate(0)  // Grayscale
+// .brightness(0.1)  // Slightly bright
+// .contrast(3)  // Increase contrast
+// .mask(
+// shape(99, 0.35)  //Shape mask
+// .scrollX(() => -mouse.x/wight - 0.7) // Mask moves with mouse
+// .scrollY(() => -mouse.y/height - 0.5) //Mask moves with mouse
+// )
+// .diff(src(o0).scroll(() => Matg.sin(time)*0.001, 0.001)) // Blend

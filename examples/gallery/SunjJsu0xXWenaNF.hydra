@@ -1,0 +1,18 @@
+osc(6, 1, 0.8)
+
+.color(0.0, 0.6,.6)
+
+.rotate(0.46, 0.9)
+
+.pixelate(3, 3)
+
+.mult(
+  osc(20, 0.5)
+  .thresh(0.09)
+)
+
+.modulateRotate(
+  osc(20, 0)
+  .thresh(0.03, 0.6), () => 0.1 + mouse.x * 0.02)
+  
+.out(o0)

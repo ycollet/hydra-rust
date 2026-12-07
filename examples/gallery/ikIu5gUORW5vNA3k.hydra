@@ -1,0 +1,11 @@
+
+ osc(40, .1, .8)
+.modulate(noise(3), .05)
+.luma(.01)
+.diff(src(o0).scale(2.01).colorama())
+.kaleid(2)
+.rotate()
+.kaleid(4)
+.blend(src(o0).scale(.95).repeat(3,3), .378)
+.blend(src(o0).colorama().scale([.99, 1.02].fast(.67)).hue(0.004).scrollX(()=> Math.sin(time*.3) *.01).rotate(.01), [0, 1, 1, .9, 1, 1, 1, 1, 1, .9, .8, .5].fast(1.13))
+.out()

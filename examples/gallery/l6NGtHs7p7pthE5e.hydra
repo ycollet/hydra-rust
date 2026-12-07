@@ -1,0 +1,22 @@
+s0.initImage("https://i.ibb.co/5cYr4fd/Eqen5-Gp-XAAAk8-XH-1.jpg")
+
+src(o1).modulate(
+  gradient().pixelate(2,2).brightness(-0.5).color(.8,1)
+  .mult(noise(8,.1).pixelate(2,2).brightness(1).posterize(4,1).brightness(-1))
+  ,-0.15)
+  .layer(
+  src(s0).contrast(1.25).scale(.3).mask(shape(4,0.3,1e-6))
+  .scale(1,.8)
+  .modulateScale(noise(8,.2).pixelate(8,8).brightness(1).posterize(3,1))
+  )
+  .layer(
+  src(s0).contrast(1.25).scale(.3).mask(shape(4,0.09,1e-6))
+  .scale(2,.8)
+  )
+  .out(o1)
+
+osc(50,0).thresh().kaleid(4).rotate(Math.PI/4)
+  .layer(src(o1).mask(shape(4,1,1e-6)).modulateScale(
+  gradient().g().color(1,0).add(solid(0,.3)),2,-0.3)
+        .scrollY(-.25))
+  .out()

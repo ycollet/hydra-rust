@@ -1,0 +1,6 @@
+osc(1,0,1.5).modulate(solid(1),5)
+  .modulateScale(
+  noise(5).modulatePixelate(
+    noise(3).pixelate(8,8).add(solid(1,1)).color(.5,.5).posterize(4,1),32,2)
+  .add(solid(1,1)).color(.5,.5).posterize(4,1),-1.25,1)
+.out(o0)

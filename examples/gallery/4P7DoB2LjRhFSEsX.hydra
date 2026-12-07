@@ -1,0 +1,11 @@
+
+src(o0).modulateHue(src(o0).scale(1.01), 5)
+.layer(
+noise()
+.colorama(1.2)
+.rotate(()=>time/10)
+.modulate(o0, [0, 0.06, 0.08, 0.06, 0, 0, 0].smooth())
+.mask(shape(4)
+      .modulateScale(noise(3).modulate(o0, 0.01), [1,4, 1, 1, 4, 4, 1].smooth().fast(0.8)))
+  )
+.out()

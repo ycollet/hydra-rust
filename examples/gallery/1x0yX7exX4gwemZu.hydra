@@ -1,0 +1,4 @@
+noise(0.285)
+	.color(-2, 1.68)
+	.colorama()
+	.out();

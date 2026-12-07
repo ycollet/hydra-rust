@@ -1,0 +1,10 @@
+
+await loadScript("https://cdn.jsdelivr.net/npm/hydra-superdirt@latest")
+
+await loadScript("https://cdn.jsdelivr.net/npm/hydra-superdirt@latest/index.js")
+
+rmsConnect()
+
+solid(() => rms(0)).out()
+
+

@@ -1,0 +1,7 @@
+
+s0.initCam()
+
+src(s0).modulate(voronoi(8)).sub(shape(8),3,0.5).invert().luma(0.5,0.1).out()
+
+
+

@@ -1,0 +1,8 @@
+osc(2.99,0.01,1)
+.diff(osc(2.9,0.1,1))
+.modulateRotate(o0,20)
+.colorama()
+.modulateHue(noise(3,0.2),900)
+.modulateScale(o0,0.9)
+
+.out()

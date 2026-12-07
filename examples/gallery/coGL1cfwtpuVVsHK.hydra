@@ -1,0 +1,21 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+shape(4,.7,0.5)
+
+  .scale("pow(st.x,2.0)")
+  .modulate(osc(40,Math.cos(time)/8))
+  .colorama(3)
+  .hue( hue = .6)
+  .color(2,.9,.6)
+
+  .scale(.8,1)
+  .repeat("st.x")
+  .add(src(o0).repeat("st.x*1.1"))
+
+  .modulateScrollX(src(o0),0.02)
+
+   //.blend(src(o0).repeatX("st.x*2.0").scale("st.x"),.1)	  
+   //.blend(o0)
+   
+   .kaleid(.6)
+
+  .out()

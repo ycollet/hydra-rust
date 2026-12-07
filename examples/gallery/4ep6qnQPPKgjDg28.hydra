@@ -1,0 +1,19 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initCam(1)
+
+a.show()
+
+a.setBins(4)
+
+src(s0).modulatescale(o0,0.7).out()
+
+osc(()=>a.fft[2]*20,0.5,()=>a.fft[0]*20)
+.colorama(-0.2)
+.out()
+
+noise(3,0.5).modelate(o0,()=>mouse.y*900).out()
+
+hush()

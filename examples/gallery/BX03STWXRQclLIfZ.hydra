@@ -1,0 +1,29 @@
+//Quecksilber
+//by Nebel
+
+osc(60,.1,3)
+.color(0,0,1)
+.modulateKaleid(noise(2
+                     ))
+
+.mask(
+shape(3)
+  .scale(.7)
+.rotate(0,[,,])//9,-.3,-9])//-.3,2])
+.modulate(osc(30))
+.modulate(osc(2))
+)
+//.modulateRotate(noise(340))
+
+//.modulateKaleid(osc(3)//.modulateRotate(osc())             )
+
+//
+.diff(src(o1).scale(.4)//[.7,.1,.4,.1])
+      // .modulateRotate(osc(12))
+      //.modulateScale(1,1,()=>mouse.y/9000)
+     )
+.out(o1)
+
+src(o1)
+.scale(1,1,1.5)
+.out(o0)

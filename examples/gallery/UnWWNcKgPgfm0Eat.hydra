@@ -1,0 +1,15 @@
+// You are a river
+// by Heather Kelley (moboid)
+// https://www.perfectplum.com/
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+
+s0.initCam()
+src(s0).out()
+
+src(s0)
+.mult(shape(2))
+.modulate(noise(10))
+.saturate( () => Math.sin(time) * 20 )
+
+.out(o0)

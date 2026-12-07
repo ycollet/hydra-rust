@@ -1,0 +1,10 @@
+// by Débora Falleiros Gonzales
+// https://www.gonzalesdebora.com/
+
+osc(4).add(noise(5, 1)).color(1, 5,7 , 10,7, 5).colorama(0.4, 2, 6).kaleid (6, 3, 8, 10, 20).rotate( ({time}) => time%360 ).saturate( ({time}) => Math.sin(time) * 10 ).out()
+
+
+
+
+
+

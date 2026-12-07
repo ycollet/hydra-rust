@@ -1,0 +1,4 @@
+osc(3,0,1.5).modulate(solid(17)).modulate(
+  shape(999,.5,.03).mult(osc(90).kaleid(999)).scrollX(-.01)
+  .sub(shape(999,.5,.03).mult(osc(90).kaleid(999)).scrollX(.01))
+  .sub(gradient()),1).out()

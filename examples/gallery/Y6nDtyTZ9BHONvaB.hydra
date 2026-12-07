@@ -1,0 +1,9 @@
+shape(4)
+	.repeatX([1,2].fast(0.125).ease())
+	.repeatX([1,2].fast(0.125).ease())
+.out(o1)
+
+src(o0).scroll(.003,.001)
+  .modulateScrollX(osc(1,0.0001,1),0.0001,0.01)
+  .layer(osc(2,0.1,2).mask(src(o1)))
+.out(o0)

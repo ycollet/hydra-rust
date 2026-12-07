@@ -1,0 +1,43 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+/////////////////////// carnaval 3
+//hush();
+
+  speed = 0.00025
+  setResolution(2000,2000)
+  //speed = 1
+  noise(8,0.1, 0.1)
+    .colorama(5.85).luma(0.05,0.01)
+    .modulate(
+      noise(3*Math.sinh(time/0.8))
+      .scale(()=>(Math.cos(time)*2) + 4)
+      .rotate(0.01,-0.25)
+    )
+    .kaleid(50.1/Math.sin(2/time))
+    .rotate(0.1,0.125)
+    //.scale(14*Math.cos(time))
+    .modulateRotate(noise(0.8, 0.01), 0.001, Math.cos(time/3))
+    .modulate(noise(0.6, 0.4), 0.01, Math.sin(Math.random() * (time -1 ) + 1))
+    .modulate(
+      noise(Math.sin(time/16), 0.3, 1.2)
+        .modulateRotate(
+          noise(Math.sin(time/26))
+          .scale(()=>(Math.cos(time)*2))
+          //.rotate(0.01,-0.25)
+        )
+        .modulateScale(osc(0.11, Math.sin(1/time)),0.05,0)
+        .modulateScale(osc(0.12, Math.acos(11/time)),0.06,0)
+      .scale(()=>(Math.tanh(time)*2) + 2)
+      .modulateRotate(noise(Math.tanh(time), 0.1), 10.1,-10.25),
+      5,
+      -0.5
+    )
+   // .brightness(1.41)
+    .saturate(() => Math.sin(time/0.4))
+    .scale(4.2)
+   // .scrollX(0.2, 0.4)
+   // .scrollY(0.4, 0.3)
+    .modulateScale(noise(900,-0.0005,0.4).scale(0.5),15,10)
+    .rotate(100.5, 100.4/Math.tanh(time/12))
+    .scale(8000*Math.sin(3/time))
+    .thresh(0.5,0.04)
+    .out();

@@ -1,0 +1,10 @@
+(async() => {
+    // Con "scale()" modificamos la escala o tamaño de la fuente. El primer valor la modifica horizontamente (más alto o bajo)
+// el segundo valor la modifica verticalmente (más ancho o angosto).
+shape(4).scale(0.5, 3).out(o0)
+shape(4).scale(-0.7).out(o1)
+shape(4).scale(1, 0.1).out(o2)
+shape(4).scale(0.1).out(o3) //si hay un solo valor, se modifican horizontal y verticalmente.
+render()
+// scale(tamañoHorizontal, tamañoVertical)
+})().catch(err=>log(err.message,"log-error"))

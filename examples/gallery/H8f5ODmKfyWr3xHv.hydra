@@ -1,0 +1,9 @@
+//jorgeGuevara
+//Triple force 002
+//insta/ @jorgeguevaralarrotta
+//twiter/ @J_Guevara_L
+
+s0.initCam()
+shape(3).diff(o0).rotate(9.4).out(o1)
+src(s0).blend(noise(3,.4).color(-1,1,0).saturate()).rotate(-9.4).out(o0)
+render(o1)

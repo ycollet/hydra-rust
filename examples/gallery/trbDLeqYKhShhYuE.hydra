@@ -1,0 +1,35 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//"Oscillating Fractal v2"
+//Cam Mansanarez
+//@noir_mak
+
+a.setScale(6)
+a.setSmooth(.95)
+a.setCutoff(6)
+
+s1.initVideo("https://files.catbox.moe/o667jg.mp4")
+src(s1)
+  .scale([1,3].smooth(2).fast(2)) // you can switch it on on refrain in the song and then deactivate
+  //.contrast(2)
+ // .saturate(0)
+ // .thresh(0.05, 0)
+ // .scrollX(() => time * 0.05)
+  //.scrollY(() => a.fft[0] * 0.3)
+.out(o1)
+
+// MAIN VISUAL
+gradient()
+  .hue(() => time * .01)
+  .colorama(() => 0.2 + 0.1 * Math.sin(time * 0.3))
+  .modulate(noise(15, 0.2)) // line without audio-reactivity - just flow-y feel
+  .diff(o1, 0.85)
+
+.contrast() // contrast to make viual a bit more intense in colors
+.brightness(()=> a.fft[3]*1.2) // brightness gets higher when 3rd frequency crosses the threshold
+
+  .out(o0)
+
+render(o0)
+
+
+

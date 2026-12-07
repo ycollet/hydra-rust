@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//khruangvision
+//chromaseer
+
+noise(7,.07)
+.saturate(.07)
+.diff(osc(2.7,.07,777).shift(()=>a.fft[0]*7,77,77,7).saturate(.57))
+.rotate(.7,.07)
+.kaleid(7)
+.repeatY(6)
+.modulatePixelate(osc(7,.07,.777),77,77)
+.out(o0)
+

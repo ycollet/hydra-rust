@@ -1,0 +1,8 @@
+(async() => {
+    // combinar fuentes
+osc().mask(shape()).out(o0)
+osc().add(shape()).out(o1)
+osc(1, 1).diff(shape()).out(o2)
+shape(10).rotate(0.1, 1).scrollX(1, 0.1).scrollY(1, 0.1).diff(osc(1, 1, 1)).out(o3)
+render()
+})().catch(err=>log(err.message,"log-error"))

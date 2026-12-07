@@ -1,0 +1,12 @@
+noise(400, 0.1, 7.441)
+	.rotate(0.337, -1, -2)
+	.mask(shape(4.207))
+	.colorama(0.9)
+	.modulateScale(o0)
+	.modulateScale(o0, 80)
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+
+	.out(o0);

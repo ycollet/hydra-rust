@@ -1,0 +1,12 @@
+s0.initImage("https://cdn.discordapp.com/attachments/846577902036189207/1514382418881286265/IMG_9199.jpg?ex=6a2b2a08&is=6a29d888&hm=3c1610d29f9d145f9f731a5b33d0433cc908aaf7b7993adb4f093cf1052351a4&")
+
+a.show()
+a.setBins(4)
+
+src(s0)
+  .scale(() => 1 + a.fft[0] * 0.2)
+  .rotate(() => time * 0.5)
+  .repeat(2,2)
+  .kaleid(2)
+  .modulate(noise(3,0.1), 0.1)
+  .out()

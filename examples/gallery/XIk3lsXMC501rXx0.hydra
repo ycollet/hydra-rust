@@ -1,0 +1,9 @@
+var k = 16
+var d = Math.PI/2/k
+a.setBins (8)
+speed = 7
+osc(10,0,()=>a.fft[3]*10).modulate(noise(3),()=>a.fft[1]).diff(src(o0).scrollX(0.01)
+ .color(-.1,1,2).mask(shape(6,0.4,.1)))
+  .saturate( () => Math.sin(time) * 10)
+.scale (1,1,16/9)
+.out

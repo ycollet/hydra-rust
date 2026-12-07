@@ -1,0 +1,20 @@
+osc(10, 0.2, 0.5)
+  .kaleid(20)
+  .rotate(({ time }) => time * 20 % 360)
+  .modulateScrollY(osc(5, 0.5, 0.1), 0.2)
+  .color(
+    ({ time }) => Math.sin(time * 0.1) * 0.5 + 0.5,
+    ({ time }) => Math.sin(time * 0.15 + 1) * 0.5 + 0.5,
+    ({ time }) => Math.sin(time * 0.2 + 2) * 0.5 + 0.5
+  )
+  .scale(1.5)
+  .mult(osc(5, 0.5, 0.1).kaleid(50).thresh(0.5))
+  .add(
+    src(o0)
+      .scale(0.9)
+      .diff(src(o0).scale(1.1))
+      .modulateScale(osc(5, 0.5, 0.1), 0.5)
+      .color(0, 0.5, 1)
+  )
+  .scrollY(({ time }) => Math.sin(time * 0.3) * 0.1)
+  .out()

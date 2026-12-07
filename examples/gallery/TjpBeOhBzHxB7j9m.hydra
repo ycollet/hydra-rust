@@ -1,0 +1,23 @@
+(async() => {
+    
+ 
+osc(10, .03, [0,.5].smooth().fast(.25))
+.kaleid(2)
+.modulateRotate(osc(10, .05))
+.kaleid(8)
+.diff(src(o0).hue(.35).scale(.995))
+.posterize([9999,9999,9999,9999,9999,1.04].fast(8))
+.out()
+
+osc(20,.3,.9)
+.modulate(noise(3))
+.kaleid(4)
+.diff(o1)
+.saturate(2.3)
+.layer(
+src(o0)
+.luma(0, 0.01)
+)
+.out(o1)
+render(o1)
+})().catch(err=>log(err.message,"log-error"))

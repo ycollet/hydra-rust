@@ -1,0 +1,53 @@
+p5.setup = function() {
+  p5.createCanvas(100, 100);
+}
+
+p5.draw = function() {
+  p5.background(50);
+  
+  // Create an oval shape using the `ellipse()` function
+  p5.push();
+  p5.translate(p5.width/2, p5.height/2);
+  p5.scale(2);
+  p5.ellipse(0, 0, 150, 200);
+  p5.pop();
+  
+  // Create the eyes using the `ellipse()` function
+  p5.push();
+  p5.fill(255,0,0);
+  p5.translate(p5.width/2, p5.height/2);
+  p5.ellipse(-70, -50, 55, 40);
+  p5.pop();
+  
+  p5.push();
+  p5.fill(255,0,0);
+  p5.translate(p5.width/2, p5.height/2);
+  p5.ellipse(50, -70, 40, 40);
+  p5.pop();
+  
+  // Create the pupils using the `ellipse()` function
+  p5.push();
+  p5.fill(0,0,0);
+  p5.translate(p5.width/2, p5.height/2);
+  p5.ellipse(-70, -40, 30, 20);
+  p5.pop();
+  
+  p5.push();
+  p5.fill(0,0,0);
+  p5.translate(p5.width/2, p5.height/2);  
+  p5.ellipse(0, 0, 20, 20);
+  p5.pop();
+}
+
+src(s0).mask(noise()             
+             .rotate(({time})=>(time%360)/2)
+             .modulate(osc(4,0.1,0.5)
+             .kaleid(50)
+             .scale(({time})=>Math.sin(time*0.1)*0.5+0.001)
+             .modulate(noise(0.6,0.5)),
+             0.5))
+  
+  .modulate(gradient().pixelate(2,2).brightness(-0.5),-0.1)
+  .diff(
+  osc(500,0.1,1.5).mask(shape(4,0.3,0))
+  ).out(o0)

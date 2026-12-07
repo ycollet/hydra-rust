@@ -1,0 +1,23 @@
+// Visual 1: patrón de ruido con oscilador y voronoi
+visual_1 = () => noise(3).diff(voronoi(10)).mult(osc(20, 0.2, 0.5))
+
+// Visual 2: gradiente con forma y escala
+visual_2 = () => gradient(5).mask(shape(4, 0.5, 0.2)).scale(1.5)
+
+// Visual 3: oscilador con desplazamiento y repetición
+visual_3 = () => osc(10, 0.2, 0.8).scrollX(0.2).repeat(3, 3)
+
+// Visual 4: mezcla de visuales anteriores con combinaciones complejas
+visual_4 = () => visual_1()
+  .add(src(o1).rotate(0.5))
+  .mult(src(o2).diff(src(o3)))
+  .layer(osc(5, 0.1, 2).mask(shape(6, 0.4, 0.1)))
+
+// Asignar las salidas
+visual_1().out(o0)
+visual_2().out(o1)
+visual_3().out(o2)
+visual_4().out(o3)
+
+// Mostrar el resultado final
+render()

@@ -1,0 +1,5 @@
+s0.initImage("https://static.wixstatic.com/media/9d762b_a84abf6a46c546aa93f3d648d9b9438b~mv2.png/v1/fill/w_323,h_113,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/White%20on%20Transparent.png")
+
+src(s0)
+	.modulateScrollX(osc([1, 5, 6], .2))
+	.out()

@@ -1,0 +1,36 @@
+
+//array o lista de valores []
+//las funciones generadora que ejecutan acciones: osc, noice, voronoi, gradient, shape, solid
+//source fuente para uso de camara, video 
+// Modos de fusion: add,blend, mult, modulate, (pueden regularse)
+//mask, layer, diff( no pueden regularse)
+//1ro funcion genradoradespués ej. noise()
+//.modo de fusión (f.generadora, intendidađ) ej.modulate(), 00.8)
+//pantalla de salida .out(o0) .out(o1) 4 espacios de escritura
+
+
+//osc (10,0.1,[1,2,3,4,5,6,7,0].smooth()) //cantidad, velocidad, color
+osc(). mask(src(o3))
+            .out(o0)
+noise().out(o1) //cantidad y velocidad)no tiene color, se agrega con la funcion color.color(1,1,1) //RGB
+//.add(voronoi (),2 )//cantidad, velocidad, bordes
+//.blend(voronoi (),0.5 )
+//.mult(voronoi (),0.10 )
+//.mask(shape(3),0.8 )
+//.layer(shape(4).luma(),10 )
+gradient(). mask(src(o3))
+                 .out(o2)
+shape().out(o3)
+render()
+//.color(1,1,1) //RGB entre 0 y 1
+//.rotate()
+//gradient([1,2,4]) //velocidad
+//shape(4,0.2,[0.5,0.4].smooth()) //lados, tamaño, difuminación del borde
+//.color( 1,0,0)
+//solid(0,0,1) //RGB
+//s0.initCam(1)
+//src(s0)
+//.saturate(0)
+//out(o0)
+
+

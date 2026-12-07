@@ -1,0 +1,7 @@
+
+
+osc(32,0.09).rotate(2,-0.09).thresh().color(0.2,3,.24)
+	.diff(osc(22,.09).rotate(2,0.09).thresh().color(9,0.4,1))
+	.modulate(osc(55,0).kaleid(44),0.08)
+	.hue(({time})=>(time*0.1))
+	.out()

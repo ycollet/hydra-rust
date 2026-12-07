@@ -1,0 +1,19 @@
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-gif.js")
+
+s0.initGif("https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExenlqeHBlNmF6dmk0MXN5MjAyamk0c2Ixc3d2czBuMGNhZnowcWphaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/c2BbRRh67drLG/giphy.gif")
+
+s0.gif.playSpeed = 0.5
+
+src(s0)
+  	.scale(0.3,0.6)
+	.out(o1)
+
+osc(10,0.5,1.2).mult(shape(4,4)).out(o2)
+
+
+src(o2).mask(o1).out(o3)
+
+src(o0).scale(1.01)
+  	.modulateRotate(osc(4,0.05).brightness(-0.5),0.15)
+	.scrollX(-0.01)
+  	.layer(src(o3).luma(0.3,1e-4)).out()

@@ -1,0 +1,4 @@
+osc(13,0,1.5).color(1,1,.2).pixelate(8).kaleid(4).rotate(Math.PI/4)
+  .modulate(shape(4,0,1).posterize(4,1).color(0,1))
+  .scale(1,1,-1)
+  .mask(shape(4,1,0)).scale(1,9/16).out()

@@ -1,0 +1,6 @@
+s0.initCam()
+
+shape(5)
+.diff(o0, .95)
+.modulateRepeat(src(o0).scale(1), () => .9 * Math.sin(0.07 * time),() => .9 * Math.sin(0.08 * time),() => .1 * Math.sin(0.09 * time),() => .1 * Math.sin(0.06 * time))
+.out()

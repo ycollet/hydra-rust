@@ -1,0 +1,8 @@
+//shape(4,0.5,0).invert().mult(src(o4)).mult(gradient(3)).out(o3)
+//osc(1000,5).add(src(o5)).out(o4)
+
+
+
+shape(4,0.5,0).mult(src(o1)).mult(gradient(3)).add(shape(4,0.5,0).invert().mult(osc(1000,5).add(noise(20).color(0,0,1))).mult(gradient(1))).out(o0)
+osc(1000,5).add(src(o2)).out(o1)
+noise(20).color(0,0,1).out(o2)

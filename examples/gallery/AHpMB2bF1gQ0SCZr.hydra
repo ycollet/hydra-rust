@@ -1,0 +1,23 @@
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-arithmetics.js")
+
+osc(5,.1).color(.8,() => Math.sin(time/4) * .8,1)
+.sub(0.1).modulateScrollX(noise(200,1),.1)
+.add(
+  shape(2,() => a.fft[0] * .012).rotate(0,.02).scrollX(0,-.2)
+)
+.repeatX(2)
+.luma()
+.modulateKaleid(
+  shape(32,.01,1).add(shape(32,.01,1))
+  .scale(() => 1.0 - a.fft[0] * 0.09),
+  5
+)
+.rotate(0,.04)
+
+
+
+.scale(1,.6,1)
+.add(src(o0).modulateScale(noise(8,.1),.02).scale(1.01).mult(.2))
+.diff(src(o0).color(1,-.1,.5).scale(.9).mult(.9))
+.out()

@@ -1,0 +1,6 @@
+
+ 
+osc(30,0.01,1)
+.mult(osc(20,-0.1,1).modulate(voronoi(3,1)).kaleid(0.7))
+.modulateScale(o0,()=>mouse.x*0.003)
+.out()

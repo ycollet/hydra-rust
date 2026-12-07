@@ -1,0 +1,15 @@
+(async() => {
+    // Neon Mandala
+// By Abhinay Khoparzi
+// twitter/github/instagram: @khoparzi
+
+voronoi(7,-0.25,50)
+.add(osc(1,0,1)).kaleid(14)
+.scale(1,1,()=>window.innerWidth/window.innerHeight)
+  .colorama(()=>Math.cos(time/64)).out(o1)
+src(o1).mult(src(s0).modulateScale(o1,5), -0.5)
+.hue(0.5)
+  .out(o0)
+
+// Happy Diwali Everyone!
+})().catch(err=>log(err.message,"log-error"))

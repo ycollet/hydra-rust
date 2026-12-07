@@ -1,0 +1,20 @@
+//Do not go gentle into that good night
+//Inspire by Interstellar
+
+a.show()
+a.setBins(6)
+a.setScale(8)
+a.setSmooth(0.95)
+ 
+
+shape(()=>(Math.cos(scale*4)))
+  .scale(0.25,1)
+  .repeat(2,1)
+  .modulateKaleid(shape(100).scale(4,0.5).repeat(100,180).kaleid(150,200))
+  .modulatePixelate(shape(10).scale(4,0.5).repeat(100,180).kaleid(150,200))  
+  .diff(shape(100).scale(0.125,0.75))
+  .modulateRotate(osc(0.1,0.75,100).kaleid(100,200).rotate(()=>(a.fft[3])))
+  .modulateRotate(osc(0.1,0.75,100).kaleid(100,200).rotate(()=>(a.fft[0])))
+  .modulateScale(noise(()=>(a.fft[3]*(Math.sin(time * 0.125))),()=>(a.fft[0]*(Math.sin(scale * 3)))))
+  .scale(0.15,0.125)
+  .out()

@@ -1,0 +1,25 @@
+osc(11,-.001,10)
+.rotate(1,-.1)
+.blend(o0).blend(o0).blend(o0)
+.modulateHue(o0,50)
+.pixelate(10,1,1)
+.hue(.555)
+.layer(gradient(.888,1).luma())
+.color(1,.666,.951)
+.blend(o0).blend(o0).blend(o0).blend(o0)
+.mult(noise(1000,1),.0333)
+.contrast(1.0555)
+.brightness(.0444)
+.mask(shape(64,.01,.01).rotate(1,.1))
+.modulate(osc(1,1,.1))
+  .contrast(1.0888)
+.modulateRotate(o0,.001,.01)
+.colorama(.000001)
+.invert()
+  .out(o0)
+
+
+
+setResolution(1024,576)
+
+speed=1

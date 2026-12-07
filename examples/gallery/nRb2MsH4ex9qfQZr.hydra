@@ -1,0 +1,74 @@
+setFunction({
+  name: 'sdf',type: 'src',
+  inputs: [
+    {name: 'time', type: 'float', default: 0.0}
+  ],
+  glsl: `
+  vec2 pos = _st-0.5;
+  vec3 rpos = vec3(0.0, 0.0, -12.0 + 4.0 * cos(time));
+  vec3 rdir = normalize(vec3(pos, 0.5 + 0.25 * sin(time)));
+  float d = 0.0;
+  
+  for(int i = 0; i < 32; ++i){
+  vec3 b = vec3(4.0);
+  float e = 0.25;
+
+  vec3 a = vec3(time);
+  vec3 c = cos(a), s = sin(a);
+
+  vec3 p = rpos;
+	p *= mat3(
+		vec3(1.0, 0.0, 0.0),
+		vec3(0.0, c.x, -s.x),
+		vec3(0.0, s.x, c.x)
+	) * mat3(
+		vec3(c.y, 0.0, s.y),
+		vec3(0.0, 1.0, 0.0),
+		vec3(-s.y, 0.0, c.y)
+	) * mat3(
+		vec3(c.z, -s.z, 0.0),
+		vec3(s.z, c.z, 0.0),
+		vec3(0.0, 0.0, 1.0)
+	);
+  
+  p = abs(p)-b;
+  vec3 q = abs(p+e)-e;
+  d = min(min(
+      length(max(vec3(p.x,q.y,q.z),0.0))+min(max(p.x,max(q.y,q.z)),0.0),
+      length(max(vec3(q.x,p.y,q.z),0.0))+min(max(q.x,max(p.y,q.z)),0.0)),
+      length(max(vec3(q.x,q.y,p.z),0.0))+min(max(q.x,max(q.y,p.z)),0.0));
+  p = rpos;
+  d = min(d, max(length(p)-4.0, 1.0-sin(p.y/0.5+time/0.125)));
+
+    p = rpos;
+    a.x = 22.0/7.0 * 0.5;
+    p.xy *= mat2(
+		cos(a.x), sin(a.x),
+		-sin(a.x), cos(a.x)
+	);
+    
+    a.x = tan(time/3.0) * 22.0/7.0;
+    
+    p.yz *= mat2(
+		cos(a.x), sin(a.x),
+		-sin(a.x), cos(a.x)
+	);
+    vec2 t = vec2(8.0, 0.5);
+    q.xy = vec2(length(p.xz)-t.x,p.y);
+	d = min(d, length(q.xy)-t.y);
+    
+    rpos += d * rdir;
+    if (abs(d) < 1.0/64.0) break;
+  }
+  d = smoothstep(0.0, 1.0, d);
+  
+  vec2  uv = _st - 0.5;
+  float n = time;
+  uv *= mat2(
+		cos(n), sin(n),
+		-sin(n), cos(n)
+	);
+  return vec4(mix(vec3(1.0, 0.0, 0.0), vec3(0.0, 0.0, 1.0), smoothstep(-1.0, 1.0, uv.x)) - d, 1.0);
+`})
+
+sdf(()=> time).scale(1.0, 0.5625, 1.0).out()

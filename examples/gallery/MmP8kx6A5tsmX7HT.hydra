@@ -1,0 +1,26 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// @naoto_hieda
+
+// edited by @rileynwong
+
+speed=1
+
+solid(0.6, 0.6, 0.9)
+	.layer(osc(31.4, 0)
+		.thresh(0.7)
+		.luma()
+		.modulate(osc(4, 1)
+			.rotate(1), 0.05)
+		.color(1, 0.45, 0.3))
+	.layer(osc(31.4, 0)
+		.thresh(0.7)
+		.luma()
+		.modulate(osc(4, 1)
+			.rotate(1), 0.2))
+    .modulateScrollX(osc(8),()=>a.fft[0],0)
+	.modulate(osc(10,0.1,0.5)
+              .kaleid(50)
+              .scale(({time})=>Math.sin(time*1)*0.5+1)
+              .modulate(noise(()=>a.fft[0],0.5)),
+              0.5)
+	.out()

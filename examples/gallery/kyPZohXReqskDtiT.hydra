@@ -1,0 +1,9 @@
+s0.initCam()
+src(s0).
+posterize(5, 0.5 ).
+//blend(noise(.1,0.2).color(554,-15,155),0.5).
+blend(shape(3,0.5,0.05).rotate(45).kaleid(25).color(5).repeat(3,3),.05).
+modulateRepeat(osc(15), 2.0, 5.0, 1, 0.5).
+mask(shape(5,.991)).kaleid(3).
+osc().modulate(noise(3),()=>a.fft[0]).
+out(o0)

@@ -1,0 +1,11 @@
+speed = 0.25
+osc(20, 1, -.50)
+ .color(2, 25, 30)
+ .rotate(1,2)
+ .kaleid(30 * Math.abs(Math.cos(time)))
+ .kaleid(4)
+ .repeat()
+ .invert()
+ .rotate(2, 0.1)
+ .pixelate(120, 120)
+.out()

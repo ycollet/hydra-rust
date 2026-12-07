@@ -1,0 +1,9 @@
+src(s0)
+  .layer(
+    src(s0)
+    .scrollX(0.01)
+    .colorama(1.0)
+    .color(1, 1, 1, 0.5)
+    .modulate(osc(10), 0.1) 
+  )
+  .out()

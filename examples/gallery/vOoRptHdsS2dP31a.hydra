@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Carlos Wolf
+// kernelpanic.lol
+
+a.show();
+a.setSmooth(0.72); 
+
+
+noise(2, () => 0.3 + a.fft[0] * 0.001)
+  .color(2, 1, 0.5)
+  .modulate(o0, () => 0.1 + a.fft[1] * 0.01)
+  .contrast(1.2)
+  .brightness(0.1)
+  .luma(0.3, 0.08)
+  .out(o0);
+
+
+

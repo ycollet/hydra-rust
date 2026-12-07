@@ -1,0 +1,10 @@
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Feedback
+// Paolo
+
+osc(1,0.5,10).kaleid(6).rotate(0.02).modulateRotate(src(o0),10).colorama(0.03).out(o0)
+noise(20,1).modulatePixelate(osc(40,1,7).rotate(90,.5)).out(o1)
+noise(10,1).repeat(10,5,3,6).out(o2)
+voronoi(35,1,2).modulateRotate(osc(10,3,2).repeat(1,4,6,2).scale(1),5,10).blend(osc(25,.5,20)).kaleid(4).out(o3)
+render()

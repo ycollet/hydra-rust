@@ -1,0 +1,90 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Glitch zebra
+//Hirotoshi Uchida
+await loadScript("https://hydra-extensions.glitch.me/hydra-text.js");
+await loadScript("https://nodegl.glitch.me/function-list.js");
+setResolution(2100, 2970);
+hydraText.font = "serif";
+hydraText.lineWidth = "2%";
+value = 0;
+document.addEventListener('keydown', () => {
+	value = 1;
+});
+document.addEventListener('keyup', () => {
+	value = 0;
+});
+
+function showDiffDate(tYear, tMonth, tDay) {
+	var nowDate = new Date();
+	var dnumNow = nowDate.getTime();
+	var targetDate = new Date(tYear, tMonth - 1, tDay);
+	var dnumTarget = targetDate.getTime();
+	var diffMSec = dnumTarget - dnumNow;
+	var diffDays = diffMSec / (1000 * 60 * 60 * 24);
+	var showDays = Math.ceil(diffDays);
+	var Msg;
+	if (showDays >= 0) {
+		Msg = "第6回 e-sports大会\nまであと\n" + showDays + "日";
+	} else {
+		Msg = "第6回 e-sports大会は\n" + (showDays * -1) + "日前に過ぎました。";
+	}
+	return Msg;
+}
+
+
+s0.initCam()
+
+function glitch() {
+	return src(s0)
+		.invert()
+		.mask(src(s0)
+			.scroll(() => Math.random(time), () => Math.random(time))
+			.mult(shape(4)
+				.repeat(() => Math.pow(Math.random(time), 2) * 10, () => Math.pow(Math.random(time), 2) * 10))
+			.invert(0))
+		.invert(0)
+};
+function array(init, term, step, ratio) {
+	let ary = [];
+	for (let i = init; i <= term; i += step) {
+		ary.push(i);
+	}
+	return ary.map(x => x * ratio);
+}
+
+fps = 1;
+solid()
+	.layer(o2, 1)
+	.out();
+
+solid()
+	.add(glitch())
+	.add(glitch())
+	.add(glitch())
+	.add(glitch())
+	.add(glitch())
+	.add(glitch())
+	.add(glitch())
+	.add(glitch())
+	.out(o1);
+zebra(solid().add(gradient(0).diff(rainbow(0)).mult(shape(2,1/7).rotate(Math.PI/2)).scrollX(3/7))
+  .add(gradient(0).diff(rainbow(1)).mult(shape(2,1/7).rotate(Math.PI/2)).scrollX(2/7))
+  .add(gradient(0).diff(rainbow(2)).mult(shape(2,1/7).rotate(Math.PI/2)).scrollX(1/7))
+  .add(gradient(0).diff(rainbow(3)).mult(shape(2,1/7).rotate(Math.PI/2)).scrollX(0/7))
+  .add(gradient(0).diff(rainbow(4)).mult(shape(2,1/7).rotate(Math.PI/2)).scrollX(6/7))
+  .add(gradient(0).diff(rainbow(5)).mult(shape(2,1/7).rotate(Math.PI/2)).scrollX(5/7))
+  .add(gradient(0).diff(rainbow(6)).mult(shape(2,1/7).rotate(Math.PI/2)).scrollX(4/7))
+	.layer(text(showDiffDate(2023, 5, 24))
+		.brightness(3)
+		.contrast(3)
+		.invert("st.y/st.x+st.x/st.y")
+		.mult(osc(1, 0, 300)
+			.diff(gradient(0))
+			.scale(.1)
+			.invert(() => value)))
+	.diff(strokeText(showDiffDate(2023, 5, 24))
+		.pixelate(50, 50))
+  
+      , 4, 1, Math.sin, 0.1)
+	.out(o2);
+//screencap()

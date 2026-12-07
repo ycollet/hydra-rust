@@ -1,0 +1,8 @@
+// Repetitions
+
+shape(4,0.9,0.01).diff(shape(4,0.85,0.01)).scale(0.8,0.8).color(1,0,0)
+  .add(src(o0).mult(shape(4,1.19)).scale(0.5,1).scroll(()=>Math.sin(time)*0.3,()=>Math.sin(time*2)*0.2).rotate(0.1).hue(0.1))
+  .add(src(o0).mult(shape(4,1)).scale(0.5,1).scroll(()=>Math.sin(-time+0.5)*0.3,()=>Math.sin(-time*2+0.5)*0.2).rotate(-0.1).hue(-0.1))
+  .out(o0)
+
+render(o0)

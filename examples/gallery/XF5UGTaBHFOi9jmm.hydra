@@ -1,0 +1,12 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+noise (0.9, 0.65)
+.rotate()
+.color(1,0.4,0.2)
+.kaleid(nSides=4)//funcion de caleidoscopio cuyos argumentos se pueden trabajar con funciones oscilatorias
+.repeat(9.3)//cuantas veces se va a repetir
+//.pixelate(200)
+.saturate(7)
+.out()

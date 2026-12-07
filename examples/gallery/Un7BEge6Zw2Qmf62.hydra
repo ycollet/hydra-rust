@@ -1,0 +1,31 @@
+//@dnlsmm
+//instagr.am/dnlsmm.studio
+//2021
+
+A = window.innerHeight/window.innerWidth
+
+
+
+shape(300,.75,2).scale(1,A,1)
+.modulateScale(voronoi(10,.5,10))
+.invert()
+
+.modulateScale(src(o0),.999)
+
+.mult(osc(10,.1,10)
+     .modulate(noise(10).thresh())
+     )
+
+.diff(src(o0).scrollX(.0001))
+
+// .blend(src(o0)    .scrollX(0,.1)
+//        .scrollY(()=>Math.sin(time/10))
+//        .scale([.9,1.1].fast(.2).ease('easeInOutCubic')         
+//                     ),.01)
+
+.hue(.01)
+
+.modulate(noise(3).thresh())
+
+.out()
+

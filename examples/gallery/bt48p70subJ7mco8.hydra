@@ -1,0 +1,20 @@
+// By Deze Lyu
+
+// 夜を待つよ
+// Midnight Grand Orchestra
+
+s1.initImage("https://avatars.githubusercontent.com/u/143949139?v=4");
+src(s1).out(o1);
+
+shape(100.0, 0.5, 0.5)
+  .scale(1.0, 1.2, 1.2)
+  .scroll(() => time, 0.2)
+  .color(() => Math.sin(time * 8.0) * 0.5 + 0.5, () => Math.cos(time * 16.0) * 0.5 + 0.5, 0.0)
+  .out(o2);
+
+src(o1)
+  .scroll(() => time, 0.0)
+  .modulate(o2, 0.05)
+  .scale(1.0, 0.2, 0.2)
+  .scale(1.0, () => window.innerHeight / window.innerWidth, 1.0)
+  .out(o0);

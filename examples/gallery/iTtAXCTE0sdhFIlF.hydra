@@ -1,0 +1,39 @@
+a.show()
+a.setBins(8)
+a.setSmooth(0.8)
+a.setScale(8)
+
+navigator.mediaDevices.getUserMedia({ audio: true, video: false })
+  .then(stream => { a.setStream(stream) })
+
+osc(20, 0.02, 0.8)
+  .color(
+    () => 0.9 + a.fft[1]*0.3,
+    () => 0.3 + a.fft[2]*0.2,
+    () => 0.6 + a.fft[0]*0.3
+  )
+  .modulateRotate(
+    osc(6, 0.015, 0),
+    () => a.fft[0] * 0.5
+  )
+  .modulatePixelate(
+    osc(60, 0.01, 0.2),
+    () => a.fft[1] * 2
+  )
+  .pixelate(
+    () => 20 + a.fft[2]*40,
+    () => 20 + a.fft[2]*40
+  )
+  .kaleid(6)
+  .modulate(
+    osc(2, 0.1),
+    () => a.fft[0] * 0.3
+  )
+  .luma(() => 0.4 + a.fft[3] * 0.3)
+  .add(
+    osc(200,0,0)
+      .color(1,0.8,0.3)
+      .luma(0.9,0.1),
+    0.1
+  )
+  .out(o0)

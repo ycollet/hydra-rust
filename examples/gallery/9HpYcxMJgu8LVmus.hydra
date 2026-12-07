@@ -1,0 +1,1 @@
+noise(100).pixelate(2,2).out()

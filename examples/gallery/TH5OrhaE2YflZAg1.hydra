@@ -1,0 +1,16 @@
+osc().thresh()
+	.diff(osc().rotate(Math.PI/8).thresh())
+	.modulateRotate(osc(60/8,0))
+	.modulateScrollY(osc(60/4).rotate(Math.PI/8))
+	.scale(1.2)
+	.modulateScale(shape(64,.1,.9).scale(1,.7),-.8)
+	.thresh(.2)
+	.diff(src(o0).pixelate(256,128).luma().colorama())
+	.out(o0)
+src(o0).hue(.65).saturate(5).blend(o1)
+	.scale(.99)
+	.out(o1)
+render(o1)
+speed=.3
+//ritchse
+//instagram.com/ritchse

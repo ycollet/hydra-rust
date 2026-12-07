@@ -1,0 +1,28 @@
+
+noise(18)
+  .colorama(-1)
+  .posterize(-2)
+  .kaleid(15)
+  .mask(
+    shape(25, -0.25).modulateRepeat(
+      noise(400.5, 0.5)
+    )
+  )
+
+s0.initVideo("https://va.media.tumblr.com/tumblr_st69k7YKY21aytrdx_720.mp4")
+src(s0) 
+.modulate(noise().mult(gradient(3,5),1),1)
+.mult(s0, 0.35)
+  .mask(shape(400, 0.1, 2.125))
+  .modulateHue(osc(6, 0.125, 0.05).kaleid(50))
+  .mult(osc(-20, 0.05, 2.4).kaleid(20), 0.25)
+  .scale(1.75, 0.65, 0.5)
+  .modulate(noise(0.5))
+  .saturate(-6)
+  .posterize(4, 0.2)
+  .scale(0.25).repeat (3,1,30)
+.brightness([0.33,])
+  .out();
+bpm=140
+speed=25
+

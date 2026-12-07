@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Débora Falleiros Gonzales
+// https://www.gonzalesdebora.com/
+
+shape(222).scrollX([-0.2,0.2].smooth(0)).color(0,0.55,1).out(o0)
+
+

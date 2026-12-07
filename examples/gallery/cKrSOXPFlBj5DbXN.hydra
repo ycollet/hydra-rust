@@ -1,0 +1,2 @@
+//@h1r010sh1
+shape(99).mult(osc().luma().kaleid(99)).scale(1/2,1).mult(shape(2).mult(osc(60,1/8,300)).rotate(100,100).scale(1/10)).diff(src(o0).scale(1.025)).mult(shape(4)).diff(src(o0).scale([.9,1.1].smooth().fast(1/10)),.9).scale([.99,1.01].reverse().smooth().fast(1/10)).out()

@@ -1,0 +1,30 @@
+//Signo Templario
+//By Eme
+
+speed = 0.7;
+
+var forma = shape(() => mouse.x * 0.0002 - 2.1)
+  .kaleid([4, 8].smooth())
+  .scale(() => mouse.y * 0.0002 + 0.5, 0.4, 0.2);
+
+osc([40].smooth())
+  .modulate(
+    osc([10, 5, 20]).rotate([-2, 2].smooth())
+  )
+  .modulate(noise([2, 6].smooth().fast(5)))
+  .color(0, 0.5, 1)
+  .blend(
+    src(o0).colorama(10).diff(osc(10, 1, 1)),
+    0.2
+  )
+  .modulateKaleid(forma) // activar y desactivar
+  .add(
+    forma
+      .color(1, 0, 0.5)
+      .rotate([-2, 2].smooth())
+  )
+  .modulate(o0)
+  .luma(0.1)
+  .contrast(1.2)
+  .mask(shape(7, [0.0001,1].smooth().fast(90), 0.5))  // activar y desactivar
+  .out();

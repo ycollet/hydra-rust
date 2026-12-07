@@ -1,0 +1,1 @@
+shape(34, 0.3, 1).thresh(0.4).colorama([1.985, 4, 3.435], [1, 1, 1]).kaleid(3).repeat(5).scrollX(2, 0.844, 2).scrollY(2, 0.971, 2).modulate(o0).blend(o0, 0.319).out();

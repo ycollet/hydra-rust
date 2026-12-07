@@ -1,0 +1,8 @@
+
+src(s0).brightness( amount = 0.4). saturate( amount = 6 ).blend(o1,[1,1]).kaleid(3).rotate(10, [0.5,1,2].fast()).modulatePixelate(noise(10,0.5),20).modulate(src(o0)).modulate(o0).out(o0)
+
+osc(60, 0.1, 0.2).kaleid(30).rotate(10, [0.5,1,2].fast()).modulatePixelate(noise(1,0.5),0.2).modulatePixelate(noise(2,0.5),90).out(o1)
+
+s0.initCam()
+
+render(o0)

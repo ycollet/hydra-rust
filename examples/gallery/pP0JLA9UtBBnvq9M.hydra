@@ -1,0 +1,13 @@
+// Monochrome Memoar
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+voronoi(23,10)
+  .luma(2.000).add(shape(21,31).luma(23))
+  .modulate(osc(-10,-2000)
+            .modulate(osc(21).luma(31)))
+  .blend(23)
+  .blend(10)
+  .blend(20)
+  .blend(21)
+  .out(31)

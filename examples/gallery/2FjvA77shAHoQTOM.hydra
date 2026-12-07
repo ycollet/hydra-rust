@@ -1,0 +1,4 @@
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/1/15/Fanworm.jpg")
+osc(9,0.1,2).mult(osc(13,0.5,5))
+osc(6).modulate(src(s0),1).out(o0)
+

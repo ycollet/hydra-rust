@@ -1,0 +1,8 @@
+shape(8, (0.001, ()=> 0.1 + a.fft[2]),0.5)
+.color(3,6,2)
+.luma(0.6999)
+.rotate(4,1)
+.modulate(noise(14))
+.scale(0.6, ()=> 0.6 + a.fft[3])
+.diff(o0)
+.out(o0)

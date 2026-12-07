@@ -1,0 +1,13 @@
+(async() => {
+    
+
+// https://www.youtube.com/watch?v=Oz-7bO_SRtk gemaakt met dit nummer op de speakers. Het is geluid reactief.
+osc(1,-0.5,8).color(0,0,() => (a.fft[0]*2)).saturate(2).kaleid(50)
+ .mask(noise(25,2).modulateScale(noise(0.25,0.05)))
+ .modulateScale(osc(6,-0.5,2).kaleid(50))
+ .mult(osc(3,-0.25,2).kaleid(50))
+ .scale(0.5,0.5,0.75)
+
+.out()
+
+})().catch(err=>log(err.message,"log-error"))

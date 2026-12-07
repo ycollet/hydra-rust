@@ -1,0 +1,17 @@
+  /* cc by-sa 2 */
+ /*   bodie    */
+/*  06.02.22  */
+speed=.2
+osc(15*Math.PI,.1).modulate(noise(2.5)).rotate(Math.PI*.5,-.5).thresh().mult(
+osc(22*Math.PI, .1, 0).color(.5,.5,1).modulate(noise(2.5)).modulate(voronoi(.5)).modulate(o0).modulate(o0).blend(o0).blend(o0).modulate(noise(3.5).thresh())
+  .mask(shape(4,.8)))
+  .add(shape(3,.1)
+    .scale(1,1,()=>innerHeight/innerWidth).color(1,0,0).rotate(0,.4).scrollX(0,()=>.3+Math.random()*1e-5))
+  .modulate(o0).blend(o0)
+  .modulate(o0).blend(o0)
+  .modulateScale(shape(99,.3,.1).scale(1,1,()=>innerHeight/innerWidth).color(1,0,0).rotate(0,1))
+  .blend(o0)
+  .add (shape(99,[...Array(10).keys()].map(e=>e*.02).smooth(1)).scale(.8,.8,()=>innerHeight/innerWidth).color(1,0,0).rotate(0,.4).scrollX(0,()=>.3))
+  .modulate(src(o0).modulate(o0))
+  .diff(osc(.9,.1,2).colorama(()=>Math.sin(time*.1)).kaleid([4,2,1,2,4,8,16,8].smooth(1)).mask(shape(4,.3,0).scale(.5).scale(1,1,()=>innerWidth/innerHeight)))
+  .out()

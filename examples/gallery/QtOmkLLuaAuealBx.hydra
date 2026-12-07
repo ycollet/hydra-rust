@@ -1,0 +1,7 @@
+shape (10,0,0.25)
+.repeat(3,7)
+.scrollX(0.9,0.3)
+.add(osc(20,0.2,3))
+.pixelate(100,100)
+.kaleid(3)
+.out()

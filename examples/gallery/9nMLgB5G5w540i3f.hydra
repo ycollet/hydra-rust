@@ -1,0 +1,3 @@
+osc(4,0.5,160)
+.modulate(noise().modulate(osc()).modulate(osc()).rotate())
+.out(o0)

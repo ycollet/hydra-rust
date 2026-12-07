@@ -1,0 +1,18 @@
+
+shape(3,.3).rotate(1.8).color(.5,.4,.8).add(shape(6,.35).scale(0.6).rotate(1,.2).color(.4,.1,.4),.5)
+.add(src(o0).scale(5),(()=>a.fft[1]))
+.colorama(()=>a.fft[2]/3)
+.modulate(noise(3),()=>a.fft[3]*5)
+.repeat(()=>a.fft[4]*1+1,()=>a.fft[4]*.1+1)
+
+  .out()
+
+//hush()
+a.show()
+a.setScale(6)
+a.setCutoff(3)
+a.fft
+a.setBins(5)
+a.setSmooth(.9)
+
+

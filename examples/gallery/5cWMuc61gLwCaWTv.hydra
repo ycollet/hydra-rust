@@ -1,0 +1,12 @@
+(async() => {
+    //Flor de Fuego
+
+shape(200,0.5,5)
+.scale(0.1,0.1)
+.color([0.5,2].smooth(1),50,50)
+.repeat(2,20)
+.modulateScale(osc(30,0.5),-10)
+.add(o0,0.5)
+.scale(1)
+.out()
+})().catch(err=>log(err.message,"log-error"))

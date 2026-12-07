@@ -1,0 +1,8 @@
+
+ //Mutantes by LaraVictory
+
+osc(20,0,1)
+  .modulate(osc(25,0.25,0))
+  .modulateScale(osc(25))
+  .modulateKaleid(osc(100),0.1,1)
+  .out()

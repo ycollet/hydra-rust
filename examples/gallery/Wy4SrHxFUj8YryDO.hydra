@@ -1,0 +1,10 @@
+// Was wondering if you can embed arbitrary functions and use
+//them as inputs to the generators and it turns you you can :)
+// --dmux
+
+shape().rotate(1, sum(1,2)).out(o0)
+
+//Return the sum of x & y
+function sum(x, y) {
+  return x + y;
+}

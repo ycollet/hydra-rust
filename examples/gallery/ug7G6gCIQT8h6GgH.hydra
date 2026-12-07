@@ -1,0 +1,3 @@
+
+
+osc(3,0.2).modulateScale(noise(2),20,10,1).pixelate(190,120).modulate(noise(1,4),0.1).contrast(0.3).out()

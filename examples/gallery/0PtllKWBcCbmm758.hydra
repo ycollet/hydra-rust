@@ -1,0 +1,12 @@
+// mauro vs samid
+// @nachoal2090
+
+s0.initVideo("https://media.giphy.com/media/6jpZNPFOdAHSUv24P5/giphy.mp4")
+s1.initVideo("https://media.giphy.com/media/puz3UNNmfgFwoAPvPi/giphy.mp4")
+src(o0)
+src(s0).diff(src(s1))
+.layer(src(s1).luma(.6).repeat([2,3,4,5]).modulate(src(s0)))
+.layer(src(s1).mask(shape(2,0.4,1e-6).modulate(osc(15,0.02).pixelate(15).brightness(-0.5).color(0,1),2)))
+.layer(src(s0).mask(shape(2,0.2,1e-6).modulate(osc(5,0.02).pixelate(20).brightness(-0.5).color(0,1),3)))
+.out()
+

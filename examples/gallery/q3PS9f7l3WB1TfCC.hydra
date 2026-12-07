@@ -1,0 +1,4 @@
+//Shiba inu and Marshmallows
+//@HirotoshiUchida
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/0/0f/Siro-shiba.JPG")
+shape(4,.7,.3).mult(osc(10,0,300).luma().diff(osc(10,0,300).luma().rotate(1.57))).rotate(-.1,-.1).luma().modulate(src(s0).scale([1/2,3/4].smooth().fast(1/2)).scrollX(()=>(time/10)).thresh()).out()

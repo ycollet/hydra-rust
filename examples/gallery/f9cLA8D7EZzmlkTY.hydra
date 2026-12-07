@@ -1,0 +1,9 @@
+
+osc(4,0.5,2)
+.mult(shape(4))
+.scrollX(0.2,0.5)
+.modulateScrollY(o0,0.4)
+.repeat(4,6)
+
+
+.out(o0)

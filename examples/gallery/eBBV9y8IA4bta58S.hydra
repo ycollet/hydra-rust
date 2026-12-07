@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+noise(2.5, 0.75)
+	.color(0.4, 1.4, 5).invert([2, 1, 0.5])
+	.saturate(0.8)
+	.luma(0.816, 0.1)
+	.invert([0.375, 1, 2])
+	.modulateScale(osc(5, -0.85, 0)
+		.kaleid(5)
+		.scale(0.75), 1.5, 0.2)
+	.out();

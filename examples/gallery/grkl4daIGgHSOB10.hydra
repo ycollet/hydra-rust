@@ -1,0 +1,12 @@
+s0.initVideo("https://file.garden/ZjkxIoZylxSYeRHP/1.mp4")
+
+src(s0)
+  .modulate(src(s0))
+  .color(0.2, 0.5, 0.2)
+  .colorama(-1, 0.3, 2)
+  .add(solid(1,1,1),0.3)
+  .saturate(0.5)
+  .blend(src(s0),0.1)
+  .diff(src(o0).scrollX(0.001))
+  .mask(shape(4,0.8,0.0))
+  .out(o0)

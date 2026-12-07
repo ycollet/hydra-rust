@@ -1,0 +1,9 @@
+s0.initCam() 
+src(s0).out(o3)
+
+osc(15, 0.1, 0).color(0, 0, 2)
+.mult(osc(30, 0.01, 0)).repeat(2, 20).rotate(0.5).modulate(o1)
+.scale(5, () =>  (a.fft[0]*0.10 + 7)).diff(o1).out(o0)
+osc(20, 0.2, 0).color(2, 0, 0.1).mult(osc(41)).modulateRotate(o0, 0.2)
+.rotate(0.4).out(o1)
+

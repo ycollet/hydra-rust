@@ -1,0 +1,5 @@
+// based on moire by Olivia Jack / twitter: @_ojack_
+pattern = () => osc(20, 0, 1).kaleid(200).scale(0.5,1);
+// 
+src(o1).modulateRotate(o1,0.2).scrollY(-0.005).layer(pattern().scrollX(0.1, 0.0).mult(pattern()).contrast(1.5).hue(0.95).luma(0.1, 0.1)).out(o1);
+src(o1).modulatePixelate(o1,2,30).out(o0)

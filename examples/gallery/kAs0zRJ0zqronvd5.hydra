@@ -1,0 +1,35 @@
+
+
+//@ferdoropeza
+
+src(o0)
+.modulateHue(o0,9)
+  .colorama(0.05)
+  .layer(
+    gradient().mult(
+      noise(80)
+        .posterize(6)
+        .brightness(0.1)
+        .add(o0, 0.6),
+      0.5
+    )
+  )
+  .hue(0.5)
+  .saturate(3.01)
+  .contrast(1.09)
+  .blend(
+    noise()
+      .modulateScale(o0, 0.08)
+      .modulateRotate(o0, 0.4)
+      .scrollY(9, 0.01)
+      .kaleid(3)
+  )
+  .scale(2)
+  .modulateScale(o0, 3)
+  .luma(0.01, 0.5)
+  .scale(1.25)
+  .blend(o0,0.6)
+  .blend(o0)
+  .blend(o0)
+.scale(1.01)
+  .out();

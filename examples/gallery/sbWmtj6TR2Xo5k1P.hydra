@@ -1,0 +1,37 @@
+// Movable multicolor triangle
+// By: YULI_25
+// IG: @julian_viru_
+
+
+setResolution(400,400)
+
+shape(5)
+.repeat(5,5)
+.mult(osc(4,3,2))
+.modulateRotate(osc(1,0.5,0)
+                .kaleid(300)
+                .scale(0.5),15,0)
+.modulateRepeat(osc(10), 3.0, 3.0, 0.5, 0.5)
+.kaleid(5)
+.modulateRotate(noise(1,0.5,0).kaleid(50).scale(0.5),15,0)
+//.brightness( () => Math.sin(time) )
+.blend(shape(3)
+      .modulateRotate(osc(1,0.5,0)
+                .kaleid(300)
+                .scale(0.5),15,0)
+      .colorama()
+      .repeat(4,4)
+      .kaleid(5)
+      .blend(gradient(5).mask(voronoi(),3,0.5)))
+
+.modulateRepeatX(shape(() => Math.random()+5, () => Math.sin(time)+.9, 0.2),2,2)
+.modulateRepeatX(shape(() => Math.random()+6, () => Math.sin(time)+.10, 0.3),1,1)
+
+.modulateRepeatY(shape(() => Math.random()+5, () => Math.sin(time)+.9, 0.2),2,2)
+.modulateRepeatY(shape(() => Math.random()+6, () => Math.sin(time)+.10, 0.3),1,1)
+
+.rotate( () => time%360)
+.kaleid(3)
+
+
+.out(o0)

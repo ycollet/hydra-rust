@@ -1,0 +1,13 @@
+src(o0).modulateHue(
+  osc(3,.3,2).modulate(noise(1,0.05).add(gradient(),-1),1),.8)
+  .layer(osc(1,-.5).luma(0.99,0.01).color(0,0,0).kaleid(999).color(1,1,1,0.5))
+  .layer(
+  shape(4,0.2,0.001).modulateScale(osc(2,1).color(0,1),-1.9,2)
+  .scale(1,0.01)
+  .modulateRotate(osc(2,1).brightness(-0.5),Math.PI*2)
+  .modulate(
+    osc(1.5,1).modulate(osc(1,-1),0.5).color(1,0)
+    .add(osc(1,-1).modulate(osc(.5,1),0.5).scrollX(.5)
+         .color(0,1))
+    .brightness(-0.4).pixelate(1,1),.8).luma())
+  .out(o0)

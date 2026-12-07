@@ -1,0 +1,13 @@
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-text.js")
+
+hydraText.font = "serif"
+hydraText.lineWidth = "1%"
+str = " did you know that fish, like birds, sing at dawn? "
+
+s0.initVideo('https://mysteriouscreature-afk.github.io/code-jam-samples/fishschool.mp4')
+
+solid(1,.2)
+	.layer(src(s0).scale(4,0.6))
+	.layer(text(str).modulate(o0,0.03).scale(3,0.6).scrollX(0.01,0.06))
+	.layer(strokeText(str).modulate(o0,0.1,0.1).scrollX(0.1,0.06))
+	.out()

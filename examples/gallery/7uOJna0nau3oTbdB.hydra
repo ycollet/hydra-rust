@@ -1,0 +1,18 @@
+ // Jack Stokesbury
+
+gradient().repeat( () => 1.5*Math.sin(time*.00314) )
+	.colorama(0.1)
+    .rotate(3)
+    .modulateRotate(osc(10, -0.1), .1)
+    .kaleid(0.1)
+	.kaleid(.5)
+	.kaleid(10)
+.mult(
+  osc( 21, -0.1, 2)
+  .pixelate( 50, 50)
+  )
+
+.modulateRotate(osc(1, .51), (time*0.002))
+.modulate(o0, () => mouse.x * 0.0002)
+
+	.out()

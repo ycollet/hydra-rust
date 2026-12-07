@@ -1,0 +1,23 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+// falling
+
+voronoi(()=> Math.sin(4)).blend(shape(50,.9).repeat(12, 150).modulateScale(gradient(()=> Math.cos(5))).r().scroll(()=> Math.tan(time*-.4)).scale(()=>Math.tan(time*.2)).rotate(()=> time%360))
+.colorama(-50).colorama(2)
+.add(gradient(3).luma(.45, .2, .9).rotate(()=>time*.6))
+.invert([0, 1])
+
+.rotate(()=> time%360)
+.mask(shape(4,.45).repeat(13,20))
+.scrollY(0,-0.1)
+.blend(shape(4,.8).repeat(2,2))
+
+.mult(shape(4,.9).repeat(150, 10).rotate(1).invert() )
+
+.blend(shape(4,.93).repeat(150, 9).rotate(1).scroll(90).invert() )
+.add(shape(4,.9).repeat(2,2).invert())
+
+.scrollY(()=>Math.tan(time*.4))
+
+.hue(()=> time/5)
+.out()

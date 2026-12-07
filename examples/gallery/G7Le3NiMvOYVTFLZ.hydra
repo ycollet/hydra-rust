@@ -1,0 +1,2 @@
+noise().mask(shape(5)).add( voronoi().mask(shape(3).rotate(0, 2)).modulate(color))
+  .out()

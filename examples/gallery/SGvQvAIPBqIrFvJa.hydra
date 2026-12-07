@@ -1,0 +1,40 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter// 1. CAPTURA DE LA SEÑAL FOTOGRÁFICA
+s0.initCam()
+
+// 2. ALGORITMO DE INTERVENCIÓN VISUAL
+src(s0)
+  .contrast(1.6)            // Resalta las texturas y el grano de la imagen capturada
+  .color(1.1, 1.0, 0.9)     // Le da un sutil virado monocromo/cálido de emulsión fotográfica
+  
+  // INTERVENCIÓN 1: El Desvanecimiento Dinámico (Fading)
+  // Superponemos una segunda capa de la misma cámara pero desfasada en el tiempo y el espacio
+  .layer(
+    src(s0)
+      .scrollX(0.05)        // Desplazamiento lateral de la imagen
+      .pixelate(100, 100)   // Desconstrucción digital en pixeles grandes
+      .luma(0.5, 0.1)       // Filtra solo los tonos medios y altos para la mezcla
+  )
+  
+  // INTERVENCIÓN 2: Fricción del Sensorium / Ondas de Calor
+  // Usamos una modulación cruzada para simular una refracción térmica sobre los bordes de la foto
+  .modulate(
+    osc(15, 0.05, 2)
+      .kaleid(3)            // Geometrización sutil del ruido de fondo
+      .rotate(0.5),
+    0.03                    // Intensidad de la distorsión del contorno
+  )
+  
+  // INTERVENCIÓN 3: Persistencia Temporal e Imagen viva
+  // Mezclamos el lienzo actual con su propia memoria (o0), escalándola levemente hacia el infinito
+  .blend(
+    src(o0)
+      .scale(0.99)          // Genera un efecto de túnel o absorción hacia el centro
+      .color(0.98, 1, 0.95),// Enfría sutilmente los bordes del rastro temporal
+    0.72                    // Alta persistencia para lograr una estela extática
+  )
+
+  // 3. RENDERIZADO
+  .out(o0)
+

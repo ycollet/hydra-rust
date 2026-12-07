@@ -1,0 +1,16 @@
+a.show();
+a.setBins(6);
+a.setSmooth(0.5);
+render(o0);
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/3/3c/Cyanotype_print_of_static_sculpture_-_cropped.jpg");
+s1.initVideo("https://upload.wikimedia.org/wikipedia/commons/2/29/Liquid_light_show_version_2.webm");
+src(s1)
+.scale([1, 1.5, 1.75, 2, 2.25, 2, 1.75, 1.5].smooth(), 1, 1)
+.rotate(() => time % 10)
+.invert()
+.color(() => a.fft[(0, 1)], () => a.fft[(2, 3)], () => a.fft[(4, 5)])
+.blend(src(s0)
+.scale([0.5, 1, 2, 3, 2, 1].smooth())
+.kaleid([5, 7, 9, 11, 13].smooth())
+.rotate(() => time * -0.5), [0.1, 0.3, 0.5, 0.3, 0.1].smooth())
+.out(o0);

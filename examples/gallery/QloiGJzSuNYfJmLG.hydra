@@ -1,0 +1,8 @@
+osc(5, 0.1, 0.5)
+  .modulate(noise(3, 0.2), 0.4)  // Dodajemo kretanje snijegu kroz modulaciju šuma
+  .scale(1.2)
+  .color(() => Math.sin(time * 0.1) * 0.5 + 0.5, 0.8, 1)  // Promjene boja u snijegu za dinamičnost
+  .modulate(noise(5, 0.5).rotate(0.1), 0.6)  // Brži kretanje i rotacija snježnih pahulja
+  .blend(osc(10, 0.2, 0.5).luma(0.7), 0.2)  // Dodajemo još jedan sloj da obogatimo teksturu
+  .add(osc(20, 0.1, 0.6).luma(0.5).scale(1.1), 0.5)  // Dodajemo drugi sloj za gusti snijeg
+  .out()

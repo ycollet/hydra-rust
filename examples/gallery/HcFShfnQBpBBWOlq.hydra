@@ -1,0 +1,51 @@
+osc(28.25, 0)
+	// .rotate(Math.PI/4)
+	.thresh(0.5, 0.4)
+	.modulateRotate(gradient()
+		.mult(gradient()
+			.rotate(Math.PI / 2), -1)
+		.pixelate(2, 2), Math.PI * 4)
+	.repeat(2, 2)
+	.invert()
+	//.layer(osc(40))
+	.out()
+
+pattern = () => src(o0)
+	.mask(shape(4, 0.24, 0)
+		.scrollX(0.13)
+		.scale(1, 1, 100))
+
+pattern2 = () => pattern()
+	.layer(pattern())
+	.layer(pattern()
+		.scale(1, -1)
+		.scrollX(0.02))
+	.layer(pattern()
+		.scrollX(-0.32))
+	.scrollX(-0.01)
+   // .diff(osc(3))
+	.scale(1.0)
+//
+pattern2()
+	.scrollX(0.26)
+	.layer(pattern2()
+		.scrollX(-0.06))
+	// .diff(osc(3))
+	// .layer(pattern2().scrollX(-0.38))
+	.out(o3)
+
+
+
+
+src(o3)
+	.scrollX(-0.125 / 2)
+	.scale(1.56)
+	.out(o1)
+
+src(o1)
+	.repeat(2, 2)
+	//.diff(shape(100, 0.1, 1.8).repeat(3, 3))
+    .diff(osc(3, 0).rotate(0,0.2).kaleid())
+	.out(o2)
+
+render(o2)

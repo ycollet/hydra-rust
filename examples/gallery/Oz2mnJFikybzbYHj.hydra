@@ -1,0 +1,47 @@
+// licensed with CC BY-NC-SA 4.0
+// https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43511083/original_c3be0420cc650a45647e7304a7063d44.png?1770781821?bc=0');
+// --- AUDIO INPUT ---
+a.hide();
+// más resolución espectral
+a.setBins(4);
+// seguís teniendo fluidez,
+// pero ahora responde mejor
+a.setSmooth(0.965);
+// mantiene sensibilidad media
+a.setCutoff(1);
+// a.fft[0] = graves
+// a.fft[1] = medios
+// a.fft[2] = agudos
+// --- MÁSCARA DINÁMICA ---
+osc(() => 6 + a.fft[0] * 14, () => 0.073 + a.fft[1] * 0.08)
+	.thresh(() => 0.12 + a.fft[2] * 0.18, 0)
+	.modulate(src(s0)
+		.contrast(() => 1.271 + a.fft[1] * 0.28), () => 0.796 + a.fft[0] * 0.34)
+	.scrollX(() => a.fft[0] * 0.016)
+	.scrollY(() => a.fft[1] * 0.012)
+	.out(o1);
+// antes demasiado amortiguado
+// desplazamientos un poco más notorios
+// --- COMPOSICIÓN PRINCIPAL ---
+src(s0)
+	.saturate(() => 1.08 + a.fft[2] * 0.24)
+	.modulate(osc(() => 10.335 + a.fft[1] * 9.5, 0, () => 1.2 + a.fft[2] * 3.2)
+		.brightness(() => -0.4 + a.fft[0] * 0.22)
+		.modulate(noise(() => 3 + a.fft[2] * 8, () => 0.05 + a.fft[1] * 0.06)
+			.sub(gradient()), () => 0.6 + a.fft[0] * 0.55), () => 0.003 + a.fft[2] * 0.028)
+	.layer(src(s0)
+		.mask(o1)
+		.scale(() => 0.449 + a.fft[0] * 0.12, 16.285 / 25.432)
+		.scrollX(() => a.fft[1] * 0.019)
+		.scrollY(() => -a.fft[0] * 0.006))
+	.contrast(() => 1 + a.fft[1] * 0.16)
+	.hue(() => a.fft[2] * 0.04)
+	.out(o0);
+// color más sensible a agudos
+// más respiración visual
+// este era uno de los parámetros más apagados
+// mantiene la composición visual
+// pero respira más claramente
+// contraste más sensible
+// deriva cromática más perceptible

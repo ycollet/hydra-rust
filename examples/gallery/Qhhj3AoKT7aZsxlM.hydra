@@ -1,0 +1,58 @@
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-gif.js")
+
+// 1. GIF
+//martians 
+
+//s0.initGif("https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ2JqZHQweTNvZHAzM2Vva3F6ODdsOTEzaHI5ajlhZTRrejFpMGMzdSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/rD03nNzSFFnIeJ8Ys5/giphy.gif")
+
+
+s0.initGif("https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExZG56MTN1bGhic2s1NDE2M2w2MHQ0emxydDVjZm0zNjhna3JyMm9mbSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ecJnstocDSaVZK9nOr/giphy.gif")
+
+//despair the zero
+//s0.initGif("https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExaHR2dXlhendjaXZrcG1sa2thcGdlajhtZGszNWx1ZGhmZmJ6cnloYSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/AD9BpxcoOX2ixrQQ8D/giphy.gif")
+
+//s0.initGif("https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExcnYzaDExYXRydDB5ZjJtbnp2bGM2M28ydmw4c2p3cDQwamExdHZjZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/1XzvrkGv9Ohuw1VnMj/giphy.gif")
+
+osc(10, 1, 5) 
+// waves.
+  .color(0, 1, 0) 
+  .rotate(0.30, 40) 
+  .pixelate(0, 66) 
+  .mult( osc(40, 0.09).thresh(0.31).rotate(0, .18) ) 
+  .modulateRotate( osc(2, .0009).thresh(0.88, 0.9), () => 9) 
+
+// RED BALL
+  .diff( shape(240, .55, 0).color(6, 0, 0) ) 
+
+// GREEN BALL
+  .layer(
+    shape(100, .04, .8) 
+      .luma() 
+      .color(0, 1.2 , 0) 
+      .scrollX(() => Math.sin(time * 1.9) * 0.79)    
+      .scrollY(() => Math.cos(time* 4.0) * 0.2) 
+  )
+  .scale(3, .6, .6) 
+
+// BLUE BALLS
+  .layer(
+    shape(100, .04, .8) 
+      .luma() 
+      .color(.0 , 0, 1)
+      .scrollX(() => Math.sin(time * 1.9) * 0.9) 
+      .scrollY(() => Math.cos(time * 1.0 * .8) * 4
+              ) 
+  )
+  .scale(1.6, .2, .3) 
+
+//  GIF
+  .layer(
+    src(s0)
+      .luma(0) 
+      .scale(0.9) 
+  .mask(solid(.4, .0, .4, 0.7)) 
+  )
+
+  .out()
+
+

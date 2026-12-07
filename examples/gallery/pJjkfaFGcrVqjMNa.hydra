@@ -1,0 +1,14 @@
+(async() => {
+    // disintegration
+// by Ritchse
+// instagram.com/ritchse
+osc(8.275, 0.16)
+	.modulate(noise(2.798), 0.133)
+	.diff(o0)
+	.modulateScrollY(osc(2.952)
+		.modulate(osc()
+			.rotate(), 0.006))
+	.scale(1.139)
+	.color(1.549, 1.751, 1.4)
+	.out();
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,28 @@
+
+ 
+speed = 0.3
+
+voronoi(10,1)
+  .colorama(2)
+  .modulate(noise(5),0.05)
+  .colorama(20)
+  .thresh(0.7,0.7)
+
+  .color(()=>Math.sin(time)*3
+    ,()=>Math.sin(time)*2
+    ,()=>Math.sin(time)*3+2)
+
+  .brightness(-0.5)
+  .rotate(()=>time%360)
+  .scale(()=>Math.sin(time)+1.1)
+
+  .modulate(shape(3,0.3,0.1)
+    .rotate(()=>time%360)
+    .repeat()
+    .scrollX(0,0.2))
+  .scale(0.5)
+  
+.out(o0)
+
+
+render(o0)

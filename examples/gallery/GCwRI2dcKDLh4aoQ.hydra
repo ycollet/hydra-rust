@@ -1,0 +1,6 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+shape(4)
+	//.kaleid()
+	.rotate(1,0.7)
+	.repeat(5,5)
+	.out();

@@ -1,0 +1,133 @@
+// Set the frame rate
+fps = 60;
+
+rn=()=>Math.random()
+ww=width>height?height/width:1
+hh=height>width?width/height:1
+
+// Initialise the constants
+rat=8500/816
+fstscrl=5
+rat2=25
+fstscrl2=25
+
+// Define some variables for calculations and transformations
+rn = () => Math.random();
+ww = width > height ? height / width : 1;
+hh = height > width ? width / height : 1;
+
+// Random code to glitch the gif
+//src(s0).modulate(src(s0).scrollX(0,.01).modulateScale(noise(15,1).mult(s0,20),100),.01).scale(1,ww,hh).out()
+
+
+// Initialize an image from a URL : Add multiple images and control via midi
+//s1.initImage("https://upload.wikimedia.org/wikipedia/commons/b/b8/El_cuadrado_del_arco_iris.png");
+s1.initImage("https://upload.wikimedia.org/wikipedia/commons/8/83/Johan_Zoffany_-_Tribuna_of_the_Uffizi_-_Google_Art_Project.jpg")
+
+
+// OUT o0
+// Apply a series of visual effects to the image
+src(s1)
+  // Add a hue shift effect to create color variation over time
+  .blend(src(o0).hue(-1 / width), () => (Math.sin(time / 4) + 0.1) / 2)
+  // Scroll the image horizontally
+  .scrollX(() => (Math.sin(time / 4)) / width, 0.1)
+.modulate(solid()
+          .add(gradient().brightness(-.1).mult(noise(1,-.1).scale(1,ww,hh,rn(),rn())))
+)
+// Modulate into circles
+//.modulatePixelate(voronoi(4,0.2),32,2)
+//Audfio REactuve Modultae
+//.modulate(o0, ()=>a.fft[1]*2 * 0.3)
+.modulateHue(o0,2.5)
+  // Output the final visual
+  .out(o0);
+
+
+// OUT O1
+//screencap()
+
+src(o0)
+.repeat(5,3, ()=>a.fft[0]*2, ()=>a.fft[1]*2)
+.scrollY(.5,0.1)
+.layer(
+  src(o1)
+  .mask(o0)
+  .luma(.01, .1)
+  .invert(.2))
+.modulate(o1,.02)
+.out(o1)
+
+// OUT O2
+
+// Initialise the TEXT FONTS
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+let arde  = {
+        font: "arial",     // the font-family
+        fontStyle: "italic",    // normal, bold, etc
+        fontSize: "80%",       // must be either "auto", a percentage like "90%", or pixels like "100px"
+        textAlign: "center",    // center, left or right
+        fillStyle: "pink",     // a css color, CanvasGradient or CanvasPattern
+        strokeStyle: "#ff44a7",   // a css color, CanvasGradient or CanvasPattern
+        lineWidth: "2%",        // a percentage of the final fontSize
+        lineJoin: "miter",      // miter, bevel or round
+        canvasResize: 4,        // a factor by which to resize the canvas that displays the text
+        interpolation: "linear",// linear or nearest. represents the interpolation used inside hydra for the text's canvas
+    };
+let espacio = "\n"
+let como = "WWC"
+let memoria = "ART"
+
+// Text script 2
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+hydraText.font = "serif"
+hydraText.lineWidth = "2%"
+str = " <3 "
+
+
+
+src(o2)
+.layer(src(o0).mask(noise(1,.1).pixelate(width,1).thresh(.5,0)),.01)
+.layer(src(o0).modulateScale(noise(1,.1)).modulate(noise(2,.1))
+.modulate(src(o0),.1))
+.layer(text(str).scrollY(0, ({time}) => Math.sin(time*0.0001)/0.3).repeatX(2).modulateRotate(noise(1,0.2),1).diff(strokeText(str).modulateScale(noise(1,1), .4)))
+//.layer(text("ART", arde))
+	//.scrollY(0, ({time}) => Math.sin(time*0.001)/0.3)
+	//.repeatY(2)
+	//.modulateRotate(noise(1,0.2),1))
+.out(o2)
+
+
+
+
+//OUT o3
+
+// INITIALISE GIF
+await loadScript("https://hyper-hydra.glitch.me/hydra-gif.js")
+s0.initGif('https://giphy.com/clips/pixelart-unicorn-nyan-Ze44chcCSUpyVN1gmQ')
+s0.initGif("https://media.giphy.com/media/VqTPOP6A7W2dbclMXZ/giphy.gif")
+
+
+osc(Math.PI,.25).add(noise(1,1).scale(1,ww,hh)).thresh(1,0,.5).modulateScale(
+src(s0).scale(1,rat*ww,hh,rn()).modulate(solid(1,0),()=>time/25).thresh(.75,0)
+.add(src(s0).scale(1,rat*ww,hh,rn()).modulate(solid(1,0),()=>time/35).thresh(.75,0))
+.modulateScale(src(s0).scale(1,rat*ww,hh,rn()).modulate(solid(1,0),()=>time/55),-.5)
+,1).mult(src(o1))
+.out(o3)
+
+
+src(o0).
+mask(src(s0)
+  .invert(1)
+  .scrollX(20,0.5))
+  .layer(src(s0).scrollX(20,0.5).repeat(5,3, ()=>a.fft[0]*2, ()=>a.fft[1]*2).luma(0.1,0.1))
+	.out(o3)
+
+
+
+// Render the final output to the screen
+render();

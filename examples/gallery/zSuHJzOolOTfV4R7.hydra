@@ -1,0 +1,17 @@
+s0.initVideo("https://media.giphy.com/media/IDfre6fw3xBcHCESQZ/giphy.mp4")
+s1.initVideo("https://media.giphy.com/media/3o7TKtDXJ48AogQxBC/giphy.mp4")
+s2.initVideo("https://media.giphy.com/media/wSozwVQEuv4hUSBUoX/giphy.mp4")
+
+
+src(s0)
+.modulateScrollY(osc(0.5,0.003),0.4,0.2)
+.blend(gradient(1))
+.kaleid()
+.modulate(src(s1)
+          .colorama(1)
+          .color(10))
+.scale(0.7)
+.diff(src(s2).modulate(src(s2).modulateScrollY(osc(0.5,0.003),0.4,0.2)))
+.out(o0)
+
+render(o0)

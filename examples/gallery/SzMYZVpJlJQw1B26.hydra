@@ -1,0 +1,28 @@
+fps = 30
+setResolution(960, 540)
+
+// Configuration audio (0 = graves, 1 = médiums, 2 = voix/claps, 3 = aigus)
+a.setBins(4)
+a.setSmooth(0.7)
+a.setCutoff(1.5)
+a.hide()
+
+bpm = 180
+cycle = () => (time * (bpm / 60)) / 4
+isRev = () => (Math.floor(cycle()) % 12) === 11
+
+// Tunnel liquide organique corrigé
+voronoi(7, 0.25, 0.3)
+  .scrollY(() => time * 0.15 + a.fft[2] * 0.25)
+  .kaleid(3)
+  .modulateScale(osc(4, 0.1).rotate(1.5), () => 0.15 + a.fft[0] * 0.45)
+  .color(
+    () => 0.95 + a.fft[0] * 0.8,
+    () => 0.25 + a.fft[2] * 0.75,
+    () => 0.65 + a.fft[3] * 0.9
+  )
+  .contrast(1.4)
+  .rotate(() => (isRev() ? -1 : 1) * time * 0.12)
+  .invert(() => isRev() ? 1 : 0)
+  .blend(o0, 0.72)
+  .out()

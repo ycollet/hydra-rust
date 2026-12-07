@@ -1,0 +1,9 @@
+pb.setName("deme/codex")
+osc(100,.0001) // ENTRADA
+  .rotate(1.56)
+  .kaleid([1,8,2,4,6,8,1].smooth())
+  .thresh() 
+.mult(
+  	shape([3,100,6,9,3].smooth(),.25,0.001)
+      .scale(1.5,1.1,1.9))
+.out() // SALIDA

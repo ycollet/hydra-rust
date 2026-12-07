@@ -1,0 +1,7 @@
+n = ({time}) => Math.sin(time/20)*10 + 25
+func = () => osc(40, 0.03, 1).modulate(noise(5,0.02).add(src(o0).scale(1.15), 0.075))
+pix = () => shape(3,0.42).scale(1,1.3).rotate(({time}) => Math.sin(time/60)*-13).repeat(n,n)
+pix().mult(func().color(1,0.1,0.2).pixelate(n,n)).modulate(src(o1).scale(1.3).rotate(3)).scrollX(2, 0.007).out(o1)
+pix().mult(func().color(0.45,0.3,0.95).pixelate(n/5,n/4)).scrollX(1/n/3, 0.004).modulate(src(o2).scale(0.99).rotate(4)).scrollX(-3, 0.004).out(o2)
+pix().mult(func().color(0.1,0.5,1).pixelate(n,n/3)).scrollY(2/n/3).scrollX(3, 0.005).out(o3)
+solid().add(src(o1),1).add(src(o2),1.2).add(src(o3),1.5).modulate(src(o0).scale(1.0001), 0.04).rotate(({time}) => Math.sin(time/45)*1.1).out(o0)

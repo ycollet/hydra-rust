@@ -1,0 +1,19 @@
+(async() => {
+    setFunction({
+    name: 'mask2',
+    type: 'combine',
+    inputs: [
+    ],
+    glsl:
+  `   float a = _luminance(_c1.rgb);
+     return vec4(_c0.rgb*a, a*_c0.a);`
+  })
+
+gradient(1).layer(noise(4).luma(0.1).mask(shape(4, 0.6))).out()
+
+gradient(1).layer(noise(4).luma(0.1).mask2(shape(4, 0.6))).out(o1)
+
+
+render()
+
+})().catch(err=>log(err.message,"log-error"))

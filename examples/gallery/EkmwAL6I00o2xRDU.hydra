@@ -1,0 +1,20 @@
+(async() => {
+    // Aqautic blubs
+// By Khoparzi
+// https://khoparzi.com
+gradient(1.25)
+	.add(noise(), () => Math.cos(time / 2))
+	.modulateRotate(src(o0)
+		.rotate(4, -0.275), 1.14)
+	.mult(shape(3), 0.8)
+	.repeat(7.541, 5)
+	.mult(shape(3)
+		.scale(() => Math.sin(time / 3)), .38)
+	.rotate(11, 2.387)
+	.diff(src(o0)
+		.rotate(0.894, -.12), 0.1)
+	.scale(1.13)
+	.luma(-.014)
+	.diff(o0)
+	.out();
+})().catch(err=>log(err.message,"log-error"))

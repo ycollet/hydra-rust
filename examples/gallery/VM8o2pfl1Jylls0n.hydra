@@ -1,0 +1,12 @@
+rb=()=>gradient().g().color(-1,0,1).luma(0,0).pixelate(1,8)
+
+src(o0).hue(.003)
+  .layer(src(o0).color(.98,.98,1.05).mask(voronoi(8,.2,0).thresh(.5,0)))
+  .modulate(
+  osc(12,0,1.5).pixelate(8).brightness(-.5).modulate(
+    voronoi(8,.2,0).sub(gradient()),1),.01)
+  .layer(
+  rb().add(rb().hue().rotate(Math.PI/2)).luma(0,0).mask(
+    shape(4,.4,0).repeat(8,8).mult(voronoi(8,.2,0).thresh(.5,0))))
+  .out()
+

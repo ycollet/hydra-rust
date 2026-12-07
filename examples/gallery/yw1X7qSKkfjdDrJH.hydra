@@ -1,0 +1,5 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+shape(6,0.3,0.1).add(solid(0.4,0.3,0.9)).add(osc(0.1,0.1,0.1)).add(gradient([10,10,10])).add(voronoi(09,1,1)).out()
+                     
+                     
+                     

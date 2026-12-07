@@ -1,0 +1,4 @@
+
+// Drunk in Taipei
+
+noise(1).mult(noise(2).modulatePixelate(o0,2,10).rotate(1),10).blend(voronoi(12,0.2,2),0.33).add(o0,0.9).modulate(o0,0.2).out()

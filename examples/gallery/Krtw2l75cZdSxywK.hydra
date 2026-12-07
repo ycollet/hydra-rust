@@ -1,0 +1,7 @@
+//Enterable zoom modulation with music
+//@HirotoshiUchida
+value = window.prompt("Enter value.(Range of enterable value is  -1 < value < 0 , and 0 < value < 1.)", "");
+var music = new Audio('https://miku3.net/asset/sound/html5/op.ogg');
+music.play();
+s0.initCam()
+src(s0).scale(value).blend(o0,0.9).mult(osc(10,0.5,300).diff(gradient(1)).diff(solid([0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1].smooth(),[0,0,0,0,1,1,1,1].smooth(),[0,0,1,1].smooth(),[0,1].smooth())).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).saturate([0,5].smooth()).brightness([0,1].ease('sin')).contrast([1,2].fit().offset(3/4).smooth())).modulateScale(shape(4,[0,1].smooth(),[0,1].reverse().smooth()),()=>(a.fft[0]*0.5+1)).modulateRotate(voronoi(()=>(a.fft[1]*1+1)),()=>(a.fft[2]*1.5+1)).invert().out()

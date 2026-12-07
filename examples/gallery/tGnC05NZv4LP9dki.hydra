@@ -1,0 +1,6 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(()=>mouse.x,0.2,1).kaleid(10).out(o0)
+shape(30,0.8). mult(o0, 0.8).scale(0.5).modulate(noise(1,1,0.6),0.6).rotate(({time})=>Math.sin(time)).out(o1)
+render(o1)

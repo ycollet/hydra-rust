@@ -1,0 +1,23 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//El Bee via ex zee ex (https://www.youtube.com/watch?v=fVQxY-OUglI)
+// The fuzz at end of the diffs and kaleid take us somewhere else
+
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/5/53/Garden_oracle_1_score_1.jpg")
+osc(8)
+	.modulate(src(s0), 0.255)
+	.out(o0)
+
+osc(5.7, 0.11, ({
+		time
+	}) => 0.79 * Math.abs(Math.sin(0.11 * time)))
+	.diff(shape(4, ({
+		time
+	}) => 0.51 * Math.abs(Math.sin(0.11 * time)), 0.59))
+	.rotate(() => 0.33*time%360)
+	.diff(shape(4, ({
+		time
+	}) => 0.253 * Math.abs(Math.sin(0.37 * time)), 0.37))
+	.rotate(() => -0.165*time%360).saturate(1.2).kaleid(1.5).
+out()
+
+speed=0.75

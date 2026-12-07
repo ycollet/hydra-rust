@@ -1,0 +1,5 @@
+
+
+noise(1,0.1).rotate([1,2,3].fast(0.2)).invert().modulate(o0,0.1)
+  .modulate(o0,0.1).pixelate(100,100).modulate(noise(4),0.1)
+  .thresh(0.9,0.02).contrast(1.1).blend(o0,0.4).blend(o0,0.02).modulate(noise(4,4),0.09).out()

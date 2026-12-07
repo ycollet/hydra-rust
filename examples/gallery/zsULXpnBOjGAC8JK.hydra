@@ -1,0 +1,9 @@
+shape(250, 0.6).modulateScale(
+  	osc(10).scale(() => 10 * Math.sin(time) + 2)
+  ).rotate(-time).diff(
+  	shape(250, 0.6).modulateScale(
+  		osc(10).scale(() => 10 * Math.sin(time * 1.1) + 2)
+  	).rotate(time)
+  )
+  .scale(0.3)
+  .out();

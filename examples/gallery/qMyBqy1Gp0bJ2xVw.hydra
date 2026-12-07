@@ -1,0 +1,9 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(30, 0.1, 9)
+    .kaleid(3)
+    .blend(o0, 0.99)
+
+		.mult(shape(9, 0.4, 0.05).Hue())
+			.luma(0.8, 0.01)
+			.out(o0)

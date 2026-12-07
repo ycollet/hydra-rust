@@ -1,0 +1,22 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+ente
+a.show()
+a.setBins(10)
+a.setCutoff(0.01)
+
+osc(10,0,1).color(9,1,6)
+.saturate (1)
+.rotate(60, ()=>a.fft[0] *0.001
+
+ )
+.luma(0.5,0.1)
+.kaleid (2)
+.sub(shape(3),0.1)
+  .out()
+
+
+
+
+
+
+
+

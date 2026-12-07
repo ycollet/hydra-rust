@@ -1,0 +1,47 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Instagram: @cs.flamingo
+
+const core = noise(1, 5) //a.fft[0] / 100)
+	.color(1.2, 1, 0.8)
+	.hue(() => Math.sin(time)*0.05)
+	.brightness(() => Math.sin(time)*2)
+	.mask(shape(4, 0.2, 0)
+		.scale(1, 0.01, 1.6)
+		);
+
+let dirY = -1;
+const getDirY = () => {
+	if (Math.random() < 0.002) {
+		dirY = dirY * -1;
+	}
+	return dirY;
+}
+
+let dirX = -1;
+const getDirX = () => {
+	if (Math.random() < 0.002) {
+		dirX = dirX * -1;
+	}
+	return dirX;
+}
+
+const randomTime = () => {
+	if (Math.random() < 0.01) {
+		return 1;
+	} else {
+		return Math.random() * 1e-2;
+	}
+}
+
+src(o1)
+	.scroll(() => getDirX() * 0.002, () => getDirY() * 0.002)
+	.scale(1.002, 1, 1)
+	.layer(core)
+	.rotate(() => randomTime())
+	.out(o1);
+
+
+
+src(o1)
+	.out(o0);
+render(o0);

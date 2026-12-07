@@ -1,0 +1,13 @@
+//
+// ♥♥♥ Alexey Navalny hacks FSB ♥♥♥
+//
+// src: bellingcat.org, https://www.youtube.com/watch?v=gwvA49ZXnf8
+//
+s0.initVideo("https://srv-store5.gofile.io/download/MBmCSe/a.mp4")
+src(s0)
+  .add(noise(1, .2)).color(.8, .8, .8)
+  .rotate( ()=>time/10 )
+  .colorama(0.4).out()
+
+
+

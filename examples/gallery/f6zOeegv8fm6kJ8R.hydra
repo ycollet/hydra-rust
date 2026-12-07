@@ -1,0 +1,16 @@
+// default
+speed = 0.01;
+noise(37.352, 0.116)
+	.thresh(0.209, 0.002)
+	.color(0.53, 0.045)
+	.colorama(0.425)
+	.saturate(() => Math.sin(time) * 0.455)
+	.hue(() => Math.sin(time) * 0.345)
+	.repeat(8.977, 0.919, 0.572, 0.254)
+	.blend(noise(0.29, 0.045))
+	.modulateRepeat(osc(1.39), 0.007, 0.623, 0.906, 1.384)
+	.modulateRepeatX(osc(4.1), 0.263, ({
+		time
+	}) => Math.sin(time) * 0.079)
+	.scale(1.944, 0.809, 0.053)
+	.out(o0);

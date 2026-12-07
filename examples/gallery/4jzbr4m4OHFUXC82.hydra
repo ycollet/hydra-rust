@@ -1,0 +1,29 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+setResolution(720,720)
+canvas = document.getElementsByTagName('canvas')[0]
+canvas.style['imageRendering'] = 'auto'
+canvas.style['width'] = ''
+canvas.style['height'] = ''
+canvas.parentElement .style['text-align'] = 'right'
+
+s0.initCam(0,{mag:'linear'})
+c = ()=> src(s0).scroll(.1,.1).scale(1.5,-1.3)
+src(o0)
+	.brightness(-.006)
+	//.rotate(Math.PI/16)
+	.saturate(.97)
+	.color(1,.9,1.02)
+	.add(c().luma(.32,0).saturate(0).modulateScale(o0,-1),.1)
+	.layer(c().luma(.37).saturate(0))
+	.out()
+src(o0)
+	.hue(.2)
+	.out(o1)
+render(o1)
+fps=24
+
+
+
+
+
+

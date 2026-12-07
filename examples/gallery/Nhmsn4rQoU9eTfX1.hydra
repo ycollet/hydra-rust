@@ -1,0 +1,9 @@
+// If you were using the camera
+s0.initCam();
+src(s0)
+	.scrollX(0.1,0.2)
+	.pixelate(9.942, 21.067)
+	.kaleid(4)
+	.rotate(0.421, 0.127)
+	.kaleid(4)
+	.out();

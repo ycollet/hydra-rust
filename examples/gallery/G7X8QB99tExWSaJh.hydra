@@ -1,0 +1,21 @@
+// C
+// by @goulvenpop
+
+ar = ()=>window.innerHeight/window.innerWidth
+
+shape(4)
+  .rotate(Math.PI/4)
+  .scale(0.5,0.33)
+  .color(1,0,0.2)
+  .add(o1,0.91)
+  .hue(0.05)
+  .scrollX(0.05).rotate([1,1.001])
+  .scale([0.9,0.91],0.7,1)
+  .out(o1)
+  
+solid()
+  .add(o1,1)
+  .color(0.99,0,1.5)
+  .saturate(0.7)
+  .scale(1,ar)
+  .out(o0)

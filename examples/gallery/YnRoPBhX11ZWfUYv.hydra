@@ -1,0 +1,43 @@
+
+
+s0.initCam()
+
+src(s0)
+  .contrast(0.8)  
+  .saturate(1.2)  
+  .brightness(10.1)
+  .luma(0.4, 0.15) 
+  .out(o1) 
+
+
+osc(10, 0.05, 0.85)
+  .color(0.48, 0.75, 0.5)  
+  .modulate(noise(2.72).thresh(0.5, 0.1))
+  .rotate(() => time * 0.012)
+  .diff(osc(5, 0.2, 2).color(1.9, 0.6, 0.3)) 
+  .blend(o1, 0.2)
+  .out(o0) 
+
+
+src(s0)
+  .contrast(1.8)  
+  .saturate(1.5)
+  .brightness(0.2)
+  .luma(0.3, 0.61) 
+  .modulate(o0, 0.6)
+  .blend(o0, 1.6) 
+  .out(o3) 
+
+
+osc(10, 0.1, 1)
+  .color(0.5, 1, 10.8)
+  .modulate(o2, 0.5) 
+  .scale(() => 1 + a.fft[0] * 0.2) 
+  .blend(o2, 0.6) 
+  .out(o1)
+
+src(o3)  
+  .scale(1.01)  
+  .modulate(o1, 0.2)
+  .blend(o3, 0.7) 
+  .out(o1)

@@ -1,0 +1,6 @@
+osc().color(2,0,298)
+shape(3).hue(()=>mouse.x/320)
+	.scale(100,5,()=>mouse.y/10)
+  .mult(osc(10,1,100))
+  .modulateRepeat(osc(7), 7, 3.0, 2.5, 4.5)
+  .out()

@@ -1,0 +1,110 @@
+const colourGap = random(0.25, 1)
+const r = random(colourGap, colourGap + 1);
+const g = random(colourGap, colourGap + 1);
+const b = random(colourGap, colourGap + 1);
+
+const rStart = random(1, 9);
+const gStart = random(1, 9);
+const bStart = random(1, 9);
+
+const modScaleXOff = random(-1, 1);
+const modScaleYOff = random(-1, 1);
+const modAmountXOff = random(-1, 1);
+const modAmountYOff = random(-1, 1);
+const multScrollXOff = random(-Math.PI, Math.PI);
+
+osc(random(random([50, 100, 150]), random([200, 300, 400])), random(-0.001, 0.001), Math.sin((rStart * gStart * bStart)))
+  .color(
+    map(Math.abs(Math.sin((0.91 * random(Math.PI) + rStart) * rStart)), random(-1, -0.5), random(0.1, 0.2), 0.5, r),
+    map(Math.abs(Math.cos((0.92 * random(Math.PI) + gStart) * gStart)), random(-1, -0.5), random(0.1, 0.2), 0.5, g), 
+    map(Math.abs(Math.tan((0.93 * random(Math.PI) + bStart) * bStart)), random(-1, -0.5), random(0.1, 0.2), 0.5, b)
+  )
+  // .color(r, g, b)
+  // .hue(Math.sin(rStart * gStart * bStart))
+  .rotate(random(Math.PI))
+  .modulateRotate(
+    osc(random(5, 10), random(0.001), random(10))
+      .modulate(osc(random(), random()))
+      .modulateRotate(
+        osc(random(1, 5), random(0.01), random())
+          .modulate(osc(random(), random()))
+          .scale(0.5)
+      )
+      .scale(0.5)
+      .scale(
+        ({time}) => map(Math.sin(time * 0.001 + modScaleXOff), -1, 1, 1, 4),
+        ({time}) => map(Math.cos(time * 0.001 + modScaleYOff), -1, 1, 0, 4)
+      )
+      ,
+      ({time}) => map(Math.cos(time * 0.009 + modAmountXOff), -0, 1, 0, 1)
+      ,
+      ({time}) => map(Math.sin(time * 0.001 + modAmountYOff), -1, 1, 10, 20)
+  )
+  .invert()
+  // .blend(o1, 0.9)
+  // .blend(o1, ({time}) => map(Math.cos(time * 0.09 + blendOff), -1, 1, 0.1, 0.9))
+  .contrast(
+    1
+  )
+  .out(o1)
+
+solid(0,0,0)
+  .layer(o1)
+  .diff(
+    src(o1)
+      .kaleid(100)
+      .scale(2)
+      .rotate(Math.PI/2)
+      .invert()
+      // .invert(random([0, 1]))
+    ,
+    0.9
+  )
+  .mult(
+    src(o1)
+      // .color(r, g, b)
+      .scale(2)
+      .kaleid(100)
+      .rotate(-Math.PI/2)
+      .rotate(({time}) => map(Math.cos(Math.sin(time + 0.001 + multScrollXOff)), -1, 1, 0, Math.PI))
+      .rotate(({time}) => time + 0.001 + multScrollXOff)
+      .invert()
+      // .invert(random([0, 1]))
+    ,
+    0.9
+  )
+  .out(o0)
+
+
+function random(min, max) {
+  let rand = Math.random();
+  if (typeof min === "undefined") {
+    return rand;
+  } else if (typeof max === "undefined") {
+    if (min instanceof Array) {
+      return min[Math.floor(rand * min.length)];
+    } else {
+      return rand * min;
+    }
+  } else {
+    if (min > max) {
+      const tmp = min;
+      min = max;
+      max = tmp;
+    }
+
+    return rand * (max - min) + min;
+  }
+}
+
+function map(current, in_min, in_max, out_min, out_max) {
+  return (
+    ((current - in_min) * (out_max - out_min)) / (in_max - in_min) + out_min
+  );
+}
+
+
+
+
+
+

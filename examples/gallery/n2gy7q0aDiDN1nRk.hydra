@@ -1,0 +1,77 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+speed=0.05
+//-----setup------------
+hush()
+
+//-----------Out0------ play wiht the number of shapes crystal efecct 
+shape(3,
+      ()=>a.fft[3]*0.2 //not so big change but works
+      //()=>Math.sin(time)*0.8//for oscilating the size I don't use it but stand by works
+      ,0.5)
+  .rotate(1,0.5)
+  .repeat(() => -mouse.x/20,
+          () => -mouse.y/20)//the bigger "/number" bigger shapes
+  osc(22,[-0.05,0.5],0)//diferent shape goes really well with noise in O2 the change of spee is for the next kaleid(100)
+  .kaleid(100)//mixed with both just triangles or the previos osc on and off for noise o2 is cooler always with this on 
+.scroll(()=>time*2,()=>time*2) // Vic: added this scroll so the patterns moves on its own even if you don't move cursor - and with cursor even more :)
+  .scroll( 
+  	() => -mouse.x/width + 0.5,
+  	() => -mouse.y/height+ 0.5)//pixels with * movement with "/" move it with the music!
+.modulateRepeatY(osc(5),1,({time}) => Math.sin(time)*1)//don't even rememer wtf but gltich time better with noise o2 
+.modulateScrollY(osc(13,0.2,0))//sin waves again nice with noise o2 and gradient 
+.blend(o0,0.9)
+
+.out(o0)// uff that was a lot XD
+
+//-------out1--------
+osc(30)
+.layer(osc(15)
+.rotate(1)
+.kaleid(2)//originally off but look cool when is ON bellow you will know why
+.luma())
+.modulate(src(o3))//experimenting, well is cool with noise now im getting fan of that one XD don't use it with the .add in O2
+.mult(gradient())
+.colorama().luma(()=>a.fft[3]*0.8)
+.modulateScale(osc())//super trippi time with noise O2 and cool effect for gradient o2
+.out(o1)
+
+//---------Out2----where the magic becomes one...
+src(o1).modulate(o0,0.3)
+.modulateKaleid(  //all of them with or without the voronoi o3 give a plus
+   // noise(1,2))//mood 1 // Vic: just made faster to see more movement in o3
+ 	osc(3,0,0))//mood 2 // Vic: amazing shape in o2
+	//osc(3,0.2,0))//mood 2 wavi cool effect
+	//gradient().rotate(1.56,0.3))// spiral lake 
+
+//.add(o1,()=>Math.sin(time)*-0.5)//experimenting but this one in my opinion and I use it with only the mood 2 wavi but is cool for a soft part with all of them and must be use with the kalleid in O1 here is where i meant
+//.kaleid(2)//hahahah one kaleid for a random mood will say for DnB works well with noise o2 and mood2 wavi osc
+.out(o2)
+
+//-----out3----------this is really just for adding small changes to each mood. not so cool with .add ON in O2
+src(o2)
+.modulateScale(noise(1,0.02).blend(o3,0.9))
+.blend(o3,0.9)
+.luma(0.0032,0.25) // Vic: just made a bit smaller value here
+//.blend(o3,0.69)
+  //.modulate(o3).blend(o3,0.9)
+.brightness(0.001)
+.saturate(1.02)
+.modulateHue(src(o3)
+              .scale(1.01),0.7) // made amount of modulateHue 0.9 so the pattern "slides up". with nagative it'll be going down
+              //.scale(200),5)
+
+  .contrast(1.02)
+//.luma(.02)
+
+
+.out(o3)
+
+//------render O2-----have fun :D as well is cool to see all them smae time :P
+//render(o0)
+render(o3)
+
+
+a.show()
+

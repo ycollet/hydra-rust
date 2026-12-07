@@ -1,0 +1,8 @@
+bitfolly.update(NaN);
+s0.init({
+	src: bitfolly.canvas
+});
+src(s0)
+	.diff(src(o0)
+		.scale(0.493))
+	.out();

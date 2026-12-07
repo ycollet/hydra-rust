@@ -1,0 +1,16 @@
+
+
+s0.initCam()
+src(s0)
+  .saturate(()=>a.fft[3]*50)
+  .modulate(osc(()=>a.fft[1]*50-1000))
+  .rotate(0,0.2)
+  .pixelate(100,100)
+  .repeat(5,5)
+  .rotate(0,-0.2)
+.out()
+
+
+
+
+

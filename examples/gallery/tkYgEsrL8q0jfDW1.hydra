@@ -1,0 +1,4 @@
+// S.0Ki - Shapes
+// www.sonia-killmann.com
+
+osc(3,0.09,1).diff(voronoi(10,0.09,0.01).modulate(o0,0.2)).color(1,1,1).kaleid(()=>Math.pi(time)/7,0.02).rotate(2,0.02).modulate(o0,0.01).mult(shape(10).scale(3).repeat(3,3)).diff(shape(4).rotate(2,0.3).scale(3).repeat(2,2)).modulate(shape(12).rotate(-2,0.3).scale(3).repeat(10,10)).modulate(noise(()=>Math.cos(time)*0.3+2,0.2)).out()

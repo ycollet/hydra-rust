@@ -1,0 +1,21 @@
+//Kuarentin
+
+//lucasuait
+
+
+f = () =>
+  osc(200, 0.05, 1)
+    .saturate(0.5)
+    .luma(0.2, 0.5)
+    .color(50, 1, 5, 1);
+osc(200, 0.2, 1)
+  .rotate(1)
+  .layer(
+    f()
+      .saturate(0.5)
+      .luma(0.2, 0.5)
+      .color(50, 1, 5, 1)
+  )
+  .layer(f().luma(0.5, 0.01))
+.mask(noise(.5,50).thresh())
+  .out(o0);

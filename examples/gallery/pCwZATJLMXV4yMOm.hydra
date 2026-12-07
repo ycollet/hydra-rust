@@ -1,0 +1,27 @@
+function fx(func, min, max, param1) {
+	let pos = [];
+	if (func === Math.atan2 || func === Math.hypot || func === Math.imul || func === Math.max || func === Math.min || func === Math.pow) {
+		for (param0 = min; param0 <= max; param0++) {
+			pos.push(func(param0, param1));
+		};
+	} else {
+		for (param0 = min; param0 <= max; param0++) {
+			pos.push(func(param0));
+		};
+		return pos;
+	}
+};
+var mathematics = () => Math.tan(time / 10);
+const animation = 'easeInOutCubic';
+shape('st.x/st.y', 'st.x', 'st.y')
+	.colorama('st.x*st.y')
+	.hue('st.y/st.x')
+	.saturate('cos(st.y)')
+	.scroll(fx(Math.sin, -1, 1)
+		.ease(mathematics), fx(Math.cos, -1, 1)
+		.ease(animation))
+	.modulateRotate(osc(Math.PI * Math.E), () => (time / 100))
+	.modulateScale(osc(Math.PI + Math.E), 'sin(st.x)')
+	.blend(o0, 9 / 10)
+	.out()
+screencap()

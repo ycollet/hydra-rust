@@ -1,0 +1,67 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// --------------------
+// FONDO + PATRÓN ORGÁNICO
+// --------------------
+osc(5, 0.1, 1)
+  .kaleid(8)
+  .modulate(
+    noise(3)
+      .rotate(({time}) => time*0.2),
+    0.4
+  )
+  .scale(() => 1 + Math.sin(time*0.5)*0.15)
+  .scrollX(() => Math.sin(time*0.3)*0.05)
+  .scrollY(() => Math.cos(time*0.3)*0.05)
+  .color(0.2, 0.6, 0.8)
+  .contrast(1.2)
+  .saturate(1.3)
+  .out(o0)
+
+// --------------------
+// FORMAS ORGÁNICAS TIPO PLANTAS / ESTRELLAS
+// --------------------
+voronoi(5, 2, 3)
+  .modulate(
+    osc(8, 0.2, 1)
+      .rotate(({time}) => Math.sin(time*0.3)*Math.PI/6),
+    0.6
+  )
+  .kaleid(6)
+  .scale(() => 1 + Math.sin(time*0.6)*0.2)
+  .color(0.8, 0.5, 0.2)
+  .blend(o0, 0.7)
+  .contrast(1.5)
+  .out(o1)
+
+// --------------------
+// MOVIMIENTO CIRCULAR Y SUCCIÓN
+// --------------------
+noise(4, 0.5)
+  .modulateScale(osc(6, 0.1, 1), 0.8)
+  .modulateRotate(osc(7, 0.2, 1), 0.5)
+  .scrollX(() => Math.sin(time*0.4)*0.1)
+  .scrollY(() => Math.cos(time*0.4)*0.1)
+  .kaleid(8)
+  .blend(o1, 0.6)
+  .out(o2)
+
+// --------------------
+// PATRÓN CENTRAL HIPNÓTICO
+// --------------------
+shape(6, 0.03, 0.02)
+  .repeat(4, 4)
+  .rotate(({time}) => time*0.8)
+  .modulate(
+    osc(10, 0.2, 1)
+      .rotate(({time}) => -time*0.3),
+    0.7
+  )
+  .modulateScale(noise(3), 0.6)
+  .scrollX(() => Math.sin(time*0.3)*0.05)
+  .scrollY(() => Math.cos(time*0.3)*0.05)
+  .color(0.9, 0.7, 0.3)
+  .blend(o2, 0.7)
+  .contrast(1.5)
+  .out(o3)

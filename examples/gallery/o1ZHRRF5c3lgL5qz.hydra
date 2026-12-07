@@ -1,0 +1,14 @@
+a.setSmooth(.2)
+shape(()=>Math.sin(time)*3)
+.repeat(5,3, ()=>a.fft[1]*2,()=>a.fft[1]*4)
+.modulateScrollY(osc(4),.5)
+.out(o0)
+
+osc(1,.5,6)
+.colorama(11)
+.pixelate(20,0)
+.blend(o0)
+.out(o1)
+
+render(o1)
+a.hide()

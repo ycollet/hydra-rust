@@ -1,0 +1,34 @@
+s0.initCam()
+
+let punkVisual = src(s0)
+  .rotate(Math.PI / 2)
+  .scrollX(2)
+  .scrollY(0.6)
+  .modulate(noise(3, 0.2), 0.3)
+  .kaleid(7)
+  .invert()
+  .contrast(2)
+  .saturate(3)
+  .posterize(5)
+  .rotate(0.2, 0.1)
+
+let caraVisible = src(s0)
+  .rotate(Math.PI / 2)
+  .luma(0.4, 0.3)
+  .contrast(1.5)
+  .color(1, 0.3, 0.3)
+
+let ruido = noise(50, 0.1)
+  .luma(0.3)
+  .color(1,1,1)
+  .brightness(0.2)
+  .contrast(3)
+  .add(noise(30).luma(0.7), 0.3)
+
+punkVisual
+  .layer(caraVisible)
+  .out()
+// soy @codearock guachin
+
+
+

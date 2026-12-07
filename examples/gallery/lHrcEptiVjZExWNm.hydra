@@ -1,0 +1,7 @@
+
+//ANA G 
+s0 .initCam()
+src(s0) 
+  .modulateKaleid(o0, 2,1) 
+  //.scale(0.2)
+  .out(o0)

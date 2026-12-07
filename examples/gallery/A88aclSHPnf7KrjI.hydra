@@ -1,0 +1,17 @@
+
+
+
+
+osc(4,0.65).blend(src(s1),0.85). add(src(s2),0.75).repeat (10,10,0.5,0.5). rotate (1, 0.4). saturate ([1.3,-2, -1, 0.5]). modulateScale(src(o0), 10, 1)
+.out(o0)
+
+
+
+
+s1.initImage
+("https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Alfred_Holler_Selbstbildnis.jpg/640px-Alfred_Holler_Selbstbildnis.jpg")
+
+s2.initImage
+("https://www.syfy.com/sites/syfy/files/2022/01/scream-5-pic.jpeg")
+
+

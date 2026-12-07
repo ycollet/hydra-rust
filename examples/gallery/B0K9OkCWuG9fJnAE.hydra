@@ -1,0 +1,13 @@
+setFunction({name: 'oscwave', type: 'src', inputs: [
+  {name: 'scale', type: 'float', default: 30},
+  {name: 'speed', type: 'float', default: 0.5},
+  {name: 'offset', type: 'float', default: 0},
+  
+], glsl:`
+    vec2 st = _st * scale;
+	float ts = tan(sin(st.y+speed*time));
+	return vec4( ts-cos(st.x+offset), ts-cos(st.x), ts-cos(st.x-offset), 1.0 );
+`})
+
+oscwave(70,1.0,[0.4,0.7].ease('sin')).contrast(1.5).out(o0)
+// oscwave().out(o0)

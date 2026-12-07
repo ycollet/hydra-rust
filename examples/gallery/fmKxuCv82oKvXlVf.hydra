@@ -1,0 +1,14 @@
+a.show();
+a.setBins(4);
+
+src(o3)
+  .modulateHue(src(o0).scale((() => a.fft[01]*12)),100)
+  .layer(osc(Math.PI*8,0.2, (() => a.fft[03]*4)).mask(shape((4),0.0001,1))).out()
+
+src(o0).kaleid(4).out(o1)
+
+osc(5,(() => a.fft[01]*0.0005),4).add(0.5,0.01).blend(src(o0).scale(0.9)).out(o1)
+
+render(o3)
+
+src(o1).modulate(noise(3,0).luma(0.5,(() => a.fft[02]*12),4)).out(o3)

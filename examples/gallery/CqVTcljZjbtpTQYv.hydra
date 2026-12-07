@@ -1,0 +1,62 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+a.show()
+a.setScale(4)
+a.setCutoff(0.33)
+a.setSmooth(0.9)
+osc( 111, 0.1, 2 )
+.modulate(
+  osc( 2, -0.3, 100 )
+  .rotate(15)
+)
+.mult(
+  osc( 222, -0.1, 2)
+  .pixelate( 50, 50 )
+)
+.color( 0.9, 0.0, 0.9 )
+.modulate(
+  osc( 6, -0.1 )
+  .rotate( 9 )
+)
+.add(
+  osc( 10, -0.9, 900 )
+  .color(1,0,1)
+)
+.mult(
+  shape(900, 0.2, 1)
+  .luma()
+  .repeatX(2)
+  .repeatY(2)
+  .colorama(() => a.fft[3]*20)
+)
+.modulate(
+  osc( 9, -0.3, 900 )
+  .rotate( 6 )
+)
+.add(
+  osc(4, 1, 90)
+  .color(0.2,0,1)
+  //.color(0.2,0,1)
+)
+.repeat().modulate(osc(12).rotate(0.7,0))
+.hue().modulate(o1).kaleid().scroll(()=>a.fft[2]*0.1(time),0)//.mask(o2)//.modulate(o0)//.mask(o2).modulate(noise(2,2))
+//.rotate(1.57)
+//.rotate(()=>math.Sin(() => a.fft[3]*time),0.1)
+.color(1,0.6,0).hue(0.4)
+.out(o0)
+
+s0.initVideo("https://media.giphy.com/media/jjMzVt3jaDfzoKr49R/giphy.mp4")
+
+src(s0).modulateRepeat(osc(10), 3.0, 3.0, 0.5, 0.5).rotate(0.333,0.3)
+.out(o1)
+
+bpm = 124
+shape(4,()=>a.fft[3]*0.9/*[0.1,0.8].ease()*/,0.9).repeat(2,4)
+.kaleid(4)
+.out(o2)
+
+
+
+render(o0)

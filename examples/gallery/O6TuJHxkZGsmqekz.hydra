@@ -1,0 +1,11 @@
+//@musenartist
+// trinkets | rockstar
+
+osc(29,-.001, 3.628)
+	.modulateRepeat(shape(4, 0.6,0.6), 6, 3,.8)
+	.modulatePixelate(voronoi(13, 0.1), 34.965, 0.049)
+.blend(voronoi(20,1,0.1),2)
+.mult(noise(22,0.6),1)
+.kaleid(5)
+.scale(1.3)
+	.out();

@@ -1,0 +1,4 @@
+gradient([1,1,24], ()=>a.fft[0]).add(noise(15, 0.3)
+.modulateKaleid(osc(5,0.25,0),50)
+.modulateScrollY(osc(100),0.5,0))
+  .out(o0)

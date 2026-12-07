@@ -1,0 +1,12 @@
+// Hydra sketch goes below
+        a.setBins(10)
+        a.setCutoff(1)
+        a.setScale(5)
+        a.setSmooth(.97)
+        a.show()
+
+        osc(100, 0.01, 1.4)
+            .rotate(0, 0.1)
+            .mult(osc(10, 0.1).modulate(osc(10).rotate(0, -0.1), 1))
+            .color(() => a.fft[2] * 4, () => a.fft[4] * 4, () => a.fft[6] * 4)
+            .out(o0)

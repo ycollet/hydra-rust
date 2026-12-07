@@ -1,0 +1,2 @@
+
+shape(10, 0.8). color( () => mouse.y * 0.001 , 2, 1). out()

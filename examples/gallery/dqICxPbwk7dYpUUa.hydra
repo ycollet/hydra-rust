@@ -1,0 +1,23 @@
+(async() => {
+    osc(31.201)
+	.color(0.647, 0.025, 0.962)
+	.rotate(0.018, 0.004)
+	.modulate(osc(6.679).rotate(0.034).add(o0, 0.165))
+	.add(
+		osc(0.736, 0.019, 0.174)
+			.diff(osc(2.265, 0.065, 9.662))
+			.blend(o0, 0.164)
+			.color(0.081, 0.904, 1.168)
+	)
+	.contrast(1.401)
+	.out(o0)
+osc(2.678, 0.038, 0.388)
+	.color(1.03, 0.132, 0.059)
+	.blend(o0, 0.096)
+	.diff(o0)
+	.modulate(o1, 0.045)
+	.luma(0.068)
+	.out(o1)
+render(o1)
+
+})().catch(err=>log(err.message,"log-error"))

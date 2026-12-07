@@ -1,0 +1,26 @@
+
+// Marcus A. Gordon
+// @magfoto
+
+osc(10, 0.2, () => Math.tan(time * 0.7))
+  .modulate(
+    osc(25, 0.1, 0.5)
+      .pixelate(50, 50)
+      .scale(
+        ({ time }) => Math.cos(time * 1) * 0.5 + 1
+      )
+      .modulate(noise(0.6, 0.5)),
+    0.5
+  )
+  .blend(
+    voronoi().modulate(
+      osc(9, -0.1, 0.1)
+        .modulateKaleid(osc(11, 0.5, 0), 50)
+        .scale(0.1, 0.3)
+        .modulate(noise(5, 0.1))
+        .mult(solid(1, 1, 0.3))
+    )
+  )
+  .mult(osc(10, 0.2, () => Math.sin(time * 0.7)))
+
+  .out();

@@ -1,0 +1,21 @@
+//@vaglib
+
+noise(3,-0.1,-0.3)
+.rotate(100,-0.1,-20).mask(shape(5,100))
+.colorama(-100)
+.color(-0.3)
+.mult(voronoi(250,0.1,7).color(33))
+.add (shape(-305,0.2,0.5))
+  .mult(voronoi(10,27,0.1).blend(o0).blend(o0)
+       .color(20).diff(gradient(-90.08)))
+.modulateScale(o0)
+.modulateScale(o0,0.5,0.9,9.1)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+
+
+
+.out(o0)

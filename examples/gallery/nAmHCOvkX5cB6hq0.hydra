@@ -1,0 +1,14 @@
+src(o0)
+  .modulate(gradient().brightness(-0.1),-0.05)
+.layer(osc(10,0.2,2).mask(shape(99,0.4,1e-6).repeat(2,2).scale(1,0.6).scrollY(2,0.5).rotate(()=>time)))
+.scale([1,0.95,1.099,0.88].smooth())
+.modulate(gradient().modulateScale(
+    shape(100, () => Math.cos(time * 0.5), 1)
+      .scale(1.1, 0.6)
+      .r(),
+    1,
+    1,
+    () => (time * 1) % 2
+  ))
+  .out()
+

@@ -1,0 +1,28 @@
+A=()=>height/width
+rn=()=>Math.random()
+function btw(min, max, x=1) {return (rn()**x) * (max - min) + min;};
+function intgr(min, max, x=1) {min = Math.ceil(min);max = Math.floor(max);return Math.floor((rn()**x) * (max - min + 1)) + min;};
+function chc(x,y=1){return x[Math.floor(btw(0, x.length * 0.99, y))];};
+function bi(x=.5) {return rn()>x?1:-1};
+function dbl(x=.5) {return rn()>x?1:2};
+function hlf(x=.5) {return rn()>x?1:.5};
+function bl(x=.5) {return rn()>x?1:0};
+function rot() {return chc([0,Math.PI/2,Math.PI,Math.PI/-2])}
+
+s0.initImage(chc(["https://cdn.discordapp.com/attachments/1094146389254099004/1094697124593139882/hypereikon_ocean_underwater_photography_science_illustration_cl_059ad78c-6909-4b82-8cd1-ba5c056859a6.png","https://cdn.discordapp.com/attachments/1094146389254099004/1094699454076047442/hypereikon_ocean_underwater_photography_science_illustration_cl_3d046d07-7c94-470c-bdcd-6c4af2215d8a.png"]))
+
+src(s0).scrollX(0,.1).rotate(0,.025)
+.modulateScale(solid()
+          .mask(src(s0).scrollX(0,.1).rotate(0,.025).invert(bl()))
+          .add(noise(1.25,.25).color(0,1))
+          .add(noise(2.5,.25).color(1,0),.75)
+               ,.025)
+.modulate(solid()
+          .add(noise(1.25,.25).color(0,1))
+          .add(noise(2.5,.25).color(1,0),.75)
+          .mask(src(s0).scrollX(0,.1).rotate(0,.025).invert(bl()))
+          ,.0125)
+.scale(btw(.5,.875),A,1,rn(),rn())
+//.blend(o0,.75)
+//.modulate(src(o0).brightness(-.5).color(1,1),.0025)
+.out()

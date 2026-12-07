@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Rodrigo Velasco
+// https://yecto.github.io/
+
+//Ctrl + Shift + Enter
+// line: Ctrl + Enter
+
+//osc(10, -0.5, 12).rotate(90).out()
+
+s0.initScreen()
+src(s0)
+  .scrollX(0, 0.05 )
+  .layer(osc(30,0.1,2).mask(shape(4)))
+.out()
+

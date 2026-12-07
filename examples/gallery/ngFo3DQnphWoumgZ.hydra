@@ -1,0 +1,8 @@
+
+pattern = () => osc(20, 0,2).kaleid(20).scale(1, 0.4).color(0.9,0.9,0.9).invert().brightness(0.5)
+
+pattern()
+  .scrollY(-0.1, -0.01)
+  .mult(pattern())
+.colorama(1.1).color(1,0,1)
+  .out()

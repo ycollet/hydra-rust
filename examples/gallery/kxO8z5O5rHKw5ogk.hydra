@@ -1,0 +1,17 @@
+
+
+
+
+
+
+
+
+
+
+osc(30, 0.1, 0).kaleid(4).color(2, 0.5, 0).thresh(0.5).scale(0.25)
+
+.add(osc(24, 0.1, 1).kaleid(4).color(0, 0.5, 2).scale(0.25))
+
+.mask(voronoi(1000, 1))
+
+.out()

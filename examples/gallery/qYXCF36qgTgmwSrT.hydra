@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Perpetual elevator buttons
+// By Say
+// http://khoparzi.com
+
+shape(4).mult(osc(10,0.3,1))
+.rotate(2,0.4)
+//.pixelate(120,1)
+.add(noise(0.12,1))
+.add(solid(0,0.1,0.01))
+.blend(o1)
+//.add(voronoi(10,0,0))
+  .out()

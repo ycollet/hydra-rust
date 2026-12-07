@@ -1,0 +1,7 @@
+
+
+s0.initImage("https://i.ibb.co/TRBvjs6/Beige-Acuarela-Floral-D-a-de-la-Madre-Tarjeta.png")
+src(s0)
+  .add(gradient(3))
+  .diff(voronoi(10))
+  .out()

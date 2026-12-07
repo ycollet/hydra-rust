@@ -1,0 +1,2 @@
+
+osc(2,.1,4).modulate(noise(2),0.5).posterize().colorama().modulate(shape(4,0.3,0.0001).scale(1.5),.5).modulateHue(noise(10),1).out()

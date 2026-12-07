@@ -1,0 +1,9 @@
+//by Leon Senger
+
+osc(5)
+.add(osc(5).rotate(0,1))
+.posterize(2)
+.blend(shape(4,0.6,0).scale(1,0.5,1))
+.colorama(({time})=>Math.sin(time*0.2)*5)
+.blend(o0).blend(o0).blend(o0).blend(o0).blend(o0)
+.out(o0)

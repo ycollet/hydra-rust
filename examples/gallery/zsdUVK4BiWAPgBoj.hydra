@@ -1,0 +1,9 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// primer parametro frecuencia
+// segundo parametro sync
+// tercer parametro offset
+osc(3, 5, 1)
+.pixelate(11,1,2)
+	.rotate(10,2 )
+.initimage()
+	.out();

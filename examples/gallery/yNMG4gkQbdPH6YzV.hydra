@@ -1,0 +1,13 @@
+await s0.initImage("https://karmicgrid.com/sprites/puphexface.png");
+a.setBins(5)
+a.setSmooth(0.9)
+
+src(s0)
+  .scale(()=>a.fft[4]*3,0.777,1)
+  .sub(s0,()=>a.fft[2]*0.777)
+  .scale(()=>a.fft[0]*8,0.777,1) 
+.colorama(()=>a.fft[2]*0.4)
+.pixelate(640,480)
+  .out()
+
+speed = 0.3

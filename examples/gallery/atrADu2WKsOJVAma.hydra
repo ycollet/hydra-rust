@@ -1,0 +1,51 @@
+// Load the audio file
+a = new Audio("Day 1 Gmin 146bpm Wilso.mp3");
+a.play();
+a = new Audio("Day 1 Gmin 146bpm Wilso.mp3");
+a.play();
+
+// Set up the visual animation
+voronoi(20, 0.5, 50)
+  .diff(
+    osc(4, 0.1, 0.8)
+      .modulate(
+        noise(0.1, 0.2, 0.1)
+          .scale(2)
+      )
+      .modulateHue(
+        osc(20, 0.1, 0.1)
+      )
+      .rotate(Math.PI / 4)
+      .kaleid(4)
+      .modulateKaleid(
+        noise(0.2, 0.5, 0.2)
+          .kaleid(10)
+          .rotate(Math.PI / 8)
+      )
+  )
+  .thresh(0.5)
+  .kaleid(3)
+  .scale(() => a.fft[0] * 0.5 + 1)
+  .rotate(() => a.fft[1] * 0.2)
+  .modulate(
+    osc(3, 0.1, 0.5)
+      .color(1, 1, 1)
+      .rotate(() => a.fft[2] * 0.1)
+  )
+  .out();
+
+// Set up the output and download link
+out = () => ({
+  video: this.canvas,
+  audio: a,
+});
+
+// Create a download link
+setTimeout(() => {
+  const downloadLink = document.createElement("a");
+  downloadLink.href = this.canvas.toDataURL();
+  downloadLink.download = "animation.mp4";
+  document.body.appendChild(downloadLink);
+  downloadLink.click();
+  document.body.removeChild(downloadLink);
+}, a.duration * 1000);

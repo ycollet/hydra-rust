@@ -1,0 +1,2 @@
+noise(3, 0.1)
+  .diff(osc(10, 0.05, 1.5).kaleid(4)).out()

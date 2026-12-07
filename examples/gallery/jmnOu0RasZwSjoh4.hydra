@@ -1,0 +1,15 @@
+
+p1 = new P5( {width: width*2, height: height*2} )
+p1.textSize( Math.floor(width/8) )
+p1.textFont("arial")
+p1.smooth()
+p1.textAlign(p1.CENTER, p1.CENTER)
+p1.fill("white")
+p1.text("abracadabra cada traço da palavra", width*1, height*1)
+s1.init({ src: p1.canvas })
+p1.remove()
+
+src(o1)
+  .layer(src(s1),1)
+.scrollX((()=>time*0.1))
+  .out(o0)

@@ -1,0 +1,16 @@
+
+voronoi(251.696, 0.276)
+	.modulateScale(osc(79.132)
+		.rotate(Math.sin(time)), 0.953)
+	.thresh(0.775)
+	.scale(() => a.fft[3] - 8)
+	.color(0.676, 0.597, 1.07)
+	.modulateRotate(osc(), 0.477)
+	.diff(src(o0)
+		.scale(3.115))
+	.modulateScale(osc(1.645)
+		.modulateRotate(o0, 0.494))
+	.diff(src(o0)
+		.rotate([-0.021, 0.016, -0, 0.246])
+		.scrollY(0.151, [-1.725 / 230874.645, 0.046].fast(0.436)))
+	.out();

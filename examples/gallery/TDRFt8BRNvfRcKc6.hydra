@@ -1,0 +1,14 @@
+//@rugireruido
+setResolution(2560,1440)
+noise(10,0.25).scrollY(0.16,0.21).mult(voronoi(2,0.3))
+.thresh(0.25).pixelate(20,100).colorama(0.6)
+.modulateScrollX(o0,0.25)
+.modulateScrollY(voronoi(0.45,-0.4,0.1),0.15)
+.luma(0.5)
+.modulateScale(o0,0.2)
+.modulateScale
+	(shape(50,0.25,0.8)
+		.scrollX(() => -mouse.x / width)
+  		.scrollY(() => -mouse.y / height)
+     )
+  .out(o0)

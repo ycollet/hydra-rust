@@ -1,0 +1,25 @@
+
+
+
+
+osc(40,0,1)
+  .modulate(
+noise(() => Math.abs(Math.sin(time)) * 10 + 10 ,0.2).kaleid(3))
+.colorama(0.3)
+.rotate(0.1,0.1)
+  .out(o0)
+
+
+
+osc(30,0,1).colorama(0.4).out(o0)
+
+
+
+shape(3)
+  .color(1,0,0)
+  .blend(shape(4).color(0,0,1), () => Math.sin(time) * 0.5 + 0.5)
+  .modulate(noise(4,0.1))
+  .out(o0)
+
+
+osc(10,0,1).modulatePixelate(osc(1,1,0).pixelate(1,1).color(4,4),2).out(o0)

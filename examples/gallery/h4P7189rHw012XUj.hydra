@@ -1,0 +1,15 @@
+gradient()
+.brightness(-.5)
+.add(
+  noise(1, [.01, .05].fast(.25))
+  .add(
+    osc(120, .05, 2)
+    .add(
+      shape(3,[.5,.6,.7,.8,.9,.8,.7,.6].smooth(.5),.5)
+      .modulateRepeat(osc(),80,80)
+      .color(1,0,3)
+    )
+  )
+)
+.brightness(-1)
+.out()

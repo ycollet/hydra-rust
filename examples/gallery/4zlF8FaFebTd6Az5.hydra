@@ -1,0 +1,25 @@
+// Rising
+// By PLN
+// Based on a NASA pic: https://unsplash.com/photos/pd4lo70LdbI
+s0.initImage("https://images.unsplash.com/photo-1446941611757-91d2c3bd3d45?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1402&q=80")
+
+src(s0).scale(1.8,0.5).out(o0)
+
+src(s0).scale(() => 2 + 0.125 * Math.sin(time / 13)).scale(1.8,0.5).out(o2)
+
+src(o0)
+  .modulate(src(o2).scale(() => 0.1 + 0.2 * ((time / 29) % 10)))
+  .blend(
+  	src(o2)
+  	.modulate(src(o1).scale(0.9).rotate(0.1))
+  	.saturate(0.1), () => 0.5 + 0.62 * Math.cos(time / 42))
+  .out(o1)
+
+src(o1)
+  .contrast(0.93)
+//   .add(src(o1).invert().scale(0.8), 0.1)
+  .luma(() => 0.2 + 0.2 * Math.sin(time / 28))
+  .scale(0.93)
+  .out(o3)
+
+render(o3)

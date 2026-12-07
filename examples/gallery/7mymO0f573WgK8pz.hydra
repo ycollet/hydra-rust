@@ -1,0 +1,5 @@
+
+ //Overthinking//S3T4R3H
+osc(45,0.1,0.7).mask(shape(99,0.2,0.5))
+.modulatePixelate(voronoi(3,0.5,2)).colorama([1,15,88,-2])
+.out()

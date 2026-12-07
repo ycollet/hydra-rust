@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+/*await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-outputs.js")*/
+// o0.setNearest()
+// o1.setLinear()
+src(o0)
+	.layer(osc(30, .01, 5)
+		.mask(shape(8.565, 0.118, 0.024)))
+	.scale(1.0)
+	.rotate(1.763, 0.003)
+	.out(o0);

@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+osc(4.983, 0.138, 0.304)
+	.color(0.401, 0.728, -1.345)
+	.rotate(0.285, 0.017)
+	.pixelate(0.713, 8.511)
+	.modulate(noise(0.686), () => 1.095 * Math.sin(0.071 * time))
+	.out(o0);

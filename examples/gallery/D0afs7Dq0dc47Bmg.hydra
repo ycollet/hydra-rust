@@ -1,0 +1,21 @@
+// Base noise with more texture
+let base = noise(5, 0.1)
+  .pixelate(30, 30)                // chunkier cells
+  .contrast(3.5)                   // punchier contrast
+  .brightness(-0.3)                // deepen black space
+  .colorama(0.8)                   // subtle hue shift
+  .saturate(1.5)                   // richer colors
+  .color(0.8, 0.9, 0.6)            // custom color choice
+  .modulate(osc(2, 0.05), 0.05)    // gentle wobble for motion
+
+// Adding subtle glow effect to the edges, without feedback
+let glow = noise(5, 0.1)
+  .pixelate(10, 10)                // smaller pixelation for glow
+  .contrast(2)                     // add contrast to make glow pop
+  .brightness(0.3)                 // brighten the edges
+  .saturate(0.8)                   // soften colors
+  .colorama(0.9)                   // more color shift
+  .blend(base, 0.5)                // blend with base without recursion
+
+// Output the glow layer
+glow.out()

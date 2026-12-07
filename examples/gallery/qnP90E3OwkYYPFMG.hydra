@@ -1,0 +1,16 @@
+//vaaacteriaa
+s0.initCam(0)
+
+
+src(o1)
+   .scrollX(-91)
+   //.scale(5)
+   .saturate(.03)
+   //.colorama(.0004)
+.rotate(0, [-0.002,-0.002, 0.009, 0.008, 3, 0.006].ease("linear"))
+.layer(noise(-3,.03).luma(1,4)) 
+	.layer(src(s0).contrast(10).luma(.2,-.10))
+.diff(o0)
+	.out(o1)
+
+render(o1)

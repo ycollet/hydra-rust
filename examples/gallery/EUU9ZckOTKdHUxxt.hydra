@@ -1,0 +1,15 @@
+src(o0).color(.99,.99,.99).hue(0.003).layer(
+  src(o0).color(.99,.99,.99).hue(-0.003).mask(shape(99,0.5,0)))
+  .modulate(
+    osc(60,0.1,1.5).brightness(-.5).mult(osc(40).rotate(3-.5))
+  .add(gradient().pixelate(2,2).brightness(-.5),-1)
+  .mult(shape(99,0.5,0).invert()).add(
+      osc(60,0.1,1.5).brightness(-.5).mult(osc(40).rotate(.5))
+      .add(gradient().pixelate(2,2).brightness(-.5),.5)
+.mult(shape(99,0.5,0)),1),0.005
+)
+  .layer(
+  shape(99,0.5,0).diff(shape(99,0.49,0)).r()
+  .mult(osc(1,0,2)))
+  .luma(0.2,0)
+  .out()

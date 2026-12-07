@@ -1,0 +1,7 @@
+// RE:OD ; soma22
+
+shape(100,2.5,.5).scale(.5,.5).color([.4,.5]).repeat(2,2).modulateScale(osc(3,.5),.5).scale(0.08).out(o0)
+
+noise(3,.67).blend(osc(5,.3,.3)).modulateKaleid(o0,20).out(o1)
+
+src(o1).rotate([0.04,0.09,0.2,0.4]).modulateRotate(src(o0),0.002).out()

@@ -1,0 +1,2 @@
+//@h1r010sh1
+shape(3,[0,1].smooth(),[0,1].reverse().smooth()).mult(osc(30,1/8,300).luma().kaleid(3).rotate(Math.PI/2)).diff(shape(4,[0,1].smooth().fast(1/2),[0,1].reverse().smooth().fast(1/2)).mult(osc(30,1/8,300).luma().kaleid().rotate(Math.PI/4))).diff(shape(5,[0,1].smooth().fast(1/4),[0,1].reverse().smooth().fast(1/4)).mult(osc(30,1/8,300).luma().kaleid(5).rotate(Math.PI/2))).diff(shape(6,[0,1].smooth().fast(1/8),[0,1].reverse().smooth().fast(1/8)).mult(osc(30,1/8,300).luma().kaleid(8).rotate(Math.PI/4))).modulate(src(o0).scale(-1).thresh()).out()

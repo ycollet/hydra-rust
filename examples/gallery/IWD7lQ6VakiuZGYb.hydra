@@ -1,0 +1,32 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Chonguino session
+// CC-By Pablo Ramirez
+// @By MonoCanal~
+
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+hydraText.font = "sans-serif"
+hydraText.lineWidth = "10%"
+str = "Chonguino "
+
+
+
+osc(60, -0.015, 0.3)
+	.diff(osc(60, 0.08)
+		.rotate(Math.PI / 9))
+	.modulateScale(noise(3.5, 0.25)
+		.modulateScale(osc(15)
+			.rotate(() => Math.sin(time / 4))), 1.186)
+	.color(1, 0.5, 0.4)
+	.contrast(1.4)
+	.add(src(o0)
+		.modulate(o0, .04), .9)
+	.invert()
+	.brightness(0.1)
+	.contrast(1.2)
+	.modulateScale(osc(2), -0.12)
+
+.diff(strokeText(str) .scale(.7, () => a.fft[0] * 0.1 + 1.1).modulateScale(noise(1,1), .9))
+
+	.out();

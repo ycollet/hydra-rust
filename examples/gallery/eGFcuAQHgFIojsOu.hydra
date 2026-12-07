@@ -1,0 +1,7 @@
+(async() => {
+    
+ 
+noise(3,4).out()
+osc(.2,.3,.3).add(noise(),2).blend(osc(),3).modulateScale(noise(),.0001,.033).out()
+
+})().catch(err=>log(err.message,"log-error"))

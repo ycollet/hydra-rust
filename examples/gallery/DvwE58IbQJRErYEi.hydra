@@ -1,0 +1,21 @@
+// Pictoric Vanguard
+// @estepar_ia
+//www.instagram.com/border.sollie 
+
+colorin = () => time*.027
+shape(2,.2,.5)
+  .thresh(.51)
+  .color(.3,0,.6)
+  .rotate(Math.PI/2)
+  .repeat([1,3,5].smooth(.3))
+  .modulateScale(noise(1,.1).modulateRotate(o0,.5))
+  .colorama(colorin)
+  .posterize(7)
+  .saturate(1)
+  .diff(
+  	src(o0)
+	)
+  .scrollX(.001,.001)
+
+.out()
+speed = .09

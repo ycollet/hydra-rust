@@ -1,0 +1,82 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// First test of hydra-convolutions
+// by GEIKHA instagram.com/geikha_
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-convolutions.js")
+
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6e/Sumatran_Tiger_playing_with_a_ball_at_Los_Angeles_Zoo.webm/Sumatran_Tiger_playing_with_a_ball_at_Los_Angeles_Zoo.webm.1080p.vp9.webm",{mag:'linear',min:'linear'})
+
+// function arguments for convolutions:
+// normal convolutions -------> myFunc( framebuffer, distance, amplitude )
+// parametric convolutions ---> myFunc( framebuffer, parameter, distance, amplitude )
+
+src(s0).out()
+
+// normal convolution example:
+setConvolutionFunction({
+            name: "boxBlur5",
+            kernel: [
+                [1, 1, 1, 1, 1],
+                [1, 1, 1, 1, 1],
+                [1, 1, 1, 1, 1],
+                [1, 1, 1, 1, 1],
+                [1, 1, 1, 1, 1]
+            ],
+            multiplier: (1 / 25)
+        })
+boxBlur5(s0,1).out(o0)
+
+// parametric convolution example:
+setConvolutionFunction({
+            name: "sharpen",
+            kernel: [
+                [0   , "-k"         , 0   ], // you can use `k` as a parameter
+                ["-k", "(4.0*k)+1.0", "-k"], // technically any GLSL expression can go here... 🤔
+                [0   , "-k"         , 0   ]
+            ]
+        })
+sharpen(s0,1,2).out()
+
+// a completely custom convolution:
+setConvolutionFunction({
+	name: "ringing", // https://www.avartifactatlas.com/artifacts/ringing.html
+  	kernel: [
+     	[ 0, 0, 0, 0, 0, 0, 1.8, -1, 0.75, -.75, .6, -.6, .3 ],
+    ]
+})
+ringing(s0,2.5).out()
+
+//a crazy (non)convolution: (intentionally non-sensical and glitchy)
+setConvolutionFunction({
+	name: "scanliner",
+  	kernel: [
+      	[-0.2,0,0],
+     	["1.2-distance(0.5,_st.y)", 1.4, "mod(_st.x*resolution.x,-jump)"],
+      	[0,"_st.x-=0.88",0.1]
+    ]
+})
+scanliner(s0,3,2).hue(.2).out() // try changing s0 to o1
+src(o1).scale(1.04).rotate(.2).layer(osc(30,.1,2).mask(shape(50))).modulate(noise(1,.2),.8).blend(o0,-.1).blend(o1).out(o1)
+
+// back to the sane stuff stuff:
+
+// pre-loaded stuff:
+/*
+	convolutions:
+    	+ sharpen *
+        + emboss *
+        + blur, blur5, blur7 (gaussian)
+        + boxBlur, boxBlur5
+        + horizontalBlur, verticalBlur (motion blur)
+        + sobelX, sobelY, sobelDiagonal, sobelDiagonal2
+        + prewittX...
+        + edge
+        * -> parametric
+*/
+/*
+	Modifiers (automatically generated for each convolution):
+    	+ ...Luma (applies the convolution on the luminance of the image and returns it
+        + ...OnY  (applies the convolution only on the Y (luminance) of the image
+*/
+
+src(s0).out()

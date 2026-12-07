@@ -1,0 +1,20 @@
+s0.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMGU5YWIyMTA2MTY5NDAzZWI2YzlhNjdiNDhkZjcyNTJkYTM1NjBmOCZlcD12MV9pbnRlcm5hbF9naWZzX2dpZklkJmN0PXM/g4uVRYMe06TprCvrs0/giphy.mp4")
+s1.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN2I2N2NmMzgxYmZlNmU4NjUwMTE4ZmNmMDE5Y2MyMjRlZjFlZmQ4NyZlcD12MV9pbnRlcm5hbF9naWZzX2dpZklkJmN0PXM/Q1DTsPjQ9bhjG/giphy.mp4")
+
+solid(0.925,0.42,0.639).add(shape(3).scale(-1).scrollY(0.1,0.35).diff(shape(3,0.25).scale(-1).scrollY(.075,.35))).blend(o0,.9).modulateScale(o0,0.1)
+  //.modulateKaleid(osc(10))
+//.pixelate([30,0.1],[0.1,30])
+  .out()
+
+src(s0)
+  .invert().luma(0.5,0.05)
+  .scale(0.7,0.45).mask(shape(4).scale(1,1,0.6)).scrollY(0.6).out(o1)
+
+
+src(o0)
+//.layer(src(s1).scale(1.295,0.535).scrollX(0.9945).scrollY(1.01).mask(shape(400,0.65).scale(1,0.5)).repeat(()=>3-(a.fft[2]*0.5),()=>3-(a.fft[2]*0.5)))
+  .layer(src(o1).scrollX(0.1,0.1).modulate(o2,[0.1,0.5].ease().fast(0.5)))
+  //.blend(o2)
+//.modulate(osc(-3))
+  .out(o2)
+render(o2)

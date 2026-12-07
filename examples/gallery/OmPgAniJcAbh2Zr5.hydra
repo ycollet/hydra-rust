@@ -1,0 +1,13 @@
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-softpattern.js")
+
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-softpattern.js")
+
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/3/3d/Fesoj_-_Papilio_machaon_%28by%29.jpg")
+src(o0).modulate(noise(3),0.005).blend(src(s0),()=>Math.random()*0.15).modulatePixelate(noise(1,0.5),1000)
+//.thresh(0.3)
+.luma(0.1)
+  .out(o0)
+
+

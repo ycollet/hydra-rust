@@ -1,0 +1,6 @@
+shape(2,0.01,1).color(1.3,1.1,1).scrollY(-0.13,0.1).brightness(-0.1).diff(src(o0).scale(1.1))
+.modulate(osc(5,0.1))
+  .modulate(voronoi(5))
+  .modulate(voronoi(6))
+  .modulate(voronoi(7))
+  .modulate(voronoi(8)).out()

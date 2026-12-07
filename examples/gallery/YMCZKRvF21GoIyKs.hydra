@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(20,0.1,1).modulateKaleid(noise(1,0.5),1).out(o0)
+osc(50,0.1,1).modulatePixelate(noise(0.5,0.5),6).out(o1)
+shape(3,0.9).modulateRepeatX(osc(10,0.1,12), 5.0, 1).scale(0.3,0.5,0.5).out(o3)
+solid().out(o2)
+render()

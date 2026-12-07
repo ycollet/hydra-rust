@@ -1,0 +1,20 @@
+
+
+osc(60)
+	.screen(noise(1,1).pm())
+	.linearBurn(gradient(60).hue(40))
+	.out()
+osc(10, 0.1, 1).out(o1, shape("60"))
+
+	.add(o2, () => (Math.sin(time/8) * .25 + 0.1))
+	//.repeat(5)
+  	.scale(()=>Math.sin(time / 12)).rotate(0, 0)
+	.out(o3)
+
+src(o2)
+  .rotate(0,0.1)
+  .out()
+
+
+
+

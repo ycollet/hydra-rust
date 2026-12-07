@@ -1,0 +1,2 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(2, 0.15, 23.199).modulateRotate(shape(999, 0.3, 0.5), 2.149).out(o0);

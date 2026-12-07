@@ -1,0 +1,12 @@
+s0.initVideo("https://media.giphy.com/media/Fcyds48ribmseCGbaN/giphy.mp4")
+
+src(s0).out(o0);
+
+src(o0)
+//         .scrollX(20)
+//         .scale(0.9)
+  .modulate(o0, -0.1)
+//         .saturate(10)
+  .blend(s0, 0.15)
+  .scale(0.7)
+  .out(o0)

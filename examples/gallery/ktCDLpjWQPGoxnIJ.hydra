@@ -1,0 +1,13 @@
+bpm = 110
+
+s0.initVideo("https://media.giphy.com/media/AS9LIFttYzkc0/giphy.mp4")
+
+src(s0)
+  .repeat()
+  .modulate(noise(3),()=>2*a.fft[0])
+  .rotate(0,0.1)
+  .scrollX(0,0.1)
+  .colorama(()=>Math.sin(time/5)+0.5)
+  .out(o0)
+
+a.show()

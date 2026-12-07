@@ -1,0 +1,10 @@
+// Inverted Sand Kaleido
+// por LaraVictory
+//https://linktr.ee/laravictory
+
+osc(50,0.2,1)
+  .modulateScale(osc(450,1).kaleid(7))
+  .repeat(2,4)
+  .modulate(o0,0.04)
+  .modulateKaleid(shape(4,0.4,4))
+  .out(o0)

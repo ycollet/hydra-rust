@@ -1,0 +1,3 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// GuestNoob was here
+solid(0.6,6,9).layer(osc(134.4,0).thresh(0.7).luma().modulate(osc(4,1).rotate(1),0.05).color(1,23,234)).layer(osc(35.4,1).thresh(0.7).luma().modulate(osc(5,2).rotate(5),4)).out()

@@ -1,0 +1,18 @@
+setFunction({ name: 'plane',type: 'coord',  inputs: [
+    {name: 'a0', type: 'float', default: 1.0}, {name: 'a1', type: 'float', default: 0.0},
+    {name: 'a2', type: 'float', default: 0.0}, {name: 'a3', type: 'float', default: 0.0},
+    {name: 'a4', type: 'float', default: 1.0}, {name: 'a5', type: 'float', default: 0.0},
+    {name: 'a6', type: 'float', default: 0.0}, {name: 'a7', type: 'float', default: 0.0},
+    {name: 'a8', type: 'float', default: 1.0},],
+  glsl: `vec3 v = (mat3(a0,a3,a6,a1,a4,a7,a2,a5,a8)*vec3(_st,1));  _st=v.xy/v.z;
+  if(_st.x<0.0)_st=vec2(0.0);  if(_st.x>1.0)_st=vec2(0.0);  if(_st.y<0.0)_st=vec2(0.0);  if(_st.y>1.0)_st=vec2(0.0);
+  return vec2(_st);`})
+s0.initImage('https://www.khm.de/~n.hieda/museums/DSC_0164.jpg')
+b=()=>osc(5,0.1,2).modulate(voronoi(5).scale(1,1,2).add(gradient(),-1),1);
+c=()=>osc(5,0.1,2).modulate(noise(5).scale(1,1,2).add(gradient(),-1),1);
+
+src(s0)
+  .layer(b().mult(shape(4,0.99,0.01)).plane(6.7332806081, -0, -2.8868940607, -0, 5.0195390076, -2.0970518521, -0.0818703196, -0.0461870168, 1).luma(.01,.01))
+  .layer(b().mult(shape(4,0.99,0.01)).plane(7.6180530142, -0, -3.2948079287, -0.2864343867, -5.6391769872, 5.4623037535, -0.0917652296, 0.0548958577, 1).luma(.01,.01).color(1,1,1,.3).modulate(noise(100,0),0.01))
+  .layer(c().mult(shape(4,0.99,0.01)).plane(-1.7191192058, 8.4129396135, -3.4623060805, -15.1458309122, 0, 13.3093989141, -2.7293573525, 0.0784749031, 1).luma(.01,.01))
+  .layer(c().mult(shape(4,0.99,0.01)).plane(-4.07706014, 6.6343233081, -1.9890229111, 10.5819274383, 0.2587971384, -9.596772998, 0.3122222259, -0.2435253991, 1).luma(.01,.01).color(1,1,1,.3).modulate(noise(100,0),0.01)).out()

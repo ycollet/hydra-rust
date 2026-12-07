@@ -1,0 +1,12 @@
+src(o0)
+	.modulateHue(src(o0)
+		.scale(1.01), 1)
+	.layer(
+		osc(30, 0.1, 1.5)
+		.posterize(8)
+		.modulateScale(osc(3, 0))
+		.mask(shape(4, 0.3, 0))
+		.rotate(0.5, 1)
+		.repeat(3)
+	)
+	.out(o0)

@@ -1,0 +1,7 @@
+//Jude Montague
+
+
+s0.initCam() // initialize a webcam in source buffer s0
+src(s0).colorama(4) .kaleid(3)
+  .diff(osc(200))
+  .out()

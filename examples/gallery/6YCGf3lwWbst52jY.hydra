@@ -1,0 +1,35 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter// Base geométrica para criar um padrão simétrico e minimalista
+shape(6, 0.5, 0.3)
+  .color(0.8, 0.6, 1) // Cores suaves para o efeito minimalista
+  .rotate(({time}) => Math.sin(time) * 0.1) // Movimento sutil
+  .kaleid(6) // Efeito caleidoscópio
+  .scale(1.2) // Leve aumento de escala para um efeito hipnótico
+  .out(o0)
+// Adiciona uma camada de círculos girando para dar profundidade e movimento arquitetônico
+shape(100, 0.3, 0.2)
+  .color(0.5, 0.8, 1)
+  .rotate(({time}) => Math.cos(time) * 0.15) // Gira levemente para o movimento de "trip"
+  .kaleid(8) // Mais simetria com o efeito caleidoscópio
+  .modulateRotate(osc(3, 0.05).rotate(0.2), 0.3) // Modulação para efeito hipnótico
+  .scale(0.8)
+  .layer(src(o0))
+  .out(o1)
+// Padrão de linha horizontal para criar contraste
+osc(10, 0.1, 0.5)
+  .color(0.9, 0.5, 0.7)
+  .rotate(1.57) // Rotação para criar linhas horizontais
+  .kaleid(4)
+  .blend(src(o1), 0.4) // Mesclando com o padrão simétrico
+  .out(o2)
+// Mais uma camada para adicionar profundidade e simetria final
+shape(4, 0.6, 0.4)
+  .color(1, 0.8, 0.6)
+  .scale(({time}) => 1 + Math.sin(time * 0.3) * 0.1) // Escala dinâmica para o efeito "trip"
+  .rotate(({time}) => Math.sin(time * 0.2) * 0.5) // Leve rotação para hipnose
+  .kaleid(6)
+  .layer(src(o2))
+  .out(o3)
+// Renderizando a imagem final
+render(o3)

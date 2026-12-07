@@ -1,0 +1,2 @@
+shape(4,1,0).scale(.25,1,1,0,0).repeat(width/4,height/4)
+.out()

@@ -1,0 +1,20 @@
+//reactor core
+//ritchse
+pi = Math.PI
+ns = (f=1,t=1)=> noise(f*pi,t).add(solid(1,1,1,0)).mult(solid(.5,.5,.5,1)) //normalize noise from (-1;1) to (0;1)
+r = (min=0,max=1)=> Math.random() * (max - min) + min; // random value between numbers
+function tex(c=7){ // create a mix of noises that grow in detail each pass, with a random blueish color
+  	tex = ns()
+	for(let i = 2; i<=c+1; i++)
+		tex = tex.blend(ns(i,i%2 ? 1 : -1).color(r(.3,.7),r(.2,.8),r(.5)),.3)
+  	return tex
+}
+mouseX = () => (mouse.x / window.innerWidth); // mouseX from 0 to 1
+mouseY = () => (mouse.y / window.innerHeight);// mouseY from 0 to 1
+tex(4).saturate(1.3)
+  	.contrast(()=>1+(mouseX()/2)) //contrast affects color which affects the feedback modulation below too, exaggerating the effects
+	.modulateScale(
+  		osc(pi*2).rotate(0,.2)
+  			.modulate(o0,1.1)
+  	,()=>-.6+(mouseY()*.6))
+  	.out()

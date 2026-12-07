@@ -1,0 +1,7 @@
+voronoi(14,4,2)
+  .modulate(noise(3.8,0.001)) // distorsiona los bordes
+  .color(1.8,0.3,0.12)
+  .contrast(0.77)
+  .diff(src(o0).scale(0.2))
+  .out()
+

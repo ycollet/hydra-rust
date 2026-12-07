@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43511077/original_297f6441d32a7bb58a01454f86d4d982.png?1770781816?bc=0')
+
+src(s0)
+  .modulate(
+    voronoi(5, 0.5, 0.5), // Patrón celular lento
+    0.003 // Deformación mínima
+  )
+  .blend(o0, 0.4) // Feedback para crear estelas suaves
+  .saturate(0.95)
+  .color(0.98, 0.99, 1.0) // Tinte clínico muy leve
+  .out(o0)
+
+
+

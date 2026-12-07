@@ -1,0 +1,11 @@
+
+
+//s0.initImage("https://i.imgur.com/9gq024g.jpeg")
+noise(0.5, 0.5)
+ .modulate(src(s0),1)
+//.diff(src(s0), 1)
+.rotate(1).pixelate(100)
+//.color(110,32,93)
+.colorama(1)
+
+.out(o0)

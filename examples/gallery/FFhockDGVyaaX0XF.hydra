@@ -1,0 +1,22 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// computational mama
+
+s0.initImage("https://i.ibb.co/DWG4QQy/invertmask-white.png")
+
+src(s0).repeat(3,3,0.5)
+.scale(1,9/16)
+  .out(o0)
+
+osc(30,0.1,10)
+.color(2.5,-2,80)
+.modulate(osc(5,0.3).rotate(180))
+.modulateKaleid(osc(6))
+.scale(0.5)
+.scale(1,9/16)
+.mask(o0)
+// .mask(shape(24,0.2,0.5).modulate(noise(0)).scrollX(()=>Math.sin(time)*0.4).scale(1,9/16))
+// .mask(noise(9))
+.modulatePixelate(noise(4),100,200)
+  .out(o1)
+
+render(o1)

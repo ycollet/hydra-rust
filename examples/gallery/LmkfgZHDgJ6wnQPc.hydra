@@ -1,0 +1,9 @@
+//instagram @elli_oaken
+osc(2, 0.1, 1) // Slowed down the first oscillator
+  .modulate(noise(4), 0.9) // Slowed down modulation
+  .diff(o0)
+  .modulateScrollY(osc(0.4) // Slowed down the oscillation for modulateScrollY
+    .modulate(osc().rotate(), 0.5)) // Slowed down modulation within modulateScrollY
+  .scale(1,1) // Slowed down scaling
+  .colorama(0.005, 0.005, 0.005)
+  .out();

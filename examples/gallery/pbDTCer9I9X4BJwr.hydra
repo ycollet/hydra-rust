@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+speed = 5;
+shape(0.05, 0.05, 0.5)
+	.color(0.5, 1, 0.05)
+	//.scale(() => Math.sin(time) + 1 * 1)
+	//.repeat(() => Math.sin(time) * 1)
+//.modulateRotate(o0)
+	//.rotate(1)
+	.invert(5)	
+  //.modulate(noise(0.1, 1))
+	.out(o0);

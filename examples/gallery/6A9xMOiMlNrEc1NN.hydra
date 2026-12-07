@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Puertas III remix by OVRSOUL
+// por Celeste Betancur
+// https://github.com/essteban
+osc(34.963, 0.054, 1.81)
+	.modulateScale(osc(81.177, 0.167, 0.002)
+		.hue(120.179)
+		.kaleid(0.145 * 0.057))
+	.repeat(0.575, 49.827)
+	.modulate(o0, 0.021)
+	.blend(o0, 0.003)
+	.modulateKaleid(osc(0.049, 0.001, 0.009))
+	.out(o0);

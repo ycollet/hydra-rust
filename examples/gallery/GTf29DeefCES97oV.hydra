@@ -1,0 +1,3 @@
+//Collect elements or add shockwaves
+//@HirotoshiUchida
+shape(4).mult(osc(60,1/8,300).luma().diff(osc(60,1/8,300).luma().rotate(1.57))).modulateRotate(shape(4,.1,.9).thresh().scroll(()=>Math.sin(time),()=>Math.cos(time))).sub(src(o0).scale(.9).rotate(1,1),.5).add(src(o0).scale([1/100,1/2,9/10,99/100,101/100,11/10,3/2].smooth(1/3).fast(1/5)),.5).out()

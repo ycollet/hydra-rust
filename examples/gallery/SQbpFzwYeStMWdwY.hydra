@@ -1,0 +1,40 @@
+//by Lorenzo Bove
+osc(({time})=>7*Math.sin(5*time),0.4,10).color(1,0.6,0.5)
+  .modulate(osc(({time})=>6+(Math.sin(time*0.0001)),0.1),2)  
+  .modulate(osc(1,0.001,0.001))
+  .add(noise(1),5)
+  .rotate(0.1,0.1).modulate(o1,({time})=>10+(10*Math.sin(0.0001*time)))
+  .modulate(o2,({time})=>3*Math.sin(time*0.001))
+  .scale(({time})=>0.5+(0.2*Math.sin(0.0007*time)))
+  .rotate(0.1,0.1)
+  .modulate(o3,({time})=>0.5+(1.5*Math.sin(time*0.00003)))
+  .modulate(shape(({time})=>4+(3*Math.sin(0.07*time)),0.3,[0.2,0.3,0.5].fast(3))
+  .rotate(0.7,-0.1),0.3).out(o0)
+
+
+
+shape(({time})=>3.5+(1.5*Math.sin(0.1*time)),0.6,({time})=>0.5+(0.3*Math.sin(0.001*time)))
+  .modulate(o3,({time})=>Math.sin(time)).out(o1)
+
+shape(200,({time})=>0.5+(0.5*Math.sin(0.0001*time)),({time})=>0.5+(0.1*Math.sin(time)))
+  .repeat(({time})=>4.5+(3.5*Math.sin(0.001*time)),({time})=>2.5+(1.5*Math.sin(0.01*time)))
+  .modulateRotate(o2,2).modulate(o3,4)
+  .out(o2)
+
+osc(1,0.3,0.5).rotate(0.3).out(o3)
+
+
+
+render(o0)
+
+
+
+
+
+
+
+
+
+
+
+

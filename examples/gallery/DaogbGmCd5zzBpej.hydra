@@ -1,0 +1,14 @@
+
+
+
+
+
+
+
+
+render()
+
+shape(100).out(o0)
+osc(10,.3,8).kaleid().out(o2)
+
+src(o0).blend(o2).out(o3)

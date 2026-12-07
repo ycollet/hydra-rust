@@ -1,0 +1,40 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+noise(10.8, 0.2)
+  .color([1, 0, 0])
+  .mult(osc(3, 0.1, 0.5).rotate(0.3))
+  .modulateScale(osc(5, 0.05).kaleid(3))
+  .colorama(0.5)
+  .brightness(0.5)
+  .contrast(0.5)
+  .modulate(noise(2), () => Math.sin(time / 10) * 0.2 + 0.3)
+  .scale(() => Math.sin(time / 20) * 0.2 + 1.2)
+  .rotate(() => Math.sin(time / 15) * 0.2)
+  .out()

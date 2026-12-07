@@ -1,0 +1,13 @@
+//"a vhs on my head."
+//by n4W1 
+//ig: @n.a.w.i.t.o
+
+osc(8,.01,.03)
+
+	.rotate(.2,.2,10)
+	.mult(osc(1,4,.9).modulate(osc(.5).rotate(1,.01), 200))
+	.color(5,1,.5)
+.posterize([30,10,20].fast(90).smooth(.5))
+.pixelate(150,150)
+
+  .out(o0)

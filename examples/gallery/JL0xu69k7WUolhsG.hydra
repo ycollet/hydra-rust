@@ -1,0 +1,10 @@
+shape(4,0.5,1e-6).sub(shape(4,0.5,1e-6).scroll(-.05,.05)).thresh().r()
+  .layer(
+  shape(4,0.3,1e-6).scale(1,1,0.15).scrollY(.25).r()
+).layer(
+  shape(4,0.3,1e-6).scale(1,0.15,0.75).scrollY(.25).r()
+).layer(
+  shape(4,0.3,1e-6).diff(shape(4,0.2,1e-6).scale(1,1,0.2).scrollY(0.075))
+  .diff(shape(4,0.2,1e-6).scale(1,1,0.2))
+  .diff(shape(4,0.2,1e-6).scale(1,1,0.2).scrollY(-0.075)).r()
+).out()

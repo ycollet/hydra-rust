@@ -1,0 +1,7 @@
+noise(666).
+color(0.3, 0, 0.7).
+add(osc(1.5, 1, 0.2).
+   color(0, 0.4, 0.6).
+   kaleid(6)).
+add(voronoi(10)).
+out()

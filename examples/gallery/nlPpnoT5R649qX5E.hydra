@@ -1,0 +1,1 @@
+src(o0).layer(osc().kaleid(99).add(noise()).thresh().blend(o0).sub(gradient(.1).colorama(1)).mask(voronoi(10,1,2).luma(.1)).mult(shape(99,0,1).colorama(3)).diff(solid(0,0,0,0))).hue(.1,.2,.3).saturate(1.15).brightness(-.01).out()

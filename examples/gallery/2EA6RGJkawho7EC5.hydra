@@ -1,0 +1,3 @@
+noise(100).pixelate (10,10).out()
+  
+.out()

@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ // Puertas
+// por Celeste Betancur
+// https://github.com/essteban
+
+s0.initScreen()
+src(s0).repeat(2,1).scrollX(0,0.1).saturate(2.9).rotate(1,1).thresh(0.5,0.04).out()

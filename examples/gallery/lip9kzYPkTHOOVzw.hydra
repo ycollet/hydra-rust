@@ -1,0 +1,13 @@
+speed = 2
+
+hush()
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43197708/original_b35736d1317430e30fb5c850b4ce88a3.png?1769980294?bc=0')
+src(s0).out(o0)
+
+src(s0)
+  .modulate(osc(1, 0.15, 0.0), 0.020)
+  .blend(src(o0).scale(1.10), 0.5)
+  .saturate(0.82)
+  .contrast(1.02)
+  .out(o0)
+

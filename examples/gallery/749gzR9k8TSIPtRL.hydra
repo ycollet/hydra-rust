@@ -1,0 +1,39 @@
+//arbeit nr. 21 
+// scale
+s = () => height / width
+// blob mask
+blob = () => osc(3, 0)
+	.scale(1, s(), 1)
+	.mult(osc(3, 0)
+		.rotate(Math.PI / 2))
+	.scale(0.6)
+	.contrast(1.3)
+	.mask(shape(100, 0.9)
+		.scale(1, s(), 1))
+	.modulate(osc(23, 0.02)
+		.add(osc(23, 0.002, 0.01))
+		.mult(noise(2.4, 1)))
+// blob lines
+osc(8, 0.1, 0.5)
+	.color(0.5, 0.5, 1.5)
+	.add(osc(433, 0.001, 0.4)
+		.brightness(-0.5))
+	.modulateScale(osc(2, 0.2)
+		.rotate(Math.PI / 2)
+		.mult(osc(3, 0.012)
+			.rotate(0.2, 0.01)))
+	.rotate(Math.PI / 2)
+	// mask blob & more lines
+	.mult(
+		osc(211, 0.002, 0.5)
+		.rotate(0.31, 0.04)
+		.mult(osc(222, 0.07, 0.3)
+			.rotate(0.2, -0.013))
+		.mask(blob())
+	)
+	//blobnessnessness
+	.modulateScale(
+		blob(), [0.9, 10.5].smooth()
+		.fast(0.2)
+	)
+	.out()

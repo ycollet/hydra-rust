@@ -1,0 +1,27 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// "the-wall"
+// Alexandre Rangel
+// www.alexandrerangel.art.br/hydra.html
+speed = 0.038;
+osc(37.607, -.1, 0)
+	.thresh([.3, 0.055].fast(.75), 0)
+	.color(0.678, 0.494, 0.932)
+	.add(osc(28, .1, 0.644)
+		.thresh([0.543, 1.275].fast(0.337), 0.661)
+		.rotate(976 / 4)
+		.color(1.75, 0.828, 0.818)
+		.modulateScale(osc(46.97, -0.001, 0.964)
+			.thresh([0.433, .7].fast(0.825), 0)))
+	.diff(osc(40.789, 0.151, 0)
+		.thresh([.3, .7].fast(.5), 0.016)
+		.rotate(800 / 8)
+		.color(13.043, 6, 8)
+		.modulateScale(osc(64, -0.008, 0)
+			.thresh([.3, 0.351].fast(0.753), 0)))
+	.modulateRotate(osc(20692.858, 0.4)
+		.thresh([0.109, .7].fast(.25), 0.773))
+	.modulateScale(osc(44, -.020, 0)
+		.thresh([0.455, .7].fast(619.526), 0.423))
+	.colorama(() => Math.sin(time / 42.283) * .01222 + 9.89)
+	.scale(3.146)
+	.out();

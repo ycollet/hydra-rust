@@ -1,0 +1,5 @@
+//saturn
+//chromaseer
+osc(7,0.07,7).blend(solid(.7,0,0,).saturate(.7)).modulatePixelate(osc(7.7,.07,.777),77).rotate(.7,.07).modulateScrollY(noise(7),0.07,.07).modulatePixelate(osc(.7,0.07,0),50)
+.hue(()=>a.fft[0]*.777).shift(()=>a.fft[0]*.0777,0,0).hue(.7)
+.out(o0)

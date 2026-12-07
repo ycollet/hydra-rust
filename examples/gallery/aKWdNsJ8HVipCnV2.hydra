@@ -1,0 +1,32 @@
+a.setSmooth(0.8)
+
+gradient().diff(osc(3, 0.8, 0.6).rotate(3.14/4))
+  .out(o0)
+
+src(o1)
+  .scroll(()=>0.001-0.002*a.fft[2])
+  .scale(()=>1 - 0.06*a.fft[0])
+  .diff(src(o0).brightness(()=>-0.4+a.fft[2]).mask(noise(16, 0.8).thresh(()=>0.2+a.fft[2]).pixelate(()=>8.*(1.+a.fft[0]), ()=>8.*(1.+a.fft[0]))))
+  .rotate(()=>a.fft[1]*0.08)
+  .mask(noise(8).thresh(0.2).pixelate(32, 32))
+  .out(o1)
+
+src(o1)
+  .mask(noise(5, ()=>0.01*a.fft[0]).thresh(()=>0.2*(1.-a.fft[0])).pixelate())
+  //.mult(noise().thresh(()=>0.5-a.fft[1]).pixelate())
+  .diff(src(o2).scroll(0.001, -0.092)
+  //      .rotate(0, ()=>0.03*a.fft[2])
+        .scale(()=>1+0.2*a.fft[1])
+     )
+  .repeat(()=>1+4*a.fft[2],()=>4-4*a.fft[2])
+  //.pixelate(()=>256-128*a.fft[3], ()=>128*(1+a.fft[3]))
+  .mask(noise(()=>5 + 4.*sin(Math.fract(time*2*Math.PI)*a.fft[0]*0.0125), ()=>0.01*a.fft[2]).thresh(()=>0.2*(1.-a.fft[0])).pixelate(()=>128-92*a.fft[1], ()=>128-92*a.fft[1]))
+  .out(o2)          
+          
+          
+
+render(o2)
+
+hush()
+
+speed = 0.25

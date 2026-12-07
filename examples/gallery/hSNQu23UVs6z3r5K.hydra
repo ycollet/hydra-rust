@@ -1,0 +1,15 @@
+(async() => {
+    osc(15,-.1,1.7).rotate(Math.PI/2).luma(.6,-.07)
+	.hue(.9)
+	.modulate(src(o0),.2)
+	.screen(src(o0).color(1,0,.2)
+            .rotate(-Math.PI/6).scale(1,-.95,.85))
+	.brightness(-.1)
+	.kaleid(2)
+	.hardLight(src(o0).invert(1).saturate(.6))
+	.out()
+
+setResolution(innerWidth,innerHeight)
+speed = .6
+fps = 50
+})().catch(err=>log(err.message,"log-error"))

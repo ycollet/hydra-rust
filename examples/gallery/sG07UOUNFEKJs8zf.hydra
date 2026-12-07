@@ -1,0 +1,10 @@
+// Anxienty 
+ // By Florencia Olavarria
+ // Ig: ffloreenciao
+osc(10, 3, 5.3)
+    .kaleid(10)
+    .color(1.40,70,0.3)
+    .rotate(3, 0.8)
+    .modulate(o0, () => mouse.x * 0.005)
+    .scale(3.06)
+      .out(o0)  

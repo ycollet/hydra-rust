@@ -1,0 +1,25 @@
+//setResolution(640,360)
+osc(31,.02,2).rotate(Math.PI/2)
+.mask(shape(4,.4,0).r().repeat(8,8).scale(1,1,16/9),1)
+.scrollY(0,.03).rotate(0,.03)
+
+.kaleid(4)
+  .layer(shape(4,.3).luma().color(1,2,-7).rotate(0,.2))
+  .layer(shape(4,.21).luma().color(.74,0,0).rotate(0,-.04).pixelate(10,2))
+.repeat(2,2).blend(noise(250,1),.2)
+.rotate(0,.02).kaleid([3,1.3]).scrollY(0,[0.05,-.03,.08,-.02,-.02].smooth().fast(0.8))
+.saturate(0)
+
+.modulateScale(shape(4,.51,1).color(.74,0,0).rotate(0,-.04),10)
+  .scale(1,1,16/9).color([-.72,-.72,-.72,-.72,-.72,-.72,-.72,.72,.72,-.72,-.72,-.72,-.72,-.72,.72,-.72,-.72,-.72,-.72,.72,-.72,.72].fast(5),0,0)
+
+  .modulate(
+  osc(31,.02,2).rotate(Math.PI/2)
+.mask(shape(4,.4,0).r().repeat(8,8).scale(1,1,16/9),1)
+.scrollY(0,.03).rotate(0,.03).scrollY(0,7).pixelate([1,1,1,1,1,1,1,1,75,23,1,1,180].fast(1.3),[17,5,80,41].fast(4.2))
+  ,.1)
+          
+          
+  .blend(o0,.4)
+.sub(o0)
+  .out()

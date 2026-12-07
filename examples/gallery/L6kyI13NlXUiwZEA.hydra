@@ -1,0 +1,6 @@
+voronoi(3 , 5 , 7)
+
+.rotate(5)
+.diff(7)
+.modulate(9)
+.out(2)

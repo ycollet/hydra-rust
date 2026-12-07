@@ -1,0 +1,5 @@
+// tropical juice
+// by Ritchse
+// instagram.com/ritchse
+voronoi(3.651, 0.252, 0.154).shift(0.353).modulatePixelate(voronoi(6.2, 0.311), 17.497, 3.741).scale(() => 0.103 + Math.sin(time * 0.591) * 0.053).diff(voronoi(1.006).shift(0.6)).diff(osc(0.795, 0.04, 1.1).rotate()).brightness(0.142).contrast(2.03).saturate(1.492).out();
+speed = 0.131;

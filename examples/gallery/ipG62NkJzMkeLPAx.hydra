@@ -1,0 +1,15 @@
+a.hide()
+
+
+shape(2,()=>a.fft[0]*1.2)
+.blend(src(o0).modulate(noise(()=>a.fft[0]*0.001)),0.2)
+.saturate(30)
+.modulate(noise(()=>a.fft[0]*0.01))
+.modulateRotate(src(o0),[0.3,0.9,0.1,0.5].fast(0.1))
+.color(1,0.1,1)
+.blend(src(o0),0.97)
+.rotate(()=>(time/10)*1e-5)
+.scale(1.002)
+.luma(()=>a.fft[2]*0.01)
+.hue(0.013)
+  .out(o0)

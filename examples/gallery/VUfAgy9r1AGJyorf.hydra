@@ -1,0 +1,13 @@
+src(o1).layer(src(o1)
+  .modulate(
+  osc(Math.PI*2,0,1.5).scale(.1).brightness(-.5).modulate(voronoi(10,.01,1).sub(gradient())
+  ,1),.005)
+  ).layer(
+  osc(5,0.1,1.5)
+  .mask(
+    shape(2,.01,0))
+)
+  .out(o1)
+
+solid().layer(o1).out()
+

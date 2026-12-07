@@ -1,0 +1,70 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// default
+s0.initCam();
+src(s0)
+	.invert()
+    .out(o0)
+
+osc(6).modulate(src(s0),1).out(o0)
+
+await loadScript("https://unpkg.com/tone")
+
+const synth = new Tone.PolySynth(Tone.Synth).toDestination();
+const now = Tone.now();
+synth.triggerAttack("D2", now);
+synth.triggerAttack("F4", now + 0.5);
+synth.triggerAttack("A4", now + 1);
+synth.triggerAttack("C5", now + 1.5);
+synth.triggerAttack("E5", now + 2);
+synth.triggerRelease(["D4", "F4", "A4", "C5", "E5"], now + 4 );
+
+
+synth.triggerAttackRelease("C9", "8n", now);
+synth.triggerAttackRelease("E9", "8n", now + 0.05);
+synth.triggerAttackRelease("G9", "8n", now + 0.11);
+
+
+bpm = 440
+osc(1,1,1)
+.modulateKaleid(osc(0.2,0.5,0),10)
+
+	.modulate(src(s0), ()=>a.fft[0])
+.color(1,5.014,0.2)
+
+  	
+.out(o1);
+
+
+
+
+await load1Script("https://unpkg.com/tone")
+
+synth = new Tone.Synth().toDestination();
+synth.triggerAttackRelease("C3", "8n");
+
+
+
+
+
+// trigger the attack immediately
+synth.triggerAttack("C9", speed );
+// wait one second before triggering the release
+synth.triggerRelease(speed + 1);
+
+
+
+// create two monophonic synths
+const synthA = new Tone.FMSynth().toDestination();
+const synthB = new Tone.AMSynth().toDestination();
+//play a note every quarter-note
+const loopA = new Tone.Loop((time) => {
+	synthA.triggerAttackRelease("G2", "8n", time);
+}, "4n").start(2);
+//play another note every off quarter-note, by starting it "8n"
+const loopB = new Tone.Loop((time) => {
+	synthB.triggerAttackRelease("G4", "8n", time);
+}, "4n").start("8n");
+// all loops start when the Transport is started
+Tone.getTransport().start();
+// ramp up to 800 bpm over 10 seconds
+T//one.getTransport().bpm.rampTo(1000, 10);

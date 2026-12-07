@@ -1,0 +1,1 @@
+shape(3,0,0.5).repeat(10,10).color(255,0,0).rotate(1,2).out()

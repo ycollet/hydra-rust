@@ -1,0 +1,10 @@
+(async() => {
+    s0.initImage("https://64.media.tumblr.com/3ba9d9b7e50639d3864afd8c4af647eb/6f44e1d56d89ed39-e2/s1280x1920/228209822b78162bf0a64bb865b459a44c9b4be0.png")
+
+osc( ({time}) => Math.sin(time/300) * 100 )
+.color([100,1].smooth(4),2,0)
+  .diff(src(s0).saturate(1))
+.modulateScale(osc(10, 0.125, 0.05))
+ .scale(() => Math.PI/10)
+.out()
+})().catch(err=>log(err.message,"log-error"))

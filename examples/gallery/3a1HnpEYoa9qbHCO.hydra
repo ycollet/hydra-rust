@@ -1,0 +1,34 @@
+noise(3).diff(o3,0.3).out(o1)
+gradient([0.3,0.3,3]).diff(o0).blend(o1).out(o3)
+voronoi(3,3,0).rotate(1,0.3,2).modulateScale(o2,0.3).color(-3,8,0).brightness(3).out(o0)
+shape(30,0.3,1).out(o2)
+render(o3)
+p1 = new P5()
+
+textArray = ["secuencia", "de", "palabras"]
+textArray2 = ["hola","mundo"]
+
+p1.draw = () => {
+ if (p1.mouseIsPressed){
+  p1.textSize(100)
+  p1.strokeWeight(5)
+   p1.clear()
+  index = Math.floor(4*time%textArray.length) 
+  p1.text(textArray2[index],p1.mouseX,p1.mouseY) 
+ } else {
+  p1.textSize(50)
+  p1.strokeWeight(5)
+  p1.clear()
+  index = Math.floor(4*time%textArray.length)
+  p1.text(textArray[index],p1.mouseX,p1.mouseY)
+  }
+}
+p1.hide()
+
+s0.init({src:p1.canvas})
+imgE1 = document.createElement('img')
+imgE1.crossOrigin ='pexels'
+imgE1.src = 'https://i.ibb.co/xSPgtfb/textura.jpg'
+
+s2.init({src:imgE1})
+solid().layer(src(s0).scale(2).mult(src(s2))).out()

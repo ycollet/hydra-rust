@@ -1,0 +1,31 @@
+//@dnlsmm
+
+gradient().hue(-.15).scale(1.5)
+.layer(gradient().hue().scale(1.5).mult(noise(2,.1).thresh().luma()))
+
+.diff(gradient().hue(.2).scale(1.5).mult(osc(2,.1).thresh().luma())
+     .modulate(noise(5,.1))
+      .modulateRotate(src(o0))
+     )
+
+
+.saturate()
+
+.modulate(noise(2000),.02)
+
+//.mult(shape(4,.99).repeat(4,4))
+
+.blend(src(o0)
+       
+      .scrollX([.025,-.025].ease('sin').fast(1)).scrollY([.025,-.025].ease('sin').fast(1).offset(.5))
+                              
+                              ,.5)
+.scale(.9)
+.hue(.1)
+
+.add(shape(300,.5,.1).modulate(noise(4,.2)),.5)
+.out()
+
+
+
+//hush()

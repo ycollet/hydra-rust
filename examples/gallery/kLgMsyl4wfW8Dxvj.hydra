@@ -1,0 +1,7 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+vector3 = (1.5,2.5,3.5)
+osc().posterize(vector3).diff(osc(Math.sin(vector3)*time).kaleid(4)).mask(osc()).modulateRotate(shape(999,Math.sin(.2),Math.cos(.2)),Math.sin(time)*2).out()
+

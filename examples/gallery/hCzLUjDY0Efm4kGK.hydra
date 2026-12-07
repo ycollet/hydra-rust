@@ -1,0 +1,12 @@
+noise(8, .3, 3)
+	.blend(osc(3))
+	.blend(shape()
+		.rotate(1, .1))
+	.contrast(5)
+	.colorama(1)
+	.diff(shape()
+		.rotate(-1, -1))
+
+
+
+	.out()

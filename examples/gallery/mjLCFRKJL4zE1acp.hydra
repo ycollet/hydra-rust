@@ -1,0 +1,7 @@
+voronoi(5,0.3,0.3)
+  .modulate(o0,() => (a.fft[0]*7)+1,)
+  .color(255, 20, 30)
+  .brightness(-5)
+  .invert(1)
+  .scrollY(() => (a.fft[0]))
+  .out(o0)

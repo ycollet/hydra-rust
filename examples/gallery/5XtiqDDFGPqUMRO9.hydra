@@ -1,0 +1,24 @@
+(async() => {
+    //J'S KALLEIDOSCOPE by RITCHSE
+shape(2,.2,.9)
+	.diff(src(o0).hue(.2).luma(.65))
+	.color(2,1,2)
+	.scrollY(0,.225)
+  	.modulateScrollY(noise(2,.5).pixelate(16,64)
+                    ,[0,0,0,0,-.2,.2].smooth())
+  	.kaleid(4)
+  	.invert()
+  	.scroll(-.2,.2,.1,.1)
+	.modulateScale(osc(4,.5).rotate(0,.2),-.25)
+	.blend(o0)
+  .out()
+//instagram.com/ritchse
+//instagram.com/ritchse_jp
+
+/*
+[...] todo lo que hiera a alguien sabés que lo maldigo
+pero me da miedo decir que me contradigo_
+en las acciones, y no hay que ilar fino
+me meto en condiciones de las que ya fui testigo
+*/
+})().catch(err=>log(err.message,"log-error"))

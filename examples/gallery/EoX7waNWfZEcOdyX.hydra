@@ -1,0 +1,12 @@
+// By Rebeca Marsan
+// https://www.instagram.com/_rebekun_/?hl=es-la
+
+pattern = () => osc(30, 0,01, 10.4)
+  .rotate(0)
+  .kaleid(200).scale(1, 0.4)
+//
+pattern()
+  .scrollX(0.1, 0.01)
+  .mult(pattern())
+  .out()
+

@@ -1,0 +1,31 @@
+
+// loads bundled script to variable 'strudel'
+await loadScript("https://cdn.jsdelivr.net/gh/ojack/strudel/dist/index.js")
+
+// adds Fraction, TimeSpan, Hap, Pattern, pure, stack, slowcat, slow, fastcat, cat, sequence, polymeter to global namespace
+Object.assign(window, strudel)
+
+// calculate timespan from time on every frame update
+update = () => {
+  f = Fraction(time)
+  e = Fraction(time + 0.001)
+  t = new TimeSpan(f, e)
+}
+
+// receives a pattern, returns a function that will return the result of that pattern as a function of time 
+query = (p) => () => {
+  return p.query(t)[0].value
+}
+
+huePattern = query(sequence(0, 0.1, 0, 0.4, 0, 0.8))
+//
+solid(1, 0, 0)
+  .hue(huePattern)
+  .mask(shape(4, 0.04, 0))
+  .out()
+
+src(o1).scrollX(0.001).layer(o0).out(o1)
+
+render(o1)
+
+

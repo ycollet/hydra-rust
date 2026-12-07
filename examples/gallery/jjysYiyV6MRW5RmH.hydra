@@ -1,0 +1,7 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+voronoi(50,1,0.7)
+  .modulateRepeat(osc(3), 3.0, 5.0, 0.5, 1.5)
+  .color(0,0.5,1)
+  .out(o0)

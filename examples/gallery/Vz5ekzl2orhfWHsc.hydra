@@ -1,0 +1,6 @@
+
+
+osc(8).add(noise(2, 0.6)).color(9,90,8).colorama(0.5).rotate(3).out()
+
+
+

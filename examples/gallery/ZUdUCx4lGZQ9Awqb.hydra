@@ -1,0 +1,22 @@
+//Candy flow
+//By n4w1
+//ig: @nahuelrodriguezfotos
+
+osc(15, 0.1, 1)
+  .diff(
+    osc(50, 0.01, 1)
+      .rotate(2)
+      .color(20, 2, 0.2)
+      .modulateScale(
+        osc(5).modulateScale(osc(0.3), -0.1)
+      )
+  )
+  .mask(
+    osc(30, 0.1, 2)
+      .rotate(4)
+      .invert(1)
+      .brightness(-0.2)
+  )
+  .posterize(6, 0.5)
+  .modulate(o0, 0.2)
+  .out();

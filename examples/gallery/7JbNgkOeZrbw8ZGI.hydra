@@ -1,0 +1,2 @@
+//@h1r010sh1
+shape(2).modulate(osc().modulateScale(shape(2).repeatY(10).scale(1/10).invert([0,1].smooth()))).scrollX(()=>(time/-7)).scrollY(-.05).scale(2.4,1).mult(osc(10,1/8,300).diff(gradient(1).thresh()).luma()).invert().scale(1/2).out()

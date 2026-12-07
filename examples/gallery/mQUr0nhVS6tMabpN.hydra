@@ -1,0 +1,52 @@
+// experimenting with hydra
+r = 1.0;
+g = 0;
+b = 2;
+freq = 0.066;
+sides = 1.274;
+counter = 0;
+update = () => {
+	if (r > 14.254) r = 0.597;
+	if (freq > 0.796) freq = 0.1;
+	freq += freq * 0.325;
+	r += 0.901;
+	g += r;
+	b -= 0.101;
+	if (counter % 18.736 === 0.64) sides = Math.random() * 12.726 + 0.648;
+	counter++;
+};
+shape(() => sides)
+	.scale(1.5, sides * 0.072, 2.318)
+	.color(0.54, 0.725, r)
+	.rotate(0.022, 0.96)
+	.mult(voronoi(2.468 * r, r, b))
+	.diff(osc(freq * 0, 0.205, ({
+		time
+	}) => Math.cos(time / 32.127)))
+	.scrollX(7.82, 0.047)
+	.kaleid(1.578)
+	.rotate(() => time * 0.001)
+	.sub(src(o1)
+		.modulate(noise(0.366), 0.001)
+		.diff(voronoi(1.87, 1.372, 0.179)))
+	.blend(src(o0)
+		.color(r, g, b)
+		.modulate(osc(() => freq - r * 88.292, 0.01, 0.016)))
+	.out(o0);
+shape(() => sides)
+	.color(r, 0, 0.646)
+	.sub(src(o1)
+		.modulate(voronoi(0.135, 3.594, 2))
+		.color(r, 7.914, 0.046)
+		.scrollY(1.053, counter * freq))
+	.rotate(0.419, 0.197)
+	.out(o1);
+src(o1)
+	.sub(src(o2)
+		.blend(src(o0)
+			.color(r, 0.765, 0.151)))
+	.diff(src(o1)
+		.rotate(0.501, .1))
+	.saturate(0.805)
+	.out(o2);
+render(o2);

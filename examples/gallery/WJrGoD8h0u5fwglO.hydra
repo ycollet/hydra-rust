@@ -1,0 +1,4 @@
+//flor de fuego
+s2.initImage('https://i.ibb.co/X4cc3gF/photo-2020-12-16-18-39-44.jpg')
+src(s2).scale(1,0.3,1.2).scrollX(0.1).thresh(0.1,0.5).mask(shape(4,0.5).scrollX(-0.07))
+.modulate(osc(5,0.1)).modulate(o0,0.1).out(o0)

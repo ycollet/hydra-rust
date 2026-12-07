@@ -1,0 +1,11 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+voronoi(4,4)
+.mult(osc(5,0.9,()=>Math.sin(time)*10).saturate(0.5).kaleid(5))
+.modulate(o0,0.7)
+.scrollY(-0.01)
+.add(o0,0.8)
+.modulate(voronoi(8,1),0.008)
+
+.out()

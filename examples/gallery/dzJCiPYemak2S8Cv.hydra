@@ -1,0 +1,53 @@
+
+await loadScript("https://atfornes.github.io/noise-room/addIframe.js")
+
+
+await loadScript("https://cdn.jsdelivr.net/gh/Scrawlink/scrawlink-extension@latest/scripts/hydra-extension/hydra-scrawlink.js")
+
+// audio_capture.js
+
+const { Server } = require('osc');
+const { AudioContext } = require('web-audio-api');
+
+const oscServer = new Server(57121, '0.0.0.0'); // Puerto y dirección para recibir OSC
+
+const context = new AudioContext();
+const oscCircle = osc(40, 0.2, 1)
+  .modulateScale(osc(40, 0, 1).kaleid(8))
+  .repeat(1, 4)
+  .modulate(o0, 0.09)
+  .modulateKaleid(shape(5, 0.2, 5));
+
+oscServer.on('message', function (msg) {
+  if (msg[0] === '/audio') {
+    oscCircle.scale.set(msg[1] * 0.5); // Ajusta el parámetro 'scale' según la amplitud de audio recibida
+  }
+});
+
+const analyser = context.createAnalyser();
+const oscillator = context.createOscillator();
+
+oscillator.frequency.setValueAtTime(440, context.currentTime);
+oscillator.connect(analyser);
+analyser.connect(context.destination);
+oscillator.start();
+
+setInterval(() => {
+  const dataArray = new Uint8Array(analyser.frequencyBinCount);
+  analyser.getByteFrequencyData(dataArray);
+
+  const average = dataArray.reduce((a, b) => a + b, 0) / dataArray.length;
+
+  oscServer.send({ address: '/audio', args: [average] });
+}, 100);
+
+
+osc(40, 0.2, 1)
+  .modulateScale(osc(40, 0, 1).kaleid(8))
+  .repeat(1, 4)
+  .modulate(o0, 0.09)
+  .modulateKaleid(shape(5, 0.2, 5))
+  .scale(() => oscCircle.scale * 0.5) // Ajusta la escala según los datos OSC recibidos
+  .out(o0);
+
+

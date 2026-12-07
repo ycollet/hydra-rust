@@ -1,0 +1,4 @@
+a.setBins(12)
+a.setSmooth(0.9)
+a.setScale(1)
+osc(4, 0.1, 0.8).color(-1.08,-1.0,3.0).rotate(0.30, 0.1).pixelate(2, 20).modulate(noise(2.5), () => 2.5 * Math.sin(0.2 * (time + a.fft[0]*10))).kaleid(() => Math.floor(Math.sin(a.fft[0])*3+3)).out();

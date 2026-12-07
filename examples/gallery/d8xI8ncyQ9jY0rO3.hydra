@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Really Love
+// by Abhinay Khoparzi
+// http://khoparzi.com
+osc(171.169, -0.016, 0.599)
+	.pixelate(59.662)
+	.kaleid(() => Math.sin(time / 1.257) * 8.446 + 5.896)
+	.rotate(0.527, 0.046)
+	.modulateRotate(shape(4.049)
+		.scale(() => Math.cos(time) * 0.97)
+		.rotate(0.378, -0.439))
+	.diff(src(o0)
+		.brightness(0.312))
+	.out();

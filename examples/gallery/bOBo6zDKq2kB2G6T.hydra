@@ -1,0 +1,10 @@
+(async() => {
+    
+//lucas y su computadora
+//world of joy 
+
+src(o0).layer(osc(30,0.01,[2.5,2].smooth()).rotate().pixelate(32)
+	.mask(osc(100,0.01,0).rotate(-1).thresh().pixelate(64).
+         mask(shape(6,[0.1,0.8,0.0001].smooth().fast(0.2)).rotate(1, 1)).repeat([1,8].smooth().fast(0.05),[1,8].smooth().fast(0.05)).rotate(0,1))).scrollX([0.01,-0.01].smooth().fast(0.2)).scrollY([-0.01,0.001].smooth())
+	.out()
+})().catch(err=>log(err.message,"log-error"))

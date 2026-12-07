@@ -1,0 +1,73 @@
+A=  window.innerHeight/window.innerWidth
+
+xx = 0
+yy = 0
+xx2 = 0
+yy2 =0
+x=.5,y=.5, xr= 0
+
+
+x = ()=> (((-mouse.x/innerWidth)+.5 )/A )/3
+y = ()=> ((-mouse.y/innerHeight)   +.5  )/3
+
+x2 = ()=> (((-mouse.x/innerWidth)+.5 )/A )/3
+y2 = ()=> ((-mouse.y/innerHeight)   +.5  )/3
+
+
+
+
+
+window.document.body.addEventListener('touchmove', function(e) {
+xx = 0, xx2=0,
+yy = 0, yy2=0,
+x=.5,y=.5,x2=.5,y=.5,
+
+
+
+xx = (((e.touches[0].clientX/-innerWidth)+.5)/A)/3,
+yy = ((e.touches[0].clientY/-innerHeight)+.5)/3
+
+
+xx2 = (((e.touches[0].clientX/-innerWidth)+.5)/A)/3,
+yy2 = ((e.touches[0].clientY/-innerHeight)+.5)/3
+
+
+  },false);
+
+R1 = Math.random()*20
+
+window.document.body.addEventListener('mousedown', function()
+{ R1 = Math.random()*20 }, true);
+
+
+
+shape(2,.001,1).repeat(1,25).scrollY(0,.025)
+.layer(shape(2,.001,1.5).repeat(1,25).rotate(Math.PI/2).luma())
+.diff(shape(1,-1.5,2))
+.scrollX(x2).scrollY(y2).scrollX(xx2).scrollY(yy2)
+
+
+
+
+.layer(shape(100,.0001,1).luma(.5,.75).scale(1/6,A)
+.scrollX(x).scrollY(y)
+ .scrollX(()=>xx).scrollY(()=>yy)
+ .scale(3)
+      .scale(.9)
+      )
+
+      .mult(shape(4,.5,.1).scrollX(x2).scrollY(y2))
+
+
+.contrast(750)  
+
+.color(-.1,.05,-1)
+  
+  .posterize(.75)
+
+  .blend(o0).blend(o0).blend(o0).blend(o0).blend(o0).blend(o0)
+.add(noise(innerWidth*2),.15,.25)
+
+  .out()
+
+

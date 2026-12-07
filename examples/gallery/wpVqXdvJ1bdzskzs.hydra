@@ -1,0 +1,1 @@
+noise(4,0.1,1).diff(src(o0).rotate(Math.PI)).out()

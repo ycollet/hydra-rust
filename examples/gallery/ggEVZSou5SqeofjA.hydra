@@ -1,0 +1,6 @@
+s0.initCam()
+
+osc([1,2,3,4],5,[1,2,3,4])
+.pixelate(3,3)
+.modulateScrollX(voronoi([1,2,3,4],4,4),4,4)
+.out()

@@ -1,0 +1,10 @@
+//todo lo íntimo me recuerda a vos / @sabrina.weingart
+s2.initImage("https://cdn.glitch.global/cf9463ed-164d-402a-97d4-6d04db2bb7cd/flores.jpg?v=1709824800704")//rosas
+
+src(s2).scale(1,0.5,1).saturate()
+.scrollX(0.1,[0.01,-0.01]).scrollY(0.12,[0.2,0.12])
+.modulateScale(src(o1)).blend(src(o1).hue(()=>mouse.x/2000))
+
+.out(o1)
+
+render(o1)

@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+solid(0.4,0.3,0.9).out()
+solid(1.4,0.3,0.9).out()
+solid(2.4,0.3,0.9).out()
+solid(3.4,0.3,0.9).out()
+solid(4.4,0.3,0.9).out()
+solid(5.4,0.3,0.9).out()
+solid(6.4,0.3,0.9).out()
+solid(7.4,0.3,0.9).out()

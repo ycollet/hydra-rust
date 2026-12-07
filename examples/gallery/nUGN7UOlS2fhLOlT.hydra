@@ -1,0 +1,22 @@
+
+
+function setup() {
+  createCanvas(500, 400);
+}
+
+function draw() {
+  background(255, 200, 220, 25);
+
+  fill(200, 500, 100);
+  rect(400, 200, 80, 80);
+  rect(200, 200, 80, 80);
+  rect(100, 200, 80, 80);
+  rect(100, 100, 80, 80);
+  rect(10, 50, 80, 80);
+  rect(10, 300, 80, 50);
+  rect(300, 300, 80, 50);
+  rect(400, 300, 80, 50);
+  rect(400, 20, 80, 80);
+  rect(200, 200, 80, 80);
+  ellipse(mouseX, mouseY, 50, 50);
+}

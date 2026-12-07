@@ -1,0 +1,21 @@
+osc(3,1,6).layer(shape(6)
+	.rotate(0, 1)
+	.pixelate(21.204, 40.401)
+	.color(0.6, 0.102, 0.256)
+	.saturate(10)
+	.posterize([1.511, 5, 15, 23.993], 1)
+  	.scale(2)
+	.repeat(3).color(3,1,1,()=>Math.sin(time*4)))
+//.modulate(o1)
+.modulate(o1)
+.out(o0)
+
+
+
+osc(10, 0, 1)
+.rotate()
+.hue()
+.out(o1)
+
+
+render(o0)

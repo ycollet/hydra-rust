@@ -1,0 +1,25 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//the first flowers/the undead flowers
+
+//osc(5,0.1,-35)
+
+s0.initVideo ("https://va.media.tumblr.com/tumblr_sw8g1eSZDP1aytrdx_720.mp4")
+//("https://va.media.tumblr.com/tumblr_st3o44pyNq1aytrdx_720.mp4");
+src(s0)
+.modulateHue(voronoi(3500).saturate(.999),.1)
+.add(o0, -5.50)
+	.diff(gradient(1000, -1.5, -24.7))
+.repeat(-3.1, 1).hue(8.9) 
+	.color([.130, -1.5,- 0.7].smooth(5), 29.479, -3.0) .invert([1,1.5])
+	.modulateHue(osc(9.00, -1.25, 0.9), 9.75)
+//.saturate(-1)
+//.invert(-.9)
+  //.posterize(5, 0.2)
+  .scale(1.225)
+//.brightness(10.1)
+ .luma(-1.03)
+
+  .out(o0);
+speed=200
+
+

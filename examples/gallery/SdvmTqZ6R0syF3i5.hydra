@@ -1,0 +1,12 @@
+s0.initCam()
+s1.initCam()
+src(s0).diff(src(s1).scrollX(0.1, 1)).out(o0)
+osc(10, 0.1, 1).mult(src(o0)).out(o1)
+shape().mask(src(o1)).layer(osc(40, 0.1, 1)).out(o2)
+noise(100).layer(osc(10, 0.1, 1)).out(o3)
+
+render()
+
+
+
+

@@ -1,0 +1,21 @@
+// art.ellelm.com
+// @elle.f.l
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+src(o2)
+	.blend(src(o0)
+		.rotate(0, 0.1)
+		.modulate(src(o1)
+			.scrollX(0, 0.5, 0.125),
+			() => Math.sin(time / 3) * 0.5 + 0.5),
+		() => Math.cos(time / 2) * 0.45 + 0.5)
+	.out(o2)
+
+osc(10, 0.1, 0.9)
+	.modulatePixelate(src(o0), 30, 10)
+	.mult(src(o0), 0.9)
+	.out(o0)
+
+src(o2).brightness(() => Math.cos(time / 2) * 0.1 + 0.1).contrast(() => 1 + Math.cos(time / 2) * 0.1 + 0.1).out(o3)
+
+render(o2)

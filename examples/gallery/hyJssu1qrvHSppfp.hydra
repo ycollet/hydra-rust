@@ -1,0 +1,71 @@
+
+let c = document.createElement("canvas");
+let ctx = c.getContext("2d");
+
+c.width = 2000;
+c.height = 200;
+
+ctx.fillStyle = "white"; //color letra
+ctx.font = "bold 75px Arial"; //tamaño
+ctx.fillText("IA para vigilar personas?   ", 80, 50); //texto de noticia falsa
+
+s0.init({ src: c });
+
+s1.initImage("https://tse4.mm.bing.net/th/id/OIP.AQKtgzJHslOFzu_J0Vg_mwHaEK?rs=1&pid=ImgDetMain&o=7&rm=3"); //imagen de fondonoticia
+
+
+
+s2.initImage("");
+
+
+let gradient = () => //colores del mov. pantalla
+  osc(50, 0.1, 1)
+    .color(0.1, 0.2, 1)     // azul
+    .blend(
+      osc(20, 0.1, 0.5)
+        .color(1, 0, 0),    // rojo
+      0.4
+    )
+    .blend(
+      solid(0, 0, 0),       // negro
+      0.3
+    )
+    .modulate(noise(3, 0.2));
+
+
+gradient()
+  .rotate(0.1, 0.2)
+  .modulate(noise(4, 0.3))
+  .out(o0);
+
+
+src(o0)
+ 
+  .layer(
+    src(s1)
+      .scale(0.3)       // cambiar tamaño fondo
+      .scroll(0.4, 0.4) // mover la imagen del fondo
+      .blend(o0, 0.6)   // mezcla, para que no opaque totalmente el fondo
+  )
+ 
+  .layer(
+    src(s2)
+      .scale(0.2)
+      .scroll(0.8, 0.05) 
+  )
+
+  .layer(
+    src(s0)
+      .scale(0.5) //tamaño letras
+      .scrollX(({time}) => -time * 0.1) //tiempo de mov. letras
+      .color(
+        ({time}) => 1,
+        ({time}) => 1,
+        ({time}) => 1,
+        ({time}) => (Math.sin(time * 5) * 0.3 + 0.7)
+      )
+      .scrollY(0.30)
+  )
+  .out(o1);
+
+render(o1);

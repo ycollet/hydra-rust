@@ -1,0 +1,10 @@
+
+
+s0.initImage("https://clickamericana.com/wp-content/uploads/May-1956-Budweiser-beer-What-a-kiss-I-got-sexist-vintage-ad.jpg")
+src(o0).thresh().out(o1)
+src(o0).posterize(3,1).out(o2)
+src(o0).pixelate(20, 20).out(o3)
+render()             
+src(s0).out()
+
+

@@ -1,0 +1,2 @@
+//@h7t2u1d
+src(o0).diff(gradient(1).thresh().colorama().rotate(1/10,1/10)).modulateRotate(gradient(1)).out()

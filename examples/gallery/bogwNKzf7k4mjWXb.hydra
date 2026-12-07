@@ -1,0 +1,23 @@
+
+
+
+
+//TAQUILLA INVERSA
+/////////////////////////////
+//QUEREMOS APOYAR AL ESPACIO
+//NUEVO MONTACARGAS
+//SI QUIERES AYUDAR PUEDES HACER BIZUM
+//639 52 20 29
+
+
+
+
+
+
+
+
+osc(100, 0.01, 1.4)
+	.rotate(0, 0.9)
+	.mult(osc(10, 0.1).modulate(osc(10).rotate(0, -0.1), 1))
+	.color(2.83,0.91,1.39)
+  .out(o0)

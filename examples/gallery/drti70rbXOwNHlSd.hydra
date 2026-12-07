@@ -1,0 +1,16 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initScreen();
+src(s0)
+	.pixelate(69, 300)
+	.saturate(15)
+	.modulateRepeat(osc(20), 3.755, 3.0, 1, 5)
+	.modulatePixelate(noise(0.5, 1), 30)
+	.out(o0);
+s1.initScreen();
+src(s0)
+	.blend(src(o0), 0.5)
+	.out(o1);
+src(o1)
+	.mask(src(o0), 0.1, 3)
+	.out(o2);
+render(o1);

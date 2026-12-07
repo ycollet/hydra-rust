@@ -1,0 +1,2 @@
+mina=10
+osc(10,mina,0.5).repeat(mina,5).kaleid(mina).scrollX(0.5,0.1).scrollY(0.1,0.5).out()

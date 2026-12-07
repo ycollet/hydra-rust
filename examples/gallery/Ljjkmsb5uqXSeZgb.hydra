@@ -1,0 +1,6 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+let ary=[30,60,15,45];
+var randomize=Math.floor(Math.random(time/10)*ary.length)
+osc(()=>ary[randomize]).out()

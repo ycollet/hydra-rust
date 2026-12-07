@@ -1,0 +1,74 @@
+// licensed with CC BY-NC-SA 4.0 
+// https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+speed = 1
+hush()
+
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43511088/original_dd2735664605d3fa81f58d17defcdb0e.png?1770781825?bc=0')
+
+// --- AUDIO INPUT ---
+a.show()
+a.setBins(4)
+a.setSmooth(0.93)
+a.setCutoff(1)
+
+// graves = a.fft[0]
+// medios = a.fft[1]
+// agudos = a.fft[2]
+
+src(s0).out(o0)
+
+src(o0)
+
+  // Zoom respirante + expansión por graves
+  .scale(() => 
+    1.02 
+    + 0.01*Math.sin(time*0.18)
+    + a.fft[0]*0.05
+  )
+
+  // Deriva horizontal reactiva
+  .scrollX(() => 
+    0.006*Math.sin(time*0.22)
+    + a.fft[1]*0.01
+  )
+
+  // Deriva vertical reactiva
+  .scrollY(() => 
+    0.006*Math.cos(time*0.19)
+    - a.fft[0]*0.01
+  )
+
+  // Conserva legibilidad de la imagen original
+  .blend(
+    src(s0),
+    () => 0.30 + a.fft[2]*0.12
+  )
+
+  // Feedback suave y respirante
+  .blend(
+    src(o0)
+
+      .scale(() => 
+        1.006 
+        + 0.004*Math.sin(time*0.14)
+        + a.fft[0]*0.025
+      )
+
+      .rotate(() => a.fft[2]*0.008),
+
+    () => 0.32 + a.fft[1]*0.16
+  )
+
+  // Alteraciones cromáticas mínimas
+  .saturate(() => 0.84 + a.fft[2]*0.12)
+
+  .contrast(() => 1.03 + a.fft[1]*0.06)
+
+  .color(
+    () => 1 + a.fft[0]*0.03,
+    () => 1 + a.fft[1]*0.02,
+    () => 1 + a.fft[2]*0.05
+  )
+
+  .out(o0)

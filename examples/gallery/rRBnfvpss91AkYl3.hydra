@@ -1,0 +1,88 @@
+//by @cy2 :cyWave3E
+setFunction({
+  name: 'hue2',
+  type: 'color',
+  inputs: [
+    {
+      type: 'float',
+      name: 'hues',
+      default: 0.4,
+    }
+  ],
+  glsl:
+`   const vec3 k = vec3(0.57735, 0.57735, 0.57735);
+    float cosAngle = cos(hues);
+    return vec4(_c0.rgb * cosAngle + cross(k, _c0.rgb) * sin(hues) + k * dot(k, _c0.rgb) * (1.0 - cosAngle),1);
+ `
+})
+setFunction({
+  name: 'rsaw',
+  type: 'src',
+  inputs: [
+    {
+      type: 'float',
+      name: 'frequency',
+      default: 10,
+    },
+    {
+      type: 'float',
+      name: 'speed',
+      default: 0.1,
+    },
+  ],
+  glsl: `
+  float d = fract((distance(_st, vec2(0.5,0.5)) + time * speed) * frequency);
+  return vec4(d, d, d, 1.0);
+`})
+setFunction({
+  name: 'osc2',
+  type: 'src',
+  inputs: [
+    {
+      type: 'float',
+      name: 'frequency',
+      default: 60,
+    },
+{
+      type: 'float',
+      name: 'sync',
+      default: 0.1,
+    },
+{
+      type: 'float',
+      name: 'offset',
+      default: 0,
+    }
+  ],
+  glsl:
+`   vec2 st = _st*2.0-1.0;
+   st=vec2(length(st),atan(st.y,st.x)/6.141).yx;
+   float r = sin((st.x-offset/frequency+time*sync)*frequency)*0.5  + 0.5;
+   float g = sin((st.x+time*sync)*frequency)*0.5 + 0.5;
+   float b = sin((st.x+offset/frequency+time*sync)*frequency)*0.5  + 0.5;
+   return vec4(r, g, b, 1.0);`
+})
+rsaw().modulate(osc2(6.01,0.3,1),0.2).color(0,1,1).diff(rsaw().modulate(osc2(6.01,0.3,1),0.2).rotate("1.57*2.0").color(1,0)).add(rsaw().color(1,0,0),0.5).scale(9).modulateScale(osc2("5.9*3.2",0).add(osc(6,0).kaleid(400),0.5).diff(gradient ().r().kaleid(400)),-0.7).modulateRotate(osc2("5.9*3.2",0.03)).scale(1).hue2("time").modulateRotate(gradient().kaleid(99),0.2).modulateScale(osc(8,0).scale(0.5,1,1,-0.09,0.9).kaleid(360),-0.93).scale(2.5).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

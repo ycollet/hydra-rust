@@ -1,0 +1,13 @@
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-text.js")
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+hydraText.font = "serif"
+hydraText.lineWidth = "10%"
+str = " ТЁРМОЙЛ! "
+solid(0,.3)
+	.blend(src(o0).scale(0.10).colorama(.01))
+	.layer(text(str))
+	.diff(strokeText(str).modulateScale(noise(1,5),.3))
+	.out()

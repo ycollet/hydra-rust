@@ -1,0 +1,9 @@
+
+//s3kndd 
+
+noise(9, 0.2)
+  .rotate(0.5, 0.1)   
+  .scale(3.2)            
+  .scrollY(0.2, 0.1)     
+  .kaleid(10)             
+  .out()

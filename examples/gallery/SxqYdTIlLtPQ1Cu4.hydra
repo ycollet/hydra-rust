@@ -1,0 +1,17 @@
+var img = document.createElement('img');
+img.crossOrigin = "anonymous";
+img.src = 'https://cdn.glitch.global/7e9a08d3-99e2-465b-bb4d-260737236278/r.tif?v=1679422243925';
+img.onload = function() {
+  // use dynamic: true for videos
+  s0.init({ src: img, dynamic: false });
+
+  var img1 = document.createElement('img');
+  img1.crossOrigin = "anonymous";
+  img1.src = 'https://cdn.glitch.global/7e9a08d3-99e2-465b-bb4d-260737236278/1.jpg?v=1679421796893';
+  img1.onload = function() {
+    src(s0)
+      .scrollX(3, 0.01)
+      .kaleid([2,9,4,5,6].fast(2))
+      .out();
+  };
+};

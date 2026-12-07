@@ -1,0 +1,9 @@
+setFunction({name: 'chroma',type: 'color',inputs:[],glsl: `float maxrb=max( _c0.r,_c0.b );
+   float k = clamp( (_c0.g-maxrb)*5.0, 0.0,1.0);float dg = _c0.g;_c0.g=min( _c0.g,maxrb*0.8); 
+   _c0 += vec4(dg - _c0.g);return vec4(_c0.rgb, 1.0 - k);`})
+
+
+s0.initCam()
+src(o0).hue(-0.02).saturate(1.01).chroma().modulateHue(src(o0).invert().modulate(noise(6)),32).layer(src(s0).scale(1,1,1.5).chroma()).out(o0)
+osc(10, 0.02, 1).pixelate(16,1).hue(-0.2).modulateScale(osc(2,0.2),5).layer(src(o0).chroma()).out(o1)
+render(o1)

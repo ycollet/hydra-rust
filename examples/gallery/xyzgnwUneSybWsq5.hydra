@@ -1,0 +1,13 @@
+// NO LICENSE, THIS IS THE JUNGLE
+//---
+// T I T O D R O M O
+// Hegel Pedroza
+// https://hepedroza.com
+
+osc(()=>Math.floor(mouse.y/200),0.2,2.3).rotate(0.5,0.1).out(o0)
+src(o0).sub(noise(100).pixelate(50)).out(o1)
+var x = ()=>Math.sin(time)
+var y = ()=>Math.sin(time)
+src(o1).mult(shape(()=>Math.floor(mouse.x/150)).color(x,y,0)).out(o2)
+src(o2).colorama(10).out(o3)
+render(o3)

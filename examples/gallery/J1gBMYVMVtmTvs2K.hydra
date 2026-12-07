@@ -1,0 +1,43 @@
+/* NOW OR NEVER. Tom Smith. Why is that blue square there? */
+
+p5 = new P5()
+p5.createCanvas(p5.windowWidth, p5.windowHeight)
+p5.textAlign(p5.CENTER)
+p5.textSize(350)
+p5.noStroke()
+p5.print(p5.windowWidth, p5.windowHeight)
+
+s0.init({src:p5.canvas})
+p5.hide()
+
+p5.draw = function (){
+  p5.textAlign(p5.CENTER)
+  p5.textSize(350)
+  p5.noStroke()
+  
+  p5.fill("#005dff")
+  p5.translate(width/2, height/2)
+  p5.text("NOW!", 0, 0)
+  p5.textSize(150)
+  p5.text("or never", 0, 100)
+}
+
+src(s0)
+.scrollX(()=>Math.sin(time*0.27))
+.add(
+  shape([4,5,6].fast(0.1).smooth(1),0.000001,[0.2,0.7,0.5,0.3].smooth(1))
+  .color(0.6,0.0,1.5)
+  .scrollY(0.35)
+  .scrollX(()=>Math.sin(time*0.33)))
+.add(
+  shape([4,5,17].fast(0.1).smooth(1),0.000001,[0.2,0.7,0.3].smooth(1))
+  .color(2.2,0.0,0.6)
+//   .scrollY(-0.35)
+  .scrollX(()=>Math.sin(time*0.41)*-1))
+.add(
+      src(s0).shift(0.001,0.01,0.001)
+      .scrollX([0.05,-0.05].fast(0.1).smooth(1))
+      .scale([1.05,0.9].fast(0.3).smooth(1),[1.05,0.9,1].fast(0.29).smooth(1))
+      ,0.85)
+.modulate(voronoi(3,2,2))
+.out()

@@ -1,0 +1,19 @@
+a.show(1)
+a.setBins(1)
+a.setSmooth(0.8)
+
+shape(20, ()=> a.fft[0]*0.25+0 )
+.modulatePixelate(noise(7,0.5),100)
+.scrollX(0, 0.01)
+    .kaleid([2,3,4,5,6].fast(2)) 
+.rotate( ({time}) => time%180 )
+.modulatePixelate(voronoi(25,0.5),500)
+.modulateKaleid(osc(11,0.5,0),50)
+  .scale(0.1,0.3)
+  .modulate(noise(5,0.1))
+  .mult(solid(1,1,0.3)) 
+.color(0,0.5,1)
+
+
+  .out()
+

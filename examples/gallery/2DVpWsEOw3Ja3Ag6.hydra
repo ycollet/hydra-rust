@@ -1,0 +1,14 @@
+s0.initCam();
+src(s0)
+  .blend(o0)
+  .invert(1)
+  .repeat(3, 3)
+  .luma(
+    ({ time }) =>
+      Math.sin(time * 0.23) * 0.1 + 0.8
+  )
+  .kaleid(
+    ({ time }) => Math.cos(time * 0.17) * 3 + 5
+  )
+//   .modulate(noise(2, 0.2, 4), 0.1)
+  .out(o0);

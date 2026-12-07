@@ -1,0 +1,53 @@
+// @_ojack_
+// @naoto polar functions
+setFunction({
+  name: 'polar',
+  type: 'coord',
+  inputs: [
+    { name: 'repeat', type: 'float', default: 1 }
+  ],
+  glsl:
+`   vec2 st = _st - 0.5;
+   float r = length(st);
+   float a = atan(st.y, st.x);
+   float pi = 2./repeat*3.1416;
+   a=mod(a+3.1416,pi*2.);
+   if(a>pi)a=pi*2.-a;
+   return vec2(r*2., a/pi);`
+})
+setFunction({
+  name: 'unpolar',
+  type: 'coord',
+  inputs: [{ name: 'repeat', type: 'float', default: 1 }],
+  glsl:
+`   vec2 st = (_st.xy + 0.)+vec2(0,-0.25*repeat);
+   float pi = 2.*3.1416/repeat;
+   return st.x*vec2(sin(st.y*pi), -cos(st.y*pi))/2.+vec2(0.5);`
+})
+
+s0.initCam()
+
+src(s0)
+
+osc(100, 0.01).thresh(0.9)
+  .modulateScale(osc(4, -0.02), -3.7, 4)
+ // .rotate(0, -0.1)
+  .unpolar(2)
+ // .rotate(Math.PI/2)
+ // .unpolar()
+ // .repeat(2, 1)
+ // .polar(1)
+//.repeat(3, 3)
+.unpolar(0.3)
+.rotate(Math.PI/2)
+.repeat(1, 3, 0.5)
+  .out()
+
+
+
+
+
+
+
+
+

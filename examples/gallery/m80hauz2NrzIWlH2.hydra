@@ -1,0 +1,49 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+bpm = 25
+
+shape1arr = [3.49, 4, 1.1343, 5.65563, 6.345345, 10.34534, 2.43534, 5.34534, 3.2234, 4.523423, 2.12312312321]
+shape2arr = shape1arr.reverse();
+
+repeatarr = [1, 2, 3, 3, 3, 3, 6, 6, 6, 6, 9, 9, 6, 6, 6, 6, 3, 3, 3, 2, 2, 2, 2, 1, 1, 1, .5, .5]
+
+osc([2, 4, 6, 8, 10, 12, 10, 8, 6, 4, 2], () => Math.sin(time) / 100, [3.5, 4, 3.5, 4, 4.5, 4])
+  .modulateRotate(
+    shape([2, 3, 3.3], () => [.11, 11, 111], [1, 2, 3])
+  )
+  .diff(
+    shape(shape2arr).rotate(.02, .2, 2)
+  )
+  .diff(
+    shape(shape2arr).rotate(30, .20, .2), 4
+  ).kaleid(2).repeat(3)
+  .modulateKaleid(
+    osc([200, 400, 100, 10, 12, 10, 80, 6, 4, 2, 4, 6, 7, 7], () => Math.sin(time) / 4235, [30.5, 40, 3000.5, 40, 4.5, 400])
+    .modulateRotate(
+      shape(shape2arr, () => [.11, 11] * 4, [1, 2, 3])
+    )
+    .modulateRepeat(
+      shape(shape2arr, 3, 40, 3).rotate(.30, .20, .2), 4
+    )
+    .kaleid(shape1arr)
+    .repeat(repeatarr)
+  )
+  .kaleid(repeatarr)
+  .diff(
+    shape(shape2arr).color(repeatarr, 3).rotate(1, .5, 4)
+  )
+  .blend(
+    shape(shape1arr).color(shape1arr, shape2arr, 1).rotate(1, .5, 3).repeat(repeatarr)
+  )
+  .kaleid(repeatarr)
+  .mask(
+    shape(shape2arr).color(repeatarr, 3).rotate(1, .5, 4)
+  )
+  .repeat(3)
+  .modulateKaleid(
+    shape(shape2arr).color(repeatarr, 3).rotate(1, .5, 4)
+  )
+  .repeat(repeatarr)
+  .rotate(-1, .03)
+  .kaleid(repeatarr)
+  .out()

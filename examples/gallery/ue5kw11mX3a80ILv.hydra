@@ -1,0 +1,6 @@
+solid(()=>Math.sin(time*0.2),()=> Math.sin(time)*1.2, ()=>Math.sin(time)*0.9)
+.mult(shape(20, 0.2, 0.2))
+.diff(src(o0).scroll(0.03, 0.02,0.05))
+.modulate( osc(1.8, 0.8).modulateRotate( noise(0.9)).modulateScale( noise(1.2)))
+.saturate()
+.out()

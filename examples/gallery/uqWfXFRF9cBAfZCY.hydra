@@ -1,0 +1,6 @@
+p = new P5();
+
+osc(30, 0).posterize()
+    .modulate(src(o0).rotate(() => p.constrain(time % Math.PI, 1, 2)))
+    .out(o0);
+

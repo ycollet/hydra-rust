@@ -1,0 +1,85 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+function rn(x=1) {return Math.random()*x;}
+function btw(min, max, x=1) {return (rn()**x) * (max - min) + min;};
+function intgr(min, max, x=1) {min = Math.ceil(min);max = Math.floor(max);return Math.floor((rn()**x) * (max - min + 1)) + min;};
+function chc(x,y=1){return x[Math.floor(btw(0, x.length * 0.99, y))];};
+function bi(x=.5) {return rn()>x?1:-1};
+function hlf(x=.5) {return rn()>x?1:.5};
+function dbl(x=.5) {return rn()>x?1:2};
+function bl(x=.5) {return rn()>x?1:0};
+
+A = ()=>height/width
+B = height/width
+
+if (width<height){ratio=300/width}
+else{ratio=300/height}
+console.log(ratio)
+
+
+rnrgb=rn()
+if (rn()>.5){
+rgb1=rnrgb<.333?[1,0,0]:(rnrgb>.666?[0,1,0]:[0,0,1])
+rgb2=rnrgb<.333?[0,1,0]:(rnrgb>.666?[0,0,1]:[1,0,0])
+rgb3=rnrgb<.333?[0,0,1]:(rnrgb>.666?[1,0,0]:[0,1,0])}
+else{
+rgb1=rnrgb<.333?[0,0,1]:(rnrgb>.666?[1,0,0]:[0,1,0])
+rgb2=rnrgb<.333?[0,1,0]:(rnrgb>.666?[0,0,1]:[1,0,0])
+rgb3=rnrgb<.333?[1,0,0]:(rnrgb>.666?[0,1,0]:[0,0,1])
+}
+
+
+//shape semirandom, 'vacia'
+shape(shpini=intgr(3,7),.2,shpsmooth=btw(.025,.1)).mult(shape(shpini,btw(.175,.19),shpsmooth).invert()).scale(1,A)
+.scroll(0,0,(.5+rn(.5))*.2*bi(),(.5+rn(.5))*.2*bi())
+.modulateScrollY(osc(2*4,.25*.1).scale(4,A,1,rn(),rn()).brightness(-.5).modulate(noise(3*4,.5,.2).scale(4,A,1,rn(),rn())))
+//COLOR
+//multiplicando por un oscilador le podemos colar color a la shape
+.mult(solid()
+.add(solid()
+.add(osc(osc1freq=btw(1.5,3),osc1vel=btw(.0875,.175),2).rotate(rn(.3)*bi()).color(rgb1[0],rgb1[1],rgb1[2]))
+.add(osc(osc1freq,osc1vel,2).rotate(rn(.3)*bi()).color(rgb2[0],rgb2[1],rgb2[2]))
+.add(osc(osc1freq,osc1vel,2).rotate(rn(.3)*bi()).color(rgb3[0],rgb3[1],rgb3[2]))
+,multosc=bl())
+.add(solid()
+.add(osc(osc2freq=btw(.5,2)*Math.PI,osc2vel=btw(.15,.25),2).r().color(rgb1[0],rgb1[1],rgb1[2]).modulate(noise(1.5*2).scale(2,A,1,0,0),.25))
+.add(osc(osc2freq,osc2vel,2).g().color(rgb2[0],rgb2[1],rgb2[2]).modulate(noise(1.5*2).scale(2,A,1,0,0),.25))
+.add(osc(osc2freq,osc2vel,2).b().color(rgb3[0],rgb3[1],rgb3[2]).modulate(noise(1.5*2).scale(2,A,1,0,0),.25))
+,Math.abs(1-multosc))
+)
+.modulate(noise(1.3*4,.1,1).scale(4,A,1,rn(),rn()),1*hlf()*hlf())
+.modulateRotate(noise(1.4*4,.1,1).scale(4,A,1,rn(),rn()),.1)
+.modulateScrollX(noise(2*4,-.1,1).scale(4,A,1,rn(),rn()),.03)
+.out(o1)
+
+
+
+src(o1)
+  .add(src(o0).scroll(scrlx=.002*bi()*bl(.1)*(rn(.5)+1)*B,scrly=.002*bi()*bl(.1)*(rn(.5)+1)),0.999)
+  //feedback complejo
+  //feedback con modulacion de feedback doble, maskeada x noise
+  .modulateHue(src(o0)
+  .scroll(bl()/width,bl()/height)
+  .pixelate(width/2,height/2)
+  .saturate(btw(1.5,2.5))
+  .hue(bi()*-btw(.01,.025))
+  .mask(solid()
+  .add(noise(modhuenois1=btw(.375,2.625),modhuenois2=btw(.075,.125),modhuenois3=.5).thresh(0,0).invert(invv=bl(),pxl=rn()>.5?height:chc([8,16,4,24,12]),modhuemask=rn()),modhuemask<.333?1:(modhuemask>.666?0:0))
+  .add(shape(1,0,0).invert(invv).rotate(modhuerotshp=rn(Math.PI)).repeat(modhuerptshpx=intgr(1,15/B),modhuerptshpy=intgr(1,15)),modhuemask<.333?0:(modhuemask>.666?1:0))
+  .add(voronoi(modhuevor1=btw(.375,2.625),modhuevor2=btw(.075,.125),modhuevor3=0).thresh(.5,0).invert(invv),modhuemask<.333?0:(modhuemask>.666?0:1))
+  .pixelate(pxl/B,pxl)
+)
+  ,modhuearr=2.5*ratio)
+  .modulateHue(src(o0)
+  .scroll(bl()/width,bl()/height)
+  .pixelate(width/2,height/2)
+  .saturate(dbl()*btw(1.5,2.5))
+  .hue(bi()*dbl()*-btw(.01,.025))
+  .mask(solid()
+  .add(noise(modhuenois1,modhuenois2,modhuenois3).thresh(0,0).invert(1-invv),modhuemask<.333?1:(modhuemask>.666?0:0))
+  .add(shape(1,0,0).invert(1-invv).rotate(modhuerotshp).repeat(modhuerptshpx,modhuerptshpy),modhuemask<.333?0:(modhuemask>.666?1:0))
+  .add(voronoi(modhuevor1,modhuevor2,modhuevor3).thresh(.5,0).invert(1-invv),modhuemask<.333?0:(modhuemask>.666?0:1))
+  .pixelate(pxl/B,pxl)
+)
+  ,modhuearr)
+  .out()
+

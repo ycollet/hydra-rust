@@ -1,0 +1,9 @@
+//Yo no sé nada del mundo
+//@INCONEXO_LAB
+
+voronoi().color(1,0.5,0.5).add(solid(0.9,0.2,0.5)).modulateScale(osc(1))
+  .modulateRotate(noise(2)).blend(o0,.15).rotate(0.1,0.01).modulate(o0,1).blend(o0,.9).scrollY(-0.005).rotate(0.001).scale(1.001).blend(o0,.5)
+.layer(shape(100).scale(1,9/16).rotate(1,0.1)
+       //.scrollY(0.01,0.01).scrollX(0.01,0.01)
+       .colorama().color(10).luma())
+.out()

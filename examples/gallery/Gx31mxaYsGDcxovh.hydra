@@ -1,0 +1,2 @@
+osc(()=>a.fft[0]*2,0.1,2).modulate(o0,10).modulateRotate(o0,0.1)
+  .blend(o0,()=>a.fft[1]*2).diff(shape(3).rotate(2,1)).diff(shape(3).rotate(-2,-1).scale(1,()=>a.fft[0]*2)).out()

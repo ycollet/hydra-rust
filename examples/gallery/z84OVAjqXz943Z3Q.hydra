@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+noise(88,()=>a.fft[0],40).rotate(()=>a.fft[0],20).mult(voronoi(55,()=>a.fft[0],33)).color(20,()=>a.fft[0],7).out()

@@ -1,0 +1,10 @@
+
+osc(25, 0.01, 2.0)  
+.rotate(0, 1)
+.repeat()
+.kaleid()
+.out()
+
+
+//Enjoy the swirling Liquid Diamonds :) <3
+//JoeF 

@@ -1,0 +1,48 @@
+// Triangles and mice
+// @domjancik
+// done at TAMISONIC https://telavivmakers.org/music
+
+osc().modulateScale(shape()).out()
+
+
+osc().modulateScale(shape()).modulate(osc(() => 0.10*mouse.y+Math.random()*0.001).mult(solid(() => Math.sin(time))).rotate(Math.PI/2)).colorama(() => 5 + Math.sin(time)*0.1).out()
+
+
+osc().modulateScale(shape()).modulate(osc(() => 10*mouse.y).mult(solid(() => Math.sin(time))).rotate(Math.PI/2)).mult(solid(1, ()=>Math.sin(time))).mult(shape(5).rotate(() => Math.random()).add(solid(1))).out()
+
+
+s3 = () => osc().modulateScale(shape()).modulate(osc(() => 10*mouse.y).mult(solid(() => Math.sin(time))).rotate(Math.PI/2)).mult(solid(1, ()=>Math.sin(time))).mult(shape(5).rotate(() => Math.random()).add(solid(1)))
+
+s3().out()
+
+
+
+
+
+
+
+
+
+
+
+
+s4 = s3().mult(shape(2, () => mouse.x / 1000))
+
+
+s4.out()
+
+
+
+
+
+
+
+
+
+
+osc().modulateScale(shape()).modulate(osc(10)
+                                      .mult(
+  										solid(
+                                          () => Math.sin(time)
+                                        )
+									).rotate(Math.PI/2)).out()

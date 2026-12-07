@@ -1,0 +1,13 @@
+// Fran Piaggio
+shape([1,2,3,4])
+.scale(0.5)
+.diff(
+  osc(15, ({time}) => Math.sin(time/100) * 0.01, ({time}) => (Math.cos(time/100) + 3) * 50).blend(osc(1, 0.5, 4))
+  .kaleid(20)
+)
+.modulate( osc(({time}) => (Math.cos(time/20) + 2) * 20, 0.002) )
+.scale(({time}) => (Math.sin(time / 4)))
+.rotate(0, 0.8)
+.blend(o0).blend(o0).blend(o0)
+.modulate(o0, 0.02)
+.out()

@@ -1,0 +1,7 @@
+//@nachoal2090
+osc(5,0.2,1.5).modulate(osc(8,0.1,2),5).modulate(noise(8,0.2).luma(0.2).pixelate(8,8).scrollX(0,0.3).scrollY(0,0.01)).rotate()
+.add(osc(15,0,2).modulate(osc(2,0.5)))
+.diff(noise(8).luma(0.2).hue([0,1].smooth()).modulatePixelate(osc(2,0.2).pixelate(15,15)))
+.modulateScale(src(o0),0.1)
+.add(solid(0,0,1)).hue([0.1,0.3].smooth())
+.out()

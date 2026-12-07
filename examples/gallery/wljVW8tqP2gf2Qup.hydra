@@ -1,0 +1,13 @@
+solid(0.003, 0.485, 0.9)
+	.layer(osc(52.758, 0.209)
+		.thresh(0.258)
+		.luma()
+		.modulate(osc(5.045, 1)
+			.rotate(0.793), 0.051)
+		.color(0.064, 0, 0.668))
+	.layer(osc(31.4, 0)
+		.thresh(1.047)
+		.luma()
+		.modulate(osc(6.879, 1.102)
+			.rotate(1), 0.102))
+	.out();

@@ -1,0 +1,11 @@
+osc(25,.15,2)
+	.modulate(o1)
+	.modulateScale(o1,3)
+	.out()
+
+noise(innerWidth,.02)
+  	.modulateScrollY(noise(innerHeight,.03))
+	.brightness(.5)
+	.out(o1)
+
+render(o0)

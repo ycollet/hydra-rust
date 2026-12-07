@@ -1,0 +1,11 @@
+osc(20, 0.01, 1.1).kaleid(5).rotate(0, 0.1).modulate(o0, () => mouse.x * 0.0003).scale(1.01).color(2, 1,1).out(o0)
+
+noise(4).color(2, 1,1).modulate(o0, () => mouse.x * 0.0001).colorama().out(o2)
+
+src(o1).modulate(src(o1).modulate(o0, () => mouse.x * 0.01).add(solid(1,1),0.5),0.01)
+.blend(o0,0.01).out(o1)
+
+voronoi().modulate(o1, () => mouse.x * 0.0001).color(2,1,1).blend(noise(3)).out(o3)
+render()
+
+

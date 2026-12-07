@@ -1,0 +1,23 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+src(o0)
+  .scale(() => Math.sin(0.5*time))
+  .blend(osc(10.1,0.05,1).mult(shape(4, 0.1, 0.2).rotate(0, () => Math.sin(time)*0.02)), 0.2)
+  .out(o0)
+
+src(o0)
+  .scale(() => Math.cos(0.07*time))
+  .blend(osc(10.2,0.05,5).mult(shape(4, 0.2, 0.2).rotate(0, () => Math.cos(time)*0.021)), 0.2)
+  .out(o1)
+
+src(o1)
+  .scale(() => Math.cos(0.05*time))
+  .blend(osc(10.3,0.01,3).mult(shape(4, 0.3, 0.2).rotate(0, () => Math.sin(time)*0.022)), 0.1)
+  .out(o2)
+
+src(o2)
+  .scale(0.4)
+  .blend(osc(10.4,0.05,4).mult(shape(4, 0.4, 0.2).rotate(0, () => Math.cos(time)*0.023)), 0.3)
+  .saturate(() => a.fft[1] * 4)
+  .out(o3)
+
+render(o3)

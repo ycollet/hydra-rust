@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+voronoi(5,0.5,0.1).//el voronoi permite dividir atraves de matematica todo el plano en regiones.
+color(12,1,25).//el color permite modificar el color de la fuente, esta divido por tres colores rojo, verde y azul(r,g,b) red, green y blue.
+modulate(osc(25,0.1,0.5)).//modular una fuente atraves de otra, y osc es una fuente.
+repeatX(15, 0.5).//repeat sirve para repetir una accion por determinado tiempo 
+rotate(1,0.5).//la funcion rotate permite hacer rotar a una forma o imagen determinada que se encuentre en la fuente, el primer numero que coloques en el parentesis, va a ser para la posicion en la que se encuentra la forma y el segundo numero que coloques sera para la direccion en la cual gire la forma.
+mask(gradient(1,2,4)).//la funcion mask sirve para agregar una fuente arriba de otra y como que la superpone
+kaleid(5).//El kaleid expande la imagen en forma de circulo.
+rotate(0.5,1).//la funcion rotate permite hacer rotar a una forma o imagen determinada que se encuentre en la fuente, el primer numero que coloques en el parentesis, va a ser para la posicion en la que se encuentra la forma y el segundo numero que coloques sera para la direccion en la cual gire la forma.
+out(o0)
+//Mili Lascorts y Hebe Kim :)

@@ -1,0 +1,24 @@
+//Noise Ocean
+//by Buer
+//instagram: @ignacio.franco.92
+
+noise(40,0.02)
+.color(.65,.75,.9)
+.modulate(noise(5,0.1).thresh())
+.out(o0)
+
+osc(50,0.01,0.02)
+.color(.52,.46,1.46)
+.modulate(noise(10,0.1).thresh())
+.modulateScale(osc(0.001,0.1))
+.rotate(({time})=>time%360*.002)
+.out(o1)
+
+src(o0)
+.modulateScale(noise(300,.4,0.1).thresh().repeat().rotate(({time})=>time%360*.08).color(1.5,1.2,1.2))
+.modulate(o1)
+.color(.9,.9,.85)
+.blend(o1)
+.rotate(({time})=>time%360*.002)
+.scale(1.5)
+.out()

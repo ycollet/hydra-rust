@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+
+// tweeks by @patopagliari
+
+speed = 0.2;
+setResolution(1336, 768);
+osc(15, mouse.y * 0.002, 1)  
+
+  .rotate(0.92 - mouse.y, 0.3) 
+
+  .mult(osc(5, 0.3).thresh(0.4).rotate(mouse.y * -0.005, -0.02))  .pixelate(125, 25)
+
+  .modulateRotate(osc(21, 0.4).thresh(0.3, 0.96), () => 0.1 + mouse.x * 0.0012)
+
+.modulateRotate(osc(7, 0.1).thresh(0, .5), () => 0.1 + mouse.y * 0.0012)
+  .out(o0)

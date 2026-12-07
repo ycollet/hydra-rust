@@ -1,0 +1,5 @@
+osc(8, 0.01, () => 7*(time*1))
+  .rotate(2)
+  .colorama(3)
+  .modulate(osc(90, 0.03, 0.1), 0.1)
+  .out()

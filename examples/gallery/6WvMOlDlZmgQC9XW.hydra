@@ -1,0 +1,28 @@
+// Logo as a transparent PNG (black logo, no background) – swap in your own URL
+s0.initImage("https://YOUR-HOST/seletaa-logo.png")
+
+// One shared "heartbeat": 4-second cycle, 0 → 1 → 0
+// Both the logo and the background read from this, which keeps them in sync
+let beat = () => 0.5 + 0.5 * Math.sin(time * Math.PI / 2)
+
+// Stripes: blue + silver, drifting diagonally, color shifting with the beat
+let stripes = () =>
+  osc(5, () => 0.03 + beat() * 0.06, 0)     // scroll speed rises and falls with the fade
+    .rotate(-0.6)                            // diagonal angle
+    .thresh(0.5, 0.45)                       // soft-edged stripes
+
+let blue = stripes().color(0.2, 0.1, 0.95)
+let silver = stripes().invert().color(0.72, 0.72, 0.75)
+
+blue
+  .add(silver)
+  .modulate(noise(2, 0.1), () => 0.03 + beat() * 0.05)   // wobble the stripes
+  .hue(() => Math.sin(time * 0.3) * 0.08 + beat() * 0.06) // colors never sit still
+  .add(noise(400, 2).color(0.5, 0.5, 0.5), 0.08)          // animated film grain
+  .layer(
+    src(s0)
+      .scale(0.9)
+      .color(1, 1, 1, () => beat())          // logo fades in/out on the same beat
+  )
+  .out()
+

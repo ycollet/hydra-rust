@@ -1,0 +1,8 @@
+
+
+
+// Shihpin Lin    Taipei City   March 17, 2020   
+
+osc(9,0.2,0.29).posterize(5,4).kaleid(6,20).modulate(noise(1,0.2),0.1).saturate(9)
+  .modulateScale(voronoi(4,10,0.3),2,1)
+  .modulate(o0,0.2).out()

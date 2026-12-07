@@ -1,0 +1,7 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+noise(20,0,2) .brightness( ({time}) => Math.sin(time) ) .out(o0)
+

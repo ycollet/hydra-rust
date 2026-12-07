@@ -1,0 +1,6 @@
+solid()
+  .add(shape(200,.65,.25)
+       .add(shape(200,.75,.5))
+       .diff(osc(5,.5,[.9,1,1.1,1].smooth(1)).modulate(osc(50,-.5).diff(osc(15,-.25).rotate(1.57)))),.5).diff(src(o0).scale(.999999).modulate(src(o0))).scale([.75,.8,.85,.9,.95,1,1.05,1.1,1.15,1.2,1.25,1.2,1.15,1.1,1.05,1,.95,.9,.85,.8].smooth(1)).out(o0)
+src(o0).rotate(1.57).out(o1)
+render(o1)

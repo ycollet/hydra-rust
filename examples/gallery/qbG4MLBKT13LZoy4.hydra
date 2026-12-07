@@ -1,0 +1,27 @@
+s0.initVideo("https://raw.githubusercontent.com/delphinehobby/rottingnest/main/chambre1alpha.webm");
+src(s0).out();
+
+vor = voronoi(50, 0.15)
+  .modulateScale(osc(9).rotate(Math.sin(time)), 0.3)
+  .thresh(0.3)
+  .modulateRotate(osc(2), 0.4)
+  .thresh(5)
+  .diff(src(o0).scale(0.1))
+  .modulateScale(osc(2).modulateRotate(o0, 0.74))
+  .diff(src(o0).rotate([-.012, .01, -.002, 0]).scrollY(0, [-1/199800, 0].fast(0.7)))
+  .modulate(osc(0.5, 0, 0.5), 0.1);
+
+moved = src(s0)
+  .modulateScrollX(vor, 0)
+  .modulateScrollY(vor, 0)
+  .scale(1.5)
+  .modulate(o0, () => mouse.x * 0.02)
+  .invert(10);
+
+moved
+  .mask(vor); // ou .out()
+
+src(s0)
+  .modulatePixelate(vor, 200, 200)
+  .modulate(vor, 0.1)
+  .out(o0);

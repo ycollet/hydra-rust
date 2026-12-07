@@ -1,0 +1,2 @@
+//by peakofnormal
+osc(10,0.1,1.7).add(noise()).modulate(osc().kaleid(50)).modulate(o0).out()

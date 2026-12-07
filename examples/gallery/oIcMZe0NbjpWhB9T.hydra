@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+(async () => {
+	osc(90, 0.181, 0.219)
+		.color(0, 1, 2.539)
+		.rotate(1.57-2)
+		.out(o1);
+	osc(70, 0.78, 0)
+		.color(2, 0.24, 1)
+		.modulate(o1, 0)
+		.add(o1, 1)
+		.modulatePixelate(o1, 1, 10)
+		.out(o0);
+})()
+.catch(err => log(err.message, NaN));

@@ -1,0 +1,44 @@
+// donde usted trabajo
+// @cediorio @tsc67
+
+s0.initImage(
+  "https://live.staticflickr.com/3332/3203364850_d159094b3a_o_d.jpg" // prezzies
+);
+s1.initImage(
+  "https://live.staticflickr.com/65535/48746865492_50e4bb79f7_o_d.jpg"
+);
+
+let sH = s0.src.height,
+  sW = s0.src.width,
+  wH = window.innerHeight,
+  wW = window.innerWidth;
+
+src(s0)
+  .scale(1, 1, sW / wH)
+  .scrollX(() => Math.sin(time / 40))
+  .modulate(o1)
+  .saturate([0, 45].ease("sin").fast(0.14))
+  .out(o2);
+
+voronoi(
+  20000,
+  1.1,
+  [0.2, 2.4].ease("sin").fast(0.2)
+)
+  .modulateScale(noise(300, 0.01))
+  .out(o1);
+
+src(s1)
+  .rotate(() => Math.sin((time % 360) / 60))
+  .modulate(
+    voronoi(12000),
+    [0.1, 0.0151].smooth().fast(0.3)
+  )
+  .out(o3);
+
+// render(o0)
+
+src(o2)
+  .blend(o1)
+  .blend(o3, [0, 0.7].ease("sin").fast(0.1))
+  .out();

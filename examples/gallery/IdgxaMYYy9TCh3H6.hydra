@@ -1,0 +1,74 @@
+
+s0.initVideo(
+  "https://media.giphy.com/media/l46Czzp0KEHSO7OdG/giphy.mp4"
+);
+s1.initVideo(
+  "https://media.giphy.com/media/xT0Gqik5tCXpYakZZ6/giphy.mp4"
+);
+s2.initVideo(
+  "https://media.giphy.com/media/1yT8T3tCobJWlMW7NO/giphy.mp4"
+);
+
+
+solid()
+  .layer(src(o0)) // background
+  .layer(src(s0).color(1, 0, 1).scale(0.48, 0.62))
+  .mask(
+    shape(4, 0.5).scale(0.98, 0.6).luma(0.1, 0)
+  )
+  .scroll(-0.25, 0.15)
+  .diff(src(s1).thresh().scrollX(0.005, 0.01).mult(src(o1).modulate(
+    osc(6,0,1.5).brightness(-.5).modulate(noise(3,.1).modulatePixelate(
+    noise(3,.1).thresh(),504,8).add(gradient(),-1),1)
+  .add(gradient().brightness(-.5),.5)
+  ,-.01)))
+  .layer(
+    src(s2)
+      .scroll(0.45, -0.2)
+      .scale(0.79, 0.69, 0.95)
+      .mask(
+        shape(4, 0.5)
+          .scale(0.98, 0.6)
+          .luma(0.01, 0)
+          .scroll(0.25, -0.13)
+      )
+  )
+.diff(src(s3))
+  .out();
+
+render(o0);
+
+src(o1)
+  .colorama(0.02)
+  .modulate(noise(3), 0.003)
+  .layer(
+    shape(4, 0.5, 0.001)
+      .scale(1, 0.01)
+      .modulate(
+        osc(3, 0.5)
+          .brightness(-0.5)
+          .color(1, 0)
+          .pixelate(16)
+          .scrollX(0, -0.2),
+        1
+      )
+      .luma(0.5, 0.001)
+  )
+  .out(o1);
+
+p1 = new P5()
+p1.draw=()=>{
+p1.fill(255, p1.mouseX/5, p1.mouseY/5, 100)
+p1.stroke(5)
+idx = Math.floor(Math.random()*6);
+p1.textSize(50*idx)
+p1.text('Error404',p1.mouseX,p1.mouseY)  
+}
+
+p1.mousePressed=()=>{
+p1.clear()
+}
+
+s3.init({src:p1.canvas})
+
+p1.hide();

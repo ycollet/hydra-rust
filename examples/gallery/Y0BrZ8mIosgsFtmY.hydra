@@ -1,0 +1,43 @@
+/*
+CHEMOTROPHS REAL TIME SKULL SIMULATOR
+THIS IS WHAT WEED DOES TO YOUR BRAIN.
+THIS WILL HAPPEN TO YOU IF YOU LISTEN TO ELECTRONIC MUSIC.
+ESPECIALLY IF YOU EVER TOUCH AN AKAI MPC OR TEENAGE ENGINEERIN KO-2
+DO NOT DO THAT UNLESS YOU WANT TO RISK THIS HAPPENNING TO YOU
+LISTEN TO SPLIFFWORKS HERE:
+https://splifffingers.bandcamp.com/album/ste-0-xx
+*/
+
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-gif.js")
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-cond.js")
+s0.initGif('https://media.tenor.com/ucYo7disu-QAAAAj/mokkapresti-monica-presti.gif', 100)
+s1.initGif('https://media1.tenor.com/m/yT_3YU8w3hIAAAAd/screaming-mary-wollstonecraft-shelley.gif', 1000)
+s2.initGif('https://media1.tenor.com/m/a3fqGiK57pAAAAAd/stars-lights.gif', 0)
+
+
+a.setSmooth(0.1)
+
+//NORMAL CASE
+src(o0).shift(0.1,0.9,0.3)
+	.scale(1.01, () => .45 - a.fft[0] / 8).add(src(s0).contrast(1.5))
+
+	.ifeven(//CASE WHEN EVEN
+		src(o0)
+		.layer(src(s2), .3).add(src(s1))
+  
+  ,
+		() => a.fft[1]*100 //THE CONDITION
+)
+	
+	.layer(src(s0)
+		.saturate(() => Math.abs(Math.sin(time / 5))*10 + 2).contrast(1+a.fft[0])
+		.diff(src(s0)), .3) //.modulateScrollX(osc(3,()=>.5-a.fft[2]/10),0.5,0)
+	.blend(src(o0).scale(.85).scroll(0.05,0.03))
+
+
+
+
+
+
+	.out(o0)

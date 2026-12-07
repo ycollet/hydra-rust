@@ -1,0 +1,4 @@
+shape(4,0.9)
+.diff(src(o0).scale(0.8).rotate(Math.PI/27,0.01))
+.mult(shape(4,0.9))
+.out()

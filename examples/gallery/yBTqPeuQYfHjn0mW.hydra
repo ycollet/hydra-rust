@@ -1,0 +1,32 @@
+// Visualización 1: combinación de osc y voronoi con diff
+visual_1 = () => osc(30, 0.2, 0.5)
+  .diff(voronoi(50, 0.1, 3))
+  .scale(1.2)
+  .out(o0)
+
+// Visualización 2: ruido mezclado con gradiente
+visual_2 = () => noise(5, 0.2)
+  .mult(gradient([3, 2, 5]))
+  .pixelate(20, 30)
+  .out(o1)
+
+// Visualización 3: forma enmascarada con osc
+visual_3 = () => shape(4, 0.6, 0.3)
+  .mask(osc(40, 0.1, 1.5))
+  .rotate(0.5)
+  .out(o2)
+
+// Visualización 4: combinación de las anteriores
+visual_4 = () => src(o2)
+  .add(src(o1))
+  .mult(src(o0))
+  .scrollX(0.02)
+  .out(o3)
+
+// Ejecutar todas y mostrar
+visual_1()
+visual_2()
+visual_3()
+visual_4()
+
+render()

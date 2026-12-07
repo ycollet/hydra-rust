@@ -1,0 +1,38 @@
+// SIREN
+// by Maria Magdalena (2025)
+// instagram: @toketriot
+
+osc(15, 0.1, 600)
+  .color(
+    () => 1,                      
+    () => 0.05 + 0.05*Math.sin(time*20),  
+    () => Math.abs(Math.sin(time*6))     
+  )
+  .diff(
+    osc(45, 0.4, 300)
+      .color(
+        () => Math.abs(Math.sin(time*8)),
+        0.1,
+        () => Math.abs(Math.cos(time*4))
+      )
+      .rotate(() => 0.2 + 0.3*Math.sin(time*3))
+      .pixelate(8 + 4*Math.sin(time*2))
+      .kaleid(3 + Math.sin(time*4))
+  )
+  .scrollX(() => 5 + Math.sin(time*0.3)*5)
+  .scrollY(() => Math.cos(time*0.2)*2)
+  .colorama(() => 0.5 + 0.5*Math.sin(time*5))
+  .luma(0.4)
+  .repeatX(3)
+  .repeatY(4)
+  .modulate(
+    osc(3, -0.7, 200)
+      .rotate(() => Math.sin(time*2)*0.4)
+  )
+  .scale(() => 1.8 + 0.2*Math.sin(time*5))
+  .contrast(3)
+  .saturate(2.5)
+  .blend(o0, 0.5)
+  .modulate(noise(8, 0.8), 0.4)
+  .brightness(-0.10)
+  .out()

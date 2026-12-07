@@ -1,0 +1,9 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+ osc(20,0.5,01,).
+rotate(100,01).
+ kaleid(40).
+modulate(o0,0.5)
+     .out(o0)

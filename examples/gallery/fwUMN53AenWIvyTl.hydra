@@ -1,0 +1,98 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-pattern.js")
+
+a = () => 0.137 * time;
+spiral(2.0, 5.0, 0.3).rotate(() => -2.0 * a()).out(o0)
+spiral(2.0, 5.0, 0.3).rotate(a).diff(concentric(100.0,0.25,0.25)).out(o1)
+spiral(2.0, 5.0, 0.3).rotate(a).mult(spiral(1.0, 3.0, 0.3)).out(o2)
+spiral(1.0, 5.0, 0.1).rotate(a).diff(brick()).out(o3)
+render()
+
+
+// Liminal Space — Hydra
+// Pegar en: https://hydra.ojack.xyz/
+// Duración: infinito (loopable). Ajustes al final.
+
+// --- Parámetros ajustables ---
+let SCALE_BREATH = 0.008     // cuánto "respira" la escena (aumenta para movimiento más marcado)
+let ROTATION_SPEED = 0.015  // giro lento de la escena
+let NOISE_INTENSITY = 0.45  // niebla/grano general
+let GHOST_BLEND = 0.22      // fuerza del feedback fantasmagórico
+let CHROMA = 0.01           // aberración cromática (aumenta para efecto más "vhs")
+
+// audio fallback (si no hay audio conectado)
+const audio = ()=> (a.fft ? (a.fft[1] || 0.01) : 0.01)
+const bass = ()=> (a.fft ? (a.fft[0] || 0.01) : 0.01)
+
+// --- Base de niebla / grano ---
+const fog = noise(3.5, NOISE_INTENSITY)
+  .modulate(noise(1.2,0.12).rotate(()=> time * 0.02), 0.03)
+  .pixelate(3,3)            // grano fino
+  .contrast(1.05)
+  .saturate(0.9)
+
+// --- Marcos repetidos (profundidad) ---
+const frames = shape(4, 0.34, 0.015)    // cuadrado rotado -> forma tipo arco
+  .rotate(Math.PI/4)
+  .repeat(1, 10)                        // repite en Y para sensación de pasillos
+  .scale(()=> 1 + Math.sin(time * 0.2) * SCALE_BREATH + audio()*0.06)
+  .modulate(noise(2,0.18), ()=> 0.02)
+  .kaleid(1)                            // efecto sutil de simetría
+  .color(0.92, 0.95, 1.02)              // paleta fría base
+
+// --- Gradiente de foco / luz distante ---
+const depthLight = gradient(0.5)
+  .rotate(0.8)
+  .scale(1.1)
+  .brightness(()=> -0.06 + bass()*0.12)
+  .color(0.98,0.93,0.9)
+
+// --- Efecto de puerta / umbral central ---
+const threshold = shape(4, 0.14, 0.01)
+  .rotate(Math.PI/4)
+  .scale(1.02)
+  .modulate(noise(2,0.2), ()=> 0.015)
+  .color(1.0,0.98,0.93)
+  .blend(noise(6,0.25).pixelate(2,2), 0.18)
+
+// --- Feedback fantasma (hace la escena "viva") ---
+const ghost = src(o0)
+  .scale(()=> 1 + Math.sin(time * 0.07) * 0.002 + audio()*0.03)
+  .rotate(()=> Math.sin(time*0.02) * 0.001)
+  .modulate(noise(1.8,0.12), 0.02)
+
+// --- Composición final con aberración cromática sutil y glitch --- 
+// creamos 3 offsets para RGB para simular desplazamiento de color
+const base = frames
+  .blend(depthLight, 0.26)
+  .add(threshold, 0.18)
+  .add(fog, 0.42)
+  .contrast(1.1)
+  .saturate(0.95)
+  .blend(ghost, GHOST_BLEND)
+  .modulate(noise(4,0.08), ()=> 0.01)
+  .posterize(256) // mantiene textura, no extremo
+
+// cromatic split: renderizamos tres canales desplazados y los recombinamos
+const r = base
+  .color(1.0,0.95,0.9)
+  .modulateScrollY(noise(3,0.06), ()=> CHROMA + audio()*0.02)
+  .scrollX(()=> -CHROMA * 5)
+
+const g = base
+  .color(0.95,1.0,0.95)
+  .modulateScrollY(noise(2.5,0.05), ()=> CHROMA
+                   
+                   *0.6 + audio()*0.015)
+
+const b = base
+  .color(0.9,0.95,1.0)
+  .modulateScrollY(noise(2,0.04), ()=> CHROMA*1.2 + audio()*0.025)
+  .scrollX(()=> CHROMA * 5)
+
+// mezclamos los canales (simulación sencilla)
+r.blend(g, 0.55).blend(b, 0.45)
+  .add(noise(8, 0.06).color(1.0,0.96,0.9).pixelate(1,1), 0.06) // micro-textura
+  .blur(0.6)
+  .contrast(1.12)
+  .out(o0)

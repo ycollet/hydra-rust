@@ -1,0 +1,13 @@
+//Resist All The Things You Can Find Everywhere
+//Etol 
+
+shape(4, 0.8, () => Math.sin(time * 1.2))
+  .mult(voronoi(8).repeat(4))
+  .saturate(0.9)
+  .luma()
+  .colorama(0.2, 0.8, 0.3)
+  .modulateScrollY( noise(0.8))
+  .diff(o0)
+  .out(o0)
+
+

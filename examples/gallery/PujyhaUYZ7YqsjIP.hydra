@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// @_ojack_
+
+s0.initCam()
+shape(2,.5)
+  .kaleid(()=>4+Math.cos(time/4)).invert()
+  .out(o1)
+
+src(s0).out()
+
+src(s0).luma(.3).pixelate(120,80).layer(src(s0).color(0.3,0.3,0.3).modulateScale(osc(1000,.0005,)).mask(o1)).out(o0)
+
+

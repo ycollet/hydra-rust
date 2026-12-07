@@ -1,0 +1,16 @@
+// Jine Marshof @nervousdata
+
+shape(3,0.5,0.5).scale(1,0.2).rotate(2.5).scrollX(() => 0.25 * Math.sin(time),-0.3)
+                .mult(gradient(4,0.25).modulateScale(osc(6,1).scale(0.6)).scale(0.25).saturate(0.01)
+                .rotate(() => 3 * Math.sin(time) * 0.25),1.5)
+                .modulateScrollY(noise(2,1,1),0.1).add(src(o0).scale(1.8),0.4)
+                .mult(osc(5,0.5,1).scale(0.5).rotate(5).saturate(3),0.25).out(o0)
+  
+ src(o0).add(shape(48,0.05,0.1).color(1,0.2,0.2).hue(() => 0.5 * Math.sin(time*12))
+             .modulateScale(osc(4,4,1).scale(0.2),0.5).repeat(14,13)
+             .modulateRotate(shape(4,0.5,0).repeat(12,12).scrollX(1,0.25),0.8)
+             .modulateScale(src(o0).scale(2).scrollX(0.1,0),0.8),1.2)
+ .blend(src(o0),0.6)
+ .out(o1)
+
+render(o1)

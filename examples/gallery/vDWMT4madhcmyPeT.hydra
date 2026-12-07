@@ -1,0 +1,13 @@
+//Ángel Jara
+
+osc(22,0.3,2)
+.modulateScale(osc().rotate(Math.PI/2))
+.rotate(0.1,1)
+.modulate(noise(),[0.1,0.5,0.6,1,0.2])
+  .out(o1)
+
+src(o0)
+.layer(src(o1).mask(shape(4).scale(4,0.001).scrollX(0.5)))
+.scrollX(0.00075)
+.out()
+//hush()

@@ -1,0 +1,12 @@
+osc(2*Math.PI,0.,2).pixelate(8)
+  .modulate(shape(1000,0.1,0.8).repeat(4,4)
+            .add(noise(3).pixelate(4,4)) // oh yeah
+            .add(gradient(),-1),1)
+  .mask(shape(1000,0.8,0.01).repeat(4,4)).out(o1)
+
+src(o1).color(1,0,0)
+  .add(src(o1).color(0,1,0)
+       .modulateScale(osc().kaleid(1000),0.1))
+  .add(src(o1).color(0,0,1)
+       .modulateScale(osc().kaleid(1000),0.2))
+  .out(o0)

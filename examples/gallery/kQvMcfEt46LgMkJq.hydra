@@ -1,0 +1,30 @@
+const txtCanvas = document.createElement("canvas")
+txtCanvas.width = 1280
+txtCanvas.height = 720
+document.body.appendChild(txtCanvas)
+
+const ctx = txtCanvas.getContext("2d")
+
+let words = ["lucke", "duck", "quick", "lücke", "ducke"]
+let colors = ["#d6ff3f", "#ff3b30", "#6f7cff", "#d9d9d9", "#111111"]
+
+function drawTextLayer() {
+  ctx.clearRect(0, 0, txtCanvas.width, txtCanvas.height)
+  ctx.fillStyle = "rgba(10,10,10,0.15)"
+  ctx.fillRect(0, 0, txtCanvas.width, txtCanvas.height)
+
+  for (let i = 0; i < 80; i++) {
+    let word = words[Math.floor(Math.random() * words.length)]
+    let x = Math.random() * txtCanvas.width
+    let y = Math.random() * txtCanvas.height
+    let size = 30 + Math.random() * 90
+
+    ctx.font = `bold ${size}px Arial`
+    ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)]
+    ctx.fillText(word, x, y)
+  }
+}
+
+setInterval(drawTextLayer, 250)
+
+s0.init({ src: txtCanvas })

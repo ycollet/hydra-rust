@@ -1,0 +1,19 @@
+shape(3)
+  .invert(({time})=>Math.sin(time)*2)
+  .add(voronoi(8,1.2,1.2))
+  .out(o0)
+
+shape(5)
+  .add(osc(10))
+  .rotate(1, 0.5)
+  .out(o1)
+
+src(o0)
+  .add(src(o1))
+  .out(o2)
+
+src(o0)
+  .diff(src(o1))
+  .out(o3)
+
+render()

@@ -1,0 +1,38 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// flor de fuego - loading 3D model
+// loads p5js library, comment this line after using it once
+p5 = new P5({
+	mode: 'WEBGL'
+});
+// hide p5js canvas.
+p5.hide();
+// load obj file
+let mushroom = p5.loadModel('https://raw.githubusercontent.com/flordefuego/test_to_upload_stuff/main/hongo.obj', true);
+// initialize p5js canvas as a texture for using it in Hydra
+s0.init({
+	src: p5.canvas
+});
+// loads with sX the source in Hydra code
+osc()
+	.layer(src(s0))
+	.out();
+// p5js script
+p5.draw = () => {
+	p5.background(0, 0, 0, 0.864);
+	p5.push();
+	p5.scale(4);
+	p5.rotateX(time * -0.5);
+	p5.normalMaterial();
+	p5.model(mushroom);
+	p5.pop();
+	p5.scale(0.635);
+	p5.rotateX(time * 0.1);
+	p5.rotateY(time * 0.1);
+	p5.rotateZ(time * 0.1);
+	p5.ambientLight(286.691);
+	p5.directionalLight(255, 80, 0.867);
+	p5.specularMaterial(255, 0, 0);
+	p5.noStroke();
+	p5.translate(50, 10, 0);
+	p5.model(mushroom);
+};

@@ -1,0 +1,42 @@
+// xidist.xyz
+// 2026 06 13
+// xidist on twitch
+
+s0.initImage('https://file.notion.so/f/f/7e6f5598-5305-46b1-a1e7-2036a5bc550c/98f1330a-38e4-4047-a905-311aa9971d1b/4aef088d139178aa1049e4a7cb0d5e5c.gif?table=block&id=37ea70bb-517c-80e6-bc22-e297ae7d231e&spaceId=7e6f5598-5305-46b1-a1e7-2036a5bc550c&expirationTimestamp=1781388000000&signature=hW9omRa1yluvzAwTDYuwMG5GSvcKqzcSxfrAnOmOJgo&downloadName=4aef088d139178aa1049e4a7cb0d5e5c.gif')
+
+ring = shape(120,0.36,0.005)
+  .diff(shape(120,0.28,0.005))
+  .color(1,0.8,0.2)
+  .scrollY(0.22)
+  .modulate(noise(3,0.15),0.03)
+  .luma(0.05,0.01)
+
+lava = noise(4,0.18)
+  .colorama(0.6)
+  .brightness(0.08)
+  .contrast(1.4)
+  .posterize(5,0.3)
+  .modulateScale(osc(6,0.08,1.5),0.25)
+  .modulateRotate(noise(2,0.08),0.2)
+  .scale(()=>1 + Math.sin(time*0.4)*0.03)
+  .pixelate(200,120)
+  .color(1.2,0.5,1.4)
+  .luma(0.25,0.08)
+
+swirl = osc(8,0.03,1.2)
+  .kaleid(50)
+  .colorama(()=>0.5 + Math.sin(time*0.3)*0.5)
+  .rotate(()=>time*0.03)
+  .modulate(noise(5,0.1),0.12)
+  .luma(0.4,0.1)
+
+src(s0)
+  .saturate(1.35)
+  .contrast(1.08)
+  .modulate(noise(2,0.06),0.015)
+  .layer(lava.blend(swirl,0.35))
+  .layer(ring)
+  .blend(src(s0).scale(1.01).color(1.05,0.8,1.2),0.12)
+  .out(o0)
+
+render(o0)

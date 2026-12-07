@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(.5,.6,.1).add(noise(300,0.1)).sub(voronoi(5,0.3,0.3)).sub(osc(20,.001,.6)).add(shape(5,.95,.001).color(1,1,0)).brightness(.1).out(o0)
+
+src(o0).kaleid(75).saturate(5).hue(() => Math.sin(time)).modulateScrollY(osc(6),.4,0).modulateScrollX(osc(1),0,0).scale(.5).rotate(-10,.5).modulateRotate(osc(1,0.5,0).kaleid(50).scale(0.5),15,0),out(o1)
+
+render(o1)

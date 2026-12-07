@@ -1,0 +1,2 @@
+//@HirotoshiUchida 
+shape(4).diff(src(o0).luma().scrollX([-1,1].smooth().fast(1/10)).scale(1.01)).out()

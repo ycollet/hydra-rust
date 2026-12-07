@@ -1,0 +1,16 @@
+//by Ritchse
+//this is the same star used inside Antlia (https://github.com/ritchse/hydra-antlia)
+vertices = 5
+star = (r=0,g=0,b=0) => solid(r,g,b).mask(
+      shape(1, -1)
+        .rotate((Math.PI / 8) * 7)
+        .kaleid(vertices)
+      	.rotate(-Math.PI*vertices/2)
+        .scale(1, innerHeight / innerWidth))
+solid(.9, 1, 0)
+  	.layer(star())
+  	.layer(star(.9,1).scale(.8))
+	.add(noise(11).modulate(o0)
+         .mask(star(1,1,1).scale(.8)),-1.5)
+	.scale(1.02)
+  .out();

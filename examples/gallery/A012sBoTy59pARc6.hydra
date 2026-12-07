@@ -1,0 +1,11 @@
+//@ene_ene_ve
+//babel.cl
+
+osc(250,-0.015)
+.rotate(Math.PI/4)
+.modulate(osc(10,0.015))
+.modulateRotate(osc(14,-0.01),0.75)
+.thresh(0.9)
+.out(o0)
+
+render(o0)

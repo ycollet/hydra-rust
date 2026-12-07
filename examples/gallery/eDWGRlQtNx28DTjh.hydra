@@ -1,0 +1,24 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// 3.0
+// by ΔNDR0M3DΔ
+// https://www.instagram.com/androm3_da/
+noise(0.581, 0.168, 0.723)
+	.thresh(0.3, 0.03)
+	.diff(o3, 0.514)
+	.out(o1);
+gradient([0.579, 0.268, 1.996])
+	.diff(o0)
+	.blend(o1)
+	.out(o3);
+voronoi(17.254, 2.061, 31.918)
+	.rotate(1.43, 0.142, 0.031)
+	.modulateScale(o2, 0.3)
+	.color(-2.596, 3.662, 0.511)
+	.brightness(4.661)
+	.out(o0);
+shape(41.532, 0.282, 1.233)
+	.invert(({
+		time
+	}) => Math.sin(time) * 4.511)
+	.out(o2);
+render(o3);

@@ -1,0 +1,9 @@
+
+ 
+ //Ángel Jara
+osc(6,15,2)
+  .modulate(o0,[-1,1].smooth(1))
+.modulate(osc(6,15,2).rotate(0.5,0.2))
+.modulate(noise(2),[0.02,0.01,0,0.03,0.05,1].smooth(1))
+.kaleid(2)
+  .out()

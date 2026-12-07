@@ -1,0 +1,8 @@
+noise(0,0) // sets source areas
+ .brightness(00) // size of overall blob
+ .posterize(15,0.9) // creates low-res outlines around clouds
+ .color(0.05,0.1,0.05) // sets blue
+ .layer(noise(750, 1).color(0.9,0.9,0.9,0.1)) // adds noise overlay
+ .blend((osc(2)),0.2).rotate(24) // create bw gradient with slight move ad rotates it
+ .out(o0)
+

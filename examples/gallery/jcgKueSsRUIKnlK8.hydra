@@ -1,0 +1,6 @@
+voronoi(9,0.01,0.1)
+.colorama([1,2,5,4,7].fast(0.01).ease())
+.modulate(osc(20,0.05))
+.kaleid(9)
+.out()
+

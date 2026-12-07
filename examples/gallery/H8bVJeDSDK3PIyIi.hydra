@@ -1,0 +1,22 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// 1. CARGAR LA NUBE (link raw de tu GitHub)
+s0.initImage("https://raw.githubusercontent.com/byanderraw/hydra/main/colorfull_liquid.jpg")
+
+// 2. EL COLOR: un oscilador suave que gira lento
+gradient(0.8)
+  .diff(shape(4,0.8,0).color(0.8,0.5,0))
+  .modulate(noise(.3).color(0.8,0.3,0.6),0.1)
+
+// osc(8, 0.03, 1.5)
+//   .rotate(() => time * 0.05)
+
+  // 3. LA NUBE COMO MÁSCARA
+  // Solo se ve el color donde la nube es blanca.
+  // El fondo negro de la foto desaparece.
+  .mask(
+    src(s0)
+      .modulate(noise(2, 0.15), 0.04)                   // viento: la nube se deforma suave
+      .scale(() => 1 + Math.sin(time * 0.5) * 0.08)     // respira: crece y se encoge
+  )
+
+  .out(o0)

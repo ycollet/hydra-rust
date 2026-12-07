@@ -1,0 +1,9 @@
+src(o1).scrollX(-.003).hue(.003).layer(
+  shape(1,-0.99,0).rotate(Math.PI/2).r().color(1,0,0)
+).out(o1)
+
+src(o1).scrollX(.4).scale(3).pixelate(4).mask(osc(4*Math.PI*2,0).thresh(.1))
+  .modulate(
+  noise(3,.3).add(noise(6,.3),.5).add(noise(12,.3),.25).add(noise(24,.3),.125)
+  .sub(gradient()),1)
+  .out()

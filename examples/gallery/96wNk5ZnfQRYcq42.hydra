@@ -1,0 +1,8 @@
+
+const feedback = src(o0).scale(0.8).rotate(3,1)
+const triangle = [3, 0.2, 0.2]
+
+shape(...triangle)
+  .diff(feedback)
+  .modulate(feedback)
+  .out(o0);

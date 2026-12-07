@@ -1,0 +1,12 @@
+//alternate.reality
+//Leandro Limonghi
+//14Dec. 2020
+
+shape(300,0.5,1.5)
+.scale(0.1,0.5)
+.color([1,0.8].smooth(1),0.1,1)
+.repeat(6,3)
+.modulateScale(osc(1,0.1),-1.6)
+.add(o0,0.5)
+.scale(0.9).rotate(0.1,-0.1)
+.out()

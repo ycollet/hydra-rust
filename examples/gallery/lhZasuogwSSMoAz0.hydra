@@ -1,0 +1,35 @@
+//TANIA
+
+pb.setName("tania")
+
+voronoi().out()
+
+s0.initCam()
+
+s1.initScreen()
+
+s2.initVideo("https://media.giphy.com/media/BRtrxQBpeL2MuRStdg/giphy.mp4").out()
+
+src(s2).out()
+
+a.show()
+
+a.setBins(5)
+
+osc(() => a.fft[4]*100,0.2,23).out()
+
+osc(() => mouse.x,0.2,()=> mouse.y/3).out()
+
+noise(2,0.1).modulate(voronoi(),() =>mouse.x/3).out()
+
+
+src(s0)
+.colorama([9,0.2,88,123]
+.fast(11))
+.add(noise(4,0.2))
+.out()
+
+src(s1).out()
+
+
+hush()

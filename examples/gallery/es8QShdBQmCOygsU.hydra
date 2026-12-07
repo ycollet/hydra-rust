@@ -1,0 +1,26 @@
+// jarethhhhh
+
+s0.initScreen()
+src(s0)
+
+  .colorama(-0.2)
+.out(o0)
+                               
+
+s1.initVideo("https://media.giphy.com/media/ASTFex2ovi9ew5ixae/giphy.mp4")
+src(s1).modulate(noise(6))
+  .out(o1)
+
+
+s2.initCam()
+src(s2).invert(-2)
+  .colorama(28)
+ .out(o2)
+
+
+s3.initScreen()
+src(s3).colorama(0.2)
+  .out(o3)
+
+
+render()

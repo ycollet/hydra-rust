@@ -1,0 +1,11 @@
+//Pattern IV
+osc(15, -0.00004, 0.2)
+  .saturate(0.3)
+  .color(0.7, 0, 0.3)
+  .modulate(noise(3, 0.1))
+  .kaleid(3)
+  .repeat(5, 5)
+  .modulate(noise(2, 0.01))
+  .kaleid(4)
+  .repeat(4, 4)
+  .out(o0);

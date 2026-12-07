@@ -1,0 +1,16 @@
+a.show()
+a.setBins(3)
+
+
+osc(100, 0.01, 0.5)
+  .mult(osc(50, 0.05, 0.8).rotate(20, 0.1))
+.mult(osc(() => (a.fft[0])/5, 0.05, 0.8).rotate(-20, 0.1))
+  .add(noise(() => (a.fft[1])*2,2).rotate(2,3))
+  .modulateRotate(osc(10, 0.1, 0).rotate(20, 0.1))
+  
+  .modulate(osc(1, -0.01,0))
+  //.mult(shape(8, 1, 0.5))
+  //.diff(noise(() => (a.fft[2])*2,2))
+  .saturate(2)
+.posterize(() => (a.fft[1])*10)
+  .out();

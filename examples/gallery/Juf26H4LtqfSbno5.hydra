@@ -1,0 +1,6 @@
+src(o0)
+	.modulateHue(osc(10, .1, 3), 60)
+	.rotate(Math.PI/3, .1)
+	.layer(osc(30, 0.1, 2).kaleid(99).modulate(noise(1))
+		.mask(shape(4, 0.3, 1e-6).modulate(noise())))
+	.out()

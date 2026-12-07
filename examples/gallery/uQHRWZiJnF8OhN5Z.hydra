@@ -1,0 +1,1 @@
+noise(33).thresh(0.3,0.03).diff(o3,0.3).out(o1)

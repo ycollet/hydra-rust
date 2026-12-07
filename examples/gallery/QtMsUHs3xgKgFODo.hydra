@@ -1,0 +1,9 @@
+//by piti, do whatever you want
+osc(10,0.2,0.4)
+.diff(noise(1,0.3,1))
+.thresh(0.9)
+.modulate(src(o0).rotate(0,0.1),0.8)
+.brightness(-0.1)
+.color(1,0,0)
+
+  .out()

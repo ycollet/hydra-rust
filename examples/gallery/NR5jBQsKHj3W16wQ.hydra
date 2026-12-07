@@ -1,0 +1,17 @@
+let amount = 1 / 10;
+solid()
+	.diff(o1)
+	.diff(o2)
+	.hue(() => Math.sin(time / 10), () => Math.cos(time / 10), () => Math.tan(time / 10))
+	.saturate([0, 2].smooth()
+		.fast(1 / 2))
+	.brightness([0, 1].smooth()
+		.fast(1 / 5))
+	.blend(1 - amount)
+	.out();
+gradient(amount)
+	.colorama("sin(st.x)-cos(st.y)")
+	.out(o1);
+gradient(amount)
+	.colorama("sin(st.x)*cos(st.y)")
+	.out(o2);

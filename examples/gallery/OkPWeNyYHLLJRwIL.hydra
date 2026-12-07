@@ -1,0 +1,23 @@
+
+
+//s0.initVideo("https://va.media.tumblr.com/tumblr_st3msbRzYA1aytrdx_720.mp4");
+
+
+s0.initVideo("https://va.media.tumblr.com/tumblr_strr87xwT31aytrdx_720.mp4") 
+
+
+
+src(s0)
+  .scale(0.120, 0.12, 0.15).
+repeatX(5).repeatY(-5)
+  
+  .rotate(2.592, -0.53).scale(12, 0.120, 0.191)
+  .mult(noise(-1, -4, -19.448)).rotate(() => 15 + Math.sin(time) * 0.30).modulate(src(s0), 10)
+.color([0.9,90, 21, -0.3].smooth(25), 0.9, 5)
+  //.repeat(-0.5,1)
+  .out(o0);
+speed=-1.2
+
+
+
+

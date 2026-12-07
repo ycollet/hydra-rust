@@ -1,0 +1,5 @@
+shape(4)
+.repeat(10,10)
+.pixelate(20,20)
+.scrollX(()=>time*0.1)
+.out()

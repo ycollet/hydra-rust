@@ -1,0 +1,2 @@
+osc().modulate(noise(() => a.fft[3]+4)) .color(5,0.5).kaleid().out(o0)
+src(o0).modulate().layer(  src(o2) .mask(o1)  .saturate(6)).modulateRotate(o1).out(o2)

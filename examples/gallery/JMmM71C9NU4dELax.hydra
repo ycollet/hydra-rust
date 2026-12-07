@@ -1,0 +1,5 @@
+
+ 
+ // jude montague BALTAITINA JURU PELDI
+noise(7, 1).posterize([5,2,5], 0.9).shift(0.06, 0.5, 0.7, 0.1)
+  .out()

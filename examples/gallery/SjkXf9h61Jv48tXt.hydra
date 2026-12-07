@@ -1,0 +1,84 @@
+osc(3, 3, 1)
+  .modulate(noise(4), 2)
+  .diff(
+    voronoi(10, 2)
+      .color(1, 0.4, 0)
+      .pixelate(60, 60)
+  )
+  .colorama(-0.1)
+  .saturate(1.6)
+  .mask(
+    shape(3, 0.3)
+      .scrollX(0.5)
+      .scrollY(0.3)
+      .kaleid(2)
+      .modulateScrollY(
+        noise(2, 0).pixelate(2, 1),
+        2
+      )
+      .repeat(4, 4)
+  )
+  .repeat(3, 3)
+  .modulateRotate(
+    voronoi(4, 1)
+      .kaleid(2)
+      .modulate(voronoi(4, 1))
+  )
+  .blend(o0)
+  .diff(
+    voronoi(4, 1)
+      .brightness(-0.6)
+      .contrast(1.2)
+      .kaleid(2)
+      .modulate(voronoi(4, 1))
+  )
+  .layer(
+    src(o0)
+      .blend(o0, 0.9)
+      .modulateScale(o0, 0.01)
+      .mask(
+        noise(4, 1)
+          .pixelate(15, 15)
+          .contrast(1)
+          .luma(0.1)
+      )
+  )
+  .diff(
+    osc(4, 0.1, 1)
+      .color(1, 0.8, 0.8)
+      .modulate(voronoi(4, 1), 0.1)
+      .luma(0.4)
+  )
+  .posterize(10, 0.4)
+  .out();
+src(o0)
+  .mult(osc(200).luma(0.9).invert().kaleid(2))
+  .layer(
+    shape(6, 0.3)
+      .color(1, 0.4, 0.5)
+      .repeat(11, 11)
+      .modulateScrollX(
+        noise(10, 4).pixelate(1, 11),
+        0.05
+      )
+      .luma(0.4)
+      .modulateScale(
+        noise(4, 1).pixelate(1, 11),
+        0.01
+      )
+      .mask(shape(2).scrollX(1).kaleid(2))
+  )
+  .blend(o1, 0.7)
+  .modulate(o1, -0.01)
+  .modulateScale(o1, 0.01)
+  .hue(0.01)
+  .saturate(1.2)
+  .modulateHue(
+    noise(10, 2)
+      .colorama(3.2)
+      .pixelate(1, 11)
+      .contrast(2),
+    2.5
+  )
+  .out(o1);
+render(o1);

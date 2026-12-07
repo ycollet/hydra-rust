@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+function hsb(){
+  return src(o0).hue("st.x","st.y","st.x/st.y").saturate("st.y/st.x").brightness("st.x+st.y");
+}
+function rgba(){
+  return src(o0).r("cos(st.y)/asin(st.x)").g("sin(st.y)/acos(st.x)").b("sin(st.x)/cos(st.y)").a("cos(st.x)/sin(st.y)")
+}
+function vivid(){
+  return src(o0).colorama("sin(st.x)*cos(st.y)").contrast("st.y/st.x").luma("asin(st.x)").posterize("atan(st.x)","atan(st.y)").thresh("acos(st.y)").shift("acos(st.x)*asin(st.y)");
+}
+synth=()=>osc(1,2,"sin(st.x)/cos(st.y)").diff(gradient(1)).diff(vivid().scale(.99).diff(hsb().scale(1.01)))
+polar=()=>src(o0).modulateRotate(osc(Math.PI/Math.E).modulateScale(osc(Math.PI/Math.E),"st.x","st.y"),"cos(st.x)/sin(st.y)",()=>(time/10)).modulateHue(rgba(),"st.x*st.y")
+circle=()=>shape(99,0,1)
+amp=(height,width)=>src(o0).scale(height,width)
+synth().sub(polar()).mult(circle().diff(amp(1,1/2))).out()

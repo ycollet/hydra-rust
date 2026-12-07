@@ -1,0 +1,9 @@
+
+ 
+ //Ángel Jara
+
+osc(125,.01).thresh(0.95,0.31)
+.diff(osc(90,.01).thresh(0.65,0.1).rotate(Math.PI/2))
+.colorama(4)
+.modulate(noise(3,0.2),0.05)
+.out()

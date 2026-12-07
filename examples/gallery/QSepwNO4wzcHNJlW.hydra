@@ -1,0 +1,6 @@
+voronoi(5,0.3,0.3)
+  .blend(gradient().invert())
+  .saturate(2)
+  .modulateKaleid(noise(), 4)
+  .modulatePixelate(osc(), 15, 1)
+  .out(o0)

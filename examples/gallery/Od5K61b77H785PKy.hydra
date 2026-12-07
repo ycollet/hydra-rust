@@ -1,0 +1,11 @@
+
+
+
+
+noise(7,1.5,10)
+.scrollX(5).scrollY(7)
+.colorama(10)
+.kaleid(5)
+.rotate(1,.1)
+.out(o0)
+

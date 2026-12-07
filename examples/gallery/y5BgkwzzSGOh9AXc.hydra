@@ -1,0 +1,58 @@
+//Glitchtober 2025 10.810.2025 - Prophetic
+//Cam Mansanarez | @noir_mak
+ 
+a.setBins(6)
+a.setSmooth(0.7)
+a.setScale(10)
+a.setCutoff(2)
+//a.show()
+a.hide()
+
+//Source Media
+s0.initVideo("https://files.catbox.moe/2zicx7.mp4") //Eye
+s1.initVideo("https://files.catbox.moe/67yyxz.mp4") //Glyph
+
+//Laser Triangle Pulse
+
+shape(3, 0.3, 0.01)
+  .color(
+    () => 0.4 + 0.6 * Math.sin(time * 0.8 + a.fft[5] * 10),  // red/purple hue range
+    () => 1.0 - 0.5 * Math.sin(time * 0.6 + a.fft[5] * 8),   // green channel dips/rises
+    () => 0.6 + 0.4 * Math.cos(time * 0.9)                   // blue accent for glow
+  )  
+  .scrollY(0.5, -0.6)
+  .rotate(Math.PI/2)
+  .modulatePixelate(noise(3), () => 256 + a.fft[3] * 1024, 8)
+  .out(o0)
+
+//Video Eye
+src(s0)
+  .saturate(() => 0.5 + 0.5 * Math.sin(time * 0.8))  // 👁 pulsing from 0 → 1 saturation
+  .rotate(Math.PI/2)
+  .out(o1)
+
+//Glitch Glyph
+src(s1)
+  .invert()
+  .color(0, 1, 1)
+  .rotate(Math.PI/2)
+  .contrast(() => 1 + a.fft[0] * 3.0)  // more bass = harder contrast
+  .scale(() => 1 + a.fft[0] * 0.5)     // gentle pulse in size
+  .out(o2)
+
+//FinalMix
+src(o1)
+  .add(src(o0), 0.5)
+  .add(src(o2), 0.6)
+  .blend(o3, () => 0.3 + 0.2 * Math.sin(time * 0.5))
+  .scale(1.1) 
+  .scrollX(() => (a.fft[1] + a.fft[2]) * 0.02 * Math.sin(time * 50))
+  .scrollY(() => (a.fft[0] + a.fft[3]) * 0.02 * Math.cos(time * 40))
+  .rotate(() => (a.fft[1] + a.fft[2]) * 0.02)
+  .contrast(1.2)
+  .brightness(0.05)
+  .out(o3)
+
+render(o3)
+
+

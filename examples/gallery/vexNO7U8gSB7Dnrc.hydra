@@ -1,0 +1,12 @@
+setFunction({
+  name: 'chroma',
+  type: 'color',
+  inputs: [
+    ],
+  glsl: `
+   float a = length(_c0.rb - vec2(_c0.g));
+   return vec4(_c0.rgb, 1.0 - a);
+`})
+
+s0.initCam()
+osc(30, 0.1, 1).layer(src(s0).chroma()).out()

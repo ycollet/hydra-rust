@@ -1,0 +1,28 @@
+// if your name starts with M this is for your evil villain lair.
+
+// by Clara
+// twitter.com/clarabellum
+
+
+osc(20)
+.blend(
+	solid(0, 0.7, [0.3, 0.6].smooth(1), 0.5)
+, 0.4)
+.add(
+	shape(4, 0.6)
+	.diff(
+  		shape(4, 0.58)
+	)
+	.scale(0.8)
+	.modulateScale(
+	  osc(0.5, 1).rotate(() => Math.sin(time))
+	)
+)
+.add(noise(300, 5).thresh(0.4), 0.1)
+.modulateScrollX(
+  osc(3, 0).rotate(Math.PI/2).kaleid(5)
+)
+.rotate(3*Math.PI/2)
+.repeat(3, 1)
+.scrollY(-0.2)
+.out()

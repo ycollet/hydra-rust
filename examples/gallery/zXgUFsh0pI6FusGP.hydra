@@ -1,0 +1,42 @@
+//El árbol carcelario
+//by Eme
+
+var fade = [0, 0.3].smooth().fast(2);
+
+solid()
+  .layer(
+    osc(50, 0)
+      .luma(0.1)
+      .mask(
+        shape(2, 0.1)
+          .rotate(Math.PI / 2)
+          .scrollX(-0.03)
+      )
+  )
+  .out(o0);
+
+solid(fade, fade, fade)
+  .blend(src(o0).rotate(Math.PI / 2))
+  .blend(
+    src(o0).scrollX(() => mouse.x * 0.0002),
+    [0, 1].smooth()
+  )
+  .mask(shape(4, 0.6, 0.5))
+  .repeat(18, 6)
+  .modulate(
+    voronoi(
+      10,
+      () => -0.5 - mouse.x * 0.05,
+      () => mouse.x * 0.005
+    ),
+    0.005
+  )
+  .diff(src(o1).luma([0, 0.5].smooth().fast(2)))
+  .blend(
+    src(o1).modulateKaleid(o0),
+    [0, 1].smooth()
+  )
+  .modulate(o1, 0.0005)
+  .out(o1);
+
+render(o1);

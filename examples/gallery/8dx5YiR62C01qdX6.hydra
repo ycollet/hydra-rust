@@ -1,0 +1,15 @@
+
+
+
+s0.initImage("https://images.pexels.com/photos/1149363/pexels-photo-1149363.jpeg?auto=compress&cs=tinysrgb&dpr=3&h=750&w=1260")
+
+
+src(s0).scale(1,0.9,1).out(o1)
+
+src(s0).scale(1,0.9,1).color(-1,1,-1).luma(0.3,0.0).saturate(99).out(o2)
+
+osc(6,0,2).modulate(src(o1).add(gradient(),-1),1).layer(osc(6,0).hue().luma(0.9,0.9).modulate(src(o2).add(gradient(),-1),1).mask(src(o2).thresh())).layer(o3).out()
+
+src(o3).modulateHue(o0).color(1,1,1,.99).layer(osc(3,0.2,2.8).mask(s0)).mask(o2).out(o3)
+
+render(o2)

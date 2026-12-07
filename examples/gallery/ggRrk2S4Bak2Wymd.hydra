@@ -1,0 +1,15 @@
+//
+
+
+bpm = [144]
+
+voronoi(2, .5).modulate(src(o0)).modulate(src(o0).luma(2).rotate(2,.20)).luma(.5).colorama(2,3,0)
+
+.diff(src(o0))
+.diff(src(o0))
+
+
+.mask(shape([6,3,4]).scale(1.5).modulate(voronoi([8,1.5],fast=(2))).rotate([6,.5,-3]).scrollY([-.01, .01]).scrollX([-.01,0.1]).rotate(-.2,-.2))
+  
+
+  .out(o0)

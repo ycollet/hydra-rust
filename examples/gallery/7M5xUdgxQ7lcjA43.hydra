@@ -1,0 +1,5 @@
+noise (50,0.5).
+sub(gradient(4)).
+kaleid(10).
+color(0,0,1).
+out(o0)

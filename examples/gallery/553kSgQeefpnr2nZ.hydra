@@ -1,0 +1,14 @@
+
+s1.initImage('https://media4.giphy.com/media/20k1punZ5bpmM/giphy.gif?cid=6c09b9529v71to80ej5sewnx863mcvjvlanxo5yqmzpfjcjp&ep=v1_internal_gif_by_id&rid=giphy.gif&ct=g')
+src(s1).thresh().invert().out(o1)
+
+src(s1).mask(o1).out(o2)
+
+src(o2)
+  .diff(src(o0)).modulateRotate(src(s1).scrollY(),0.01)
+  .scrollX(() => a.fft[0]*0.01+0.001)
+  .saturate().out()
+
+src(o0).layer(o2).out(o3)
+
+render()

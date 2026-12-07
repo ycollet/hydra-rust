@@ -1,0 +1,17 @@
+
+x= 0
+s0.initVideo("https://media.giphy.com/media/HHFDm5ELwIio0k5Oov/giphy.mp4")
+
+voronoi(.1,.1)
+.modulate(o1)
+.scrollX(0.1,0.1)
+.modulateScale(o1)
+.scrollY(0.1,0.1)
+.modulate(osc())
+.out(o1)
+src(o0)
+.layer(s0)
+.modulateScale(o1,0.1)
+.color(()=>Math.sin(x+=0.01),()=>Math.sin(x+=0.0001),()=>Math.sin(x+=0.001))
+.colorama(0.1)
+  .out(o0)

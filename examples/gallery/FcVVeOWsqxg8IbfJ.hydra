@@ -1,0 +1,41 @@
+window.update = function (dt) {
+  peak = Math.max(peak * 0.94, a.fft[1])
+}
+
+s0.initCam()
+a.setSmooth(0.5)
+a.setBins(4)
+
+var peak = 0
+
+let borderMask = shape(100, 0.4, 0.05).invert()
+
+let centerLayer = src(s0)
+  .pixelate(50, 20)
+  .kaleid(4)
+  .rotate(() => time * 0.2)
+
+let borderLayer = src(s0)
+  .pixelate(50, 20)
+  .kaleid(10)
+  .rotate(() => time * -0.15 - a.fft[2] * 0.5)
+  .mask(borderMask)
+
+let organicOverlay = voronoi(5, 0.3, 0.3)
+  .colorama(0.5)
+
+centerLayer
+  .layer(borderLayer)
+  .add(organicOverlay, 0.15)
+  .hue(() => time * .015 + a.fft[3] * 0.1)
+  .colorama(0.003)
+  .brightness(-0.1)
+  .contrast(1.0)
+  .saturate(() => 1.0 + a.fft[0] * 0.5)
+  .modulate(src(s0).scale(1.2), 0.6)
+  .modulateHue(src(s0).diff(src(o1)), 2)
+  .blend(o0, 0.93)
+  .scale(() => 1 + peak * 0.15)
+  .out(o0)
+
+src(s0).out(o1)

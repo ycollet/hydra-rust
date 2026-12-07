@@ -1,0 +1,5 @@
+
+ 
+osc(1.57,1.5).rotate(45,200).repeat(7.869).out(o0)
+
+render(o0)

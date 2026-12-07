@@ -1,0 +1,2 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+osc(9,0.5,0.4).diff(shape(8,0.2,0.1)).out()

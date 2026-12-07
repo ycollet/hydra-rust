@@ -1,0 +1,10 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+time = bpm;
+bpm = 41.924;
+noise()
+	.repeat(2, 2, 0.0, 0.0)
+	.kaleid(10, () => time % 100 * 2)
+	.thresh(0.5, 0.5)
+	.color(1, 0, 10)
+	.rotate(() => time % 100 * 0.25)
+	.out();

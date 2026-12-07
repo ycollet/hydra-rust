@@ -1,0 +1,17 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+speed=0.02
+voronoi(60,100,5)
+.color(1,1,1)
+.saturate(10)
+.scrollY(0,2)
+.scale(2)
+.rotate(360,-2)
+.color(0,0,4)
+.scrollX(0,10)
+.out(0)
+
+
+

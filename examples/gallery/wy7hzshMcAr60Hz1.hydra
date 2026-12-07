@@ -1,0 +1,23 @@
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-softpattern.js")
+
+a.setBins(2)
+a.setSmooth(0.19)
+a.setScale(100)
+a.setCutoff(10)
+a.show()
+a.fft[4]
+osc(30, 0, () => a.fft[0]*8)
+  .out()
+blobs(0.73, 0.52, 0.8)
+	.modulate(blobs(0.71, 0.65, 0.8)
+		.modulate(blobs(0.13, 2, 0.59), 1), 1)
+
+	.modulateScale(osc(5).rotate(()=>a.fft[0]*.0021),.82)
+	.add(
+  		src(o0).scale(2).rotate(()=>a.fft[3]*.2)
+    	.modulateRotate(o0,()=>a.fft[0])
+  		.brightness(.15)
+  		,.2).contrast(()=>a.fft[0]*.15+2)
+	.out(o0)
+
+render(o0)

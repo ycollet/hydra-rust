@@ -1,0 +1,13 @@
+// Alexandre Rangel
+// www.alexandrerangel.art.br
+
+osc(333,-.03).thresh(.93,.02)
+.mult( osc(16,0).thresh(.7,.5) )
+.modulateRotate( osc(1) , 1.5 )
+.mult(
+  osc(8,.1,1).colorama(-.05).saturate(2)
+  .modulateRotate( osc(1) , 1.5 )
+)
+.modulateScale( osc(3,-.03) , -.5 ) 
+.modulateRotate( osc(1,-.07) , 2 ) 
+.out()

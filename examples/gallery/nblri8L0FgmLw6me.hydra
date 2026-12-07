@@ -1,0 +1,15 @@
+
+osc(50, 0.05, 7)
+ 
+  .rotate(() => time * 0.05)
+  
+  .modulate(noise(3, 0.1), 0.09)
+ 
+  .kaleid(3)
+
+  .modulateScale(osc(7, -0.05), 0.4)
+  .mult(osc(20,0.5).rotate(5,0.2).scale(0.02))
+  .mult(osc(5,0.2).modulate(osc(2, -0.01).scale(0.005).rotate(0,-0.5),1))
+  
+  .color(1, 0.5, 1.2)
+  .out()

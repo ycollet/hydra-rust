@@ -1,0 +1,8 @@
+// Yoyo's
+// by Bucica
+// Twitter: @bucica_libre
+shape([3, 10, 200].smooth(1), 0.5, 0.1)
+  .color([1, 4, 10].smooth(1))
+  .repeat(6, [1, 6, 3].smooth(1))
+  .diff(osc(1, 1, 1))
+  .out()

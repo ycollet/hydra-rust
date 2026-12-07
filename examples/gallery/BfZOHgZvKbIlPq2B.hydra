@@ -1,0 +1,20 @@
+// Sonnet 4.5 + Jérémie Lumbroso
+// lumbroso@seas.upenn.edu
+// Étude 7: Chromatic Tide
+//
+// Builds on Étude 6 (Turbulent Breath) by making color itself 
+// time-varying. The third parameter of osc() controls phase shift 
+// between RGB channels - animating it with a slow sine wave creates 
+// color tides that wash through the spiral structure independently 
+// of the spatial breathing.
+//
+// Creates polyrhythmic complexity: rotation breathes at ~0.5 Hz, 
+// color cycles at ~0.2 Hz. The 2.5:1 frequency ratio means the 
+// pattern takes ~20 seconds to repeat.
+
+osc(40, 0.1, () => Math.sin(time * 0.2) * 2)
+  .modulate(src(o0), 0.05)
+  .modulate(noise(10, 0.3), 0.02)
+  .scale(1.005)
+  .rotate(() => Math.sin(time * 0.5) * 0.3)
+  .out(o0)

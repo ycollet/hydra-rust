@@ -1,0 +1,45 @@
+// Create a new Hydra instance
+const hydra = new Hydra();
+
+// Audio context setup
+const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+const analyser = audioContext.createAnalyser();
+analyser.fftSize = 256;
+const dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+// Get audio input from the microphone
+navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+    const source = audioContext.createMediaStreamSource(stream);
+    source.connect(analyser);
+    animate();
+}).catch(err => {
+    console.error('Error accessing microphone:', err);
+});
+
+// Function to animate the visual based on audio input
+function animate() {
+    requestAnimationFrame(animate);
+    analyser.getByteFrequencyData(dataArray);
+
+    // Process the audio data
+    let sum = 0;
+    for (let i = 0; i < dataArray.length; i++) {
+        sum += dataArray[i];
+    }
+    const average = sum / dataArray.length;
+
+    // Map the average frequency to a range for the glow effect
+    const glowIntensity = average / 255;
+
+    // Use Hydra to generate visuals
+    shape(100, 0.3, 0.1)
+        .repeat(1, 1)
+        .rotate(() => Math.sin(time) * 0.5)
+        .modulate(osc(10).rotate(0, 0.1))
+        .color(0.5, 0.5, 0.5)
+        .add(src(o0).luma(glowIntensity * 2), 0.9)
+        .out();
+}
+
+// Start the animation
+animate();

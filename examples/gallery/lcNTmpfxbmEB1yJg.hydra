@@ -1,0 +1,52 @@
+setResolution(1920, 1080)
+
+// ── mic · club, música dura ───────────────────────────
+let ctx = new (window.AudioContext || window.webkitAudioContext)()
+ctx.resume()
+navigator.mediaDevices.getUserMedia({
+  audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+}).then(stream => {
+  let source = ctx.createMediaStreamSource(stream)
+  const mk = (smooth) => {
+    const an = ctx.createAnalyser()
+    an.fftSize = 1024
+    an.smoothingTimeConstant = smooth
+    an.minDecibels = -70
+    an.maxDecibels = 0            // margen máximo: no se satura con volumen alto
+    source.connect(an)
+    return [an, new Uint8Array(an.frequencyBinCount)]
+  }
+  const [aS, dS] = mk(0.92)       // lento: tendencia
+  const [aF, dF] = mk(0.25)       // rápido: golpes
+  update = () => { aS.getByteFrequencyData(dS); aF.getByteFrequencyData(dF) }
+  const avg = (d, a, b) => { let s = 0; for (let i = a; i < b; i++) s += d[i]; return s / (255 * (b - a)) }
+  bassS   = () => avg(dS, 2, 7)       // ~95–330 Hz: los mics captan mal el sub-bajo
+  bassF   = () => avg(dF, 2, 7)
+  energyS = () => avg(dS, 0, 120)
+  energyF = () => avg(dF, 0, 120)
+  highF   = () => avg(dF, 120, 340)   // ~5–16 kHz
+  // golpe = lo rápido por encima de lo lento, con zona muerta (- 0.1)
+  hit = () => Math.min(1, Math.max(0, (bassF() - bassS()) * 5 + (energyF() - energyS()) * 4 -0.80))
+})
+bassS = () => 0; energyS = () => 0; bassF = () => 0; energyF = () => 0
+highF = () => 0; hit = () => 0
+
+// ── patch ─────────────────────────────────────────────
+voronoi(350, 0.15)
+  .modulateScale(osc(10).rotate(() => Math.sin(time)), () => 0.5 + bassS() * 0.4)
+  .thresh(() => 0.8 - hit() * 0.12)
+  .modulateRotate(osc(7), () => 0.4 + energyS() * 0.5)
+  .thresh(.7)
+  .diff(src(o0).scale(() => 1.8 + hit() * 0.25))
+  .modulateScale(osc(2).modulateRotate(o0, .74))
+  .diff(src(o0).rotate([-.012, .01, -.002, 0]).scrollY(0, [-1/199800, 0].fast(0.7)))
+  .brightness([-.03, -.17].smooth().fast(.5))
+  .brightness(() => hit() * 0.15)
+  .out(o0)
+
+// ── blanco y negro puro ───────────────────────────────
+solid(0, 0, 0)                                        // fondo negro total
+  .layer(src(o0).luma(0.5, 0.02).color(1, 1, 1))      // formas en blanco puro
+  .out(o1)
+
+render(o1)

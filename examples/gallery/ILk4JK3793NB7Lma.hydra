@@ -1,0 +1,21 @@
+
+// by genesis rogue
+// @supernaturalbxh
+
+osc()
+
+voronoi(1,2).repeatY()
+//.kaleid(0.5,1,2)
+//.blend(o0)
+.color(4).mult(osc([7,2].fast(0.007)))
+//.scrollY()
+.scrollX(0.3,0.5)
+.kaleid(2,5.5).repeatY()
+.modulate(noise(0.5,1,1.7))
+.rotate(() => time / 97)
+.scrollY(()=> Math.sin(time)/33)
+
+.contrast(1)
+
+
+.out()

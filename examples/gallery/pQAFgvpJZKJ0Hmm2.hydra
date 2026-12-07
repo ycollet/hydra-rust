@@ -1,0 +1,11 @@
+//Bry
+//2021.práctica..
+s0.initScreen()
+src(s0).modulate(o1).out(o0)
+s1.initScreen(1)
+src(s1).kaleid(2).modulate(o0).out(o1)
+s2.initImage("https://yt3.ggpht.com/yti/ANoDKi5F0icsM1YcdQSYun-PXRvtmQxrLjTSQo1egJeaDA=s88-c-k-c0x00ffffff-no-rj-mo")
+src(s2).repeat(5,5).kaleid(9/3).modulateScale(osc(80,-5)).rotate(1,1).out(o2)
+s3.initCam()
+src(s3).modulateScale(osc(8,0)).colorama(2).out(o3)
+render()

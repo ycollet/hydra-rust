@@ -1,0 +1,6 @@
+osc(23,.3,.8)
+.color(2,1,6)
+.mult(noise(3,.3).thresh(.1,.2).rotate(1,-0.2))
+.modulateRotate(osc(42,.1).pixelate(150,150).blend(o0,.8), .22)
+//.posterize(5)
+.out(o0)

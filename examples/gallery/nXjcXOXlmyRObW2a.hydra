@@ -1,0 +1,9 @@
+osc(20,0)
+.rotate(0,Math.PI/40)
+.kaleid(2)
+.pixelate(600,100)
+
+.diff(src(o0).scale(1.1))
+
+.thresh()
+.out()

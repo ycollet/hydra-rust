@@ -1,0 +1,51 @@
+// by H3xce - H. Lozano
+// IG: @h3xce 
+// IG: @ataquevisual
+// Tw: @seiack
+
+shape(20,0.1,0.01)
+  .scale(() => Math.sin(time)*3)
+  .repeat(() => Math.sin(time)*10)
+  .modulateRotate(o0)
+  .scale(() => Math.sin(time)*2)
+  .modulate(noise(2,0))
+  .rotate(0.1, 0.9)
+.out(o0)
+
+src(o0)
+.modulate(osc(2,5,3))
+.out(o1)
+
+src(o1)
+.modulateKaleid(voronoi(() => Math.sin(time)*3,0.1,0.01),() => Math.sin(time)*3)
+.scale(() => Math.sin(time)*3)
+.out(o2)
+
+render(o2)
+
+p1 = new P5()
+
+textArray = ["poesía", "chingona"]
+
+
+p1.draw = () => {
+ if (p1.mouseIsPressed){ 
+ p1.fill('yellow')
+ } else {
+  p1.fill('red')
+  }
+  p1.clear()
+  index = Math.floor(time%textArray.length)
+  p1.textSize(160)
+  p1.stroke('black')
+  p1.strokeWeight(5)
+  p1.text(textArray[index],p1.mouseX,p1.mouseY)
+}
+  
+p1.hide()
+
+s0.init({src:p1.canvas})
+s1.initCam(1)
+
+
+src(s1).saturate(0).layer(src(s0).scale(1.5).repeat([1,2],[1,2])).out()

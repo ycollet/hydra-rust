@@ -1,0 +1,21 @@
+cxsy = "cos(st.x+time/10.0)+sin(st.y+time/10.0)";
+sxcy = "sin(st.x+time/10.0)+cos(st.y+time/10.0)";
+osc(10, 1 / 8, 300)
+	.colorama("st.x+st.y")
+	.hue("st.x+st.y")
+	.saturate("st.x+st.y")
+	.brightness("st.x+st.y")
+	.contrast("st.x+st.y")
+	.shift("st.x+st.y")
+	.invert("st.x+st.y")
+	.pixelate()
+	.repeat(cxsy)
+	.scroll(cxsy)
+	.rotate(cxsy)
+	.scale(cxsy)
+	.repeat(sxcy)
+	.scroll(sxcy)
+	.rotate(sxcy)
+	.scale(sxcy)
+	.out();
+// screencap();

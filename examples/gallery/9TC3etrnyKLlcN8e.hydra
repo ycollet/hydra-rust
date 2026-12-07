@@ -1,0 +1,10 @@
+shape(4).repeat(6,2).modulateScrollX(osc(90),0,0)
+  .kaleid(4)
+  .kaleid(4)
+  .kaleid(50)
+  .add(shape(8).repeat(6,4).rotate(5,0).kaleid(4).kaleid(50)).mult(osc(18,0.5,5))
+  .out(o0)
+//out是指送出
+//alt+enter執行目前滑鼠游標所選取範圍的程式碼
+//control + shift + enter 執行全部範圍的程式碼
+//

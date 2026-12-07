@@ -1,0 +1,7 @@
+//basado en holodream II @_____aili
+pattern = () => osc(19,0.03,4.5).blend(o0,0.7) .modulate(noise(5,0.05,5),0.02)
+
+pattern()
+.blend(o0,0.7).scale(1.2).blend(pattern().hue(0.9).saturate(2)) .blend(o0,0.02).scale(1.2) .rotate(Math.PI/13)
+
+.out(o0)

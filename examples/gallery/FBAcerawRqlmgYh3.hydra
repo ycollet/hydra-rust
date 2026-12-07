@@ -1,0 +1,2 @@
+//teste1
+voronoi(4,1,4).color(12,5,4).modulateScale(osc(4,-0.5,0).pixelate(10,10).scale(0.5),15,0).out(o0)

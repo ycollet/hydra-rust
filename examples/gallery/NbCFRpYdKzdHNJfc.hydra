@@ -1,0 +1,23 @@
+// remix flor de fuego
+d=0.001
+solid(1,1,1)
+.diff(
+  src(o0).modulate(
+    osc(6,0,1.5).brightness(-.5).modulate(
+      noise(3,0.1).sub(gradient()),1)
+  ,0.01))
+.mult(src(o0).scroll(0.00,d)
+.add(src(o0).scroll(0.00,-d))
+.add(src(o0).scroll(d,0.00))
+.add(src(o0).scroll(-d,0.00))
+.rotate(0.002).color(.5,.5,.5).add(src(o0))
+.color(1/3,1/3,1/3).contrast(2)
+,.7)
+.layer(shape(2,0.01,0.0).r())
+.out()
+
+src(o0).blend(o1,0.92).out(o1)
+
+osc(7,0,1.5).modulate(src(o1).sub(gradient()),1).out(o2)
+
+render(o2)

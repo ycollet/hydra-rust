@@ -1,0 +1,23 @@
+//Jude's first HYDRA with Flor
+eye =()=>
+shape(300, 0.5, 0.5)
+.scale(1, 0.5)
+.rotate(0, 0.5)
+.color(3)
+.add(shape(300, 0.3, 0).scale(0.8, 0.3, 0.5).scrollY(0.1, 0.2))
+
+cloud = ()=>noise(2)
+chaos= ()=> solid(3).invert([1, 0].fast(8))
+var empty = 1
+var complete = 0
+
+eye().add(cloud()).blend(chaos())
+.luma([empty,complete].smooth().fast(0.5))
+.out(o0)
+
+//My first HYDRA with Flor de Fuegao
+
+
+
+
+

@@ -1,0 +1,11 @@
+(async() => {
+    gradient([1,2,4]).diff(osc(4,0.02,5)).color(2,4,6).rotate( ({time}) => time%360 ).out(o0)
+
+voronoi(10,0.3,10).blend(shape(8),[0.25]).rotate(4,2).pixelate(100,50).color(2.6,1.2,1.2).out(o1)
+
+osc(100,0.3, 0.3).mask(shape(2),3,0.5).repeat(3.0, 3.0, 0.0, 0.0).color(3,2,1).posterize( [1, 3, 10, 20] , 0.5 ).out(o2)
+
+noise(100, 0.1).kaleid(1000).blend(osc(2,5,2)).color(2,2,1).out(o3)
+
+render(o0)
+})().catch(err=>log(err.message,"log-error"))

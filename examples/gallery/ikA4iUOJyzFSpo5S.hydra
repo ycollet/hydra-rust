@@ -1,0 +1,10 @@
+
+
+s0.initCam()
+
+src(s0).out(o0)
+
+src(o0).modulate(osc([2,15].fast(0.2).smooth()).rotate(-4,[1,0.4,10].fast(0.8).smooth())).saturate([1,15].fast(0.1).smooth()).add(s0,0.7).out(o1)
+
+
+render(o1)

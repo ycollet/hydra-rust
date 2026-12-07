@@ -1,0 +1,45 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+// try out switching on/off different lines - no particular plan here, anything works alright - better with sound on (via speakers of your computer) for audio reactivity
+
+// to check the meaning of the commands: https://hydra.ojack.xyz/api/
+// to activate code line - delete "//". To deactivate - add "//" at the beginning of the line 
+// to run the updated code: shift+Control+Enter (or "Play" button in the right upper corner)
+// to hide/unhide code: Shift+Control+H
+
+speed=0.4 // speed of the visual
+
+a.setSmooth(0.9)
+a.setCutoff(3) // to change the threshold for audio reactivity (from 0 to 10)
+a.setScale(7) // to change the scale of the audio reaction. the bigger the number - lesser reaction
+
+osc(60,0.2) // if you activate this line - deactivate the next line with noise()
+//noise(5,2)
+      .modulateScale(osc(8,0.5),10,0.4)
+      .kaleid([1,2,4].smooth().fast(0.5))
+      // .modulateRepeatY(osc(3), 2.0, ({time}) => Math.sin(time) * 6)
+      .modulateRepeatY(osc(3), 1.0, .1)
+     // .modulateScale(o0,()=>a.fft[1]*2) // main audio-reaction here
+      .modulateScale(gradient(),8,.1)
+        //  .repeatX([1,.5,.1,.5,1].fast(1))
+        //  .repeatY(.9)
+            .kaleid(2)
+            .scrollY(()=>time/10)// scroll vertically
+        //.repeatY(2)
+           // .repeatY([1,2].fast(.5).smooth())
+           //   .invert(()=>a.fft[0]*4)
+          //  .kaleid([1,2,3,4,1,5,2].fast(0.5))
+//.thresh(.07)//contrast lines
+//.luma()
+ // .modulateScale(gradient(),8,.1)
+ // .kaleid(1)
+// .scrollY(()=>time/10)
+     //   .invert()
+//.modulateScale(o0,()=>a.fft[0]*1) // also audio-reaction here 
+//.modulateScale(o0,[0,.2,1,0].fast(0.5).smooth()) // nice
+      .out(o0)
+      render(o0)
+      a.hide()
+
+
+

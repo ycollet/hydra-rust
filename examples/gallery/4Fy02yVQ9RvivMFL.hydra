@@ -1,0 +1,10 @@
+//crea distintas variables para reemplazar los números del código, luego modifica el número de las variables y fíjate que sucede.
+//create different variables to replace the numbers in the code, then modify the number of the variables and see what happens.
+M=10
+A=0.1
+X=0.5
+R=5.5
+K=10
+S=0.5,0.1
+s=0.5,0.1
+osc(M,A,X).add(voronoi(10,0.3,0.5)).repeat(R).kaleid(K).scrollX(S).scrollY(s).out()

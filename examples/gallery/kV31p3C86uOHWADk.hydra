@@ -1,0 +1,1 @@
+osc(15,1/8,300).modulateRotate(shape(2).thresh(),Math.PI/2).luma().kaleid([1,2].reverse().ease('easeInOutQuint').fit(2/3).offset(3/2).fast(1/5)).out()

@@ -1,0 +1,30 @@
+//Inside the Phylactery
+//@Vak.ancy 8.14.25
+
+
+
+speed = .2
+shape(25, .45, .1)
+	.blend(o0)
+	.mult(o1)
+	.diff(src(o0)
+		.scale([1, 1.1, 1.2].smooth()))
+	.rotate(0, .01)
+	.add(shape(2, .1)
+		.mult(o0)
+		.modulateScale(osc(3, 0))
+		.modulateScale(o2)
+		.kaleid(2))
+	.out(o0)
+
+osc(120, .12, 0)
+	.mult(gradient(1)
+		.mult(solid(1.25, .05, .7)))
+	.modulateScale(noise(1)
+		.kaleid([4, 8, 12, 24, 64, 128, 240, 240, 240].smooth()))
+	.out(o1)
+
+osc(450)
+	.modulateScale(osc(10))
+	.out(o2)
+render(o0)

@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+osc(6.141, 0, 1)
+	.kaleid(3)
+	.mask(shape(2.012, 0.3, 1))
+	.modulateRotate(shape(8, 0.1, 1.796))
+	.modulateRotate(shape(20, 0.073, 0.9))
+	.modulateRotate(shape(4, 0.1, 0.8))
+	.scale(0.3)
+	.add(shape(10, 0.352, 1.182)
+		.color(0.628 * Math.sin(time), 1, 0, () => Math.sin(time) * .01))
+	.rotate(() => time*2).modulate(noise(1),()=>a.fft[0] * 10)
+	.out();

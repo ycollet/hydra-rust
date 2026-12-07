@@ -1,0 +1,9 @@
+// Kat
+// Movement
+shape(.003, 0.452, 0.02)
+.rotate(8.223, 1.045)
+.repeat(30.948, 35.405, 0.294, 2.609)
+.scrollX(0.108, 0.05)
+.colorama(4.7, 2, 10)
+.kaleid()
+.out();

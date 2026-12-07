@@ -1,0 +1,5 @@
+gradient(0.25)
+.color(1,2,4)
+.rotate(0.1,0.9)
+ .repeat(2,4)
+.out()

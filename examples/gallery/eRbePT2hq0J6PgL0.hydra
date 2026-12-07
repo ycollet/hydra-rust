@@ -1,0 +1,12 @@
+osc(3, 0.5, 2).kaleid(3).kaleid(3).kaleid(3).kaleid(3).kaleid(3).
+posterize(10, 1)
+  .colorama(0).posterize(10, 0.5)
+  .pixelate(() => 10 * Math.cos(time * 2))
+.rotate()
+    .out(o0)
+
+src(o0).rotate().out(o1)
+
+src(o1).rotate().out(o3)
+
+src(o3).rotate().out(o2)

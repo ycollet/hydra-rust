@@ -1,0 +1,10 @@
+// Alexandre Rangel
+// www.alexandrerangel.art.br
+
+speed=.7
+osc(10,.1,2)
+.diff( osc(20,-.06,-2) )
+.modulate( osc(30,.03).rotate(Math.PI/3) )
+.modulate( osc(15,.015) )
+.rotate( ()=>time/33 )
+.out()

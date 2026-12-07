@@ -1,0 +1,40 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//const script by Torin Blankensmith - Example by Flor de Fuego
+const {
+	sculptToHydraRenderer
+} = await import("https://unpkg.com/shader-park-core/dist/shader-park-core.esm.js")
+a.show()
+a.setBins(9)
+a.setScale(10)
+a.setCutoff(0.5)
+a.setSmooth(0.9)
+sculptToHydraRenderer(() => {
+		let scale = 2.0;
+		let s = getSpace();
+		let n = 0.3 * noise(scale * s + time*.1);
+		color(normal.x, normal.y, normal.z);
+		shine(0.1);
+		metal(4.9);
+		rotateY(time*.2);
+		rotateX(time*.11);
+		//grid(2, .1, .1);
+		//union();
+		rotateZ(-time*.4);
+		box(sin(n)+.1,0.4 - (n*.5), .4+( n *.1));
+	})
+	
+	.out(o0)
+
+src(o1)
+	.blend(src(o0)
+		.luma(0.01, 1)
+		.saturate(2)
+		.mult(osc(5, 0.1, [0,0,2].smooth()).modulate(noise(9.4))
+		.modulatePixelate(o1).modulate(src(o0).modulateScale(noise(2.1)))))
+	.diff(src(o0).scale(()=>a.fft[2]+1.0, ()=>a.fft[3]+1.0).hue(()=>time*.01))
+	.diff(src(o1).scale(1.01).saturate(2.2).mask(src(o0).diff(src(o1).modulatePixelate(o0, ()=>a.fft[3]*10).saturate(3.2).hue(()=>time*-.1))))
+	.add(src(o0).modulateHue(o0)).modulateScale(noise(.4),()=>a.fft[4])
+  .out(o1)
+
+src(o1).saturate(-29429).contrast(1.5).out(o2)
+render(o2)

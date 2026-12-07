@@ -1,0 +1,28 @@
+//IG: @ferdoropeza
+
+voronoi(1)
+  .pixelate(7, 7)
+  .rotate(1, 0.01)
+  .color(0, -1, 1)
+  .diff(
+    shape(4, 0.95)
+      .repeat(10, 10)
+      .scale(0.8, 0.6, 1)
+  )
+  .modulateScale(
+    shape(2, [0.2,0.9].ease().fast(0.15))
+      .repeat()
+      .rotate(3, 0.1)
+      .thresh(),
+    4
+  )
+  .diff(
+    shape(200, 0.6)
+      .scale(1, 0.6)
+      .repeat(
+        () => Math.round(time*4) * 0.002,
+        () => Math.round(time*4) * 0.002
+      )
+      .mult(osc(1, 0.1, 2).color(1, 0.5, -1))
+  )
+  .out();

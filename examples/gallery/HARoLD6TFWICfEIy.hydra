@@ -1,0 +1,6 @@
+
+
+shape(7, 0.5).repeat(2,1).modulateScrollX(osc(3, 0.1)).modulateScrollY(osc(2, 0.2))
+  .diff(o0).luma(0.9).scale(1.0097)
+  .diff(noise(120,0.2).luma(0.9))
+  .out()

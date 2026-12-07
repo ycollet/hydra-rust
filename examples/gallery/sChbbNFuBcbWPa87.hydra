@@ -1,0 +1,16 @@
+//LA ONEEEEE ARGENTINA
+
+s1.initVideo("https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExMGJ2d3NpNnNuaTFrMGJpN3hhM3F5eWRneDlyNnpvdDBhZWh6emh3aSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xT0GqkE2Ii7njIUcko/giphy.mp4")
+src(s1).modulate(noise(400,10).blend(o0)).out(o1)
+speed = 0.2
+
+osc(29,0,0.3)
+.color(1,0,0)
+  .repeat(3,300)
+  .scale(300)
+  .rotate(10, .2)
+.blend(o1)
+.out(o0)
+
+
+render(o0)

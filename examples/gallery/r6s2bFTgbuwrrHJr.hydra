@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// The Kaleidoscope of You
+// Tom Smith: Based on Khoparzi's
+
+
+s0.initCam()
+src(s0)
+
+shape(3).add(osc(1,0.1,.9), .8)
+.diff(s0).modulate(noise(20,0.3),0.05)
+.scale(()=>Math.sin(time / 16)).rotate(0, -0.1)
+.modulateRotate(osc(1,0.2,0.8))
+.out(o1)
+
+src(o1)
+.mult(s0)
+.rotate(0,0.1)	
+ .out()

@@ -1,0 +1,4 @@
+
+a.show()
+
+osc(15,1,1).kaleid(20).pixelate(50,50).color(() => a.fft[0]*2,() => a.fft[0]*3,0.5 ).out(o0)

@@ -1,0 +1,4 @@
+
+osc(100, 1, 30)
+.diff(noise(02, 1).repeatY(5, 20))
+  .out()

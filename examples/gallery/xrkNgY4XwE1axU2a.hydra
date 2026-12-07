@@ -1,0 +1,2 @@
+osc(2,0.1,[0.6,0.7,0.8,0.9,1]).rotate(10,2).kaleid(1).diff(shape(100,0.2,0.1)).repeat(2,2,1,1)
+.mask(voronoi(100,100,0.1)).kaleid(4).rotate(2,0.1).out()

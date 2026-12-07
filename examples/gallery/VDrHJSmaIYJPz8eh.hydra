@@ -1,0 +1,4 @@
+let agua=1
+let sonido= voronoi()
+
+noise(agua).diff(sonido).modulate(sonido,agua).out()

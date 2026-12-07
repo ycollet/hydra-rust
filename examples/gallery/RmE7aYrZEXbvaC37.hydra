@@ -1,0 +1,26 @@
+try { setResolution(3840,2160) } catch(e){}
+
+let spd = 0.12; // speed control (lower = slower)
+
+gradient(1)
+  // base structure: sixfold symmetry for hexagon
+  .kaleid(6)
+  // layered oscillators to form spikes and color flow
+  .mult(osc(180, 0.04*spd, 3).rotate(0.3*spd*time), 0.6)
+  .modulate(noise(2.0, 0.18*spd).rotate(0.25*spd*time), 0.45)
+  // depth scaling for tunnel pull
+  .modulateScale(osc(1.5, 0.1*spd).rotate(0.2*spd*time), 0.4)
+  // forward scroll for constant motion
+  .scrollY(0.25*spd*time, 0.0012)
+  // gentle spiral twist
+  .rotate(0.03*spd*time)
+  // vivid coloring
+  .hue(0.5*spd*time).colorama(0.6)
+  .posterize(20, 0.95).saturate(3.0).contrast(2.3)
+  // brightness floor so no blackouts
+  .add(solid(0.1, 0.05, 0.2), 0.44)
+  .out(o0)
+
+render(o0)
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

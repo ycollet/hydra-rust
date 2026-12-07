@@ -1,0 +1,4 @@
+speed=2
+voronoi(1,0.02,11.8)
+//.posterize(50,200)
+.diff(src(o0).luma().scrollX([-4,1,0.5].smooth().fast(1/10)).kaleid(-1,0.02,1.9).colorama(1,0.6,2).color(3,2,0.8,12).scale(1.01)).out()

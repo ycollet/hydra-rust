@@ -1,0 +1,11 @@
+
+osc(1,.4, ({time})=>.11 *Math.abs(Math.sin(.79*time))).
+diff(
+ 	shape(4,({time})=>.5*Math.abs(Math.sin(.11*time))) 
+).
+diff(
+   shape(4,({time})=>.25*Math.abs(Math.sin(.37*time)))
+).colorama().
+out(o0)
+
+speed=.5

@@ -1,0 +1,61 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+
+osc(20, 0.03, 1.7).kaleid().mult(osc(20, 0.001, 0).rotate(1.58)).blend(o0, 0.94).modulateScale(osc(10, 0),-0.03).scale(0.8, () => (1.05 + 0.1 * Math.sin(0.05*time))).out(o0)
+// Paint swipe reveal (Hydra)
+// Click "Run" after pasting
+
+// --- colors (0..1)
+const BG = [1.00, 0.97, 0.72]      // pale yellow
+const PAINT = [1.00, 0.23, 0.14]   // orange-red
+
+// --- timing (seconds to reveal)
+const REVEAL_DUR = 1.05
+const LOOP_DUR = 4.0              // total loop length (hold + reset)
+
+// normalized reveal progress 0..1, looping
+const p = () => {
+  const t = (time % LOOP_DUR)
+  const x = t / REVEAL_DUR
+  return x < 0 ? 0 : x > 1 ? 1 : x
+}
+
+// left-anchored wipe mask: width grows from 0 -> 1
+const wipe = () =>
+  shape(4, 1, 0) // rectangle
+    .scale(() => p(), 1)
+    // anchor to left while scaling (Hydra scales around center)
+    .scrollX(() => -0.5 + p() / 2)
+
+// organic paint body (blob) from thresholded noise + wobble
+const paint = () =>
+  noise(1.3, 0.18)
+    .contrast(2.2)
+    .brightness(-0.18)
+    .thresh(0.36)                  // makes it more "solid paint"
+    .scale(1.55, 0.92)
+    .modulate(noise(6, 0.15), 0.09) // wiggly edges
+    .color(...PAINT)
+
+// “holes/specks” inside the paint (show background through)
+const specks = () =>
+  noise(26, 0.25)
+    .thresh(0.84)
+    .pixelate(80, 80)
+    .rotate(0.06)
+
+// final composite
+solid(...BG)
+  // paint revealed by wipe
+  .layer(
+    paint()
+      .mask(wipe())
+  )
+  // holes inside paint: layer background only where specks are, but only inside paint & wipe
+  .layer(
+    solid(...BG)
+      .mask(specks())
+      .mask(paint())
+      .mask(wipe())
+  )
+  .out(o0)

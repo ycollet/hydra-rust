@@ -1,0 +1,14 @@
+
+ 
+s0.initImage("https://live.staticflickr.com/4081/4929556378_3c972f0b6e_o.jpg")
+            
+src(s0)
+.modulateScrollY(src(s0).scrollY(0,.1),.1)
+.mult(src(s0).scale(.9))
+.kaleid(4).scale([.2,2].ease('sin').fast(.2),.5)
+.layer(noise(2000).luma(0.8))
+.contrast(1.2)
+.saturate(2.5)
+.modulateScale(gradient().g(3).rotate(()=>time/10))
+.luma(-.5)
+.out()

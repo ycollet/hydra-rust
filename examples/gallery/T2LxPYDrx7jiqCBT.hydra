@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+noise(2, 0.1).blend(osc(0.1,0.5,5)).luma(0.1,0.5).color( 0, 1, 0.3 ).colorama([0.005,0.33,0.66,1.0].fast(0.125)).out()

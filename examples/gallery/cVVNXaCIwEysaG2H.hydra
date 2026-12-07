@@ -1,0 +1,17 @@
+//PRIMO
+
+
+solid().add(o1,[20,0,0].smooth(5)).add(o2,[0,20,0].smooth(5)).add(o3,[0,0,20].smooth(5)).out(o0)
+
+noise(5,0.1).colorama( ({time}) => Math.sin(time/5) ).out(o1)
+
+voronoi().color(-1, Math.random()*2, 1).colorama().kaleid(33).saturate(3).pixelate(800,500).out(o2)
+
+s0.initCam()
+src(s0).color(-1, Math.random()*2, 1).colorama().out(o3)
+
+
+render(o0)
+
+
+

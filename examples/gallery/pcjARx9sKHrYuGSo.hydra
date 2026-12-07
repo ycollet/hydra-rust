@@ -1,0 +1,59 @@
+// ===== Cosmic Swirl (no audio, time-driven) =====
+// Paste into https://hydra.ojack.xyz and press Run
+
+// Global playback speed (try 0.6–1.2)
+speed = 1.0
+
+// Simple LFOs to fake "kick / pad / hat" motion
+lfoKick = () => (Math.sin(time * 0.55) * 0.5 + 0.5)          // slow surge
+lfoPad  = () => (Math.sin(time * 0.15 + 1.1) * 0.5 + 0.5)     // very slow drift
+lfoHat  = () => (Math.sin(time * 7.0) * 0.5 + 0.5)            // sparkly
+
+// 1) Swirly paint base (blue/purple brush feel)
+function swirlBase() {
+  return noise(3, 0.2)
+    .color(0.25, 0.45, 1.0)                                 // deep blue
+    .saturate(1.4)
+    .contrast(1.2)
+    .modulate(
+      osc(4, 0.05, () => 0.2 + lfoPad()*0.8)                // gentle GL swirl
+        .rotate(() => time*0.05 + lfoPad()*0.6),
+      0.8
+    )
+    .modulate(voronoi(8, 0.2, 0.6), 0.12)                   // brush streaks
+}
+
+// 2) Purple energy filaments
+function filaments() {
+  return osc(10, 0.05, 0.2)
+    .color(0.7, 0.3, 1.0)
+    .modulate(noise(2, 0.1), 0.6)
+    .brightness(() => 0.1 + lfoPad()*0.35)
+    .contrast(1.1)
+    .luma(0.4)
+}
+
+// 3) Starfield sparkles (denser when lfoHat is high)
+function stars() {
+  return noise(40, 0.02)
+    .thresh(() => 0.8 - lfoHat()*0.25)
+    .invert()
+    .brightness(0.15)
+}
+
+// 4) Feedback canvas + symmetry (yin/yang mirror)
+src(o0)
+  .scale(1.003)                                             // subtle zoom feedback
+  .rotate(() => 0.002 + lfoKick()*0.06)                     // “kick” twists
+  .colorama(() => 0.02 + lfoPad()*0.08)                     // hue drift
+  .blend(                                                   // paint new layer
+    swirlBase()
+      .mult( filaments().brightness(0.15 + lfoPad()*0.4), 0.8 )
+      .add( stars().mult(0.6) )
+  , 0.35)
+  .kaleid(2)                                                // clean bilateral mirror
+  .contrast(1.08)
+  .saturate(1.15)
+  .out(o0)
+
+render(o0)

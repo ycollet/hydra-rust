@@ -1,0 +1,19 @@
+
+
+//PXNAROSE - MAGIC TAPESTRY
+
+s1.initCam()
+
+osc(100,0.2,90).mult(shape(100,0.9,0.2)).rotate(180).repeat(8,8).modulate(noise(3,0.2)).mult(gradient(0.1)).kaleid(8).posterize().invert().pixelate(128).mask(shape(100,0.8)).repeat(8,8).modulate(noise(4,0.3))
+
+.out(o1)
+
+src(o1).diff(src(s1)).invert().modulateScrollX(voronoi(4,0.2,3)).modulateScrollY(voronoi(4,0.2,2)).mask(shape(4,1)).repeat(4,4).modulateScrollX(osc(10,0.2))
+
+.out(o2)
+
+src(o2).mask(shape(3,0.5)).sub(gradient()).rotate(170).repeat(10,10).modulate(noise(4,0.4).color(1)).diff(noise(4,1),solid(5).modulateScrollX(osc(10,0.4)))
+
+.out(o3)
+
+render(o3)

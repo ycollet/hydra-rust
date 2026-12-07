@@ -1,0 +1,34 @@
+// You, Sorted
+// by emptyflash (https://emtpyfla.sh)
+
+await import("https://livecode.emptyfla.sh/hydra/all.js")
+
+const map = (num, in_min, in_max, out_min, out_max) => {
+	return (num - in_min) * (out_max - out_min) / (in_max - in_min) + out_min;
+}
+
+let frame = 0;
+
+s0.initCam()
+
+let cameraFlipped = src(s0)
+	.scale(1, -1)
+
+src(o0)
+	.sort(0, () => frame++, () => Math.round(map(cc[3], 0, 1, -1, 1)), () => Math.round(map(cc[4], 0, 1, -1, 1)))
+	.layer(cameraFlipped.luma())
+	.out(o0)
+
+src(o0)
+	.diff(osc(1, 1, () => map(cc[6], 0, 1, 0, 3))
+		.modulate(cameraFlipped, () => map(cc[7], 0, 1, 0.5, 10))
+		.modulate(warp(2, .05), () => map(cc[7], 0, 1, .01, .2)))
+	.blend(src(o1)
+		.scale(() => map(cc[9], 0, 1, 2, 0.01))
+		.rotate(() => map(cc[10], 0, 1, -.05, Math.PI * 2)), () => -map(cc[8], 0, 1, 0, 1))
+	.modulateScale(o0, () => map(cc[5], 0, 1, 0, 1))
+	.modulateScale(o0, () => map(cc[5], 0, 1, 0, 10))
+	.mirroredRepeat(() => Math.round(map(cc[11], 0, 1, 1, 4)), () => Math.round(map(cc[11], 0, 1, 1, 4)))
+	.out(o1)
+
+render(o1)

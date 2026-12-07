@@ -1,0 +1,13 @@
+// Sand waves
+// Fran Piaggio
+osc(5, 0.1, 0.5)
+.modulate(
+  noise(10, 0.5)
+  .diff( 
+    osc(100, 0.02, 2.5) 
+  )
+  .kaleid(4)
+  .rotate(({time}) => Math.sin(time / 8) * Math.PI * 2)
+)
+.modulate(o0, 0.35)
+.out()

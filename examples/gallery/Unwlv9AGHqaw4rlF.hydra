@@ -1,0 +1,12 @@
+(async() => {
+    // aka argyle glen
+// por Celeste Betancur
+// https://github.com/essteban
+osc(40, 0.2, 1)
+	.modulateScale(osc(40, 0, 1)
+		.kaleid(15.084))
+	.repeat(2, 4)
+	.modulate(o0, 0.05)
+	.modulateKaleid(shape(44, 95))
+	.out(o0);
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,4 @@
+(async() => {
+    osc(10,0.1,0.5).repeat(5,5).kaleid(10).scrollX(0.5,0.1).scrollY(0.1,0.5).out()
+
+})().catch(err=>log(err.message,"log-error"))

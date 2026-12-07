@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ // v0ce 3h oqu3 cons0me
+// por dante
+
+osc(21,0,1)
+  .modulate(osc(21,0.15,0.15))
+  .modulateScale(osc(2))
+  .modulateKaleid(osc(41),0.01,1)
+.saturate (0.18)
+  .out()

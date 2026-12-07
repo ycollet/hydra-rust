@@ -1,0 +1,64 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+
+speed=2 // use it to speed up / slow down according to track mood change, especially before/on drop
+
+a.show()
+a.setBins(8) // remember that this would't work on Atom and if you use other number of the bin in sound function - like [7] - it most probably will crash. Check on your computer. If it doesn't work - chage bins in functions to usual [0]-[3]
+a.setCutoff(5.5)
+a.setSmooth(0.6)
+a.setScale(6) // change value to control how sensitive the visual is to beat. with lower value the visual will be triggered more often / easier. default is around 4-5
+
+osc()
+  //.modulateKaleid(osc(33)) // amazing soft lines when this one is off!! both for o0 and o2
+.kaleid(3)
+  .modulateScale(noise(0.6).scroll( 
+  () => -mouse.x / width,
+  () => -mouse.y / height))// mouse reaction is nice! remember to hide cursor (if possible on your Windows) if you like to work with it during performance
+.add(shape(3,0.5,()=>a.fft[5]*0.9+0.2).color(1,0,1).mask(voronoi()))
+//.add(gradient(0.5)) // wonderful colors! also nice when this one is off :) with on also good! more saturation!
+.kaleid(4)
+.blend(o0,0.9) // very nice!!
+//.luma(()=>a.fft[2]*2.3,()=>a.fft[7]*0.7)//when the guy sings on then off
+.luma(()=>a.fft[6]*2.3,()=>a.fft[7]*0.7)//off the figure follow more the wave girls singing and drums drops
+//.contrast(0.9).brightness(0.001).saturate(1.1)
+
+.modulateScrollX(osc(5),0.9,0) // amazing effect on buffer o0! and on o2 of course as well :)
+
+//more updates:
+.brightness(-.01)
+.contrast(1.05) // to make the patter a bit more prminent
+.brightness(()=>a.fft[7]*1) // you can use it sometimes on drops / just as slow soft blinks on some peaks in track. better not all the time
+
+//.saturate(1.1) // nice effect a bit more contrasty and more color standing out
+
+    //.modulateScale(o0, 0.1) // try if you like this effect :)
+
+
+//.diff(osc().kaleid())
+
+
+
+
+.out(o0)
+
+osc(13,-0.05,0)
+.kaleid(100)
+.out(o1)
+
+osc(13,-0.05,0)
+.kaleid(100)
+.out(o3)
+
+src(o0).modulateScale(o1,2,1)
+
+//.blend(o2,0.9)//melting off cool shapes
+//.kaleid()//one more kalleid :P
+//.modulateScale(o2,2,1)//noise glitch
+ .out(o2)
+
+render(o2)
+//hush()
+
+

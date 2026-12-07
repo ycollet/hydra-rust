@@ -1,0 +1,20 @@
+s1.initImage("https://farm6.staticflickr.com/5570/14167268210_24d65e612c_b.jpg")
+src(s1)
+.modulate(osc(()=>Math.sin(time/2)*0.1))
+	.luma()
+  .out(o0)
+
+src(o1)
+	.brightness(-0.0019)
+	.scrollX(()=>Math.tan(time)*0.08)
+	.scrollY(0.004)
+	.layer(o0)
+.out(o1)
+
+
+
+
+render(o1)
+
+
+

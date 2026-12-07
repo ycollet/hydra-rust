@@ -1,0 +1,20 @@
+// Initialize the Groovers Den logo
+// Replace with your logo URL
+s0.initImage("https://grooversden.com/logo.png");
+// Black Background
+solid(0, 0, 54.271)
+	.out(o0);
+// Solid black background
+// Output to layer 0
+// Rotating Logo
+src(s0)
+	.scale(() => Math.sin(time * 0.5) * 0.1 + 0.174)
+	.rotate(() => time * 0.3)
+	.out(o1);
+// Use the logo as the source
+// Subtle pulsing effect
+// Smooth rotation
+// Output to layer 1
+// Combine the Layers
+// Show the rotating logo on top of the black background
+render(o1);

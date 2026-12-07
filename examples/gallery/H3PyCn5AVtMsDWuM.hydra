@@ -1,0 +1,26 @@
+//AYAHUASCA
+//JAIME LOBATO
+//http://www.jaimelobato.com/
+
+n = 10; //change this value to reach the void
+a = () => shape(4, 0.4, 0.5).repeat(n, n);
+a()
+  .add(
+    a()
+      .scrollX(0.5 / n)
+      .scrollY(0.5 / n),
+    1
+  )
+  .colorama(() => 0.0001 * Math.sin(time * 0.01))
+  .modulateRotate(
+    osc(1, 0.5, 0).kaleid(50).scale(0.5),
+    15,
+    0
+  )
+  .mult(osc(50, -0.1, 8).kaleid(9))
+  .modulateScale(
+    osc(4, -0.5, 0).kaleid(() => (0.00001 * Math.sin(time * 0.1))).scale(1),
+    15,
+    0
+  )
+  .out();

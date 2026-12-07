@@ -1,0 +1,31 @@
+setFunction({
+  name: 'aaaa',
+  type: 'combineCoord',
+  inputs: [],
+  glsl:
+`	float t = _rgbToHsv(_c0.xyz).s*3.1416*2.;return _st+vec2(cos(t),sin(t))*0.1;`
+})
+setFunction({
+  name: 'recolor',
+  type: 'combineCoord',
+  inputs: [],
+  glsl:
+`	return vec2(_c0.x,0.5);`
+})
+setFunction({
+  name: 'oi',
+  type: 'color',
+  inputs: [  ],
+  glsl:
+`   vec3 c = _hsvToRgb(vec3(_c0.r,1.,1.));
+   return vec4(c, _c0.a);`
+})
+setFunction({ name: 'noi', type: 'src',
+  inputs: [{ type: 'float', name: 'scale', default: 10, },
+            {type: 'float', name: 'offset', default: 0.1,} ],
+  glsl:`return vec4(vec3(_noise(vec3(_st*scale, offset*time)))*0.5+0.5, 1.0);`})
+osc(30,0.1,2).aaaa(noi(3).oi()).out()
+noi(3).out(o1)
+noi(3).oi().out(o2)
+osc(6,0,2).recolor(noi(3)).out(o3)
+render()

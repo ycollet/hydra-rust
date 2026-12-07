@@ -1,0 +1,19 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// lili
+a.show()
+
+
+celulas=voronoi(10,3,4).modulateRotate(noise(( )=>a.fft[0]/50),0.5).colorama(0.5).add(osc(3,0.5,2),2).modulate(shape(8,3,5),5)
+
+tejido=osc(6,0,0).color(1.14,0.6,0.6).rotate(0.92,0.3).pixelate(20,10).mult(osc(40,0.03).thresh(0.4).rotate(0,-0.02)).modulateRotate(osc(20,0).thresh(0.3,0.6),() => 0.1 + mouse.x * 0.002)
+
+manchas=noise(3,0.5).thresh(0.5,0.04).colorama(10.5,4,3)
+
+regeneracion=shape(4,0.5,0.5).repeat(10,10).mult(noise(10,1,20)).colorama(10.5,4,3)
+
+celulas.out()
+tejido.out()
+regeneracion.out()
+manchas.out()
+
+hush()

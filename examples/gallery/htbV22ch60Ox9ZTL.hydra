@@ -1,0 +1,31 @@
+
+let imgbg ='https://substackcdn.com/image/fetch/$s_!819e!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F56e523d8-c5cc-4d57-a691-7e56bd3fca65_635x357.jpeg'
+
+
+shape(3)
+  .diff(o1)
+  .modulate(o2)
+  .out(o0)
+
+noise(12).add(voronoi(200).blend(src(o3))).out(o1)
+noise(70,26).rotate().blend(src(o3)).out(o2)
+noise(2,3).color(0,1,0).out(o3)
+
+
+// ensayo sobre posiblidades con variables y objetos
+let a = 1
+let obj = {
+  "size": 0.5,
+  "vel": 1
+}
+
+//Paisaje oscilador / Tamaño menos de 1 y velocidad baja 
+// osc(obj.size, obj.vel) //uso el objeto obj para los parametros del oscilador.
+// .add(
+//   gradient()
+// )
+// .color(0,1,0.5)
+// .out(o3)
+
+
+render()

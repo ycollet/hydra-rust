@@ -1,0 +1,16 @@
+
+ 
+ //Ángel Jara
+
+solid([1,0.5,0].smooth(),[0,0.5,1].smooth(),[0,1,0.5].smooth())
+  .mask(shape(2,0.1))
+  .rotate(0.1,0.2)
+.repeat([1,2,3])
+  .kaleid(3)
+  .scale([0.2,0.5,1].smooth())
+.modulate(noise(),0.08)
+  .out(o1)
+src(o0).layer(o1)
+  .scrollX(0.001,0.001)
+  .out(o0)
+//hush()

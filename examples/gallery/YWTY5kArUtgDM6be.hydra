@@ -1,0 +1,3 @@
+//frisky_fd twitter
+ 
+shape(10).add(voronoi(5,3).colorama(200,50,60)).out()

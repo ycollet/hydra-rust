@@ -1,0 +1,37 @@
+s0.initImage("https://media.tenor.com/ntw19Tfi_PgAAAAM/spinning-cat-ethel-cat.gif")
+s1.initImage("https://plus.unsplash.com/premium_photo-1664299631876-f143dc691c4d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8ZnVubnl8ZW58MHx8MHx8fDA%3D")
+
+a.setCutoff(.3)
+a.setBins(8)
+
+src(s0)
+	//.rotate(10, () => a.fft[0] * .001 -.11)
+	.saturate(() => a.fft[1] * .1 + 0.2)
+	.color(() => a.fft[7] * .5 + 1,
+		() => a.fft[5] * .5 + 1,
+		() => a.fft[3] * .5 + 1
+	)
+	//.modulate(osc(() => a.fft[1] * .001))
+	.modulate(voronoi(() => a.fft[5] * 100, 1, 0))
+	.modulateScale(noise(.75, .1), () => a.fft[2] * 1 + 2, 1)
+	.blend(
+		src(s0)
+		.saturate(0)
+		.modulate(voronoi(0, 1, 0))
+		.modulateScale(noise(.75, .1), () => a.fft[2] * 1 + 2, 1),
+		.5)
+	.blend(src(o2), .1)
+	.out(o1)
+
+src(s1)
+	.rotate(() => a.fft[2] * 1 + 10, 1)
+	.modulate(noise(() => a.fft[5] * .5, 1))
+	.modulateScale(osc(1, .4, .25)
+		.kaleid(100)
+		.scale(.2), 15, 0)
+	.posterize(24, 6)
+	.out(o2)
+
+
+
+render(o1)

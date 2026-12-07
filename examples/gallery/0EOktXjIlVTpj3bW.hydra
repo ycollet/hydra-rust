@@ -1,0 +1,21 @@
+await loadScript("https://cdn.jsdelivr.net/gh/atfornes/Hydra-strudel-extension@latest/hydra-strudel.js")
+await initHydraStrudel()
+
+// Strudel logo
+s0.initImage("https://strudel.tidalcycles.org/icons/strudel_icon.png") 
+
+// Strudel mini-notation pattern
+myPattern = mini('0 10 [2 51]*4').slow(2)
+
+// play the pattern
+note(myPattern).play()
+
+
+// repeat the logo following the pattern
+src(s0).repeat(() => myPattern.value())
+  .out()
+
+// Stop sound:
+// Ctrl + .
+// or
+// shush()

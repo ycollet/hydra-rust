@@ -1,0 +1,14 @@
+(async() => {
+    //Pyramidal Growth
+//Elijah Melanson 
+//insta - @elmelanson
+
+voronoi(.5,.05,0)
+.repeat(12,24).color([0.5,.55,.5],[.55,.5,.2,.9,.3],[.255,.55,0,.155],[0.55,1])
+.diff(osc(1,1)).rotate(1).repeat(3,3)
+.diff(o0).repeat(.25,.25,)
+
+.out(o0)
+
+
+})().catch(err=>log(err.message,"log-error"))

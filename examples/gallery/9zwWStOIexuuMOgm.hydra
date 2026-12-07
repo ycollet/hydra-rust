@@ -1,0 +1,8 @@
+
+ 
+ // Ángel Jara
+solid(0.8,0.5,1)
+.mask(osc())
+ .modulate(osc(12,1)) 
+  .out()
+  

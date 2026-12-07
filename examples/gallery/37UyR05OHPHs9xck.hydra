@@ -1,0 +1,12 @@
+(async() => {// @naoto_hieda
+solid(0.2, 0.6, 0.90)
+	.layer(
+		osc(31.4, 0)
+			.thresh(0.7)
+			.luma()
+			.modulate(osc(4, 0.94).rotate(1), 0.05)
+			.color(10, 116, 0.281)
+	)
+	.layer(osc(31.4, 0).thresh(0.578).luma().modulate(osc(4, 1).rotate(0.074), 0.069))
+	.out()
+})()

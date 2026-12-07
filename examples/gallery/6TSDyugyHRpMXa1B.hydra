@@ -1,0 +1,6 @@
+
+noise(0.7).scale(0.3).rotate(13,0.3)
+.colorama(13).add(gradient(1,1,1)).diff(voronoi(0,3,0))
+.out()
+
+

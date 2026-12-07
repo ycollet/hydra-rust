@@ -1,0 +1,1 @@
+solid(1,0.3,0.3).blend(o0,0.7).diff(noise(4,1)).modulateScale(osc(40).rotate(1,0.4).kaleid(2).modulate(noise(2,0.1),0.4),0.3).hue(0.09).scale(0.9).saturate(1.2).mult(shape(9).repeat(9,9).invert().modulate(o0).scrollX(0.01,0.1).pixelate(100,100)).out()

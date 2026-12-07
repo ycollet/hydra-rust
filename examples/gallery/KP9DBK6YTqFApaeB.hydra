@@ -1,0 +1,6 @@
+osc(30, 0.1, 0)
+	.color(()=>Math.sin(time),1.3,2)
+	.kaleid(15)
+	.pixelate(50,20)
+	.modulate(o0, () => 0.085)
+	.out(o0);

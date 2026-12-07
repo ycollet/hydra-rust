@@ -1,0 +1,40 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+p5 = new P5({
+	mode: 'WEBGL'
+})
+
+p5.hide();
+s0.init({
+	src: p5.canvas
+})
+
+p5.draw = () => {
+	p5.background(0);
+	p5.rotateX(time / -10);
+	p5.rotateY(time / -10);
+	p5.box(150);
+}
+
+var plane = function(p, q) {
+  return shape(4, "st.y+st.y", p)
+		.scale(1 / 2 + p)
+		.rotate(.1, .1)
+		.scale(q);
+}
+
+function frame(r, s, t, u, v) {
+	return osc(r, s, t)
+		.kaleid(u)
+		.rotate(Math.PI / u)
+		.scale("st.y")
+		.rotate(v, v);
+}
+
+plane(1 / 4, 1 / 2)
+	.diff(src(s0)
+		.mult(frame(30, 1 / 8, 300, 4, 1 / 10)))
+	.layer(solid(0, 0, 0, 1 / 2)
+		.sub(frame(30, 1 / 8, 300, 4, 1 / 10)
+			.thresh())
+		.invert())
+	.out()

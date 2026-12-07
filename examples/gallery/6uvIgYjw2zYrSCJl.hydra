@@ -1,0 +1,2 @@
+//@htud127
+shape(2,0,1).scale(1/4).repeat(0,10).rotate(1.57).scrollX(()=>(time/10)).layer(osc(60,1/8,300).luma()).layer(osc(30,1/8,240).r()).mult(src(o0).rotate(1.57),.9).contrast(1.1).brightness(.1).diff(gradient(1)).thresh().colorama().luma().add(src(o0).scale([.9,.99].smooth()).scroll([-1,1].smooth().fast(1/2),[-1,1].smooth().fast(1/4)),1/2).sub(gradient(1).luma().colorama([0,3].smooth().fast(1/3))).out()

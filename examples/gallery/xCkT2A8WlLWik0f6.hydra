@@ -1,0 +1,2 @@
+voronoi(3).saturate( () => Math.sin(time) * 10 ).hue(() => Math.sin(time)).contrast( () => Math.sin(time) * 4 ).mult(osc(10,0,5)).scroll(() => -mouse.x / width,() => -mouse.y / height)
+ .out()

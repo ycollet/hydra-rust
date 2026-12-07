@@ -1,0 +1,17 @@
+osc(3,0.1,2)
+.kaleid(200)
+.out(o1)
+osc(4,-0.5,1)
+.kaleid(200).diff(o1)
+.diff(src(o1).modulateScale(o2))
+
+.modulate(noise(3,0.1).kaleid(1).rotate(4.7))
+.mult(noise(4,0.1).kaleid(1)).invert().contrast()
+.rotate(4.7)
+.out(o3)
+shape(200, 0.5)
+.diff(shape(200,0.48))
+  .modulate(noise(3,0).kaleid(4))
+  .modulateScale(noise(10,0.1).kaleid(2)).diff(o3)
+
+.out(o0)

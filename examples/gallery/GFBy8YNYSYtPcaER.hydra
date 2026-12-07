@@ -1,0 +1,26 @@
+// hydra holiday card by naoto 
+// inspired by https://editor.p5js.org/yedidia.or@gmail.com/sketches/Sbo8hBykb
+p5=new P5()
+p5.hide()
+s0.init({src:p5.canvas})
+
+// cover
+p5.background("aliceblue")
+p5.textSize(100)
+p5.textAlign(p5.CENTER,p5.CENTER)
+p5.fill("crimson")
+p5.strokeWeight(6)
+p5.text("happy holidays 💚",p5.width/2,p5.height/2)
+
+fl=()=>p5.map(mouse.x/window.innerWidth,0.2,0.8,1,0,true)
+
+// content
+osc(30,0.1,1).hue().modulate(noise(3)).out(o1)
+
+flip=()=>osc(Math.PI/2,0,Math.PI/2).r().color(fl,fl)
+            .mult(gradient().r().thresh(.1,.1)).scale(.7).color(25,10)
+shape(4,.7).layer(src(o1).mask(shape(4,.65))).layer(
+  solid(0,0,0).mask(shape(4,.7)).color(0,0,0,.3).modulate(flip(),.6)
+).layer(
+  src(s0).scale(.7).mask(shape(4,.7)).modulate(flip(),1)
+).out()

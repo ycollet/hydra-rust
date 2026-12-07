@@ -1,0 +1,10 @@
+voronoi(9,0.1)
+
+.diff(voronoi(8.95,0.1))
+.mult(shape(40,0.4))
+.modulateRepeat(o0)
+ .scrollX(0,[0.1,0,0,0.1,0]).scrollY(0,[0,0,0,0,0.1,0])
+.add(src(o0),[0.990,0.9,0.8,1.1,1])
+.scale(0.9)
+
+.out()

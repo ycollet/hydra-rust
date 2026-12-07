@@ -1,0 +1,11 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+shape(8)
+.scale(()=>Math.sin((time*200)*0.5)+1.2)
+.rotate(()=>time)
+.scrollX(()=>time/2)
+.scrollY(()=>time)
+.colorama()
+ .kaleid(6).out()

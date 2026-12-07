@@ -1,0 +1,12 @@
+(async() => {
+    // moire
+// by Olivia Jack
+// twitter: @_ojack_
+
+pattern = () => osc(200, 1000).kaleid(200).scale(1, 0.4)
+//
+pattern()
+  .scrollX(1.1, 1.01)
+  .mult(pattern())
+  .out()
+})().catch(err=>log(err.message,"log-error"))

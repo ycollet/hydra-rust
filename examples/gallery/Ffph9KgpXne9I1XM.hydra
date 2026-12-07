@@ -1,0 +1,195 @@
+a.setBins (6)
+a.settings[0].cutoff = 1
+a.settings[1].cutoff = 2
+a.settings[2].cutoff = 3
+a.settings[3].cutoff = 4
+a.settings[4].cutoff = 5
+a.settings[5].cutoff = 6
+
+//////////
+// PART 6
+// CANVAS
+
+a.show()
+
+hush()
+a.setSmooth(0.2)
+
+noise(()=>a.fft[0]*6 ,0.5)
+.out()
+
+
+
+solid().out()
+
+s0.initScreen(0)
+
+// a.show()
+
+src(s0)
+.add(
+osc(40).kaleid(40)
+.modulate(noise(1))
+.colorama(()=>a.fft[1]*0.6))
+.modulate(src(o0),0.12)
+.mult(solid(),0.6)
+.out(o0)
+//
+render(o0)
+
+s0.initScreen(0)
+
+src(s0)
+.blend(src(o0)
+.add(voronoi(4,0.4,0.3))
+// .scale(1.02).scrollY(0.1,0.04))
+.scale(1.02,1.06).scrollY(-0.1,-0.03))
+// .scale(1.5)
+.modulateScale(src(o0))
+.scale(1.5)
+.modulateKaleid(src(o0),0.02)
+.saturate(2.8)
+// .add(voronoi(4,0.4,0.3))/
+//
+.mult(solid(),0.1)
+.out(o0)
+//
+
+hush()
+
+/////////////////
+//SCREEN
+//
+// s0.initScreen(2)
+src(s0)
+.blend(solid(),0.57) // Solid works as an opacity or color filter
+// .add(shape(4,0.8))
+// .add(shape(4,0.8).mult(noise(4).colorama()))
+// .blend(solid(0.4),0.3)
+// .mult(osc(([100,20].fast(0.15)),0.04))
+// .mult(osc(([4,3,21,1,2,3].fast(0.25)),0.04,0.05).rotate())
+// .thresh(([0.027,0.04,0.09,0.2].fast(1.75)))
+// .modulate(s0,0.15)
+// .modulate(s3,0.05) // Modulate another
+.modulate(noise(0.48,0.1),0.5)
+.diff(s0)
+// .blend(solid(),0.3) // Solid here is MASTER opacity or color filter
+.saturate(3)
+.modulate(src(o0),0.3)
+.out(o0)
+
+s0.clear()
+
+
+// SOURCES
+// SCREEN Pt 2
+
+
+// s0.initScreen(2)
+src(s0)
+.saturate(1.1) // COLOR FROM FEEDBACK USING SATURATION
+// .saturate([1,2,3,4,8,12,24].fast(0.25)) // COLOR FROM FEEDBACK USING SATURATION
+.saturate([100,20,30,40,80,12,24].fast(0.5)) // COLOR FROM FEEDBACK USING SATURATION
+// .scale([1.01,0.8,0.5])
+// .scale([1.03])
+.contrast(1.05)
+.scrollX([0.01,0.02,0.05, 0.08, 0.1]*(-1))
+.scrollY([0.01,0.02,0.05, 0.08, 0.07])
+// .modulate(s0)
+.diff(s0)
+  // .modulateKaleid(osc(1,0.05,3),1)
+// .modulateRotate(o0,[0.4,0.6,0.7,0.8]) //FEEDBACK MODULATES ROTATION
+.thresh([0.6,0.5,0.4,0.3])
+// .mult((osc(200)))
+.blend(solid(),0.25) // Solid here is MASTER opacity or color filter
+.out(o3)
+render(o3)
+//
+//
+//
+
+// SOURCES video//
+// // ATOM
+//
+// vid = document.createElement('video')
+// vid.autoplay = true
+// vid.loop = true
+// //
+// vid.src = '/Volumes/DATA/e_e/IMAGEN/webm/webm ee/5.webm'
+// //
+//
+// solid().out(o3)
+//
+// render()
+
+//////////
+
+////////////////
+// SOURCES video WEB
+
+vid = document.createElement('video');
+vid.crossOrigin = 'anonymous';
+vid.autoplay = true;
+vid.loop = true;
+//e_e
+vid.src ='https://media1.giphy.com/media/Job7T5RGlR5JcpZPUu/giphy.mp4'
+//_ojack
+// vid.src = 'https://media.giphy.com/media/Wq9ZmvjFkdRiFnGasb/giphy.mp4'
+
+// s1.clear()
+
+s1.init({src: vid});
+src(s1)
+
+//EXAMPLE
+s1.init({src: vid})
+src(s1)
+// .diff(
+  // shape(
+    // (4),4.2).scale(0.18)
+    // .diff((osc(9)))
+    // .diff(shape(
+      // (4),4.2).scale([0.1,0.13,0.5]))
+  // )
+// .add(gradient(2))
+// .modulate(o1)
+// .mult(o1)
+// .diff(o1)
+.out(o0)
+
+
+
+////////////////
+// SOURCES video WEB
+
+s1.initCam()
+src(s1)
+.blend(src(s1).scale(1.2).scrollY(0.1,0.04))
+.blend(src(o0).scale(1.5).scrollY(-0.1,0.04).modulateScale(noise(1)))
+// .thresh()
+// .pixelate(64,64)
+.posterize(12,2)
+.out(o0)
+
+
+////////////////
+// SOURCES P5
+
+p1 = new P5() // {width: window.innerWidth, height:window.innerHeight, mode: 'P2D'}
+
+p1.noStroke()
+p1.fill(255, 0, 100)
+p1.draw = () => {
+  p1.stroke(255);
+  p1.clear();
+  p1.rect(p1.mouseX, p1.mouseY, 300, 300);
+}
+
+p1.hide()
+
+
+// s0.init({src: p1.canvas});
+src(s0)
+.modulate(noise(4))
+.out(o0)
+//

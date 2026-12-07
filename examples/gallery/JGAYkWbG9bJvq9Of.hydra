@@ -1,0 +1,7 @@
+osc(10,-0.25,3500).color(0,-3000,1).saturate(2).kaleid(50)
+  .mask(noise(2355,2).modulateScale(noise(0.25,0.-200)))
+  .modulateScale(osc(6,-0.5,2).kaleid(25))
+  .mult(osc(3,-0.25,2).kaleid(50))
+  .scale(0.5,0.5,0.75)
+  .out(o0)
+    

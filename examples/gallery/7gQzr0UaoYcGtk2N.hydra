@@ -1,0 +1,21 @@
+osc(3, 2, 2)
+  .modulate(voronoi(3, 0.5, 0), 2)
+  .modulate(voronoi(6, 1, 0), 0.5)
+  .modulate(voronoi(18, 2, 0), 0.15)
+  .diff(
+    shape(2)
+      .repeat(1, 2)
+      .color(1, 0.5, 0)
+      .modulate(noise(1, 0.5), 0.5)
+  )
+  .layer(
+    noise(3, 2)
+      .kaleid(2)
+      .pixelate(13, 130)
+      .luma(0.2)
+      .colorama(2.2)
+      .hue(0.5)
+      .saturate(1.5)
+  )
+  .contrast(1.02)
+  .out();

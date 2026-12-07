@@ -1,0 +1,5 @@
+
+// default
+// by instagram: @sebastnlopz___
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/c/c5/Artemis_II_Launch_%28NHQ202604010307%2C_vertical_crop%29.jpg")
+osc(2,0.21).rotate(1,0.25).modulate(noise(10,0.1),0.2).modulate(s0,1).modulate(noise(200,1),0.0052).out(o0)

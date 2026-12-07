@@ -1,0 +1,14 @@
+//SINYAL KEJUT 2 SISI
+//BY ALI AZCA
+
+a.show()
+a.setBins(6)
+a.setCutoff(3)
+a.setSmooth(0.123)
+
+osc(0.5, 1, () => (a.fft[0]*2)).rotate(45,() => (a.fft[3]*2))
+  .blend(shape(4,0.75).scale(0.25).repeat(3))
+  .diff(osc(1,() => (a.fft[4]*2)).rotate(() => (a.fft[0]*3)).scrollX(0.5,() => (a.fft[0]*3)))
+  .scale(1.75,1,0.5)
+  .add(voronoi(75,() => (a.fft[1]*3),2).scale(0.25,0.5,1,() => (a.fft[0]*7)).repeat(3,4,() => (a.fft[5]*3),() => (a.fft[3]*2)))
+  .out()

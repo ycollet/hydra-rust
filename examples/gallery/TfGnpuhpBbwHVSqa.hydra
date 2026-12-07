@@ -1,0 +1,49 @@
+//instagram.com/dnlsmm.studio
+
+A = window.innerHeight/window.innerWidth
+C =.083
+D = -C
+solid(1,.8,.8)
+
+//pink
+.layer(shape(4,.85).rotate(()=>(time/50)).scale(1,A,1).thresh().luma().color(1,.7,.7).modulate(noise(5,.1)
+     .modulate(noise(2000),.05)
+      ))
+
+//triangle
+.add(shape(3,.5).diff(shape(3,.48)).repeat(6,3) .scrollX([C,D].ease('easeInOutQuart').fast(.5).offset(.5))
+.add(shape(3,.5).diff(shape(3,.48)).rotate(Math.PI).repeat(6,3).scrollX(.9165).scrollY([.54,.4985].ease('easeInOutCubic').fast(.5))
+    .scrollX([D,C].ease('easeInOutQuart').fast(.5).offset(.5))  
+    ).repeat(2,2))
+
+//noise
+.layer(noise(200).scale(1,A,1).luma(.85),.1)
+
+//blue
+  .layer(shape(300,.5,.2).scale(1,A,1).luma().color(1,1,.05).invert()
+         .scrollX([.25,.12,-.02,.07,.2,-.17].ease('sin').fast(.2))
+         .scrollY([.2,-.12,-.02,.17].ease('sin').fast(.2))
+         .modulate(noise(3,.05))
+           .modulate(noise(2000),.01))
+              
+.layer(src(o1)
+      .layer(src(o1).scale([.95,1.05].ease('easeInOutCubic').fast(.2)))    
+      )
+
+//yellow
+  .layer(shape(300,.35,.2).scale(1,A,1).luma().color(.05,.25,1).invert()
+         .scrollX([-.25,-.12,.02,-.07,-.2,.17].ease('sin').fast(.2))
+         .scrollY([-.2,.12,.02,-.17].ease('sin').fast(.2))
+         .modulate(noise(3,.05))
+           .modulate(noise(2000),.04))
+       
+.out()
+
+//crown
+shape(2,.001).luma(.8).thresh().invert().modulate(noise(10,.2),.01)
+      .layer(shape(2,.001).luma(.8).thresh().invert().scrollY(.025).modulate(noise(9,.1),.025))
+       .layer(shape(2,.001).luma(.8).thresh().invert().scrollY(-.025).modulate(noise(7,.3),.025))
+       .rotate(Math.PI/2)
+       .kaleid(10).scale(.75,A,1).color(0,0,0)
+      .out(o1)
+//hush()

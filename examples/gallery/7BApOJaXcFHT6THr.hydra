@@ -1,0 +1,39 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+speed = 0.5
+
+voronoi().
+modulate(
+  voronoi().
+  scale(1.1)
+).
+modulate(
+  voronoi().
+  scale(1.3)
+).
+modulate(
+  voronoi().
+  scale(1.7)
+).
+modulate(
+  voronoi().
+  scale(2.3)
+).
+modulate(
+  voronoi().
+  scale(3.1)
+).
+modulate(
+  voronoi().
+  scale(3.7)
+).
+modulate(
+  noise(), 0.05
+).
+blend(
+  osc(1,1,Math.PI / 4)
+).
+rotate(()=> Math.sin(time * 0.1)).
+out()

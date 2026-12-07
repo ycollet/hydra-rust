@@ -1,0 +1,11 @@
+// Fran Piaggio
+// https://twitter.com/fipiaggio
+osc(20, 0.02, 1)
+.posterize(20,1)
+.modulate(voronoi(100, 0.5))
+.modulateKaleid(osc(2,0.05, 0),0.2)
+.blend(o0)
+.modulateScale(osc(4,0.05,0), 10)
+.rotate(0, 0.2).blend(o0)
+.mask(shape(2).scale(1.2).modulateScale(osc(1,-0.8,0), 4))
+.out()

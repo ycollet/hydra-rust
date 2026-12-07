@@ -1,0 +1,16 @@
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43177394/original_802f6f07b52d37c7ca78005c8894c779.png?1769896472?bc=0')
+
+src(s0)
+  .modulateScrollX(
+    src(s0).invert().luma(), 
+    // El relieve se desplaza horizontalmente en un ciclo suave
+    () => 0.02 * Math.sin(time * 0.15) 
+  )
+  .modulateScrollY(
+    src(s0).luma(), 
+    // Desplazamiento vertical desfasado para crear un movimiento circular/elíptico
+    () => 0.02 * Math.cos(time * 0.15) 
+  )
+  .saturate(0.8)
+  .contrast(1.1)
+  .out(o0)

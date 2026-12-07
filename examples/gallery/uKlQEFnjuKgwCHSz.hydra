@@ -1,0 +1,16 @@
+sides = 1                   
+window.onpointerdown = () => {     
+  sides = sides % 10 + 1           // on click increment to 10, then back to 1
+}
+
+s0.initCam()
+osc(.3, .05, 1.2)           
+  .color(.45, .05, .6)            // osc purples
+  .layer(
+    osc(.3, .1, .8)         
+      .color(.05, .55, .25)       // osc greens
+      .mask(src(s0).saturate(0).contrast(3))  //use the camera as a mask to blend layers
+  )
+  .kaleid(() => sides)            // read the tap count every frame
+  .modulateScale(noise(.15))
+  .out()

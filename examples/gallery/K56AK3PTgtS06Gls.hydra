@@ -1,0 +1,4 @@
+
+//crushed cam by hendos43
+s0.initCam();
+src(s0).modulateRotate((osc(() => Math.sin(time % 5), -0.011, 0.255)).scale(3).diff(osc(12, 0.08).rotate(() => time/Math.PI / 0.03)).modulate(noise(3.5, 0.801).modulateScale(osc(25.291).rotate(() => Math.sin(time / 8))), 0.115).color(1, 0.606, 0.472).contrast(1.4).add(src(o0).modulatePixelate(o0, 0.039), 0.312).invert().brightness(0.1).contrast(0.254).modulateScale(osc(2), -0.144)).modulate(noise(4,1,1)).out();

@@ -1,0 +1,19 @@
+//o0
+shape(20,0.5,0)
+.out(o0)
+//o1
+osc(0.2,5,5).out(o1)
+//o2
+noise()
+  .modulate(o1, 0.5,7.5)
+.color(1,0.5,5)
+.saturate(5)
+.luma()
+  .out(o2)
+//o3
+voronoi(2,2,0.5)
+.add(o1)
+.add(o0)
+.out(o3)
+
+render(o2) // render the contents

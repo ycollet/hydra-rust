@@ -1,0 +1,13 @@
+a.setSmooth(0.559);
+a.show();
+voronoi(49.669, 0.336, 6.793)
+	.modulate(noise(12.656, 0.269)
+		.modulateScale(osc(5.149, 0.289, 0.367), 0.7))
+	.colorama(1.46)
+	.contrast(5.619)
+	.modulateScale(noise(11.94, 0.066), 0.18)
+	.modulate(osc(1.618, 0.062, 0.3), 0.093)
+	.scrollX(() => Math.sin(time * 0.723) * 0.012)
+	.scrollY(() => Math.cos(time * 0.525) * 0.07)
+	.modulateRotate(osc(6.961, 0.059, 0.162), 0.376)
+	.out();

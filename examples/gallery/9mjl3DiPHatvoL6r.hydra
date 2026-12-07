@@ -1,0 +1,4 @@
+
+s0.initVideo("https://media.giphy.com/media/GoE5zJLTZyCLkCS15F/giphy.mp4")
+osc(3,0.01,1).add(src(s0).scrollX(0.3,0.1)).diff(osc(9,0.3,4).scrollX(3,2))
+.out()

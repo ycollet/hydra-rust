@@ -1,0 +1,49 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Ángel Jara
+p = new P5()
+p.hide()
+
+s0.init({src:p.canvas})
+
+
+class MuestraCuadrados {
+  constructor(){
+  this.posX =p.random(p.width);
+  this.posY = p.random(p.height);
+  this.tamanoX = p.random(3,20);
+  this.tamanoY = p.random(2,p.height);
+     this.posaX =p.random(p.width);
+  this.posaY = p.random(p.height);
+  this.tamanoaX = p.random(3,p.width);
+  this.tamanoaY = p.random(2,20);
+  }
+  muestra=()=>{
+
+p.rect(this.posX,this.posY, this.tamanoX, this.tamanoY );
+    p.rect(this.posaX,this.posaY, this.tamanoaX, this.tamanoaY );
+
+  }
+}
+p.noStroke()
+
+let OtroCuad = [];
+for(let i = 0; i<30; i++){
+OtroCuad [i]= new MuestraCuadrados();
+  }
+p.draw= () =>{
+    p.background(255,0,255);
+p.fill(0,255,255);
+
+  for(let i = 0; i<30; i++){
+OtroCuad[i].muestra();
+  }
+
+}
+p.hide()
+src(s0)
+.modulate(noise(),[0.051,0.1,0.02,0.1,0.01].smooth())
+.kaleid([2,4,5,6,7].smooth())
+.scrollY(0.1,0.1)
+.out()
+
+//hush()

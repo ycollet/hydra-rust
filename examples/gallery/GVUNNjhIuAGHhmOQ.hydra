@@ -1,0 +1,18 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+src(o1)
+	.mult(shape(12000000,.7))
+	.modulateScale(osc(1).modulate(o1,.08),.4)
+	.color(564)
+	.out()
+osc(60,-.1,.8).hue(.8)
+	
+	.modulate(noise(5).modulate(o0))
+	.scale(0.90)
+	.saturate(0.5)
+	
+	.modulateRotate(noise(3),.05)
+	.blend(o0, ()=>a.fft[0])
+	.out(o1)
+

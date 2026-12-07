@@ -1,0 +1,11 @@
+//Edits by me
+//twitter @literalmeaning1
+
+// by Olivia Jack
+// https://ojack.github.io
+
+osc(1.7,1.66, 1000.4)
+	.rotate(100, 0.679)
+	.mult(osc(1, 0.11).modulate(osc(1).rotate(0, -0.1), 1))
+	.color(0.666,1.91,1006)
+  .out(o1)

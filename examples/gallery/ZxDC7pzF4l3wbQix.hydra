@@ -1,0 +1,86 @@
+// Paste this whole patch into Hydra
+
+// clear buffers (helps avoid accidental feedback)
+solid(0,0,0,0).out(o0)
+solid(0,0,0,0).out(o1)
+solid(0,0,0,0).out(o2)
+solid(0,0,0,0).out(o3)
+
+// --- load hydra-text ---
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-text.js")
+
+hydraText.font = "serif"
+hydraText.lineWidth = "2%"
+
+speed = 1.35
+str = " David x VIP "
+
+// --- BASE VISUAL (more motion) -> o0 ---
+shape(99,.15,.5).color(0,1,2)
+  // overall drift + gentle rotation
+  .scrollX(() => Math.sin(time/6) * 0.03)
+  .scrollY(() => Math.cos(time/7) * 0.03)
+  .rotate(() => Math.sin(time/10) * 0.08)
+
+  // original phoenix layers, slightly more animated
+  .diff(
+    shape(240,.5,0)
+      .scrollX(.07)
+      .rotate(() => time/8)
+      .color(1,0,.75)
+  )
+  .diff(
+    shape(99,.4,.002)
+      .scrollX(.12)
+      .rotate(() => time/16)
+      .color(1,0,.75)
+  )
+  .diff(
+    shape(99,.3,.002)
+      .scrollX(.17)
+      .rotate(() => time/24)
+      .color(1,0,.75)
+  )
+  .diff(
+    shape(99,.2,.002)
+      .scrollX(.22)
+      .rotate(() => time/32)
+      .color(1,0,.75)
+  )
+  .diff(
+    shape(99,.1,.002)
+      .scrollX(.27)
+      .rotate(() => time/40)
+      .color(1,0,.75)
+  )
+
+  // add a little breathing + warble
+  .modulateScale(
+    shape(240,.5,0).scrollX(.06).rotate(() => time/9),
+    () => (Math.sin(time/2.6) * 0.25) + 0.25
+  )
+  .modulate(
+    noise(3, 0.15),
+    0.15
+  )
+  .scale(() => 1.55 + Math.sin(time/5)*0.06, () => 0.62 + Math.cos(time/6)*0.05, 1)
+  .out(o0)
+
+// --- FINAL (base + text with subtle motion) -> o1 ---
+src(o0)
+  .layer(
+    text(str)
+      .color(1,1,1)
+      .scrollX(() => Math.sin(time/3) * 0.01)
+      .scrollY(() => Math.cos(time/3.4) * 0.01)
+  )
+  .layer(
+    strokeText(str)
+      .scrollX(() => Math.sin(time/3) * 0.01)
+      .scrollY(() => Math.cos(time/3.4) * 0.01)
+      .modulateScale(noise(2, 0.2), 0.08)
+  )
+  .out(o1)
+
+render(o1)
+

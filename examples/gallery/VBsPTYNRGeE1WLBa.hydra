@@ -1,0 +1,1 @@
+gradient(1).colorama().luma().posterize().modulatePixelate(osc(5).layer(shape(4,0,1).sub(voronoi(5,1,5).mask(noise(Math.PI))).shift([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth())).thresh()).out()

@@ -1,0 +1,24 @@
+// by Zach Krall
+// http://zachkrall.online/
+
+osc(10, 0.9, 300)
+.color(0.9, 0.7, 0.8)
+.diff(
+  osc(26, 0.022, 190)
+  .color(0.65, 0.65, 0.88)
+  .rotate(0.03)
+  .pixelate(55)
+  .kaleid()
+)
+.scrollX(10)
+.colorama()
+.luma()
+.repeatX(4)
+.repeatY(4)
+.modulate(
+  osc(1, -0.9, 300)
+)
+.scale(2)
+.out()
+
+//sape locos

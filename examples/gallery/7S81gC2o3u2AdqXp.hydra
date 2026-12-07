@@ -1,0 +1,12 @@
+(async() => {
+    // by Olivia Jack
+// @_ojack_
+
+osc(7.1, 5, 0.88)
+	.kaleid(71588)
+	.color(0.8,-0.1,5)
+	.rotate(10, 0.1)
+	.modulate(o0, () => mouse.x * 0.0008)
+	.scale(1.01)
+  	.out(o0)
+})().catch(err=>log(err.message,"log-error"))

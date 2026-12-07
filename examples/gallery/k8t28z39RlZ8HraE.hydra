@@ -1,0 +1,29 @@
+s0.initCam()
+src(s0).color(-2, 1).out()
+
+a.show(); 
+a.setSmooth(0.4);
+
+osc(20, 0.1, 1) 
+  .color(1, 0, 0) 
+  .modulate(
+    noise(10, 0.5)
+      .thresh(0.4)
+      .modulate(osc(10, 0.8).rotate(1))
+      .mult(() => a.fft[1] * 2), // Reattivo ai medi
+    () => a.fft[0] * 0.8 // Modula intensità glitch con i bassi
+  )
+  .layer(
+    osc(40, 0.1, 1)
+      .color(0, 1, 1)
+      .invert()
+      .modulate(noise(5, 0.3).thresh(0.2), () => a.fft[2] * 0.3) // Reattività ai medi
+  )
+  .diff( // Effetto glitch di feedback e distorsione
+    src(o0)
+      .scale(() => 1 + a.fft[1] * 0.1) // Feedback reattivo
+      .rotate(() => a.fft[2] * 0.4) // Ruota in base ai medi
+      .modulate(noise(3, 0.1).thresh(0.5), () => a.fft[0] * 0.3) // Più distorsione
+  )
+  .out(o0);
+

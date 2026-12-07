@@ -1,0 +1,10 @@
+
+osc(100,0.1)
+.modulateKaleid(o0)
+.modulate(osc(25,0.25,3))
+.add(osc(500, 1, 90).color(0.2,0,1))
+.mult(shape(3,0.35))
+.mult(shape(3,0.35).rotate(-1.05))
+.scale(0.65,0.75).modulateRotate(o0)
+.modulate(noise(2).color(15))
+.out(o0)

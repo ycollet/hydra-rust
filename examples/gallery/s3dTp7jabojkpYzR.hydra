@@ -1,0 +1,25 @@
+
+/*anoche todo era rojo 
+las luces, la lámpara,
+su música incluso,
+mi corazón palpitar
+@luzefimero con @silencio.epi*/
+
+voronoi(6,2,2)
+.scale(1.7,[1,7].smooth().fast(.1))
+.contrast(6)
+.color(1,0,0)
+.modulate(o1)
+
+.mult(osc(5,-.2).mult(shape(4,.3,.45)))
+.posterize([4,6,10])
+.out()
+
+osc(40,-.1,1)
+.mult(osc(20,.1,1).modulate(o0))
+.posterize([8,10,16].fast(0.5).smooth(1))
+.modulate(o1)
+//.rotate(3,.1)
+.out(o1)
+
+render(o0)

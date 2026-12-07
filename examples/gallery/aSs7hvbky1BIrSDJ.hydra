@@ -1,0 +1,3 @@
+// by leticia lopes
+// https://ojack.github.io
+osc(0.613, 0.223, 0.8).color(0.419, 0.94, 1.334).rotate(1.067, 0.348).pixelate(17.861, 2.696).mult(osc(47.959, 0.048).thresh(0.776).rotate(0, -0.027)).modulateRotate(osc(24.554, 0.399).thresh(0.212, 0.746), () => 0.088 + mouse.x * 0.003).out(o0);

@@ -1,0 +1,13 @@
+
+//Feedback Cam 
+//Colab @_ojack_
+
+s0.initCam()
+src(o0)
+.diff(osc(2,0.1,0.9))
+.layer(src(s0)
+       .repeat(1,1)
+       .luma(0.5)
+       .blend(osc(5,-0.1,0.8),
+      0.1).scrollX(0.01,0.1))
+.out()

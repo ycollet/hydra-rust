@@ -1,0 +1,4 @@
+//@HirotoshiUchida
+//Bars visualize sound
+src(o1).mult(osc(3,0,300).luma().rotate(1.57).mult(gradient(1).color(1,0,0).brightness(()=>(a.fft[0])))).scale(()=>(a.fft[0]*1+1),1).scroll(.4,-.1875).add(src(o1).mult(osc(3,0,300).luma().rotate(1.57).mult(gradient(1).color(0,0,1).brightness(()=>(a.fft[1])))).scale(()=>(a.fft[1]*1+1),1).scroll(.29,-.1875)).add(src(o1).mult(osc(3,0,300).luma().rotate(1.57).mult(gradient(1).color(1,1,0).brightness(()=>(a.fft[2])))).scale(()=>(a.fft[2]*1+1),1).scroll(.18,-.1875)).add(src(o1).mult(osc(4,0,300).luma().rotate(1.57).mult(gradient(1).color(0,1,0).brightness(()=>(a.fft[3])))).scale(()=>(a.fft[3]*1+1),1).scroll(.07,-.1875)).blend(src(o0).scale(1,-1).contrast(1.01)).blend(o0).out()
+shape(4).scale(2,1/6).out(o1)

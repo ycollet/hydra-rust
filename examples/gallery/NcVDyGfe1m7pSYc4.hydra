@@ -1,0 +1,14 @@
+
+ 
+s1.initImage("https://64.media.tumblr.com/aa5d0fed517824887907b4cf8c9d554d/954c5b720d2990ba-ab/s1280x1920/e23cd979f629103423a06f18063a6f3f79df7069.jpg")
+s0.initCam()
+bpm = 120
+
+
+
+src(s0).mask(shape(4).scale(1.5)).diff(osc([43,5,64].smooth(0.4))).luma(0.5,0.039).colorama([4,65,19].smooth(0.2))
+  
+.add(src(s1).luma(1,0.4).color(0,5,4)) 
+
+  .out()
+

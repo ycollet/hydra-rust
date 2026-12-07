@@ -1,0 +1,41 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+a.setBins(6) 
+a.setSmooth(0.95) // made higher to add more smoothness
+
+a.setCutoff(2.6) 
+
+a.show()
+s0.initVideo("https://media.giphy.com/media/3o7TPKTxCc3POpjcR2/giphy.mp4") 
+src(s0).out(o0)
+
+a.setScale(9)
+
+osc(50, 0.1, 2) // made 1st value less to make lines wider = the texture for modulation has a more natural look
+.color(0.8, 0.6, 1)
+.rotate(() => time * 0.02) 
+  .modulate(noise(3, 0.2), 0.3) 
+  .out(o1)
+
+
+osc(8, 0.05, 3) // lowered first value (frequency) - so that the pattern has bigger spots - that create beautiful pattern on resulting visual
+  .modulate(noise(2), 0.4) 
+  .color(0.4, 0.6, 1) 
+  .contrast(1.5)
+.out(o2)
+
+src(o0)
+.modulate(o1, () => a.fft[1] * 1.2) 
+
+  .diff(o2)
+.colorama(() => a.fft[1] * 0.6) 
+  .hue(() => time / 10)
+.contrast(() => 1.2 + a.fft[1] * 0.4) 
+
+.layer(src(o3).mask(shape(4,2).scale(0.5,.5).scrollX([0,0.25,0.5,0.75,1].fast(4.3),0)).scrollX(0.001)).modulate(o0,0.001) // feedback / slitscan effect
+
+
+  .out(o3)
+
+render(o3)
+
+a.hide() // to hide audio bins in the corner of the screen

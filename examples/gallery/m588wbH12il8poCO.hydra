@@ -1,0 +1,11 @@
+osc()
+  .thresh(0.6)
+  .kaleid(35)
+  .mult(gradient(1)
+      .kaleid(4)
+      .scale([1, -1]
+             .smooth(1))
+      .rotate(0, 9))
+  .modulate(noise(50, 1).kaleid(100), 0.02)
+  
+  .out()

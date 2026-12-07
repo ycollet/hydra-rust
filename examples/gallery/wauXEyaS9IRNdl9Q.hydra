@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//escribe el código para iniciar comparticiónde pantalla y combina funciones con s0 para distorsionar tu pantalla.
+////write the code to start screen sharing and combine functions with s0 to distort your screen.
+
+
+s0.initScreen() 
+src(s0).out()

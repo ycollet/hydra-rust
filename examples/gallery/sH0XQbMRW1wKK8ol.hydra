@@ -1,0 +1,17 @@
+(async() => {
+    // acid bus seat
+// by Will Humphreys
+// https://github.com/TheWispy
+osc(101)
+	.color(7.5, 0.1, 0.8)
+	.rotate(0.11, 0.7)
+	.modulate(osc(5).rotate(1.225).add(o0, 0.7))
+	.add(osc(78, 0.01, 1).color(2, 9.8, 1))
+	.out(o3)
+osc(50, 0.08, 0.7).color(1, 0.0, 0.0).diff(o0).modulate(o1, 0.05).out(o1)
+render(o7)
+osc(148.847)
+osc(79, 0.35, 0.1).color(1, 6.0, 5.0).diff(o0).modulate(o1, 0.04).out(o1)
+render(o7)
+render(o8)
+})().catch(err=>log(err.message,"log-error"))

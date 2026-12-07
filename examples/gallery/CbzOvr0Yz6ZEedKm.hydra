@@ -1,0 +1,19 @@
+//colorfull stars
+//J.Ka
+
+    //SEÑALES GENERADORAS
+//osc: Ocilador (frecuencia, velocidad, fase)
+//voronoi: movimiento de naturaleza (cantidad, velocidad, contraste)
+//noise: ruido (cantidad, velocidad)
+//gradient: gradiente de color (velocidad)
+//solid: color solido (r, g, b)-> 0 a 1
+//shape: forma geometrica(cantidad de lados, escala, difuminado)
+
+    //COMBINAR SEÑALES
+//.add(señal, intensidad de 0 a 1)
+//.mult(señal, intensidad de 0 a 1)
+//.diff(señal, intensidad de 0 a 1)
+//.blend(señal, intensidad de 0 a 1)
+
+shape(1000).blend(voronoi(40,1,100),0.5).add(noise(100,1000)) .add(gradient()) .add(noise(10,0.05)) .mult(noise(70,0.1),0.56)
+ .out()

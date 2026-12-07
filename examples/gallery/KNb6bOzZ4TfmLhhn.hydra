@@ -1,0 +1,8 @@
+osc(60,0)
+.solid(0,0,2)
+.rotate(Math.PI/2)
+.mult(osc(60,0)
+      //.mult(solid(1,0,0))
+      ,0.7)
+.out()
+

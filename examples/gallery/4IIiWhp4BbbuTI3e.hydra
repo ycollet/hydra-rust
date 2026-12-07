@@ -1,0 +1,13 @@
+s0.initScreen()
+
+src(s0).scale(1.4)
+.add(src(o2),.2)//.modulateScrollX(osc(2,.002))
+//.pixelate(2000,2000)
+  .add(src(o2),.23).mult(src(o2).scrollX(2),.4)
+.blend(o2).scrollX(2).modulateScale(src(o2).scrollX(3,.02),.02).saturate(.65).contrast(.86)
+.blend(o2,.7)
+  .blend(o2,.79)
+  .out(o2)
+
+
+render(o2)

@@ -1,0 +1,8 @@
+
+noise(2, 0.5).color(-4.0, 1.0, 1.0).colorama()
+.mult(noise(8, 1.0).color(1.0, 1.0, -4.0))
+.colorama()
+.kaleid()
+.sub(o0).scale(1.01)
+.rotate(0, 1.0)
+.out(o0)

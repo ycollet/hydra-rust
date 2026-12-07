@@ -1,0 +1,16 @@
+//ig: Lupx_the_cyberspace_plant 
+
+
+ s0.initCam(0)
+
+src(s0)
+.blend(shape(14,0.6).mult(
+osc(2,0.6,4))
+.modulate(voronoi(20,0.5),0.9))
+.modulateScale(gradient(90,0.4),[0.5,0.7,3,6,0.1].smooth())
+.modulateScale(o0)
+ .modulate(o0)
+
+
+
+.out()

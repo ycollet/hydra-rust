@@ -1,0 +1,15 @@
+// @nervousdata
+
+s0.initScreen(1);
+
+o = () => src(s0).scale(1.15)
+          .scrollX(0.15,0)
+          .add(shape(4,0.15,0).scale(1,2)
+          .scrollY(-0.09,0).invert(1)).thresh(0.8).scale(2).scrollY(0.2,0)
+gradient(0,0,0.5).rotate(() => Math.sin(time/4)*5).brightness(0.4).hue(0.5)
+.blend(o().scrollX(0.00275,0).color(0,0.4,0.7),0.5)
+.mask(src(o0).invert(1).contrast(1.1)
+  .modulateScale(osc(8,0.1,0).rotate(1),0.05),1)
+.add(src(o0).modulateScrollY(osc(3,0,0).pixelate(8,1).rotate(0.7),1),0.85)
+.mult(o().modulateRotate(osc(8,0.1,0).pixelate(6,1),-0.02),2)
+  .out(o0);

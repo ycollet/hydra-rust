@@ -1,0 +1,29 @@
+// Initialize webcam
+s0.initCam()
+
+// Extract motion / bright moving areas (your hand)
+src(s0)
+  .contrast(2)
+  .luma(0.4)
+  .thresh(0.5)
+  .pixelate(180, 180)   // turns image into points
+  .color(1,1,1)
+  .out(o1)
+
+// Base particle cloud
+noise(5, 0.05)
+  .thresh(0.65)
+  .pixelate(200,200)
+  .color(1,1,1)
+
+// Use hand motion to distort cloud
+  .modulate(o1, 0.3)
+
+// Feedback for particle trails
+  .blend(o0, 0.9)
+  .scale(1.01)
+  .rotate(0, 0.001)
+
+  .out(o0)
+
+render(o0)

@@ -1,0 +1,26 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//ee_5 . FUGITIVE GEOMETRY VHS . audioreactive shapes and gradients
+// e_e // @eerie_ear
+//
+// default
+osc(10,0.1,1.5).out(o0)
+// load canvas
+canvas = document.createElement("canvas")
+canvas.width = 200
+canvas.height = 200
+ctx = canvas.getContext("2d")
+ctx.fillStyle = "white"
+ctx.fillRect(100,50,100,100)
+s0.init({src:canvas})
+src(s0).modulate(osc().kaleid(999)).invert([1,1]).out(o1)
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/2/25/Hydra-Foto.jpg")
+osc(6).modulate(src(s0),1).out(o2)
+shape(100).scale(0.5).add(shape(100),[0,0.1,0.6,0.9,0]).add(shape(100),[0,0.4,0.2,0.5,0.9]).out(o3)
+render(0)
+// inverting blurry circle
+shape(100,0.01,1).invert(()=>Math.sin(time)*1).out(o0)
+
+
+
+
+

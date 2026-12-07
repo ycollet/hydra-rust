@@ -1,0 +1,21 @@
+// Holographic Trance
+// By Lilu Herlambang
+// IG : @a.v.suals
+
+speed = 0.2
+
+osc(6,0.2,10)
+.color(0.7,0.3,0.2)
+.brightness(0.5)
+.repeat(() => Math.sin(time)*10)
+.modulateRotate(o0)
+.scale(() => Math.sin(time)+1 *1.5)
+.modulate(noise(2,2))
+.rotate(1, .2)
+.modulate(osc(100,() =>a.fft[0],500))
+.modulate(noise(2,1))
+.blend(o0)
+.blend(o0)
+.out()
+
+a.show()

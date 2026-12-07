@@ -1,0 +1,15 @@
+/////OBLIGATORIO PROGRAMACiÓN INTERACTIVA AUDIOVISUAL
+/////MARTINA QUEIROLO 268119
+///////EJERCICIO 1, CÓDIGO 2
+osc(30, 0.05, 1)
+  .modulate(noise(7, 0.3).rotate(0.5), 0.2)
+  .mult(gradient(1).mask(shape(3.5, 0.8).invert().scale(() => Math.sin(time * 0.3) * 0.5 + 0.5)))
+  .scrollX( () => Math.sin(time * 0.2) * 0.1 )
+  .scrollY( () => Math.cos(time * 0.2) * 0.1 )
+  .color(
+    () => 0.1 + Math.abs(Math.sin(time * 0.4)) * 0.3, // grises oscuros
+    () => 0.1 + Math.abs(Math.cos(time * 0.4)) * 0.3,
+    () => Math.abs(Math.sin(time * 0.25)) > 0.97 ? 1 : 0 // toque azul intenso ocasional
+  )
+  .invert( () => Math.sin(time * 0.1) > 0 ? 0 : 1 )
+  .out()

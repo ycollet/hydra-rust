@@ -1,0 +1,2 @@
+//@h7t2u1d
+shape(2,0,1).repeatY(10).modulate(osc()).luma([0,0,0,1/2,1/2,1/2,1,1,1].smooth().fast(1/8)).thresh([0,1/2,1,0,1/2,1,0,1/2,1].smooth().fast(1/8)).modulate(gradient(1).colorama(3/2)).modulate(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth()).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time))).color([1,0,0].smooth(),[0,1,0].smooth(),[0,0,1].smooth()).out()

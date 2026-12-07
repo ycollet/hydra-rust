@@ -1,0 +1,8 @@
+speed = 0.4
+
+osc(30, 0)
+  .modulate(osc([7,23].ease('easeInOutCubic'), 0.0005).rotate(90))
+  .thresh(0.5, 0)
+  .rotate( () => time%360 )
+  .color(0.7, 0.3, 0.8)
+  .out()

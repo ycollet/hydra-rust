@@ -1,0 +1,20 @@
+osc(3)
+  .color(2, 1, 1)
+  .colorama(3)
+  .mult(osc(3).kaleid(3).kaleid(9))
+  .modulate(
+    shape(3, 0.1, 2)
+      .color(2, 1, 5)
+      .modulate(noise(3))
+  )
+  .add(
+    shape(
+      ({ time }) => Math.sin(time / 10) + 4,
+      0.01,
+      0.8
+    ).rotate(3, 0.1)
+  )
+  .rotate(-3, 0.2)
+  .kaleid(4)
+  .repeat(5, 5)
+  .out(o0);

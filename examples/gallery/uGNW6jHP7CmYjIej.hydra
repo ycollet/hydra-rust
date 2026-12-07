@@ -1,0 +1,27 @@
+//https://splifffingers.bandcamp.com/album/3-1-5-2-4-3-7-5-2-4
+
+//AUDIO CONTROLLED MACHINE OF EVIL
+
+fft = Array(4)
+//PRIMARY KALEIDOSCOPIC FEEDBACK FUCKULATOR
+src(o0)
+	.rotate(.003)
+	.scale(.9999)
+	.modulate(
+		osc(() => a.fft[0] / 300))
+	.diff(osc(15, -0.1, 0.5)
+		.kaleid(5)
+		.modulate(osc(()=>a.fft[0] * 5)))
+	.diff(src(o3), .1)
+	.out(o0)
+
+//THE INTERNET
+shape(2, 0.01, 0.1)
+	.rotate(() => a.fft[0])
+	.modulate(noise()
+		.add(gradient(), -.1), a.fft[0] * 5)
+	.blend(
+		voronoi(scale = 10, speed = 1, blending = .7), () => a.fft[0] * 10)
+	.diff(src(o3)
+		.scale(.995), .9)
+	.out(o3)

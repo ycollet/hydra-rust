@@ -1,0 +1,18 @@
+// Declare default variable value
+function func(t){
+  return osc(1,2,300).diff(gradient(1)).scale(t).invert(()=>myVar);
+}
+myVar=1
+
+// Define value on key press
+document.addEventListener('keydown', ()=>{
+	myVar=-1 ;
+});
+// Return to default value after key press
+document.addEventListener('keyup', ()=>{
+	myVar=1;
+});
+
+// Call variable inside of an arrow function
+// to update on each frame refresh
+	func(.1).out();

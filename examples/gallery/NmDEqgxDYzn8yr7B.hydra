@@ -1,0 +1,27 @@
+
+noise(10,.1)
+		.color(2.04, 0, 2.23)
+		.blend(o0).luma(.2)
+		.pixelate(15)
+		.scrollY(0, -.05)
+		.repeatY(1000)
+.out(o0)
+
+noise(100, 1)
+.colorama(2, 1, 1)
+.mult(o0)
+.kaleid(2)
+.add(o2)
+.out(o1)
+
+shape(3)
+.mask(o0)
+.invert()
+.colorama()
+.out(o2)
+
+
+
+
+
+render(o1)

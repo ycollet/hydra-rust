@@ -1,0 +1,18 @@
+(async() => {
+    // trippy visions
+//by Gandenda
+
+osc()
+  .rotate(1,1)
+  .kaleid()
+  .modulate((osc(10)))
+  .modulate(osc(10,0.3)
+  .rotate(1))
+  .color(-2,1,-1)
+  .repeat()
+  .kaleid()
+  .rotate(1,0.2)
+  .out(o0)
+
+
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,4 @@
+//Performance by Octocat
+//@HirotoshiUchida
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg")
+osc(15,1/8,300).luma().kaleid(99).diff(src(s0).invert().colorama([0,1].smooth()),1/2).scale(3/4).modulateScale(gradient().hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)),[0,1].smooth()).modulateRotate(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth()).colorama([0,1].smooth()),[0,1].reverse().smooth()).out()

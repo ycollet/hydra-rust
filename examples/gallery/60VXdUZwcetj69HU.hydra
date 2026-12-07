@@ -1,0 +1,8 @@
+
+
+basso = "https://upload.wikimedia.org/wikipedia/commons/c/c8/T%C3%AAte_Jazz_Bass_Victor_Bailey.jpg"
+basso1="https://upload.wikimedia.org/wikipedia/commons/8/8f/Fender_Jaco_Pastorius_Jazz_Bass_FL_3color_Sunburst_%287708542936%29.jpg"
+
+s0.initImage(basso)
+s1.initImage(basso1)
+src(s1).modulate(osc(3,0.8)).luma().out()

@@ -1,0 +1,5 @@
+
+
+osc(20, 1.0, 4.7).color(0, 3,01, 1).rotate(9,-0.08).modulateRotate(o1, 0.4).out(o1)
+osc(15).rotate(2, 0.8).modulateRotate(o0, () => (a.fft[0]*5)).out(o1)
+

@@ -1,0 +1,16 @@
+// Steven Yi - color shifts
+n = (d) => Math.floor(time / d)
+osc(3, 0).color(() => {
+  t = n(0.954)
+  t = (t | (t << 1)) % 10
+  return t / 5;
+}, 0.2, () => {
+  t = n(1.2)
+  t = (t ^ (t << 2)) % 17
+  return t / 7;
+})
+  .rotate(Math.PI/2)
+  .mult(osc(2, 0))
+  .mult(shape(200, 0, 0.9))
+  .add(src(o0).scale(1.01), 0.9)
+  .out()

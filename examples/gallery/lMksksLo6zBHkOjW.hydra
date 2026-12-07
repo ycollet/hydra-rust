@@ -1,0 +1,18 @@
+// Cellular & Blobular
+// by Mahalia H-R
+// IG: mm_hr_
+// Edits by kasey pocius
+//kaseypocius.ca
+
+speed = 0.3
+
+shape(20,0.2,0.3)
+.color(0.5,0.8,50)
+  .scale(() => Math.sin(time)+1*2)
+  .repeat(() => Math.sin(time)*10)
+  .modulateRotate(o0)
+  .scale(() => Math.sin(time)+1 *1.5)
+  .modulate(noise(2,2))
+  .rotate(1, .2)
+   .invert(2.4).diff(src(o0).rotate(0.1,0.1).modulatePixelate(o0,1,166).mult(noise(2,0.2).color(1,0,1)).diff(osc(12,1,2).kaleid(3,3))).mask(noise(6,1).diff(src(o0).scale(0.9,0.9).rotate(0.1,0.1))).mult(noise(4,1)).mask(noise(120,1).pixelate(1,1600).kaleid(5,5).luma())
+.out(o0)

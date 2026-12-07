@@ -1,0 +1,10 @@
+
+s0.initCam()
+src(s0).scale(1.8).thresh(0.2,0.1).mult(voronoi(50,0.5))
+  .out(o1)
+osc(5000,0).pixelate(200,300).diff(solid(0.5,0,0.5,0.5)).mult(voronoi(50,0.5))
+.kaleid(8)
+  .modulatePixelate(o2,9,9).add(src(o0),0.5).repeat()
+  .out(o0)
+osc(30).rotate(2).repeat().modulateRotate(src(o1),0.2).mask(src(o1),2).layer(noise(2,2))
+.out(o2)

@@ -1,0 +1,16 @@
+pb.setName('deme // cyberdelia')
+
+osc([1,10,50,5,10,1].smooth().fast(.9333),.000333,[1,.10])
+.modulate(noise([10,50,5,10].ease().fast(.9333).smooth()))
+.contrast(3.333)
+.blend(o0).blend(o0).blend(o0)
+.modulateHue(o0,[33,22,11,88,99].ease().fast(.0333))
+.brightness(.000333)
+.saturate(0.0333)
+.modulateRotate(o0,.0333)
+.blend(noise(10000,1),.2)
+  .out(o0)
+
+speed=.444
+
+setResolution(1280,720)

@@ -1,0 +1,8 @@
+s0.initCam();
+src(s0)
+	.repeat(3, 0.467)
+	.kaleid(4.898)
+	.scrollX(0.987, 0.1)
+	.color(0.575, 8.302, 1.279)
+	.colorama()
+	.out();

@@ -1,0 +1,22 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// CNDSD — Sand Spirals (Monochrome Edition)
+// Adapted by Álex + GPT-5
+
+osc(3, 0.01, 0.4)
+  .saturate(0)
+  .color(1, 1, 1)              // blanco puro
+  .contrast(2)
+  .modulateRepeat(osc(2), 1, 2, 4, 5)
+  .modulateKaleid(osc(12, 0.05, 0), 1)
+  .luma(0.2)
+  .rotate(4, 0.05)
+  .scale(1)
+  .blend(o0, 0.1)
+  .out(o0)
+
+src(o0)
+  .invert()
+  .contrast(1.4)
+  .out(o1)
+
+render(o1)

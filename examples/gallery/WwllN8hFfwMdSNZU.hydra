@@ -1,0 +1,8 @@
+// nervousdata
+
+o = () => osc(10,0.1,0.6).kaleid(200).posterize(12).scale(0.2)
+o().thresh(0.5).color([0.4,0.8].smooth(1),0,1).repeat(7,4).scrollX(() => Math.sin(time/2)*0.1,0)
+   .add(o().scale(1.25).repeat(7,4).saturate(0.2).modulateScrollY(osc(4,0.05,0),2))
+   .mult(o().repeat(7,4).scrollX(() => Math.sin(time/2)*0.1).hue(0.4).luma(0.2),1.5)
+.modulateScrollY(osc(12,0.1,0).modulateRotate(osc(40,0.1,0).posterize(2)))
+  .out()

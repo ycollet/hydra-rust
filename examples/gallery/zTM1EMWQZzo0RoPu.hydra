@@ -1,0 +1,36 @@
+// 90s Software Company Vibes
+// by Clara
+// twitter.com/clarabellum
+
+n = 100;
+func = () => osc(20,0.1, 1).modulate(osc(4,0.1))
+pix = () => shape(4,0.3).scale(1,1,3).repeat(n,n)
+
+solid().add(
+  pix()
+  .mult(func().color(1,0.5,0.5).pixelate(n,n))
+  .add(pix().mult(
+      func().color(0.5,0.5,1).pixelate(n,n)
+    ).scrollX(2/n/3)))
+.pixelate(n, n)
+.modulateScale(noise(1, 0.2))
+.rotate(Math.PI/2)
+.scale(1, 1, 5)
+.mult(
+  shape(99).scale(1, 2.5, 2).modulate(noise(30, 1), 0.1)
+)
+.add(noise(300, 2).thresh(0.5), 0.2)
+.add(
+	pix().mult(func().color(0,0.2,0).pixelate(n,n)).scrollX(1/n/3)
+)
+.add(
+  shape(2, 0.001).modulate(
+    osc([22,30].smooth(1), 0)
+  , 0.2)
+  .modulate(
+    osc(5, 0.4)
+  , 0.2)
+  .scale(1, [0.2, 1, 2, 1.5].smooth(), 1)
+  .scrollY([-0.1, -0.2].smooth(0.5))
+)
+.out()

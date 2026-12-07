@@ -1,0 +1,2 @@
+// dnlzqn
+osc(5,.5,()=>mouse.x/200).rotate(2,.9).repeat(20).kaleid().out()

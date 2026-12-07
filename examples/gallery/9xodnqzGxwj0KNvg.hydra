@@ -1,0 +1,17 @@
+if (width%2!=0){width=width+1}
+if (height%2!=0){width=width+1}
+setResolution(width,height)
+
+A=()=>height/width
+B=height/width
+pxl=32
+
+osc(23,.125).rotate(0,-1).kaleid(16).scale(1,A).pixelate(pxl/B,pxl)
+  .mult(shape(4,1,0).diff(shape(4,.9,0)).repeat(pxl/B,pxl))
+  .out(o1)
+
+
+osc(23,.125).rotate(0,1).kaleid().scale(1,A).thresh(.5,.25).pixelate(pxl/B,pxl)
+.diff(o1)
+  .out()
+

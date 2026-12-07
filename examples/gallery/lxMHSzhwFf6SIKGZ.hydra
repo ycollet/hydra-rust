@@ -1,0 +1,17 @@
+x = Math.random() * 100;
+osc(x, 0, 2)
+	.out();
+noise()
+	.pixelate(19.594, 30)
+	.out(o0);
+osc()
+	.color(0, 1, 3)
+	.out(o0);
+// cosmic radiation
+gradient(5)
+	.repeat(15, 50)
+	.kaleid([3, 5, 7, 9].fast(1.8))
+	.modulateScale(osc(2, -0.5, 5)
+		.kaleid(-50)
+		.scale(0.1), 1, 0)
+	.out(o0);

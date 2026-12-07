@@ -1,0 +1,3 @@
+//Bitrate
+//@HirotoshiUchida
+shape(360).scroll(()=>time,()=>time).scale(1/256).repeat(8,8).mult(osc(10,1).repeatX(100).rotate(1.57)).layer(src(o0).luma().colorama([0,1].smooth().fast(1/10))).scale([0,10].smooth().fast(1/100)).out()

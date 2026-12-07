@@ -1,0 +1,77 @@
+// ===== CAMPESINO QUE SE DISUELVE — MICRÓFONO =====
+
+// apaga el analizador de la versión anterior si seguía activo
+if (window.__ar) { try { window.__ar.stop() } catch (e) {} ; window.__ar = null }
+
+// ---------- micrófono ----------
+a.setBins(4)        // 0 graves · 1-2 medios · 3 agudos
+a.setSmooth(0.8)    // más alto = reacción más suave
+a.setCutoff(2)      // sube si reacciona al ruido de fondo
+a.setScale(6)       // baja si reacciona poco
+// a.show()         // descomenta para ver las barras y calibrar
+
+const lim = x => Math.min(1, Math.max(0, x))
+const G = () => lim(a.fft[0])                          // graves
+const M = () => lim((a.fft[1] + a.fft[2]) / 2)         // medios
+const H = () => lim(a.fft[3])                          // agudos
+const V = () => lim((a.fft[0] + a.fft[1] + a.fft[2] + a.fft[3]) / 4)  // volumen
+
+// golpe (bombo, palmada): se calcula una vez por frame
+let _t = -1, _prev = 0, _k = 0
+const K = () => {
+  if (time !== _t) { _t = time; const g = a.fft[0] || 0; _k = Math.max(_k * 0.85, g - _prev > 0.15 ? 1 : 0); _prev = g }
+  return _k
+}
+
+// ---------- video ----------
+s0.initVideo("https://github.com/Saralunarm1/Hydra/blob/main/sun")
+
+const t = () => (s0.src && s0.src.duration) ? s0.src.currentTime / s0.src.duration : 0
+const dTiempo = () => lim((t() - 0.6) / 0.4)
+
+// ---------- intensidad de la disolución ----------
+const UMBRAL_SONIDO = 0.15   // por debajo de esto el cuerpo queda intacto
+const FUERZA = 0.75          // cuánto se lo come el sonido
+const d = () => lim(lim((V() - UMBRAL_SONIDO) * 1.4) * FUERZA + dTiempo() * 0.15 + K() * 0.12)
+
+// ---------- forma de la erosión ----------
+const campo = () => noise(3.5, 0.2).add(noise(16, () => 0.3 + M() * 0.6), 0.3)
+const umbral = () => -0.1 + d() * 1.2
+const cuerpo = () => campo().thresh(umbral, 0.02)
+const borde = () => campo().thresh(umbral, 0.02)
+  .diff(campo().thresh(() => umbral() + 0.08, 0.02))
+
+// polvo: sale del borde que se deshace
+src(s0)
+  .mask(borde())
+  .mult(noise(90, 0.6).thresh(() => 0.5 - H() * 0.25, 0.05))
+  .out(o2)
+
+// partículas: suben, se mecen y se apagan
+src(o3)
+  .scrollY(() => -0.003 - G() * 0.012)
+  .modulate(noise(3, 0.2), () => 0.004 + M() * 0.02)
+  .scale(() => 1.002 + K() * 0.008)
+  .color(0.965, 0.965, 0.975)
+  .add(src(o2), 1)
+  .out(o3)
+
+// fantasma sutil: los trozos que se van suben un poco
+src(s0)
+  .mask(cuerpo().invert())
+  .modulate(noise(2.5, 0.25), () => d() * 0.08)
+  .scrollY(() => -d() * 0.06)
+  .color(0.6, 0.62, 0.68)
+  .out(o1)
+
+// composición final
+src(s0)
+  .mask(cuerpo())
+  .modulate(noise(6, 0.4), () => d() * 0.025 + K() * 0.015)
+  .add(src(o1), () => d() * 0.3)
+  .add(src(s0).mask(borde()), () => 1.2 + H() * 2.5)
+  .add(src(o3), 0.85)
+  .scale(() => 1 + K() * 0.02)
+  .out(o0)
+
+render(o0)

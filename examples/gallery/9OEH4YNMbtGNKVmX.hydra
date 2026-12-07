@@ -1,0 +1,49 @@
+// ================== PLANTA (MIDI por Wi-Fi, control 20) ==================
+toque = window.toque || 0                     // 0 sin tocar – 1 tocando
+navigator.requestMIDIAccess().then(m => m.inputs.forEach(e => e.onmidimessage = (msg) => {
+  if (msg.data[1] == 20) toque = msg.data[2] / 127
+}))
+
+suave = 0; fase = 0
+update = () => {
+  suave += (toque - suave) * 0.05             // transición suave
+  fase += (1 + suave) * 0.016                 // tocando, todo va más rápido
+}
+p = (a, b) => () => a + (b - a) * suave       // p(sin tocar, tocando)
+
+// ================== FUENTES ==================
+s1.initVideo("https://64.media.tumblr.com/91d3359c71910e153a1df0114f50f5d1/65e143f864d0912c-b7/s720/c3e76ef00683d253bc4ed0327701cda70c3e308d.mov")
+s2.initImage("https://64.media.tumblr.com/8505a38316ae995650f31403ff6fd45a/52755b7adb3bd2b9-8b/s540x810/ca864632aad407ce6d574b4198cde894a50c8760.jpg")
+s3.initImage("https://64.media.tumblr.com/40092ba6dd4e2e304b4d01d43d57d677/8655bf3f51797cec-1d/s640x960/d159312d635444ff5f4da81d8161544a11840e06.jpg")
+
+// ================== FORMAS ==================
+flor = () => shape(5, 0.3, 0.5).color(1, 0.94, 0.9)            // pétalo crema
+  .blend(osc(10, p(0.1, 0.2), p(0, 1)).kaleid(5)                // venas
+    .color(0.85, 0.25, 0.45).mult(shape(5, 0.15, 0.4)), 0.5)    // magenta
+
+mover = (c) => c
+  .modulate(noise(2, 0.07), p(1, 0.25))       // deformación: fuerte sin tocar
+  .rotate(() => fase * 0.2)                   // giro
+  .scale(() => 1 + Math.sin(fase) * 0.06)     // respiración
+
+ondula = () => src(s2).scale(1, 0.4, 1)
+  .modulate(noise(2, p(0.09, 0.3)), p(0.2, 0.5))   // ondula más al tocar
+  .modulateScale(noise(3, 0.09), p(0.1, 0.3))
+  .saturate(p(2, 3))
+  .color(1, 0.94, 0.9)
+
+// ================== VISTAS ==================
+vistas = [
+  () => mover(flor().scrollX(() => time)).modulate(src(s1), p(5, 0.6)),        // 1 flor + video
+  () => mover(flor().scrollX(() => time)).modulateScale(src(s1), p(5, 0.6)),   // 2 flor que pulsa
+  () => mover(flor()).add(noise(60, 0.02).thresh(p(0.95, 0.9), 0)),            // 3 flor con estrellas
+  () => ondula(),                                                              // 4 imagen que ondula
+  () => src(s3).scale(1, 0.375, 1).kaleid(5)                                   // 5 caleidoscopio
+    .rotate(() => fase * 0.1)
+    .modulate(ondula(), p(0.05, 0.3))
+    .modulateScale(osc(5), p(0.6, 1.5))
+    .color(1, 0.94, 0.9),
+]
+ver = (n) => vistas[n - 1]().out(o0)
+
+ver(3)

@@ -1,0 +1,6 @@
+solid()
+    .layer(osc(2*Math.PI,0.,2).pixelate(16)
+  .modulate(shape(4,0.3,0.8).repeat(4,4)
+            .mask(noise(3).pixelate(4,4)) // oh yeah
+            .add(gradient(),-1),1))
+  .out(o0)

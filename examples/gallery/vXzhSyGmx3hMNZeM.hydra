@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Rodrigo Velasco
+// https://yecto.github.io/
+osc(35.418, 0.171, 0)
+	.color(3.036, 0.138, 2)
+	.mult(osc(11.002, 0.017, 0))
+	.repeat(2.357, 20)
+	.rotate(0.5)
+	.modulate(o1)
+	.scale(1.353, () => a.fft[0] * 0.371 + 0.932)
+	.diff(o1)
+	.out(o0);
+osc(22.409, 0.128, 0.833)
+	.color(1.015, 0.7, 0.023)
+	.mult(osc(40))
+	.modulateRotate(o0, 0.133)
+	.rotate(0.196)
+	.out(o1);

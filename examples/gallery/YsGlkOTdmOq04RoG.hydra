@@ -1,0 +1,3 @@
+n=8
+speed=1/n
+voronoi(20,1,[0,5].smooth()).modulatePixelate(shape([3,7].smooth(0.25).fast(n),[0,1].smooth(),[1,0].smooth()).scale(0.5)).mult(osc(10,0.5,300).kaleid([3,7].smooth(0.25)).diff(gradient(1)).diff(solid([0,0,0,0,1,1,1,1].smooth(),[0,0,1,1,0,0,1,1].smooth(),[0,1,0,1,0,1,0,1].smooth())).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).invert(1).contrast(2)).repeat(()=>Math.sin(time),()=>Math.cos(time)).modulateScrollY(osc(1).scroll(()=>Math.cos(time),()=>Math.sin(time)),()=>Math.tan(time)).repeat(()=>Math.cos(time)*2,()=>Math.sin(time)*2).modulateScrollY(osc(2).scroll(()=>Math.cos(time)/2,()=>Math.sin(time)/2),()=>Math.tan(time)/2).modulateScale(osc(3)).scale(1/4).out()

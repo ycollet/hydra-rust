@@ -1,0 +1,18 @@
+(async() => {
+    
+//lucas y su computadora
+// you can see it 2
+// https://lucasysucomputadora.github.io/lysuc-web
+
+src(o0)
+.layer(
+osc(600,0.0003,[0,1].smooth().fast(0.1))
+  .hue(0.9)
+  .diff(osc(1,0.1,2))
+  .rotate()
+  .pixelate(100,75).kaleid(3).mask(shape(3,0.25,0.001))
+  .luma()).scale(1.03)
+  .rotate(3)
+  .out()
+
+})().catch(err=>log(err.message,"log-error"))

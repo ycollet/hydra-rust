@@ -1,0 +1,10 @@
+// inspired by Olivia Jack
+// https://ojack.github.io
+osc(20, 0.05, 1)
+.rotate(5, -0.08)
+.diff(
+  osc(10,0.1).modulate(osc(10).sub(noise(2)).rotate(0, 0.2), 0.2)
+  )
+.color(0.4,0.31,1)
+  .out(o2);
+render(o2)

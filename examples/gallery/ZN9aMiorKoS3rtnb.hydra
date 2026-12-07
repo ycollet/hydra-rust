@@ -1,0 +1,10 @@
+
+// Sonnet 4.5 + Jérémie Lumbroso
+// lumbroso@seas.upenn.edu
+// Étude 2: Nascent Spiral
+
+osc(40, 0.1, 1)
+  .modulate(src(o0), 0.05)
+  .scale(1.005)
+  .rotate(0.01)
+  .out(o0)

@@ -1,0 +1,37 @@
+//hydra-pixels
+//read pixels from each hydra output
+//by RITCHSE
+
+await loadScript('https://hydra-extensions.glitch.me/hydra-pixels.js')
+
+osc(40,.09,1.5)
+	.diff(osc(20).luma())
+.out()
+
+oct = ()=> shape(8,.3).diff(shape(8,.28)).luma()
+src(o0)
+	.layer(
+  		oct()
+         	.color(1,0,0)
+         	.scale(()=>1+(pixel[0]/255))
+    )
+  	.layer(
+  		oct()
+         	.color(0,0,1)
+         	.scale(()=>1+(pixel[2]/255))
+    )
+	.layer(src(o0).scale(128).mask(shape(4,.03,0)))
+	.out(o1)
+
+render(o1)
+
+update = ()=> {
+  pixel = o0.read(innerWidth/2,innerHeight/2)
+}
+// you HAVE to use the update function 
+// and assign pixels to variables before using them above
+// if you don't, let's say you try osc().rotate(()=>o0.read()[0]),
+// you'll make a feedback loop between framebuffers n stuff
+
+
+

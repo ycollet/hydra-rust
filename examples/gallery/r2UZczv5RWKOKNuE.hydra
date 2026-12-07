@@ -1,0 +1,13 @@
+osc(6, 0.1, 0.8) // ondas suaves y brillantes
+  .color(0.3, 0.8, 1) // celeste vivo
+  .rotate(0.3, 0.05) // rotación constante
+  .pixelate(5, 20) // líneas verticales estilizadas
+  .modulate(
+    noise(3).brightness(0.1), // ruido líquido
+    () => Math.sin(time * 0.08) * 1.2 // respiración visual
+  )
+  .contrast(1.4)
+  .brightness(0.1)
+  .saturate(1.2)
+  .out()
+osc(10, 0.1, 1).out()

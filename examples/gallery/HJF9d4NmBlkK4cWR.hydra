@@ -1,0 +1,25 @@
+osc([200,50,100,30].fast(3))
+  .blend(noise(2),2)
+  .kaleid(2)
+  .out(o0)
+render(o0)
+
+osc(2,2,1)
+  .blend(noise(4),0.5)
+  .kaleid(osc(4,4))
+  .out(o1)
+render(o1)
+
+src(o1)
+  .blend(src(o0),0.2)
+  .kaleid(3)
+  .out(o2)
+render(o2)
+
+src(o2)
+  .blend(src(o1),10)
+  .thresh(0.01,0.01)
+  .out(o3)
+render(o3)
+
+

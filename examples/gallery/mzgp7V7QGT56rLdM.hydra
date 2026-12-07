@@ -1,0 +1,1 @@
+s0.initVideo("https://va.media.tumblr.com/tumblr_ssznp9f5vl1aytrdx_720.mp4");src(s0).scale(-0.120, 0.12, -0.15).repeat (8).repeatX(5).repeatY(5).color([0.9, -0.90, 21, -0.3].smooth(0.825), 0.9, 5).repeat(3, 15).rotate(2.592, -0.53).scale(0.120, 0.120, 0.15).mult(osc(-5, -4, -12)).rotate(() => 6 + Math.sin(time) * 0.1).modulate(src(s0), 25).out(o0);

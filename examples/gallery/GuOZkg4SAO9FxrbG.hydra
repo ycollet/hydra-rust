@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+voronoi(5,1,1)//esta funcion crea una mezcla de cuadrados a una velocidad minima
+  .pixelate(100,100).//esta funcion crea un pixel de 100x100, que cambia al voronoi 
+add(noise(10.10)//con el add hacemos que el noise se fucione con la otra funcion y este este arriba 
+    .color(0,1.0,1.0,7) ).//los colores son 0,1 de red, 0,1 de green y 0,7 de blue
+out()//punt final

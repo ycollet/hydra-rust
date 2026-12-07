@@ -1,0 +1,5 @@
+zzzzfckkkkki /
+
+osc(3337, 34, 3.7).color(3, 0, 3).rotate(9, -0.055).modulateRotate(o1, 0.5).out(o0)
+osc(3).rotate(2, 4.8).modulateRotate(o0, () => (a.fft[4]*33)).out(o3)
+

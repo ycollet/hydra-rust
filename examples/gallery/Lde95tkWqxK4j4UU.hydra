@@ -1,0 +1,17 @@
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-text.js")
+
+hydraText.font = "serif"
+hydraText.lineWidth = "2%"
+str = "yoakino"
+
+s0.initCam()
+
+// AGREGAMOS src(s0) AQUÍ PARA CONECTAR LA WEBCAM
+src(s0)
+.color(1.5,0.8,2.0)
+  .contrast(1.6)
+  .blend(src(o0).scale(1.01).colorama(.01), 0.9)
+  .layer(text(str))
+  .diff(strokeText(str).modulateScale(noise(2, 1), 0.3))
+.modulate(osc(1,0.3,0))
+  .out()

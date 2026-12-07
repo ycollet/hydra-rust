@@ -1,0 +1,4 @@
+voronoi(33,3,30).modulateScale(o2,30).color(10,10,10).out(o0)
+noise(15,1,3).thresh(0.1,0.2).diff(o3).out(o1)
+shape(30,0.3,1).invert(({time})=>Math.sin(time)).out(o2)
+gradient([0.3,1,3]).diff(o0).blend(o1).out(o3)

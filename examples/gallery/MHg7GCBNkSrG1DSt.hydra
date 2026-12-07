@@ -1,0 +1,9 @@
+//crazywizard.ca
+solid(0.57,0.57,0.59)
+.sub(shape(4,0.98,0)
+.modulate(voronoi(50,1).pixelate(20,4),()=>a.fft[2]/50).modulate(noise(2,0.5).pixelate(4,400),()=>a.fft[1]/60))
+.add(shape(4,0.88)
+.modulate(noise(),()=>a.fft[3]/30).pixelate(1000,15).modulate(voronoi(50,1).pixelate(15,1000),()=>a.fft[0]/100))
+.scale(0.9).out()
+
+

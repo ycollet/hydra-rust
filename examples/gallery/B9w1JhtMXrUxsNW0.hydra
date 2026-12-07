@@ -1,0 +1,28 @@
+
+ 
+
+
+var myImage = document.createElement("img");
+myImage.crossOrigin = "Anonymous";
+myImage.src =
+  "https://scontent-mia3-2.xx.fbcdn.net/v/t1.0-9/108811092_4648969105117035_4175917342844216114_n.jpg?_nc_cat=103&_nc_sid=730e14&_nc_ohc=XzGCunIrrpoAX-K3maN&_nc_ht=scontent-mia3-2.xx&oh=6bf1314d004b48761fc662b8a274a564&oe=5F383674";
+
+s0.init({ src: myImage, dynamic: false });
+
+src(s0)
+.scrollY(0,0.3)
+.scale([-1,1])
+.repeat([0,4])
+.invert()
+.saturate()
+.contrast()
+.add(src(s0)
+  .scrollY(0,0.1)
+.modulateKaleid(noise(2),3).invert(-1)
+.saturate()
+.contrast()
+  
+
+)
+.invert([0,1])
+  .out()

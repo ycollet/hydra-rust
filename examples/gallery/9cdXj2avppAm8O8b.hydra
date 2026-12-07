@@ -1,0 +1,5 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+voronoi(3,0.1,0.3).colorama(time/500).out(o0)
+speed = 3

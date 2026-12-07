@@ -1,0 +1,2 @@
+//@h1r010sh1
+shape(2).modulate(solid().add(osc(),[1,0,0,0].ease('easeInOutQuart')).add(osc().luma(),[0,1,0,0].ease('easeInOutQuart')).add(osc().colorama(),[0,0,1,0].ease('easeInOutQuart')).add(osc().thresh(),[0,0,0,1].ease('easeInOutQuart'))).modulateRepeat(solid([0,2].smooth().fast(1/2)),1,10).mask(shape(4).scale(window.innerHeight/200,1/4)).add(src(o0).scrollX(()=>(time/10)),9/10).out()

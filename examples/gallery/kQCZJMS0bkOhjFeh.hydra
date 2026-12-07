@@ -1,0 +1,11 @@
+//edits by me
+//twitter @literalmeaning1
+
+
+// by Olivia Jack
+
+osc(20, 0.2, 1.7).kaleid(3).mult(osc(20, 0.001, 0).rotate(1.58)).blend(o0, 0.94).modulateScale(osc(10, 0),-0.03).scale(0.8, () => (1.05 + 0.1 * Math.sin(0.05*time)))
+osc(20)
+  .color([1,0,0,1,0])
+  .colorama([0.005,0.33,0.66,1.0].fast(0.01))
+  .out(o1)

@@ -1,0 +1,12 @@
+//@nachoal2090
+
+osc(100,0.1,1.5)
+.diff(noise(2,0.5).color(1,0,0).luma(0.01))
+.diff(noise(5,0.3).color(0,1,0).luma(0.05))
+.diff(noise(8,0.1).color(0,0,1).luma(0.02))
+.saturate(1)
+.add(solid(1,0,0.7),0.6)
+.modulateScale(noise(2,0.01).modulate(voronoi(15,2).pixelate(60).thresh()),50)
+.modulate(osc(20,0.002).pixelate(6).brightness(-0.5).color(0,1),[2,-1,-2,1].smooth())
+.modulate(osc(15,0.04))
+.out()

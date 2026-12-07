@@ -1,0 +1,28 @@
+//Ángel Jara
+
+x = 0
+
+osc().diff(o1).out()
+
+update = () =>{
+x= Math.floor(Math.random()*1000);  
+  y = x % 120;
+  switch(y)
+  {
+    case 0:
+    osc(10).modulate(o0).out(o1)
+    break
+      
+      
+          case 20:
+    osc(10).modulate(osc(10).rotate(0.3,0.3)).modulate(o0).out(o1)
+    break
+    
+        case 40:
+    osc(15,0.3,3).modulate(o0).out(o1)
+    break
+    
+            case 80:
+    osc(25).modulate(o0).out(o1)
+    break
+  }}

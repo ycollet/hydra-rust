@@ -1,0 +1,15 @@
+s0.initCam()
+src(s0)
+.scrollX(()=>(a.fft[1]*0.4),0.2)
+.rotate(()=>(a.fft[1]*0.4))
+.colorama(0.4)
+.luma(0.2)
+.blend(o0,0.7)
+.modulate(o0,0.005)
+.out(o0)
+
+noise(2,()=>(a.fft[0]*0.2)).out(o1)
+src(o0).modulate(o1).out(o2)
+
+
+render(o2)

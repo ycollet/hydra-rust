@@ -1,0 +1,28 @@
+p5=new P5({mode:"WEBGL"})
+s0.init({src:p5.canvas})
+p5.hide()
+p5.normalMaterial()
+
+p5.draw=()=>{
+  p5.background("aliceblue")
+  p5.sphere(Math.sin(time)*20+300)
+}
+
+d=0.001
+solid(1,1,1).diff(
+  src(o0).modulate(
+    src(s0).hue(.2).brightness(-.5)
+  ,0.01))
+.mult(src(o0).scroll(0.00,d)
+.add(src(o0).scroll(0.00,-d))
+.add(src(o0).scroll(d,0.00))
+.add(src(o0).scroll(-d,0.00))
+.color(.5,.5,.5).add(src(o0))
+.color(1/3,1/3,1/3).contrast(2)
+,.7)
+.add(shape(4,0.1).repeat(30,30),()=>time<3?.5:0)
+.out()
+
+src(o0).mult(s0).blend(o3,0.9).out(o3)
+
+render(o3)

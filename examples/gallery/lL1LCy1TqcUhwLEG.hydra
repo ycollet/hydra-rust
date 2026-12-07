@@ -1,0 +1,7 @@
+
+ //By mórbido
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(8.10, 0.01, 0.8).color(8.04,2, 0.8).repeat(6).rotate(0.30, 0.1).pixelate(12, 20).modulate(noise(7.5), () => 1.5 * Math.sin(0.08 * time)).out(o0)
+
+

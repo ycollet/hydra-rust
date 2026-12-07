@@ -1,0 +1,14 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initCam()
+src(s0)
+  .saturate(3)
+.contrast(8)
+.kaleid(6)
+.rotate(10,.5)
+//.pixelate(90)
+.scrollX(.10,.001)
+.scrollY(.05,.06)
+.out(o0)

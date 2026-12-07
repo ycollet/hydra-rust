@@ -1,0 +1,10 @@
+s1.initImage("https://img.icons8.com/emoji/452/black-heart.png")
+s2.initCam()
+
+s0.initImage("https://media.gettyimages.com/videos/moving-holographic-ripples-great-design-for-any-purposes-iridescent-video-id1252320286?s=640x640")
+src(s0).modulate(osc(25).modulate(src(o0).mult(o0))).blend(solid(0.667,0.663,0.678)).rotate(0,0.00015).brightness(0.15).layer(o1).out(o0)
+
+src(s2).modulate(osc(5,0.5,2).modulateKaleid(o1,50)).modulate(voronoi(0.1,0.5,5)).mask(src(s1).thresh(0.05,0.01))
+  .color(0.937,0.784,0.867).saturate(2.5).brightness(0.25).add(src(s1)).out(o1)
+
+render(o0)

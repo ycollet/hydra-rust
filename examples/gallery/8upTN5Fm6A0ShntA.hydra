@@ -1,0 +1,25 @@
+// GROOVY
+// By Gsus
+// https://www.instagram.com/gsus.velez/
+ 
+a.show()
+a.hide()
+
+// SIGNAL 1
+noise(()=>a.fft[0]*10, ({time}) => Math.sin(time)/200)
+.mult(gradient(4))
+.brightness( 0.3 )
+.kaleid(5)
+.posterize(9,[0.4,0.2,0.9])
+.out(o0)
+
+// SIGNAL 2
+shape(10, 0.1, 1)
+.mask(o0)
+.colorama(({time}) => Math.sin(time/2))
+.out(o1)
+
+
+
+
+render(o1)

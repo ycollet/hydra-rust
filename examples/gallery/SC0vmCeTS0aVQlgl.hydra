@@ -1,0 +1,28 @@
+
+
+shape(4,.2,.1)
+.scale(5)
+// osc(8,0.5,0)
+// .rotate(()=>Math.sin(2*time)*1+0)
+// .modulatePixelate(osc(10,1).kaleid(5))
+// .modulateScrollY(noise(10,.2),.2)
+.mult(osc(80,0,0.4).thresh().pixelate(16,16)
+      .modulateKaleid(osc(20,0.1).kaleid()
+                     ))
+  .kaleid().scale(0.5)
+// .modulateScale(osc(01,0.5).pixelate(16,16).kaleid(50))//.scale(0.1)
+.out()
+
+
+shape(4,.3)
+.mult(osc(10,0,).thresh().pixelate(10)
+      .modulateKaleid(osc(10,).kaleid()
+                   ))
+  .kaleid()
+  .scale(0.8)
+.modulateScrollX(osc(8,.2).scale(.1).modulateKaleid(osc(10).kaleid().scale(5)))
+.modulate(o0)
+.rotate(1,2)
+.repeat(1)
+.modulateKaleid(osc(5).kaleid(5).scale(10))
+  .out()

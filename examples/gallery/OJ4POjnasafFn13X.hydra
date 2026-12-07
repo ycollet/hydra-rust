@@ -1,0 +1,8 @@
+noise(3)
+  .scale(0.5)
+  .modulate(osc(5))
+  .diff(osc(4).rotate(1.57))
+  .thresh(0.8)
+  .mult(osc(4, 0.1, 0.1).modulateRotate(osc(1, 0.1, 0), 0.2, 0.1))
+  .color(1, 1, 1)
+  .out();

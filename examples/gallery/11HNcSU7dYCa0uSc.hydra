@@ -1,0 +1,28 @@
+gradient(5).repeat(56,500).kaleid([3,5,7,9].fast(1))
+  .modulateScale(osc(4,-0.5,0).kaleid(50).scale(0.5),15,0)
+
+
+//voronoi(100,3,5)
+  //.scale(20,20)
+  //.modulateRotate(osc(12,0.5,0).kaleid(50).scale(50),15,0)
+  //.mult(osc(50,-0.1,8).kaleid(9))
+
+src(o0)
+  .modulateHue(src(o0).scale(5,3,1000))
+  .layer(osc(4,0.25,2).mask(shape(4,0.5,0.001)))
+
+
+
+
+
+  .out(o0)
+
+
+
+
+
+
+
+
+
+//addText("Lollo sei bellissimo")

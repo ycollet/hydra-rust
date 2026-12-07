@@ -1,0 +1,33 @@
+
+//enzzo callegari
+//remolino cosmic
+speed = 1.2
+solid()
+
+//sol
+.add(shape(60,[0.26,0.24].ease("easeInOutCubic"),0.2).modulate(o1,0.1).contrast(1).color(3,1,1).scale(1,0.8,1))
+
+
+//cerro 3d 2
+.diff(shape(30,0.3,0.21).colorama(8,4,3).scale(1,[2.2,2.1,2.1,2.22,1.4].ease("easeInOutCubic"),0.9).rotate(3.1).scrollY(-0.3)
+      .rotate( ({time}) => Math.sin(time) * 0.1,0.2 )
+      .modulate(o0).modulate(voronoi(2))
+     )
+
+//aviones
+.diff(shape(3).scale(0.8,0.1,0.8).rotate(2).scrollX(3,0.2).scrollY(0.1,0.2).modulate(noise(5).pixelate(10)))
+//.diff(shape(4).scale(1,0.4,0.3).scrollX(3,0.09).scrollY(0.34).modulate(noise(3).pixelate(10)))
+
+
+//estrellas
+.diff(shape(4,0.3,0.1).scale(2,2,1).scrollY(0.2).mask(shape(40).scale(0.1).repeat(25,15,15).modulate(noise())))
+.scrollX(() => mouse.y / 0.0002 )
+
+
+.out()
+
+voronoi(3,1,2)
+.modulateScale(osc(20,0.01,30))
+.out(o1)
+
+render(o0)

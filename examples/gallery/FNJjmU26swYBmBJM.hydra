@@ -1,0 +1,20 @@
+await loadScript("https://nodegl.glitch.me/function-list.js");
+setLoop(-1 / 4, 1 / 2, -1, 1 / 2, 1000);
+zebra(shape(genAry(100, 0.1, 10)
+		.smooth(), randAry(100, 0.01), funcAry(0, 1 / 2, 1, 1 / 100, 1 / 10, Math.tan, Math.cos)
+		.smooth()), 3, 2, Math.sin, 1 / 10)
+	.out();
+osc(1, 2, 300)
+	.diff(flash(1, 2, 1))
+	.scale(glslAxis("x"), glslAxis("y"))
+	.out(o1);
+noise()
+	.thresh()
+	.diff(pad(20, o2, 4, 0, 1, .99))
+	.out(o2);
+voronoi(20, 1, () => list(2, 1 / 2) * Math.PI * Math.E)
+	.diff(particle(o3, .99)
+		.diff(hsb(o3, [0, 1].ease(easeInOut(0)), [0, 1].ease(easeInOut(1)), [0, 1 / 4].ease(easeInOut(2)))
+			.diff(rgba(o3, [0, 1 / 2].ease(easeInOut(3)), [0, 1 / 4].ease(easeInOut(4)), [0, 1 / 8].ease(easeInOut(5)), [0, 1 / 16].ease(easeInOut(6))))))
+	.invert()
+	.out(o3);

@@ -1,0 +1,39 @@
+
+ osc(8, 0.15, 1.2)
+  .kaleid(12)
+  .rotate(({time}) => time * 0.1)
+  .modulate(
+    osc(3, 0.05, 0.8)
+      .rotate(({time}) => -time * 0.2),
+    0.6
+  )
+  .scale(
+    () => 1 + Math.sin(time * 0.7) * 0.15,
+    () => 1 + Math.cos(time * 0.9) * 0.15
+  )
+  .scrollX(() => Math.sin(time * 0.3) * 0.2)
+  .scrollY(() => Math.cos(time * 0.4) * 0.2)
+  .colorama(0.7)
+  .contrast(1.4)
+  .saturate(1.8)
+  .out()
+// Capa 4: ojos y caras psicodélicas
+noise(3)
+  .modulate(
+    osc(10, 0.2, 1)
+      .rotate(({time}) => Math.sin(time*0.3)*Math.PI/4), 
+    0.5
+  )
+  .thresh(0.5)            // genera formas más definidas, tipo contornos
+  .modulateScale(
+    osc(5, 0.1, 1),
+    0.6
+  )
+  .kaleid(6)               // simetría, ojo en todos lados
+  .scrollX(() => Math.sin(time*0.2)*0.3)
+  .scrollY(() => Math.cos(time*0.25)*0.3)
+  .colorama(1.0)           // colores psicodélicos
+  .blend(o2, 0.7)          // mezcla con la capa de fondo y efectos
+  .out(o3)                 // capa final que ves
+
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

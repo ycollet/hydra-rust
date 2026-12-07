@@ -1,0 +1,28 @@
+(async() => {
+    setFunction({
+  name: 'src2',
+  type: 'src',
+  inputs: [
+    {
+      type: 'sampler2D',
+      name: 'tex',
+      default: NaN,
+    }
+  ],
+  glsl:
+`   //  vec2 uv = gl_FragCoord.xy/vec2(1280., 720.);
+   vec4 c = texture2D(tex, fract(_st));
+   vec2 st = _st * 2. - 1.;
+   vec2 edge = step(abs(st.xy), vec2(1.));
+   return vec4(c.xyz, edge.x*edge.y);
+  `
+})
+
+scaledSrc = (_s, scale = 1) => src2(_s).scale(scale, () => (innerHeight/innerWidth) * _s.src.videoWidth/ _s.src.videoHeight)
+
+osc(2, 0.1, 0.8).layer(scaledSrc(s0, 0.6)).out()
+
+s0.initCam(1)
+
+
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,8 @@
+// by Rodrigo Velasco
+// https://yecto.github.io/
+
+osc(107, 0, 2).color(2, 1, 0).rotate(1, -0.08).modulateRotate(o1, 0.6).out(o0)
+osc(11,0.1,2).rotate(3, 0.8).modulateRotate(o2, () =>time() (a.fft[0]*2)).luma()
+
+
+  .out(o1)

@@ -1,0 +1,1 @@
+  voronoi(10, 0.1, 0.2).color(1.04,0, -1.1).colorama(0.5).rotate(0.5, 0.1).modulatePixelate(voronoi(2, 0.1, 0.5), 10).kaleid(4).kaleid(4).out(o0)

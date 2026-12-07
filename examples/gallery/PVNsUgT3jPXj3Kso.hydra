@@ -1,0 +1,10 @@
+s0.initVideo("https://media.tenor.com/kHcmsxlKHEAAAAPo/rock-one-eyebrow-raised-rock-staring.mp4")
+src(s0)
+.repeat(2,3)
+.saturate(6)
+.scrollX([-0.2,2].smooth())
+
+
+.out(o2)
+render(o2)
+

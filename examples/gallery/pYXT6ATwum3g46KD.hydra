@@ -1,0 +1,20 @@
+// Cellular & Blobular
+// by Mahalia H-R
+// IG: mm_hr_
+
+speed = .43
+
+osc(.94,0.2,0.3)
+.colorama(0.4,0.9,50)
+  .scale(() => Math.sin(time)+1*2)
+.contrast(2)
+  .repeat(() => Math.cos(time)*8)
+  .blend(shape(4,4).modulateRotate(osc(5,.04).colorama(.02,5,3).modulateKaleid(shape(4,.4))))
+.modulateHue(osc(2,.2).pixelate(32,32))
+  .scale(() => Math.sin(time)+1 *1.5)
+  .modulate(shape(4,2))
+  .modulateRotate(noise(4, .02).modulatePixelate(osc(.4,.04)))
+.mult(o0,-.005).brightness(.52)
+.mask(shape(4).scale(2).modulateScale(osc(3,3)).blend(o0),2).diff(src(o0,.5).modulateScale(osc(6,.3),2))
+  // .invert(2.4)
+.out(o0)

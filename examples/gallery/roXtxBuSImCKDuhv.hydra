@@ -1,0 +1,9 @@
+
+ //Ángel Jara
+osc(30,-0.1,1.5)
+.modulate(osc(7).rotate(0.5))
+.kaleid(5)
+.modulateScale(osc([30,150,250,120,60]))
+.rotate(()=>time)
+.kaleid(2)
+  .out()

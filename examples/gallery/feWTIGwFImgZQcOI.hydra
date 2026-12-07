@@ -1,0 +1,28 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+function synth(sr, sg, sb, sa, r, g, b, a, cr, cg, cb, hr, hg, hb, s1, b1) {
+	return solid(sr, sg, sb, sa)
+		.r(r)
+		.g(g)
+		.b(b)
+		.a(a)
+		.color(cr, cg, cb)
+		.hue(hr, hg, hb)
+		.saturate(s1)
+		.brightness(b1);
+}
+change = () => synth("sin(st.x)", "sin(st.y)", "cos(st.x)", "cos(st.y)", "tan(st.x)", "tan(st.y)", "asin(st.x)", "asin(st.y)", "acos(st.x)", "acos(st.y)", "atan(st.x)", "atan(st.y)", "atan(st.x,st.x)", "atan(st.x,st.y)", "atan(st.y,st.y)", "atan(st.y,st.x)")
+	.diff(osc(1, 2, 300)
+		.diff(gradient(1)))
+solid()
+	.add(change(), [1, 0, 0].smooth()
+		.fast(1 / 3))
+	.add(o1, [0, 1, 0].smooth()
+		.fast(1 / 3))
+	.add(src(o1)
+		.blend(o1, .9), [0, 0, 1].smooth()
+		.fast(1 / 3))
+	.out()
+change()
+	.scale(.1)
+	.invert()
+	.out(o1)

@@ -1,0 +1,14 @@
+
+//ig: @vfracto
+//tt: @printnaosome || @visualfracto
+//redemoinhos de ilusões
+
+src(o0).layer(src(o0).scale(1.05).diff(
+gradient(1).colorama(2)
+  .mask(shape(999, 0.05) .scrollX(()=>Math.sin(time)*0.2))
+       ))
+  .saturate(2)
+  .brightness(-0.25)
+  .hue(0.1)
+.rotate(0, 0.0007)
+  .out()

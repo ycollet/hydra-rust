@@ -1,0 +1,2 @@
+s0.initScreen()
+src(s0).saturate(4).layer(src(s0).mask(o0).repeatX(2,0.5)).modulateRepeat(s0,0.8,0.5).modulateScrollY(s0,0.5,0.5).out(o0);

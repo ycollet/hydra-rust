@@ -1,0 +1,12 @@
+//by Ritchse
+// you'll need this: https://github.com/ritchse/hydra-antlia/
+	
+osc(60,-.05).diff(grid(12,6,.2)).modulate(osc(40,.02).rotate())
+  	.diff(osc(50,-.02).modulate(src(o0).modulate(star(.95,5,white,.6).scroll(mouseX,mouseY),5),.08))
+	.applyColor2(darkgrey).blend(src(o0).scale(1.1),.2)
+	.layer(leftdiag(.05,red).layer(rightdiag(.05,red)).scroll(mouseX,mouseY).modulateRotate(o0,.4).opacity(.7))
+	.layer(star(.78,5,amber).scroll(mouseX,mouseY).add(src(o0).scale(1.5).modulateRotate(osc(2),.01),-.95).modulateScale(o0,-.15))
+	.layer(src(o0).modulate(osc(5),()=>Math.sin(time/2)*.3).mask(star(.79).scroll(mouseX,mouseY)).invert().colorama(.005))
+	.layer(star(.47,5,black).scroll(mouseX,mouseY).layer(star(.43,5,aqua).scroll(mouseX,mouseY)))
+	.modulateScale(circle(.2,white,.9).scroll(mouseX,mouseY),-.1)
+	.out()

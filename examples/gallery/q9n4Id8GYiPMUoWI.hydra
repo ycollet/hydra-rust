@@ -1,0 +1,18 @@
+// Galaxy Trip
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+s0.initVideo("https://i.imgur.com/b5ho0Qj.mp4")
+src(s0)
+	.mult(osc(10.1))
+	.rotate(0.5, 0, 2)
+	.blend(osc(0.118))
+	.diff(osc(0.5))
+	.out();
+shape(1,1)
+  .mult(voronoi(1000,4)
+  .blend(s0).luma())
+  .add(shape(8,0.125)
+       .rotate(1,1).mult(voronoi(1000,1).luma())
+       .rotate(1.5)).scrollX([0.1,-0.0625,0.005,0.00001],0)
+  .scrollY([0.1,-2.0625,0.005,0.00001],0.005)
+  .out()

@@ -1,0 +1,9 @@
+setResolution(100,100)
+osc([-24,16,19,11],.9991,.6)
+  a.setSmooth(0.99)
+osc(-18,1,.4).modulateScrollX(noise(.888),()=>a.fft[0]*12)
+  .blend(o0)
+ .blend(o0)
+//.add((shape([99,4,8,12,6],0,.91)))
+  .out(o0)
+  

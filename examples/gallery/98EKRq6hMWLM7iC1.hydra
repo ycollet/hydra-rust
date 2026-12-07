@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// rainbow MAMA
+// by lola
+// https:) kitkat.S.O.S.com.au
+
+osc(42938749844827).modulate(voronoi(9)).diff(voronoi(9).mult(gradient(-9).luma(67891234)))
+  .luma(0.125)
+  .add(shape(5499811)
+       .mult(voronoi(772777677).blend(o0).diff(gradient(78686)).modulate(voronoi())))
+  .scrollY(-0.1)
+  .scrollX(0.135)
+  .blend(o0)
+  .blend(o0)
+  .out()
+

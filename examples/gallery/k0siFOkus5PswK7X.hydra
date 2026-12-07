@@ -1,0 +1,16 @@
+// hice unas casitas (made some houses)
+// https://mnemofagia.hotglue.me/
+// ig: lupa_the_cyberspace_plant
+
+
+osc(2,0.4,1.2)
+  .mask(shape(4,0.5).scale(0.4).scrollX(0.2,0.1))
+  .modulate(o0,-0.2)
+   .modulateScale(osc(4,0.5))
+   .scrollY(()=>(time/3))
+.layer(o0,0.001)
+.rotate(0.001)
+
+
+
+.out()

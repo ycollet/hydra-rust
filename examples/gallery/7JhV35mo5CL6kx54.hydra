@@ -1,0 +1,12 @@
+array = [3, 4, 5, 6, 7];
+shuffle = [];
+
+while (array.length > 0) {
+  n = array.length;
+  k = Math.floor(Math.random() * n);
+
+  shuffle.push(array[k]);
+  array.splice(k, 1);
+}
+
+shape(shuffle,[0,1].smooth(),[0,1].reverse().smooth()).repeat().modulate(voronoi(5)).out()

@@ -1,0 +1,11 @@
+// carga taller.js, siempre primero
+await loadScript("https://cdn.jsdelivr.net/gh/" +
+  "saralunarm-cpu/HYDRA-STREAM@main/taller.js")
+
+// recibe a usuario1 en s1
+recibir(s1, "usuario1")
+
+// muéstralo y muévelo con un oscilador
+src(s1)
+  .modulate(osc(10, 0.1), 0.2)
+  .out()

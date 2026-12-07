@@ -1,0 +1,11 @@
+(async() => {
+    // Mantis Shrimp
+// @formalprocess
+
+s0.initCam();
+src(s0).colorama(1.255).modulateKaleid(osc(2.299)).scrollY(0.111).out(o1);
+src(s0).colorama(1.2).modulateKaleid(osc(6)).scrollY(-0.1).out(o2);
+src(s0).colorama(0.621).modulateKaleid(osc(10)).blend(src(o1)).blend(src(o2), 0.3).modulate(osc(2.908).rotate(2, 0.01).scrollY(0.01, 0.01)).blend(src(o0)).blend(src(o0)).out(o0);
+speed = 0.7;
+render(o0);
+})().catch(err=>log(err.message,"log-error"))

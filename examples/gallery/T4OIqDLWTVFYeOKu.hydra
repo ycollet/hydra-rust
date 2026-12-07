@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+A=height/width
+px=3
+scrlx=Math.random()*width
+scrly=Math.random()*height
+solid()
+.diff(shape(400,1,0).scale(1/128).repeat(px/A,px))
+.modulate(voronoi(55,1).scale(1,A).modulate(solid(scrlx,scrly),1).color(A,0).add(voronoi(55,-1).scale(1,A).modulate(solid(scrlx,scrly),1).color(0,1)).pixelate(px/A,px),.125)
+.add(o0)
+.out()
+

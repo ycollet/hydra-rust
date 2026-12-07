@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//NOMBRE DEL PROYECTO
+// by camila luciana callocunto asencios
+// https://ranggapurnamaaji1.wixsite.com/portfolioaa
+voronoi(50,1).add(osc(10,3,039))
+  .out()

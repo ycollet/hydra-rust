@@ -1,0 +1,13 @@
+
+
+osc(0.1, 0.0001, 0.8)
+.color(mouse.x * 0.01,1.5,0.1)
+.saturate(0.5)
+.modulateRepeat(osc(2),3, 2, 4, 3)
+.modulateKaleid(osc(12,0.05,0),1)
+.luma(0.1)
+.rotate(1, 0.1,0)
+.modulate(o0, () => mouse.y *0.01 )
+.kaleid (20)
+.scale(0.1).diff(o1)
+.out(o0)

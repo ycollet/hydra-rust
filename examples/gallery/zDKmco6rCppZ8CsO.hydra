@@ -1,0 +1,9 @@
+//Experimentations by @a.v.suals//
+
+s0.initCam(0)
+src(s0)
+.color(-1,1)
+.diff(osc(0.5,0.3))
+.mask(noise(1,0.4,0.2))
+.colorama(0.003)
+.out()

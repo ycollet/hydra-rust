@@ -1,0 +1,74 @@
+// Glitchtober 2025 — Hidden
+// Cam Mansanarez | @noir_mak
+
+a.setBins(5)
+a.setSmooth(0.89)
+a.setScale(8)
+a.setCutoff(2)
+//a.show()
+a.hide()
+
+//Video & Image Source
+s0.initVideo("https://files.catbox.moe/pwflgu.mp4") //Gem Video Source
+s1.initImage("https://files.catbox.moe/550lm9.png") //Window Layer
+s2.initImage("https://files.catbox.moe/myew4j.png") //Anonymous Man
+
+//Video Modulation Mix
+noise(3, 0.1, 7)
+	.rotate(1, -1, -2)
+	.mask(shape(4, 3))
+	.colorama([0, 0.45, 0.0035].smooth())
+	.contrast(() => a.fft[0]+1.65)
+	.modulateScale(o0)
+	.modulateScale(o0, () => 0.2 + a.fft[2]*0.15)
+	.modulateScale(o0, () => 0.05 + a.fft[1]*0.5)
+  	.modulateScale(osc([1, 2, 5].fast(0.6),0.5),1,0.25 + a.fft[3]*0.1)
+	.kaleid([1,3,4].smooth().fast(0.5))
+	.modulateRepeatX(osc(3), 1.0, ({time}) => Math.sin(time/2) * 5)
+ 	.layer(src(o0).mask(shape(4, 3).scale([-.6,.2,0.3].smooth().fast(0.6),0.9).scrollX(0.02,[-.9,.9].fast(0.6))))
+	.scrollX(0.003)
+	.scrollY(0.005)
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.modulateRotate(osc(1,0.5,0).kaleid(50).scale(0.5),0.015,[-0.0025, 0, 0.0025])
+	.modulateRotate(shape(999,0.3,0.5),[0, 0.0025, -0.0025])
+	.modulateHue(src(o0).scale(1.01),1)
+	.modulatePixelate(noise(3, 0.1, 7).pixelate(1,10).scrollX(0.3),1024,8)
+    .modulate(src(s0).scrollX(0.3).rotate(2,5).luma(0.55, 0.2).scale(.5), 0.25)
+    .add(src(s0).rotate(0.5, -0.1).scale(1.1).contrast(1.15).saturate(1.1).brightness(-0.12),0.28)
+
+  .out(o0)
+
+//Window Layer + Vid Mod Mask
+src(s1)
+  .scale(1.2)
+  .rotate(Math.PI/2)
+  .layer(src(o0).mask(shape(4, 0.34, 0.18))
+  .scale(1.1, 0.8)
+  .scrollX(-0.07) 
+  .scrollY(-0.015)
+        )
+  .out(o1)
+
+//Man Source Layer
+src(o1)
+  .layer(src(s2).brightness(0.05).rotate(Math.PI/2).scrollY(-0.17), 2)
+  .out(o2)
+
+//Final Mix
+src(o2)
+
+  .contrast(() => 1 + a.fft[0] * 0.75)
+  .modulatePixelate(
+    noise(3).pixelate(8,8),
+    () => 1000 + a.fft[0] * 1024,  // pixel block size expands with bass
+    () => 4 + a.fft[1] * 8        // pixel intensity shifts with mid tones
+)  
+  .scale(() => 1.1 + a.fft[0] * 0.02 * Math.sin(time * 10))
+  .out(o3)
+
+render(o3)
+
+
+

@@ -1,0 +1,31 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+entera.show()
+a.setBins(8)
+a.setSmooth(0.998)
+
+osc(4, 0.02, 0.8)
+  .modulate(
+    noise(() => 5.5 + a.fft[0], 0.05),
+    () => 0.08 + a.fft[1] * 0.05
+  )
+  .color(
+    3,
+    0.92,
+    4.0
+  )
+  .add(
+    noise(2,0.04)
+      .color(
+        0.78,
+        0.70,
+        0.95
+      )
+      .brightness(0.2)
+      .scale(() => 1 + a.fft[0]*0.02)
+  )
+  .rotate(() => Math.sin(time*0.03)*0.02)
+  .scrollX(() => Math.sin(time*0.02)*0.01)
+  .scrollY(() => Math.cos(time*0.015)*0.01)
+  .blend(solid(1,1,1),0.55)
+  .out()

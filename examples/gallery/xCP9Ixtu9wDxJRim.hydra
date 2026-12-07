@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Anything
+// by Mateo Gallardo Asencio
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+solid(0,10,0).add(noise(50,1)).add(osc(2,3,1)).add(shape(4,0.2,0.5))
+.out()

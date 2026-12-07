@@ -1,0 +1,6 @@
+osc(15)
+.repeatX(3)
+.repeatY(3)
+.modulate(noise(2))
+.colorama(3)
+.out()

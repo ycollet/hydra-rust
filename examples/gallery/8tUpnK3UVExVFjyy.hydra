@@ -1,0 +1,13 @@
+// Neural Rainbow Vortex – Inspired by Adam Dylewski's Hydra post
+
+osc(20, 0.03, 1.5)
+  .colorama(0.8)
+  .kaleid(50) // symmetry
+  .modulate(noise(10, 1.2), 0.2)
+  .modulateScale(osc(12, 1.2), 0.3)
+  .scrollX(() => Math.sin(time * 180999.2) * .00009)
+  .scrollY(() => Math.cos(time * 18099992.2) * 0.01)
+  .diff(osc(10, 0.1).rotate(1.58).color(1, 0.5, .3))
+  .saturate(8.8)
+  .contrast(8.4)
+  .out()

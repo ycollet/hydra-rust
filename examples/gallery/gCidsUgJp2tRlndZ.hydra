@@ -1,0 +1,20 @@
+// "egg of the phoenix"
+// Alexandre Rangel
+// www.alexandrerangel.art.br/hydra.html
+
+speed=1.2
+shape(99,.15,.5).color(0,1,2)
+
+.diff( voronoi(240,.5,0).scrollX(.05).rotate( ()=>time/10 ).diff(o0).color(1,0,.75) )
+.diff( osc(.99,.4,.002).scrollX(.10).rotate( ()=>time/20 ).diff(o0).color(1,0,.75) )
+.diff( voronoi(99,.3,.002).scrollX(.15).rotate( ()=>time/30 ).diff(o0).color(1,0,.75) )
+.diff( shape(99,.2,.002).scrollX(.20).rotate( ()=>time/40 ).diff(o0).color(1,0,.75) )
+.diff( voronoi(99,.1,.002).scrollX(.25).rotate( ()=>time/50 ).diff(o0).color(1,0,.75) )
+.luma(.72,.2,2)
+.modulateScale(
+  shape(3,.25,10).diff(o0).scrollX(.5).rotate( ()=>time/1 )
+  , ()=>(Math.sin(time/3)*1.2)+.2 )
+
+.scale(2.6,.6,1)
+.blend(o0)
+.out()

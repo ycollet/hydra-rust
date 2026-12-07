@@ -1,0 +1,12 @@
+A = window.innerHeight/window.innerWidth
+
+shape([4,6,300].fast(2))
+.layer(shape([300,4,6].fast(2)).luma(.5).scrollX(-.6))
+.layer(shape([6,300,4].fast(2)).luma(.5).scrollX(.6))
+.mult(osc(2,1,3).kaleid(100)).hue()
+.scale(1,A,1)
+.layer(src(o0).rotate(()=>(time)/1000000).luma(.5),.1) //FEEDBACK
+.modulateScale(osc(.2,2))
+.diff(shape(300,.05).repeat(10,10).scale(1,A,1))
+.hue([.2,.6].smooth(1).fast(.2))
+  .out()

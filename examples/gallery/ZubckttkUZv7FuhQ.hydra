@@ -1,0 +1,45 @@
+// Cargo el video del link que pasaste
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/transcoded/f/ff/Brian_Brushwood_eating_fire_at_TWiT%27s_Grand_Opening_party.webm/Brian_Brushwood_eating_fire_at_TWiT%27s_Grand_Opening_party.webm.360p.vp9.webm");
+
+// Variables para rebote
+let speedX = 0.007;
+let speedY = 0.004;
+let posX = 0.3;
+let posY = 0.3;
+
+// Actualiza posición y rebote (cada frame)
+function updatePos() {
+  if (posX > 1 || posX < 0) speedX *= -1;
+  if (posY > 1 || posY < 0) speedY *= -1;
+  posX += speedX;
+  posY += speedY;
+  requestAnimationFrame(updatePos);
+}
+updatePos();
+
+// Fondo con efecto VHS glitch
+src(s0)
+  .scrollX(() => Math.sin(time * 20) * 0.01)
+  .modulate(noise(0.3).scrollY(0.1), 0.05)
+  .pixelate(400, 250)
+  .contrast(1.8)
+  .colorama(0.1)
+  .blend(
+    osc(120, 0.1, 1.5)
+      .luma(0.5, 0.2)
+      .modulate(noise(3), 0.2)
+      .color(1, 0.5, 0.2),
+    0.3
+  )
+  .out(o1);
+
+// Logo rebotando (mismo video pero escalado y moviéndose)
+src(s0)
+  .scale(0.15)
+  .scrollX(() => posX - 0.5)
+  .scrollY(() => posY - 0.5)
+  .blend(o1, 0.7)
+  .out(o0);
+
+render(o0);
+

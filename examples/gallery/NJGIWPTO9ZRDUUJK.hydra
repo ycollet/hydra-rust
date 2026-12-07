@@ -1,0 +1,6 @@
+//hey! thats terrifying
+osc(1,0.4,0.4).mult(osc(1.25,0.3,0.6))
+.modulateKaleid(noise(),1)
+.modulate(o0, () => 1.6)
+.posterize(30)
+.out(o0)

@@ -1,0 +1,9 @@
+
+
+// por Karen Palacio, @kardaver
+
+osc(2,()=>a.fft[0]*.1,2)
+.layer(osc().modulate(noise()).mask(shape(4)).pixelate([100,1000].smooth()).luma(.1).modulate(osc().pixelate(),[.01,.1].smooth(.1)))
+   .scale(()=>2+a.fft[0]*.3)
+  .kaleid(2).kaleid(2)
+  .out()

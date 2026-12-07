@@ -1,0 +1,3 @@
+s0.initVideo("https://media.giphy.com/media/kjeS1Ve3VPhWo/giphy.mp4")
+s1.initVideo("https://media.giphy.com/media/czevJlexlxAyc/giphy.mp4")
+voronoi([1,100,1000].ease('easeInOut').smooth()).colorama(()=>a.fft[0]*2).kaleid(() => Math.sin(time)*5).color(0.4,0.1,0.5).add(shape(5).scrollX(0.1,-0.3).rotate(360,1).scale(0.75,0.75).blend(o0,.9).modulateHue(o0,[35,70])).diff(s0,0.5).diff(src(s1).luma(0.25)).mask(shape(500,1,0.1).scale(0.85,0.65)).out()

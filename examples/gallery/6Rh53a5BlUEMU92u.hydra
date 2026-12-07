@@ -1,0 +1,10 @@
+
+
+osc(50,-0.1,2).kaleid([4,900,3,2])
+.mult(noise(),0.3)
+.rotate(0,0.3)
+.scrollY(0,[-0.3,0.3].fast(0.1))
+.out()
+
+
+//shape([3,4,999,2].smooth()).out()

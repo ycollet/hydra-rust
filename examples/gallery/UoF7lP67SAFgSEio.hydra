@@ -1,0 +1,38 @@
+//by @cy2: cyWaveK1
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-blend.js")
+
+
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-color.js")
+
+
+await loadScript("https://unpkg.com/hydra-nodegl")
+huecircle().hsvshift(0,1,0.3).swirl(99).mult(huecircle().hsvshift(0.5,1,0.9)).swirl(80).rotate(0,0.9).modulateRotate(chaos(1).color(1,1,0),3).modulateScale(chaos(9).scale(9),0.5).modulateRotate(chaos(1).scale(9)).hsvshift("time",1,5).scale(9).swirl(500).modulateScale(gradient ().r().repeat(44).polar(),0.2).scale(5).modulateScale(osc(50).swirl(20),-0.3).scale(2).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

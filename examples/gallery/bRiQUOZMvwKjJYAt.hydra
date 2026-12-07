@@ -1,0 +1,21 @@
+//Ángel Jara
+
+p5 = new P5()
+p5.hide()
+s0.init({src:p5.canvas})
+elTexto = "la objetivación de la mirada"
+
+osc(5,0.1,[1.55,0.5].smooth())
+  .add(src(s0).modulate(noise([2,5].smooth(),0.1,0.0001)))
+
+.blend(src(s0).color(1,0,1).colorama(5))
+.modulateScale(src(o0),[-0.1,0.1].smooth())
+  .out()
+
+p5.draw = () => {
+  p5.fill(255);
+  p5.textAlign(p5.CENTER);
+  p5.textSize(100);
+ p5.background(0,0,0);
+p5.text(elTexto,width/2,height/2);
+}

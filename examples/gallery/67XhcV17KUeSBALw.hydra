@@ -1,0 +1,19 @@
+// red star ✦
+
+var spd = 0.3
+
+osc(40, spd, 2)
+  .color(1.0, 0.05, 0.05)
+  .rotate(0.8, 0.02)
+  .kaleid(5)
+  .blend(
+    noise(3, spd * 0.5)
+      .color(1.0, 0.3, 0.1)
+      .contrast(1.8),
+    0.3
+  )
+  .saturate(2.5)
+  .contrast(1.4)
+  .out(o0)
+
+render(o0)

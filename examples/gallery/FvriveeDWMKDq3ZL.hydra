@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+const width = 1.5;
+osc(4,.3,1).mask(
+shape(4, width, 0))
+  .diff(shape(4, width - 0.1, 0))
+  .scale(.4)
+  .scrollX(0.5, 0.2)
+  .repeat(4.0, 3.0, 0.0, 0.0)
+  .kaleid(4)
+  .add(
+  	src(o0)
+  		.scale(() => .7 + .3 * Math.sin(.5*time)),.7
+  ).out(o0);

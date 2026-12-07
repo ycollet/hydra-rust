@@ -1,0 +1,10 @@
+
+shape(3,40,()=>Math.random())
+  .scale(0.01)
+  .color(1.14, 0.6,.80)
+.add(
+  osc(22,0.1)
+  .color(0,1,8)
+  )
+.out(o0)
+  

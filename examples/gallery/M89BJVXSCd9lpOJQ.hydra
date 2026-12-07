@@ -1,0 +1,26 @@
+a.show()
+a.setBins(9)
+a.setScale(0.1)
+
+osc( [1,10,50,100,250,500].fast(2) )
+voronoi(10,1,20)
+
+
+noise(1,0)
+	.kaleid(0.024)
+	.color(1.01, 4.827, 11.642)
+	.scroll(100, 999999)
+	.rotate(0,1)
+
+	.modulateKaleid(osc(12.165,100, 10.654), 5,(()=>a.fft[0],()=>a.fft[5],()=>a.fft[8]))
+	.scale(0.049, 1.638)
+	.modulate(noise(6, 0))
+	.mult(solid(9, 1, 0.578))
+	.add(gradient([0.556, 1.46, 0.983]))
+
+
+.scroll(
+  () => -mouse.x / width,
+  () => -mouse.y / height)
+.color(()=>a.fft[0],()=>a.fft[5],()=>a.fft[9])
+.out()

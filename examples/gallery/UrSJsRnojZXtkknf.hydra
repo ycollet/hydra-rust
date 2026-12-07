@@ -1,0 +1,13 @@
+
+shape(3, .4, .15)
+.rotate(()=>time*.65)
+.scrollY(()=>time*.3).repeat()
+.kaleid(4)
+.brightness(.1)
+.color(1, 0.6, 0.3)
+.blend(src(o0).scale(.9), .7)
+.hue(()=>time * .13)
+.posterize(32)
+.saturate(1.6)
+.add(src(o0), .1)
+.out()

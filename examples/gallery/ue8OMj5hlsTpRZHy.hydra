@@ -1,0 +1,7 @@
+//arcade black hole
+//@nachoal2090
+
+src(o0).scale(1.01).scrollX([0.002, -0.002].smooth())
+.blend(osc(15,0.5,1.5).modulate(osc(25,0.1,2).colorama()).kaleid(60).mult(80,0.3,1e-6).scale(1,0.5).invert(),0.02).modulate(noise(4,0.5).hue(()=>Math.sin(time)*0.5),0.005)
+.pixelate(120,120)
+.out()

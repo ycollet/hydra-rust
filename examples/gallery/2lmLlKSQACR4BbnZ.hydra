@@ -1,0 +1,8 @@
+//filet mignon
+// AFALFL
+// instagram/a_f_alfl 
+
+osc(1000,1,0.17)
+
+ .color(1,0)
+	.out()

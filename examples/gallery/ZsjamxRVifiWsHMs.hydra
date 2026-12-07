@@ -1,0 +1,91 @@
+(async() => {
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// lost2
+// tw @thingticket
+
+
+p1=new P5()
+
+    textArray = ["lost2","lost2","lost2","","it may be true","that good things come","to those who are found.","i would rather be known","for the mistakes i made","along the way","when we were lost together","than to be remembered","for selling out.","for selling out.","","","pronouncing failure or success","pronouncing failure or success","to me is","naming stones","in a quarry -","","some may step","on this one or that","while others watch","from above","barking orders.","even more are unaware","of the abyss","in which we exist.", "tomorrow we do it again!","","i will trespass","until i find","a place to call home.","","are you lost too?","are you lost too?",""]
+p1.textSize(.05*p1.windowWidth)
+p1.fill(200,200,200);
+p1.draw = () => {
+p1.clear()
+index = Math.floor(time*0.4795%textArray.length)
+p1.text(textArray[index], .15*p1.windowWidth, .2*p1.windowHeight)
+}
+
+p1.hide()
+
+s0.init({src: p1.canvas})
+
+
+
+
+
+
+src(s0)
+.modulateScale(osc(10),.1,1)
+.out(o0)
+
+src(o1)
+  .modulateHue(src(o1).scale(.947), 35)
+  .layer(osc(9/10,1.5,1).diff(noise(10*9-40, .75)).color(.3,.3,.3).kaleid(2*9-5).mask(shape(4,1.1,0.00001)).invert(1).modulate(osc(6).rotate(()=>.5-mouse.x/300),()=>.1-mouse.y/300))
+
+  .diff(src(o0).scrollY(0, -.025))
+
+  .out(o1)
+render(o1);
+
+
+
+
+
+
+
+
+
+
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,11 @@
+
+ 
+ // cyberfunk 2023 by GVS
+
+s0.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHg1dm9hY3locW1jdmxtOXNjMjAyMHkzcGEybGZoMjg0eWN1MDQ0bCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/qauCD58fBsZy3V1rVb/giphy.mp4")
+src(s0).modulate(noise(4))
+//
+.add(shape(3).color(0.5,0,0).rotate(0.5,0.2).kaleid(5,3,5,2))
+.mult(osc(100,-0.0018,0.179)
+     .modulateScale(noise(1.5,0.18).modulateScale(osc(13).rotate(()=>Math.sin(time/10))),5))
+.out()

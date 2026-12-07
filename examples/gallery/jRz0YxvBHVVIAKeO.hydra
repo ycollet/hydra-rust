@@ -1,0 +1,24 @@
+// Create a unique and rare visual effect
+voronoi(10, 1)
+  .mult(
+    osc(15, 0.1, () => Math.sin(time) * 3)
+      .colorama(5) // Vary the colors
+      .saturate(2)
+      .kaleid(200)
+  )
+  .modulate(o0, 0.5)
+  .add(o0, 0.8)
+  .scrollY(() => Math.sin(time) * 0.01) // Add dynamic vertical scroll
+  .scale(0.99)
+  .modulate(voronoi(12, 1), 0.008)
+  .luma(0.3)
+  .out();
+
+speed = 0.1; // Set the speed
+
+// Additional effects (uncomment as needed)
+// scale(() => Math.sin(time) * 0.5 + 1)
+// rotate(() => Math.sin(time) * 0.2)
+// blend(o0, 0.5)
+// brightness(() => Math.sin(time) * 0.5)
+// contrast(() => Math.sin(time) * 0.5 + 1)

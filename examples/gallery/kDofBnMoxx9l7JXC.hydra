@@ -1,0 +1,15 @@
+// Puertas III
+// por Celeste Betancur
+// https://github.com/essteban
+
+//Further modifications by Kasey Pocius
+//kpocius.bandcamp.com
+
+s0.initCam(0)
+osc(40,0.2,0.1).colorama(1)
+  .modulateScale(osc(40,0,0.1).kaleid(8))
+  .repeat(2,4)
+  .modulate(o0,0.05)
+  .modulateKaleid(shape(4,0.1,1)).diff(noise(2.5,0.2,0.2).colorama(0.2).repeat(2,2).diff(s0).modulatePixelate(o0,2160,1440).rotate(-0.9,0).scale(0.75,0.75).rotate(-0.1,-0.1).scrollX(0.1,0.1).rotate(0.1,0.1).scrollY(-0.1,-0.1))
+.diff(osc(1,0.1,1).rotate(1,1).diff(osc(-1,-0.2,1))).modulatePixelate(s0,21,14).modulate(osc(0.1,1).modulate(osc(0.01,0.1))).modulateHue(s0,1,1,1)
+  .out(o0)

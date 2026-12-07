@@ -1,0 +1,28 @@
+
+
+// Pamela Limón
+// @luzefimero
+
+
+src(o1)
+
+ .add(voronoi(4,.2),10)
+.mask(shape(200,.3,.1))
+.rotate(1.4,.1)
+ .colorama(-.74)
+.rotate(0,.1)
+.modulate((o0),.1)
+.modulate(osc(5))
+.scale(.7)
+
+ /*quisiera regresar al momento
+ en el que nos fusionamos*/
+
+.blend(o0)
+.blend(o0).blend(o0).blend(o0)
+
+
+
+.out()
+
+speed=2

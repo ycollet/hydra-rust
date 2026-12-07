@@ -1,0 +1,8 @@
+
+
+osc(16, 0.25)
+	.repeat(101,90)
+	.pixelate(80)
+.color(1.5,0.5,)
+.modulate(o0)
+.out()

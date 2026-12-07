@@ -1,0 +1,22 @@
+
+ 
+// Layers
+// por Pablo Guchuvo
+shape(3).color(0.9,0.8,.6).rotate(2,1).modulate(osc(110,0.3).pixelate(10000).brightness(-.7).color(2,2),0.4)
+
+.add(shape(4).shift(0.2,0,-0.3).modulate(osc(10,0.05,0.4).modulate(noise()).pixelate(100).brightness(-.4).color(1,1),0.4))
+
+.layer(noise(5).colorama(2.9,1.7,.6))
+
+.layer(noise(5).color(3.9,1.1,1.6,({time})=>Math.sin(time*0.9)))
+
+.layer(noise(-5).color(-3.9,-1.1,-1.6,({time})=>Math.sin(time*1.8)))
+
+.layer(noise(10).luma(1,0,({time})=>Math.sin(time*0.9)))
+
+.layer(noise(5).color(0,0,0,({time})=>Math.sin(time*0.3)))
+
+.layer(noise(20).luma(1.1,0.6,({time})=>Math.sin(time*0.9)))
+
+
+.out()

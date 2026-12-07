@@ -1,0 +1,2 @@
+
+osc(3,1,1).modulate(noise(2,0)).diff(osc(3,1,300)).modulateRotate(noise(0.1)).scale(.1).invert().luma([0,1/2].smooth()).out()

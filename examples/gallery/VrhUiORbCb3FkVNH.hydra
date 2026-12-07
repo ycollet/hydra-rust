@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by A1219
+// @a1219@mastodon.com.br
+
+speed = .7
+
+osc(49,.05,6).mask(
+  noise(5, .25)
+  .posterize(1.3,1))
+  .blend(
+    osc(10,-.2,7), .3)
+  .kaleid(3).out()

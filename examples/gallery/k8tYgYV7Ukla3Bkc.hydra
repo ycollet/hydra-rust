@@ -1,0 +1,20 @@
+p1 = new P5()
+p1.clear();
+p1.textSize(100);
+p1.fill(1000,1000,1000);
+p1.textFont('times');
+p1.text('Venimoz', p1.displayWidth/10, p1.displayHeight/4+50);
+p1.text('emPaz', p1.displayWidth/6, p1.displayHeight/4+150);
+p1.text('amewoz', p1.displayWidth/6, p1.displayHeight/4+220);
+p1.hide();
+s1.init({src:p1.canvas})
+
+s0.initImage('https://i.ibb.co/gPLVFZY/Eqv0o-ZDWMAc-Mxz-U.jpg')
+osc().diff(osc(30).rotate())
+	.modulate(noise(5))
+	.modulateRotate(osc(8))
+	.modulateScrollY(o0,.1).scale(.98)
+	.color(-.7,-.1,-.2).add(src(s0).saturate(0).luma(.26),.5)
+	.layer(src(s1).luma().saturate(0).color(0.5,1.2,0).modulate(noise(()=>mouse.x*0.004,0.3))).modulate(noise(1.5,0.05))
+	.out()
+speed=.5

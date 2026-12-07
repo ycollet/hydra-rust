@@ -1,0 +1,24 @@
+p = new P5()
+
+text = "esto es un texto"
+p.frameRate(1) // fps de p5, como es texto puede ser bajisimo como 1
+p.draw = () => { // funcion que se ejecuta cada frame que renderiza p5
+	p.clear(); // borra lo anterior
+	p.stroke(0); // color del borde
+	p.strokeWeight(5); // tamaño del borde
+	p.fill(255); // color del texto, un solo argumento indica escala de gris, más de uno RGB. de 0 a 255
+	p.textAlign(p.LEFT);
+  	p.textSize(200)
+	p.text(text, 0, 260); // texto, posicion X, posicion Y (en pixeles)
+}
+p.hide(); // que no se muestre p5 en la pagina web, ya que lo queremos usar adentro de Hydra
+s0.init({
+	src: p.canvas // cargar p5 a s0
+})
+
+solid(0, 0.3, 0.8)
+	.layer(s0)
+	.out(o0)
+
+//ejemplo de texto con p5 en hydra
+//ritchse

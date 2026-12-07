@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+s0.initVideo("https://va.media.tumblr.com/tumblr_s79q9hVotC1anffkk_720.mp4")
+src(s0).repeat(2).layer(src(o0).mask(shape([3,4,2],2).scale(0.5,0.7).scrollX([0.4,0.2,0.5]))
+.scrollX(0.001).shift(0,0,[0.001,0.01])).modulate(o0,0.001).out(o0)

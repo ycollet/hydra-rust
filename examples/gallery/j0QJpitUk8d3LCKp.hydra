@@ -1,0 +1,12 @@
+(async() => {
+    noise(300,2).out(o0)
+gradient(0).out(o0)
+osc(5,28,3).luma(0.1,0.001).out(o0)
+
+
+
+
+
+
+
+})().catch(err=>log(err.message,"log-error"))

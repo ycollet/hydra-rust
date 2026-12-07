@@ -1,0 +1,9 @@
+//Geography(metry). By LaraVictory
+shape(3).add(osc(1,0.6,1), 2)
+	.add(o1, () => (Math.sin(time/3) * 0.7 + 0.1))
+	.repeat(2)
+  	.scale(()=>Math.sin(time / 15)).rotate(0, -0.1)
+	.out(o1)
+src(o1)
+  .rotate(0,0.2)
+  .out()

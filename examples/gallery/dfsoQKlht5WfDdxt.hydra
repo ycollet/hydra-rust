@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// LiveCoding by JPBilowus
+setResolution(19, 11);
+speed = 0.5;
+osc(8)
+	.pixelate(10, 5)
+	.modulate(noise([14], 0.1))
+	.out(o0);
+src(o0)
+	.blend(src(o0)
+		.modulate(src(o0), 0.1)
+		.rotate(0.1)
+		.scale([0.4]), 1)
+	.colorama(2.948687487)
+	.color(5, 7, 9)
+	.invert()
+	.out(o1);
+render(o1);

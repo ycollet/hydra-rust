@@ -1,0 +1,6 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(50,0.1,2).kaleid(10).pixelate(22,22).kaleid().posterize(22,22).luma().kaleid().rotate(5,0.5).scale().out()
+render()

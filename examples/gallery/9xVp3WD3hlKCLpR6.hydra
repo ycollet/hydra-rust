@@ -1,0 +1,8 @@
+/// Writen by Frani Baby
+/// Copyright owned by Los Pepes Studio
+
+shape(4,0.7)
+  .add(src(o0)
+  .scrollX(0.01),-1)
+  .modulate(osc(({}) => {return 100 * Math.sin(time * 0.1)},0))
+  .out(o0)

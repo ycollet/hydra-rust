@@ -1,0 +1,5 @@
+shape(10).scale(.5,.6).repeat(4,4)
+  .mult(osc(1,0.5).scale(0.5,0.5).scrollY(()=>Math.sin(time)*0.1))
+  .diff(src(o0).scrollX(0.001)).scrollY(()=>Math.random()*-0.01).invert([1,0])
+  .out()
+//hush()

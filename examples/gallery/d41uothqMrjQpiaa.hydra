@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// ee_2 . MULTIVERSE . time and feedback
+// e_e // @eerie_ear
+s0.initCam();
+src(s0)
+	.scale(0.344)
+	.blend(s0, 0.266)
+	.color(2.688, 2.613, -1.732)
+	.modulate(s0, 0.381)
+	.rotate(0.005, () => Math.sin(time) * -0.0000)
+	.diff(o0, 0.512)
+
+	.out(o0);

@@ -1,0 +1,40 @@
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-softpattern.js")
+
+blobs(0.13, 0.2, 0.2)
+	.modulate(blobs(0.21, 0.7, 0.2)
+		.modulate(blobs(0.23, 0.7, 0.2), 1), 1)
+	.shift()
+	.out(o0)
+osc(10, 0.1, 0.8)      // Base oscillating pattern
+  .color(0.3, 0.6, 1)  // Soft blue tone
+  .rotate(0.1, 0.2)    // Slow rotation
+  .modulate(
+    osc(4, 0.2).kaleid(3), // Modulate with a kaleidoscope
+    0.2
+  )
+  .scale(1.2)
+  .pixelate(40, 30)    // Slight pixel smoothing
+  .out()
+// Load cyberpunk image
+s0.initImage("https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?auto=format&fit=crop&w=1600&q=80")
+osc(50, 0.1, 0.8)          // Neon wave base
+  .color(1.5, 0.2, 2)      // Purple-pink neon tone
+  .kaleid(5)               // Symmetry for futuristic look
+  .rotate(0.3, 0.1)        // Smooth rotation
+  .modulate(
+    osc(10, 0.2).kaleid(3), // Adds distortion movement
+    0.2
+  )
+  .layer(
+    osc(100, 0.05, 1)       // Scanline effect
+      .color(0, 1, 1)
+      .mask(shape(4, 0.7, 0.3))
+  )
+  .posterize(3)             // Retro digital palette
+  .contrast(1.4)            // Boost contrast for neon pop
+  .out()
+
+// Visual effect
+
+
+render(o0)

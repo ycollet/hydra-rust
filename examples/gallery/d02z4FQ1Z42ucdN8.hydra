@@ -1,0 +1,7 @@
+// @lorranameloo
+
+solid(0,0,0)
+.layer(noise(2).modulateScale(noise(1,0.05),2).thresh().color([2,0].smooth(1),1,1))
+.layer(src(o0).color(1,1,7).mask(noise(3,-0.1).thresh().rotate(Math.PI/2),2).rotate(Math.PI/4))
+
+.out()

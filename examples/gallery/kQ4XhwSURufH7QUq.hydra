@@ -1,0 +1,10 @@
+// by That 60s Lava Lamp II
+// by BabyCMD
+
+osc(90).add(noise(6, 1)).color(0, 0, 3).colorama(12)
+  .modulateScale(osc(22, 0).thresh(0.3, 0.6), () => 0.1 + mouse.y * 0.0002 + mouse.x * 0.001)
+.modulateRotate(osc(4, 0).thresh(0.3, 0.6), () => 0.1 + mouse.y * 0.002 + mouse.x * 0.001)
+  .out()
+
+
+

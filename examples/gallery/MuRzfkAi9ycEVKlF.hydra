@@ -1,0 +1,35 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// Encapsula cada visual como función
+
+// Visual 1: osc + voronoi
+visual_1 = () => 
+  osc(20, 0.5, 0.2)
+    .diff(voronoi(100, 0.3, 1.5))
+
+// Visual 2: noise + gradient
+visual_2 = () => 
+  noise(100, 10)
+    .mult(gradient(3)) // Cambié el array por un valor válido
+
+// Visual 3: shape con mask de osc
+visual_3 = () => 
+  shape(5)
+    .mask(osc(150, 1.5, 1.5))
+
+// Visual 4: noise con capa de osc
+visual_4 = () => 
+  noise(200, 100)
+    .layer(osc(20, 1.5, 1.5))
+
+// Activa cualquier visual aquí:
+// Solo deja activa UNA de estas líneas según lo que quieras ver:
+
+// visual_1().out()
+// visual_2().out()
+// visual_3().out()
+// visual_4().out()
+
+// Por defecto activo el visual_1:
+visual_1().out()

@@ -1,0 +1,5 @@
+var imgEl = document.createElement('img');
+imgEl.crossOrigin = 'anonymous';
+imgEl.src = 'http://www.starico-12.com/stamp/outline/a781321-0.png';
+s1.init({src: imgEl});
+osc(10,1).mult(gradient(1).diff(gradient(2)).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time))).posterize(5).saturate(5).blend(o0).modulate(o0).scroll(()=>Math.sin(time/50)).diff(src(s1)).out()

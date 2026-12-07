@@ -1,0 +1,17 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initCam(0.908);
+osc(10, 0.2, 1.665)
+	.modulateScale(noise(() => a.fft[0] * 4))
+	.modulateScale(osc(9.893, 0.375, 1)
+		.kaleid(19))
+	.repeat(2, 7.425)
+	.modulate(o0, 0.062)
+	.modulateKaleid(shape(100, 1, 1))
+	.out(o0);
+src(s0)
+	.modulate(o0, () => a.fft[1] * 0.05)
+	.pixelate(150, 100)
+	.diff(o0)
+	.color(-0.1, 1.305, -3)
+	.modulate(o0, -0.154)
+	.out();

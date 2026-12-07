@@ -1,0 +1,16 @@
+//Graph any function, by Ritchse
+window.PI = Math.PI
+window.screenratio = window.innerHeight/window.innerWidth
+window.saw = function(x=time,amp=1,freq=1) { return -(2*amp/PI)*Math.atan(1/Math.tan(time*PI/(1/freq)));}
+Object.prototype.opacity = function(op) { if(typeof op === 'function') i = ()=>(1-op()); else i = 1-op; return this.mult(solid(0,0,0,0),i); }
+solidArray = (rgb) => solid(rgb[0],rgb[1],rgb[2])
+circle = (s=.5,rgb=[1,1,1],x=0,y=0,op=1,smooth=0.007) =>
+			solidArray(rgb).mask(shape(256,s,smooth).scale(1,screenratio).scroll(x,y)).opacity(op)
+var anyfunc = () => (Math.sin(time*1.5)*Math.sin(2*time*1.5))*.15
+solid(0,0,0).layer(circle(.0135,[1,1,1],()=>-saw(time,.5,.08),anyfunc,1,.029))
+	.add(src(o0),.985)
+	.out()
+render(o0)
+fps=60
+
+hush()

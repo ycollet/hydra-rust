@@ -1,0 +1,2 @@
+//@htud127
+osc(1,2,300).diff(osc(2,1,300).colorama()).luma().add(src(o0).rotate(1.57),1/2).repeat([1,4].smooth(),[1,4].smooth()).sub(shape(4,0,1).invert()).layer(noise(2).mask(voronoi(2,1,5)).luma()).layer(osc(15,1/8,300).luma().kaleid(4).rotate(Math.PI/4).mult(shape(4,0,1).invert())).out()

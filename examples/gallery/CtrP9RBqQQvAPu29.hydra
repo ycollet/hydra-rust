@@ -1,0 +1,8 @@
+
+//Ángel Jara
+osc(4,0.1,[1,2,3,5].smooth(0))
+  .add(osc(30,0.1).rotate(Math.PI/2),0.1)
+  .saturate([10,2,3,5].smooth(0))
+  .posterize([10,2,3,5].smooth(0))
+  .colorama([1,2,3,5].smooth(0))
+  .out()

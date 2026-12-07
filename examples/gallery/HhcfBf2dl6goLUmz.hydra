@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(10, 0.01, 1.4)
+	.rotate(18, 0.1)
+	.mult(osc(1, 0.1).modulate(osc(10).rotate(-0.10, -10), 1))
+	.color(8,3,10)
+  .out(o0)

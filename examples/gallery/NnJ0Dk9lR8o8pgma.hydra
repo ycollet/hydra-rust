@@ -1,0 +1,18 @@
+//@by Caalma
+//@date 2024-12-25 
+
+shape(1, 0.7, 0.4)
+	.scale(0.3, innerHeight / innerWidth)
+	.modulateScrollY(osc(2, 2))
+	.diff(osc(11, 0, ()=>mouse.x/(innerWidth/(Math.PI*2))))
+	.out(o0)
+
+src(o0)
+	.modulateRepeat(
+		src(o0),
+		() => -(mouse.x - innerWidth / 2),
+		() => -(mouse.y - innerHeight / 2),
+	)
+	.out(o1)
+
+render(o1)

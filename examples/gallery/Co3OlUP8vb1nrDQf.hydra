@@ -1,0 +1,7 @@
+
+ 
+ // Escriba un código en una nueva línea (como "osc (). Out ()") y presione CTRL + shift + enter
+
+osc(9)
+shape(4)
+noise(6)

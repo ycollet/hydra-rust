@@ -1,0 +1,46 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+function r(min=0,max=1) { return Math.random()*(max-min)+min; }
+
+a.setBins(3)
+// a.setSmooth(.8)
+
+// osc(4, 0.05, 7)
+  // .color(0.2, 1.0, 1.1, 0.1)
+  // .rotate(0.30, 0.251)
+  // .posterize(2, 12)
+  // .modulateScrollX(noise(1.5).modulate(o0,()=>{a.fft[1]*2.5}), 2.5)
+  // .modulateScrollX(noise(3.5).modulate(o0, .1, 1.5))
+  // .modulateScale(osc(8).rotate(r(-.5,.5)),.52)
+  // .modulateScale(osc(5).rotate(r(-.5,.5)),.652)
+// .out(o1)
+
+// time = time/200;
+
+osc(11, 0.025, 7)
+  .color(1.52, 1.42, 1.4, 0.5)
+  .colorama()
+  .posterize(5, 5.0)
+  .rotate(0.21)
+  // .modulate(noise(1).modulate(o0,.25), 1.5)
+  // .modulateScrollX(noise(1).modulate(o0, 1.5), .5)
+  // .modulateScale(osc(8).rotate(r(-.5,.5)),.52)
+  .modulateScale(osc(2, .015).kaleid(50).scale(0.5),2)
+  .saturate(1.27)
+  // .hue(() => Math.sin(time*.10)-.25)
+  // .shift(0.1,0.9,0.3)
+.out(o1)
+
+
+
+a.hide()
+// load an image into a source object
+s2.initImage("https://i.imgur.com/lTUlxS9.png")
+
+// show the image on the screen
+src(s2)
+  .scale(0.75,1.25,1.25)
+  .scale(({time})=>Math.sin(time/10)*.25+1)
+  .modulateScale(osc(9, 0.11).rotate(r(-.5,.5)),.252)
+.out(o2)
+
+src(o1).layer(o2).out(o0)

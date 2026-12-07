@@ -1,0 +1,37 @@
+//instagr.am/dnlsmm.studio
+
+A = window.innerHeight/window.innerWidth
+
+
+noise(500,.1).luma(.8)
+
+.add(osc(50,0,30).modulate(noise(10,0))
+.add(solid(.5,.29,.59),.15)
+
+.layer(shape(4,.2).luma().invert().repeatY(3))
+
+.modulateScale(shape(300,.1).scale(1,A,1).scrollY([-.3,.3].ease('easeInOutCubic')))
+
+.pixelate(1,50)
+.contrast()
+.sub(gradient(0),-.5)
+.saturate(1.25)
+
+
+.modulateScale(shape(300,.025,[1,1.5].ease('sin').fast(.25).offset(.25)).scale(1,A,1).scroll(.5),5)
+     
+.modulateScale(shape(300,.2,.05).scale(1,A,1).scrollY([-.3,.3].ease('easeInOutCubic')))  //drop
+.sub(shape(300,.2,.05).scale(1,A,1)
+     .mask(shape(300,.1,.2).scale(1,A,1).invert())
+     .scrollY([-.3,.3].ease('easeInOutCubic')))
+
+
+.layer(shape(300,.15).scale(1,A,1) //  reflection     
+       .mask(shape(300,.2).scrollY([.06,-.06].ease('easeInOutCubic')).invert()) // reflection mask
+      .scrollY([-.32,.32].ease('easeInOutCubic')).luma(.9) // reflection movement
+     )
+       )
+
+
+
+.out()

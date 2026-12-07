@@ -1,0 +1,7 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(60,0.01,0.4)
+  .hue(0.4)
+  .modulateRotate(osc(8,0.1))
+  .mult(gradient().rotate(0,0.4),0.5)
+  .modulateScale(osc(2,0.06))
+  .out(o0)

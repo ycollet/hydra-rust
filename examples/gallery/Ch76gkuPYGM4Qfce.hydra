@@ -1,0 +1,11 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+s0.initImage("https://i0.wp.com/medjugorje-news.com/wp-content/uploads/2022/04/isanin-son-yemegi-2162-A6C7-7ACE.jpg?resize=780%2C470&ssl=1")
+osc(6).modulate(src(s0).scroll(
+  		() => -mouse.x * a.fft[2] / 1000,
+ 	    () => -mouse.y * a.fft[1] / 1000),()=>a.fft[2],4,1)
+	.mult(noise( () => Math.sin(a.fft[1]/100)*10 , () => Math.sin(time)/1000 ))
+.out()

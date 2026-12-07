@@ -1,0 +1,4 @@
+s0.initCam()
+src(s0).modulateScale(noise(5)).out()
+
+

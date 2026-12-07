@@ -1,0 +1,13 @@
+// by Lucas Jaramillo
+// instagram.com/picturebones
+ 
+noise(100,2)
+.pixelate(600,100)
+.repeatX(10,.5)
+.shift(0.1,0.2,0.3)
+.contrast(2)
+.mask(voronoi(20,1.2,0.1),2,0.2)
+.modulateKaleid(osc(5,0.2,10).kaleid(1),50)
+.posterize(10,10,22)
+
+  	.out()

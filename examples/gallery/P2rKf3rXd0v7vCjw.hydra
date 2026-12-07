@@ -1,0 +1,10 @@
+//ig: @playec1to
+
+gradient(5).repeat(50,50).kaleid([3,5,7,9].smooth().fast(0.5)).diff(o0)
+  .pixelate(1600)
+  .modulateScale(osc(4,-0.5,0).kaleid([3.25,4.75].smooth()).scale(0.8),5,3)
+  .diff(gradient(1).diff(noise(800,5).thresh()))
+  .diff(gradient(1).mult(voronoi(1.5,2,.2).thresh()))
+
+
+  .out(o0)

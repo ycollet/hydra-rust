@@ -1,0 +1,29 @@
+// Basic animation loop with smoother rotation
+osc(1, 0.05, 2)
+  .rotate(() => Math.sin(time) * 0.05) // Smooth rotation
+  .modulateScale(osc(10, 0.2))
+  .out();
+
+// Create the psychedelic crystals effect with blue colors
+solid(0.1, 0.1, 0.1)
+  .layer(
+    voronoi(50, 0.2, 0.2)
+      .color(0.2, 0.4, 0.9) // Blue color for crystals
+      .brightness(0.6) // Adjusted brightness
+      .scale(3) // Scale the size of the crystals
+      .modulateScale(osc(1, 0.1, 1)) // Oscillation effect on the size of the crystals
+      .kaleid(5) // Pentagonal pattern
+      .mult(osc(10, 0.1, 1)) // Oscillation effect on repetition
+      .diff(osc(5, 0.1, 1)) // Subtraction for intricate details
+      .colorama(20) // Color shift effect
+  )
+  .layer(
+    shape(5) // Pentagon shape
+      .scale(15) // Larger size
+      .rotate(1.57) // Rotation
+      .color(0.8, 0.2, 0.8) // Pinkish color for the prism
+      .modulateScale(osc(0.5)) // Oscillation effect on the size of the prism
+      .modulatePixelate(osc(3, 0.1, 1)) // Oscillation effect on resolution
+      .blend(o1, 0.5) // Blend with the crystals
+  )
+  .out(); // Output the final result

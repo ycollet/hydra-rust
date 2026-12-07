@@ -1,0 +1,31 @@
+// Guacamaya
+// by chigüire
+// https://instagram.com/chigui.re
+
+noise(20)
+  .thresh(0.65)
+  .modulate(osc(5, 0.1).kaleid(10))
+  .modulateScrollY(noise(1000).kaleid().rotate(4),0.1)
+  .modulate(src(o1).rotate(3.14).scale(1.5))
+  .out(o1)
+
+noise(20)
+  .thresh(0.65)
+  .modulate(osc(10, 0.02).kaleid(10))
+  .modulateScrollY(noise(1000).kaleid().rotate(5),0.3)
+  .modulate(src(o2).rotate(3.14).scale(1.4))
+  .out(o2)
+
+noise(20)
+  .thresh(0.1)
+  .modulate(osc(1, 0.02).kaleid(10))
+  .modulateScrollY(noise(1000).kaleid().rotate(5),0.3)
+  .out(o3)
+
+src(o1)
+  .color(1.0,1.0,0.2)
+  .blend(src(o2).color(1,0.2,0.2))
+  .blend(src(o3).color(0.2,0.2,1.0),0.2)
+  .out(o0)
+
+render(o0)

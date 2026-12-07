@@ -1,0 +1,72 @@
+// ---------- 1. ESCENA: ORQUÍDEA ----------
+
+sinTocar = { velocidad: 1, intensidad: 5,   color: 0   }
+tocando  = { velocidad: 2,   intensidad: 0.6, color: 1 }
+
+suave = 0   
+fase = 0    
+giro = 5   
+mezcla = (a, b) => a + (b - a) * suave   
+
+update = () => {
+  suave += (toque - suave) * 0.05
+  const v = mezcla(sinTocar.velocidad, tocando.velocidad)
+  fase += v * 0.016
+  giro += v * mezcla(0.2, 0.25) * 0.016
+}
+s1.initVideo("https://64.media.tumblr.com/91d3359c71910e153a1df0114f50f5d1/65e143f864d0912c-b7/s720/c3e76ef00683d253bc4ed0327701cda70c3e308d.mov")
+
+venas = osc(10, () => mezcla(0.1, 0.2), () => mezcla(sinTocar.color, tocando.color))
+  .kaleid(() => Math.round(mezcla(5, 8)))
+  .mult(shape(5, 0.15, 0.4))
+
+shape(5, 0.3, 0.5).color(1, 1, 1)                  
+  .blend(venas, 0.5)
+.scrollX(()=>time)
+  .modulate(noise(2, 0.07), () => 
+            mezcla(sinTocar.intensidad, tocando.intensidad) * mezcla(0.2, 0.4)) // deformación orgánica
+  .rotate(() => giro)                              
+  .scale(() => 1 + Math.sin(fase) * 0.06)          
+  
+  .modulate(src(s1),(() => 
+            mezcla(sinTocar.intensidad, tocando.intensidad)))
+  .out(o0)
+
+shape(5, 0.3, 0.5).color(1, 1, 1)                  
+  .blend(venas, 0.5)
+.scrollX(()=>time)
+  .modulate(noise(2, 0.07), () => 
+            mezcla(sinTocar.intensidad, tocando.intensidad) * mezcla(0.2, 0.4)) // deformación orgánica
+  .rotate(() => giro)                              
+  .scale(() => 1 + Math.sin(fase) * 0.06)          
+  
+.modulateScale(src(s1),(() => 
+            mezcla(sinTocar.intensidad, tocando.intensidad)))
+  .out(o1)
+render(o0)
+// ---------- 2. CONEXIÓN CON LA ESP32 ----------
+libre = 500   
+tocado = 510   
+toque = 0       
+
+document.title = ' ESP32'
+window.onclick = async () => {
+  window.onclick = null
+  let puerto = await navigator.serial.requestPort()
+  await puerto.open({ baudRate: 115200 })
+  let lector = puerto.readable.pipeThrough(new TextDecoderStream()).getReader()
+  let texto = ''
+  while (true) {
+    let r = await lector.read()
+    if (r.done) break
+    texto += r.value
+    let lineas = texto.split('\n')
+    texto = lineas.pop()                          
+    let n = parseFloat(lineas.pop())             
+    if (!isNaN(n)) {
+      toque = Math.min(1, Math.max(0, (libre - n) / (libre - tocado)))
+      document.title = 'ESP32: ' + n
+    }
+  }
+}
+                                 // muestra solo los números (render() vuelve a la flor)

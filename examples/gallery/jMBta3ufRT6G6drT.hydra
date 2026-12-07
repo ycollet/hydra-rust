@@ -1,0 +1,35 @@
+a.setSmooth(.2)
+
+
+shape(()=>Math.sin(time)*3) 
+//shape(()=>Math.sin(time)*3,0,1) // interesting effect with gradients if you add 3rd value (smoothing)
+//.repeat(5,3, ()=>a.fft[1]*2,()=>a.fft[1]*4) // also nice on and off
+.repeat(()=>time/2,()=>time/20) // more patterns with repeat - play with values in time/ :) - it develops through time, let it play for some time. after sometime of its playing good to put these values: time/20,()=>time/200
+  .modulateScrollY(osc(4),.5)
+
+//.diff(o0,0.02) // feedback effect - careful, sometimes too much but sometimes is cool on your visual!
+
+.out(o0)
+
+osc(1,.5,6)
+.colorama(11)
+//.pixelate(20,0) // nice with on and off
+.blend(o0)
+
+// some additions you can try:
+//.saturate(4) // you can add to make more bright
+.saturate(0).contrast() // or completely bw - also nice!
+
+//some feedback to play with:
+
+.modulate(o1,0.1)
+.add(o1,0.01)
+.scrollY(-0.01)
+.scale(0.99)
+
+.out(o1)
+
+render(o1)
+a.hide()
+
+a.show()

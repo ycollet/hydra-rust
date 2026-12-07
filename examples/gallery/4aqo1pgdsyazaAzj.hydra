@@ -1,0 +1,6 @@
+ shape([3, 5, 70].fast(0.1), 0.001, 1)
+  .scale(() => Math.sin(time) * 0.2 + 70)
+  .colorama(1)
+  .modulate(osc([5, 7, 2], 0.1, 1).rotate(0.900))
+  .modulateScale(osc([2, 50], 0.025), 0.50)
+  .out();

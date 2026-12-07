@@ -1,0 +1,45 @@
+(async() => {
+    (async() => {
+    s0.initImage("https://i.imgur.com/Cuyk1Ef.png")
+
+A = window.innerHeight/window.innerWidth
+R=1
+
+
+
+src(s0).scale(2,A,1)
+
+.modulate(noise(1,0).pixelate(20,5),1.5)
+.modulateRotate(src(s0),-.5)
+.mult(src(s0),.2)
+
+
+
+.modulateScrollY(src(o0),.5)
+.modulate(src(o0).repeat(2,7),-.075)
+// .add(src(s0).luma(2))
+.hue(-.015)
+  .saturate(2)
+
+.scrollX(.5)
+
+.blend(o0).blend(o0)
+
+.out(o0)
+
+src(o0)
+//.rotate(.35)
+.modulateRotate(gradient(),-.2)
+//.modulateRotate(shape(100,.5,2).scale(1,A),.25)
+  .scale(.5)
+.out(o1)
+
+render(o1)
+
+
+
+setResolution(innerWidth*R,innerWidth*R)
+// setResolution(8268, 5906)
+
+})().catch(err=>log(err.message,"log-error"))
+})().catch(err=>log(err.message,"log-error"))

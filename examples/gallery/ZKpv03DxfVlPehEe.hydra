@@ -1,0 +1,9 @@
+//Kat
+//Glitch
+
+shape(5, .3, .01)
+.rotate(6, .8)
+.repeat(30, 20, 2, 3)
+.scrollX(1, .05)
+.colorama(3,5,6)
+.out()

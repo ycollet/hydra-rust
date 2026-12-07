@@ -1,0 +1,24 @@
+
+const nshape = (e,s=1) => shape(e).scale(s/width,height,width);
+
+const eyeScroll = (e) => e.scroll(()=>Math.sin(time)*0.08,()=>Math.cos(time)*0.03,0,0);
+const eyeShape = () => nshape(36,1).modulateScale(osc(20,0,0).rotate(Math.PI/2).scroll(0,0.21).mask(nshape(4,3).scale(1,1,0.4)));
+const innerEye = () => eyeScroll(nshape(36,0.7).thresh(0.8))
+
+innerEye().invert()
+.mask(eyeShape())
+.layer(
+  eyeScroll(
+    osc(10,0.5,1)
+  	.kaleid(36)
+    .colorama(30)
+    .saturate(0)
+  )
+  
+  .mask(innerEye())
+  .mask(eyeShape())
+ )
+
+
+
+.out()

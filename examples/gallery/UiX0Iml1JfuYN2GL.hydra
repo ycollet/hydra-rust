@@ -1,0 +1,2 @@
+//@h7t2u1d
+osc([6,60].smooth().fast(1/10),1/8,300).luma().kaleid().modulateKaleid(shape(4,[0,1].smooth(),[0,1].reverse().smooth())).kaleid().modulateKaleid(shape(4,[0,1].reverse().smooth(),[0,1].smooth())).blend(src(o0).rotate([-1,1].smooth(),[-1,1].smooth()).scale([.9,1.1].smooth()),1/2).add(src(o0).rotate([-.1,.1].smooth(),[-.1,.1].smooth()).scale([.99,1.01].smooth()),1/8).sub(src(o0).rotate([-.1,.1].reverse().smooth(),[-.1,.1].reverse().smooth()).scale([.99,1.01].reverse().smooth()),1/4).blend(o0).out()

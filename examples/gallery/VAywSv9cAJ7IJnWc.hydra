@@ -1,0 +1,74 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+setResolution(800, 800);
+
+setFunction({
+	name: 'tileRotate',
+	type: 'combineCoord',
+	inputs: [{
+			type: 'float',
+			name: 'tilesX',
+			default: 4
+		},
+		{
+			type: 'float',
+			name: 'tilesY',
+			default: 4
+		},
+		{
+			type: 'float',
+			name: 'seed',
+			default: 1
+		}
+	],
+	glsl: `
+    vec2 uv = _st * vec2(tilesX, tilesY);
+    vec2 tile = floor(uv);
+    vec2 local = fract(uv) - 0.5;
+    float angle = fract(sin(dot(tile + seed, vec2(12.9898,78.233))) * 43758.5453) * 6.283185;
+    mat2 rot = mat2(cos(angle), -sin(angle), sin(angle), cos(angle));
+    local = rot * local;
+    return (tile + local + 0.5) / vec2(tilesX, tilesY);
+  `
+})
+
+var amount = 50;
+
+var list = {
+	threshold: -.6,
+	sw: 1,
+	rate: .1,
+	deg: .5,
+	r: 0,
+	g: 1,
+	b: .5,
+	blur: .9
+};
+
+s0.initCam();
+
+function tile(amount) {
+	return src(s0)
+		.tileRotate(o0, amount, amount, () => time / Math.pow(10, Math.PI + Math.E));
+}
+
+function pixel(amount) {
+	return src(s0)
+		.pixelate(amount, amount);
+}
+
+function beep(synth, threshold, sw, rate, deg, r, g, b) {
+	return synth.luma(threshold)
+		.invert(sw)
+		.colorama(rate)
+		.hue(deg)
+		.invert(sw)
+		.color(r, g, b);
+}
+
+beep(tile(amount)
+		.diff(pixel(amount)), list.threshold, list.sw, list.rate, list.deg, list.r, list.g, list.b)
+	.blend(o0, list.blur)
+	.out(o0);
+
+//screencap();

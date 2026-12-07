@@ -1,0 +1,53 @@
+fps=60
+speed=.5
+
+rn=()=>Math.random()
+btw=(a,b)=>rn()*(b-a)+a
+intgr=(a,b)=>Math.floor(btw(a,b)*1.1)
+ww=width>height?height/width:1
+hh=height>width?width/height:1
+
+s0.initImage("https://cdn.glitch.global/dd2c647b-d387-4510-b6e0-cd366d52905c/infini5.png?v=1697571213208")
+
+
+
+hush()
+rat=8500/816
+
+
+src(o0)
+//affines
+.scrollX(2/width)
+.blend(src(o0).hue(-1/width),()=>(Math.sin(time)+1)/2)
+.scale(1,1/ww).modulateRotate(solid(1).mask(noise(.3,.1).pixelate(width,1)),[.025*0]).scale(1,ww)
+//modulation
+.modulate(solid()
+          .add(gradient().brightness(-.5).mult(noise(1,-.1).scale(1,ww,hh,rn(),rn())))
+          .add(noise(1,.1).color(1,0).add(noise(3,.025).color(0,1)).scale(1,ww,hh,rn(),rn()))
+          .add(src(s0).scale(1,rat*ww,hh).modulate(solid(1,0),()=>time/50).brightness(-.5).color(1,0))
+.color(1/width,1/height)
+       ,1*0)
+
+//layers
+.layer(src(s0).scale(1,rat*ww,hh,rn())
+       //.diff(src(o2))
+       //doble imagen
+       .modulate(src(s0).scale(1,rat*ww,hh,rn()),()=>.25*Math.sin(time/10))
+       //movimiento de imagenes
+       .modulate(solid(1,0),()=>time/25)
+       .mask(osc(Math.PI,.25).add(noise(1,.1).scale(1,ww,hh)).thresh(1,0)
+             //.mask(noise(200,.01).thresh(()=>time/10%1,0))
+            )//.mask(noise(3,.1).thresh(.375,0))
+      )
+.out()
+
+
+
+osc(1,Math.PI/2).rotate([0,Math.PI/-2]).mask(noise(13,.1).thresh(0,0).pixelate(width,1))
+  .thresh(.99999,.001)
+  .modulateScale(noise(3,.1).pixelate(1,1),20)
+.add(src(o2).scale(1.125),.9)
+.blend(o2,.0025)
+.out(o2)
+
+render(o0)

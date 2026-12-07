@@ -1,0 +1,10 @@
+shape(206.943, 3, 2.247)
+	.scale(0.439, 0.036)
+	.color([0.34, 2.754].smooth(0.327), 0.001, 0.157)
+	.repeat(1.059, 0.017)
+	.modulateScale(osc(0.492, 0.874), -0.597)
+	.add(o0, 0.16)
+	.scale(0.114)
+	.posterize(13.994)
+	.contrast(0.944)
+	.out();

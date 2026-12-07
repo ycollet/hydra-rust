@@ -1,0 +1,8 @@
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Aircraft_section%2C_wood_mill%2C_Carriage_Works%2C_Eveleigh_%288495343887%29.jpg/1280px-Aircraft_section%2C_wood_mill%2C_Carriage_Works%2C_Eveleigh_%288495343887%29.jpg")
+osc(15).add(osc(100),2).blend(noise(64),1,3).color(2,0,0)
+  .blend(osc(15).add(osc(50),2).blend(noise(32),1,3).color(0.2,2,2))
+  .modulatePixelate(noise(2,0.2),500)
+  .modulate(osc(10))
+  .pixelate(360,240)
+  .contrast(2)
+  .out(o0)

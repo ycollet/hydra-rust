@@ -1,0 +1,10 @@
+// abre en otra pestaña un stream en vivo, para volver a estar con el exterior
+
+s0.initCam()
+src(s0).scale(1, 0.1).out()
+
+s1.initScreen()
+src(s1).out()
+
+osc(2).add(s0).blend(s1).out()
+

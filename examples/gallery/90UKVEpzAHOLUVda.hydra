@@ -1,0 +1,15 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+//https://raw.githubusercontent.com/magdaarques/jo/master/img/jo_3.jpg
+//https://raw.githubusercontent.com/magdaarques/jo/master/img/jo_1.jpg
+//s0.initCam()
+s1.initImage("https://raw.githubusercontent.com/magdaarques/jo/master/img/jo_3.jpg")
+src(o1,()=>a.fft[1]*10,2)
+  .modulate(osc(5,0.1,0.9).scale(1.001),()=>a.fft[0]).out(o0)
+ 
+src(o1)
+  .modulateHue(src(o0).scale(1.01),1)
+  .layer(osc(4,.1,2).modulateRepeat(src(s1).invert().scale(2,.3),.2,.8,.5).mask(shape(4,0.6,0.001).scrollY(({time}) => Math.sin(time) * .5)))
+  .out(o1)
+render(o1)

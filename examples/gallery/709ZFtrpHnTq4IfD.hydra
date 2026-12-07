@@ -1,0 +1,15 @@
+
+ 
+noise(10).color(1.9,1.10,1.199)
+.blend(o0).blend(o0)
+.blend(o0).blend(o0)
+.modulateHue(o0,50.5)
+.diff(o0)
+.hue(.755)
+.shift(1,1,.333)
+.out(o0)
+
+screencap()
+
+
+speed=1

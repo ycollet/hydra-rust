@@ -1,0 +1,32 @@
+// 1. Forzamos la inicialización del buffer de salida para evitar el error de 'undefined'
+src(o0).out(o0)
+
+// 2. Ahora aplicamos el algoritmo de Seohyo sobre el canal de salida
+noise(15, 0.5)
+  .contrast(40)
+
+  // Cuadrícula geométrica basada en tiempo
+  .pixelate(
+    () => 100 + Math.sin(time * 0.9) * 50,
+    () => 100 + Math.cos(time * 0.1) * 50
+  )
+
+  // Modulación cruzada para romper la simetría
+  .modulate(
+    osc(30, 0.2).rotate(1.5),
+    0.3
+  )
+
+  // Feedback seguro: Mezclamos con el frame anterior usando una opacidad fija
+  .blend(o0, 0.6) 
+  
+  // Distorsión interna sutil sobre el feedback para generar el patrón Moiré
+  .modulateScale(o0, 0.5)
+
+  // Filtro de alto contraste en blanco y negro puro
+  .luma(0.3, 0.02)
+  .color(1, 200, 1)
+  
+  .out(o0)
+
+speed = 0.1

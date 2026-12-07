@@ -1,0 +1,1 @@
+osc(100, 0.1, 1.5).saturate(256).modulate(osc(0.05,0.1,1.5).saturate(256).rotate(0,0.1),4).out()

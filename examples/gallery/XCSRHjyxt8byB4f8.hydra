@@ -1,0 +1,22 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Polygonal eyes
+// IG: @beatmelab
+
+osc()
+.thresh()
+.kaleid(4)
+.repeat(2,2)
+.mult(
+	osc(4,.1,1)
+    .kaleid(2)
+  	.rotate(Math.PI/2)
+)
+.add(
+	osc(4,.1,1)
+    .kaleid(2)
+  	.rotate(Math.PI/2)
+,.3
+)
+.modulateScrollY(voronoi(1,1))
+//.diff(src(o0).scrollX([-.002,.002]))
+.out()

@@ -1,0 +1,19 @@
+osc(17, 0, 0.7)
+	.color(1, 0, 1)
+	.rotate(0, -0.998)
+	.modulateRotate(o1, 0.994)
+	.out(o0);
+
+osc(36.908)
+	.rotate(9, 0.8)
+	.modulateRotate(o0, () => a.fft[0] * 29)
+	.out(o1);
+
+shape([73, 95, 79].fast(0.90), 0.199, 1)
+	.scale(() => Math.sin(time) * 0.2099 + 1)
+	.colorama(20)
+	.modulate(osc([5, 190, 185], 0.1, 1).rotate(0.7))
+	.modulateScale(osc([20, 50], 0.9995), 0.5)
+	.out();
+
+ 

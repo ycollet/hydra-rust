@@ -1,0 +1,8 @@
+//@flordefuego4
+ 
+osc(100,0).thresh(0.5,0).diff(osc(50,0).rotate(11).thresh(0.5,0))
+.mult(osc(200,0.05,2).diff(osc(100,0).rotate(11)).pixelate(50,50))
+.modulateScale(shape(4,0.3,0.1).scale(1,0.7).scrollX(0.2).scrollY(0,-0.2),[0.3,-0.3].ease())
+.modulateScale(shape(4,0.3,0.1).scale(1,0.6).scrollX([-0.35,-0.2].ease()),-0.5)
+.modulateScale(shape(200,1,0.5).scale(0.5,0.5),[0.7,-0.1].ease())
+.out()

@@ -1,0 +1,16 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initCam()
+src(s0).kaleid(4).
+out()
+osc(1,0.01, 1)
+  .blend(o0)
+  .color(-9, 0.9, 1.5)
+  .rotate(1, -0.5)
+  .modulate(shape(15)
+            .rotate(-1.8, 8)
+            .repeatX(0.2, 2))
+            .scale(0.5)
+  .out(o1) 
+render(o1)

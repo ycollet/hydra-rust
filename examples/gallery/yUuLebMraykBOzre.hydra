@@ -1,0 +1,11 @@
+
+//SAN IG: @sandra.nevermore
+
+osc(60,-0.018,0.3).diff(osc(60,0.08)
+                        .rotate(Math.PI/2))
+	.modulateScale(noise(3.5,2.6)
+                       .colorama(0.4)
+                   .modulateScale(osc(15).rotate(()=>Math.sin(time/2))),0.6)
+	.color(4,0.6,0.9).contrast(1.4)
+  .modulateKaleid(shape(5,0.1,1))
+  .out(o0)

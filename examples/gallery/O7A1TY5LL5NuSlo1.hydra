@@ -1,0 +1,14 @@
+a.show();
+a.setSmooth(0.6);
+
+shape(200)
+  .scale(() => a.fft[3] * 2)
+  .repeat(100)
+  .colorama(() => Math.sin(a.fft[1]) / 2)
+  .kaleid()
+  .rotate(() => a.fft[2])
+  .kaleid(10)
+  .luma()
+  .colorama()
+  .scale(() => time / 6)
+  .out(o0);

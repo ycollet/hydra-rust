@@ -1,0 +1,45 @@
+//based on Naoto
+
+setFunction({
+  name: 'modulateXYS',
+  type: 'combineCoord',
+  inputs: [
+    {
+      type: 'float',
+      name: 'amount',
+      default: 0.1,
+    }
+  ],
+  glsl:
+`   vec2 s=_c0.xy+vec2(_st-0.5);return (_st-s) * (1. + _c0.z) + s;`
+})
+
+n=50
+shape(99,0.15,0.1).repeat(n,n)
+  .modulateXYS(
+  gradient().repeat(n,n).color(1,1,0)
+  .add(osc(20).modulate(noise(3)).pixelate(n,n).color(0,0,.015),1)).out()
+
+A = window.innerHeight / window.innerWidth;
+
+src(o1)
+  .layer(
+    shape(100, 0.9, 0)
+      .scale(1, A, 1)
+      .invert([1, 1].smooth())
+  )
+  .layer(
+    osc(Math.PI * 2, 0.1, 2).modulate(
+      shape(100, 0.8, 0.15)
+        .scale(1, A, 1)
+        .color(0.5, 0.5, 0.5)
+        .mask(src(o0).rotate(0,0.1).diff(src(o0).rotate(0,-0.1).luma().invert()))
+        .add(gradient(), -1)
+,1)
+  )
+  .out(o1)
+
+
+render(o1)
+
+

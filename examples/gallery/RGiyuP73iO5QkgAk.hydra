@@ -1,0 +1,18 @@
+shape(2).rotate(1.5).scale(.0015791).modulate(osc(8).modulate(noise(2)))
+//.blend(src(o2).rotate(.2),.0005)
+  .modulateRepeat(noise(2).modulate(osc(2)))
+  .add(src(o2).modulateScrollX(noise(.2,.02)),.42)
+  .invert()
+  //.luma(.6)
+  .colorama(.1).hue(.1)
+.blend(src(o2).modulate(osc(7).rotate(1.5),.012))
+//.blend(src(o2).rotate(.2),.024)
+//.mult(src(o2).modulate(noise(2)),.8).hue(.54)
+//.diff(src(o2))
+  //.luma(.2)
+  .out(o2) 
+
+render(o2)
+
+
+screencap()

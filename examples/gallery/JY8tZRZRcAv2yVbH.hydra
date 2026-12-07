@@ -1,0 +1,10 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+hydraText.font = "serif"
+hydraText.lineWidth = "200%"
+str = " cherry cherry "
+solid(250,.2)
+	.blend(src(o0).scale(0.2).colorama(0.2))
+	.layer(text(str))
+	.diff(strokeText(str).modulateScale(noise(1,0.7), .4))
+	.out()

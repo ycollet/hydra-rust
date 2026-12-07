@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// 3 Phase Blending
+src(s0)
+  .blend(s1, () => Math.sin((time)) )
+  .blend(s2, () => Math.sin((time/(3/2))) )
+//.modulateKaleid(osc(5,0.2,0),0.5)
+	.out(o0);
+
+const aImages = ["https://upload.wikimedia.org/wikipedia/commons/0/0e/Analog_Computing_Machine_GPN-2000-000354.jpg", 	"https://upload.wikimedia.org/wikipedia/commons/6/65/%27bombe%27.jpg", "https://upload.wikimedia.org/wikipedia/commons/2/24/Women_holding_parts_of_the_first_four_Army_computers.jpg"];
+s0.initImage(aImages[0])
+s1.initImage(aImages[1])
+s2.initImage(aImages[2])

@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// disintegration
+// by Ritchse
+// instagram.com/ritc
+noise(18)
+.kaleid(25)
+.repeat(100)
+.pixelate(100)
+
+
+

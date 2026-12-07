@@ -1,0 +1,5 @@
+osc(21, 0).modulate(o1).out(o0)
+osc(40).rotate(1.57).out(o1)
+
+s0.initCam() // initialize a webcam in source buffer s0
+src(s0).kaleid(4).out() // render the webcam to a kaleidoscope

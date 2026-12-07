@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// NoisyStrippes
+// por Hastur Mora
+// https://www.instagram.com/hastur_mora/
+
+osc(()=>30+a.fft[0]*0.13,0.1,0).modulate(osc(10,1,30).rotate(()=>Math.sin(time))).modulate(noise(()=>a.fft[0]*10,2)).contrast(2).out(o0)
+
+noise(10,4).color([0,1].smooth(),[1,0].smooth(),0).rotate(()=>Math.sin(time)).out(o1)
+
+src(o0).modulate(o1,0.08).out(o0)

@@ -1,0 +1,5 @@
+
+///noise(5,0.1).out() 
+voronoi(3,8,13).out()
+shape(5,0.5,0.1).repeat(1,10000). out()
+

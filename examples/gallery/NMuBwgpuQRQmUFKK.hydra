@@ -1,0 +1,14 @@
+speed=.5
+lfo=[.234,.45,.56,.67,.78,.89,1,2,3.4,4.8,6,9]
+
+
+shape(5).rotate(3,2)
+.diff(src(o0).color(.75,.54,.9).luma(.02,.02).modulateRepeat(osc(lfo,.03)).rotate(3,.13).scale(2).modulateScrollY(osc(0.233,3))).contrast(.61).brightness(.8002)
+.modulateKaleid(osc(.234,.02))
+.modulateScale(osc(lfo,.03))
+.diff(src(o0).luma(-1,1),.95)
+.scale(-1.002)
+.invert(.892)
+.brightness(.031)
+
+.out()

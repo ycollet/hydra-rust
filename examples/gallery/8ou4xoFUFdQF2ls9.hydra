@@ -1,0 +1,36 @@
+
+ 
+ // PIA
+
+noise(3,2,1)
+.kaleid(6)
+.rotate(45,0.5)
+.scale([0.1,.05,0.2].fast(100))
+.repeat(0.3,4,7)
+.colorama(76)
+.out()
+
+
+hush()
+
+osc(3,6,9)
+.modulateKaleid(noise(1,3).repeat(2),09)
+.modulateScale(o0,10)
+.out()
+
+hush()
+
+noise(2,4)
+.colorama(9)
+.mult(osc(1,5,4))
+.modulateKaleid(voronoi(2,6).repeat(1),2)
+.out()
+
+
+hush()
+
+osc(()=>mouse.y/50)
+.colorama(1 )
+.out()
+
+

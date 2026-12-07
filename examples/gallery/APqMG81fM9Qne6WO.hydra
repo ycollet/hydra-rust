@@ -1,0 +1,3 @@
+//Hirotoshi Uchida
+pi=Math.PI
+noise(pi).colorama(pi).hue(pi,pi,pi).saturate(pi).brightness(1/pi/10).contrast(1/pi).posterize(pi,pi).out()

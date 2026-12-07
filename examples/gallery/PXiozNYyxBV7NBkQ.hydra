@@ -1,0 +1,16 @@
+//
+a.setBins(4)
+a.setSmooth(0.7)
+a.setCutoff(2)
+a.setScale(10)
+
+osc(12, 0.1, 1)
+  .color(40, 2, 0)
+  .rotate(() => a.fft[0] * 2)
+  .modulate(noise(3), () => a.fft[1] * 0.5)
+  .kaleid(() => Math.floor(a.fft[2] * 6) + 3)
+  .add(noise(60, 5).color(1, 1, 1), () => a.fft[3] * 0.6)  // capa de ruido
+  .out(o0)
+
+a.show()
+

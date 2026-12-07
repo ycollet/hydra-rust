@@ -1,0 +1,16 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc()
+	.modulateRotate(o0, 0.7)
+	.out();
+osc(33, 0.3, 0.3)
+	.diff(o3, 3)
+	.out(o1);
+osc(6, 0.2, 33)
+	.modulateKaleid(o3, 3)
+	.diff(o0)
+	.out(o2);
+src(o0, 3)
+	.mult(o1, 3)
+	.kaleid(11.762)
+	.out(o3);
+render(o2);

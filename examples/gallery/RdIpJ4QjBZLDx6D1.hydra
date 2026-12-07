@@ -1,0 +1,6 @@
+osc(25, .1, 1)
+	.blend(o0, .75)
+	.modulate(noise(3,.125))
+    .saturate(1.15)
+    .color(1,1,-1)
+    .out()

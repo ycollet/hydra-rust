@@ -1,0 +1,21 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// ARK session
+// CC-By Pablo Ramirez
+// @By MonoCanal~
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+hydraText.font = "sans-serif"
+hydraText.lineWidth = "10%"
+str = "ARK "
+
+
+src(o0)
+  .modulateKaleid(osc(1, 0.1, a.fft[0] * time / 180, 0.005),12)
+  .blend(voronoi(5,0.3,0.3),0.01)
+  .diff(osc(4,0.25,1))
+  .scale(.75)
+  .rotate(({time})=>(time%360)/2)
+.diff(strokeText(str) .scale(.7, () => a.fft[0] * 0.1 + 1.1).modulateScale(noise(1,1), .9))
+
+  .out()

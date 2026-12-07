@@ -1,0 +1,4 @@
+
+
+
+noise(12).posterize(5,0.1).modulate(o0,0.4).brightness(1.2).out()

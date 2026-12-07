@@ -1,0 +1,2 @@
+//@h1r010sh1
+noise(Math.PI/2).thresh().colorama(Math.PI).saturate(1.23).posterize(10).luma().diff(src(o0).rotate(.1).scale([1.001,1.01].smooth())).rotate(-.1).scale([.999,.99].reverse().smooth()).modulateRotate(noise(Math.PI),Math.PI/2).modulateScale(osc(5),[.9,1.1].smooth()).out()

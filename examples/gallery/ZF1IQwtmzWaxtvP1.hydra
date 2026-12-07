@@ -1,0 +1,5 @@
+
+
+shape(4,0.8,0.001).modulateRepeat(noise(1,0.2),16,8).mult(noise(0.1),0.3).modulate(o0,0.01)
+	.modulateRotate(osc(0.1),4).modulate(noise(1,1),0.09).modulate(o0,0.02).scale([1,2,3,2].fast(0.75))
+  	.out()

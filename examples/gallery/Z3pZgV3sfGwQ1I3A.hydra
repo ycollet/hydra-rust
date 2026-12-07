@@ -1,0 +1,39 @@
+a.setBins(4)
+a.setSmooth(0.92)
+a.setScale(6)
+
+ray = (rot) =>
+  shape(4, 0.25, 0.001)
+    .scale(
+      () => 1 + a.fft[0] * 0.08,
+      3.8,
+      0.015
+    )
+    .rotate(() => rot + a.fft[1] * 0.04)
+
+ray(0)
+  .add(ray(2.094))
+  .add(ray(4.188))
+  .color(1,1,1)
+
+  // jemná modrá/chromatická hrana
+  .add(
+    ray(0).add(ray(2.094)).add(ray(4.188))
+    .scrollX(0.003)
+    .color(0.15,0.45,1)
+    .mult(solid(1,1,1,0.35))
+  )
+
+  // jemná červená hrana
+  .add(
+    ray(0).add(ray(2.094)).add(ray(4.188))
+    .scrollX(-0.003)
+    .color(1,0.15,0.1)
+    .mult(solid(1,1,1,0.22))
+  )
+
+  .modulate(
+    noise(2,0.05),
+    () => 0.008 + a.fft[2] * 0.015
+  )
+  .out(o0)

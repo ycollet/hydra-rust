@@ -1,0 +1,64 @@
+
+
+
+//noise().pixelate(2000,1).out(o0)
+
+//a.setBins(5) // amount of bins (bands) to separate the audio spectrum
+a.show()
+a.setBins(5)
+a.fft[0]
+a.setCutoff(2)
+a.setScale(4)
+
+osc(()=>Math.sin(a.fft[3]),0.5,() => a.fft[0]*10)
+	//.rotate(3.14/2,0)
+	//.rotate(()=>Math.sin(time)*Math.PI,0)
+	//.rotate(()=>Math.sin(time),0)
+	.colorama(300)
+
+	
+	//.kaleid(()=>Math.sin(time/10000)*0.00006) //kaleidoscope thing
+	//.kaleid(()=>Math.sin(time/100)*0.1) //kaleidoscope thing
+
+	//.kaleid(() => 5 + a.fft[0]*2) //kaleidoscope thing
+	//.modulateKaleid(o0,() => 3 + a.fft[1]*2 )
+
+	.kaleid(()=>Math.sin(a.fft[1])/100) //kaleidoscope thing
+
+	//.kaleid(()=>a.fft[4]*10+4)
+	.blend(o0,0.8)
+
+
+	//() => a.fft[0]*4
+
+
+	//.luma(0.5,0.1)
+	//.thresh(0.3,0.1)
+
+	//.hue(() => Math.sin(time)/100)
+	
+
+
+//mask
+	.mask(shape(4))
+	
+	//.mask(voronoi(),3,0.5)
+
+
+//sound
+
+	//.modulate(noise
+	
+  
+  	//.sub(o1)
+	//.modulatePixelate(o1, 1080, 0.001 )
+    
+	//.modulateScale(o1,150,0.1)
+	//.blend(o1,
+	
+
+	//.modulate(o1)
+
+	
+	//.modulateScale(o0)
+	.out(o0)

@@ -1,0 +1,20 @@
+a.setSmooth(.99) // to make the sound reaction smoother, less jumpy
+a.setCutoff(4) // to set a threshold level for the frequencies - how high frequency should be to trigger the visual. the lower the value - the lower the frequency can be. if the value is set high - the visual will be triggered only when the frequency is that high = the reaction will be happening more precisely/less often
+a.setScale(8) // for the amount of reaction - the lower the value - the more reaction there will be. as if you "zoom into"
+
+osc(75,-0.002,0.3)
+  .diff(osc(60,0.08).rotate(1.7))
+.modulateScale(noise(2,0.25).modulate(o0,()=>a.fft[2]*0.5),0.6) 
+ .color(1,0.5,0.4).contrast(2).brightness(0.005)
+.add(src(o0).modulate(o0,()=>a.fft[0]*0.5),0.5)
+.invert()
+.modulateScale(osc(2),-0.2)
+//.scale(5) 
+//.scale(() => Math.sin(time/3))
+
+
+
+  .out()
+
+a.show()
+render(o0)

@@ -1,0 +1,14 @@
+
+ // by Ángel Jara
+osc([4,1,2,20,40,20,50],0.1)
+.thresh(0.3,0.001)
+.diff(osc(20,0.025)
+.thresh(0.3,0.001)
+   .diff(osc(30,0.05)
+.thresh(0.3,0.001)
+        .diff(osc([4,60,2,50],-0.05)
+.thresh(0.3,0.001)) 
+        )  
+     )
+.modulate(voronoi([0,1,2,1,0].smooth()))
+  .out()

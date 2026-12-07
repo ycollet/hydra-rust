@@ -1,0 +1,37 @@
+render(o3)
+
+
+src(s0).out(o0)
+ 
+.scrollX(1,0.1)
+
+src(o1)
+  .kaleid(4)
+  .scale(0.2)
+  .add(o0)
+ .out(o3)
+
+src(o0).scrollX(1,0.2).colorama(18).color(8,0,0).out(o1)
+
+hush()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+s0.initVideo("https://media.giphy.com/media/3ohhwfAa9rbXaZe86c/giphy.mp4")

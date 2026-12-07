@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+osc(-20, 0.01, 0.9).add(noise(9))
+  .rotate(7,0.9)
+  .kaleid(60)
+  .scale(1.01)
+  .pixelate(290,69)
+.out(o0)

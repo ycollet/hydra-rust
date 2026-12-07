@@ -1,0 +1,18 @@
+// Stormy clouds
+// @estepar_ia
+// www.instagram.com/border.sollie
+
+src(o0)
+.colorama(.001)
+.add(
+osc(10,.1,.5)
+)
+.rotate(1.5)
+.blend(
+  noise(20,.1)
+  .modulate(o0,.05)
+)
+.posterize(15,.52)
+.saturate(2.02)
+.out()
+

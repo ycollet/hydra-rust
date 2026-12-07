@@ -1,0 +1,22 @@
+//licuadora 2
+// ig:lupa_the_cyberspace_plant
+
+speed=0.3
+
+
+
+noise()
+
+.modulate(osc().scrollX(()=>math.sin(time)))
+.colorama(0.6)
+.rotate(()=> Math.cos(time)*3)
+.brightness(0.5)
+
+.mask(shape(222).blend(o0).scale(3).repeat(4).scrollY(()=> Math.sin(time)))
+
+.modulateScale(o0)
+.blend(o0)
+//.blend(o0)
+
+
+.out()

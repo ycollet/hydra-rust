@@ -1,0 +1,3 @@
+
+
+shape(100,0.01,1).invert(()=>Math.sin(time)*2).out(o0)

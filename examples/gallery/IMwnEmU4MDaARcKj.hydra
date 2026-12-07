@@ -1,0 +1,11 @@
+A=()=>window.innerHeight/window.innerWidth
+B=window.innerHeight/window.innerWidth
+lines=8
+lumaa=.9875
+lumab=.015
+
+
+noise(16*2,0).brightness(.25).pixelate(64,64).modulatePixelate(noise(8*2,0).pixelate(128,128),16,64)
+  .modulatePixelate(noise(8*2,0).pixelate(16,16),32,128).scale(1,A)
+.layer(osc(2*Math.PI*lines,0).scale(1,A).luma(lumaa,lumab).layer(osc(2*Math.PI*lines,0).rotate(Math.PI/2).luma(lumaa,lumab)))
+  .out()

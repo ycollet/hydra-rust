@@ -1,0 +1,6 @@
+// Sumet
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+s0.initScreen();
+src(s0);
+noise().pixelate(2000,1).out(o0)

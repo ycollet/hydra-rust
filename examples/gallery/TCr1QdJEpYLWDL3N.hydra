@@ -1,0 +1,24 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+voronoi(8,1)
+.mult(osc(10,0.1,()=>Math.sin(time)*1).saturate(3).kaleid(200))
+.modulate(o0,0.5)
+.add(o0,0.8)
+.scrollY(-0.01)
+.luma(0.3)
+.out()
+
+
+speed = 0.1
+
+voronoi(350,0.15)
+  	.modulateScale(osc(1).rotate(Math.sin(time)),.1)
+  	.thresh(.8)
+	.modulateRotate(osc(9),.4)
+
+	.brightness([-.02,-.17].smooth().fast(.5))
+	.out()
+	

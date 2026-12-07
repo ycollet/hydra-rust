@@ -1,0 +1,10 @@
+noise(3).thresh(0.6) // crea una máscara que solo se activa cuando el ruido es mayor que 0.8
+  .mult(osc(10,-0.25,1)) // multiplica la máscara con la oscilación
+  .color(1,1,1) // color
+  .modulate(noise(-50),()=>a.fft[0],-100) // modula el color con el ruido y el audio
+  .saturate(100).kaleid(50)
+  .mask(noise(25,2).modulateScale(noise(0.25,0.05))
+  .modulateScale(osc(6,-0.5,2).kaleid(50))
+  .mult(osc(3,-0.25,2).kaleid(50)))
+  .scale(0.1,0.5,0.75)
+  .out(o0)

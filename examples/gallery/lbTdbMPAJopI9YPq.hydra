@@ -1,0 +1,12 @@
+(async() => {//Caleb and JP
+
+osc(2000000000000000, 0)
+
+  .kaleid(9)
+  .modulate(noise(144345))
+  .pixelate(800,800)
+
+  .modulateScale(osc(14, 0).thresh(0.3, 0.6), () => 0.1 + mouse.y * 0.00009 + mouse.x * 0.00003)  
+  .modulateRotate(osc(10, 0).thresh(0.3, 0.6), () => 0.1 + mouse.y * 0.0002 + mouse.x * 0.001) 
+
+  .out(o0)})()

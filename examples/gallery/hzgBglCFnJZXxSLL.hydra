@@ -1,0 +1,68 @@
+//CONCERT 01 +++++++++++++++++++++++++
+
+//Hydra - Vidéo : Tourne disques
+s0.initVideo(
+  'https://cdn.pixabay.com/video/2021/02/16/65390-514139029_large.mp4'
+);
+s1.initVideo(
+  'https://cdn.pixabay.com/video/2021/02/16/65387-514139032_large.mp4'
+);
+s2.initVideo(
+  'https://cdn.pixabay.com/video/2021/02/16/65389-514139039_large.mp4'
+);
+s3.initVideo(
+  'https://cdn.pixabay.com/video/2020/05/07/38392-418005869_large.mp4'
+);
+
+//1 - Un tourne disques
+src(s0)
+  .saturate(() => Math.sin(time) * 2.5)
+  .out(o0);
+//2 - Quatre tourne disques
+/*src(s0).r().out(o0);
+src(s1).r().out(o1);
+src(s2).r().out(o2);
+src(s3).r().out(o3);
+render();*/
+
+//+++++++++++++++++++++++++++++++++++++
+
+//Hydra - Fréquences barres horizontales n&b
+//osc(50,.05,0) //1
+//osc([10,50,100,250,500,250,100,50,10]) //2 - alternance de différentes tailles
+//.rotate(() => time%360) //3 - en rotation
+//.out();
+
+//+++++++++++++++++++++++++++++++++++++
+
+//Hydra - Fréquences barres horizontales tricolores
+//osc(30,0.01,1)
+//.posterize([3,10,2].fast(0.5).smooth(1))  //1
+//.modulateRotate(o0,()=>mouse.x*0.003) //2 - légère rotation
+//.out()
+
+//+++++++++++++++++++++++++++++++++++++
+
+//Hydra - Vidéo : Aikido, déformation des formes et couleurs (13 mn)
+
+//URL : https://www.youtube.com/watch?v=30Sa0PLquFg
+/*s0.initScreen();
+src(s0).modulate(noise(1, 0.9)).colorama(0.5).out(o0);*/
+
+//+++++++++++++++++++++++++++++++++++++
+
+//Hydra - Kaleidoscope oval en n&b
+//osc(50, -0.1, 0).kaleid(50).out(o0);
+
+//+++++++++++++++++++++++++++++++++++++
+
+//Hydra - Vidéo : présentatrice télé
+/*s0.initVideo(
+  'https://media.istockphoto.com/id/831652688/fr/vid%C3%A9o/pr%C3%A9sentatrice-de-race-blanche-ld-pr%C3%A9sentant-sur-les-derni%C3%A8res-inondations.mp4?s=mp4-640x640-is&k=20&c=z61g2VyiJqZzioOkHRQMuIPMMf8itiFNhAuP_vTqujc='
+);
+src(s0)
+  .repeat(6.0, 6.0, 0.0, 0.0) //4 - nombre d'écrans
+  .mult(osc(13, 0.5, 5)) //3
+  .contrast( () => Math.sin(time) * 5 ) //2
+  .shift(0.1,0.9,0.3) //1
+  .out();*/

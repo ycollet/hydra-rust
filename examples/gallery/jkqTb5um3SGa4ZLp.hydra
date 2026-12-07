@@ -1,0 +1,4 @@
+noise(5.8,0.084)
+  .thresh( ()=>Math.sin(time/2) , [0.02].fast(0.16) )
+.color(0.988,0.980,0.788)
+  .out(o0)

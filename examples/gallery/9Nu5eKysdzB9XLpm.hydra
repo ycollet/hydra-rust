@@ -1,0 +1,38 @@
+osc(5, 0.9, 0.001)
+    .kaleid([3,4,5,7,8,9,10].fast(0.1))
+    .color(0.5, 0.3)
+    .colorama(0.4)
+    .rotate(0.009,()=>Math.sin(time)* -0.001 )
+    .modulateRotate(o0,()=>Math.sin(time) * 0.03 + 0.01*a.fft[2])
+    .modulate(o0, 0.9)
+    //.scale(0.9)
+    //.invert()
+    .mask(shape(4, 0.5, 0.12 + 0.01*a.fft[1]))
+    .out(o0)
+
+shape(4, 0.1, 0.2)
+  .color(1, 0.3, 0.)
+  .out(o0)
+
+src(o1)
+  .scroll(()=>0.02*a.fft[1], ()=>0.02*a.fft[2])
+  .layer(src(o0).scale(1))
+  .diff(src(o1).mask(noise(4, 0.06).thresh(0.2).pixelate(16, 16)).scale(()=>1.08 + a.fft[0]).modulate(noise(16, 0.26).thresh(0.2).pixelate(16, 16), ()=>a.fft[1]*2))
+  .out(o1)
+
+src(o1)
+  .mask(noise(3,()=> 0.5+a.fft[0]*0.5).thresh(()=>0.5-a.fft[1], ()=>a.fft[2]).pixelate())
+  .out(o2)
+
+a.setSmooth(0)
+
+
+
+
+a.show()
+
+render(o2)
+
+hush()
+
+speed = 0.5

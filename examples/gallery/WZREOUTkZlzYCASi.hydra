@@ -1,0 +1,33 @@
+// default
+s0.initCam();
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+src(s0)
+	.invert()
+	.out(o0);
+// by Mahalia H-R
+// IG: mm_hr_
+shape(() => Math.sin(time) + 1 * 3, .5, .01)
+	.repeat(5, 3, () => a.fft[0] * 2, () => a.fft[1] * 2)
+	.scrollY(.5, 0.1)
+	.layer(src(o1)
+		.mask(o0)
+		.luma(.05, 0.579)
+		.invert(1.352))
+	.modulate(o1, .04)
+	.out(o0);
+osc(40, 0.09, 0.9)
+	.color(.5, 0, 9.438)
+	.modulate(osc(10)
+		.rotate(0.407, 0.5))
+	.rotate(0.968, 0.2)
+	.out(o1);
+render(o0);
+s0.initScreen();
+s0.initScreen();
+src(s0)
+	.scrollX(0, 0.05);
+// what lies beneath
+voronoi(9, 5, 8)
+	.brightness(() => Math.random() * 10.15)
+	.modulatePixelate(noise(21, 0.5), 90)
+	.out(o0);

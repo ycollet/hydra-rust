@@ -1,0 +1,9 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(10).color(2,1.5,0).shift(0.5).kaleid(5).rotate([5,0.1]).color(5,4,2).add(o1).out(o0)
+//repeat
+noise().out(o1)
+//noise().out()
+render(o0)

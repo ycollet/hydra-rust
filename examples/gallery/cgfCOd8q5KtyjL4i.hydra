@@ -1,0 +1,11 @@
+// Wormy Rain
+// by Lilu Herlambang
+// IG @a.v.suals
+
+osc(100,0.1,0.2)
+.color(1,2,3,1)
+.brightness(-0.3)
+.modulate(noise(50,8.2))
+.modulateScale(o0, ()=>mouse.x*0.003, ()=>mouse.y*0.0003)
+.posterize()
+.out()

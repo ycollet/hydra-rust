@@ -1,0 +1,15 @@
+(async() => {
+    
+noise(0.2,.2).rotate(.4).diff([2,.1,.2]).out(o2)
+osc(.1,.23,.1).diff([.1,.3,2]).out(o1)
+src(o1).out()
+src(o1).rotate(()=>3).modulateHue(osc(3,.2,.1),4).out(o2)
+src(o1).blend(noise(),3).scale(-.005).rotate(.001).modulateRotate(osc(.2,.223,.1),3).modulate(osc(),.0001).invert(.4).colorama(.008).out(o2)
+src(o1).modulate(noise(),2000).out()
+src(o2).kaleid(0.000009).modulateRotate(osc(2,2,1),5).modulateScale(osc(2,.3,2),4).diff([.01,.1,.2]).out()
+src(o1).kaleid(0.5).out(o1)
+src(o3).mult(noise(),.0000009).rotate(.4).out(o3)
+osc(3,3,3).diff([5,3,.1]).blend(noise(),4).modulateRotate(osc(2,3.1,2.2),3).modulateScale(osc(3,3,45),4).out(o3)
+noise(33,.4).modulateRotate(osc(2,.4,1),5).diff([.2,.2,.01]).blend(noise(150000,4),400).modulateHue(osc(2.3,.3,.1),.2).out()
+
+})().catch(err=>log(err.message,"log-error"))

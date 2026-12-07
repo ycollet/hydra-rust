@@ -1,0 +1,27 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+
+osc(0.5,9,55)
+  shape(420)
+   .repeat(420)
+  .rotate(0.8)
+  .diff(osc(5))
+  .color(0.5,8,9)
+  .kaleid(2)
+  .out()
+render()
+
+s1.initCam()
+src(s1)
+.diff(o0)
+  .color(0.1,0.3,05)
+  .kaleid(8)
+  .out(o1)
+osc(8,0.8, 0.1).diff(o1).out(o2)
+src(s3)
+   shape(6)
+  .repeat(420)
+  .blend(osc(55,0.1,88))
+  .color(0.4,0.8,0.2)
+  .out(o3)
+

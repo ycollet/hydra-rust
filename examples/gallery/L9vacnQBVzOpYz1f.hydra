@@ -1,0 +1,10 @@
+//Ángel Jara basado en 
+//trying to get closer
+//by Ritchse
+//instagram.com/ritchse
+ 
+osc(60,-0.015,0.3).diff(osc(60,0.08).rotate(Math.PI/2),0.5)
+.invert().brightness(0.1).contrast(1.2)
+.modulateScale(osc(22).diff(osc(60,0.08).rotate(Math.PI/2)),0.5)
+.pixelate(30,60)
+.out()

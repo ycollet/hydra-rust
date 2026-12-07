@@ -1,0 +1,49 @@
+await import("https://livecode.emptyfla.sh/hydra/lib/all.js")
+
+// sculptToHydraRenderer(() => {
+//   mirrorN(3, .3)
+//   rotateX(time)
+//   color(getRayDirection())
+//   sphere(.01+nsin(time)*.1)
+// }).out(o0)
+window.audioTime = window.audioTime || 0
+window.audioTime2 = window.audioTime || 0
+
+update = () => {
+  window.audioTime += a.fft[2]
+  window.audioTime2 += a.fft[3]
+}
+flameEngine.setConfig(
+  flame()
+  .colorful(.4)
+  .exposure(3)
+  .addTransform(
+    transform()
+    .linear()
+    .x([1,1])
+    .y(()=>[0,1])
+    .rotateO(()=>audioTime/100, 0)
+  )
+  .addTransform(
+    transform()
+    .sinusoidal()
+    .rotateX(()=>audioTime/20, 0)
+    .rotateY(()=>audioTime2/20, 0)
+  )
+)
+
+flameEngine.start()
+
+s0.init({src: flameEngine.canvas})
+
+src(o1)
+	.modulateHue(o1, 5)
+// 	.layer(src(o0).mask(o0))
+	.layer(src(s0).luma())
+// 	.modulateScale(warp(1,.2,2), .01)
+	
+// 	.hyperbole8([0.001, 0.02].ease('easeInOutCubic'))
+	.out(o1)
+
+// src(s0).out(o1)
+render(o1)

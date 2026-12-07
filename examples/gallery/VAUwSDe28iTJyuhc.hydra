@@ -1,0 +1,7 @@
+// FO NO Ri
+
+src(o0)
+  .modulateHue(src(o0).scale(1.01),1)
+  .layer(osc(4,0.5,2).mask(shape(4,0.5,0.001)))
+	.modulate(o0, () => mouse.x * 0.0003)
+  	.out(o0)

@@ -1,0 +1,31 @@
+//Creazione guidata texture e trasformazione geometrica e cromatica
+gradient() 
+.kaleid() 
+.brightness()
+.out(o0)
+//Creazione guidata texture ed effetto filtro 
+osc()
+.blend()
+voronoi(1)
+  .out(o1)
+//Creazione guidata Texture + trasformazione → effetto di filtro + trasformazione
+voronoi() 
+.repeatX() 
+.colorama()  
+.modulate()
+shape() 
+.pixelate() 
+.contrast(1) 
+  .out(o2)
+//Creazione guidata immagine come texture (Palazzo Comunale Cremona)
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/f/f1/Project_140917_4896.jpg")
+src(s0) //Come texture iniziale usa l’immagine sorgente
+.kaleid() //trasformazione geometrica di s0 
+.contrast()
+shape(8)
+.repeat()
+.color(0.5)
+.out(o3)
+
+render()
+

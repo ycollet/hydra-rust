@@ -1,0 +1,41 @@
+//star supreme
+//by genesis cabrera
+
+await import("https://emptyfla.sh/bl4st/bundle-global.js")
+
+flameEngine.setConfig(
+	flame()
+  	.colorful(.7)
+  	.exposure(1.05
+            )
+  	.addTransform(
+    	transform()
+    	.heart()
+    )
+  	.addTransform(
+    	transform()
+    	.swirl()
+    )
+.addTransform(
+    	transform()
+    	.julia()
+      	.rotateX() 
+    )
+)
+
+flameEngine.start()
+
+s0.init({
+	src: flameEngine.canvas
+})
+
+src(o0)
+	.layer(
+		src(s0)
+		.luma())
+	.scale(1.002)
+	.modulateRotate(noise(1), .01)
+	.out()
+
+
+

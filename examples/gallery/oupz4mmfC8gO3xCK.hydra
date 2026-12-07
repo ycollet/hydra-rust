@@ -1,0 +1,3 @@
+osc().out() //run this first
+
+noise().mult(osc(100,0.01,10)).out() //now try this one

@@ -1,0 +1,13 @@
+//Ángel Jara
+p5 = new P5()
+p5.hide()
+s0.init({src:p5.canvas})
+src(o0).modulateScale(osc()).layer(solid([0,1].smooth()).mask(s0))
+  .scrollX(0.1,0.1).out()
+p5.textSize(120)
+p5.textAlign(p5.CENTER)
+p5.draw =()=>{
+p5.background(0)
+p5.fill(255);
+p5.text("RETROFUTURISMO",p5.width/2,p5.height/2);
+}

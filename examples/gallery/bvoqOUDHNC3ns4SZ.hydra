@@ -1,0 +1,28 @@
+// more spugedelik modulations
+let val = 4 + Math.random() * Math.random() + Math.random() * 2;
+let r = Math.random() + 2;
+let freq = 0.665;
+update = () => {
+	r += 0.1;
+	freq += 0.01;
+};
+shape(3, .4).modulate(voronoi().rotate(0,0.5)).
+mask(
+noise(val, 1.289)
+	.color(r, 0.919, 2.0)
+	.modulate(noise(freq, val * .1)))
+	.sub(src(o1)
+		.color(r, 0.014, 0.191)
+		.diff(src(o1)
+			.modulate(voronoi(6.53, 1.597, 17.43)))
+		.modulate(osc(freq, 0.0006, freq)))
+	.sub(src(o1)
+		.modulate(noise(5))
+		.scrollX(0., 0.038))
+	.out(o0);
+src(o0)
+	.color(1.1, 9.1, 0.1)
+	.blend(src(o1)
+		.rotate(0, -.2))
+	.out(o1);
+render(o0);

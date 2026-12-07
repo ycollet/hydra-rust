@@ -1,0 +1,24 @@
+shape(()=>Math.sin(time)+1*5, .5,.01)
+.color(255,255,0)
+.scale( amount = Math.sin(time)+1*5, xMult = 1, yMult = 1, offsetX = 0.5, offsetY = 0.5 )
+.scrollY(.1,0.05)
+.scrollX( mouse.x )
+
+
+.layer(
+  src(o1)
+  .mask(o0)
+
+
+)
+.modulate(o1,.02)
+.out(o0)
+
+osc(40, 0.09, 0.9)
+
+.modulate(osc(10).rotate(1, 0.5))
+.rotate(1, 0.2)
+.out(o1)
+
+render(o0)
+

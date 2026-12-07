@@ -1,0 +1,7 @@
+//3D pixelate
+//@HirotoshiUchida
+speed=1/4
+sin=()=>Math.sin(time)
+cos=()=>Math.cos(time)
+tan=()=>Math.tan(time)
+voronoi([0,20].ease(tan).fast(1/16),1,[0,5].ease(tan).fast(1/16)).modulatePixelate(shape(4,[0,1].ease(sin),[0,1].ease(cos)).diff(shape(4,[0,1].smooth(),[0,1].reverse().smooth())).diff(shape(4,[0,1].ease('sin'),[0,1].reverse().ease('sin')))).modulateScrollY(osc(1).repeat(2,2).scroll(()=>Math.sin(time),()=>Math.cos(time))).modulateScrollY(osc(2).repeat(2,2).scroll(()=>Math.cos(time/2),()=>Math.sin(time/2))).modulateScrollY(osc(3).repeat(2,2).scroll(()=>Math.sin(time/3),()=>Math.cos(time/3))).modulateScrollY(osc(4).repeat(2,2).scroll(()=>Math.cos(time/4),()=>Math.sin(time/4))).invert([0,1].smooth().fast(1/4)).diff(voronoi([0,20].reverse().ease(tan).fast(1/16),1,[0,5].reverse().ease(tan).fast(1/16)).modulatePixelate(shape(4,[0,1].reverse().ease(sin),[0,1].reverse().ease(cos)).diff(shape(4,[0,1].reverse().smooth(),[0,1].smooth())).diff(shape(4,[0,1].reverse().ease('sin'),[0,1].ease('sin')))).modulateScale(osc([0,5].smooth().fast(1/16),()=>Math.tan(time))).invert([0,1].reverse().smooth().fast(1/4))).mult(osc(10,0.5,300).diff(gradient(1)).diff(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth())).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).saturate([0,5].smooth()).brightness([0,1].smooth()).contrast([1,2].smooth()).scale([0,1].smooth().fast(1/2)).invert()).out()

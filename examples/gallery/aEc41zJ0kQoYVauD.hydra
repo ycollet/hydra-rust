@@ -1,0 +1,7 @@
+
+
+osc(50,0,6)
+  .modulate(osc(21,5.25,0))
+  .modulateScale(osc(1))
+  .modulateKaleid(osc(35),0.1,1)
+  .out()

@@ -1,0 +1,17 @@
+solid(0,0,0)
+  .add(shape(4,0.9,0.1),.99)
+  .repeat(20,20)
+  .invert()
+  .modulateScale(osc(10,0.1),0.1)
+  .scale(1,331/680,1)
+  .rotate(0.04)
+  .out(o1)
+
+src(o1)
+  .color(1,0,0)
+  .scale(1.0025)
+  .modulate(noise(5,0.5),0.0025)
+  .add(src(o1).color(0,1,1))
+  .add(o0,0.4)
+  .out(o0)
+  

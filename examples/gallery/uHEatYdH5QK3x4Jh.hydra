@@ -1,0 +1,8 @@
+shape(80)
+  .color(0,0,0.5)
+  .add(o0,0.95)
+  .scrollX([0.25,0.1,0.333])
+  .scrollY([0.2,0.15].ease())
+  .pixelate(50,25)
+  .hue(0.1)
+  .out()

@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by 5312135
+// https://www.instagram.com/seriesgenerativeworks/
+shape(100,0.25,1)
+  .invert(()=>Math.sin(time * .5))
+  .modulatePixelate(voronoi(15, .7, .5),7.5)
+  .modulateScrollX(osc(10),0.5,0)
+  .color(1,0,0)
+  .rotate( () => time%90 )
+  .out(o0)

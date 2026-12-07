@@ -1,0 +1,75 @@
+// 1. el oído de Hydra con el micrófono: a.fft[0] graves, a.fft[1] medios, a.fft[2] agudos
+a.setBins(3)
+a.setSmooth(0.6)
+a.setCutoff(5)  // para música fuerte: súbelo si todo se mueve sin parar, bájalo si casi no reacciona
+a.setScale(6)
+a.show()  // a.hide() esconde las barras
+
+// 2. espacio: solo para apagar y prender la reacción al sonido (esconde el código con Ctrl+Shift+H)
+escucha = 1
+oculto = () => { let e = document.querySelector(".CodeMirror"); while (e && e.style.opacity !== "0") e = e.parentElement; return !!e }
+onkeydown = (e) => { if (e.code === "Space" && oculto()) { e.preventDefault(); escucha = 1 - escucha } }
+
+// 3. el tiempo: en "evolucion" segundos los rayos se vuelven un torbellino (vuelve a ejecutar para empezar de nuevo)
+evolucion = 90
+inicio = time
+torbellino = () => Math.min((time - inicio) / evolucion, 1)
+
+// 4. suavizado: el sonido reacciona rápido pero sin parpadeos, y el giro se acumula sin saltos
+sonido = [0, 0, 0]
+giro = 0
+update = (dt) => {
+  for (let i = 0; i < 3; i++) sonido[i] += (Math.min(a.fft[i], 1) * escucha - sonido[i]) * 0.2
+  giro += (0.05 + torbellino() * 0.25 + sonido[1] * 1.5) * dt / 1000  // medios y torbellino: gira más rápido
+}
+bajos = () => sonido[0]
+medios = () => sonido[1]
+altos = () => sonido[2]
+
+// 5. dos retículas: bloques grandes para la silueta escalonada y celdas finas para el punteado
+columnas = 24  // bloques grandes, más anchos que altos
+filas = 27
+fino = 3  // cada bloque grande se divide en 3 x 3 celdas finas
+celda = (n) => shape(4, 0.1, 0.7).repeat(columnas * n, filas * n)  // claro al centro, oscuro al borde
+
+// 6. los rayos que se vuelven torbellino
+rayos = () => osc(10, 0.03, 0)
+  .rotate(Math.PI / 2)  // las franjas de osc se vuelven rayos con kaleid
+  .kaleid(7)
+  .rotate(() => giro)
+  .modulateRotate(osc(1, 0).kaleid(100), () => torbellino() * 4 + bajos() * 2.5)  // espiral: crece con el tiempo y con los graves
+  .modulate(noise(1.5, 0.1), () => 0.03 + altos() * 0.2)  // agudos: los rayos ondulan (centrados: así el túnel no se corta en los bordes)
+
+// 7. ondas: anillos que salen del centro con cada golpe de graves
+ondas = () => osc(40, -0.4, 0).kaleid(100)  // anillos que viajan hacia afuera
+  .mult(osc(40, -0.4, 0).kaleid(100))  // más finos
+  .scale(() => 1 + bajos() * 0.5)
+
+// 8. el túnel (o1): la imagen anterior se acerca y gira, así todo viene hacia ti
+src(o1)
+  .scale(() => 1.015 + bajos() * 0.04)  // graves: el túnel acelera hacia ti
+  .rotate(() => 0.002 + torbellino() * 0.01 + medios() * 0.02)  // el túnel gira, cada vez más
+  .blend(rayos().add(ondas(), () => bajos() * 0.8), () => 0.45 + bajos() * 0.3)  // entran rayos y ondas nuevas (graves: más)
+  .out(o1)
+
+// 9. dos capas de punteado: atrás fino y gris, adelante en bloques blancos que se abren con los graves
+fondo = src(o1)
+  .pixelate(columnas * fino * 2, filas * fino * 2)
+  .add(celda(fino * 2), 0.35)
+  .thresh(1, 0.02)
+  .color(0.28, 0.28, 0.3)  // gris: lejos
+silueta = () => src(o1).pixelate(columnas, filas).thresh(() => 0.55 - bajos() * 0.3, 0)
+frente = src(o1)
+  .pixelate(columnas * fino, filas * fino)
+  .add(celda(fino), () => 0.3 + altos() * 0.45)  // agudos: los puntos crecen
+  .thresh(1, 0.02)
+  .mult(silueta())
+
+// 10. la salida: el frente tapa el fondo, bordes un poco más oscuros para dar profundidad
+fondo
+  .mult(silueta().invert())  // el fondo solo se ve donde no hay frente
+  .add(frente)
+  .mult(shape(100, 0.6, 0.9).scale(1, 9 / 16, 1).add(solid(0.45, 0.45, 0.45)))  // viñeta suave
+  .add(solid(0.06, 0.06, 0.06))  // negro profundo, no puro
+  .out(o0)
+render(o0)

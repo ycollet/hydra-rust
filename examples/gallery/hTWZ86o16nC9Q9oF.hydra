@@ -1,0 +1,7 @@
+osc(3) 
+  .repeat(10, 5) 
+  .color(0.60, 0.30, 0.10) 
+  .rotate(() => mouse.x / width * 5.25)
+  .modulate(noise(2), () => mouse.y / height)
+  .out()
+

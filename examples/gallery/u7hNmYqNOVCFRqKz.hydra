@@ -1,0 +1,9 @@
+imgEl = document.createElement('img');
+imgEl.crossOrigin = 'anonymous';
+imgEl.src = 'https://i.imgur.com/A8eQsll.jpeg'
+
+s1.init({src: imgEl});
+
+src(s1).diff(osc(3, 0.1, 1.2)).out(o0)
+
+render(o0)

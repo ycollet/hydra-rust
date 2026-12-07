@@ -1,0 +1,21 @@
+(async() => {
+    // Perpetual elevator buttons
+// By Khoparzi
+// http://khoparzi.com
+function yuri(pam) {
+	let gig = (pam * time * 1) / Math.tan(time)
+	return gig
+}
+osc(yuri(3) / 256, 0.1, 0.5)
+	.diff(osc(10, 0.2))
+	.rotate(yuri(time))
+	.kaleid(Math.cos(time))
+	.rotate(yuri(20))
+	.diff(voronoi(yuri(200)).rotate(yuri(Math.sin(time)*360)).kaleid(3))
+.hue(time, time/Math.sin(time), time*2)
+.shift(Math.sin(time*100),0.2,0.52,Math.tan(time/3.14))
+.diff(osc(yuri(30),time*0.2))
+.pixelate(256,256)
+	.out()
+
+})().catch(err=>log(err.message,"log-error"))

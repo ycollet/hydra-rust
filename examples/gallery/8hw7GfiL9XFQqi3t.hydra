@@ -1,0 +1,21 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+//GLIMPSE
+src(o0).scale(1.1).layer(osc(8,.5,.5)
+.mult(osc(6,.1,()=>Math.sin(time/1.5)+2,1).color(15,[0,1].smooth(),0)
+.mult(
+  		noise(5,.1).brightness(.01).contrast(.82)
+		.diff(osc(10,0.1,()=>Math.sin(time/3)+15)))
+.diff(
+  		noise(3,.1).brightness(.01).contrast(.72)
+  		.rotate(()=>time/33))
+.scale(()=>Math.sin(time/6.2)*.12+.51)
+.modulateScale(
+  		osc(3,.1,.01).rotate(3.14/2).color(1,15,19)
+  		.rotate(
+          ()=>Math.sin(time/25).scale(.39).scale(1,.6,1).invert(), ()=>Math.sin(time/5.3)*0.004)
+  		.rotate(()=>time/22)).color(()=>Math.sin(time/5))
+.mask(shape(100,()=>Math.sin(time/5)+1,.6).scale(1.2,.6)
+       )).mask(shape(1000,.001,.5)))
+  .out()

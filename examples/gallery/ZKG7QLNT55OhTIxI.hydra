@@ -1,0 +1,62 @@
+// bouncing and drawing
+// @estepar_ia
+p1 = new P5();
+s0.init({src:p1.canvas})
+p1.hide();
+
+var x = 0;
+var y = 0;
+var tam = 100;
+var velX = 2;
+var velY = 4;
+var aceY = 0.2;
+
+p1.draw = () => {
+  	var piso = height;
+	p1.clear();
+   	p1.background(0);
+  	p1.stroke(128);
+ 	p1.fill(242, 210, 65);
+  	p1.ellipse(x + tam,y + tam,tam, tam);
+   if((x+tam) >= width) {
+    velX = -velX; 
+  }
+  if((x+tam) <= 0) {
+    velX = -velX; 
+  }
+  if((y+tam) > piso) {
+    y = piso-tam;
+    velY = velY *-0.8
+  }
+   if(p1.mouseIsPressed) {
+      y = y-tam/2;
+      velY = velY *-0.1;    
+      if(velX > 0)
+      {
+        velX = 2;    
+      }
+      else
+      {
+        velX =-2;    
+      }
+  }
+  velX = velX *0.997;
+  velY += aceY;
+  x += velX;
+  y += velY; 
+}
+
+src(s0)
+	.scale([0.33,.5,.8,1.01,1.30].fast(.35))
+	.blend(src(o0).scrollX(.003))
+	.diff(src(o0).thresh(0.4))
+.blend(src(o0)).colorama(.021).hue(50)
+
+
+
+.out()
+
+
+
+
+

@@ -1,0 +1,1 @@
+gradient(7).repeat(50,70).kaleid([87,1,87,98].fast(0.01)).modulateScale(osc(4,-0.5,0).kaleid(1).scale(0.7),15,0).out()

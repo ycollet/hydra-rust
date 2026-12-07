@@ -1,0 +1,2 @@
+//Hirotoshi Uchida
+src(o0).hue(.1,.2,.3).saturate(10).brightness(-1).contrast(1.01).modulatePixelate(src(o0).scroll(-.1,-.1).rotate(-.1).scale(.99),2).modulateHue(src(o0).scroll(.1,.1).rotate(.1).scale(1.01),2).layer(solid(0,.9,1,1).luma().sub(shape(5,.3,.4).colorama(2).mask(voronoi()))).out()

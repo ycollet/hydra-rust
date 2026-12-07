@@ -1,0 +1,5 @@
+
+a.hide()
+osc(30, 0, 2).rotate(1.57)
+.color(2, 0.7, 2).modulate(osc(20, 0, 0)).modulateRotate(o0, () => 0 * 0.2)
+.modulate(o0, () => a.fft[0] * 0.2).scale(0.9).out(o0);

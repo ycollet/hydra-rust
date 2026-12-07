@@ -1,0 +1,1 @@
+noise(9,13).add(osc(30,4,7)).add(voronoi(56,4,7)).out()

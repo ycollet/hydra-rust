@@ -1,0 +1,67 @@
+
+osc(1, 0, ()=>7.1+Math.abs(Math.sin(time/4)))
+  // .color(.3,.5,1)
+  .modulate(noise(3, .7))
+  .brightness(-.5)
+  .add(
+    shape(3, .01, .6)
+    .scale(.6)
+    .modulateRotate(noise(1.2, .05), 8)
+    .modulate(noise(.9, .05))
+  , .3)
+  .add(
+    shape(2, .01, .6)
+    .scale(.6)
+    .modulateRotate(noise(1.2, .05), 8)
+    .modulate(noise(.9, .05))
+  , .2)
+  .add(
+    src(o0)
+   , .2)
+.saturate(1.2)
+.contrast(1.2)
+.out(o1)
+
+circle = (size,blur=.1)=>
+	shape(64,size,blur)
+
+circle(.35, .01)
+  .diff(circle(.15,.3))
+.scale(.6)
+.scroll(0, .2)
+.modulate(noise(.1, .1))
+.repeat(2, 2, [.3, .4]
+        .ease('easeInOutQuad'),
+        [0, .1]
+        .ease('easeInOutQuad')
+       )
+.scrollX(0, -.03)
+.scrollY(0, .04)
+.add(
+circle(.35, .01)
+    .diff(circle(.15,.28).scroll(.015,.015))
+.scale(.75)
+.scroll(0, -.25)
+.repeat(2, 2, .5)
+.scrollX(0, 0.1)
+.scrollY(0, .03)
+  ,.8)
+.add(
+circle(.35, .01)
+    .diff(circle(.15,.3))
+.scroll(0, .2)
+.scale(.875)
+.repeat(2, 2, 0)
+.scrollX(0, -.05)
+.scrollY(0, .1)
+ , .5 )
+.scale([.5, .8].ease('easeInOutQuad')
+      .fast(.25))
+
+.out(o0)
+
+fps=60
+
+// setResolution(480,640)
+
+render(o1)

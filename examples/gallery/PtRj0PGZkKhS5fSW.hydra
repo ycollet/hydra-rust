@@ -1,0 +1,6 @@
+osc(10,.5,.4)
+.scale(.5)
+.kaleid(120)
+.colorama (10)
+.hue(65)
+.out()

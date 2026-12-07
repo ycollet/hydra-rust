@@ -1,0 +1,4 @@
+ladygaga=8
+tumama=10
+shape(4).add(osc(ladygaga,tumama,ladygaga)).kaleid(666).add(shape(tumama))
+.out()

@@ -1,0 +1,12 @@
+(async() => {
+    
+//lucas y su computadora
+//hex bort
+// https://lucasysucomputadora.github.io/lysuc-web
+
+src(o0).layer(osc(13,0,0.2).hue([0.1,0].smooth().fast(0.5))
+  .modulate(osc(21,0,0))
+  .modulateScale(osc(34,0))
+.modulateKaleid(voronoi(5,0.01).modulate(noise(5),0.4),6).mask(shape(6,0.2,0.01).rotate(()=>time/2)).luma()).scale(1.01)
+  .out()
+})().catch(err=>log(err.message,"log-error"))

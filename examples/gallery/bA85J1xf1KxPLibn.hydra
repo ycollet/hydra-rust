@@ -1,0 +1,6 @@
+a.hide()
+bpm = 169
+phase = () => (time * (bpm / 60)) % 1
+
+gradient(0).colorama(() => Math.sin(time*0.6)).add(o0,()=>a.fft[0]*0.5).mask(shape(999,()=>a.fft[0],0.2)).scale(() => 0.5 + phase() * 0.5).repeat(10)
+.out()

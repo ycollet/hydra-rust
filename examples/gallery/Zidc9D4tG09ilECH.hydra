@@ -1,0 +1,29 @@
+//Geometry in RGB
+//by Andrei Slach
+//@HypnagogiaTV
+//IG: @hypnagogic_states
+
+shape(4,0.5,0.1)
+.scale(0.8,0.5)
+.mult(osc(100,-0.02,0.5).color(1.02,1.9,0.9).rotate(-1.57).modulateRotate(noise(10).modulate(noise(3).blend(o0,-0.01))))
+.diff(shape(3,0.5,0.1)
+.scale(0.55,0.5)
+.scrollX(0.3)
+.scrollY(0.08)
+.mult(osc(15,0.02,0.5)
+.color(3.2,1,0.9)
+.rotate(1.57)
+.modulateRotate(noise(6)
+.modulate(noise(2)
+.blend(o0,0.13)))))
+.diff(shape(3000,0.5,0.1)
+.scale(0.83,0.5)
+.scrollX(-0.3)
+.mult(osc(20,-0.02,0.5)
+.color(0.9,0.99,1.9)
+.rotate(1.57)
+.modulateRotate(noise(9)
+.modulate(noise(3)
+.blend(o0,0.12)))))
+.blend(o0,0.2)
+.out()

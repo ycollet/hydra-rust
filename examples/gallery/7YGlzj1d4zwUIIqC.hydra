@@ -1,0 +1,7 @@
+(async() => {
+    // Happy Mandala
+// By Abhinay Khoparzi
+// twitter/github/instagram: @khoparzi
+
+
+})().catch(err=>log(err.message,"log-error"))

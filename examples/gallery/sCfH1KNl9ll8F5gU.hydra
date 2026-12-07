@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+//by Milo
+//instagram.com/moqui.moqui
+ 
+
+
+gradient(.5)
+.color(4,1,4)
+.modulateRotate(osc(1,0.5,0),15,0)
+.pixelate(30,30)
+.modulatePixelate(noise(30,0.5),30)
+.mask(shape(4,.3,.5).modulate(gradient(10)))
+.modulateRotate(osc(1,0.2,0).pixelate(30,30),5,0)
+.posterize(5)
+  //.repeat(5,5)
+//.blend(shape(4,.4,.4).modulateRotate(osc(.5,0.5,0),10,0))
+//.modulateScrollY(noise(10),0.5,0)
+.blend(o0)
+.out(o0)

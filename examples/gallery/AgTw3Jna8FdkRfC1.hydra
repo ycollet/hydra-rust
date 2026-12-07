@@ -1,0 +1,7 @@
+voronoi(12, 1)
+  .colorama( () => -mouse.x / width)
+  .mult(osc(60, 0.1, 4)
+        .rotate( () => -mouse.y /height,
+                 () => -mouse.x / width)
+        .luma())
+  .out()

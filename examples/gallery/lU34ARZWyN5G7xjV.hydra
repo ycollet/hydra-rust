@@ -1,0 +1,10 @@
+
+
+ // Spirit
+
+osc(700)
+  .diff(osc(2,20,0.1))
+  .modulateScale(noise(function(){return 100 * Math.sin(time *0.5)}))
+  .modulateKaleid(osc(0.5,1,200).kaleid(50))
+  .color(10,10,100)
+  .out()

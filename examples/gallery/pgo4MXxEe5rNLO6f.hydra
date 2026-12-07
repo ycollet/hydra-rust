@@ -1,0 +1,15 @@
+
+//@ferdoropeza
+
+src(o0)
+solid(-1,4,3)
+  .layer(osc(200).layer(src(o0)
+         .mask(shape(4,2)
+               .modulate(noise(2))
+               .scale(0.5,0.7,0.9)
+               .scrollX(0.45).scale(2))
+         .scrollX(0.001)))
+  .modulate(noise(3,0.1))
+.modulateScale(noise(-1),1)
+  .add(solid())
+  .out()

@@ -1,0 +1,3 @@
+s0.initVideo("")
+src(s0).modulate(noise(3))
+ .out(o0)

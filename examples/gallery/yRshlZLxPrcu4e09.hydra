@@ -1,0 +1,29 @@
+
+noise(18)
+  .colorama(13)
+  .posterize(25)
+  .kaleid(10)
+  .mask(
+    shape(25, -0.25).modulateScale(
+      noise(400.5, 0.5)
+    )
+  )
+//s0.initImage("https://64.media.tumblr.com/d8353db3a0fb75f7f2fe083a6fa7d52c/ac342caddae6902b-07/s1280x1920/fb51bebd8ca53cd416a054ff8d99207940ffdeab.pnj")
+
+s0.initVideo("https://va.media.tumblr.com/tumblr_st69k7YKY21aytrdx_720.mp4")
+src(s0) 
+//.modulate(noise().blend(gradient(),1),1)
+.mult(s0, 0.35)
+  .mask(shape(-400, 0.1, -2.125))
+  .modulateScale(osc(6, 0.125, 0.05).kaleid(5))
+  .mult(osc(-20, 0.05, 2.4).kaleid(5), 0.25)
+  .scale(1.75, 0.65, 0.5)
+  .modulate(noise(0.5))
+  .saturate(16)
+  .posterize(4, 0.2)
+  .scale(-0.25)//.repeat (-15,1.5) 
+.rotate (-10,0.1)
+  .out();
+speed=2 
+
+

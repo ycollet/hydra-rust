@@ -1,0 +1,39 @@
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-softpattern.js")
+
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-color.js")
+myCanvas = document.createElement('canvas')
+ctx = myCanvas.getContext('2d')
+ctx.font = "22px Helvetica"
+ctx.fillStyle = "white";
+ctx.fillText("realhousemusic", 100, 130)   
+
+s1.init({ src: myCanvas, dynamic: false })
+
+src(s1).out(o2)
+
+
+speed = 0.5
+s0.initVideo("https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExbzdxOTJiOHQ2ZzM2ZTVnMTFwdjJtcHpkMzVkYzBqanU4cTlreWYzMiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/KkMrqBCi44rPsX8ahJ/giphy.mp4")
+setResolution(2000,2000)
+
+src(s0)
+.diff(o1)
+.modulate(o1, () => Math.sin(time) / 10)
+.saturate(3)
+.layer(o2)
+.out(o0)
+
+
+smoothsun(0.3,0.5,0.3, 0.5)
+.modulatePixelate(osc(200,1,5), 10)
+.modulate(voronoi(1,1,1))
+.hue(0.5)
+.saturate(5)
+.grawave(() => Math.sin(time) / 10)
+.out(o1)
+
+
+render(o0)
+

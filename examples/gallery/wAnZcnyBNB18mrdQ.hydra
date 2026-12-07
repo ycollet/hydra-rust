@@ -1,0 +1,4 @@
+
+a = "https://upload.wikimedia.org/wikipedia/commons/c/c4/Escher_The_Hague_2020.jpg"
+s0.initImage(a)
+src(s0).colorama([2,3,0.4]).out()

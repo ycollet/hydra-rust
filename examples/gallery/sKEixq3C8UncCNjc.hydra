@@ -1,0 +1,27 @@
+// PATATES JOYAUX
+// By PLN
+s0.initImage("https://images.unsplash.com/photo-1508313880080-c4bef0730395?auto=format&fit=crop&q=80&w=2272&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D")
+  
+src(s0).out(o0)
+
+src(o0) // PATATES
+  	.hue(0.65) // VIOLETTES
+	.luma(() => 0.4 + 0.2 * Math.cos(time / 4.8)) // STAR
+	.contrast(() => 1.5 + 0.5 * Math.sin(time / 20)) // JOYAUX
+  	.out(o1)
+
+src(o1)
+	.blend(src(o2).scale(() => 1 + 0.009 * Math.sin(time) / 20), 0.8)
+  	.out(o2)
+
+src(o2)
+  .add(src(o2) // CRYSTAUX
+       .modulate(voronoi(30,0.01)).luma(() => 1 - 0.5 * Math.sin(time / 40)).scale(0.5)
+  )
+  .scrollX(() => Math.sin(time / 80) * 0.1)
+  .scrollY(() => 1 - Math.sin(time / 50) * 0.1)
+  .scale(() => 1.4 - 0.1 * Math.sin(time / 10))
+  .out(o3)
+
+render(o3)
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

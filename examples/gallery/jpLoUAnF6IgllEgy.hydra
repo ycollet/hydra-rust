@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-blend.js")
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/all.js")
+
+s0.initCam(0)
+
+src(s0)
+.grawave([4,0,0,-2]).add(osc([100,20,2],5,10)).mult(blinking(2,3,.7,0.12))
+.modulate(o0,1.000)
+.scrollY([5,-2,-0.7,0.1,0.7,0,0.8].smooth()).scrollX([4,-2,-0.3,0,0.4,0].smooth())
+
+
+	.out()

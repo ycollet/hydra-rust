@@ -1,0 +1,36 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//instagram.com/geikha_
+//github.com/geikha/hyper-hydra
+
+hyper = "https://hyper-hydra.glitch.me/"
+extrash = "https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/"
+
+await loadScript(extrash+"lib-noise.js")
+await loadScript(hyper+"hydra-convolutions.js")
+await loadScript(hyper+"hydra-fractals.js")
+await loadScript(hyper+"hydra-src.js")
+await loadScript(hyper+"hydra-canvas.js")
+await loadScript(hyper+"hydra-arithmetics.js")
+await loadScript(hyper+"hydra-outputs.js")
+await loadScript(hyper+"hydra-colorspaces.js")
+
+setResolution(innerWidth,innerHeight)
+canvas.setLinear()
+oS.setLinear()
+
+sharpenOnY(o0,.1,2).mirrorWrap().invert(1)
+    .contrast(1.2)
+    .modulate(src(o0).bipolar(),-.01)
+    .yuv(1,1,-1).hue(-.8)
+    .scale(5/3)
+    .rotateRel(Math.PI/2)
+    .add(colornoise(1,1).bipolar(),.075)
+    .blend(o0,.7)
+  .out(o0)
+sharpen(o0,.1,2)
+    .hsv.hMult(0)
+	.hsv.hOffsetFrom(src(o0).hsv.v().mult([1,1,0,2,1,0,-1,-2].smooth().fast(.1)),-1.1)
+	.saturate(-1.5).hue("time/32.0")
+	.blend(blur(o1).scale(1.005),.4)
+  .out(o1)
+render(o1)

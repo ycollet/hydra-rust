@@ -1,0 +1,5 @@
+
+ 
+//@_gratefuldev 
+osc(20,0,[0,Math.PI/32,Math.PI/16,Math.PI/32].fast(0.5)).hue(0.8).kaleid(99).kaleid((Math.floor(time/10) % 3)*4).blend(o0, 0.5).
+scroll(1/15,1/15).rotate(1/15,1/15).kaleid(32).scale(0.5,0.5,()=>window.innerWidth/window.innerHeight).out(o0)

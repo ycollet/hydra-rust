@@ -1,0 +1,1 @@
+noise(45,99.6).rotate(999).color(45).scale(34).scroll(345,9.7).pixelate(45,9.6).kaleid(99).repeat(1).mult(solid(0.4,0.3,0.9)).add(gradient([1,2,4])).diff(shape(5,0.3,0.9)).mask(osc(60,0.7,0.8)).out()

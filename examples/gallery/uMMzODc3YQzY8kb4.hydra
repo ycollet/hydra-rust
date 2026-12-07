@@ -1,0 +1,27 @@
+// 1. your videos (edit)
+const videos = [
+  "https://media.giphy.com/media/AS9LIFttYzkc0/giphy.mp4",
+  "https://cdn.pixabay.com/video/2023/02/25/152085-802335503_large.mp4"
+]
+
+// 2. the machine (copy, do not change)
+const load = url => new Promise(ok => {
+  const v = document.createElement("video")         // invisible player
+  Object.assign(v, { crossOrigin: "anonymous", muted: true, playsInline: true })
+  v.onloadeddata = () => ok(v)                      // ready when it has an image
+  v.src = url
+})
+const list = await Promise.all(videos.map(load))    // wait for all videos
+let i = 0                                           // number of the current video
+const play = () => {
+  const v = list[i]
+  v.currentTime = 0                                 // start from the beginning
+  v.play()
+  s0.init({ src: v, dynamic: true })                // put it in s0
+  v.onended = () => { i = (i + 1) % list.length; play() }  // then the next one
+}
+play()
+
+// 3. show it
+src(s0)
+  .out()

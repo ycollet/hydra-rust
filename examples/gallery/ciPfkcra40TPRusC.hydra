@@ -1,0 +1,4 @@
+s0.initCam();
+src(s0)
+	.color(-2, 1.216)
+	.out();

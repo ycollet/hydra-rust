@@ -1,0 +1,28 @@
+//works best if light next to camera source
+// by ava :)))))))))))))))))))
+
+n = 1 // to change colour, best from -1 to 1 but idk
+
+s0.initCam()
+
+src(s0)
+.contrast()
+//.pixelate()
+.kaleid(9)
+.out(o2)
+
+src(s0)
+.contrast()
+//.pixelate()
+.kaleid(7)
+.out(o3)
+
+osc(7, -0.1, 9)
+.color(n)
+//.pixelate()
+.modulateKaleid(o2, 15)
+.modulateRotate(o3, 2)
+.contrast(1.1)
+.out(o1)
+
+render(o1)

@@ -1,0 +1,57 @@
+
+function rn(x=1) {return Math.random()*x;}
+function btw(min, max, x=1) {return (rn()**x) * (max - min) + min;};
+function intgr(min, max, x=1) {min = Math.ceil(min);max = Math.floor(max);return Math.floor((rn()**x) * (max - min + 1)) + min;};
+function chc(x,y=1){return x[Math.floor(btw(0, x.length * 0.99, y))];};
+function bi(x=.5) {return rn()>x?1:-1};
+function dbl(x=.5) {return rn()>x?1:2};
+function hlf(x=.5) {return rn()>x?1:.5};
+function bl(x=.5) {return rn()>x?1:0};
+
+//s0.initImage('https://mj-gallery.com/d512262c-79f3-41d5-b166-b0e4f698a6e1/grid_0.png',{ min: 'linear', mag: 'linear' })
+s0.initVideo('https://cdn.glitch.me/3ef91d7b-3eb5-40ec-853b-21851bcffe9c/florshis_30FPS_loop_s4_f30_chr-2_1.mp4?v=1666902698274',{ min: 'nearest', mag: 'nearest' })
+B = height/width
+pxls=()=>1
+src(o0)
+.layer(src(s0).scroll(0,0,rn()*.025*bi(),rn()*.025*bi()).mask(shape(4,.9875,0).invert().repeat(pxls()/B,pxls()).mult(solid(),[1,0].ease().fast(.25))))
+.modulate(solid()
+.add(solid()
+.add(noise(19,.0275,2).scroll(rn()*bi()*bl(),rn()*bi()*bl(),rn()*.001*bi()*bl(),rn()*.001*bi()*bl()).thresh(0,0).invert(bl()))
+.add(noise(19,.0275,2).scroll(rn()*bi()*bl(),rn()*bi()*bl(),rn()*.001*bi()*bl(),rn()*.001*bi()*bl()).thresh(0,0).invert(bl()))
+.sub(noise(19,.0275,2).scroll(rn()*bi()*bl(),rn()*bi()*bl(),rn()*.001*bi()*bl(),rn()*.001*bi()*bl()).thresh(0,0).invert(bl()))
+.sub(noise(19,.0275,2).scroll(rn()*bi()*bl(),rn()*bi()*bl(),rn()*.001*bi()*bl(),rn()*.001*bi()*bl()).thresh(0,0).invert(bl()))
+.add(noise(19,.0275,2).scroll(rn()*bi()*bl(),rn()*bi()*bl(),rn()*.001*bi()*bl(),rn()*.001*bi()*bl()).thresh(0,0).invert(bl()))
+.add(noise(19,.0275,2).scroll(rn()*bi()*bl(),rn()*bi()*bl(),rn()*.001*bi()*bl(),rn()*.001*bi()*bl()).thresh(0,0).invert(bl()))
+.sub(noise(19,.0275,2).scroll(rn()*bi()*bl(),rn()*bi()*bl(),rn()*.001*bi()*bl(),rn()*.001*bi()*bl()).thresh(0,0).invert(bl()))
+.sub(noise(19,.0275,2).scroll(rn()*bi()*bl(),rn()*bi()*bl(),rn()*.001*bi()*bl(),rn()*.001*bi()*bl()).thresh(0,0).invert(bl()))
+.scale(6,1,1,rn(),rn()).pixelate(pxls()/B,pxls()).color(1*B,0,0))
+.add(solid()
+.add(noise(19,.0275,2).scroll(rn()*bi()*bl(),rn()*bi()*bl(),rn()*.001*bi()*bl(),rn()*.001*bi()*bl()).thresh(0,0).invert(bl()))
+.add(noise(19,.0275,2).scroll(rn()*bi()*bl(),rn()*bi()*bl(),rn()*.001*bi()*bl(),rn()*.001*bi()*bl()).thresh(0,0).invert(bl()))
+.sub(noise(19,.0275,2).scroll(rn()*bi()*bl(),rn()*bi()*bl(),rn()*.001*bi()*bl(),rn()*.001*bi()*bl()).thresh(0,0).invert(bl()))
+.sub(noise(19,.0275,2).scroll(rn()*bi()*bl(),rn()*bi()*bl(),rn()*.001*bi()*bl(),rn()*.001*bi()*bl()).thresh(0,0).invert(bl()))
+.add(noise(19,.0275,2).scroll(rn()*bi()*bl(),rn()*bi()*bl(),rn()*.001*bi()*bl(),rn()*.001*bi()*bl()).thresh(0,0).invert(bl()))
+.add(noise(19,.0275,2).scroll(rn()*bi()*bl(),rn()*bi()*bl(),rn()*.001*bi()*bl(),rn()*.001*bi()*bl()).thresh(0,0).invert(bl()))
+.sub(noise(19,.0275,2).scroll(rn()*bi()*bl(),rn()*bi()*bl(),rn()*.001*bi()*bl(),rn()*.001*bi()*bl()).thresh(0,0).invert(bl()))
+.sub(noise(19,.0275,2).scroll(rn()*bi()*bl(),rn()*bi()*bl(),rn()*.001*bi()*bl(),rn()*.001*bi()*bl()).thresh(0,0).invert(bl()))
+.scale(6,1,1,rn(),rn()).pixelate(pxls()/B,pxls()).color(0,1,0)),.001)//()=>(Math.pow(cc[17],10))*.025)//cuida2
+.hue(()=>(cc[24]-.5)*.025)
+.saturate(()=>1+(cc[25])*.02)
+.out()
+
+
+solid()
+.add(src(o0).r().color(1,0,0).scale(btw(1,1.075,1,rn(),rn())))
+.add(src(o0).g().color(0,1,0).scale(btw(1,1.075,1,rn(),rn())))
+.add(src(o0).b().color(.5,.5,0).scale(btw(1,1.075,1,rn(),rn())))
+.out(o1)
+
+
+
+src(s0)
+.modulate(osc(350*Math.PI,.001).brightness(-.5).color(0,1).mult(osc(350*Math.PI,.0015).rotate(.0125)),()=>cc[20]*.125-.0025)//,.125)
+.modulate(src(o1),()=>cc[16]*3.5-.025)//3.5)
+.layer(src(s0).mask(shape(4,.8,.2)).scale(.25,B,1,()=>cc[18],()=>cc[22]))
+.out(o2)
+
+render(o2)

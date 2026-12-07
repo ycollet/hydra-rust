@@ -1,0 +1,37 @@
+/* @luzefimero 
+	@luzefimero */
+
+//s1.initScreen()
+osc(10, -0.1, [2, 4].smooth().fast(0.1))
+  .diff(
+    osc(2, 0.2, 4)
+      .rotate(0, 0.8)
+      .modulate(noise(3, 0.4))
+  )
+  .saturate()
+  //.colorama(.001)
+  .contrast(1)
+  //.modulateScale(osc(1,.1))
+  .modulate(src(s1).scale(2).scrollY(-0.05), 0.5)
+  .modulate(o0, 0.02)
+
+  .out();
+
+src(o0)
+.scale(1)
+.mask(shape(100,.8,.1))
+.scrollX(.1).scrollY(.1)
+.rotate(0,.1)
+.pixelate(20,20)
+//.rotate(0,.1)
+.modulate((o1),.07)
+.modulate(osc(2))
+.scale(.7)
+.blend(o1)
+.modulate(o0,1)
+.contrast().brightness(.1)
+
+.out(o1)
+
+render(o1)
+

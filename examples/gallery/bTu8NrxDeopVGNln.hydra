@@ -1,0 +1,3 @@
+//My Commemorative work for graduation and employment
+//@HirotoshiUchida
+noise(Math.PI).sub(shape(360,[0,1].smooth(),[0,1].reverse().smooth()).invert([0,1].smooth()).thresh().colorama([0,5].smooth().fast(1/5)).blend(o0)).add(src(o0).scale(1.1).rotate(1.1)).modulateScale(src(o0).rotate(.9).scale(.9).luma()).invert().blend(src(o0).invert().scrollX([-.1,.1].smooth()).diff(src(o0).scrollY([-.1,.1].reverse().smooth())).add(src(o0).invert().rotate(.99).scale(.99).luma())).add(src(o0).invert().rotate(()=>(time/10))).blend(src(o0).invert([-1,0].smooth()).scale(1.01)).sub(src(o0).rotate(Math.PI/2),[0,1].smooth().fast(1/10)).out()

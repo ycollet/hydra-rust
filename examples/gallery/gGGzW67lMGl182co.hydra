@@ -1,0 +1,156 @@
+//by @cy2:cyWave2kFCS
+setFunction({
+    name: 'cSpiralNoise',
+    type: 'coord',
+    inputs: [
+      { name: 'freq', type: 'float', default: 1 },
+      { name: 'freq2', type: 'float', default: 1 }
+    ],
+    glsl: `
+   vec2 p=_st-0.5; 
+   p*=smoothstep(0.0,length(p)*7.0,1.0);
+   p+=sin(p.yx*50.0+time*freq2*3.0)*0.007*cos(p.y*209.0-time*freq2*3.0);
+   float r=length (p)*30.0*freq;
+   
+   p*= mat2(cos(r),sin(r),-sin(r),cos(r));
+  return p*2.0+0.5;
+    `
+})
+setFunction({
+  name: 'fPsy',
+  type: 'color',
+  inputs: [
+    {
+      type: 'float',
+      name: 'amount',
+      default: 1,
+    }
+  ],
+  glsl:
+`  float col=abs((length(_c0.xyz*vec3(1,1,1))*0.5))*2.0; return vec4(mix(abs(_hsvToRgb(_rgbToHsv((abs(clamp(vec3(_hsvToRgb(_rgbToHsv(normalize(cos(col*2.0+time+vec3(0,2,4))+col))+vec3(time*0.3,0,0)))*0.5+(0.3/(col+0.05)*vec3(cos(time+vec3(0,2,4)))),0.0,1.0)-sin(col*0.5+time*0.5+vec3(0,2,4))*col*0.3)))+vec3(time*0.3+col*0.1,0,0))-col*0.5),_c0.xyz, 1.0-amount),1);`
+})
+setFunction({
+    name: 'pKleinBottle',
+    type: 'src',
+    inputs: [
+      {type: 'float', name: 'freq', default: 1.0},
+      {
+        type: 'float',
+        name: 'aa',
+        default: 1.0,
+      },
+      
+      
+  
+    ],
+    glsl: `
+        _st = _st * 2.0 - 1.0;
+        float u = (_st.x*2.0*3.14);
+        float v = (_st.y*2.0*3.14);
+        float r = (aa + cos(v / 2.0) * sin(u) - sin(v / 2.0) * sin(2.0 * u)) * cos(v);
+        r = fract(r-freq*time);
+        float g = (aa + cos(v / 2.0) * sin(u) - sin(v / 2.0) * sin(2.0 * u)) * sin(v);
+        g = fract(g+freq*time);
+        float b = sin(v / 2.0) * sin(u) + cos(v / 2.0) * sin(2.0 * u);
+        b = fract(b + freq*time);
+        return vec4(r, g, b, 1.0);
+      `,
+  })
+setFunction({
+    name: 'iBicorn',
+    type: 'src',
+    inputs: [
+          {
+          type: 'float',
+          name: 'freq',
+          default: 1.0,
+        },
+        {
+        type: 'float',
+        name: 'a_exp',
+        default: 1.0,
+        },
+        {
+        type: 'float',
+        name: 'a',
+        default: 1.0,
+        },
+        
+    ],
+    glsl:
+    `   
+        _st = _st*4.0 - 2.0;
+        float x = _st.x;
+        float y = _st.y;
+        float u = y*y*(a*a - x*x) - pow(x*x + sin(freq*time-y)*a*y - a, 3.0*a_exp);
+        return vec4(u, u, u, 1.0);`
+})
+/*setFunction({
+    name: 'pSpiral',
+    type: 'combineCoord',
+    inputs: [],
+    glsl: `
+        float u = length(_c0);
+        float x = u*cos(u);
+        float y = u*sin(u);
+        return vec2(_st.x*x, _st.y*y);
+    `
+})*/
+setFunction({
+  name: 'fColor',
+  type: 'color',
+  inputs: [
+    {
+      type: 'float',
+      name: 'r',
+      default: 1,
+    },
+{
+      type: 'float',
+      name: 'g',
+      default: 1,
+    },
+{
+      type: 'float',
+      name: 'b',
+      default: 1,
+    },
+{
+      type: 'float',
+      name: 'a',
+      default: 1,
+    }
+  ],
+  glsl:
+`   vec4 c = vec4(r, g, b, a);
+   vec4 pos = step(0.0, c); // detect whether negative
+   // if > 0, return r * _c0
+   // if < 0 return (1.0-r) * _c0
+   return vec4(mix((1.0-_c0)*abs(c), c*_c0, pos));`
+})
+pKleinBottle().scale(5).cSpiralNoise().fPsy(1).modulateRotate(iBicorn().scale(1.5).fColor(0.3,0.3,0.3)).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

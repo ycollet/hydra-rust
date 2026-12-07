@@ -1,0 +1,27 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+let rshift = 0
+let gshift = -2
+let bshift = 4.20
+update = () => {
+  rshift+=.0001
+  gshift+=.001
+  bshift-=.00420
+}
+
+voronoi(1.4,.4,.5)
+	.shift(()=>rshift,()=>gshift,()=>bshift)
+	.contrast(2.1)
+	.rotate( ({time}) => Math.sin(time) *.5)
+	.scrollX(0,.01)
+	.kaleid(4)
+	.rotate(0,-.2)
+	.sub(src(o1).modulateKaleid(o0))
+  	.sub(src(o0).modulateScale(noise(99).modulate(voronoi(99.5,.1,.1))))
+	.modulate(osc(5.1,-.1,.1))
+	.blend(o0,.9)
+	.blend(o0,0.9)
+	.out()
+
+osc().modulate(shape().rotate(0,9.1)).out(o1)

@@ -1,0 +1,62 @@
+//DMV 01.18.2026 _ Barry Osborne
+//Cam Mansanarez | @noir_mak
+
+//AUDIO SETTINGS
+a.setSmooth(.9)
+a.setCutoff(1)
+a.setScale(8)
+//a.show()
+a.hide()
+
+//VIDEO LIBRARY
+s0.initVideo("https://videos.pexels.com/video-files/1110142/1110142-uhd_2560_1440_30fps.mp4") //Cloud
+s1.initVideo("https://files.catbox.moe/ou17rg.mp4") //Bloom
+s2.initVideo("https://files.catbox.moe/5gh0c6.mp4") //Field_Dance
+s3.initVideo("https://files.catbox.moe/bixbbx.mp4") //Hands_Dance
+
+speed=1
+
+// COLOR CYCLE
+colorCycle = () => {
+  let t = (time * 0.2) % 4
+  if (t < 1) return [0, 1, 0, 1]      // green
+  else if (t < 2) return [1, 0, 1, 1] // magenta
+  else if (t < 3) return [0, 0, 1, 1] // blue
+  else return [1, 1, 1, 1]            // white
+}
+
+//Base Video Layer
+src(s2) //shift source from vid lib
+  .contrast(1.7).saturate(0)
+  //.brightness(() => Math.min(1, Math.max(0, (a.fft[2] - 0.12) * 4)))  
+  //.brightness(0.7) //super light
+  
+
+  .color(
+  () => colorCycle()[0] * Math.max(0, a.fft[0] - 0.15) * 3,
+  () => colorCycle()[1] * Math.max(0, a.fft[0] - 0.15) * 3,
+  () => colorCycle()[2] * Math.max(0, a.fft[0] - 0.15) * 3
+)
+
+
+//Modulation Options
+  //.modulatePixelate(noise(3, 3).scrollY(0, 0.2),[100, 200].fast(0.2).smooth(0.4)) //noise overlay
+  //.modulate(noise(6, 0.2).pixelate(80, 40), 0.05).scale(1.1) // bitrate style "blockiness"
+  //.diff(src(o0).scale(1.01).rotate(0.005))      // subtle ghost feedback
+  //.modulate(src(o0), [0, 1].fast(1.5).smooth(0.4)) //modulate shift
+  //.modulateScale(gradient(),2,0.1).modulate(o0,.1).scrollX(0.9, () => a.fft[0]*.01) //horizontal shift
+  //.modulateKaleid(osc(11,0.5,0),50)
+  //.kaleid([2, 3, 4].fast(0.2).smooth(1))
+
+//Shake
+  //.scrollX(() => (a.fft[1] + a.fft[2]) * 0.02 * Math.sin(time * 50))
+  //.scrollY(() => (a.fft[0] + a.fft[3]) * 0.02 * Math.cos(time * 40))
+  //.rotate(() => (a.fft[1] + a.fft[2]) * 0.02)
+
+//Video Blends
+  //.blend(src(s0).contrast(1.7).saturate(0), 0.2)
+  //.diff(s0, 0.5)
+  //.add(src(s0).contrast(1.7).saturate(0), 0.75)
+
+.out(o0)
+hush()

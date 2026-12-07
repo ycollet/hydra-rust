@@ -1,0 +1,82 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://unpkg.com/hydra-nodegl");
+
+baseline = () => solid()
+	.diff(osc(1, 2, 300)
+		.swirl(20))
+	.diff(gradient(.1)
+		.kaleid(99))
+	.diff(visual()
+		.polar())
+	.diff(huecircle())
+	.mult(shape(99, .9, 1)
+		.colorama(2));
+
+synth = (channel = "a", rate = 1) => {
+	let src = baseline();
+	switch (channel) {
+		case "r":
+			src = src.r(rate);
+			break;
+		case "g":
+			src = src.g(rate);
+			break;
+		case "b":
+			src = src.b(rate);
+			break;
+		case "a":
+			src = src.a(rate);
+			break;
+		default:
+			src = src.a(rate);
+	}
+	return src.diff(baseline())
+		.scale(0.1)
+		.invert();
+}
+
+diff = (elem1 = "a", rate1 = 1, elem2 = "b", rate2 = 1) => synth(elem1, rate1)
+	.diff(synth(elem2, rate2))
+	.invert();
+
+solid()
+	.diff(diff("r", 1, "g", 1)
+		.rotate(1, 1))
+	.diff(diff("b", 1, "a", 1)
+		.rotate(-1, -1))
+	.invert()
+	.out(o1);
+
+solid()
+	.diff(src(o1)
+		.scale(.6)
+		.hue(.6)
+		.rotate(.6, .6))
+	.diff(src(o1)
+		.scale(.7)
+		.hue(.7)
+		.rotate(.7, .7))
+	.diff(src(o1)
+		.scale(.8)
+		.hue(.8)
+		.rotate(.8, .8))
+	.diff(src(o1)
+		.scale(.9)
+		.hue(.9)
+		.rotate(.9, .9))
+	.diff(src(o1)
+		.scale(1)
+		.hue(1)
+		.rotate(1, 1))
+	.scale([1 / 4, 3 / 4].reverse()
+		.smooth(1 / 2)
+		.ease('easeInOutCubic')
+		.fit(1 / 4)
+		.offset(1 / 5)
+		.fast(1 / 6))
+	.blend(src(o0)
+		//.vibrato()
+		//.rotate(1/100, 1/100)
+		//.ringModulate()
+		, 9 / 10)
+	.out();

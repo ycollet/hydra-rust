@@ -1,0 +1,10 @@
+voronoi(() => (16 * Math.tan(time/1000)))
+.color([0.1,0.5,0.7],[0.2,0.7],[0.4,0.2])
+.brightness(1)
+.thresh(0.7)
+.pixelate(() => (256 * Math.sin(time)),() => (256 * Math.sin(time)))
+.mult(
+    noise(1,0.3).brightness(0.7).contrast(() => (0.2 * Math.tan(time/2)-1))
+    .mult( osc(2,0, ()=>Math.sin(time/4)+2 ) )
+)
+.out(o0)

@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Voronoiii
+// by Mathias Benjamin Gallardo Asencio
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+voronoi(50,1).add(osc(5,2,10)).add(gradient(10,1,10))
+.out()

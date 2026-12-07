@@ -1,0 +1,73 @@
+// HYDRA - Black & White pack (safe edition)
+
+// --- clock ---
+bpm = 128
+bar = 60 / bpm * 4
+
+// --- params ---
+contrastAmt = 1.3
+noiseAmt = 0.15
+spin = 0.06
+
+// --- base (B/W) ---
+base = () =>
+  osc(8, 0.05, 0.5)
+    .rotate( ({time}) => time * spin )
+    .kaleid(3)
+    .contrast(contrastAmt)
+    .luma(0.45)
+    .saturate(0)
+
+// grain dirt
+grain = () =>
+  noise(4, 0.3)
+    .pixelate(50, 50)
+    .luma(0.4)
+    .contrast(1.6)
+    .invert()
+
+// --- scenes ---
+sceneA = () =>
+  base()
+    .modulate( osc(2, 0.1, 0).kaleid(32), ({time}) => 0.2 + 0.2 * Math.sin(time * 0.5) )
+    .blend( grain(), noiseAmt )
+    .saturate(0)
+
+sceneB = () =>
+  base()
+    .mirror()
+    .modulate( noise(3, 0.2), 0.3 )
+    .blend( grain(), noiseAmt + 0.05 )
+    .saturate(0)
+
+sceneC = () =>
+  voronoi(3, 0.2, 0.5)
+    .modulate( base(), 0.6 )
+    .contrast(contrastAmt + 0.2)
+    .thresh(0.5)
+    .saturate(0)
+
+// --- router ---
+scenes = [sceneA, sceneB, sceneC]
+i = 0
+renderScene = () => scenes[i]().out()
+
+next = () => { i = (i + 1) % scenes.length; renderScene() }
+prev = () => { i = (i + scenes.length - 1) % scenes.length; renderScene() }
+
+// --- flash every 4 bars ---
+flash = () => {
+  solid(1, 1, 1).contrast(2).out(o1)
+  src(o0).blend(o1, 0.2).out()
+  setTimeout(() => renderScene(), 200)
+}
+timerId = setInterval(flash, bar * 1000 * 4)
+
+// --- start ---
+renderScene()
+
+// Controls:
+// next()  -> next scene
+// prev()  -> previous scene
+// flash() -> manual flash
+// To change BPM live: bpm = 130; bar = 60 / bpm * 4;

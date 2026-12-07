@@ -1,0 +1,11 @@
+osc(20, 0.03, 1.2, 8)
+  .rotate(0.7)
+  .modulate(noise(3).rotate(0.8), 0.4)
+  .color(0, 1, 3,5)
+  .pixelate(1000, 80)
+  .modulateRotate(osc(6).rotate(0.2), 0.3)
+  .kaleid(3000)
+  .scale(1.2)
+  .contrast(1.8)
+  .out()
+

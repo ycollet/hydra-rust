@@ -1,0 +1,12 @@
+(async() => {
+     // Got4x
+// por qepri.xyz
+// sergio
+
+osc(32,.07,666)
+  .modulate(osc(44,2,484))
+  .modulateScale(osc(66))
+.scale(3,500,2).colorama().out(o1)
+  .out()
+
+})().catch(err=>log(err.message,"log-error"))

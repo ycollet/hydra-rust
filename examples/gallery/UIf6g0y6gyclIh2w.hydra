@@ -1,0 +1,4 @@
+shape(4,0.9,0.6).diff(src(o0).scale(0.9).mask(shape(4,0.9,0.01)).rotate(0.1)).out(o0)
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

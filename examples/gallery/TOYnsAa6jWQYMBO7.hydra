@@ -1,0 +1,7 @@
+s0.initImage("https://media.tenor.com/Q9ERd_JVeVEAAAAe/spongebob-sad.png")
+src(s0).modulateKaleid(osc(2,0.2),1).rotate([0,1,2].smooth())
+  .scroll(
+  () => -mouse.x / width,
+  () => -mouse.y / height)
+  
+  .out()

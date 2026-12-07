@@ -1,0 +1,6 @@
+
+ 
+ // Ángel Jara
+osc()
+.modulate(osc().rotate(3,0.1).modulate(noise(50,0.5)))
+.out()

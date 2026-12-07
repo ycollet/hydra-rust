@@ -1,0 +1,52 @@
+//Genuary, Day 5 - Write “Genuary”. Avoid using a font.
+//C Mansanarez | @noir_mak
+
+// AUDIO
+//a.show()
+a.setBins(6)
+a.setSmooth(0.9)
+a.setCutoff(2)
+a.setScale(6)
+a.hide()
+
+// GLOBAL TEMPO
+speed = 1.5  // lower = slower, adjust as needed
+
+//VIDEO
+s0.initVideo("https://files.catbox.moe/yoxeji.mp4")
+
+//BASE LAYER
+noise(3, 0.1, 7)
+	.rotate(1, -1)
+	.mask(shape(23, 3))
+	.modulateScale(o0)
+	.modulateScale(o0, () => 0.2 + a.fft[2] * 0.15)
+	.modulateScale(o0, () => 0.05 + a.fft[1] * 0.5)
+	.kaleid([1, 2, 3, 4].smooth(0.1).fast(0.35))
+	.modulateRepeatX(osc(3), 1.0, ({time}) => Math.sin(time/12) * 5)
+ 	.layer(
+  		src(o0)
+  		 .mask(shape(4, 3)
+           .scale([-.6,.2,0.3].smooth(0.1).fast(0.6), 0.9)
+           .scrollX(0.02,[-.9,.9].fast(0.6))))
+	.scrollX(0.003)
+	.scrollY(0.005)
+	.color(0, 0, 1, 0.5)
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+.out(o0)
+
+//VIDEO LAYER
+src(o0)
+  .add(src(s0)
+         .scale(1.1)
+         .scrollY(1, [0.05, -0.05].fast(0.1).smooth(0.4)), 1)
+  .modulate(o1, [0, 1].fast(.2).smooth(0.5))
+.out(o1)
+
+render(o1)
+
+
+
+

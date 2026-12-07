@@ -1,0 +1,14 @@
+slicer = (oX,oY)=>{
+  let s=solid(0), n=5
+  for(let i=0;i<n;i++){
+    s=s.layer(src(oY).mask(src(oX).thresh(1/n*i, .3)).scroll(()=>(mouse.x/window.innerWidth-0.5)*-0.02*i,()=>(mouse.y/window.innerHeight-0.5)*-0.02*i));
+  }
+  return s;
+}
+
+noise(8,0).brightness(1).color(.5,.5,.5).out(o1)
+osc(60,0,2).modulate(noise(8,0),0.05).out(o2)
+slicer(o1,o2).out()
+render(o0)
+
+

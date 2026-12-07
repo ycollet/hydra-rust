@@ -1,0 +1,6 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initScreen()
+src(s0).scale(.9).diff(s0).rotate(()=>time*.1).modulate(osc(2),2).out()

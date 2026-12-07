@@ -1,0 +1,17 @@
+
+ 
+p1 = new P5()
+
+p1.textSize(200);
+p1.fill(2, 70, 24);
+p1.stroke(150, 20, 20);
+p1.strokeWeight(5);
+p1.textFont('helvetica');
+p1.text('cym', (p1.displayWidth/8)+200, (p1.displayHeight/3)); //posición
+
+
+p1.hide()
+
+s1.init({src: p1.canvas}) 
+
+src(s1).scrollY(0.5).out()

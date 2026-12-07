@@ -1,0 +1,9 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// Definimos la fuente s0 con tu link
+s0.initImagehttps//imgur.com/a/OimGrY3.jpg
+
+// Le decimos a Hydra que muestre s0 en la salida final
+src(s0).out()
+

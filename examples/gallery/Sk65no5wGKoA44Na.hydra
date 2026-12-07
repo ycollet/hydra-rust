@@ -1,0 +1,18 @@
+s0.initImage("https://i.ibb.co/SJ31P7L/DALL-E-2023-05-21-00-57-34-Hyper-realistic-photograph-of-an-interdimensional-portal-in-the-ocean-eth.png")
+s1.initImage("https://i.ibb.co/m4nTFkw/DALL-E-2023-05-21-00-57-34-Hyper-realistic-photograph-of-an-interdimensional-portal-in-the-ocean-eth.png")
+s2.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYjliM2RmNDIwYzJjYzczNzdjMTQ2MWNmMjI5ZjBkN2YxMjI4YzYwOCZlcD12MV9pbnRlcm5hbF9naWZzX2dpZklkJmN0PXM/Y4H38rDC3VWpy/giphy.mp4")
+
+src(s0).layer(osc(40,0.1,0.35).pixelate(25,25).modulateKaleid(o0,[4,8]).blend(o0,.95).scale(0.75).modulateScale(o0,0.5))
+              //.mult(shape(400,0.3).scale(1,0.5).scrollY(0.1)))
+.out()
+
+src(o0).scrollX(-0.04).scrollY(0.225).scale(0.5,0.5)
+  .layer(s1)
+  //.blend(src(o0).scrollX(-0.05).scrollY(0.225).scale(0.5,0.5).mask(shape(500,0.2,0.4).scale(1.15,0.5).scrollY(0.1111).scrollX(-0.0115)),0.05)
+.modulatePixelate(o1,[50,250],[50,250].ease().fast(0.1))
+.modulate(voronoi(1000000000000000000))
+.modulate(src(s2),0.9)
+//.blend(o1,.1)
+//.modulate(noise(0.01))
+  .out(o1)
+render(o1)

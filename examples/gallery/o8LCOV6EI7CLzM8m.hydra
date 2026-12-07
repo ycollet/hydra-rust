@@ -1,0 +1,16 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+pb.setName("paco")
+
+s2.initVideo("https://media.giphy.com/media/3oEjHSvBVjiZrfL0M8/giphy.mp4")
+
+
+src(s2).pixelate(20,300).ad.out()
+
+
+noise(2,0.5).pixelate(200,30).colorama(0.003).out()
+
+hush()
+

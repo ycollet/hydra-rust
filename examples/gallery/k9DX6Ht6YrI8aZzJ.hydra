@@ -1,0 +1,17 @@
+const sz = 120;
+const osc_sz = 40;
+
+osc(osc_sz)
+	.pixelate(sz, sz)
+	.add(osc(osc_sz)
+		.rotate(Math.PI / 2)
+		.pixelate(sz, sz)
+// 		.rotate(() => time / 40)
+         .color(.2,.3,.8)
+	)
+	.scale(1, 1, window.innerWidth / window.innerHeight)
+	.diff(noise(12,.01)
+		.modulate(gradient())
+//           .color(23,45,18)
+         )
+	.out()

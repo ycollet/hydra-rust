@@ -1,0 +1,8 @@
+osc(90,-0.3)
+	.rotate(Math.PI/2)
+	.thresh(0.75,0.1)
+	.modulate(noise(),0.01)
+  	.modulate(osc(90,0).scale([1,2].ease('sin').fast(0.25)),[0.1,-0.1].ease('sin').fast(1.25))
+	.brightness(0.15)
+	.modulateScale(shape(30,0.5,0.9),0.25)
+	.out(o0)

@@ -1,0 +1,49 @@
+// Definir el patrón base
+const pat = () =>
+  solid() // Fondo sólido
+    .layer(solid().diff(
+      osc(1, 0.5, 0.5) // Oscilador con frecuencia y amplitud ajustadas
+        .mult(osc(1, 0.2).rotate(1.2)) // Segundo oscilador con rotación
+        .modulate(shape(90, 1, 0.08)) // Modulación con forma
+        .mult(shape(90, 1, 0.08)) // Multiplicación con forma
+    ))
+    .modulateScale(osc(1.8, 0.1), 0.2); // Modulación de escala
+
+// Crear la visualización
+solid(0.1, 0.8, 0.1) // Fondo verde croma
+  .layer(
+    solid(1, 1, 1) // Capa blanca
+      .mult(
+        pat()
+          .diff(
+            src(o0).scale(0.25) // Fuente de imagen escalada
+              .mult(solid(1, 1, 1), [0.7, 0.6, 0.4, 0.5]) // Multiplicación con ajuste de color
+              .kaleid(1.2) // Efecto kaleidoscopio
+              .saturate(0.4) // Ajuste de saturación
+          )
+      )
+  )
+  .layer(
+    solid(1, 1, 1) // Capa blanca
+      .mask(
+        noise(3, 0.1) // Ruido como máscara
+          .invert() // Inversión de colores
+          .colorama(2.5) // Ajuste de color
+          .posterize(4, 4) // Posterización de colores
+          .luma(0.3) // Ajuste de luminancia
+          .thresh(0.55) // Umbral
+          .modulateRotate(osc(1.5, 0.6)) // Modulación de rotación
+      )
+      .mult(
+        gradient(0.5) // Gradiente
+          .kaleid(1.1) // Efecto kaleidoscopio
+          .colorama(1.7) // Ajuste de color
+          .saturate(1.2) // Ajuste de saturación
+          .contrast(1.8) // Ajuste de contraste
+          .mult(solid(1, 1, 1), 0.55) // Multiplicación con ajuste de color
+      )
+  )
+  .out(); // Salida final
+
+// Ajuste de velocidad de reproducción
+speed = 0.5;

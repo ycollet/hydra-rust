@@ -1,0 +1,7 @@
+//@h1r010sh1
+//xas abra
+solid().add(shape(5)
+.scale(1/2,10,2).mask(src(o1)).scrollY(.325)).add(shape(4).scale(1/3,10,2).mask(src(o2)).scrollY(.65)).add(shape(4).scale(3/2,10,2).mask(src(o3)).scrollY(.975)).modulateRotate(src(o0).rotate(Math.PI/2).thresh(() => (a.fft[0]*1.26))).out()
+osc(15,1/8).out(o1)
+noise(1).out(o2)
+voronoi(5,2,9).out(o3)

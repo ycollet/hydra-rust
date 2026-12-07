@@ -1,0 +1,8 @@
+voronoi(5,0.3,0.3).
+rotate(7,0.5).
+kaleid(6).
+kaleid(19).
+kaleid(50).
+color(1,0.5,3).
+out(o0)
+//Mili Lascorts y Hebe Kim :)

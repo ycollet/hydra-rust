@@ -1,0 +1,8 @@
+(async() => {
+    
+// Diego Goeury 
+
+src(s1).out()
+
+osc(.3,.3,.3).add(noise([222,.3])).modulateRotate(osc(.9,.92,3),5).modulateHue(osc(.3,.01,.02),3).diff([.02,.004,2.4]).mult(o0, () => mouse.x*.0003).add(voronoi(300,.1,.3).rotate(.4,.4).modulate(o0, () =>mouse.y*.0007)).color(() => a.fft[3]*3.9,.1,.6).contrast(33).mult(shape(4,2,.1).repeatX(300,3).rotate(33,.33)).scale(.011).scrollY(3,.03).modulateScale(osc(.2,.9,.8),6).modulateRotate(osc(2,.2,.2),2).scrollX(2,.02).repeatY(50,3,2).saturate(-.1).out()
+})().catch(err=>log(err.message,"log-error"))

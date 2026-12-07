@@ -1,0 +1,29 @@
+//Broken Collage @underourtongue
+s0.initVideo("https://cdn.glitch.global/fe4d1a17-c9db-41c5-af95-a458680391b0/brutal_collage.mp4")
+
+osc(10,0.1,2)
+  .diff(src(o0).rotate(Math.PI/2)).blend(o0,.9).modulate(o0,.015)
+  .diff(shape(1,0.00001).rotate(Math.PI/4,0.1).kaleid(5)
+        .scale(()=>Math.cos(time)*0.5)
+        .rotate(0,0.1).color(1,0.5,1))
+.blend(o0,.1)
+  .scale(0.9)
+//.saturate(0.75)
+.layer(src(o1)
+       //.color(1,0.5,1).saturate(0.65)
+       .repeat(3,3).mask(shape(200,0.35).invert()).scale(()=>0.8+a.fft[2]*0.9/0.85))
+.blend(o0,.25)
+  .out()
+
+
+src(s0).scale(0.6,0.5).mask(shape(150,0.1,0.75).scale(1,0.5)).out(o1)
+
+src(s0).scale(1,0.5).scrollX([0.2, -0.2].ease('sin')).modulateScale(o2,.05).modulate(osc(0.5))
+  .blend(o0,[1,0,0])
+//.modulateHue(o2,0.01)
+  .out(o2)
+
+
+
+
+render(o2)

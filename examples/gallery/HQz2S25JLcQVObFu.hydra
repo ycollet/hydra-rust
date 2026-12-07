@@ -1,0 +1,12 @@
+bpm = 120
+
+src(o1)
+	.modulate(noise([3, 1, 4]), 0.008)
+	.blend(shape([3, 4, 6]).scrollX(), 1)
+	.rotate(.02)
+	.diff(gradient(.04))
+	.out(o1);
+
+src(o1)
+	.scrollX(() => -time * .06)
+	.out(o0);

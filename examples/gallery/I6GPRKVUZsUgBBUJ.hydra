@@ -1,0 +1,3 @@
+await loadScript("https://nodegl.glitch.me/function-list.js");
+await loadScript("https://hydra-extensions.glitch.me/hydra-debug.js")
+form(4,2,0,1,15,1/16,0).scale(Math.PI).colorama("st.x").luma("st.y").modulateRotate(src(o0).scale(1.01),.99).blend(o0,.9).debug();

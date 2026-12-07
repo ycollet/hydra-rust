@@ -1,0 +1,44 @@
+a.show() //
+a.setBins(7) // set number of frequency bands
+a.setSmooth(0)   // 0–1, higher = smoother (default is 0.4)
+a.setCutoff(2)     // ignore quiet signal below this level
+a.setScale(3)      // lower = more sensitive, higher = less
+
+s0.initImage("https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Claude_Monet_-_The_Water_Lilies_-_The_Clouds_-_Google_Art_Project.jpg/3840px-Claude_Monet_-_The_Water_Lilies_-_The_Clouds_-_Google_Art_Project.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail")
+
+// --- beat detection ---
+lastHit = -10
+hits = 0
+armed = true
+detect = (x, on = 0.4, off = 0.15, cooldown = 0.00) => {
+  if (armed && x > on && time - lastHit > cooldown) {
+    lastHit = time
+    hits++
+    armed = false
+  }
+  if (x < off) armed = true
+}
+
+// step: slides a fixed distance on each beat, then settles
+pos = 0
+step = (size = 0.05, ease = 0.15) => (pos += (hits * size - pos) * ease)
+
+// pulse: jumps out on the beat, eases back to rest
+pulse = (speed = 6) => Math.exp(-(time - lastHit) * speed)
+
+src(s0)
+//  .color(1,0,-1)
+	.scale(0.5, 2, 1)
+//	.rotate(90*Math.PI/180, 0.0)
+//	.colorama(0.1)
+//	.scale(2, 1, 1)
+  .scroll(0.25, 0)
+  .scrollX(() => { detect(a.fft[0]); return time * 0.05 + step() })
+//  .scrollX(() => { detect(a.fft[0]); return time * 0.01 + pulse() * 0.1 })
+
+	.out(o1)
+
+src(o1)
+  .modulateKaleid(shape(4,0.1,1))
+//    .modulate(noise(1))
+	.out()

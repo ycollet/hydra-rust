@@ -1,0 +1,33 @@
+s0.initCam()
+src(s0).repeat(20).out(o1)
+
+myCanvas = document.createElement('canvas')
+ctx = myCanvas.getContext('2d')
+ctx.font = "30px Arial"
+ctx.fillStyle = "red";
+ctx.fillText("X", 10, 50)
+
+src(o2)
+  	.modulate(noise(3),0.05)
+	.blend(shape(10),0.01)
+	.rotate(1,1)
+	.out(o2)
+
+src(s0).modulate(o2).out(o3)
+
+a.setBins(3)
+a.show()
+
+
+
+s1.init({ src: myCanvas, dynamic: false })
+src(s1)
+    .repeat(10,10)
+    .blend(o1)
+	.blend(noise(3,1))
+    .modulate(osc(20,1,0.1).modulate(noise(3,0.1)).modulate(o2).pixelate(20,20))
+	.modulate(noise(()=>a.fft[0],1))
+    .out(o3)
+
+
+render(o3)

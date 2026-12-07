@@ -1,0 +1,22 @@
+s0.initVideo("https://files.catbox.moe/pe1qu4.mp4")
+s1.initVideo("https://files.catbox.moe/nkdpvr.mp4")
+
+voronoi(350,0.15)
+  	.modulateScale(osc(8).rotate(Math.sin(time)),.5)
+  	.thresh(.8)
+	.modulateRotate(osc(7),.4)
+	.thresh(.7)
+  	.diff(src(o0).scale(1.8))
+	.modulateScale(osc(2).modulateRotate(o0,.74))
+	.diff(src(o0).rotate([-.012,.01,-.002,0]).scrollY(0,[-1/199800,0].fast(0.7)))
+	.brightness([-.02,-.17].smooth().fast(.5))
+.out(o0)
+
+src(o0)
+	.layer(src(s0).rotate(-Math.PI/2).luma(0.1).colorama([0, 1].fast(0.5).smooth(0.4)))
+	.modulate(src(s1).rotate(-Math.PI/2).luma(0.1), [0, 1].fast(0.75).smooth(0.5))
+.out(o1)
+
+render(o1)
+
+

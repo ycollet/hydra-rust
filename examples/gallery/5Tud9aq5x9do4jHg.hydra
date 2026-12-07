@@ -1,0 +1,13 @@
+// coded by WILCRAK BADYOS
+//http://www.instagram.com/wil.craak/
+// ALPEPA 'NBOMASTEH
+
+
+
+s0.initImage('https://i.ibb.co/3mvFP0y/af.jpg')
+
+src(o0).scale(1.01)
+.layer(src(s0).colorama(0,1).mask(shape(4,0.8,0).scale(1,0.5)).scrollX(0,0.1))
+.color(1,[0,1],1).add(noise(1,0)).colorama([0,0.3].smooth())
+  
+  .out()

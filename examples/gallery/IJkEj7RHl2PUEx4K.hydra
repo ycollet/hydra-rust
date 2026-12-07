@@ -1,0 +1,7 @@
+// Experiement with color
+noise(10,0.1)
+	.kaleid(10)
+	.color(1.883, 0, 0.791)
+	.rotate(0, 0.113)
+	.scale(1, 0.1)
+	.out(o0);

@@ -1,0 +1,10 @@
+
+ 
+osc(20, 0.1, 1.5)
+  .mult(osc(30, 0.05, 0.5).rotate(1.57))
+  .modulate(shape(4, 0.5, 0.3).scrollX(0.1, 0.05))
+  .kaleid(() => mouse.x * 0.02 + 4)
+  .color(1.5, 0.4, 0.9)
+  .hue(() => time * 0.1)
+  .out(o0)
+

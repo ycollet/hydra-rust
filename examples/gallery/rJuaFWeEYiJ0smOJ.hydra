@@ -1,0 +1,22 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+s0.initImage(
+  "https://cortex.persona.co/w/1536/q/94/i/c6634f902338b11cfcccd163ab169b81017a18d922cc82191cd2b0946fe4699d/IMG_1413.PNG"
+);
+src(o0)
+.modulateHue(src(o0).rotate(()=>time,.6))
+  .layer(
+    src(s0)
+  .thresh(0.3,0.1)
+  .rotate(0,0.04)
+
+      .luma(0.7,0.2)
+  .hue(3)
+  .invert(2)
+  )
+
+.blend(o0)
+.blend(o0)
+.blend(o0)
+  .out();

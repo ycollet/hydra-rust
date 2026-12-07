@@ -1,0 +1,25 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+p1 = new P5();
+p1.textSize(200);
+p1.fill('magenta');
+p1.stroke('blue');
+p1.strokeWeight(5);
+p1.textFont('Comics Sans');
+p1.text('Bailelé!', p1.displayWidth / 12 + 500, p1.displayHeight / 4 + 50);
+p1.textSize(100);
+p1.fill('yellow');
+p1.stroke('black');
+p1.strokeWeight(5);
+p1.textFont('Comics Sans');
+p1.text('Fosforito', p1.displayWidth / 15 + 200, p1.displayHeight / 4 + 300);
+p1.hide();
+s1.init({
+	src: p1.canvas
+});
+src(o0)
+	.scale(1.01)
+	.layer(src(s1)
+		.scale([1, 2, 0.5])
+		.repeat(2, 9)
+		.invert([1, 0].fast(0.1)))
+	.out();

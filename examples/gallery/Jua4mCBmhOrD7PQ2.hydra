@@ -1,0 +1,1 @@
+gradient(5).hue(54).blend(voronoi(70,5).rotate(8,3).kaleid(2)).out()

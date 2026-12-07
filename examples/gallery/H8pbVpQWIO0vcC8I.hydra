@@ -1,0 +1,15 @@
+//Feedback Flow by @trasherpdx
+
+speed = .6;
+
+osc(5, .5, 1.)
+  .rotate(({time}) => Math.abs(Math.sin(time/10000.)))
+  .add(osc(100,0, 1).layer(o1))
+  .scale(.8)
+  .color( ({time}) => Math.sin(time*2)/6,({time}) => Math.cos(time)/10,.9,.3)
+  .luma(.1, .1)
+  .mult(noise(10,0).add(osc(30)))
+  .add(o0, .6)
+  .out(o0);
+
+render(o0);

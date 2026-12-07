@@ -1,0 +1,26 @@
+var defs = function() {
+	const ary = [];
+	for (let i = min; i += step; i <= max) {
+		ary.push(i);
+	}
+}
+
+function filter(n) {
+	red = () => solid(1, 0, 0);
+	orange = () => solid(1, 0.5, 0);
+	yellow = () => solid(1, 1, 0);
+	green = () => solid(0, 1, 0);
+	blue = () => solid(0, 0, 1);
+	indigo = () => solid(75 / 255, 0, 130 / 255);
+	violet = () => solid(238 / 255, 130 / 255, 238 / 255);
+	let rainbow = [red(), orange(), yellow(), green(), blue(), indigo(), violet()];
+	return rainbow[n];
+}
+spectrum = (k) => solid()
+	.add(gradient()
+		.add(filter(k)), [0, 1].smooth())
+	.add(solid()
+		.add(filter(k)), [0, 1].reverse()
+		.smooth())
+spectrum(0)
+	.out()

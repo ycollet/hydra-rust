@@ -1,0 +1,40 @@
+let song = new Audio("https://raw.githubusercontent.com/saralunarm-cpu/Creative-Code/main/Audio1.mp3")
+song.crossOrigin = "anonymous"
+song.loop = true
+
+let audioOn = false
+window.addEventListener('keydown', (e) => {
+  if (e.code === 'Space') {
+    if (!audioOn) { song.play(); audioOn = true }
+    else          { song.pause(); audioOn = false }
+  }
+})
+
+let ctx      = new (window.AudioContext || window.webkitAudioContext)()
+let source   = ctx.createMediaElementSource(song)
+let analyser = ctx.createAnalyser()
+analyser.fftSize = 256
+analyser.smoothingTimeConstant = 0.8
+source.connect(analyser)
+source.connect(ctx.destination)
+
+let data = new Uint8Array(analyser.frequencyBinCount)
+update = () => { analyser.getByteFrequencyData(data) }
+
+bass  = () => (data[1]+data[2]+data[3]+data[4]+data[5])      / (255*5)
+highs = () => (data[30]+data[35]+data[40]+data[50]+data[60]) / (255*5)
+
+// BASS  → controls the speed (how fast the blobs move)
+//         silence   = noise(4, 0.0)  completely frozen
+//         loud kick = noise(4, 0.5)  fast moving blobs
+//
+// HIGHS → controls the brightness
+//         no hi-hats = -0.1  darker
+//         hi-hats    = +0.3  brighter
+
+noise(
+  4,
+  () => bass() * 0.5        // BASS → speed (0.0 to 0.5)
+)
+  .brightness( () => highs() * 0.4 - 0.1 )
+  .out()

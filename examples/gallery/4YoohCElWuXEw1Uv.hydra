@@ -1,0 +1,18 @@
+osc(9.729, 0.38)
+	.color(0.0, 0.504, 0.73)
+	.modulate(o0)
+	.out();
+// .rotate(0, 0.8)
+// .modulateScale(osc(3), -0.9)
+// .add(osc(10, -0.3).thresh(0.8, 0.5).rotate(0, -0.9).color(0, 0, 3)
+osc(11.655, 1.353)
+	.rotate(0.975, 0.1)
+	.modulateScale(osc(1.808), -0.528)
+	.color(0.7, 0, 0.708)
+	.add(osc(4.017, -0.032)
+		.thresh(0.114, 0.5)
+		.rotate(0.653, -0)
+		.color(0.957, 0, 2))
+	.colorama(0.3)
+	.rotate(10, 0)
+	.out();

@@ -1,0 +1,52 @@
+
+bpm = 60
+
+//control the scaling with the sound:
+a.setBins(3)
+let scaleRatio = ()=>a.fft[0]*1
+a.setSmooth(.99)
+
+// set variables for the controller:
+
+let noiseBlend = 1
+let shapeBlend = 1
+let repeatA = 5
+let repeatB = 7
+let rotateSpeed = .1
+
+// the code for the controller mapping, unused:
+// let repeatA = ()=>cc[02]
+// let repeatB = ()=>cc[05]*10
+// let noiseBlend = ()=>cc[03]
+
+
+solid(0,0,0)
+
+//noise that can be blended in:
+.add(noise(500,10),noiseBlend)
+.scale(({time})=>Math.sin(time*1)*0.5)
+
+//the shape
+.add(shape([4,5,6,7,8,9,10,12,25,30,12,10,8,7,6,5],shapeBlend)
+//adds some sweet effects - comment it on and off to try
+// .modulateKaleid(osc(3,.5,10),10,10000)
+// .modulatePixelate(solid(.1,.15,10),1,5)   
+
+
+// color the shape
+     .mult(osc(5,-1,1).rotate(10).repeat(3).kaleid(3),5)
+// scaling with sound     
+     .scale(scaleRatio)
+// repeating of the shape
+     .repeat(repeatA,repeatB)
+// rotation of the repeats
+     .rotate(10,rotateSpeed)
+// closing the shape
+    ,100)
+
+
+  .out()
+
+
+
+

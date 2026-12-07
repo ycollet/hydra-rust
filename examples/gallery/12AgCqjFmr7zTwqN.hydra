@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https:/./creativecommons.org/licenses/by-nc-sa/4.0/
+// bad habit
+// by @jdcalvelli
+// https://github.com/jdcalvelli
+
+a.setBins(7)
+a.setSmooth(0.85)
+
+osc(30, 0.1, 0.5)
+	.color(() => a.fft[6] * 20, 0, 1)
+	.mult(shape(2)
+		.scale(0.1)
+		.repeatY(10)
+		.rotate(30))
+	.modulate(noise(10, 0.6), () => a.fft[1] * 0.08)
+	.modulate(osc(5))
+	.kaleid(1)
+	.out(o0)

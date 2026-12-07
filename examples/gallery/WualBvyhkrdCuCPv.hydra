@@ -1,0 +1,36 @@
+hush()
+s0.initCam()
+src(s0).out()
+s0.initCam()
+
+src(o0)
+  .scale(0.95)
+  .blend(src(s0), 0.4)
+  .out()
+// 1. Inicializamos la cámara
+s0.initCam()
+// 1. Inicializamos la cámara
+s0.initCam()
+
+// 2. Configuramos el efecto de aceite espeso
+src(s0)
+  .contrast(2)
+  .brightness(0.1)
+
+  .blend(o0, () => Math.sin(time * 0.5) * 0.4 + 0.5)
+  .scale(0.99)
+  .rotate(0.005)
+
+  .pixelate(150, 150) 
+  .posterize(4)     
+  .shift(0.06, 0.9, 0.5)
+
+  .out()
+
+s0.initCam()
+
+
+
+
+
+

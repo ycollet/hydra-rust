@@ -1,0 +1,22 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//@ch8_ch8_ch8
+a.show()
+speed = 1
+x = 8
+y = 4
+s0.initCam()
+src(s0)
+.saturate(0).contrast(1.2).brightness(-0.1)
+//.layer(src(s0).scale(1).thresh(0.3).invert(0).color(100))
+.scale([1.1,0.9,1])
+.modulate(voronoi(() => 5 + Math.sin(time)*0.5,0).pixelate(x/2,y/2),0.2)
+.modulateScale(voronoi(() => 222 + Math.sin(time)*0.5,0).pixelate(x,y),1.4)
+.diff(noise(()=>a.fft[0]*20,()=>a.fft[0]*0.5).thresh(0.8).pixelate(x,y).color(100))
+
+
+
+
+.out(o0)
+
+
+

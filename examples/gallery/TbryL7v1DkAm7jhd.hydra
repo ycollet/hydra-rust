@@ -1,0 +1,31 @@
+
+
+
+//ig: @vfracto
+//tt: @printnaosome || @visualfracto
+//'falhas 2.0'
+
+let r = 1
+let forma = 4
+let tforma = 0.6
+
+src(o0).layer(src(o0).scale(1.01).diff(
+shape(forma, tforma)
+	.repeat(r, r)
+	.scrollY(0, -0.08)
+	.modulateScrollY(o0, 0.02)
+	.diff(shape(forma, tforma)
+		.repeat(r, r)
+		.rotate(Math.PI / 2)
+		.scrollX(0, 0.1)
+		.modulateScrollX(o0, ()=>0.02*Math.sin(time))
+	)
+
+	.mult(solid(() => Math.sin(time / 2), 1, () => Math.sin(time / 3)))
+//.modulatePixelate(noise(1).pixelate(8,8), 500, 1)
+  ))
+	.scale(0.998)
+.brightness(-0.1)
+.rotate(0.0001,0.00008)
+	.out()
+

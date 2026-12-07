@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Cellular & Blobular
+// by Mahalia H-R
+// IG: mm_hr_
+speed = 0.127;
+shape(38.725, 0.2, 0.478)
+	.color(0.626, 0.368, 50)
+	.scale(() => Math.sin(time) + 1 * 2)
+	.repeat(() => Math.sin(time) * 10)
+	.modulateRotate(o0)
+	.scale(() => Math.sin(time) + 1 * 2.254)
+	.modulate(noise(2, 3.262))
+	.rotate(1, .2)
+	.out(o0);

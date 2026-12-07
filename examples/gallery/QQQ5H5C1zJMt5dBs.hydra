@@ -1,0 +1,4 @@
+//the outside mind
+//by Francisco Vitola
+osc(() => (a.fft[3]*10), 0, () => (a.fft[2]*40)).diff(src(o0)).sub(voronoi(() => (a.fft[3]*10), 0, () => (a.fft[2]*40))).rotate(() => (a.fft[1]*10)).modulateScrollX(src(o0).add(osc(() => (a.fft[3]*10), 0, () => (a.fft[2]*40))))
+  .out(o0)

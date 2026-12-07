@@ -1,0 +1,20 @@
+speed = 1
+
+// Cargar la imagen
+s1.initImage("https://cdn.glitch.global/ccf5eef5-c9d8-4f95-9c3a-58f5a6b39127/Imagen%20de%20WhatsApp%202025-02-04%20a%20las%2012.56.27_844a7ddb.jpg?v=1738697898510")
+
+// Crear la imagen, escala suave de 0 a 1, sin multiplicarse
+src(s1)
+  .scale([1,1.2,0.8].smooth().fast(0.4))
+  .mask(osc(1,-0.1), 0.8)
+  .out(o1)
+
+
+osc(2,-0.1,6)  // Modulación de escala con voronoi
+  .modulatePixelate(noise(20000,3), 2)
+  .kaleid(100)
+  .mask(o1)
+  .out(o0)
+
+render(o0)
+

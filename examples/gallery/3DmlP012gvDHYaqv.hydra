@@ -1,0 +1,1 @@
+noise().posterize().pixelate(2.5,2.5).diff(voronoi().pixelate(5,5)).modulate(src(o0).scroll(.001,.001)).mult(gradient(1)).invert().blend(o0,9/10).out()

@@ -1,0 +1,10 @@
+// licensed with CC0
+// by TherΔPI
+// IG: t.h.e.r.api
+
+gradient(2)
+  .rotate(() => time)
+  .pixelate(20, 8)
+  .modulate(osc().pixelate(20, 20).kaleid())
+  .rotate((3 * Math.PI) / 2)
+  .out(o0)

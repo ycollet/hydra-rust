@@ -1,0 +1,14 @@
+//rupali morzaria
+//spazm: slow glith webcam filter
+
+s0.initCam();
+
+src(s0)
+  .diff(o0, 0.9)
+  .scale(0.999)
+  .blend(s0, 0.1)
+  .luma(0.001)
+  .out(o0);
+
+src(o0).out(o1);
+render(o1);

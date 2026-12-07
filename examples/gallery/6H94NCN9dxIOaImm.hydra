@@ -1,0 +1,23 @@
+
+const seed = 12348766713324;
+const freq = (seed % 100) / 5 + 5;
+const speed = (seed % 50) / 100 + 0.05;
+const sides = Math.floor((seed / 100) % 7) + 3;
+const sat = (seed % 10) / 10 + 0.5;
+const r_shift = Math.sin(seed * 0.1);
+const g_shift = Math.cos(seed * 0.05);
+const rotate_speed = (seed % 20) / 100 - 0.1;
+const pixel = Math.floor((seed / 1000) % 500) + 50;
+
+osc(freq, speed, 0)      
+  .kaleid(sides)
+  .color(r_shift, g_shift, 0.5)
+  .saturate(sat)
+  .rotate(0, rotate_speed)
+  .pixelate(pixel, pixel)
+  .modulate(
+    osc(freq / 3, speed * 2)
+      .kaleid(sides + 1)
+      .rotate(0, -rotate_speed / 2)
+  )
+  .out()

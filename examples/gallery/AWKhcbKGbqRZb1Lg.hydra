@@ -1,0 +1,1 @@
+shape(2,.01).add(shape(2,.01).rotate(Math.PI/2)).mult(osc(15).diff(osc(15).rotate(Math.PI/2))).repeat(10,10).mult(shape(4,0,1).repeat(10,10)).modulateScale(osc(5).modulateRotate(osc(5))).rotate(.1,.1).scale(window.innerWidth/1000,window.innerHeight/1000).sub(gradient(.1).colorama(1).contrast(1.5),.5).out()

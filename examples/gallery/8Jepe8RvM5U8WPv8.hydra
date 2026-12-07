@@ -1,0 +1,15 @@
+composition = layers.reduce((acc, layer) => 
+  acc.blend(layer, 0.7), solid(0, 0, 0))
+
+// Efectos finales y salida
+final = composition
+  .posterize(10)
+  .hue(() => time * 0.001) // Cambio sutil de tono
+  .contrast(() => 1 + Math.sin(time * 0.1) * 0.2)
+  .modulateScale(o0, 0.01)
+
+final.out(o0)
+render(o0).blend(o0, 0.05).out() // Feedback sutil
+
+
+

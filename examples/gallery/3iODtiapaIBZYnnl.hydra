@@ -1,0 +1,4 @@
+
+ 
+voronoi(1000,200,0.3).diff(osc(10,0.1,5)).modulateKaleid(noise(29,20), 5)
+  .out(o0)

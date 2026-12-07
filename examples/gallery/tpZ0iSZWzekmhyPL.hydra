@@ -1,0 +1,15 @@
+osc(18,06,2008).out(o0)
+osc(27,05,2008).out(o1)
+shape(8)
+.color(1,0,0)
+.rotate(2,20)
+.out(02)
+render()
+
+
+
+
+
+
+
+

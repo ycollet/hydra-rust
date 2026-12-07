@@ -1,0 +1,15 @@
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-noise.js")
+
+src(o1)
+.add(cwarp(1,0.07,0,.01,10),500)
+.kaleid([5,2,5,3,5,6,6,8,5,12].fast(0.125))
+.rotate(()=>-time%360,1.01)
+.scale(.5,.65)
+
+// Uncomment these to create more complex patterns
+// .kaleid([32,8,12,6,5,4].fast(1))
+// .rotate(()=>-time%360,1.01)
+// .scale(.5,.6)
+
+.add(cwarp(1000,3,0,.1,10),200) // adds dithering
+.out()

@@ -1,0 +1,60 @@
+let pi=Math.PI;
+let lerp=(v,a,b)=>((b-a)*v+a);
+let unlerp=(v,a,b)=>((v-b)/(a-b));
+let cf=(v)=>((typeof v)==='function'?v():v);
+let def=(v,def)=>((typeof v)==='undefined'?def:v)
+let t=(scl,off,min,max)=>(()=>{
+  let _scl=cf(def(scl,1)); let _off=cf(def(off,0)); let _min=cf(def(min,0)); let _max=cf(def(max,0));
+  if(_max<_min){ let tmp=_min;_min=_max;_max=tmp; }
+  let r = (time+_off)*_scl;
+  if (_max!=_min && r>_max) {while(r>_max) r-=(_max-_min);}
+  return r;
+});
+let s=(scl,off,min,max)=>(()=>{
+  let _scl=cf(def(scl,1)); let _off=cf(def(off,0)); let _min=cf(def(min,0)); let _max=cf(def(max,0));
+  if(_max<_min){ let tmp=_min;_min=_max;_max=tmp; }
+  let r = Math.sin((time+_off)*_scl);
+  return (_max==_min)?r:lerp(unlerp(r,-1,1),_min,_max);
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+gradient(0)
+	.modulateScrollX(noise(7,1),.5)
+	.mult(shape(4,.6,2))
+	.repeat(20,20)
+	.brightness(-.5)
+	.add(src(o1).scale(-1))
+	.out(o1)
+
+noise(20,1)
+	.add(osc(40,.3).rotate(3*pi/2))
+	.add(osc(30,0).rotate(3*pi/2))
+	.modulate(voronoi(20,.6),.6)
+	.diff(o1)
+	.posterize(2)
+	.pixelate(400,400)
+	.out(o0);
+
+
+render(o0)
+
+
+
+
+
+
+
+
+

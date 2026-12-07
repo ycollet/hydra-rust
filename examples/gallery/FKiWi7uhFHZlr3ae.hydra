@@ -1,0 +1,18 @@
+bpm = 60;
+kaleidArray = () =>
+Array.from({length: 30}, () => 4 + Math.floor(Math.random() * 5));
+colorArray = () =>
+Array.from({length: 30}, () => Math.random());
+
+a.setCutoff(0)
+a.setSmooth(.9)
+noise(() => 18 + a.fft[0], 0.3)
+  .add(osc(50, .01, colorArray().fast(.1).smooth()).color(0, 0, .5))//.hue(colorArray().fast(.1).smooth()).modulate(noise(10, 0.1)))
+  .scrollX().scrollY().kaleid(kaleidArray().fast(.25).ease('easeInOutQuad'))
+  .diff(osc(50, .01, colorArray().fast(.1).smooth()).color(.5, 0, .5))//.hue(colorArray().fast(.1).smooth()))
+  .scrollX().scrollY().kaleid(kaleidArray().fast(3/16).ease('easeInOutQuad'))
+  .scale(1, 1.5, 1)
+  .modulate(noise(4, .2), .035)
+  .rotate(() => Math.asin(Math.sin(time/10)))
+  .scale(1, 1, 1.5)
+  .out()

@@ -1,0 +1,12 @@
+// by Irfan Brkovic
+// http://irfanbrkovic.com/
+// CultureHub Workshop NYC 01/28/20
+
+s0.initCam()
+
+src(s0)
+	.contrast(3)
+	.modulate(o0, 0.09)
+	.scale(0.9)
+	.blend(o0, 0.5)
+	.out(o0)

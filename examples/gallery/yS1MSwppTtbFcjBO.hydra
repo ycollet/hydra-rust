@@ -1,0 +1,16 @@
+/// Noisy Lisa Frank-esque Stripes
+/// by Melody Loveless (Instagram: @melodycodes)
+
+osc(100, 0.01,0)
+  .thresh(0.8)
+  .mult(osc())
+  .add(
+	osc(100, -0.01,0)
+    .invert()
+    .thresh(0.8)
+    .modulate(noise(), 0.01)
+   .mult(osc(10,0.4,4).rotate().modulate(noise()))
+	)
+   .modulate(noise(),0.01)
+   .hue()
+  .out()

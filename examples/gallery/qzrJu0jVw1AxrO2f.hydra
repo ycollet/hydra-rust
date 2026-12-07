@@ -1,0 +1,8 @@
+
+ 
+ // edith
+
+s0.initCam()
+a.show()
+
+src(s0).modulate(osc(() => a.fft[1])).modulate(noise(() => a.fft[0])).colorama(() => a.fft[0]).out()

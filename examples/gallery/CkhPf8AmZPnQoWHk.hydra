@@ -1,0 +1,15 @@
+// Fractal Artifacts
+osc(({time})=>5+2*Math.sin(time*.003), 0.2)
+.modulateRepeat(o1)
+.modulateScale(osc(2,.4))
+.out(o0)
+
+osc(()=>4+3*Math.sin(time*.005), 0.2)
+.modulateRepeat(o0)
+.rotate(()=>time*.01)
+.blend(o1,.25)
+.out(o1)
+
+render(o0)
+
+speed=.5

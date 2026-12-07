@@ -1,0 +1,19 @@
+
+/* Danza abstracta
+@ferdoropeza
+www.ferdoropeza.wixsite.com/danieloropez
+*/
+
+osc(3,0.01)
+.scale(1.5,1,1)
+  .rotate(3,0.1)
+  .color(1,0,-1)
+  .luma(0.1,0.5)
+.diff(shape(200,0.4).repeat(1,1).scrollX(0.01,0.001).rotate(2,0.2).posterize(3,1)
+     .modulateScale(osc(1),5))
+.diff(noise(1,0.2)
+  .colorama(1)
+)
+.scrollX(0.01,0.01)
+.modulate(o0,0.5)
+.out()

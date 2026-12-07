@@ -1,0 +1,2 @@
+// dnlzqn
+osc(5,.5,2).rotate(2,.9).repeat(20).kaleid().scale(1,1,()=>window.innerWidth/window.innerHeight).out()

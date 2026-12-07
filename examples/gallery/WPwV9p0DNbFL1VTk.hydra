@@ -1,0 +1,1 @@
+noise( () => Math.sin(time/10)*50 , () => Math.sin(time/2)/500 ).kaleid(35).shift(0.1,0.9,0.3).hue(() => Math.sin(time)).add(osc(13,0.5,5)).modulateScale(osc(4,-0.5,0).kaleid(50).scale(0.5),15,0).out(o0)

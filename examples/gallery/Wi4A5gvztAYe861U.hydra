@@ -1,0 +1,26 @@
+
+ 
+//Luna de sangre 
+//@ferdoropeza
+
+osc(17, 0.006, [3])
+  .blend(o1, [0.2, 0.4].smooth().fast(0.4))
+  .rotate(0.57, 0.2)
+  .add(noise(3))
+  .contrast(2)
+  .out(o0);
+
+src(o1)
+  .layer(
+    src(o0)
+      .add(noise(2, 0.09))
+      .mask(shape(400, 0.799, 0.12).scale(1,0.6).luma().add(src(o1)))
+  )
+  .color(.4, 0, 0)
+  .modulate(o0, 0.008)
+  .contrast(1.1)
+  .scrollX([0.0009, -0.002].smooth(1))
+  .scrollY([0.00001, -0.000004].fast(0.2))
+  .out(o1);
+
+render(o1);

@@ -1,0 +1,6 @@
+src(o0)
+  .mask(osc(8).layer( noise(2.2548)).scale(.256))
+  .blend(osc(.25416, 0.1, 0.9).scale(.25))
+  .modulateScrollX( noise(.12456).scale(.5874))
+  .modulate(o0)
+  .out()

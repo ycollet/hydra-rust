@@ -1,0 +1,38 @@
+function blending(texture, options) {
+  options = options || {}
+  
+  let _sides = options.sides || 8
+  let _color = options.color || .5
+  let _repeat = options.repeat || 10
+  let _scrollY = options.scrollY || 40
+  let _scrollX = options.scrollX || 40
+  let _scale = options.scale || 1
+  
+  return texture.blend(
+    shape(_sides,.3,1)
+    .color(_color,_color,_color)
+    .repeat(_repeat, _repeat)
+    .luma()
+    .scrollY(_scrollY,.1)
+    .scrollX(_scrollX,.1),
+    .1
+  ).scale(_scale)
+}
+
+
+blending(
+  blending(solid(), {scale:1.1, color: -.5}),
+  {color: -.45}
+)
+  .modulateScale(
+    blending(
+    shape(5)
+    .repeat(10,10)
+    .color(3)
+    .luma())
+    .modulateHue(gradient(),4)
+    .saturate(100), .09
+  )
+  .modulateKaleid(blending(osc(5, .1, 100)), 400)
+  .scale([-2, 2].smooth(4))
+  .out()

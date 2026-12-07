@@ -1,0 +1,58 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-canvas.js")
+
+//setResolution(4870,616)
+//setResolution(4870/2,616/2)
+setResolution(window.innerWidth,window.innerHeight)
+canvas.setRelativeSize(1)
+canvas.setAlign("center")
+canvas.setLinear()
+
+
+fps=30
+speed=.5
+
+rn=()=>Math.random()
+ns=(f,v,x=rn(),y=rn())=>noise(f,v).modulate(solid(x,y),1)
+btw=(a,b)=>rn()*(b-a)+a
+intgr=(a,b)=>Math.floor(btw(a,b)*1.1)
+ww=width>height?height/width:1
+hh=height>width?width/height:1
+
+
+s0.initImage("https://cdn.discordapp.com/attachments/1148447999152885833/1293941122800025650/hypereikon_blue_bright_sky_photo_with_cute_clouds_and_text_code_5ff7a0c9-305c-448c-ad20-0a4aa2b1937c.png?ex=67093413&is=6707e293&hm=bb59c0cdc1cd1ae370e48563f7d4e94f246ccb1b8a05a65be89acd1408a7c808&",{ min: 'linear', mag: 'linear' })
+//9200 x 816
+
+hush()
+rat=3008/400
+
+src(o0)
+.add(ns(4,1).color(1,0,0),.00125)
+.add(ns(4,1).color(0,1,0),.00125)
+.add(ns(4,1).color(0,0,1),.00125)
+//affine
+.scrollX(1/width).scale(1,1/ww).modulateRotate(solid(1).mask(ns(.3,.1).pixelate(width,1)),[.003,0,0,.003,.005,.003,.003].fast(11/4)).scale(1,ww)
+//modulation
+.modulateHue(src(s0).scale(1,rat*ww,hh).modulate(solid(1,0),()=>time/25).scrollX(0,[.01,0,.005].fast(5)),1)//,[5,0,3].fast(3))
+.modulateScale(ns(1,-.1).scale(1,ww,hh,rn(),rn()).color(1/width,1/height),1)//,[5,0,3].fast(4))
+.modulate(ns(1,.1).color(1,0).add(ns(3,.025).color(0,1)).scale(1,ww,hh,rn(),rn()).color(1/width,1/height),1)
+.modulate(src(s0).scale(1,rat*ww,hh).modulate(solid(1,0),()=>time/50).brightness(-.5).color(1/width,0),1)//,[4,0,2].fast(5))
+
+
+//layers
+.layer(src(s0).scale(1,rat*ww,hh,rn()).modulate(solid(1,0),()=>time/25).mask(osc(1,-.25).thresh(.5,0).mask(ns(3,.1).thresh(0,0).mask(ns(3,-.1).thresh(.5,0))).pixelate([width,width,12],[height,height,height,height,12]).modulateScale(voronoi(3,0),1)))
+.layer(src(s0).scale(1,rat*ww,hh,rn()).modulate(src(s0).scale(1,rat*ww,hh,rn())).modulate(solid(1,0),()=>time/25)
+      .mask(osc(Math.PI,.25).add(ns(1,.1).scale(1,ww,hh)).thresh(.5,0)
+             .mask(ns(100,.01).scale(1,ww).thresh(()=>time/10%1,0))
+            ).mask(ns(3,1).pixelate(width,1).thresh(.375,0)))
+.layer(src(s0).scale(1,rat*ww,hh,rn()).modulate(solid(1,0),()=>time/25).mask(osc(10,-.1).diff(o0).thresh(.5,0).mask(ns(5,-.1).thresh(.75,0).pixelate(10,10))))
+.layer(src(s0).scale(1/4,rat*ww,hh,1,0).modulate(ns(13,.01).pixelate(1,4).color(1,0),1).scale(.5).mask(ns(23,.05).pixelate(12,8).thresh(.675,0)))
+.layer(src(s0).scale(1/4,rat*ww,hh,.5,1).modulate(ns(13,-.01).pixelate(1,4).color(1,0),1).mask(ns(4,.1).scale(1,ww).pixelate(4,4).thresh(.625,0)))
+.out()
+
+
+
+src(o1)
+.layer(src(o0).mask(ns(1,1)/*.thresh(0,.01)*/.pixelate(width,1).modulate(src(o0),1)),.01)
+.out(o1)
+render(o0)
+

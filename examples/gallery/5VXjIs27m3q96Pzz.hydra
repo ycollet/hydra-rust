@@ -1,0 +1,17 @@
+// Art with coding/ first trial
+// Anna.achiamma
+shape(13.993, 0.8, 0.063)
+	.repeat(20.219, 20.581, 0.883, 0.549)
+	.kaleid(39.144)
+.scrollY(10.008, 0.416)
+	.rotate(({
+		time
+	}) => time % 34.266, ({
+		time
+	}) => Math.sin(time * 0.003) * 0.036)
+	.diff(osc(20, 0.697, 80))
+.brightness(()=>Math.random()*0.1)
+  .modulatePixelate(noise(5,0.5),1)
+
+
+	.out(o0);

@@ -1,0 +1,19 @@
+//@lorranameloo
+
+osc(20,0.1)
+.modulateScale(osc(0.5).rotate(Math.PI/2),6).thresh()
+.diff(osc().modulateScale(osc(5).rotate(Math.PI/2),2).thresh().rotate(Math.PI/4))
+.scale(0.5)
+.kaleid(1)
+.pixelate(200,150)
+.mask(shape(2))
+.out(o1)
+
+src(o0)
+.scrollX(()=>Math.sin(time)/180) 
+.scrollY(()=>Math.sin(time)/120) 
+.layer(o1)
+.color(-2,1,5,4.5)
+.out()
+
+speed = 0.2

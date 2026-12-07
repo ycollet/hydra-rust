@@ -1,0 +1,25 @@
+osc(2)
+	.color(0.751, 0.1, 0.8)
+	.colorama(-0.1)
+	.rotate(() => time * Math.PI * 2.755 / 5.499)
+	.scale(() => Math.cosine(time / 5))
+	.kaleid(3)
+	.blend(shape(100, 0.01, 1))
+	.diff(osc()
+		.kaleid(() => Math.cosine(time) * 5)
+		.pixelate(333.327)
+		.rotate(() => time * Math.PI / 25))
+	.modulate(noise(3, 0.129)
+		.rotate(() => time / 1.736))
+	.blend(o0, 0.5)
+	.luma(0.2, 0.01)
+	.blend( 
+  		voronoi(30, 0.3, 0.8)
+		.invert()
+		.kaleid(5.406)
+		.blend(o0, 0.8),
+  	0.4
+    )
+	.kaleid(8)
+	.modulateHue(osc(100, 0), 0.2)
+	.out(o0);

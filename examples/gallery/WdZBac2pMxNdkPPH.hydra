@@ -1,0 +1,3 @@
+// by Olivia Jack
+// https://ojack.github.io
+osc(7, 0.4, 0.8).color(-1, 1.5, -1.5).repeat(2.4, 5).scrollY(0.1,0.9).kaleid(-12,3.4).repeat(4,2.2).kaleid(-4, 39).rotate(4, 0.2).kaleid(4,8).scrollX(0.1,0.00052).repeat(1,1.4).kaleid(5,3).modulate(noise(3), () => 1.4 * Math.sin(2 * time)).mult(osc(0.5,1.4,120)).out(o0);

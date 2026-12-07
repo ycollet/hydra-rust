@@ -1,0 +1,22 @@
+
+ osc(10, 0.1, 2)
+  .rotate(0.1)
+  .color(0.1, 0.2, 0.9)
+  .modulate(
+    noise(1, 0.5)
+      .rotate(0.5)
+      .pixelate(20, 30)
+      .colorama(0.2),
+    0.2
+  )
+  .diff(
+    osc(20, 0.1, 1)
+      .rotate(0.3)
+      .color(0.9, 0.2, 0.1)
+      .modulateRotate(osc(3, 0.1).thresh(0.4), 0.4)
+  )
+  .scale(1.2)
+  .scrollX(0.02)
+  .scrollY(0.03)
+  .out(o0);
+

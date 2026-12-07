@@ -1,0 +1,12 @@
+osc(546,.01,0)
+osc(15,-.007,()=>time/15)
+osc(()=>Math.sin(time/2)*2+3,.1)
+.posterize(1)
+.colorama(.02)
+.rotate(0,()=>a.fft[4]*01)
+.modulate(noise(3,.04))
+.diff(osc(100,.01,4).rotate(()=>time/10))
+.thresh(.5,0),()=>Math.random()*21+30
+.scale(.9)
+.kaleid(.022)
+.out()

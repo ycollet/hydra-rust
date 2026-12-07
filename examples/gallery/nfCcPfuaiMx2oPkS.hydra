@@ -1,0 +1,24 @@
+
+ 
+ // baldiri.net
+
+shape(5,0.3).color(1,0.3,0)
+	.repeat(7, 7)
+//	.kaleid(5)
+//	.rotate(1,0.1)
+//	.kaleid(5)
+	.rotate(1,[-3,4])
+	.add(shape(99,0.3).color(1,1,0).pixelate([13,55],[13,55]).rotate(1,-0.4).repeat())
+	.add(noise(3,2).color(1,0.4,0).rotate(1,-0.3).scrollY())
+
+
+	.rotate(1,[0.1,0.2])
+	.kaleid(999)
+//	.pixelate(70,50)
+	.repeat()
+	.pixelate(600,600)
+	.add(voronoi(100).color(1,0.5,0).pixelate(10,10))
+	.rotate([0,1],[0.1,2])
+//	.repeat(99,99)
+	.scrollX().scrollY().scroll()
+.out()

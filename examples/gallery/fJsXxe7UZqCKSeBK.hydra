@@ -1,0 +1,10 @@
+
+
+src(o0)
+		.scale(1.001)
+
+.layer(
+osc(30,.1,1.4).color(2)
+  
+  	.mask(shape(88,.1,.2).repeat(10,10, ()=> Math.cos(time)*.4, ()=> Math.sin(time)*.4)))
+  .out()

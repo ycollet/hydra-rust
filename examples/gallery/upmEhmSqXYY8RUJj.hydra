@@ -1,0 +1,1 @@
+osc(20, 0.04, 1.5).colorama().rotate(10 * Math.PI/180).pixelate(35,40).brightness().out()

@@ -1,0 +1,54 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://hyper-hydra.glitch.me/hydra-canvas.js"),setResolution(3840,1596),canvas.setRelativeSize(1),canvas.setAlign("center"),canvas.setNearest(),rn=()=>Math.random(),ww=height/width,hh=1,ns=(f,v,x=rn(),y=rn())=>noise(f,v).scale(1,ww,hh).modulate(solid(x*width,y*height),1)
+
+//9200 x 816
+
+hush()
+fps=60
+speed=.5
+rat=15000/744//2448/496
+s0.initImage("https://cdn.glitch.global/40c8c26d-e79a-4f7f-90fc-17d1c75e8630/largo1-upsx2.jpg?v=1741032122148",{ min: 'linear', mag: 'linear' })
+
+src(o0)
+.add(ns(1,.25).color(1,0,0),.0025)
+.add(ns(1,.25).color(0,1,0),.0025)
+.add(ns(1,.25).color(0,0,1),.0025)
+//affine
+.scrollX(1/width)
+//modulation
+.modulateHue(src(s0).scale(.25,rat*ww,hh,0,0)
+.modulate(shape(1,-1,2).pixelate(1,4).posterize(4,1).color(1,0),1.5)
+.modulate(ns(1,.025).blend(ns(1,.025).posterize(64,1)).color(rat*ww,0).pixelate(width,4))
+.mult(ns(.1,.25).posterize(16,1),.875)
+,5)
+.modulateScale(ns(1,-.1).color(1/width,1/height)
+.mult(ns(.1,.25).posterize(16,1),.5)
+,2)
+//layers
+.layer(src(s0).scale(.5,rat*ww,hh,rn(),0)
+.modulate(src(s0).scale(.5,rat*ww,hh,rn(),0).color(1,0),()=>Math.sin(time/4)/2).modulate(solid(1,0),()=>time/25)
+.mask(ns(1,.375).pixelate(width,1).add(ns(height/8,.25).brightness(-.5)).thresh(.5,0))
+.mask(ns(height/8,.25).thresh(-.75,0),.5)
+)
+.layer(src(s0).scale(.5,rat*ww,hh,rn(),0)
+.modulate(shape(1,-1,2).pixelate(1,2).posterize(2,1).color(1,0),1.5)
+.modulate(ns(1,.025).blend(ns(1,.025).posterize(4,1)).color(rat*ww,0).pixelate(1,2))
+.mask(ns(2,.1).thresh(.25,0).pixelate(1,4))
+)
+.layer(src(s0).scale(.25,rat*ww,hh,rn(),0)
+.modulate(shape(1,-1,2).pixelate(1,4).posterize(4,1).color(1,0),1.5)
+.modulate(ns(1,.025).blend(ns(1,.025).posterize(4,1)).color(rat*ww,0).pixelate(1,4))
+.mask(ns(2,.1).thresh(.375,0).pixelate(1,8))
+)
+.layer(src(s0).scale(1/4,rat*ww,hh,.5,0)
+.mask(ns(8,.05).pixelate(4,8).thresh(.5,0))
+.modulate(shape(1,-1,2).pixelate(1,4).posterize(4,1).color(1,0).add(solid(1,0),()=>time/60),1.5)
+.mask(ns(8,.05).pixelate(1,4).thresh(0,0))
+)
+.out()
+
+render(o0)
+
+//hush()
+
+//screencap()

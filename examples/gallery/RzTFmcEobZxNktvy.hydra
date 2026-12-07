@@ -1,0 +1,17 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+solid(2,0,5)
+.add(shape(3,0.3,0).color(0.5,1,0.4).repeat(20,30,0,0))
+	.rotate(1)
+
+
+.add(shape(6,0.4,0.02).repeat(21,40,0,0).color(1,2,0.2))
+
+.kaleid(5).rotate(4,0.03).kaleid(22)
+.colorama(2)
+
+//.rotate(20,1)
+// .mask(shape(3,0.4,0.002)).color(5,4,0)
+
+.out() 

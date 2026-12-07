@@ -1,0 +1,10 @@
+src(o0)
+  .layer(src(o0).mask(shape(2,.02,0)).colorama(.01))
+  .modulate(
+  osc(6,0,1.5).brightness(-.5).pixelate(7)
+  .modulate(noise(6,.1).sub(gradient()),1)
+  .mult(voronoi(6,.2,0).thresh(.5,.5)),.01)
+  .layer(src(o0).mask(src(o0).sub(src(o0).saturate(0)).r().thresh(.1,0)))
+  .layer(src(o0).mask(src(o0).sub(src(o0).saturate(0)).b().thresh(.1,0)))
+  .layer(
+  osc(60,.02).mask(shape(2,.005,0))).out()

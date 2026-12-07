@@ -1,0 +1,8 @@
+src(o0).color(.95,.95,.95)
+  .modulate(
+   osc(6,0,0.5).brightness(-0.5).modulateScrollX(noise(1,.1).sub(gradient()),0.5),[0.5,-0.5].smooth().fast(1/13))
+  .modulate(
+   osc(6,0,0.5).brightness(-0.5).modulateScrollY(noise(1,.1).sub(gradient()),0.5),[0.5,-0.5].smooth().fast(1/21))
+  .layer(shape(6,0.5,0.2).diff(shape(6,0.499,0)).r()
+  .mult(osc(10,0.1,2)))
+  .out()

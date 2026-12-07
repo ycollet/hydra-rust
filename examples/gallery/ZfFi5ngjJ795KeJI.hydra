@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+bpm = 65
+osc(10,.1,1).rotate(()=> time%360).kaleid()
+  .add(voronoi(10,1,5).brightness(()=>Math.random()*.35)
+  .modulatePixelate(noise(25,0.5),100)).kaleid().out(o0)
+render(o0)
+
+
+

@@ -1,0 +1,2 @@
+s0.initCam();
+src(s0).modulateScale(osc(0.4,-0.1,0).kaleid(50).scale(0.5),15,0).out()

@@ -1,0 +1,12 @@
+//////LAMMBEAR
+//////healthyStuff
+
+shape(1,2,.5)
+.scale([.2,.4,.5,.7,.8,1.4].smooth())
+.rotate(2,-1,-2).mask(noise(.2,2))
+.colorama([.2,.4,.5,.7,.8,1.4].smooth())
+.modulateScale(o0)
+.modulateScale(o0,12,)
+.diff(o0)
+.out(o0)
+

@@ -1,0 +1,23 @@
+
+
+// experiment creating a function to apply a chain of functions
+applyChain = (a, t) => {
+	for (var i = 0; i < t.length; i++) {
+       const args = t[i].length > 1 ? t[i][1] : []
+		a = a[t[i][0]](...args)
+	}
+  return a
+}
+
+base = osc(3, 0.01, 0.4)
+// transforms expressed as an array of arrays, where the first parameter is the name of the function, and the second is an array of arguments
+transforms = [
+	['rotate', [0.2, 0.4]],
+	['repeat', [3, 4]],
+]
+
+applyChain(base, transforms).out()
+
+
+
+

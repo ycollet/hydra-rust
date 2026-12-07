@@ -1,0 +1,13 @@
+osc(10, 0.5, 0.4)
+	.rotate(() => time / 2)
+	.sub(noise(2).modulate(o0))
+	.diff(voronoi(1).modulate(osc(10, 10, 10)))
+	.modulate(noise(1))
+	.saturate(1.2)
+	.modulateHue(osc(2, 0.5, 0.2), 0.5)
+	.color(0.4, 0.5, () => Math.sin(time))
+	.modulateRotate(shape(5).rotate(() => time /2).scale(() => time/2))
+	.modulateRepeatX(o0, 0.4)
+	.modulateRepeatY(voronoi(2), 0.4)
+  	.out(o0)
+

@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Ether
+// Created by Seanobi
+
+osc(8, .01, .5)
+	.kaleid(9)
+	.layer(osc(9.99999, .0555, .999)
+		.modulate((noise(.00001)))
+		.layer(voronoi(333, .999, .999)
+			.color(9.888, .0075321, 8)
+			.luma(1.111))
+		.hue(.0555)
+		.kaleid(33))
+	.modulate(osc(0.1, 0.1, 1), () => a.fft[99])
+	.out(o0)

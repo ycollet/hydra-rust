@@ -1,0 +1,11 @@
+//
+
+osc(0.2,2,255).add(shape(45,0.2,1).scale(1,1,1).rotate(0,0.05))
+.blend(shape(3,0.1,0.6).invert().colorama(25,1,51).rotate(1,-0.1,))
+.blend(shape(3,0.1,0.6).invert().colorama(25,1,51).rotate(1,-0.2,))
+.blend(shape(3,0.1,0.6).invert().colorama(25,1,51).rotate(1,-0.3,))
+.scale(0.7,0.7)
+.out()
+
+
+

@@ -1,0 +1,87 @@
+//CONFIGURACION Y PARAMETROS DE UTILIDAD
+await loadScript("https://hyper-hydra.glitch.me/hydra-canvas.js"),setResolution(window.innerHeight,window.innerHeight),canvas.setAlign("center"),canvas.setRelativeSize(1),rn=()=>Math.random(),A=height/width,fps=60
+
+//PARA EJECUTAR UN BLOQUE, DEBES TECLEAR ALT+ENTER, O CTRL+SHIT+ENTER PARA EJECUTAR TODO
+
+//GENERADORES BASICOS
+osc(Math.PI*2,.25,1)
+.out()
+
+noise(1,.5)
+.out()
+
+shape(4,.5,0)
+.out()
+
+//GEOMETRIA BASICA, REPETICION, ESCALA, POSICION Y ROTACION
+shape(4,.5,0).repeat(2,2)
+.out()
+
+shape(4,.5,0).scale(.25)
+.out()
+
+shape(4,.5,0).scrollX(.25)
+.out()
+
+shape(4,.5,0).rotate(Math.PI/4)
+.out()
+
+/*
+repeat tiene 4 parametros (en x, en y, posicion x, posicion y)
+scale tiene 5 parametros (global, en x, en y, posicion x, posicion y)
+scrollX tiene 2 parametros (scroll, scroll continuo)
+rotate tiene 2 parametros (rotacion, rotacion continua)
+*/
+
+
+
+//MODULACION, NOS BASAREMOS EN DOS TIPOS DE MODULACION, DE COORDENADAS Y DE ESCALA
+shape(4,.5,0).repeat(2,2)
+.modulate(noise(3,.25))
+.out()
+
+shape(4,.5,0).repeat(2,2)
+.modulateScale(osc(Math.PI*2,.25))
+.out()
+
+shape(4,.5,0).repeat(2,2)
+.modulateScale(osc(Math.PI*2,.25).color(1,0))
+.out()
+
+/*
+la modulacion puede ser independiente en el eje horizontal y vertical, segun los canales de color
+el rojo afecta horizontal, y el verde vertical
+*/
+
+
+//FEEDBACK, SE PUEDE CONECTAR EL OUTPUT DEL PATCH COMO ENTRADA O MOMDULACION, GENERANDO RETROALIMENTACION DE VIDEO
+//HAY DISTINTOS *BLENDING MODES*, add(), blend(), y layer()
+//el usar layer(generador.mask(generador)) permite crear retroalimentacion controlada, aplicando modulaciones
+
+src(o0)
+.scrollX(1/width)
+.rotate(Math.PI/width)
+.modulate(noise(1,1).color(0,1/height),1)
+.layer(osc(Math.PI,.5,1)
+.mask(shape(4,1,0).scale(1/16,1,1,0,0).repeat(width/16,height/16,0,.5)))
+.out()
+
+//USAR MEDIA, BUFFERS DE ENTRADA s0, s1, s2 o s3
+//LA MEDIA DEBE ESTAR HOSTEADA EN LA WEB
+//s0.initImage("xx.png")
+//s0.initVideo("xx.mp4")
+s0.initImage("https://cdn.midjourney.com/be1e17f2-23c1-4536-a955-02fd8db45424/0_2.png")
+src(s0)
+.out()
+
+src(o0)
+.modulate(noise(1,.1).color(1/width,0),0)
+.layer(src(s0)
+.mask(osc(Math.PI*2).thresh(.875,0)))
+.modulate(src(s0).diff(osc(Math.PI*4)).color(1/width,1/height),2)
+.out()
+
+
+
+
+solid().out()

@@ -1,0 +1,9 @@
+setInterval(()=>{
+  document.getElementById('shuffle-icon').click()
+  setTimeout(()=>{document.getElementById('mutator-icon').click()},600)
+  setTimeout(()=>{document.getElementById('mutator-icon').click()},1200)
+  setTimeout(()=>{document.getElementById('mutator-icon').click()},1800)
+  setTimeout(()=>{document.getElementById('mutator-icon').click()},2400)
+  setTimeout(()=>{document.getElementById('mutator-icon').click()},3200)
+}
+,3500)

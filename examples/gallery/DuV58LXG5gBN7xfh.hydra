@@ -1,0 +1,25 @@
+// instagr.am/dnlsmm.studio
+s0.initVideo("https://i.imgur.com/bSYLyx6.mp4")
+
+
+src(s0)
+ .scale(.75,.5,1) 
+  .mult(noise(5).thresh(.2).pixelate())
+
+.scrollY(0,.1)
+
+.layer(
+  src(s0)
+ .scale(.75,.5,1) 
+  .mult(noise(5).thresh(.2).pixelate().invert())
+ .scale(.9)
+   .luma(.5,.5)
+  .modulateScale(src(s0).scale(.9))
+  )
+.modulateRotate(gradient().rotate(()=>(time/10)),[.1,1].fast(.1).ease('sin'))
+
+.saturate()
+.layer(noise(400,20).luma(1,2))
+
+.add(src(o0).r().color(1,0,0).scrollX(.001),.2)
+  .out()

@@ -1,0 +1,25 @@
+//Nervios
+//By Eme
+
+solid(1, 1, 1)
+  .diff(
+    src(o0)
+      .scrollX(0.001, 0)
+      .invert([0, 2].smooth())
+  )
+  .mask(
+    shape([4, 3, 5].smooth(), 0.4, 0.1)
+      .modulate(
+        shape([5, 3, 2.5].smooth().fast(2))
+      )
+      .modulate(
+        src(o0).scrollY([0.001, -0.001].smooth())
+      )
+  )
+  .mult(gradient().kaleid().invert())
+  .hue([-1, 1].smooth())
+  .rotate([Math.random() * 0.1, 0])
+  .saturate(2)
+  .colorama(0.1)
+  .modulate(src(o0).scrollX(0.1), 0.001)
+  .out();

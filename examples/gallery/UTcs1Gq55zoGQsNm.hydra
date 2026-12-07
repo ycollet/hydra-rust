@@ -1,0 +1,8 @@
+//audio activated webcam filter
+
+s0.initCam()
+a.show()
+src(s0).thresh(() => a.fft[2], 1.5).posterize(2,1).pixelate(100,100)
+  
+  
+  .out()

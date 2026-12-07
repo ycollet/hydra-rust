@@ -1,0 +1,18 @@
+osc(23.301, 0.613, 1.006)
+	.modulate(osc(22.759, 0.17, 0))
+	.modulateScale(osc(35.925))
+	.modulateKaleid(osc(55), 0.046, 0.527)
+	.out(o1);
+osc(13, 0, 1)
+	.modulate(osc(54.119, 0.302, 0))
+	.modulateKaleid(osc(9.755), 1.861, 1.744)
+	.kaleid(1.025, 0.13, 0.102)
+	.add(noise(() => Math.cos(time)))
+	.diff(src(o1))
+	.mult(shape(7.824)
+		.modulateScale(osc(36.053))
+		.add(noise(27.894, 1.556))
+		.repeat(10, 5.683), 0.394)
+	.diff(src(o0)
+		.rotate(0.388, -0.076), 0.01)
+	.out();

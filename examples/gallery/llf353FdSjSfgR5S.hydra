@@ -1,0 +1,6 @@
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-fractals.js")
+
+//12 de mayo º Viviendo al lado de un rìo
+s0.initCam()
+src(s0).repeat(2,6).kaleid(0.2).color(0.01,2,7,0.3).rotate(0,0.2).modulate(osc()).out()

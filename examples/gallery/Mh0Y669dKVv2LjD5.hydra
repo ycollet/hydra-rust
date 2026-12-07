@@ -1,0 +1,19 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+//1st- Controls the parameters, 2nd: frequency, 3rd: color
+
+
+osc(20, 0.2, 600)
+// .rotate(9, 2)
+// .kaleid()
+// .pixelate(10, 30)
+.repeat(3)
+// .rotate(0,0.1)
+.color(90,10,100)
+src(o0)
+  .modulateHue(src(o0).scale(1),90)
+  .layer(osc(100,0.5,5).mask(shape(10,0.5, 0.01)))
+// .kaleid(1)
+  .out(o0)
+// .out() 

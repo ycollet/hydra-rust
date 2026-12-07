@@ -1,0 +1,3 @@
+// default
+s0.initVideo("https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExZnp4ZGJmenA5d3NwNHZ0bjRqMHBkNWNsM2x3ZHdjNmIzYWF5ZGUyNyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/tXL4FHPSnVJ0A/giphy.mp4")
+src(s0).modulate(noise(3)).out(o0)

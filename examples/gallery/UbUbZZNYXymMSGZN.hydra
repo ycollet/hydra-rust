@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Flor de Fuego
+//https://flordefuego.github.io/
+
+s0.initImage("https://i.imgur.com/vhlzJ4Z.jpeg")
+src(s0).out()
+bpm=140
+src(s0).modulateScale(osc().kaleid()).kaleid().luma().mult(osc(6,-0.1,1),0.3).luma(0.5).repeat(2,2,1.3,1.1).repeat(2,1,1.05,1.08).kaleid().mult(osc(4,-0.1).modulateScale(noise(10,10)).kaleid()).brightness([-0.2,-0.2,-0.2,0.4].fast(7)).hue(10).out()
+
+osc(4,-3,7).contrast(10).kaleid().brightness(-0.9).modulateRotate(osc()).modulateScale(noise(10)).brightness(-1).kaleid().out()

@@ -1,0 +1,13 @@
+/*La Laboratoria
+@luzefimero*/
+
+ noise(1,.1)
+.add(osc(4,.2,5))
+.rotate(4,.4)
+.modulateRepeat(osc(7,.1),() => Math.sin(time)*2,() => Math.sin(time)*1)
+.hue(()=> a.fft[0])
+.rotate(4,.4)
+.modulate(o0, ()=> mouse.x*.0002)
+
+.out()
+speed=.4

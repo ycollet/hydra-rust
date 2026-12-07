@@ -1,0 +1,22 @@
+// voronoi(50, 0.2, 0.1)
+// 	.kaleid(4)
+// 	.pixelate()
+// // 	.add(noise(10, 1))
+// 	.out()
+
+// voronoi()
+//   	.modulate(osc(25, 0.1, 0.5))
+// 	.out()
+
+shape(4, 0, 0.25)
+	.repeat(20, 20)
+	.rotate(0.69 * Math.PI)
+	.mult(noise(10, 0.5))
+	.out()
+
+// noise(500, 1)
+// 	.modulate(osc(5, 0.1, 0))
+// 	.out()
+
+// noise()
+// 	.out()

@@ -1,0 +1,7 @@
+a=3
+b=0.1
+c=0.9
+d=5
+e=10
+f=100
+    osc(a,b,c).repeat(d,d).kaleid(a).scrollX(b,b).scrollY(b,b).diff(noise(e,f)).out()

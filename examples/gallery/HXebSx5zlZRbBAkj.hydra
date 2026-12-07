@@ -1,0 +1,20 @@
+//Renzo Rospigliosi ig:renzo_rospigliosi
+
+p1 = new P5() 
+
+p1.draw = () => {
+  p1.noStroke()
+  p1.fill(p1.random(255), 0, p1.random(255), 100)
+  p1.rect(p1.random(1920), p1.random(1920), 30, 30)
+}
+s1.init({src: p1.canvas})
+
+s0.initCam()
+src(s0)
+.color(1,0,1)
+.pixelate(100,100)
+.out(o2)
+
+src(o2)
+.blend(src(o1).luma())
+.out()

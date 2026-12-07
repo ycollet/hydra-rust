@@ -1,0 +1,12 @@
+x = 15
+b = 1
+a = 0.6
+c = 4
+w = 40
+z = 1
+
+visual = () => osc(x, b, a).blend(gradient(b).invert().saturate(a).colorama(a)).kaleid([a, b, x, 3, x, 60, b, a, 4, 3, 2].smooth())
+
+visual1 = () => osc(x, w, c).add(osc(x -b, 0.8)).saturate().modulateScale(voronoi(z, a, ()=>Math.sin(time)*c)).blend(noise().color(1, 1, 0.3)).pixelate(200, 200).kaleid().rotate(1, 1)
+
+visual().out()

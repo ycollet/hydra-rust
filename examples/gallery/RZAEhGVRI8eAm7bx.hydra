@@ -1,0 +1,11 @@
+s0.initCam()
+osc(32,20,0.05).color(1,0,1).rotate(()=>(math.sin(time*10)))
+.diff(osc(2,10,0.95).color(0.5,1,0.95))
+.add(voronoi(0.7,7,.75))
+.modulateKaleid(osc(()=>(time*2),0.5,0.5),30)
+.kaleid(6)
+.pixelate(256,64)
+.diff(src(o0).pixelate(64,24))
+.modulate(src(s0).brightness(1).color(1,1,1)).scale(time*-0.7).rotate(time*10)
+  .out()
+speed = 0.05    

@@ -1,0 +1,33 @@
+// opheliagame
+// egyptian lover 2
+
+pi = Math.PI
+
+shape(8,0.3,0.01)
+  .diff(
+shape(3,0.9,0.02)
+  .rotate(pi/2)
+  .kaleid(8)
+  .scale(0.35)
+  .shift([0.8,0.9,0.3],[0.1,0.9,0.3])
+)
+.diff(
+shape(3,0.9,0.02)
+  .rotate(pi/2)
+  .kaleid(8)
+  .scale(0.35/2)
+  .shift([0.8,0.9,0.3],[0.1,0.9,0.3])
+)
+.diff(
+shape(3,0.9,0.02)
+  .rotate(pi/2)
+  .kaleid(8)
+  .scale(0.35/4)
+  .shift([0.8,0.9,0.3],[0.1,0.9,0.3])
+)
+.rotate(0.1,0.1)
+.repeat(pi)
+.modulateKaleid(osc(pi/2).kaleid(4))
+.scale(1,window.height/window.width,1)
+.shift([0.8,0.9,0.3])
+  .out()

@@ -1,0 +1,9 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enterosc(10, -0.5)
+gradient(100).posterize([10], 0.5).modulateKaleid(osc(1, 0.1),15)
+.scale(0.05, 1)
+	.color(3, 1, 1)
+	.modulateRotate(voronoi(50, 0.9, 4).kaleid(50), 1, 0)
+.out(o0)
+

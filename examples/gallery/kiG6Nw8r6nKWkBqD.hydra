@@ -1,0 +1,2 @@
+
+noise(5).colorama(1.001).posterize(2).out(o0);

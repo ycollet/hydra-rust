@@ -1,0 +1,29 @@
+// pixellated confetti carnival
+// @tsc67 2021-04-30
+
+osc(() => time / 30)
+  .color(0.43, 0.18, 0.18)
+  .pixelate(
+    [1, 3, 5, 7, 9, 11, 13, 17, 19].smooth()
+  )
+  .add(
+    osc()
+      .color(0.2, 0.153, 0.873)
+      .pixelate([2, 10, 20, 40])
+      //       .rotate(Math.PI / 2)
+      .rotate(() => time / 2)
+  )
+  .mask(
+    shape(4, 2)
+      .add(
+        //         shape(64)
+        noise([28, 48, 128])
+          .color(0.2, 0.2, 0.72)
+          .thresh(0.18).luma()
+          .scrollY([1, 0].smooth())
+          .mask(noise(47))
+          .invert()
+      )
+      .kaleid(5)
+  )
+  .out();

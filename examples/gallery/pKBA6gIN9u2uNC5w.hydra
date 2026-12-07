@@ -1,0 +1,2 @@
+s0.initStream("StereoHydra")
+src(s0).out()

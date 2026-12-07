@@ -1,0 +1,7 @@
+//z
+
+shape(3,0.000001,0.4)
+  .colorama(1000)
+  .diff(osc(2,1,4))
+  .luma(0.85)
+  .out(o0)

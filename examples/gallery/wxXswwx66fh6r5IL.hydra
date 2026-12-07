@@ -1,0 +1,12 @@
+// @slightsound_
+
+osc(10,1,1)	
+.hue(0.9)
+.mult(shape(2,0.3))
+.repeat(4,4)
+.scroll(0.3,0.2,0.1,0.1)
+.modulate(
+  osc(1,1)
+  .rotate(10),5
+)
+.out()

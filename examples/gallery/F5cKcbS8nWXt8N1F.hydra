@@ -1,0 +1,30 @@
+
+
+
+A = window.innerHeight/window.innerWidth
+
+
+shape(300,.025).scale(1,A,1).scrollX(()=>Math.sin(time)/30)
+.add(shape(300,.9).scale([1,1.11].ease('sin').fast(1.1),A,1).diff(shape(300,.88).scale([1,1.11].ease('sin').fast(1.1),A,1)).scrollX(()=>Math.sin(time)/10))
+.add(shape(300,.8).scale([1,1.12].ease('sin').fast(1.2),A,1).diff(shape(300,.78).scale([1,1.12].ease('sin').fast(1.2),A,1)).scrollX(()=>Math.sin(time)/12)) 
+.add(shape(300,.7).scale([1,1.13].ease('sin').fast(1.3),A,1).diff(shape(300,.68).scale([1,1.13].ease('sin').fast(1.3),A,1)).scrollX(()=>Math.sin(time)/14))  
+.add(shape(300,.6).scale([1,1.14].ease('sin').fast(1.4),A,1).diff(shape(300,.58).scale([1,1.14].ease('sin').fast(1.4),A,1)).scrollX(()=>Math.sin(time)/16))  
+.add(shape(300,.5).scale([1,1.15].ease('sin').fast(1.5),A,1).diff(shape(300,.48).scale([1,1.15].ease('sin').fast(1.5),A,1)).scrollX(()=>Math.sin(time)/18)) 
+.add(shape(300,.4).scale([1,1.16].ease('sin').fast(1.6),A,1).diff(shape(300,.38).scale([1,1.16].ease('sin').fast(1.6),A,1)).scrollX(()=>Math.sin(time)/20))  
+.add(shape(300,.3).scale([1,1.17].ease('sin').fast(1.7),A,1).diff(shape(300,.28).scale([1,1.17].ease('sin').fast(1.7),A,1)).scrollX(()=>Math.sin(time)/22))  
+ .add(shape(300,.2).scale([1,1.18].ease('sin').fast(1.8),A,1).diff(shape(300,.18).scale([1,1.18].ease('sin').fast(1.8),A,1)).scrollX(()=>Math.sin(time)/24))  
+.add(shape(300,.1).scale([1,1.19].ease('sin').fast(1.9),A,1).diff(shape(300,.08).scale([1,1.19].ease('sin').fast(1.9),A,1)).scrollX(()=>Math.sin(time)/26))  
+.contrast(1.1)
+
+.diff(src(o0).scale(.99))
+.blend(src(o0).scrollX([0,.0000019,.000001,0].ease('sin').fast(.25)),.75)
+.mult(shape(4,.95).repeat(6,6).scale([.5,1,2].fast(.25),A,1))
+.layer(shape(4,.99).diff(shape(4,.98)).luma()).color(0,0,1)
+
+
+  
+
+  
+
+.out()
+//hush()

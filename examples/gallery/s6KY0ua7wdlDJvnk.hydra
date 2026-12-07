@@ -1,0 +1,5 @@
+var synth=function(wave){
+  env=()=>wave.thresh().posterize().colorama(2);
+  return env();
+}
+synth(osc()).diff(osc().r()).out();

@@ -1,0 +1,13 @@
+
+ //Daniel Oropeza
+//Circulos rotativos monocromáticos
+
+solid(1,1,1).mult(osc(200,0.5,5))
+  .kaleid(20)
+  .repeat(5)
+  .scrollY(1.5,0.1)
+  .rotate(() => Match.sin(time),0.1)
+  .scale(() => Match.sin(time))
+  .thresh(.6)
+  .out(o0)
+

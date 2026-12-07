@@ -1,0 +1,6 @@
+noise(6,0.3).thresh(0.25,-0.09)
+  //.color(10, 0.2, 0.5)
+  .colorama(5)
+.invert()
+  
+  .out()

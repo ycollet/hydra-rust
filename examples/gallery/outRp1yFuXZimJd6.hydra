@@ -1,0 +1,15 @@
+// @woshibide
+
+speed = 0.2
+
+shape(3,0.02,0.3)
+.color(192,78,13)
+  .scale(() => Math.sin(time)+1*2)
+  .repeat(() => Math.sin(time)*10)
+  .scale(() => Math.sin(time)+1 *1.5)
+  .modulate(osc(2,2))
+  .modulateRepeat(o0, () => Math.tan(time)*2)
+  .rotate(.1, .2)
+  .invert(0.7)
+.out(o0)
+

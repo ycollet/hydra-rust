@@ -1,0 +1,39 @@
+a.show() //
+a.setBins(5) // set number of frequency bands
+
+// --- adaptive beat detection ---
+hits = 0
+lastHit = -10
+armed = true
+avg = 0
+detect = (x, ratio = 1.4, cooldown = 0.25, floor = 1) => {
+	avg = avg * 0.98 + x * 0.02 // slow running average of the bass
+	if (armed && x > avg * ratio && x > floor && time - lastHit > cooldown) {
+		hits++
+		lastHit = time
+		armed = false
+	}
+	if (x < avg) armed = true // re-arm once it falls back to normal
+}
+
+// pulse: jumps out on the beat, eases back to rest
+pulse = (speed = 10) => Math.exp(-(time - lastHit) * speed)
+
+// white band: thin at rest, swells on each beat
+band = shape(2, () => {
+	detect(a.bins[0]);
+	return 0.05 + pulse() * 0.3
+}, 0.05)
+
+osc(20, 0.1, 0.4) // normal, steady osc
+	.modulate(noise(8))
+	.scale(0.5, 2, 1)
+	.scroll(0.25, 0)
+	.add(band, 0.7) // blend the band on top
+	.out(o1)
+
+src(o1)
+	.modulateKaleid(shape(4, 0.1, 1))
+	.rotate(() => time * 0.33)
+	.modulate(noise(1))
+	.out()

@@ -1,0 +1,7 @@
+// los píxeles del video salen del cuadrito hacia afuera, con los colores originales del video
+s0.initVideo("https://raw.githubusercontent.com/JUANHercs/HydraMoon/main/Lava1.mp4")
+
+src(o0)
+  .modulateHue(src(o0).scale(1.015), 6)                  
+  .layer(src(s0).scale(0.3).mask(shape(4, 0.3,1e-6)))   
+  .out(o0)

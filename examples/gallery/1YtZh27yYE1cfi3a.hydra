@@ -1,0 +1,4 @@
+osc(3,0.1,2)
+.diff(osc(2.9,0.2,2))
+.modulateRotate(o0,20)
+.out()

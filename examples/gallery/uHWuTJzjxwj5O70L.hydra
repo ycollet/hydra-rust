@@ -1,0 +1,30 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// @dnlsmms
+// https://versum.xyz/token/versum/3891
+x = () => -mouse.x / innerWidth + 0.526;
+y = () => -mouse.y / innerHeight + 0.577;
+A = () => window.innerHeight / window.innerWidth;
+osc(32.121, 0.037, 17.165)
+	.kaleid(2.541)
+	.modulateScale(osc(4.624, -0.033, 7.288)
+		.kaleid(0.686)
+		.modulateRotate(noise(8.459, 0.077))
+		.modulatePixelate(noise(4.533, 0.177), 2.094))
+	.modulate(noise(0.083, 0.021))
+	.modulateScale(src(o0), 1.29)
+	.blend(o0)
+	.blend(o0)
+	.out(o0);
+src(o0)
+	.r()
+	.layer(src(o0)
+		.mult(src(o0)
+			.r())
+		.hue(0.022))
+	.add(noise(innerWidth, 0.277), 0.241)
+	.blend(o1)
+	.out(o1);
+solid(0.266, 0.411, 0.526)
+	.layer(src(o1))
+	.out(o2);
+render(o2);

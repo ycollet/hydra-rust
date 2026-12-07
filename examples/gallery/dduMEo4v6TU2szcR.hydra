@@ -1,0 +1,22 @@
+
+
+//speed=1.4
+//a.setCutoff(3)
+osc(60,0.2,()=>a.fft[0]*10)
+.modulateScale(osc(8,0.5),10,0.4)
+.kaleid([1,2,4].smooth().fast(0.5))
+ .modulateRepeatY(osc(3), 1.0, ({time}) => Math.sin(time/10) * 6)
+.scrollY(0.5,0)
+  .scrollX(0,0.01)
+.scrollY(0,0.006)
+.saturate(0)
+.out(o0)
+render(o0)
+a.hide()
+
+
+
+
+
+
+render()

@@ -1,0 +1,14 @@
+// scan lines
+// zane
+
+osc(1)
+.rotate(1,-2,-2).mask(shape(4))
+.colorama(0.5)
+.modulateScale(o0)
+.modulateScale(o0,1,)
+.blend(o0)
+.modulate(osc(10))
+.layer(src(o0).rotate(1).layer(osc().rotate(Math.PI/4)))
+.modulate(o0)
+.scale(1)
+.out(o0)

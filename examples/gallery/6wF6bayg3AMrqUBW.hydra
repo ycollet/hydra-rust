@@ -1,0 +1,12 @@
+//by Lorenzo Bove & Jannes Bürkner
+osc(4,0.1,()=> 2*Math.sin(time*0.1))
+  .saturate(0.7).add(shape(999888883.5,0.2,0.35).rotate(2,0.7))
+  .modulate(noise(),-0.6).contrast(1.3).modulate(o1,1.8)
+  .out(o0)
+
+osc(()=>0.2*Math.sin(time*0.01)).add(noise(4)).colorama(2).out(o1)
+
+
+shape(5).repeat(2,2).out(o2)
+
+render(o0)

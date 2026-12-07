@@ -1,0 +1,3 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+a.setSmooth(0.2)
+osc().pixelate(15,15).modulate(noise(3),()=>a.fft[2]).diff(osc(2).pixelate(10,10).rotate(()=>time % 3).modulate(noise(4), ()=>a.fft[0])).out(o0)

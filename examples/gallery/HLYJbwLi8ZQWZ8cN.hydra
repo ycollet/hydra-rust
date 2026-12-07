@@ -1,0 +1,2 @@
+src(o0).kaleid(3).rotate(0.01).colorama(0.1).blend(o0,0.75).scrollY(({time}) => Math.tan(time)*0.0025).out()
+speed=0.1

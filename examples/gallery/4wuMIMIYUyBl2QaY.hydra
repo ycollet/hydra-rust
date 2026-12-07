@@ -1,0 +1,108 @@
+// twitter.com/asthesparksfly
+s1.initVideo("http://artcodelove.com/bluemorpho.webm")
+s2.initVideo("http://artcodelove.com/bluemorpho_slow.webm")
+
+solid(0,0,0)
+.add(src(s1)
+	.scale(()=>0.6+0.55*Math.sin(time*0.07),1,1)
+	.scrollY(0.1,-0.1)
+	.rotate(()=>time*-0.1)
+	.pixelate(()=>200+195*Math.sin(time*0.2),()=>100+97*Math.cos((time)*0.3))
+	.rotate(()=>time*0.2)
+	.modulate(noise(1,0.05,1))
+	.saturate(1.75)
+	.blend(src(s1).scale(()=>0.6+0.55*Math.sin(time*0.07),1,1)
+		.scrollY(0.1,-0.1)
+		.rotate(()=>time*-0.1)
+		.rotate(()=>time*0.2)
+		.modulate(noise(1,0.05,1))
+		.saturate(1.75)
+     ,()=>0.3+0.2*Math.sin(time*0.001))
+,()=>0.5+0.4*Math.sin(time*0.01))
+.add(shape(4,0.05,0.1).rotate(Math.PI/4).repeat(100,100)
+    .modulatePixelate(noise(()=>25*Math.sin(time*0.1),0.2,0))
+     .scrollX(0.1,-0.1)
+    ,()=>0.4 + 0.3*Math.sin(time*0.05))
+.add(src(s2)
+    .mult(osc(1,0.2,4),0.5)
+    .rotate(()=>time*-0.1)
+    .scale(()=>1.75+0.75*Math.sin(time*0.01),0.7,1)
+    .contrast(1.25)
+     .add(o0,0.5)
+     .brightness(()=>-0.1-0.08*Math.sin(time*0.5))
+     ,0.5)
+.diff(o0)
+.blend(o0,0.5)
+.out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

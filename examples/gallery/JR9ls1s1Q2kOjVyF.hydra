@@ -1,0 +1,2 @@
+//@h1r010sh1
+voronoi(20,1,5).add(shape(99,0,1).mask(osc().kaleid(99)).repeat(10,10).sub(noise())).modulate(src(o0).scale(1.1)).layer(src(o0).rotate(-.1,-.1).colorama([0,1].smooth().fast(1/10)).luma().scale(.9).rotate(.1,.1)).out()

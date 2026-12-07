@@ -1,0 +1,9 @@
+//geometric flip
+//by Ritchse - instagram.com/ritchse
+//pls remix this
+x = () => osc(70, 0).rotate(0,.5).thresh([0.05,.9].smooth().fast(1.2)).modulateScrollY(osc(7).rotate(.1))
+//
+x().mult(x().rotate(Math.PI/3))
+	.diff(x().invert().color(.5,.4,.7))
+	.hue(()=>time/8)
+  .out()

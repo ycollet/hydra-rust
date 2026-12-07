@@ -1,0 +1,11 @@
+s0.initImage("https://pbs.twimg.com/profile_banners/1084664302982680576/1547440026/1500x500")
+speed = 1.8
+osc( ({time}) => Math.sin(time/300) * 70 )
+.repeatY([3,2,0.8,0.3], ({time}) => Math.sin(time))
+.color([0.5,2].smooth(1),0.3,0)
+  .diff(src(s0).saturate(2))
+	.modulateHue(s0, 70)
+	.modulateRotate(s0, 0.2, 0.7)
+.modulateScale(osc(10, 0.125, 0.05).kaleid(6))
+ .scale(() => Math.PI/6)
+.out()

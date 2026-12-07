@@ -1,0 +1,27 @@
+fps=30
+speed=.5
+hush()
+rn=()=>Math.random()
+btw=(a,b)=>rn()*(b-a)+a
+intgr=(a,b)=>Math.floor(btw(a,b)*1.1)
+ww=width>height?height/width:1
+hh=height>width?width/height:1
+s0.initImage("https://cdn.discordapp.com/attachments/1173664420837199933/1174385708782342154/hypereikon_plastic_organic_fluid_sculpture_art_in_a_nature_spac_eb285d59-76df-4a4b-a89f-00bede5bb362.png?ex=656766ec&is=6554f1ec&hm=22669473aa81b1914b02ed005dda6d49c99b0157c29cd6782a0bc3cf0c41c024&",{ min: 'linear', mag: 'linear' })
+
+rat=1
+fstscrl=1
+
+src(s0).modulateScale(src(s0).scroll(rn(),rn()),()=>Math.sin(time/24)*.25)
+.scale(2,ww,hh,rn(),rn()).modulate(solid(()=>Math.sin(time/16),()=>Math.sin(time/24)),1)
+.out(o1)
+
+render(o0)
+
+
+src(o0)
+.scrollX(1/width)
+.modulate(src(o1).brightness(-.5).mask(osc(Math.PI,-.25).modulate(solid(1,0),.666).thresh(.99875,0)).mask(noise(6,.25).scale(4,1,1,rn(),rn()).thresh(.25,0)),0)
+.layer(src(o1).mask(osc(Math.PI,-.25).thresh(.99875,0)))
+.layer(src(o1).mask(osc(Math.PI,-.25).modulate(solid(1,0),.333).thresh(.99875,0)).mask(noise(6,.25).scale(4,1,1,rn(),rn()).thresh(.25,0)))
+.out()
+

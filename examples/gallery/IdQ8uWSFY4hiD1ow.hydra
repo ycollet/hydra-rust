@@ -1,0 +1,26 @@
+s0.initImage("https://i.etsystatic.com/14930514/r/il/4c943b/2891493816/il_1588xN.2891493816_kvjv.jpg")
+
+noise(10, 0.1)
+	.modulate(src(s0), .3)
+	.blend(osc(1.5,2,1))
+	
+.rotate(()=>Math.sin(time)*2)
+	.out(o0)
+
+src(o0).modulateScale(osc(2,1,4).kaleid(30).scale(0.8),1,0)
+  .colorama([0.001, 0.033, 0.0047, 0.025])
+  .out(o1)
+
+src(o2)
+  .modulateHue(src(o1).scale(.93),1)
+  .layer(osc(1,0.5,2))
+  .diff(o1)
+.rotate(()=>Math.sin(time)*2)
+
+src(s0) .out(o3)
+//shape(360,.7,0.01).luma(0.1,0.1).mask(o1) .out(o3)
+
+
+render()
+
+speed =.1

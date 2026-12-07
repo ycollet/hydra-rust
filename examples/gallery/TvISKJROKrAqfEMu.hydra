@@ -1,0 +1,8 @@
+/// Writen by Frani Baby
+/// Copyright owned by Los Pepes Studio
+
+osc(2, 0.1, 29)
+  .pixelate()
+  .rotate(({LosPepes}) => (time*0.5))
+  .kaleid(4)
+  .out()

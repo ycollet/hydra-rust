@@ -1,0 +1,30 @@
+src(o0).
+colorama(.01).
+scale(.99).
+blend(o0).
+mask(o1).
+out(o0)
+
+//**//
+
+shape().
+  	modulateScale(
+    	osc(10,.08).
+  		modulateRepeat(
+          noise(9,.07)
+        )
+    ).
+contrast(3).
+out(o1)
+
+src(o2).
+invert().
+scale(1.01).
+colorama(.001).
+modulateScale(noise(1,.1)).
+layer(src(o0).scrollX(.01)).
+blend(o2,({time})=>sin(time*.1)).
+
+out(o2)
+
+render(o2)

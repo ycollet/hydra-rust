@@ -1,0 +1,75 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+a.show()
+a.setScale(1)
+a.setCutoff(3)
+a.setSmooth(0.8)
+
+noise(3,0.1,7)
+
+.rotate(1,-1,-2).mask(shape(20)) // can be without .5 and with for different scale
+
+.colorama(.3)
+.modulateScale(o0)
+.modulateScale(o0,.5,)
+//.blend(o0)
+
+
+.modulateScale(o1,()=>a.fft[3]*2)
+.modulateScale(o1,.5)
+.add(o1,2) // additional
+.luma()
+.diff(o1)
+.colorama(.001) // also cool but far from original
+
+
+.out(o0)
+
+
+
+s1.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbHJjaXM1NWdvaDdqeWczZDJhOHg2MGxsOWxycnRkNHZnOHd5aGE2eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/1EaM7UtSMXq536KSDF/giphy.mp4")
+src(s1)
+
+.modulate(noise(3),()=>a.fft[0])
+
+//.rotate(({time})=>(time%360)/2)
+.modulate(osc(3,0.1,0.5)
+          
+.scale(({time})=>Math.sin(time*1)*0.5+1)
+          
+.modulate(noise(0.6,0.5)),0.5)
+
+
+.modulateScale(osc(20,-0.5,0))
+
+//.kaleid(5) // good on and off + nice smaller amounts
+
+.modulateScale(o1)
+
+.modulateScale(o1,1,)
+
+.blend(o1)
+//.blend(o1)
+
+
+
+
+//.scale(0.5,2,2)
+
+//.modulate(o1,.1)
+
+//.modulateScrollY(osc(2).modulate(osc(1,0.1).rotate(),.11)) // nice natural effect 
+
+.scrollY(-0.01)
+.scale(1.1) // zooming
+
+//.brightness(0.3)
+.contrast(1)
+
+
+.out(o1)
+
+render(o0)
+
+
+

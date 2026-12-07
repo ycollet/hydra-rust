@@ -1,0 +1,18 @@
+
+//ANEMONA
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+noise(100,1,1)
+.colorama(0.7)
+.kaleid(6,10)
+.modulate(o0,0.01).modulate(osc().rotate(0,0.001),.001)
+.out(o0)
+
+shape(6).modulateScrollX(osc(5).modulate(osc().rotate(0,0.25),.11))
+  .modulateScrollY(osc(5).modulate(osc().rotate(0,0.25),.11))
+.diff(o0)
+.out(o1)
+
+render(o1)
+

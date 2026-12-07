@@ -1,0 +1,24 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Rough seas?
+// by El Bee via by Rodrigo Velasco
+
+osc(9, 0.1, 0.2)
+	.color(0, 1, 0.8)
+	.mult(osc(10, 0.01, 0))
+	.repeat(2, 20)
+	.rotate(0.5)
+	.modulate(o1)
+	.scale(4, () => (a.fft[3] * 2 + 1))
+	.diff(o1)
+	.out(o0)
+osc(5, 0.2, 0.3)
+	.color(0.2, () => (a.fft[2] * 0.75), 1.92)
+	.mult(osc(50))
+	.modulateRotate(o0, (a.fft[1] * 0.5))
+	.rotate(0.2)
+	.out(o1)
+
+a.setBins(4)
+a.setSmooth(0.8)
+a.setCutoff(0.5)
+a.hide()

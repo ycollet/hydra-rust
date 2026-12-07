@@ -1,0 +1,81 @@
+// Create 3D-like base structure
+shape(3,0.5,0.001)
+  .modulateScale(osc(6,0.2)
+    .rotate(() => Math.sin(time/2)), 
+    () => Math.sin(time/2) * 0.3 + 0.2
+  )
+  .add(osc(1,0.5,1), 1)
+  .add(o1, () => (Math.sin(time/4) * 0.7 + 0.1))
+  .repeat(5)
+  .scale(()=>Math.sin(time / 16))
+  .rotate(0, -0.1)
+  // Add 3D-like distortion using modulation
+  .modulateKaleid(osc(4,0.3,0), 2)
+  .modulateRotate(osc(4,0.3,0).thresh(0.6), 2)
+  .out(o0)
+
+// Dynamic 3D-like feedback layer
+src(o0)
+  .scale(1.01)
+  .rotate(() => time * -0.1)
+  .color(1.1,0.8,0.9)
+  // Add depth through scaling and rotation
+  .modulateScale(
+    noise(3,0.1)
+      .rotate(() => time/4), 
+    () => Math.sin(time/2) * 0.3
+  )
+  .modulatePixelate(osc(10), 1000, 40)
+  .blend(o0, 0.8)
+  .modulate(
+    noise(3,0.1)
+      .scale(() => Math.sin(time/2) + 1), 
+    0.2
+  )
+  .out(o1)
+
+// Create "floating" layer with pseudo-3D effect
+osc(10, 0.1, 1.2)
+  .kaleid(5)
+  .mask(
+    shape(4,0.4,0.001)
+      .rotate(() => time/4)
+      .scale(() => Math.sin(time/2) * 0.2 + 1)
+      .repeat(4,4)
+  )
+  .modulateScale(
+    osc(6,0.5)
+      .rotate(() => time/4), 
+    0.3
+  )
+  .scale(() => Math.sin(time/8) * 0.2 + 1)
+  .rotate(() => time/10)
+  .out(o2)
+
+// Final composition with depth simulation
+src(o2)
+  .layer(
+    src(o1)
+      .mask(
+        shape(4,0.3,0.001)
+          .modulateScale(noise(2,0.1), 0.3)
+          .rotate(() => time/4)
+      )
+  )
+  .modulate(
+    noise(() => Math.sin(time/10) * 3 + 4, 0.1)
+      .rotate(() => time/10),
+    0.2
+  )
+  .blend(o0, 0.4)
+  .colorama(() => Math.sin(time/5) * 0.2)
+  // Create depth through modulation
+  .modulateScale(
+    osc(2,0.2,0)
+      .rotate(() => time/4), 
+    () => Math.sin(time/2) * 0.2
+  )
+  .scale(0.9)
+  .out(o3)
+
+render(o3)

@@ -1,0 +1,8 @@
+osc(5.3, 1.104)
+	.rotate(500, 0.665)
+	.kaleid(6.203, 0.651)
+	.color(3, 6)
+	.modulate(noise(15), 140)
+	.diff(o0)
+	.colorama(28.038, 32.379)
+	.out();

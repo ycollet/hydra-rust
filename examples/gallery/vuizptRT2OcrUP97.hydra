@@ -1,0 +1,15 @@
+// 1. Inicializa a câmera (sem feedback loop inicial)
+s0.initCam()
+
+// 2. Cria scanlines estáveis (sem depender da câmera)
+const scanlines = osc(50, 0, 1.5)
+  .rotate(1.5708) // 90 graus em radianos
+  .pixelate(1, 1000)
+  .color(1, 0.3)
+
+// 3. Processa a câmera com interferência
+src(s0)
+  .diff(osc(20).scale(1.01)) // Interferência suave
+  .color(1.2, 0.1) // Saturação
+  .mult(scanlines) // Aplica scanlines
+  .out()

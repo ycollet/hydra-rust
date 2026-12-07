@@ -1,0 +1,8 @@
+
+//ANA G 
+s0 .initCam()
+src(s0) 
+  .modulateRepeat(s0, 5,5) 
+  .invert(1) 
+  .colorama(0.1) 
+  .out(o0)

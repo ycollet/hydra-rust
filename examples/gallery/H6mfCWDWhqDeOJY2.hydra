@@ -1,0 +1,6 @@
+(async() => {
+    
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(2,0.9,0.5).rotate(90).blend(osc(0.5,0.2,5)).out()
+})().catch(err=>log(err.message,"log-error"))

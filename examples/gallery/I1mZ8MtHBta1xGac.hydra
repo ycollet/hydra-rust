@@ -1,0 +1,4 @@
+osc(20, 0.25, 1.0)
+  .kaleid(6)         // multiplica la imagen
+  .color(1.2, 0.6, 0.9) //(ajustable)
+  .out();

@@ -1,0 +1,17 @@
+// Cycle images
+// By marcos_vgb
+
+let i = 0;
+let images = [
+	'https://i.imgur.com/rJXo1pl.jpeg',
+  	'https://i.imgur.com/b5Dk8AP.jpeg',
+  	'https://i.imgur.com/V01PRfH.jpeg',
+  	'https://i.imgur.com/FakGy7U.jpeg',
+]
+
+setInterval(() => {
+	s0.initImage(images[i])
+  	i < 3 ? i++ : i = 0;
+}, 1000) 
+
+src(s0).out()

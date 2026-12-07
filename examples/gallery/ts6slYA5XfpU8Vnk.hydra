@@ -1,0 +1,16 @@
+osc(
+  4,
+  0.1,
+  ({ time }) => Math.sin(time / 2) * 5 + 3
+)
+  .modulate(noise(4).blend(osc(5, 3, 10), 4))
+  .add(voronoi(3, 0.3, 6))
+  .modulatePixelate(noise(3, 0.3), 3)
+  .add(
+    osc(9, 0.1, 1).rotate(
+      ({ time }) => time % 360,
+      0.1
+    ),
+    0.2
+  )
+  .out(o0);

@@ -1,0 +1,68 @@
+
+
+//E, 
+
+// Siento mucho que no hayamos podido conversar más durante tu última visita a Jo(1). Entenderas lo titánico que fue caragar al equipo de inscide, y no te imaginas lo agradecida que estoy de que te hayas lanzado a apoyarme. Además, tu participación como artista fue excepcional. Tu pieza añadió una armonía muy bella al festival y fue un orgullo poder presentarla. 
+
+//Siento mucho tardar tanto en decirlo. Han sido meses muy intensos. Me siento saturada y me ha estado costando mucho la comunicación. Así que quise escribirte un shader. Intenté hacer una escena del reflejo de la luna en el agua. Me puse a investigar cómo hacer que reaccione al sonido porque penśe que lo apreciarías. Dejo abajo un espacio para que lo puedas ver sin tanto texto. 
+
+//(1) ¡Lo digo porque siempre me alegra mucho conversar contigo! Tu amistad es para mí como la estrella del norte - siempre me recuerda lo que más importa: golpear a dios. Adjunto material de video(2) relacionado en los anexos.
+
+//(2) Mi primera idea era hacer que el audio de ese video se activara con el shader pero esas son otras dos o tres horas de prueba y error que no voy a aventarme hoy son casi la una. 
+
+
+//PD: Espero con ansias el final de la historia de tus enrredos en Tránsitos. 
+
+
+//¡Hasta pronto! 
+//             K. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+a.setSmooth(0.2)
+bpm = 30
+
+voronoi(0.1,0.3, 1).blend(o2, 0.3).modulate(osc(2),.91).scale(.72).color().modulate(noise(3),()=>a.fft[0]).out(o1)
+osc(3, 0.9, 0.001).kaleid(13).color(0.2, 0.3, 0.1).colorama(1.3).add(shape(12).blend(o1)).out(o2)
+
+src(o2).blend(shape(13),0.01).rotate(6, 0.2).modulate(noise(3),()=>a.fft[0]).out(o0)
+src(o1).blend(shape(99),0.01).modulate(noise(3),()=>a.fft[0]).out(o3)
+
+src(o0).blend(o2, 0.3).modulate(osc(0.6)).out(o3)
+
+
+render(o3)

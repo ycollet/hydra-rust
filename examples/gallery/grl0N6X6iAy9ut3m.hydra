@@ -1,0 +1,2 @@
+shape(4,0.25,()=>Math.sin(time)).repeat(3,100).modulateRotate(noise(()=>Math.sin(time),0)).thresh().blend(o0).blend(o0).blend(o0)
+  .mult(osc(10000000,0)).out()

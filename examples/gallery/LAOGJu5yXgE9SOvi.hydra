@@ -1,0 +1,28 @@
+osc(40, 0.15, 1.8)
+  .kaleid(9)
+  .modulate(
+    noise(8, 0.25)
+      .rotate(() => time * 0.8),
+    0.6
+  )
+  .colorama(() => Math.sin(time * 2) * 2 + 2)
+  .color(
+    () => Math.sin(time * 7) * 0.5 + 1,
+    () => Math.sin(time * 11) * 0.5 + 1,
+    () => Math.sin(time * 13) * 0.5 + 1
+  )
+  .pixelate(
+    () => Math.sin(time * 3) * 120 + 160,
+    () => Math.cos(time * 5) * 120 + 160
+  )
+  .modulateScale(
+    osc(20, 0.1, 2),
+    () => Math.sin(time * 4) * 0.4 + 0.6
+  )
+  .rotate(() => time * 0.08)
+  .contrast(2)
+  .brightness(0.15)
+  .saturate(3)
+  .out()
+
+render(o0)

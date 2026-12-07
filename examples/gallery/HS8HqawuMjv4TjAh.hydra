@@ -1,0 +1,47 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js");
+hydraText.font = "serif";
+hydraText.fontSize = "300px";
+hydraText.lineWidth = "2%";
+c = "CAREAR";
+s0.initImage("https://cdn.glitch.global/728fc974-cce8-4afb-aace-d3a76249658d/flagman.png?v=1694339900381");
+s1.initImage("https://cdn.glitch.global/728fc974-cce8-4afb-aace-d3a76249658d/street.png?v=1694339898669");
+solid()
+	.diff(src(o1))
+	.diff(o2)
+	.diff(o3)
+	.mult(src(s0)
+		.scale(1.25,.9)
+		.scroll(.125, .075)
+		.mult(src(s1).scale(.9,.67)
+			.scrollY(-.07).scrollX(.43))
+		.invert()
+		.layer(text(c)
+			.scroll(1, -.0))
+		.luma())
+	.invert()
+	.out();
+osc(1, 0, 300)
+	.diff(gradient(0))
+	.invert()
+	.mult(solid(1, 1, 0))
+	.out(o1);
+solid()
+	.diff(shape(99, .1, 0)
+		.scale(1, 1, 2.5)
+		.scrollX(0.1125)
+		.scrollY(-.35)
+		.mult(osc(240, 0, 300)
+			.thresh()
+			.diff(osc(240, 0, 300)
+				.thresh()
+				.rotate(Math.PI / 2))))
+	.mult(solid(1, 1, 0))
+	.out(o2);
+solid()
+	.diff(shape(4)
+		.scale(1.5, 1)
+		.scroll(-.24, .191))
+	.mult(solid(0, 1, 0))
+	.out(o3);
+//screencap();

@@ -1,0 +1,6 @@
+osc(1,.8,4)
+.add(noise([2,8,20].smooth(.00001,3)).luma([.6,2,3].smooth(.6)).scrollY(2,2))
+.diff(gradient(.3,.3).repeat(2,10).kaleid(90,.1).scale(.5))
+.modulate(src(o0))
+      .out(o0)
+      render(o0)

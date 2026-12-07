@@ -1,0 +1,14 @@
+
+/*@ferdoropeza*/
+
+shape(100,0.78)
+.scale(0.95,1)
+.add(shape(2,0.4).rotate(.25),0.9)
+.modulateKaleid(noise(250).scrollX(.25,0.1).contrast(),9)
+.scrollX(0.125,0.001)
+.diff(osc(3,0.1,1).modulate(o0,0.6))
+.modulateScale(osc(4,0.1),2.0,0.7)
+.modulate(o0,() =>Math.sin(time*0.01)*0.03)
+.hue(() =>Math.sin(time)*0.1)
+.modulateScrollY(osc(0.3))
+	.out()

@@ -1,0 +1,9 @@
+setResolution(50,50)
+
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Logo_of_Ministry_of_Communication_and_Information_Technology_of_the_Republic_of_Indonesia.svg/150px-Logo_of_Ministry_of_Communication_and_Information_Technology_of_the_Republic_of_Indonesia.svg.png")
+
+src(s0)
+  //.pixelate(10000)
+  .modulate(src(o0).modulatePixelate(src(s0).pixelate(100,()=>(a.fft[0])*0.125),()=>(a.fft[0])*2.25,()=>(a.fft[2])*2.25).pixelate(100,()=>(a.fft[0])*0.125))
+  .shift(()=>(a.fft[3]*5),0.25,0.1)
+  .out()

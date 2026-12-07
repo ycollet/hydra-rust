@@ -1,0 +1,21 @@
+
+ 
+//A.V.SUALS EXPERIMENTATION//
+//GLITCHD VSUALS - GRADIENTS//
+
+//An exploration in hydra live coding after NUSASONIC workshop.//
+//Visit my instagram at a.v.suals//
+
+s0.initCam()
+src(s0).out(s0)
+
+noise(10,0.4,-0.8)
+.mult(osc(100,0.1,()=>Math.sin(time)*5).kaleid(16))
+.modulate(o0,0.9)
+.add(s0,0.9)
+.scale(0.98)
+.modulate(osc(900,0.7),0.07)
+.add(gradient(1,-1))
+.diff(osc(10,0.3,0.2))
+.out()
+

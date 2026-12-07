@@ -1,0 +1,8 @@
+//Instagram: whatsthetill
+
+speed=0.1
+osc(5,.7).modulate(noise(2),.9).diff(o0)
+  	.modulateScrollY(osc(2).modulate(osc().rotate(),.11))
+	.scale(()=>Math.sin(time)*2).color(1.0,1,1)
+	.kaleid(1)
+  	.out()

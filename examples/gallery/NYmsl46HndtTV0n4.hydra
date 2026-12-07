@@ -1,0 +1,15 @@
+
+ // Xavi Domínguez @xavidominguez
+ // hasiera
+ // May 2022
+
+s0.initCam()
+
+voronoi(3,0.3,0.3)
+   .add(src(s0))
+  .color(3,0,3)
+  .colorama(3)
+  .rotate(0.1,0.1)
+  .pixelate(10000,10000)
+  .out(o0)
+

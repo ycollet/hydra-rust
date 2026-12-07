@@ -1,0 +1,4 @@
+
+osc(12, 0.1, 1.5).blend(noise(2)).out(o0)
+
+render(o0) // render output o0

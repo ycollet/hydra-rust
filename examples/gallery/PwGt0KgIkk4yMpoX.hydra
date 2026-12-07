@@ -1,0 +1,12 @@
+
+osc(20,0.02,1.5).mult(osc(30,0)).add(osc(15,0),1.5).saturate(3)
+  .modulate(solid(0,1),1)
+  .modulateRotate(
+  shape(999,0,1).repeat(12,12)
+  .mult(noise(12,0).thresh(0,.5).pixelate(12,12))
+  .modulateScale(
+    noise(2,0.03).thresh(-.3,.5).color(0,1).pixelate(12,1),4,1)
+  .add(noise(6,0.03),.3)
+  ,2)
+  .modulate(solid(0,1),-1)
+  .scale(1,9/16).out()

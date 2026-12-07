@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// delayed canvas by ritchse
+
+//await loadScript("https://hyper-hydra.glitch.me/hydra-canvas.js")
+
+shape(4,.1).scrollX(0,-.1).out()
+
+fps = 5
+
+s1.initCam()
+
+src(o0)
+	.scale(1.1).scrollX(.1)
+	.layer(
+  		src(s1).mask(shape(2,.2,0).rotate(Math.PI/2))
+	)
+	.out()
+
+
+

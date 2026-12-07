@@ -1,0 +1,15 @@
+// @hypereikon
+
+osc(7,0.03,1).rotate(0,0.1).modulate(osc(5,0.125,2.7).modulateKaleid(o0)).saturate(2)
+.mask(osc(12,0.125,2.7))
+.modulateHue(o2,100)
+.mask(src(o3).invert().hue(0.1))
+.modulateScale(o3,0.3).hue(0.3)
+.modulateRotate(noise(2,0.13),0.72).out(o3)
+osc(4, 0.7, 1).hue().mask(o3).modulateHue(o3,100).out(o2)
+src(o3).layer(src(o2).luma(0.8,0.3).rotate(Math.PI))
+  .diff(src(o2).scale(0.9999).rotate(0,0.01))
+  .modulate(noise(0.1),0.02)
+.modulateScale(src(o3).pixelate([16,160].fast(0.3),16),-0.25)
+.modulate(src(o2).pixelate(16,16),0.05)
+.modulateHue(o3,300).out(o0)

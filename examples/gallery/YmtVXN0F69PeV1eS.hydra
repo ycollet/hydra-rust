@@ -1,0 +1,12 @@
+// @lorranameloo
+
+shape(1,1)
+.scale(0.5,0.5)
+.repeat(6,3)
+.mask(noise(2,0.05)
+  .colorama(6)
+  .thresh(0.5)
+  .luma(0.5)
+  .modulateScale(osc(1,0.5),-1))
+.modulateRotate(osc(12,0.05,0),1)
+  .out(o0)

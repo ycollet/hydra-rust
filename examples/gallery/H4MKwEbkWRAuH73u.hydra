@@ -1,0 +1,14 @@
+//sintetizador visual modular basado en js
+//ctrl+enter
+//voronoi, noise, gradient, solid, shape, src
+
+voronoi().color(2,3,5).out()
+
+
+//osc().out()
+//voronoi().out()
+//noise().out()
+//gradient().out()
+//solid().out()
+//shape().out()
+

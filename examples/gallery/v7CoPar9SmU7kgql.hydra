@@ -1,0 +1,2 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+osc(22).rotate( () => time%360 ).color( () => mouse.x * 0 , 0.15, 0.5).out(o0)

@@ -1,0 +1,55 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//function use: 
+// () => ( bias + scale * Math.sin( time * how_fast + phase ) )
+
+speed = 1
+a.show()
+a.setBins(4)
+a.setSmooth(.6)
+a.setScale(.1)
+
+osc()
+	.thresh()
+	.invert()
+	.color(1, 3, 1)
+	.kaleid(8)
+	.scale( () => ( 1 + 0.4 * Math.sin( time * 1 ) ) )
+  	.modulatePixelate(noise(25,0.5), 10)
+	.kaleid(7)
+	.scale( () => ( 1 + 0.2 * Math.cos( time * 0.1 ) ) )
+	.scroll(
+  	() => ( 0.03 * Math.sin( time * 0.4 ) ),
+  	() => ( 0.02 * Math.sin( time * 0.4 + Math.PI/3 ) )
+  	)
+  	.out(o2)
+
+gradient(5)
+	.kaleid(10)
+	.rotate(1, 0.2)
+	.out(o1)
+
+osc(100, 0.01, 1.4)
+	.rotate(({time})=>(time%360)/2)
+	.mult( osc( 10, 0.1 ).modulate( osc( 10 ).rotate( 0, -0.1 ), 1) )
+	//.color( 2.83,0.91,0.39 )
+	//.color( 3, 4, 6 )
+	.color( 
+  		() => ( [ 0, 3 ].smooth(1) ),
+  		() => ( [ 3, 1 ].smooth(2) ),
+  		() => ( [ 0, 3.5 ].smooth(0.4) ) )
+	.saturate( 1.1 )
+	.modulate(osc(25,0.1,0.5)
+              .kaleid(20)
+              .rotate(1, 0.1)
+              .scale( () => ( 1 + 0.3 * Math.sin( time * 0.1 ) ) ),
+              0.2)
+    .mult( o2, () => ( 0.5 + 0.1 * Math.sin( time * 0.02 ) ) )
+	.rotate( () => ( 1 * a.fft[2] ) )
+	.scale( () => ( 2 * a.fft[3] ) )
+    .mult( o1, () => ( 0.4 + 0.1 * Math.cos( time * 0.1 ) ) )
+	.rotate( () => ( 1 * a.fft[3] ) ).scale(
+  	() => (.3 * Math.sin( time * .4 ) ),
+  	() => ( 2 * Math.sin( time * 4 + Math.PI/3 ) )
+  	)
+  	.out(o0)
+

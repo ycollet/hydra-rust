@@ -1,0 +1,8 @@
+(async() => {
+    // fuente: osc()
+osc(40,0.1,0.2).out(o0)
+osc(40,0.2,0).thresh().out(o1)
+osc(40,-0.2,2).posterize(3,1).out(o2)
+osc(40,-0.1, 1).pixelate(20, 20).out(o3)
+render()
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,17 @@
+
+s0.initImage("https://i.ibb.co/Q3v9JK9F/nyc.jpg")
+// s0.initImage("https://i.ibb.co/97tjxdV/GG-image.png")
+// s0.initImage("https://i.ibb.co/8nczmL80/blair.jpg")
+// s0.initImage("https://i.ibb.co/3mhkjMxt/GG.jpg")
+
+osc(6, 0.1).thresh(0.2, 0).modulate(src(s0).scale(1, 9 / 16).sub(gradient()),1).invert().out(o1)
+
+osc(2,0.1,({time}) => Math.sin(time/10) * 10).layer(
+src(s0).scale(1, 9 / 16)
+.invert().luma().invert()).mask(o1).out(o0)
+
+
+
+
+
+//"https://i.ibb.co/97tjxdV/GG-image.png" "https://i.ibb.co/8nczmL80/blair.jpg" "https://i.ibb.co/3mhkjMxt/GG.jpg"

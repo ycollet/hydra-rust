@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Museum Trip
+// by AB!$MAL
+//instagram: @dertodlebt_99
+
+
+voronoi (30,2,-12).colorama(1,1,1).hue(() => Math.sin(time)).mult(osc(40, 0.03).thresh (0.2).rotate(-0.9, -0.9)).modulateRotate(osc(20, 0).thresh (0.3, 0.6), () => 0.1 + mouse.x* 0.002).mask(shape(4), 1.01).scale(2.5).add(o0).invert().out(o0)
+
+
+
+//so.initVideo("https://media.giphy.com/media/hQRH0FDuOHq9N8M6sa/giphy.mp4")src(s0).rotate(-8.8,-0.8).colorama (1, -0.5, -1.0).hue(() => Math.sin(time*2)).repeat(2,2).add(o0).out(o1) voronoi (50,-0.5, -5).kaleid (50).color(1, -0.5, -1.0).pixelate().rotate(-0.4, -8.5).modulate (shape (15,-.05,5).rotate(0.6, 8.6).scale(2).repeatX(8, 8).repeatY(4, 4)).out(o1)
+
+//noise (-0.002,.015).colorama ().hue(() => Math.sin(time)) .out(o3)

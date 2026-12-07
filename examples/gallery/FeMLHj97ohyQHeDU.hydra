@@ -1,0 +1,20 @@
+//based on a script made by Flor del Fuego, infinite thanks for all your hard work and tutorials!
+//made by kusaedonai
+
+
+shape([7,99].smooth(20),0.5,1.5)
+.scale(0.3,0.9)
+.color([1,0.1].ease('easeInOutCubic'),[0.1,1].smooth(1),[0.5,9].smooth(1))
+.repeat(3,3)
+.kaleid(()=>1+Math.sin(time)*0.2)
+.kaleid(7)
+.modulate(voronoi(200,5,0.3))
+.modulateScale(osc(3,0.5),-0.6)
+
+.modulateScrollX(noise(7),0.08,0.1)
+.modulateScrollY(noise(3),0.08,0.01)
+.modulatePixelate(noise(3).pixelate(16,16),2048,40)
+
+.add(o0,0.7)
+.scale(0.9)
+.out()

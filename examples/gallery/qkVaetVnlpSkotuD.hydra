@@ -1,0 +1,24 @@
+(async() => {
+    // ee_1p . EYE IN THE SKY // Peligro Rework
+//example of mask and TrIpPy function modulation
+// e_e // @eerie_ear // @peligro_vega
+noise(18)
+  .colorama(6)
+  .posterize(2)
+  .kaleid(100)
+  .mask(
+    shape(25, 0.25).modulateScale(
+      noise(400.5, 0.5)
+    )
+  )
+  .mask(shape(20, 1, 2.125))
+  .modulateScale(osc(6, 0.125, 8).kaleid(20))
+  .mult(osc(20, 0.05, 2.4).kaleid(50), 0.25)
+  .scale(1.75, 0.65, 0.5)
+  .modulate(noise(20))
+  .saturate(6)
+  .posterize(4, 0.2)
+  .scale(2)
+  .out();
+
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,19 @@
+
+s0.initCam();
+background = voronoi(() => 4 + mouse.x * 0.01, () => 1 + mouse.y * 0.004);
+osc()
+	.color(0.99,1.014,1)
+	.mult(osc(5, 0.1, () => Math.sin(time) * 0.05)
+		.saturate(() => 1 + Math.abs(mouse.y) * 3.01)
+		.color(() => 0.2 + mouse.x / width, () => 0.5 + mouse.y / height, 0.5)
+		.kaleid(10))
+	.modulate(o0, () => 0.3 + Math.abs(mouse.x - width / 2) / width * 0.2)
+	.add(o0, 0.2)
+	.scrollY(5)
+	.scale(() => 0.683 + Math.sin(time * 0.5) * 0.002)
+	.modulate(voronoi(0.2, 1), 0.095)
+	.luma(0.3)
+	.modulate(src(s0)
+		.contrast(10)
+		.brightness(10), 0.1)
+	.out();

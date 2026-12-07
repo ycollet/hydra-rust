@@ -1,0 +1,5 @@
+ 
+s0.initCam()
+src(s0).saturate(43).contrast(9.3).layer(src(o0).mask(shape(9,2).scale(0.5,0.7).scrollX(0.25)).scrollX(0.001)).modulate(o0,0.221).out(o0)
+
+

@@ -1,0 +1,25 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+shape(3,0.3,0.01)
+  .repeat(3,3)
+  .out()
+shape(3,0.3,0.01)
+  .repeat(6,6)
+  .rotate(()=>time*0.05)
+          .out()
+shape(3,0.3,0.01)
+  .repeat(12,12)
+  .rotate(()=>time*0.05)
+  .out()
+shape(3,0.3,0.01)
+  .repeat(12,12)
+  .kaleid(20)
+  .rotate(()=>time*0.05)
+  .out()
+shape(3,0.3,0.01)
+  .repeat(50,50)
+  .modulateRotate(noise(8),2)
+  .out()
+        
+

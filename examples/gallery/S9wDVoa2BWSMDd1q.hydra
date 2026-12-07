@@ -1,0 +1,7 @@
+await loadScript('https://cdn.jsdelivr.net/gh/saralunarm-cpu/HYDRA-STREAM@main/taller.js')
+
+recibir(s1, "usuario1")
+
+src(s1)
+  .modulate(osc(10, 0.1), 0.2)
+  .out()

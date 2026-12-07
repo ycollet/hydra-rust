@@ -1,0 +1,16 @@
+r = 5
+src(o1).repeat(r,r).color(1.1,2,1)
+	.layer(src(o3).repeat(r*2,r*2)).modulateScale(o0,-.5)
+	.layer(src(o0).scroll(.0009,0).mask(src(o2).repeat(r,r))).scale(.9,.8)
+	.modulate(src(o1).repeat(4,4).diff(o2),.05)
+	.modulate(o2).modulateScale(src(o3).repeat()).colorama(.06)
+	.out()
+osc(5,0).pixelate(2).thresh()
+	.out(o1)
+osc(5,0).rotate(Math.PI/2).pixelate(2,2).thresh()
+	.out(o2)
+solid(.2,.2,.2).mask(shape(4,.9).invert())
+	.out(o3)
+render(o0)
+//BY RITCHSE
+//instagram.com/ritchse

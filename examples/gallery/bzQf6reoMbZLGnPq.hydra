@@ -1,0 +1,5 @@
+// Feedback
+// Paolo
+
+src(o0).rotate(0.002).modulateRotate(src(o0),0.002).colorama(.02).out(o0)
+

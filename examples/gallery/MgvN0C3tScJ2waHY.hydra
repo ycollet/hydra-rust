@@ -1,0 +1,16 @@
+src(o0).blend(
+osc(10, -.2, 3)
+  .kaleid(50)
+.luma(.3)
+.modulateScale(noise(1,0.3),.8).pixelate(20,20)
+  .diff(osc(15, 0.05, 100))
+  .rotate(1.57)
+.luma(.7)
+  .scale(0.5, () => (1.0 + 0.1 * Math.sin(0.05 * time)), 0.8)
+  .rotate(2)
+    .scrollX(20,.02)
+  ,.1)
+.modulateScale(voronoi(100000))
+.blend(src(o0).colorama(),.3)
+  .out(o0)
+

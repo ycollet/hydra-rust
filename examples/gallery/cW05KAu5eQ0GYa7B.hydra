@@ -1,0 +1,15 @@
+//by @espejgalacti
+
+shape(1,0.05,0.025)
+  .repeat(2, 5)
+
+
+  .scale(0.2)
+  .repeat(5, 0.5, ({time}) => Math.sin(time), ({time}) => Math.sin(time/10))
+  .out(o0)
+
+voronoi(1,1,5).brightness(()=>Math.random()*0.15)
+.color(2,2,10)
+  .modulatePixelate(noise(25,0.5),100)
+  .out(o0)
+

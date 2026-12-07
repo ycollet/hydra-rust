@@ -1,0 +1,8 @@
+shape(2, 0, 0.4)
+.rotate(0, -2)
+.add(shape(2))
+.modulateRotate(o0)
+.sub(noise(222).rotate(0, 1),0.2)
+//.blend(o0)
+.add(shape(51, 0.4, 2).scale(0.3, 0.4, 0.8).scroll(1, 1, 0.6, 0.9).repeat(3, 3))
+.out(o0)

@@ -1,0 +1,33 @@
+setFunction({ 
+ name: 'rectpalet', type: 'src', 
+ inputs:[ 
+ {type: 'float',name:'colx',default: 1.0,}, 
+ {type: 'float',name:'coly',default: 0.5,}, 
+ {type: 'float',name:'colc1',default: 0.5,}, 
+ {type: 'float',name:'colc2',default: 0.5,},], 
+ glsl: 
+ 'vec2 st = _st*2.-1.;'+ 
+ 'float tx = length(st.x)+time*0.2;'+ 
+ 'float ty = length(st.y)+time*-0.07;'+ 
+ 'float tc1 = length(st.xy)+time*-0.01;'+ 
+ 'float tc2 = length(st.xy)+time*0.07;'+ 
+
+ 
+'vec3 a = vec3(0.50,0.50,0.50);'+ 
+ 'vec3 b = vec3(0.50,0.50,0.50);'+ 
+ 'vec3 c = vec3(1.00,1.00,1.00);'+ 
+ 'vec3 de = vec3(0.00,0.10,0.20);'+ 
+ 'vec3 colorx = a + b*tan(7.52*(c*tx+de));'+ 
+ 'vec3 colory = a + b*tan(9.52*(c*ty+de));'+ 
+ 'vec3 colorC1 = a + b*tan(9.52*(c*tc1+de));'+ 
+ 'vec3 colorC2 = a + b*tan(9.52*(c*tc2+de));'+ 
+
+ 
+'vec3 color = vec3(0.);'+ 
+ 'color = mix(color,colorx,colx);'+ 
+ 'color = mix(color,colory,coly);'+ 
+ 'color = mix(color,colorC1,colc1);'+ 
+ 'color = mix(color,colorC2,colc2);'+ 
+ 'return vec4(color,1.0);'}) 
+
+rectpalet(1.0,0.5,0.5,1.5).kaleid(8).out()

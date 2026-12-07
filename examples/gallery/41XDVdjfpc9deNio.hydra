@@ -1,0 +1,18 @@
+//Ángel Jara
+osc(50, 0.1)
+	.luma(.85, 0)
+	.diff(
+		osc(70, 0.12)
+		.luma(.85, 0)
+	)
+	.diff(
+		osc(120, 0.08)
+		.luma(.85, 0)
+	)
+	.diff(
+		osc(6, -0.08)
+		.luma(.85, 0)
+	)
+	.mask(shape(4, 0.8))
+	.repeat()
+	.out()

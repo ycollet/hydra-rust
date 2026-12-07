@@ -1,0 +1,13 @@
+osc(5,0.05,5)
+.pixelate(4)
+.add(
+osc(1,0.03,5)
+.pixelate(4)
+.scrollX(0.3)
+)
+.blend(
+osc(1,0.07,5)
+.pixelate(3)
+.scrollX(0.6)
+)
+.out()

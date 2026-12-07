@@ -1,0 +1,14 @@
+a.setBins(1)
+a.show()
+a.setCutoff(15)
+a.setSmooth(.9)
+
+shape(400,() => (a.fft[0]*.5))
+.modulate(o1,() => (a.fft[0]*.05))
+  .out(o0)
+shape(400,() => (a.fft[0]*.3),() => (a.fft[0]*.4)).modulate(src(o1).diff(o0)).out(o1) 
+src(o1).diff(osc(20,-.1).kaleid(400).modulate(noise(10).modulate(o2,() => (a.fft[0]*.1)))).out(o2)
+src(o2).diff(osc(10,.1).kaleid(400).modulate(noise(5).modulate(o2,() => (a.fft[0]*.1)))).out(o3)
+
+render(o3)
+ 

@@ -1,0 +1,11 @@
+// default
+// select a window
+s0.initScreen()
+src(s0).
+  repeat(2).
+  scrollX(0.2,0.1).
+  kaleid([4]).
+  rotate([1]).
+  pixelate(300,500).
+  posterize( [7] , 0.5 ).
+  out(o0)

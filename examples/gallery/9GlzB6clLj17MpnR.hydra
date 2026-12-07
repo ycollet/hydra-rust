@@ -1,0 +1,18 @@
+//Falling on TRC TV
+//by n4w1  
+//IG: @n.a.w.i.t.o
+
+
+
+osc(50,-.1,.3).diff(osc(45,-.1,.3).rotate(1/2))
+
+.modulateScale(osc(19).rotate(16))
+.color(3,1,1).contrast(1)
+.modulate(o0,.02)
+.invert().brightness(.1)
+.modulateScale(osc(6),-.2)
+.pixelate(300,250)
+
+
+
+  .out()

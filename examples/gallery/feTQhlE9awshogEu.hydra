@@ -1,0 +1,9 @@
+osc(7,0,2).pixelate(7,7)
+  .scrollX(0.4).rotate(Math.PI/-2)
+.modulate(osc(9,0.02,2.3),0.24).modulateScale(noise(1.7,0.17),0.03)
+  .modulate(osc(27,0.03),0.13).modulateScrollY(osc(9,0.06),0.2)
+.contrast(7).brightness(-0.05).saturate(1.2)
+.color(0.8,0.5,1.6).saturate(0.7)
+.brightness(-0.2).contrast(0.16)
+
+.out()

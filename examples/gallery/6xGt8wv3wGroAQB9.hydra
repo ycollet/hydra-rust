@@ -1,0 +1,9 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+osc(5.9).out(o0)
+noise(9.65).diff(o0).add(o0).out(o1)
+
+render(o1)

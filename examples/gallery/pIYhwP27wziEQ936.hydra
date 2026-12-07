@@ -1,0 +1,24 @@
+s0.initCam() //initialize webcam as external source 's0'
+src(s0).out() // use external source 's0' inside Hydra
+
+osc()
+  .modulateRotate(o0,9.8)
+  .out(o1)
+
+osc(39,0.9,9)
+  .diff(o3,3)
+  .out(o2)
+
+osc(3,0.9,93)
+  .modulateKaleid(o2,3)
+  .diff(o3)
+  .out(o3)
+
+src(o0,3).mult(o1,3)
+  .kaleid(8)
+  .kaleid(7)
+  .diff(2)
+  .out(o2)
+
+render(o2)
+render(o3)

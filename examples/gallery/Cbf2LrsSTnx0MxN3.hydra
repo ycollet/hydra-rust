@@ -1,0 +1,23 @@
+osc(30, 0.1, 1)
+	.mask(noise())
+	.out(o1)
+
+osc(10, .2, 1)
+	.mask(
+		shape(4)
+		.scale(() => 15 * Math.sin())
+		.scroll(0, 0, .3, .4)
+		.mask(o1))
+	.kaleid(3)
+	.rotate(() => time)
+	.add(src(o0), 0.8)
+	.out(o2)
+
+src(o2)
+	.mask(osc(1000,2, 1).mask(shape(3))
+		.scale(2)
+		.repeat(50, 50)
+         .rotate(0,0.2))
+	.add(src(o2)
+		.scale(0.9),0.8)
+	.out()

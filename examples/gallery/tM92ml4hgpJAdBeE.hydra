@@ -1,0 +1,8 @@
+a.setCutoff(4);
+voronoi()
+	.modulate(voronoi(10.197), () => a.fft[0])
+	.colorama(12.203, 1, 9)
+	.invert(2.3)
+	.diff(shape(100, 0.5))
+	.invert(2.3)
+	.out(o0);

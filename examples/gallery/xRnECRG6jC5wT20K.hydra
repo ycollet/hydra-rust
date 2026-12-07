@@ -1,0 +1,9 @@
+//Sinistarr
+//@Oh_Turbo_Nerd
+
+osc(2,0.1,255)
+.mask(noise(20).modulateScale(noise(1,0.2)))
+.repeat(1,1)
+  .modulateKaleid((shape(3,0.1,0.55).rotate(2,0.2)))
+
+ .out(o0)

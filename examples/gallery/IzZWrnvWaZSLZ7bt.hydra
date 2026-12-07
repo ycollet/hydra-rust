@@ -1,0 +1,10 @@
+osc([1,10,100,5,10,100].smooth().fast(.9333),.000333,[1,.10])
+.modulate(noise([10,1,5,10].ease().fast(.9333).smooth()))
+.contrast(1.333)
+.blend(o0).blend(o0).blend(o0).blend(o0)
+.modulateHue(o0,66)
+  .out(o0)
+
+speed=.1
+
+setResolution(1280,720)

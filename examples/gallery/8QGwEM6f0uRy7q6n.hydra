@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//fractal green
+// by khoparzi
+
+
+osc(20, 0.01, 0.2)
+	.kaleid().rotate(0,0.2).kaleid().kaleid().rotate(0,0.2).kaleid().rotate(0,0.2).kaleid().rotate(0,0.2).kaleid().rotate(0,0.2).kaleid().rotate(0,0.2).scale(0.4).kaleid()
+.color(1.8,0.91,0.39).color(0.5,0.5,0.5)
+	.rotate(0, 0.0)
+	.hue(0.3).modulateScale(src(o0).kaleid().repeat(2,2).scale(1).r())
+	.scale(1.01).blend(o0,0.7).add(src(o0).scale(0.5),0.2).blend(o0)
+  	.out(o0)

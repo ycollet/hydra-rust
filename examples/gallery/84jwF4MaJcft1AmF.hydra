@@ -1,0 +1,7 @@
+osc(45).color(0.34,0.56,0.93).colorama(0.98)
+  .rotate(0.3,0.1).kaleid(6).diff(voronoi(4,6,3)
+  .color(() => mouse.x * 0.67 , 0.78, 0.56).rotate(0.7,0.6)).out()
+
+
+
+

@@ -1,0 +1,22 @@
+//By Skalpeur ce chien de la kas
+
+osc(3,0.8,4).scale(0.1)
+  .modulateRotate(
+  
+shape()
+	.rotate(0,0.5)
+	.add(shape().rotate(3.14,0.5))
+	.color(3,3,3)
+	.scale(0.5,1,1.8)
+	.layer(
+shape()
+    .rotate(3.14,0.5)
+	.add(shape().rotate(0,0.5))
+  	.color(1,1,0)
+	.scale(0.6,1,1.8))
+  .scrollX([0.34,0.22,0.12,0.02,-0.12,-0.22,-0.34,-0.24,-0.16,0.08,0.12,0.28].smooth().fast(2))
+  .scrollY([0.17,-0.17].smooth().fast(2))
+  	)
+	.color(0.2, 1.28, 0.86)
+	
+  .out(o0)

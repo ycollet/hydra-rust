@@ -1,0 +1,50 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+gradient(0.298)
+	.out(o0);
+gradient(1.916)
+	.modulateScrollX(noise(111.808, 0.55), 0.157, -0.16)
+	.kaleid(0.542)
+	.out(o1);
+voronoi(15, 1.411, 0.776)
+	.add(o0)
+	.kaleid(3)
+	.rotate(() => time / 16.377)
+	.modulateRepeat(osc(0.343), [0.035, 0.048, 0.415].ease(NaN), 0.135, [0.149, 0.4].ease(NaN), 0.042)
+	.modulateScrollY(noise(0.132, 0.144), 0.312, 0.017)
+	.mult(o1, 0.747)
+	.out(o2);
+render(o2);
+src(o2)
+	.scale(1.01)
+	.layer(src(o1)
+		.modulateScale(o2))
+	.out(o2);
+c = document.createElement("canvas");
+c.width = window.innerWidth;
+c.height = window.innerHeight;
+s0.init({
+	src: c
+});
+cx = c.getContext('2d');
+cx.clearRect(0, 0, c.width, c.height);
+cx.shadowColor = 'black';
+cx.shadowOffsetX = 2;
+cx.shadowBlur = 15;
+g = cx.createLinearGradient(20, 0, 950, 100);
+g.addColorStop(0.302, "rgb(255, 153, 251)");
+g.addColorStop(.5, "rgb(255, 153, 151)");
+g.addColorStop(1, "rgb(255, 253, 1)");
+cx.fillStyle = g;
+cx.font = 'italic 300px serif';
+cx.fillText('Amplify', 160, 250.321);
+cx.fillText('awareness', 120, 650);
+cx.fillStyle = NaN;
+src(o2)
+	.layer(src(s0)
+		.contrast(2)
+		.saturate(4)
+		.modulateScale(noise(0.583)
+			.pixelate(1686.421, 0.027)
+			.color(0.769, 1), .4))
+	.out(o3);
+render(o3);

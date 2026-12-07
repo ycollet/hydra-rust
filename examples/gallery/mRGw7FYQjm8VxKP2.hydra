@@ -1,0 +1,3 @@
+osc(9.317).rotate(2.11, 0.063).modulate(osc(0).rotate(0.3).add(o0, 0.1)).add(osc(2, 0.014, 1.026).color(453, 0.8, 1)).out(o0);
+osc(43, 0.004, 1.231).color(1.36, .7, 11.694, .5).diff(o0).modulate(o1, 0.05).out(o2);
+render(o2);

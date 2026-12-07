@@ -1,0 +1,17 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc()
+.add(o2)
+.out(o0)
+
+voronoi(13,12)
+.out(o1)
+
+gradient(2,4)
+.out(o2)
+
+shape(8)
+.scrollX(2,4)
+.color(0-1,0)
+.out(o3)

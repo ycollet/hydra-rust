@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+shape(4, .4,1.4)
+.mult(osc(10,.2,4).modulate(osc(5,.2,3)))
+.color(1.7,2,4)
+.saturate(1.1)
+.luma(1.2,1.05)
+.scale(0.8)
+.diff(src(o0).modulate(noise(.7)))
+.out(o0)
+
+speed=1

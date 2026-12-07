@@ -1,0 +1,15 @@
+voronoi().
+thresh(0.5).
+thresh(0.5).
+thresh(0.5).
+kaleid().
+diff(
+  src(o1).
+  scale(
+  	() => Math.sin(time * 0.1)	
+  )
+).
+diff(
+  solid(1,0,0)
+).
+out()

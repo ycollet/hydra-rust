@@ -1,0 +1,30 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//arbeit nr.12.2 
+shape(6, 0.4, 0.1)
+	.modulate(osc(22))
+	.color(0.3, 2.0, 0.3)
+	.rotate(() => Math.sin(time * 0.02), 0.01)
+	.layer(osc(22, 0.02, 0.2)
+		.mult(osc(11, 0.02, 2))
+		.color(0.1, 0.1, 1, 0.5)
+		.modulate(shape(27, 0.3, .1)
+			.mult(
+				osc(21.34, 0.1)
+				.modulate(noise(3, 0.04))
+				.rotate(0.02, 0.1))
+		)).rotate(4.7	)
+	.colorama(1.5)
+	.scale(1.5, height / width, 1)
+	.contrast(2)
+	.out(o1)
+//
+src(o1)
+	//.invert()
+	.mask(
+		src(o1)
+		.brightness(0.1)
+		.thresh(() => Math.sin(time * .02) / 6.0 + 0.75)
+	)
+	.saturate(0.9)
+.pixelate(width/2,height/22)
+	.out()

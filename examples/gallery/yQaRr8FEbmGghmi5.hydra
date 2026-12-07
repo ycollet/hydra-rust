@@ -1,0 +1,16 @@
+function repeatOperator(operator, parameterFn, count, stream) {
+	for (let i = 0; i < count; i++) {
+		stream = stream[operator](parameterFn());
+	}
+	return stream;
+}
+s0.initCam()
+repeatOperator("modulatePixelate", () => src(o0)
+		.rotate(Math.PI / 2)
+		.scale(1.01), 1, osc(1)
+		.mult(s0))
+	.hue("sin(st.x/time)+cos(st.y/time)")
+	.saturate("sin(st.y/time)-cos(st.x/time)")
+	.brightness("cos(st.y/time)*sin(st.x/time)")
+	.contrast("sin(st.y/time)+cos(st.x/time)")
+	.out();

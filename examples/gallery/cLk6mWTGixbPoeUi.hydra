@@ -1,0 +1,27 @@
+//The Iliaster Dream
+//by: Temenos
+//tt: @temenosart
+
+
+
+osc(16, 0.5, 2)
+.modulateScale(osc(6.34, 0, 1)
+.kaleid(4))
+.repeat(4, 4)
+.modulate(o0, 0.04) 
+.modulateKaleid(shape(1.1, 1, 2))
+.rotate(0.,-0.19)
+.modulateRotate(o0,()=>mouse.x/5000,4.1)
+.modulateRotate(o0,()=>mouse.y/-900,6)
+.blend(o0)
+.add(shape(3,.2)
+     .mult(noise(25,.6))
+     .rotate(0.2,[0.1,0.4,-0.6])
+     .luma(0.33)
+     .repeat(5,5) 
+     .scroll(.15,.1,time/-40000,0.004*mouse.y)
+     .kaleid(16) )
+
+.out(o0);
+
+

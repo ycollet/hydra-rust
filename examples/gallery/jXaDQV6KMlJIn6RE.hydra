@@ -1,0 +1,22 @@
+a.show(); // Visualize the audio input
+a.setSmooth(0.9); // Smooths the audio signal for more stable reactivity
+a.setCutoff(0.5); // Set a threshold to capture louder sounds (especially bass)
+
+// Set up a video source (live webcam or other video input)
+s0.initCam(); // Initialize webcam input
+// For a different video source, you could use s0.initVideo("path_to_video.mp4");
+
+// Define the reactive visual effects
+src(s0)
+  .invert()
+  .scrollX(1,0.1)
+  .rotate(-1,0.1)
+  .scrollY(1,0.1)
+  .brightness(() => -1.5 + a.fft[0] * 2)  // Adjust brightness based on bass (fft[0] captures the bass frequencies)
+  .saturate(() => a.fft[0] * 2)    // Adjust saturation based on bass levels
+  .kaleid(3) 
+  .scrollY(1,0.1)
+  .rotate(-1,0.1)
+  .hue(0.5)
+  
+  .out();

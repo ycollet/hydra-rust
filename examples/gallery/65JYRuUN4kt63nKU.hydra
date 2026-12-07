@@ -1,0 +1,29 @@
+
+
+src(o0).
+colorama(.01).
+rotate(.005).
+modulateHue(o1).
+contrast(1.01).
+blend(o0).
+diff(o1).
+blend(src(o0).
+      scrollX(({time}) => .001*Math.sin(time*.25))
+     ).
+
+out(o0)
+
+//**//
+
+shape().
+  	modulateScale(
+    	osc(10,.08).
+  		modulateRepeat(
+          osc(9,.07)
+        )
+    ).
+invert().
+
+out(o1)
+
+render(o0)

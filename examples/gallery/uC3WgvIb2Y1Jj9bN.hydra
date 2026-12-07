@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//port
+//by Marianne Teixido
+//https://marianneteixido.github.io/
+s0.initCam()
+src(s0).invert().out(o0)
+
+
+

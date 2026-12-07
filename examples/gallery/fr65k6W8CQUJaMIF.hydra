@@ -1,0 +1,2 @@
+//@h7t2u1d
+voronoi(4,0,.5).modulateScale(shape(4,.45,1).repeat(4,4).thresh()).modulate(osc(6,1/8,300).luma().diff(osc(6,1/8,300).luma().rotate(Math.PI/2))).diff(gradient(1).thresh().colorama([0,5].smooth().fast(1/5))).diff(gradient(1).thresh().colorama([0,5].reverse().ease('easeInOutQuint').fast(1/5)).rotate(Math.PI/2)).out()

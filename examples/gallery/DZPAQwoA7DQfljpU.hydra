@@ -1,0 +1,15 @@
+
+myCanvas = document.createElement('canvas')
+ctx = myCanvas.getContext('2d')
+ctx.font = "30px Monospace"
+ctx.fillStyle = "white";
+ctx.fillText("SESSIONS 2025", 50, 100)   
+
+s1.init({ src: myCanvas, dynamic: true })
+
+
+var factor0=()=>a.fft[0]*3
+a.setSmooth(0.8)
+//s0.initCam()
+var eff = noise(5).colorama(factor0).modulateRotate(noise()).add(s1).pixelate(()=>a.fft[1]*1000,()=>a.fft[2]*1000).posterize(()=>a.fft[3]*64)
+eff.modulate(noise(1,0.05)).out()

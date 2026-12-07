@@ -1,0 +1,10 @@
+osc (1, 7, 1)
+ .color (3, 0.3, 0)
+ .repeatY (64, 0.2)
+ .out (o0)
+
+s0.initScreen ()
+
+src(s0).modulate(o0).colorama([0.01, 0.02, 0.03, 0.04]).scrollY(-0.93, 0).scrollX(-0.1, 0).out(o2)
+src(s0).out(o1)
+render(o2)

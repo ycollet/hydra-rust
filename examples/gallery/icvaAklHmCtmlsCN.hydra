@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//port
+//by Gustavo Ezequiel Qaucoz
+s0.initCam()
+src(s0).scroll(
+  () => -mouse.x / width,
+  () => -mouse.y / height)
+  .invert().out(o0)
+
+
+

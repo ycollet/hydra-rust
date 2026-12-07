@@ -1,0 +1,21 @@
+
+ 
+ // Type some code on a new line (suc//feedback 1
+
+osc(10,-.5,1).kaleid(15).pixelate(20,30).rotate(10,.6).mask(shape(3,.6,.02)).out()
+
+src(o0).rotate(0.009).modulateRotate(src(o0),[.002,2,30,100]).modulateScrollX(osc(10),0.5,0).out(o0)
+
+//feedback1 
+osc(30,-12,1).pixelate(36).mask(shape(3,.6,.02)).out(o1)
+src(o0).scale(1.03).rotate(.01).blend(o1,.02).out()
+
+//feedback
+osc(9,.2,2).mult(shape(4)).out()
+src(o0).modulate(noise(50,10),[.002,.03,10]).out()
+
+
+//feedback1
+
+osc(60,.1,2).mult(shape(4)).out(o1)
+src(o0).modulateHue(src(o0).scale(1.02),4).blend(o1,0.002).out()

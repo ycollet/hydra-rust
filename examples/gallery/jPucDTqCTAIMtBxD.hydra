@@ -1,0 +1,72 @@
+// Wishful‑Thinking Spirit in Hydra
+// (pure longing, hope, and gentle motion)
+
+// If you’re not using OSC from Processing yet, you can still run this.
+// It will animate on its own using time.
+// If you *are* using Processing, you can map your values into force/angle/volatility.
+
+let force = 0.7       // how strong the wish feels
+let angle = 0.3       // direction the wish is turning toward
+let volatility = 0.5  // how uncertain / fragile the wish is
+
+// If you later connect OSC, you can do:
+// osc = new OSC({ port: 57120 })
+// osc.on('/ghost', (data) => {
+//   force = data[0]
+//   angle = data[1]
+//   volatility = data[2]
+// })
+
+// HEAD — the core wish
+head =
+  shape(99, 0.2)
+    .color(0.9, 0.8, 1)                     // soft lilac glow
+    .rotate(angle * 0.03 + Math.sin(time * 0.5) * 0.1)
+    .scale(0.6 + volatility * 0.2 + Math.sin(time * 1.2) * 0.05)
+    .modulate(noise(0.2), volatility * 0.4)
+
+// TORSO — the hope that holds it
+torso =
+  shape(4, 0.45)
+    .scale(1, 2.1)
+    .color(0.7, 0.6, 1)
+    .rotate(angle * 0.02)
+    .modulate(noise(0.3), volatility * 0.5)
+    .scale(1 + volatility * 0.2)
+
+// ARMS — reaching toward possibility
+arms =
+  shape(3, 0.3)
+    .scale(2.3, 0.3)
+    .color(1, 0.7, 0.9)
+    .rotate(angle * 0.04 + Math.sin(time * 1.8) * 0.2)
+    .modulate(noise(0.4), volatility * 0.6)
+
+// TAIL — drifting futures
+tail =
+  shape(4, 0.5)
+    .scale(0.9, 2.5)
+    .color(0.6, 0.8, 1)
+    .rotate(angle * 0.015)
+    .modulate(noise(0.25), volatility * 0.7)
+    .scale(1 + volatility * 0.3)
+
+// Combine into spirit form
+spirit =
+  head
+    .blend(torso, 0.6)
+    .blend(arms, 0.5)
+    .blend(tail, 0.7)
+    .modulate(noise(0.1), volatility * 0.3)
+
+// Aura of wishful light
+spirit
+  .blend(src(o0).scale(1.01), 0.25)
+  .color(0.9, 0.8, 1)
+  .modulatePixelate(noise(time * 0.3), 60 + volatility * 80)
+  .out()
+
+
+
+
+

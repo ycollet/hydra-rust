@@ -1,0 +1,18 @@
+// Iniciar cámara
+s0.initCam();
+// Detección de movimiento: diferencia entre frames
+camMotion = () => src(s0)
+	.diff(src(s0)
+		.scrollX(0.003)
+		.scrollY(0.018))
+	.luma(0.096, 0.672);
+// Efecto de rastro multicolor
+camMotion()
+	.colorama(0.48)
+	.pixelate(168.483, 199.707)
+	.blend(o0, 0.313)
+	.out(o0);
+// Gira colores tipo arcoíris
+// Partículas grandes estilo "silhuetas"
+// Deja una estela visual
+render(o0);

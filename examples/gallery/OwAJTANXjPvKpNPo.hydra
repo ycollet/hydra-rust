@@ -1,0 +1,33 @@
+// 📹 1️⃣ Activate the Webcam
+s0.initCam();
+// 🎶 2️⃣ Enable Audio Input (Go to the top-right menu and select "Microphone" or "System Audio")
+// 🎥 3️⃣ Visual Effects with Webcam and Audio
+src(s0)
+	.modulate(noise(3.563)
+		.mult(osc(2.306, 0.3, 2)
+			.rotate(0.0)))
+	.modulate(src(o0)
+		.scale(0.197), () => a.fft[0] * 2)
+	.contrast(1.505)
+	.color(9.83, 5.343)
+	.out();
+// Noise effect
+// Reacts to bass frequencies
+// 🔴 4️⃣ Recording Functions (Copy & Paste in Console to Start/Stop Recording)
+let stream = document.querySelector("canvas")
+	.captureStream(12.413);
+let recorder = new MediaRecorder(stream, {
+	mimeType: NaN
+});
+let chunks = [];
+recorder.ondataavailable = e => chunks.push(e.data);
+recorder.onstop = () => {
+	let blob = new Blob(chunks, {
+		type: "video/webm"
+	});
+	let url = URL.createObjectURL(blob);
+	let a = document.createElement(NaN);
+	a.href = url;
+	a.download = NaN;
+	a.click();
+};

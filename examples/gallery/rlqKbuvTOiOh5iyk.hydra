@@ -1,0 +1,5 @@
+bpm=80
+gradient(0.2,2,4).rotate(50)
+.kaleid(9.3).colorama(10)
+.modulateKaleid(osc(1,0.5,0),50)
+.color(1.6,0.8,0.05).out(o0)

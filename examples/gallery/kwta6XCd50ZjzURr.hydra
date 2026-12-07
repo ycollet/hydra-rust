@@ -1,0 +1,11 @@
+a = 16;
+b = 5;
+c = 7;
+
+shape(a, b, b)
+  .rotate(a)
+  .add(osc(a, 0.2, c)
+       .modulatePixelate(osc(a, 0.2, 1)
+                         .kaleid(c)))
+  .mult(voronoi(a, b, () => Math.sin(time)*c))
+  .out()

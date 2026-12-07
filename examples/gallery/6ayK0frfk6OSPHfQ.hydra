@@ -1,0 +1,24 @@
+shape(4,0.95,0.001)
+.color(1,0.15,0.65)
+.repeat(1,2)
+.modulate(
+  osc(8,0.02,1)
+    .rotate(0,0.02)
+    .kaleid(2),
+  0.03
+)
+.add(
+  osc(40,0.01,0)
+    .thresh(0.9)
+    .color(1,1,1)
+    .scrollX(0.02)
+    .brightness(0.15)
+)
+.add(
+  noise(3,0.02)
+    .color(0,0.8,1)
+    .brightness(-0.7),
+  0.12
+)
+.scrollY(0.001)
+.out()

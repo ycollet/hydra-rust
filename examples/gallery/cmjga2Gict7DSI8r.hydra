@@ -1,0 +1,14 @@
+// Com este sketch pretendi utilizar elementos monocromáticos sequenciados criando uma certa hipnose visual.
+noise(5.829, 0.15, 7)
+osc( [1,10,50,100,250,500].fast(2) ).out(o0)
+	.color(0.12, 0.8, 50)
+	.rotate(1, -1, -2)
+	.mask(shape(20))
+	.colorama(0.5)
+	.modulateScale(o0)
+	.modulateScale(o0, 1.724)
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.out(o0);

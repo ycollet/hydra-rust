@@ -1,0 +1,1 @@
+osc(50,[.25,-.25].fast(.5),7).colorama(.5).posterize().blend(osc(50,0,2).posterize().rotate(1.57)).out()

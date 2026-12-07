@@ -1,0 +1,169 @@
+//freq multipliers
+//...sort of
+//by ritchse
+
+//storing the radius so it can be re-used
+//using repeat as a way to multiply
+radius = .3
+shape(3,radius) //base
+	.add(shape(3,radius).repeat(2,2)) // 2nd harmonic
+	.out()
+
+//making a function to get the nth harmonic
+myShape = (n=1)=> shape(3,.3).repeat(n,n)
+myShape()
+	.add(myShape(2))
+	.add(myShape(3))
+	.out()
+
+//another example using oscillators
+//using different colors just to make it obvious
+window.pi = Math.PI //making pi global
+freq = 20
+osc(pi*freq).color(1,0,0)
+	.add(osc(pi*freq*2).color(0,1,0))
+	.out()
+
+//using a function
+freq = 15
+myOsc = (n=1)=> osc(pi*freq*n)
+myOsc()
+	.add(myOsc(2))
+	.add(myOsc(3))
+	.mult(solid(0.333,0.333,0.333))
+	.out()
+
+//using iteration:
+oscfm = function(freq=15,harmonics=2){
+	x = osc(pi*freq)
+  	for(i=2; i<=harmonics; i++)
+    	x = x.add(osc(pi*freq*i))
+  	return x.mult(solid(1/harmonics,1/harmonics,1/harmonics))
+}
+oscfm(15,7)//.kaleid(4)
+	.out()
+
+//using feedback for infinite freq mult
+//however this will only do powers of 2:
+src(o0)
+	.repeat(2,2) // change to other numbers and get powers of that number
+	.layer(shape(4,.2,.5).luma(.2),.1)
+	.out()
+
+//using iteration
+//multiplication layers over
+shapefm = function(r=.2,harmonics=2){
+	x = shape(4,r,.5).luma(.2)
+  	for(i=2; i<=harmonics; i++)
+    	x = x.layer(shape(4,r,.5).luma(.2).repeat(i,i))
+  	return x
+}
+shapefm(.2,8)
+  	.out()
+
+//using iteration
+//multiplication appears behind
+shapefm = function(r=.2,harmonics=2){
+	x = shape(4,r,.5).luma(.2).repeat(harmonics,harmonics)
+  	for(i=harmonics-1; i>=1; i--)
+    	x = x.layer(shape(4,r,.5).luma(.2).repeat(i,i))
+  	return x
+}
+shapefm(.2,8)
+  	.out()
+
+//custom repeat function that doesn't wrap:
+setFunction({
+  name: 'repeat2',
+  type: 'coord',
+  inputs: [
+    {
+      type: 'float',
+      name: 'repeatX',
+      default: 3,
+    },
+{
+      type: 'float',
+      name: 'repeatY',
+      default: 3,
+    },
+{
+      type: 'float',
+      name: 'offsetX',
+      default: 0,
+    },
+{
+      type: 'float',
+      name: 'offsetY',
+      default: 0,
+    }
+  ],
+  glsl:
+`   vec2 st = _st * vec2(repeatX, repeatY);
+   st.x += step(1., mod(st.y,2.0)) * offsetX;
+   st.y += step(1., mod(st.x,2.0)) * offsetY;
+   return st;`
+});
+
+//generic function that iterates repetition of a given source
+freqmult = function(tex,harmonics=2){
+	x = tex()
+  	for(i=2; i<=harmonics; i++)
+    	x = x.layer(tex().repeat(i,i))
+  	return x
+}
+freqmult2 = function(tex,harmonics=2){
+	x = tex()
+  	for(i=2; i<=harmonics; i++)
+    	x = x.layer(tex().repeat2(i,i)) //uses repeat 2
+  	return x
+}
+freqmult(()=>osc(5,.1,2).rotate().luma(.6,-.1),8)
+	.out()
+//freqmult2(()=>osc(5,.1,2).rotate().luma(.6,-.1),8)
+//	.out()
+
+//kaleid'ing
+freqmult(()=> //compare to freqmult2
+          osc(5,.1,2).rotate(0,.1).kaleid(4).luma(.6,-.1)
+         ,5)
+	.out()
+
+//the same generic function but multiplication appears behind
+freqmultback = function(tex,harmonics=2){
+	x = tex().repeat(harmonics,harmonics)
+  	for(i=harmonics-1; i>=1; i--)
+    	x = x.layer(tex().repeat(i,i))
+  	return x
+}
+freqmultback2 = function(tex,harmonics=2){
+	x = tex().repeat2(harmonics,harmonics)
+  	for(i=harmonics-1; i>=1; i--)
+    	x = x.layer(tex().repeat2(i,i))
+  	return x
+}
+freqmultback2(()=> //compare to freqmultback2
+          osc(15,.1,2).rotate(0,.15).kaleid(4).luma(.4,-.1)
+         ,5)
+	.out()
+
+//
+freqmultadd = function(tex,harmonics=2){
+	x = tex()
+  	for(i=2; i<=harmonics; i++)
+    	x = x.add(tex().repeat(i,i))
+  	return x.mult(solid(1/harmonics,1/harmonics,1/harmonics))
+}
+freqmultadd(()=>
+          osc(10,.1,2).rotate(0,.15).kaleid(6).luma(.4,-.1)
+         ,5)
+	.out()
+
+
+
+
+
+
+
+
+

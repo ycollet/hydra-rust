@@ -1,0 +1,11 @@
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/6/60/Video_Biel_Barcel%C3%B3.ogv")
+a.setScale(8)
+
+
+a.setSmooth(0.1)
+bpm = 60
+src(s0).saturate(10).brightness(()=>a.fft[0]*1).invert().modulate(src(o0),.9).out(o0)
+src(o0).layer(src(o1).luma(20,()=>a.fft[0]*20).modulateHue(o0,()=>a.fft[0]*1).add(o0).colorama(()=>a.fft[0]*.4,.8,.3,.5).saturate(()=>a.fft[0]*6)).out(o1)
+src(o2).modulateHue(src(o1).scale(1.01),()=>a.fft[0]*10).layer(osc(6,.1,52).mask(shape(4,0.5,0.001))).out(o2)
+src(o0).layer(src(o2).hue(()=>a.fft[0]*1.5)).modulateRepeat(src(o2),()=>a.fft[0]*2,.3,()=>a.fft[0]*1,.2).sub(o0).saturate(10).out(o3)
+render(o0)

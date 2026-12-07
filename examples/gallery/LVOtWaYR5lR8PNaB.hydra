@@ -1,0 +1,5 @@
+
+
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+shape(3,0.4,0).repeat(5,5).kaleid(3).pixelate(50,50).modulateRepeat(osc(10,0.3,0.3)).color(-0.7,-0.6,-0.4).add(gradient(0.9)).rotate(30,0.6).kaleid(4).colorama(0.7).out()

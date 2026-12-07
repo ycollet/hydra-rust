@@ -1,0 +1,5 @@
+
+
+noise(0.9,0.3).modulate(voronoi(),0.01)
+  .mult(o0,3.8).posterize(2,10).mask(noise(0.9,3).pixelate(90,100).modulate(o0,0.1),0.1)
+  .modulate(o0,0.11).modulate(osc(12,9),0.1).colorama(0.04).out()

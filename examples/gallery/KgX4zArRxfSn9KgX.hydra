@@ -1,0 +1,14 @@
+
+ 
+s0.initCam()
+
+
+src(o1)
+   .scrollX(-0.001)
+   .scale(1.01)
+   .saturate(1.1)
+   .colorama(0.0001)
+	.layer(src(s0).contrast(1.4).luma(0.2, 0.1))
+	.out(o1)
+
+render(o1)

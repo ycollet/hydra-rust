@@ -1,0 +1,21 @@
+
+
+
+s0.initImage("https://archive.org/download/tungurahua_ast_2006289/tungurahua_ast_2006289.jpg")
+s1.initVideo("https://media.giphy.com/media/K3G6ZEHsbHKGnogFaP/giphy.mp4")
+s2.initVideo("https://media.giphy.com/media/11lVFn0Di6NOIU/giphy.mp4")
+src(s1)
+.blend(src(s2))
+  .scrollX(-0.2)
+.add(src(s0))
+.contrast(1.9)
+.saturate(0.7)
+.out(o0)
+
+
+ src(o0)
+.scale([0.5,1].smooth().fast(0.2))
+//  .kaleid([1,4].smooth().fast(0.1))
+.out(o1)
+
+render(o1)

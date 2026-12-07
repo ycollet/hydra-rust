@@ -1,0 +1,44 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+//please copy aand paste it into hydra browser if you want to interact (sorry the text is too long so the created URL was not read by hydra)
+
+hush() 
+speed =.1 
+a.setSmooth(0.8) 
+a.setCutoff(5) 
+s0.initVideo("https://media.giphy.com/media/4GXZUdLJPWlVUQ7PFD/giphy.mp4") // nice gif choice!
+ src(s0)
+ .rotate( () => time%360*4 ) 
+
+//.modulateRotate(osc(20,1,)) 
+
+//.kaleid(1)    
+
+//.add(gradient(100)) 
+
+.color(2,0,0)
+.invert(()=>a.fft[1]*9) 
+.contrast(2) 
+.hue(() => Math.sin(time)) // nice colors!
+      .out(o0)
+ 
+ s1.initVideo("https://media.giphy.com/media/QjuFNYKiGXZpTA1mQe/giphy.mp4") 
+.modulateScale(osc(25,-0.5,)) 
+ .rotate(() => time%360*8) 
+
+
+
+ .luma(0.2) 
+.modulateRepeatY(osc(10,.5), 5.0, ({time}) => Math.sin(time) * 5)   
+ .out(o1)
+
+
+src(o0)
+ .mask(o1,1)
+//.modulateRepeatY(osc(10,.5), 5.0, ({time}) => Math.sin(time) * 5) // more ideas how you can play on with your visual ;)
+ .out(o2)
+        render()
+
+a.show()

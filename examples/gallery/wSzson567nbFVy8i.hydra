@@ -1,0 +1,12 @@
+//sharon's code
+
+osc([3,9,800].fast(4),0.1,150).diff(o1).out(o0)
+
+noise(11,1).colorama([10,20,300]).out(o1)
+
+voronoi(2,0.3,4).kaleid(20).out(o2)
+
+shape(4,0.06,0.5).rotate(2,1).add(o2).out(o3)
+
+
+render()

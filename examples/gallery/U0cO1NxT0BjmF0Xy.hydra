@@ -1,0 +1,15 @@
+
+imgEl = document.createElement('img');
+imgEl.crossOrigin = 'anonymous';
+imgEl.src = 'https://live.staticflickr.com/7088/7268384834_16ee2fbe74_b.jpg'
+
+s0.init({src: imgEl});
+
+src(s0)
+  .modulate(osc(5))
+  .kaleid(3)
+  .repeat(2,2)
+  .kaleid(6)
+  
+  
+  .out()

@@ -1,0 +1,23 @@
+//based on @yecto
+//@ferdoropeza
+
+osc(17, 0.006, [3])
+  .rotate(0.57, 0.2)
+  .add(noise(3))
+  .blend(o1, [0.2, 0.2].fast(0.4))
+  .contrast(2)
+  .out(o0);
+
+src(o1)
+  .layer(
+    src(o0)
+      .add(noise(2, 0.09))
+      .mask(shape(400, 0.0999, 0.12))
+  )
+  .color(2, -0.4, -0.8)
+  .modulate(o0, 0.008)
+  .contrast(1.1)
+  .scrollX([0.0009, -0.002].smooth(1))
+  .scrollY([0.00001, -0.000004].fast(0.2))
+  .out(o1);
+render(o1);

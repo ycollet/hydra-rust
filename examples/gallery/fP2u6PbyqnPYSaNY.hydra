@@ -1,0 +1,8 @@
+//FANTASMAGORIA FROSBICA _ insieme julia
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/b/b1/Julia_set_%28ice%29.png")
+//noise(0.2, 0.2)
+osc(10,1,-10).hue(() => Math.sin(time))
+.diff(src(s0), 0.1)
+.kaleid(2).kaleid(0.25)
+.shift(1,0.9,-3)
+.out(o0)

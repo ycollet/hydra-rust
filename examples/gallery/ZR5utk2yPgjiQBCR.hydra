@@ -1,0 +1,3 @@
+//Enlarge fractal
+//@HirotoshiUchida
+voronoi(5,1,5).luma().colorama(2).luma().add(src(o0).scale(1.01)).out()

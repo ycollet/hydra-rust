@@ -1,0 +1,12 @@
+
+ 
+ osc(7,0.1,4).diff(voronoi(7,2).modulateKaleid(osc(6,0.1,20),10,3).kaleid(4),2,20).blend(noise(2,0.1,2)).out(o0)
+
+src(o1).modulatePixelate(shape(2.4),2,20).mult(shape([4,5,6,7,8,9,10]).modulateRepeat(src(o0),100,2)).add(src(o0)).out(o1)
+
+src(o1).diff(src(o0)).modulateKaleid(osc(4,0.5,8).kaleid(9),4,4).mult(src(o1).modulatePixelate(noise(-1),4,3).pixelate(10,2),2,4).out(o2)
+
+src(o2).mult(src(o1).modulateScrollX(noise(60),0.1,0.4),
+             [0.2,2],2,3).add(src(o3)).modulateKaleid(src(o1),3,2).kaleid(7,4).out(o3)
+
+render(o3)

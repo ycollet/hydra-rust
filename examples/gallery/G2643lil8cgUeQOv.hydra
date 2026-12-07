@@ -1,0 +1,28 @@
+setFunction({
+  name: 'modulateXYS',
+  type: 'combineCoord',
+  inputs: [
+  ],
+  glsl:
+`   vec2 s=_c0.xy+vec2(_st-0.5);return (_st-s) * (1. + _c0.z) + s;`
+})
+
+setFunction({
+  name: 'modulateXYR',
+  type: 'combineCoord',
+  inputs: [
+  ],
+  glsl:
+`  vec2 s=_c0.xy+vec2(_st-0.5);float ang = _c0.z;
+   return mat2(cos(ang),-sin(ang), sin(ang),cos(ang))*(_st-s) + s;`
+})
+
+n=50
+shape(4,0.15,0.1).scale(1,2).repeat(n,n).invert()
+  .modulateXYR(
+  gradient().repeat(n,n).color(1,1,0)
+  .add(osc(20).modulate(noise(3)).brightness(-.5).pixelate(n,n).color(0,0,.1),1))
+  .modulateXYS(
+  gradient().repeat(n,n).color(1,1,0)
+  .add(solid(0,0,.01),1))
+  .out()

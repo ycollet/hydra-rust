@@ -1,0 +1,5 @@
+
+feni = "https://upload.wikimedia.org/wikipedia/commons/9/9d/Phoenicopterus_roseus_157953700.jpeg"
+s0.initImage(feni)
+src(s0).modulate( noise(3,0.8,3)  ).out()
+

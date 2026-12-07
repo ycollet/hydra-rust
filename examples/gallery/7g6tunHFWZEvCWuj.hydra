@@ -1,0 +1,21 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+a.setBins(3)
+a.setScale(2)
+a.setCutoff(7)
+
+
+osc(()=>a.fft[0.9],1,2)
+  .color(1,0.5,2)
+  .modulate(noise(()=>a.fft[0],0))
+  .rotate(30,()=>a.fft[0])
+  .hue(()=> a.fft[30])
+  .pixelate(200,200)
+  .kaleid(100)
+  .scrollX(0.2,()=> a.fft[0])
+  .brightness( () => a.fft[2] )
+  .posterize( [1, 5, 15, 30] , 0.5 )
+  .contrast( () => Math.sin(time) * 5 )
+
+  .out()

@@ -1,0 +1,12 @@
+(async() => {
+    // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(() => Math.tan(time / 10))
+	.colorama(100)
+	.blend(o0)
+	.blend(o0)
+	.kaleid(12)
+	.diff(gradient(() => time) / 10)
+	.blend(o0)
+	.out()
+})().catch(err=>log(err.message,"log-error"))

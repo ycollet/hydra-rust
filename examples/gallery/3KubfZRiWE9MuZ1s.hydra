@@ -1,0 +1,23 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Monochrome Memoar
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+voronoi(18.679, 1)
+	.luma(0.5)
+	.add(shape(1, 1)
+		.luma(1))
+	.modulate(osc(-1000, -1)
+		.modulate(osc()
+			.luma()))
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.out();
+// 输入你的声音实时生成MV视觉
+voronoi(20, 0.1)
+	.color(() => mic.getLevel() * 10, 0.6, 0.8)
+	.rotate(() => time % 360 * (lyrics.length / 50))
+	.out();
+// 声压控制花瓣颜色
+// 歌词长度影响旋转速度

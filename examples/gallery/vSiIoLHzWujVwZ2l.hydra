@@ -1,0 +1,28 @@
+shape(sides = 0.157, radius = 0.089, smoothing = 0.005);
+solid(0.663, 0.058, 0.312, 0.709)
+	.layer(shape(5324.322)
+		.color(.1, .100, 1.164, () => Math.sin(time * 0.1)));
+voronoi(20000000, 30, 222);
+osc(300)
+	.layer(osc(187.699)
+		.rotate(5.897)
+		.luma());
+shape(0.03, 0.263, 0.146)
+	.mult(osc(4, 0.25, 1))
+	.modulateRepeatX(osc(9.401), 5.0, ({
+		time
+	}) => Math.sin(time) * 5)
+	.scale(1.431, 0.5, 20)
+	.invert(() => Math.sin(time) * 0.263)
+	.color(.2, 0.1, 3)
+	.mult(osc(3.409, 0.25, 1))
+	.modulateRepeatX(osc(14.174), 5.0, ({
+		time
+	}) => Math.sin(time) * 10000)
+	.scale(1, 0.5, 0.05)
+	.mult(osc(15, 1.609, 0.697))
+	.add(osc(20.928, 0.405, 5.713))
+	.kaleid(900)
+	.pixelate(15731.392, 400000)
+	.rotate(() => time % 360)
+	.out();

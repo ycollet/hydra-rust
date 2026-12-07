@@ -1,0 +1,19 @@
+//ig: @vfracto
+//tt: @printnaosome / @visualfracto
+
+osc(30, -0.01, [2, 0, 0].smooth())
+	.kaleid(4)
+	.rotate(Math.PI / 4)
+	.mask(shape(4, ()=>mouse.x*0.001))
+	.diff(osc(60, -0.05, 0)
+		.kaleid(4)
+		.rotate(Math.PI / 4)
+		.mask(shape(4, 0.6))
+		.modulatePixelate(noise(3)
+			.pixelate(8, 8), 512, 8)
+	)
+	.diff(shape(2, 0.1)
+		.repeat(30, 30)
+		.mask(shape(4, [0.4, 0.1].smooth())
+			.rotate(() => time)))
+	.out()

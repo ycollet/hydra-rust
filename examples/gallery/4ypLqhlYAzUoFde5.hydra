@@ -1,0 +1,8 @@
+solid("st.x+st.y", "st.x-st.y", "st.y-st.x")
+	.diff(gradient()
+		.diff(osc("st.x*st.y", "st.x/st.y", "st.y/st.x")))
+	.hue("sin(st.x)/st.y")
+	.saturate("st.x/cos(st.y)")
+	.brightness("cos(st.x)*sin(st.y)")
+	.invert()
+	.out()

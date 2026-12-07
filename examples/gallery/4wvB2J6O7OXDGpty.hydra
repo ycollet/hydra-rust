@@ -1,0 +1,17 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Hydra Lasers: Radial Mills
+// IG: @beatmelab
+
+
+shape(4, .5, 0)
+	.mult(gradient()
+		.hue(.6))
+	.scale(.6, 4, .01)
+	.rotate([0, Math.PI * 2].smooth())
+	.repeat(4, 1)
+	.scale(1, 1, .5)
+	.mask(
+		shape(4, 1, 0)
+		.scale(1, 1, .5)
+	)
+	.out()

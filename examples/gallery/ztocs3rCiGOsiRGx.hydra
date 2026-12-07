@@ -1,0 +1,13 @@
+shape(1, 0.1)
+	.color(0, 1, 0)
+	.add(noise(18.701, 0.1))
+	.modulatePixelate(noise(50))
+	.kaleid(1)
+	.mult(osc(60, 0.1))
+	.modulateRotate(shape(100, 0.4, 0.3))
+	.scrollY(() => -mouse.y)
+	.out(o0);
+//#5
+//Mates con yuyos,
+//me hace bien al alma
+//tomarlos con vos.

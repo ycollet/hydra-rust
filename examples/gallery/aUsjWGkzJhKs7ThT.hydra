@@ -1,0 +1,10 @@
+
+src(o0).modulateHue(src(o0).scale(1,1,1.01),1).hue(0.003)
+  .layer(
+    osc(2,1,2).mask(
+      shape(4,0.6,1e-6)
+      .modulateScale(osc(3,.8).thresh(0.6,0.2).pixelate(48)
+                     .sub(osc(3,.8).thresh(0.6,0.2).pixelate(48).scrollX(1/48/1.5))
+                     .mult(shape(4,0.8,1e-6)).invert().color(0,1),-2.999,3)
+ 	)
+  ).out()

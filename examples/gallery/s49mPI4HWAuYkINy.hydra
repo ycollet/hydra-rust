@@ -1,0 +1,23 @@
+noise(8, .8)
+	.thresh(.25, .04)
+	.out(o1);
+src(o1)
+	.mult(src(o1)
+		.scroll(.001, 0.002)
+		.invert())
+	.add(src(o1)
+		.mult(src(o1)
+			.invert()))
+	.out();
+src(o0)
+	.color(.2, 0.097, 0.202)
+	.saturate(1.8)
+	.blend(o3)
+	.out(o2);
+osc(80, 0.292, 1.8)
+	.mult(src(o0))
+	.add(src(o3)
+		.brightness(-.01)
+		.modulateScale(o1, 1.0002), .8)
+	.out(o3);
+render(o2);

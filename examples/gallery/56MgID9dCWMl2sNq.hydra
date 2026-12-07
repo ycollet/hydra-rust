@@ -1,0 +1,14 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+voronoi(4,0.05, 0.3, )
+
+.kaleid(1)
+.repeat(3.0, 3.0, 1, 0.2)
+.scrollY(5,0.1)
+.scale(1.5,1,1)
+
+
+
+ 
+  .out()

@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initImage("https://i.ibb.co/QFcjZ6J/Captura-de-pantalla-2022-04-27-a-la-s-20-33-48.jpg")
+
+s0.initCam()
+
+  
+ src(o2)
+   .layer(src(s0).mask(shape(3, 0.3, 0)).scrollX(0, 0.05))
+  // .blend(o1, [0, 1].smooth().fast(0.5).ease('easeInOutCubic'))
+   .out(o2)
+
+ 
+render(o2)

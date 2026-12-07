@@ -1,0 +1,7 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initCam(1)
+src(s0).color(20, -1.70, 1.3). rotate (0,3). pixelate(40,40). kaleid(2). repeat(5)
+
+.out()

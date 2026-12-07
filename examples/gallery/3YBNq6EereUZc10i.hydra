@@ -1,0 +1,82 @@
+// 🌎 Globals
+speed = 1
+
+// 🌎 Base Osc
+const newBaseOsc = () => osc(15, 0.1, 0.3)
+
+// 🌎 Rotation Funcs
+const rotate45 = osc => osc.rotate(Math.PI / 4)
+const rotate90 = osc => osc.rotate(Math.PI / 2)
+const rotate180 = osc => osc.rotate(Math.PI)
+const rotate270 = osc => osc.rotate((3 * Math.PI) / 2)
+
+// 🌎 Wobble Func
+const wobble = (osc, attenuate = 5) => osc.rotate(() => Math.cos(time) / attenuate)
+
+// 🌎 Color Funcs
+const colorRed = osc => osc.color(1, 0, 0)
+const colorGreen = osc => osc.color(0, 1, 0)
+const colorBlue = osc => osc.color(0, 0, 1)
+
+// 🌎 Directional Osc
+const newOscGoing = (dir = "left") => {
+  var baseOsc = osc(30, 0.1, 0);
+  switch (dir) {
+    case "left": 	return baseOsc;
+    case "right": 	return osc(30, -0.1, 0);
+    case "up": 		return rotate90(baseOsc);
+    case "down": 	return rotate270(baseOsc);
+    default: 		return baseOsc;
+  }
+};
+
+// 🌎 Osc Helpers
+const setBrightness = (osc, amount = 0.5) => osc.brightness(amount);
+const setContrast = (osc, amount = 1.5) => osc.contrast(amount);
+
+// 🌎 Osc Blending Funcs
+const addOscs = (osc1, osc2) => osc1.add(osc2);
+const multOscs = (osc1, osc2) => osc1.mult(osc2);
+const blendOscs = (osc1, osc2) => osc1.blend(osc2);
+const diffOscs = (osc1, osc2) => osc1.diff(osc2);
+const maskOscs = (osc1, osc2) => osc1.mask(osc2);
+const subOscs = (osc1, osc2) => osc1.sub(osc2);
+const layerOscs = (osc1, osc2) => osc1.layer(osc2);
+
+// 🌎 Render Func
+function renderOscs(osc1, osc2 = null, osc3 = null, osc4 = null) {
+	if (osc2 === null && osc3 === null && osc4 === null) {
+    	osc1.out(o0)
+      	render(o0)
+    } else {
+      	osc1 !== null ? osc1.out(o0) : solid(0, 0, 0, 1).out(o0)
+		osc2 !== null ? osc2.out(o1) : solid(0, 0, 0, 1).out(o1)
+		osc3 !== null ? osc3.out(o2) : solid(0, 0, 0, 1).out(o2)
+		osc4 !== null ? osc4.out(o3) : solid(0, 0, 0, 1).out(o3)
+		render()
+    }
+}
+
+// 🔻 Here starts the real code
+
+osc1 = newBaseOsc()
+osc2 = newBaseOsc()
+osc3 = newBaseOsc()
+osc4 = newBaseOsc()
+
+rotate45(rotate180(osc1))
+rotate45(rotate90(osc2))
+rotate45(rotate270(osc3))
+rotate45(rotate45(osc4))
+
+wobble(osc1, 5)
+wobble(osc2, -5)
+wobble(osc3, -5)
+wobble(osc4, 5)
+
+multOscs(osc1, osc2)
+addOscs(osc2, osc3)
+diffOscs(osc3, osc4)
+diffOscs(osc4, osc(10, .11, -.2))
+
+renderOscs(osc1, osc2)

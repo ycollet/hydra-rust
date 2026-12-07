@@ -1,0 +1,20 @@
+
+
+osc().diff(src(o1))
+  .blend(src(o2),0.3)
+  .diff(src(o1).repeat(1,2).scrollY(0,-0.1))
+.add(gradient())
+.kaleid()
+.mult(noise(8,2))
+.add(voronoi(10,3,10))
+.layer(src(o3).mask(shape([999,5,3,2].fast(8).smooth())))
+  .out()
+
+
+noise().out(o1)
+
+solid(1,0,0).out(o2)
+
+gradient().out(o3)
+
+render(o0)

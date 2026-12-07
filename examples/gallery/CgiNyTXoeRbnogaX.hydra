@@ -1,0 +1,26 @@
+
+//@ferdoropeza
+
+s0.initVideo(
+  "https://media.giphy.com/media/Pp9W9tuVF5NwQ/giphy.mp4"
+);
+s1.initVideo(
+  "https://media.giphy.com/media/jPGchxhJTenuk4imPs/giphy.mp4"
+);
+s2.initCam();
+
+src(o0)
+.scrollX(0.001).modulateHue(src(o0).scale(1.05).saturate(2),20)
+  .layer(
+    src(s2)
+  .thresh(0.6)
+  .luma(0.1)
+  .invert()
+  .saturate(1.9)
+      .color(1, 0, 0)
+      .mask(src(s0).luma(0.7).thresh(0.5, 0.9))
+  )
+.blend(src(s1).color(.1,1,0.5).scale(1),0.3)
+  .out();
+
+setResolution(1080,1920)

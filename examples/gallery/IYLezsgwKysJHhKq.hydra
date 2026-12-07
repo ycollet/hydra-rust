@@ -1,0 +1,25 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+noise().
+thresh(0.5).
+modulate(
+  noise().
+  scale(3).
+  thresh(0.5), 0.05
+).
+mult(
+  noise().
+  rotate(Math.PI / 2).
+  scale(2).
+  modulate(
+    noise().
+    scale(5).
+    thresh(0.5), 0.05
+  )
+).
+add(
+  osc(0.1,1,Math.PI / 4)
+).
+out()

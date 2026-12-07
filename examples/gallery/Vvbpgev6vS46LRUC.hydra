@@ -1,0 +1,26 @@
+	//s0.initScreen()
+	pb.setName('rendezvouz')
+	src(s0)
+
+		.layer(src(s0))
+		.color(8.9, 10, 6)
+	//	.colorama()
+		.posterize(.3)
+			.hue(-.49)
+
+		.invert(.4)
+		//.blend(src(o0))
+		//	.contrast()
+		.saturate(.8)
+		.out(o0)
+
+
+
+	src(o0)
+		.mask(s0)
+
+
+
+		.out(o2)
+	render(o2)
+	bpm = 129

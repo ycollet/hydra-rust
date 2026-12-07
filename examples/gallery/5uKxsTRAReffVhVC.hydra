@@ -1,0 +1,10 @@
+
+ // Puertas
+// por Ditsus
+// https://github.com/essteban
+
+osc(13,1,13)
+  .modulate(osc(2100000,100000.2500000,100000))
+  .modulateScale(osc(340000))
+  .modulateKaleid(osc(550000000),1000000000.10000000,1000000000)
+  .out()

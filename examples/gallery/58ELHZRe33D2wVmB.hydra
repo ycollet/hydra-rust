@@ -1,0 +1,44 @@
+pattern1 = () => gradient(0.3, 6).kaleid(200).scale(.2, 0.4)
+
+pattern2 = () => osc()
+
+a.setSmooth(.8)
+a.setCutoff(1)
+a.setScale(2)
+
+a.show()
+//speed=0.5
+noise(5, 0.1)
+.diff(osc(1,2,4))
+.modulateRotate(o0)
+.mult(pattern1())
+.colorama(0.005).colorama(0.005)
+.scale(() => Math.sin(time)+1 *1.5)
+.rotate(({time}) => time%360*0.05)
+.scale(() => Math.sin(time)-3*1.3)
+.brightness(0.04).contrast(1.3)
+.modulate(osc(25,0.1,0.5)
+              .kaleid(100))
+.mult(gradient(() => a.fft[1] * 5, 1)
+  .color(() => a.fft[0], () => a.fft[2], () => a.fft[3])
+  .scale(() => 0.5 + a.fft[1] * 0.5)
+  .modulate(noise(3, 0.1).rotate(() => a.fft[2] * 0.1))
+     )
+
+
+
+.scrollX([0.25,0.5,0.75,1].fast(5),0) // you can add some крнерьшсфд dynamic with scroll cuts. fut Fast() to the tempo
+
+.saturate(0)
+//.invert([1,0].fast(5))
+
+
+.out()
+
+a.hide()
+
+
+
+render(o0)
+
+

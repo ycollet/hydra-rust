@@ -1,0 +1,6 @@
+s0.initImage(NaN);
+src(s0)
+	.scale(() => 0.513 + 0.003 * Math.sin(time * 2.483))
+	.modulateScale(osc(4.253, 0.049), 0.071)
+	.blend(o0, 0.118)
+	.out(o0);

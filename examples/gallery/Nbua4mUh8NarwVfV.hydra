@@ -1,0 +1,68 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//CNDSD
+//http://malitzincortes.net/
+//ameba
+// versión metal líquido: feedback auto-advectivo + relieve cromado
+
+await loadScript("https://cdn.jsdelivr.net/gh/Saralunarm1/Hydra@main/audio-setup.js")
+
+loadSong("https://raw.githubusercontent.com/martinbonilla94/Martin-Bonilla/main/Sun%20Kist.mp3")
+
+// space switch (only for this): Ctrl+Shift+H, then Space turns the sound off / on
+await loadScript("https://cdn.jsdelivr.net/gh/Saralunarm1/Hydra@main/keys-setup.js")
+listen = () => on.Space ? 0 : 1
+
+a.setBins(4)       // fft[0] bajos, fft[1] medios-bajos, fft[2] medios, fft[3] agudos
+a.setSmooth(0.85)
+a.setCutoff(2)
+
+// ── o1: TU PATRÓN (la materia prima) ─────────────────────
+osc(0.4, 0.1, 0.1)
+.mult(
+osc(7, -0.01)
+.modulate(osc(0.5).rotate(-1, 1), 3)
+)
+.rotate(() => a.fft[0] * 0.1)
+.modulate(noise(5, 0.15), () => 0.08 + a.fft[0] * 3.5)
+.modulate(
+osc(3, 0.1, 0.8)
+.rotate(() => -a.fft[0] * 1),
+() => a.fft[0] * 0.5
+)
+.color(1.4, 0.5, 1.8)
+.blend(
+osc(-1, 0.03, 0.7)
+.modulate(noise(4, 0.2), 0.3)
+.color(0.8, 0.6, 1.5),
+0.3
+)
+.color(0, 2.4, 5)
+.saturate(0.15)
+.out(o1)
+
+// ── o0: LÍQUIDO ──────────────────────────────────────────
+// el feedback se desplaza según sus propios colores = fluido que se arrastra solo
+// 0.006 = viscosidad base (más alto, más remolinos) | el bajo agita el líquido
+src(o0)
+.modulate(src(o0), () => 0.006 + a.fft[0] * 0.012)
+.scale(1.003)                                   // deriva lenta hacia afuera
+.rotate(0.0015)                                 // y un giro mínimo
+// en cada frame se funde un poco con el patrón vivo: nunca queda negro
+// 0.05 = refresco base | los agudos traen más patrón nuevo
+.blend(src(o1), () => 0.05 + a.fft[3] * 0.1)
+.out(o0)
+
+// ── o2: RELIEVE CROMADO ──────────────────────────────────
+// diferencia de la imagen consigo misma desplazada = brillos solo en los bordes
+src(o0)
+.add(
+src(o0)
+.diff(src(o0).scrollX(0.003).scrollY(0.003))
+.saturate(0)
+.contrast(1.5),
+0.3                                             // cantidad de cromo
+)
+.contrast(1.1)
+.out(o2)
+
+render(o2)

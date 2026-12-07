@@ -1,0 +1,7 @@
+s0.initCam();
+src(s0)
+	.rotate(1.94, 0.2)
+	.saturate(5.84)
+	.repeat(2.606, 4.07)
+.kaleid(5,3)
+	.out();

@@ -1,0 +1,25 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Anastasia0812
+// https://warpcast.com/anastasia0812
+
+osc(10, 5.9, 200)
+.color(5.9, 5.7, 5.8)
+.diff(
+  osc(45, 0.3, 200)
+  .color(5.9, 5.9, 5.9)
+  .rotate(0.18)
+  .pixelate(2)
+  .kaleid()
+)
+.scrollX(10)
+.colorama(1)
+.luma()
+.repeatX(3)
+.repeatY(13)
+.modulate(
+  osc(1, -0.9, 300)
+)
+.scale(2)
+.out(o0)
+render
+

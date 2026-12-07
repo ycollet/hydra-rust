@@ -1,0 +1,19 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initCam()
+
+src(s0).kaleid(1.8).repeat(1000).color(1.1, 0.1).out()
+
+src(o0).diff(o1).out(o1)
+
+voronoi(1, 0.1, 0.890).pixelate(21).scroll(101).repeat(7).out(o2)
+
+src(o0).blend(o2, 0.5).repeat(4).out(o3)
+
+solid().out(o1)
+
+voronoi(4, 0.5, 1).color(0.9).out(o1)
+
+render()

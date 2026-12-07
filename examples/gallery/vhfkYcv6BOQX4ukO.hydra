@@ -1,0 +1,30 @@
+(async() => {
+    //Alienated Entity
+//IG: alienatedentity
+//Lost Highway
+shape(2.05,0.03)
+.mult(
+  solid(0.55,0.45,0.2)
+)
+.rotate(1.53)
+.mask(shape(2,0.3).scrollY(0.2))
+.mult(shape(2,0.5).repeatY(3).scrollY(0,-1.5))
+.blend(noise(5000).modulate(osc(10)).scrollY(0,0.2).add(solid(0.54,0.38,0.20)),0.2)
+.scrollY(-0.2)
+.add(shape(50,0.13,0.5).scrollY(-0.1),0.5)
+.scale(1.7)
+.mult(
+  shape(2,0.34,0.32)
+)
+.mask(
+  shape(3,0.45,0.13)
+  .rotate(1.05)
+  .blend(noise(1,2).kaleid(2),0.2)
+,0.5)
+.scrollY(-0.25)
+.scale(1.2)
+.brightness(0.1)
+.contrast(1.6)
+.out(o0)
+
+})().catch(err=>log(err.message,"log-error"))

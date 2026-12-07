@@ -1,0 +1,12 @@
+// by @ojack
+
+osc(20, 0.1, 0.8).hue(0.2)
+	.out()
+
+src(o0)
+	.modulate(noise(4))
+	.blend(o1, 0.95)
+	.modulate(o1, 0.01)
+	.out(o1)
+
+render(o1)

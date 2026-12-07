@@ -1,0 +1,4 @@
+// Random jam, 13. Okt 2020
+// by nodepond
+
+osc(4, 0.4, 0.8).color(1.4, 0.2, 0.7).rotate(0.30, 0.1).pixelate(2, 90).modulate(noise(0.2), () => 0.7 * Math.sin(0.08 * time)).out(o0)

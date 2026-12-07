@@ -1,0 +1,6 @@
+palette = () => osc(Math.PI*2,0,2).scrollX(-0.5).scale(1,1,1000)
+intensity = () => voronoi();//osc(60,0).modulate(osc(30),0.05).kaleid(1000)
+palette().modulate(intensity().color(1,0,0).add(gradient(),-1),1).out(o0)
+palette().out(o1)
+intensity().out(o2)
+render(o0)

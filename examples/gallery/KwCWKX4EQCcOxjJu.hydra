@@ -1,0 +1,42 @@
+//by @cy2: sunflower trippy drawings 
+setFunction({
+    name: 'pentafanblade',
+    type: 'src',
+    inputs: [
+      { name: 'fans', type: 'float', default: 5 },
+      { name: 'speed', type: 'float', default: 0.25 }
+    ],
+    glsl: `
+float t=fract(time*speed*0.02)*20.0;
+vec2 p=(vec2((1.0/(length(_st-0.5)+0.29)*2.0),atan(_st.x-0.5,_st.y-0.5)*0.16*fans));
+ p+=vec2(sin(p.x*0.5+t),sin(p.x*0.5+t));
+ p=fract(p)-0.5;
+ float s=asin(sin(sin(length(p)*20.0+fract(t*0.2)*20.0)*2.0+atan(p.x,p.y)*5.0))*0.2+0.5;
+return vec4(_hsvToRgb(vec3(length(p)*1.0+fract(t),(length(p)+0.15)*2.0,s)),1);
+    `
+})
+pentafanblade(5,2).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

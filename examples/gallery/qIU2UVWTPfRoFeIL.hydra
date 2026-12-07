@@ -1,0 +1,11 @@
+//sh//
+//shhhhh//
+speed= 1
+lfo = [.20, .30, .50, .70, 1,2,4,6,9,11,15,23]
+n = 3.14
+t = time
+
+gradient(.2,9,lfo)
+  .mask(shape(69).color(t).scale(n).scrollX(.25).scrollY(-.25).modulateKaleid(voronoi(t,.6,lfo)).mult(osc(12.2,.3,.3).kaleid(69,.2),-n).pixelate(64,64)).add(noise(.69).color(lfo).scale(1.5).scrollX(.5).scrollY(-.5).modulateKaleid(shape(lfo)).pixelate(64,64).mult(o0,.5).contrast(.5)).repeat(n*2,.95).scrollY(.42).out(o0)
+
+

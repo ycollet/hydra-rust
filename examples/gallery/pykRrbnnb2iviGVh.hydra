@@ -1,0 +1,12 @@
+
+
+// opheliagame
+// lines 1
+
+shape(2, ({time}) => Math.abs(Math.cos(time)*0.25))
+	.modulate(osc(({time}) => Math.sin(time/10.0)*10.0), 0.2)
+	.modulate(osc(Math.random()*10.0), ({time}) => Math.cos(time)*0.25)
+// 	.modulate(o0)
+	.kaleid()
+	.repeat()
+	.out(o0)

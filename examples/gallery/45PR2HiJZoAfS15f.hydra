@@ -1,0 +1,8 @@
+//Cookies & Cream Undertow -- Lunarsight
+//The first two 'noise' lines are a nice seed to create interesting noise patterns to apply subsequent effects to.
+//Some of the randomness happens in real time - some of it is determined at the point you run the code.
+
+noise(Math.random()*43+5,Math.random()*10).contrast(Math.random()+0.6).out(o1)
+noise((time) => Math.random(time)*40+5,7).blend(o1,(time) => Math.random(time)*3).out(o2)
+
+src(o2).modulate(voronoi(0.5,0.3,5),2).out()

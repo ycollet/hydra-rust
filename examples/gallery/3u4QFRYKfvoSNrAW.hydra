@@ -1,0 +1,8 @@
+noise(15.852, 0.2) .brightness(()=>Math.random()*0.05)
+   .modulatePixelate(noise(25,0.5),100)
+	.modulate(osc(2), 2.78)
+	.thresh(0.8)
+	.modulateRotate(osc(1.256), 0.493)
+   .modulateScrollX(osc(30),1,0)
+	.scale(1.1)
+	.out();

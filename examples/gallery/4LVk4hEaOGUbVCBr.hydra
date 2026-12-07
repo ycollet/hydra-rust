@@ -1,0 +1,6 @@
+osc(8,0.1,0.9)
+//.blend(o0,0.4)//
+.modulate(src(o0)
+.rotate(0,0.4),0.5)
+  
+  .out(o0)

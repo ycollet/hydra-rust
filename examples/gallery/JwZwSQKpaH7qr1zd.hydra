@@ -1,0 +1,35 @@
+const canvas = document.createElement("canvas");
+document.body.appendChild(canvas);
+
+const ctx = canvas.getContext("2d");
+canvas.width = 1920;
+canvas.height = 1080;
+
+const PIXEL_SIZE = 10;
+const COLORS = ["#FF0000", "#00FF00", "#0000FF", "#FFFF00", "#FF00FF", "#00FFFF"];
+
+function drawPixel(x, y, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(x * PIXEL_SIZE, y * PIXEL_SIZE, PIXEL_SIZE, PIXEL_SIZE);
+}
+
+function getRandomColor() {
+    return COLORS[Math.floor(Math.random() * COLORS.length)];
+}
+
+function drawTrippyVisual() {
+    for (let x = 0; x < canvas.width / PIXEL_SIZE; x++) {
+        for (let y = 0; y < canvas.height / PIXEL_SIZE; y++) {
+            drawPixel(x, y, getRandomColor());
+        }
+    }
+}
+
+function animate() {
+    drawTrippyVisual();
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+

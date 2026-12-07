@@ -1,0 +1,11 @@
+osc(50,.15,2).luma().hue(.7)
+	.modulate(o1,.1)
+	.blend(o0)
+	.out()
+
+noise(256,.02).modulateRotate(noise(2,.01))
+	.brightness(.5)
+	.pixelate(64,64)
+	.out(o1)
+
+render(o0)

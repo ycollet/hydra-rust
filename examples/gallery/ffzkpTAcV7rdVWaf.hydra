@@ -1,0 +1,15 @@
+(async() => {
+    osc(3,3,1)
+.add(noise(0.5))
+  .luma(0)
+  .add(shape(3))
+  .diff(shape(100))
+  .diff(shape(6,0.5))
+  .diff(shape(3))
+  .colorama()
+  .scrollY(0.5)
+  .scrollX(3)
+  .rotate(6)
+  .out()
+
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,13 @@
+(async() => {
+    
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initCam();
+src(s0)
+osc(1000,2,2000).blend(osc(1000,1,1).rotate(1.58)).modulate(voronoi(50,8,.4).rotate(1,.25))
+
+
+
+.out(o0)
+
+})().catch(err=>log(err.message,"log-error"))

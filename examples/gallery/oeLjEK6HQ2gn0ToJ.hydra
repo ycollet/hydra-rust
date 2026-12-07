@@ -1,0 +1,2 @@
+//@h1r010sh1
+shape(4,0,1).modulateKaleid(osc(15,1/8,300).luma().kaleid(4).rotate(Math.PI/4)).modulateRotate(src(o0).colorama([1,5].smooth().fast(1/5))).out()

@@ -1,0 +1,26 @@
+//Audio setup
+a.setBins(4)
+a.setSmooth(0.8)
+
+//Webcam+video (he video isn’t mine, I just used a glitch GIF from a website. If we like this setup, we could post one using our own video/GIF instead.)
+s0.initCam()
+s1.initVideo("https://media.giphy.com/media/26xBHklzttKHVB7bO/giphy.mp4")
+s2.initVideo("https://media.giphy.com/media/26xBHklzttKHVB7bO/giphy.mp4")
+
+src(s1)
+  .blend(src(s0), () => 0.05 + a.fft[0] * 0.2)
+  .modulate(src(s0).contrast(2).brightness(0.2), () => 0.7 + a.fft[1] * 0.3)
+  .modulate(src(s1), () => 0.01 + a.fft[2] * 0.1)
+  .blend(src(s2), () => 0.2 + a.fft[3] * 0.2)
+  .color(
+    () => 1.6 + a.fft[2] * 0.5,
+    () => 1.9 + a.fft[1] * 0.4,
+    () => 1.9 + a.fft[0] * 0.6)
+  .posterize(() => 45 + a.fft[0] * 10)
+  .contrast(() => 1 + a.fft[1] * 0.5)
+  .scale(() => 1.5 + a.fft[0] * 0.1)
+  .saturate(() => 3 + a.fft[2] * 2)
+  .out(o0)
+
+speed = 0.001
+

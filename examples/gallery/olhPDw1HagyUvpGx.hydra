@@ -1,0 +1,10 @@
+
+//roz_dance
+//afalfl 
+//linktr.ee/a_f_alfla
+speed=0.007
+osc(2,7,-0.5,-3).rotate(4).modulate(voronoi(10,2,55))
+.diff(o0).scrollY(0.005,-2).scrollX(0.04,-3)
+.color(4,0.4,1.4).scale(4,33)
+.out(o0)
+

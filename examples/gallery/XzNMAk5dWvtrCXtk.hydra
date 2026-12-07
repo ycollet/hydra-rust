@@ -1,0 +1,9 @@
+
+
+
+//noise(3, 1, 0) 
+osc(30.-2,0) .mult( shape(4)
+.scale(() => 3 + 0.2 * Math.sin(time))
+            .modulateRotate(noise(1), 0.5),0.8)
+.repeat(6, 4)
+.out(o0)

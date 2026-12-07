@@ -1,0 +1,18 @@
+//amebiscolor
+osc(10, 0.4, 0.001)
+  //.diff(osc(2,0.5,1))
+
+    //.color(.5, 0.9, .4)
+   // .colorama(0.23)
+//.modulateRepeatX(osc(10), 7.0, ({time}) => Math.sin(time) * 5)
+//.modulateKaleid(osc(6).kaleid(3),1)
+//.modulate(noise(20,0.1))
+///--manipular
+.kaleid(4)
+.mask(shape(100,.5,.2).modulate(noise(3)))
+//.modulate(noise(2))
+.blend(shape(30,.5,.2).repeat([1,2,3],[1,1,3]).modulate(osc(7)).modulate(noise(3)))
+.colorama(.21)
+//.kaleid(3)
+ 
+    .out(o0)

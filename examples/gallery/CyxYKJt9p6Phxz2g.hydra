@@ -1,0 +1,6 @@
+osc(3.107, 0.719, 1.661).mult(shape(1.187))
+	.out(o1);
+osc(0.725, 0.889, 3.771).mult(shape(0.91))
+	.out(o2);
+src(o0).scale(0.103).rotate(0.86)
+	.blend(o1, 0.603).out();

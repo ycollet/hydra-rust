@@ -1,0 +1,7 @@
+
+ 
+voronoi(6, 0.3, 0.8).pixelate(40).color(1,3,5,2).rotate(90).out(o0)
+voronoi(6, 0.3, 0.8).pixelate(30).color(1,3,5,2).rotate(90).out(o1)
+render()
+voronoi(6, 0.3, 0.8).pixelate(40).color(1,3,5,2).rotate(90).out(o2)
+voronoi(6, 0.3, 0.8).pixelate(40).color(1,3,5,2).rotate(90).out(o3)

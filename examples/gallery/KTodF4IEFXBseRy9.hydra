@@ -1,0 +1,12 @@
+//Ángel Jara
+shape(400,0.5)
+  .repeat(40,40)
+  .modulate(osc(30,0.5)
+  )
+.modulateScale(osc(8,0.5)
+  )
+.kaleid(30)
+  .scale([0.15,1].smooth(1))
+  .out(o0)
+
+speed = 0.1

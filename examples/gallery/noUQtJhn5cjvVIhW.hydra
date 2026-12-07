@@ -1,0 +1,27 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+speed = 0.2
+
+osc().
+modulate(
+  osc().
+  kaleid().
+  modulate(
+    noise()
+  )
+).
+diff(
+  osc().
+  modulate(
+    noise()
+  )
+).
+diff(
+  gradient(1).
+  modulate(
+    voronoi()
+  )
+).
+out()

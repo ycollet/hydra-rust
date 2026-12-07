@@ -1,0 +1,11 @@
+//Ángel Jara
+
+osc(5,0.2,0.9)
+.modulate(noise())
+  .mask(shape(2,0.5)).rotate(0.1,0.2).kaleid(3).repeat([1,2,3,4]).scale(0.2)
+  .scrollY(0.01,0.01)
+  .out(o1)
+
+src(o0).layer(o1).scrollX(0.1,0.1).blend(o0).mask(shape(2,0.5))
+.layer(src(o0).blend(o0).mask(shape(2,0.6)).scrollY(0.1,0.1),0.5)
+  .out(o0)

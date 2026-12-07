@@ -1,0 +1,12 @@
+// Hyperbolic Feedback
+// Cameron Alexander (empytlfla.sh)
+
+await loadScript("https://cdn.statically.io/gl/emptyflash/extra-shaders-for-hydra/41af077bb59dfe62c21d0ef7124f7d2f827a7fff/lib/all.js")
+
+osc(10, .1, 127)
+	.diff(o0)
+	.scale(1.3)
+	.rotate(.1, .01)
+	.scrollX(.1, .01)
+	.hyperbole4([0.4, 0.5].fast(0.1).ease('easeInOutCubic'))
+	.out()

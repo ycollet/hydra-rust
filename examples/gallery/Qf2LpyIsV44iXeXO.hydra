@@ -1,0 +1,40 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//arbeit nr.17.1
+s = () => shape(100, 0.9, 0.5)
+	.mult(osc(3, 0, 1)
+		.mult(osc(2, 0, 1)
+			.rotate(Math.PI / 2)))
+	.scale(4.9, 0.1, width / height * 0.05)
+	.repeatX(20)
+.scrollX(0.02)
+//
+s()
+	.repeatY(10)
+	.modulateScale(osc(3.7, 0.023)
+		.rotate(Math.PI / 2,0.001)
+		.modulateScale(noise(9.4, 0.23)))
+	.mult(osc(1.5, 0.067, 1)
+		.color([0.3,0.7].smooth().fast(0.01), 0.1, 0.4))
+	//
+	.diff(
+		s()
+		.scrollY(0.5)
+		.repeatY(10)
+		.rotate(Math.PI)
+		.scrollX(0.5)
+		.mult(osc(4.5, 0.12, 0.8).add(osc(22.1,0.03,.5).rotate(0.1,0.3))
+			.color(.8, [0.1,0.35].smooth().fast(0.3), [0.4,0.6].smooth().fast(0.033)))
+		.modulateScale(
+			osc(5.3, 0.23)
+			.mult(osc(4.12, 0.56)
+				.rotate(0, 0.34)
+				.modulateKaleid(noise(10.2, 0.4)))
+		)
+	)
+	.kaleid(1).rotate(Math.PI/2)
+.scale([1.1,1.7].ease('easeInOutCubic').fast(0.13))
+.mask(shape(4,0.6,0.45))
+	.out()
+//
+speed = 0.3
+

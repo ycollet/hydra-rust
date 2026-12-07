@@ -1,0 +1,21 @@
+p1 = new P5({mode:'WEBGL'})
+p2 = new P5({mode:'WEBGL'})
+p1.detailX = p1.createSlider(0,180);
+p1.detailY = p1.createSlider(0,360);
+p1.detailZ = p1.createSlider(0,540);
+p2.detailX = p1.createSlider(180,180);
+p2.detailY = p1.createSlider(180,360);
+p2.detailZ = p1.createSlider(180,540);
+p1.draw = () => {
+p1.ellipsoid(p1.mouseX/100*p1.detailX.value(),p1.mouseY/100*p1.detailY.value(),100*p1.detailZ.value())
+p2.torus(p2.mouseX/100*p2.detailX.value(),p2.mouseY/100*p2.detailY.value(),100*p2.detailZ.value())
+}
+p1.clear()
+p2.clear()
+p1.stroke(p1.mouseX + p1.detailX.value(), p1.mouseY + p1.detailY.value(), p1.detailZ.value());
+p2.stroke(p2.mouseX + p2.detailX.value(), p2.mouseY + p2.detailY.value(), p2.detailZ.value());
+p1.hide()
+p2.hide()
+s0.init({src: p1.canvas})
+s1.init({src: p2.canvas})
+src(s0).diff(src(s1)).scrollX(1,1).rotate(1,1).add(shape([3,7].smooth().fit(),[0.1,0.5].smooth().fit(),[0.5,0.1].smooth().fit()).modulate(voronoi(()=>Math.sin(time)))).repeat([1,3].smooth(),[1,3].smooth()).scale([0.1,1].ease()).mult(gradient(1).diff(osc(10,1)).kaleid([3,7].ease())).diff(solid([0,0,0,1,1,1,1].smooth(),[0,1,1,0,0,1,1].smooth(),[1,0,1,0,1,0,1].smooth())).out()

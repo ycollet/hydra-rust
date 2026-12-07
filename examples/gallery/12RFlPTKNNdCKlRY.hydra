@@ -1,0 +1,5 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(10, 2, 99).rotate(({time}) => time%360).modulateRepeatY(osc(10), 5.0, ({time}) => Math.sin(time) * 5)
+  .out()

@@ -1,0 +1,17 @@
+gradient(3,3).out(o0)
+
+//shape(3).repeat( () => mouse.X / 25, mouse.Y/25).out(o0)
+
+gradient(1,1)
+.scrollY(0.2, 0.25)
+ .repeat(2,1)
+ .rotate(0.2,[-0.5, 1]
+         .fast(0.25))
+.pixelate(8,4)
+.kaleid(8,4)
+.rotate(0,0.15)
+ .out(o0) 
+
+
+
+render(o0) 

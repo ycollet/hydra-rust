@@ -1,0 +1,28 @@
+
+ 
+// Fondo oscuro para resaltar los colores tierra
+solid(0.1, 0.05, 0) // Un marrón oscuro para el fondo
+  .out(o0)
+
+// Primeras llamas usando tonos ocres y marrones
+osc(25, 0.03, 0.8)
+  .color(0.7, 0.4, 0.2) // Colores tierra (ocre y marrón)
+  .modulate(noise(2).scale(0.5), 0.3)
+  .kaleid(40)
+  .rotate(() => Math.sin(time) * 0.3)
+  .scale(() => Math.sin(time) * 0.3 + 1)
+  .out(o1)
+
+// Segunda capa de llamas más suaves con tonos marrón claro
+osc(15, 0.01, 0.6)
+  .color(0.6, 0.3, 0.1) // Marrón claro
+  .modulate(noise(3).scale(1.2), 0.2)
+  .rotate(0.4)
+  .scale(1.3)
+  .add(o1, 0.7) // Combinando ambas capas de fuego
+  .out(o2)
+
+// Modulación para dar un efecto orgánico y natural
+src(o2)
+  .modulate(osc(5).rotate(0.05), 0.1)
+  .out(o0)

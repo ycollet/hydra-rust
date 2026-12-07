@@ -1,0 +1,71 @@
+(async function() {
+  // Load the Hydra-MIDI library
+  await loadScript('https://cdn.jsdelivr.net/npm/hydra-midi@latest/dist/index.js');
+
+  // Initialize MIDI with desired settings
+  await midi.start({
+    input: '*',
+    channel: '*',
+    adsr: [100, 100, 1, 100],  // Default ADSR values
+  });
+
+  // Display MIDI controls in the console
+  midi.show();
+
+  // Declare and initialize myVar
+  let myVar = 100;
+
+  // Array of random effects or transformations
+  const effects = [
+    (base) => base.modulate(noise(2.5), () => 1.5 * Math.sin(0.08 * time)),
+    (base) => base.rotate(-0.5, -0.5),
+    (base) => base.scrollX(() => Math.sin(time * 0.41) * -1),
+    (base) => base.modulate(shape(4).rotate(0.5, 0.5)),
+    (base) => base.modulate(noise(2, 0)),
+  ];
+
+  // Initialize an empty effect chain
+  let effectChain = (base) => base;
+
+  // Initialize the camera source
+  s0.initCam();
+  src(s0).out(o0);
+
+  // Event listener for keydown events
+  document.addEventListener('keydown', (event) => {
+    if (event.key === '3') {
+      // Set myVar to 3
+      myVar = 3;
+
+      // Choose a random effect
+      const randomEffect = effects[Math.floor(Math.random() * effects.length)];
+
+      // Add the new effect to the effect chain
+      effectChain = ((prevEffect) => (base) => randomEffect(prevEffect(base)))(effectChain);
+
+      // Apply the entire effect chain to the camera source and output the result
+      effectChain(src(s0)).out(o0);
+    }
+  });
+
+  // Respond to MIDI note on events
+  midi.on('noteOn', (msg) => {
+    // Set myVar to the note number for demonstration
+    myVar = msg.note.number;
+
+    // Choose a random effect
+    const randomEffect = effects[Math.floor(Math.random() * effects.length)];
+
+    // Add the new effect to the effect chain
+    effectChain = ((prevEffect) => (base) => randomEffect(prevEffect(base)))(effectChain);
+
+    // Apply the entire effect chain to the camera source and output the result
+    effectChain(src(s0)).out(o0);
+  });
+  
+  // Set a default solid background
+//  solid(0.1, 0.1, 0.5).out();
+})();
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

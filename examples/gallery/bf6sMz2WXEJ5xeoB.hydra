@@ -1,0 +1,26 @@
+//arbeit nr. 19 
+speed = .2;
+// 
+shape(3, 0.3, 0.1)
+	.rotate(0.2, 0.45)
+	.mult(osc(33.9,0.1,0.3).color(12.2,0.1,0.9))
+	.repeat(32, 32)
+	.mult(osc(11,0.2,0.8))
+	.modulateRotate(
+		osc(30, 0.3)
+		.rotate(0, 0.23)
+		.mult(osc(12.76, 0.43)
+			.rotate(0, 0.123))
+		.thresh(0.1)
+		.pixelate(32, 32)
+	)
+	.modulateScale(
+		shape(100, 0.5, 0.3)
+		.scale(1.4, height / width, 1)
+		.modulate(osc(3, 2.3))
+	)
+.modulateScrollX(
+	osc(22,0.2).thresh(0.31).pixelate([32,16,8,4,8,16],32)
+)
+.scale([0.9,2.2].smooth().ease('InOutCubic').fast(0.2))
+	.out(o0);

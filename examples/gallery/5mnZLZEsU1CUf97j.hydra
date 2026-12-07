@@ -1,0 +1,19 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//@vaglib
+//testing0.1.1
+
+ s0.initCam(1)
+   src(s0).mult(voronoi(505,0)) 
+     //.diff(osc(-02))
+     //.add(shape(-90,0.0007,0.3))
+     .mult(voronoi(370,0))
+     .thresh(0.1)
+     .mult(
+    noise(900,0).brightness(0.05).contrast(0.73)
+    .mult( osc(0.091,-7000 )))
+     .thresh(0.059)
+     .blend(o0)
+     .blend(o0)
+
+     
+     .out()

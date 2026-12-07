@@ -1,0 +1,21 @@
+let growthSpeed = 0.2; // Speed of growth
+let movementSpeed = 0.8; // Speed of movement
+let rotationSpeed = 0.005; // Speed of subtle rotation
+let color1 = [0.2, 0.4, 0.3]; // Color of the left element
+let color2 = [9, 9, 9.]; // Color of the right element
+let color3 = [100, 100, 100.]; // Color of the right element
+
+
+
+
+// 0:59
+osc(5, 0.1, 1) 
+  .kaleid(100) 
+  .color(color2) 
+  .rotate(() => time * rotationSpeed)
+  .scrollX(() => 0.4 + Math.sin(time * movementSpeed) * 0.9) 
+  .scale(() => 0.1+ Math.sin(time * growthSpeed) * 0.1)
+  .contrast(1.2)
+  .modulateRotate(noise(2), ()=>a.fft[2]*5) 
+  .modulateScale(noise(9), ()=>a.fft[3]*2) 
+  .out(o0);

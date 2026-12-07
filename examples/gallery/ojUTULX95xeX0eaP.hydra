@@ -1,0 +1,24 @@
+osc(10, 0.1, 1.2) // Source: moving stripes
+  .modulate(noise(3), 0.5) // Distorts stripes into organic fluid
+  .kaleid(10) // Mirrors it into a geometric tunnel
+  .color(1, 0, 1) // Base vibrant color (Magenta)
+  .colorama(() => Math.sin(time * 0.1)) // Cycles the gradient colors slowly
+  .luma(0.4, 0.1) // Masks out dark areas to create "black space"
+  .modulateScale(osc(2), -0.2) // Adds the pulsing "zoom" illusion
+  .out(o0)
+voronoi(8, 1)
+  .mult(osc(10, 0.1, () => Math.sin(time)*2)) // Flashes gradients through the cracks
+  .modulateRotate(o0, 0.2) // FEEDBACK: The visual warps based on itself
+  .thresh(0.8) // High contrast - makes colors pop against black
+  .colorama(0.01) // Constant, slow shifting of the rainbow
+  .scrollX(0.1, 0.05) // Slow drifting motion
+  .out(o0)
+shape(4, 0.5, 0.01) // A square with sharp edges
+  .color(0.2, 0.8, 1.2) // Vibrant Cyan/Blue
+  .luma(0.5) // Cuts out the center for more black space
+  .repeat(5, 5) // Grid layout
+  .rotate(() => time * 0.5) // Constant spinning
+  .modulateKaleid(osc(4, 0.1, 1), 5) // Warps the grid into a star pattern
+  .scrollX(0, 0.1) // Constant movement
+  .blend(o0, 0.9) // Soft feedback for a "trail" effect
+  .out(o0)

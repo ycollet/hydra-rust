@@ -1,0 +1,6 @@
+
+osc(25, 0.1, 1).add(noise(5, 0.1))
+  .color(2, 2, 2).invert()
+  .rotate(15, 0.5).pixelate(200,200)
+  .brightness( () => Math.sin(time) )
+  .kaleid(10).out()

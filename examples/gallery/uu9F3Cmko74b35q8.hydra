@@ -1,0 +1,23 @@
+
+
+
+
+
+
+
+
+
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-canvas.js")
+setResolution(1688,349)
+canvas.setRelativeSize(.5)
+canvas.setAlign("center")
+canvas.setNearest()
+
+s0.initImage("https://cdn.discordapp.com/attachments/739885917472292907/1200490882680500335/Captura_de_Pantalla_2024-01-26_a_las_14.18.37.png?ex=65c65f42&is=65b3ea42&hm=3a7a6e415acc2cb4986be0516f85773ce5ffd65060ac71f89d891271bb14a826&",{mag:'linear',min:'linear'})
+
+solid(1,1,1)
+.mask(src(s0).thresh(.75,.24))
+.out()
+
+screencap()

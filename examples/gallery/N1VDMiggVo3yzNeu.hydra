@@ -1,0 +1,4 @@
+voronoi(4, .3).color(-2, 2)
+  .rotate()
+  .colorama()
+  .out()

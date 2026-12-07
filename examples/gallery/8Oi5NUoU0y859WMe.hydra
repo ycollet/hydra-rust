@@ -1,0 +1,42 @@
+// fondo analógico profundo (azul verdoso oscuro, no negro)
+noise(3, 0.15)
+  .color(0.1, 0.25, 0.22) // base azul verdoso oscuro
+  .contrast(1.3)
+  .brightness(-0.15)
+  .modulate(noise(1, 0.3), 0.2)
+
+// forma orgánica que respira y se desgarra
+  .add(
+    shape(6, () => 0.25 + 0.05*Math.sin(time*0.9))
+      .scale(() => 0.6 + 0.3*Math.sin(time*0.5))
+      .rotate(() => time*0.05 + Math.sin(time*0.3)*0.1)
+      .color(0.2, 0.7, 0.65) // azul verdoso brillante, "vida"
+      .saturate(1.4)
+      .modulate(noise(2, 0.4), () => 0.6 + 0.4*Math.sin(time*1.1))
+      .brightness(() => 0.03 * Math.sin(time*2))
+      .blend(o0, () => 0.25 + 0.25*Math.sin(time*0.7))
+  , 0.7)
+
+// segundo organismo: onda que entra, hiere, se va
+  .add(
+    osc(8, 0.03, 0.4)
+      .color(0.1, 0.6, 0.55)
+      .rotate(() => time*0.2)
+      .modulate(noise(4, 0.2), 0.3)
+      .luma(0.45)
+      .brightness(() => -0.05 + 0.03*Math.sin(time*3))
+      .scale(() => 1.1 + 0.2*Math.sin(time*0.9))
+  , 0.4)
+
+// violencia suave: temblor de cinta y respiración rota
+  .modulateScrollX(noise(3, 0.3), () => 0.003 + 0.002*Math.sin(time*4))
+  .scrollY(() => 0.002*Math.sin(time*2))
+
+// textura analógica rota
+  .pixelate(160, 110)
+  .contrast(1.5)
+  .colorama(() => 0.1 + 0.05*Math.sin(time*0.8))
+
+.out(o0)
+
+render(o0)

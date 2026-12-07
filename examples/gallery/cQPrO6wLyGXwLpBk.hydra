@@ -1,0 +1,13 @@
+// Blood
+// by Luis Aguirre
+
+ar = ()=>window.innerHeight/window.innerWidth
+
+osc(50,0)
+	.modulate(noise(25,0.1,40))
+	.thresh()
+	.kaleid(7)
+	.rotate(()=>time/60)
+	.scale(1,ar,1)
+	.color(1,0,0.15)
+  	.out(o0)

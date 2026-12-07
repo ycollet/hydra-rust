@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(5.2,1.1,.5).scale(0.6).modulateRotate(osc(2.5,-.5,1.95)).diff(src(o0).scale(1.5).modulate(noise(()=>Math.sin(time*.2)+1.5).modulateScale(osc().modulateRotate(o0)).rotate(0,.1).saturate(4.4).contrast(4.1))).sub(src(o0).brightness(.5).contrast([1.2, 1.7]).saturate(()=>Math.atan(time)+.5).hue([1, .1, 0.2, 0.5]).rotate(Math.PI)).add(osc(1.5,-1.4,-.41).modulate(voronoi().modulate(o0))).scrollX(0,.05).modulateRotate(o0).blend(o0).blend(o0).blend(o0).blend(o0).blend(o0).blend(o0).out()//hue(()=>time).brightness(-.5)).out(o0)
+
+src(o0).saturate(0.0).contrast(1.5).blend(o1).blend(o1).out(o1)
+
+render(o1)

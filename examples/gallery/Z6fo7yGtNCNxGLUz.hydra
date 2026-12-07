@@ -1,0 +1,12 @@
+//@florsoff
+
+s0.initCam(1)
+src(s0).add(osc(0.5,.2,1))
+  .luma(.5)
+  .add(noise(1.9,-10,-1))
+	.colorama(.01,.3)
+.add(shape(3).repeat(9).colorama().modulate(o0,.1))
+  .invert(.01)
+.modulate(o0,.01)
+	.blend(o0,.02)
+    .out()

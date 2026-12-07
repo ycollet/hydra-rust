@@ -1,0 +1,22 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Perpetual elevator buttons
+// By Khoparzi
+// http://khoparzi.com
+
+shape(3, 0.5)
+	.scale(()=>a.fft[0])
+  	.rotate(() => time % 360).add(osc(10, 0.5, 1), 1)
+	.add(o1, () => (Math.sin(time/4) * 0.7 + 0.1))
+	.sub(src(o1).pixelate(10, 5), 0.5) 
+// 	.repeat(5)
+  	.scale(()=>Math.sin(time / 16)).rotate(0, -0.1)
+	.out(o1)
+
+voronoi(5, 5, 0.3).rotate(() => sin(time) * 180)
+	.modulateKaleid(src(o1).kaleid(50), 50)
+	.out(o2)
+
+src(o1)
+  .rotate(0,0.1)
+  .add(src(o2))
+  .out()

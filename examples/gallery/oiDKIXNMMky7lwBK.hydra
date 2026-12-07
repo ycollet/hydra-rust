@@ -1,0 +1,12 @@
+//"Storms in Jupiter"
+//By S41nt.Lautix
+//IG: @s41nt.lautix
+gradient(2).posterize(30,0.6).invert(1)
+.add(shape(3, 0.3).color(0, 0, 1))
+.sub(osc(5,0.5,0.5))
+.modulateRepeatX(osc(10), 5.0, ({time}) => Math.sin(time) * 100)
+.modulate(noise(5,0.1))
+.repeat(2,4)
+.modulateKaleid(osc(5,0.3,0),50)
+.rotate(1,0.1)
+.out()

@@ -1,0 +1,15 @@
+// Andrew Aaron - Snowflakes
+shape()
+  .blend(gradient())
+  .rotate(() => time / 15.994)
+  .scale(1, 0.5, 0.4)
+  .scrollX(0, 0.1)
+  .diff(src(o0))
+  .scale(0.5)
+  .thresh(0.6, 0.75)
+  .kaleid(6)
+  .rotate(() => time / 8)
+  .color(0, 0.8, 1)
+  .saturate(4)
+  .scale(1., 0.5)
+  .out();

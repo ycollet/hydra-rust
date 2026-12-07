@@ -1,0 +1,6 @@
+a.show()
+s0.initVideo("https://hyper-death.neocities.org/snuffbaitflames.webm")
+src(s0).modulate(noise( () => a.fft[2] * 0.5), 0.05) .color(() => a.fft[0] * 1,0,1).saturate(() => a.fft[3] * 2)
+.out()
+
+

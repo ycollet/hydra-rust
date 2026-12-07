@@ -1,0 +1,2 @@
+s0.initCam()
+src(o0).saturate(1.5).modulateHue(src(o0),3).layer(src(s0).scale(1).invert().luma().invert()).out()

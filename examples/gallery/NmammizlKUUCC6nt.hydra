@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+voronoi(200,0.2)
+  	.modulateScale(osc(8).rotate(Math.sin(time)),.5)
+  	.thresh(.3)
+	.modulateRotate(osc(666),.2,8)
+    .out()
+
+

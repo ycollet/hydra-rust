@@ -1,0 +1,6 @@
+osc(50, 0.1, 1)
+  .modulateRotate(osc(3,({time}) => Math.sin(time/5000)))
+  .posterize(5)
+  .add(shape(100,0.1,1).invert(({time})=>Math.sin(time)*2).mult(voronoi(20,1,100)))
+  .out(o2)
+render(o2)

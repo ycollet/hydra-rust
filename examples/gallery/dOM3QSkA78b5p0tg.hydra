@@ -1,0 +1,7 @@
+(async() => {
+    
+ 
+ voronoi(18,.05)
+.mult( osc(3,.05,()=>Math.sin(1,2) ))
+.out()
+})().catch(err=>log(err.message,"log-error"))

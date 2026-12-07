@@ -1,0 +1,23 @@
+     setFunction({ 
+    name: 'mixen', type: 'src',
+      inputs:[
+    {
+       type: 'float',
+       name: 'freq',
+    default: 20.,
+   },
+   {
+       type: 'float',
+       name: 'mixxy',
+    default: 0.5,
+   }
+   ],
+       glsl:  
+    'vec3 colorA = sin((_st.x+time*vec3(0.100,-0.100,0.100))*freq);'+
+    'vec3 colorB =sin((_st.y+time*vec3(0.100, 0.100,-0.100))*freq);'+
+    'vec3 color = vec3(0.0);color = mix(colorA,colorB,mixxy);'+
+    'return vec4(color,1.);'})
+
+ mixen(200,1) 
+   .kaleid(1,1,1)
+   .out()

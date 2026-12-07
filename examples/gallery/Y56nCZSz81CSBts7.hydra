@@ -1,0 +1,39 @@
+speed = 0.3;
+
+s0.initImage(
+  "https://live.staticflickr.com/65535/49940618466_d0e96cd8dd_o_d.jpg"
+  // https://www.flickr.com/photos/marikoen/
+  // https://creativecommons.org/licenses/by-nd/2.0/
+);
+p1 = new P5();
+
+p1.draw = () => {
+  p1.clear();
+  p1.fill("white");
+  p1.textSize(64);
+  p1.textFont("serif");
+  p1.text(  `i went for a walk
+not much happened
+just
+the world
+around me`,
+ 800, 200);
+};
+
+p1.hide();
+
+s1.init({ src: p1.canvas });
+
+noise(4, 1)
+  .modulateKaleid(osc(10).rotate(() => time / 2))
+  .blend(src(s0).scale(0.5,1,()=>window.innerWidth/window.innerHeight), 0.3)
+  .add(
+    src(s1)
+      .scrollY(0.7)
+      .modulate(
+        shape(4, 0.7, 0.1).scrollY(
+          () => time / -10
+        )
+      )
+  )
+  .out();

@@ -1,0 +1,11 @@
+(async() => {
+    
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+shape (10,0.4,0).repeat(3.0, 3.0, 0.0, 0.0).rotate( ({time}) => time%360 )
+.kaleid(50)
+.pixelate(80,80)
+.rotate( ({time}) => time%360 )
+.color(1,0,0)
+.out(o0)
+})().catch(err=>log(err.message,"log-error"))

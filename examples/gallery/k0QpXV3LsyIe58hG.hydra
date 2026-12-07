@@ -1,0 +1,20 @@
+s0.initScreen()
+
+s1.initImage("https://upload.wikimedia.org/wikipedia/commons/1/19/Giant_tiger_land_snail_%28Achatina_achatina%29.jpg")
+
+s1.initImage("https://upload.wikimedia.org/wikipedia/commons/2/2e/Snail_256.jpg")
+
+
+src(s1)
+.sub(
+  shape(4,0.7,0.1)
+  .mult(src(s0)
+        .modulateScale(noise(0.1),0.2)
+        .scale(2).pixelate(50,20))
+  .sub(src(s1).scrollY(0.008))
+  .mult(src(s1).colorama(2).scrollX(0.02))
+  .layer(src(s0).scrollX(0,0.1).scrollY(0,0.05).colorama(2).modulateScale(noise(0.0001),0.1).pixelate(5000,2500).colorama(0.2).saturate(1.6)).scale(10))
+.add(shape(4, 0.5,0.2).modulateScale(osc(10),0.5).colorama(0.0002).saturate(0.002))
+  .out()
+
+speed = 1

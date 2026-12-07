@@ -1,0 +1,37 @@
+
+
+
+// Luxsie <3
+osc(39,0.05,1.4)
+.kaleid(3)
+.color(3.56)
+.rotate (0,0.1)
+.modulate(o0,()=>mouse.x * 0.0003)
+.scale(2.2)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .out()

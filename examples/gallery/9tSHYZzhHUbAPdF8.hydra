@@ -1,0 +1,13 @@
+
+
+
+
+osc(40,0,1)
+  .modulate(
+noise(() => Math.abs(Math.sin(time)) * 10 + 10 ,0.2).kaleid(3))
+.colorama(0.3)
+.rotate(0.1,0.1)
+  .out(o0)
+
+
+

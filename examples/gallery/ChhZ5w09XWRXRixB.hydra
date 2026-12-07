@@ -1,0 +1,1 @@
+gradient(1).colorama(.1).rotate(.1,.1).modulateScale(osc(5).shift().modulateScrollX(voronoi().modulateScrollY(shape(4,0,1).colorama(.5).modulatePixelate(noise(1).contrast(3)).invert()).thresh()).luma()).layer(src(o0).hue(.9).saturate(2).brightness(-.1).sub(shape(4,0,1).colorama(5).mask(osc(15).kaleid().rotate(Math.PI/4).r(3)).luma())).blend(o0,9/10).out()

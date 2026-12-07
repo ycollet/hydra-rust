@@ -1,0 +1,9 @@
+gradient(78).
+mask(voronoi(),0,6).
+invert([0,0]).
+color(1,0.5,3).
+rotate(7,0.5).
+kaleid(2).
+rotate(8,0.5).
+out(o0)
+//Mili Lascorts y Hebe Kim :)

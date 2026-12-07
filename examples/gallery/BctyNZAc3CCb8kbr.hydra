@@ -1,0 +1,15 @@
+osc(10).color(()=> a.fft[2]*0.5, 0.1, 0.8).rotate(0.21, 0.1).modulate(osc(2).rotate(0.3).add(o0, 0.1)).add(osc(120, 0.1, 1).color(osc(0.5), osc(1.8), 2)).out(o0);
+osc(40, 0.05, 0.025).color(1, 0.7, 0.245)
+  //.diff(o0)
+  .modulate(o1, 0.09).scale(1.04).rotate(0.1).mult(noise(2.3, 1).brightness(0.3)).modulateScale(o1, 0.1).contrast(2.4)
+  .add(voronoi([8,4,6,8,0.6,2,4].fast(0.125)).thresh(0.3)
+//.repeat(4).scale(2)
+)
+.modulate(o2)
+//  .diff(o0)
+  .out(o1);
+
+src(o0).out(o3)
+//
+render(o1);
+

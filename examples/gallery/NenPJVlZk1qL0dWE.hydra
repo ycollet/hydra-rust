@@ -1,0 +1,1 @@
+osc(15).repeat(8).kaleid(5).colorama(8).out()

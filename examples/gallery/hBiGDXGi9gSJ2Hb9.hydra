@@ -1,0 +1,1 @@
+osc().modulate(noise(5),()=>a.fft[0]).out(o0)

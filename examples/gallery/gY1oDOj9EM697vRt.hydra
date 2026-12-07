@@ -1,0 +1,24 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+a.show()
+a.setBins(8)
+a.setSmooth(0.8)
+
+bass = () => Math.max(0, a.fft[0] - 0.15)
+mid  = () => Math.max(0, a.fft[2] - 0.12)
+high = () => Math.max(0, a.fft[6] - 0.10)
+
+noise(10,()=> 0.2 + mid()*0.50,7)
+.rotate(1,() => 0.1* bass()*0.5)
+.mask(shape(20,()=>0.5+ mid()*0.5))
+.color([0.7, 0.7, 0.9], [0.9, 0.9, 1], [1, 1, 1])
+.modulateScale(o0,()=>2+high()*0.02, 1)
+.modulateScale(o0,()=>2+high()*0.08).brightness(()=>0.08+high()*1)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.out(o0)

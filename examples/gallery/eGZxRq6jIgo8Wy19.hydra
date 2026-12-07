@@ -1,0 +1,45 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// ===== SETUP: se corre una sola vez =====
+if (!window.audioReady) {
+  window.audioReady = true
+
+  // 1. Cargar la canción desde tu GitHub (link raw)
+  let song = new Audio("https://raw.githubusercontent.com/Saralunarm1/Hydra/main/My%20Song.mp3")
+  song.crossOrigin = "anonymous"   // permite analizar un archivo de otro sitio
+  song.loop = true                 // cuando termina, vuelve a empezar
+ 
+  // 2. Crear el analizador de audio
+  let ctx = new (window.AudioContext || window.webkitAudioContext)()
+  let source = ctx.createMediaElementSource(song) 
+  let analyser = ctx.createAnalyser()
+  analyser.fftSize = 256                 // divide el sonido en 128 zonas
+  analyser.smoothingTimeConstant = 0.7   // qué tan suave reacciona (0 nervioso, 0.95 lento)
+  source.connect(analyser)
+  source.connect(ctx.destination)        // para escucharla por los parlantes
+
+  // 3. Leer las frecuencias en cada cuadro
+  let data = new Uint8Array(analyser.frequencyBinCount)
+  update = () => { analyser.getByteFrequencyData(data) }
+
+  // 4. Barra espaciadora: play / pausa
+  window.addEventListener('keydown', (e) => {
+    if (e.code !== 'Space') return
+    if (e.target.closest && e.target.closest('.CodeMirror, .cm-editor')) return
+    e.preventDefault()
+    if (song.paused) { ctx.resume(); song.play() } else { song.pause() }
+  })
+
+  // 5. Variables de 0 a 1
+  bass   = () => (data[1] + data[2] + data[3] + data[4] + data[5]) / (255 * 5)
+  energy = () => { let s = 0; for (let i = 0; i < 60; i++) s += data[i]; return s / (255 * 60) }
+}
+
+// ===== PATCH: esto sí lo puedes editar y volver a correr =====
+osc(
+  () => bass() * 60 + 10,    // frecuencia: 10 franjas en silencio, hasta 70 con el bajo
+  0.1,                       // velocidad fija
+  () => energy() * 2         // color: blanco y negro en silencio, color pleno cuando suena fuerte
+)
+  .kaleid(4)                               // 4 espejos
+  .scale(() => 1 + bass() * 0.4)           // crece con cada golpe del bajo
+  .out()

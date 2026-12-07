@@ -1,0 +1,38 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initImage("https://i.ibb.co/t3MZWYW/ag3.jpg")
+src(s0)
+  .modulate(src(s0),0.79)
+  .modulate(src(s0), 0.82)
+  .modulate(src(s0), 0.9)
+  .modulate(src(s0), 0.86)
+  .modulate(src(s0),100)
+  .color([2.7,1.87])
+.kaleid(20)
+.kaleid(30)
+.kaleid(3)
+ .scale(({time})=>Math.sin(time*0.1)*0.09+1)
+              .modulate(noise(10.6,0.5).scale(50.5),10)
+  .out(o0)
+
+s0.initImage("https://i.ibb.co/t3MZWYW/ag3.jpg")
+src(s0)
+.modulate(noise(20,200))
+.modulate(o0)
+  .out(o1)
+
+
+s0.initImage("https://i.ibb.co/t3MZWYW/ag3.jpg")
+src(o1)
+.color([1,0,0,1,0],[0,1,0,1,0],[0,0,1,1,0])
+  .colorama([0.005,0.33,0.66,1.0].fast(100.125))
+  .out(o2)
+
+
+s0.initImage("https://i.ibb.co/t3MZWYW/ag3.jpg")
+src(s0)
+  .out(o3)
+
+render()

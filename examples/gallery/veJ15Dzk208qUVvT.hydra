@@ -1,0 +1,6 @@
+noise(6 , 8)
+.modulate(3)
+.brightness(3)
+.blend(8)
+.out(1)
+

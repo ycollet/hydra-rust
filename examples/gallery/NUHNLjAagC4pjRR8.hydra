@@ -1,0 +1,42 @@
+//abby @abby_ismo
+
+s0.initImage("https://media.giphy.com/media/3o7WTpNLRd6suoEwNy/giphy.gif");
+
+p1 = new P5(); 
+
+p1.draw = () => {
+	p1.clear()
+  
+    p1.textSize(60);
+  	p1.fill('black')
+    p1.textFont('baloo 2');
+    p1.text(`lo inconcluso como discurso coherente;de propósitos narrativos colectivos los objetos sustantivos encontrados a partir de la intervención autoral paternalista leo textos de Leonora Carrington como acercamientos políticos la producción simbólica como ente abierto una influencia externa de índole política tratamientos pictóricos fotoperiodismo de un surrealismo de un material y el lenguaje de las cosas con el internet de las cosas acrilicosos tradicionales que no quieren ser tradicionalistas plasticidad sobre material dentro de la disertación`, 200, 600);
+
+}
+
+p1.hide()
+
+let intensidad = {
+	abajo: 8.8,
+  	aldiome: 5,
+  	arriba: 10
+}
+
+src(s0)
+  .color(
+  	[4.5, 1, 0.5, 0.1],
+  	[1, 0.1, 0.1, 0.7],
+  	[1, 0.5, 3.7, 6.5]
+	)
+  .modulate(
+  	voronoi(1, 0.25, .19).pixelate(() => mouse.x * 0.00025, () => mouse.y * 0.000955, 1)
+  ,-0.15)
+
+	.layer(src(s1))
+  .layer(
+    src(s0).scale(.3).mask(shape(20,0.3,1e-6))
+    .scale(1.25, .55)
+  )
+  .out(o0)
+
+

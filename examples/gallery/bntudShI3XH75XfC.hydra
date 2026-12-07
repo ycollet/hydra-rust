@@ -1,0 +1,8 @@
+// test giacomo
+ 
+osc(10,0.2,1)
+  .modulateScale(osc(10,0,1).kaleid(80))
+  .repeat(1,2)
+  .modulate(o0,.5)
+  .modulateKaleid(shape(40,a.fft[3] * 10,1))
+  .out(o0)

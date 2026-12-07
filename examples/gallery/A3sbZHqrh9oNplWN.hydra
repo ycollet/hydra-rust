@@ -1,0 +1,7 @@
+
+osc(10, 4, 58)
+  .color(1,0.1,1120)
+  .rotate(28,10)
+  .kaleid(o0,()=>a.fft[8]*10)
+  .repeat(0)
+  .out(o0)

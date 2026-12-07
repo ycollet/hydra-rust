@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await import("https://emptyfla.sh/bitfolly/bundle-global.js")
+
+window.bitfolly = window.bitfolly || new Bitfolly(() => a.fft)
+bitfolly.update("(x/200*y/200*900)%1000")
+
+s0.init({
+	src: bitfolly.canvas
+})
+

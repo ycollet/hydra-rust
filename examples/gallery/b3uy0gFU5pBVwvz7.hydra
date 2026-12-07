@@ -1,0 +1,1 @@
+osc(1,1/8,300).diff(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth())).layer(gradient(1).sub(noise(10,1/2).mask(voronoi(5,1/2,5).luma(1/4)).thresh(1/4)).colorama(.1).shift()).hue(()=>Math.sin(time/10),()=>Math.cos(time/10),()=>Math.tan(time/10)).out()

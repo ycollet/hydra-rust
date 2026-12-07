@@ -1,0 +1,3 @@
+
+ osc().thresh().color(1,0,0).modulate(noise(1.5)).modulate(voronoi(1.5).thresh()).mask(shape(4,0.9)).modulate(o0).blend(o0).out()
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

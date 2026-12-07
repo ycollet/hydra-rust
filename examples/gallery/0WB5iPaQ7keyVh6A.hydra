@@ -1,0 +1,1 @@
+osc(9,1).color(-0.9,50,-2,100).hue(-0.5).kaleid(20).repeat(12).rotate(3,2).out()

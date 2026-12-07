@@ -1,0 +1,14 @@
+s0.initCam();
+
+src(s0)
+  .kaleid(3)
+  .scale(0.1)
+  .rotate(10,0.1)
+  .mask(shape(3))
+  .rotate(50,0.1)
+  .repeat(2,2)
+  .posterize()
+  .out()
+
+// Nicky System
+//insta: @nickysystem

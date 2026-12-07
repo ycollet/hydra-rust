@@ -1,0 +1,2 @@
+//@h7t2u1d
+osc(60,1/8,300).luma([0,1].reverse().ease('easeInOutCubic')).mult(shape(99,0,1)).modulateScale(osc(60,1/8,300).luma([0,1].reverse().ease('easeInOutCubic')).invert().thresh()).scale(1/2).modulate(osc(60,1/8,300).luma([0,1].reverse().ease('easeInOutCubic'))).modulateScale(shape(4,0,1).thresh().colorama()).mask(shape(4,5/16,5/16)).add(src(o0).scale([.7,1.4].smooth(1/2).fast(1/7)),1/2).out()

@@ -1,0 +1,57 @@
+// LoRa Training
+//Cam Mansanarez | @noir_mak
+
+a.setBins(5)
+a.setScale(7)
+a.setCutoff(3)
+a.setSmooth(0.7)
+//a.show()
+
+//base layer modulation
+speed = 0.25
+noise(() => 3 + a.fft[0], Math.random(time * 5))
+  .colorama([0.0124, 2].fast(0.2).smooth(0.7))
+  //.posterize(6, 3)
+  .modulate(o0, [0, 0.5].fast(0.3).smooth(1))
+  //.scale( [1, Math.sin(time)].smooth(1))
+  .modulateScrollX(osc(13), 0.05, 0.25)
+  //.rotate(0.5, [0, 0.1, 0.5, 0, 0.1, 0, 0.1].smooth(1))
+
+.out(o0)
+
+//layered sketch
+src(o0)
+  .brightness(0.1)
+  .saturate(2)
+  .modulateScale(osc([1, 2, 5].fast(2), 0.5), .01, 0.4)
+  .modulateRepeatX(osc(3), 1.0, ({time}) => Math.sin(time/10) * 6)
+  .mask(shape(4, 2, 1).scale([-.6, 0.2, 0.3].smooth(1).fast(1.5), 0.5).repeat(13).scrollX(0.2,[-.9,.9].fast(2)))
+  //.pixelate([8, 80], [8, 80])
+  //.pixelate(100, 100)
+  .pixelate(10, 10)
+
+.out(o1)
+
+//3d modulation layer
+s0.initVideo("https://files.catbox.moe/47av3m.mp4")  //marble figure
+s1.initVideo("https://files.catbox.moe/umzxob.mp4") //Grid
+
+src(o0) 
+  .layer(src(s0).rotate(Math.PI/2).luma(0)
+  .color(
+    () => 1,                                  // red constant
+    () => 0.5 + 0.5 * Math.sin(time * 1.2),   // green flickers
+    () => 0.5 + 0.5 * Math.sin(time * 2.4)    // blue flickers
+  ))
+  .contrast(1.4)
+  .brightness(0.3)
+  .modulate(src(s0).rotate(Math.PI/2).scale(1.2).luma(0),[0, 1].fast(2).smooth(0.4))
+  .layer(src(o1).mask(shape(4, [0.5, 2], 0)))
+  //.blend(src(s0).rotate(Math.PI/2).luma(0), [0, 1].fast(2).smooth(0.2))
+  .out(o2)
+
+
+render(o2)
+
+
+

@@ -1,0 +1,17 @@
+(async() => {
+    shape(2,0,0.5).modulate(osc(9,9,9))
+  .blend(o0).blend(o0).blend(o0).diff(o1).out()
+
+shape(2,0,0.5).modulate(osc(9)).color(0,5,8)
+  .mask(voronoi(99,0,10))
+  .scrollY(4,-9).scrollX(7,-5).out(o1)
+
+shape(2,0,0.5).modulate(osc(9))
+  .scrollY(1,1).scrollX(7,-5)
+  .mask(osc()).out(o2)
+
+shape(2,0,0.5).modulate(osc(9,9,9)).color(0,5,8).diff(o2)
+  .blend(o3).blend(o3).blend(o3).blend(o3).out(o3)
+
+render()
+})().catch(err=>log(err.message,"log-error"))

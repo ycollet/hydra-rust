@@ -1,0 +1,8 @@
+// mask is transparent
+// compare with mult
+osc()
+  .layer(osc(30,0.1,2).mask(shape(4)))
+  .out(o0)
+osc(10,1,1)
+  .rotate( ({time}) => time%360, ({time}) => Math.sin(time*0.1)*0.05 )
+  .out(o0)

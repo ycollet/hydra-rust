@@ -1,0 +1,17 @@
+//Made by max
+osc(5,2,2)
+.colorama(2)
+.add(gradient(1.8),()=>Math.tan(time*0.4))
+.color(0.8,0.1,0.7)
+.saturate(5)
+.add(noise(0.1,1),1)
+.modulate(noise(0.5,1,1),1)
+.rotate(2,1,1)
+.out(o0)
+
+src(o0)
+.modulate(o0,1.05)
+.out(o1)
+
+speed = 0.25
+render(o1)

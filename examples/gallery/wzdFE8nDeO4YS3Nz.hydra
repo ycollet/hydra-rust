@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Voronoi pattern with specific colors and background color in Hydra
+solid(() => [0.988, 0.980, 10]) // Background color #FCFAC9
+  .add(
+    voronoi(10, 1, -1)
+      .brightness(() => Math.random() * 0.1)
+      .color(
+        () => 0.090, 0.329, 0.322, // Color #105652
+        () => 0.988, 0.980, 0.788, // Color #FCFAC9
+        () => 0.835, 0.702, 0.443, // Color #D5B371
+        () => 0.329, 0.102, 0.180, // Color #541A2E
+        () => 0.600, 0.796, 0.212  // Color #99CB36
+      )
+      .modulatePixelate(noise(25, 0.5), 70)
+  )
+  .out(o0);

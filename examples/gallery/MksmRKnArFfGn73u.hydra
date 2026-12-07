@@ -1,0 +1,85 @@
+//Anxious Evolution
+//by RITCHSE
+//instagram.com/ritchse
+//instagram.com/ritchse_jp
+//github.com/ritchse/hydra-antlia
+
+/*
+	This sketch is an experiment on generative structures inside Hydra.
+    Using the obscure 'update' function we can make variables with values that evolve every frame with our own set of rules.
+    Just like the draw() function in Processing (or p5.js, etc).
+    However instead of using these values to create regular 'dumb agents' or 'random walkers' that move through the canvas with random directions drawing figures, I decided to use modulation (of rotation and scaling) as the generator of movement / displacement.
+    I also make use of the update function together with the time variable to make values change on very specific terms such as -every N seconds do this for M amount of seconds-.
+    The randomly evolving values used for displacement of the squares are also used (with some tweaking) to randomly scale and rotate a feedback'd background, causing a sort of robotic, adjusting camera like effect.
+    It is tempting to add a frameCount variable and add 'frameCount++' at the end of the update function, but it seems this can lead to problems in some precise scenarios. For example, trying to have a value that goes from 0 to 1 every N amount of frames. Hydra's system for having functions as arguments doesn't seem to be precise / in sync enough as of now for this to work regularly (it might skip a 1 every now and then). This is why I mostly rely on the 'time' variable.
+*/
+
+await loadScript('https://hydra-antlia-2-0.glitch.me/antlia-colors.js')
+
+//palette as an array: (from antlia-colors.js)
+palette = hexpalette("C2F501","21F501","00E4F5","DA00F5","F5007B")
+window.i = 0 //selects color
+// values for rotation and scaling. they'll evolve randomly
+window.sr = 0; window.sc = 0;
+window.feedbackRotation = 0;
+window.zoom = 0;
+pi = Math.PI
+fps = 60
+
+src(o0) // feedback, allows superposition
+	.rotate(()=>feedbackRotation)
+	.blend(
+  		src(o0)
+  			.scale(.99) // zooms out
+  			.mult(shape(4,.99)) // creates a frame avoiding repeats
+ 	,()=>zoomOn*.99) // slightly lower value blurs the zoom
+	.layer(
+  		shape(4,.015,.015).repeat(3) // 6 small squares
+  			.luma(.1) // mask out black areas
+  			// displace them with randomly controlled modulation:
+           	.modulateRotate(osc(pi*2),()=>sr)
+           	.modulateScale(osc(pi*2,.2).rotate(pi/2),()=>sc)
+  			// color them accordingly:
+           	.color(
+              ()=>palette[i][0], //r
+              ()=>palette[i][1], //g
+              ()=>palette[i][2]) //b
+   	)
+	.out()
+src(o1) // feedback, acts as background
+	.brightness(-.006) // feedback fades to black
+	.scale(()=>1+Math.sin(sc*20)/250) // random slight zoom (in or out)
+	.rotate(()=>Math.sin(sc*30)/250) // random slight rotation
+	.layer(src(o0) // layer o0's drawing
+           .mask(src(o0).thresh(.1)) // mask the darker areas
+   	)
+	.out(o1)
+render(o1)
+
+window.zoomOut = false // tells the sketch if it needs to zoom out
+window.pzoomOut = zoomOut
+window.zoomInterval = 14 //seconds
+update = (dt)=> {
+  // alternate sr's divisor between 10 and 15 every 10 seconds:
+  srDiv = time%20<10 ? 10 : 15
+  // randomly moving values:
+  sr += (Math.random()-.5)/srDiv
+  sc += (Math.random()-.5)/40
+  // feedback rotation:
+  // if fbck rotation has started, keep the same sign (direction),
+  	//if not, get a new random sign
+  feedbackRotationSign = feedbackRotation ?
+  				feedbackRotationSign : Math.sign(Math.random()-.5)
+  // rotate for 1 second every 8 seconds with a random direction
+  feedbackRotation = time%8<1 ? .002*feedbackRotationSign : 0
+  // zoom
+  pzoomOut = zoomOut // get the previous zoom value
+  zoomOut = time%zoomInterval<1 //zoom out for 1 second every 14 seconds
+  // go to next color when zooming ended
+  i += !zoomOut&&pzoomOut // did zooming stop? if true, adds 1
+  i %= 5 // don't surpass 5 (the length of the palette array)
+  zoomOn = zoomOut ? 1 : 0 // is zooming on?
+}
+
+
+

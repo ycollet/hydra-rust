@@ -1,0 +1,25 @@
+
+s0.initCam(0)
+
+// base de oscilador, usada para generar ruido digital
+osc(100, 0.02, 1.2)
+  .thresh(0.6)
+  .out(o0)
+
+// textura auxiliar para cortes (reemplaza el voronoi)
+
+
+// tu cámara mezclada con ruido, simulando glitch
+src(s0)
+  .diff(o1)                        // cortes digitales
+  .modulate(o0, 0.25)              // líneas horizontales
+  .blend(src(s0).color(1, 0, 0).scrollX(0.01), 0.2) // split rojo
+  .blend(src(s0).color(0, 1, 1).scrollX(-0.01), 0.2) // split cian
+  .scrollY(() => 0.01 * Math.sign(Math.sin(time * 6))) // saltos verticales
+  .scrollX(() => 0.015 * Math.sign(Math.sin(time * 9))) // saltos horizontales
+  .contrast(1.4)
+  .saturate(1.2)
+  .colorama(0.3)
+  .out(o2)
+
+render(o2)

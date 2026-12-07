@@ -1,0 +1,4 @@
+osc(10, 0.2, 1)
+  .kaleid(4)
+  .rotate( () => time * 0.10 )  
+  .out(o0)

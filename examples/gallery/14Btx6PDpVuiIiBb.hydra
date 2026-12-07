@@ -1,0 +1,11 @@
+//Isabella Moreira
+//Salvador Bahia
+//github/isamoreira
+
+shape(1,5)
+  .mult(osc(4,0.25,1))
+  .modulateRepeatY(osc(5), 10.0, ({time}) => Math.sin(time) * 10)
+  .scale(3,0.2,0.01)
+ .colorama()
+ .kaleid()
+ .out(o0)

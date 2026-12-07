@@ -1,0 +1,17 @@
+// Ángel Jara
+x= 0
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/1/18/D%C3%BCrer_Melancholia_I.jpg")
+
+voronoi(8,1)
+.modulate(o1)
+.scrollX(0.1,0.1)
+.modulateScale(o1)
+.scrollY(0.1,0.1)
+.modulate(osc())
+.out(o1)
+src(o0)
+.layer(s0)
+.modulateScale(o1,0.3)
+.color(()=>Math.sin(x+=0.01),()=>Math.sin(x+=0.0001),()=>Math.sin(x+=0.001))
+.colorama(0.5)
+  .out(o0)

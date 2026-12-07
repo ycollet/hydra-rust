@@ -1,0 +1,20 @@
+await loadScript('https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-src.js')
+await loadScript("https://unpkg.com/tone")
+
+s0.initImage('https://i.imgur.com/EfQCFni.jpeg')
+
+//sound from https://freesound.org/people/MasterEngine/sounds/418007/
+const player = new Tone.Player("https://cdn.freesound.org/previews/418/418007_6135091-lq.mp3").toDestination();
+// play as soon as the buffer is loaded
+player.autostart = true;
+player.loop = false;
+
+srcRel(s0)
+  .invert(1)
+  //.modulate(osc(10,0.05,0), 0.05)
+  .diff(osc(10,0.1,5).kaleid(20).color(1,1,1))
+  .add(src(o0).color(0.4,0,0.8).scrollY(-0.2).rotate(0.1,0.2).scale(0.8), 0.9)
+  .out(o0)
+
+//setResolution(900,600)
+

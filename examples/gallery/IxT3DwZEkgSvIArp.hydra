@@ -1,0 +1,10 @@
+
+/////////// HOLA MUNDX @TERCER.MUNDISTX///////////
+/////////////// l6*NXV20XX///////////////'
+/////////////// l6*NXV20XX///////////////
+/////////////// l6*NXV20XX///////////////
+
+speed = 0.33
+noise(1,1,1).kaleid().colorama(1,2)
+.add(shape(66).colorama(1,1,1).add(voronoi(1,1).color(1,1,1))).
+out(o0)

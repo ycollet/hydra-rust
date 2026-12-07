@@ -1,0 +1,46 @@
+//Ángel Jara
+p = new P5()
+p.hide()
+
+s0.init({src:p.canvas})
+
+
+class MuestraCuadrados {
+  constructor(){
+  this.posX =p.random(p.width);
+  this.posY = p.random(p.height);
+  this.tamanoX = p.random(3,20);
+  this.tamanoY = p.random(2,p.height);
+     this.posaX =p.random(p.width);
+  this.posaY = p.random(p.height);
+  this.tamanoaX = p.random(3,p.width);
+  this.tamanoaY = p.random(2,20);
+  }
+  muestra=()=>{
+
+p.rect(this.posX,this.posY, this.tamanoX, this.tamanoY );
+    p.rect(this.posaX,this.posaY, this.tamanoaX, this.tamanoaY );
+
+  }
+}
+p.noStroke()
+
+let OtroCuad = [];
+for(let i = 0; i<30; i++){
+OtroCuad [i]= new MuestraCuadrados();
+  }
+p.draw= () =>{
+    p.background(255,0,255);
+p.fill(255);
+
+  for(let i = 0; i<30; i++){
+OtroCuad[i].muestra();
+  }
+
+}
+p.hide()
+src(s0)
+.modulate(osc(),[0.001,0.1,0.5,1,0.7].smooth())
+.out()
+
+//hush()

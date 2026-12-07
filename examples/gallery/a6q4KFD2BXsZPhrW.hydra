@@ -1,0 +1,6 @@
+bpm =120
+
+src(o0) .modulate(noise(2,()=>Math.sin(time)*.001),.005)
+.blend(shape(6),.2)
+
+.out(o0)

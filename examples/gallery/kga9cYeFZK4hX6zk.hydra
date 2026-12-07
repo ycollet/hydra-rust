@@ -1,0 +1,33 @@
+   osc(({time})=> 5.0+2*Math.sin(time*.003), 0.2)
+    .modulateRepeat(o1)
+    .modulateScale(osc(2,.4))
+    .out(o0)
+
+    osc(({time})=> 4.0+3*Math.sin(time*.005), 0.2)
+    .modulateRepeat(o0)
+    .rotate(({time})=> time*0.1)
+    .blend(o1,.25)
+    .out(o1)
+
+    osc(1,.05,({time})=> 2*Math.sin(time*.01))
+    .kaleid(6)
+    .diff(o1)
+    .diff(
+        shape(4,.9)
+    )
+    .mask(
+    src(o0)
+    .thresh())
+    .out(o2)
+
+    src(o3)
+    .colorama(.005)
+    //.scale(({time})=> .99 + .02*Math.abs(Math.sin(time*.01)))
+    .modulateScale(noise(1,.08))
+    .scrollX(.11)
+    .blend(o3)
+    .layer(o2)
+    .out(o3)
+
+    render(o3)
+    speed=.5

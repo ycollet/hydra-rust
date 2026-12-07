@@ -1,0 +1,35 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// 3.3
+// by ΔNDR0M3DΔ
+// https://www.instagram.com/androm3_da/
+
+// — Global variables —
+var speed  = 0.3
+var scale  = 1.5
+var bright = 0.8
+
+// — Encapsulation: each layer lives in its own function —
+function baseLayer() {
+  return osc(20, speed, 1.5)
+    .color(0.2, 0.6, bright)
+    .rotate(0.5, 0.1)
+    .scale(scale)
+}
+
+function colorLayer() {
+  return noise(3, speed)
+    .color(0.9, 0.3, 0.5)
+    .contrast(1.4)
+}
+
+// — src + blend —
+baseLayer()
+  .blend(colorLayer())
+  .blend(
+    src(o0).scale(0.98),
+    0.6
+  )
+  .modulateScale(src(o0), 0.02)
+  .out(o0)
+
+render(o0)

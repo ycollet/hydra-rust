@@ -1,0 +1,5 @@
+//Duplication
+//@HirotoshiUchida 
+solid().diff(o1).diff(o2).diff(src(o0).invert([0,1].smooth().fast(1/20)),[-1,1].smooth().fast(1/10)).out()
+shape([3,7].smooth()).blend(src(o1).scale(.9)).blend(src(o1).scale(.9)).repeat([1,4].smooth(),[1,4].smooth()).out(o1)
+shape([3,7].smooth()).blend(src(o2).scale([0,1].smooth())).out(o2)

@@ -1,0 +1,17 @@
+
+
+s0.initImage('https://live.staticflickr.com/6134/5990506186_54089956f2_b.jpg')
+A = window.innerHeight/window.innerWidth
+
+src(s0)
+
+.layer(src(s0).modulate(noise(400).scale(1,A,1),.01)
+      .mult(osc(2,.25,20).color(2,1.1,0)).luma(.2,.75)
+      )
+
+.modulateScrollY(src(o0),.05)
+
+.modulate(shape(300,1).scale(1,A,1)
+         )
+
+.out()

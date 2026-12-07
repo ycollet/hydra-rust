@@ -1,0 +1,17 @@
+// symple kaleidocam ++ devonwho
+
+s0.initCam();
+osc(433)
+  .kaleid(2)
+  .diff(src(s0))
+  .modulateKaleid(osc(1, 0.5, 0))
+  .out(o1);
+
+src(o1)
+  .repeat(4, 4)
+  .modulateRotate(
+    osc(1, 0.5, 0).kaleid(50).scale(0.5),
+    1,
+    0
+  )
+  .out();

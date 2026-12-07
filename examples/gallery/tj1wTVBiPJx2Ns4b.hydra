@@ -1,0 +1,14 @@
+s0.initCam();
+//voronoi();
+src(s0)
+	.invert()
+	.shift(0.16, 1.525, 0.3)
+	.modulateRepeatX(voronoi(10), 1.0, ({
+		time
+	}) => Math.sin(time) * 0.592)
+	.scale(1.344, 0.702, 0.5)
+// .thresh(0.3, 0.27)
+// .saturate(() => Math.sin(time) * 15)
+// .mask(noise(1), 3, 0.5).kaleid(1.2)
+// .rotate(() => time % 720)
+	.out(o0);

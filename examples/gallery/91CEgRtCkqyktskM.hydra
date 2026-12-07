@@ -1,0 +1,14 @@
+// 작품 2. 파도가 기억하는 시간
+// Wikimedia Commons 퍼블릭 도메인 이미지
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/The_Great_Wave_off_Kanagawa.jpg/1280px-The_Great_Wave_off_Kanagawa.jpg");
+src(s0)
+	.scale(1.08)
+	.modulate(noise(2.2, 0.8), 0.045)
+	.scrollX(() => Math.sin(time * 0.18) * 0.009)
+	.blend(src(o0)
+		.scale(1.006)
+		.brightness(-0.017), 0.16)
+	.saturate(0.82)
+	.contrast(1.08)
+	.out(o0);
+render(o0);

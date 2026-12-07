@@ -1,0 +1,5 @@
+//mpgp
+gradient([5,5,10])
+  .mult(osc(2,-2,5).color(2,4,7).kaleid(2))
+  .colorama([5,2,3].fast(4))
+  .out()

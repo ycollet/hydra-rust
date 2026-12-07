@@ -1,0 +1,15 @@
+
+render(o0)
+
+s0.initCam()
+
+fps = 5
+
+src(o0)
+  .blend(s0, [0.1, 0.04])
+  .modulate(o0, 0.001)
+  //.saturate(1.01)
+  .contrast(1.01)
+  .colorama(1.01)
+  .scale([1.01, 1.81])
+  .out()

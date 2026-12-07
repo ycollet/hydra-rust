@@ -1,0 +1,12 @@
+
+
+//@musenartistx
+//trinkets-fem
+
+
+voronoi(()=>a.fft[0]*30).kaleid(5,5)
+.modulateRepeat(shape(4,0,3),50,50,5,8)
+.rotate(5)
+.add(
+  osc(30,0.1,1.5).kaleid(()=>a.fft[1]*10).mask(shape(55,1,80))
+  ).out(o0)

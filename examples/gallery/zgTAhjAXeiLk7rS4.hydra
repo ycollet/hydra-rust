@@ -1,0 +1,19 @@
+osc(5, 0.03, 0.8)
+  .kaleid(4)
+  .saturate(0)
+  .contrast(1.5)
+  .out(o0)
+
+src(o0)
+  .scale(0.8)
+  .blend(src(o0).scale(1.05), 0.7)
+  .saturate(0)
+  .out(o1)
+
+src(o1)
+  .scale(0.98)
+  .rotate(0.01)
+  .blend(src(o1).scale(1.08), 0.6)
+  .out(o2)
+
+render(o2)

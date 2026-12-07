@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Monochrome Memoar
+// by PAULA GONZALES GOZME
+
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+voronoi(50,1).add(solid(40,6)) 
+  .out()

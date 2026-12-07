@@ -1,0 +1,6 @@
+
+ 
+ voronoi(10, 0.3, 0.8) 
+  .thresh(0.4)        
+  .invert()           
+  .out()

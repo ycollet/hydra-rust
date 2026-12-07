@@ -1,0 +1,21 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+fps=30
+elapsedTime = 0
+flashInterval = 1000
+shouldFlash = 0
+
+solid()
+	.add(osc(), () => shouldFlash)
+	.add(shape(4).color(1,0,0))
+	.out()
+
+update = (dt) => {
+  elapsedTime += dt
+  shouldFlash = 0
+  if(elapsedTime >= flashInterval) {
+    console.log("flash")
+    shouldFlash = 1
+    elapsedTime = 0
+  }
+}

@@ -1,0 +1,10 @@
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43179655/original_773117561161420a06f20641ea389b25.png?1769903687?bc=0');
+src(s0)
+	.modulate(noise(0.034, 0.01), 0.03)
+	.blend(src(s0), 0.5)
+	.contrast(1.2)
+	.saturate(0)
+	.out(o0);
+// Usamos ruido simple en lugar de voronoi (mucho más rápido)
+// Intensidad de la refracción
+// Mezcla con la original para recuperar nitidez

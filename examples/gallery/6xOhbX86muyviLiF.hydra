@@ -1,0 +1,7 @@
+setResolution(160, 120)
+s0.initVideo("https://www.starlifter.fm/vj/vidz/ThanksJenine.mp4")
+
+src(s0)
+	.contrast(8)
+	.rotate(10, 0.1)
+	.out()

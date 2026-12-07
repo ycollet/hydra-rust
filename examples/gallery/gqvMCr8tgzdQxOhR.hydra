@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Glitch River
+//Flor de Fuego
+//https://flordefuego.github.io/
+s0.initCam()
+src(s0)
+.modulateScale(osc(10, 0),-0.03)
+ .modulate(o0,0.2)
+.scrollY(-2)
+.repeat(3, 3, 0, 0)
+.out()
+
+
+speed = 0.1
+
+
+
+

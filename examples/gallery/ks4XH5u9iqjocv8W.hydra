@@ -1,0 +1,2 @@
+
+noise(5+5*Math.sin(time*0.2)).colorama(()=>time*0.001).kaleid(8).rotate(()=>time*0.05).out(o0)

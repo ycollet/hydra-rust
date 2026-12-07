@@ -1,0 +1,1 @@
+"https://coolors.co/fcefef-7fd8be-a1fcdf-fcd29f-fcab64".split("/")[3].split("-").reduce((a,v,i)=>a.layer(solid(...([0,2,4].map(r=>parseInt(`0x${v.substring(r,r+2)}`)/255))).mask(shape(4,0.2,1e-6).scrollX((1-i)*0.2))),solid()).scale(1,1.1,1000).modulate(noise(9999,0),0.05).modulate(osc(5).modulate(noise(3)).add(gradient(),-1),1).out()

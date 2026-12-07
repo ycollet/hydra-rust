@@ -1,0 +1,70 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//zoen_caleega
+speed=0.2
+voronoi(100,0.1,5).brightness(()=>Math.random()*0.25)
+  //.modulatePixelate(noise(5,0.5),55)
+//.thresh(0.5,0.04)
+//.color(5,150,5,1)
+.modulateScrollX(osc(10),0.5,0)
+  .out(o0)
+
+
+noise()
+.color(() => a.fft[2]*5,0.1)
+.modulate(noise(() => a.fft[0]*40))
+.scale(()=> a.fft[2]*100)
+  
+.layer(
+  src(o0)
+  .mask(osc(10).modulateRotate(osc(),5,0))
+  .scale(() => a.fft[0]*10)
+  .luma(1,0.3)
+)
+.blend(o0)
+.out(o0)
+
+
+
+
+osc()
+.modulate(noise(() => a.fft[1]+5))
+
+.color(2,1,0)
+.saturate(0.5)
+
+.diff(osc(2) 
+     .repeat([1,50].ease('easeInOutCubic')) 
+      
+     //.brightness([0,50].ease('easeInOutQuint')) 
+      .color(0,0,2)
+     )
+
+  .modulateScale(
+//bolas tranparentes
+  shape(200,0.1,0)
+ .contrast(1)
+   .color(4,1)
+ .scale([0.5,7].ease('easeInOutCubic'))
+ //.repeat([1,5].ease('easeInOutCubic'))
+  .scrollX().rotate( ()=>time/01 )
+  .scrollX().rotate( ()=>time/0.9 )
+  , ()=>(Math.sin(time/5)*.2)+.5 )
+//fin de bolas tranparentes
+
+
+.out(o1)
+
+src(o0)
+.modulate(o1)
+.layer(
+  src(o1)
+  .mask(o1)
+  .saturate(3)
+)
+.modulateRotate(o1)
+.rotate(({time}) => time%360*0.1)
+.out(o2)
+
+render(o2)
+
+

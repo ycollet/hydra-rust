@@ -1,0 +1,81 @@
+
+//by @cy2 :cyWaves0FCS
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/all.js")
+
+setFunction({
+    name: 'iSpiral',
+    type: 'src',
+    inputs: [
+            {type: 'float', name: 'freq', default: 1.0,},
+        {
+        type: 'float', name: 'a', default: 3.0,
+        },
+        { type: 'float', name: 'b', default: 1.0,},
+        
+    
+    ],
+    glsl:
+    `   
+        _st = _st*2.0 - 1.0;
+        float x = _st.x;
+        float y = _st.y;
+        float r = length(_st);
+        float theta = atan(y/x);
+        float u = r -a*exp(theta*(1.0/tan(b)));
+        u = fract(u-freq*time);
+        return vec4(u, u, u, 1.0);`
+    })
+setFunction({
+    name: 'iBicorn',
+    type: 'src',
+    inputs: [
+          {
+          type: 'float',
+          name: 'freq',
+          default: 1.0,
+        },
+        {
+        type: 'float',
+        name: 'a_exp',
+        default: 1.0,
+        },
+        {
+        type: 'float',
+        name: 'a',
+        default: 1.0,
+        },
+        
+    ],
+    glsl:
+    `   
+        _st = _st*4.0 - 2.0;
+        float x = _st.x;
+        float y = _st.y;
+        float u = y*y*(a*a - x*x) - pow(x*x + sin(freq*time-y)*a*y - a, 3.0*a_exp);
+        return vec4(u, u, u, 1.0);`
+})
+iSpiral(1,4.5,1.5).color(1,-0.6,0.9).hsvshift(()=>time*0.2).mult(iSpiral(1,4.5,1.5).color(-1,-1).hsvshift(0.5)).diff(iSpiral(1,4.5,1.5).color(1,1,0).rotate(0.0,0.2)).repeat(9,9).kaleid(9).modulateScale(iSpiral(0.4,20,1.5),0.7).modulate(iBicorn(),0.01).hsvshift(()=>time*0.3).modulateRotate(rusin(1),0.5).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

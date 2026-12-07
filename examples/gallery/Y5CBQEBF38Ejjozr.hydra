@@ -1,0 +1,7 @@
+// test sound giacomo
+
+osc(13,0,1)
+  .modulate(osc(21,a.fft[2] * 2,0))
+  .modulateScale(osc(a.fft[2]*30))
+  .modulateKaleid(osc(a.fft[2]*55),0.1,1)
+  .out()

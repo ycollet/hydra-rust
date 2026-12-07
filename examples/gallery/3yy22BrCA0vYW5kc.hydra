@@ -1,0 +1,3 @@
+s0.initCam();
+src(s0).modulate(o0, 0.4).saturate(3.872).out();
+render(o0);

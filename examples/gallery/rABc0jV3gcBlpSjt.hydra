@@ -1,0 +1,12 @@
+
+pb.setName("Leon_ist_beste")
+
+noise(100)
+.modulate(noise(10).modulate(osc(1000)))
+.scale(4)
+.color(0,({time})=> Math.sin(time*2)*0.2+0.3,1)
+.colorama(2)
+.modulateRotate(osc(4),1,0,5)
+.contrast(2)
+.brightness(-0.1)
+.out()

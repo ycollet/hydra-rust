@@ -1,0 +1,36 @@
+
+ 
+shape(4,()=>a.fft[1]*1.5,0)
+.scale(1,-1)
+.diff(o0).modulateScale(osc(3,-0.3))
+.thresh(0.3)
+.scrollX(() => -a.fft[0]*0.01)
+.modulate(o0, () =>a.fft[0]*0.01)
+.scale(1.01)
+.layer(src(o0)
+.mask(shape(4,2,0)
+.scale(0.5,0.7)
+.scrollX(0.25))
+.scrollX(0.001))
+.modulate(o0,0.001)
+.hue(()=>a.fft[0]*0.9)
+.scale([0.99,0.5].ease(()=>a.fft[3]*2+0.25))
+.luma(0.4)
+.blend(o0,0.3)
+.add(osc(2,0.3),0.2)
+.add(o1,1)
+.out(o0)
+
+
+a.show();
+
+a.setSmooth(0.6);
+
+osc(30,0.1,1).saturate(2.5)
+.modulate(noise(3))
+.mult(shape(4,0.9,0.8).scale(0.8,0.8))
+.modulate(o1,()=>Math.sin(1*time)*3)
+.out(o1)
+
+
+render(o0)

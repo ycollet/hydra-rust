@@ -1,0 +1,37 @@
+s1.initCam(1)
+
+src(s1).
+hue(({time})=>Math.abs(Math.sin(time*.3))).
+luma(.45).
+saturate(2).
+out(o0)
+
+src(o1).
+modulateScale(src(o2),.01).
+layer(	
+	src(o0)
+).
+//blend(o1,-1).
+//blend(o1).
+modulate(src(o2).
+     invert().
+     scale(1.01),
+    ({time}) => Math.sin(.02*time) * .001).
+hue(.01).
+modulate(
+	noise(2,.4).
+  	thresh(),
+  	-.001
+).
+
+out(o1)
+
+
+noise(2,.1).
+diff(osc(1,.4,2)).
+mult(
+  osc(1,1)
+).
+out(o2)
+
+render(o1)

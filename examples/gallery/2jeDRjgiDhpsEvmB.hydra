@@ -1,0 +1,11 @@
+
+ //Wiphala Psicodelica - NICO ESPOLSIN
+ 
+osc(6, 0.5, ()=> (a.fft[0]*4))
+  .kaleid(10)
+  .pixelate(10,10)
+  .color(1.14, 0.6,0.8)
+  .rotate(0.92, 0.3)
+  .modulateRotate(voronoi(10,1.2,0.7).kaleid(10), () => 0.1 + mouse.x * 0.002)
+  .modulateRotate(osc(4, 0.3), () => 0.1 + mouse.y * 0.002)
+ .out(o0)

@@ -1,0 +1,14 @@
+//a.show()
+a.setBins(9)
+a.setScale(0.99)
+ 
+voronoi(9,6.3,0.2).shift(0.5)
+.repeat(2)
+.modulatePixelate(voronoi(4,0.2),32,2)
+.scale(()=>1+(Math.sin(time*1.5)*0.05))
+.diff(voronoi(3).shift(50.6))
+.diff(osc(2,0.15,1.1).rotate())
+.brightness(0.1).contrast(1).saturate(1.2)
+  .color(()=>a.fft[1]*2,()=>a.fft[2]*2,()=>a.fft[1])
+	.out()
+speed = 1.4

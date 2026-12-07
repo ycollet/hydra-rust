@@ -1,0 +1,56 @@
+// 🎧 AUDIO SETUP — minimal, focused on bass
+a.setBins(4)       // only 2 bins: 0 = bass, 1 = mids
+a.setCutoff(3)     // filters out background noise
+a.setScale(3)      // boosts FFT values
+
+// 🎞️ VIDEO TEXT SOURCE (o0)
+
+if (!window._hydraVideoInit) {
+  window._hydraVideoInit = true
+  let vid = document.createElement("video")
+  vid.src = "https://files.catbox.moe/n46tok.mp4"
+  vid.autoplay = true
+  vid.loop = true
+  vid.muted = true
+  vid.crossOrigin = "anonymous"
+  s1.initVideo(vid)
+}
+
+src(s1)
+  .scale(1.1)
+  .saturate(0)
+  .contrast(1.2)
+  .out(o0)
+
+// 🔊 BASS-PULSED OSCILLATOR (o1)
+osc(10, 0.9, 300)
+.color(0.9, 0.7, 0.8)
+.diff(
+  osc(45, 0.3, 100)
+  .color(0.9, 0.9, 0.9)
+  .rotate(0.18)
+  .pixelate(12)
+  .kaleid()
+)
+.scrollX(() => a.fft[3]*0.1)
+.colorama()
+.luma()
+.repeatX(4)
+.repeatY(4)
+.modulate(
+  osc(1, -0.9, 300)
+)
+.scale(() => a.fft[0]* 5)
+.out(o1)
+
+
+// 🌀 FINAL COMPOSITE (o2)
+src(o0)
+  .invert(1)
+  .add(src(o1), 0.75)
+  .contrast(1.2)
+  .saturate(1.1)
+  .out(o2)
+
+render(o2)
+a.hide()

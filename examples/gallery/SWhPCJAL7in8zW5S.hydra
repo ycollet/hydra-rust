@@ -1,0 +1,15 @@
+osc(100, 3.3, 1)
+  .modulate(noise(6, 0.75).modulate(osc(13, 0.9)))
+  .mult(voronoi(100, 2, 9))
+  .kaleid(4)
+  .add(
+    src(o1).hue(({ time }) => Math.sin(time / 12))
+  )
+  .modulate(o1)
+  .out();
+
+voronoi(4, 0.4, 2.2)
+  .modulate(noise(18, 0.1))
+  .color(0.4, 0.3, 0.6)
+  .rotate(1, 0.02)
+  .out(o1);

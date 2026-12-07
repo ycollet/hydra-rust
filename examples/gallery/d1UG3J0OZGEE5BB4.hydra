@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// disintegration
+// by Ritchse
+// instagram.com/ritchse
+ 
+noise (5.2, 2.6)
+.add(gradient([1,2,4]))
+.blend (osc(3,4,5), 0.8)
+.repeat(3.0, 3.0, 0.0, 0.0)
+.modulateScale(osc(4,-0.5,0).kaleid(70).scale(0.5),15,0)
+.sub(osc(300))
+.out()

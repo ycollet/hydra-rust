@@ -1,0 +1,10 @@
+(async() => {
+    // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(6.064, 0.3, 1.72)
+noise(6.276, 0.4)
+	.thresh(0.02, 0.087)
+	.diff(osc(9.212, 0.008, 1))
+	.diff(gradient(1.623))
+	.out()
+
+})().catch(err=>log(err.message,"log-error"))

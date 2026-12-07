@@ -1,0 +1,27 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+osc(20, 0.03, 2.492)
+	.kaleid()
+	.mult(osc(6.823, 0.001, 0.315)
+		.rotate(0.847))
+	.blend(o0, 1.878)
+	.modulateScale(osc(10.739, 0.957), -0.033)
+	.scale(0.568, () => 0.466 + 0.16 * Math.sin(0.091 * time))
+	.out(o0);
+noise(27.394)
+	.colorama(0.482)
+	.posterize(0.502)
+	.kaleid(21.2)
+	.mask(shape(0.389, 0.016)
+		.modulateScale(noise(1384.956, 1.359)))
+	.mask(shape(503.76, 0.438, 0.502))
+	.modulateScale(osc(6.083, 0.098, 0.029)
+		.kaleid(11.636))
+	.mult(osc(9.083, 0.013, 0.384)
+		.kaleid(11.515), 0.247)
+	.scale(1.77, 0.682, 0.235)
+	.modulate(noise(0.638))
+	.saturate(6.16)
+	.posterize(2.289, 0.534)
+	.scale(3.025)
+	.out;

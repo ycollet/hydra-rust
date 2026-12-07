@@ -1,0 +1,22 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Rodrigo Velasco
+// https://yecto.github.io/
+a.setBins(5) // amount of bins (bands) to separate the audio spectrum
+
+noise(2)
+	.modulate(o0,()=>a.fft[1]*.5) // listening to the 2nd band
+	.out()
+
+a.setSmooth(.8) // audio reactivity smoothness from 0 to 1, uses linear interpolation
+a.setScale(8)    // loudness upper limit (maps to 0)
+a.setCutoff(0.1)   // loudness from which to start listening to (maps to 0)
+
+a.show() // show what hydra's listening to
+// a.hide()
+
+render(o0)
+osc(18, 0.1, 0).color(2, 0.1, 2)
+.mult(osc(20, 0.01, 0)).repeat(2, 20).rotate(0.5).modulate(o1)
+.scale(1, () =>  (a.fft[0]*0.9 + 2)).diff(o1).out(o0)
+osc(20, 0.2, 0).color(2, 0.7, 0.1).mult(osc(40)).modulateRotate(o0, 0.2)
+.rotate(0.2).out(o1)

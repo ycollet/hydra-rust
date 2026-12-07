@@ -1,0 +1,2 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+shape(2).mult(osc(15,1/16).thresh().pixelate()).modulateScrollY(gradient().r([0,1].smooth()).g([0,2].reverse().smooth().fast(1/4)).b([0,3].smooth().fast(1/9)).a([0,4].reverse().smooth().fast(1/16))).scale(1/5).modulateScale(osc(5,1/4)).scale(1/2).blend(src(o0).rotate(1/10).scale(9/10)).out()

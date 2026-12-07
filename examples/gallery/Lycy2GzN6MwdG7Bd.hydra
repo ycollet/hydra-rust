@@ -1,0 +1,11 @@
+
+// movement @l4n.lan
+
+
+osc(1,2,2).diff(osc(10,3,0).rotate(0.3,() => Math.sin(time *0.001) ))
+  .mask(shape([4,8,16].smooth().fast() ).scrollY(0.1,0.1).scrollX(() => Math.sin(time/ 10) - 0.5) )
+  .layer(src(o0))
+  .layer(osc(1,2,2).diff(osc(10,3,0).rotate(0.3,() => Math.sin(time *0.001) ))
+  .mask(shape([4,8,16].smooth().fast() ).scrollY(0.1,0.1).scrollX(() => Math.sin(time/ 10) - 0.5) ))
+  .modulateScale(noise(),0.01)
+  .out()

@@ -1,0 +1,14 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+solid(0)
+	.layer(osc(0.779, 0.3, [1, 2.964].smooth())
+		.mask(shape(999, 0.5, 0.4))
+		.scale([1, 1.1, 1.1, 1.1, 1].smooth(), innerHeight / innerWidth)
+		.modulate(o0, 0.1)
+		.add(o0, 0.4))
+	.layer(osc(1.193, -0.5, [1, 2].smooth())
+		.modulate(noise(), 2)
+		.mask(shape(283.504, 0.5, 0.1))
+		.scale([0.557, 1.662, 1.1, 1].smooth(), innerHeight / innerWidth)
+		.modulate(o0, 0.1)
+		.add(o0, 0.4))
+	.out();

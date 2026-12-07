@@ -1,0 +1,17 @@
+
+ setFunction({
+name: 'polar', type: 'src',
+inputs:[
+{type: 'float',name: 'circ',default: 2.25},
+{type: 'float',name: 'lijnen',default: 4,}],
+glsl:`
+  vec2 st = _st;
+  float d = length(st);
+  float angle = atan(st.y, st.x);
+  vec2 polar = vec2(circ/ d+time * 0.25, angle / 2.);
+  vec2 grid = fract(polar *lijnen);
+  d = length(grid);
+  vec3 col = d <= 0.8 ? vec3(0.0,0.,1.0): vec3(1.0,0.0,0.0);
+  col = col * 0.2 + col * 4.0 * sin(20.0 * abs(d) -2.0 * time);
+  return vec4(col,1.0);`})
+  polar(0.1,2).kaleid(8).out(o0);

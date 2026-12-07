@@ -1,0 +1,1 @@
+osc(10,0.1,0.9).modulateKaleid(noise(80, 0.1),10).color(0.1,1, 1).rotate(0,0.05).out(o0)

@@ -1,0 +1,13 @@
+
+s0.initCam()
+
+osc( () => Math.sin(time/-5000) * 200 )
+  .contrast(5)
+  .kaleid(6)
+  //.luma(1,0.2)
+  //.thresh(0.5,0.04)
+  .color(1,0.3,0)
+  .modulateScrollY(osc(2.5),2.5,0.2)
+  //.add(src(s0))
+  .layer(voronoi(50,5,20).color(25,2,1).rotate(15).luma())
+  .out(o0)

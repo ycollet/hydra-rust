@@ -1,0 +1,28 @@
+//Mire of Regression
+//@VAK.ancy 
+//7.28.25
+
+speed = .3
+
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+shape(7, 1.9, 0)
+	.mult(osc(120, .2,.8)
+          .colorama()
+		.kaleid(7))
+	.sub(shape(7, [.05, .9].smooth()
+			.fast())
+		.rotate(.2)
+		.mult(osc(120, -.4,1.2)
+			.kaleid(7))
+        .pixelate([5,250].smooth().fast(.6),[5,250].smooth().fast(.6)))
+.modulateRotate(osc(12).kaleid(7).rotate(0,.25))
+
+	 
+  .out(o0)
+
+osc(.1,30,10).kaleid(25).mult(o0)
+.out(o1)
+
+src(o1).modulateRotate(o0)
+.out(o2)
+render(o2)

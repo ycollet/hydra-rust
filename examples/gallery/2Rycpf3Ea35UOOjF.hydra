@@ -1,0 +1,4 @@
+shape(100).scale(2.5).out(o0)
+noise(3,0.1).color(60,1,10).out(o1)
+render() 
+src(o0).modulate(o1).out(o2)

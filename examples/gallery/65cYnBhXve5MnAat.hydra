@@ -1,0 +1,6 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+voronoi(2,0.3,0.2).color(1.14, 0.9,.90).rotate(3,2,4)
+.modulateRotate(osc(2, 3)).mult(osc(1,2,3).thresh(0.7, 0.6), () => 0.1 + mouse.x * 0.002)
+.out()

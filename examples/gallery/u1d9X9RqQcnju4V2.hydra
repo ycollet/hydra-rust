@@ -1,0 +1,36 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHBocjNlMWxmbWJndnR0ZXFyaTBqbzY1YjYybnZmNnB3a3poYjJlaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/kjQ1n7L3arRaDmpz8T/giphy.mp4")
+src(s0)
+ // .hue(()=>time*10)
+//.saturate(0)
+//.invert([1,0].fast(200))
+//.invert(({time}) => Math.sin(time) * 500)
+  .out(o0)
+
+a.setCutoff(9)
+a.setScale(2)
+
+src(o0)
+ // .blend(shape(4).color(0,0,0),({time}) => Math.sin(time) *100)
+// .mult(shape(4).color(0,0,0),[1,1,0].fast(2))// вариант просто включается выключается
+.mult(shape(4).color(0,0,0),()=>a.fft[3]*5)// вариант просто включается выключается
+  .out(o2)
+render(o2)
+
+render(o2)
+
+a.show()
+
+
+//этот ок под треки - но зависит от громкости
+
+src(o2)
+//.invert()
+.diff(src(o0),()=>a.fft[3]*5)
+.out(o3)
+render(o3)
+a.hide()
+
+render(o3)
+
+

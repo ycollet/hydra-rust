@@ -1,0 +1,17 @@
+(async() => {voronoi(15, 23, 0.5)
+.pixelate(10,250)
+.shift(5.9,2.0,13)
+.pixelate(10000)
+
+
+ .blend(shape(2)
+  .contrast(1.5)
+  .rotate(-70,-7))
+
+.add(noise(100,10)
+  .rotate(3.5,2)
+  .luma(0.5,0.5,0.9))
+
+  .scrollX(0.250,0.125)
+ 
+.out()})()

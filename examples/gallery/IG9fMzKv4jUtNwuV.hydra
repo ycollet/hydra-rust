@@ -1,0 +1,32 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by @rckdrigo [IG|Github|FB]
+// https://rckdrigo.com
+
+bmp = 100
+speed = 0.8
+
+osc(() => Math.sine(time) * 30 + 30, 0.01)
+	.rotate(0, 0.1)
+	.mult(osc(10, 0.1)
+		.modulate(osc(10)
+			.rotate(0, -0.1), 1))
+	.color(0.4, 0.8, 1)
+	.modulate(src(o0)
+		.kaleid(), 0.1)
+	.diff(gradient(1))
+		.pixelate(3)
+	.kaleid()
+	.out(o0)
+
+osc(10, 0.2)
+	.pixelate(3)
+	.diff(o0)
+	.luma()
+	.modulateScale(noise(1)
+		.kaleid(), 1)
+	.modulate(voronoi(100, 1).modulate(noise(10),0.5))
+	.blend(o1)
+	.scrollY(time, -0.1)
+	.out(o1)
+
+render(o1)

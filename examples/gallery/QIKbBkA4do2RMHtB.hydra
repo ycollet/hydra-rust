@@ -1,0 +1,8 @@
+//By Kasey Pocius
+//kpocius.bandcamp.com
+//github.com/kaseypocius
+
+shape(2).modulateScale(o1,20,1).pixelate(16,180).diff(noise(16,0.02,2).diff(o1).colorama(0.1).add(o0).modulateScale(osc(0.2,0.2,2).pixelate(1,16)).rotate(-0.2,0.02)).kaleid(5,5).modulate(osc(2,1,0,0).color(1,0,0,0).scale(0.3,0.3))
+  .diff(src(o0).scrollX(0.1,-0.1).rotate(1,0).scale(0.9,0.9).color(0.1,0.001,0.001,1)).modulateKaleid(noise(4,0.2,1).pixelate(1,3).scrollY(0.1,0.1).modulate(o0),3,3).out(o0)
+noise(20,0.20,2,0).color(1,1,0).out(o1)
+render(o0)

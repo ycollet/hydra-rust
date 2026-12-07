@@ -1,0 +1,25 @@
+//Audio Reactive Video Collage VOYDE : Indira
+//installation for Neon Genesis Kybernetes
+//@voydescreamsback or @indirawrs on most platforms
+
+a.show()
+a.setBins(6)
+
+s0.initVideo("https://media.giphy.com/media/Diym3aZO1dHzO/giphy.mp4")
+src(s0).modulate(noise(2),()=>a.fft[1]).out(o1)
+
+s1.initVideo("https://media.giphy.com/media/Zjo1U1Ru0k9qM/giphy.mp4")
+src(s1).modulate(noise(2),()=>a.fft[1]).out(o2)
+
+s2.initVideo("https://media.giphy.com/media/RgCnKKFHAhkl2/giphy.mp4")
+src(s2).modulate(noise(2),()=>a.fft[1]).out(o3)
+
+solid().add(o1,[1,0,0]).add(o2,[0,1,0]).add(o3,[0,0,1]).out()
+
+//https://media.giphy.com/media/Zjo1U1Ru0k9qM/giphy.mp4
+//https://media.giphy.com/media/4RbZ8cZYuApO0/giphy.mp4
+//https://media.giphy.com/media/RgCnKKFHAhkl2/giphy.mp4
+//https://media.giphy.com/media/Diym3aZO1dHzO/giphy.mp4
+
+//osc(10, 0, () => (a.fft[0]*4))
+//  .out()

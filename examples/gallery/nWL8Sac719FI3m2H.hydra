@@ -1,0 +1,37 @@
+a.setSmooth(0.89) // smoothens the reaction of the visual to the sound => less jumpy. Try different values from 0.1 to 0.99
+a.setScale(10) // intensifies the amount of reaction if you give smaller values below 4. 4 is around the default of the reaction. you can try any values from 0.01 up to 100+. the smaller the value - the bigger the reaction of the values having the sound reaction will be, in your case - modulation intensifies
+a.setCutoff(5) // with this command you can set the level which the frequency should reach in order to trigger the visual. if the freuqency doesn't come high enough the visual will not be triggered. it's good to have it for a more precise moments on which you want your visual to react. you can try amounts from 0.1 up to 10 - higher normally doesn't make sense as it's too high for the frequency
+
+
+
+s0.initVideo("https://media.giphy.com/media/kdWwrlvdEYf2smHdNJ/giphy.mp4")
+src(s0).out(o0)
+
+render()
+
+osc(80 ,0.1, 0)
+.rotate( () => time%90)
+.modulate(noise(3),()=>a.fft[0])
+ .out(o1)
+
+src(s0)
+  .modulate(o1)
+.out(o2)
+
+src(o1)
+.modulate(s0)
+
+//some updates you can try out:
+
+//update 1:
+.diff(o2) // try out blending on its own or on other buffers you use :)
+
+
+.out(o3)
+
+render(o3)
+
+
+
+
+a.show()

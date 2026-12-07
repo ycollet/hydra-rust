@@ -1,0 +1,4 @@
+noise(8)
+.color(1,0.5,0)
+.scrollY(0.1)
+.out()

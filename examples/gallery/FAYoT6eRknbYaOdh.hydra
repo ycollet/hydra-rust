@@ -1,0 +1,10 @@
+
+
+
+osc()
+  .kaleid(400, 10)
+.mult(solid([1,0,0],[0,0,1],0))
+.diff(src(o0))
+.out()
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

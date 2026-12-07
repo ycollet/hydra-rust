@@ -1,0 +1,66 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Rodrigo Velasco
+// https://yecto.github.io/
+a.show()
+
+a.setBins(8)
+a.setSmooth(0.92)
+
+s0.initImage("https://i.postimg.cc/m2Qj1YL7/IMG-6698.jpg")
+
+src(s0)
+
+.scale(() => 1 + a.fft[0] * 0.12)
+
+.rotate(() => a.fft[1] * 0.04)
+
+.modulate(
+  noise(
+    () => 2 + a.fft[2] * 8,
+    () => 0.02 + a.fft[3] * 0.02
+  ),
+  () => 0.01 + a.fft[0] * 0.08
+)
+
+.modulateScale(
+  osc(
+    () => 3 + a.fft[4] * 20,
+    0.02,
+    0.8
+  ),
+  () => a.fft[1] * 0.15
+)
+
+.color(
+  () => 1 + a.fft[2] * 0.8,
+  () => 0.95 + a.fft[1] * 0.2,
+  () => 1 + a.fft[0] * 0.5
+)
+
+.saturate(() => 0.8 + a.fft[3] * 2)
+
+.contrast(1.05)
+
+.blend(
+  src(o0)
+    .scale(1.002)
+    .scrollX(0.0005)
+    .scrollY(-0.0003),
+  0.88
+)
+
+.layer(
+  osc(
+    () => 8 + a.fft[0] * 40,
+    0.03,
+    0.4
+  )
+  .kaleid(3)
+  .color(0.2,0.4,1)
+  .luma(0.7)
+  .rotate(() => time * 0.02)
+  .modulateRotate(noise(2),0.02)
+  .blend(src(o0),0.15)
+)
+
+.out(o0)

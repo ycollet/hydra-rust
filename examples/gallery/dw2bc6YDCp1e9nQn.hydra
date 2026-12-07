@@ -1,0 +1,4 @@
+// Synthwave
+// by satyaki dasa over a Rangga Purnama Aji work
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+osc(0.05, 9.178).mult(shape(5.7, 0.15).rotate(15.0)).diff(gradient(0.06)).add(shape(80,2).blend(gradient(1))).modulate(noise(9).modulate(noise(83).scrollY(3, 0.000025))).blend(o0).color(0.9, -0.75, -0.75).out(5);

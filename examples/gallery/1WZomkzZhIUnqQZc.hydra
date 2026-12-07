@@ -1,0 +1,15 @@
+//Lost my Head
+//Ricardo Forero
+//http://ricardoforero.mex.tl/
+
+ 
+s0.initVideo("https://media.giphy.com/media/DYcFpjKdcquqi5jszR/giphy.mp4")
+src(s0)
+voronoi(3)
+.diff(s0,.01)
+.color(() => a.fft[2]*2,0,.6)
+.rotate(10,.5)
+.scale(()=> a.fft[2]*3)
+.modulate(noise(() => a.fft[0]*10))
+.out()
+a.show()

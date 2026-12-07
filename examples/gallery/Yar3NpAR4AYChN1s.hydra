@@ -1,0 +1,6 @@
+//El Bee 
+// wow ee
+
+shape(3,0.03,0.2).modulate(shape(7,0.2,0.07)).color (1,2,0.3).kaleid(2).colorama(0.75).hue(0.2)
+  .rotate(() => time%180).scale(0.25).invert(() => time%12)
+  .out(o0)

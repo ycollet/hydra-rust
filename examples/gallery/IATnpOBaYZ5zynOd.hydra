@@ -1,0 +1,26 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// --- Layer 1: Fast, bright "near" stars ---
+let s1 = () => noise(50, 0.091) // High-frequency noise for small, dense stars
+  .thresh(0.87)         // Keep only the brightest points
+  .luma(-5)            // Make them slightly transparent
+  .scrollX(800, 0.00039);    // Scroll quickly
+
+// --- Layer 2: Slower, dimmer "far" stars ---
+let s2 = () => noise(0.1, 0.5) // Lower-frequency noise for larger, sparser stars
+  .thresh(0.9)          // Keep slightly more of the points
+  .luma(3)             // Make them dimmer
+  .scrollY(9.0, -0.000234);   // Scroll very slowly
+
+// --- Twinkle Effect ---
+// A separate, fast-moving noise pattern that we will use
+// to randomly change the brightness ofthe other layers.
+let twinkle = () => noise(10, -0.001)
+  .brightness(0.32)
+	.color(5, 5, 10)  .contrast(0.2);
+
+// --- Combine Everything ---
+s1()
+  .add(s2())      // Add the two star layers together
+  .mult(twinkle()) // Multiply by the twinkle layer to make them flicker
+  .scale(0.798)    // A very slight zoom to give a sense of forward motion
+  .out();

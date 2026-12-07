@@ -1,0 +1,15 @@
+solid(2,1,0.8, 0.3)
+.diff( osc(0.540))
+.scale(.25)
+.modulate(o0, -1)
+.scroll(0.06,0.05,0.08)
+.modulateScale(noise(0.9))
+.modulate(o1)
+.out(o0)
+
+
+shape(3)
+.scroll(0.03,0.04,0.05)
+.modulate(o1)
+.scale(.58)
+.out(o1)

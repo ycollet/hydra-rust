@@ -1,0 +1,8 @@
+d=0.99
+src(o1).modulate(shape(999,0.2,0.5).color(d,d,d).repeat(4,4).add(noise(3,0).pixelate(4,4)).add(gradient(),-1),1).out(o2)
+
+osc(Math.PI*2,0,2).pixelate(8).out(o1)
+
+src(o0).modulateHue(src(o2),2).layer(src(o2).mask(shape(999,0.7,0.001).repeat(4,4))).out()
+
+render(o0)

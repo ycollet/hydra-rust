@@ -1,0 +1,2 @@
+s0.initCam()
+src(s0).color(4,2,1.2).colorama(1).kaleid(9.3).scrollY(1,2).out()

@@ -1,0 +1,30 @@
+//danielsamama 
+//instagram.com/dnlsmm.studio
+
+
+
+A = window.innerHeight/window.innerWidth
+
+
+solid(.9,.85,0.3)
+
+
+.mask(shape(300,.3).diff(shape(300,[.25,.15].ease('sin').fast(.5))).invert(1.07))
+.blend(src(o0).scrollX(0.001))
+.mult(src(o0).modulate(noise(2000)),.45).contrast(2)
+  .scale([1.5,3].ease('easeInOutQuint').fast(.5))
+
+.rotate(()=>time/10).scale(1,A,1)
+ 
+  .saturate(()=>time<.1?0:.75)
+  .contrast(()=>time<.1?0:5)
+.hue(-.001)
+.layer(noise(5000,.5).luma(.8))
+
+
+
+
+
+.out()
+
+//hush()

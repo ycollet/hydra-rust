@@ -1,0 +1,112 @@
+// TYPOGRAPHIC POSTER IN MOTION
+// Change these three lines:
+var words = ["Enfnts Terribles", "Issue 03", "launch party"];
+var motion = 0.65; // higher = faster
+
+var poster = document.createElement("canvas");
+poster.width = 1600;
+poster.height = 500;
+
+var ctx = poster.getContext("2d");
+s0.init({ src: poster });
+
+update = () => {
+  var t = time * motion;
+  var W = poster.width;
+  var H = poster.height;
+
+  // Pale grey poster
+  ctx.fillStyle = "#e3e4e5";
+  ctx.fillRect(0, 0, W, H);
+
+  // Sliding white architectural blocks
+  ctx.fillStyle = "#ffffff";
+
+  ctx.fillRect(
+    140 + Math.sin(t * 0.7) * 100,
+    135,
+    480,
+    38
+  );
+
+  ctx.fillRect(
+    140 + Math.sin(t * 0.7 + 1.8) * 100,
+    285,
+    480,
+    38
+  );
+
+  ctx.fillRect(
+    730 + Math.sin(t * 0.45) * 150,
+    90,
+    135,
+    410
+  );
+
+  ctx.fillRect(
+    1050 + Math.cos(t * 0.55) * 120,
+    170,
+    180,
+    330
+  );
+
+  // Oversized grey typography
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+  ctx.font = "900 120px Arial, Helvetica, sans-serif";
+
+  var drawType = () => {
+    words.forEach((word, i) => {
+      var drift = Math.sin(t * 0.6 + i * 0.8) * 18;
+      ctx.fillText(word, W / 2 + drift, 160 + i * 110);
+    });
+  };
+
+  ctx.fillStyle = "#aaaaaa";
+  drawType();
+
+  // Moving cuts reveal black sections of the same letters
+  ctx.save();
+  ctx.beginPath();
+
+  ctx.rect(
+    0,
+    150 + Math.sin(t * 0.8) * 90,
+    W,
+    48
+  );
+
+  ctx.rect(
+    500 + Math.sin(t * 0.5) * 240,
+    0,
+    190,
+    H
+  );
+
+  ctx.rect(
+    940 + Math.cos(t * 0.65) * 200,
+    0,
+    155,
+    H
+  );
+
+  ctx.clip();
+  ctx.fillStyle = "#000000";
+  drawType();
+  ctx.restore();
+
+  // Small fixed corner labels
+  ctx.fillStyle = "#111111";
+  ctx.font = "28px monospace";
+
+  ctx.textAlign = "left";
+  ctx.fillText("ETM-TM", 24, 36);
+  ctx.fillText("ISSUE 03", 24, H - 20);
+
+  ctx.textAlign = "right";
+  ctx.fillText("LAUNCH PARTY", W - 24, 36);
+  ctx.fillText("17 OCTOBER", W - 24, H - 20);
+};
+
+src(s0).out(o0);
+render(o0);

@@ -1,0 +1,16 @@
+
+ 
+
+speed = 0.2
+
+shape(20,0.2,0.3)
+.color(10,100,50)
+  .scale(() => Math.sin(time)+1*2)
+  .repeat(() => Math.tan(time)*10)
+  .modulate(noise(7,2))
+  .rotate(1, .2)
+  .invert(100)
+.out(o0)
+
+
+

@@ -1,0 +1,12 @@
+//Try this with video capture or webcam capture.
+// You'll get various glitchy\broken video card\'time to blow in the Nintendo cartridge' sort of effects.
+// The random element will make things change up each time you hit the arrow. (Lunarsight)
+
+s0.initScreen() //Set to video capture by default.
+//s0.initCam()  //Remove slashes from beginning of this line and add to beginning of line above to switch to Webcam mode.
+noise(({time}) => Math.random(time)* 515 + 30,({time}) => Math.random(time)* 1115)
+.rotate(({time}) => Math.random(time)* -10, ({time}) => Math.random(time)*100)
+.pixelate(({time}) => Math.random(time)*100,({time}) => Math.random(time)*100)
+.out(o1)
+
+src(s0).luma(0.2,0.5).posterize(Math.random()*10, Math.random()*1).modulatePixelate(src(o1),Math.random()*1020,Math.random()*12).out()

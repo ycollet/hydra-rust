@@ -1,0 +1,17 @@
+//KOA UNIVERSE : rezarle al algoritmo
+
+osc(22,0,13)
+.posterize(99,100)
+  .kaleid(544)
+.scale(1,1,16/9)
+.add(shape(2,0,0)).modulateRotate(osc(8).pixelate(55,55))
+.blend(o0,0.3)
+.blend(o0,0.55)
+.out(o0)
+
+shape(4,0.9) .diff(src(o1).scale(0.9).mask(shape(4,0.9,0.01)).rotate(0.1))
+.diff(src(o0).scale(0.9))
+
+.out(o1)
+
+render(o1)

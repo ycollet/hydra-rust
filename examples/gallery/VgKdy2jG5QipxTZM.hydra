@@ -1,0 +1,31 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+function InitImage(url){ s0.initImage(url) }
+InitImage('https://d2w9rnfcy7mm78.cloudfront.net/43511076/original_7f532c1a0a7867fe17b84644b156b959.png?1770781816?bc=0')
+
+ghost = (dx, dy, phase) =>
+  src(o0)
+    .luma(() => 0.5 + 0.06*Math.sin(time*0.19 + phase))
+    .thresh(() => 0.6 + 0.05*Math.cos(time*0.23 + phase), 0.32)
+    .color(0.82, 0.95, 1.18)
+    .saturate(0.76)
+    .contrast(1.05)
+    .scrollX(() => dx + 0.0007*Math.sin(time*0.6 + phase))
+    .scrollY(() => dy + 0.0007*Math.cos(time*0.5 + phase))
+
+src(s0)
+  .blend(
+    src(o0)
+      .scale(() => 1.004 + 0.005*Math.sin(time*0.17))
+      .rotate(() => 0.001 + 0.001*Math.sin(time*0.14))
+      .scrollX(() => 0.0004 + 0.0005*Math.sin(time*0.27))
+      .scrollY(() => -0.0004 + 0.0004*Math.cos(time*0.24)),
+    () => 0.10 + 0.07*(0.5+0.5*Math.sin(time*0.2))
+  )
+  .blend(ghost( 0.0018,  0.0012, 0.0), 0.26)
+  .blend(ghost(-0.0015,  0.0010, 2.3), 0.13)
+  .blend(ghost( 0.0010, -0.0016, 4.1), 0.11)
+  .hue(() => 0.012*Math.sin(time*0.18))
+  .colorama(() => 0.003 + 0.003*(0.5+0.5*Math.sin(time*0.15)))
+  .saturate(0.98)
+  .out(o0)
+

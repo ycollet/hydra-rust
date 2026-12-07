@@ -1,0 +1,20 @@
+// canyon
+// instagram.com/haute.rod
+
+src(o0)
+  .blend(
+    osc(4, -0.3, 4)
+      .rotate(-165)
+      .color(0.8, 0.3, 1.2)
+      .mask(shape(3, 0.5, 0.001))
+  )
+  .modulateScale(
+    gradient(0)
+      .repeat(16, 1)
+      .modulateScrollX(osc(1, 0.1), 0.3),
+    0.3
+  )
+  .scrollY(0.05)
+  .scale(1.1)
+  .sub(o0, 0.2)
+  .out();

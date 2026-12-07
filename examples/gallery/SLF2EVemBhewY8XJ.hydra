@@ -1,0 +1,2 @@
+
+shape(2.077).add(shape(1.5)).add(osc(30, 0, 0.1)).scrollX(0, 0.3).color(0.2,0.3, 0.3).rotate(0, 3.14 / 3).kaleid(3.5).out();

@@ -1,0 +1,17 @@
+// hello world by pete xinaesthetic.net
+
+shape(3).add(osc(10,.1,0.2), 1)
+	.add(o1, () => (Math.sin(time/4) * 0.7 + 0.1))
+	.contrast(1.5)
+	.invert(1)
+// 	.colorama(()=>0.001*Math.sin(time/9)) //reach for the bucket: this does HS & V all together
+	.hue(0.01)
+//   	.saturate(0.9)
+  	.scale(()=>0.5 + 0.3*Math.sin(time / 16)).rotate(0, -0.1)
+// 	.scroll()
+  	.kaleid(3)
+	.out(o1)
+
+src(o1)
+  .rotate(0,0.1)
+  .out()

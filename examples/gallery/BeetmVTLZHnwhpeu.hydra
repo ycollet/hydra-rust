@@ -1,0 +1,4 @@
+gradient([1,2,5]).rotate(0.5,0.5).pixelate(2,3).out(o2)
+noise(750,200,10).out(o1)
+osc(function(){return 100 * Math.sin(time * 0.0001)}).rotate(45).out(o2)
+src(o2).add(o1).out(o0)

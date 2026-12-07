@@ -1,0 +1,36 @@
+// Edición aleatoria del código original de Zach Krall
+osc( 120, 0.05, 1.5 )
+.modulate(
+  osc( 12, 0.4, 50 )
+  .rotate(45)
+)
+.mult(
+  osc( 300, 0.2, 4)
+  .pixelate( 20, 80 )
+)
+.color( 0.2, 0.8, 0.5 ) // Cambiado a tonos verdes/cian
+.modulate(
+  osc( 25, 0.15 )
+  .rotate( 120 )
+)
+.add(
+  osc( 50, -0.2, 100 )
+  .color(0.5, 0, 1) // Toque de violeta
+)
+.mult(
+  shape(4, 0.5, 0.1) // Forma geométrica más definida (cuadrado)
+  .luma()
+  .repeatX(5)
+  .repeatY(3)
+  .colorama(5)
+)
+.modulate(
+  osc( 15, -0.5, 300 )
+  .rotate( 33 )
+)
+.add(
+  osc(8, 0.5, 10)
+  .color(1, 0.8, 0) // Añadido un destello amarillento
+)
+.out()
+

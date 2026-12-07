@@ -1,0 +1,7 @@
+s1.initImage
+('https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Leonardodavinci.jpg/300px-Leonardodavinci.jpg')
+s0.initScreen()
+src(s0).blend(s1,0.1)
+ .rotate(0.01)
+.invert(1)
+  .out(o0)

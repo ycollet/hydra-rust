@@ -1,0 +1,27 @@
+//wild
+//By Emma
+function r(min=0,max=1) { return Math.random()*(max-min)+min; }
+
+solid(1,1,1)
+  	.diff(shape([4,4,4,24].smooth().fast(.5),r(0.6,0.93),.09).repeat(20,10))
+	.modulateScale(osc(8).rotate(r(-.5,.5)),.52)
+	.add(
+  		src(o0).scale(0.965).rotate(.012*(Math.round(r(-2,1))))
+  		.color(r(),r(),r())
+    	.modulateRotate(o0,r(0,0.5))
+  		.brightness(.15)
+  		,.7)
+.pixelate(64.186)
+	.kaleid(() => Math.sin(time / 1.66) * 5.173 + 1.928)
+	.rotate(0.469, 0.075)
+	.modulateRotate(shape(1.538)
+		.scale(() => Math.cos(time) * 0.773)
+		.rotate(0.488, -0.02))
+	.diff(src(o0)
+		.brightness(0.432))
+	.modulateScale(osc(34))
+	.modulateKaleid(osc(2.212), 0.3, 1.504)
+	.rotate(0.601, 0.752)
+	.color(4, 5.736, 10.922)
+
+	.out()

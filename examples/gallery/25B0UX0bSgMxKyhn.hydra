@@ -1,0 +1,9 @@
+
+ // created by @vvp99
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(12, 5, -.3)
+  .color(-212, -12, -10)
+  .rotate(5, -1)
+  .pixelate(2, 52)
+  .modulate(noise(2), () => -7 * Math.sin(.01 * time))
+  .out()

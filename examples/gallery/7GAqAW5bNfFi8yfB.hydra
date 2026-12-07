@@ -1,0 +1,7 @@
+
+
+osc(9,0.1,2,32).mult(shape(4)).out(o1)
+
+src(o0)
+  .modulateHue(src(o0)
+.scale(1.5),3).blend(o1,.03).out()

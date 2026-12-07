@@ -1,0 +1,4 @@
+//Wave and laser
+//@HirotoshiUchida
+hsb=()=>osc(10,1/8,300).diff(gradient(1)).diff(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth())).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).saturate([0,10].smooth()).brightness([0,1].smooth()).contrast([1,2].smooth()).scale(0.1)
+shape(4,[0,1].smooth(),[0,1].reverse().smooth()).scale(1).repeat([1,4].smooth().fast(1/4),[1,4].smooth()).modulateScrollY(osc(1).scroll(()=>Math.sin(time/-2),()=>Math.cos(time/-2))).modulateScrollY(osc(2).scroll(()=>Math.cos(time/-1),()=>Math.sin(time/-1))).modulateScrollY(osc(3).scroll(()=>Math.sin(time),()=>Math.cos(time))).modulateScrollY(osc(2).scroll(()=>Math.cos(time*2),()=>Math.sin(time*2))).scale([1/8,1/2].smooth()).scale(()=>(time/10)).scroll(()=>Math.sin(time/2),()=>Math.cos(time/2)).diff(osc(10,1/4)).diff(osc(10,1/4).rotate(1.57)).mult(hsb().scale(1.5)).invert().out()

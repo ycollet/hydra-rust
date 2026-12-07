@@ -1,0 +1,7 @@
+osc(3, 5 , 7)
+
+.modulate(noise(6),.22)
+  .diff(14)
+  .modulateScrollY(2)
+  .rotate(9)
+  	.out(6)

@@ -1,0 +1,37 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Débora Falleiros Gonzales
+// https://www.gonzalesdebora.com/
+// Basic animation loop
+// Basic animation loop
+osc(1,0.1,2)
+  .rotate(0.2)
+  .modulateScale(osc(10))
+  .out()
+
+// Create the sunset effect
+gradient(0.9, 0.5, 0.3, 0.8, 0.7, 0.1)
+  .layer(
+    shape(4) // create a square shape
+      .repeat(10, 2, 1) // repeat the shape 10 times, offsetting each instance slightly
+      .mult(osc(10, 0.1, 1)) // apply an oscillation effect to the repetition
+      .kaleid(3) // mirror and repeat the shapes in a triangular pattern
+      .modulateScale(osc(2, 0.1, 1)) // apply an oscillation effect to the size of the shapes
+  )
+  .out() // output the final result
+
+// Add clouds
+solid(0.95, 0.95, 0.95)
+  .layer(
+    noise(3, 0.5, 0.5) // create a noise pattern
+      .brightness(0.2) // adjust the brightness of the noise
+      .repeat(10, 2, 1) // repeat the noise pattern 10 times, offsetting each instance slightly
+      .mult(osc(10, 0.1, 1)) // apply an oscillation effect to the repetition
+      .modulateScale(osc(2, 0.1, 1)) // apply an oscillation effect to the size of the shapes
+  )
+  .out() // output the final result
+
+
+
+
+
+

@@ -1,0 +1,13 @@
+s0.initCam(0)
+
+src(s0).out(o0)
+
+osc(10,Math.cos(40),Math.sin(30)).kaleid(3,90).pixelate(Math.tan(90),40).colorama(10000,10,190).out(o1)
+
+src(o1).diff(o0).add(
+
+voronoi().kaleid(3,40))
+  
+  .out(o3)
+
+render(o3)

@@ -1,0 +1,9 @@
+s0.initCam()
+src(s0)
+
+  .modulateScale(noise().pixelate([100,20,10,50,4].fast(.6).smooth(.3),1),-1) 
+
+.saturate(0)
+.contrast(2)
+
+  .out(o0)

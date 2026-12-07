@@ -1,0 +1,5 @@
+noise(400, Math.cos(time/100))
+  .kaleid(Math.sin(time/Math.random()), 0.5)
+  .diff(osc(5, 0.5,1))
+  .modulateScale(osc(Math.sin(time*Math.random())))
+.out()

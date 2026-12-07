@@ -1,0 +1,17 @@
+speed=1.2
+shape(99, 0.15, 0.5).color(1,0,1)
+      
+.add( shape(240,.4,0.09).scrollX(.04).rotate( ()=>time/7 ).color(1,0,.75) )
+.diff( shape(99,.3,.002).scrollX(.10).rotate( ()=>time/20 ).color(1,0,.75) )
+.diff( shape(99,.2,.002).scrollX(.20).rotate( ()=>time/40 ).color(1,0,.75) )
+.add( shape(99,.4,.002).scrollX(.15).rotate( ()=>time/30 ).color(0.3,0,.6) )
+.diff( shape(99,.1,.002).scrollX(.25).rotate( ()=>time/50 ).color(1,0,.75) )
+
+.modulateScale(
+  shape(240,.4,0.09).scrollX(0).rotate( ()=>time/7 )
+  , ()=>(Math.sin(time/3)*.2)+.2 )
+
+.scale(1.45,.6,1)
+.out()
+
+// chicle modif

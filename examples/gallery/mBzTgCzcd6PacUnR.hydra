@@ -1,0 +1,21 @@
+// CLEAN + WORKING "Crazy Squares" Remix
+// audio-reactive, techno, geometrisch, stabil
+shape(4, () => 0.15 + a.fft[2] * 0.25, 0.01)
+	.rotate(() => time * 0.2)
+	.scale(() => 0.6 + a.fft[1] * 0.4)
+	.mult(osc(2.983, 0.15, 0.2)
+		.rotate(1.4, 1)
+		.thresh(0.5))
+	.color(0.9, 0.95, 1.1)
+	.saturate(0.15)
+	.brightness(() => -0.1 + a.fft[3] * 0.3)
+	.contrast(1.2)
+	.luma(0.6, 0.1)
+	.diff(src(o0)
+		.scale(1.01)
+		.contrast(1.1))
+	.out(o0);
+// geometrische Modulationsstruktur
+// sauberes Licht / leichte Farbe (kein Neon)
+// luma ohne Fehler (einfaches threshold masking)
+// Feedback (stabil + techno)

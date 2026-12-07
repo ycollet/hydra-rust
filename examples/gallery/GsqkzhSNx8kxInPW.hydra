@@ -1,0 +1,7 @@
+shape(30)
+	.repeatX([1,2,3,4].fast(0.5).ease())
+	.repeatX([1,2,3,4].fast(0.5).ease())
+	.out(o1)
+
+src(o0).scroll(.003,.003).layer(osc(2,0.1,2).mask(src(o1))).out(o0)
+

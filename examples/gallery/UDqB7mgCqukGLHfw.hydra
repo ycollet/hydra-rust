@@ -1,0 +1,21 @@
+jardin = new P5()
+
+jardin.draw = () =>{
+  //jardin.clear();
+ jardin.strokeWeight(5);
+  jardin.stroke(255,jardin.random(20),jardin.random(147),jardin.random(100));
+  jardin.fill(jardin.mouseX+200, 25, 200,100);
+  jardin.ellipse(jardin.random(jardin.width), jardin.random(height), 10)
+  jardin.stroke(255,105,180,jardin.random(200));
+  jardin.line(jardin.width/2, jardin.height/2, jardin.mouseX-25, jardin.mouseY-50);
+  jardin.fill(255);
+  jardin.textSize(40);
+  jardin.text('🌸',jardin.mouseX,jardin.mouseY)
+}
+
+jardin.hide();
+s0.init({src:jardin.canvas})
+
+osc(5,0.25,3).kaleid(20).rotate(0,0.1)
+  //.blend(o0,.75)
+.add(gradient()).layer(src(s0).modulate(osc(5))).out()

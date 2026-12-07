@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+osc(10,.6,1).pixelate(30,3).scale(1).out(o0)
+src(o0).kaleid(6).out(o1)
+src(o1).blend(src(o0),.5).modulate(osc(),.5).out(o2)
+src(o1).diff(shape(5,.7).kaleid(5).modulateRotate(osc(),3,100)).out(o3)
+
+render()

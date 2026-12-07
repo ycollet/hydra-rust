@@ -1,0 +1,2 @@
+//Hirotoshi Uchida
+gradient().modulatePixelate(voronoi(),25,25).saturate(2).colorama(.1).posterize(2,2).out()

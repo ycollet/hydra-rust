@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Rodrigo Velasco
+// https://yecto.github.io/
+
+osc(99, 0, 0.10).color(7, 5, 7).rotate(0, -0.08).modulateRotate(o1, 0.4).out(o0)
+osc(77).rotate(2, 0.8).modulateRotate(o0, () => (a.fft[0]*2)).out(o1)
+

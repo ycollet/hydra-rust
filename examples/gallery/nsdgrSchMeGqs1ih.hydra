@@ -1,0 +1,9 @@
+shape(128.2, 0.516, 0.872)
+	.scale(0.963, 0.5)
+	.color([0.196, 5].smooth(1.38), [16.931, 0.311].smooth(0.5), 0.313)
+	.repeat(3.62, 0.565)
+	.modulateScale(osc(5.869, 0.5), -0.537)
+	.add(o0, 0.5)
+	.scale(0.08)
+	.rotate([0.2, -0.2].smooth(1))
+	.out();

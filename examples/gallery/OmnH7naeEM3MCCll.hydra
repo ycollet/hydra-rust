@@ -1,0 +1,7 @@
+   osc(50,0.1,0.5)
+   .modulate(o0, () => mouse.x * 0.0001)
+   .kaleid(250,700)
+   .scale(0.1,1,0.5)
+   .pixelate(6000,300)
+   .rotate(200,1)
+   .out()

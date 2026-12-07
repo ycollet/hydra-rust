@@ -1,0 +1,12 @@
+
+//@musenartistx
+
+osc(5, 0.9, 0.001)
+    .color(0.5, 0.3)
+    .colorama(0.4)
+    .rotate(0.009,()=>Math.sin(time)* -0.001 )
+    .modulateRotate(o0,()=>Math.sin(time) * 0.008)
+    .modulate(o0, 0.9)
+    .scale(0.6)
+.kaleid(6)
+    .out(o0)

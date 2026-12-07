@@ -1,0 +1,23 @@
+//butterfly
+//em3c2
+
+osc(40, 0.1, 0.5)
+  .color([0, 1].smooth())
+  .modulateKaleid(shape(3, 0.1, 0.1))
+  .mask(shape(3, 0.1, 0.1))
+
+  .luma([0, 0.9].smooth())
+  .diff(o0, 0)
+  .mask(
+    shape(3, 0.12)
+      .diff(
+        shape(3, 0.1)
+          .rotate(Math.PI)
+          .scale(0.8, 0.3)
+          .scrollY(-0.1)
+      )
+      .modulate(src(o0).modulateScale(o0))
+  )
+  .scale(1.9)
+  .modulate(o0, 0.001)
+  .out();

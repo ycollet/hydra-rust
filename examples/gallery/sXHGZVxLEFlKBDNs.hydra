@@ -1,0 +1,3 @@
+// reloj de arena
+//X+Y//@undecimoconejo
+osc(5,0.2,8).rotate(180.60).modulateKaleid(o0,0.5).hue(0.045).out()

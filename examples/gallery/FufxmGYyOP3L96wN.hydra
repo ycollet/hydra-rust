@@ -1,0 +1,4 @@
+// frequency
+osc( [5,10,50,100,250,500].fast(6) ).out(o0)
+// offset
+osc(100,2.5, ({time}) => Math.tan(time/100) * 100 ).out(o0)

@@ -1,0 +1,10 @@
+imgEl = document.createElement('img');
+imgEl.crossOrigin = 'anonymous';
+imgEl.src = 'https://farm6.staticflickr.com/5570/14167268210_24d65e612c_b.jpg'
+s1.init({src: imgEl});
+src(s1)
+  .repeat(5,[2,7,3,0.5].smooth())
+  .modulateScale(osc())
+  .modulate(osc(30, 0.1, 1.2)).out(o0)
+render(o0)
+

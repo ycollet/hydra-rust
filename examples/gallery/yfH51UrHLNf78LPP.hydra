@@ -1,0 +1,7 @@
+osc(14, -0.05,0.79).kaleid(8).rotate(-1,0.05).repeat(2,4).pixelate(50,98).kaleid(7)
+  .repeat(3,3)
+  .kaleid(55)
+  .modulate(osc(32,0.02,2).kaleid(15).rotate(2,0.4))
+  .pixelate(860,420)
+  .blend(osc(2,0.3, 1.2),0.3).pixelate(50,1200)
+  .out(o0)

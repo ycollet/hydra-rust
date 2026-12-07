@@ -1,0 +1,50 @@
+// Noir Fractal
+// by Cameron Alexander (emptyfla.sh)
+
+await loadScript("https://hydra-extensions.glitch.me/hydra-blending-modes.js")
+await loadScript("https://hydra-extensions.glitch.me/hydra-glsl.js")
+
+function pow2ceil(v) {
+  var p = 2;
+  while (v >>= 1) {
+    p <<= 1;
+  }
+  return p;
+}
+
+let pow2Width = pow2ceil(width);
+let pow2Height = pow2ceil(height);
+
+o0.fbos = (Array(2)).fill().map(() => o0.regl.framebuffer({
+  color: o0.regl.texture({
+    mag: 'nearest',
+    width: pow2Width,
+    height: pow2Height,
+    format: 'rgba',
+    wrap: ['mirror', 'mirror'],
+  }),
+  depthStencil: false
+}))
+
+setFunction({
+  name: 'src',
+  type: 'src',
+  inputs: [
+    {
+      type: 'sampler2D',
+      name: 'tex',
+      default: NaN,
+    }
+  ],
+  glsl:
+`return texture2D(tex, _st);`
+})
+
+src(o0)
+	.overlay(osc(3,0,0))
+	.glslCombine('(_c0+_c1)/2.', src(o0))
+	.scale(.6)
+	.rotate(.1, .1)
+	.out(o0)
+
+render(o0)

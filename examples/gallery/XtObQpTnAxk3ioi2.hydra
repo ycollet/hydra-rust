@@ -1,0 +1,44 @@
+p5 = new P5({mode: 'WEBGL'})
+pS = new P5({mode: 'WEBGL'})
+p5.hide()
+pS.hide()
+corazon = p5.loadModel('https://cdn.glitch.global/fe4d1a17-c9db-41c5-af95-a458680391b0/heart-beat.obj', true);
+corazon = pS.loadModel('https://cdn.glitch.global/fe4d1a17-c9db-41c5-af95-a458680391b0/heart-beat.obj', true);
+s0.init({ src: p5.canvas } )
+s1.init({ src: pS.canvas } )
+
+p5.draw = () => {
+  p5.background(0, 0, 0, 0);
+  p5.scale(2);
+  p5.rotateX(-90);
+   p5.rotateY(0.5);
+ p5.rotateZ(time * 0.1);
+  p5.translate(0,0,0);
+  p5.noFill();
+  p5.stroke(255);
+  p5.strokeWeight(0.75);
+  p5.model(corazon);
+}
+
+pS.draw = () => {
+  pS.background(0, 0, 0, 0);
+  pS.scale(2);
+  pS.rotateX(-90);
+   pS.rotateY(-0.5);
+ pS.rotateZ(time * -0.1);
+  pS.translate(0,0,0);
+  pS.noFill();
+  pS.stroke(255);
+  pS.strokeWeight(0.75);
+  pS.model(corazon);
+}
+
+shape(50).brightness(0.7).modulate(noise(3)).color([0.5,0.6],[0.7,0.6].smooth(5)).saturate([1,2].fast(5).smooth()).blend(o0,.95)
+  .modulateRotate(o0,0.005).modulateScale(osc(0.1),0.025)
+  .out()
+
+src(o0).add(src(s0).scrollX(0.35).scrollY(0.2).modulateScale(osc(-0.1),-0.1))
+.add(src(s1).scrollX(-0.35).scrollY(-0.2).modulateScale(osc(0.1),0.1))
+  .out(o2)
+
+render(o2)

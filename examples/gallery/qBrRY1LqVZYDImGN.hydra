@@ -1,0 +1,97 @@
+// De lo micro a lo macro · Cartografías de lo común
+// cada foto entra muy de cerca y se aleja hasta verse entera,
+// mientras la siguiente nace desde adentro y la anterior deja su huella
+
+// ── fotos en orden, de lo micro a lo macro (cambia el orden si quieres)
+const repo = "https://raw.githubusercontent.com/saralunarm-cpu/Cartografias_de_lo_comun/main/"
+const nombres = [
+  "tech (1).jpg", "tech (2).jpg", "tech (4).jpg", "tech (5).jpg", "tech (6).jpg",
+  "Veg (2).jpg", "Veg (6).jpg", "Veg (4).jpg", "Veg (1).jpg", "Veg (5).jpg", "Veg (3).jpg"
+]
+
+// ── ritmo simulado (cuando tengamos la canción cambiamos esto por el audio)
+const bpm = 120
+const golpesPorFoto = 16
+
+// ── espejo: ajusta cualquier foto a pantalla completa sin deformarla
+setFunction({
+  name: "espejo",
+  type: "coord",
+  inputs: [
+    { type: "float", name: "sx", default: 1 },
+    { type: "float", name: "sy", default: 1 }
+  ],
+  glsl: `vec2 st = (_st - 0.5) * vec2(sx, sy) + 0.5;
+  return 1.0 - abs(mod(st, 2.0) - 1.0);`
+})
+
+// ── carga las fotos una vez, en tamaño liviano
+const cargar = n => new Promise(ok => {
+  const im = new Image()
+  im.crossOrigin = "anonymous"
+  im.onload = () => {
+    const c = document.createElement("canvas")
+    const k = 1280 / Math.max(im.width, im.height)
+    c.width = Math.round(im.width * k)
+    c.height = Math.round(im.height * k)
+    c.getContext("2d").drawImage(im, 0, 0, c.width, c.height)
+    ok(c)
+  }
+  im.src = repo + encodeURIComponent(n)
+})
+const fotos = await Promise.all(nombres.map(cargar))
+
+// ── tiempo y golpes
+const pulso = 60 / bpm
+const largo = pulso * golpesPorFoto
+const fase = () => (time % largo) / largo
+const cambio = () => Math.min(1, Math.max(0, (fase() - 0.7) / 0.3)) ** 2
+const golpe = () => Math.exp(-6 * ((time % pulso) / pulso))
+const compas = () => Math.exp(-3 * ((time % (pulso * 4)) / (pulso * 4)))
+
+// ── cuánto hay que estirar cada foto para llenar la pantalla con espejo
+const pantalla = () => window.innerWidth / window.innerHeight
+const ancho = c => () => Math.max(pantalla() / (c().width / c().height), 1)
+const alto = c => () => Math.max((c().width / c().height) / pantalla(), 1)
+
+// ── qué foto va en cada fuente
+let escena = -1
+let A = fotos[0], B = fotos[1], P = fotos[0]
+update = () => {
+  const n = Math.floor(time / largo) % fotos.length
+  if (n !== escena) {
+    escena = n
+    P = A
+    A = fotos[n]
+    B = fotos[(n + 1) % fotos.length]
+    s0.init({ src: A, dynamic: false })
+    s1.init({ src: B, dynamic: false })
+    s2.init({ src: P, dynamic: false })
+  }
+}
+
+// ── la foto actual, la siguiente y la anterior
+const actual = () => src(s0)
+  .espejo(ancho(() => A), alto(() => A))
+  .scale(() => 3 - 2 * fase() + golpe() * 0.04)
+
+const siguiente = () => src(s1)
+  .espejo(ancho(() => B), alto(() => B))
+  .scale(() => 3 + 3 * (1 - cambio()))
+  .rotate(() => (1 - cambio()) * 0.6)
+
+const huella = () => src(s2)
+  .espejo(ancho(() => P), alto(() => P))
+  .scale(() => 1 + fase() * 0.5)
+
+// ── composición
+actual()
+  .modulate(huella(), () => 0.015 + golpe() * 0.05)
+  .modulateScale(osc(4, 0.08).rotate(() => time * 0.1), () => golpe() * 0.25)
+  .blend(siguiente(), cambio)
+  .diff(huella().luma(0.6, 0.1).color(() => compas() * 0.4, () => compas() * 0.4, () => compas() * 0.4))
+  .modulatePixelate(noise(3, 0.2), () => (Math.floor(time / pulso) % 8 === 7 ? 600 : 4000), 0)
+  .blend(src(o0).scale(1.006).rotate(0.002), () => 0.45 - golpe() * 0.3)
+  .saturate(1.15)
+  .contrast(1.08)
+  .out(o0)

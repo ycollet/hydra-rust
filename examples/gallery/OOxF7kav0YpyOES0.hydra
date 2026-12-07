@@ -1,0 +1,11 @@
+noise(10,0.5, 0.5).out(o1)
+bpm = 500
+let lista = []
+let n = 15
+for(let i =3; i < n; i++){
+	lista.push(i)
+}
+for(let i =n; i > 3; i--){
+	lista.push(i)
+}
+shape(lista).modulate(o1).mult(osc(25,2,Math.PI).colorama().kaleid(15-lista),0.5).out(o0)

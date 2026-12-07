@@ -1,0 +1,13 @@
+//Visuals By. Glitched Pacho
+//Bl4ckp3rr30_CRRDR_WAV
+
+voronoi(3,50,2.2)
+  	.modulateScale(osc(80,20,2000).rotate(Math.sin(time)),.5)
+  	.thresh(.8)
+	.modulateRotate(osc(7,2),.4)
+	.thresh(.7).color(2,11,0.1)
+  	.diff(src(o0).scale(18))
+	.modulateScale(osc(2).modulateRotate(o0,.74))
+	.diff(src(o0).rotate([-.012,.01,-.002,0]).scrollY(0,[-1/199800,0].fast(0.7)))
+	.brightness([-.02,.17].smooth().fast(.5))
+	.out()

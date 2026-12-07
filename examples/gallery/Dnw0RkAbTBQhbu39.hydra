@@ -1,0 +1,7 @@
+
+ s0.initCam(1);
+src(s0)
+.blend(src(s0))
+ .rotate(2)
+.modulateRotate(osc(1,0.5,0))
+.kaleid(7).out()

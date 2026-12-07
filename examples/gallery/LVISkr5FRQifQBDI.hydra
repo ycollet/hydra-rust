@@ -1,0 +1,14 @@
+//Repasando clase
+
+let hola = 4
+e = () => noise(2).add(osc(25,0.1))
+
+osc(25,0.5,2).modulate(e())
+.mult(e()
+      .thresh()
+      .scale(2))
+  .modulateRepeat(o0,hola,hola)
+  .rotate(hola)
+  //.blend(o0,.5)
+.mask(shape(400,0.5,0.15))
+  .out()

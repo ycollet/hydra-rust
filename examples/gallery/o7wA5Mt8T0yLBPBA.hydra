@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+//Beams
+//Hirotoshi Uchida
+s0.initCam()
+synth=(mix)=>solid().add(osc(30).diff(osc(30).rotate(Math.PI/2)),mix)
+modulator=(moderate)=>osc(1,2,300).diff(gradient(1).diff(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth()).colorama([0,1].smooth().fast(1/moderate/10)))).invert().scale(.1).hue(()=>Math.sin(time/10),()=>Math.cos(time/10),()=>Math.tan(time/10))
+beam=(mix,moderate,amount,strength)=>solid().add(synth(mix)).invert().luma(.7).posterize(2,2).mult(modulator(moderate)).blend(src(o0).pixelate(amount,amount).scale(strength),.9)
+beam(1,.1,750,1.1).out()

@@ -1,0 +1,19 @@
+// Licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Black Sea Beach Jam 1 (2021)
+// by Boyan Mihaylov (TheKnowDough)
+// theknowdough.com
+
+gradient()
+.modulateKaleid(noise(2))
+.hue(0.5)
+.mask(osc(24, 0.15, 0.1)
+  .layer(solid(0.9, 0.51, 0.15).add(noise(5)))
+  .modulateKaleid(osc(18))
+  .kaleid(120)
+  .modulateHue(noise(5))
+  .rotate(1, 0.1)
+  .luma())
+  .mask(shape(6, 0.51, 0.25).rotate(1, 0.25).repeat(1,1).luma())
+  .modulateScrollX(noise(1.5))
+  .modulate(shape(4).repeat(12, 6))
+.out()

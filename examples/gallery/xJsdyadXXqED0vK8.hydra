@@ -1,0 +1,50 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// DUNKNOWN.USER feedbacks
+a.show()
+
+
+
+osc(10,2,4).mult(shape(4)).out(o0)
+src(o0).rotate(.03).out()
+
+
+
+noise(3,0.1,2)
+.mult(shape(3,4,90))
+.colorama(.95)
+.scale(()=> a.fft[3]*2)
+.out(o1)
+src(o0)
+.modulate(o0,0.01)
+.blend(o1,0.1)
+.out(o3)
+
+osc(3,0.03,2)
+.mult(shape([3,4,0].fast(10)))
+.scale(()=>a.fft[3]*2)
+.out(o1)
+
+
+osc(6,0.03,2)
+.mult(shape(4))
+.out(o1)
+src(o0)
+.modulateHue(src(o0)
+.scale(()=>a.fft[3]*2))
+.blend(o1,0.01)
+.out(o0)
+
+
+noise(3,0.1,59)
+.mult(shape(3,4,20))
+.colorama(.1)
+.scale(()=> a.fft[3]*10)
+.out(o1)
+src(o0)
+.modulate(o0,)
+.out(o1)
+
+
+
+
+render(1)

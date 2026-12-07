@@ -1,0 +1,7 @@
+shape(3)
+  .color(1,2,3)
+  .rotate(0.92, 0.3)
+  .pixelate(50, 10)
+  .mult(osc(40, 0.003).thresh(0.4).rotate(0, -0.02))
+  .modulateRotate(osc(20, 0).thresh(0.3, 0.6), () => 0.1 + mouse.x * 0.002)
+  .out(o0)

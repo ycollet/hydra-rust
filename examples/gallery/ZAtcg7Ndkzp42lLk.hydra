@@ -1,0 +1,23 @@
+osc(10, 0.1, 0.5)
+  .out(o0)
+
+solid(1, 1, 1)
+  .add(
+    shape(4)
+      .scale(0.5)
+      .repeat(4, 4)
+      .scrollX(0.1, 0.1)
+      .color(1, 1, 1)
+  )
+  .blend(o0)
+  .add(
+    shape(4)
+      .scale(0.01)
+      .rotate(0.25)
+      .scrollX(0.1, 0.1)
+      .color(1, 0, 1)
+  )
+  .add(
+    text("claim now", () => 0.5 + 0.2 * Math.sin(time), () => 0.5 + 0.2 * Math.cos(time), {size:0.1, color: [1,0,1,1]})
+  )
+  .out(o0)

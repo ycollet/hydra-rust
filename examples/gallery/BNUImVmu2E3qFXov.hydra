@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// KAL
+// by @JPBilowus
+noise(604.604)
+	.colorama(30.229)
+	.posterize(18.806)
+	.kaleid(42.159)
+	.saturate(1.838)
+	.posterize(7.468, 0.2)
+	.scale(50)
+	.out();

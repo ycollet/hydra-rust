@@ -1,0 +1,27 @@
+// Alexandre Rangel
+// www.alexandrerangel.art.br
+
+shape(64, 0.8, 0.01).scale(1,0.62,1)
+.diff(
+  osc(32,.02, ()=>Math.sin(time/30)*1.5+104.5)
+  .scale( ()=>Math.sin(time/3)*.13+1 )
+  .modulate(noise( ()=>Math.sin(time/22) + 1.5 ,.008))
+)
+.diff(
+  shape(64, ()=>Math.sin(time/9)*.2 + 0.6 , 0.01).scale(1,0.62,1)
+)
+.diff(
+  shape(64, ()=>Math.sin(time/8)*.2 + 0.5 , 0.01).scale(1,0.62,1)
+)
+.diff(
+  shape(64, ()=>Math.sin(time/15)*.2 + 0.4 , 0.01).scale(1,0.62,1)
+)
+.diff(
+  shape(64, ()=>Math.sin(time/11)*.2 + 0.3 , 0.01).scale(1,0.62,1)
+)
+.diff(
+  shape(64, ()=>Math.sin(time/13)*.2 + 0.2 , 0.01).scale(1,0.62,1)
+)
+.modulate(noise( ()=>Math.sin(time/22) + 1 ,.003))
+
+.out()

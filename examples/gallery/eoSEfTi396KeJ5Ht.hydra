@@ -1,0 +1,16 @@
+//Emiliano Sobrino C., (2026)
+//Visual arts student in Mexico City
+
+osc(600,.05,5)
+.blend(osc(50,-0.02,8))
+.diff(shape(3,0.5,0))
+.modulateRotate(osc(5,0.05))
+.modulateKaleid(osc(10,0.05))
+.kaleid(5).rotate(0,0.2)
+
+
+
+
+
+
+   .out(o0)

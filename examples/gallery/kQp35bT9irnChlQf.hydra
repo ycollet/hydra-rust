@@ -1,0 +1,12 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+shape(90,[.4,.75].smooth(), 0.0001)
+  .scale(1.2,1,1,.3,.2).color(.3,[.1,.7].smooth(),.8)
+  //.pixelate(100,[1,10].smooth(1)
+           
+  //.mult(osc([60,90].smooth(),0.003,[2,3].smooth()).rotate(1,0.09),50)
+  .mult(gradient([2,15]),.2)
+  .modulateRepeat(osc([1.8], [1], [2]), [2.0,25].smooth(), 1.0, 1, 1)
+  .out(o1)
+

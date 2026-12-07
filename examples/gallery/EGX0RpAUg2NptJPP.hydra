@@ -1,0 +1,23 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// @_ojack_
+// Fondo azul oscuro puro, sin verde ni rojo
+solid(0, 0, 0.1)
+  .blend(
+    osc(30, 0.05, 0.8)
+      .kaleid(6)
+      .color(0, 0, 0.7)
+      .rotate(0.03, 0.1)
+      // Modulación suave con ruido de baja frecuencia y menor intensidad
+      .modulate(noise(3, 0.5), () => mouse.x * 0.03)
+      .modulate(o0, 0.8)
+      .scale(1.003)
+      .contrast(1.2)
+  , 0.95)
+  .out(o0)
+
+
+
+
+
+

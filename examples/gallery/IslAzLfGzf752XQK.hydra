@@ -1,0 +1,7 @@
+shape(20)
+  .modulateRepeat(osc(.213),[.2,.13].smooth(.213/time))
+  .add(gradient(213,123,3.12))
+  .diff(voronoi(()=>Math.tan(213.321*.2)),21.3,0.213)
+  .modulateKaleid(osc(.213),[2,1.0213,.213].smooth())
+.colorama(2,213)
+  .out()

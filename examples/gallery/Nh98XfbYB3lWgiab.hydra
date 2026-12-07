@@ -1,0 +1,100 @@
+// --- Configuration vitesse globale ---
+speed = 0.5
+
+// --- Charger l'image des mains ---
+s0.initImage("https://i.imgur.com/TON_IMAGE.png") // remplace avec ton lien Imgur public
+
+// --- Base noir & blanc + contraste + silhouette ---
+const base = src(s0)
+  .saturate(0)
+  .contrast(2)
+  .brightness(-0.1)
+  .thresh(0.5)
+  .modulate(noise(3,0.2), 0.02)
+
+// --- Effet malaise : respiration + tremblement subtil ---
+const malaise = base
+  .scrollX(0, () => Math.sin(time*0.8*speed)*0.003)
+  .scrollY(0, () => Math.cos(time*0.6*speed)*0.003)
+  .modulate(noise(2,0.1), 0.04)
+  .contrast(1.4)
+  .luma(0.4,0.1)
+
+// --- Effet glitch + pixelation ---
+const glitch = malaise
+  .pixelate(
+    () => 150 + Math.sin(time*4*speed)*40,
+    () => 150 + Math.cos(time*4*speed)*40
+  )
+  .modulatePixelate(noise(5,0.3), 50)
+  .thresh(0.55)
+  .invert(() => Math.sin(time*0.1*speed)*0.5)
+
+// --- Effet VHS corrompue ---
+const vhs = glitch
+  .scrollX(() => Math.sin(time*7*speed)*0.003, 0)
+  .scrollY(() => Math.cos(time*6*speed)*0.003, 0)
+  .modulate(noise(10,0.4), () => 0.02 + Math.sin(time*0.5*speed)*0.02)
+  .contrast(1.2)
+  .add(src(glitch).color(0.7,0.7,0.7))
+  .kaleid(4)
+  .colorama(0.05)
+
+// --- Effet fantôme / apparition corrigé ---
+const ghost = vhs
+  .blend(
+    vhs.rotate(Math.sin(time*speed)*0.1).blend(src(0),0.8),
+    0.3
+  )
+  .modulate(noise(15,0.3), 0.02)
+  .brightness(-0.05)
+  .contrast(1.1)
+
+// --- MULTIVERSE pattern ---
+pat = () =>
+  solid()
+    .layer(
+      solid().diff(
+        osc((time/16) * speed, (time/1000) * 0.2)
+          .mult(
+            osc((time/8) * speed, (time/1006) * 0.2).rotate(1.57)
+          )
+          .modulate(shape(106,1,0.05))
+          .mult(shape(106,1,0.05))
+      )
+      .modulateScale(osc(2,0.125*speed),0.125)
+    )
+
+// --- Combinaison finale ---
+solid()
+  .layer(solid(1,1,1)
+    .mult(
+      pat().diff(src(ghost)
+      .scale(0.2)
+      .mult(solid(), [0.7,0.6,0.4,0.6])
+      .kaleid(1.01)
+      .saturate(0.3))
+    )
+  )
+  .layer(solid(1,1,1)
+    .mask(
+      noise(2,0.05)
+        .invert()
+        .colorama(2)
+        .posterize(8,4)
+        .luma(0.25)
+        .thresh(0.5)
+        .modulateRotate(osc(1,0.5))
+    )
+    .mult(
+      gradient(0.5)
+        .kaleid(1)
+        .colorama(2)
+        .saturate(1.1)
+        .contrast(1.6)
+        .mult(solid(),0.45)
+    )
+  )
+  .out(o0)
+
+render(o0)

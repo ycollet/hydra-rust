@@ -1,0 +1,21 @@
+//Nishioka Diddley
+//Glitched Lava Lamp
+
+osc(5,0.5,4)
+  .color(1,1,.5)
+  .rotate(Math.PI/2)
+  .blend(o1)
+  .saturate(2)
+  .brightness(.3)
+  //.diff(src(o1).scale(1.05))
+.out(o0)
+
+noise(2,1)
+  .colorama(.9)
+  .mult(src(o0).color(1,.5,0))
+  .saturate(5)
+.out(o1)
+
+render(o0)
+
+speed = 0.1

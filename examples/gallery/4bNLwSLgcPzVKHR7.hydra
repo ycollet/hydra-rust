@@ -1,0 +1,18 @@
+
+ 
+ // i´m here for your ship
+         //ig @0zze_ros
+               //2023-2077
+
+
+
+
+voronoi (2)
+osc (11,-2,74)  // frecuencia, sync, color offset
+.rotate(-760,-2) // direccion, velocidad
+.color(5,1,1)// r, g, b
+.kaleid(7)
+.pixelate(-10000000,34,0.009)
+.modulateRotate(osc(20, 0).thresh(0.3, 0.6), () => 0.1 + mouse.x * 0.002)
+.modulateScale(osc(2),-0.2, 2, 1, 0.3)
+.out ()

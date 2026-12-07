@@ -1,0 +1,7 @@
+gifUrl = "https://co.pinterest.com/pin/846254586243620389/"
+gifFrames = 20
+gifSpeed = 0.1
+
+gif(gifUrl, gifFrames, gifSpeed)
+  .modulate(osc(10), 0.5)
+  .out(o2)

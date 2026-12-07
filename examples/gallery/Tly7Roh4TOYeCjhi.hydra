@@ -1,0 +1,9 @@
+
+ 
+osc(20)
+  .rotate(4,0.1)
+  .colorama(0.5)
+.kaleid(7)
+.hue(0.8)
+.invert()
+  .out()

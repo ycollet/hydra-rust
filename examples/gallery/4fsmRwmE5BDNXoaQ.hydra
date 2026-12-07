@@ -1,0 +1,7 @@
+await loadScript('https://hydra-extensions.glitch.me/hydra-abbreviations.js')
+
+o()
+  .mS(o(8).rt())
+  .bl(n(8))
+  .mR(src(o0).msk(vr()))
+  .out()

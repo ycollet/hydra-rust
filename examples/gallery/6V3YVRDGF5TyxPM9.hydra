@@ -1,0 +1,45 @@
+//by @cy2:cyWavestiles
+await loadScript("https://unpkg.com/hydra-nodegl")
+
+setFunction({
+  name: 'hue2',
+  type: 'color',
+  inputs: [
+    {
+      type: 'float',
+      name: 'hues',
+      default: 0.4,
+    }
+  ],
+  glsl:
+`   const vec3 k = vec3(0.57735, 0.57735, 0.57735);
+    float cosAngle = cos(hues);
+    return vec4(_c0.rgb * cosAngle + cross(k, _c0.rgb) * sin(hues) + k * dot(k, _c0.rgb) * (1.0 - cosAngle),1);
+ `
+})
+osc(30,0.02).modulateRotate (osc(10).kaleid(500),0.8).diff(osc(30,0.02).rotate(1.56)).color(1,0,0).add(osc().diff(osc(30,0.05).rotate(1.56)).color(0,1,0)).color(0.2,0.2,0.2).add(osc(60,0.02).diff(osc(60,0.05).rotate(1.56)),0.05).add(osc(30),0.05).mult(gradient(1),0.7).colorama(0.2).scale(1,1).diff(solid(1)).hue2("time").repeat(1,2).polar().scroll(0,0,0.1).modulate(osc(5,0.3),0.05).modulateRotate(osc(4,0).rotate(1.55).kaleid(8).rotate(0.4).repeat(9,9).modulateScale(osc(8).polar(),0.5).swirl(3).rotate(0,0.1)).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

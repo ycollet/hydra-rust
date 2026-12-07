@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Monochrome Memoar
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+voronoi(15.657, 11.251)
+	.luma(1.001)
+	.add(shape(4.357, 0.37)
+		.luma(0.945))
+	.modulate(osc(-12343.383, -0.221)
+		.modulate(osc(0.37)
+			.luma(0.562)))
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.out();

@@ -1,0 +1,9 @@
+//feedback ping pong  | *| No score, but a feedback uwu
+//left block move mouse X position
+//right block move mouse Y position
+shape(4).scale(1,0.1).scrollX(0.3).scrollY(()=>mouse.x*-0.001)
+.add(shape(200,0.1).scale(0.5,0.5).repeat(1,1).scrollX([0.3,-0.3].smooth(1)))
+.add(shape(4).scale(1,0.1).scrollX(-0.3).scrollY(()=>mouse.y*0.001))
+.mult(solid([1,0.5].smooth(1).fast(4),0,[0.8,2].smooth(1)))
+.add(src(o0).colorama(0.008).scrollX(0.001),[0.9,0.95,0.97])
+  .out()

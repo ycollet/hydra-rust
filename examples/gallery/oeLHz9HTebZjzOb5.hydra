@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Mahalia H-R
+// IG: @mm_hr_
+
+osc(10, 0.1, 0.8)
+  .diff(osc(20, 0.05).rotate(0.5))
+  .kaleid(6) // Prova a cambiare questo numero (es. 4, 12, 99)
+  .color(0.5, 0.2, 1)
+  .out()
+

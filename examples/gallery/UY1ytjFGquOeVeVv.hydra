@@ -1,0 +1,10 @@
+voronoi(3,0.1,5).color(255,2,2).posterize(20,1)
+.modulateHue( gradient(0.03).kaleid(5) ,100)
+.modulate(
+  noise(8))
+.rotate(0.1,0.1)
+.blend(src(o0),.5)
+  .modulate(noise(), ()=>a.fft[0]*50 )
+  .out() 
+
+//PLEASE DO NOT SNEEZE OR YOU WILL DISTURB THE CODE!!!!

@@ -1,0 +1,3 @@
+osc(200, 0).kaleid(6).out(o0)
+osc(40,0).thresh().kaleid(3).out(o0)
+scale(1,1,()=>window.innerWidth/window.innerHeight)

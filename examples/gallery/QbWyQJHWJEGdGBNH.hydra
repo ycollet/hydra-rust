@@ -1,0 +1,15 @@
+s0.initCam();
+
+a.show();
+a.setBins(3);
+
+osc( 50, 0.5, 0 )
+.modulate(
+  src(s0) , 3
+)
+.saturate( 0.7 )
+.scale(
+  () => a.fft[0]
+).out( o0 );
+
+render(o0);

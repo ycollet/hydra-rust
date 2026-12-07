@@ -1,0 +1,7 @@
+s0.initScreen()
+
+src(s0).colorama([0.005,0.33,0.66,1.0].fast(2)).rotate(20,0.5).scale(0.5,1,1)
+.add(voronoi().blend(src(s0),1,2) .rotate(20,0.5).kaleid(50))
+
+
+.out()

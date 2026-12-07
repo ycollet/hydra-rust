@@ -1,0 +1,1 @@
+osc(15,1/8,300).kaleid(99).layer(gradient(1).sub(shape(99,0,1).colorama().mask(shape(4,[0,1].reverse().smooth(),[0,1].smooth())))).luma().modulate(src(o0).rotate(1,1).scale([.99,1.01].smooth()).thresh()).out()

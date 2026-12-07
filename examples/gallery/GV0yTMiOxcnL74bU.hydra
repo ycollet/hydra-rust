@@ -1,0 +1,4 @@
+//crea distintas variables para reemplazar los números del código, luego modifica el número de las variables y fíjate que sucede.
+//create different variables to replace the numbers in the code, then modify the number of the variables and see what happens.
+
+osc(60,1.8,0.9).repeat(9,8).kaleid(30).scrollX(3.2,0.9).scrollY(2.8,1.8).out()

@@ -1,0 +1,32 @@
+// A DREAM
+// This is my first experiment with Hydra, a tribute to Twin Peaks
+// by @hellowribs on IG
+
+osc(50, 0.1)
+	.color(1, 0, 0)
+	.modulate(
+  		osc(10, 0.05)
+  			.rotate(0.05)
+	)
+	.layer(o1)
+	.out(o0)
+
+osc(60, 0.03, 0)
+	.rotate(1.6)
+	.modulate(
+  		osc(60, 0.03)
+	)
+	.rotate(
+		({time}) => time / 2
+	)
+	.thresh()
+	.modulateScale(
+		osc(2, 0.5)
+			.rotate(1.6),
+  		1.2
+	)
+	.mask(
+		shape(4, 1)
+	)
+	.scrollY(-0.7)
+	.out(o1)

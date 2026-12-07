@@ -1,0 +1,38 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Zach Krall
+// http://zachkrall.online/
+
+osc( 215, 0.01, 2 ) // Slowed down scroll speed
+.modulate(
+  osc( 0.5, -0.03, 100 ) // Lower frequency for a slower modulating wave
+  .rotate(15)
+)
+.mult(
+  osc( 215, -0.01, 2) // Slower scroll speed here too
+  .pixelate( 50, 50 )
+)
+.color( 0.2, 0.0, 1 ) // Blue tones only
+.modulate(
+  osc( 2, -0.01 ) // Reduced frequency for slow movement
+  .rotate( 9 )
+)
+.add(
+  osc( 5, -0.09, 900 ) // Slowed down modulation speed
+  .color(0.2, 0, 1) // Blue and cyan tones
+)
+.mult(
+  shape(900, 0.2, 1)
+  .luma()
+  .repeatX(2)
+  .repeatY(2)
+  .colorama(0.2) // Subtle color transitions
+)
+.modulate(
+  osc( 3, -0.03, 900 ) // Slowed modulation oscillator
+  .rotate( 6 )
+)
+.add(
+  osc(2, 0.05, 90) // Very slow movement for subtle detail
+  .color(0.2, 0.4, 1) // Cyan and blue
+)
+.out()

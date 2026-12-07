@@ -1,0 +1,11 @@
+(async() => {
+    s0.initImage("https://64.media.tumblr.com/3ba9d9b7e50639d3864afd8c4af647eb/6f44e1d56d89ed39-e2/s1280x1920/228209822b78162bf0a64bb865b459a44c9b4be0.png")
+osc(1,1,2).diff(shape(6,1,0.01)
+        .scale(({time})=>Math.sin(time)*0.05 + 0.9)
+        .kaleid(20)
+        .rotate(()=>time%360))
+
+.diff(src(s0).saturate(0))
+.add(osc(1,0.5,5))
+.out()
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,24 @@
+
+ 
+ // moduladores
+//s0.initCam()
+//s1.initScreen()
+//s2.initScreen()
+//s3.initScreen()
+//src(s0)
+//src(s1)
+src(s2)
+src(s3)
+.layer(s0)
+.add(s1,2)
+.add(s3,0.2)
+.mask(s2)
+
+.modulateKaleid(solid(0,1,0)
+               .invert(34)
+                .colorama(0.2),3)
+.modulateRotate(osc(25),0.12)
+.modulateRepeat(voronoi(4,3)
+               .mask(gradient()))
+
+.out()

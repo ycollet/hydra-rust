@@ -1,0 +1,50 @@
+//by @cy2
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-softpattern.js")
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-noise.js")
+
+setFunction({
+    name: 'juliawarp',
+    type: 'coord',
+    inputs: [
+      { name: 'freq', type: 'float', default: 1 },
+      { name: 'mult', type: 'float', default: 1.5 }
+    ],
+    glsl: `
+   vec2 st =(_st*2.0-1.0)*1.0*mult;
+   
+  st/=dot(st,st)+0.2;
+  
+  st/=dot(st,st)+0.25;
+  
+ //float r=length(st),a=atan(st.x,st.y);
+ 	for (int i = 0; i < 4; i++) {
+ float r=length(st*abs(sin(sin(freq)*0.5-0.5)*0.05+1.0))-0.34,a=atan(st.x,st.y)-0.7;
+ st=(vec2(sin(a*4.0),cos(a*4.0))*pow(r,4.0))*0.5+0.95;}
+  return sin((((st*0.5)+normalize(st*0.5))*0.3)*0.4)*0.5+0.5;
+    `
+})
+unoise(3,.1,1).mult(blobs(),0.5).modulateRotate(concentric(),9).juliawarp("(time+length(st-0.5)*2.0)").color("_hsvToRgb(vec3(time*0.5,1.,1.)).r","_hsvToRgb(vec3(time*0.5,0.5,0.6)).g","_hsvToRgb(vec3(time*0.5,1,1)).b").blend(o0,0.7).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

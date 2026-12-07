@@ -1,0 +1,8 @@
+//@__janicebryson
+
+shape(99,0.15,.5)
+.color(1,0.006,-7)
+.mult(osc(-6.6,0.1,666))
+.modulate(noise(6666,3))
+.modulateScale(osc(5),6)
+.out()

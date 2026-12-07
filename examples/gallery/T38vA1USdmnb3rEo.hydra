@@ -1,0 +1,14 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-blend.js")
+//CHEMOTROPH THINGIE 2!!!!!
+//heres my goddang shit
+//https://splifffingers.bandcamp.com/album/3-1-5-2-4-3-7-5-2-4
+
+osc(30)
+	.screen(noise(3,1).pm())
+	.linearBurn(gradient(1).hue(.3))
+	.sub(
+  		src(o0).scale(.9),.5
+	).divide(src(o1),.65).saturate(()=>1.1).hue(Math.sin(time/500))
+	.out(o0)
+
+osc(()=>45+.9*a.fft[0]).color(Math.tan(time),Math.sin(time/7+3),Math.sin(time/2+50)).kaleid(7).contrast(()=>a.fft[1]*2).saturate(()=>1.1).add(src(o0).scale(.25)).out(o1)

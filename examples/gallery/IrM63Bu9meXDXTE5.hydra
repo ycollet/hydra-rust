@@ -1,0 +1,7 @@
+
+ 
+shape(999, 1, 0.6).mult(noise(2, 2).color(0.4, 1, 1).modulate(noise(), 0.3))
+.saturate(2)
+.scrollY(-0.9, -0.9)
+.modulate(o0, 0.3)
+.out(o0)

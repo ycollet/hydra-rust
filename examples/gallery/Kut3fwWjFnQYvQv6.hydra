@@ -1,0 +1,14 @@
+//Fausto Senyk
+osc(() => a.fft[0]*20+10).out()
+
+noise()
+.out(o1)
+
+src(o3)
+.blend(solid(1))
+.color(1,0,0)
+.blend(o1)
+.blend(o0)
+.out(o3)
+
+render (o3)

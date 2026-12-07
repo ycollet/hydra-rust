@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Nelson Vera
+// twitter: @nel_sonologia
+
+osc(8,5,1).color(2, 3,5).rotate(2,4).pixelate(2,5).repeat(2,3).scroll(2,6).kaleid(4,4)
+.out()
+
+
+
+
+

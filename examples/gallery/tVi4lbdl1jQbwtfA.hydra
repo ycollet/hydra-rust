@@ -1,0 +1,8 @@
+
+
+// Shihpin Lin 
+// June 2021
+
+gradient(0.25).posterize(24,0.6).contrast(3)
+  .modulate(voronoi(10,0.4,0.9),0.3).mult(o0,0.93).modulate(noise(8,6).pixelate(60,92),0.105)
+  .modulate(noise(1,2),0.09).modulate(o0,0.05).blend(voronoi(68,29,0.032),0.26).out()

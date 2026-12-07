@@ -1,0 +1,36 @@
+//BOLSA
+s0.initImage("https://i.ibb.co/Vm1b05r/zy4h2ao4lienzo.png")
+src(o0).scale(1.0025)
+  .layer(src(s0)
+         //.scrollX(() => -mouse.x / 4).scrollY(() => -mouse.y / height)
+         .modulateScale(osc([0.1,1].smooth().fast(0.001)))
+         .modulate(osc(0.1))
+         .modulate(noise(0.05))
+        )
+.saturate(()=>a.fft[0])
+ .blend(o0,.05)
+.modulate(o0,[0.0001,0.01].smooth().fast(0.05))
+  .out()
+
+
+src(o0).contrast(()=>Math.sin(time))
+  //.modulateScale(osc(0.1))
+  .out(o1)
+
+
+src(o2).scale(1.0025)
+  .layer(src(s0)
+         .scrollX(() => -mouse.x / 4).scrollY(() => -mouse.y / height)
+         .modulateScale(osc([0.1,1].smooth().fast(0.001)))
+         .modulate(osc(0.1))
+         .modulate(noise(0.05))
+        )
+.saturate(()=>a.fft[0])
+ .blend(o2,.05)
+.modulate(o2,[0.0001,0.01].smooth().fast(0.05))
+  .out(o2)
+
+src(o0).blend(o1,[0,1,0].smooth().fast(0.1))
+  .blend(o2,[0,0,1].smooth().fast(0.1))
+  .out(o3)
+render()

@@ -1,0 +1,11 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+voronoi(9, 30)
+  .add(shape(4.51, 0, 0.3))
+  .scale(1.411).repeat(9, 3.06)
+  .scrollY(2.176, 100)
+.rotate(0.8,[1,5])
+.kaleid([5,10,33,44,55,66,77,88,99])
+.color([1,50,9],2).modulate(osc(),[2,0,3,6])
+.add(shape(3,0.5).rotate(2,0.6).scrollY(9))
+.add(voronoi())
+  .out();

@@ -1,0 +1,32 @@
+//@h1r010sh1
+src(o0)
+  .layer(
+    shape(4, 0, 1)
+      .colorama(2)
+      .diff(
+        gradient(1).hue(
+          () => Math.sin(time / 10),
+          () => Math.cos(time / 10),
+          () => Math.tan(time / 10)
+        )
+      )
+      .modulate(
+        src(o0)
+          .scale([0.9, 1.1].smooth())
+          .thresh()
+      )
+      .luma([0, 1].smooth())
+  )
+  .modulateRotate(
+    src(o0),
+    [0, 1].smooth().fast(1 / 2)
+  )
+  .modulate(
+    src(o0),
+    [0, 1]
+      .reverse()
+      .smooth()
+      .fast(1 / 2)
+  )
+  .blend(o0, 0.9)
+  .out();

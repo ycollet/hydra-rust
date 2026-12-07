@@ -1,0 +1,6 @@
+speed=3
+voronoi(4,-0.1,5)
+.add(osc(5,0,1)).kaleid(7)
+.scale(1,1,2).colorama(.7).color(1, 0.4, 1).hue(.33)
+.modulate(src(o0), 0.05).invert()
+  .out(o0)

@@ -1,0 +1,17 @@
+function array(init, term, step, ratio) {
+	let ary = [];
+	for (let i = init; i <= term; i += step) {
+		ary.push(i);
+	}
+	return ary.map(x => x * ratio);
+}
+osc(1, 2, 300)
+	.diff(gradient())
+	.hue("st.x+st.y")
+	.color("st.x*st.y", "st.x/st.y", "st.y/st.x")
+	.scale(1 / 10)
+	.invert("st.y*0.5")
+	.invert("st.x*1.5")
+	.blend(o0, array(0, 0.5, 0.1, 2)
+		.smooth())
+	.out()

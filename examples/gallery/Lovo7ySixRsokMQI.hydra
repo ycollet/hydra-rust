@@ -1,0 +1,16 @@
+const {sculptToHydraRenderer} = await import("https://local.emptyfla.sh/shader-park-core.esm.js")
+
+sculptToHydraRenderer(()=>{
+  let mouse2 = input2D()
+  rotateX(mouse2.x/2000)
+  rotateY(mouse2.y/2000)
+  box(.5,.5,.5)
+}, {
+  mouse2: ()=>[mouse.x, mouse.y]
+}).out(o0)
+
+osc()
+	.layer(src(o0).luma())
+	.out(o1)
+
+render(o1)

@@ -1,0 +1,17 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// tropical juice
+// by Ritchse
+// instagram.com/ritchse
+voronoi(2.344, 0.375, 0.336)
+	.shift(0.155)
+	.modulatePixelate(voronoi(4.805, 0.33), 59.545, 0.248)
+	.scale(() => 0.707 + Math.sin(time * 2.219) * 0.092)
+	.diff(voronoi(5.327)
+		.shift(0.072))
+	.diff(osc(2.254, 0.128, 0.322)
+		.rotate())
+	.brightness(0.025)
+	.contrast(1.503)
+	.saturate(1.632)
+	.out();
+speed = 0.015;

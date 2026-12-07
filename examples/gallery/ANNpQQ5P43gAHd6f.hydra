@@ -1,0 +1,2 @@
+//@h1r010sh1
+shape(99,0,1).add(gradient(1)).colorama(5).sub(osc(60,1/8,300).r(3).kaleid(99)).modulateScale(o0,3/16).blend(o0,[.9,.99].smooth()).out()

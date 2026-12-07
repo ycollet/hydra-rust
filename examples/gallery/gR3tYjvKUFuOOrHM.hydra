@@ -1,0 +1,18 @@
+// mostra i livelli audio in basso a destra
+a.show()
+
+// voronoi senza colori
+
+voronoi(10, 1, 1) 
+  .out(o0)
+
+
+//voronoi con colori, assegnati con () => 
+voronoi (10, 0, () => 1)
+.colorama(10, 10)
+.out(o1)
+
+
+//voronoi che cambia con audio
+solid
+render()

@@ -1,0 +1,28 @@
+
+A = ()=> window.innerHeight/window.innerWidth
+await loadScript('https://hydra-extensions.glitch.me/hydra-alpha-issue-playground.js')
+
+
+shape(300,.4,.2).stluma(.5,.9).color(.5,.6,1).scale(()=>1+Math.sin(time/2)/10)
+.stlayer(shape(300,.2,.2).stluma(.9).color(1,.6,.5).scale(()=>1+Math.sin(time/3)/7))
+.stlayer(shape(300,.1,.1).stluma(.9).color(.6,1,.5).scale(()=>1+Math.sin(time/5)/2))
+.stlayer(shape(300,.025,.2).stluma(.9).color(.6,1,.5).scale(()=>1+Math.sin(time/2)/20))
+
+  
+  
+  
+  .scale(1,A).out(o1)
+
+
+src(o2)
+.layer(src(o1))
+
+.scale(1.1)
+.scrollX(()=>Math.sin(time/5)/50)
+
+.modulateRotate(noise(5,.2),.2)
+.out(o2)
+
+src(o2)
+.scale(1.2)
+.out()

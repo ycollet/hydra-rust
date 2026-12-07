@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// "the-wall"
+// Alexandre Rangel
+// www.alexandrerangel.art.br/hydra.html
+osc(5, 0.02, 1.2)
+  .color(3, () => mouse.x/window.innerWidth, () => mouse.y/window.innerHeight)
+  .rotate(() => mouse.x * 0.005, 0.02)
+  .modulate(noise(5), () => mouse.y * 0.002)
+  .blend(o0, 0.9)
+  .out()
+
+

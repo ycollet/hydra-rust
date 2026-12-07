@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+gradient([2,2,3])//es una fuente de imagen  
+.mask(shape(9999)).//es una fuente que crea una forma
+repeat(10,10).//repite una forma en la fuente de imagen
+out()//es una fuente de imagen
+//trabajo de pablo y sebastian

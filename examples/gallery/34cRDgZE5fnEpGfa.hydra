@@ -1,0 +1,11 @@
+g= 0.6;
+f= 0.2;
+u= 2;
+p= 6;
+
+noise(p,g,u).colorama(f).mult(shape(f,u,g)).out()
+
+
+
+
+

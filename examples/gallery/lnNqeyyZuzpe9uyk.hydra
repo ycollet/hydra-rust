@@ -1,0 +1,6 @@
+osc(20, 0.1, 0.8)
+  .color(0.8, 0.3, 0.6)
+  .rotate(0.1, 0.1)
+  .kaleid(200)
+  .scale(1, () => (-1.0 + Math.sin(Date.now() * 0.00001)) / 2)
+  .out(o0);

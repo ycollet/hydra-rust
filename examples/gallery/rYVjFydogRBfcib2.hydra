@@ -1,0 +1,25 @@
+s0.initCam()
+s1.initAudio() // inicializa entrada de audio/micrófono
+
+// Variable para suavizar el volumen
+let level = 0
+
+// Actualiza nivel de audio en tiempo real
+setInterval(() => {
+  // getAudio() devuelve valores entre 0 y 1
+  level = 0.8 * level + 0.2 * getAudio()
+}, 50)
+
+// Render principal
+src(s0)
+  .color(() => 0.5 + level, () => 1 - level, () => 0.5 * level) // cambio de color según volumen
+  .modulate(
+    osc(() => 20 + level * 60, () => 0.05 + level * 0.3, 1)
+      .color(1, 0, 0)
+      .add(osc(() => 20 + level * 60, () => 0.07 + level * 0.3, 1).color(0, 1, 0))
+      .add(osc(() => 20 + level * 60, () => 0.09 + level * 0.3, 1).color(0, 0, 1))
+      .modulate(noise(3, () => level * 0.8))
+      .kaleid(() => Math.floor(level * 6) + 1) // número de lados según volumen
+      .scale(() => 1 + level * 0.5) // zoom reacciona a picos
+  )
+  .out()

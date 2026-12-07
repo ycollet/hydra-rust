@@ -1,0 +1,25 @@
+//@LUIS CALAVERA
+//Pasa la mano por la camara
+//Pass your hand through the camera
+solid(0.8)
+  .add(noise(1, 2))
+  
+  .diff(shape(3).rotate(3, 3).colorama(0.05, 0.5))
+  .diff(
+    shape(3).rotate(-3, -3).colorama(0.1, 0.9)
+  )
+  
+  .out();
+speed=12050
+s0.initCam();
+src(s0)
+  .add(o0)
+  .hue(5)
+  .scale(-1, 1)
+  .rotate(50, 0.4)
+  .modulate(o1)
+  .modulate(osc(2, 0.8))
+  .contrast(-4)
+  .out(o1);
+render(o1);
+

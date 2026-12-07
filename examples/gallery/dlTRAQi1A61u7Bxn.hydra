@@ -1,0 +1,6 @@
+osc(5,0.1,20)
+  .diff(noise(2,0))
+  .invert(({time}) => (Math.sin(time*0.05)*0.1) + 0.8)
+  .pixelate(3,44)
+  .modulateKaleid(noise(3,0.005))
+  .out()

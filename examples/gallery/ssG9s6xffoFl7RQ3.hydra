@@ -1,0 +1,37 @@
+bpm = 150
+//
+s0.initImage("https://i.ibb.co/kM2YBtC/DALL-E-2023-04-25-10-55-56-removebg-preview.png")
+s1.initImage("https://i.ibb.co/8cKQ5TC/DALL-E-2023-04-25-10-56-54-removebg-preview.png")
+s2.initImage("https://i.ibb.co/X2nH1XW/Schermata-2023-04-11-alle-10-52-13-removebg-preview.png")
+s3.initScreen()
+//
+src(s0)
+	.colorama([1000, 500, 100, 50], [1000, 500, 100, 50].smooth())
+	.shift(3)
+	.modulate(src(o0)
+		.shift(10)
+		.blend(osc([1, 5, 50, 5].smooth())
+              )
+              .modulatePixelate(voronoi([bpm/time,1/time,0/bpm],[bpm/time,1/time,0/bpm]),[300,200,180,150,130,150,180,200])
+	)
+	.kaleid([2])
+	.repeat([6,12,24,3])
+
+.diff(src(s1)
+         .colorama()
+	     .repeat([6,12,24,3])
+      .pixelate([300,200,180,150,130,150,180,200],          [300,200,180,150,130,150,180,200])
+         .modulatePixelate(voronoi([bpm/time,1/time,0/bpm],[bpm/time,1/time,0/bpm]),[300,200,180,150,130,150,180,200])
+.modulateScale(osc(time),Math.sin(bpm*time))         
+         )
+.modulateScale(src(s2)
+              .colorama([1000,300,100,600,500].smooth())
+               .kaleid()
+               .repeat([2,10,6,18].smooth())
+              )
+.modulatePixelate(src(s3),[300,100,40,600]
+                  )
+.scroll()
+.colorama([1000,300,100,50,400,700])
+
+	.out(o0)

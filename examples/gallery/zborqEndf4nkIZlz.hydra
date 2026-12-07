@@ -1,0 +1,23 @@
+// osc, shape, noise, voronoi, rotate, pixelate, kaleid
+// repeatX, repeatY
+// initCam, initImage
+
+// rækkefølgen af inputs ændrer output
+// .rotate.pixelate
+// .pixelate.rotate
+// render()
+
+s0.initImage("https://freight.cargo.site/t/original/i/c091354ce4db1e7feca900c24ba1004e9cb01228deb41e1e07c5b1ac7ddc399a/vlcsnap-00002.jpg")
+s1.initVideo("https://streamable.com/9566o5") //¿doesn't seem to work?
+
+src(s0)
+  .scale([0.7, 0.2].smooth(1).fast(0.1))
+  .color([0.1,0.5,0.9].smooth(0.2).fast(0.5)).invert(1.5).scrollY(0.02,0.02).scrollX(0.02,0.02).modulateScale(src(s0), [0.1,100].smooth().fast(0.2))
+  // .kaleid([2,10,1,4].smooth(1).fast(0.01))
+  // blend(src(s1),0.5)
+  .out()
+
+src(s1).out(o1)
+render()
+
+speed = 0.5

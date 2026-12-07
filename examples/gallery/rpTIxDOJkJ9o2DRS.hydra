@@ -1,0 +1,16 @@
+src(o0)
+	.blend(shape(4,1,.01).color(.45,0,.41),2.5)
+	.scale(1.11)
+	.diff(shape(4, .6, 1e-6)).modulate(osc(3,4))
+	.color(.9, 0, .8)
+	.layer(shape(99, .2, 1e-6)
+		.color(.8, 0, 8)
+		.rotate(0, .2)
+        .scale(({time})=>Math.sin(time*15)+1.5)
+        //.modulateHue(osc(10, -.06))
+           	//.scrollX(0,[.1,-.1,.1,-.1].smooth())
+		.luma(0.5, .8)).rotate(0,1)
+	.blend(o0, [.9,1].smooth())
+	.out(o0)
+
+speed=.05

@@ -1,0 +1,23 @@
+
+
+
+
+
+
+
+
+
+
+
+osc(24, 0.1, 1)
+	.kaleid(100)
+	.color(0.65, 0.25, 0.75)
+	.repeat(5, 5)
+	.modulate(noise(10, 1), 0.5)
+	.rotate(0, 0.25)
+	.scale( ()=> Math.sin(time))
+	.out()
+
+
+//setResolution(1400, 1400)
+//screencap()

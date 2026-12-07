@@ -1,0 +1,31 @@
+// by cy2 : cyCamA
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/all.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-outputs.js")
+o0.setLinear()
+s0.initCam()
+src(o0).modulateRotate(osc(3,0.3).kaleid(360),0.05).rotate(-0.025).add(src(s0).modulateScale(shape().repeat(40,40),9).color(-1).hsvshift("time*0.3",1,0.1).colorama()).hsvshift(-0.02,1.0,0.9).colorama(0.02).modulateScale(shape(),()=>Math.sin(a.fft[1]*9.0)*0.1).modulateHue(o0,2).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

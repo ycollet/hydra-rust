@@ -1,0 +1,14 @@
+
+
+
+
+s0.initCam()
+
+//1 MAY INTERNATIONAL FIGHT DAY!!!!
+  
+src(s0)
+	.blend(o0, 0.55)
+	.saturate(9.04)
+.out()
+
+render(o0)

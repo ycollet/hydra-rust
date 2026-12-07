@@ -1,0 +1,7 @@
+noise(1,1,24).add(voronoi(5,0.5,5,67)).add(voronoi(15,67,0.8,20)).add(noise(10,10)).add(noise(24,67)).out()
+
+
+
+
+
+

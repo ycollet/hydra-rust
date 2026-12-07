@@ -1,0 +1,43 @@
+
+//instagram.com/dnlsmm.studio
+//danielsamama
+
+A = window.innerHeight/window.innerWidth
+
+osc(3,0,20).hue(-.15).saturate(1.2)
+
+.blend(gradient(10),.05)
+.modulateScale(noise(2,.1))
+.modulatePixelate((noise(2,.05)),10)
+
+.saturate(1.1)
+
+.blend(src(o0).scale(1.01))
+.blend(src(o0).scale(1.02))
+.blend(src(o0).scale(1.03))
+.blend(src(o0).scale(1.04))
+
+
+.layer(noise(2,.05).luma(.5,.1).invert().thresh().color(0,0,1))
+
+
+.out(o1)
+
+src(o1)
+
+
+.layer(noise(500,.1).luma(.8)
+      .mask(noise(2,.05).thresh())
+       
+      )
+.add(shape(300,.35,.25).scale(1,A,1).luma().color(1,1,0)
+       .mask(noise(2,.05).thresh())
+       
+     
+       )
+
+
+.out()
+
+
+//hush()

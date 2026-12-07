@@ -1,0 +1,44 @@
+
+ // Angeles. Momentos efimeros
+p1 = new P5()
+p2 = new P5()
+elTexto01 = "MOMENTOS"
+elTexto02 = "EFIMEROS"
+p1.hide()
+p2.hide()
+s0.init({src:p1.canvas})
+s1.init({src:p2.canvas})
+src(s0).scrollX(0.1,0.1).blend(src(s1).scrollY(0.1,0.1))
+.blend(src(o0).rotate(0.1,0.1)
+  .modulate(osc(),0.01)
+  .colorama(2),10)
+  .modulateKaleid(shape(4,0.1,1))
+  .color(1,1,20)
+  .scale(() => Math.sin(time)+1 *1.5)
+.blend(src(s0).scrollX(1,0.1)
+.blend(src(s1).scrollY(0.1,0.5))
+  .rotate(1,.8)
+  .modulate(osc(),0.01))
+  .scale([1,1.05]
+  .smooth())
+.add(src(s0).scrollX(0.1,0.1)
+.blend(src(s1).scrollY(0.1,0.1))
+ .scroll(0.05,0.05)).rotate(1,.8)
+
+  .out()
+
+p2.draw = () => {
+ p2.background(0);
+  p2.fill("violet");
+ p2.textAlign(p1.CENTER);
+ p2.textSize(180);  
+ p2.text(elTexto02, p1.width/2, p1.height/2);
+}
+
+p1.draw = () => {
+ p1.background(0);
+  p1.fill("purple");
+ p1.textAlign(p1.CENTER);
+ p1.textSize(80);  
+ p1.text(elTexto01, p1.width/2, p1.height/2);
+}

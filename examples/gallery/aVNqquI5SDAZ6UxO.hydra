@@ -1,0 +1,76 @@
+
+
+//Visual Warrior Code 2:
+
+//Buffer 1:---------------------------------------------------------------------
+
+a.setBins(4)
+a.setScale(12) // helpful when the audio reaction if not strong enough. make the value lower (like 1-2) for stronger effect. higher values (up around 10) - make the effect smaller 
+a.setSmooth(0) // the higher the value (up to 0.99) - the smoother the effect of the audio reaction
+a.setCutoff(1) // also try value 1. the lower the threshold - the stronger the effect of the audio reaction
+//—----
+
+voronoi(1)
+.modulateScale(o0,[0,5].fast(5))
+.modulateScale(gradient(),8,.1)
+.repeatX(.2)
+.repeatY(.9)
+
+.kaleid([1,2,3,4,1,5,2].fast(1))
+.invert([1,0].fast(3).smooth(.8))
+.invert([1,0,0,0].fast())
+
+.thresh()
+
+.rotate(Math.PI / 2)
+
+.repeatY([2,1,0,3], [1,0,.5,5,2,3])
+.repeatX([5,1,0], [1,4,2])
+
+.modulateScale(o2,()=>a.fft[0]) 
+
+.out(o0)
+
+speed = 6
+
+//Buffer 2:----------------------------------------------------------------------
+s1.initVideo("https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3M2I0ZTBocDV0ejR4cjVnMXg0Zm5wOHVicGU5NjdkdXl3bm9lajhraiZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/pXxMpHrk8Z2TL52eBU/giphy.mp4")
+src(s0) //You always need to pair this with a GIf link
+
+
+//Santabro tool Kit
+.layer(src(o0).mask(shape(4,1,0).scale([-.9,.2,0.3,.9].smooth().fast(1),0.9)
+.scrollX(0.2,[-.9,.9,.2].fast(2))).scrollX(0.001)).modulateScale(o0,0.02) // one of the feedback effects from my toolkit - for your practice you can try to divide it into the parts it consists of to understand the logic! :)
+
+//Diff layering with shift gives an interesting effect of layering
+.diff(src(o0).shift(0.1)) // diff layering with shift gives an interesting effect of layering
+.saturate(2).contrast(2).invert() // just getting to bw with higher contrast
+
+
+.pixelate(200,200)
+.color(1,0,3)
+.colorama([0.005,0.33,0.66,1.0].fast(0.125))
+
+// Kaleid symmetry
+.kaleid(2) /// symmetry
+.kaleid(7)
+
+//Colorama Audio
+.colorama(() => a.fft[3] * 2)
+ 
+.color(
+  () => a.fft[0] * 2,  // red reacts to bass
+  () => a.fft[1] * 2,  // green reacts to mids
+  () => a.fft[2] * 2 )  // blue reacts to highs
+
+src(s1)
+.modulate(o0,1)
+
+.scrollX(0.5,.02)
+
+.out(o2)
+
+render(o2)
+//render()
+
+

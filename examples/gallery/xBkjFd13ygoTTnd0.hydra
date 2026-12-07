@@ -1,0 +1,19 @@
+// @woshibide
+
+let ch1 = () => a.fft[0];
+let ch2 = () => a.fft[1];
+let ch3 = () => a.fft[2];
+let ch4 = () => a.fft[3];x
+
+a.show();
+a.setScale(2.826);
+a.setSmooth(0.9);
+a.setCutoff(3.325);
+
+osc(ch1, 0.012, ch4)
+	.rotate(0.992, 0.008)
+	.mult(osc(10, 0.113)
+		.modulate(osc(20.261)
+			.rotate(Math.tan(time), -0.039), 0.544))
+	.color(2.83, 0.142, 0.464)
+	.out(o0);

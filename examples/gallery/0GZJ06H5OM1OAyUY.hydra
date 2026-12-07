@@ -1,0 +1,12 @@
+//ENZZO CALLEGARI
+//ZOEN_CALEGA
+shape(2)
+.mult(osc(13,0.5,5))
+.modulateRepeatX(osc(8), 5.0, ({time}) => Math.sin(time) * 1)
+.repeat(1.0, 2.0, 0.0, 0.0)
+.out(o0)
+
+
+
+render(o0)
+ 

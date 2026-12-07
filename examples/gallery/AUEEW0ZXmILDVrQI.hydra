@@ -1,0 +1,49 @@
+
+ 
+//LA QUINTA ESCENCIA ATRAVIESA 
+//TODA LA MATERIA 
+//AGUA QUE QUEMA, ALMA QUE ASCIENDE 
+//EN EL VIENTRE DEL VIENTO 
+//DODECAHEDRO QUE EMBRIAGA 
+//A LOS SABIOS Y CORROE 
+//AL SOL Y A LA LUNA 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+s0.initCam()
+
+osc(Math.PI*1,1,0).kaleid(5).repeat(5,5).rotate(1.1).modulateScale(osc(0.99,0.3,0.4)).layer(osc(1,0.6,1.2).mask(shape(5,1,0.5).color(0.3,0.6,0.9))).modulateRotate(shape(5,0.2,0.3)).modulateRotate(shape(5,0.1,1)).color(0.3,0.6,0.9).rotate(0.1,0.1).modulate(osc(1).rotate(0.1).add(src(s0))).out(o0)

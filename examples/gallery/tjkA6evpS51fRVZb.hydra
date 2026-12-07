@@ -1,0 +1,3 @@
+
+// waves @ workshop ntua 113_2即時編程 
+shape(3).modulateRepeatY(osc(), 221.123, ({time}) => Math.sin(time) * 0.5).out(o0)

@@ -1,0 +1,23 @@
+//by Lorenzo Bove
+osc(()=>15+(0.006*Math.sin(time)),0.4,1)
+  .modulate(osc(()=>6+(Math.sin(time*0.0001)),0.1),2)
+  .modulate(voronoi(()=>1.5+(0.5*Math.sin(time*0.001)),0.1).colorama(50),3)
+  .add(shape(3,0.7).kaleid(()=>1.5+(0.5*Math.sin(time))))
+  .modulate(osc(10,0.1,2).repeat(()=>2*Math.sin(time*0.0001),2))
+  .modulate(shape(()=>3.5+(1.5*Math.sin(time*0.03)),0.1,0.2),0.3)
+  .contrast(()=>7+(10*Math.sin(time*0.1))).add(noise(4),5)
+  .modulate(o1)
+  .add(o2,()=>3.5+(1.5*Math.sin(time)))
+  .rotate(0.1,0.01).out(o0)
+
+shape(20,0.1,0.3)
+  .scrollX(2,2)
+  .scrollY(2,2).rotate(1,0.2)
+  .out(o1)
+
+shape(1,0.6,0.3)
+  .colorama(0.1)
+  .rotate(8).scrollX(-1).modulate(o0).repeat().out(o2)
+
+render(o0)
+

@@ -1,0 +1,31 @@
+
+ 
+solid()
+.add(osc(100,0.1).invert(-2).kaleid(3).modulateScale(gradient().g(7).diff(
+    shape(100, 0.29, 0.34)
+      .scale(1.1, 0.6)
+      .r()
+      .scale(1.4)
+      .kaleid(3)
+      .mult(
+        noise(5, 0.03)
+          .brightness(3)
+          .mult(
+            osc(
+              9,
+              0.09,
+              () => 0.2 * Math.sin(time * 3) + 0.5
+            ).color(-0.5, 0.5, 0.5)
+          )
+      )
+  ).modulateScale(
+    shape(400, () => Math.sin(time * -1)*-0.5, 1)
+      .scale(1, 0.6)
+      .g(),
+    1,
+    1,
+    () => (time * -1) % 7
+  )))
+.out()
+
+render(o0)

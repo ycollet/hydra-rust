@@ -1,0 +1,11 @@
+// Steven Yi
+// Rhythm, Bits, Patterns
+
+osc(50, 0.01, 1.4)
+	.rotate(() => { let t = Math.floor(time * .5); return t >> 2 & t % 7 ^ (t >> 1) * Math.PI})
+	.modulate(noise(10))
+	.color(2.1,0.8,1.1)
+	.pixelate(1,() => [10, 100, 20][Math.floor(time * .55)  % 67 %33 % 17 % 11% 3])
+ 	.mult(osc(500, () => [-.005, .005, 0][Math.floor(time * 2)  %77 %34 % 17% 3], 1))
+    .kaleid(() => [1, 2, 5, 7, 0][Math.floor(time * 1.77)  %77 %34 % 17% 13 % 5])
+  .out()

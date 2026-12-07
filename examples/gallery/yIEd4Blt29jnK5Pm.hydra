@@ -1,0 +1,23 @@
+
+setResolution(512,512)
+const a1 = () => osc(4,0.9).repeat(99,66).invert().color(1,0,1).scrollY(0,-0.01)
+  .modulateScale(gradient().rotate(Math.PI).g(),()=> 20)
+
+.repeat(1,2).rotate(Math.PI).scroll().kaleid(1,1)
+.mask(shape(3,.5).scrollY(.5).scale(1,1.7).kaleid(2))
+const a2 = () => shape(4,0.9).repeat(99,66).invert().color(1,0,1).scrollY(0,-0.01)
+  .modulateScale(gradient().rotate(Math.PI).g(),()=> 20)
+
+.repeat(1,2).rotate(Math.PI).scroll().kaleid(1,1)
+.mask(shape(3,.5).scrollY(.5).scale(1,1.7).kaleid(2))
+const a3 = () => voronoi(4,0.9).repeat(99,66).invert().color(1,0,1).scrollY(0,-0.01)
+  .modulateScale(gradient().rotate(Math.PI).g(),()=> 20)
+
+.repeat(1,2).rotate(Math.PI).scroll().kaleid(1,1)
+.mask(shape(3,.5).scrollY(.5).scale(1,1.7).kaleid(2))        
+  
+  a1().blend(a2().blend(a3())).add(a1().rotate(Math.PI/2)).sub(shape(4,0.00011,1))
+        
+        .out(o1)
+
+src(o1).modulate(noise(1),).add(src(o1).modulate(noise(111)),.2).scale(1.2).out()

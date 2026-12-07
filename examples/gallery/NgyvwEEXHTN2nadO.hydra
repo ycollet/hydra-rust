@@ -1,0 +1,18 @@
+
+ 
+ // Yan S.   x:@Yande_X Tlg: @cosasdeyan
+// -Suits from Space-
+
+shape([7,4],0.55,0.1)	
+.rotate (1,0.63)
+.color(0,0.12,0)
+.repeat(6,4,0.2,0)
+.pixelate(640,360)
+.scroll(1,1,0.1,0.2043) .rotate([1,4,20],0.33)
+.add(shape(3,0.1,0.3)	.color(0.1,0,0.8)	.rotate(1,-0.64)	.repeat(12,12)	.scroll(0.7,0.3,0.03,0.01))
+.colorama([0.13,0.25,0.40,0.69])
+.blend(o0)
+.blend(o0)
+
+  
+  .out(o0)

@@ -1,0 +1,32 @@
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-text.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-blend.js")
+
+hydraText.font = "lucida handwriting"
+hydraText.fontStyle = "normal"
+hydraText.fillStyle = "#f3f3a0"
+hydraText.strokeStyle = "#efa934"  
+
+osc(12).color(0.2,0,0.6)
+.mult(noise(6).repeat(2,5,1.2,2))
+.mult(shape(4).modulateScale(noise(4).rotate(0.6,1).divide(osc(6,0.5))))
+
+.out()
+ 
+
+solid(0)
+ .add(text("¿Todo lo que vemos").scale(0.4).color(0.7,0,0.4))
+.add(text("no te equivocas").scale(0.1).scrollY(.2).scrollX([0.9,1.5,2,0.4]).modulateScale(osc(3,.5)).hue(0.8))
+  .add(text("no es más que un sueño dentro de un sueño?").scale(0.2).scrollY(-.1).modulateRotate(noise(2,.1)))
+  .add(text("¡Oh Dios!").scale(0.4).scrollX(0.2).modulateKaleid(voronoi(2).repeat( ()=> time).screen(osc(2,0.3))))
+.add(text("mientras lloro, mientras lloro!").scale(0.4).color(0.7).scrollX(0.2).modulateRepeat(noise(2).repeat( ()=> time).negate(voronoi(2,0.3))))
+.add(text("granos de arena de oro").scale(0.1).scrollY(-.3).scrollX([0.3,-2]).modulateScale(osc(3,.5)).hue(0.8))
+.add(text(" ¿no puedo yo estrecharlos con más ceñido puño?").scale(0.3).scrollY(-.1).scrollX([0.7,,1.5,-2]).modulateScale(osc(3,.5)).hue(0.8))
+.add(o0)
+.add(o2)
+  .out(o1)
+
+solid(0)
+.blend(voronoi(8,0.8,9).modulateRepeat(voronoi(6,0.2)))
+.mult(shape(8).modulateScale(noise(4)).scale(1.2).color(0.8,0.4,0))
+.out(o2)
+render(o1)

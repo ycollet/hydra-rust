@@ -1,0 +1,11 @@
+s0.initCam()
+
+
+src(s0)
+  .modulateScale(osc(2))
+  .color(.7, 0, ()=>mouse.x*.0005)
+  .luma(0.05)
+  .modulateScale(noise(40)
+    .add(shape(6).rotate(0, 2).repeat(10, 10).scrollX(()=>mouse.y*0.0002))
+    )
+  .out()

@@ -1,0 +1,13 @@
+shape(999, 0.3, 0.001)
+  .repeat(5, 4) // more balls
+  .scrollX(() => Math.sin(time * 2.3 + Math.sin(time * 0.7)) * 0.6)
+  .scrollY(() => Math.cos(time * 1.9 + Math.sin(time * 1.3)) * 0.6)
+  .rotate(() => Math.sin(time * 3.1) * 0.2) // add some wobbly rotation
+  .modulate(noise(1, 0.), () => Math.sin(time * 6) * 0.5) // chaos flash
+  .color(
+    () => Math.abs(Math.sin(time * 3
+                          )), // red channel pulsing
+    0, // no green
+    0  // no blue
+  )
+  .out()

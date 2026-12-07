@@ -1,0 +1,12 @@
+(async() => {
+    
+//LuisCalavera
+//@Luiscalaveralopez
+
+
+osc([4,5,6],.5,1).blend(noise(1)).diff(noise(2,.5,10))
+ .diff(shape([150,4,33],.2,.2)).pixelate(35,150)
+   
+   
+   .out()
+})().catch(err=>log(err.message,"log-error"))

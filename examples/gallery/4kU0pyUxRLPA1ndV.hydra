@@ -1,0 +1,54 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//track: https://soundcloud.com/lebanonhanover/living-on-the-edge-ellen-1
+
+
+a.setSmooth(.9)
+a.setCutoff(2)
+a.setScale(35)
+a.hide()
+
+
+speed=10
+noise(1)
+//.pixelate(10,10)
+  .modulateScale(o0,()=>a.fft[3]*100)
+//.modulate(o1)
+.modulateScale(gradient(),8,.1)
+.repeatX(.2)
+.repeatY(.9)
+//.kaleid(1)
+.kaleid([1,2,3,4,1,5,2].fast(0.5))
+ // .modulateScrollX(osc(1),0.8,0)
+.invert(()=>a.fft[0]*4)
+ // .modulateScrollY(noise(.2),0.1,0)
+.out()
+
+
+s0.initCam()
+src(s0)
+.saturate(0)
+  .invert()
+  .modulate(o0)
+//.modulateScale(gradient(),2,0.1)
+  //.scrollX(0.9, 0.02)
+  //.blend(o1)
+.contrast(1.7)
+.modulateScale(o1,.01)
+.brightness(-.1)
+//.diff(src(o2))// o0
+.out(o1)
+
+s1.initVideo("https://media.giphy.com/media/ws4Epmx3ceOkM/giphy.mp4")
+src(s1)
+  //.invert()
+  .modulate(o0,1)
+//.modulateScale(gradient(),2,0.1)
+ // .scrollX(0.9, 0.02)
+  //.blend(o1)
+//.contrast(1.2)
+//.modulateScale(o1,.01)
+//.diff(src(o2))// o0
+.out(o2)
+
+render(o0)
+

@@ -1,0 +1,10 @@
+// opheliagame, Mt Naeba makes you happy 
+
+
+shape(2)
+.repeatY([8, 2, 4, 12])
+.scrollY(() => (time*0.5)*1)
+.modulate(osc(12,1).rotate(Math.PI / 12))
+.modulateScrollX(osc([3,-3,2,-2], 1, 0).rotate(Math.PI / 2).posterize([8, 2, 4, 12], 1), 1)
+.mult(osc(7,0,1).hue(() => Math.sin(time)))
+  .out(o0)

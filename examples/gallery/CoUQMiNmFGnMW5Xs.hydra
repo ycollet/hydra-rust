@@ -1,0 +1,5 @@
+s0.initCam()
+src(s0).brightness(0.3).colorama(0.1).out()
+
+osc(3, 0.4, 0.01).color(1, -9, 199).colorama(5,4).kaleid(3).rotate(2, 2).diff(o0).out(o1)
+render(o1)

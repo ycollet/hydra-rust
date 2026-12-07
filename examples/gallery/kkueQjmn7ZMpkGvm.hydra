@@ -1,0 +1,22 @@
+bpm = 30;
+a.setBins(3);
+a.setScale(2);
+a.setCutoff(0);
+a.setSmooth(0.99);
+a.show();
+osc(() => a.fft[2] * 100 + 300, 0, () => -a.fft[0] * 16 + 800)
+	.saturate(0.3)
+	.contrast([0.1, 0.6].smooth(1))
+	.modulate(osc(1, 0, 1)
+		.rotate(1, () => a.fft[2] * 2))
+	.blend(osc(() => 200 + 30 * a.fft[0], 0.32, 100)
+		.rotate(0, 0.111)
+		.kaleid(() => 40 + a.fft[2] * 5, 10)
+		.scale(1, 0.67)
+		.color(0.1, 0.6, 0.6)
+		.saturate(6), 0.2)
+	.modulate(noise(() => 0.5 + a.fft[2] / 2, () => 0.5 + a.fft[0] / 2))
+	.saturate(0.1)
+	.contrast(2)
+	.mask(shape(50, () => 0.7 + Math.sin(time / 10) * 0.5, 0.5))
+	.out();

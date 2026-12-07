@@ -1,0 +1,7 @@
+//by Bisdro 
+//https://github.com/Bisdro
+voronoi(2,2)
+.color([0.2],[0.9,0.3],[0.2,0.9,0.8])
+.diff(osc(10).kaleid(9).thresh().color(time))
+.kaleid(30)
+.out()

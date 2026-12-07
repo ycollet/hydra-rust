@@ -1,0 +1,16 @@
+s0.initScreen()
+src(s0)
+.blend(o0)
+.repeat(0.2,2)
+.scale(1.004,2)
+.diff(s0,0.005) .invert()
+.modulate(s0)
+.modulateScale(s0)
+.out()
+
+osc(1,0.2,2)
+.modulate(noise(1.2,0.2,12))
+.mask(o0) .mask(o0) .modulateScale(o0)
+
+.out(o1)
+render(o0)

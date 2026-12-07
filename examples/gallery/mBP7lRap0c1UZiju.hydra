@@ -1,0 +1,11 @@
+
+// Magnetic mold
+// by the zinc menace
+osc(40,0.1,0.514).rotate(
+	() => Math.sin(time)*2
+)
+.repeat(2,2)
+.posterize()
+.kaleid(3)
+.modulate(noise())
+.out()

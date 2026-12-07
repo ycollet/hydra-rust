@@ -1,0 +1,3 @@
+//Hexagonal modulation
+//@HirotoshiUchida 
+osc(60,1/8,300).luma().kaleid(6).modulate(shape(6,.4,.9).colorama(3).thresh()).blend(src(o0).scale(.9)).add(src(o0).scrollX(()=>(time/2)).scale(1.1),-1/2).mult(gradient(1).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).contrast(2).brightness(.5)).out()

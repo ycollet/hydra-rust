@@ -1,0 +1,52 @@
+//danielsamama instagram.com/dnlsmm.studio
+
+A = window.innerHeight/window.innerWidth
+
+shape(300,.45) .color(.85,.62,.04) 
+ .sub(shape(300,.3,.4).luma(1,.5).color(.8,.6,.0),1.2  )
+.add(shape(300,.05,.45).luma(.1).color(.86,.1,.4).scrollX(-.025).scrollY(.02))
+.scrollX(-.125).scrollY(-.025)
+
+
+
+.layer(shape(300,.25).scale(1).luma().color(.5,.42,.74)
+      .sub(shape(300,.01,1).scale(.5).luma(.5,.4).color(.4,.25,.62),.8)
+       .add(shape(300,.01,1.1).scale(.3).scrollX(-.025).scrollY(.01).luma(.5,.5).color(.9,.65,.22),.8)
+       .scrollX(.245)     
+      )
+
+
+.layer(shape(300,.15).scale(1).luma().color(.9,.2,.9)
+       .sub(shape(300,.01,1).scale(.5).luma(.5,.4).color(.4,.25,.72),.8)
+       .add(shape(300,.01,1.1).scale(.3).scrollY(.025).scrollX(-.01).luma(.5,.5).color(.9,.65,.22),.8)
+      .scrollX(.12).scrollY(.17)
+      )
+
+
+.layer(shape(300,.35).scale(1).luma().color(.5,.26,.4)
+      .sub(shape(300,.01,2.5).scale(.35).luma(.5,.8).color(.1,.26,.25))
+      .add(shape(300,.01,1.5).scale(.25).scrollX(-.01).scrollY(.025).luma(.15,.25).color(.8,.5,.3))
+      .scrollX(.1875).scrollY(-.305).hue(.075) 
+      )
+
+
+.scrollX(-.1).scrollY(.1)
+.modulateRotate(noise(1,0.05))
+.rotate(()=>(time/10))
+ .scale(1,A,1)
+
+
+.modulatePixelate(src(o0),200)
+.blend(src(o0).scale(.9),.25)
+.modulateRotate(noise(2),.2)
+
+ .invert().contrast(1.25).hue(.55).saturate(1.5)
+
+.modulate(noise(1000),.005)
+
+
+.out()
+
+
+//hush()
+

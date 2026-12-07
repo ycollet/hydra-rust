@@ -1,0 +1,2 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+noise(8,100).color(0.6,0.4,0.9).diff(shape(6).rotate(50,3).color(0.5,0.8,0.4).pixelate(70,70)).brightness(0.2).out()

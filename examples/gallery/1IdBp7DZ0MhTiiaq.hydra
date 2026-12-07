@@ -1,0 +1,12 @@
+gradient(2).
+diff(shape(3)
+  .modulate(
+  	osc(500)
+  	.kaleid(100))
+    .rotate(10, 3)
+    .repeat()
+    )
+  .modulatePixelate(
+  	noise()
+	)
+  .out()

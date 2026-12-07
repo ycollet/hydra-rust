@@ -1,0 +1,7 @@
+(async() => {
+    s0.initCam(1)
+src(s0)
+	.blend(o0, 0.9)
+	.modulate(o0, 0.02)
+	.out()
+})().catch(err=>log(err.message,"log-error"))

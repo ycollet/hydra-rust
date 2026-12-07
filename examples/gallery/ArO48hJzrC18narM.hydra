@@ -1,0 +1,5 @@
+osc(10,3,6)
+	.mult(gradient(2).rotate(3)).pixelate()
+	.repeat(59)
+	.rotate(100)
+	.out(50);

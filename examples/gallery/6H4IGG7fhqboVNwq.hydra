@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// trying to get closer
+// by Ritchse
+// instagram.com/ritchse
+osc(3, 4, 6)
+	.add(gradient(1.59, 6, 8))
+	.add(shape(3, 6, 2))
+	.out()

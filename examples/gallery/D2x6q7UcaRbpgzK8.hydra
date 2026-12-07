@@ -1,0 +1,17 @@
+shape(2.841, 0.009, 1.216)
+	.out(o1);
+src(o0)
+	.mask(o1)
+	.scale(2.52)
+	.pixelate(1.208, 5.752)
+	.diff(osc(121.474))
+	.rotate(0.003, 0.123)
+	.kaleid(0.477)
+	.diff(o0)
+	.diff(o1)
+	.repeat(3, 6.423)
+	.kaleid(0.061)
+	.modulateScale(o0)
+	.rotate(1.467, 0.108)
+	.color(0.09, 0.425, 0.407)
+	.out(o0);

@@ -1,0 +1,39 @@
+
+ 
+ //@ferdoropeza
+
+p1 = new P5();
+
+p1.rect(300, 100, 100, 100);
+
+p1.clear();
+
+p1.draw = () => {
+  p1.background(0, 0, 0, 0);
+  // p1.clear()
+  p1.fill(
+    p1.random(1, 200),
+    p1.mouseX / 5,
+    p1.mouseY / 5,
+    p1.random(1, 255)
+  );
+  p1.strokeWeight(5);
+  p1.stroke(p1.random(0, 255));
+  p1.rect(
+    p1.mouseX,
+    p1.mouseY,
+    p1.random(1, 300),
+    p1.random(1, 300)
+  );
+};
+
+s0.init({ src: p1.canvas });
+
+src(o0).layer(s0)
+	 .layer(src(s1).mask(src(s0).luma().saturate(1.21)).shift())
+  .modulate(osc(2), 0.002)
+  .modulateScale(voronoi(10, .1), 0.01)
+  .modulateRotate(osc(5, .01), .001, .004)
+  .modulate(o0, 0.001)
+  .hue(0.004)
+  .out();

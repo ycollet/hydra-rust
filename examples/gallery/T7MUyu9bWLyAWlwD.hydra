@@ -1,0 +1,18 @@
+s0.initCam();
+src(s0)
+	.color(1.995, 3.478, 1.92)
+	.modulateRotate(shape(10.987, 0.2, 1.244), 30)
+	.out(o0);
+src(s0)
+	.color(1.246, 3.316, 8.007)
+	.modulateRotate(noise(10, 0.115), 0.294)
+	.out(o1);
+src(s0)
+	.color(1, 1.37, 6.151)
+	.modulateRotate(voronoi(4.349, 0.128, 0.19), 10)
+	.out(o2);
+src(s0)
+	.color(0.903, 0.339, 17.746)
+	.modulateRotate(osc(12.291), 49.089)
+	.out(o3);
+render();

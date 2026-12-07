@@ -1,0 +1,10 @@
+//.  http://servando.teks.no.       */ 
+speed = .21
+fft = Array(4)
+shape(100, 0.73, .12).diff(shape(100, 0.72, .007)).add(osc(33,0.31,1))
+.scale(1, window.innerHeight / window.innerWidth) 
+.brightness(-.08)
+.modulateRotate(noise([1,21].smooth(),0.15,3).kaleid(66).scale(.5),2,0.63).scale(.91)
+.sub(src(o0),.5)
+.scale(1, window.innerHeight / window.innerWidth) 
+  .out(o0)

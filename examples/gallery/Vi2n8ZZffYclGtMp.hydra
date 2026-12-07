@@ -1,0 +1,36 @@
+//Sea
+//Eme
+
+solid(0.2, 0, 0.1)
+  .mult(gradient(4).invert())
+  .layer(
+    osc(50, -0.2)
+      .thresh(0.5)
+      .luma()
+      .modulateKaleid(
+        voronoi(5, 0.5, 0.5).modulateRotate(
+          osc(),
+          0.5
+        )
+      )
+  )
+  .layer(
+    osc(50, -0.1)
+      .luma()
+      .rotate(Math.PI / 2)
+      .modulate(
+        osc(() => Math.sin(time / 2) / 4 + 1)
+      )
+  )
+  .hue(() => Math.random() * 0.2 + 0.5)
+  .invert()
+  .modulate(noise(10, 3), 0.03)
+  .modulate(o0, 0.03)
+  .scale(0.8)
+  .rotate(() => Math.sin(time / 4))
+  .modulate(
+    osc([5, 10, 0].fast(2)).rotate(
+      () => Math.random() / 8
+    )
+  )
+  .out();

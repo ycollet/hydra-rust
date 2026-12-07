@@ -1,0 +1,9 @@
+s0.initCam()
+
+bth = (st, pk) => [st, pk, pk, pk, st].smooth(.9).ease('sin').fast(0.6);
+hlo = s => s.scale(bth(1, (1.3))).hue(bth(1,0.75)).saturate(bth(1, 2)).scrollY(bth(1, 1.06))
+
+hlo(src(s0)).blend(s0,bth(.1, .65)).out(o0)
+hlo(src(o0, .3)).blend(o0, bth(0, .5)).out(o1)
+
+render(o1)

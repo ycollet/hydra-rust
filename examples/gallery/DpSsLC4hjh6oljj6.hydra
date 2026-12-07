@@ -1,0 +1,16 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-blend.js")
+
+s0.initImage("https://64.media.tumblr.com/cc88570295caf66e9f84dcd847a4ccf5/741d70a6740217e8-73/s640x960/5eee428a67e234682b023dd2606e8a587394828c.pnj")
+
+src(s0)
+.diff(noise(0.1,1,2).colorama(0.2))
+.modulate(osc(0.125,2.5,1.5).colorama(0.1))
+.overlay(osc(0.1,0.001,0.6))
+.modulate(s0)
+.modulateRepeat(s0)
+.modulate(osc(0.2,4,4))
+.modulate(noise(0.1,0.1,0.001))
+// modulates (o0) for insane effect, turn off for cool less abstract nokia
+.modulate(o0)
+
+.out(o0)

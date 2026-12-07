@@ -1,0 +1,10 @@
+// s0.initCam()
+
+osc(30, 0.05, 0.2).color(0.2,0.3,()=>Math.sin(time))
+	.kaleid(7)
+	.add(noise()
+		.diff(
+			shape(4)
+			.scale(2,1)
+			.repeat(5, 5, ()=> Math.cos(time)*0.2, ()=>0.5*time)),0.5)
+		.out(o0)

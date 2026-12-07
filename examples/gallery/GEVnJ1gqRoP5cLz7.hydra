@@ -1,0 +1,13 @@
+// 1. Activa la cámara web
+s0.initCam()
+
+// 2. Crea la distorsión
+src(s0)
+  .modulate(noise(3), 0.1) // Distorsión sutil de "ruido"
+  .layer(
+    osc(5, 0.1, 2)
+    .mask(src(s0).luma(0.2, 0.5)) // La textura solo aparece en las sombras
+    .color(1, 0, 0.5) // Un tono neón/tecnológico
+  )
+  .modulatePixelate(noise(10,0.5), 100) // Fragmentación del cuerpo en píxeles
+  .out()

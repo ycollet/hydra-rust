@@ -1,0 +1,12 @@
+(async() => {
+    
+osc(3,0.1,2)
+	.kaleid(4)
+	.pixelate(12,122)
+	.kaleid(8)
+	.mask(noise(40,0.1).thresh(0.1).kaleid(4).pixelate(146,126))
+	.diff(noise(28,0.2).kaleid(4).thresh())
+	.diff(src(o0).scale(1.9))
+	.mask(osc(150,-0.02).thresh().kaleid(6).diff(src(o0).scale(0.9)))
+	.out(o0)
+})().catch(err=>log(err.message,"log-error"))

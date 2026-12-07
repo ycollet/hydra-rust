@@ -1,0 +1,23 @@
+let n = () => Math.cos(time / 64) * 3
+let m = () => Math.cos(time / 120) * 2
+let move = () => Math.cos(time / 16) * 0.001
+
+// CTRL-Shift-S: Save screenshot
+
+shape([3, 4].fast(0.025), [0.9, 0.5, 0.75, 1].fast(0.025))
+	.mult(osc(m, 0.001, m))
+	//.mult(s0)
+	.repeat(n, m)
+	.modulateRepeatX(gradient(m), n)
+	.luma(0.01)
+	.blend(o0)
+	.modulateScrollX(osc(1, 0.001, m), move)
+	.luma(.001)
+	.scale(0.998)
+	.diff(o0)
+	.modulateScrollY(osc(1, 0.001, 2), move)
+	.sub(o0)
+	.hue(m, n)
+	.scroll([0.0001, 0, -0.0001, 0, 0].fast(0.025), 0)
+	.mask(shape(4, [0.85, 0.75].fast(0.025)))
+	.out()

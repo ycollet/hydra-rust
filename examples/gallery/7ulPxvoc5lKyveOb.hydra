@@ -1,0 +1,135 @@
+(async() => {
+    A = ()=> window.innerHeight/window.innerWidth
+R = 1
+
+AR1 = [3,5,7];
+R1 = AR1[Math.floor(Math.random() * AR1.length)]
+R2 = AR1[Math.floor(Math.random() * AR1.length)]
+AR2 = [.125,-.125,0];
+R3 = AR2[Math.floor(Math.random() * AR2.length)]
+R4 = AR2[Math.floor(Math.random() * AR2.length)]
+R5 = AR2[Math.floor(Math.random() * AR2.length)]
+R6 = AR2[Math.floor(Math.random() * AR2.length)]
+R7 = AR2[Math.floor(Math.random() * AR2.length)]
+R9 = AR2[Math.floor(Math.random() * AR2.length)]
+R14 = AR2[Math.floor(Math.random() * AR2.length)]
+R15 = AR2[Math.floor(Math.random() * AR2.length)]
+AR3 = [-1,1];
+R8 = AR3[Math.floor(Math.random() * AR3.length)]
+R10 = AR3[Math.floor(Math.random() * AR3.length)]
+AR4 = [.05,0,-.05];
+R11 = AR4[Math.floor(Math.random() * AR4.length)]
+R21 = AR4[Math.floor(Math.random() * AR4.length)]
+R14 = AR4[Math.floor(Math.random() * AR4.length)]
+R12 = Math.floor(Math.random()*10)
+R20 = Math.floor(Math.random()*10)
+R13 = Math.floor(Math.random()*10)
+R16 = Math.random()*(25-10)+10
+R17 = Math.random()*2
+R18 = Math.random()*(.25+.25)-.25
+R19 = Math.random()*(.4)
+
+
+count = 0
+if (R11 !== 0 || R21 !== 0) {++count }
+if (R3 !==0) {++count}
+if (R4 !==0) {++count}
+if (R5 !==0) {++count}
+if (R6 !==0) {++count}
+if (R7 !==0) {++count}
+if (R9 !==0) {++count}
+if (R14 !==0) {++count}
+if (R15 !==0) {++count}
+
+F1 = count
+
+
+countPush = 0
+if (R3 >0) {++countPush}
+if (R4 >0) {++countPush}
+if (R5 >0) {++countPush}
+if (R6 >0) {++countPush}
+if (R7 >0) {++countPush}
+if (R9 >0) {++countPush}
+if (R14 >0) {++countPush}
+if (R15 >0) {++countPush}
+
+F2 = countPush
+
+countPull = 0
+if (R3 <0) {++countPull}
+if (R4 <0) {++countPull}
+if (R5 <0) {++countPull}
+if (R6 <0) {++countPull}
+if (R7 <0) {++countPull}
+if (R9 <0) {++countPull}
+if (R14 <0) {++countPull}
+if (R15 <0) {++countPull}
+
+F3 = countPull
+
+
+if (R19 < 1.25) {F4 = 'high'}
+else if (R19 > 2.25) {F4 = 'low'}
+else {F4 = 'medium'}
+
+if (R1*R2 <= 15) {F5 = 'low'}
+else if (R1*R2 >= 35) {F5 = 'high'}
+else {F5 = 'medium'}
+
+console.log(count, countPush, countPull, R19, F4, R1*R2, F5)
+
+solid(.025,0,.35).saturate((Math.random()+1)/2)
+.mult(shape(300,.5,2))
+
+
+.layer(osc(50,.01,2).modulate(noise(15,0)).saturate(R17)
+.pixelate(R1*2,R2*2)
+.mult(osc(3,0).repeat(R1*2,R2*2))
+.diff(osc(5,-.01,2).repeat(R1/2,R2/2))
+.hue(R18)
+.luma(R19)
+
+
+//.blend(solid(.8,.8,.01),.125)
+
+
+.mult(shape(4,.9).thresh().luma().repeat(R1*2,R2*2)) //breakup   
+.mult(shape(4,1).thresh().luma()) // isolate
+
+
+
+
+
+
+
+.modulate(shape(2,1/R2).scrollY((1/R2)*R12).color(1,0,0),[0,0,0,0,R11,R11,R11,R11,R11,R11,R11,R11,R11,R11,R11,R11].ease('sin').fast(6)) // horiz displace
+
+.modulate(shape(2,1/R2).scrollY((1/R2)*R20).color(1,0,0),[0,0,0,0,R21,R21,R21,R21,R21,R21,R21,R21,R21,R21,R21,R21].ease('sin').fast(6)) // horiz displace
+
+        
+.modulateScale(shape(2,.25,.125),[0,0,0,0,0,R3,R3,R3,R3,R3,R3,R3,R3,R3,R3,R3].ease('sin').fast(6))  //horiz bulge
+ .modulateScale(shape(2,.5,.125),[0,0,0,0,0,0,R4,R4,R4,R4,R4,R4,R4,R4,R4,R4].ease('sin').fast(6))
+
+ .modulateScale(shape(2,.25,.125).rotate(Math.PI/2),[0,0,0,0,0,0,0,R5,R5,R5,R5,R5,R5,R5,R5,R5].ease('sin').fast(6))  // vert bulge
+ .modulateScale(shape(2,.5,.125).rotate(Math.PI/2),[0,0,0,0,0,0,0,0,R6,R6,R6,R6,R6,R6,R6,R6].ease('sin').fast(6))
+
+ .modulateScale(shape(1,.125,.25).scale(R8),[0,0,0,0,0,0,0,0,0,R7,R7,R7,R7,R7,R7,R7].ease('sin').fast(6))
+ .modulateScale(shape(1,.125,.25).rotate(Math.PI/2).scale(R10),[0,0,0,0,0,0,0,0,0,0,R9,R9,R9,R9,R9,R9].ease('sin').fast(6))
+
+
+                   
+ .modulateScale(shape(4,.75,.125),[0,0,0,0,0,0,0,0,0,0,0,R14,R14,R14,R14,R14].ease('sin').fast(6))
+ .modulateScale(shape(4,.5,.125).invert(),[0,0,0,0,0,0,0,0,0,0,0,0,R15,R15,R15,R15].ease('sin').fast(6))
+    
+  .add(noise(window.innerWidth,0),.05)
+)
+
+//.rotate(0,.1)
+  .scale(.666,A,1)
+
+
+ .out()
+
+ setResolution(window.innerWidth*R,window.innerHeight*R)
+})().catch(err=>log(err.message,"log-error"))

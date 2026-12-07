@@ -1,0 +1,16 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+var initx = 5.1;
+var r = 93.97;
+x= initx;
+
+y =src(o0).scale(.97).modulate(osc(0.1, newx, .5))
+.diff(osc( 3, 0.1, () => (Math.sin(time) *0.5) + 1.01 ).rotate(newx, 0.1));
+newx = ( x * r + x * (1 -x));
+if (newx > 10) 
+{ newx = newx/20;
+};
+x = ()=> newx;
+y.scale(1.01).rotate(newx, -0.051).out(o0);

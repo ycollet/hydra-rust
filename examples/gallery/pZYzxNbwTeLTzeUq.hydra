@@ -1,0 +1,8 @@
+
+ //SAN 
+osc(107, 0, 0.7)
+.modulateScale(noise(1.5,0.18).modulateScale(osc(5).rotate(()=>Math.sin(time/22))),3)
+.color(0, 3, 3).colorama(0.4).out()
+
+osc(20, 0.2, 0).color(2, 0.7, 0.1).mult(osc(40)).modulateRotate(o0, 0.2)
+.rotate(0.2).out(o1)

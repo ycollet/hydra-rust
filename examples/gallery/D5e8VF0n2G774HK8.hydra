@@ -1,0 +1,15 @@
+(async() => {
+    
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+shape(99,.05,.75).color(0.4,1,2)
+  .diff(shape(3,.05,.4).rotate(7.7,-.1))
+  .diff(shape(3,.05,.4).rotate(7.7,.1)) 
+  .diff(shape(5,.05,.4).rotate(7.7,.6)) 
+  .diff(shape(15,.05,.84).rotate(7.7,-.6)) 
+  .diff(shape(15,.05,.84).color(1,2,3).rotate(7.7,-.6).kaleid()) 
+  .diff(shape(15,.05,.84).color(3,2,1).rotate(7.7,.6).kaleid().rotate(1,3)) 
+  .out()
+
+})().catch(err=>log(err.message,"log-error"))

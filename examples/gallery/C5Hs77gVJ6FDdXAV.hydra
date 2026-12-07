@@ -1,0 +1,25 @@
+p1 = new P5
+
+p1.frameRate(20);//rapidez de las transiciones
+textArray = ["siguen", "secuencias", "palabras"]
+textArray2 = ["UNAS","CUANTAS","PALABRAS","MAS"]
+
+p1.draw = () =>{
+p1.textSize(40);
+p1.fill(p1.random(255),p1.random(255),p1.random(255));
+index = Math.floor(time%textArray.length)
+p1.text(textArray[index], p1.random(p1.displayWidth), p1.random(p1.displayHeight));}//el displayWidth se adapta al tamaño de la ventana
+
+
+p1.mousePressed = ()=> {
+p1.clear(); //si el mouse está presionado, se elimina lo anterior y ejecura el textArray2
+p1.textSize(180);
+p1.fill('pink');
+p1.text(textArray2[index], p1.mouseX, p1.mouseY);
+}
+
+p1.hide()
+
+s0.init({src:p1.canvas})
+
+solid().layer(s0).out()

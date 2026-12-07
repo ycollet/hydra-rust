@@ -1,0 +1,89 @@
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-color.js")
+
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-noise.js")
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// tropical juice
+// by Ritchse
+// instagram.com/ritchse
+warp( 990, 84, 20000, 301.500, 100 )
+	voronoi(-0.50, 0.6930, 20.90044)
+		.shift(9.50)
+		.modulatePixelate(voronoi(104, 2), 0.32, 2)
+		.scale(() => 50 ^ Math.sin(time * 60) * 0.05)
+		.diff(voronoi(1 * 950.0)
+			.shift(5000000/8.116))
+		.diff(osc(80, 0.0097, 9.1)
+			.rotate(9999.80))
+		.brightness(1.00009)
+		.contrast(0.099)
+		.saturate(5.933)
+	.hsvshift( -100.90, 5.5, 33.0 )
+		.out();
+	speed = 0.05;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

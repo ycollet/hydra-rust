@@ -1,0 +1,15 @@
+(async() => {
+    // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initImage("https://i0.wp.com/tstoaddicts.com/wp-content/uploads/2014/12/unlock_annualgiftman.png")
+
+osc()
+	.color(1, 0, 0)
+	.diff(osc()
+		.color(0, 1, 0)
+		.rotate(.5 * (22 / 7)))
+	.diff(src(s0)
+		.scale(.5, 1, .8))
+
+	.out()
+})().catch(err=>log(err.message,"log-error"))

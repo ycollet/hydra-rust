@@ -1,0 +1,1 @@
+osc(50,0.25,1.5).add(gradient(1.1).colorama(7.1)).kaleid(4).out()

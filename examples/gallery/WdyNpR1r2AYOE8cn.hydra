@@ -1,0 +1,12 @@
+
+stars = (n) => noise(100+n/5,0.08+n/100)
+	.thresh(0.9)
+
+c0 = solid(0,0,0)
+
+starsTotal = 5
+
+for (i = 0; i<starsTotal; i++)
+	c0 = c0.add(stars(i).color(1,0.7,0.9).hue(i/starsTotal))
+
+c0.scrollX(0,0.01).out(o0)

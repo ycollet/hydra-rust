@@ -1,0 +1,6 @@
+//s0.initScreen()
+src(s0)
+.modulateHue(src(o0).modulate(noise(2,0.1)),200)
+.modulateScale(src(o0).modulate(noise(2).modulateScrollX(noise(1,0.1))).mult(shape(4,0.45).invert()))
+.scale(0.9)
+.out()

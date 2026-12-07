@@ -1,0 +1,10 @@
+//@perroviejo__
+
+//mar y petróleo: capitalismo sobre agua
+
+osc(100, 0.01, 1.4)
+	.rotate(0, 0.4)
+	.mult(osc(1, 0.05))
+    .modulate(noise(40,0.2).colorama([0.70,1,0.45,2].fast(2))
+	.color(9.96,0.76,0.23))
+  .out(o0)

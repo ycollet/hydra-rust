@@ -1,0 +1,92 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+// for steps: check instructions at the bottom
+// and you can try experimenting on your own, changing values and activationg/deactivating lines of code
+
+// to check the meaning of the commands: https://hydra.ojack.xyz/api/
+// to activate code line - delete "//". To deactivate - add "//" at the beginning of the line 
+// to run the code: shift+ Control + Enter (or "Play" button in the right upper corner)
+// to hide/unhide code Shift+Control+H
+
+
+a.setSmooth(.9)
+a.setCutoff(2)
+a.setScale(4)
+a.hide()
+
+
+speed=5
+
+//o1:
+noise(1) // nice to make the value smaller
+//.pixelate(10,10)
+
+    .modulateScale(o0,2) // general
+  //.modulateScale(o0,[0,5].fast(5)) // nice strobe effect - better with the previous .modulateScale() deactivated
+
+
+.modulateScale(gradient(),8,.1)
+.repeatX(.2)
+.repeatY(.9)
+
+//.kaleid(1) // nice for pause (without .kaleid() below)
+
+.kaleid([1,2,3,4,1,5,2].fast(1)//.smooth(.4) // START HERE. set .fast() to fit the beat. activate .smooth() - for moving between stages
+       ) // remember to deactivate this ) if you deactivate this whole .kaleid()
+
+
+//.scrollX(1,.05)
+ // .modulateScrollX(osc(1),1,0)
+
+//.invert([1,0].fast(3).smooth(.8)) // strobe / flashes
+//.invert([1,0,0,0].fast()) // invert array
+
+//  .modulateScrollY(noise(.9),0.1,0) // dizziness for the end
+
+.rotate(Math.PI / 2)  // rotation vert
+
+.repeatX(3.0, 0.0) // deacticate to make just 1 pattern
+
+//.repeatX([3,1,10].fast(1)) //activate later
+
+  //.scale(1,1,.2,1)
+.out()
+
+
+
+//o2:
+s1.initVideo("https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExa2N1bDloNmFraWs2MGtsN2E4aGh2ZmRmYjY3eHpod25vaDl1aDhwNyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/kNXVfyZ6qOtU4IPE3n/giphy.mp4")
+src(s1)
+  //.invert()
+  .modulate(o0,1)
+//.modulateScale(gradient(),2,0.1)
+ // .scrollX(0.9, 0.02)
+  //.blend(o1)
+.contrast(1.2)
+//.modulateScale(o1,.01)
+//.diff(src(o2))// o0
+.out(o2)
+
+src(o0).modulate(s1,1).out(o3)
+
+
+// render(o0) // bw pattern
+ render(o2) // pattern with added eye video input
+
+// Steps:
+
+// in buffer o0:
+// after switching on the code - set speed of .kaleid() to fit beat
+// then activate .kaleid(1) instead of .kaleid() with array []
+// and activate .modulateScrollX() - for smooth move
+// then back to .kaleid() with array
+// and on drop give modulateScale() with array (deactivate another) - for strobe;
+// activate kaleid(1) (deactivate array kaleid);
+// activate scroll or modulateScrollX; 
+// activate .invert() on drops; 
+// deactivate scroll - activate .smooth() on kaleid with array for movement, then repeat array; 
+// then on kaleid 1 + scroll add modulateScrollY for dizzy feel;
+
+// then in buffer o2:
+// activate render(o2) - eye (can also get back to initial kaleid arrray without scroll)
+// try activating other lines of code for o2

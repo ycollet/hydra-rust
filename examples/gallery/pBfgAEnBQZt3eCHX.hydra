@@ -1,0 +1,29 @@
+// instagr.am/dnlsmm.studio
+
+s0.initImage("https://i.imgur.com/VeItOfV.jpg")
+A = window.innerHeight/window.innerWidth
+
+
+src(s0).scale(.9,.475,1)
+.modulateScrollY(src(s0).scrollY(0,.01),5)
+
+
+.layer(src(s0).scale(.9,.475,1)
+     .scrollX(0,.05)
+      .mult(noise().thresh().pixelate(10,10).scale(1,.65,1)
+       .luma())
+      )
+
+
+.add(src(o0).scrollX(0,.01),.5)
+
+.modulatePixelate(gradient(),[5,50].ease('sin').fast(.1))
+.diff(gradient().shift(.7,.8,.9)).invert()
+
+.modulateRotate(shape(300,.45,.025).scale(1,A,1),10)
+
+.mult(shape(4,1).scale(.89,.475,1))
+.out()
+
+//hush()
+

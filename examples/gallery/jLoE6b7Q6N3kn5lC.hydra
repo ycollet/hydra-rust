@@ -1,0 +1,14 @@
+(async() => {
+    
+osc(10,.1,10)
+.modulateRotate(osc(2,.05))
+.colorama()
+.rotate(()=>(time/15))
+.modulatePixelate(src(o0),10,10)
+.modulateScale(gradient(),-.25)
+
+.hue(.15)
+.out()
+
+
+})().catch(err=>log(err.message,"log-error"))

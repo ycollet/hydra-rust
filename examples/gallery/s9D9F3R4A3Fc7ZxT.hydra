@@ -1,0 +1,28 @@
+// by GHP
+s0.initCam(0)
+src(o0)
+	.hue(0.001)
+	.blend(s0, 0.07)
+	.modulate(o0, 0.004)
+	.saturate(1.08)
+	.contrast(1.05)
+	.out(o0)
+
+osc()
+.modulate(noise(() => a.fft[1]+5))
+.color(0,1,1)
+.out(o1)
+
+s0.initCam(0)
+src(o0)
+.modulate(o1)
+.layer(
+  src(o1)
+  .mask(o1)
+  .saturate(7)
+)
+.modulateRotate(o1)
+.rotate(({time}) => time%360*0.05)
+.out(o2)
+
+render(o2)

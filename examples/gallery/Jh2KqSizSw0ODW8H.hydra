@@ -1,0 +1,30 @@
+let vRaw = () => (a.fft ? a.fft[0] : 0)
+
+// 🔧 minder gevoelig + drempel
+let v = () => Math.max(0, (vRaw() - 0.08) * 0.6)
+
+osc(20, 0.05, 1)
+  .color(0.0, 0.2, 1.0)
+  .brightness(() => v() * 2 - 0.6)
+  .contrast(1.3)
+  .rotate(() => time * v() * 2)
+  .scale(() => 1 + v() * 8)
+
+  .diff(
+    noise(3)
+      .color(0.1, 0.4, 1.0)
+      .brightness(-0.25)
+      .contrast(2)
+      .scrollY(() => time * v() * 2)
+      .modulate(osc(5, 0.1, 1).color(0.0, 0.3, 1.0), 0.2)
+  )
+
+  .blend(
+    shape(100, 0.4, 0.001)
+      .color(0.2, 0.6, 1.0)
+      .scale(() => 1 + v() * 10)
+      .modulate(noise(2).color(0.0, 0.2, 1.0), 0.3)
+  , 0.4)
+
+  .out()
+

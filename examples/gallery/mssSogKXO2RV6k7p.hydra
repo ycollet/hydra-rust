@@ -1,0 +1,9 @@
+
+ 
+ //Ángel Jara
+osc(3,0.02,12)
+.modulate(osc(30,0.2).rotate(0.1,0.1))
+.pixelate(3,60)
+.kaleid(6)
+.modulate(noise(),0.1)
+  .out()

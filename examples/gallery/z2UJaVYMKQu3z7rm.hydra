@@ -1,0 +1,8 @@
+voronoi(2,1,5)
+.blend(o0,[.999,.998])
+.scrollY(()=>Math.sin(time)/400)
+.scrollX(()=>Math.cos(time)/400)
+.modulateScrollY(o0,.003)
+.modulate(o0,[.001,.002,.0005,-.01,-.005].ease('easeInOutCubic'))
+.colorama([.001,0,0,0,.01,0,0,0].smooth())
+.out()

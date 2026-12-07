@@ -1,0 +1,11 @@
+voronoi()
+  .rotate(({time})=>(time%360)/0.85)
+  .color(Math.sin(time),Math.tan(time/1-Math.sin(time)),Math.cos(time))
+  .modulate(osc(25,0.1,0.5)
+  .rotate(Math.tan(time))
+            .kaleid(Math.sin(time)*25*Math.tan(time))
+            .scale(({time})=>Math.sin(time*1)*0.5+1)
+            .modulate(noise(0.3,0.2*Math.tan(time/2))),
+            0.5)
+.modulateRepeat(osc(10*Math.sin(time)), 3.0, 2*Math.sin(time), 0.5, 0.75)
+  .out(o0)

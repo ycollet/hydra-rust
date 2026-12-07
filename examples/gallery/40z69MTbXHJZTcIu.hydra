@@ -1,0 +1,17 @@
+
+
+
+
+
+osc(10,.1,1).rotate(0,.05)
+
+.modulate(shape(360).color(-1,.5,1,1).scale(3).repeat(3,3).scrollY(0,.27).scrollX(0,-.11))
+
+.modulate(shape(360).color(1,0,1,1).scale(3).repeat(3,3).scrollY(.1).scrollX(0,-.11))
+
+.modulate(shape(360).color(-.5,1,0,1).scale(3).repeat(3,3).scrollY(.2).scrollY(0,.06))
+
+.invert(1).hue(() => time*.05)
+
+//change modulate to diff for alternate version
+.out()

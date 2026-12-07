@@ -1,0 +1,17 @@
+
+ 
+ //Ángel Jara
+
+osc(30,0.1,2)
+.mask(noise(12,1,0.4))
+.scale([1,0.2,1,0.1,0.3].smooth(1))
+.rotate(1,0.1)
+.out(o1)
+
+
+src(o0)
+.scrollX(()=>Math.sin(time)/200) 
+.scrollY(()=>Math.sin(time)/100) 
+.layer(o1)
+.color(1,()=>Math.sin(time)+0.5,()=>Math.sin(time)/2,0.8)
+.out()

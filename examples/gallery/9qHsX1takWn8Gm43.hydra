@@ -1,0 +1,10 @@
+s0.initVideo("https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWF3MjAzbThuZTRzeWEwOW4zOXZxMTA4dmVmYTRoOGNpNDI5eGxyeiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/0XgP0ICYs9O6MbZMkI/giphy.mp4")
+osc(.2)
+src(s0)
+.posterize( [1, 5, 8, 30] , .5 )
+.color(1,1)
+.brightness( .56, .1 )
+.repeatY( reps = 2, 0 )
+.color( r = 1, g = .5, b = .5, a = .5 )
+.out()
+

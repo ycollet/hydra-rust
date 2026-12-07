@@ -1,0 +1,12 @@
+// The secret is thresh @_HasBeen_
+osc(7,1)
+  .thresh(.97)
+  .kaleid(({time}) => Math.sin(time)+1).color(0,0.2,3)
+  .pixelate(3.55,3.25).repeat(5,7).modulate(noise(2))
+  .blend(o1,({time}) => 1 + Math.sin(time*0.2)).out()
+osc(7.01,1,13)
+  .thresh(.0001)
+  .kaleid(3.05).color(1,0.2,({time}) => Math.cos(time))
+  .pixelate(3.2,.1).repeat(7,3)
+  .out(o1)
+

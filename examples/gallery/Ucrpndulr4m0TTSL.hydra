@@ -1,0 +1,19 @@
+setFunction({ name: 'plane',type: 'coord',  inputs: [
+    {name: 'a0', type: 'float', default: 1.0}, {name: 'a1', type: 'float', default: 0.0},
+    {name: 'a2', type: 'float', default: 0.0}, {name: 'a3', type: 'float', default: 0.0},
+    {name: 'a4', type: 'float', default: 1.0}, {name: 'a5', type: 'float', default: 0.0},
+    {name: 'a6', type: 'float', default: 0.0}, {name: 'a7', type: 'float', default: 0.0},
+    {name: 'a8', type: 'float', default: 1.0},],
+  glsl: `vec3 v = (mat3(a0,a1,a2,a3,a4,a5,a6,a7,a8)*vec3(_st-0.5,1));  _st=v.xy/v.z+vec2(0.5);
+  if(_st.x<0.0)_st=vec2(0.0);  if(_st.x>1.0)_st=vec2(0.0);  if(_st.y<0.0)_st=vec2(0.0);  if(_st.y>1.0)_st=vec2(0.0);
+  return vec2(_st);`})
+s0.initImage("https://www.museum-ludwig.de/fileadmin/_processed_/csm_13_6_f285d7b7ff.jpg")
+b=()=>osc(5,0.1,2).modulate(voronoi(5).scale(1,1,2).add(gradient(),-1),1);
+c=()=>osc(5,0.1,2).modulate(noise(5).scale(1,1,2).add(gradient(),-1),1);
+src(s0)
+  .layer(b().mult(shape(4,0.99,0.01)).plane(5,0,4,
+                                            0,5.5,0,
+                                            -0.9,0.25,1).luma(.01,.01))
+  .layer(c().mult(shape(4,0.99,0.01)).plane(18,0,-10,
+                                            0,10,0,
+                                            7,0,-1.2).luma(.01,.01)).out()

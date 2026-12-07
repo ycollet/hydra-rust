@@ -1,0 +1,5 @@
+shape(4)
+.rotate(Math.PI/4)
+.repeat(12,12)
+.rotate(()=>time*0.1)
+.out()

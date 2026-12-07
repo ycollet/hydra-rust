@@ -1,0 +1,8 @@
+voronoi(10,1).color(150,1,20).modulate(voronoi(10,1)).blend(voronoi(0.2))
+.colorama(2)
+.add(osc(35,2,5))
+.rotate(1,1)
+.mult(noise(10,1)).color(0,0,200)
+.add(osc(10,1,1)).rotate(1,1)
+.colorama(1)
+   .out()// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

@@ -1,0 +1,18 @@
+a.setBins(3)
+a.setSmooth(0.005)
+
+osc(10, -0.3, 0)
+  .kaleid()
+  .posterize()
+  .kaleid(() =>-5 +  a.fft[2]).blend(o0).kaleid(() =>-1 +  a.fft[2])
+  .scale(() => 2 + a.fft[2]/0.1) //ini yang paling ngaruh
+  .kaleid([4, 6, 10, 25]).mask(shape(4, 0.2, 3))
+  .color( () => Math.sin(time) * 1 ).modulate(o0, 0.1)
+  .diff(o0,2)
+  .modulate(o0, 0.05)
+  .scale(() => 0.2 + a.fft[2]).color(() =>0.1 +  a.fft[1], 0.02)
+//   .scrollX(0.5, 0)
+  
+    .out(o0)
+
+

@@ -1,0 +1,22 @@
+//Swimming Upstream
+//alaina
+//@303f10
+osc(8,1)
+.blend(shape(50,0.21,()=>Math.sin(time)*3.93).saturate(1.23).kaleid(200))
+.modulate(o0,0.5)
+.blend(o0,0.08)
+.scrollY(-0.1)
+.scale([0.989,1.002,0.995,0.95,1.05])
+.modulate(voronoi(.8,1),0.8)
+.luma(-0.23)
+.blend(noise(-.08,-1).colorama(.02).mult(gradient(.31,.92)))
+.mask(shape(400,.75,.02).scale(()=> Math.cos(time*1.75)+2))
+.modulateScrollX(osc(-2,2).modulateScrollY(osc(()=> Math.sin(-time*0.5))).repeat(4,8).pixelate(16,124)).saturate(1.3).brightness(-.32).luma(.13)
+  .add(src(o0),.8)
+  .out()
+
+
+speed = .1
+
+
+

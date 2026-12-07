@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// This Elevator is about to Crash
+// Tench Cholnoky
+shape(4, .9)
+.mult(osc(4, .25, 1))
+.modulateRepeatX(osc(7), 5, ({time}) =>
+                Math.sin(time)*5)
+.scale(1, .5, 0.05)
+.modulatePixelate(src(o0), 800)
+.posterize( 10)
+.modulateScrollX(src(o0).scale(1.2), .02)
+.out(o0)
+
+

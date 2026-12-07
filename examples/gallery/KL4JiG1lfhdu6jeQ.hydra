@@ -1,0 +1,10 @@
+// by Rodrigo Velasco
+// https://yecto.github.io/
+render()
+osc(1,1.2,255).out(o1)
+src(o0).diff(o1).out(o2)
+src(o0).modulateRotate(o1).out(o2)
+src(o0).modulatePixelate(o1).out(o2)
+src(o2).mult(o1).out(o3)
+shape([3, 8, 4].fast(13.0)).out() 
+render(o3)

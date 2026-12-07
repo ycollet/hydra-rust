@@ -1,0 +1,15 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(1.755, -0.495, 1)
+	.color(0.762, 0, 1.53)
+	.saturate(1.256)
+	.kaleid(99.348)
+	.mask(noise(20.548, 2)
+		.modulateScale(noise(0.485, 0.043)))
+	.modulateScale(osc(3.103, -0.127, 2)
+		.kaleid(100))
+	.mult(osc(3.415, -0.25, 2.635)
+		.kaleid(23.095))
+	.scale(0.5, 0.5, 0.75)
+	.mask(voronoi(), 13.755, 3.351)
+	.invert([1])
+	.out();

@@ -1,0 +1,49 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+// spirals by ojack
+
+// based on
+// polar feedback V3
+// by geikha
+// instagram.com/geikha
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-convolutions.js")
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-canvas.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-outputs.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-arithmetics.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-colorspaces.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-wrap.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-src.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-fractals.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-convolutions.js")
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-noise.js")
+
+setResolution(1080,1080)
+canvas.setLinear()
+oS.setLinear()
+canvas.setRelativeSize(1)
+canvas.setAlign('right')
+
+window.gS = osc().constructor.prototype
+
+sharpen(o0,.08,10)
+//	.mult(sharpen(o0, 0.08, 4))
+	.blend(osc(2, 0.08, 0.8).rotate(Math.PI/2), 0.2)
+  	//.luma(.16,.01)
+	//.yuv709(.73,1.1,1.079).invert(1).contrast(.96).amp(.94)
+	.scrollX(0.001)
+	.modulateScale(noise(2), 0.009)
+	//.rotate(Math.PI/8)
+	//.scale(0.99)
+  //	.modulateScrollY(src(o0),-.001) // .modulate is good too
+	.modulateHue(o0,-2.2)
+.hue(0.04)
+.luma(0.15)
+.colorama(0.01)
+.blend(src(o0),.62)
+	.out()
+
+
+solid().layer(src(o0).modulateScale(osc(3).rotate(Math.PI/2), -2.9, 4)).out(o1)
+render(o1)

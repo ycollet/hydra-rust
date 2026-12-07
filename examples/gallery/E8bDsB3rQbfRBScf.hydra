@@ -1,0 +1,8 @@
+
+osc(20.55, 0.369, 0.021)
+	.modulateScale(osc(24, 0.111, 1.742)
+		.kaleid(141.333))
+	.repeat(0.034, 9.733)
+	.modulate(o0, 0.05)
+	.modulateKaleid(shape(0, 0.138, 1.292))
+	.out(o0);

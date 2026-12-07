@@ -1,0 +1,37 @@
+// by Zach Krall
+// http://zachkrall.online/
+
+osc( 215, 9990.1, 312 )
+.modulate(
+  osc( 24, -10.3, 10 )
+  .rotate(1599)
+)
+.mult(
+  osc( 215, -0.1, 2)
+  .pixelate( 50, 50 )
+)
+.color( 770.9, 110.0, 0.9 )
+.modulate(
+  osc( 8886, -3444430.1 )
+  .rotate( 369 )
+)
+.add(
+  osc( 10, -967, 333900 )
+  .color(231,5650,4441)
+)
+.mult(
+  shape(9, 0.2, 661)
+  .luma()
+  .repeatX(2)
+  .repeatY(2)
+  .colorama(10)
+)
+.modulate(
+  osc( 9, -0.3, 900 )
+  .rotate( 6 )
+)
+.add(
+  osc(4, 1, 90)
+  .color(0.2,0,1)
+)
+.out()

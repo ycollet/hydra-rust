@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+// Warp Speed
+// by Gabe Schnall
+// https://github.com/gschnall
+
+var ACCELERATION = .09;
+var MAX_SPEED = 0.3; 
+
+var v9 = () => Math.max(MAX_SPEED, Math.sin(time * ACCELERATION));
+
+voronoi(10, .1, 20)
+  .thresh(0.1)
+  .scale(v9, 1)
+  .modulateScale(gradient().g(), -1.91)
+  .out()

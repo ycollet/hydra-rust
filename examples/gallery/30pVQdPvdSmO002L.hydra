@@ -1,0 +1,24 @@
+// NO ISTS MEIN - BEI MEIN
+
+osc(3, 0.018, 0.382)
+	.color(1.2, 0.004, 1.3)
+	.saturate(0.754)
+	.modulateRepeat(osc(0.567), 1.811, 0.686, 4.096, 3)
+	.modulateKaleid(osc(7.858, 0.05, 0.638), 0.325)
+	.luma(0.4)
+	.rotate(4, 0.199, 0)
+	.modulate(o0, () => mouse.y * 0)
+	.rotate(4, 0.199, 0)
+	.scale(1);
+osc(10, 0.011, 0.382)
+	.color(1.2, 0.004, 1.3)
+	.saturate(0.1754)
+	.modulateRepeat(osc(0.567), 1.811, 0.686, 4.096, 3)
+	.modulateKaleid(osc(7.858, 0.05, 0.638), 0.698)
+	.luma(0.4)
+	.rotate(4, 0.199, 0)
+	.modulate(o0, () => mouse.y * 0)
+	.rotate(4, 0.144, 0)
+	.scale(1)
+	.diff(o1)
+	.out(o0);

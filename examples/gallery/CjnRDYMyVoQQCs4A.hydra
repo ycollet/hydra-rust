@@ -1,0 +1,23 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(60,1,1)
+  .pixelate(30,30)
+  .saturate(1)
+  .layer(noise(300,1).color(.5,.5,.9).luma(0.1,0.0))
+  .layer(shape(4)
+         .repeat(10, 10, 10, 20)
+         .modulateRepeatY(osc(1), 1, 5)
+         .luma(.9))
+         .modulateRepeatY(osc(1,1, ({time}) => Math.sin(time) * 2).scale(1,.9,.05))
+  .out(o0)
+
+src(o0).modulate(noise(10), .005).out(o1)
+
+src(o1).add(shape(4).scale(.37,.42,.78,.1).repeat(3,3).modulateRepeatY(osc(1),1,1)).out(o0)
+
+
+
+src(o0).out(o0)
+

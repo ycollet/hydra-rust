@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+shape(7).rotate(80,()=>a.fft[0]
+).diff(voronoi(45,65,()=>a.fft[0]
+)).color(3,()=>a.fft[0]
+
+,0).out()

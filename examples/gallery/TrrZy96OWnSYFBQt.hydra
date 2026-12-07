@@ -1,0 +1,13 @@
+await loadScript("https://nodegl.glitch.me/function-list.js");
+pad(2, o0, 4, 0, 1, .99)
+	.diff(osc(10, 1 / 8, 300)
+		.diff(flash(1 / 2, 1, 1 / 2))
+		.kaleid()
+		.rotate(Math.PI / 4)
+		.repeat(2, 2))
+	.scale(glslAxis("x+y"))
+	.rotate(genAry(100, 0.01, 12)
+		.smooth())
+	.scale(genAry(100, 0.01, 8)
+		.smooth())
+	.out();

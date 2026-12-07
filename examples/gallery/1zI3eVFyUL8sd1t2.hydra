@@ -1,0 +1,5 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+noise(10,0.1).rotate( () => time%180 ).repeat(5.0,6.0,0.0,0.0).out(o0)

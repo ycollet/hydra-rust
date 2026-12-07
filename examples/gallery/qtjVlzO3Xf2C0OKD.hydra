@@ -1,0 +1,14 @@
+
+osc(20, 0.01, 1.2).modulate(shape(10).diff(src(o0).scale(0.99))).modulate(
+
+noise(10, 0.3).diff(src(o0).luma(0.5, 0.01).scale(0.999)))
+
+.hue(0.5)
+
+.colorama(0)
+
+.luma(0.2, 0.1)
+
+.blend(o0, 0.3)
+
+.out(o0)

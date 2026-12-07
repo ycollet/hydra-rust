@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Daniel Julià
+
+voronoi()
+.rotate(1,0.02,-2).mask(shape(12))
+.colorama(-8.5,3,2)
+.modulateScale(o0)
+.modulateScale(o0)
+.modulateScale(o0)
+  .out(o0)
+
+hush()
+

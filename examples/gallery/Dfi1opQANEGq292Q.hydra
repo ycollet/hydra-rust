@@ -1,0 +1,1 @@
+osc(22,0.5,7).rotate(150,0.7).scale(0.7).repeatY(10,20).pixelate(40,25).kaleid(3).scroll(20).out()

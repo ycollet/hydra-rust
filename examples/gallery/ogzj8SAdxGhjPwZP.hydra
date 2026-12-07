@@ -1,0 +1,9 @@
+
+//Zima blue on T.V. attempt one.
+//https://www.instagram.com/delperrosinlengua/
+//Leonel Mendoza
+
+
+noise(3).pixelate(8,8).modulate(voronoi(512,10,10),()=> Math.sin(time*100)*10).add(shape(4).color(.01,0.5))
+  .add(shape(2).modulate(osc(()=> Math.cos(-1)*4,1,.1).pixelate(1).brightness(-.5).color(0,1),11)).out()
+

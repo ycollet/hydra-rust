@@ -1,0 +1,5 @@
+osc(20,0.2)
+shape(300,0.5)
+.rotate(0,5)
+.modulateScrollY(osc(20,4))
+.out()

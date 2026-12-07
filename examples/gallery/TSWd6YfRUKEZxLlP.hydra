@@ -1,0 +1,19 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by MICROESFERA
+// https://mastodon.social/@microesfera
+// Papel de Regalo V02
+
+gradient([0.093, 0.414, 3.239])
+	.diff(o0)
+	.out(o3);
+
+osc(1.02, 1.807, -5)
+	.modulate(o0, 0.316)
+	.pixelate(1.1, 1)
+	.scale(0.02, 2, 0.5)
+	.modulateScale(osc(50, 0.03, 0.304).kaleid(12))
+	.scrollY(-0.5)
+	.repeat(2.231, 2.997)
+	.modulate(voronoi(4.131, 1.49), 0.008)
+	.rotate(2, 0.1)
+.out();

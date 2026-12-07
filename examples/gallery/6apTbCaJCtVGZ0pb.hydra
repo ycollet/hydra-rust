@@ -1,0 +1,15 @@
+osc(() => a.fft[4] * 2 + 5, 0, [1, 4].smooth(0.3))
+	.color(0.4, 0.2, 0.5)
+	.rotate(-1)
+	.modulate(noise(() => a.fft[5] + 4)
+		.rotate(4)
+		.modulate(o0, () => a.fft[0] * .01 + 0.017)
+		.posterize())
+	.out(o1);
+shape([6, 5, 3, 8].smooth(0.677))
+	.scale(() => a.fft[2] * 2 + 2)
+	.color([0.1, 9].smooth(), 0.8, 0.2)
+	.diff(o1)
+	.diff(o0)
+	.mask(shape(90).scale([2, 3, 1.8, 4].smooth(0.3)))
+	.out();

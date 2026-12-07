@@ -1,0 +1,41 @@
+
+// gamepad!
+
+// initialize array of gamepads
+g = new Array(6).fill({}).map(() => ({ dx: 0, dy: 0, x: 0, y: 0}))
+
+update = () => {
+  var gamepads = navigator.getGamepads();
+  gamepads.forEach((gamepad, i) => {
+    if(gamepad !== null) {
+      g[i].dx = gamepad.axes[0]
+      g[i].dy = gamepad.axes[1]
+      g[i].x += g[i].dx/100
+      g[i].y += g[i].dy/100
+    }
+  })
+  console.log(g[1])
+}
+
+s0.initCam()
+
+src(o0)
+	.layer(
+  		src(s0)
+  		.invert()
+       .luma(0.5)
+    	.invert()
+  		.mask(
+			shape(3, 0.8, 0.001)
+        )
+  		.scroll(() => g[1].x, () => g[1].y)
+  )
+  .out()
+
+
+// g.vibrationActuator.playEffect("dual-rumble", {
+//   startDelay: 0,
+//   duration: 1000,
+//   weakMagnitude: 1.0,
+//   strongMagnitude: 1.0
+// });

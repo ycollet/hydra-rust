@@ -1,0 +1,15 @@
+a.show()
+
+pb.setName('BruceLane')
+
+s0.initStream('rickykanyk')
+
+osc(() => a.fft[0]).out(o1)
+
+src(s0).mult(o1).out(o3)
+
+render(o3)
+
+
+
+

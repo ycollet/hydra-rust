@@ -1,0 +1,51 @@
+// Genuary, Day 14 - Everything fits perfectly (compatibility arc)
+// C Mansanarez | @noir_mak
+
+speed = 0.7
+
+// A soft pulse 0..1..0 (imperfect -> aligned -> imperfect)
+fit = () => 0.5 + 0.5 * Math.sin(time * 8)
+chaos = () => 1 - fit()
+
+// Hold gate: becomes 1 briefly, then releases (periodic "freeze")
+// Adjust: freq (0.35) = how often, thresh (0.88) = how rare/brief
+hold = () => (Math.sin(time * 0.5) > 1.88 ? 1 : 0)
+
+// When holding, force a stronger "fit"
+fitHold = () => Math.max(fit(), hold())
+chaosHold = () => 1 - fitHold()
+
+shape([2, 3, 4, 5, 6], 0.1, 0.3)
+  // scale settles when held
+  .scale(() => 1.2 + 1.0 * chaosHold() + 0.12 * (1 - hold()) * Math.sin(time * 0.6))
+
+  .color(0.9, 0.9, 0.8)
+
+  .mult(
+    osc(3, 1.1, 0.4)
+      .contrast(() => 1.2 + 1.0 * chaosHold())
+  )
+
+  // rotation modulation shuts off during hold
+  .modulateRotate(
+    noise(1.2, 0.2),
+    () => 8 * chaosHold() * (1 - hold())
+  )
+
+  // saturation swings stop during hold, settle into a stable state
+  .saturate(() => 0.9 + 6.0 * chaosHold() * (1 - hold()) * (0.5 + 0.5 * Math.sin(time)))
+
+  // background wobble stops during hold
+  .modulate(
+    noise(2, 0.5),
+    () => 0.25 * chaosHold() * (1 - hold())
+  )
+
+  .saturate(0.85)
+
+  // slow drift also stops during hold
+  .rotate(() => 0.12 * chaosHold() * (1 - hold()) * Math.sin(time * 0.4), 0.08)
+
+  .out(o0)
+
+render(o0)

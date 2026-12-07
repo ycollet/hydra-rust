@@ -1,0 +1,10 @@
+//flordefuego
+s0.initImage('https://i.ibb.co/LdnQNgY/Cat.png')
+src(o0)
+.saturate(1.05)
+.modulate(noise(8).pixelate(50,10),0.001)
+.scrollX(-0.001)
+.layer(
+noise().thresh().pixelate(50,[30,5]).modulate(noise(2))
+.modulate(noise(2).pixelate([50,2].fast(0.01),[30,5].fast(0.1)),2).luma()
+.mult(src(s0)).pixelate(300,350)).out()

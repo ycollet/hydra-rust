@@ -1,0 +1,32 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// "egg of the phoenix"
+// Alexandre Rangel
+// www.alexandrerangel.art.br/hydra.html
+speed = 1.819;
+shape(103.509, .15, .5)
+	.color(0, 1.408, 2)
+	.diff(shape(202.042, .5, 0.422)
+		.scrollX(0.015)
+		.rotate(() => time / 10.189)
+		.color(0.073, 0.551, 1.483))
+	.diff(shape(154.97, 0.33, 0.003)
+		.scrollX(0.007)
+		.rotate(() => time / 21.688)
+		.color(1.91, 0.722, 1.029))
+	.diff(shape(99, 0.557, 0.003)
+		.scrollX(0.25)
+		.rotate(() => time / 54.529)
+		.color(0.792, 0.053, .75))
+	.diff(shape(133.346, 0.272, 0.003)
+		.scrollX(0.233)
+		.rotate(() => time / 35.36)
+		.color(1.293, 0.851, 1.263))
+	.diff(shape(12.53, 0.056, 0.002)
+		.scrollX(.25)
+		.rotate(() => time / 50)
+		.color(0.249, 0.271, 0.582))
+	.modulateScale(shape(122.764, 0.634, 0.998)
+		.scrollX(0.076)
+		.rotate(() => time / 7.771), () => Math.sin(time / 4.03) * .2 + 0.258)
+	.scale(1.045, .6, 1.283)
+	.out();

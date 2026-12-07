@@ -1,0 +1,5 @@
+// by emaxxx
+
+osc(10,3,1).rotate(1,2).modulate(noise(10))
+  
+  .out()

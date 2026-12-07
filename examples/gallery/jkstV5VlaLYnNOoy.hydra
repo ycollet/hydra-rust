@@ -1,0 +1,87 @@
+
+height = window.innerHeight*0.3
+const d = new Date();
+p5 = new P5({width: window.innerWidth, height: window.innerHeight, mode: 'P2D'});
+  let s = d.getSeconds();
+  let m = d.getMinutes();
+  let h = d.getHours();
+  let day = d.getDay();
+p5.clear();
+p5_1 = new P5({width: window.innerWidth, height: window.innerHeight, mode: 'P2D'});
+p5_1.clear();
+p5_2 = new P5({width: window.innerWidth, height: window.innerHeight, mode: 'P2D'});
+p5_2.clear();
+p5_3 = new P5({width: window.innerWidth, height: window.innerHeight, mode: 'P2D'});
+p5_3.clear();
+
+p5.draw = () => {
+  const d = new Date();
+  let h = d.getHours();
+  //p5.background(0,0,220);
+  p5.background(0);
+  p5.fill(255);
+  p5.textSize(height)
+  p5.textFont("serif");
+  for(var i=0; i<h; i++){
+    p5.textLeading(i*80);
+  p5.text(h, p5.windowWidth*0.3+(i*120), i*120, p5.windowWidth, p5.windowHeight);
+  }
+}
+p5_1.draw = () => {
+  const d = new Date();
+  let m = d.getMinutes();
+  	//p5_1.background(0,220,0);
+  	p5_1.background(0);
+  	p5_1.fill(255,255,255);
+    p5_1.textSize(height);
+  	p5_1.text(m, p5.windowWidth*0.09, 120, p5.windowWidth, p5.windowHeight);
+}
+p5_2.draw = ()=> {
+  const d = new Date();
+  let s = d.getSeconds();
+  	//p5_2.background(220,0,0);
+  	p5_2.background(0);
+  	p5_2.fill(255,255,255);
+  	p5_2.textSize(height*1.5);
+  	p5_2.text(s, p5.windowWidth*0.03, 120, p5.windowWidth, p5.windowHeight);
+}
+p5_3.draw = ()=> {
+  const d = new Date();
+  let day = d.getDay();
+  let month =d.getMonth();
+  let year =d.getFullYear();
+  p5_3.background(0,0,0);
+  p5_3.fill(255,255,255);
+  p5_3.textSize(height);
+  p5_3.text(day + " /", p5.windowWidth*0.03, 120, p5.windowWidth, p5.windowHeight);
+  p5_3.text(month+ " / ", p5.windowWidth*0.03+80, 120, p5.windowWidth, p5.windowHeight);
+  p5_3.text(year, p5.windowWidth*0.03+80*2, 120, p5.windowWidth, p5.windowHeight);
+}
+
+//p5.hide();
+s0.init({ src: p5.canvas });
+s1.init({ src: p5_1.canvas });
+s2.init({ src: p5_2.canvas });
+s3.init({ src: p5_3.canvas });
+txt = () => src(s0)
+txt_1 = () => src(s1)
+txt_2 = () => src(s2)
+txt_3 = () => src(s3)
+o = () => osc(6,0.06,.01).posterize(8).pixelate(10,10)
+o_1 = () => noise(.6,.5,.2).modulateScale(o1,2).pixelate(2,2)
+o_2 = () => osc(2,.5,.1)
+txt().color(1,0,0)
+  .modulateScrollX(o().rotate(Math.PI*0.5,0.1),0.36)
+  .scale(0.82)
+.out(o0);
+txt_1().color(0,1,0)
+  .modulateScrollY(o_1().modulateScrollX(o().modulateRepeat(o2,2).rotate(Math.PI*0.5),10.1),0.66)
+  .modulateScrollX(o_1().rotate(Math.PI*10.125).scale(10.62),20.26)
+.out(o1);
+txt_2().color(0,0,1)
+  .modulate(o_1(),.2,1.9).modulateRepeat(o_2(), 3.0, 3.0, 0.5, 0.5)
+.out(o2);
+txt_3().scale(1.2,.9).color(1,1,1)
+  .modulateScale(o3,2,1).modulateScrollX(o_2(),.8).scrollX(.7)
+.out(o3);
+render()

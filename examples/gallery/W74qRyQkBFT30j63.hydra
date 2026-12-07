@@ -1,0 +1,9 @@
+solid(.04,.5,.2)
+  .blend(
+    osc(5, 0.9)
+        .kaleid([3,4,5,7,8,9,10].fast(0.1)).rotate(() => time * -1)
+        .modulate(osc())
+        .mult(shape(8, 0.6, 0.2).rotate(() => time))
+    .luma(.05).invert().luma(.05).invert()
+  )
+    .out()

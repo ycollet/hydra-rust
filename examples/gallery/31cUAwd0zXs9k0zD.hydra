@@ -1,0 +1,52 @@
+// 1. Cargar imagen desde tu PC
+// Haz clic en el canvas de Hydra, presiona Ctrl + O (o Cmd + O en Mac), 
+// selecciona tu imagen y asegúrate de asignarla a s0:
+s0.init({ src: 'https://www.themetalcircus.com/wp-content/uploads/2020/06/metallica-kill-em-all.jpg.webp' }) 
+
+// Canal o0
+src(s0)
+  .repeat(2, 1.5, .8)
+  .scrollX(.9)
+  .scrollY(.99)
+  .modulate(o1, .4, 2, 2)
+  .diff(src(o1))
+  .layer(o3)
+  .out(o0)
+
+// Canal o1
+src(s0)
+  .scale(.4, 1, .9)
+  .mask(shape(4))
+  .scale(4)
+  .color(1.5, 2, 2)
+  .diff(o2)
+  .repeat(2, 1, .5)
+  .modulatePixelate(noise(4, 0), 112, 122, .1)
+  .out(o1)
+
+// Canal o2
+src(o2)
+  .layer(src(s0).scale(.5))
+  .mask(shape(4))
+  .scale(4, 2, .5)
+  .repeat(8, 8)
+  .invert()
+  .color(.5, .5, 0)
+  .out(o2)
+
+// Canal o3
+src(o3)
+  .layer(src(s0).scale(.5))
+  .mask(shape(4, .4))
+  .contrast()
+  .hue(.1)
+  .scale(2, .3, .9)
+  .scrollY(80, .1)
+  .repeat(1, 2, .9)
+  .rotate(-69)
+  .mask(shape(4, .5))
+  // .modulate(o3, .01)
+  .out(o3)
+
+// Renderizar salida principal
+render(o0)

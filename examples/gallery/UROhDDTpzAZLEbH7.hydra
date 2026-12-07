@@ -1,0 +1,16 @@
+
+p1 = new P5()
+
+p1.draw = () => {
+  p1.textSize(90)
+  p1.fill('green')
+  p1.stroke('grey')
+  p1.strokeWeight(5)
+  p1.text('hola mundo',p1.mouseX,p1.mouseY)
+}
+
+p1.hide()
+
+s0.init({src:p1.canvas})
+
+src(s0).scale(()=>mouse.x*0.001).saturate(()=>mouse.y*0.001).out()

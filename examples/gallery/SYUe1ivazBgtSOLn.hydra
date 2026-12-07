@@ -1,0 +1,22 @@
+//Lupita Quispe  
+            // ig:https://www.instagram.com/la_lupx/  
+            // twitter: @LabBonsai
+
+
+noise([Math.random(-2,90)],0.8).thresh(0.5)
+  .add(noise(3,0.8)
+             .color([Math.random(-2,1)],[0.9,0.3,1,1,4,1,8.5,0.1,0.4]),[0.4,0.1,0.9,0.6])
+
+.out(o0)
+
+
+src(o0)
+.diff(noise(12)
+      .contrast(2).diff(src(o1)))
+
+.out(o1)
+
+
+
+
+

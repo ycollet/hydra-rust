@@ -1,0 +1,19 @@
+//sunset thru the windows from in the k-hole
+//@buttermeltingspringtimetimpani on ig
+
+
+s0.initVideo("https://media2.giphy.com/media/Ole6YAEGcciPXmw4mf/giphy480p.mp4");
+src(s0).blend(o2).modulateScrollY(osc(15.795), 0.989, -0.376).modulateScrollX(osc(5), 0.5, 0).modulate(src(s0).kaleid(-2).scrollY(0.5, -0.25), .99).mult(o1).modulateRotate(src(s0)).modulatePixelate(src(s0).scale(.25).repeat(5, 5),200, 8).modulate(src(o3), .09).blend(src(o3), function(){return Math.sin(time * 0.1)}).out();
+
+
+
+src(s0).scale( ({time})=>Math.sin(time/5)*1 ).mult(shape(40)).scale( ({time})=>Math.sin(time/5)*4 ).add(o0).modulate(o1).out(o1);
+
+
+
+osc(8, .1, 1).color(2, .1, 1).out(o2);
+
+
+
+
+src(s0).brightness(.4).scrollY(.15, .15).scrollX(.15, 0.15).scale(1.5, 1, .4).mult(shape(4).scale(1.5, 1, 1.25)).repeat(3,2).modulatePixelate(noise(6).pixelate(16,16),1096,8).blend(o3).modulateScrollX(osc(4, -0.1, 1), 0.5, ({time}) => Math.sin(time*0.001)*0.0001).modulateScrollY(osc(4, -0.1), 0.5, ({time}) => Math.sin(time*0.001)*0.0001).saturate(1.8).out(o3);render(o0)

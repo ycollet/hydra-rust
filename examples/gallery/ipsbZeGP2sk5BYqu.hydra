@@ -1,0 +1,14 @@
+(async() => {
+    // words matter
+// tw @thingticket
+
+s0.initImage("https://ipfs.io/ipfs/QmcopDWeraQDFFtChhLZcsjSuwnCpsBHoD78UDscqhyueQ")
+src(s0).out(o0)
+
+src(o1)
+osc(.5,1,2).kaleid(50).diff(src(o0).diff(osc(2.5,.25,.3).modulateKaleid(osc(12.5,1,0),5).scale(0.1,.5)
+.modulate(noise(15,.025)).thresh(0.0795,.0005).modulateRotate(shape(99,.8,1),(0,2)).rotate(0,.025))).saturate(.8)
+.out(o1)
+render(o1)
+
+})().catch(err=>log(err.message,"log-error"))

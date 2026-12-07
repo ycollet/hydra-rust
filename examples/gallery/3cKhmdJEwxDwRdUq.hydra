@@ -1,0 +1,6 @@
+(async() => {
+    //https://twitter.com/FatCat_10
+//FatCat
+
+osc(8,1,10).mask(shape(40)).modulateScale(noise(9)).modulateRotate(noise(2)).repeat(100).scale(0.4).kaleid(4).add(shape(3)).add(osc(2,1,1)).modulateScale(noise(20)).rotate(0.2,0.2,0.2).modulateScale(noise(2)).out()
+})().catch(err=>log(err.message,"log-error"))

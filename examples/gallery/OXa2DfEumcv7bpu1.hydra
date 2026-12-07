@@ -1,0 +1,12 @@
+
+src(o0).modulate(
+  gradient().pixelate(2,2).invert().brightness(-.5).color(1,0)
+  //solid(.1)
+  .mult(shape(4,0,1).scale(1,1,10).modulateScale(gradient().g().color(1,0),1,.5))
+  .add(
+    osc(Math.PI*2,0,Math.PI/2).r().brightness(.1).mult(
+      gradient().r().pixelate(2).brightness(-.5)).color(0,2)),.01).layer(
+osc(100,0.3).thresh(.5,.1).rotate(0).pixelate(2000,8)
+  .mask(shape(4,0.1,0).scale(1,1,10).modulate(
+    osc(50,0).rotate(.2).pixelate(1,16).brightness(-.5).color(1,0)))
+).out()

@@ -1,0 +1,2 @@
+noise(3).mask(shape(3).repeat(8)).add(gradient(2)).modulateRotate(osc(4.5),9)
+  .mask(shape(2).repeat(3).scrollY(4,0.25)).modulateScale(osc(100),0.1).kaleid(30).out()

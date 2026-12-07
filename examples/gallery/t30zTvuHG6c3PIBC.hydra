@@ -1,0 +1,24 @@
+// Create a canvas to draw on
+shape()
+  .color(1, 1, 1)
+  .out()
+
+// Set up the Web Audio API
+const audioContext = new AudioContext()
+const mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true })
+const mediaStreamSource = audioContext.createMediaStreamSource(mediaStream)
+const analyser = audioContext.createAnalyser()
+mediaStreamSource.connect(analyser)
+
+// Modify the visual effect based on the frequency spectrum
+osc(10, 0.1, 0.8)
+  .colorama(0.2, 0.2, 0.2)
+  .modulate(noise(4, 0.1))
+  .scrollX(() => Math.pow(analyser.getByteFrequencyData()[0], 2) * 0.01)
+  .rotate(() => Math.pow(analyser.getByteFrequencyData()[100], 2) * 0.1)
+  .blend(
+    osc(5, 0.2, 0.5)
+      .colorama(0.1, 0.5, 0.2)
+      .modulate(noise(2, 0.2))
+  )
+  .out()

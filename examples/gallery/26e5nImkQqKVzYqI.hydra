@@ -1,0 +1,13 @@
+//idk what was the name but SoMa8-0 was here hehe
+
+shape(() => Math.sin(time)+1)
+.repeatX(3)
+.repeatY(()=>Math.sin(time)*5)	
+.scale(() => Math.PI/4)
+.blend(src(o0)
+       .color(1,0.2,.1))
+.modulate(osc(20,0.1,0.4))
+.kaleid(7)
+  .pixelate(400, 200)
+  .color(1, 0.7,.80).out(o0)
+render(o0)

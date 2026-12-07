@@ -1,0 +1,94 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+let input = document.createElement("input")
+input.type = "file"
+input.accept = "image/*"
+
+input.onchange = (e) => {
+  let file = e.target.files[0]
+  if (!file) return
+
+  let img = new Image()
+
+  img.onload = () => {
+    let canvas = document.createElement("canvas")
+    let ctx = canvas.getContext("2d")
+
+    // Match Hydra's screen proportions
+    canvas.width = width
+    canvas.height = height
+
+    // Keep the logo's original aspect ratio
+    let size = Math.min(width, height) * 0.43
+    let ratio = Math.min(
+      size / img.width,
+      size / img.height
+    )
+
+    let w = img.width * ratio
+    let h = img.height * ratio
+
+    ctx.clearRect(0, 0, width, height)
+    ctx.drawImage(
+      img,
+      (width - w) / 2,
+      (height - h) / 2,
+      w,
+      h
+    )
+
+    // Use a non-repeating texture
+    s0.init({src: canvas})
+
+    if (s0.tex) {
+      const gl = regl._gl
+      gl.bindTexture(gl.TEXTURE_2D, s0.tex)
+      gl.texParameteri(
+        gl.TEXTURE_2D,
+        gl.TEXTURE_WRAP_S,
+        gl.CLAMP_TO_EDGE
+      )
+      gl.texParameteri(
+        gl.TEXTURE_2D,
+        gl.TEXTURE_WRAP_T,
+        gl.CLAMP_TO_EDGE
+      )
+    }
+
+    // ORIGINAL BACKGROUND
+    osc(5,.1)
+      .modulate(noise(6),.22)
+      .diff(o0)
+      .modulateScrollY(
+        osc(2).modulate(osc().rotate(),.11)
+      )
+      .scale(.72)
+      .color(.99,1.014,1)
+      .out(o0)
+
+    // LOGO: minimal distortion
+    src(s0)
+      .modulate(
+        noise(3,.04).sub(.5),
+        .004
+      )
+      .out(o1)
+
+    // BLEND
+    src(o0)
+      .add(
+        src(o1).mult(
+          src(o0).brightness(.4)
+        ),
+        .7
+      )
+      .out(o2)
+
+    render(o2)
+  }
+
+  img.src = URL.createObjectURL(file)
+}
+
+input.click()

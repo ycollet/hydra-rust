@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+(async() => {
+    
+ noise(100000,100000).diff(voroni(100,0.3,1.5).layer(osc((20,30,90)))).out()
+
+
+
+
+})().catch(err=>log(err.message,"log-error"))

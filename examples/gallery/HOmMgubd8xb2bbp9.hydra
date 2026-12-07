@@ -1,0 +1,11 @@
+//S1nt1end0
+//Bry 2021
+
+s0.initCam(1)
+src(s0).scale(1,0.9,0.8).out(o0)
+noise(2.3,1.3,0.2).modulatePixelate(o2,19,-19,3).add(osc(0.3,0.3,2)).out(o1)
+s1.initScreen()
+src(s1).out(o2)
+src(o0).add(src(o1)).blend(src(o2).contrast(-1.3)).out(o3)
+
+render(o3)

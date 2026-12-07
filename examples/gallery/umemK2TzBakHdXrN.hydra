@@ -1,0 +1,2 @@
+//@HirotoshiUchida
+solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth()).diff(gradient(1)).diff(osc(1,2,300)).luma().invert().scale(1/10).out()

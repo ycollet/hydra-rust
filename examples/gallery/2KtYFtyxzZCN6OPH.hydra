@@ -1,0 +1,10 @@
+//ig: ooakosimo
+
+s0.initVideo("https://i.imgur.com/uP15Czr.mp4")
+src(s0)
+	.scale(0.9, 0.4, 0.5)
+	.modulate(noise(0.5))
+	.saturate(3)
+	.posterize(1.76, 0.18)
+	.scale(0.7)
+	.out()

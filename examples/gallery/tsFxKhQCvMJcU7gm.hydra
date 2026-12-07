@@ -1,0 +1,61 @@
+// HYDRA MEETUP #4 FLYER BY RITCHSE
+//more info @ https://hydra-meetup-4.glitch.me/
+
+//IMAGE IMPORTS
+s0.initImage('https://i.imgur.com/OaOdBUE.png')
+s1.initImage('https://i.imgur.com/kj4WtNC.png')
+s2.initImage('https://i.imgur.com/dkVaq0F.png')
+s3.initImage('https://i.imgur.com/ZGlt6X3.png')
+
+//FUNCTIONS
+let hydras = ()=> // green hydras
+	src(s0).mult(
+		shape(4,.5).scale(1,.6,.8).scroll(-.31,.28).invert(0))
+	.luma(.08).rotate(()=>Math.sin(time/1.5)*.02)
+let hydra = () => src(s1) // HYDRA meetup #4 > hacking_hydra()
+let info = () => src(s2).saturate(.7)
+let msg = (p=0) => src(s3).scroll(-p,-p) // error message with position 'p'
+let msgOpacityArray = function(amt,on){ // array of 1s&0s that tells an error message when to show itself
+  var arr = []
+  for(var i=0;i<amt;i++)
+    if(i<on) arr=arr.concat(0)
+  	else arr=arr.concat(1)
+  return arr
+}
+Array.prototype.rotate = function(count) { // rotates an array
+  var arr = Array.from(this)
+  count -= arr.length * Math.floor(count / arr.length);
+  this.push.apply(arr, arr.splice(0, count));
+  return arr;
+}
+osc().constructor.prototype.msgs = function(amt=6,speed=10){ //shows error messages from a given amount and speed
+  step=.15/amt
+  for(var i=0;i<amt;i++){
+    arr = msgOpacityArray(amt,amt-i).rotate(-i)
+    this.layer(msg(i*step)
+               .mult(solid(0,0,0,0),arr.fast(speed)))
+  }
+  return this
+}
+// FLYER
+solid().layer(src(o0)) // background
+	.mult(src(o2).repeat(64,128)) // 'pixelation'
+	.blend(solid(0,0,0),.4) // darkens it
+	.layer(hydras().scroll(-.01,-.01).mult(solid())) // shadow of the hydras
+	.layer(hydras(),1)
+	.layer(hydra())
+	.layer(info())
+	.msgs(6,7.5)
+	.out(o1)
+// background --- mod of ojack - spiral trap
+shape(2).scale(0.1).modulate(noise(30,1).pixelate()).rotate(0,0.2)
+	.modulateRotate(osc(2),Math.sin(time)).modulateScale(osc(3,0.5)
+	.rotate(0,0.05),-0.8).modulateRotate(src(o0),-1).rotate(0,0.5)
+	.blend(src(o0),1.9).diff(o0,0.5).rotate(0,-0.1).msgs(6,5).luma(0.2).out()
+render(o1)
+// 4x4 grid
+shape(1,0,0).diff(shape(1,0,0).rotate(Math.PI/2)).out(o2)
+
+fps=25
+
+setResolution(1080,1080) // change your viewport to this size

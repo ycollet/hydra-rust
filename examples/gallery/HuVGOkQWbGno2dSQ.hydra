@@ -1,0 +1,31 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// By Möen 
+
+
+//cargar la imagen:
+
+s0.initImage("https://i.imgur.com/zFttbWq.jpg")
+src(s0).modulate(noise(1),()=>a.fft[4]*0.3).out(o0)
+
+//Set number of fft bins:
+
+a.setBins(8)
+
+osc(20,()=>a.fft[1]/0.9,()=>a.fft[6]*5)
+  .modulate(noise(3),()=>a.fft[2]*1)
+
+
+.mult(shape(100,1.0,0.01)
+      .scale(()=>a.fft[0]*3,0.4,0.8)
+      .rotate(0.0,0.0)).out(o1);
+
+//To hide the audio waveform:
+
+a.hide()
+
+
+src(o1).mask(src(o0),1).out(o3)
+
+render(o3)
+
+

@@ -1,0 +1,2 @@
+
+voronoi(7,7.8).repeat(5,3).diff(src(o0).scale(0.7)).out(o0)

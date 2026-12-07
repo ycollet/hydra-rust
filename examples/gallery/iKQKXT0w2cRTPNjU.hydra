@@ -1,0 +1,2 @@
+//@h1r010sh1
+shape(2,.1,.2).add(shape(2,.1,.2).rotate(Math.PI/2)).mult(shape(4,0,1),[0,1].smooth()).sub(shape(4,0,1),[0,1].reverse().smooth()).mult(osc(60,1/8,300).luma().kaleid().rotate(Math.PI/4)).rotate([-1/2,1/2].smooth(),[-1/2,1/2].smooth()).scale([1/2,3/2].smooth()).out()

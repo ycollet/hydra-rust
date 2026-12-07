@@ -1,0 +1,12 @@
+//ANA GAB
+
+solid(1,2,2)
+
+  osc(2,0.1,0)
+  .sub(osc(520).modulateScale(osc(501), 15).modulateRotate(osc(550).brightness(70),14))
+  .luma(0,0.5)
+  .mult(osc(1,1,00))
+  .modulate(noise(1,0.51,1))
+  .out()
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

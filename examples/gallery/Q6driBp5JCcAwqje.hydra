@@ -1,0 +1,20 @@
+
+visual11=()=> osc(30,0.1,1).hue(({time}) => Math.sin(time)).rotate( ({time}) => time%360 ).pixelate(20,20)
+visual12=()=> voronoi(() => -mouse.y,0.6,0.5)
+  .invert(() => -mouse.x*10)
+  .modulatePixelate(noise(15,0.5),() => -mouse.y/100,0.3).brightness( ({time}) => Math.sin(time) )
+  .rotate( ({time}) => time%360 ).color(1,0,3).repeatX(3.0, 0.0)
+
+visual13=()=> voronoi(3)
+.modulatePixelate(osc(70,0.5,0.5),5,5)
+.modulateScrollY(osc(0.5,0.5,0.5),0.50,0.3)
+.brightness(0.2)
+.color(1,2,4)
+
+visual14=()=> voronoi(22,3.9,1.0).color(1,6,2).repeat(6,2).pixelate(20).rotate( ({time}) => time%360 ).repeat(3.0, 3.0, 0.0, 0.0)
+
+visual15=()=> voronoi(25,0,0)
+  .modulateScrollY(osc(10),0.5,0)
+  .color(1,0,8).rotate( ({time}) => time%360 ).repeat(3.0, 3.0, 0.0, 0.0)
+
+visual15().out()

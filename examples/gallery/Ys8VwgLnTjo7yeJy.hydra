@@ -1,0 +1,2 @@
+//@h1r010sh1
+shape(2,0).mult(osc(60,1/8,300).luma([0,1/2].smooth().fast(1/5))).modulateRotate(osc().luma([0,1].smooth())).add(src(o0).scrollY([-.5,.5].smooth().fast(1/10)),[.9,.99].smooth()).out()

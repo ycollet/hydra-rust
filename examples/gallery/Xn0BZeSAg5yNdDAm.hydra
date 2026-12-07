@@ -1,0 +1,22 @@
+// Noise Room
+// CC-By
+// @By TACHA~
+
+await loadScript("https://atfornes.github.io/noise-room/addIframe.js")
+
+// Use CTRL + Mouse position over audio effects to control:
+// Effect Mix: x axis
+// Resonance: y axis:
+
+a.setSmooth(.68)
+shape(3)
+	.color([-1.1, 1].smooth(), [.3,0].smooth().fast(.4), .5)
+	.scale(() => 0.3 + a.fft[0] * 3).out(o0)
+
+src(o0).modulate(src(o0).diff(src(o0).repeat([-1,8].smooth())))
+	.out(o1)
+
+src(o1).diff(src(o1).scale(.9)).out(o2)
+
+render(o2)
+

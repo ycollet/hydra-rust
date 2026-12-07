@@ -1,0 +1,8 @@
+
+osc(10,0.1,0.5)
+  .blend(noise(5))
+  .rotate(()=>time*.2)
+  .blend(noise(3))
+.out(o0)
+ 
+render(o0)

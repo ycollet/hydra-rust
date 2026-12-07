@@ -1,0 +1,22 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initCam()
+
+// 2. Ajustar sensibilidad
+a.setSmooth(0.8)
+
+// 3. El código de la cámara psicodélica con EFECTO DIFF
+src(s0)
+  .color(
+    () => 0.3 + a.fft[0] * 4, //bajos rojos
+    () => 0.5 + a.fft[1] * 4, //medios verde
+    () => 0.3 + a.fft[2] * 4  //agudos morado
+  )
+  .contrast(0.8) // contraste más definido
+  .modulate(osc(10), () => a.fft[0] * 0.1)
+
+  .diff(o0, 0.9) 
+  
+  .out(o0)

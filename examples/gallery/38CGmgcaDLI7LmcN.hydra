@@ -1,0 +1,18 @@
+p5 = new P5()
+s0.init({src: p5.canvas})
+
+
+
+p5.noStroke()
+p5.fill(56, 40, 100)
+p5.draw = () => {
+  p5.ellipse(p5.mouseX, p5.mouseY, 70, 60)
+}
+src(s0)
+  .add(o0, 0.9)
+  .color(5,3,4)
+  .modulate(o0, 0.1)
+  .scale(0.9)
+  .hue(0.14)
+  .out()
+

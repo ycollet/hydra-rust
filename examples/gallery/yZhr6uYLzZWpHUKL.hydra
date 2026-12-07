@@ -1,0 +1,11 @@
+
+noise().color(0.1,0.5,1) 
+//En la primera linea utilizaron la fuente de "ruido" en su forma predeterminada (10), y a esta fuente le modificaron el color y predomina el azul//
+  .add( shape(9).rotate(1) )
+//Aca utilizaron la funcion de "sumar" que fusiona la primera fuente "ruido" con una figura de 9 lados con la fuente de "shape", tambien hicieron que la fuente rote con la funcion geometrica "rotate" a un angulo de 1//
+  .modulate(voronoi().kaleid(5) )
+//Aqui con la funcion "modulate" distorciona las 2 fuentes anteriores "noise y shape" agregandole la fuente "voronoi" que esta en su fuente predeterminada y con "kaleid" le dan un efecto de caleidoscopio//
+  .out()
+//Y con "out" se ejecutan todos los codigos//
+
+

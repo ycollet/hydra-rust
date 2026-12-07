@@ -1,0 +1,8 @@
+
+
+// Shihpin Lin       Meguro City, Japan     February 28, 2020
+
+noise(9).colorama(2.9).invert().modulateRotate(osc(3,0.9,0.09),9,10)
+  .modulate(noise(9),0.29)
+  .diff(noise(12),0.1)
+  .modulateScale(noise(9),99,2).blend(voronoi(12,2,2).kaleid(5).pixelate(20,20).modulate(noise(5),0.5),0.6).out()

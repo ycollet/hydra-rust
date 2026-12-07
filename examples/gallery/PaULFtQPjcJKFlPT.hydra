@@ -1,0 +1,22 @@
+// semi-perpetual frustration - @wispeh_
+s0.initCam();
+
+osc(20, 0.3, 2)
+  .modulate(s0, 1)
+  .modulate(o0)
+  .luma(0.3)
+  .mult(shape(10, 0.3, 0.7))
+  .hue(0.3)
+  .diff(
+    noise(2, 1)
+      .colorama(2.2)
+      .modulate(src(s0), 2)
+      .luma(0.4)
+      .hue(0.4)
+      .pixelate(600, 100)
+  )
+  .add(o0, 0.3)
+  .contrast(1.2)
+  .modulate(o0, 0.005)
+  .scale(1.03)
+  .out();

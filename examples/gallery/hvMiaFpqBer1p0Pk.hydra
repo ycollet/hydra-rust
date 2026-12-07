@@ -1,0 +1,18 @@
+
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+p1 = new P5()
+p1.draw = ()=> {
+p1.textSize(100)
+p1.fill(46,184,46)
+p1.text('#FemiHermanas',(p1.displayWidth/2)-800,(p1.displayHeight/2))
+}
+p1.hide()
+s0.init({src:p1.canvas})
+
+s=()=>src(s0).modulate(
+  noise(3,1).brightness(1).color(0.5,0.5,0.5)
+  .pixelate(1,1).posterize(8).brightness(-.5),.5)
+src(o0).modulate(solid(0.01).mult(osc(20,.3).brightness(-.5).color(2,0)).add(solid(0,0.01)))
+  .mask(shape(4,0.9)).layer(
+osc(16,0.2,3).modulate(s(),.5).mask(s().thresh(0.1,0))
+).out()

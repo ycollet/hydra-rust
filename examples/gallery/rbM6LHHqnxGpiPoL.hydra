@@ -1,0 +1,3 @@
+// by Olivia Jack
+// @_ojack_
+osc(15, 0.013, 2).kaleid(3).color(5, 0, 0.2).rotate(0.8, 0.02).modulate(o0, () => mouse.x * 0.00025).scale(1).out(o0);

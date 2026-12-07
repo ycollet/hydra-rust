@@ -1,0 +1,57 @@
+
+//♦ NOGUSA 2 - SUNSET IN A OCEAN VAPOR ♦ 
+//ZOEN_CALEGA
+
+speed=0.3
+numeros= ([0.07,0.01].ease("easeInOutCubic"))
+shape(()=>Math.cos(time)+3*200,.5,.01)
+//.repeat(5,3, ()=>a.fft[0]*2, ()=>a.fft[1]*2)
+//.scrollY(.5,0.1)
+
+.scale(1.5,0.6,0.9)
+
+//.diff(shape(()=>Math.cos(time)+3*200, .5,.01).color(.2,0,5).scale(1.5,0.8,1).pixelate(100).modulate(o1).modulate(noise(2)))
+.color(5,1,0)
+.layer(
+  src(o1)
+  .mask(o0)
+  .luma(.01, .1)
+  .invert(.2)
+  
+)
+.modulate(o1,numeros)
+
+.out(o0)
+
+osc(40, 0.09, 0.9)
+.thresh(0.4,0.2)
+.diff(o1,0.001)
+.color(.5,1,1,0,2)
+.scale(1.5,0.8,1)
+ //.color(.9,0,5)
+//.pixelate(()=>Math.cos(time)+1*2000, .5,.02)
+
+.modulate(noise([2,3,4]).rotate(1, 0.5).scale(()=>Math.cos(time)+3*6, .5,.02))
+//.rotate(1, 0.2)
+
+
+//.diff(o2)
+//MASCARA PARA RECORTAR EL CIELO
+.mask(shape(200,0.15,0.3).scale(2.6,0.8,1)
+  .mask(shape(200,0.15,0.3).scale(2.6,0.8,1)
+ //.scroll(() => -mouse.x / height,width)
+ )
+     )
+//MAR
+.diff(shape(2,0.2,0.1).color(0,0.3,10).scale(1,1,0.6).scrollY(-0.4).modulate(noise([1,2,3].ease("easeInOutCubic")))  
+ //.scroll(() => -mouse.y / height,width)
+     )
+
+.out(o1)
+
+
+src(o0).diff(o2).modulate(noise(20),0.005).out(o2)
+
+render(o0)
+
+

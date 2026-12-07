@@ -1,0 +1,5 @@
+
+osc(1).colorama(0)
+  .luma(1).add(shape(0,0).luma(0).diff(gradient(2)))
+  .diff(osc(7,0.011)).blend(o0).color(0,1.4,1.1)
+  .out()

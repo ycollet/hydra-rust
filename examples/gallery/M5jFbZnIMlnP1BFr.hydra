@@ -1,0 +1,4 @@
+src(o0).hue("st.x").modulateRotate(src(o0).scale("st.x*2.0"),Math.PI/30).layer(src(o1).mask(shape(4))).out()
+src(o1).saturate("st.y").modulateScrollY(src(o1).scale("st.y*2.0"),1.01).layer(src(o2).mask(shape(3))).out(o1)
+src(o2).brightness("st.x/st.y").modulateScrollX(src(o2).scale("pow(st.x,2.0)"),1.01).layer(src(o3).mask(shape(5))).out(o2)
+src(o3).contrast("st.y/st.x").modulateScale(src(o3).scale("pow(st.y,2.0)"),1.01).layer(src(o0).mask(shape(2))).out(o3)

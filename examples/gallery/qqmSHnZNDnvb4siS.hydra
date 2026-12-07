@@ -1,0 +1,11 @@
+
+ 
+osc(800,1)
+.mult(osc(10,0.1,()=>Math.sin(time)*3).saturate(3).kaleid(200))
+.modulate(o0,0.5)
+.add(o0,0.8)
+.scrollY(-0.01)
+.kaleid(99)
+.modulate(osc(8,1),0.008)
+.brightness(0.05)
+.out()

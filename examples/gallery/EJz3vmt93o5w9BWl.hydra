@@ -1,0 +1,21 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Asdrúbal Gomez
+
+osc(5, 0.02, 1)
+  .modulate(noise(2, 0.2))
+  .scale( ()=> 1 + a.fft[0] * 0.5 ) // Low change for subtle movements
+  .rotate( ()=> a.fft[1] * 3 ) // Reacts more strongly to high sounds
+  .color( 
+    ()=> 0.2 + (a.fft[1] > 0.3 ? 1 : 0),  // More red when high sound detected
+    ()=> 0.5 - (a.fft[1] > 0.3 ? 0.5 : 0), // Reduce green slightly on sharp sound
+    ()=> 0.8 - (a.fft[1] > 0.3 ? 0.8 : 0)  // Remove blue completely on sharp sound
+  )
+  .out()
+
+
+
+
+
+
+
+

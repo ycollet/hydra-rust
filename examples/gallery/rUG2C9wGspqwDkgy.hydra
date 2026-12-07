@@ -1,0 +1,20 @@
+
+ // p5 and hydra together
+//Tom Smith
+
+p1 = new P5()
+
+p1.textSize(200);
+p1.fill(2, 70, 24);
+p1.stroke(150, 20, 20);
+p1.strokeWeight(5);
+p1.textFont('helvetica');
+p1.text('what the fudge', (p1.displayWidth/8)+200, (p1.displayHeight/3)); //posición
+p1.hide()
+
+s1.init({src: p1.canvas}) 
+src(s1).scrollY(1,0.5)
+.out(o1)
+
+osc(3,0.3,33).modulateKaleid(o3,3).diff(o0).out(o2)
+src(o0,3).mult(o1,3).kaleid(3).diff(o1).out(o3)

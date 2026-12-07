@@ -1,0 +1,10 @@
+
+ 
+ // pacoo
+
+glg= noise(2).pixelate(20).diff(glg1).modulateScale(glg,0.3)
+
+glg1= voronoi(4).pixelate(20).colorama(0.2)
+
+
+glgHH.modulate(o0,0.2).out()

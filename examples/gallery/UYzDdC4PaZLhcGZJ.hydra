@@ -1,0 +1,2 @@
+shape().scale(2, 1.882, 0.052).rotate(1, .1).repeatX(10).repeatY(39.717).scrollY(1.904, .5).kaleid().invert();
+osc(100, 0.01, 2.196).rotate(0, 0.1).mult(osc(3.723, 0.1).modulate(osc(10).rotate(0, -0.1), 1)).color(3.14, 0.4, 0.6).out();

@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initImage("https://i.ibb.co/w4LWmVb/EFEL-OPENCALLVIDEO-01.png")
+src(s0).invert().thresh().modulateScale(o0,0.5,0.5).add(o0,.1).scale(0.5,0.5).hue(()=>Math.cos(time)).out(o0)

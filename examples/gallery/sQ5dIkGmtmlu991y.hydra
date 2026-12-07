@@ -1,0 +1,8 @@
+await loadScript('https://thechanceidea.com/hydra.js')
+
+osc()
+  .mult(osc(10).rotate(t()).modulateRepeat(osc(5,.9)))
+  .add(shape(10).rotate(t()).mult(solid(s(1.2), s(1.1), s(1.0))).scale(s(1,0,0.8,2.5)))
+  .out();
+
+

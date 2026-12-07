@@ -1,0 +1,9 @@
+img = document.createElement('img')
+img.crossOrigin = 'anonymous'
+img.src = "https://www.khm.de/~n.hieda/ohno.webp"
+img.onload = () => {
+  s0.init({src: img})
+  s0.tex = s0.regl.texture({ data: s0.src, min: 'linear', mag: 'linear' })
+}
+
+src(s0).mask(shape(4,0.995)).scale(0.5).modulate(osc(3).mask(shape(2).scrollY(0.29)).color(3,-1.2)).out()

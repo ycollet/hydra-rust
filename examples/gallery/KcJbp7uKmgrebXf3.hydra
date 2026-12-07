@@ -1,0 +1,8 @@
+// HYPNOWarp
+// @hscottroth
+osc(98, .001)  .scale([1.5,]).modulateKaleid(osc(1),1000,.4)
+.rotate(.01,-.4,-.1).mask(shape(500))
+.modulateScale(o0,.2,).blend(o0)
+.scale([1.4,])
+.blend(o0)
+  .blend(o0).out();

@@ -1,0 +1,20 @@
+//Ángel Jara
+elTexto = "RESONANCIA"
+p5 = new P5()
+p5.hide()
+s0.init({src:p5.canvas})
+
+solid(1,1,1).layer(src(s0).modulateScale(src(s0).modulate(osc())))
+  
+  .modulate(o0)
+  .mult(src(s0).modulate(src(s0).modulate(osc()).rotate(Math.pi/2)))
+.mask(o0)
+  .out()
+
+p5.draw = () => {
+  p5.background(0,0,0);
+  p5.textAlign(p5.CENTER)
+  p5.textSize(170);
+  p5.fill(200);
+  p5.text(elTexto,p5.width/2,p5.height/2);
+}

@@ -1,0 +1,88 @@
+hush()
+s0.initCam()
+src(s0).out()
+s0.initCam()
+
+src(o0)
+  .scale(0.95)
+  .blend(src(s0), 0.4)
+  .out()
+// 1. Inicializamos la cámara
+s0.initCam()
+// 1. Inicializamos la cámara
+s0.initCam()
+
+// 2. Configuramos el efecto de aceite espeso
+src(s0)
+  // Aumentamos el brillo y contraste inicial para endurecer la imagen de la cámara
+  .contrast(2)
+  .brightness(0.1)
+
+  // 3. Iniciamos el Bucle de Feedback
+  .blend(o0, () => Math.sin(time * 0.5) * 0.4 + 0.5) // Blend que pulsa lentamente
+
+  // 4. El "motor" del efecto de aceite:
+  // Al escalar y rotar levemente el feedback, generamos el arrastre viscoso.
+  .scale(0.99)
+  .rotate(0.005)
+
+  // 5. Funciones clave para el look aceitoso y psicodélico
+  .pixelate(150, 150) // Crea bloques de color tipo pintura
+  .posterize(4)       // Reduce la paleta a colores planos e intensos
+
+  // 6. Aplicamos un tinte de color que cambia lentamente
+  .shift(0.06, 0.9, 0.5)
+
+  .out()
+// 1. Inicializamos la cámara web
+s0.initCam()
+
+// 1. Inicializamos la cámara web y el audio
+s0.initCam()
+a.show() 
+
+// 2. Efecto de aceite con delay de movimiento extendido
+src(s0)
+  .contrast(1.8)
+  .brightness(0.05)
+
+  // AQUÍ ESTÁ EL TRUCO DEL DELAY: 
+  // Mezclamos la salida anterior (o0) con un valor alto (ej. 0.85 o 0.9). 
+  // Cuanto más alto sea este número (máximo 1), más dura la estela en pantalla.
+  .blend(o0, () => 0.85 + a.fft[0] * 0.1) 
+
+  // Un zoom súper sutil para que el rastro se aleje lentamente
+  .scale(0.995)
+s0.initCam()
+a.show()
+
+// Generamos textura de nube orgánica usando ruido en capas
+const nubes = noise(3, 0.08)
+  .modulate(noise(2, 0.03), 0.6)
+  .contrast(1.8)
+
+// Fusionamos la cámara, el delay viscoso y las nubes reactivas
+src(s0)
+  .contrast(1.4)
+  .brightness(0.05)
+  
+  // Mezclamos las nubes con la cámara al ritmo de la música (graves)
+  .blend(nubes, () => 0.35 + a.fft[0] * 0.25)
+  
+  // Mantenemos el delay de movimiento anterior
+  .blend(o0, () => 0.82 + a.fft[1] * 0.1)
+  
+  .scale(0.995)
+  
+  // Suavizamos los pixeles para que parezca vapor o neblina
+  .pixelate(90, 90)
+  .posterize(5)
+  
+  // Tinte sutil que cambia con el audio
+  .shift(0.002, () => a.fft[2] * 0.05, 0.2)
+  
+  .out()
+
+
+
+

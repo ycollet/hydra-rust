@@ -1,0 +1,7 @@
+// "Red stripes rotation" by Tres Meu
+
+osc(100, 0.01, 1)
+  .shift(()=>(Math.sin(time/10)))
+  .diff(osc(100, 0.01, 1))
+  .rotate(()=>(Math.sin(time/10)/Math.sin(time/9)))
+  .out()

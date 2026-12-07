@@ -1,0 +1,11 @@
+rn=()=>Math.random()
+setResolution(window.innerWidth,window.innerHeight)
+shape(360,1,.001).scale(.9,1+1/width,1+1/height).modulate(noise(33,0).modulate(solid(rn(),rn()),10).color(1/width,1/height),1)
+.diff(shape(360,1,.001).scale(.9,1-1/width,1-1/height).modulate(noise(33,0).modulate(solid(rn(),rn()),10).color(1/width,1/height),1))
+.modulateScale(noise(1.25,.1).modulate(solid(rn(),rn()),10).color(1/width,1/height),100)
+.modulate(noise(1,.025).modulate(solid(rn(),rn()),()=>time/4).color(1/width,1/height),50)
+.diff(solid(.9922,1,.8627))
+.out()
+
+
+//screencap()

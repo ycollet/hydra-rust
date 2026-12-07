@@ -1,0 +1,4 @@
+shape(1,1).mult(voronoi(100, 0.2, 1).color(0.3, 0.5, 0.8).mult(osc(1, 0.5, 10)).diff(noise(10, 0.5))).out(o0)
+shape(2,10, 0).mult(osc(3, 0.5).pixelate(30)).modulate(osc(3, 0.5).pixelate(10).modulate(noise(0.5, 0.3).rotate(() => time%360))).brightness(0.6).out(o1)
+src(o1).mask(o1).mult(o0).modulate(o0).modulate(o1).modulate(osc(1, 0.5).modulateRepeat(osc(1, 1))).modulate(noise(1, 0.5)).mask(o1).out(o2)
+render(o2)

@@ -1,0 +1,4 @@
+s0.initCam()
+
+
+src(s0).modulate(noise(1.5)).modulate(o0).blend(o0).color(1,.5,.5).modulate(o0).diff(o0).brightness(.1).out()

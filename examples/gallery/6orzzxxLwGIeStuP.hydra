@@ -1,0 +1,3 @@
+//flordefuego
+s0.initImage('https://i.ibb.co/CMH63nj/photo-2021-03-13-17-28-31.jpg')
+src(o0).layer(src(s0).scale(1,0.3).modulate(noise(3),0.01).modulateScale(shape(4,1,1),[0.5,1].ease().fast(0.1)).luma(0.5)).out()

@@ -1,0 +1,22 @@
+
+
+cnoise = ()=>noise(3,0.5).mask(gradient().r())
+cnoise().colorama(0.001).out(o0)
+src(o0).modulateRotate(noise(5,0.15),0.01,.001).hue(0.03).diff(
+ shape(2,0.6,1).repeat(19,19).mult(
+   osc(900,-.02,10)).rotate(
+   ({time}) => time%60 ).scrollX(-1,0.25).scrollY(1,-0.25).mult(
+   shape(4,0.22,0.0001).rotate(
+     ({time}) => time%60 ).scrollY(1,-0.25)).luma().color(0,1,1).layer(
+   voronoi(50,0.01,900).kaleid(5).luma())).out(o2)
+
+solid(noise(5,-0.35).mask(noise(5050, 0.4, 10))).luma().out(o3)
+
+noise(2,0.4).mask(shape(100,10,0.2)).thresh(0.87,0.5).scale(0.1).thresh(0.5,0.1).add(
+     noise( 0.2 , 0.1 ).mask(shape(100,10,0.0)).thresh(0.7,0.2).scale(0.1).repeat(2,2).thresh(0.8,0.1)).mask(
+       noise( 100 , 0.1 ).scrollX(0, -0.043).contrast(5)).mask(
+         gradient(0).r().modulateScrollY(osc(0.3),10,0.05).thresh(0.45,0.02).modulateScrollY(osc(0.3),10,0.05).invert()).add(
+           gradient(0).r().modulateScrollY(osc(0.3),10,0.05).thresh(0.5,0.1).modulateScrollY(osc(0.3),10,0.05).modulatePixelate(noise(25,0.5),100).thresh(1,0.1)).mask(
+             gradient(0).r().modulateScrollY(osc(0.3),10,0.05).thresh(0.5,0.4).modulateScrollY(osc(0.3),10,0.05)).mask(           gradient(0).r().modulateScrollY(osc(0.3),10,0.05).thresh(0.58,0.005).modulateScrollY(osc(0.3),10,0.05).invert()).rotate(-1.4).modulate(osc(5),0.05,0).modulate(osc(13),0.03,0).modulate(osc(13),0.03,-0.5).modulate(osc(300).modulateScale(noise(1),1,0),0.1,0).modulateScale(osc(1,-0.2,1)).scale(0.9).out(o1)
+
+src(o3).mult(o3).layer(o2).mask(o1).mult(solid(0.6,0.5,0.2)).kaleid(5).kaleid(2).repeat(1,1,5).colorama(0.000001).out()

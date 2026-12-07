@@ -1,0 +1,9 @@
+voronoi(6,.2).modulateScale(noise(5,2).modulateScale(noise(10,1))).color(1,0.1,0.1).out(o1)
+
+src(o1).mult(o1).brightness(2).mult(o1).mult(o1).out(o0)
+
+shape(4, .9).mult(src(o2).scale(.5).rotate(0,.4).invert()).out(o2)
+
+src(o0).mask(src(o2).invert()).scale(1.2).out(o3)
+
+render(o3)

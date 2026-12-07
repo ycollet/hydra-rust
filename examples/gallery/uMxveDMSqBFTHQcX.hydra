@@ -1,0 +1,5 @@
+speed=0.5
+fps=20
+frame=500
+time=1
+shape([3,7].smooth(),[0.1,0.5].smooth(),[0.5,0.1].smooth()).modulate(voronoi([1,3].ease())).scale(0.5).repeat([1,2].ease().fast(0.125)).scrollX([-1,-1,1,1,1,-1,1,-1].smooth()).scrollY([-1,1,-1,1,1,1,-1,-1].smooth()).kaleid(()=>Math.sin(time)).rotate(()=>Math.cos(time)).scale(()=>Math.tan(time)).modulate(voronoi(3)).mult(osc(1,2,300).diff(gradient(1))).diff(solid([0,0,0,0,1,1,1,1].smooth(),[0,0,1,1,0,0,1,1].smooth(),[0,1,0,1,0,1,0,1].smooth())).diff(gradient(0.1).hue(()=>Math.sin(time)).rotate(()=>Math.cos(time)).scale(()=>Math.tan(time))).modulateScale(osc([1,3].smooth().fit().fast(0.015625))).colorama([0,5].smooth().fast(0.015625)).blend(o0,[0.25,0.5].ease()).contrast([0,5].smooth()).out()

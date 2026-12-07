@@ -1,0 +1,17 @@
+
+noise(100)
+.repeat()
+.modulate(osc())
+.out(o2);
+shape(4)
+.repeat()
+.rotate(1,1)
+.out(o1);
+src(o0)
+.diff(o2)
+.diff(o1)
+.modulateScale(o1)
+.modulateScale(osc(1000))
+.sub(o1)
+.add(o1)
+.out(o0)

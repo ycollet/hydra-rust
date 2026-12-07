@@ -1,0 +1,24 @@
+//"Ghost Kaleid"
+//Cameron Mansanarez @noir_mak
+
+s0.initVideo("https://videos.pexels.com/video-files/30874371/13201765_2560_1440_24fps.mp4")
+s1.initVideo("https://videos.pexels.com/video-files/29239377/12618051_1920_1080_30fps.mp4")
+
+// o0: Trippy masked version of s0
+src(s0)
+  .rotate(0.1, -0.5)
+  .colorama(0.2)
+  .saturate(2)
+  .contrast(1.5)
+  .modulate(osc(10, 0.2, 1.5).rotate(0.3))
+  .mask(shape(23, 0.6, 0.2).scrollY(0.01).rotate(0.5))
+  .out(o0)
+
+// Final Mix
+src(s1)
+	.saturate(0)
+    .contrast(1.2)
+	.kaleid([2, 3, 4, 5])
+	.layer(o0).scale(0.3).modulateRotate(shape(999,-0.3,0.5),0.3)
+  	.out(o1)
+render(o1)

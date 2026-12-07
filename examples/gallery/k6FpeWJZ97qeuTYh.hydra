@@ -1,0 +1,130 @@
+// Filigree pattern in Hydra: paste into hydra.ojack.xyz (or the Hydra editor of your choice)
+// Run with Ctrl+Shift+Enter. Works best in a square window.
+setResolution(1080, 1080);
+speed = 1;
+// ---------- palette ----------
+const HOT = [1.00, 0.10, 0.42];
+const MAG = [0.80, 0.07, 0.40];
+const PALE = [1.00, 0.72, 0.84];
+const QTR = Math.PI / 4;
+// ---------- knobs ----------
+// density of the beaded texture inside the bands
+const LACE_FREQ = 150;
+// petal-loop displacement of the line
+const WOBBLE = 0.004;
+// feedback glow (0 = off)
+const GLOW = 0.12;
+// ---------- primitives ----------
+// square (apothem r); rot = QTR makes a diamond
+const sq = (r, rot = 0) => shape(4, r, 0.002)
+	.rotate(rot);
+// hollow outline of width w
+const ring = (r, w, rot = 0) => sq(r, rot)
+	.diff(sq(r - w, rot));
+// rectangle with half-width hw, half-height hh
+const bar = (hw, hh) => shape(4, hh, 0.002)
+	.scale(1, hw / hh, 1);
+// plus-shaped cross
+const cross = (s, t) => bar(s, t)
+	.add(bar(t, s));
+// X-shaped cross
+const xcross = (s, t) => bar(s, t)
+	.rotate(QTR)
+	.add(bar(s, t)
+		.rotate(-QTR));
+// beaded texture: a 45-degree lattice multiplied into any shape
+const lace = (s, f = LACE_FREQ) => s.mult(osc(f, 0, 0)
+	.mult(osc(f, 0, 0)
+		.rotate(Math.PI / 2))
+	.rotate(QTR)
+	.thresh(0.25, 0.2));
+// ---------- symmetry helpers (explicit mirroring, no masks) ----------
+const lr = (f, dx) => f()
+	.scrollX(dx)
+	.add(f()
+		.scrollX(-dx));
+const quad = (f, dx, dy) => f()
+	.scrollX(dx)
+	.scrollY(dy)
+	.add(f()
+		.scrollX(-dx)
+		.scrollY(dy))
+	.add(f()
+		.scrollX(dx)
+		.scrollY(-dy))
+	.add(f()
+		.scrollX(-dx)
+		.scrollY(-dy));
+const axial = (f, d) => f()
+	.scrollX(d)
+	.add(f()
+		.scrollX(-d))
+	.add(f()
+		.scrollY(d))
+	.add(f()
+		.scrollY(-d));
+// ---------- motifs ----------
+// small ornament sitting on each diamond vertex
+const node = () => lace(ring(0.06, 0.028, QTR), 220)
+	.color(...PALE)
+	.add(cross(0.035, 0.006)
+		.color(...HOT));
+// one big diamond: beaded outer band, pale pinstripe, magenta inner band, vertex nodes
+const bigDiamond = () => {
+	const a = 0.27;
+	return lace(ring(a, 0.055, QTR))
+		.color(...HOT)
+		.add(ring(a - 0.075, 0.008, QTR)
+			.color(...PALE))
+		.add(lace(ring(a - 0.09, 0.035, QTR), 190)
+			.color(...MAG))
+		.add(ring(a + 0.02, 0.006, QTR)
+			.color(...MAG))
+		.add(axial(node, 0.195));
+};
+// centre cross between the two diamonds
+const centre = () => lace(ring(0.085, 0.03, QTR), 200)
+	.color(...HOT)
+	.add(cross(0.13, 0.008)
+		.color(...PALE))
+	.add(ring(0.03, 0.01, QTR)
+		.color(...PALE));
+// X-shaped corner motifs
+const corner = () => lace(xcross(0.11, 0.022), 200)
+	.color(...HOT)
+	.add(ring(0.12, 0.012, 0)
+		.color(...MAG))
+	.add(sq(0.025, QTR)
+		.color(...PALE));
+// border segments: top/bottom, left/right
+const barH = () => lace(bar(0.30, 0.048), 170)
+	.color(...MAG)
+	.add(bar(0.30, 0.005)
+		.color(...PALE));
+const barV = () => lace(bar(0.04, 0.32), 170)
+	.color(...MAG)
+	.add(bar(0.005, 0.32)
+		.color(...PALE));
+// small floating fragments beside the centre cross
+const flecks = () => sq(0.025, QTR)
+	.color(...PALE);
+// ---------- assemble ----------
+const art = lr(bigDiamond, 0.235)
+	.add(centre())
+	.add(lr(flecks, 0.12))
+	.add(quad(corner, 0.44, 0.44))
+	.add(quad(barH, 0.185, 0.457))
+	.add(quad(barV, 0.457, 0.235));
+// ---------- petal / loop wobble on every line ----------
+art.modulate(osc(80, 0.02, 0)
+		.rotate(0.7), () => WOBBLE + 0.002 * Math.sin(time * 0.5))
+	.modulate(osc(55, -0.02, 0)
+		.rotate(2.2), WOBBLE * 0.6)
+	.modulate(noise(3, 0.05), 0.002)
+	.out(o1);
+// ---------- soft feedback glow ----------
+src(o1)
+	.blend(src(o0)
+		.scale(1.002), GLOW)
+	.out(o0);
+render(o0);

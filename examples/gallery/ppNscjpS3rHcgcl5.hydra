@@ -1,0 +1,42 @@
+//a bend in the continuum 
+//by genesis cabrera
+
+await import("https://emptyfla.sh/bl4st/bundle-global.js")
+
+flameEngine.setConfig(
+	flame()
+  	.colorful(.5)
+  	.exposure(2.7)
+  	.addTransform(
+  		transform()
+      	.spherical()
+       	.rotateY(.55)
+    	.rotateO(5.5)
+  	)
+	.addTransform(
+    	transform()
+  		.linear()
+    	.x([.5,0])
+    	.y([0,1])
+      	.bent()
+  	)
+	.addTransform(
+    	transform()
+    	.diamond()
+   	)
+)
+
+flameEngine.start()
+
+s0.init({
+	src: flameEngine.canvas
+})
+
+src(o0)
+	.layer(
+		src(s0)
+  		.luma())
+	.scale(1.002)
+	.modulateRotate(noise(1), .01)
+	.modulatePixelate(noise(7,0.5),5000)
+	.out()

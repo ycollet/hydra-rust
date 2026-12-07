@@ -1,0 +1,22 @@
+s0.initCam();
+
+src(o0)
+  // .scrollX(0.001) => -a.fft[2]*0.01)
+  .modulate(o0, () => a.fft[0]*0.01)
+  .scale(1.01)
+  .layer(
+    src(s0)
+      .repeat(1, 01)
+      .invert()
+      .luma()
+      .invert()
+		.color(1,5,-2,9)
+      .add(osc(4,-0.4, 2))
+  )
+  .hue(0.001)
+  // .luma(0.2)
+  .out();
+
+
+a.setCutoff(4)
+a.show()

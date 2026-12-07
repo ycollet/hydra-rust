@@ -1,0 +1,1 @@
+voronoi(5, 0).mult(osc(5,0.2,5)).diff(src(o0).scale(0.5)).out(o0);

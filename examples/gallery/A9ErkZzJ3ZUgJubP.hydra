@@ -1,0 +1,19 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Author: @santabro (instagram)
+
+noise(1)
+  .modulateScale(o0,2)
+  .modulateScale(gradient(),8,.1)
+  .repeatX(.2)
+  .kaleid([1,2,3,4,1,5,2].fast(.5))
+  .rotate(Math.PI / 2)
+
+
+//strobe:
+  .invert([1,0].fast(2).smooth(.8))
+  .invert([1,0].fast(.2))
+
+.out()
+
+speed=10
+

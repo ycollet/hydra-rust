@@ -1,0 +1,10 @@
+src(o0)
+  .modulate(src(o0)
+            .scrollY(-0.001).r().color(0,1).add(solid(0,1),-0.004),-0.004)
+  .layer(osc(Math.PI*8,0,2).pixelate(32)
+         .modulate(osc(1,2,0)
+                   .pixelate(1,1)
+                   .add(solid(1),-0.5),0.03)
+         .mask(shape(2,0.01,0.0001).scrollY(0.5))).out()
+
+render(o0)

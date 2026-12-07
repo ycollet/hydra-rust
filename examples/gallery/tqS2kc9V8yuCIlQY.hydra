@@ -1,0 +1,12 @@
+s0.initCam(1)
+
+
+src(s0)
+.modulate(o0,.5)
+.blend(o0)
+  .blend(o0).blend(o0)
+  .blend(o0).blend(o0)
+// .contrast(1.09)
+.modulateHue(o0,100)
+  .out(o0)
+

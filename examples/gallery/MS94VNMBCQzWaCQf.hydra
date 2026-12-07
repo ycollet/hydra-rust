@@ -1,0 +1,15 @@
+//Elefou 
+//@elefoulopoulus
+
+osc([42,12],0.2,1)
+.modulate(o0,0.2)
+.modulateRotate(noise([1,2,4],0.12))
+.repeatX([2,4,6,8])
+.repeatY(3,6,9)
+.kaleid([3,2,4,99])
+.rotate([0.2,0.5,1],[0.1,0.5])
+.add(shape([3,6],[1],[0.2,0.5]).colorama())
+.repeat([2,3,4],[2,3,4])
+//.colorama()
+.luma()
+.out()

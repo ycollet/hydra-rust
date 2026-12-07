@@ -1,0 +1,8 @@
+
+shape(2,0.20,0.30,500)
+.repeat(1, 1, ({time}) => Math.sin(time), ({time}) => Math.sin(time/900)
+.rotate( ({time}) => time%360))
+.modulateRepeat(osc(250), 9.0, 3.0, 9.0, 3.0)
+.mask(noise(1,0.50).modulateScale(noise(800,9)))
+.color(1, 20, 147).color(30, 61, 13)
+  .out(o0)

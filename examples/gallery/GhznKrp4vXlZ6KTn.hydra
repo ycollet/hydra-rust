@@ -1,0 +1,37 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initVideo('https://i.giphy.com/media/Bhk5dT1qWpo5DWvkYc/giphy.mp4')
+
+
+
+
+
+let foo = 0
+
+
+update = (dt) => {
+ 
+  
+  const a = Math.round(time)
+  
+  if(a % 2 == 0){
+	
+        s0.src.currentTime = 0
+        if (s0.src.currentTime !== 0) { s0.src.currentTime = 0
+                                       foo = a
+                                      }
+
+    } else {
+    
+    	if (s0.src.currentTime !== 2) {
+          s0.src.currentTime = 2
+         foo = a
+        }
+    }
+   
+  
+  
+}
+
+src(s0)
+//  .pixelate(100, 100)
+  .rotate(() => 90 * foo ).out()

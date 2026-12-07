@@ -1,0 +1,20 @@
+//animação
+osc(555,.01).thresh(.95,.01)
+
+//animação 1
+shape(1.25,0.5,0.25)
+  .repeat(25, 15)
+  .scale(2)
+  .repeat(5, 5, ({time}) => Math.sin(time), ({time}) => Math.sin(time/15))
+
+
+//animação 2
+noise(1).pixelate(455,95)
+.colorama( ()=>time/800 )
+.modulateRotate ( osc(2,0.2), 6 )
+.modulateScale ( osc(4,0.025), 1 )
+.blend(o0, 0.9)
+.diff(shape (1.2,0.12,12).repeat (12,8) )
+.thresh(.94)
+.modulate (o0, 0.08)
+.out();

@@ -1,0 +1,37 @@
+s0.initVideo("https://media.giphy.com/media/j2BOgMaN3HaAOHOwbo/giphy.mp4")
+s1.initVideo("https://media.giphy.com/media/06deZ8Bv7MGvEkQyVM/giphy.mp4")
+s2.initVideo ("https://media.giphy.com/media/tnphuJjB0RobRQvcV9/giphy.mp4")
+
+
+osc(.1, 1, 2)
+	.color(.7, .9, 6.5)
+	.pixelate(5, 4)
+	.modulate(noise(100), () => 150 * Math.sin(10 * time))
+  .mask(s2)
+  .contrast(15)
+	.out(o1)
+
+
+src(o2)
+	.modulateRepeat(osc(15,2,1))
+	.add(shape(3, .3, .9))
+	.mask(s1)
+	.color(3, 2, 3)
+	.invert()
+	.scale(.4)
+	.diff(shape(80, .9, .05))
+.contrast(.5)
+	.out(o3)
+
+
+src(o3)
+	.blend(o2, .1)
+	.color(.9, 1, 1)
+	.scale(2.2)
+	.out(o0)
+
+src(o1)
+	.modulateScale(voronoi(.1, 1, 2))
+	.out(o2)
+
+render()

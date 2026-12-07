@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//mancha
+// by mokitxo
+shape(4)
+  .pixelate(15,15)
+.colorama(.1)
+.hue(() => Math.sin(time*.3)*.2)
+  .modulateScale(noise([8,3,5],2)).out(o0)

@@ -1,0 +1,13 @@
+(async() => {
+    
+
+
+
+// FatCAt
+// @FatCat_10
+// =) DCC :: 001
+
+
+osc(1000,10,201).add(shape(6,0.6,0.4).rotate(2,2,2).repeat(1).modulateScale(noise(3,0.5))).kaleid(6).scale(0.5).invert([2]).rotate(0,0.3).mask(shape(3,0.2,0.3)).scale(1,1).add(shape(2).scale(10)).add(shape(3).rotate(1.05,0,0)).pixelate(900,300).modulateScale(noise(9,0.9)).add(shape(4).invert([2]).scale(2,0.5,)).scrollY(1,-0.2).scrollX(1,-0.1).scale(0.5).invert([2]).out()
+
+})().catch(err=>log(err.message,"log-error"))

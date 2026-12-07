@@ -1,0 +1,37 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// @krusty/Benediction
+
+function bar(delta) {
+  return shape(4, 0.05, 0).scale(1, 18).scroll(0, () => Math.sin(time + delta)/2.2);
+}
+
+function bars(amount, delta) {
+  var acc = bar(0);
+  for (i=1; i< amount; ++i) {
+  	acc = acc.add(bar(i*delta));
+  }
+  return acc;
+}
+
+
+osc(100, 0.1).kaleid(500).scroll(() => Math.sin(time/10000) * 20 + 20, () => Math.sin(time/10000) * 30 + 30)
+	.color(() => Math.sin(time/9), 0, 0)
+	.rotate(() => Math.cos(time))
+	.add(
+      osc(100, 0.1).kaleid(500).scroll(() => Math.sin(time/10000*3) * 20 + 20, () => Math.sin(time/10000*7) * 30 + 30)
+  		.rotate(() => -time/9)
+  		.color(0, 0,  Math.sin(time/7))
+	)
+  	.add(
+        osc(100, 0.1).kaleid(500).scroll(() => Math.sin(time/20000) * 10 + 10, () => Math.sin(time/30000) * 30 + 30)
+          .rotate(() => time/9)
+          .color(0,  Math.sin(time/13), 0)
+      )
+	.scale(() => Math.sin(time/11) * 10  +10  + 1)
+	.pixelate(200,200)
+	.mask(
+  			bars(14, 0.2)
+	)
+	.out()
+
+

@@ -1,0 +1,14 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+speed=120
+s0.initVideo("https://va.media.tumblr.com/tumblr_sdhm5aPvcx1av64fy_720.mp4")
+src(s0).
+//modulate(osc(1)).
+repeat([1]).
+modulateScale(src(s0)).
+invert(()=>a.fft[0]).
+colorama().
+//hue(() => Math.sin(time)).
+layer(src(s0).luma(1).colorama()).
+  out(o0)

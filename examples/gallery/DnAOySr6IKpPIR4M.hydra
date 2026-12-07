@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+pb.setName('deme')
+voronoi(1,1/8,"st.x*st.y")
+.blend(gradient("st.x*st.x/st.x*.04"),.99)
+.hue("st.x*st.y")
+.scale("st.x*st.y")
+.contrast("st.x*1.9")
+// .layer(noise("st.x*st.x/Math.E"))
+.out(o0)

@@ -1,0 +1,5 @@
+src(o0)
+  .modulateHue(src(o0).scale(1.01),0.1)
+  .layer(
+  osc(30,0.1,1.5).mask(shape(4,0.3,0))
+  ).scale(()=>Math.sin(time/40)*4,1,1).rotate(()=>Math.tan(4)/40,0.1).out(o0)

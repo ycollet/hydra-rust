@@ -1,0 +1,2 @@
+//@h1r010sh1
+osc(60,1/8,300).diff(gradient(1)).kaleid(99).luma().scale(1,1/2).modulate(src(o0).rotate(1/2,1/2).scale(1/2,1)).mult(shape(99).scale(1,1/2)).scale(3/2).add(src(o0).rotate(-1/2,-1/2).scale(1.01),[1/2,9/10].smooth()).scale([.85,1.02].smooth()).scale(1.01).out()

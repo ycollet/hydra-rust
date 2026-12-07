@@ -1,0 +1,4 @@
+noise(5,0.2)
+.color(1,0.3,0)
+.modulate(noise(2))
+.out()

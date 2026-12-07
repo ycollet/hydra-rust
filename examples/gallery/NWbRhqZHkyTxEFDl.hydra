@@ -1,0 +1,105 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript('https://cdn.jsdelivr.net/npm/hydra-midi@latest/dist/index.js')
+await midi.start({ channel: '*', input: '*' }).show()
+
+NB = 5                // number of frequency bins
+a.show()
+a.setBins(NB)
+
+s0.initImage("https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Claude_Monet_-_The_Water_Lilies_-_The_Clouds_-_Google_Art_Project.jpg/3840px-Claude_Monet_-_The_Water_Lilies_-_The_Clouds_-_Google_Art_Project.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail")
+
+// read a Twister knob, scaled to a range
+knob = (n, lo, hi) => cc(n).range(lo, hi)()
+
+// --- adaptive beat detection, tuned from the first row of knobs ---
+hits = 0
+lastHit = -10
+armed = true
+avg = 0
+lastT = 0
+tune = {}
+detect = (x) => {
+	tune = {
+		ratio:    knob(0, 1.1, 2.5),    // knob 1: how far above average = beat
+		floor:    knob(1, 0, 10),       // knob 2: ignore anything quieter
+		cooldown: knob(2, 0.02, 0.5),   // knob 3: min seconds between beats
+		memory:   knob(3, 0.5, 5),      // knob 4 (turn): seconds the average remembers
+	}
+	const dt = Math.min(time - lastT, 0.1)   // time since last frame (capped, in case of hiccups)
+	lastT = time
+	const m = Math.exp(-dt / tune.memory)    // frame-rate-independent memory
+	avg = avg * m + x * (1 - m)
+	if (armed && x > avg * tune.ratio && x > tune.floor && time - lastHit > tune.cooldown) {
+		hits++
+		lastHit = time
+		armed = false
+	}
+	if (x < avg) armed = true
+}
+
+// knob press: step to the next frequency bin
+binIndex = 2
+wasPressed = false
+checkBinButton = () => {
+	const pressed = note(3, 1)() > 0.5    // knob press sends note 3 on channel 1
+	if (pressed && !wasPressed) {
+		binIndex = (binIndex + 1) % NB
+		avg = a.bins[binIndex]            // reset the average so it doesn't misfire
+	}
+	wasPressed = pressed
+}
+
+// --- on-screen readout (reused if it already exists) ---
+info = document.getElementById('info') ||
+	document.body.appendChild(Object.assign(document.createElement('div'), { id: 'info' }))
+Object.assign(info.style, {
+	position: 'fixed', top: '10px', right: '10px', zIndex: 1000,
+	color: 'white', background: 'rgba(0,0,0,0.5)', font: '14px monospace',
+	padding: '6px 10px', whiteSpace: 'pre', pointerEvents: 'none'
+})
+showInfo = () => (info.textContent =
+`bin       ${binIndex + 1} / ${NB}
+level     ${a.bins[binIndex].toFixed(2)}
+average   ${avg.toFixed(2)}
+ratio     ${tune.ratio.toFixed(2)}
+floor     ${tune.floor.toFixed(2)}
+cooldown  ${tune.cooldown.toFixed(2)}s
+memory    ${tune.memory.toFixed(1)}s`)
+
+// pulse: jumps out on the beat, eases back to rest
+pulse = (speed = 8) => Math.exp(-(time - lastHit) * speed)
+
+// white band: shrinks to nothing between beats
+band = shape(2, () => {
+	checkBinButton()
+	detect(a.bins[binIndex])
+	showInfo()
+	return pulse() * 0.4
+}, () => pulse() < 0.01 ? 0 : Math.max(0.05, pulse() * 0.06))
+
+// --- second row: visual controls ---
+// CC 6: kaleidoscope spin, added up frame by frame so speed changes stay smooth
+rot = 0
+lastRotT = 0
+spin = () => {
+	const dt = Math.min(time - lastRotT, 0.1)
+	lastRotT = time
+	return (rot += knob(6, -1, 1) * dt)     // center = stopped, edges = about 1 radian per second
+}
+
+//osc(15, 0.1, 0.5) // normal, steady osc
+src(s0)
+	.scale(0.5, 2, 1)
+	.modulate(noise(0.5))
+	.scrollX(() => time * 0.2 + mouse.x * -0.001)
+	.colorama(0.1)
+	.hue(cc(4).range(0, 1))                      // CC 4: color shift
+	.add(band, () => 0.6 * Math.min(1, pulse() * 10))
+	.out(o1)
+
+src(o1)
+//	.kaleid(4)
+	.modulateKaleid(shape(4, cc(5).range(0.01, 0.8), 0.7))   // CC 5: kaleid shape size
+	.rotate(spin)                                       // CC 6: kaleidoscope spin
+	.modulate(noise(1))
+	.out()

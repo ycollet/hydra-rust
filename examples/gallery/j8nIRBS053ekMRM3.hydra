@@ -1,0 +1,8 @@
+src(s1).modulate(voronoi(1)).diff(voronoi(1).mult(gradient(-1).luma(0.125)))
+  .luma(0.125)
+  .diff(shape(7, 0.5).scale(2)
+       .mult(voronoi(10,2).blend(s1).diff(gradient(1)).modulate(voronoi())))
+  .scrollY(-0.1)
+  .scrollX(0.125)
+  .out()
+

@@ -1,0 +1,6 @@
+U = ()=>window.innerHeight/window.innerWidth;
+
+
+noise(0.5).mult(osc(1000).modulate(voronoi().modulate(noise(0.3)))).kaleid(1).thresh().layer(osc(10).modulateRotate(voronoi(10,0),2).mult(shape(1,0.0001)).rotate(0,-0.1)                                   .modulatePixelate(voronoi(2).repeat(1,100).modulate(noise()).thresh()).luma(0.9).thresh()).layer(voronoi(3).luma().repeat(1,100).modulate(voronoi()))
+  .scale(1,U,1)
+  .out()

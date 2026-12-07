@@ -1,0 +1,57 @@
+await loadScript("https://cdn.jsdelivr.net/npm/three@v0.0159/build/three.module.js")
+
+camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000)
+
+wf_scene = new THREE.Scene()
+mask_scene = new THREE.Scene()
+
+wf_renderer = new THREE.WebGLRenderer({
+	alpha: true
+})
+mask_renderer = new THREE.WebGLRenderer()
+
+wf_renderer.setSize(width, height)
+mask_renderer.setSize(width*0.5, height*0.5)
+
+box = new THREE.BoxGeometry()
+
+wf_material = new THREE.MeshBasicMaterial({
+	color: 0xffffff,
+	wireframe: true
+})
+solid_material = new THREE.MeshBasicMaterial({
+	color: 0xffffff
+})
+
+wf_cube = new THREE.Mesh(geometry, wf_material);
+solid_cube = new THREE.Mesh(geometry, solid_material);
+
+wf_scene.add(wf_cube)
+mask_scene.add(solid_cube)
+
+camera.position.z = 1.5
+
+update = () => {
+	wf_cube.rotation.y += 0.01;
+	solid_cube.rotation.y += 0.01;
+	wf_renderer.render(wf_scene, camera);
+	mask_renderer.render(mask_scene, camera);
+}
+
+s0.init({
+	src: wf_renderer.domElement
+})
+s1.init({
+	src: mask_renderer.domElement
+})
+
+osc(4, 0.5, [0, 2].ease(2))
+	.rotate(() => time % 360)
+	.mask(src(s1))
+	.brightness(-0.4)
+	.out(o1)
+
+src(s0)
+	.blend(src(o1))
+	.modulateScale(src(o0).scale([0.5,1.1,1.1,1.2].fast(2)), 0.2)
+	.out()

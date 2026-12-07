@@ -1,0 +1,13 @@
+//Cam IV
+
+s0.initCam();
+
+src(s0)
+  .modulate(src(s0))
+  .blend(src(s0))
+  .modulate(src(s0))
+  .blend(src(s0))
+  .modulate(src(s0))
+  .blend(src(s0))
+  .modulate(src(s0))
+  .out(o0);

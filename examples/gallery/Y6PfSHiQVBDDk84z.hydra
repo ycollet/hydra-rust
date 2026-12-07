@@ -1,0 +1,39 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// Visual 1: Voronoi rotando y mezclado con ruido
+visual_1 = () =>
+  voronoi(30, 3, 8)
+    .rotate(() => time * 0.2)
+    .diff(noise(2).scale(1.2))
+
+// Visual 2: Oscilador pixelado con máscara de forma
+visual_2 = () =>
+  osc(10, 0.3, 0.8)
+    .pixelate(40, 40)
+    .mask(shape(5, 0.4, 0.2))
+
+// Visual 3: Forma repetida y mezclada con gradiente
+visual_3 = () =>
+  shape(4, 0.5, 0.1)
+    .repeat(3, 3)
+    .add(gradient())
+
+// Visual 4: Ruido scrolleado y capa de oscilador
+visual_4 = () =>
+  noise(3, 0.2)
+    .scroll(0.1, 0.2)
+    .layer(osc(20, 0.1, 0.3))
+
+// Visual 5: Sólido caleidoscopio difuminado con voronoi
+visual_5 = () =>
+  solid(1, 0, 1, 0.3)
+    .kaleid(6)
+    .diff(voronoi(50, 2, 1))
+
+// PARA ACTIVAR: Descomenta solo la línea que quieras ver:
+visual_1().out()
+// visual_2().out()
+// visual_3().out()
+// visual_4().out()
+// visual_5().out()

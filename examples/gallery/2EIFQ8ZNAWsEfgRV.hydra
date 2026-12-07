@@ -1,0 +1,94 @@
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-cond.js")
+
+// Noisefloor 36 Nimby
+// Cam Mansanarez | @noir_mak
+
+speed = 1
+
+// IMAGE SRC
+s0.initImage("https://files.catbox.moe/5modja.png")
+s1.initImage("https://files.catbox.moe/6k9xjf.png")
+
+// Boolean swap gate: 1 = s0, 0 = s1 (toggles every 2 seconds)
+swap = () => (Math.floor(time / 2) % 2 === 0 ? 1 : 0)
+
+// COLOR CYCLE
+colorCycle = () => {
+  let t = (time * 0.2) % 4
+  if (t < 1) return [1, 0, 0]      // red
+  else if (t < 2) return [1, 1, 0] // yellow
+  else if (t < 3) return [0, 0, 1] // blue
+  else return [1, 1, 1]            // white
+}
+
+// --- SILK LINE: base layer -> o0 ---
+shape(2, [0, 1].fast(0.5).smooth(1), 0.2)
+  .scale([0.25, 1].smooth(0.6))
+  .luma(0.1, 0.05)
+  .scale(0.1, 0.3)
+  //.modulateScale(osc(14,5,0).kaleid(2).scale(0.25), 25, 0) //add for line modulation, wavy effect
+  .scrollY(0, 0.5)
+  .modulate(noise([4, 3, 1, 0.5, 0].smooth(0.7).fast(0.5), 0.1), 0.1) //swap modulation amount [0.1, 1, 11].smooth(1) 
+  .out(o0)
+
+// --- BLOOM modulation: masked by o0 -> o1 ---
+gradient(0).r(1).repeat(36, 1)
+//gradient(0.5) //switch to add color
+  .mask(src(o0))
+  .modulateScale(osc(5, -0.5, 0).kaleid([1, 2, 3, 4, 23].fast(0.1).smooth(1))
+                 .scale(0.5), 5, 0) //swap scale amounts: 0.1, 0.5, 1, 5 
+  .out(o1)
+
+// Shared mask for the image layer
+imgMask = () =>
+  shape(4, 0.5, 0).repeatX([1, 2, 5, 10], () => Math.sin(time))
+
+// --- Combine bloom + base safely -> o2 ---
+src(o1)
+  .layer(src(o0).scale(1.35))
+
+  // Image layer: s0 ON when swap=1
+  .layer(
+    src(s0)
+      .scrollX(0, 0.5)
+      .saturate(0)
+      .contrast(1.2)
+      .mask(imgMask())
+      .mult(solid(1, 1, 1, () => swap()))
+  )
+
+  // Image layer: s1 ON when swap=0
+  .layer(
+    src(s1)
+      .scrollX(0, 0.5)
+      .saturate(0)
+      .contrast(1.2)
+      .mask(imgMask())
+      .mult(solid(1, 1, 1, () => 1 - swap()))
+  )
+
+  .out(o2)
+
+// --- GLITCH / conditional layer -> o3 ---
+src(o1)
+  .modulateScale(noise(1, 2).pixelate([100, 50, 10, 70].fast(2), 10), 5, 0)
+  .ifeven(
+    src(o1)
+      .color(() => colorCycle()[0], () => colorCycle()[1], () => colorCycle()[2])
+      .contrast(2)
+      .kaleid([1, 4, 2].smooth(0.4).fast(0.1)),
+    () => time * 2
+  )
+  .layer(
+    shape(2, 1, 0)
+      .scale([0.15, 0.5].fast(2).smooth(1))
+      .luma(0.1, 0.05)
+      .scale(0.1, 0.3)
+      .modulate(noise([3, 5, 1].smooth(0.4).fast(2), 0.1), [0.1, 1].fast(0.01).smooth(1))
+      .scrollY(0.5, 0.2)
+  )
+  .out(o3)
+
+render(o0)
+
+hush()

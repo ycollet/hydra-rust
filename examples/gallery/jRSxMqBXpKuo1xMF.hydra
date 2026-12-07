@@ -1,0 +1,10 @@
+s0.initImage("https://www.khm.de/~n.hieda/font.png")
+
+sdf=(a,x)=>src(s0).r().modulate(src(s0).g().color(1,0).add(src(s0).b().color(0,1),1).add(solid(1,1),-0.5).mult(x.color(0.01,0.01)),1).scroll(-(119.5-a.charCodeAt(0))/16,-(7.5-Math.floor(a.charCodeAt(0)/16))/16).mask(shape(4,1/16,0.001)).scale(4)
+
+osc(30,0.1,2).mask(sdf("H",noise(64,0.5)).scrollX(2/8)
+                .add(sdf("y",osc(60,0.1,2)).scrollX(1/8),1)
+                .add(sdf("d",voronoi(60,0.4,0.5).thresh()).scrollX(0),1)
+                .add(sdf("r",gradient(2).hue().repeat(32,32)).scrollX(-1/8),1)
+                .add(sdf("a",osc(60,0.1,2).kaleid(999)).scrollX(-2/8),1))
+  .scale(1.5).out()

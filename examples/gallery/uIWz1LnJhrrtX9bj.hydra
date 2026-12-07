@@ -1,0 +1,35 @@
+//danielsamama // instagram.com/dnlsmm.studio
+
+A = window.innerHeight/window.innerWidth
+
+
+
+shape(300).scale(3,A,1).diff(shape(300).scale(1.5,A,1)).scrollX(0,.1)
+ .modulateRotate(gradient().saturate(100))
+.color(1,1,0).invert()
+
+//.rotate(()=>(time/10))
+  
+.mult(shape(300).scale(3,A,1).diff(shape(300).scale(1.5,A,1)).scrollX(0,.1)
+ .modulateRotate(gradient().saturate(100) .scrollX(.5).scrollY(.5).rotate(Math.PI/4))
+.color(0,1,1).invert()
+)
+
+.blend(src(o0),[0,.6].ease('sin').fast(.25))
+
+//.modulate(noise(2000),.01)
+
+  .modulate(noise(25,2))
+
+
+.scale(1,A,1)
+.hue(-.05)
+
+      .out()
+
+
+
+
+
+
+//hush()

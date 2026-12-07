@@ -1,0 +1,45 @@
+//Tales
+//by Eme @Em3_c2
+
+var grad = () => Math.random() * 0.1;
+var feedback = [0.0001, 0.003].fast(100);
+
+osc(15, 0, 0.5)
+  .luma()
+  .scale(0.5)
+  .mask(shape(4).scrollX(grad).scrollY(grad))
+  .rotate([0.5, -0.5].fast(20).smooth())
+  .add(o0)
+  .modulate(o0)
+  .out();
+
+src(o0)
+  .mask(
+    shape(20).modulate(
+      src(o0)
+        .scrollX([-0.5, 0.5].smooth())
+        .scrollY([0.5, -0.5].smooth())
+        .scale(2)
+        .pixelate(1000)
+    ),
+    0.1
+  )
+  .scale(
+    1,
+    [0.5, 1.5].smooth(-2),
+    [1, 0.3].smooth()
+  )
+  .scrollY([0.3, -0.3].smooth())
+  .thresh()
+  .rotate([-10, 10].smooth())
+  .add(o1)
+  .modulate(o1, feedback)
+  .colorama(0.01)
+  .saturate(0.7)
+  .contrast(1.01)
+  .scrollY([Math.random() * -0.01, 0.001].fast(5))
+  .scrollX([Math.random() * 0.001, -0.01].fast(2))
+  .mask(shape(4, 0.5, 0.1))
+  .out(o1);
+
+render(o1);

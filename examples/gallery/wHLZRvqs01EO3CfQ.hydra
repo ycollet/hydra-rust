@@ -1,0 +1,34 @@
+(async() => {
+    // lost
+// hydra code - run this at https://hydra.ojack.xyz/
+
+src(o0)
+  .modulateHue(src(o0).scale(1.5),75)
+  .layer(osc(4,.3,1.5).diff(noise(80, .8)).color(.3,.3,.3).kaleid(9).mask(shape(4,0.87,0.00001)).modulate(osc(10).rotate(()=>.5-mouse.x/300),()=>.1-mouse.y/300))
+  .out(o0);
+
+p1=new P5()
+
+textArray = ["lost","lost","melting fire", "dancing embers", "emerald surging", "pixel rivers", "lost my thoughts","in twisted space","without the words","","tried to reason", "with my screen", "perspective warped", "by dopamine",""]
+p1.textSize(70)
+p1.fill(200,200,200);
+p1.draw = () => {
+p1.clear()
+index = Math.floor(time*0.333%textArray.length)
+p1.text(textArray[index], 100, 200)
+}
+
+p1.hide()
+
+s0.init({src: p1.canvas})
+
+src(s0)
+
+
+.diff(src(o0)).modulateScale(osc(40),.01,1)
+
+.out(o1);
+
+render(o1)
+
+})().catch(err=>log(err.message,"log-error"))

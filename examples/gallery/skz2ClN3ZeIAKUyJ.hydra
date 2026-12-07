@@ -1,0 +1,28 @@
+//POEIRA PIXELAR
+//Estudo sobre particularidades efêmeras.
+
+//INSTRUÇÕES:
+//Para esconder o código: ctrl+shift+s
+//Se a câmera frontal não for imediatamente identificada, 
+//basta alterar a primeira linha de código "s0.initCam()" 
+//adicionando um número dentro dos parênteses >> 0, 1 ou 2.
+
+//por 'fracto' @visualfracto
+
+
+s0.initCam()
+src(s0)
+.r()
+.saturate(-1)
+.contrast(4)
+.scale(1.5, innerHeight/innerWidth, 0.7)
+.mult(osc(1, 0.1,2))
+.layer(src(o0).colorama(0.01).luma([0.65, 0.7].smooth().fast(0.1)).scrollX([-0.0001, 0.0001].smooth()).modulate(voronoi(3), 0.001))
+.layer(src(s0).scale(2, innerHeight/innerWidth, 0.7).modulate(o0, [0.05, 0.01, -0.05].smooth().fast(0.1)).luma(0.9))
+.brightness(-0.1)
+.saturate(1.03)
+.contrast(1.5)
+.hue(0.7) 
+.mask(shape(4).scale(1, 1.6, 4.5))
+.layer(src(o0).scale(1.01).luma(0.3).brightness(-0.08).modulatePixelate(noise(1,0.1).pixelate(8,8), 512, 0.1)) 
+.out()

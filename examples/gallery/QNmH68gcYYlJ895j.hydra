@@ -1,0 +1,24 @@
+//s1.initScreen()
+  
+src(s1)
+.pixelate(160*4,90*4)
+.pixelate([50,20].fast(2),[20,500].smooth().fast(3))
+.luma(0.2)
+.invert(-5) //NO
+//.modulate(src(s1),Math.tan(time*10))
+//.rotate(0,0.1)
+//.kaleid(4)
+//.rotate(0,0.1)
+.scale(1)
+//.scale(2)
+//.scale([1,2].fast(1))
+.scale([1,1.2,0.8,1.5,0.5].fast(4))
+//.colorama(1,0,0) //thin or thick
+.colorama(0.4,-10,0) //NO
+.thresh(0.56) //b&w or color //NO
+.mask(shape(4,0.8)).scale(1.25,9/16) 
+//  .mask(shape(99,0.8)).scale(1.25,9/16) 
+//.mask(shape([2,4].fast(),0.8).scale(1,9/16))
+//.mask(shape([2,3,4,99].fast(),0.8).scale(1,9/16))
+.out()
+

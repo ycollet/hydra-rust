@@ -1,0 +1,13 @@
+//0,1,2,3,4,5
+//Hegel Pedroza
+//hepedroza.com
+noise(() => Math.floor(time % 5 * 100) + 1, 1)
+	.color(() => Math.random(), () => Math.random(), () => Math.random())
+	.mask(shape(() => Math.floor(time % 6), 0.4, 8e-2))
+	.out(o1);
+src(o1)
+	.modulateScale(src(o1), 10, 1)
+	.diff(src(o1)
+		.thresh(0.5)
+		.luma())
+	.out()

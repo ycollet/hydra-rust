@@ -1,0 +1,14 @@
+// Visual 1: forma girando
+shape(3).rotate(0.2).out(o0)
+
+// Visual 2: ruido con color
+noise(2).color(1, 0, 0).out(o1)
+
+// Visual 3: ondas moviéndose
+osc(10, 0.1, 1).scrollX(0.2).out(o2)
+
+// Visual 4: gradiente
+gradient().out(o3)
+
+// Mezcla usando src y layer
+src(o0).layer(src(o1)).layer(src(o2)).out()

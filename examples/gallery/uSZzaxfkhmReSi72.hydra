@@ -1,0 +1,15 @@
+(async() => {
+    
+osc(6, 0, 0.8)
+  .color(1.14,1,0.80)
+.rotate(0.3,0.6)
+.pixelate(20,10)
+.brightness (0.05)
+.modulateRotate(osc(1,0.1,0.2))
+.modulateKaleid(osc(60,0.1,0))
+
+
+  
+  .out(o0)
+
+})().catch(err=>log(err.message,"log-error"))

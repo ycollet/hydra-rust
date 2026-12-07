@@ -1,0 +1,14 @@
+
+s0.init({src: p5.canvas})
+
+p5 = new P5()
+
+
+
+p5.draw = () => {
+  p5.fill(p5.mouseX/5, p5.mouseY/5, 255, 100)
+  p5.rect(p5.mouseX, p5.mouseY, 30, 150)
+}
+
+
+src(s0).scrollX(1,.1).out()

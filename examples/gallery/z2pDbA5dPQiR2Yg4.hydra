@@ -1,0 +1,44 @@
+
+
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/2/25/Hydra-Foto.jpg")
+s1.initCam()
+src(s0).invert().out(o1)
+a.setSmooth(.1)
+
+window.beat = 1
+window.lastBeat = Date.now()
+a.setBins(10)
+a.show()
+
+osc(15,.01, .1)
+//  .modulate(osc(10,.4,4).rotate(({time}) => time * 5))
+  .modulate(noise(2, .1, 1.1))
+  .modulate(osc(10,.1,.1))
+  .pixelate(1000, ({time}) =>   (Math.floor(time) % 12) +1 * 10)
+//  .modulate(noise(1000,2))
+  .color(({time}) =>  1 + Math.cos(time) * 5, ({time}) =>  1 + Math.sin(time) * .5,-1)
+  .diff(osc(4,.1,1).rotate(45))
+  .diff(osc(4,.1,1))
+	.kaleid(2, .1)
+  .mult(shape(({time}) => (Math.floor(time) % 12) +2, .6, .1).rotate(({time}) => Math.sin(time / 4) * 2))
+.repeatX(({time}) => {
+  const now = new Date();
+  const diff = now - window.lastBeat;
+  
+  if(a.fft[0] > .05 && diff > 500) {
+ 	window.beat++
+    window.lastBeat = Date.now()
+  } else {
+    console.log('nobeat')
+  }
+  return (window.beat % 2) +1
+})
+//.repeatX(({time}) => Math.floor(a.fft[3] * 100) % 4)
+//.repeatY(({time}) => (Math.floor(time+ 130) % 3) + 1)
+.repeatY(() => {
+  return ((window.beat + 3) % 4) + 1
+}
+)
+	//.scrollX(() => time / 8)
+//	.rotate(() => time / 40)
+  .out()

@@ -1,0 +1,47 @@
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/9/9c/Domenica_all%27_avenida_Paulista_-_SP_-_BR.webm")
+p1 = new P5()
+textArray = ["MICHELE&ROSARIO", "MUSIC", "deep'"]
+p1.draw = () => {
+ if (p1.mouseIsPressed){
+ p1.fill(p1.random(20,50),p1.random(200),p1.random(20,50));
+ } else {  p1.fill(p1.random(50,250),p1.random(20),p1.random(10));
+  }
+  p1.clear()
+  index = Math.floor(time%textArray.length)
+  p1.textSize(22)
+  p1.stroke(p1.random(100),0,0);
+  p1.strokeWeight(.5)
+  p1.textFont('Frank Ruhl Hofshi');
+  p1.text(textArray[index],p1.mouseX,p1.mouseY)
+}
+
+s1.init({src: p1.canvas})
+
+
+ osc(8,()=>a.fft[5]). modulate(src(s0 ))//( 215, 0.1, 2 )
+
+ 
+ //.rotate(.15)
+
+//.mult(osc( 5, .05 ))
+//.out(o1)
+
+ .add(osc( 10, ()=>a.fft[1], .2)
+.modulate(src(s0))
+.color( 1, 1.10, 0.9 ).posterize(1,2))
+.modulateScale(
+  noise(6,()=>a.fft[10])
+  //.rotate( 1.9)
+ 
+)
+
+.mult(
+  shape(8, .9672).rotate(1,()=>a.fft[1]).repeat(4,6)).scrollX(-101,()=>a.fft[5])
+ //.add(shape(3, 2.72, ()=>a.fft[5]).scrollX(1,()=>a.fft[5]),.001)
+ //.luma(.552)
+
+
+.out()
+
+
+

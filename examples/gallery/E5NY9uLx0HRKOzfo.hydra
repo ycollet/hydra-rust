@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initCam()
+src(s0)
+  .invert()
+  .rotate( () => time%360 )
+  .blend(o0,0.9)
+.pixelate (10,10)
+  .out(o0)

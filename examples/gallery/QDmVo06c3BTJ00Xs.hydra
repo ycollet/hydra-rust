@@ -1,0 +1,14 @@
+src(o0).mult(solid(.95,.95,1).layer(
+  osc(1,1).rotate(1.4).pixelate(2048,2).thresh(0.02,1e-6).luma(0.02,1e-6))).modulate(
+  osc(.25,-2.5).modulate(osc(.125,1).brightness(-.5),-1)
+  .modulateRotate(
+    gradient(1).b(),6).thresh(0.99,1e-6),.01)
+  .modulateHue(src(o0).scale(1.01),3)
+  .modulatePixelate(
+  osc(1.2,-1).thresh(0.9,0.1).pixelate(4),-2000,2008)
+.layer(
+  osc(1,0.3,2).mask(osc(.8,-5).rotate(Math.PI/2).thresh(0.9,1e-6).mult(shape(4,0.35,1e-6)))
+).layer(
+  osc(3,0.3,2).mask(osc(2,2).pixelate(2).rotate(Math.PI/2).thresh(0.9,1e-6).mult(shape(4,0.3,1e-6)))
+).out()
+

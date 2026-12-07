@@ -1,0 +1,19 @@
+//lucas y su computadora
+//open your eyes
+
+osc(31.2,0.04,.8)
+  .rotate(1.6)
+  //.color(.9,.9,0.9)
+  .pixelate(18,14)
+  //.modulate(src(o0).rotate(0.51).scale(0.4))
+  //.modulate(osc(42,-0.009).rotate(3).kaleid(99), 0.03)//
+//  .modulate(src(o0).rotate(-0.001),.051)
+  .scale(1)
+  .modulate(osc(22,0.01).kaleid(9),0.9)
+//  .kaleid(1)
+//  .invert(3.4)
+  .kaleid(8)
+  .repeat(2,2)
+  .rotate(0.6)
+  .diff(osc(0.3,1,2).kaleid())
+  .out(o0)

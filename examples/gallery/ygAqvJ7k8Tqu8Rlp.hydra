@@ -1,0 +1,19 @@
+s0.initCam() // Inicializa la cámara (EasyCap como cámara)
+src(s0)
+  .contrast(1.2)
+  .saturate(0.5)
+  .color(0.8, 0.2, 0.2) // Ajusta los colores hacia rojos oscuros para simular cera derretida
+  .modulateScrollX(osc(10), () => Math.sin(time * 0.1) * 0.005) // Agrega un efecto de desplazamiento horizontal ondulado
+  .scale(() => s0.fft[0] * 0.1 + 1) // Modifica la escala de la imagen según el sonido de la computadora
+  .modulate(o1, 0.2) // Aplica un efecto de glitch orgánico
+  .out(o0) // Envía la imagen al output o0
+
+// Captura el sonido de la computadora y lo usa para modificar el efecto
+s0.initSound()
+s0.setSmooth(0.99) // Hace que la transición sea más suave
+s0.setBins(6) // Divide el espectro de audio en 6 frecuencias
+
+// Modifica la escala de la imagen según el volumen del sonido de la computadora
+src(s0)
+  .scale(() => s0.fft[0] * 0.1 + 1)
+  .out(o1)

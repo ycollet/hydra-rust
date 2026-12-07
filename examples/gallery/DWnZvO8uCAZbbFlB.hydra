@@ -1,0 +1,23 @@
+//ig. @Sur_burbio
+src(o0)
+  .saturate(1.5)
+  .contrast(3.5)
+ .color(5,1,2)
+  
+  //.modulateRotate(osc(0.1, 0.1, 0),0.5)
+  .modulateScale(
+    noise(0.8, 0.1),-0.5)
+  .blend(o0, 0.92)
+  .out(o1)
+
+
+src(o1)
+  .mult(osc(6, 0.05)
+     
+      .thresh(0.7)
+      .kaleid(2)
+       )
+  .add(src(o0)
+      .invert(3)
+      .luma(0.15),0.2)
+  .out()

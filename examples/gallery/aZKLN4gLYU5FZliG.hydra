@@ -1,0 +1,18 @@
+/*
+
+@lucasuait  /  @_ojack_ remix
+
+<<El gordo vintage>>
+
+*/
+
+src(o0).scrollX(0.01)
+  .invert()
+  .layer(
+osc(20, 0.03, 1)
+  .rotate(0, 0.1)
+  .hue(() => time *0.1)
+  .modulateScale(noise(2))
+  .rotate(0.5)
+  .luma(0.4, 0.02))
+  .out(o0);

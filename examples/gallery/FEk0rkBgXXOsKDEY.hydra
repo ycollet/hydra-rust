@@ -1,0 +1,12 @@
+(async() => {
+    shape(4, .5, .001)
+	.color(.1, 1, .5)
+	.saturate(1)
+	.layer(osc(2, 2, 2)
+		.colorama()
+		.luma())
+.mult(shape(7,.9,.0001))
+.pixelate()
+.hue(10)
+	.out(o0)
+})().catch(err=>log(err.message,"log-error"))

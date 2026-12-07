@@ -1,0 +1,9 @@
+
+ 
+ osc(20,.2,3)
+.kaleid(6)
+.rotate(.10,1)
+.pixelate(20)
+.scrollx(.1)
+.kaleid(4)
+.out()

@@ -1,0 +1,19 @@
+
+osc(13,0,1)
+  .add(shape())
+  .modulate(osc(7,0.25,0))
+  .rotate(() => time%360)
+  .out(o2)
+
+ src(o2)
+ .modulateKaleid(noise(5,2),5)
+  .blend(o2,0.6)
+.out(o0)
+
+src(o0)
+  .scale(1.2)
+  .blend(o1,0.95)
+  .contrast(1.06)
+.out(o1)
+
+render(o1)

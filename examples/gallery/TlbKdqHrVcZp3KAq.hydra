@@ -1,0 +1,58 @@
+//edith
+
+
+
+voronoi(1,2.5,3) 
+.modulatePixelate(o3,0.5,2)
+.colorama(50)
+.out(o0)
+
+
+
+
+noise(1,7,10)
+ .mask(shape(3,2))
+ .add(shape())
+ .rotate(50,3)
+ .colorama()
+ .modulate(2,5)
+ .blend(2,9)
+ .modulate(o3)
+ .out(o1)
+
+
+
+osc(2,2,0.02)
+  .modulate(noise())
+  .colorama()
+  .rotate(30,2)
+  .modulatePixelate(o3,5)
+  .invert()
+  .diff(o1,2)
+  .modulateRotate(noise(2,2,3),2)
+  .add(voronoi(2,2,2),2)
+  .modulate(o1)
+  .modulate(voronoi(3,2,2))
+  .mask(shape(4,0.5,.02))
+  .colorama(4)
+  .add(osc(2,2,0.05))
+  .colorama()
+  .rotate(30,2)
+.out(o2)
+
+
+osc(3,3,0.03)
+  .modulateRotate(osc(2,2,0.5,2),2)
+  .modulate(voronoi(10,6,1))
+  .colorama(5,-0,7)
+  .blend(shape(9,.4,0.2),2)
+  .add(noise(2,2,1),2)
+  .mask(shape(9,.4,0.2))
+  .rotate(90,-2)
+  .modulateRotate(osc(2,2,0.5,2),2)
+  .modulate(voronoi(10,6,1))
+  .colorama()
+  .out(o3)
+
+
+render()

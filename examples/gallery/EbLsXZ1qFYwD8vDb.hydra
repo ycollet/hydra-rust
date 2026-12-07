@@ -1,0 +1,11 @@
+//Nubesitas
+//Äli
+
+osc(()=> cc[89]*44,0.3,12)
+.blend(gradient(-0.2))
+.blend(o0)
+.modulate(voronoi(()=>cc[97]*44,()=>cc[90]*4,()=>cc[98]*44))
+.rotate(0.2,-0.2) .modulate(o0) .modulate(noise(()=>cc[91]*4,0.2,0.2))
+.out(o0)
+
+render(o0)

@@ -1,0 +1,9 @@
+(async() => {
+      a = [2,4,6,8,16]
+shape(6,.55,.005).scale(1,.5).color(1.15,.5,.1).rotate(a,.5)
+.repeat(a,a)
+.blend(src(o0).scale(2,1).color(.9,.8,.1))
+  .modulateScale(noise(.25,.05))
+.mult(shape(4,.85,.05).modulateScale(src(o0)))
+  .out(o0)
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,7 @@
+// THE HEAT DEATH OF KARMIC SOUL
+// by Nap
+speed=0.25
+src(o0).modulate(noise(97),0.005).blend(gradient(1),0.01)
+.kaleid(6)
+.modulateScale(osc(4,-0.5,0).kaleid(180).scale(0.5),15,0)
+  .out(o0)

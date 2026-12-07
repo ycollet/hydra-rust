@@ -1,0 +1,16 @@
+// "penrose black hole"
+
+// by n3m3da
+
+osc(20, 0.01, 1.1)
+	.kaleid(3).saturate(0.1)
+	.rotate(0, 0.1)
+	.modulate(o0, () => Math.sin(time) * 1.5).scale(1.01)
+  	.modulateScale(o0)
+	.modulateScale(o0,1,)
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.kaleid(5)
+	.out(o0)

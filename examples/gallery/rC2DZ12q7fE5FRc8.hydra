@@ -1,0 +1,7 @@
+// by Rey
+// @hoynoestarey
+noise(60, 2.59);
+voronoi(22.115, 0.215, 19.602)
+.diff(osc(20, 0.7, .6))
+.mult(osc(120))
+  .out();

@@ -1,0 +1,1 @@
+shape(5).add(osc().color(5,10,0)).color(5,0,0.1).out()

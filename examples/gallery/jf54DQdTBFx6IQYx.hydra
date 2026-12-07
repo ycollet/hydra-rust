@@ -1,0 +1,37 @@
+a.show()
+audio=osc(10, 0, () => (a.fft[0]*4))
+
+shape(()=>a.fft[0] * 200, 0.5, ()=>a.fft[0]*1.5)
+  .scale(0.5,()=>a.fft[0] * 0.5)
+  .color([()=>a.fft[0],2].smooth(1), 
+         ()=>a.fft[0], 
+         ()=>a.fft[0])
+  .add(osc(1, 1, 1), ()=>a.fft[0] * 0.2)
+  .mult(
+    osc( ()=>a.fft[0], -0.1, 2)
+  )
+  .repeat(2,2)
+  .modulateScale(osc(3,0.5),-0.6)
+  .add(o0,0.5)
+  .scale(0.9)
+  .rotate(0.5, 0.5)
+  .modulate(
+  	shape(3)
+  		.rotate(0.5, 0.5)
+  		.scale(()=>a.fft[0] + 1)
+  		.repeatX(2, 2)
+  		.modulate(o0, ()=>a.fft[0] * 0.0005)
+  		.repeatY(2, 2))
+  .modulate(osc(8, -0.5, 1))
+  .modulate(
+  	shape(50)
+  		.modulate(osc(8, -0.5, 1))
+  		.repeatY(20, 20)
+  		.scale(()=>Math.sin(time / 16)).rotate(0, -0.1)
+	    .modulate(()=>a.fft[0])
+  		.color(1, 0, 0)
+        .kaleid(50)
+        .invert([0,1])
+  	, [0,0.25,0.5,0.75,1])
+  .rotate(()=>time * 0.2)
+  .out()

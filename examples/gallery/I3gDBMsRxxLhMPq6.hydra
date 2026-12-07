@@ -1,0 +1,4 @@
+voronoi(100,3,5)
+  .modulateRotate(osc(( ) => -mouse.x*5))
+  .mult(osc(20,0.1,9).kaleid(12))
+  .out(o0)

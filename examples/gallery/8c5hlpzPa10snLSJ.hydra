@@ -1,0 +1,2 @@
+//@h1r010sh1
+src(o0).modulateRotate(osc(2).r(3),Math.PI/2).modulateScale(osc(5).thresh(),.99).layer(shape(2,0.04,0.05).mult(gradient(1)).luma()).out()

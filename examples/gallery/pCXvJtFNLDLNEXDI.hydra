@@ -1,0 +1,15 @@
+src(o0)
+  .modulateHue(src(o0).scale(1.01),1)
+  .layer(gradient(Math.PI*2,0.01,0.1)
+  .mask(noise(80,0.1,0.00001))).luma(0.48).colorama(0.1)
+  .scrollX(({time})=>time/150)
+  .diff(shape(2.8, 0.09).scale(3,0.8).colorama(5).hue().luma(0.01).colorama(8).modulate(osc(20, 0.2).rotate(({time})=>time%100))).out(o0)
+  osc(Math.PI*2,1,Math.PI/9).pixelate(0.9, 10).out(o1)
+  src(o0).blend(src(o1), 0.1).contrast(90).out(o2)
+
+  s0.initVideo("https://media.giphy.com/media/AS9LIFttYzkc0/giphy.mp4")
+//<div style="width:100%;height:0;padding-bottom:74%;position:relative;"><iframe src="https://giphy.com/embed/xT1Ra4ckqcZpdhLHeU" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div><p><a href="https://giphy.com/gifs/altered-states-xT1Ra4ckqcZpdhLHeU">via GIPHY</a></p>
+src(s0).out(o3)
+  
+
+  render(o2)

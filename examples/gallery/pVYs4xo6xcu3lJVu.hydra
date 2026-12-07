@@ -1,0 +1,13 @@
+
+ //Ariel jara
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(15,0.03,10)
+ .modulate(noise())
+  .out(o1)
+
+
+
+osc(15,0.03,0)
+  .blend(o1)
+.kaleid(5)
+  .out(o0)

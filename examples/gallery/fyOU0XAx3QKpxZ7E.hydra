@@ -1,0 +1,22 @@
+
+const { sculptToHydraRenderer } = await import("https://unpkg.com/shader-park-core/dist/shader-park-core.esm.js")
+
+
+await loadScript("https://atfornes.github.io/noise-room/addIframe.js")
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// @naoto_hieda
+solid(0.031, 0.546, 0.9)
+	.layer(osc(31.4, 0)
+		.thresh(0.509)
+		.luma()
+		.modulate(osc(1.958, 1.676)
+			.rotate(1), 0.05)
+		.color(0, 0, 0.114))
+	.layer(osc(29.354, 0)
+		.thresh(0.504)
+		.luma()
+		.modulate(osc(4, 1)
+			.rotate(1), 0.108))
+	.out();
+

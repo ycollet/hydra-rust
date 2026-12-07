@@ -1,0 +1,12 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(7.1, .2, 0.239)
+	.rotate(-Math.PI * 0.614)
+	.color(1.075, 0.439, 0.907)
+	.blend(src(o0)
+		.modulate(voronoi(200)
+			.scrollY(() => Math.sin(time * .1))
+			.shift(-0.058, 0.046, .5))
+		.rotate(0, -.1))
+	.blend(o0).contrast(1.7)
+	.blend(o0).diff(shape(7).mult(src(o0).shift(() => Math.cos(time)*.1,.1,-.5).modulateRotate(noise())).color(.4,.4,5.5).rotate(0,-.3).modulateScale(noise(Math.PI)))
+	.out();

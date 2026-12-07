@@ -1,0 +1,12 @@
+(async() => {
+    // Tag & Sweep
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+osc(1.2,0,0.4).colorama(14)
+  .luma(.2).add(shape(0,-0.2).luma(0.1,0.4).diff(gradient(4.6,-0.2)))
+  .diff(osc(10,.5)).blend(o0).color(1,0.4,-4,0.8)
+  .pixelate(10,40)
+  .kaleid(250)
+  .out()
+})().catch(err=>log(err.message,"log-error"))

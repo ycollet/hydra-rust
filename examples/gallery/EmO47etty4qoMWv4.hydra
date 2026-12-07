@@ -1,0 +1,16 @@
+noise().out(o1)
+
+osc(20, 0.2, 5)
+    .mask(o1)
+    .blend(o1)
+    .modulateScale(o1)
+	.repeat()
+  	.kaleid()
+  	.repeat()
+	.scrollX(0, 0.08)
+	.scrollY(0, 0.08)
+	.saturate(() => Math.abs(Math.sin(time*0.5))*5) // |5sin((1/2)time)|
+  	.rotate(() => Math.sin(time*0.5)) // |sin((1/2)time)|
+  	.out()
+
+render(o0)

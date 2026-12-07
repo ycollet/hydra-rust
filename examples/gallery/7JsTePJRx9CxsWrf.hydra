@@ -1,0 +1,13 @@
+osc(6,0,1.5)
+  .add(osc(6,0).mask(noise(9,.01).pixelate(4,40).thresh()))
+  .modulateScale(
+  noise(4,.02).pixelate(40,40).add(solid(1,1)).color(.5,.5).posterize(4,.5),-1.34,1)
+  .modulatePixelate(
+  noise(9,.02).modulatePixelate(
+    noise(4.5,.02).pixelate(40,40).add(solid(1,1)).color(.5,.5).posterize(4,1),400,40)
+  .thresh(0,.2),80,80)
+  .modulateRotate(
+  noise(8,.02).modulatePixelate(
+    noise(4,.02).pixelate(40,40).add(solid(1,1)).color(.5,.5).posterize(4,2),40,4)
+  .thresh(0),Math.PI/4)
+  .out(o0)

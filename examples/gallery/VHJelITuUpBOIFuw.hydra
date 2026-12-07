@@ -1,0 +1,4 @@
+(async() => {
+    osc(() => (mouse.x)*.5,() => (a.fft[0]*.001)).modulate(noise(2,() => (a.fft[0]*.001))).contrast(5).out(o0)
+
+})().catch(err=>log(err.message,"log-error"))

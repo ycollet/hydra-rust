@@ -1,0 +1,25 @@
+// a murmur of pixels by butter city poster boys
+let oval = (speed, offset) => shape(80, .3, 0.07)
+.scale(1.5, 0.7)
+.scrollX(offset)
+.rotate(() => time * speed)
+// 1. Create the container (the ovals)
+let container = () => oval(0.2, 0)
+.add(oval(0.5, 0.05))
+.add(oval(-0.3, -0.05))
+.add(oval(-0.5, 0.05))
+// 2. Create the dots, but only where the container is
+let dots = () => noise(500, 0.07)
+.modulate(noise(0.9, 0.01), 0.05)
+.thresh(0.8, 4.9) // High density
+.pixelate(999, 999)
+.mask(container()) // This keeps dots inside the ovals
+// 3. The final composition
+container()
+.invert()             // Makes ovals black, background white
+.color(0.5, 0.5, 0.5) // Makes background grey
+.add(dots())          // Put white dots inside the black ovals
+.out()
+
+
+

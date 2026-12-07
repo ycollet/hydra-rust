@@ -1,0 +1,21 @@
+speed=.0333
+osc(48,-.1,0).thresh([.3,.7].fast(.75),0).color(0.6,0,1)
+.add(
+    osc(66.1,0).thresh([.3,.7].fast(.75),0).rotate(3.14/6)
+    .color(144/256, 66/256, 245/256)
+  .modulateScale( osc(64,-.01,0).thresh([.3,.6].fast(.75),0) )
+  )
+.diff(
+    osc(30,.1,0).thresh([.3,.7].fast(.5),0).rotate(3.14/2)
+    .color(1,0,1)
+    .modulateScale( osc(64,-.015,0).thresh([.3,.7].fast(.5),0) )
+)
+.modulateRotate( osc(45,-.005,0).thresh([.3,.7].fast(.25),0) )
+.modulateScale( osc(77,-.020,0).thresh([.3,.7].fast(.25),0) )
+.colorama( ()=>Math.sin(time/27)*.01222+9.89)
+.rotate(0.009, () => Math.sin(time) * -0.004).modulateRotate(o0, () => Math.sin(time) * 0.003).modulate(o0, 0.9).scale(0.9)
+.scale(1.122)
+.colorama(0.)
+.posterize(78)
+.blend(o0, 0.94)
+.out()

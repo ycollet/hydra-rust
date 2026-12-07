@@ -1,0 +1,24 @@
+s0.initImage("https://ia601506.us.archive.org/14/items/mma_fashion_shop_hollywood_270674/270674.jpg")
+
+src(s0)
+  .modulateScrollY(osc(6,0.1,0.5).rotate(1.5,0),1,0.5)
+  .out(o0)
+
+src(s0)
+  .modulateKaleid(voronoi(4,0.8,0),2)
+  .sub(gradient(2),0.1)
+  .out(o1)
+
+src(s0)
+  .modulateScale(noise(4),10,0)
+  .colorama(0.15)
+ // .scale(2,1.2,1.2,1,1)
+  .out(o2)
+
+src(o0)
+  .add(o1)
+  .sub(o2)
+  .modulate(o3)
+  .out(o3)
+
+render(o3)

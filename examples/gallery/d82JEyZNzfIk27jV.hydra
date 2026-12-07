@@ -1,0 +1,8 @@
+// SKAM LIKELY - 
+// by om.i.god
+// instagram.com/om.i.god
+ 
+osc(7,.6).modulate(noise(2),.62).diff(o0)
+  	.modulateScrollY(osc(3).modulate(osc().rotate(),0.141))
+	.scale(.92).color(6.46,3.95,3.1)
+  	.out()

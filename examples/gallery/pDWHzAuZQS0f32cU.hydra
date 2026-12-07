@@ -1,0 +1,51 @@
+setFunction({
+	name: 'oil',
+	type: 'color',
+	inputs: [],
+	glsl: `vec3 col = _c0.rgb;
+    float noise = fract(sin(dot(col, vec3(12.9898,78.233,37.719)))*43758.5453);
+    vec3 tone = pow(col, vec3(1.2));
+    vec3 result = mix(tone, tone * noise, 0.3);
+    return vec4(result, _c0.a);`
+})
+
+setFunction({
+	name: 'watercolor',
+	type: 'color',
+	inputs: [],
+	glsl: `vec3 col = _c0.rgb;
+    float noise = fract(sin(dot(col, vec3(12.9898,78.233,37.719)))*43758.5453);
+    vec3 soft = smoothstep(0.0, 1.0, col);
+    vec3 result = mix(soft, mix(soft, vec3(1.0) - soft, noise * 0.2), 0.5);
+    return vec4(result, _c0.a);`
+})
+
+setFunction({
+	name: 'ink',
+	type: 'color',
+	inputs: [],
+	glsl: `float gray = dot(_c0.rgb, vec3(0.299,0.587,0.114));
+    float noise = fract(sin(gray * 12.9898) * 43758.5453);
+    gray = smoothstep(0.3, 0.7, gray + noise * 0.2);
+    return vec4(vec3(gray), _c0.a);`
+})
+
+s0.initCam()
+synth = () => gradient()
+	.colorama(1)
+synth()
+	.blend(o0, .9)
+	.out()
+synth()
+	.oil()
+	.blend(o1, .9)
+	.out(o1)
+synth()
+	.watercolor()
+	.blend(o2, .9)
+	.out(o2)
+synth()
+	.ink()
+	.blend(o3, .9)
+	.out(o3)
+render()

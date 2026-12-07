@@ -1,0 +1,8 @@
+osc(1,0.5,1)
+	.brightness(0.7)
+	.layer(
+  		src(o0)
+		.mask(shape(2,0.4))
+  		.repeat(3,3)
+	)
+.out()

@@ -1,0 +1,68 @@
+shape(4)
+  .repeat(65, 65)
+  .modulateScale(
+    osc(30, 0)
+      .add(osc(38, -0.04))
+      .brightness(-0.46)
+      .posterize(5),
+    3.4
+  )
+  .mult(
+    noise(10.1, 0.69)
+      .brightness(0.41)
+      .mult(gradient().rotate(15))
+  )
+  .out(o0);
+
+shape(4)
+  .repeat(55, 55)
+  .modulateScale(
+    osc(30, 0)
+      .add(osc(38, 0.05))
+      .brightness(-0.53)
+      .posterize(6),
+    4.1
+  )
+  .mult(
+    noise(9.6, 0.6)
+      .brightness(0.32)
+      .mult(gradient().rotate(18))
+  )
+  .out(o1);
+
+shape(4)
+  .repeat(50, 50)
+  .modulateScale(
+    osc(30, 0)
+      .add(osc(38, -0.06))
+      .brightness(-0.5)
+      .posterize(5),
+    3.2
+  )
+  .mult(
+    noise(8.4, 0.4)
+      .brightness(0.21)
+      .mult(gradient().rotate(10))
+  )
+  .out(o2);
+
+shape(4)
+  .repeat(60, 60)
+  .modulateScale(
+    osc(30, 0)
+      .add(osc(38, 0.02))
+      .brightness(-0.42)
+      .posterize(7),
+    2.3
+  )
+  .mult(
+    noise(9, 0.5)
+      .brightness(0.27)
+      .mult(gradient())
+  )
+  .add(o0)
+  .add(o1)
+  .add(o2)
+  .out(o3);
+
+render(o3);

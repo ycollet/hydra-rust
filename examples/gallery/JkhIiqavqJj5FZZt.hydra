@@ -1,0 +1,8 @@
+//Silvio Pereira
+osc(6,5)
+.color(0,3.1,1)
+.rotate(0.5)
+.kaleid(5)
+.diff(osc(200))
+  .out(o0,o1)
+  render(o0,o1)

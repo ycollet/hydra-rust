@@ -1,0 +1,17 @@
+s0.initCam() // initialize a webcam in source buffer s0
+
+src(s0)
+  .scale(1,-1,1,0.5,0.5) //mirror the image (flip across X the axis)
+  .layer(  //layer with mask
+        src(o0) //feedback loop - buffer o0 as sourse to itself 
+           .scale( ({time}) =>  Math.sin(time/10) * 1.15  ) //scale with low freq. modulared parameter
+           .rotate( ({time}) => Math.sin(time%360) *0.05 ) //rottate with low freq. modmodulared parameter 
+           .mask( 
+                 src(s0).scale(1,-1,1,0.5,0.5).thresh(0.5,0.2).invert(1) //mask. pay attention - s0 buffer as source to create mask
+                 ) 
+        )
+  .out(o0) // rezult to buffer o0
+
+
+
+render(o0) // render the rezult

@@ -1,0 +1,13 @@
+osc(121, 0.4, 1)
+	.mult(noise(23, 0.2, 1))
+	.mult(shape(2, .7, 1.253)
+		.scale(0.3, 0.56, 1))
+	.scrollY(0.1, 0.3)
+	.rotate(1, 0.003)
+	.modulateScale(osc(0.227, -0.4, 0.2), 2)
+	.diff(src(o0)
+		.brightness(-0.02)
+		.modulateHue(noise(24, 2, 2), 2))
+	.modulateKaleid(noise(1.6,0.01),4)
+	.posterize(14,1.9)
+	.out(o0);

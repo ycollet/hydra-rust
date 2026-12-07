@@ -1,0 +1,19 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+fft = Array(4)
+src(o0).modulateHue(src(o0).hue(0.01).scroll(1.01),-0.1)
+.layer(
+  osc(200,.10,2).mask(
+    osc(20).modulate(noise(3),()=>a.fft[0]).color([0,1],[0,1],[0,1]).blend(.95,1e-6))
+).out()
+  
+
+osc(200,.01,1.2).mask(
+  osc(400,190,10.5)
+  .modulate(()=>a.fft[0],()=>a.fft[1])
+  .luma(1.98,1e-9)
+  .rotate(()=>Math.sin(time*0.9))
+  .thresh(.1,1e-7))
+  .out(o1)
+

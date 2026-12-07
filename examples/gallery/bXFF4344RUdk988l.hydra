@@ -1,0 +1,15 @@
+/*
+
+@lucasuait
+
+<<El gordo 3d>>
+
+*/
+
+osc(80, 0.01, 1)
+  .hue(0.9)
+  .modulate(noise(2,.5))
+  .rotate(0.5)
+  .luma(0.2, 0.5)
+  .kaleid(8)
+  .out(o0);

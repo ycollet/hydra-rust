@@ -1,0 +1,11 @@
+
+ // Jine Marshof @nervousdata
+
+boo = () => shape(48,0.9,0).scale(1,0.65).mult(gradient(4,1,1).scale(0.75).hue(0.75))
+  .rotate(() => time * 1.5).modulateRotate(osc(4,2,1),1)
+  .repeat(4,2).color(0.8,0.3,-0.5)
+
+boo().scrollX(() => 0.5 * Math.sin(time/2)).scrollY(() => 2 * Math.sin(time/4),0.1)
+  .modulateScale(boo().scale(2).scrollX(0.2,-0.2).scrollY(() => 0.5 * Math.sin(time)),-1)
+  .add(boo().colorama(2).scale(2).scrollX(0.28,-0.2).scrollY(() => 0.5 * Math.sin(time)),0.5)
+.out()

@@ -1,0 +1,33 @@
+
+/* EVERY CLOUD. Tom Smith. No idea what I'm doing here*/
+
+p5 = new P5()
+p5.createCanvas(p5.windowWidth, p5.windowHeight)
+p5.textAlign(p5.CENTER)
+p5.textSize(350)
+p5.noStroke()
+p5.print(p5.windowWidth, p5.windowHeight)
+
+s0.init({src:p5.canvas})
+p5.hide()
+
+p5.draw = function (){
+ // p5.background( p5.color(240, 0, 200))
+  p5.textAlign(p5.CENTER)
+  p5.textSize(350)
+  p5.noStroke()
+  
+  p5.fill("#005dff")
+  p5.translate(width/2, height/2)
+  p5.rotate( p5.millis()/10000)
+  p5.text("EVERY CLOUD", 0, 0)
+  p5.textSize(150)
+  p5.text("has a lining", 0, 120)
+}
+
+src(s0).kaleid(3).mult(osc(20, 0.001, 0).rotate(1.58)).blend(s0, 0.7)
+.add(s0)
+  .modulateScale(osc(30, 0),-0.03).scale(0.1, () => (1.05 + 0.8 * Math.sin(0.5*time)))
+.diff(s0)
+
+  .out(o0)

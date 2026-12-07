@@ -1,0 +1,12 @@
+a = 5;
+b = 3;
+c = 6;
+
+solid([a,b,0],[b,0,a],[0,a,b],0)
+.mult(gradient(b))
+.colorama([c,0.3,5,a])
+.saturate(3)
+.diff(voronoi(b))
+.kaleid(c)
+.repeat(c)
+.out(o0)

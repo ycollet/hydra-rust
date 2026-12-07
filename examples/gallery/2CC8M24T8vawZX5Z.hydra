@@ -1,0 +1,11 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initCam()
+
+let jelly = voronoi(30, 1, 0.35)
+	.sub(osc(2, 0.01, 40))
+	.add(noise(2, 1))
+
+src(s0).scale(1.5).modulatePixelate(jelly).mult(jelly).out()

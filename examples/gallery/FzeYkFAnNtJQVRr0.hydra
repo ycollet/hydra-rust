@@ -1,0 +1,21 @@
+// Galaxy Trip
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfoli
+
+
+
+
+
+
+
+s0.initCam() // initialize a webcam in source buffer s0
+src(s0).out(o0) // set the source of o0 to render the buffer containing the webcam
+shape(1,1)
+  .mult(voronoi(1000,2)
+  .color(0,03,22)
+        .blend(o0).luma())
+  .add(shape(3,0.125)
+       .rotate(12,21).mult(voronoi(1000,1).luma())
+       .rotate(1.5)).scrollX([0.1,-0.0625,10.005,0.00001],0)
+  .scrollY([0.1,-0.0625,0.005,0.00001],0).diff(o0).out(o1) // initialize a gradient in output buffer o1, composite with the contents of o0
+render(o1) // render o1 to the screen

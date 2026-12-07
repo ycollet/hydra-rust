@@ -1,0 +1,29 @@
+//Ángel Jara
+solid(1, 0, 0)
+	.mask(shape(3))
+	.diff(
+		solid(0, 1, 0)
+		.mask(shape(3))
+		.rotate(0.25, 0.051)
+	)
+	.diff(
+		solid(0, 0, 1)
+		.mask(shape(3))
+		.rotate(0.15, 0.071)
+	)
+	.diff(
+		solid(0, 1, 1)
+		.mask(shape(3))
+		.rotate(0.35, 0.091)
+	)
+	.diff(
+		solid(1, 0, 1)
+		.mask(shape(3))
+		.rotate(0.05, 0.171)
+	)
+	.rotate(0.05, 0.02)
+	.scale(1.9, 1.9)
+	.modulate(osc(), 0.01)
+	.kaleid(3)
+.scale(0.65, 0.65)
+	.out()

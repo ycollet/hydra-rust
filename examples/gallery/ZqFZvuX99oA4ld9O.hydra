@@ -1,0 +1,1 @@
+osc(-250, 160, -10).blend(noise(20)).diff(shape(4, 0.6).rotate(3, 30)).out()

@@ -1,0 +1,11 @@
+//Cam IV
+
+s0.initCam();
+
+src(s0)
+  .scrollX(0.2, 0.02)
+  .modulate(src(s0).repeat(4, 4))
+  .modulate(s0)
+  .diff(src(s0).blend(noise(3)))
+  .invert(1)
+  .out(o0);

@@ -1,0 +1,26 @@
+// Some live-coding practise by Nodepond for pocket.room
+// Trippy Disco, 2020
+
+osc(0.8, 2.8, 2.8)
+  .rotate(() => { return -time*2 })
+  //.pixelate(20,20)
+  .repeatX(12)
+  .kaleid()
+  .repeatY(6)
+  .repeatX(8)
+  .pixelate(30,[30,50,60])
+  .out(o0)
+
+shape(4, 0.3, 0.7)
+.color(1,0,0)
+	.rotate(() => { return -time })
+    .out(o1)
+
+voronoi(2,0.3,0.03).out(o2)
+
+src(o0)
+ 	.add(o1, 1.0)
+	.blend(o2, 0.5)
+	.out(o3)
+
+render(o3)

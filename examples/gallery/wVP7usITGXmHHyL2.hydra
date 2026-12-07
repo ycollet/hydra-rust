@@ -1,0 +1,28 @@
+(async() => {
+    noise(() => Math.tan(time))
+	.thresh()
+	.kaleid()
+	.rotate(() => time)
+	.repeat(12, 12)
+	.modulate(
+		noise(10, 0.1, 1)
+		.scrollX(1, .05)
+		.rotate(() => time / 10)
+	)
+	.invert(() => Math.cos(time / 5) ** 2 * -1)
+	.modulate(
+		noise(5, .1, 1)
+		.thresh()
+	)
+	.modulate(
+		o0
+	)
+	.thresh()
+	.thresh()
+	.modulate(o0)
+	.color(() => Math.cos(time) ** 2, [0, .1, .4, .9, .4, .2], () => sin(time - 1000) ** 2)
+	.colorama()
+	.kaleid()
+	.scale(1)
+	.out()
+})().catch(err=>log(err.message,"log-error"))

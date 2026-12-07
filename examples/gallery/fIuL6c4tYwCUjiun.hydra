@@ -1,0 +1,28 @@
+
+
+
+// default
+s0.initImage("https://i.ibb.co/MD2xjyYg/CITA-FLUJO.jpg");
+osc(3.1416)
+	.modulate(src(s0), 3.1416)
+	.repeat(3.0, 14.0, 1, 6)
+	.brightness(1)
+	.contrast(3.1416)
+	.out(o0);
+src(o0)
+	.modulate(noise(10), 0.009)
+	.blend(shape(4), 0.01)
+	.color(1, 0, 3)
+	.out(o0);
+src(s0)
+	.mask(shape(3)
+		.scrollY(0.1, 0.1)
+		.scrollX(1, 0.3)
+		.rotate(3.1416))
+	.out(o3);//quitar/poner/o3
+render(o0);
+// default
+s3.initVideo("https://media.giphy.com/media/AS9LIFttYzkc0/giphy.mp4");
+src(s3)
+	.modulate(noise(10))
+	.out(o3);

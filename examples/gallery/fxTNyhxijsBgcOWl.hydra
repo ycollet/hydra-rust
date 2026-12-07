@@ -1,0 +1,6 @@
+let startTime = Date.now();
+voronoi(30,0.1)
+  .scrollX(()=>(Date.now()-startTime)/2000)
+  .scrollY(()=>(Date.now()-startTime)/1000)
+  .color(0.9,0.8,0.4)
+  .mult

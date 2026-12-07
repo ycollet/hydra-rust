@@ -1,0 +1,18 @@
+// based on the following
+	// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+	//CNDSD
+	//http://malitzincortes.net/
+	//ameba
+// begin code for chrysanthimumaleidoscope
+// find me on twitter @VUOrca
+
+osc(30, 0.01, 0.1)
+  .mult(osc(2, -0.1).modulate(osc(1).rotate(4,-1), 20))
+  .kaleid(2)
+.color(2,1,4)
+.saturate(0.7)
+.luma(1,0.1, (6, ()=> 1 + a.fft[3]/8))
+.scale(0.7, ()=> 0.7 + a.fft[3]/8)
+  .diff(o0)// o0
+.kaleid(8)
+.out(o0)// o1

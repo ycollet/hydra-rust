@@ -1,0 +1,29 @@
+setFunction({
+  name: 'layer',
+  type: 'combine',
+  inputs: [
+    { name: 'alpha', type: 'float', default: 1 }
+  ],
+  glsl:
+`   _c1.a *= alpha;
+	return vec4(mix(_c0.rgb, _c1.rgb, _c1.a), clamp(_c0.a + _c1.a, 0.0, 1.0));
+`})
+
+setFunction({
+  name: 'diff',
+  type: 'combine',
+  inputs: [
+	{ name: 'amount', type: 'float', default: 1 }
+  ],
+  glsl:
+`   return vec4(abs(_c0.rgb-(_c1.rgb*amount)), max(_c0.a, _c1.a));`
+})
+
+osc()
+	.layer(noise().luma(.1),[.5,1])
+	.out()
+
+osc()
+	.diff(src(o1).rotate(.01),[0,1,0.5,1.25])
+	.out(o1)
+//render(o1)

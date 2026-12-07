@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Falleiros Gonzales
+/www.gonzalesdebora.com/
+
+osc(10).add(noise(65, 2)).color(0, 0, 3).colorama(0.4).out()
+
+
+
+

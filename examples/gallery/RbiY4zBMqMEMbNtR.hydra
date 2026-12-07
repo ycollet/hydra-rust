@@ -1,0 +1,19 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initCam();
+src(s0).kaleid(90).out(o1) 
+src(s0).modulate(o2).modulate(o0).diff(o2).out(o1)
+
+noise(3).color(255, 0, 0).add(osc(0,9,3)).blend(o1).out(o2)
+
+voronoi(5,0.1,1).add(osc(4,0.5,5)).colorama(0).out(o3)
+osc(10,0.1,3)
+  .modulateKaleid(osc(1).kaleid(9),10)
+  .out(o0)
+
+    
+
+
+
+render(o1)

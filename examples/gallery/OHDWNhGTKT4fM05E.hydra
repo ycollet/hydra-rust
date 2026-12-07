@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+//@lilcode_ cascaditas
+shape(4,1,0).diff(shape(4,.99875,0)).repeat(2,2).diff(o1)
+.modulate(gradient().brightness(-.5).rotate(Math.PI/-8,1).pixelate(2,2)
+.mask(noise(10,1).brightness(.75)),.025)
+.out(o1)
+src(o1).scale(2,1,1,0,0)
+.out()

@@ -1,0 +1,20 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shif
+osc();
+gradient(1)
+	.rotate(1, 5)
+	.colorama(5.8)
+	.kaleid(30)
+	.color(2, 1, 0.977)
+	.scrollX(45, 046)
+	.out();
+
+
+
+
+
+
+
+
+
+
+

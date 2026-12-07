@@ -1,0 +1,29 @@
+//funciones generadoras sin .
+
+osc(333, 0.03, 3)
+
+.blend(o3)
+.rotate(0.4 ,  (()=>a.fft[1] + 0.5))
+.pixelate(134, 10)
+.out()
+
+noise(9, 2)
+.blend(o2)
+.scale(1, (()=>a.fft[2]))
+.kaleid(4)
+.pixelate(188, 88)
+.out(o1)
+
+voronoi(8, 3, 2)
+gradient(3)
+.scale( (()=>a.fft[3] + 0.5))
+.kaleid(8)
+.out(o2)
+
+shape(999)
+.scale(()=>a.fft[0] + 0.5)
+.pixelate(22, 55)
+.out(o3)
+
+render()
+a.hide()

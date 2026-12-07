@@ -1,0 +1,15 @@
+// bedtime hydra, colorful dreams and soft flowers
+// opheliagame
+
+shape(100,[0.5,0.25,0.5].smooth().fast(2))
+.scale(1,1,1.5)
+.kaleid(4)
+.scale([0.9,-1,1].smooth().fast(0.5))
+.kaleid(2)
+.modulate(noise(2,3).modulate(o0))
+.scrollX(1,1)
+.mult(osc(10,0.1,2))
+.modulate(
+  src(o0).scrollY(1,1),[0,0.1,0.5,1].smooth().fast(2))
+.add(o0,0.75)
+  .out()

@@ -1,0 +1,8 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+voronoi(33,3,30).rotate(20,0.3,0).modulateScale(o2,0.3).color(2,4,10).brightness(3).out(o0)
+shape(30,0.3,1).invert(({time})=>Math.sin(time)*3)
+  .out(o2)
+

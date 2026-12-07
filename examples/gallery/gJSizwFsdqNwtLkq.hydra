@@ -1,0 +1,9 @@
+
+shape()
+  .scale(2,1,1)
+  .rotate(10,.1)
+  .repeatX(20)
+  .scrollY(1,.2)
+  .kaleid()
+  .invert(.6)
+  .out()

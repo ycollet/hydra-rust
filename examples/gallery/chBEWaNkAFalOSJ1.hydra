@@ -1,0 +1,2 @@
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+gradient(1,0,1,10).add(3,10,9,20).out()

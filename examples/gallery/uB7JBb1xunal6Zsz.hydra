@@ -1,0 +1,19 @@
+// by Luis Aguirre @laguirrepop
+var ar = window.innerHeight / window.innerWidth;
+var k = 20;
+var s = .13;
+shape(4, .15, .13).hue(.65)
+  .scale(1, 1.5, 0.1).rotate(-0.10)
+  .scrollX(.19).scrollY(.504)
+  .kaleid(k).rotate(0, s)
+  .out(o1);
+voronoi(36, 1, .10)
+  .mask(shape(131.0, 0.36))
+  .rotate(0, -s).out(o2);
+solid(0,0,0).add(o1,1)
+  .mult(gradient(0,.10).scale(.36).scrollX(-.18),.5)
+  .layer(o2, 0.10).scale(1, ar)
+  .mask(shape(4, 1).scale(1, ar, 1))
+  .color(1, 1, 0).hue(-0.21).out(o3);
+solid(0, 0, 0).add(o3, 1).add(o0, 0.72)
+  .hue(0.18).scale(1 - 0.03, -1).out(o0);

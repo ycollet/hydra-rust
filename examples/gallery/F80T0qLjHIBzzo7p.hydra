@@ -1,0 +1,1 @@
+shape([1,2],0.1,0.5).modulate(voronoi(20,5,fps=7.5)).modulateKaleid(noise(5),[3,4,5,6,7,8,9,10,11,12],speed=0.5).modulateRotate(osc(10,0.1,100,fast=0.1)).colorama(2).luma(0.01).color([0,0,0,1,1,1,1],[0,1,1,0,0,1,1],[1,0,1,0,1,0,1],smooth=50).diff(solid([0,1,0],[0,1,1],[1,0,0],[1,0,1],[1,1,0],[1,1,1],frame=10).blend(osc(1,2,300)).mult(gradient(1,time=2.5))).out(o0)

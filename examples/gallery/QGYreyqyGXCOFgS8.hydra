@@ -1,0 +1,31 @@
+//Awa
+//Äli
+
+osc(0.3,() => (a.fft[1]*5))
+.blend(gradient(0.2))
+.blend(o1)
+
+.out(o0)
+
+s0.initCam()
+
+src(o1)
+.layer(
+  src(s0) 
+ .repeat(1,1) 
+
+ .luma()  .mult(osc(0.2,-0.2,2))
+)
+.add(o0,0.02)
+
+//.luma(0.2)
+
+.out(o1)
+render(o1)
+
+a.show()
+a.setBins(4)
+a.fft[1]
+a.setCutoff(2)
+a.setScale(2)
+a.setSmooth(0.7)

@@ -1,0 +1,55 @@
+// HA-OM-A
+// medicinalium.observationum
+// somæ 🌀 {Doors of Perception}'s key 🔑
+
+// s0
+s0.initCam();
+
+// o0
+src(s0).scale(1.1).modulate(s0).out(o0);
+
+// o1
+src(s0)
+  .blend(s0)
+  .scale(1.1)
+  .modulate(s0, 0.6)
+  .blend(
+    osc(3, 1, () => mouse.x * 10)
+      .modulateRotate(
+        osc(3, 0.4)
+          .pixelate(4, 4)
+          .scrollX(0, 0.1)
+          .rotate(0.7)
+      )
+      .modulate(
+        shape(4)
+          .modulate(osc(0.9, 0.3))
+          .rotate(() => time * 10)
+      )
+  )
+  .out(o1);
+
+// o2
+src(o1)
+  .rotate(({ time }) => time % 720)
+  .modulateKaleid(
+    noise(
+      [-0.0001, -0.001, -0.01, -0.1].smooth(),
+      [-0.001, -0.002, -0.003].smooth()
+    ),
+    [1, 3, 5, 7, 42].smooth()
+  )
+  .luma(0.1)
+  .invert()
+  .invert()
+  .colorama(0.7)
+  .hue(0.1)
+  .out(o2);
+
+// o3
+
+// render
+
+speed = 0.1;
+
+render(o2);

@@ -1,0 +1,7 @@
+shape (4 ,03) .repeat (0 , 004) .mult(noise(100,100))
+  .mult(voronoi(03,01,02))
+  .colorama (5 , 6 , 100) .colorama (3 , 4 , 2, 6, 005) .blend(osc().color( 2 , 5 ,06))
+  .mult(osc(7 , 100 , 8)) .out ()
+
+
+

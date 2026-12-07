@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+
+src(o0).rotate( () => Math.cos(time/50) * 0.2, 0.01).scale( () => Math.sqrt(Math.abs(Math.sin(time/43))) * 1.03 +0.3)
+.add(osc(6, () => Math.sin(time/24) * 0.01, 0.8)
+	.add(osc(6.1, () => Math.cos(time/24.6) * 0.031, 0.2))
+	.diff(noise())
+	.pixelate(120,120)
+	.posterize(24)
+	.mult(noise())
+//.diff(noise(3).modulate(osc(3,0.01, 0.5)))
+//.posterize(24)
+       , () => Math.atan(time/23) * 0.25)
+	.diff(noise(0.5)).posterize(64)
+//	.diff(noise())
+   // .blend(noise(), 0.2)
+  .out(o0)

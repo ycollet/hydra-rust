@@ -1,0 +1,10 @@
+
+s0.initCam(1) 
+s1.initCam(2)
+
+osc().out(o0)
+gradient(23) .out(o1)
+src(s0).out(o2)
+src(s1).out()
+voronoi(24).out(o3)
+render (5)

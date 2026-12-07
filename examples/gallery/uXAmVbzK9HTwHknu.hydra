@@ -1,0 +1,9 @@
+osc(1.145, 0.007, 0.541)
+	.color(3, 1, 0.008)
+	.saturate(0.384)
+	.modulateRepeat(osc(2), 1.133, 2, 1.978, 3)
+	.modulateKaleid(osc(12, 0.05, 0.865), 1)
+	.luma(0.4)
+	.scale(1)
+	.diff(o1)
+	.out(o0);

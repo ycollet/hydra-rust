@@ -1,0 +1,13 @@
+//kingunknowun
+voronoi(99,.03,0.3) 
+.color(4,1,9)
+.kaleid(99)
+.rotate(360,0.2)
+.modulateKaleid(voronoi(45,0.3,0.3),33)
+.rotate(66,0.2)
+.modulateScale(osc(1,8,5).kaleid(50))
+.modulateHue(osc(2,8,5) ,8) .kaleid(5)
+.pixelate(999,999)
+.modulateScale(osc(1,9,9).kaleid(5).rotate(39,0.4))
+.out()
+speed=0.05

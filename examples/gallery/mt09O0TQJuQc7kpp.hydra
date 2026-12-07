@@ -1,0 +1,14 @@
+
+//Claudix Vanesx
+//hácidx
+
+s0.initCam()
+osc(10,0.1).saturate(3).kaleid(20)
+.modulate(s0,[6,4,9])
+
+.luma(0.2)
+.colorama(()=>mouse.x*0.001)
+.out()
+
+
+speed = 0.9

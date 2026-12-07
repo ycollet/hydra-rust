@@ -1,0 +1,10 @@
+
+
+//@changodragon
+shape ()
+.repeat (3,3)
+    .modulateScale(osc(5).modulate(noise()),0.1)
+.mult(osc(10,0.2,2))
+.scrollY(0.1,-0.1)
+.scrollX(0.1,0.1)
+  .out()

@@ -1,0 +1,23 @@
+      speed=0.7
+      osc(60,0.2)
+      .modulateScale(osc(8,0.5),10,0.4)
+      .kaleid([1,2,4].smooth().fast(0.5))
+      // .modulateRepeatY(osc(3), 2.0, ({time}) => Math.sin(time) * 6)
+       .modulateRepeatY(osc(3), 1.0, .1)
+             .modulateScale(o0,()=>a.fft[3]*2) // audio reaction
+          .modulateScale(gradient(),8,.1)
+        //  .repeatX([1,.5,.1,.5,1].fast(1))
+        //  .repeatY(.9)
+            .kaleid(2)
+            .scrollY(()=>time/10)
+        //  .scrollY(o0,1)
+        //.repeatY(2)
+            .repeatY([1,2].fast(.5).smooth())
+          //    .invert(()=>a.fft[0]*3.5)
+          //  .kaleid([1,2,3,4,1,5,2].fast(0.5))
+//.thresh(.07)//lines
+//.luma()
+     //   .invert()
+      .out(o0)
+      render(o0)
+      a.hide()

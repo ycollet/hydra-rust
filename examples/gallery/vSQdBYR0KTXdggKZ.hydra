@@ -1,0 +1,10 @@
+osc()
+  .kaleid(9)
+  .repeat(3, 3)
+  .kaleid(9)
+  .repeat(3, 3)
+  .modulate(noise(3))
+  .kaleid(9)
+  .repeat(3, 3)
+  .kaleid(3)
+  .out(o0);

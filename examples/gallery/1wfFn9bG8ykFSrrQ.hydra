@@ -1,0 +1,27 @@
+// 🧠 Load osc-js and open WebSocket
+await loadScript("https://cdn.jsdelivr.net/gh/ojack/hydra-osc/lib/osc.min.js")
+
+_osc = new OSC()
+_osc.open() // Connects to ws://localhost:8080
+
+// 🎚️ Default values
+hueVal = 0.6
+scaleVal = 1
+twistVal = 0.0
+
+// 🎧 Listen for OSC messages
+_osc.on("*", m => console.log(m.address, m.args))
+
+_osc.on("/hue", (m) => hueVal = (m.args[0] || 0) / 255)
+_osc.on("/scale", (m) => scaleVal = m.args[0] || 1)
+_osc.on("/twist", (m) => twistVal = m.args[0] || 0)
+
+// 🎨 Live visual using your base sketch + OSC control
+osc(40, 0.2, 1)
+  .modulateScale(osc(40, 0, 1).kaleid(8))
+  .repeat(2, 4)
+  .modulate(o0, 0.05)
+  .modulateKaleid(shape(4, 0.1, 1).rotate(() => twistVal))
+  .color(() => hueVal, 0.9, 1)
+  .scale(() => scaleVal)
+  .out(o0)

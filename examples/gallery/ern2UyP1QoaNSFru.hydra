@@ -1,0 +1,5 @@
+shape(2,[0,.1].smooth(),[0,.1].reverse().smooth()).modulateScale(osc([10,100].smooth().fast(1/10)).colorama([0,10].smooth().fast(1/10)).thresh([0,1].smooth().fast(1/3)).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).saturate([0,3].smooth().fast(1/5)).posterize([0,5].smooth().fast(1/7)).brightness([0,1].smooth().fast(1/11)).contrast([0,1].smooth().fast(1/13))).repeatY(4).rotate(1,1).out()
+src(o0).out(o1)
+src(o1).out(o2)
+src(o2).out(o3)
+render()

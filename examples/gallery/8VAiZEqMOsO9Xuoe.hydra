@@ -1,0 +1,11 @@
+
+ 
+ // ONE LOVE
+// by MAGTRIX 
+// @magtrix_nft
+
+osc(6,0.6,6)
+  .diff(osc(13,0.3,5))
+  .modulate(noise(5,0.3))
+  .mult(solid(1,1,0.3))
+  .out(o0)

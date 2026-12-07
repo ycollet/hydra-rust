@@ -1,0 +1,21 @@
+noise(300 ,.4) .thresh(.8
+          ,.15)
+  .color(3,2,3.3)
+  .add(o1,0.8)
+  .scale(1,-1,0.9)
+  .out(o1)
+
+p1 = new P5( {width: width*2, height: height*2} )
+p1.textSize( Math.floor(width/12) )
+p1.textFont("monospace")
+p1.smooth()
+p1.textAlign(p1.CENTER, p1.CENTER)
+p1.fill("white")
+p1.text("☽", width*1, height*1)
+s1.init({ src: p1.canvas })
+p1.remove()
+
+src(o1)
+  .add(solid(.1,.1,.1))
+  .layer(src(s1),1)
+  .out(o0)

@@ -1,0 +1,10 @@
+// Puertas III
+// por Celeste Betancur
+// https://github.com/essteban
+ 
+osc(5,0.9,2)
+  .modulateScale(osc(4,0,3).kaleid(5))
+  .repeat(5,7)
+  .modulate(o0,0.08)
+  .modulateKaleid(shape(3,0.3,2))
+  .out(o0)

@@ -1,0 +1,11 @@
+
+A = window.innerHeight/window.innerWidth
+
+shape(300).repeat(2,2).rotate(()=>(time)).scale(1,A,1)
+.add(src(o0).scrollX(0,.5).scale(.5),.2)
+.add(src(o0).scrollX(0,.5).scale(.2),.05)
+.scrollY(0,.1)
+.modulatePixelate(gradient())
+.scale(2)
+.modulateRotate(voronoi(2,2))
+  .out()

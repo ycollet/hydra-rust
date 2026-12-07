@@ -1,0 +1,12 @@
+s0.initImage('https://d2w9rnfcy7mm78.cloudfront.net/43214237/original_5f03b16bd2f7ca459508d5ae19df51ec.png?1769996411?bc=0')
+
+src(s0)
+  .scale(
+    () => 1 + 0.005 * Math.sin(time * 2.2) // Escala oscila entre 0.995 y 1.005
+  )
+  .modulateScale(
+    osc(4, 0.1), // Modulación suave
+    0.005 // Intensidad muy baja
+  )
+  .blend(o0, 0.2) // Suavizado temporal
+  .out(o0)

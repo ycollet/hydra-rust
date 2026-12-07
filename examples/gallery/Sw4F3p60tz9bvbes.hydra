@@ -1,0 +1,9 @@
+
+s0.initCam()
+noise(0.03)
+  .diff(osc(2,0.1,1))
+	.diff(gradient(0.1))
+	.diff(osc(30).modulate(o0, 3))
+	.diff(shape(4).rotate(()=>time).scrollY(2,0.2).scale(0.5))
+	.diff(o0).modulate(s0,1)
+  .out()

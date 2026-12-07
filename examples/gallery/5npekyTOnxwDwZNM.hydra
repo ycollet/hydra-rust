@@ -1,0 +1,38 @@
+// Generative Pool by jnptzl
+// https://twitter.com/jnptzl
+
+osc(90,-0.04,0.6).diff(osc(90,0.01,0.4).rotate(Math.PI/5))
+	.modulateScale(noise(3.5,0.25).modulateScale(osc(12).rotate(()=>Math.sin(time/5))),0.2)
+	.color(0.2,0.1,0.1).contrast(1)
+	.add(src(o0).modulate(o0,.01),.7)
+	.invert().brightness(1).contrast(1.1)
+	.modulateScale(osc(0.2),-0)
+  .blend(
+
+osc( 21, 0.1, 2 )
+.modulate(
+  osc( 1, -0.1, 1 )
+  .rotate(15)
+)
+.color( 10, 0.2, 2 )
+.modulate(
+  osc( 1, -0.1,2)
+  .rotate( 2)
+)
+.add(
+  osc( 1, -0.99, 90 )
+  .color(1,0,2)
+)
+.mult(
+  shape(900, 0.1, 0.5)
+  .luma()
+  .repeatX(1)
+  .repeatY(1)
+  .colorama(100)
+)
+.modulate(
+  osc( 2, -0.5, 900 )
+  .rotate( 6 )
+))
+
+.out()

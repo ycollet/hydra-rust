@@ -1,0 +1,3 @@
+// threshold
+a.setScale(10)
+osc().modulate(noise(78),()=>a.fft[0]).out(o0)

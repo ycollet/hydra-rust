@@ -1,0 +1,90 @@
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-outputs.js")
+
+src(o0)
+ 	.layer(osc(360,.2,1).mask(shape(499,.1,0)))
+ 	.scale(0.01).rotate(68.01)
+ 	.out(src(o2))
+	render(o0);
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-noise.js")
+
+src(o1)
+	warp( 9.00, 8.4, 2, 3.70, 177 )
+		voronoi(9070, 0.3, 2)
+			.shift(-1000.75)
+			.scale(() => 99 * Math.sin(time ^ 0.01) * 0.05)
+			.diff(voronoi(199.0)
+				.shift(100))
+			.diff(osc(4, 0.3, 900.1)
+				.rotate(4.80 + -7))
+			.brightness(0.5)
+			.modulatePixelate(voronoi(290, 0.192), 1.9, 20.3)
+			.contrast(0.675)
+			.saturate(1)
+			.out();
+		speed = 1;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

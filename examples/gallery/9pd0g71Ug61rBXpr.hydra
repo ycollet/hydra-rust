@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+function keyControl() {
+	value = 1;
+	document.addEventListener('keydown', () => {
+		value = 2;
+	});
+	document.addEventListener('keyup', () => {
+		value = 1;
+	});
+}
+keyControl();
+osc(()=>value,2,300).diff(gradient(1)).scale(.1).invert().out();

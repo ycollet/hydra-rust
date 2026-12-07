@@ -1,0 +1,11 @@
+s0.initCam()
+
+src(s0)
+  .saturate(2)
+  .diff(o0)
+  .scale(1.1)
+  .modulateScale(o0, -0.02)
+  .contrast(2.8)
+  .out()
+
+fps = 2

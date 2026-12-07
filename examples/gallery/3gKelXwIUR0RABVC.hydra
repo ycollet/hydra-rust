@@ -1,0 +1,9 @@
+// by Johnny Gossick
+// hot-dog
+// instagram johnny-gossick
+
+osc(50, 0.3, 28)
+	.rotate(0, 0.25)
+	.mult(osc(20, 0.8).modulate(osc(10).rotate(0, -0.7), 0.1))
+	.color(10,255,80)
+  .out(o0)

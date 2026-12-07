@@ -1,0 +1,40 @@
+A = window.innerHeight/window.innerWidth
+
+
+
+src(o0)
+
+.layer(solid(1.7,.85,.65))
+
+
+.layer(shape(300,.4,.7).scale(1,A,1).luma(.5,.6).color(0,0,1)
+      .mult(osc(4.75,0).luma(.5,.5)))
+
+
+.layer(src(o2).scrollX(-.002).mult(shape(2,.5).rotate(Math.PI/2).scrollX(-.25).luma())
+      .modulateScale(noise(2,.1).thresh(.5,.1))
+      
+      )
+
+  .modulateScale(noise(1.2,.25).thresh(.01,.1),.25)
+
+.layer(shape(300,.555).scale(1,A,1).luma(.1).color(0,0,1).scrollX([.02,.1].ease('easeInOutCubic').fast(.5)))
+.layer(shape(300,.555).scale(1,A,1).luma(.1).color(0,0,1).scrollX(0))
+.layer(shape(300,.555).scale(1,A,1).luma(.1).color(0,0,1).scrollX([-.02,-.1].ease('easeInOutCubic').fast(.5).offset(.5)))
+
+
+.layer(src(o2).scrollX(-.002).mult(shape(2,.5).rotate(Math.PI/2).scrollX(.25).luma())
+          .modulateScale(noise(1.2,.25).thresh(.01,.1))
+      
+      )
+
+
+//.layer(solid(1.7,.85,.65).mask(shape(4,.95).thresh().invert()))
+
+.out()
+
+
+//shape(1,0).rotate(Math.PI/2).thresh().scrollX(.5).out()
+
+shape(4,1).color(0,0,0).diff(shape(4,.98)).thresh().repeat(18,18*A).invert().luma().color(0,0,0).out(o2)
+    

@@ -1,0 +1,6 @@
+//@changodragon
+let z = [1,1,0.5]
+textura = ()=> noise(z)
+textura().diff(textura().color(1,0,4,0.2).scale(z).modulateScale(textura(),2))
+  .colorama (0.5)
+  .out()

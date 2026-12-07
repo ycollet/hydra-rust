@@ -1,0 +1,6 @@
+noise().pixelate(20,1)
+  .pixelate(40,20,70,100)
+.mult(osc(92,0.5,21).rotate(3,2))
+  .scrollY(1,5)
+  .modulateRotate(src(o0).scale(9),9)
+  .out(o0)

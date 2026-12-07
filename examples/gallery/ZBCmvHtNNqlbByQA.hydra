@@ -1,0 +1,13 @@
+
+//Daniel Oropeza
+//Triángulos verticales en movimiento
+
+shape(() => Match.sin(time),0.4,0.09)
+.color([2.5])
+.mult(gradient(0.5).rotate(100))
+.repeat(1,10)
+.scrollY(0,0.05)
+.modulateRepeat(noise(1,0.1),1)
+.invert(.1)
+.blend(o0,0.6)
+.out(o0)

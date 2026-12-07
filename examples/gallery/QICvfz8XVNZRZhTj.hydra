@@ -1,0 +1,6 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-blend.js")
+
+osc(30)
+	.screen(noise(21,33).pm())
+	.linearBurn(gradient(1).hue(.3))
+	.out()

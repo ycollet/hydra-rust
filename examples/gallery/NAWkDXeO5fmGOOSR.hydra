@@ -1,0 +1,16 @@
+(async() => {
+    // bruh
+
+osc(10).diff(osc(1).rotate(Math.PI/2)).out(o1)
+
+osc(2,0.1,0.7)
+  .diff(osc(1,1,1).rotate(Math.PI/4))
+  .modulate(osc(20).diff(osc(20).mult(osc(34))).diff(noise(20)).rotate(Math.PI/3))
+  .modulate(osc(2,1,1).rotate(Math.PI/4))
+  .modulatePixelate(o0, 2, 10)
+.diff(o1)
+ .out()
+
+
+
+})().catch(err=>log(err.message,"log-error"))

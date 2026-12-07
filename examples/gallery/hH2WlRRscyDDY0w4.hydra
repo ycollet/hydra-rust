@@ -1,0 +1,15 @@
+osc(5,0.1,1)
+	.color(0,1,1)
+  .add(shape(2,0.9,0.1))
+  	.modulateKaleid(noise(1,0.1)).kaleid(2).scale(0.5)
+	.modulateScale(osc(2).kaleid(3)) 
+.out(o1)
+
+shape(100,0.4)
+  .mult(o1).modulateScale(o1)
+	.modulateScale(noise(2,0.1).kaleid(1).rotate(4.71))
+.invert()
+.modulateScale(
+shape(2,0.5).mult(noise(3,0.4).kaleid(1).rotate(4.71))
+.repeat(2,1))
+.out()

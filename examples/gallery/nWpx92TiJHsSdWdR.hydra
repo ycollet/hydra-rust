@@ -1,0 +1,10 @@
+imgEl = document.createElement('img');
+imgEl.crossOrigin = 'anonymous';
+imgEl.src = 'https://i.imgur.com/WsgEGXr.jpg';//blue and gray
+//mark Rothkowitz
+s0.init({src: imgEl});
+
+src(s0).modulate(noise(0.9)).out(o0)
+
+render(o0)
+

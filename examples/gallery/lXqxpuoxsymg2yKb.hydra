@@ -1,0 +1,4 @@
+shape(2).kaleid(2).mask(shape(2).repeat(10,10).scrollY(1,0.1).scale(()=>a.fft[2])).colorama(()=>a.fft[0]/2).blend(o0,.7)
+  .add(shape([200,4,3].smooth()).scale(1,.65).rotate(2,1).color(0.1,0.1,2).scrollX(2,0.5).modulateScale(noise(0.1,0.1).rotate(1,1))).modulate(o0,()=>a.fft[1]).colorama(0.025).out()
+
+speed= 0.25

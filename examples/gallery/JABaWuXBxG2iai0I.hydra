@@ -1,0 +1,27 @@
+//draw! by Ritchse - instagram.com/ritchse
+circle = (s=.5,rgb=[1,1,1],x=0,y=0,op=0,smooth=0.007) =>
+			solid(rgb[0],rgb[1],rgb[2]).mask(shape(256,s,smooth).scale(1,window.innerHeight/window.innerWidth).scrollX(x).scrollY(y))
+					.mult(solid(0,0,0),op) // Makes a perfect circle with arguments (size,rgb color,x position,y position,opacity,smoothness)
+mouseX = () => (-mouse.x/window.innerWidth)+.4865 // Relative mouse position over the X axis
+mouseY = () => (-mouse.y/window.innerHeight)+.4747 // Same as above but Y axis
+var click = 0; // Changes to one when mouse is being clicked
+document.body.addEventListener('mousedown', function(){ click = 1; }, true); // Makes 'click' work
+document.body.addEventListener('mouseup', function(){ click = 0 }, true); // Same as above
+var RGB = [1,1,1] //CHANGE THE COLOR
+solid(0,0,0)
+  .layer(circle(.012,[1,1,1],mouseX,mouseY,()=>1-click))
+    //.hue(()=>time/5) // Rainbow (only works if you have a strong color selected)
+	.add(o0)
+	.out(o0)
+src(o0)
+	.add(circle(.012,[1,1,1],mouseX,mouseY,.5))
+.diff(src(o1).scale(1.01))
+.modulateRotate(noise(3),0.03)
+	
+  .out(o1)
+render(o1)
+//This is not a final version, I'm looking foward to make more stuff for this, and make it more dynamic, but play around with it!
+//Share me your drawings if you make some! @ritchse in Tw and Ig
+
+//hush() //evaluate this and then the above to restart
+

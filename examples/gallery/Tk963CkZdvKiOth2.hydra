@@ -1,0 +1,7 @@
+a.setBins(4)
+a.setSmooth(0.7)
+a.setCutoff(6)
+a.setScale(16)
+
+noise(()=>(a.fft[1]*255),32,64).kaleid(8).rotate(()=>(a.fft[2]*32)).out()
+a.show()

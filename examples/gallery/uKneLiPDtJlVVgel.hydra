@@ -1,0 +1,27 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// MUSICxCODE performance
+// by hellocatfood
+// https://instagram.com/hellocatfood
+
+noise(4)
+.color(1,0,2)
+.modulate(shape(80,1,1.1).repeat(4).scale(1.4).rotate(0.4,0.2))
+.modulate(noise(4,6))
+.add(gradient(4))
+.colorama()
+.saturate(8)
+.rotate(0,0.3)
+.kaleid(4)
+.modulateScale(noise(4))
+.modulate(osc(40,-0.5,0))
+.color([-0,1,4,0].fast(4),1,[0,1].fast(0.9).smooth())
+.mask(src(o1))
+.out(o0)
+
+shape(4)
+.scale(2.2)
+.repeat(4)
+.scrollX(0,0.4)
+.modulate(noise(4))
+.modulate(src(o1))
+.out(o1)

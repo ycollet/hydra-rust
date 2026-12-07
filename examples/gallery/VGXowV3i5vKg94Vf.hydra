@@ -1,0 +1,65 @@
+speed = 1.5
+
+// 1. Particulas oscuras sobre fondo negro
+noise(90, 0.15)
+  .thresh(0.68, 0.08)
+  .color(0.22, 0.001, 0.008)
+  .mult(
+    shape(100, 0.42, 0.28)
+      .modulate(noise(3, 0.12), 0.18)
+  )
+
+// 2. Capa de particulas rojasa
+.add(
+  noise(100, 0.15)
+    .thresh(0.4, 0.08)
+    .color(0.8, 0.008, 0.035)
+    .mult(
+      shape(100, 0.45, 0.3)
+        .modulate(noise(4, 0.15), 0.22)
+    ),
+  0.8
+)
+
+// 3. Fragmentos carmesi mas brillantes
+.add(
+  voronoi(45, 0.18, 0.15)
+    .color(0.45, 0.005, 0.025)
+    .mult(
+      noise(100, 0.12)
+        .thresh(0.7, 0.08)
+    )
+    .mult(shape(100, 0.28, 0.3)),
+  0.35
+)
+
+// 4. Rotacion y movimiento organico
+.rotate(0.15, 0.08)
+.modulateRotate(
+  noise(3, 0.15),
+  0.25
+)
+.modulate(
+  noise(4, 0.18)
+    .scrollX(0.04)
+    .scrollY(-0.03),
+  0.12
+)
+
+// 5. Camara como fuente de deformacion
+.modulate(
+  src(s0)
+    .luma()
+    .contrast(2)
+    .scale(1.2),
+  0.12
+)
+
+// 6. Acabado oscuro y rojo
+.contrast(1.5)
+.saturate(1.7)
+.brightness(-0.08)
+.out()
+
+// 7. Activar camara
+s0.initCam()

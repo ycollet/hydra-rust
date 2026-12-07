@@ -1,0 +1,13 @@
+
+
+//PEPPIN//
+
+//CHECK OUT MY MUSIC @ PEPPIN ON SPOTIFY&MOST PLATFORMS! //  <3 
+
+osc(18, 0.1, 0).color(2, 0.1, 2)
+  .rotate(0,1)
+  .modulate(osc(20, 4))
+  .kaleid(0.5)
+  .pixelate(pixelX = 40, pixeY = 50)
+  .out()
+

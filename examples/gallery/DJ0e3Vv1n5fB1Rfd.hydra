@@ -1,0 +1,27 @@
+
+
+a.show()
+a.setBins(4)
+a.setSmooth(0.98)
+
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Cadillac_Logo.svg/1024px-Cadillac_Logo.svg.png")
+
+src(s0)
+  .scale(() => 0.8 + a.fft[0] * 0.03)
+  .rotate(() => a.fft[0] * 0.003)
+  .brightness(0.05)
+  .contrast(1.2)
+  .out(o0)
+
+src(o0)
+  .modulate(
+    noise(1,0.02),
+    () => a.fft[0] * 0.005
+  )
+  .out(o1)
+
+src(o1)
+  .blend(src(o0),0.95)
+  .out(o2)
+
+render(o2)

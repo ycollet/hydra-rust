@@ -1,0 +1,32 @@
+// by TREPS
+
+osc(14, .1, 2) 
+ .pixelate(40,20)
+ .rotate(0, .1)
+
+  .repeat(15,10)
+  .out()
+
+//osc(14, .1, 2) 
+// .pixelate(40,20)
+// .rotate(0, .1)
+// .kaleid(2)
+// .repeat(20,10)
+// .out (o1)
+
+
+
+//src(o1) .blend(src(o0)) .out(o2)
+
+osc(14, .1, 2) 
+ .pixelate(40,20)
+ .rotate(0, -.1)
+ .repeat(15,10)
+ .out (o3)
+
+src(o0) .modulate(src(o3))
+ //.diff(src(o2))
+ .saturate()
+  .out(o2)
+
+render()

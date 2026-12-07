@@ -1,0 +1,29 @@
+
+ 
+
+osc(10,100,3)
+  .color(0,0.1,0.1)
+  .contrast(0.5)
+  .kaleid(3,0)
+  .scale(0.5,5,5)
+  .rotate(10,0.1)
+  .diff(o0)
+ .modulate(o0, () => mouse.x * 0.0002)
+  .out(o1)
+
+osc(5.5,0.1,0)
+  .kaleid(1,)
+  .rotate(0-1,0.1)
+  .contrast(0.9)
+  .modulate(o0, () => mouse.y * 0.0003)
+  .diff(o2)
+  .out()
+
+
+
+
+
+s0.initCam()
+src(s0).out(o2)
+
+render(o1)

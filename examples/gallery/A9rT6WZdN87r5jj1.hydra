@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// @_ojack_
+// Sword blade shape
+shape(4, 0.1, 0.8)  // rectangle-ish
+  .rotate(time * 0.2)  // slowly spin
+  .color(0.1, 1, 1)  // neon cyan
+  .thresh(0.2)       // make it glow
+  .kaleid(2)         // symmetry
+  .out()
+  
+// Glowing aura
+osc(10, 0.1, 1.5)
+  .color(1, 0.2, 1)
+  .add(o0, 0.5)
+  .modulate(noise(3, 0.3))
+  .out(o1)
+
+render(o1)
+

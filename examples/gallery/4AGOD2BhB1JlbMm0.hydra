@@ -1,0 +1,11 @@
+// ritchse
+osc(35*3,0.03,.2).hue(.4).rotate(()=>Math.sin(time)/36).scrollX(.03).brightness(-.01)
+  	.posterize(8)
+	.layer(src(o1).scrollY(-.05).rotate(.2).mask(osc(35,0).thresh(.35)))
+	.blend(src(o1).kaleid(8).modulate(o0,.7).mask(osc(35,0).thresh().invert()),0.15)
+  	.out(o1)
+src(o1)
+	.brightness(.12).contrast(1.4)
+	.modulateRotate(shape(4,.73,0).repeat(4,2).scrollX(.006).mask(osc(14,.04)))
+	.mult(shape(4,.73,0).repeat(4,2).scrollX(.006),.3)
+	.out()

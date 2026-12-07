@@ -1,0 +1,14 @@
+
+// Sonnet 4.5 + Jérémie Lumbroso
+// lumbroso@seas.upenn.edu
+// Étude 4: Tidal Pendulum
+
+// This makes rotation oscillate between -0.3 and +0.3 over time. The sine wave means it should:
+// - Spin clockwise, slow down, reverse, spin counterclockwise, slow down, reverse... continuously
+// - The 0.5 multiplier on time sets the breathing rate (one full cycle every ~12 seconds)
+
+osc(40, 0.1, 1)
+  .modulate(src(o0), 0.05)
+  .scale(1.005)
+  .rotate(() => Math.sin(time * 0.5) * 0.3)
+  .out(o0)

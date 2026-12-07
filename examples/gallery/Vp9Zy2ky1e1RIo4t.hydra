@@ -1,0 +1,8 @@
+// Tag & Sweep
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+osc(9,0.125).colorama(5.95)
+  .luma(0.125).add(shape(1,0.5).luma(5).diff(gradient(36)))
+//   .diff(osc(-4,-1.5)).blend(o0).color(0,2.58.75)
+  .out()

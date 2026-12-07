@@ -1,0 +1,14 @@
+osc(20.9,.1,.514)
+.color(10.4,1)
+.modulate(src(o1).modulate(osc(10).modulate(o1)),.2)
+.modulate(src(o0).modulate(osc(()=>Math.sin(time/9))).scale(2),.01)
+.invert()
+.out(o0)
+
+osc(11.2,.2)
+.modulate(o0)
+.mult(shape(3,.4,.09).rotate(()=>Math.sin(time/2),.2))
+.blend(o0,.11)
+.out(o1)
+
+render(o0)

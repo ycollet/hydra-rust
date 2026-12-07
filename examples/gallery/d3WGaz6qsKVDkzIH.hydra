@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Angel Sesma
+// https://angelsesma.github.io
+osc(3.084, -0.078, 0.02)
+	.color(() => 2.568, 0.078, 0.002)
+	.modulate(noise())
+	.scale()
+	.layer(src(o0)
+		.mask(osc(0.733)
+			.modulateRotate(osc(), 2.138, 0.213))
+		.scale(1.657)
+		.luma(0.007, 0.003))
+	.blend(o2)
+	.pixelate(361, 2.61, 19.415)
+	.out(o3);
+render(o3);

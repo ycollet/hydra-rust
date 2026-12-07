@@ -1,0 +1,13 @@
+
+ 
+ //Holx Mundx- @tercer.mundistx////17NXV20xx//DRUNK AT SPACE/////
+//Holx Mundx- @tercer.mundistx////17NXV20xx//DRUNK AT SPACE/////
+//Holx Mundx- @tercer.mundistx////17NXV20xx//DRUNK AT SPACE/////
+//Holx Mundx- @tercer.mundistx////17NXV20xx//DRUNK AT SPACE/////
+
+
+speed = 16
+
+noise(60,0).modulate(gradient(0.05,0.5).colorama(2,2,2)).
+add(shape(60,2,12).mult(src(o0).scale(0.9)))
+.out(o0)

@@ -1,0 +1,1 @@
+shape(5,0.5).color(0,0.2,1.5,0.3).scale(20,0.01).repeat(10,50).modulate(osc(10).rotate(110).modulate(noise(5))).add(o0,0.98).scrollX(0.01).out()

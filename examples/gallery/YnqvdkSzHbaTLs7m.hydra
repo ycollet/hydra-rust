@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+osc (.2,.2,.2). add (noise (99,.02,.2)). modulateRotate (osc (22,.2,.2)). 
+modulateScale ( osc(.1,2,2)) .modulate(o0, () => mouse.x * 0.0003).
+colorama (1,2). 
+kaleid (2111,22). repeatX (.1,800.2,33). repeatY (2,322). scrollX (.02,.22). scrollY (.2,.002). add ( noise (10,.22,.22)). pixelate (11.22,3333). modulateRotate (osc (.42,2,2)). posterize (2,2). hue (.02). modulateKaleid (o0 , 3).out()
+

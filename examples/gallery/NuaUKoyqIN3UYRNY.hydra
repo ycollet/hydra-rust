@@ -1,0 +1,15 @@
+osc(6, 0, 0.8)
+  .color(2.8, 0.25, 0.05)                    // krvavě oranžová
+  .rotate(0.92, 0.3)
+  .pixelate(25, 14)
+  .mult(osc(40, 0.03).thresh(0.4).rotate(0, -0.02))
+  .modulateRotate(osc(20, 0).thresh(0.3, 0.6), () => 0.1 + mouse.x * 0.002)
+  
+  // STRAŠIDELNÉ TVARY – jen 2 řádky!
+  .modulate(noise(3, 0.08).thresh(0.7), 0.03) // jemné "duchovité" zkreslení
+  .kaleid(4).modulateScale(osc(8, 0.05), 0.02) // občasné "oko" nebo "lebka" vlnění
+
+  .contrast(1.45)
+  .brightness(-0.12)
+  .modulate(o0, 0.025)                       // hustší mlha
+  .out(o0)

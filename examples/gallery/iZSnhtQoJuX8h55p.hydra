@@ -1,0 +1,12 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+shape(2,0.05)
+.color(0,1,0)
+.repeat(14,14)
+.rotate(0.1,2)
+.scrollX(1,-.2)
+.scrollY(1,-.2)
+.modulateRotate(osc(20, .9).thresh(0.3, .4))
+.out()

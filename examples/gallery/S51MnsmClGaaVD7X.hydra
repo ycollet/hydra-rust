@@ -1,0 +1,11 @@
+//flor de fuego
+ 
+osc(120,0)
+.rotate(0.3)
+.thresh()
+.diff(osc(150,0).rotate(0.1))
+.scrollY(0,-0.1)
+.modulateScale(osc(3,0.1).rotate(0.1).pixelate(50,50),2)
+.modulate(o0,0.01)
+.color(1,0.8,0)
+.out()

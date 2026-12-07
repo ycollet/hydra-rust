@@ -1,0 +1,26 @@
+osc(15, 0.2, 11)
+  .modulate(
+    osc(100, 0.01).kaleid(10)
+  )
+  .modulateHue(
+    voronoi(10, 1).kaleid(10)
+  )
+  .modulateScale(
+    osc(0.1).kaleid(1),
+    1,
+    1
+  )
+  .blend(o0, 0.8)
+  .modulate(o0)
+  .modulate(
+    voronoi(1, 1)
+    .modulateRotate(
+      osc(0.1).kaleid()
+    )
+  )
+  .modulate(o0)
+  .modulateHue(
+    osc(0.1, 0.1)
+  )
+  .blend(o0, 0.5)
+  .out(o0);

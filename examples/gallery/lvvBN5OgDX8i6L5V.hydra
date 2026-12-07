@@ -1,0 +1,12 @@
+osc (4,0.1,0.8).color([1.2,0,-1,1.2,0,-1.4])
+.add(shape(13,0.6).repeat(10).diff(noise(1.5).invert(-0.6))
+.rotate(0.3,0.1).color(1.5,0,-2).pixelate(5,20)
+.modulate(noise(2.5,1).scroll(()=>Math.random())))
+.blend(osc(2,0.2,0.3).diff(o0).scrollY(3,1),0.6)
+.mask(shape(13,[1,4]).repeat(100))
+.blend(osc(3,1,4).rotate(()=>Math.random()).diff(o0),0.5)
+.add(shape(33,0.1,0.4).repeat(3).scrollX(0.2,[-0.2,0.2]))
+.add(shape(33,0.1,0.4).repeat(3).scrollY(0.2,[-0.2,-0.2]))
+.out()
+
+//squeezebot

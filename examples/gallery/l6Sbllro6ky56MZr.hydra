@@ -1,0 +1,2 @@
+//@h7t2u1d
+osc(6,1/8,300).modulateScale(osc(60,1/8,300).thresh()).modulateRotate(osc(60,1/8,300).luma().rotate([-1/4,1/4].smooth().fast(1/10),[-1/4,1/4].smooth().fast(1/10))).modulateKaleid(osc(6,1/8,300).colorama().kaleid(4).rotate([-1/4,1/4].smooth().fast(1/10),[-1/4,1/4].smooth().fast(1/10)),4).luma().modulateRepeat(shape(4,[0,1].smooth().fast(1/10),[0,1].reverse().smooth().fast(1/10)).thresh(),2,2).rotate([-1/4,1/4].smooth().fast(1/10),[-1/4,1/4].smooth().fast(1/10)).out()

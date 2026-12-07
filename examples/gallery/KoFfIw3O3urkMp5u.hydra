@@ -1,0 +1,45 @@
+// gamepad!
+
+
+pos = {
+  x: 0,
+  y: 0
+}
+
+scroll = {
+  x: 0,
+  y:0 
+}
+
+g0 = {
+  axes: [0, 0, 0, 0]
+}
+
+update = () => {
+  var gamepads = navigator.getGamepads();
+console.log(gamepads);
+  if(gamepads[0] !== null) g0 = gamepads[0]
+  console.log(g0.axes)
+  pos.x -= g0.axes[0]/100
+  pos.y -= g0.axes[1]/100
+  scroll.x -= g0.axes[2]/10000
+  scroll.y -= g0.axes[3]/10000
+}
+
+shape().scroll(() => -g0.axes[0]/4, () => -g0.axes[1]/4).out()
+
+src(o0)
+    .scrollX(() => scroll.x)
+    .scrollY(() => scroll.y)
+	.layer(
+		shape().scroll(() => pos.x, () => pos.y).luma()
+  )
+  .out()
+
+
+// g.vibrationActuator.playEffect("dual-rumble", {
+//   startDelay: 0,
+//   duration: 1000,
+//   weakMagnitude: 1.0,
+//   strongMagnitude: 1.0
+// });

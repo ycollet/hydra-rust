@@ -1,0 +1,1 @@
+osc(20).color(1,0.4,0).modulateScale(osc(10).rotate(2.3).luma(0.3)).luma(0.3).add(osc(20).rotate(2.3).color(1,1,0)).layer(src(o0).modulateScale(o0,0.2).mult(o0,0.5).luma(0.2)).modulate(noise(2),0.01).hue(-0.1).saturate(1.24).out()

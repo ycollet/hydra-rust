@@ -1,0 +1,5 @@
+v0 = ()=> Math.sin(time/100)
+v1 = ()=> Math.cos(time/80)
+ s0.initCam()
+s1.initScreen()
+src(o0).layer(src(s0).modulate(src(s1).thresh().modulate(noise(1),.1), 0.1),.4).out(o0)

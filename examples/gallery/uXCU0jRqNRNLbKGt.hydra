@@ -1,0 +1,2 @@
+//@HirotoshiUchida 
+shape(2).mult(shape(2).rotate(1.57)).repeat([1,9].smooth().fast(1/10),[1,9].smooth().fast(1/10)).mask(osc().luma().mult(osc().rotate(1.57).luma())).diff(src(o0).luma().scale([.99,1.01].smooth().fast(1/10))).out()

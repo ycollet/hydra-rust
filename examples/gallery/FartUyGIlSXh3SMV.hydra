@@ -1,0 +1,10 @@
+
+ 
+
+osc()
+.rotate(0.5)
+.layer(gradient(2).scale(0.3).saturate(2).mask(shape(400,0.3,0)))
+.repeat(4,4)
+.modulateScale(osc(10),0.3)
+.modulateRotate(osc(2),2)
+ .out()

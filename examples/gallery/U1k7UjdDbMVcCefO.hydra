@@ -1,0 +1,128 @@
+//by @cy2:cyWave763FCS
+setFunction({
+    name: 'cWrap',
+    type: 'coord',
+    inputs: [
+      { name: 'freq', type: 'float', default: 1 },
+      { name: 'freq2', type: 'float', default: 1 }
+    ],
+    glsl: `
+    highp vec2 p=_st*2.0-1.0;
+highp float ang=sin(time*0.5+length(p-sin(time+atan(p.y,p.x))*0.5)*0.9)*2.0;
+p*=mat2(cos(ang),sin(ang),-sin(ang),cos(ang));
+p+=normalize(p)*mat2(cos(ang*ang),sin(ang),-sin(ang),cos(ang));
+p+=sin(length(fract(p*0.5*freq+sin(p.yx*2.0+time))-0.5)*4.0+time+vec2(0,5))*0.2;return fract(vec2(length(p),abs(atan(p.x,p.y))/6.141+sin(length(p-0.3)*10.0*freq2+time)*0.1*sin(length(p+0.3)*10.0))*4.0);
+    `
+})
+setFunction({
+    name: 'iCircle',
+    type: 'src',
+    inputs: [
+            {
+        type: 'float',
+        name: 'freq',
+        default: '1',
+        },
+        
+    ],
+    glsl:
+    `   
+        _st = _st*2.0 - 1.0;
+        highp float x = _st.x;
+        highp float y = _st.y;
+        float u = x*x + y*y - 1.0;
+        u = fract(freq*time-u);
+        return vec4(u, u, u, 1.0);`
+    })
+setFunction({
+    name: 'ipSphere',
+    type: 'combineCoord',
+    inputs: [
+      {type: 'float', name: 'a', default: 1.0},
+    ], 
+    glsl: `
+      float r = _c0.r;
+      float g = _c0.g;
+      float b = _c0.b;
+      
+      float x = atan(g/r); 
+      float y = acos(b/a);
+      
+      return vec2(x*_st.x, y*_st.y);
+    `,
+  })
+setFunction({
+    name: 'pCylinder',
+    type: 'src',
+    inputs: [
+      {type: 'float', name: 'freq', default: 1.0},
+      {
+        type: 'float',
+        name: 'a',
+        default: 1.0,
+      },
+      
+      
+  
+    ],
+    glsl: `
+        _st = _st * 2.0 - 1.0;
+        float x = (_st.x*2.0*3.14);
+        float y = (_st.y*2.0*3.14);
+        float r = x;
+        r = fract(r-freq*time);
+        float g = a*cos(y);
+        g = fract(g+freq*time);
+        float b = a*sin(y);
+        b = fract(b+freq*time);
+        return vec4(r, g, b, 1.0);
+      `,
+  })
+setFunction({
+  name: 'fHsv3D',
+  type: 'color',
+  inputs: [
+    {name: 'hues',        type: 'float', default: 0.0},
+    {name: 'saturation', type: 'float', default: 1.0},
+    {name: 'value',      type: 'float', default: 1.0},
+  ],
+  glsl: `
+  vec3 hsv = _rgbToHsv(_c0.rgb);
+  hsv.x += sin(hues)*0.3;
+  hsv.y *= saturation;
+  hsv.z *= value;
+  return vec4(_hsvToRgb(_rgbToHsv(_rgbToHsv(clamp(normalize(_hsvToRgb(hsv)),0.0,1.0)*(hsv))*_hsvToRgb(hsv))+0.3)*0.9, _c0.a);
+`})
+
+pCylinder(0.01).ipSphere(iCircle(0.0),2).scale(30).cWrap(1).fHsv3D("time")
+	.out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

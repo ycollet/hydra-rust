@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+voronoi(8, 0.3, 0) 
+  .rotate(0.37)  
+  .scale(1.8) 
+  .pixelate(70, 100) 
+  .add(solid(1,0,0.4)) 
+  .kaleid(6) 
+  .rotate(0.2)  
+  .scroll(0.05, 0.01)  
+  .repeat(4, 3) 
+  .scroll(0.1, 0.2) 
+  .add(solid(0.1, 0.4, 0.2))
+  .out();

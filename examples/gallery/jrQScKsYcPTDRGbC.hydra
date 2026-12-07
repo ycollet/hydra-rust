@@ -1,0 +1,7 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+a.setCutoff(5)
+osc().modulate(noise(5),()=>a.fft[0]).out(o0)
+gradient([2,2,4]).diff(o0).out(o1)
+render(o1)

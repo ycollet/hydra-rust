@@ -1,0 +1,12 @@
+// by Santiago Ramírez Camarena
+// IG: ramirez.camarena
+
+shape(6,0.1,0.2)
+.scale(1,1).repeat(8,1).rotate(()=>time*0.0001)
+.scrollY(0.1,-0.5).scale((0.5,0.5),0.4)
+.mult(osc(5,4,5)).color(1,0.1)
+.repeat(0.5,8)
+.rotate(()=>time*0.1)
+.kaleid(5)
+.blend(osc(1,2,1),0.3)
+.out()

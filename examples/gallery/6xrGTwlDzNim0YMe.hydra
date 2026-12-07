@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by mokitxo
+osc(6,0,2)
+  .modulate(noise().add(gradient(),-1),5)
+.posterize( 8 , 0.5 )
+.mask(shape([6,7,8,9,10,11,10,9,8,7], .5,.2))
+
+  .out(o0)
+
+bpm = 300

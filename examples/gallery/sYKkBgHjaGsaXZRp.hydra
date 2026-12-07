@@ -1,0 +1,9 @@
+// Museo de arte comtemporaneo en Morelia
+// Ionsolo, Enero de 2024
+
+
+osc(5,0.2,1).color(.7,.5,.4)
+  .modulateKaleid(noise(1,.3).thresh(.1),1)
+  .modulate(voronoi(9,.2).pixelate(8,8),8)
+  .out(o1)
+render(o1)

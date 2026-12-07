@@ -1,0 +1,21 @@
+/* Mandalas by Isabela Ortiz */ 
+
+osc()
+  .modulate(noise())
+  .color(1,0.1,2)
+  .kaleid(5)
+  .repeat(4)
+  .rotate(0.3,0.1)
+ .out()
+
+osc(10)
+  .modulate(noise())
+  .color(1,0.5,4.1)
+  .rotate(0.3,0.1)
+ .out(o1)
+
+src(o0).blend(o1).out(o2)
+
+render(o2)
+
+

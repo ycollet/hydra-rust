@@ -1,0 +1,17 @@
+
+//ELLIAN.K.M.R
+
+osc(4,8,40).colorama(-90,0.8,124,67).out(o0)
+
+noise(4,-9).colorama(500,-7,0.3,890,12,0.8).out(o1)
+
+voronoi(13,10,-3).colorama(8000,-406,-0.09,0.8,174,9911).kaleid(70,-400).out(o2)
+
+shape(9,0.50,0.4).rotate(67,0.25).colorama(-0.09,0.8,174,9911).out(o3)
+
+render()
+
+
+
+
+hush()

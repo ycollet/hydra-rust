@@ -1,0 +1,36 @@
+
+const THREE = await import("https://unpkg.com/three@0.163.0/build/three.module.js")
+
+scene = new THREE.Scene()
+camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000)
+
+renderer = new THREE.WebGLRenderer({alpha:true}) //Three.js background transparent
+renderer.setSize(width, height)
+geometry = new THREE.IcosahedronGeometry(.9, 0);
+material = new THREE.MeshNormalMaterial()
+box = new THREE.Mesh(geometry, material);
+scene.add(box)
+camera.position.z = 1.8
+
+// 'update' is a reserved function that will be run every time the main hydra rendering context is updated
+update = () => {
+	
+	box.rotation.x += 0.004;
+	box.rotation.y -= 0.001;
+  	box.rotation.z -= 0.007;
+	renderer.render(scene, camera);
+}
+
+s0.init({
+	src: renderer.domElement
+})
+
+src(o0)
+	.layer(src(s0).hue(()=>time*.05))
+	.blend(src(s0).hue(()=>time*.5).scale(1.19),.1)
+	
+    .diff(src(o0).scale(()=>Math.sin(time)*.01 + 1).scrollY(0,0.001).rotate(0,.0001).modulate(noise(0.1),.01).mask(src(o1).modulate(noise(4.2))).scrollY(.1,-.001))
+	.blend(o0)
+  	.out()
+
+shape(3).rotate(0,-.4).add(src(o0).modulate(noise(.1))).out(o1)

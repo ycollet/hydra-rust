@@ -1,0 +1,24 @@
+
+ 
+// Gera um padrão de oscilação
+osc(11, 0.1, 3.8) // Oscilador com frequência, deslocamento e brilho
+  .rotate(4.5, 0.1) // Rotação da imagem gerada
+  .modulate(noise(3, 5.2)) // Adiciona ruído ao padrão
+  .out() // Renderiza no output
+// Camada 1: Oscilador
+osc(21, 5.1, 1.5)
+  .color(3.8, 0.1, 0.3) // Adiciona cor
+  .rotate(8.3)
+  .out(o0) // Output para o buffer 0
+
+// Camada 2: Ruído
+noise(5, 9.2)
+  .color(7.2, 2.6, 0.8)
+  .modulateScale(osc(6).rotate(8), 1.5) // Modula escala com oscilador
+  .out(o1) // Output para o buffer 1
+
+// Combina as camadas
+src(o0)
+  .blend(src(o1), 0.10) // Mistura os dois buffers
+  .out() // Renderiza o resultado
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

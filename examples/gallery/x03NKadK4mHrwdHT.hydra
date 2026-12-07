@@ -1,0 +1,44 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//jamro -sunfunny
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-color.js")
+
+setFunction({
+  name: 'src2',
+  type: 'src',
+  inputs: [
+    {
+      type: 'sampler2D',
+      name: 'tex',
+      default: NaN,
+    }
+  ],
+  glsl:
+`return (texture2D(tex, _st+vec2(0.0013,0))*0.5+texture2D(tex,_st+vec2(0,-0.0013))*0.5+texture2D(tex,_st+vec2(0,0.0013))+texture2D(tex,_st+vec2(0,-0.0013)))*0.5*0.665;`
+})
+src2(o0).scale("length(st-0.5)*0.9+1.0").rotate(1.8).layer(shape(360,0.025).color(1,0,0).hue("time*0.3").mask(shape(360,0.04,0)).scrollX(()=>a.fft[3]*0.05+0.02).rotate(()=>a.fft[1],0.9).scale(1,"resolution.y/resolution.x")).layer(shape(30,0.04).color(0.5,1,0).mask(shape(30,0.05)).scrollX(0.02).rotate(()=>a.fft[1],0.4).scale(0.7,"resolution.y/resolution.x")).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

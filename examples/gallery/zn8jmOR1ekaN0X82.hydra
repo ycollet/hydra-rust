@@ -1,0 +1,9 @@
+s0.initCam(0)
+
+src(s0)
+	.thresh(0.25,0.1)
+  //.hue(0.01)
+  	.blend(o0, 0.99)
+  	.modulate(s0, 0.0015)
+	.mask(shape(4,1.75))
+  .out(o0)

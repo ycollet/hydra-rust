@@ -1,0 +1,13 @@
+//i'm proud of this - habin69
+osc(3, 3, 1)
+.modulate(voronoi(15,3))
+.rotate(1, 6)
+.modulate(noise(66, 6))
+.modulate(osc (6, 6, 6))
+.color(0.4,0.2,0.6).contrast(1.2)
+.modulateScale(noise(3.5,0.25))
+.rotate(3, 1)
+.add(src(o0).modulate(o0,0.06),0.6)
+.scale(1, 0.5)
+.out()
+speed = 0.05

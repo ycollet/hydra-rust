@@ -1,0 +1,21 @@
+
+
+noise(6)
+	.modulate(osc(0.3,0.05,0),7)
+	.modulateKaleid(noise(2))
+	.thresh(.2, 0.1)
+	.modulate(osc(4, 0.3))	
+	.rotate(() => (time/7))
+	.out(o2)
+
+osc(6, 0.21, Math.PI/2)
+	.modulate(osc(25, 0.4, 0.8))
+	.saturate(0.4)
+	.color(0.87, 0.17, 0.5)
+	.kaleid(8)
+	.modulate(noise(12))
+	.out(o1)
+
+src(o1)
+	.mult(o2)
+	.out()

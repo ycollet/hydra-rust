@@ -1,0 +1,15 @@
+const blobs = noise()
+	.scale(5)
+	.thresh()
+	.modulateScale(osc(10, 0))
+
+gradient(0)
+  .saturate(-3)
+  .blend(osc(5))
+  .add(src(o0).modulateRotate(gradient(5), 0.25))
+  .modulate(osc(5, 0, 1).rotate(0.5).modulate(osc(8)), 2)
+  .brightness(-0.8)
+  .diff(blobs.modulate(osc(8)))
+  .out(o0)
+
+render(o0)

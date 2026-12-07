@@ -1,0 +1,9 @@
+p = new P5()
+
+shape(50).scale(0.5,0.8).scrollX(()=> p.sin(time)/3*p.cos(time)).scrollY(()=>p.cos(time)/3).mask(noise(1).modulate(src(o0),1))
+.add(
+  shape(50).scale(0.5,0.8).scrollX(()=> p.sin(time + 3.14)/3*p.cos(time)).scrollY(()=>p.cos(time + 3.14)/3).mask(noise(1).modulateScale(src(o0),1))
+).add(
+  osc(10,0.2,[1,2,0,10].smooth()).modulate(src(o0).scale(() => p.sin(time)*1),0.5)
+).color(0.5,0.4,0.8)
+.out()

@@ -1,0 +1,15 @@
+// load taller.js, always first
+await loadScript(
+  'https://cdn.jsdelivr.net/gh/saralunarm-cpu/HYDRA-STREAM@main/taller.js')
+
+// your photo from GitHub
+s0.initImage(
+  "https://raw.githubusercontent.com/saralunarm-cpu/" +
+  "Cartografias_de_lo_comun/main/tech%20(1).jpg")
+
+// show it
+src(s0)
+  .out()
+
+// share your screen as usuario1
+compartir("usuario1")

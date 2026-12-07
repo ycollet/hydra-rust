@@ -1,0 +1,8 @@
+//  Miss Virgacs
+//  Strawberry ice cream 
+
+
+osc(100, .02, 3).color(.86, .13, .87).rotate(({time})=> Math.sin(time) * .03).modulate(osc(25, .03, .1)).diff(o0, -.02).rotate(4, .2)
+.blend(o0, .02).scrollX(2)
+.out(o0)
+

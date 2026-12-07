@@ -1,0 +1,11 @@
+
+ 
+osc(60,0.8,9)
+.blend(src(o0)) //feedback
+.modulateHue(osc(1,0.2,60).repeat(8,7,9,50), 500 )//para el modulate hue hay que poner un numero grande al final para que se vea afectado
+
+
+.kaleid(6)
+
+
+.out()

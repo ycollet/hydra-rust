@@ -1,0 +1,2 @@
+s0.initCam()
+src(s0).colorama(210).out()

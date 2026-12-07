@@ -1,0 +1,16 @@
+//aaa
+//
+// SVX.WAV InSTaGraM
+// kaleidoskopik ma
+
+noise(3,0.1,7,2,0.2)
+.rotate(1,-1,-2,1,-2,).mask(shape(350)).pixelate(150).contrast(21.9)
+.colorama(0.99)
+.rotate(1,-2,3).invert(1,-5, 4)
+.modulateScale(o0)
+.modulateScale(o0,1,)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.out(o0)

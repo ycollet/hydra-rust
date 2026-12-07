@@ -1,0 +1,55 @@
+// Activa la cámara
+s0.initCam()
+
+// Buffer de feedback principal
+src(o0)
+  .saturate(2)
+  .scale(0.999)
+  .color(12.01, 3.01, 4.01)
+  .hue(0.01)
+  // Mezcla la textura del buffer con la cámara
+  .blend(src(s0).contrast(1.2).saturate(1.4), 0.35)
+  .modulateHue(
+    src(o1)
+      .hue(0.3)
+      .posterize(4)
+      .contrast(0.7),
+    2
+  )
+  .layer(
+    src(o1)
+      .luma()
+      .mult(
+        gradient(8)
+          .saturate(0.9)
+      )
+  )
+  // Añade la cámara otra vez encima con un poco de transparencia
+  .layer(
+    src(s0)
+      .luma(0.4)
+      .color(1, 0.8, 1.2)
+      .blend(src(o0), 0.2)
+      .scrollX(0.01)
+      .scrollY(0.01)
+      
+  )
+  .out(o0)
+
+// Buffer secundario con ruido + cámara
+noise(1, 0.2)
+  .rotate(2, 0.5)
+  .layer(
+    src(s0)
+      .scrollX(0.02)
+      .scrollY(-0.02)
+      .kaleid(3)
+      .contrast(1.1)
+  )
+  .layer(
+    src(o0)
+      .scrollX(0.2)
+  )
+  .out(o1)
+
+render(o0)

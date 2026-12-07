@@ -1,0 +1,29 @@
+await import("https://hydra-extensions.glitch.me/hydra-nowrap.js")
+await import("https://hydra-extensions.glitch.me/hydra-outputs.js")
+await import("https://hydra-extensions.glitch.me/hydra-fractals.js")
+await import("https://hydra-extensions.glitch.me/hydra-canvas.js")
+await import("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-noise.js")
+
+setResolution(256,256)
+oS.setLinear()
+oS.setMirror()
+canvas.setRelativeSize(3)
+canvas.setLinear()
+canvas.setAlign('right')
+
+src(o0)
+	.scale(.925)
+	.mirrorX(1/3)
+	.rotate(Math.PI/32)
+	.scroll([1,0,1/4,2/5,3/4,1/3],[0,1/2,4/7,2/3,1])
+	.hue(.006).contrast(1.02).brightness(-.15).invert(1.01)
+	.add(colornoise(1,1).sub(solid(0.5,0.5,0.5)),.06)
+	.modulateScrollX(whitenoise(2,1).pixelate(1,height),-.0012)
+	.blend(o0,.2)
+	.out()
+
+bpm = 40
+
+// probably one of my best
+// it really starts giving off analog vibes
+// ritchse

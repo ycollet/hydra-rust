@@ -1,0 +1,11 @@
+
+ 
+ //Ángel Jara
+osc(60,0.01,4)
+.luma(0.7,0.1)
+.add(osc(200,0.1,1)  .luma(0.7,0.1).rotate(Math.PI/2))
+.add(osc(80,0.03,2).luma(0.7,0.1))
+.add(osc(80,0.05,3)  .luma(0.7,0.1).rotate(Math.PI/2))
+.add(osc(150,-0.03,2).luma(0.7,0.1))
+.add(osc(150,-0.05,3)  .luma(0.7,0.1).rotate(Math.PI/2))
+  .out()

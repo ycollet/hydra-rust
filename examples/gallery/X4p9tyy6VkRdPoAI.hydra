@@ -1,0 +1,34 @@
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-blend.js")
+await loadScript("https://hyper-hydra.glitch.me/hydra-fractals.js")
+
+solid().out(o0)
+
+osc(20,-0.1).sub(osc(40,-0.4))
+  .kaleid(99)
+  .scale(1,1,0.5)
+  .out(o0)
+
+shape(2,0.001)
+  .add(shape(4,[0.03,0.05]))
+  .scroll(0,-0.05,0,0)
+  .modulate(voronoi(10,0.4))
+  .pixelate(40,100)
+  .mirrorX()
+  .out(o1)
+
+noise(3,1)
+  .color(1,2,1.5)
+  .modulate(noise(6,1))
+  .blend(src(o2).modulatePixelate(o1,10,10),0.4)
+  .mirrorX()
+  .scale(1,1,0.5)
+  .modulateScale(o0)
+  .mult(src(o3))
+  .lighten(o1)
+  .out(o2)
+
+shape(40,[0.4,0.5,1.4,0.5].smooth().fast(10),0.8).scale(1,1,0.4)
+  .out(o3)
+
+render(o2)

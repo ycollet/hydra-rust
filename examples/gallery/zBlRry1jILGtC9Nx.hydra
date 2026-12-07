@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(20,.2,1).rotate(45,1).repeat(3,3,.2,.2,).kaleid(4).repeat(2,2,.2,.2).rotate(60,.5).hue(()=>Math.sin(time)).contrast(2).modulate(o0).kaleid(3,3).out()

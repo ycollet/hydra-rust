@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//corrupted screensaver
+//by Ritchse
+//instagram.com/ritchse
+ 
+voronoi(100, 0.9, 3)
+  .pixelate(30,30)
+	.rotate(() => time%120)
+  .out(o0)

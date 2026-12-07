@@ -1,0 +1,13 @@
+//if shooting stars were cosmic and audio reactive this is the one
+//instagram: fayd3.d
+// my work: https://basconcillofaye.myportfolio.com/
+
+s0.initImage("https://i.natgeofe.com/n/867ea128-1012-4672-8aed-26f08e921d75/1160_4x3.jpg")
+
+a.setCutoff(2)
+osc(3,0.2,3.76)
+.kaleid(50)
+.modulate(noise(5),()=>a.fft[0])
+  .modulate(src(s0),0.3)
+.brightness( () => Math.sin(time) -0.1 )
+  .out(o0)

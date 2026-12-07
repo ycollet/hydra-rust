@@ -1,0 +1,11 @@
+(async() => {
+    speed = 0.1
+shape(20,0.3,0.3)
+.color(3.5,1.8,30)
+.scale(() => Math.sin(time)+1.9)
+.repeat(() => Math.sin(time)*10)
+.modulateRotate(o0)
+.scale(() => Math.sin(time)+1.5)
+.modulate(noise(1.4))
+.out(o0)
+})().catch(err=>log(err.message,"log-error"))

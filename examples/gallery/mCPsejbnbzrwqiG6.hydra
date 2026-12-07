@@ -1,0 +1,6 @@
+osc(1,.1).modulate(noise(0.2),0.22).diff(o0)
+  .modulateScrollX(osc(5).modulate(osc().rotate(),1))
+  .scale(.60).color(0.9,1.014,1)
+  .add(shape(4).color(1, 0, 0).scale(1.5)) // Aggiungi un background rosso
+  .out()
+

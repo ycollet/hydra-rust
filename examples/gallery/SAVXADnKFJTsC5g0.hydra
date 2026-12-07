@@ -1,0 +1,6 @@
+(async() => {
+    // by Raluca de Soleil
+
+
+osc(10, 0.035, 7.32).color(20, 10, 30).add(noise(2, 0.021, 0)).out()
+})().catch(err=>log(err.message,"log-error"))

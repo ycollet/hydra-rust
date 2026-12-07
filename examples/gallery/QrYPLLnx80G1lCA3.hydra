@@ -1,0 +1,20 @@
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+p5 = new P5({mode: 'WEBGL'})
+p5.cam = p5.createCapture("VIDEO");
+p5.cam.hide();
+p5.hide()
+
+s0.init({ src: p5.canvas } )
+voronoi(20, .3).colorama(.3)
+
+  .layer(src(s0).colorama(.1),.9).colorama(10)
+.out()
+
+s0.init({src:p5.canvas})
+p5.draw = () => {
+  p5.rotateX(time*0.5);
+  p5.rotateY(time*0.5);
+
+  p5.texture(p5.cam);
+  p5.ellipse(200,220);
+}

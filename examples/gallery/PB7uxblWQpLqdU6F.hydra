@@ -1,0 +1,2 @@
+
+osc(4.5,0.1).pixelate(10,8).contrast(2.1).modulateScale(noise(0.3,0.3).modulate(o0,0.5),1.9).modulate(voronoi(2),0.02).rotate(1.2).out()

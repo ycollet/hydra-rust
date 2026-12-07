@@ -1,0 +1,7 @@
+(async() => {
+    //Made by @drawsbymv
+s0.initImage('https://i.ibb.co/1RWwqFH/Endangered-Whale.png')
+src(s0).mult(shape(2,0.9).color(255,255,255)).add(noise(80,1).modulateScale(noise(50,0.05)))
+  .modulateScale(osc(2,-0.5,1).kaleid(50))
+  .mult(osc(1,-0.25,2).kaleid(50)).out()
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,30 @@
+
+
+osc(96, 7.01, 800.1)
+
+	.kaleid(0.20)
+.color(0.9 ,0.91,0.39)
+	.rotate(0,005)
+	.modulate(o0, () => mouse.x * 0.004)
+	.scale(0.0009)
+  	.out(o0)
+osc(96, 7.01, 800.1)
+
+	.kaleid(0.20)
+.color(0.9 ,0.91,0.39)
+	.rotate(0,05)
+	.modulate(o0, () => mouse.x * 1.004)
+	.scale(0.0009)
+  	.out(o3)
+
+
+
+
+noise(300,0.1).colorama( ({time}) => Math.sin(time/5) ).out(o1)
+noise(300,0.1).colorama( ({time}) => Math.sin(time/5) ).out(o2)
+
+render()
+
+
+
+

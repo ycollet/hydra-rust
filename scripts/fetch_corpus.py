@@ -3,10 +3,9 @@
 individual .hydra files, for conformance-testing hydra-rust against a large
 corpus of real-world sketches (see examples/check_corpus.rs).
 
-The sketches themselves are third-party, user-submitted content (each one
-carries a "// licensed with CC BY-NC-SA 4.0" header baked in by the editor)
-and are NOT part of this repository - this script re-downloads them into a
-gitignored directory instead.
+The gallery contains third-party, user-submitted sketches.
+This script refreshes the tracked gallery and its matching JSON metadata.
+Preserve existing author and license notices when using these scripts.
 
 Usage:
     python3 scripts/fetch_corpus.py [output-dir]   # default: ./examples/gallery

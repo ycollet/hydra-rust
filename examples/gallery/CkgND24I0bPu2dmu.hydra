@@ -1,0 +1,4 @@
+voronoi(10,1,-8).color(0.6,0,0.9).colorama(0.4).rotate(({time})=>(time%360)/20)
+  .modulate(osc(10,0.1,0.5).kaleid(20).pixelate(20,10).scale(({time})=>Math.sin(time*1)*0.5-1)
+  .modulateKaleid(noise(0.01,0.05)),0.5)
+  .out(o0)

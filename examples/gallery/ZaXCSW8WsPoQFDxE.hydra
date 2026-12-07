@@ -1,0 +1,15 @@
+
+p1 = new P5()
+p1.clear();
+//p1.textSize(110);
+//p1.fill(1000,20,5);
+//p1.textFont('times');
+//p1.text('OKTUBRE', p1.displayWidth/7, p1.displayHeight/4+150);
+
+p1.hide();
+s1.init({src:p1.canvas})
+s0.initImage('https://i.ibb.co/QKDTVpm/E1-KGtm3-WUAYpb-GA.jpg')
+src(s0).saturate(4).contrast(1).modulate(osc(10).rotate(1.5)).modulateScale(osc(5, 1),1).scale(0.4, () => (0.5 + 0.3 * Math.sin(1*time)))
+
+.layer(src(s1).mult(osc(0.1,0.1,0.1).modulate(noise(()=>mouse.x*0.004,0.3))).modulate(noise(1.5,0.05).brightness(200)))
+  .out()

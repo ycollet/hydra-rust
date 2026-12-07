@@ -1,0 +1,16 @@
+
+
+noise(9,0,0).pixelate(80,80).sub(noise(9,0,0)).thresh(0.01,0)
+  .scale(.5)
+.layer(
+noise(9,0,0).pixelate(80,80).sub(noise(9,0,0)).thresh(0.01,0).mask(
+  noise(9,0,0).color(.5,.5,.5).brightness(.5).mult(
+    gradient().g()).thresh(0.2,0))
+  .scale(2)
+)
+  .layer(
+noise(9,0,0).pixelate(80,80).sub(noise(9,0,0)).thresh(0.01,0).mask(
+  noise(9,0,0).color(.5,.5,.5).brightness(.5).mult(
+    gradient().g()).thresh(0.25,0))
+  .scale(8)
+).out()

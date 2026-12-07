@@ -1,0 +1,54 @@
+ww = window.innerWidth > window.innerHeight ? window.innerHeight / window.innerWidth : 1;
+hh = window.innerWidth > window.innerHeight ? 1 : window.innerWidth / window.innerHeight;
+setResolution(window.innerWidth/2,window.innerHeight/2)
+rn=()=>Math.random()
+btw=(a,b)=>rn()*(b-a)+a
+fps=60
+speed=.5
+hush()
+//feedback layer
+src(o0)
+//feedback modulation
+.modulate(solid()
+.add(noise(ns1=btw(2.5,10),1.25,.25).scale(4,ww,hh,ns1x=rn(),ns1y=rn()).color(1,0),1)
+.add(noise(ns2=btw(2.5,10),1.25,.25).scale(4,ww,hh,ns2x=rn(),ns2y=rn()).color(0,1),1)
+.add(noise(ns3=btw(12.5,25),1.25,.25).scale(4,ww,hh,ns3x=rn(),ns3y=rn()).color(1,0),.25)
+.add(noise(ns4=btw(12.5,25),1.25,.25).scale(4,ww,hh,ns4x=rn(),ns4y=rn()).color(0,1),.25)
+.color(2/width,2/height)
+,5)
+//'image gesture' creation, masked trail
+.layer(src(o3)
+.mask(shape(400,.875,0)
+.diff(shape(400,.75,0)).scale(1,ww,hh)
+.modulate(solid()
+.add(noise(ns1,.75,.25).scale(4,ww,hh,ns1x,ns1y).color(1,0),1)
+.add(noise(ns2,.75,.25).scale(4,ww,hh,ns2x,ns2y).color(0,1),1)
+.add(noise(ns3,.75,.25).scale(4,ww,hh,ns3x,ns3y).color(1,0),.25)
+.add(noise(ns4,.75,.25).scale(4,ww,hh,ns4x,ns4y).color(0,1),.25)
+,5)
+))
+.modulateHue(src(o3).brightness(-.5),2.5)
+.out()
+
+//another layer for the color creation
+solid()
+.diff(osc(Math.PI*4.0375,Math.PI/8,1.25).color(1.25,0,0).contrast(.75).scale(4,ww,hh,rn()))
+.diff(osc(Math.PI*4.0375,Math.PI/8,1.25).color(0,1,0).hue(-.05).saturate(1.125).scale(4,ww,hh,rn()))
+.diff(osc(Math.PI*4.0375,Math.PI/8,1.25).color(0,0,1).scale(4,ww,hh,rn()))
+.modulate(solid()
+.add(noise(ns1,.75,.25).scale(4,ww,hh,ns1x,ns1y).color(1,0),1)
+.add(noise(ns2,.75,.25).scale(4,ww,hh,ns2x,ns2y).color(0,1),1)
+.add(noise(ns3,.75,.25).scale(4,ww,hh,ns3x,ns3y).color(1,0),.25)
+.add(noise(ns4,.75,.25).scale(4,ww,hh,ns4x,ns4y).color(0,1),.25)
+,2.5)
+.out(o3)
+
+//final layer to mix and modulate-chain all layers
+solid()
+.layer(src(o0))
+.modulateScale(src(o3).scale(10,1,1,rn(),rn()),-10)
+.out(o1)
+
+
+
+render(o1)

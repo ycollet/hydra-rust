@@ -1,0 +1,7 @@
+
+ // By Gior
+// @g10rrr insta
+osc(10,0.9,7.5).pixelate(100,10).out();
+voronoi(100,0.555,100).out();
+noise(1,0.9).rotate(100.8).scale(0.4, 0.5).color([59, 190].smooth(100), 1, 0).repeat(1, 5.588).modulateScale(osc(1, 0.359), -0.825).add(o0, 0.5).scale(0.9).out();
+00

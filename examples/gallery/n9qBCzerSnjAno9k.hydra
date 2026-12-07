@@ -1,0 +1,20 @@
+// stelle grigio con livello di audio in basso a destra
+a.show();
+voronoi(7.692, 0.2, 0.082)
+.kaleid(2)
+.color(3.999, 3.376, 0.558)
+.out(0);
+
+// stelle con colori assegnati con () =>
+voronoi(1.488, 0.968, 0.5)
+.kaleid(1.214)
+.color(6, 1.826, () => 1)
+.out(o1);
+
+// stelle con colori che cambiano con l'audio
+voronoi(0.145, 0.334, 0.693)
+.kaleid(6.716)
+.color(4, 3, () => a.fft[0] * 6.575)
+.out(o2);
+
+render();

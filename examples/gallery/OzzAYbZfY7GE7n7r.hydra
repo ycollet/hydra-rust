@@ -1,0 +1,9 @@
+
+ 
+
+a.show()
+a.setBins(5)
+osc(111,-0.009,0.73).kaleid(33).repeat(2,2).kaleid(9). pixelate(90,30)
+  .kaleid()
+  .diff(osc(3,0.01,0.5).kaleid())
+  .repeat(2,1).out()

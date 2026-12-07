@@ -1,0 +1,9 @@
+(async() => {
+    osc(4, 0.05, 1.2)
+	.diff(shape())
+    .invert(() => {
+		if(mouse.x > width/2) return 1
+  		return 0
+	})
+	.out()
+})().catch(err=>log(err.message,"log-error"))

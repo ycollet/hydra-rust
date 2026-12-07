@@ -1,0 +1,47 @@
+
+a.setScale(3) // try out for more strong and prominent reaction on smaller values
+a.setCutoff(3) // try different values. the lower the value (cutoff for frequencies) - the lower threshold is needed for the frequency to trigger the visual. higher value - means frequency should jump high to trigger (reaction on visual is more rare and more precise)
+a.setSmooth(0.89)
+
+ 
+speed = 0.3 // good that you use speed to control the visual! also on some drops you can make it faster - and then again lower ;)
+
+ noise(0.8,0.1)
+.add(osc(6,0.3,6))
+.contrast(1)
+//.kaleid(1)
+.kaleid(()=>7+Math.sin(time)*4) // nice that you used math function to create a constant change of the values! well done! you can also try this function on other values for different commands and see what comes out ;) for example on your colorama in buffer o1 or literally any other command where you got value number ;)
+
+//.add(shape(1,0.1,9))
+.rotate( () => time%360 )
+
+.modulate(o2,2) // you can come back to previous buffers and experiment more with them - by adding more modulations and using textures from the already made visuals! in this case i really loved your simple kaleid in o0 and wanted to see what happens if i modulate it with your final visual from o2 and use math function in the amount of modulation ;) so it has effect both on the o0 and o2 again creating a loop aof reaction ;)
+
+.out()
+
+
+voronoi(3,0.5,1)
+.colorama(0.1)
+.color(5,2,1.5)
+.modulate(osc(60))
+.modulate(noise(2,0.5))
+.kaleid(4)
+.contrast(2)
+.brightness(-1)
+.rotate( () => time%360 )
+.color(()=>(a.fft[3]),4,2,6)
+.modulateScrollY(osc(5),0.5,0)
+.out(o1)
+
+
+src(o1)
+.modulate(o0,1)
+//.modulate(o0,()=>Math.sin(time)*10) // example for you where else you can use math function ;) i put it instead of value 1 that defines the amount 
+.out(o2)
+
+a.hide()
+
+ render(o0)
+
+
+a.show()

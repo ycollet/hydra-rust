@@ -1,0 +1,51 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//random trypophobia - changes everytime you load it!
+//by Ritchse
+//instagram.com/ritchse
+
+a.setCutoff(4)
+a.setBins(3)
+
+
+function getSound(multiplier, bucket, min, max){
+  let value = multiplier * a.fft[bucket];
+  if(min && max)
+    return Math.max(min, Math.min(max, value))
+    
+  return value;
+}
+
+let angle = 0;
+function spin(bucket, cutoff){
+  if(getSound(10, bucket) > cutoff){
+    angle += 0.05;
+  }
+   
+  return angle;
+}
+
+function areAbove(bins, threshold){
+  for(i = 0; i < bins; i++){
+    if(getSound(10, i) > threshold)
+      return true;
+  }
+  return false;
+}
+
+let last_change = time;
+let color = Math.random() * 2;
+function changeColor(){
+  let interval = time - last_change;
+  let bump = areAbove(3, 5);
+  if(bump && interval > 3){
+    last_change = time;
+    color += Math.random();
+  }
+  return color;
+}
+
+a.setSmooth(0.5)
+osc(()=>getSound(100,0, 1, 100), 10, ()=>changeColor())
+  .modulate(noise(3),()=>0.2*Math.sin(time/10)+getSound(0.5,2))
+  .rotate(()=>spin(0,3))
+  .out(o0)

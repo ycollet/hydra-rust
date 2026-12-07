@@ -1,0 +1,91 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// frutiger prison by bundy
+
+// background glow
+frutiger = ()=> 
+  osc(1, 0, ()=>7.2+Math.abs(Math.sin(time/4)))
+  .modulate(noise(3, .7))
+  .brightness(-.5)
+  .add(
+    shape(3, .01, .6)
+    .scale(.6)
+    .modulateRotate(noise(1.2, .05), 8)
+    .modulate(noise(.9, .05))
+  , .25)
+  .add(
+    shape(2, .01, .6)
+    .scale(.6)
+    .modulateRotate(noise(1.2, .05), 8)
+    .modulate(noise(.9, .05))
+  , .2)
+
+// bubbles
+circle = (size,blur=.1)=>
+	shape(64,size,blur)
+
+bubbles = ()=> circle(.35, .08)
+  .diff(circle(.15,.3))
+.modulate(noise(.2, -.4))
+.scale(.6)
+.scroll(0, .2)
+.modulate(noise(.1, .1))
+.repeat(2, 2, [.3, .4]
+        .ease('easeInOutQuad'),
+        [0, .1]
+        .ease('easeInOutQuad')
+       )
+.scrollX(0, -.03)
+.scrollY(0, .04)
+.add(
+circle(.35, .07)
+    .diff(circle(.15,.28).scroll(-.015,-.015))
+.modulate(noise(.4, .2))
+.scale(.75)
+.scroll(0, -.25)
+.repeat(2, 2, .5)
+.scrollX(0, 0.1)
+.scrollY(0, .03)
+  ,.8)
+.add(
+circle(.35, .06)
+    .diff(circle(.15,.3).scroll(-.006,-.01))
+.scroll(0, .2)
+.scale(.85)
+.repeat(2, 2, .9)
+.scrollX(0, -.05)
+.scrollY(0, .1)
+ , .6 )
+.scale([.6, .7].ease('easeInOutQuad')
+      .fast(.25))
+
+// external sources
+bliss = "https://raw.githubusercontent.com/hpunq/viz/main/bliss.jpg"
+s0.initImage(bliss)
+s1.initCam()
+
+//composition
+frutiger()
+.sub(src(s1)
+     .invert()
+     .scale(.6)
+     .mask(circle(.2, .06).scale(2))
+     .scale(()=>.7 + a.fft[0]/2), .7)
+.modulate(bubbles(),.045)
+.add(bubbles (), .2)
+.saturate(1.1)
+.brightness(.05)
+.contrast(1.5)
+.add(src(o0).saturate(0).modulate(noise(2)), .1)
+.add(bubbles(), .3)
+.brightness(.1)
+.blend(src(s0), .4)
+.modulateScale(osc(4,.1,1))
+.contrast(1.5)
+.out(o0)
+
+// rendering
+a.setSmooth(.8)
+setResolution(180, 120)
+fps=24
+render(o0)
+

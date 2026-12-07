@@ -1,0 +1,8 @@
+// Stephanie 
+// Blurred Noise
+ 
+osc(5,.1).modulate(noise(4),.32).diff(o0)
+  	.modulateScrollY(osc(3).modulate(osc().rotate(),.13))
+	.modulateScrollX(osc(5))
+	.scale(.72).color(0.9,1.00,1)
+  	.out()

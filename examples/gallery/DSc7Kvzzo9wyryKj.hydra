@@ -1,0 +1,17 @@
+//Slow disco with mirror cubes
+//@HirotoshiUchida
+p5=new P5({mode:'WEBGL'})
+var r = p5.frameCount/10000
+var g = p5.frameCount/1000
+var b = p5.frameCount/100
+p5.hide()
+s0.init({src:p5.canvas})
+p5.draw = function () {
+  p5.background(r,g,b)
+  p5.noStroke()
+  p5.rotateX(p5.millis()/10000)
+  p5.rotateY(p5.millis()/10000)
+  p5.rotateZ(p5.millis()/10000)
+  p5.box(500)
+}
+src(s0).mult(osc(10,.5,300).diff(gradient(1)).diff(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth()))).mult(shape(4,[0,1].smooth(),[0,1].reverse().smooth()).scale(3/4).rotate(1,1).contrast(3)).luma().blend(src(s0).colorama(1).scale(1/2).rotate(-.1,-.1)).blend(src(o0).repeat([1,8].smooth().fast(1/8),[1,8].smooth().fast(1/8)).rotate(.1,.1)).blend(o0).add(src(o0).rotate(-.1,-.1).scale(1/2),1/4).scale([1/2,2].smooth(),[1/2,2].reverse().smooth()).mult(s0).repeat([1,2].reverse().smooth(),[1,2].smooth().fast(1/20)).scroll(()=>Math.sin(time/10),()=>Math.cos(time/10)).brightness(.05).hue(.5,1,1).saturate([2,3].smooth()).contrast(1.01).out()

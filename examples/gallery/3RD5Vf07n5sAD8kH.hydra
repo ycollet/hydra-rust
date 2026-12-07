@@ -1,0 +1,28 @@
+// by Dinefining
+
+// black and white
+shape([3,10,99], 0.3, 0)
+.repeat(2,1)
+.rotate(5, 0.1)
+.modulatePixelate(noise(2, 0.005).pixelate(300, 150), 90)
+.scale(0.4)
+.kaleid()
+.pixelate(200)
+.modulate(noise(9999),0.0012)
+.blend(o0,0.7)
+.out(o0)
+
+// uff color <3
+shape([3,10,99], 0.3, 0.1)
+.mult(osc(10,0.005,2))
+.color([99,9,5,211],[20,100,12],[1,200,99,45,111])
+.repeat(2,1)
+.rotate(5, 0.1)
+.modulatePixelate(noise(2, 0.005).pixelate(300, 150), 90)
+.scale(0.4)
+.kaleid([4,5,6])
+.pixelate(200)
+.modulate(noise(9999),0.0012)
+.blend(o0,0.7)
+.out(o0)
+

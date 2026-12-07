@@ -1,0 +1,8 @@
+s0.initCam()
+src(s0)
+osc(2,0.04,11)
+.hue(4.3)
+.layer(osc(222,0.02,11) .hue(8.9) .luma())
+.modulate(s0)
+.layer(src(s0).colorama(0.3) .luma().modulateKaleid(o0)) .modulate(o0).blend(o0) 
+.out()

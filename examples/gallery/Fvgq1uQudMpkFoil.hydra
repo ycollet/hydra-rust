@@ -1,0 +1,17 @@
+//David Lynch's Rabbits mod
+//by El Bee and DL
+
+
+s0.initImage("https://upload.wikimedia.org/wikipedia/en/1/16/Rabbits-lynch.jpg")
+
+
+voronoi(12, 0.5, 1)
+	.color(({
+		time
+	}) => Math.sin(time * 1) * 0.8, ({
+		time
+	}) => Math.sin(time * 1) * 0.5 + 1, 0)
+	.blend(src(s0), 0.6)
+	.out(o0)
+
+speed = 0.5

@@ -1,0 +1,80 @@
+// Title: Turquoise Star Loop - Jean Phillippe - La Pampa - jeanphillippe.com @jeanphilb
+s0.initCam()
+
+function loop(){
+  
+  for (var i = 0; i < 13; i++) {
+hush()
+s0.initCam()
+
+  voronoi(25,2,10).color(10,0,0).brightness(.2).out(o0)
+src(s0).out(o3)
+
+shape(100, 1, 0.001).mask(o3)
+.mask(voronoi(0), 4, 0.5)
+.repeat(20, 10, 0.0, 0.0)
+.modulateRepeat(osc(10), 3.0, 3.0, 0.1, 0.1)
+.out(o1)
+
+  
+src(o0)
+.add(o1)
+.kaleid(9)
+.modulateRotate(osc(1,0.5,0)
+.kaleid(50)
+.scale(1.5),5,1)
+//.modulateScale(osc(1.6), 1.0, 1.0, 6.5, 6.5)
+.modulateScale(osc(1.6), 6.0, 6.0, 6.5, 0.5)
+//.modulateScale(osc(1.6), .4, .4, 6.5, 0.5)
+.mask(src(o3).modulate(o3,() => Math.sin(time) * 3)
+.brightness(1.4))
+//.scale(1,1,()=>window.innerWidth/window.innerHeight)
+.out(o2)
+  
+render(o2)
+
+
+setTimeout(() => {
+src(o0)
+.add(o1)
+.kaleid(9)
+.modulateRotate(osc(1,0.5,0)
+.kaleid(50)
+.scale(1.5),5,1)
+.modulateScale(osc(1.6), 1.0, 1.0, 6.5, 6.5)
+//.modulateScale(osc(1.6), 6.0, 6.0, 6.5, 0.5)
+//.modulateScale(osc(1.6), .4, .4, 6.5, 0.5)
+.mask(src(o3).modulate(o3,() => Math.sin(time) * 3)
+.brightness(1.4))
+//.scale(1,1,()=>window.innerWidth/window.innerHeight)
+.out(o2)
+  render(o2)
+
+  }, 12000);
+
+
+setTimeout(() => {
+src(o0)
+.add(o1)
+.kaleid(9)
+.modulateRotate(osc(1,0.5,0)
+.kaleid(50)
+.scale(1.5),5,1)
+//.modulateScale(osc(1.6), 1.0, 1.0, 6.5, 6.5)
+//.modulateScale(osc(1.6), 6.0, 6.0, 6.5, 0.5)
+.modulateScale(osc(1.6), .4, .4, 6.5, 0.5)
+.mask(src(o3).modulate(o3,() => Math.sin(time) * 3)
+.brightness(1.4))
+//.scale(1,1,()=>window.innerWidth/window.innerHeight)
+.out(o2)
+  }, 24000);
+  
+  }
+
+render(o2)  
+}
+loop()
+setInterval(loop, 36000);
+
+
+

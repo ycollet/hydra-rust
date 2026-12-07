@@ -1,0 +1,4 @@
+src(o0)
+	.modulate(noise(10), 0.005)
+	.blend(shape(4.85), 0.02)
+	.out(o0);

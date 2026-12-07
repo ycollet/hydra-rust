@@ -1,0 +1,33 @@
+osc(12, 0.05, 1.5)
+  .color(1.2, 0.2, 0.9)
+  .modulate(noise(3, 0.4), 0.3)
+  .rotate(() => time * 0.3)
+  .kaleid(6)
+  .blend(
+    osc(30, 0.02, 2)
+      .color(0.2, 1.2, 0.9)
+      .modulate(noise(2, 0.3))
+      .rotate(() => -time * 0.2),
+    0.5
+  )
+  .modulateHue(osc(8, 0.1), 0.4)
+  .layer(src(s0))
+  .out(o0)
+
+// draw text to external canvas -> s0
+var c = document.createElement('canvas')
+c.width = width; c.height = height
+var cx = c.getContext('2d')
+var sz = Math.floor(width / 9)
+cx.font = `900 ${sz}px Impact`
+cx.textAlign = 'center'
+cx.textBaseline = 'middle'
+cx.shadowColor = 'rgba(0,0,0,0.9)'
+cx.shadowBlur = 20
+cx.shadowOffsetX = 5
+cx.shadowOffsetY = 5
+cx.fillStyle = 'white'
+cx.fillText('sent u the money,', width / 2, height * 0.42)
+cx.fillText('nerd', width / 2, height * 0.58)
+
+s0.init({ src: c })

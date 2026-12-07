@@ -1,0 +1,34 @@
+(async() => {
+    await loadScript("https://cdn.glitch.me/9e599a83-412e-4ba6-937c-0894bdcbb740%2Fantlia%5B1%5D.js?v=1637727089671")
+
+s0.initImage('https://i.imgur.com/gcKNCxR.jpg')
+p = hexpalette('e63946','f1faee','a8dadc','457b9d','1d3557')
+sk = ()=> src(s0).scale(.85,1,1.5)
+solid_(p[1])
+	.blend(src(o0).scale(.979).pixelate(2**8))
+	.layer(sk().invert().thresh().color_(p[3]).luma(.1,.1))
+	.modulateScale(o0,.02)
+	.modulatePixelate(o0,2**9,2**4)
+	.blend(src(o0).modulate(noise(1),.01),-.5)
+	.contrast()
+  	.out()
+osc(8).diff(osc(8).rotate(PI/2))
+  	.sub(src(o0).invert())
+	.diff(src(o0).invert()).invert()
+	.add(o0).contrast(1.2)
+	.modulateScrollY(
+  		noise().mult(osc(1.7,.22).rotate(PI/4)).pixelate(8,8)
+  		,1)
+	.out(o1)
+render(o1)
+
+setResolution(innerWidth/2,innerHeight/2)
+fps=60
+
+//RITCHSE
+
+
+
+
+
+})().catch(err=>log(err.message,"log-error"))

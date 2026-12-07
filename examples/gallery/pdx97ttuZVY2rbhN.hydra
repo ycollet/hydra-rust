@@ -1,0 +1,5 @@
+//Octocat's game like "pin the tail on the donkey"
+//@HirotoshiUchida
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg")
+src(s0).blend(src(o1).scale(3/4,321/256),1/4).out()
+shape(3).scale(-.5).rotate(-.5).scroll(.2,.325).add(src(o1).scale(1,-1)).add(shape(360).scale(2.2,1)).layer(shape(360).mult(osc().kaleid(360)).luma().scale(.5).scroll(.2,.1).add(shape(360).mult(osc().kaleid(360)).luma().scale(.5).scroll(.2,.1).scale(1,-1))).layer(shape(360).scale(1/4).mult(osc().kaleid(360)).luma()).layer(shape(3,.3,.7).luma().scale([-.1,-.125].smooth()).scroll(0,-.2)).out(o1)

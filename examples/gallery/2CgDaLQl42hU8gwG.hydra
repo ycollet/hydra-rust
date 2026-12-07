@@ -1,0 +1,1 @@
+voronoi(0.1,0.5,2).color(0.1,0.5).brightness(0.5).out(o0)

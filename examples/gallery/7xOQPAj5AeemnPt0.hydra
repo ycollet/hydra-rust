@@ -1,0 +1,41 @@
+// --- AUDIO SETUP ---
+a.setBins(6)
+a.setSmooth(0.3)
+
+let volume = () => a.fft.reduce((x,y)=>x+y,0) / a.fft.length
+let lfoX = (speed=0.01, amp=0.4, phase=0) => Math.sin(time*speed + phase) * amp
+let lfoY = (speed=0.01, amp=0.3, phase=0) => Math.cos(time*speed + phase) * amp
+
+// --- BACKGROUND ---
+noise(2,0.3)            // lower frequency, smoother
+  .scale(() => 1 + volume()*0.03)  
+  .rotate(() => time*0.005 + volume()*0.03)  
+  .brightness(() => 0.02 + volume()*0.05)  // much darker
+  .contrast(() => 0.95 + volume()*0.02)    // softer contrast
+  .color(() => 0.2, () => 0.2, () => 0.25) // dark muted grey-blue
+  .blend(osc(8,0.005,0.05).color(0.3,0.3,0.35), () => 0.01 + volume()*0.01)
+  .out(o0)
+
+// --- BLOB HELPER ---
+let createBlob = (bin, sides, baseSize, colorFn, scrollPhase=0) =>
+  shape(sides, () => baseSize + a.fft[bin]*0.6)
+    .modulate(noise(3 + bin,0.4), () => a.fft[bin]*0.6)
+    .modulate(osc(4 + bin,0.2), () => a.fft[bin]*0.5)
+    .rotate(() => (0.05 + 0.01*bin)*time + a.fft[bin]*0.3)
+    .scrollX(() => lfoX(0.01 + 0.002*bin,0.3,scrollPhase))
+    .scrollY(() => lfoY(0.008 + 0.002*bin,0.25,scrollPhase+1))
+    .color(...colorFn())
+
+// --- BLOBS ---
+createBlob(0,200,0.15,() => [1,0.3 + a.fft[0]*0.2,0.2])
+.add(createBlob(1,200,0.13,() => [0.2,0.5,0.3],2),0.6)
+.add(createBlob(2,200,0.12,() => [0.3,0.3 + a.fft[2]*0.2,1],4),0.6)
+.add(createBlob(3,200,0.10,() => [0.45,0.45,0.45],6),0.6)
+.add(createBlob(4,3,0.11,() => [0.9,0.5,0.2],8),0.6)
+.add(createBlob(5,100,0.14,() => [0.2 + a.fft[5]*0.2,0.6,0.9],10),0.6)
+.out(o1)
+
+// --- FINAL COMBINE ---
+src(o1)
+  .add(o0,0.6)
+  .out()

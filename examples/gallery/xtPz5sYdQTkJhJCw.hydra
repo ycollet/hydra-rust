@@ -1,0 +1,8 @@
+//@area.metropolitana - E(R
+gradient(2,0.9)
+.mask(shape(3).modulate(osc(2,0.1,0.9)).repeat(6,6).colorama().rotate(0.01,0.9))
+.out(o0)
+
+src(o0).rotate(-0.1,-0.9).diff(o1).out(o1)
+
+render(o1)

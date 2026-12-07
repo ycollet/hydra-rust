@@ -1,0 +1,3 @@
+//Graphical darts target
+//@HirotoshiUchida 
+shape(360,[0,1,.01,.99].smooth(),[.99,.01,0,1].reverse().smooth()).modulate(gradient(1).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).saturate([0,10].smooth()).brightness([0,1].smooth()).contrast([0,2].smooth()).shift([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth()).colorama([0,10].smooth().fast(1/10)).luma()).mult(osc(10,1/2,300).kaleid(360)).rotate(-1,-1).scale([1/2,2].reverse().smooth()).out()

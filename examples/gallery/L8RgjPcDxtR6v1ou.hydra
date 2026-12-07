@@ -1,0 +1,18 @@
+
+
+speed=1.2
+shape(99,.15,.5).color(0.5,1,2)
+
+
+.luma(.72,.2,2)
+.modulateScale(
+  shape(9,.25,10).diff(o0).scrollX(.5).rotate( ()=>time/21 )
+  , ()=>(Math.sin(time/8)*1.2)+.2 )
+.diff(osc(.28,2)).modulateScale(osc(.62,2).blend(noise(2,.3)).rotate(22))
+.modulateRepeatX(osc(.22,.2))
+.scale(1.6,.6,1)
+.blend(src(o0).scrollX(1).colorama(.002))
+//.blend(o0)
+.repeatY(3)
+.out(o0)
+

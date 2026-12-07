@@ -1,0 +1,58 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+function rn(x=1) {return Math.random()*x;}
+function btw(min, max, x=1) {return (rn()**x) * (max - min) + min;};
+function intgr(min, max, x=1) {min = Math.ceil(min);max = Math.floor(max);return Math.floor((rn()**x) * (max - min + 1)) + min;};
+function chc(x,y=1){return x[Math.floor(btw(0, x.length * 0.99, y))];};
+function bi(x=.5) {return rn()>x?1:-1};
+function dbl(x=.5) {return rn()>x?1:2};
+function hlf(x=.5) {return rn()>x?1:.5};
+function bl(x=.5) {return rn()>x?1:0};
+//fps=30
+
+speed=.1
+
+//let fps=60s
+//let speed=.1
+// Your sketch
+//fps=60
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+//s0.initImage('https://mj-gallery.com/d512262c-79f3-41d5-b166-b0e4f698a6e1/grid_0.png',{ min: 'linear', mag: 'linear' })
+s0.initVideo('https://cdn.glitch.me/451e8b57-80f7-4d22-93b0-213d9cdb613d/florshis_30FPS_loop_s4_f30_chr-2_1%20(1)_s2_f30_chr-1_1.mp4?v=1674700774848',{ min: 'nearest', mag: 'nearest'})
+B = height/width
+fps=30
+src(o0)
+.layer(src(s0).scroll(0,0,rn()*.025*bi(),rn()*.025*bi())
+    .mask(shape(4,.9875,0).invert().repeat(1/B,1)
+        .mult(solid(),[1,0].ease().fast(10*.25))))
+
+.modulate(solid()
+.add(solid()
+.add(noise(23,-.1).color(0,1).add(noise(26,.0666).color(1,0)).scale(8,B,1,rn(),rn()))
+.sub(noise(19,-.1).color(0,1).add(noise(29,.0666).color(1,0)).scale(8,B,1,rn(),rn()))
+.add(noise(14,-.1).color(0,1).add(noise(33,.0666).color(1,0)).scale(8,B,1,rn(),rn()))
+.sub(noise(11,-.1).color(0,1).add(noise(37,.0666).color(1,0)).scale(8,B,1,rn(),rn()))
+.pixelate(1,1)
+    )
+,.001)
+.modulateHue(o0,1)
+.out()
+
+
+solid()
+.add(src(o0).r().color(1,0,0).scale(btw(1,1.075,1,rn(),rn())))
+.add(src(o0).g().color(0,1,0).scale(btw(1,1.075,1,rn(),rn())))
+.add(src(o0).b().color(.5,.5,0).scale(btw(1,1.075,1,rn(),rn())))
+.out(o1)
+
+
+
+src(s0)
+.modulate(osc(350*Math.PI,.001).brightness(-.5).color(0,1).mult(osc(350*Math.PI,.0015).rotate(.0125))
+,Array.from({length: 100},()=>(.1+rn())*.125+.01).ease().fast(10*.33))//,.125)
+.modulate(src(o1),Array.from({length: 100},()=>btw(.25,.75)).ease().fast(10*.33))//3.5)
+.layer(src(s0).mask(shape(4,.999,.001)).scale(.2,B,1).modulate(noise(5,.25).color(1,0).add(noise(7,-.375).color(0,1)).pixelate(1,1),.5))
+.out(o2)
+
+render(o2)
+

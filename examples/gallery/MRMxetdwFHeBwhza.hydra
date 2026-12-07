@@ -1,0 +1,8 @@
+shape(4, 0.9, 0.1) // Square shapes
+  .mult(osc(4, 0.5, 2))
+  .repeat(1, 1)
+  .scrollY(1, () => time * 0.001)
+  .modulateScale(osc(100, 0.1, 1), () => Math.sin(time * 0.1) * 0.2 + 1)
+  .color(0.8, 0.2, 0.9)
+  .out()
+

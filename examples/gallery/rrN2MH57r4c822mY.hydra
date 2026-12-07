@@ -1,0 +1,15 @@
+
+//sh4d
+
+osc(5) .modulate(noise())
+  .color(3, 1, 5) 
+  .rotate(1.9) 
+  .posterize(10, 0.5) 
+  .invert(0) 
+  .contrast(8) 
+  .shift(0.5, 0, 0) 
+  .brightness(0.2) 
+  .luma(0.5, 0.1) 
+  .saturate(1) 
+  .hue(0.5) 
+  .out()

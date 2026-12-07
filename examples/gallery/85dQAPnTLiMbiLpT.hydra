@@ -1,0 +1,15 @@
+(async() => {
+    //Jime Aldana
+//jime-aldana-
+
+s0.initVideo("https://va.media.tumblr.com/tumblr_r2p062U8Ys1rtgtxv.mp4")
+fps:20
+src(s0).scale(0.9)
+.modulateKaleid(osc(10,0.5,0),30)
+.rotate(1.57)
+.modulate(noise(2,0.5)).out()
+
+
+
+
+})().catch(err=>log(err.message,"log-error"))

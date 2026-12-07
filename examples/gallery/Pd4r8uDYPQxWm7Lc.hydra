@@ -1,0 +1,55 @@
+speed = 0.3
+randomArray = (l=12)=> Array.from({length: l}, Math.random);
+myCanvas = document.createElement('canvas')
+ctx = myCanvas.getContext('2d')
+ctx.textAlign = ("center")
+ctx.textBaseline = ("middle")
+ctx.font = "40px Verdana"
+ctx.fillStyle = "red";
+ctx.fillText("Killer Cereal", 150, 80)   
+s0.init({ src: myCanvas, dynamic: false })
+voronoi(20,-0.5).modulate(voronoi(120,0))
+  .mult(voronoi(70,0.1).color(228,199,0).kaleid(2))
+  .add(gradient(1).kaleid(5))
+  .modulate(voronoi(5,2)
+                 .add(voronoi(30,0.5).kaleid(3))).out(o0)
+src(o0).mult(src(o0)).add(src(o0).diff(voronoi(10,10)))
+  .diff(o0).blend(o1).add(src(s0)
+.modulateScale(voronoi(10,5))).scale(0.4)
+  .rotate(1).kaleid(8).invert()
+  .add(shape(2,0.01).scale(1,1,60)
+       .modulateScale(osc(60,0.4),0.3).thresh(0.9).invert())
+  .invert().kaleid(1).kaleid(2).out(o2)
+render(o2)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

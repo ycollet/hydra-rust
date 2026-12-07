@@ -1,0 +1,11 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+a.show() 
+a.setSmooth(0.8) 
+  
+osc(30, 0.1, 1) 
+  .rotate(() => a.fft[2] * 2)
+  .scale(() => 1 + a.fft[0] * 2) 
+  .out(o0) 

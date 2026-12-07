@@ -1,0 +1,12 @@
+
+
+s0.initCam();
+
+src(o0)
+.layer(src(s0).luma(() => mouse.x/fixed).color(0.98,0.6,-0.5))
+.modulateHue(o0,-4)
+.scrollX(0.001)
+.hue(4.5)
+// .contrast(1.02)
+ .contrast(1.02)
+ .out();

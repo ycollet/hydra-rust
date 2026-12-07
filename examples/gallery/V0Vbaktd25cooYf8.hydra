@@ -1,0 +1,18 @@
+
+src(o1).rotate(()=>0.4*Math.sin(time)).scale(1.1).add(
+  osc(4,0.5,2).diff(
+  osc(3,0.333,2).rotate(2*3.14159/3))
+  .diff(osc(5,0.2,2).rotate(4*3.14159/3))
+  .mult(noise(5).add(noise(3)).add(noise(2)))
+  ).out(o2)
+
+a.setCutoff(7)
+a.setScale(3)
+
+s0.initCam()
+
+pixelation = (base,spread)=> base*Math.floor((spread+1)-a.fft[1]*10*spread)
+
+src(o2).pixelate((()=>16*Math.floor(5-a.fft[0]*4)),(()=>9*Math.floor(5-a.fft[0]*4))).out(o1)
+
+src(o1).modulateRepeat(src(s0).modulate(src(o2).blend(src(o0).scale(1.1))),2,2).out(o0)

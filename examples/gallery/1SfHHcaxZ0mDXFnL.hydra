@@ -1,0 +1,8 @@
+
+s0.initImage("https://cdn.midjourney.com/d9b85597-1e48-432d-a5a0-9854cbdb443f/0_0.jpeg")
+
+src(s0)
+  .modulate(osc(10, 0.1, () => Math.abs(Math.sin(time * 3)) * 0.5))
+  .contrast(() => 1.2 + Math.sin(time * 2) * 0.3) // 
+  .saturate(() => 1.5 + Math.sin(time * 1.5) * 0.5) 
+  .out()

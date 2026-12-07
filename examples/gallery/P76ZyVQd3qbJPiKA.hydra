@@ -1,0 +1,5 @@
+
+
+// A.L CARRANZA
+//IG a_l_carranza
+osc(3).add(noise(300,4)).rotate(666).kaleid(500,7).scale(1, 0.5).out()

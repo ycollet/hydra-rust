@@ -1,0 +1,72 @@
+zz = 2
+we = 50
+er = 25
+const a1 = () => osc(4, 0.02, 1)
+	.repeat(we, er)
+	.scrollY(0, -0.001)
+	.modulateScale(gradient()
+		.rotate(Math.PI)
+		.g(), zz)
+
+	.repeat(1, 2)
+	.rotate(Math.PI)
+	.scroll()
+	.kaleid(1, 1)
+	.mask(shape(3, .5)
+		.scrollY(.5)
+		.scale(1, 1.7)
+		.kaleid(2))
+const a2 = () => shape(4, 0.9)
+	.repeat(we, er)
+	.invert()
+	.color(1, 0, 1)
+	.scrollY(0, -0.001)
+	.modulateScale(gradient()
+		.rotate(Math.PI)
+		.g(), zz)
+
+	.repeat(1, 2)
+	.rotate(Math.PI)
+	.scroll()
+	.kaleid(1, 1)
+	.mask(shape(3, .5)
+		.scrollY(.5)
+		.scale(1, 1.7)
+		.kaleid(2))
+const a3 = () => voronoi(2, 0.9)
+	.repeat(we, er)
+.color(0,1,0)
+
+	.scrollY(0, -0.001)
+	.modulateScale(gradient()
+		.rotate(Math.PI)
+		.g(), zz)
+
+	.repeat(1, 2)
+	.rotate(Math.PI)
+	.scroll()
+	.kaleid(1, 1)
+	.mask(shape(3, .5)
+		.scrollY(.5)
+		.scale(1, 1.7)
+		.kaleid(2))
+
+
+		a2()
+		.blend(
+			a3()
+		
+
+	)
+	.add(a1()
+		.rotate(Math.PI / 2))
+	.sub(shape(4, 0.011, 0.8))
+
+	.out(o1)
+
+src(o1)
+	.modulate(noise(1), )
+	.add(src(o1)
+		.modulate(noise(111)), .2)
+	.scale(1.2)
+	.out()

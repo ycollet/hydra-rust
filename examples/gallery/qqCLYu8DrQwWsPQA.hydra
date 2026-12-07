@@ -1,0 +1,5 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+a.setBins(8)
+osc(60,0.1,()=>a.fft[7]*3).modulate(noise(4),()=>a.fft[0]*2).out(o0)

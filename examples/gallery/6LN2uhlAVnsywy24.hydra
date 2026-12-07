@@ -1,0 +1,9 @@
+//s0.initScreen()
+
+
+solid(0,0,0)
+.layer(src(s0).scale(1,.85))
+.blend(noise(10000,1),.05)
+.blend(o0).blend(o0).blend(o0).blend(o0)
+.modulateHue(o0,5)
+.out(o0)

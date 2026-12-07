@@ -1,0 +1,21 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+speed = 1
+
+
+count = 0;
+setInterval(() => {
+  if(count == 0) {
+    osc(300,0.01).thresh().mult(gradient(3))
+  .layer(solid(1).mask(shape(4,[1,0].fast(0.1),0)))
+  .mask(shape(999,0.9).scale(1,0.8))
+  .out()
+  }
+  else {
+    noise(100).out()
+  }
+  count = (count + 1) %2
+}, 1000);

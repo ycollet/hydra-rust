@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Kenji Solano (cr8r.gg/@vamoscreciendo) for ultramoribi at pixelfed: https://pixey.org/p/Ultramorbidi/791646980489363243
+// ultramorbidi.net
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+noise(200,.3)
+.modulateScale(osc(4,0.2),1.2)
+.sub(src(o0)
+.scrollX(0,.1)
+,.4)
+.layer(text("⁂").scale(.7)
+)
+.out()

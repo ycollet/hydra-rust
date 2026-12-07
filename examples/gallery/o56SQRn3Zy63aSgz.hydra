@@ -1,0 +1,27 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(200, 0, 0.5)
+	.color(6.753, 1, 1)
+	.rotate(-7, -0.04)
+	.sub(noise(100, 5))
+	.out(o0);
+osc(300, 0, 0.5)
+	.color(4, 1, 1)
+	.rotate(8, 0.3)
+	.add(noise(1000))
+	.out(o1);
+osc(0.3, 2, 1)
+	.color(2, 1, 1)
+	.rotate(-10, 0.2)
+	.sub(noise(10000, 5))
+	.out(o3);
+    
+    
+src(o0)
+	.sub(o1)
+	.sub(o3)
+    .sub(osc(200, 0, 0.5)
+	.color(10, 1, 1)
+	.rotate(-1.304)
+	.add(noise(1000)))
+	.out(o2);
+render(o2);

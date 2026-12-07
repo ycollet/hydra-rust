@@ -1,0 +1,22 @@
+// by Zach Krall
+// http://zachkrall.online/
+
+osc(10, 0.9, 300)
+.color(0.9, 0.8, 0.8)
+.diff(
+  osc(9, 0.9, 700)
+  .color(0.9, 0.5, 0.9)
+  .rotate(9.28)
+  .pixelate(12)
+  .kaleid()
+)
+.scrollX(50)
+.colorama()
+.luma()
+.repeatX(4)
+.repeatY(4)
+.modulate(
+  osc(1, -0.9, 400)
+)
+.scale(8)
+.out()

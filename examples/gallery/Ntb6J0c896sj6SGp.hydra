@@ -1,0 +1,18 @@
+(async() => {
+    p1 = new P5()
+p1.textSize(330);
+p1.fill('white');
+p1.stroke('white');
+p1.strokeWeight([0.7,0.95].smooth());
+p1.textFont('Courier'); 
+p1.text('STEAM', (p1.displayWidth/3)-100, p1.displayHeight/2);
+p1.hide()
+//p1.clear()
+s1.init({src: p1.canvas})
+solid(0,0.5,0.08).layer(src(s1)).contrast(2).modulateScale(o0,0.9).contrast(2).scrollX(-0.02,0.01).scrollY(0.01,-0.01).contrast(2).modulate(noise(0.8))
+.blend(src(o0,0.11)).blend(src(o0,0.11)).scale(0.5)
+
+  .out()
+
+speed=0.9
+})().catch(err=>log(err.message,"log-error"))

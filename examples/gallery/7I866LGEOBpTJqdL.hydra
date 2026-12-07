@@ -1,0 +1,5 @@
+//Fiore grigio
+voronoi(8,0.4,0.6)
+.kaleid(5)
+  .posterize(5, 1)
+  .out(0)

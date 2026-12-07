@@ -1,0 +1,28 @@
+
+a.setSmooth(0.96)
+a.setScale(5)
+a.setCutoff(4)
+a.show()
+a.hide()
+s0.initVideo("https://media.giphy.com/media/3o6ozHg4fwCZ37KSGs/giphy.mp4")
+src(s0)
+.modulateHue(src(o3),100)
+.modulateHue(src(o0),10000)
+.modulateScale(osc(7,0.3),-0.6)
+.out(o0) //1
+s1.initVideo("https://media.giphy.com/media/l1J9LJALaDbMoQy1q/giphy.mp4")
+src(s1)
+.contrast()
+.brightness()
+.modulateScrollX(osc(10),()=>a.fft[0]*1,0)
+.out(o1)  //2
+osc(7,-0.125)
+.modulate(voronoi(1)).diff(voronoi(1).mult(gradient(-1)))//.luma(0.125)))
+.blend(o1)
+.add(shape(7, 0.5)  //3
+.modulateRotate(osc(() => -mouse.x / width + 0.5,() => -mouse.y / height + 0.5))
+.scroll(() => -mouse.x / width + 0.5,() => -mouse.y / height + 0.5)
+.mult(voronoi(10,2).blend(o0).sub(gradient(1)).modulate(voronoi())))
+.brightness(-0.1,1)
+.out(o2)
+render(o2)

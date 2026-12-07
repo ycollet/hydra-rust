@@ -1,0 +1,17 @@
+// Dancing shapes
+// by bikemule
+
+gradient(6).mask(shape([3,4,5,8,999,999,8,5,4,3].fast(4), 0.8))//.colorama(0.01)
+       .diff(shape([4,5,8,999,999,8,5,4,3,3].fast(4), .4).invert()//.colorama(.01)
+       .diff(shape([3,4,5,8,999,999,8,5,4,3].fast(4), .2))//.color(1,0,0).scrollY(0.1))
+	   .diff(shape([3,4,5,8,999,999,8,5,4,3].fast(4), .1))//.color(0,0,1).invert()
+       // .rotate(() => time%360)
+       .modulateRotate(noise([-1, -0.5,0,0.5,1].smooth().fast(.25),[0,2].smooth().fast(0.25)))
+       .modulateScrollX(osc(10),0.2,0))
+  .rotate([-6.28, 6.28].ease('easeInOutCubic').fast(1/8))
+  .repeat([1,2,4,4,2,1].fast(.5),
+          [1,2,4,4,2,1].fast(.5),
+          () => Math.sin(time),
+          () => Math.sin(time)/2).modulate(voronoi([0,1,0].smooth().fast(0.25)), .1).modulate(noise([0,3,0].smooth().fast(.25), .1))
+  .modulateRotate(noise([0,3,0].smooth().fast(0.25), [0,3].smooth(), [0,1].smooth()))
+  .out(o2)

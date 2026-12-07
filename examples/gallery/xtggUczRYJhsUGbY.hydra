@@ -1,0 +1,22 @@
+
+c_0=0.06
+b_0=0
+d=0
+c=0
+b=0
+a=0.3
+
+src(o0)
+  .blend(osc(50,0,0).rotate(-a)//.scroll(()=>0.375-0.25*time%1,0,0,0)
+          .mask(shape(4,0.5,0))
+        .rotate(()=> -a*time%6.28).scroll(()=>b_0-b*time%1*-1,()=>c_0-c*time%1*-1,0,0).modulateRotate(shape(999,.002,2),-d,0).color(1,0,1)
+         ,0.1)//.saturate(1)
+        //.hue(()=>0.1*time%1)//.colorama(1)
+    .scale(0.875)
+    .scroll(()=>b_0-b*time%1,()=>c_0-c*time%1,0,0)
+    .rotate(()=> a*time%6.28)
+    .modulateRotate(shape(999,.002,2),d,0)
+  //.kaleid(2)
+
+  .out(o0)
+

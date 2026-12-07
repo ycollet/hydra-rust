@@ -1,0 +1,14 @@
+a.show()
+a.setScale(0.8)
+a.setBins(6)
+a.setSmooth(0.4)
+
+osc(23, 0.2, ()=> 1)
+  .rotate().modulate(voronoi(20)).blend(osc(2, 0.2, 1))
+  .pixelate(64, 64)
+  //.mult(noise(4, 2))
+  .invert()
+  .modulateRepeat(shape(4, 0.3, 0).rotate(()=> Math.sin(-time/2) ), 2, 2).rotate(()=> Math.sin(time) * 0.2).modulate(o0)
+  
+
+.out()

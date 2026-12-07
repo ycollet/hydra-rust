@@ -1,0 +1,80 @@
+(async() => {
+    
+//   @dnlsmmS | instagram.com/dnlsmm.studio
+
+
+
+A = ()=> window.innerHeight/window.innerWidth
+
+window.R1 = 6;
+AR1 = [4, 6, 8, 300 ];
+window.document.body.addEventListener('mousedown', function(){ 
+R1 = AR1[Math.floor(Math.random() * AR1.length)]
+
+}, true);
+
+
+
+solid(0,0,0)
+.add(shape(()=>R1,.5).scale(()=>Math.sin(time)))
+.add(shape(()=>R1,.5).scale(()=>Math.sin(time+.1)).scrollX(.45).scrollY(.26))
+.add(shape(()=>R1,.5).scale(()=>Math.sin(time+.2)).scrollY(.52))
+.add(shape(()=>R1,.5).scale(()=>Math.sin(time+.3)).scrollX(-.45).scrollY(.26))
+.add(shape(()=>R1,.5).scale(()=>Math.sin(time+.4)).scrollX(-.45).scrollY(-.26))
+.add(shape(()=>R1,.5).scale(()=>Math.sin(time+.5)).scrollY(-.52))
+.add(shape(()=>R1,.5).scale(()=>Math.sin(time+.6)).scrollX(.45).scrollY(-.26))
+
+.scale([1,.1].ease('sin'))
+
+.rotate([Math.PI,20].ease('sin').fast(.2))
+.rotate(()=>(time/10))
+.add(solid(Math.random,0,1),.05)
+
+.saturate(2)
+
+.blend(src(o1).scale(.9),.5)
+.blend(src(o1).scale(.99),.5)
+
+.out(o1)
+
+
+
+
+
+
+src(o1)
+.modulateScale(shape(300,.72),.25)
+.modulateScale(shape(300,.333),.25)
+
+
+.out(o2)
+
+
+
+
+src(o2)
+.mult(shape(2,.5).scrollY(.25))
+.scrollX([0,-.005].ease('easeInOutQuart').fast(.125))
+
+.layer(src(o2)
+.mult(shape(2,.5).scrollY(-.25).thresh().luma())
+.scrollX([0,.005].ease('easeInOutQuart').fast(.125))
+)
+
+.mult(shape(4,1))
+.rotate(()=>(time/50))
+
+
+
+.out(o3)
+
+
+
+shape(16,.95).thresh().color(1,1,1).rotate(()=>(time/-20))
+
+.layer(src(o3)
+
+.mult(shape(16,.9).rotate(()=>(time/20)).thresh().luma(.9)))
+.scale(1,A,1)
+.out()
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,7 @@
+//monochrome - luiiuuuiiiii for project "human kind" at ßpace
+
+osc(.3333,.1).color(.9,.1,0)
+  .add(osc(3.3333,.1,Math.pi/2).color(0,0,1))
+  .add(osc(.3333,.1).color(0,.3,.2))
+  .pixelate(1)
+  .out(o0)

@@ -1,0 +1,81 @@
+//Hirotoshi Uchida
+setResolution(window.innerWidth, window.innerHeight);
+function spectrum(r, g, b, mode) {
+	if (mode == "++") {
+		return solid(r, g, b)
+			.contrast("st.x+st.y")
+			.brightness("st.x+st.y");
+	} else if (mode == "+-") {
+		return solid(r, g, b)
+			.contrast("st.x+st.y")
+			.brightness("st.x-st.y");
+	} else if (mode == "+*") {
+		return solid(r, g, b)
+			.contrast("st.x+st.y")
+			.brightness("st.x*st.y");
+	} else if (mode == "+/") {
+		return solid(r, g, b)
+			.contrast("st.x+st.y")
+			.brightness("st.x/st.y");
+	} else if (mode == "-+") {
+		return solid(r, g, b)
+			.contrast("st.x-st.y")
+			.brightness("st.x+st.y");
+	} else if (mode == "--") {
+		return solid(r, g, b)
+			.contrast("st.x-st.y")
+			.brightness("st.x-st.y");
+	} else if (mode == "-*") {
+		return solid(r, g, b)
+			.contrast("st.x-st.y")
+			.brightness("st.x*st.y");
+	} else if (mode == "-/") {
+		return solid(r, g, b)
+			.contrast("st.x-st.y")
+			.brightness("st.x/st.y");
+	} else if (mode == "*+") {
+		return solid(r, g, b)
+			.contrast("st.x*st.y")
+			.brightness("st.x+st.y");
+	} else if (mode == "*-") {
+		return solid(r, g, b)
+			.contrast("st.x*st.y")
+			.brightness("st.x-st.y");
+	} else if (mode == "**") {
+		return solid(r, g, b)
+			.contrast("st.x*st.y")
+			.brightness("st.x*st.y");
+	} else if (mode == "*/") {
+		return solid(r, g, b)
+			.contrast("st.x*st.y")
+			.brightness("st.x/st.y");
+	} else if (mode == "/+") {
+		return solid(r, g, b)
+			.contrast("st.x/st.y")
+			.brightness("st.x+st.y");
+	} else if (mode == "/-") {
+		return solid(r, g, b)
+			.contrast("st.x/st.y")
+			.brightness("st.x-st.y");
+	} else if (mode == "/*") {
+		return solid(r, g, b)
+			.contrast("st.x/st.y")
+			.brightness("st.x*st.y");
+	} else if (mode == "//") {
+		return solid(r, g, b)
+			.contrast("st.x/st.y")
+			.brightness("st.x/st.y");
+	}
+}
+solid()
+	.diff(spectrum(1, 0, 0, "+/"))
+	.diff(spectrum(0, 1, 1, "/+"))
+	.diff(spectrum(0, 1, 0, "-/"))
+	.diff(spectrum(1, 0, 1, "/-"))
+	.diff(spectrum(0, 0, 1, "*/"))
+	.diff(spectrum(1, 1, 0, "/*"))
+	.diff(osc(6, 0, 300))
+	.diff(gradient())
+	.invert()
+	.out();
+//screencap();

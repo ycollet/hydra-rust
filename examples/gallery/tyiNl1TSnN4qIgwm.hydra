@@ -1,0 +1,5 @@
+
+osc(50,-0.1)
+   .rotate(0.40)
+   .modulate(noise([2,0.6],0.2)
+             .kaleid(80)).add(shape(10).rotate(0.10,0.7).color(8,3)).out()

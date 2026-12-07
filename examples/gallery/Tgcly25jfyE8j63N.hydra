@@ -1,0 +1,32 @@
+const p5 = new P5()
+
+osc(10, 0.03, 2)
+	.diff(src(o1))
+	.repeat(2, 2)
+	.blend(src(o2))
+	.diff(src(o1))
+	.kaleid(3)
+	.diff(src(o3))
+	.out(o0)
+
+noise(5)
+	.out(o1)
+
+const r = () => p5.map(Math.cos(3 * time), -1, 1, 0.5, 0.1)
+const g = 0.7
+const b = () => p5.map(Math.sin(time), -1, 1, 0.8, 1.0)
+solid(r, g, b)
+	.out(o2)
+
+gradient()
+	.mask(shape().scale(1)
+		.modulateRotate(osc(1, 0.5, 0)
+			.kaleid(50)
+			.scale(0.5), 15, 0)
+		.mult(osc(50, -0.1, 8)
+			.kaleid(9))
+		.repeat(5, 5, 0.5, 0.2)
+		.modulate(noise(.50)))
+	.out(o3)
+
+render(o0)

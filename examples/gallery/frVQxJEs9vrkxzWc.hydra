@@ -1,0 +1,8 @@
+s0.initCam();
+src(s0)
+	.rotate(({time})=>(time%8400)/80)
+	.modulateScale(osc(.07, -0.754, 0)
+	.scale(0.555), .999, 0)
+	.scale(({time})=>Math.sin(time*.0009)*1+1)
+	.out(o0);
+// .modulate(osc(13,0.99,0.09))

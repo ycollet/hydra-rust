@@ -1,0 +1,38 @@
+// 2020-11-20a
+// Alexandre Rangel | www.alexandrerangel.art.br
+// instagram.com/quasecinema
+
+// run twice to play sound
+
+shape(2,.02).repeat(1,4).scrollY(+.001,.002)
+.diff( shape(2,.02).repeat(1,4).scrollY(-.001,.003) )
+.diff( shape(2,.02).repeat(1,4).scrollY(+.001,.003) )
+.diff( shape(2,.02).repeat(1,8).scrollY(-.001,.006) )
+
+.modulateScale(
+ osc(3,-.11,1).modulateScale( noise(1.1,.011), 1.05)
+,.12
+)
+
+.diff( shape(2,.02).repeat(1,8).scrollY(-.001,.004) )
+.diff( shape(2,.02).repeat(1,8).scrollY(+.001,.005) )
+
+.out()
+
+// Tone.js
+const s = document.createElement( 'script' )
+s.src = 'https://unpkg.com/tone@next/build/Tone.js'
+document.querySelector( 'head' ).appendChild( s )
+var pingPong = new Tone.PingPongDelay("12", 0.75).toDestination();
+var phaser = new Tone.Phaser({
+    frequency: 80,
+    octaves: 3,
+    baseFrequency: 600
+}).connect(pingPong);
+var synth4 = new Tone.FMSynth(Tone.FMSynth, 2).connect(phaser);
+var pattern4 = new Tone.Pattern(function(time, note){
+    synth4.triggerAttackRelease(note, '8n');
+}, ["A3","A4","C3","C1","A1","Ab1","Ab2","Cb2"], "up");
+pattern4.playbackRate = 0.3;
+pattern4.start(0);
+Tone.Transport.start();

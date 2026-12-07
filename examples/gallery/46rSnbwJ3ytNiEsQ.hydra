@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//fracto
+//https://www.instagram.com/visualfracto/
+//TEXTURAS ELÉTRICAS
+
+osc(5, 0.1, 0.1)
+  .mask(shape(999).scale(2, innerHeight/innerWidth))
+.layer(src(o0).colorama(0.01).scale(0.99).modulate(o0, 0.001)
+.modulateRotate(voronoi().rotate(0.1, 0.1).kaleid(99), 0.01))
+.out()
+

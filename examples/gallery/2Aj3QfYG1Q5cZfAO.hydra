@@ -1,0 +1,83 @@
+speed = 1 / 256;
+start = 3;
+end = 7;
+shape([start, end].smooth(0.1))
+  .scroll([-1, 1].ease("sin"), () =>
+    Math.sin(time)
+  )
+  .rotate(
+    [0, 1].ease("easeInOut"),
+    [0, 1].ease("easeInOut")
+  )
+  .blend(
+    shape([start + 1, end + 1].ease("sin"))
+      .scroll([-1, 1].ease("easeInOut"), () =>
+        Math.cos(time)
+      )
+      .rotate(
+        [0, 1].smooth(),
+        [0, 1].smooth().fast(1 / 2)
+      )
+  )
+  .blend(
+    shape([start + 2, end + 2].ease("easeInOut"))
+      .scroll([-1, 1].smooth(), () =>
+        Math.tan(time)
+      )
+      .rotate(
+        [0, 1].ease("sin"),
+        [0, 1].ease("sin").fast(1 / 2)
+      )
+  )
+  .blend(
+    shape([start + 1, end + 1].smooth(0.2))
+      .scroll([-1, 1].ease("sin").fast(1 / 2))
+      .rotate(() => Math.sin(time)),
+    () => Math.sin(time) / 2
+  )
+  .blend(
+    shape([start + 2, end + 2].ease("sin"))
+      .scroll(
+        [-1, 1].ease("easeInOut").fast(1 / 2)
+      )
+      .rotate(() => Math.cos(time)),
+    () => Math.cos(time) / 2
+  )
+  .blend(
+    shape(
+      [start + 3, end + 3]
+        .ease("easeInOut")
+        .fast(1 / 2)
+    )
+      .scroll([-1, 1].smooth().fast(1 / 2))
+      .rotate(() => Math.tan(time)),
+    () => Math.tan(time) / 2
+  )
+  .mult(
+    osc(10, 0.5, 300)
+      .diff(gradient(1))
+      .diff(
+        solid(
+          [0, 0, 0, 0, 1, 1, 1, 1].smooth(),
+          [0, 0, 1, 1, 0, 0, 1, 1].smooth(),
+          [0, 1, 0, 1, 0, 1, 0, 1].smooth()
+        )
+      )
+      .hue(
+        () => Math.sin(time),
+        () => Math.cos(time),
+        () => Math.tan(time)
+      )
+  )
+  .scale(1 / 4)
+  .modulateScale(
+    osc(5).scroll(
+      () => Math.sin(time),
+      () => Math.cos(time)
+    )
+  )
+  .blend(o0)
+  .colorama([0,5].ease('sin').fast(1/2))
+  .posterize([0,3].ease('easeInOut').fast(1/2))
+  .contrast(2)
+  .out(o0);

@@ -1,0 +1,9 @@
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-gif.js")
+
+s0.initGif('https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExZjZqdjIyNm9qeXBpcGVtNnZxN3RnaGtlaHQzOHB3NDV0OHAzbGRuNyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/2g6sCTsSoVuSfSxK4W/giphy.gif')
+
+src(s0).scale(.1,.8).scroll(() => Math.sin(time * 0.3) * 2, () => Math.cos(time * 0.4) *1)
+	  .rotate(() => Math.sin(time * 0.5) * 0.3)
+	.scale(() => 1 + Math.sin(time) * 0.5, 0.8)
+	.out()

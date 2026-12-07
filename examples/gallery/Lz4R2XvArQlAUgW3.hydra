@@ -1,0 +1,49 @@
+//Bardo
+//by Eme
+//ty @flordefuego4
+
+solid(0.5, 0, 0.5)
+  .hue([1, 0].smooth())
+  .mask(
+    shape(200, 0.2, 0.01)
+      .modulate(noise(5, 1))
+      .rotate([-2, 2].smooth())
+      .scale(0.2)
+      .scrollY(
+        [-0.45, 0.2, -0.2, 0.45].smooth().fast(2)
+      )
+  )
+  .diff(
+    src(o0)
+      .scrollX(0.001)
+      .modulate(osc(), 0.001)
+      .modulate(noise(5), 0.001)
+  )
+  .layer(
+    src(o0)
+      .luma(2)
+      .modulate(voronoi())
+      .modulate(noise())
+  )
+  // .layer(            // + bardo
+  //     solid(0.2,0.5,0)
+  //       .mask(
+  //         shape(2, 0.2, 0.1).scrollY(50).scale(0.01)
+  //       )
+  //       .modulate(noise()
+  //                .modulate(o1))
+  //   )
+  .modulate(o0, 0.0005)
+  .out();
+
+src(o0)
+  .layer(src(o0).scrollY([0.1, -0.1].smooth()))
+  .mult(gradient(2).hue([1, 0].smooth()))
+  .blend(src(o0).contrast(0.9))
+  .colorama(0.2)
+  .mult(solid(0, 0.5, 0.8), 0.1)
+  .contrast(1.6)
+
+  .out(o1);
+
+render(o1);

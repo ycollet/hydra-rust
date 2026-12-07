@@ -1,0 +1,49 @@
+s3.initImage("https://i.ibb.co/hxTRcbd6/2hollis.jpg")
+
+
+//cross
+
+speed = 1.5
+a.show()
+breakcore = 0.001
+
+
+noise()
+	.color(() => (a.fft[0] * breakcore), [1, 2, 5].ease(1.102), 0.1)
+	.modulate(noise(() => a.fft[0] % 0.0003))
+	.scale(() => a.fft[2] * 2)
+	.layer(
+		src(o0)
+		.mask(osc(10)
+			.modulateRotate(osc(), 20, 0))
+		.scale(() => a.fft[0] * .0002)
+		.luma(0.001, 0.1)
+	)
+	.blend(o0)
+	.out(o0)
+
+osc()
+	.modulate(noise(() => a.fft[1]*.0001 + (() => time*0.001)))
+	.color(a.fft[2]*1, 1*a.fft[1], 1*a.fft[2])
+	.out(o1)
+
+src(o0)
+	.modulate(o1)
+	.layer(
+		src(o1)
+		//.mask(o1)
+		.saturate([1,5,0].smooth())
+		.scale(() => a.fft[0]*19)
+	)
+	.modulateRotate(o1)
+	.rotate(({
+		time
+	}) => (time % 360 * 0.0001) % 2)
+	.mult(s3, () => Math.sin(time) % 0.9+0.4)
+	//.colorama(0.0000001)
+	.out(o2)
+
+
+
+
+render()

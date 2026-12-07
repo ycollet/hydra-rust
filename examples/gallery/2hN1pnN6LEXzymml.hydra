@@ -1,0 +1,18 @@
+/*one from @flordefuega
+@luzefimero*/
+
+noise(1,1)
+.mult(osc(10,0.1,()=>Math.sin(time)*3).saturate(3).kaleid(20))
+.modulate(o0,0.5)
+.diff(o0,0.9)
+.scrollX(-0.001)
+.scale(0.99)
+.modulate(voronoi(8,1),0.008)
+.luma(0.3)
+.out()
+
+
+speed = .6
+
+
+

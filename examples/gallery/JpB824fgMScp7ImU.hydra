@@ -1,0 +1,8 @@
+//div gradient
+//marcelo moura @dead_marcelo 
+gradient(0.0001, 0).colorama(2.0000211,0)
+.scale(0.1).saturate(0).contrast(3).invert(1)
+.sub(gradient(0.1, 0).colorama(5.0000211,0)
+.scale(0.5).saturate(0).contrast(3).invert(1))
+.scrollX(1.4,0).scrollY(1.5,0).scale(1).colorama(1.4)
+  .out()

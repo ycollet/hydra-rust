@@ -1,0 +1,38 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//glsl injection + linear mode
+//ritchse
+
+setResolution(1080/1.5,1080/1.5)
+canvas = document.  getElementsByTagName('canvas')[0]
+canvas.style['imageRendering'] = 'auto'
+canvas.style['width'] = ''
+canvas.style['height'] = ''
+canvas.parentElement.style['text-align'] = 'right'
+
+osc(-25,.1,"sin(st.x*8.+(time*2.))*2.")
+	.modulateRotate(src(o0),Math.PI/2.5)
+	.blend(o0,-.5)
+	.scale("1.125+distance(st,vec2(0.5))")
+	.blend(o0,0.8)
+	.scale(1.005)
+	.rotate(-.01)
+	.out()
+src(o0)
+	.out(o1)
+render(o1)
+
+o0.constructor.prototype.setMode = function(mode='nearest'){
+    mode == 'nearest' ? mode :
+		(mode == 'linear' ? mode : 'nearest');
+    this.fbos = (Array(2)).fill().map(() => this.regl.framebuffer({
+		color: this.regl.texture({
+		mag: mode,
+		min: mode,
+		width: width,
+		height: height,
+		format: 'rgba'
+		}),
+		depthStencil: false
+  	}));
+}
+o0.setMode('linear')

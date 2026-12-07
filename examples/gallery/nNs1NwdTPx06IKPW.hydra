@@ -1,0 +1,8 @@
+noise(10,0.4)
+
+
+// shape(8,2,2)
+//   .rotate(1,2)
+//   .kaleid()
+//   .repeat(3,3)
+	.out();

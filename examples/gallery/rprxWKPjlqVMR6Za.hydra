@@ -1,0 +1,26 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+var arr = [4];
+
+shuffle = (a) => {
+	var x = a[Math.floor(Math.random()*a.length)];
+  	
+    return x;
+}
+s0.initCam();
+
+
+s1 = osc(({time})=>time*0.01).rotate().modulate(osc()).color(15)
+src(s1).out(o3)
+	
+var mask = shape([4]).scale(1,1,0.7);
+var h = mask.mult(s0)
+h.blend(s1,0.1).out();
+
+mask.invert().mult(s1).out(o1)
+src(o1).diff(o0).out(o2)
+render(o2)
+
+

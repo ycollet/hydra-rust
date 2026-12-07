@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Eye see you
+//by Lucas Jaramillo
+//instagram.com/picturebones
+ 
+voronoi(6,0.8,2).shift(.6)
+.modulatePixelate(voronoi([4,5].fast(0.01),0.2),30,2)
+.scale(()=>1+(Math.sin(time*2.5)*0.05))
+.diff(voronoi([2,3].fast(0.1)).shift(.8))
+.diff(osc(2,0.15,[6,0.2].fast(0.2)).rotate(70))
+.brightness(0.1).contrast(1.2).saturate(1.2).shift(.5).invert(1)
+
+	.out()
+speed = 0.8

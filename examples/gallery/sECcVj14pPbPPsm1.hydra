@@ -1,0 +1,1 @@
+noise(2). pixelate(10,5). brightness( ({time}) => Math.sin(time) ) .out(o0)

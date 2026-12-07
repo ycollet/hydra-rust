@@ -1,0 +1,1 @@
+osc(40,0).thresh().kaleid(3).rotate(.1, .5).kaleid(7).rotate(-.1, .5).scale(1,1,()=>window.innerWidth/window.innerHeight).out(o0)

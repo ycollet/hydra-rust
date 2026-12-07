@@ -1,0 +1,6 @@
+// Tag & Sweep
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+solid([0.8,0.7,0.7],[2.5,2.0,0.5])
+.out()

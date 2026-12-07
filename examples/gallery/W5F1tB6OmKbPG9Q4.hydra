@@ -1,0 +1,4 @@
+//edits by me twitter @literalmeaning1
+
+//@htud127
+osc(6,6,300).luma().scale(1/1000).add(gradient(1).colorama(3/200)).sub(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth()).thresh()).diff(src(o0).rotate(Math.PI/4)).invert().out()

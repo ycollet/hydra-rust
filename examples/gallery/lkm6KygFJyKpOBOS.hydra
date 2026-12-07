@@ -1,0 +1,22 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(9)
+	.mask(shape(999))
+	.kaleid(2)
+	.kaleid(3)
+	.modulate(voronoi(67.96))
+	.modulate(src(o0))
+	.colorama(0.1, 0.3, 0.4)
+	.scale(2)
+	.out(o0);
+voronoi(9)
+	.modulate(noise(9))
+	.diff(src(o0))
+	.colorama(0.8, 0.7, 1.083)
+	.modulate(src(o1))
+	.mask(shape(4))
+	.modulateScale(osc(9))
+	.diff(o1)
+	.modulateRotate(voronoi(3))
+	.mult(voronoi(9))
+	.out(o1);
+render(o1);

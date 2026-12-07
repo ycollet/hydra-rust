@@ -1,0 +1,36 @@
+//Lluvia
+//Em3C2
+
+
+solid(0.3)
+  .diff(
+    osc(40, 0.25, 0.25)
+      .modulate(voronoi(100, 1, 1))
+      .modulateRotate(shape(20, 0.1, 0.5))
+      .modulate(
+        osc(-11, -0.5, 1).rotate(Math.PI / 2)
+      )
+      .diff(osc().rotate(Math.PI / 2))
+      .mask(shape(6, 0.2, 0.02))
+      .scale(3.3)
+      .repeat()
+      .modulate(
+        src(o0).scrollX(0.17).scrollY(0.17),
+        10
+      )
+  )
+  .contrast(2)
+  .out(o0);
+
+src(o0)
+  .diff(src(o0).pixelate([10, 1].smooth()))
+  .mask(
+    shape(4, 0.7)
+      //.scale(1, 0.7, 2)
+      .modulate(o0, 1)
+      .scrollX(-0.05)
+      .scrollY(-0.05)
+  )
+  .out(o1);
+
+render(o1);

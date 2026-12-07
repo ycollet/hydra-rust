@@ -1,0 +1,12 @@
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-noise.js")
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Puertas
+// por Celeste Betancur
+// https://github.com/essteban
+osc(15.387, 1.908, 1)
+	.modulate(osc(21, 0.325, 4))
+	.modulateScale(osc(77.809))
+	.modulateKaleid(osc(6.471), 65.1, 18)
+	.out();

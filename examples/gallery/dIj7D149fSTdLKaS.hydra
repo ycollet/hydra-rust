@@ -1,0 +1,39 @@
+
+ 
+ // PACO ZUKERBERG
+
+/// add()
+// diff()
+// mask()
+//blend
+
+
+
+s0.initCam()
+
+a.show()
+
+
+paco=osc().modulate(noise())
+
+paco.out()
+
+hush()
+
+
+src(s0).colorama(()=>a.fft[0]).modulate(o0,0.5).out()
+
+
+
+
+hush()
+
+osc(4,0.5,4).colorama(2).out()
+
+noise(2,5).modulate(osc(4),2).out()
+
+noise(2,2).modulate(o0,0.5).modulate(noise(3),0.3).out()
+
+shape([3,8,5,1,10].fast(20),0.2,0.6).out()
+
+hush()

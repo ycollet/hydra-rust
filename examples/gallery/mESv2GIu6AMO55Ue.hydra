@@ -1,0 +1,11 @@
+//code ivan damian
+
+osc([20,35,4,9].fast(20),0.5,20).out(o0)
+
+noise(2,0.03).colorama(7,3,6).out(o1)
+
+voronoi(4,2,1).colorama(-3,4,7).out(o2)
+
+shape(12,0.3,0.4).colorama(3,2,5).rotate(45,0.5).out(o3)
+
+render()

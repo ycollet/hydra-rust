@@ -1,0 +1,4 @@
+
+s0.initCam()
+voronoi(5).modulate(osc(50,0.1))
+  .colorama(4).hue(()=>Math.sin(time/10)*2).modulateScale(noise().scale(1.5),0.9).modulate(src(s0).diff(src(o0).scale(1.9))).out(o0)

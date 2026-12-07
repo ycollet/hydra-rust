@@ -1,0 +1,25 @@
+
+a.show()
+a.setBins(3)
+
+solid(1,1,1).out()
+
+a.fft[0]
+
+osc(1, 0, () => (a.fft[0]*2)).out()
+
+a.setBins(3)
+
+a.setCutoff(0)
+a.setSmooth(0.9)
+
+
+
+solid(
+  () => (a.fft[0]), //red 
+  () => (a.fft[1]), //green
+  () => (a.fft[2])  //blue
+).diff(osc( [1,10,50,100,250,500].fast(2) )).kaleid(4).out(o1)
+
+render(o1)
+

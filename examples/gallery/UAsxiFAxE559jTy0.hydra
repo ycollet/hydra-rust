@@ -1,0 +1,12 @@
+osc(10,.2).
+diff(
+    shape(4,({time})=>.5*Math.abs(Math.sin(.11*time)),.2)
+).
+
+diff(
+  shape(4,({time})=>.25*Math.abs(Math.sin(.37*time)),.3)
+).
+
+out(o0)
+
+speed=2

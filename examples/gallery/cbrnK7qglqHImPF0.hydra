@@ -1,0 +1,71 @@
+(async() => {
+    // formas naufragas
+// by 
+// instagram.com/patopagliari
+// based on:
+// 	corrupted screensaver
+// 	by Ritchse
+// 	instagram.com/ritchse
+
+//voronoi(300, 0.35).modulateScale(osc(5).rotate(Math.tan(time)), .5).thresh(.7).modulateRotate(osc(7), .4).thresh(.7).blend(src(o0).scale(1.8)).modulateScale(osc(2).modulateRotate(o0, .74), 4.9)
+
+voronoi(300, 0.35).modulateScale(osc(5).rotate(Math.tan(time)), .5).thresh(.7).modulateRotate(osc(7), .4).thresh(.7).diff(src(o0).scale(1.8)).modulateScale(osc(2).modulateRotate(o0, .74))
+  .diff(src(o0).rotate([-0.022, .01, -.002, 0]).scrollY(0, [-1 / 1900, 0].fast(0.7)))
+  .brightness([-.28, -.37].smooth().fast(.35)).mult(noise(Math.cos(time)).modulatePixelate(noise(Math.sin(time*2+1)).pixelate(80,400),0.1,0.1)
+  , 1.7).out();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+})().catch(err=>log(err.message,"log-error"))

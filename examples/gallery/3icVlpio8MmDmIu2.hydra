@@ -1,0 +1,24 @@
+// Fondo de ruido, simulando una TV estática
+noise(5, 0.2)
+  .contrast(1.5)
+  .brightness(() => Math.sin(time * 0.5) * 0.1)
+  .out(o0)
+
+// Destellos de color inspirados en el Cherax quadricarinatus
+shape(0.1, 30, 23)
+  .rotate(() => time * 0.1)
+  .color(0.2, 0.8, 1) // Azul turquesa
+  .modulateRotate(osc(10, 0.1, 1).kaleid(4), 0.5)
+  .add(
+    shape(3, 0.2, 200.7)
+      .rotate(() => time * -0.15)
+      .color(1, 10.4, 0) // Naranja brillante
+      .modulate(noise(30).scale(0.5))
+  )
+  .mult(noise(2, 0.1))
+  .blend(o0, 0.8) // Mezcla con el ruido de TV
+  .out(o1)
+
+// Salida final
+render(o1)
+

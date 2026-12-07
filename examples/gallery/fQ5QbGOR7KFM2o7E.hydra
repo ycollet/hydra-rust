@@ -1,0 +1,69 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+a.setSmooth(0.9) // i made a bit higher for less shakily visual :)
+a.setBins(4)
+a.setScale(7) // great that you work with all sound settings! well done!
+a.setCutoff(4)  // using it still is good! :)
+
+a.show()
+a.hide()
+
+
+ shape(99,.3,.2).color(1,0.3,1)
+.color([1,2,1.3,0.4])
+//.posterize( [3, 5, 15, 30] , 0.9 ) // nice change of colors! great that you use array :) next time try it out on other values and commands to see what it can bring you! :)
+
+//.posterize( [3, 5, 15, 30] .smooth().fast(3), 0.9 ) // with .smooth() and .fast() after you array you can make the change smooth if you like and control the speed of the chahnge :)
+
+.modulate(osc(9,0.2,0),()=>a.fft[3]*0.3) // if you would like to make the shapes in o0 move less shakily - you can control it by making value of a.setSmooth() higher to around 0.8-0.9 :)
+.rotate(10,0.9)
+  .modulateScrollY(osc(9),0.9,0).repeatX(2.0, 0.0) // beautiful pattern you made :)
+	.out(o0)
+
+
+//this buffer o1 is also very beautiful on its own! :))
+
+shape(99,.55,.2).color(2.9,0.7) // beauuuutiful salmon color!  (when you deactivate all the other lines in the buffer o1:))
+.add(shape(99,0.7).scale(0.3))
+.colorama([0.005,1.0,0.07,0.004,0.005],()=>a.fft[1]*1) // love colorama! and with the array even cooler!:)
+
+// tip:
+//.colorama([1.0,0.07,0.4].smooth(),()=>a.fft[1]*1) // with .smooth() after array it's also interesting to watch! try out :) i changed the values a bit, otherwise there was a stop in changing of colors because values were too close to each other. be careful - can be too flickery
+
+.modulate(osc(10,0.1,0))
+.modulateScrollY(osc(10),0.5,0)
+.repeatY(1.0)
+.modulate(noise(1.3),()=>a.fft[0]*0.4)
+
+	.out(o1)
+
+
+
+solid(1,1,1)
+	.diff(o1)
+	.diff(o0)
+	.modulate(o1)
+
+// Tips and updates:
+.invert() // inverting the colors gives you nice black background which can better blend into the black space of the party place - read my detailed comment below :) as you were interested in white bg of course you can switch it off!
+
+.contrast() // as sometimes the visual becomes a bit grayish on some options of colorama - to keep it rich in color it's nice to add a bit more contrast :)
+
+
+// .modulateScale(noise(.2,-0.5).kaleid(2).scale(.2),1,0) // play with this one with different values and textures!
+// check here to find what values the command has: https://hydra.ojack.xyz/api/#functions/modulateScale/0
+
+ // .modulateScrollX(osc(10),[0.5,-0.5],0.1) // a variation how you can develop the geometry of the visual further :) you can try it with modulateScale on and off - try for both differnet textures (not only osc and noise) to find your variations!
+
+
+// try out these commands - recently loved them very much to create trails / feedback 
+.modulateScale(o2,0.3) // nice modulation to have grains
+//.modulateScale(o2,1,)
+.blend(o2,0.9) // lovely ghost - try out different values - they change the feeling quite much
+
+.out(o2)
+
+
+render(o2)
+
+a.show()
+

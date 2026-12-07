@@ -1,0 +1,22 @@
+shape(999, .1, .1)
+	.scroll(
+		() => -mouse.x / width,
+		() => -mouse.y / height)
+	.repeat(18, 9)
+	.modulate(noise(100))
+.hue(()=>time)
+
+	.sub(shape(2, .2)
+         
+		.diff(shape(2, .15))
+		.modulate(osc(4, 1))
+		.repeat(1)
+		.modulate(voronoi(4, .4, 3))
+		.scale(.09)
+         
+		.sub(osc(1, .5, 1))
+
+		.mult(noise(.6, .2))
+
+		.saturate(2))
+	.out()

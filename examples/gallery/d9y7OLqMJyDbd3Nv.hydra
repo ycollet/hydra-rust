@@ -1,0 +1,15 @@
+// impresiones de impresionismo
+// by chigüire
+// https://instagram.com/chigui.re
+
+osc([7, 12, 2, 60].fast(11),1,2)
+  .modulate(osc(10).rotate([1,3,2,7,4,6,4].fast(5)),1)
+  .rotate(()=>(Math.random()))
+  .posterize(8)
+  .modulate(noise()).posterize(7)
+  .modulate(noise().colorama(()=>(-Math.random())).pixelate(64,64))
+  .blend(o0, 0.3)
+  .modulate(o0,[0.3,0.8,0.1,0.6].fast(3))
+  .blend(o0, 0.8)
+  .contrast(1.1)
+  .out()

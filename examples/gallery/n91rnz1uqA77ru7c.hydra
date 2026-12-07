@@ -1,0 +1,22 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//based on my UMBO
+//by chromaseer
+//instagram.com/chromaseer
+ 
+osc(() => 19*4, 0.04, 1.88)
+.modulateRepeat(noise( 30 ,  100), 0.30)
+.modulateRepeat(osc(8, -0.09, -2.22), 0.48)
+.layer(osc(8, -0.02, 1.05)
+.saturate(7)
+.modulateRepeat(shape(12,  1 , 0.24), -0.37)
+.modulateRepeat(shape(5,  1, 0.28), 0.37)
+.modulatePixelate(shape(8, 0.26,  1), 69, 17)
+    .mask(
+      gradient(0.09)
+.diff(shape(7, 0.25,  1 )
+.hue(0.1))
+.pixelate(17, 100)
+    )
+  )
+
+.out(o0)

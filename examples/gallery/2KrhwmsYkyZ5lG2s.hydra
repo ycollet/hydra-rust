@@ -1,0 +1,8 @@
+(async() => {
+    s0.initScreen()
+
+
+
+src(s0).out(o0)
+
+})().catch(err=>log(err.message,"log-error"))

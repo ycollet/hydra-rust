@@ -1,0 +1,4 @@
+s0.initImage('https://images.agoramedia.com/wte3.0/gcms/17-Things-You-Dont-Know-About-the-Science-of-Boobs-article.jpg?width=600')
+src(s0).repeat(2).scrollY(0,-0.3).scrollX(0,0.3).invert(1).mult(shape(99,0.5,0.2)).mult(osc(200).color(0.9,0.5,0.0)).out()
+
+

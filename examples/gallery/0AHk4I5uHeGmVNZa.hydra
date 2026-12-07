@@ -1,0 +1,33 @@
+// Blackhole by emocromo
+// IG @_emocromo
+//licensed under Creative Commons Attribution - NonCommercial (CC BY-NC)
+
+
+//note: when runned after other codes it takes colors from previus visuals
+
+a.setSmooth(0.8)
+
+
+shape(99,0.6)
+.repeatX(3,({time}) => Math.sin(time))//zoom effect
+.modulateScrollX(osc(2),0.01)
+.diff(src(o0).scale(1.01))
+//.diff(src(o0).scale(1.01).posterize(8,1))
+.out(o0)
+render(o0)
+
+s0.initVideo("https://media.giphy.com/media/dXXujUmfpS3XG/giphy.mp4") //shifting blob
+src(s0)
+.scale(1.5)
+.scrollX(2,0.3)
+//.repeat([3,6,10],[4,8,12]) //alternate with repetitions to move things up
+//.repeat(2,4)
+.modulate(osc(10,0),0.4)//play with modulate amount and oscillator
+.out(o1)
+render(o1)
+
+src(o0).modulate(o1,()=>(a.fft[0]*2))
+.contrast(2)
+.add(noise(1000,0))
+.out(o2)
+render(o2)

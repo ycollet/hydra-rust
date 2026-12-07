@@ -1,0 +1,34 @@
+// Weird pink & black horizontal pattern:
+osc(32, .01, 1)
+//.thresh([.2, .7].fast(.25), 0)
+.color(.9, .4, .4)
+
+// Add different colors:
+//.add(
+//    osc(28, .05, 0)
+//	.thresh([.3, .7].fast(.35), 0)
+////	.color(.5, 0, .6)
+//)
+
+// Add different colors:
+.sub(
+    osc(18, .1, 0)//.thresh([.3, .7].fast(.25), 0)
+)
+
+// Change scale with a sin, rotate right, kaleidoscope it with 5 sides.
+// Don't really know why, but it makes a star-like pattern:
+//.scale(({time}) => Math.sin(time))
+//.rotate(0, 2)
+.kaleid(5)
+
+// Add white & black brightness points based on a noise function:
+.blend(noise(1, 1))
+
+// Add some brightness idk:
+.brightness(.25)
+
+// Rotate right:
+.rotate(0, 1)
+
+// :)
+.out()

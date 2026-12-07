@@ -1,0 +1,26 @@
+w = (i,amp) => () => {
+  t = -time*2
+  fm = Math.sin((i+t)/Math.PI/4)
+  return Math.sin(((i+t)/Math.PI/2)*fm)*amp;
+}
+y = function(q){
+  x = solid(0,0,0,0); step = 1/q; amp = 25
+  for(i=0;i<q;i++){
+    x = x.layer(
+      shape(4,.006).scale(1,w(i,amp))
+      	.scrollY(.5-(step*i))
+      	.luma()
+    );
+  }
+  return x;
+}
+solid().layer(
+  src(o0)
+  	.modulatePixelate(o0,256,4)
+  	.color(-.7,.5,.75,.9)
+	.layer(y(70))
+  	.scale(1,1.07)
+).out()
+//THE OSCILLATOR
+//BY RITCHSE
+//instagram.com/ritchse

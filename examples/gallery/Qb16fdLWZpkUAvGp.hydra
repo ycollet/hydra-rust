@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+src(o1).modulate(
+  osc(6,0,1.5).brightness(-.5).modulate(osc(60,.03).sub(gradient()),1)
+  .layer(
+    osc(6,0,-1.5).brightness(-.5).modulate(
+      osc(60,.03).rotate(Math.PI/2).sub(gradient())
+      ,1).mask(shape(2,.5,0).repeat(12,6,0,.5))
+  ),.003
+).layer(
+osc(3,0,1.5).saturate(2)
+  .pixelate(8).modulate(solid(1),()=>time*.1)
+  .modulate(solid(1),-.4)
+  .mask(shape(4,.3,0))).out(o1)
+
+solid().layer(o1).out()

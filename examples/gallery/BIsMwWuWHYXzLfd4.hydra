@@ -1,0 +1,10 @@
+//Dusty Green Zoom (pixel jam) 
+voronoi(25,10,5).modulate(osc(100,0.1,1),2).modulateRotate(osc(500,1,2)).modulatePixelate(osc(Math.sin(time) /30, 0.5,2)).scale(() => Math.sin(time) /40).invert().mult(o1).out(o0)
+
+osc(Math.cos(time)*10,3,3).blend(o0).scale(() => Math.sin(time) / 300).modulate(noise(Math.cos(time)*30,0.5)).diff(solid(Math.tan(time)*1,0.5,Math.sin(time)*0.3)).diff(o0).blend(o2).modulate(noise(0.2,0.5,0.5)).out(o1)
+
+voronoi(25,10,5).modulate(osc(100,0.1,1),2).modulateRotate(osc(500,1,2)).modulatePixelate(o1).invert().mult(o1).out(o2)
+
+render()
+
+

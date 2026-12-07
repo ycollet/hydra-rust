@@ -1,0 +1,8 @@
+(async() => {
+    osc(21.672, 0.606, 1.91).out(o0)
+noise(2.07, 0.982).out(o1)
+osc(95.432, 0.271, 0.989).modulate(noise(3.448, 0.684)).out(o2)
+render()
+shape(9.231)
+
+})().catch(err=>log(err.message,"log-error"))

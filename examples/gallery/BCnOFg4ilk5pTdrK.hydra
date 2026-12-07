@@ -1,0 +1,15 @@
+s0.initImage("https://i.ibb.co/nDfgB9h/descarga.jpg")
+s1.initImage("https://i.ibb.co/Pt3Nmrm/images.jpg")
+//Agrega nuevas imágenes
+//Add new images
+s2.initImage("")
+s3.initImage("")
+
+src(s0).out(o0)
+src(s1).out(o1)
+//Ejecuta las nuevas imágenes
+//Run the new images
+
+
+
+render()

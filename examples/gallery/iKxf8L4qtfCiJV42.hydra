@@ -1,0 +1,8 @@
+(async() => {
+    // con "kaleid()" podemos generar un efecto de caleidoscopio. Esto espeja la fuente la cantidad de veces que queramos.
+osc().kaleid(3).out(o0)
+osc().kaleid(2).out(o1)
+osc().kaleid(5).out(o2)
+osc().kaleid(99).out(o3) // al acercarnos a números altos, el efecto se vuelve circular.
+render()
+})().catch(err=>log(err.message,"log-error"))

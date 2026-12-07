@@ -1,0 +1,36 @@
+
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-color.js")
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//filet mignon
+// AFALFL
+// instagram/a_f_alfl 
+
+
+
+
+
+shape().scale(9.5,[4.25,4.5,4.75,4].fast(8.25),[3,2,1])
+// default
+
+
+
+
+  .kaleid(500)
+ .kaleid(120)
+
+  .scale( ()=>Math.sin(time/5)*0.005 )
+  
+ // default
+
+
+
+
+  .rotate(0.1,0.0008).out(o0)
+
+
+// default
+
+src(o0).modulate(noise(25),0.5).blend(shape(8),0.50).out(o0)
+
+

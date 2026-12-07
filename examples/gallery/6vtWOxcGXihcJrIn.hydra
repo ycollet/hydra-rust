@@ -1,0 +1,1 @@
+osc(35,0.07,2).color(2,1,10).rotate(10,0.1).pixelate(10,15).out()

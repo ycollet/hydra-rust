@@ -1,0 +1,55 @@
+//Will I Live to Tell?
+//Cam Mansanarez | @noir_mak
+
+//AUDIO SETTINGS
+a.setSmooth(.9)
+a.setCutoff(3)
+a.setScale(10)
+a.setBins(4) 
+//a.show()
+a.hide()
+
+//CONSTANTS
+const T = 12
+const W = 0.25
+const reset = () => (time % T) < W ? 1 : 0
+
+speed=0.25
+
+//Color Noise
+noise([2, 3, 10].smooth(0.7), 0.1, 7)
+  .rotate(0.2, -0.15).mask(shape(23))
+  .modulateScale(o0)
+  .modulateScale(o0,1,2)
+  .blend(o0, () => reset() ? 0 : 0.75)
+  .colorama(0.12)
+  .blend(o0)
+  .rotate(time%360*0.01,0.002)
+  .blend(o0)
+  .rotate(-0.1, () => a.fft[0] * 0.04)
+
+//Modulate Options
+  //.scale([2, 0.5, 1, 0.75, 1].smooth(0.6)) //tunnel effect
+  //.modulatePixelate(src(o0), 100, [24, 48].smooth(0.4)) //pixelation
+  .modulate(src(s0).scrollX(0, [0, 0.5].fast(2)), [0.1, 1].fast(2).smooth(0.4))
+  .saturate(0.6).contrast(1.1).colorama(0.001)
+  .out(o0)
+
+//3D Artifacts
+s0.initVideo("https://files.catbox.moe/bnfzbm.mp4") //rainbow light ball
+s1.initVideo("https://files.catbox.moe/osvrgs.mp4") //glass orb
+s2.initVideo("https://files.catbox.moe/y3ucoe.mp4") //cube chain
+s3.initVideo("https://files.catbox.moe/wnlvs1.mp4") //spiky artifact
+
+src(o0)
+  .modulate(src(s3).scale(1.1).rotate(Math.PI/2), [0, 1].fast(0.5).smooth(1)) //always on
+  //.blend(src(s3).saturate(0).rotate(Math.PI/2), [0, 1].smooth(1).fast(2)) //add solid blend overlay
+  .layer(src(s3).saturate(0).contrast(1.2).luma(0).rotate(Math.PI/2), [0, 0.8].smooth(1).fast(2)) //add chrome overlay
+  
+  .out(o2)
+
+render(o2)
+
+
+
+

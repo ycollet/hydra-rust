@@ -1,0 +1,13 @@
+//musenartistx
+
+osc(3,0.03,2)
+  .mult(shape(90))
+  .out(o1)
+
+src(o0)
+  .modulateHue(src(o0).scale(1.02),2)
+  .rotate(.005).colorama(0.1)
+  .layer(src(o1)
+  .kaleid(10)
+  .luma(0.2,1e-6))
+  .out()

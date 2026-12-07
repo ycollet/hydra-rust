@@ -1,0 +1,5 @@
+osc(100, 0.01245, 1)
+  .pixelate(68, 456)
+  .kaleid(() => Math.sin(time / 8) * 9 + 3)
+  .rotate(0, -0.25)
+  .out();

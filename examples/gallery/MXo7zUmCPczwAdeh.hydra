@@ -1,0 +1,11 @@
+//anggg
+
+osc(16,0.01,1)
+.hue(() => Math.sin(time))
+.color(1,2,9)
+.repeat(0.3, 0.3, 0.0, 0.0)
+.kaleid(30)
+.rotate(80)
+.shift(20, 0.1)
+.diff(gradient().color(4,0,0.1))
+  .out()

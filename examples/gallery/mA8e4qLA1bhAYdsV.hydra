@@ -1,0 +1,29 @@
+// 1. Setup Audio (Listen to the kicks)
+a.show()
+// 2. The Shape Logic (Generating the "A")
+osc(40, 0, 1)
+  .kaleid(3) // The 3-point symmetry of the logo
+  .mask(shape(4, 0.8, 0.01).scrollX(0.25)) // Cuts it into a slant
+  .modulate(noise(2, 0.1)) // Makes the edges "organic" and wavy
+  .diff(
+    shape(4, 0.4, 0.1)
+    .scale(1, 0.5)
+    .scrollX(0.15)
+    .scrollY(0.1) // This "carves" the inner hole of the logo
+  )
+  
+// 3. The Aphex Glitch Engine
+  .modulatePixelate(noise(3), () => 20 + a.fft[0] * 50) // Bitcrush effect
+  .add(
+    src(o0)
+    .scale(1.01) // Infinite "zoom" feedback
+    .modulate(osc(10, 0.1), 0.02) 
+    .contrast(1.2)
+  , 0.6)
+  
+// 4. Final Processing (Black & White CCTV look)
+  .color(1, 1, 1)
+  .contrast(2)
+  .invert(() => (a.fft[0] > 0.5 ? 1 : 0)) // Strobe on Bass
+  .out(o0)
+speed = 10

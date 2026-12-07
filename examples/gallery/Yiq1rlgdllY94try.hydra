@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//JPBilowus
+setResolution(2000,2000) 
+bpm = 120 
+speed = 1
+osc(5).pixelate(100,100).modulate(noise([5],.1)).out(o0)
+src(o0).blend(src(o0).modulate(src(o0),1).rotate([-5]).scale([.2]),.8).colorama(5).out(o1)
+render(o1)
+
+

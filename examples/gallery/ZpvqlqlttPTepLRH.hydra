@@ -1,0 +1,19 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// A1219
+// https://mastodon.com.br/@a1219
+
+speed = .1
+
+osc(10, .1, 6).layer(src(o0).scale(1.01)
+.mask(osc(4,.5)
+.diff(src(o0).brightness(.99)).diff(
+  noise(2, 1)
+)
+.rotate(1.57, .2)
+))
+.rotate(1.56, .199)
+.modulate(osc(9.999,-.099))
+.invert()
+.blend(src(o0))
+.scale(.99)
+.out()

@@ -1,0 +1,5 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.intImage("https://images.app.goo.g|/pDHeTkJKEFuKrjXF7")
+osc(6).modulate(src(s0),1).out(o0)

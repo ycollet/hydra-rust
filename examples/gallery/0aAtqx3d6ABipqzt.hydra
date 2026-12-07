@@ -1,0 +1,22 @@
+voronoi()
+	.mult(osc(10, 0.2, 0.8))
+	.modulate(voronoi()
+		.modulate(noise()))
+	.diff(src(o0)
+		.scale(-1)
+		.modulateRotate(src(o0)))
+	.modulatePixelate(src(o1), 100, 50)
+	.contrast(1.5)
+	.out(o0)
+
+src(o0)
+	.scrollX(0, 0.4)
+	.scrollY(0, -0.3)
+	.kaleid(4)
+	.out(o1)
+
+render(o0)
+
+src(o0).colorama(1.1).out(o2)
+
+render(o2)

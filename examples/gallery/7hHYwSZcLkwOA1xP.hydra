@@ -1,0 +1,1 @@
+osc(3,0,2).modulate(shape(999,0.1,0.3).add(gradient(),-1),1).modulate(new Array(30).fill().reduce((a,v,i)=>a.colorama(.1),gradient().pixelate(1,2048)).add(gradient(),-1).color(0,1),1).out(o0)

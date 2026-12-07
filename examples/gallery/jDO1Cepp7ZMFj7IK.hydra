@@ -1,0 +1,3 @@
+(async() => {
+    osc(100,0.01,2).modulateScale(osc(15,0)).modulate(noise(3,0.2)).diff(shape(99).repeat(4)).modulatePixelate(noise(1).diff(osc(10,0.1))).colorama().blend(o0,0.5).out(o0)
+})().catch(err=>log(err.message,"log-error"))

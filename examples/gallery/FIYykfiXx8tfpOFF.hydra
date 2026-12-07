@@ -1,0 +1,14 @@
+osc(20,()=>Math.log(time/27)/5+0.1,0.1)
+.color(()=>Math.cos(time/7)*2,()=>Math.sin(time/4)*2,()=>Math.sin(time/3)*2)
+.modulate(osc(21,0.015,1.2)
+          .modulateHue(osc(1,()=>Math.sin(time/3)*0.2+1,10).rotate(()=>Math.sin(time/10),()=>Math.sin(time/20)).scale(1.01),20),5)
+
+.modulateScrollX(noise(()=>Math.cos(time/40)*0.2+1,0.05,0.5)
+                 .modulateHue(osc(2,()=>Math.sin(time/2)*0.2+2,10).rotate(()=>Math.sin(time/15),()=>Math.cos(time/29)).scale(1.21),20),()=>Math.cos(time/2)*0.2 +0.81)
+
+.blend(o0,0.35).blend(o0,0.35).blend(o0,0.35)
+.modulate(o0,()=> 0.0015 + Math.sin(time)*0.0042)
+
+.out(o0)
+
+speed = 0.25

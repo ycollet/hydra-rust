@@ -1,0 +1,7 @@
+
+ osc(50, 0, 0.2).kaleid(()=> Math.sin(time/6)*10).scale(0.7).modulateRotate( osc(5, 0.2, 200), multiple = 1, offset ).luma(0.5, 1).saturate(()=>Math.sin(time)*10).modulateKaleid(osc(2, 0.5, 20), multiple = 5, offset = 1 ).out(o0)
+
+//(()=> Math.sin(time/3)*60)
+//()=> Math.sin(time/15)*8)
+//.modulateKaleid(osc(2, 0.5, 20), multiple = 5, offset = 1 )
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

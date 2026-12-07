@@ -1,0 +1,9 @@
+(async() => {
+    osc(05, 01, 2006).out(o0)
+nose(0.472)
+.out(o1)
+osc(200)
+kaleid(21) 
+render()
+
+})().catch(err=>log(err.message,"log-error"))

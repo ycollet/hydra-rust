@@ -1,0 +1,5 @@
+// default
+s0.initImage(NaN);
+osc(0.84)
+	.modulate(src(s0), 1.02)
+	.out(o0);

@@ -1,0 +1,15 @@
+//lorrana
+
+noise(3,0.1,7)
+.rotate(3,-2,5).mask(shape(20))
+.colorama(1,0.75)
+.modulateScale(o0)
+.modulateScale(o0,1,)
+
+noise(2,0.3,5)
+.rotate(1,-1,8).mask(shape(15))
+.colorama(4,0.45)
+.modulateScale(o0)
+
+
+.out(o0)

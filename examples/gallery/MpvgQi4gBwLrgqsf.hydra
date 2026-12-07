@@ -1,0 +1,41 @@
+ 
+//@ferdoropeza
+
+p5 = new P5();
+p5.hide();
+
+var adj1 = ["spirally", "discontinuous","positive","negative","undefined","infinite","large","octahedral"];
+var n1 = ["variable", "expression","coefficient","constant","value","exponent", "slope", "line","polynomial","plot","function", "term","table", "area","volume"];
+var v1 = ["plots","solves","evaluates","simplifies","cancels","generates","iterates","triangulates","finds"];
+var adj2 = ["periodic","tidal","scattered","shaded", "full","parallel","reflecting","translated","polar","round","smooth","small"]
+var n2 = ["crescent","void", "star", "circle","solution","cardiod","curve","spiral","fractal"]
+
+
+s0.init({ src: p5.canvas });
+
+p5.draw=()=> {
+p5.background(0,0,0,5);
+p5.loadFont('https://github.com/dharmatype/Bebas-Neue/blob/master/fonts/BebasNeue(2018)ByDhamraType/otf/BebasNeue-Regular.otf?raw=true')
+p5.textFont("Bebas Neue");
+p5.textSize(p5.random(1, 100))
+p5.fill(p5.random(0, 250),p5.random(0, 255),p5.random(0, 250),p5.random(1, 255))
+  var rnd_adjective = p5.random(adj1);
+  var rnd_noun = p5.random(n1);
+  var rnd_verb = p5.random(v1);
+  var rnd_adj2 = p5.random(adj2);
+  var rnd_noun2 = p5.random(n2);
+  p5.text("the",p5.random(width), p5.random(height));
+  p5.text(rnd_adjective,p5.random(width), p5.random(height));
+  p5.text(rnd_noun,p5.random(width), p5.random(height));
+  p5.text(rnd_verb,p5.random(width), p5.random(height));
+  p5.text('the',p5.random(width), p5.random(height))
+  p5.text(rnd_adj2,p5.random(width), p5.random(height));
+  p5.text(rnd_noun2,p5.random(width), p5.random(height));
+}
+
+
+
+src(o0).layer(src(s0))
+  .modulate(osc(2), 0.002)
+  .hue(0.004)
+  .out()

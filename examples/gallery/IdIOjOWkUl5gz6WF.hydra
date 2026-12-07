@@ -1,0 +1,5 @@
+s1.initCam();
+src(s1)
+	.color(-4.406, 1.389)
+	.kaleid(3.3333444)
+	.out();

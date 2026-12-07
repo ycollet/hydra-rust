@@ -1,0 +1,22 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// Исправленный мрачный аналоговый визуал
+noise(3, 0.1)
+  .color(-1, 0.1, -0.5) // Холодные, мертвенные оттенки
+  .contrast(2)
+  .layer(
+    osc(10, 0.05, 1)
+      .mask(shape(4, 0.3, 0.1).scrollX(0, 0.1))
+      .luma(0.2)
+      .color(0.2, 0, 0.1) // Кроваво-багровые проблески
+  )
+  .modulateScale(
+    osc(2, 0.02)
+      .kaleid(5)
+      .scale(0.5)
+  )
+  .modulate(noise(2, 0.05), 0.05) // Лёгкое дрожание
+  .blend(o0, 0.9) // Эффект вязкого шлейфа
+  .scale(() => 1 + Math.sin(time * 0.5) * 0.03) // Медленное «дыхание»
+  .out(o0)

@@ -1,0 +1,25 @@
+//by Ritchse
+
+setFunction({
+    name: "darken",
+    type: "combine",
+    inputs: [],
+    glsl: `   vec3 _c0a = _c0.rgb * _c0.a;
+   vec3 _c1a = _c1.rgb * _c1.a;
+   return vec4(min(_c0a,_c1a), _c0.a);`
+  });
+
+setFunction({
+    name: "screen",
+    type: "combine",
+    inputs: [],
+    glsl: `   vec3 _c0a = _c0.rgb * _c0.a;
+   vec3 _c1a = _c1.rgb * _c1.a;
+   return vec4(_c0a + _c1a - _c0a * _c1a, _c0.a);`
+});
+
+osc(8,0,1.7).modulateRotate(noise(4)).hue(.9).color(1.1,.9,1.5)
+	.darken(osc(30,.07).kaleid().modulate(o0,.12))
+	.brightness(.01)
+  	.screen(src(o0).brightness(-.35).scale(1.5).repeat())
+	.out()

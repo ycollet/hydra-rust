@@ -1,0 +1,39 @@
+pb.setName('traveling wave - ajja')
+solid(0, 0, 0)
+	.layer(osc(5, -.1, .95)
+		.luma()
+		.rotate(1, .00333)
+          )
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.blend(o0)
+	.rotate(-0.00001, -.000001)
+	.rotate(.000333, .00001)
+	.modulateScale(o0,.00333)
+	.out(o0)
+
+src(o0)
+	.saturate(1.866)
+	.contrast(1.00833)
+	.brightness(.00999)
+	.color(.9669,.001,.959)
+	.blend(noise(10000,1),.0333)
+	.colorama(-.0001)
+	.blend(o1).blend(o1).blend(o1).blend(o1)
+	.modulateHue(o0,25)
+	.modulateScrollX(o1,.000001,.00001)
+	.hue(-.01,.001,.001)
+	.shift(.01,-.01,.01)
+.out(o1)
+
+render(o1)
+
+// 
+setResolution(1280,720)
+
+speed=-1
+
+//   screencap()
+
+

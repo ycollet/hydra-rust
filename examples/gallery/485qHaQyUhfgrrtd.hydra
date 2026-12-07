@@ -1,0 +1,11 @@
+//ferdoropeza
+
+solid()
+.diff(noise(3,0.05).color(1,1,0).contrast(0.5).saturate(10).modulate(osc(15)))
+.diff(noise(5,0.05).color(0.5,0.9,0.5).contrast(0.9).saturate(4).modulate(osc(-15).rotate()))
+.diff(noise(1,0.05).color(1,0.8,1).contrast(0.7).saturate(5).modulate(osc(5).scrollY(0.001,0.1).rotate()))
+.hue(0)
+.saturate(20)
+.luma(0.3)
+.modulateScale(gradient().g(3,-1).modulate(osc(5)))
+.out()

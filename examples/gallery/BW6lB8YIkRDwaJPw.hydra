@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+gradient([4,9,9])
+ .modulateHue(src(o0).scale(1.01),6)
+  .layer(osc(4,0.3,5).mask(shape(4,0.7,0.2)))
+  .color([1,0,0,1,0],[0,1,0,1,0],[1,1,1,9])
+  .colorama([1.005,0.3,0.66,1.0].fast(3))
+  .out(o0)

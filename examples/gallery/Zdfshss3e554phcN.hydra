@@ -1,0 +1,26 @@
+// Main shader (o0)
+osc(100, 0.01, 0.2)
+  .modulate(noise(2, 0.01), 0.2)
+  .contrast(4)
+  .color(0.24, 0.04, 0.27) // deep purple
+.modulate(o0)
+  .mult(
+    noise(512, 0.2) //glitter
+      .scrollX(0.5, () => Math.sin(time*0.05)*0.00005 )
+      .modulateScale(voronoi(5, 0.01))
+      .luma(() => 0 + 0.2 * Math.sin(time * 10))
+      .mult(noise(50, 1).scrollY(0.01))
+      .contrast(20),
+    0.4
+  )
+  .mult(
+  noise(5, 0.1) //Shimmer
+  .mult(noise(1, 0.2))
+  .modulate(noise(4, 0.5))
+  .color(1, 1, 1)
+  .contrast(1)
+  ,0.75)
+  .out(o0)
+
+render(o0)
+

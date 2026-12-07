@@ -1,0 +1,12 @@
+
+
+
+fft = Array(10)
+
+gradient(3)
+  .mask(noise(200, 5).posterize(50, 0.5))
+  .rotate(()=>time%480).modulateScale(osc(20, 10, 0), 100, 0)
+  .saturate(()=>a.fft[10])
+  .brightness(0.6)
+  .kaleid(20)
+  .out(o0)

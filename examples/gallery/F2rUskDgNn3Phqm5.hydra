@@ -1,0 +1,13 @@
+voronoi()
+  .posterize()
+  .color(1, 0, 0)
+  .diff(voronoi().scroll(0.5).posterize().color(0, 1, 0))
+  .diff(voronoi().scroll(0.25).posterize().color(0, 0, 1))
+  .brightness(0.3)
+  .colorama(-0.05)
+  .modulate(src(o0),0.5)
+  .modulateScale(src(o0),0.9)
+  .blend(src(o0),0.85)
+  .scrollX(0.001)
+  .scale([1.5,1].smooth(1).fast(0.25))
+  .out();

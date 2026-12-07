@@ -1,0 +1,2 @@
+noise(1,0.2).thresh(.1,.07).mult(gradient(()=>Math.abs(Math.sin(time/1000)*.5))).diff(src(o0).colorama(.00005).rotate(.005).modulate(voronoi(2,.2))).mask(shape(100,0.6,0.2))
+  .out(o0)

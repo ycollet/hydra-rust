@@ -1,0 +1,136 @@
+/*
+//Audioreactive forms, sketch 1
+//
+//@theargus7
+*/
+
+p5 = new P5({mode: 'WEBGL'})
+p5.hide()
+angle=0
+angle2=250
+s0.init({src: p5.canvas})
+
+src(s0)
+ .scale(()=>a.fft[1]*5)
+ .modulate(gradient(2,7))
+  .add(osc(1,0.7,1.5)).saturate(3)
+  .kaleid().colorama()
+//.kaleid([3,5,8,11]).colorama()
+  //.modulateRotate(gradient(1,5)
+    //.colorama())
+  .blend(o0,0.5)
+  .out()
+shape(3,0.3,1)
+  .invert(({time})=>Math.sin(time)*.3)
+  .modulateScale(osc(40,0,1))
+  .kaleid().layer(o0).out(o1)
+src(o0).diff(o1,0.7).add(o2,0.3)
+  .saturate(2).out(o2)
+render(o2)
+
+p5.draw = () => {
+  p5.background(0)
+  p5.lights()
+  p5.normalMaterial()
+  angle++
+  p5.push()
+  p5.rotateX((angle++)*0.3)
+  p5.rotateY(-(angle++)*0.3)
+  p5.translate(0,0,p5.sin(angle))
+ // p5.box(202)
+  p5.sphere(223)
+  p5.pop()
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

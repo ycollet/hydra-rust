@@ -1,0 +1,4 @@
+s0.initImage("https://i.ibb.co/znzJqCh/860454-10151532291094804-1937992914-o.jpg")
+s1.initImage("https://i.ibb.co/xCrbgxS/615372-10151316965049804-1206153375-o.jpg")
+src(s0).modulate(voronoi(450).rotate(1,0.1)).add(src(s1).modulate(osc(2)),0.25).modulateRotate(s1,0.05)
+  .blend(o0,.9).out()

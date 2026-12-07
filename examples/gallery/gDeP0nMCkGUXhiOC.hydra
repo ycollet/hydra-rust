@@ -1,0 +1,15 @@
+// title Wallpaper but also OLED Burn-in remover
+// by (AN)²iBL
+// licensed with The Unlicense https://unlicense.org/
+const visualSpeed = 0.004, flowSpeed = 0.018, pixelSpeed = 0.025;
+const s = Math.sin;
+noise(1.7, 0.1)
+  .modulate(noise(0.55, 0.08).rotate(() => time * flowSpeed *  1.0), 1.0)
+  .modulate(noise(0.30, 0.06).rotate(() => time * flowSpeed * -0.7), 0.6 )
+  .modulate(noise(3.00, 0.10).rotate(() => time * pixelSpeed * 1.0), 0.18)
+  .colorama(() => time * visualSpeed)
+  .contrast(1)
+  .saturate(  ()=>2.1+s(time*0.13)*0.30+s(time*0.047)*0.200)
+  .brightness(()=>0.3+s(time*0.11)*0.05+s(time*0.031)*0.035)
+  .out(o0);
+render(o0);

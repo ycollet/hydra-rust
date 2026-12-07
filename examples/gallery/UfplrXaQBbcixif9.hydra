@@ -1,0 +1,22 @@
+src(o0)
+	.modulateHue(src(o0)
+		.scale(1.2), 2)
+	.hue(1.004)
+	.layer(osc(1, 0.479, 0)
+		.colorama(2.976)
+		.invert(6.681)
+		.modulate(voronoi(13.078))
+		.mask(shape(2.103)
+			.scale(0.3)
+			.modulateScale(noise(15.041)
+				.modulateKaleid(voronoi(3.42))
+				.saturate(0.516))))
+	.pixelate(1)
+	.modulate(noise(1.509))
+	.invert(0.2)
+	.pixelate(1).saturate(2)
+	.modulate(noise(2))
+	.out();
+
+speed = 1
+

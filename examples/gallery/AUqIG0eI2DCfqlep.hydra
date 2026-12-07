@@ -1,0 +1,8 @@
+s0.initImage(NaN);
+src(s0)
+.out()
+osc(20, 0.824 * 0.5, 2.666)
+	.add(src(s0))
+	.brightness(-1).add(noise(5,6))
+
+	.out();

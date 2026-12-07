@@ -1,0 +1,14 @@
+
+ 
+p5 = new P5()
+p5.clear()
+p5.draw = () => {
+ if (p5.mouseIsPressed) {
+   p5.fill(0);
+  } else {
+	p5.fill(255);
+ }
+ p5.ellipse(p5.mouseX, p5.mouseY, 80, 80)
+}
+s0.init({src: p5.canvas})
+src(s0).colorama(Math.random).kaleid(5).out()

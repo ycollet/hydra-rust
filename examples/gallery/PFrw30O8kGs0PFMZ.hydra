@@ -1,0 +1,100 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await import("https://threejs.org/build/three.js")
+// Set up Three.js scene, camera, and renderer
+var scene = new THREE.Scene();
+var camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 10000);
+var renderer = new THREE.WebGLRenderer();
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+// Create a group to hold all of the space objects
+var spaceObjects = new THREE.Group();
+
+// Create the first 50000 stars
+createStars(50000);
+
+// Create some asteroids
+createAsteroids(200);
+
+// Create some satellites
+createSatellites(50);
+
+// Add the space objects group to the scene
+scene.add(spaceObjects);
+
+// Position the camera so we can see the stars
+camera.position.z = 1000;
+
+// Animate the camera to fly through the space objects
+function animate() {
+  requestAnimationFrame(animate);
+
+  // Move the camera forward
+  camera.position.z -= 5;
+
+  // Create new stars as the camera moves forward
+  if (camera.position.z < spaceObjects.children[spaceObjects.children.length - 1].position.z - 100) {
+    createStars(1000);
+  }
+
+  renderer.render(scene, camera);
+}
+animate();
+
+// Create stars at random positions within a cube
+function createStars(numStars) {
+  for (var i = 0; i < numStars; i++) {
+    var x = Math.random() * 10000 - 5000;
+    var y = Math.random() * 10000 - 5000;
+    var z = spaceObjects.children.length * -100 - Math.random() * 100;
+
+    var size = Math.random() * 70 + 1;
+
+    var geometry = new THREE.SphereGeometry(size, 32, 32);
+    var material = new THREE.MeshBasicMaterial({ color: Math.random() * 0xffffff });
+    var star = new THREE.Mesh(geometry, material);
+    star.position.set(x, y, z);
+
+    spaceObjects.add(star);
+  }
+}
+
+// Create asteroids at random positions within a cube
+function createAsteroids(numAsteroids) {
+  var asteroidTexture = new THREE.TextureLoader().load('https://threejs.org/examples/textures/land_ocean_ice_cloud_2048.jpg');
+  var asteroidMaterial = new THREE.MeshBasicMaterial({ map: asteroidTexture });
+  var asteroidGeometry = new THREE.SphereGeometry(20, 32, 32);
+
+  for (var i = 0; i < numAsteroids; i++) {
+    var x = Math.random() * 10000 - 5000;
+    var y = Math.random() * 10000 - 5000;
+    var z = spaceObjects.children.length * -100 - Math.random() * 100;
+
+    var size = Math.random() * 40 + 10;
+
+    var asteroid = new THREE.Mesh(asteroidGeometry, asteroidMaterial);
+    asteroid.position.set(x, y, z);
+    asteroid.scale.set(size, size, size);
+
+    spaceObjects.add(asteroid);
+  }
+}
+
+// Create satellites at random positions within a cube
+function createSatellites(numSatellites) {
+  var satelliteTexture = new THREE.TextureLoader().load('https://threejs.org/examples/textures/uv_grid_opengl.jpg');
+  var satelliteMaterial = new THREE.MeshBasicMaterial({ map: satelliteTexture });
+  var satelliteGeometry = new THREE.BoxGeometry(40, 10, 10);
+
+  for (var i = 0; i < numSatellites; i++) {
+    var x = Math.random
+
+    }
+}
+
+s0.init({ src: renderer.domElement })
+
+src(s0)
+
+  .out()
+

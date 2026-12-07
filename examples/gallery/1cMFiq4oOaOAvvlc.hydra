@@ -1,0 +1,7 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(1000)
+.colorama(10)
+.blend(gradient(12))
+.out()

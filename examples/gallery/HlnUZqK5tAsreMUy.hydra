@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//by Ritchse
+//instagram.com/ritchse
+ 
+voronoi(1,1,0.2).shift(9.5)
+.modulatePixelate(voronoi(4,0.2),32,2)
+.scale(()=>1+(Math.sin(time*2.5)*0.05))
+.diff(voronoi(9).shift(5.6))
+.diff(osc(9,0.15,1.1).rotate(3.9))
+.brightness(0.1).contrast(1.2).saturate(1.2)
+	.out()
+speed = 0.9

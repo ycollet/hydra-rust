@@ -1,0 +1,8 @@
+
+ 
+a.show()
+bpm =120
+speed +0.6
+
+osc(10,0,2)
+.out 

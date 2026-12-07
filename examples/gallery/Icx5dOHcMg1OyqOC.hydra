@@ -1,0 +1,12 @@
+noise(512,2).modulateScrollX(noise(256,0))
+  	.thresh(.14)
+	.modulate(src(o0).rotate(0,.05))
+	.out()
+src(o0)
+	.mult(shape(4,.7).repeat().thresh(),.95)
+	.modulateScale(voronoi(4.5,.05),-9)
+	.diff(solid(-1,.05))
+	.out(o1)
+render(o1)
+//ritchse
+//github.com/ritchse

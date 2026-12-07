@@ -1,0 +1,4 @@
+
+shape(4).scale(2).repeat(10,1).modulateScale(shape(4).repeat(40,10).modulateScale(osc(40,0.1),0.2).repeat(2,2),0.2).repeat(0.5,1).out(o1)
+
+noise(2).colorama(0.75).modulate(src(o1)).out()

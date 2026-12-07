@@ -1,0 +1,11 @@
+
+
+pattern = () => osc(987, 0).kaleid(487).scale(1, 0.005)
+//
+pattern()
+  .scrollX(0.3
+         , 0.00003)
+  .mult(pattern())
+  .mult(pattern())
+  .rotate(0.00,0.001)
+  .out(o0)

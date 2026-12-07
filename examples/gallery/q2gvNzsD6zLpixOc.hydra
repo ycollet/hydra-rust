@@ -1,0 +1,13 @@
+
+ 
+shape(200, 1, 0.5)
+ .color(20,4,0.9)
+ .modulate(o0, () => mouse.x * 0.001)
+ //.repeat()
+ .rotate(0.2, 0.2)
+ .repeat()
+ .kaleid(3)
+ //.repeat(13)
+ .rotate(2, 0.1)
+ .invert()
+.out(o0)

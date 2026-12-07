@@ -1,0 +1,18 @@
+//Many times me
+//IG: Lup_the_cyberspace_plant
+
+
+s0.initCam()
+
+src(s0)
+.diff(shape(2).diff(src(o0)))
+
+.modulate(voronoi(4).modulate(voronoi()))
+.diff(shape(4,0.8).scrollX(0.1).blend(src(o0)).modulateScale(o0).invert([1,0].smooth()))
+.colorama()
+
+//.modulate(o0)
+
+.out()
+
+render(o0)

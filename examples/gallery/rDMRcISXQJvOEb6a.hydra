@@ -1,0 +1,119 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// hydra → p5.js → p5.asciify → hydra pipeline
+// by @humanbydefinition, with a hydra sketch by @flordefuego (https://hydra.ojack.xyz/?sketch_id=flor_0)
+// https://p5.textmode.art
+// https://flordefuego.github.io
+
+// 1) Load p5.js and p5.asciify
+await loadScript("https://cdn.jsdelivr.net/npm/p5@1.11.5/lib/p5.min.js");
+await loadScript("https://cdn.jsdelivr.net/npm/p5.asciify@0.9.9/dist/p5.asciify.umd.min.js");
+
+// 2) Create initial hydra canvas for the first hydra stage
+let hydraCanvas = document.createElement("canvas");
+hydraCanvas.width = window.innerWidth;
+hydraCanvas.height = window.innerHeight;
+
+// Create a separate Hydra instance with makeGlobal: false to avoid conflicts
+let initialHydra = new Hydra({ 
+  detectAudio: false, 
+  canvas: hydraCanvas,
+  makeGlobal: false 
+});
+
+// 3) Render the initial pattern using the instance methods
+// Access the synth methods through the instance
+let { osc, noise, o0 } = initialHydra.synth;
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// https://hydra.ojack.xyz/?sketch_id=flor_0
+// Flor de Fuego
+// https://flordefuego.github.io/
+osc(30, 0.01, 1)
+  .mult(osc(20, -0.1, 1).modulate(noise(3, 1)).rotate(0.7))
+  .posterize([3, 10, 2].fast(0.5).smooth(1))
+  .modulateRotate(o0, () => mouse.x * 0.003)
+  .out();
+
+// Create a promise to track when p5 is ready
+let p5ReadyResolve;
+const p5ReadyPromise = new Promise((resolve) => {
+  p5ReadyResolve = resolve;
+});
+
+// 4) Create p5 instance to process the hydra output
+let p5Instance = new p5((p) => {
+  let pGraphic;
+  let asciifier;
+
+  p.setup = () => {
+    p.setAttributes('antialias', false);
+    p.createCanvas(window.innerWidth, window.innerHeight, p.WEBGL);
+    
+    // Create graphics buffer to hold hydra content
+    pGraphic = p.createGraphics(p.width, p.height);
+  };
+
+  // Setup p5.asciify after the library is ready
+  p.setupAsciify = () => {
+    asciifier = p5asciify.asciifier();
+    asciifier.fontSize(8);
+
+    // Update the brightness renderer with options
+    asciifier.renderers().get("brightness").update({
+      enabled: true,
+      characters: " .:-=+*#%@",
+      characterColor: "#ffffff",
+      characterColorMode: 'sampled',
+      backgroundColor: "#000000",
+      backgroundColorMode: 'fixed',
+      invertMode: false,
+      rotationAngle: 0,
+      brightnessRange: [0, 255],
+    });
+    
+    p5ReadyResolve(p.canvas);
+  };
+
+  p.draw = () => {
+    // Clear the graphics buffer
+    pGraphic.clear();
+    
+    // Draw the hydra canvas to the graphics buffer
+    pGraphic.drawingContext.drawImage(hydraCanvas, 0, 0, p.width, p.height);
+    
+    // Clear the main canvas and draw the graphics buffer
+    p.clear();
+    p.image(pGraphic, -p.width / 2, -p.height / 2);
+  };
+
+  // Optional: Draw on top of the asciified texture
+  p.drawAsciify = () => {
+    // Implementation if needed
+  };
+
+  p.windowResized = () => {
+    p.resizeCanvas(window.innerWidth, window.innerHeight);
+    pGraphic.resizeCanvas(p.width, p.height);
+    
+    // Update hydra canvas size and resolution
+    hydraCanvas.width = window.innerWidth;
+    hydraCanvas.height = window.innerHeight;
+    initialHydra.setResolution(window.innerWidth, window.innerHeight);
+  };
+});
+
+// 5) Wait for p5 to be ready, then set up the final hydra pipeline
+p5ReadyPromise.then((canvas) => {
+  
+  // Tell main Hydra to use the p5 canvas as source
+  s0.init({ src: canvas });
+    
+  // Final Hydra pipeline processing the p5 output
+  src(s0)
+    .modulateRotate(osc(8, 0.15).kaleid(3), 0.4)
+    .color(1.1, 0.9, 1.3)
+    .contrast(1.2)
+    .modulateScale(noise(1.5, 0.08), 0.15)
+    .blend(src(s0).shift(0.001, 0.01, 0.001), 0.8)
+    .out();
+});

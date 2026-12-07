@@ -1,0 +1,41 @@
+//
+//defino mis variables
+let cc = Array(128).fill(0)
+let notes = Array(128).fill(0)
+let lastCc = -1
+let lastNote = -1
+//
+//declaro un handler de eventos midi
+const midiHandler = (e) => {
+  const m = e.data
+  const type = m[0] & 0xF0
+  if(type===0x90){
+    //note on
+    lastNote = m[1]
+    console.log(lastNote/12)
+    notes[m[1]] = m[2]
+  }else if(type===0x80){
+    //note off
+  }else if(type===0xB0){
+    //control change
+    lastCc = m[1]
+    cc[m[1]] = m[2]
+  }
+}
+//
+// pido acceso a los dispositivos midi
+// y seteo el handler anterior a cada input midi
+navigator.requestMIDIAccess().then(ma => {
+   for (var input of ma.inputs.values())
+     input.onmidimessage = midiHandler 
+})
+//
+// cambio de shape segun la ultima nota tocada
+// (cambios notables alrededor de la nota 48) 
+// y rotacion por rueda de modulacion
+shape(()=>(lastNote-48)).rotate(()=>cc[1]/128.0*3.14*2).out()
+
+
+
+
+

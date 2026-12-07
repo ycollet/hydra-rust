@@ -1,0 +1,32 @@
+// this is especially cool if you happen to be wearing a striped shirt today like i am
+// by Clara
+// twitter.com/clarabellum
+
+s0.initCam();
+src(s0)
+	.rotate(0.8)
+  	.thresh(1, 0.4).repeat(1.2, 1.2).rotate(-0.8)
+  .out(o2);
+
+src(s0)
+	.thresh(0.95, 0).out(o1);
+
+osc(2, 4).color([0, 0, 0, 1], [0, 1, 1, 0], [1, 0, 1, 0])
+	.add(osc(5, 0.2).color([1,0,0,1],[0,0,1,1],[0,1,0,1].fast(1.2)).rotate(0.8))
+ 	.modulateScale( osc(4,-0.5,0).kaleid(50).scale(0.5) )
+	.mult(
+  		shape(4, 0.3, 0).scale(3.1, 1.05)
+	)
+	.repeat(5, 5)
+	.blend(gradient([1,2,4]))
+	.add(
+  		osc([50, 65, 80].fast(2), 0)
+  		.rotate(() => (mouse.x / window.width) * Math.PI/2)
+  		.thresh(1,0.05)
+  		.modulateScale(noise(0.2,0.25))
+		.modulateRotate(o2)
+  	, 1.5)
+// 	.add(o1, 0.5)/
+	.out(o0);
+
+

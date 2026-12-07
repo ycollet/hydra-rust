@@ -1,0 +1,24 @@
+speed = 0.3
+threshold = 0.6
+s0.initVideo("https://media.giphy.com/media/3o6ZthUtLIJQc1qAKc/giphy.mp4")
+
+osc(10)
+	.thresh(0.5)
+	.mult(osc(10, 1)
+		.thresh(0.5)
+		.rotate(() => Math.sin(time * 1) * 1.5))
+	.posterize(15, 0.6)
+	.colorama(() => 1 + Math.sin(time * 1) * 0.04)
+	.add(
+		osc(4, 0.1, 0.8)
+		.color(1.04, 0, -1.1)
+		.rotate(0.30, 0.1)
+		.pixelate(2, 20)
+		.modulate(noise(2.5), () => 1.5 * Math.sin(0.08 * time))
+		.mask(osc(10)
+			.thresh(threshold)
+			.mult(osc(10, 1)
+				.thresh(threshold)
+				.rotate(() => Math.sin(time * 1) * 1.5))
+			.posterize(15, 0.6), 2))
+	.out()

@@ -1,0 +1,13 @@
+let x = 70
+let y = 45
+osc(x,0,.2).modulate(o0,.015)
+  	.modulateScale(osc(x,0),-.1)
+	.pixelate(512)
+	.modulateRotate(osc(y/2,0).modulate(osc(y,0).thresh(),.15))
+	.modulate(osc(y/8,0.02).rotate(Math.PI/2).modulateScale(src(o0).mult(shape(2,.08,.5).invert())),-.2)
+	.colorama(.02).color(1,1,1.5).blend(src(o0),.25)
+	.modulateScale(osc(x/16).rotate(-Math.PI/6)).brightness(0.05)
+	.out(o0)
+solid(-.05,-.01,0).add(o0).add(o1,.1)
+	.out(o1)
+render(o1)

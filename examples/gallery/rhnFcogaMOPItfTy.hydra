@@ -1,0 +1,6 @@
+solid()
+	.colorama("sin(st.y)*cos(st.x)")
+	.hue("tan(st.x/st.y)")
+	.color("st.x+st.y", "st.x-st.y", "st.y-st.x")
+	.out()
+//screencap()

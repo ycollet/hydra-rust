@@ -1,0 +1,15 @@
+//Ángel Jara
+
+solid(0,0,1)
+.mask(shape(12,0.2,1).add(solid(1)))
+.mask(shape(6,0.2,1))
+.out(o1)
+
+src(o0)
+.add(solid(1))
+.layer(o1)
+.modulate(osc().modulate(osc()).rotate(Math.PI/2))
+.kaleid(5)
+.repeat(8)
+.modulateScale(osc(15))
+.out()

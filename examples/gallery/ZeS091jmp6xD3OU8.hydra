@@ -1,0 +1,14 @@
+//Ángel Jara
+// ¡algo está pasando aqui!!
+
+osc(7,0.3,8)
+.scale(0.1)
+.modulate(noise(35))
+.blend(o0)
+.blend(o0)
+.rotate(2,0.002)
+.blend(o0)
+.modulate(o0)
+.modulateScale(o0,10)
+.blend(o0)
+.out()

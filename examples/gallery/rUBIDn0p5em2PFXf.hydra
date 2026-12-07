@@ -1,0 +1,29 @@
+//@ferdoropeza
+
+p5 = new P5({ mode: "WEBGL" });
+p5.hide();
+s0.init({ src: p5.canvas });
+
+p5.draw = () => {
+  p5.background(0);
+  p5.rotateX(time * 0.4);
+  p5.rotateY(time * 0.4);
+  p5.push();
+  p5.translate(100, 0, 100);
+  p5.stroke(0);
+  p5.push();
+  p5.box(480);
+  p5.pop();
+};
+
+osc(100)
+  .layer(
+    osc(15, 0.1, 1)
+      .rotate(p5.frameCount * 0.01)
+      .rotate()
+      .pixelate(12, 12)
+  )
+  .diff(s0)
+  .modulate(osc(20), () => Math.sin(time) * 0.01)
+.blend(noise(1000),0.3).saturate(1.1)
+  .out();

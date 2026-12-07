@@ -1,0 +1,13 @@
+
+noise(0.3,3)
+.mask(shape(200,0.3))
+.add(shape(200,1))
+//voronoi(0.9,0.9,0.1)
+.scale(0.5,0.5)
+.color(0.1,0.1,0.1) 
+//.mult(pattern(),[3,20,100,2]).color(()=>mouse.x*0,01,0.3,0.8).rotate(100math.random(0,1))
+.out(o0)
+noise(6,3)
+.posterize(30,0.2)
+//voronoi(0.3,0.9,0.1)
+.out(o0)

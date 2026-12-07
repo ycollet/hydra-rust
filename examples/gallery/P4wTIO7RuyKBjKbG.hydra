@@ -1,0 +1,18 @@
+//kaliedo-bloom by trasher
+
+var scaler = .7;
+shape(2, 0.05).modulateScale(osc(10), 10).modulate(osc(10).modulate(osc(10), 5)).rotate(1.5).kaleid(5).scale(scaler)
+  .add(
+    shape(2, 0.01).modulateScale(osc(10), 10).modulate(osc(10).modulate(osc(10), 5)).rotate(1.5).kaleid(5).scale(scaler*2)
+  )
+    .add(
+      shape(2, 0.01).modulateScale(osc(10), 10).modulate(osc(10).modulate(osc(10), 5)).rotate(1.5).kaleid(5).scale(scaler*3)
+  )
+.modulateKaleid(osc(10, .3))
+.rotate(({ time }) =>Math.abs(Math.sin(time / 370)) * 300)
+.colorama(({ time }) => Math.sin(time/10.))
+.contrast(3.)
+.diff(solid(1.,0.,0))
+.luma(.1)
+.invert()
+  .out()

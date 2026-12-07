@@ -1,0 +1,7 @@
+
+ 
+voronoi(-3).modulateRepeat(voronoi(15,0.5,0.5))
+.diff(gradient(120,0.5,()=>Math.sin(time*0.5)*120)).modulateKaleid(osc(7))
+.rotate(1,3)
+.color(200,1)
+.out()

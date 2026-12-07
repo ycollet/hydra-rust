@@ -1,0 +1,12 @@
+//e_e // eerie_ear // @sebzabs
+shape(40,0.0002,0.9)
+.mult(osc(13).modulate(noise(1.5,0.2)),0.8)
+.mult(
+  shape(40)
+  .rotate(0.5, ((time)*0.00005)).color(10).pixelate(1,1)
+  ,0.8)
+.mult(
+  shape(30)
+  .rotate(0.25, ((time)*0.00005)).color(0,0,10).pixelate(1,1)
+  ,0.8)
+.out()

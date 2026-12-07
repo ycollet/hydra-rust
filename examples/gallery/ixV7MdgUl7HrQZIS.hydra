@@ -1,0 +1,23 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-pixels.js")
+await loadScript("https://hyper-hydra.glitch.me/hydra-mouse.js")
+
+osc(20, 0.01, 1.1) // sketch by olivia
+	.kaleid(5)
+	.color(2.83,0.91,0.39)
+	.rotate(0, 0.1)
+	.modulate(o0, () => mouse.x * 0.0003)
+	.scale(1.01)
+	.layer(solid(...mouseColorListeners).mask(shape(4,.1))) // showing the color on-screen
+  	.out(o0)
+
+onpointerdown = ()=> {
+	let x = Math.round(mouse.crx*hydraSynth.canvas.width);
+    let y = Math.round(mouse.cry*hydraSynth.canvas.height);
+  	window.mouseColor = Array.from(hydraSynth.output.read(x,y));
+  	mouseColor = mouseColor.map(x => x/255);
+  	console.log(mouseColor);
+}
+
+mouseColorListeners = [0,1,2,3].map(i => () => mouseColor[i])
+
+//instagram.com/geikha_

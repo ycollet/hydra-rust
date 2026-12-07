@@ -1,0 +1,36 @@
+
+ 
+ //VICTOR - CODIGO
+
+osc([2,10,20,25].fast(8),2,30) .out(o0)
+
+noise(10,0.5).colorama([1500,5,2]).add(o2) .out(o1)
+
+voronoi(4,2,1).colorama (-0.088).out(o2)
+
+shape(4,0.5,0.9).colorama (-8.0010).rotate(60,5).add(o0).out(o3)
+
+render()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+hush()

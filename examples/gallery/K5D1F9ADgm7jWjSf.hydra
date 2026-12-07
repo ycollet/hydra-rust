@@ -1,0 +1,17 @@
+//By Ali Azca (bahtera.rar)
+//AMoeBADAnce
+
+//s0.initCam()
+a.show()
+
+osc(0.25,()=> (Math.cos(time*0.125)),3)
+  .colorama(()=> a.fft[2]*0.125*(Math.sin(scale*0.85)) )
+  .mask(shape(100).repeat(4,3,()=>a.fft[3]))
+  //.diff(src(s0).brightness(0.25*(()=>a.fft[0])))
+  .scale(0.5,()=>a.fft[0])
+  .diff(voronoi(0.75,0.125).scale(0.5).pixelate(()=>a.fft[2]))
+  .modulateScale(voronoi(()=>a.fft[2],0.25).rotate(()=>a.fft[6]*(Math.tan(scale*0.25))))
+  .modulateRotate(noise(()=>a.fft[2],0.25).rotate(()=>a.fft[6]*(Math.tan(scale*0.25))))
+  .scale(1,0.24,0.24)
+  //.repeat(3,()=>a.fft[3],()=>a.fft[2]*0.4,0.3)
+  .out()

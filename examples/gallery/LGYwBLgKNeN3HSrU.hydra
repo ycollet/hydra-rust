@@ -1,0 +1,13 @@
+
+ // SAN  @sandra.nevermore 
+gradient(2.5)
+.modulate(o0, 2)
+    .scale(0.9)
+.kaleid(20)
+.luma(0.125)
+.modulate(osc(10).rotate(1, 0.5))
+.rotate(1, 0.2)
+.modulateKaleid(o3,7).diff(o0)
+.diff(o0).blend(o2)
+    .out(o0)
+render(o0)

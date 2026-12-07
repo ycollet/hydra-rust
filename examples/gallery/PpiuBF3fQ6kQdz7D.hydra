@@ -1,0 +1,8 @@
+
+//osc(12, 2, 10)
+shape(4, 0.2, 1)
+.rotate(2, 6)
+.repeat(5, 8)
+  //.thresh()
+  .kaleid(4)
+  .out()		

@@ -1,0 +1,26 @@
+// tentativa de halógenos
+// Sketch using a custom convolution
+// by GEIKHA instagram.com/geikha_
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-convolutions.js")
+
+setResolution(innerWidth,innerHeight)
+
+setConvolutionFunction({
+            name: "triangleBlur",
+            kernel: [
+                [0,0,0,0,0,1,0,0,0,0,0],
+                [0,0,0,0,1,0,1,0,0,0,0],
+                [0,0,0,1,0,0,0,1,0,0,0],
+                [0,0,1,0,0,0,0,0,1,0,0],
+                [0,1,0,0,0,0,0,0,0,1,0],
+              	[1,1,1,1,1,1,1,1,1,1,1]
+            ],
+            multiplier: (1 / (1+2+2+2+2+11))
+        })
+triangleBlur(o1,innerHeight/60).color(1,.9,1.2).rotate(0,.1).blend(o0,.2).out(o0)
+noise(4,1).rotate(0,-.1).thresh(.5,0).diff(src(o0).thresh([0,1].smooth(),0)).out(o1)
+sharpen(o0,3,2).contrast().out(o2)
+render(o2)
+
+speed = 0.7

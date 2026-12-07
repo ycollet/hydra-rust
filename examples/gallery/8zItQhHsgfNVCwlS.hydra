@@ -1,0 +1,7 @@
+voronoi(77).
+color(0.9,0.2,0.4).
+rotate(45,77).
+pixelate(7,7).
+add(osc(77).
+  kaleid(7)).
+out()

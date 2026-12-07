@@ -1,0 +1,21 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+noise().
+modulate(
+  noise().
+  thresh(0.1), 0.01
+).
+modulate(
+  noise().
+  thresh(0.2), 0.02
+).
+modulate(
+  noise().
+  thresh(0.3), 0.03
+).
+blend(
+  gradient(0.1)
+)
+.out()

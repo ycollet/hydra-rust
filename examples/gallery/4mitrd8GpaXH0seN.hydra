@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// disintegration (lenoleum floorboards remix by d01)
+// by Ritchse
+// instagram.com/ritchse
+// instagram.com/d01
+ 
+osc(5,.1).modulate(noise(87),.22)
+  	.modulateScrollY(osc(2).modulate(osc().rotate(),1.21))
+	.scale(.72).color(0.99,1.014,1)
+  	.out(o0)
+
+osc(1,.12).modulate(noise(88),.12).diff(o0)
+  	.modulateScrollY(osc(2).modulate(osc().rotate(),1.11))
+.scale(.76).color(0.79,0.514,0.5)
+  	.out(o0)

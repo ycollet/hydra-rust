@@ -1,0 +1,4 @@
+gradient ([1,2,4])	
+	.out()
+gradient ([7,2,1]).out()
+          

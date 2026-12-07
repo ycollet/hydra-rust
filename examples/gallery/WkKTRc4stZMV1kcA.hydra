@@ -1,0 +1,4 @@
+(async() => {
+    // @naoto_hieda
+solid(5.2,0.6,0.9).layer(osc(31.4,0).thresh(0.7).luma().modulate(osc(48,1).rotate(1),5.05).color(0,0,0)).layer(osc(34.4,0).thresh(0.25).luma().modulate(osc(4,7).rotate(150),0.1)).out()
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(3, 0.3, 0.1).color(1, 3, 0.5).rotate(1, 1).modulateScale(osc(5), 1, 0.2, 0.1).gradient(1).kaleid(4).out()

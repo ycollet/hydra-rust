@@ -1,0 +1,16 @@
+
+ 
+
+osc(11,.1,11,4)
+.kaleid(11)
+.repeat(10)
+.invert(2)
+.blend(voronoi(40,1,20,20).kaleid())
+.kaleid(13)
+.pixelate(30.30)
+.modulateKaleid(osc(11,0.1,0),1)
+.modulate(noise(3,.1))
+
+
+.out()
+

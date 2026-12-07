@@ -1,0 +1,24 @@
+// by @goulvenpop
+// B9uhfzTB0Pl@ig
+
+ar = window.innerHeight / window.innerWidth
+
+osc(10,-0.05)
+	.kaleid(12)
+	.color(0,0,0.8)
+	.add(o1,0.79)
+	.hue(0.21)
+	.repeat(2,2)
+	.out(o1)
+	
+solid()
+	.add(o1,1)
+	.saturate(0.62)
+	.brightness(-0.15)
+	.contrast(1.8)
+	.color(0,1,1).hue(0.26)
+	.scrollX(0.2,-0.01)
+	.kaleid(7)
+	.rotate(Math.PI/14)
+	.scale(1,ar)
+	.out(o0)

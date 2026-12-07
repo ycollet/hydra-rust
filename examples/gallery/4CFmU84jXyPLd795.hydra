@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Fading stars
+// by Rodolfo Briseño Rodriguez
+voronoi( scale = 1.618, speed = 0.5, blending = 0.3 )
+.color( r = 1, g = 0, b = 3, a = 1 )
+.luma( threshold = 0.1, tolerance = 0.1 )
+.kaleid( nSides = 6 )
+  .out()

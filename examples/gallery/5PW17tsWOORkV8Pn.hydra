@@ -1,0 +1,1 @@
+osc(15,1/64,300).pixelate().colorama([0,3].smooth().fast(1/60)).posterize(2,2).saturate(10).kaleid().rotate(Math.PI/4).modulateRotate(src(o0).modulateScale(o0,()=>(time)),()=>(time)).out()

@@ -1,0 +1,23 @@
+//Estudio de perspectiva 2
+//theArgus
+
+//cubo azul
+//líneas horizontales
+shape(4).scale(0.01,51).scrollY(0.15).scrollX(-0.054).rotate(0.07).add(shape(4).scale(0.01,50).rotate(0.1)).add(shape(4).scale(0.01,53).scrollY(-0.1).scrollX(-0.052).rotate(0.1).add(shape(4).scale(0.01,51).scrollX(-0.0025).scrollY(-0.25).rotate(0.1)))
+//líneas verticales
+.add(shape(4).scale(0.80,0.007).scrollX(0.027).scrollY(0.025).rotate(.101)).add(shape(4).scale(0.82,0.007).scrollX(-0.13).scrollY(0.025).rotate(.082)).add(shape(4).scale(0.82,0.007).scrollX(-0.077).scrollY(-0.127).rotate(.082)).add(shape(4).scale(0.82,0.007).scrollX(0.077).scrollY(-0.123).rotate(.093)).add(shape(4).scale(0.52,0.013).scrollX(-0.074).scrollY(0.102).rotate(.420)).add(shape(4).scale(0.53,0.013).scrollX(-0.157).scrollY(-0.133).rotate(.420)).add(shape(4).scale(0.515,0.013).scrollX(0.074).scrollY(0.057).rotate(.420)).add(shape(4).scale(0.5,0.013).scrollX(-0.005).scrollY(-0.177).rotate(.420))
+ .color(0,0,1).saturate(7).out()
+
+//cubo verde
+shape(4).scale(0.01,51).scrollY(0.15).scrollX(-0.054).rotate(0.07).add(shape(4).scale(0.01,50).rotate(0.1)).add(shape(4).scale(0.01,53).scrollY(-0.1).scrollX(-0.052).rotate(0.1).add(shape(4).scale(0.01,51).scrollX(-0.0025).scrollY(-0.25).rotate(0.1)))
+.add(shape(4).scale(0.80,0.007).scrollX(0.027).scrollY(0.025).rotate(.101)).add(shape(4).scale(0.82,0.007).scrollX(-0.13).scrollY(0.025).rotate(.082)).add(shape(4).scale(0.82,0.007).scrollX(-0.077).scrollY(-0.127).rotate(.082)).add(shape(4).scale(0.82,0.007).scrollX(0.077).scrollY(-0.123).rotate(.093)).add(shape(4).scale(0.52,0.013).scrollX(-0.074).scrollY(0.102).rotate(.420)).add(shape(4).scale(0.53,0.013).scrollX(-0.157).scrollY(-0.133).rotate(.420)).add(shape(4).scale(0.515,0.013).scrollX(0.074).scrollY(0.057).rotate(.420)).add(shape(4).scale(0.5,0.013).scrollX(-0.005).scrollY(-0.177).rotate(.420))
+.color(0,1,0).saturate(7).out(o1)
+
+//cubo rojo
+shape(4).scale(0.01,51).scrollY(0.15).scrollX(-0.054).rotate(0.07).add(shape(4).scale(0.01,50).rotate(0.1)).add(shape(4).scale(0.01,53).scrollY(-0.1).scrollX(-0.052).rotate(0.1).add(shape(4).scale(0.01,51).scrollX(-0.0025).scrollY(-0.25).rotate(0.1)))
+.add(shape(4).scale(0.80,0.007).scrollX(0.027).scrollY(0.025).rotate(.101)).add(shape(4).scale(0.82,0.007).scrollX(-0.13).scrollY(0.025).rotate(.082)).add(shape(4).scale(0.82,0.007).scrollX(-0.077).scrollY(-0.127).rotate(.082)).add(shape(4).scale(0.82,0.007).scrollX(0.077).scrollY(-0.123).rotate(.093)).add(shape(4).scale(0.52,0.013).scrollX(-0.074).scrollY(0.102).rotate(.420)).add(shape(4).scale(0.53,0.013).scrollX(-0.157).scrollY(-0.133).rotate(.420)).add(shape(4).scale(0.515,0.013).scrollX(0.074).scrollY(0.057).rotate(.420)).add(shape(4).scale(0.5,0.013).scrollX(-0.005).scrollY(-0.177).rotate(.420))
+.color(1,0,0).saturate(7).out(o2)
+
+src(o0).add(src(o1).scrollY(0.005).scrollX(0.005)).add(src(o2).scrollY(0.011).scrollX(-0.0087)).diff(osc(1,1.5).rotate(1,0.1)).out(o3)
+
+render(o3)

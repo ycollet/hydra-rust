@@ -1,0 +1,17 @@
+
+ 
+ 
+s0.initCam()
+src(s0).out()
+
+s0.initCam()
+src(s0)
+  .kaleid(()=>mouse.y/20).rotate(()=>mouse.x*200)
+
+
+ //.rotate(() => time *0.1)
+  //.rotate(() => Math.random() * 1 * Math.PI)
+
+
+
+  .out()

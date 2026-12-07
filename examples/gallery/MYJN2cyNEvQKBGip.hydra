@@ -1,0 +1,1 @@
+osc(20).add(noise(5, 2)).color(1, 2, 5).colorama([13,0.02,10,5].fast(3)).out()

@@ -1,0 +1,69 @@
+
+osc()
+	.modulateRotate(o1,0.13)
+	.out(o1);
+osc(0.302, 0.0673, 0.493350887)
+	.diff(o1, 0.54)
+	.out(o2);
+osc(8.883, 0.0999, 0.9)
+	.modulateKaleid(0.9800, 10)
+	.diff(o2)
+	
+	.out(o3);
+src(o1, 0.99999)
+	.mult(o2,90134)
+	.kaleid(0.33*3.3333)
+	.out(o2);
+render(o3);
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-noise.js")
+
+noise(9.0, 0.1, 25, 0.3)
+	.modulate(warp(5, 0.5, 2, 3, 1))
+  .thresh(o1)
+	.out(o1)
+  warp(0.57, 9.1, 0.9, 9)
+  	.out(o1)
+osc(-9.33334, 0.333, 33.3333)
+	.rotate(() => 0.3334 * time)
+	.modulateScale(warp(0.93, 0.333, 2, 3, 3.033), 0.33)
+  .saturate(0.3999)
+	.out(o2)
+osc(10.995 * Math.PI, 9, 0.6)
+	.modulate(warp(-9.35, 990.1, 2, 30)
+		.add(gradient(o3), 999), 10)
+	.out(o1)
+render(o2)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

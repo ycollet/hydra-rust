@@ -1,0 +1,90 @@
+
+
+
+// FONDO: Creamos un fondo completamente negro con valores RGB 0, 0, 0 y opacidad 1.
+solid(0, 0, 0, 1)
+
+// VERDE: Añadimos una primera trama de líneas con 18 oscilaciones, sincronización 0.035 y desplazamiento 0.15.
+.add(
+  // Generamos las líneas onduladas que formarán la primera estructura del mandala.
+  osc(18, 0.035, 0.15)
+
+  // Convertimos las ondas en líneas definidas usando un umbral de 0.70 y tolerancia de 0.025.
+  .thresh(0.70, 0.025)
+
+  // Repetimos el patrón en 10 sectores para conseguir una simetría radial de 10 divisiones.
+  .kaleid(10)
+
+  // Giramos el patrón verde continuamente a una velocidad de 0.42.
+  .rotate(() => time * 0.42)
+
+  // Aplicamos verde neón con los valores RGB 0.02, 0.82 y 0.06.
+  .color(0.02, 0.82, 0.06)
+
+  // Deformamos ligeramente las líneas con ruido animado para producir un efecto orgánico de 0.025.
+  .modulate(noise(3, () => time * 0.12), 0.025)
+)
+
+// VIOLETA: Añadimos una segunda trama de 18 oscilaciones con sincronización negativa -0.035 y desplazamiento 0.65.
+.add(
+  // Generamos una segunda familia de ondas para cruzarla con las líneas verdes.
+  osc(18, -0.035, 0.65)
+
+  // Definimos las líneas violetas con un umbral de 0.70 y tolerancia de 0.025.
+  .thresh(0.70, 0.025)
+
+  // Repetimos el patrón violeta en 10 sectores radiales.
+  .kaleid(10)
+
+  // Giramos el violeta en sentido contrario a una velocidad de 0.55.
+  .rotate(() => -time * 0.55)
+
+  // Aplicamos violeta neón con los valores RGB 0.48, 0.02 y 0.78.
+  .color(0.48, 0.02, 0.78)
+
+  // Añadimos una segunda deformación animada para entrelazar las líneas con una intensidad de 0.025.
+  .modulate(noise(3, () => time * 0.16), 0.025)
+)
+
+// DETALLES: Creamos una tercera capa de líneas más finas con 36 oscilaciones y sincronización 0.02.
+.add(
+  // Generamos ondas de mayor frecuencia para añadir detalles al mandala.
+  osc(36, 0.02, 0.35)
+
+  // Seleccionamos las partes más luminosas con un umbral de 0.82 y tolerancia de 0.018.
+  .thresh(0.82, 0.018)
+
+  // Repetimos los detalles en 20 sectores para conseguir una trama más compleja.
+  .kaleid(20)
+
+  // Giramos los detalles a una velocidad de 0.32.
+  .rotate(() => time * 0.32)
+
+  // Aplicamos un segundo tono verde con los valores RGB 0.03, 0.65 y 0.08.
+  .color(0.03, 0.65, 0.08)
+)
+
+// GEOMETRÍA: Añadimos una trama limitada a un decágono con radio 0.43 y suavizado 0.01.
+.add(
+  // Creamos una máscara geométrica de 10 lados.
+  shape(10, 0.43, 0.01)
+
+  // Multiplicamos el decágono por una trama de 30 oscilaciones para mostrar líneas dentro de su geometría.
+  .mult(osc(30, 0.025, 0.2).thresh(0.80, 0.02).kaleid(10))
+
+  // Giramos esta estructura a una velocidad de 0.20.
+  .rotate(() => time * 0.20)
+
+  // Pintamos esta estructura con una combinación verde RGB 0.08, 0.65 y 0.12.
+  .color(0.08, 0.65, 0.12)
+)
+
+// FORMA CIRCULAR: Recortamos el conjunto con un círculo de 99 lados y radio 0.48.
+.mask(shape(99, 0.48, 0.01))
+
+// PROPORCIÓN: Corregimos la relación de aspecto para adaptar el mandala a la pantalla sin aplastarlo horizontalmente.
+.scale(1, 1, () => window.innerWidth / window.innerHeight)
+
+// SALIDA: Mostramos el resultado final en Hydra Synth.
+.out()
+

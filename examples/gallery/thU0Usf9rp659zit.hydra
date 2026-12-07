@@ -1,0 +1,6 @@
+shape(4, 0.3, 0.4)
+  .rotate(5.60)
+  .add(osc(30, 0.2, 1)
+       .modulatePixelate(osc(30, 0.2, 1)
+                         .kaleid()))
+  .out()

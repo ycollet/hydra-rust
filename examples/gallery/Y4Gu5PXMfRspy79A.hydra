@@ -1,0 +1,20 @@
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-outputs.js")
+
+s0.initImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTj7cHZflHkwq7iwpaDgPiTOFQLTDV1CEfjxw&s")  
+src(s0)
+  .modulate(osc(10, 0.2, 4)) 
+  .color(0, 0.26, 0.9)  
+  .scrollX(0.2, 0.1)  
+  .scale(1.2)  
+  .layer(
+    shape(3, 0.3, 0.5)  
+      .color(1, 0, 0.4)
+      .rotate(0.2)
+      .modulate(osc(5, 0.1, 52))
+  )
+  .mult(osc(20, 0.1, 1).rotate(0.2))
+
+
+
+

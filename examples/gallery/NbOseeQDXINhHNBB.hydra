@@ -1,0 +1,16 @@
+/* Bordado de cuarentena
+@lucasuait -> IG
+*/
+
+osc(300, 0, 1)
+  .rotate(1)
+  .layer(osc(300, 0.05, 1).luma(0.5, 0.01))
+  .mask(shape(250, 5, 5).luma(0.5, 0.5, 2))
+  .mask(osc(500, 0.05, 0.5))
+  .colorama(-0.1)
+  .scale(
+    1,
+    1,
+    () => window.innerWidth / window.innerHeight
+  )
+  .out(o0);

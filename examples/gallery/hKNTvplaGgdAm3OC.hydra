@@ -1,0 +1,15 @@
+(async() => {
+    //by @dead_marcelo
+
+noise(1, 0.01,13, 11)
+  	.blend(gradient(3, 0.05, () => Math.sin(time) * 1))
+    .color(3)
+    	.diff(noise(11, 0.02, () => Math.sin(time) * 3))
+  	.modulate(noise(15, 1), .1)
+      .modulateHue(src(o0))
+      .modulate(o0)
+      .blend(o0)
+      .contrast(0.9, 3)
+      .modulate(o0)
+  	.out()
+})().catch(err=>log(err.message,"log-error"))

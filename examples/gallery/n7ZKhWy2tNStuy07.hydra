@@ -1,0 +1,12 @@
+
+//Daniel Oropeza
+//Circulos expansivos en movimiento
+// mod: ojack
+
+solid()
+.diff(osc(1,0.1,9))
+.mult(shape(4,0.5).repeat(5).scrollX(-0.1,0.1))
+.diff(shape(3,0.5).repeat(5).scrollY(1,-0.1))
+.diff(shape(50,() => Math.cos(time)/2).repeat(5).scrollY(10,0.1).color(-0.9,-0.9,-0.5))
+.diff(shape(50,() => Math.sin(time)*3).repeat(5))
+.out()

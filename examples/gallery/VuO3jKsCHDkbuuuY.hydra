@@ -1,0 +1,16 @@
+a.show()
+a.setBins(10)
+a.fft[0]
+a.setScale(0.3)
+a.setCutoff(1.3)
+a.setSmooth(0.9)
+
+
+shape(3,() => (a.fft[0]/30),() => (a.fft[0]/25))
+  .rotate(0.3,5)
+  .repeat(3,3)
+.mult(osc(120,.2,.3))
+	.mult(osc(50,0.33,1.4).hue(0.55))
+	.modulate(noise(9,() => (a.fft[0]/30000)))
+.out(o0)
+

@@ -1,0 +1,3 @@
+//Line aspiration and muscle formation
+//@HirotoshiUchida 
+shape(2, .04, .09).modulateScale(osc([1,5].smooth().fast(1/10))).colorama([0, 1].smooth()).luma().scale([1.01,1.1].smooth()).diff(src(o0).scale([.9,.99].reverse().smooth())).out();

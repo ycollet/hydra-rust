@@ -1,0 +1,5 @@
+s0.initImage("https://s31.third.earth/tichus-holnet/tichus-holnet/2023.9.11..17.35.10-Screenshot%202023-09-11%20at%2018.34.29.png")
+
+osc(15,.1,2).mult(shape(4,.6).mask(src(s0).scale(.7))).out(o1)
+
+src(o0).modulate(src(o0).scale(1.01).rotate(()=>Math.sin(time/2))).scrollX(()=>Math.sin(time/2)*.2).scrollY(()=>Math.sin(time/1.5)*.7).blend(src(o1).modulate(noise(1.1)),.5).brightness(.1).out(o0)

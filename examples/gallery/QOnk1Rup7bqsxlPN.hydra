@@ -1,0 +1,35 @@
+s1.initCam(1)
+src(s1)
+.color(1,0,1)
+.repeat(2,2)
+.add(shape(4))
+.rotate(3,3)
+.out(o0)
+
+osc(2,1,1)
+.repeat(5, 5, 0.0, 0.0)
+.color(2,1,0)
+.rotate(6,7)
+.kaleid(9)
+
+.out(o1)
+
+noise(10,3)
+.pixelate(50,50)
+.color(3,2,3)
+.add(shape(8))
+
+  .out(o2)
+
+osc(
+   [80, 100, 200, 50].fast(0.2), 1 )
+.color(1,0,1)
+.pixelate(7,5)
+.rotate(3,3)
+.add(shape(4))
+.scrollY(3,3)
+
+
+.out(o3)
+
+render()

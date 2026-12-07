@@ -1,0 +1,14 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// ()=>a.fft[0]
+//noise(2,.2).out()
+//voronoi(10,5).out()
+//shape(6,.5,.2).out()
+//gradient(3.14).out()
+//solid([0,1,0],[1,0,0],[0,0,1]).out()
+osc(36,.01,2).rotate(.4).scale(10.01).out(o0)
+src(o0).kaleid([1,2,3,4,5]).repeat(10,.2).out(o1)
+src(o1).pixelate(15,2).scrollX(.5,-.2).posterize([3.14,1.5,1.01],3.14).out(o2)
+src(o2).diff(src(o0)).mask(shape([3,2,1],.6)).scrollY(5,-.2).out(o3)
+render()

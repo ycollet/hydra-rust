@@ -1,0 +1,33 @@
+(async() => {
+    o0.constructor.prototype.setMode = function(mode='nearest'){
+    mode == 'nearest' ? mode :
+		(mode == 'linear' ? mode : 'nearest');
+    this.fbos = (Array(2)).fill().map(() => this.regl.framebuffer({
+		color: this.regl.texture({
+		mag: mode,
+		min: mode,
+		width: width,
+		height: height,
+		format: 'rgba'
+		}),
+		depthStencil: false
+  	}));
+}
+
+o0.setMode('linear')
+fps = 30
+osc(20,.03,.2).hue().rotate(.4)
+	.layer(src(o0).thresh(.8).luma(.5).mult(osc(20)))
+  	.rotate(.02)
+	.modulate(o0,.13).scale(1.02)
+	.add(src(o0).rotate(-.02).luma(.4),.4)
+	.sub(solid(.4,.4,.4))
+	.out()
+
+//setResolution(680,480)
+//document.getElementsByTagName('canvas')[0].style['imageRendering'] = 'auto'
+
+//ritchse
+
+
+})().catch(err=>log(err.message,"log-error"))

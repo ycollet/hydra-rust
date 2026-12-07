@@ -1,0 +1,23 @@
+// 1. your videos (edit)
+const repo = "https://raw.githubusercontent.com/saralunarm-cpu/hydra-fotos-videos/main/"
+const videos = [
+  repo + "macro-universe/meteoro.mp4",
+  repo + "macro-universe/planeta.mp4"
+]
+
+// 2. the machine (copy, do not change)
+let i = 0                                            // number of the current video
+s0.initVideo(videos[i])                              // load the first one in s0
+update = () => {                                     // runs every frame
+  const v = s0.src
+  if (!v || v.src !== videos[i]) return              // still loading
+  v.loop = false                                     // play it only once
+  if (v.ended) {                                     // when it ends
+    i = (i + 1) % videos.length                      // go to the next one
+    s0.initVideo(videos[i])
+  }
+}
+
+// 3. show it
+src(s0)
+  .out()

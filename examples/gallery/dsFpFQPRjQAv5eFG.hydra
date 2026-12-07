@@ -1,0 +1,17 @@
+s0.initImage("https://i.postimg.cc/Ls1RS2CV/IMG-20251218-150627.jpg")
+
+// campo de fuerza visible
+osc(8, 0.03, 1.5)
+  .rotate(() => time * 0.15)
+  .scale(() => 1 + 0.2 * Math.sin(time * 0.6))
+  .contrast(2)
+  .out(o1)
+
+// imagen con trip perceptual
+src(s0)
+  .scale(() => 1 + 0.02 * Math.sin(time * 0.8))
+  .modulateScale(src(o1), 0.18)
+  .modulate(src(o1), 0.06)
+  .contrast(1.25)
+  .saturate(1.05)
+  .out()

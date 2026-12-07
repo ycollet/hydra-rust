@@ -1,0 +1,24 @@
+// default
+s0.initVideo("https://upload.wikimedia.org/wikipedia/commons/b/ba/Green_mp4.webm")
+src(s0)
+.mult(src(s0).scale(0.5,2.5))
+
+// .colorama(0.002)
+// .modulate(noise(1))
+//  .diff(gradient(1))
+//   .contrast(2)
+
+src(s0)
+  .scale(1, 0.7)
+  .modulate(voronoi(), 0.3)
+  .diff(gradient(10))
+  .layer(src(s1).scale(1, 0.7).scrollX(() => Math.sin(time) * 0.1).scrollY(() => Math.cos(time) * 0.1), 1)  
+  .modulate(noise(() => 1 + 2 * Math.sin(time)))
+  .blend(s0, 0.9)
+  .modulate(noise(0))
+  .contrast(-2)
+  .out();
+
+
+
+

@@ -1,0 +1,14 @@
+vid = document.createElement('video');
+vid.crossOrigin = 'anonymous';
+vid.autoplay = true;
+vid.loop = true;
+vid.src = 'https://media.giphy.com/media/Wq9ZmvjFkdRiFnGasb/giphy.mp4'
+
+s1.init({src: vid});
+
+src(o0)
+  .layer(src(s1).mask(shape(4, 0.5, 0).invert()))
+ .modulate(s1, -0.005)
+  .out(o0)
+
+render(o0)

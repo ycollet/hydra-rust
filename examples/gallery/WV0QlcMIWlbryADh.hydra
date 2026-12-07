@@ -1,0 +1,35 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Two circles
+function power(s) {
+	return Math.pow(s, 2);
+}
+
+function circumference(r) {
+	return Math.PI * power(r);
+}
+twoCircles = (p, q, t, u, v, w, x, y, z) => shape(99, u + 1 / 2)
+	.mult(osc(w, x)
+		.kaleid(99))
+	.scale(circumference(1 / t))
+	.add(shape(99, circumference(u))
+		.mult(osc(y, z)
+			.kaleid(99))
+		.scroll(power(1 / t), power(1 / t))
+		.scroll(() => Math.sin(time / p) / power(t) - 1 / power(t), () => Math.cos(time / q) / power(t) - 1 / power(t)))
+	.thresh()
+	.scale(v)
+src(o0)
+	.modulateScale(osc(Math.PI + Math.E))
+	.layer(src(o1)
+		.sub(gradient(1)
+			.colorama(1)
+			.mask(osc()
+				.kaleid(99)))
+		.mult(osc(1, 2, 300)))
+	.out()
+twoCircles(10, 10, 4, 1 / 20, 4, 60, 1 / 8, 240, 1 / 32)
+	.add(src(o1)
+		.rotate(1, 1)
+		.scale(1.01), 9 / 10)
+	.luma()
+	.out(o1)

@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Zach Krall
+// http://zachkrall.online/
+
+//Kaleidoscope
+s0. initScreen()
+src(s0)
+  .repeat()
+  .rotate (0, 10)
+  .color (0, 1, 50)
+  .saturate(0.75)
+  .kaleid ()
+  .out()

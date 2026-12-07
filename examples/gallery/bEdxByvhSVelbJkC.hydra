@@ -1,0 +1,2 @@
+a.setBins(8)
+osc(50,0.1,()=>a.fft[4]*9).modulate(noise(0.90),()=>a.fft[0]).out(o0)

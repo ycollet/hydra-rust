@@ -1,0 +1,3 @@
+// move mouse slowly.
+
+osc(() => mouse.x*0.0005).color(() => mouse.y*0.01).rotate(({time})=>(time&3)/3).pixelate(90, 20).modulate(noise(5), () => 1.5 * Math.sin(0.08 * time)).colorama([0.1,2,0.2].fast(0.000000000004)).kaleid(5).rotate(900, 0.2).out(o0)

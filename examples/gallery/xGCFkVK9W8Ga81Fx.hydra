@@ -1,0 +1,4 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//gameboy filter by @flordefuega
+s0.initCam()
+src(s0).posterize(10).saturate(0).color(0.8,1.2,0.7).mult(src(s0).thresh(0.5,0).pixelate(200,200),0.5).out()

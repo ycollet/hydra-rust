@@ -1,0 +1,32 @@
+// framegrabber by @dnlsmms
+
+
+SPD = .05   // change this number to change speed of screengrabs of frames. 
+			// don't go to fast, or you will have trouble making a chronological sequence fromt the frames
+            // put it on '1' to see your animation real time
+
+
+fps = SPD * 25  // based on 25 fps
+speed = SPD 
+
+//////////SCREENGRAB FUNCTION 
+grab = () => {
+	screencap();
+	return 1
+}
+
+
+
+
+setResolution(1080,1920)   // set your resolutionto anything you need
+
+
+osc(20,.1,5).modulateScale(noise(2,1))  // this is your hydra sketch
+
+
+//.blend(osc(grab),0)  // unhide this line to start the framegrab function. put function before out()
+
+
+.out()
+
+

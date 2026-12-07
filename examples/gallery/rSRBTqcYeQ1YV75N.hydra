@@ -1,0 +1,8 @@
+noise().colorama(2.2).pixelate().modulate(noise(100))
+  .layer(gradient(1).saturate(1000000).luma(0.2).rotate(1,0.2).mult(noise(10)).scroll(0.1, 0.1))
+  .layer(gradient(2.3).saturate(1000000).luma(0.4).rotate(2,0.5).mult(noise(20)).scroll(0.3, -0.4))
+  .layer(gradient(3.5).saturate(1000000).luma(0.6).rotate(3,0.7).mult(noise(40)).scroll(0.5, -0.2))
+  .modulateKaleid(o0,0.00001)
+  .modulate(noise(1))
+  .posterize()
+  .out(o0)

@@ -1,0 +1,6 @@
+osc().thresh().colorama(6)
+.repeat(8).diff(o0)
+.modulate(noise(2))
+.layer(osc(10,.4,0).thresh().luma().colorama(2)
+.repeat(4).modulate(noise(2))).blend(o0).blend(o0).blend(o0)
+  .out()

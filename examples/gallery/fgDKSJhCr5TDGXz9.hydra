@@ -1,0 +1,9 @@
+// Alexandre Rangel // www.alexandrerangel.art.br
+
+shape(4, 0.5, 0.01)
+.scrollX(-.1)
+.diff(
+  osc(48,.1,0)
+  .modulate(noise(.75,.1))
+)
+.out();

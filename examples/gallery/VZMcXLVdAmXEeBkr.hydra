@@ -1,0 +1,15 @@
+///mai
+s0.initCam()
+
+src(s0)
+  .colorama((size) => (0.9 * Math.cos(time * 0.09)))
+  .modulate(voronoi((time) => (20 * Math.sin(time * 0.1))).diff(osc(15)),0.0625)
+  //.rotate([15,30,45,90,45,30,15])
+    .kaleid([3,4,5,7,8,9,10].fast(0.01))
+  //.colorama(0.4)
+    .rotate(0.009,()=>Math.sin(size)* -0.001 )
+    .modulateRotate(s0,()=>Math.sin(time) * 0.003)
+    .modulate(s0, 0.7)
+    .out()
+
+

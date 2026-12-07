@@ -1,0 +1,11 @@
+(async() => {
+    //filet mignon
+// AFALFL
+// instagram/a_f_alfl 
+
+osc(100,-0.0038,0.17).diff(osc(20,1).rotate(Math.PI/0.00003))
+
+	.out()
+
+
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,1 @@
+shape(2,[0.1,0.5].smooth(),[0.5,0.1].smooth()).modulate(noise(2,0.125),1).modulate(voronoi(0.375),0.25).modulate(shape([3,7].smooth(),[0.5,0.1].smooth(),[0.1,0.5].smooth()).scale([0,2].smooth())).contrast(1).invert().mult(voronoi(20,1,5).invert()).invert().mult(noise(3).thresh(),0.25).blend(o0).out()

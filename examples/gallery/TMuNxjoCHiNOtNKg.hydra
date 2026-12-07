@@ -1,0 +1,13 @@
+s0.initVideo("Apolline2.mp4");
+src(s0)
+	.luma(0.528)
+	.modulate(voronoi(1.716, 0.17, 5), 0.526)
+	.diff(src(o0)
+		.scale(1.005)
+		.rotate(0))
+	.posterize(5.955)
+	.color(1.8, 0.4, 2.2)
+	.kaleid(12)
+	.modulateRotate(noise(3), 0.5)
+	.out(o0);
+render(o0);

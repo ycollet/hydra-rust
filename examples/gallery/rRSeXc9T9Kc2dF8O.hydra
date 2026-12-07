@@ -1,0 +1,19 @@
+shape(200,()=>0.5+a.fft[2]*0.2).repeat(14,7).color(0.9,0.1,0.5).modulateScrollX(o0,90).scrollY(0.1,0.5)
+  .out()
+
+solid(0.9,0.1,0.5).add(osc(30,1)).kaleid(4).scale(1,0.5)
+  .layer(src(o1).mask(shape(4).rotate(0.785).scale(1,0.5).invert().scale(()=> 0.1 * Math.sin(time) + a.fft[3]*5)))
+.scale(()=>Math.sin(time/5))
+  //.rotate(1,1)
+  //.blend(o1,.1)
+  .out(o1)
+
+src(o1).blend(o2,0.1).kaleid(25).pixelate(1,1).layer(src(o0).luma(0.1).kaleid(10).rotate(0,0.1).pixelate(30,20)).out(o2)
+
+//shape(200,()=>0.5+a.fft[2]*0.2).color(0.9,0.1,0.5).scale(1,0.5).scrollY(0.1,10).scrollX(1,10).rotate(0,10).modulateScale(osc(0.1)).scale(()=> 0.00001 * Math.sin(time) + a.fft[3]*10)
+//.blend(o0,[0,0,0,1,0,0])
+//.blend(o1,[0,1,1,0,0,0])
+//.blend(o2,[0,0,0,0,1,0])
+//.out(o3)
+
+render(o1)

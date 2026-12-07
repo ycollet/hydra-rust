@@ -1,0 +1,12 @@
+
+
+
+
+
+
+shape(4)
+.modulateScale(osc(200, 0.5, 0.369))
+.modulatePixelate(noise(3).pixelate(8,8))
+.color(0.258,0.589,0.1)
+	.scrollY(() => Math.sin(time * 0.5))
+	.out()

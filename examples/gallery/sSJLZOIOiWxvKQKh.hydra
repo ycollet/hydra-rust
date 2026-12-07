@@ -1,0 +1,6 @@
+
+//afalfl 
+//instagram.com/a_f_alfl/
+speed=0.08
+voronoi(31,5,0.011).color(2,0.5,1.5,22).posterize(55,122)
+.scale(2,-5,22).modulate(voronoi(100,42,0.3)).out()

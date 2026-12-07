@@ -1,0 +1,38 @@
+setFunction({
+  name: 'rainbow',
+  type: 'src',
+  inputs: [],
+  glsl: `
+    vec3 col = vec3(0.5 + 0.5 * cos(_st.x * 6.28318 + vec3(0.0, 2.0, 4.0)));
+    return vec4(col, 1.0);
+  `
+});
+setFunction({
+  name: 'lightning',
+  type: 'src',
+  inputs: [{ name: 'scale', type: 'float', default: 10.0 }],
+  glsl: `
+    float noise = fract(sin(dot(_st * scale, vec2(12.9898, 78.233))) * 43758.5453);
+    float lightning = smoothstep(0.4, 0.41, noise) - smoothstep(0.41, 0.42, noise);
+    return vec4(vec3(lightning), 1.0);
+  `
+});
+setFunction({
+  name: 'hueCircle',
+  type: 'src',
+  inputs: [],
+  glsl: `
+    vec2 pos = _st * 2.0 - 1.0;
+    float angle = atan(pos.y, pos.x) / 6.28318 + 0.5;
+    vec3 col = vec3(0.5 + 0.5 * cos(angle * 6.28318 + vec3(0.0, 2.0, 4.0)));
+    return vec4(col, 1.0);
+  `
+});
+rainbow().out(o0);
+lightning(15.0).out(o1);
+hueCircle().out(o2);
+solid().diff(src(o0).scroll(()=>time,()=>time).diff(src(o0).scroll(()=>time,()=>time).rotate(Math.PI/2))).diff(src(o2).scale(2).rotate(1,1)).out(o3);
+
+render()
+
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

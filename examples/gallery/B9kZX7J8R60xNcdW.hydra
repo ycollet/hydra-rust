@@ -1,0 +1,23 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+hydraText.font = "serif"
+hydraText.lineWidth = "2%"
+str = " hydra! "
+myText = ['this', 'is', 'my', 'text']
+
+interval = 1 // how long to wait before changing text, in seconds
+
+lastUpdate = time // variable storing last time text was updated
+index = 0 // current index in text array
+
+// check whether interval has passed; if so, increase index of array
+update = () => {
+  if(time - lastUpdate > interval) {
+    index++
+    if(index >= myText.length) index = 0
+    lastUpdate = time
+    str = myText[index]
+    // re-render hydra sketch
+    text(str).out()
+  }
+}

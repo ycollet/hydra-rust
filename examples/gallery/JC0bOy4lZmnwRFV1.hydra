@@ -1,0 +1,29 @@
+// to breathe in a burning world
+// Ritchse
+window.initImg = function(source,url,isVideo=false){
+var img = document.createElement('img');
+img.crossOrigin = "anonymous";
+img.src = url;
+img.onload = function() {
+source.init({ src: img, dynamic: isVideo });};
+}
+osc().constructor.prototype.correctScale = function(source){
+  return this.scale(1,source.src.width/source.src.height*innerHeight/innerWidth)
+}
+initImg(s0,'https://i.imgur.com/i8yaQpl.jpg')
+initImg(s1,'https://i.imgur.com/K9UCnyK.jpg')
+initImg(s2,'https://i.imgur.com/QzsNloZ.png')
+src(s0).correctScale(s0).scale(1.5).scroll(.1,.15)
+	.modulateScale(src(s0).modulate(o0,2),()=>Math.sin(time/2)*.2)
+		.modulate(o0,-.02).scale(.95)
+  		.mult(src(o0).thresh(.5).scale(1.2).scrollX(-.01).invert(),[0,1,1,1,1].smooth())
+	.out()
+src(s1).correctScale(s1).scale(.7).mask(shape(4).scale(1.5,.97,1.53).scrollX(-.08)).modulateScale(src(o1).scale(1.2),.2)
+	.add(src(o1).scroll(-.05,-.1).modulate(src(o0).pixelate(256,128),-.08),.45)
+		.contrast(1.1)
+	.out(o1)
+src(o0).contrast(1.1).hue(.95).brightness(-.1)
+		.layer(src(o1).luma(.5).contrast(.9)).modulateScale(o1,-.15)
+		.layer(src(s2).mask(shape(64,.95)).correctScale(s2).scale(.15).scroll(.4,-.35))
+	.out(o3)
+render(o3)

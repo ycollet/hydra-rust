@@ -1,0 +1,14 @@
+
+// O0
+// por sergio Quiroga 
+// @serrrggio
+
+osc(5,1).modulate(noise(2),2).diff(o0)
+.add(src(o0).modulate(o0,.088),.2)
+
+.color(1.3)
+
+.brightness(.10)
+
+
+.out(o0)

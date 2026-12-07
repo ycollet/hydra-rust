@@ -1,0 +1,11 @@
+//ESTROMATOLITOS
+//JAIME LOBATO
+//http://www.jaimelobato.com/
+noise(10)
+  .luma(0.1, 1)
+  //.posterize([1, 5, 15, 100], 0.5)
+  .saturate(0.9)
+  .modulate(o0, () => 0.5 + (0.5 * Math.sin(time)))
+  .mask(noise(3))
+  .colorama(() => Math.sin(time * 0.1))
+  .out(o0);

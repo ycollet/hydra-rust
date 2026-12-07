@@ -1,0 +1,15 @@
+v=(a)=>voronoi(2,0.1,a)
+s=-0.9
+o=(a=0,b=1)=>v(a).contrast(b).modulateScale(v(0).contrast(1.5),s).modulateScale(v(0).contrast(1.5),s)
+
+osc(600,0).thresh().luma().modulateRotate(o(),3)
+  .mult(o(1,2).brightness(.5),1)
+  .out(o1)
+
+osc(600,0).thresh(0.9).luma().modulateRotate(o(),3.2)
+//   .mult(o(1,2).brightness(.5),1)
+  .out(o2)
+
+src(o1).layer(src(o2).scroll(0.01,0.01)).out(o0)
+
+// v(1).modulateScale(v(0),-1.7).out()

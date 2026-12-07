@@ -1,0 +1,1 @@
+osc(15,0.09,15).modulateRotate(o0).scrollY(0.5,0.02).scrollX(15,0,2).out()

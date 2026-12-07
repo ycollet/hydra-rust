@@ -1,0 +1,14 @@
+//IF MOUSE-X 
+function checkX(event){
+    const threshold=0.5; 
+    const mouseX=(event.clientX / window.innerWidth);
+    if (mouseX>threshold){
+        b1();
+    }else{
+        b2();}}
+function b1(){
+    shape(3).out()}
+function b2(){
+ 	shape(4).out()}
+document.addEventListener('mousemove', checkX);
+checkX({ clientX: window.innerWidth/2});

@@ -1,0 +1,15 @@
+// by Lilu Herlambang
+// IG : @a.v.suals
+
+voronoi (5,0.2,0.3)
+.modulate(osc(1000,0.3))
+.modulateScale(o0, ()=>mouse.x*0.003, ()=>mouse.y*0.0008)
+.color(7,-1,3,0.3,0.06,0.1,0.2,5)
+.brightness(-2)
+.modulate(osc(500,0.7,0.2).rotate(Math.sin*0.3))
+.diff(osc(200,0.3,10).modulateRotate(Math.sin*0.4))
+.scale(time*0.4)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.out()

@@ -1,0 +1,27 @@
+
+ 
+a.show()
+
+pb.setName("ALC8")
+
+s0.initCam()
+s1.initImage("https://www.nationalgeographic.com.es/medio/2022/12/12/serpiente-1_e35da5df_221212161848_1280x720.jpg")
+s2.initVideo("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZm14NHE3eWQyOWpvaHpqeTRvcmtxcHJzdWxsczI3cm5oNmhsaDFwNyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/e34HHm5F08FqM/giphy.gif")
+
+
+shape(9,1)
+ .rotate(5,0.99)
+ .color(() => a.fft[2]*5,() => a.fft[4], () => a.fft [2])
+ .mult(src(s0).colorama([0.005,0.33,0.66,1.0].fast(0.125)))
+ .add(src(s1), () => a.fft[2]*5)
+ .blend(src(s2), 0.2)
+ .out(o0)
+
+src(o1).modulate(noise(1),0.1).blend(shape(4),0.01)
+ .mask(src(s0))
+ .color(() => mouse.y / heigh, 2,() => a.fft[2])
+ .out(o1)
+render()
+
+
+

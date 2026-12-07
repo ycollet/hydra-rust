@@ -1,0 +1,67 @@
+// ===================================
+// ENTRE DOS MUNDOS
+// Lo analogo en el mundo digital
+// ===================================
+
+
+// ESCENA 1: MUNDO DIGITAL
+
+osc(5)
+  .repeat(5, 5)
+  .color(0.20, 0.70, 0.60)
+  .rotate(0.5)
+  .modulate(
+    noise(4, 0.25),
+    () => mouse.y / height * 1.18
+  )
+  .out(o0)
+
+
+// ESCENA 2: MUNDO ANALOGO
+
+shape(4, 0.35, 0.001)
+  .repeat(10, 6)
+  .color(0.8, 0.25, 0.7)
+  .modulate(
+    noise(2.5, 0.1),
+    () => mouse.y / height * 2.9
+  )
+  .out(o1)
+
+
+// ESCENA 3: DOS PANTALLAS SEPARADAS
+
+src(o0)
+  .mask(
+    shape(4, 0.5, 0.001)
+      .scale(1, 1, 2)
+      .scrollX(-0.25)
+  )
+  .add(
+    src(o1)
+      .mask(
+        shape(4, 0.5, 0.001)
+          .scale(1, 1, 2)
+          .scrollX(0.25)
+      )
+  )
+  .out(o2)
+
+
+// ESCENA 4: FUSION ORGANICA
+
+src(o0)
+  .modulate(
+    src(o1),
+    () => mouse.y / height * 0.4
+  )
+  .blend(
+    src(o1),
+    () => mouse.x / width
+  )
+  .out(o3)
+
+
+// MOSTRAR DOS PANTALLAS
+
+render(o0)

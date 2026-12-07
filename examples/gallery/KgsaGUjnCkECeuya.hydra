@@ -1,0 +1,8 @@
+s0.initScreen()
+src(o0)
+.diff(src(o1),10)
+.modulate(src(o1),.001)
+.mask(shape(4),()=> 0.02*(time/10))
+
+.out(o1)
+render(o1)

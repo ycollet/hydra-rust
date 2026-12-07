@@ -1,0 +1,16 @@
+(async() => {
+    
+//lucas y su computadora
+//natural sky
+//lucasysucomputadora.github.io/lysuc-web
+
+src(o0)
+  .layer(osc(12,0.01,2)
+         .rotate()
+         .luma(0.3)
+         .mask(shape(144,0.3,0.00001)))
+  .rotate(()=>time/7)
+  .scale(1.2)
+  .repeat(1.2,1.1)
+  .out()
+})().catch(err=>log(err.message,"log-error"))

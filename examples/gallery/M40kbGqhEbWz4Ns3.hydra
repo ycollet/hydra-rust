@@ -1,0 +1,11 @@
+s0.initScreen()
+src(s0)
+
+
+.kaleid(8)
+.rotate (0,-1.5)
+
+ .out(o0)
+
+
+render(o0)

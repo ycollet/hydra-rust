@@ -1,0 +1,11 @@
+// here
+// @devonwho
+
+osc(20, 0.3, 1)
+  .kaleid()
+  .repeat(2, 2)
+  .kaleid()
+  .diff(shape(2, 0.1))
+  .diff(osc(30, 0.1))
+  .luma(0.8)
+  .out();

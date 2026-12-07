@@ -1,0 +1,13 @@
+
+
+noise(2).posterize(10).colorama([-.1,.4].smooth())
+  .pixelate(200,100)
+  .modulate(osc(5,[.1,.2,.1,.4].fast(2)))
+
+  .diff(src(o0).scale([1.03,.94].smooth())).add(solid(-1,-1,-1),.1)
+  .rotate([.04,-.05,.01,-.1].fast(.1).ease('easeInOutCubic'))
+
+  .out()
+
+
+speed = .5

@@ -1,0 +1,57 @@
+//hydra-pixels
+//read pixels from each hydra output
+//by RITCHSE
+
+await loadScript('https://hydra-extensions.glitch.me/hydra-pixels.js')
+await loadScript('https://github.com/Tonejs/Tone.js/releases/download/14.7.39/Tone.js')
+
+//music from these visuals:
+osc(50,.09,1.6)
+	.diff(osc(30).luma())
+.out()
+
+//visualizer of what's going on:
+oct = ()=> shape(8,.3).diff(shape(8,.28)).luma()
+src(o0)
+	.layer(
+  		oct()
+         	.color(1,0,0)
+         	.scale(()=>1+(r/255))
+    )
+  	.layer(
+  		oct()
+         	.color(0,1,0)
+         	.scale(()=>1+(g/255))
+    )
+	.layer(
+  		oct()
+         	.color(0,0,1)
+         	.scale(()=>1+(b/255))
+    )
+	.layer(src(o0).scale(128).mask(shape(4,.03,0)))
+	.out(o1)
+
+render(o1)
+
+setResolution(innerWidth/2,innerHeight/2)
+
+synthr = new Tone.Synth().toDestination();
+synthg = new Tone.Synth().toDestination();
+synthb = new Tone.Synth().toDestination();
+window.r=0;window.g=0;window.b=0;
+window.thr = 200 //threshold
+update = ()=> {
+  pr = r; pg = g; pb = b
+  pixel = o0.read(width/2,height/2) //magic!
+  r = pixel[0]; g = pixel[1]; b = pixel[2]
+  if(r>thr && pr<thr)
+  	synthr.triggerAttackRelease("C4", "6n")
+  if(g>thr && pg<thr)
+  	synthg.triggerAttackRelease("E4", "4n")
+  if(b>thr && pb<thr)
+  	synthb.triggerAttackRelease("G4", "8n")
+}
+
+
+
+

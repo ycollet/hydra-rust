@@ -1,0 +1,1 @@
+osc (function () {return 12 * Math.sin (time * 20)}).out ()

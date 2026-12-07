@@ -1,0 +1,14 @@
+(async() => {
+    
+// BIENVENIDOS ESTUDIANTES DE IAAI !!!  
+// POR FAVOR, REVISEN LA PRESENTACIÓN ADJUNTA. HAY EJEMPLOS DE TODO
+
+
+osc(0.9, -0.5, 1).
+	posterize(1.5).
+	rotate(-15)
+.out()
+render(o0)
+
+
+})().catch(err=>log(err.message,"log-error"))

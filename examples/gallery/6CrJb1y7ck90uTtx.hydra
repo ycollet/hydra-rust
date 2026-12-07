@@ -1,0 +1,11 @@
+s0.initImage("https://i.ibb.co/2MPDjd6/180516-titech-tiles.jpg")
+
+t=0
+src(o0).modulate(
+  gradient().pixelate(2,2).brightness(-0.5).color(.8,1)
+  ,-0.15)
+  .layer(
+  src(s0).contrast(1.25).scale(.3).mask(shape(4,0.3,1e-6))
+  .modulateScale(noise(8,.2).pixelate(8,8).brightness(1).posterize(3,1),.5)
+  )
+  .out()

@@ -1,0 +1,7 @@
+//combina distintos comportamientos para lograr crear una textura unica.
+//combines different behaviors to create a unique texture.
+osc(299,1.5,1.5)
+.add(voronoi(1.4))
+.add(noise(4.1))
+.kaleid(3)
+.out()

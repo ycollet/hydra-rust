@@ -1,0 +1,15 @@
+//Alexandre Rangel
+//www.instagram.com/quasecinema
+
+osc(500,.005).thresh(.9,.01)
+.mult( noise(1.8,.02).thresh(.4,0) )
+
+.diff(
+  osc(500,.005).thresh(.9,.01).rotate(3.14/2)
+  .mult( noise(1.8,.02).thresh(.4,0).invert() )
+)
+
+.mult( osc(1,0,2).brightness(.25) )
+
+.rotate( ()=>time/100 )
+.out()

@@ -1,0 +1,14 @@
+//"im not coder. it`s just experimental activity."
+//by n4W1 
+//ig: @n.a.w.i.t.o
+
+osc(16,1,1)
+
+	.rotate(90,.001,0)
+	.mult(osc(8,0,10).modulate(osc(4) .rotate(.1,.1), 15))
+    .color(4,.3,.5)
+
+.posterize([20,20,10].fast(1).smooth(.3))
+
+
+  .out(o0)

@@ -1,0 +1,1 @@
+osc(1000,0.01,0.5).pixelate(1000,2000).rotate(0,1).blend(noise(19,2),5).out()

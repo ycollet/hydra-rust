@@ -1,0 +1,34 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Daniu Risaro
+
+osc(()=>(a.fft[0])*2, .5, ()=>(a.fft[1]))
+	.rotate(0, 0.1)
+	.mult(osc(10, 0.1).modulate(osc(20).rotate(0, -0.1), 2))
+	.color(2,0.9,0.39)
+  .out(o0)
+
+voronoi(()=>(a.fft[0]), .5, ()=>(a.fft[1]))
+	.rotate(0, 0.1)
+	.mult(osc(10, 0.1).modulate(osc(20).rotate(0, -0.1), 2))
+	.color(2,0.9,0.39)
+	.blend(o0)
+  .out(o1)
+
+osc(()=>(a.fft[2]), .5, ()=>(a.fft[0]))
+	.rotate(0, 0.1)
+	.mult(osc(10, 0.1).modulate(osc(20).rotate(0, -0.1), 2))
+	.color(2,1.9,0.39)
+	.mult(o0, .3)
+	.blend(o1)
+  .out(o2)
+
+noise(()=>(a.fft[1]), .2, ()=>(a.fft[0]))
+	.rotate(0, 0.1)
+	.mult(osc(10, 0.1).modulate(osc(20).rotate(0, -0.1), 2))
+	.color(2,1.9,2.3)
+	.diff(o1)
+	.mult(o0,1)
+  .out(o3)
+
+
+render(o3)

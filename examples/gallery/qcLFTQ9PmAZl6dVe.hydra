@@ -1,0 +1,55 @@
+// Face 0
+gradient([3, 4, 4])
+voronoi(100,3,5)
+  .modulateRotate(osc(2,0.5,10).kaleid(5).scale(0.5),15,10)
+  .mult(osc(50,20,20).kaleid(10))
+   .mask(osc(20,0,2)
+  .brightness( () => Math.sin(time)))
+	.out(o0);
+
+// Face 1
+noise(() => Math.sin(time / 100) * 50, () => Math.sin(time / 2) / 500);
+gradient(10)
+	.scrollX(0, ({
+		time
+	}) => Math.sin(time * 0.5) * 0.5)
+	.scrollY(0, ({
+		time
+	}) => Math.sin(time * 0.1) * -0.7)
+	.pixelate([5, 2, 4.299], [15, 8])
+	.scale(0.15)
+	.modulate(noise(1, 0.25))
+	.out(o1);
+
+// Face 2
+shape([5.948, 5, 6].fast(0.1)
+		.smooth(1), 0.000001, [0.03, 0.7].smooth(1))
+	.color(0.2, 0.4, 0.3)
+	.scrollX(() => Math.sin(time * 0.27))
+	.add(shape([4, 5, 6].fast(0.1)
+			.smooth(1), 0.000001, [0.2, 0.7, 0.5, 0.417].smooth(1))
+		.color(0.015, 0.2, 0.5)
+		.scrollY(0.592)
+		.scrollX(() => Math.sin(time * 0.007)))
+	.add(shape([7.016, 0.335, 6].fast(0.1)
+			.smooth(0.194), 0.000001, [0.2, 0.814, 0.373].smooth(1))
+		.color(0.2, 0.4, 0.6)
+		.scrollY(-0.35)
+		.scrollX(() => Math.sin(time * 0.41) * -1.78))
+	.add(src(o2)
+		.shift(0.001, 0.01, 0.001)
+		.scrollX([0.05, -0.025].fast(0.1)
+			.smooth(1))
+		.scale([2.091, 0.9].fast(0.3)
+			.smooth(1), [1.05, 1.597, 1].fast(0.29)
+			.smooth(1)), 0.85)
+	.modulate(voronoi(16.402, 2, 2))
+	.out(o2);
+
+//Face 3
+gradient([0.3,0.3,3])
+voronoi(33,3,30).rotate(3,0.3,0).modulateScale(o2,0.3).color(-3,3,0).brightness(3)
+ .mask(voronoi(),3,0.5).invert([0,1])
+  .out(o3);
+
+render();

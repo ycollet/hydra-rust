@@ -1,0 +1,3 @@
+osc()
+  .layer(osc(90, 0.01,() => (a.fft[0]*20)).mask(shape(2)))
+  .out(o0)

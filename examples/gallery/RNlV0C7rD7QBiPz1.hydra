@@ -1,0 +1,9 @@
+// by @_HasBeen_ variation on Débora Falleiros Gonzales sketch
+
+osc(4).add(noise(5,.5)).color(1,.5,3).pixelate(160,90).modulateScale(osc(0.15,85).rotate(10).thresh(.7)).out()
+
+
+
+
+
+

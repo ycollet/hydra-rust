@@ -1,0 +1,2 @@
+
+osc(200,3,3).color(0,50,250).diff(noise(10,45)).brightness(.5).out(o0)

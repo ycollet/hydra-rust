@@ -1,0 +1,3 @@
+//@HirotoshiUchida 
+src(o1).scale([1,2].smooth()).rotate(.1,.1).diff(src(o1).scale([1,2].ease('sin')).rotate(.2,.2)).diff(src(o1).scale([1,2].ease('easeInOutCubic')).rotate(.3,.3)).diff(src(o1).scale([1,2].ease('easeInOutQuart')).rotate(.4,.4)).diff(src(o1).scale([1,2].ease('easeInOutQuint')).rotate(.5,.5)).diff(shape(4,.15,.5).colorama(5).luma().rotate(.6,.6)).mask(osc(60,1/8,300).luma().kaleid(4).rotate(1.57/2).rotate(.7,.7)).scale([3/4,2].smooth()).out()
+shape(4).colorama().luma().out(o1)

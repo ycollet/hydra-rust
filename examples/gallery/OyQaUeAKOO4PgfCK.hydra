@@ -1,0 +1,7 @@
+//@hoynoestarey
+
+noise(3,0.6,9)
+voronoi(80,0.25)
+osc(8,0.7,5)
+
+.out()

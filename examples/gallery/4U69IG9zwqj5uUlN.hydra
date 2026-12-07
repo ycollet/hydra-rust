@@ -1,0 +1,14 @@
+
+myPattern = '1 98 [9 51]*100'.slow(4)
+
+
+note(myPattern)
+	.play(2)
+
+
+src(s0)
+	.repeat(P(myPattern))
+	.out()
+
+shape (20)
+color ([89.7]. smooth())

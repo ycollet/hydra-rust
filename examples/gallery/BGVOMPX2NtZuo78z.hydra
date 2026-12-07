@@ -1,0 +1,4 @@
+noise(15)
+.posterize(8)
+.colorama( ()=>time/900)
+.out()

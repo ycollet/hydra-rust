@@ -1,0 +1,12 @@
+
+//@ferdoropeza
+
+osc(250, 0.002, [0,1,0].ease())
+  .modulateRotate(osc(1),[0.8, 0.2, 0.5,11].smooth(),()=>time*0.1)
+  .blend(o0,[0.7,0.59].smooth())
+  .modulate(osc([1, 30, 0.3, 20,0.01]),0.009)
+  .contrast([5,3.5].smooth())
+  .mult(osc([5, 0.2, 8, 0.3, 12, 2, 10, 1]),0.025)
+  .invert(0.2)
+  .scale(1.01)
+  .out(o0)

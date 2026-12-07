@@ -1,0 +1,1 @@
+voronoi(7,3,4).diff(osc(9,2)).shift(0.8,0.4,0.2).saturate(1).out()

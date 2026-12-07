@@ -1,0 +1,6 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc( [1,10,50,100,250,500].fast(2) ).out(o0)
+shape().scale(1.5,1,1).out(o0)
+osc(20).contrast( () => Math.sin(time) * 5 ).out(o0)

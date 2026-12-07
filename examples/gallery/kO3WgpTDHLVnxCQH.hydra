@@ -1,0 +1,39 @@
+s0.initCam()
+
+src(s0)
+
+  // Imagen grisácea
+  .saturate(0.1)
+  .contrast(1.15)
+  .brightness(-0.05)
+
+  // Distorsión suave
+  .modulate(
+    noise(2, 0.2),
+    0.04
+  )
+
+  .modulateScale(
+    osc(1, 0.1),
+    0.015
+  )
+
+  // Mezclar con frames anteriores
+  .blend(
+    src(o0)
+      .scale(1.001)
+      .brightness(-0.03),
+    0.5
+  )
+
+  // Segundo eco
+  .blend(
+    src(o2)
+      .scale(2.002)
+      .brightness(-0.6),
+    0.15
+  )
+
+  .out(o0)
+
+render(o0)

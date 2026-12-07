@@ -1,0 +1,7 @@
+await loadScript("https://thechanceidea.com/hydra.js");
+
+gradient(t(.001))
+  .mult(gradient(t(.005)))
+  .pixelate(50,50)
+  .pixelate(s(10, 3, 43), s(10, 5, 33))
+  .out()

@@ -1,0 +1,12 @@
+// 1. Cargar imagen desde Imgur
+s0.initImage("https://i.imgur.com/p9VtrRd.jpeg");
+// 2. Bucle de Datamosh sin espiral
+src(s0)
+	.blend(o0, 0.012)
+	.colorama(() => Math.sin(time * 30.901) * 0.014)
+	.modulate(noise(17.268, 0.281)
+		.pixelate(2., 3.624)
+		.scrollX(() => Math.sin(time * 1.267) * 0.017), 0.428)
+	.scrollX(() => time % 5.259 > 1.07 ? 0.1 : 0.549)
+	.scrollY(-0.001)
+	.out(o0);

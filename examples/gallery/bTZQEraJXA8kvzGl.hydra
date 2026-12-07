@@ -1,0 +1,7 @@
+s0.initCam()
+src(s0).brightness(0.3).contrast().out(o0)
+src(s0).scale(1.2).brightness(0.3).modulate(noise(0.5),()=>a.fft[0]).out(o1)
+src(s0).scale(1.9).brightness(0.3).modulate(noise(1),()=>a.fft[0]).out(o2)
+src(s0).brightness(0.3).modulate(noise(1.5),()=>a.fft[0]).out(o3)
+
+render()

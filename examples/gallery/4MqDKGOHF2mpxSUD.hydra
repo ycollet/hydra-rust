@@ -1,0 +1,5 @@
+osc(80,0,0.1)
+.pixelate(100,10)
+.scrollY(()=>time*0.4)
+.color(0,1,0)
+.out()

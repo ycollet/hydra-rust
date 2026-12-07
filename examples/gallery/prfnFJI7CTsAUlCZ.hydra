@@ -1,0 +1,3 @@
+//Ball and circle wave
+//@HirotoshiUchida 
+voronoi([1,4].smooth(),0,2).modulate(noise(1).repeat(1.5,1.5).thresh()).modulate(shape(360,.4,.9).luma().colorama([0,10].smooth().fast(1/10)).repeat([1,4].smooth(),[1,4].smooth())).color([0,1].smooth(),[0,1].smooth().fast(1/2),[0,1].smooth().fast(1/4)).contrast(1.01).out()

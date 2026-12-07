@@ -1,0 +1,16 @@
+//Camera rotation that adjusts the type with colorful wave mask
+//@HirotoshiUchida
+setResolution(1000,1000)
+s0.initCam()
+speed=1/2
+frame=1000
+time=1
+fps=30
+smooth=50
+linear=20
+sin=()=>Math.sin(time)
+cos=()=>Math.cos(time)
+tan=()=>Math.tan(time)
+hsb=()=>osc(10,0.5,300).diff(gradient(1)).diff(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth())).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).saturate([0,10].smooth()).brightness([0,1].smooth()).contrast([1,2].smooth())
+solid(1,1,1).diff(hsb().scale(()=>Math.tan(time))).invert().layer(src(o1).mask(src(o0)).invert()).add(o0,[0,1].ease(cos).fast(1/4)).out(o0)
+src(s0).invert().scale([0,1].ease(sin)).blend(o1,[0,1.01].ease(tan)).modulateScrollY(osc(1).scroll(()=>Math.sin(time),()=>Math.cos(time))).modulateScrollY(osc(2).scroll(()=>Math.cos(time/2),()=>Math.sin(time/2))).modulateRotate(osc(3).rotate(1.01,1.01),()=>Math.tan(time)).modulateScale(osc(4).scale(1.01),()=>Math.tan(time)).mult(hsb().invert().scale(()=>Math.tan(time/-1))).invert([0,1].ease('sin')).diff(src(s0).modulateScale(shape([3,7].smooth(),[0,1].smooth(),[0,1].reverse().smooth())).rotate(1,1).diff(o1)).out(o1)

@@ -1,0 +1,16 @@
+s1.initCam()
+
+osc(-20, 0.1, 0.3)
+  .color(2, 0.1)
+  .kaleid(7)
+  .rotate(1, 0.1)
+  .scrollX(0, 0.1, 10)
+  .repeat().kaleid(7)
+  .out(o1);
+
+src(s1)
+  .color(1.1,5)
+  .modulate(o1)
+  .modulateRotate(noise())
+  .colorama()
+  .out()

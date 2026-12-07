@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// ElBee via Rodrigo Velasco
+
+
+osc(50,0.1,0.5)
+	.color(0.8, 0.1, () => (a.fft[0]*3.5))
+	.rotate(0.5, 0.08)
+	.modulateRotate(o1, () => (a.fft[0]*2) + 1)
+	.out(o0)
+
+osc(15)
+	.rotate([-2,2], 0.8)
+	.modulateRotate(o0, () => (a.fft[0]*0.75))
+	.out(o1)
+
+a.show ()

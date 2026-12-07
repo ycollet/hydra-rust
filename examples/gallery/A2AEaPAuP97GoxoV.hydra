@@ -1,0 +1,4 @@
+
+noise(100,50).layer(osc(1,1.5,1.5)).add(shape(3,0.5,0.5).scale(0.25,1.25,1.25))
+ .out()
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

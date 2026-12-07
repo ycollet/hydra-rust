@@ -1,0 +1,31 @@
+
+p = new P5({mode: 'WEBGL'})
+
+let car;
+car = p.loadModel('https://raw.githubusercontent.com/flordefuego/test_to_upload_stuff/main/car.obj')
+p.angleMode(p.DEGREES);
+p.draw= ()=>{
+p.background(0,0,0,0);  
+p.scale(20);
+p.normalMaterial();
+p.rotateX(180);
+p.rotateY(p.frameCount);
+p.rotateZ(-10)
+p.model(car);
+}
+p.hide();
+
+s0.init({src:p.canvas})
+s1.initCam()
+
+src(s1)
+.scale(1,-1)
+.layer(osc(104,0.1).thresh(0.99,0)
+.add(osc(100,-0.1).thresh(0.99,0).rotate(()=>Math.PI/2),2)
+.luma()
+.modulateScale(gradient().g(),2,0.1)
+.modulateScale(noise(5),-0.1).mask(shape(4,[0,1].smooth(),0)))
+.layer(src(s0))
+.out()
+
+document.getElementById("editor-container").style.display = "none";

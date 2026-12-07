@@ -1,0 +1,13 @@
+
+ 
+
+
+s0.initVideo(" https://cdn.glitch.me/9bcbfb12-1868-4d08-8cee-2393aa27acad/866BCC56-41CA-4728-9734-00E75D5244F9.mov?v=1659393492622 ")
+src(s0).add(s1).rotate(5,0.5).kaleid(4).scroll(0.5,0.5,0,0).scale(1.5,1,0.5,0.5).out()
+
+s1.initImage(" https://cdn.glitch.global/9bcbfb12-1868-4d08-8cee-2393aa27acad/SAINTE%20Chapelle%20in%20green%20%26%20gold%20texture%20-%20Fortuny.jpeg?v=1659391143687 ").out()
+
+
+
+
+

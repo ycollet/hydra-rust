@@ -1,0 +1,15 @@
+
+// REEMPLAZA ESTA URL por tu link directo de Postimages o GitHub Gist
+s0.initImage("https://i.postimg.cc/CLFzwFdb/gauchito.jpg")
+
+src(s0)
+  // Filtro Rojo e hiper-saturado solicitado
+ // .color(9, 1, 1)
+ .saturate(6) 
+  
+  // Efectos audiorítmicos
+  //.scale(() =>  6+ a.fft[0] * 0.2) // Pulso con los bajos
+  //.contrast(1.9)
+ //.modulate(noise(8, 0.1), () => a.fft[2] * 0.8) // Deformación con agudos
+// .pixelate(() => 10 + a.fft[1] * 8) // Pixelado dinámico con los medios
+  .out()

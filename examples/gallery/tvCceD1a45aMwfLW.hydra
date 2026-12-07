@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by SERIES
+// https://twitter.com/53R135
+src(o0)
+  .scale(.5)
+  .layer(osc(30,0.1,1.5).mask(noise(10, 1)))
+  .color(1,0,0)
+  .modulateScrollX(gradient([1,2,4]),0.7,.25)
+  .rotate(11,0 )
+  .out(o0)
+

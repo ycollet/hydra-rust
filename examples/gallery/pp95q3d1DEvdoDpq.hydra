@@ -1,0 +1,80 @@
+//Noisefloor 34 Visual 3
+//Cam Mansanarez | @noir_mak
+
+//a.show()
+a.setBins(6)
+a.setCutoff(1)
+a.setScale(6)
+a.setSmooth(0.5)
+
+// >>>>>Start with buffer o0, then move to o1, then o2 for peaks, back to o0 or o1 as appropriate.
+//BASE SHAPE LAYER
+shape(2, 0.005, 0.1) //change 2nd value as needed for line thickness              
+//ROTATION OPTIONS
+    //Standard Rotation //begin here, adjust speed of rotation to build
+    .rotate(0.25, 0.5)
+    
+    //Sin Rotation
+    .rotate(0.25, () => Math.sin(time/2) * 0.5) // add after kaleid intro
+    .kaleid([99, 2, 3].smooth(0.4).fast(0.1)) // start here with smooth at 0.4, adjust fast and smooth remove for shape transform
+    .rotate(0.5, -5) //adjust 2nd value to change speed of rotation
+    .modulate(voronoi(20, 2, 10), 0.01) //adjust modulation amount to get dithering	
+.contrast(1.2)
+
+//SCALE OPTIONS
+    //Standard Scale
+    .scale([0.2, 0.5].smooth(0.4)) //begin here
+    //Sin Scale
+    //.scale( () => 0.25 + Math.sin(time * 0.03) * 0.02 ) //optional scale without audio
+    //Scale Audio
+    //.scale( () => 0.15 + a.fft[0] * 0.2)
+    
+//GEOMETRY CONTROLS
+    //.repeat(3, 1) //add when needin more shapes
+    //.scrollY(0.5, [0.25, 0.5, 0.3, 0.1].smooth(0.4).fast(0.5)) //add to scroll shapes vertically
+    //.scrollX(0.5, [-1, 0, 1].smooth(0.4).fast(0.5)) //add to scroll shapes horizontally
+.luma(0.5, 0.25) //always on
+
+//DATA MOSH SHAPE
+    //.layer(src(o0).mask(shape(99, 1).scale([0, 2].smooth(0.4).fast(2)), 0.9)).modulateScale(o0, 0.03)
+
+.out(o0)
+
+//BACKGROUND NOISE KALEID
+  shape(2, 0.005, 1) //always on
+	.scale(0.76) //always on
+  	.modulateKaleid(osc(11,0.5,0), 5) //change modulation amount, decrease value for less kaleid size.
+  	.scale(0.1, 0.3) //always on
+    .modulate(noise(5, 0.1), 0.1) //always on
+    .rotate(0.1, () => Math.sin(time) * 0.01) //adjust multiplier for more rotation
+	.layer(src(o0).scale(1.1))
+
+//DATA MOSH SHAPE
+    //.layer(src(o1).mask(shape(4, 1).scale([1, 0, 2, 0].smooth(0.6).fast(1)), 0.9)).modulateScale(o0, 0.03) //adjust fast() as needed
+    
+.out(o1)
+
+//Final CRT TV Layer w/ Colorama
+gradient(0).r(1).repeat(36,1).scrollX(0.1, 0.1) //always on
+  	//.kaleid([2, 4, 6, 8].smooth(0.4)) //add for "box" effect
+	.scale(0.5)
+	.brightness( () => a.fft[1] * 0.2) //always on
+	//.colorama([0, 0.124, 0.24, 0.45].fast(0.5)) //activate for color channels
+	.mask(src(o1)) //always on
+	//.modulateScale(osc(6,[-10,-1,-0.1,0,0.1,1,10]),[-0.6, 1].smooth()) //activate for wobble
+	.contrast(2)
+
+//COLOR WASH
+  	//.sub(osc(2, 1, 90).color(0.2,0,1, 0), 0.8)
+    //.hue(()=>time/50)
+
+//.colorama(0.1)
+
+.out(o2)
+
+hush()
+speed=0.1
+a.hide()
+render(o0)
+
+

@@ -1,0 +1,5 @@
+
+osc(7,0.6,()=>time/2 +1).modulatePixelate(osc(8,0.4,1).rotate(()=>time/8))
+.diff(osc(20,0.2,1).thresh(0.9,0.9))
+.diff(osc(20,0.2,1).thresh(0.9,0.9).rotate(1.5))
+  .out()

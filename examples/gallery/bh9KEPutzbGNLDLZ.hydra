@@ -1,0 +1,9 @@
+(async() => {
+    osc(() => Math.tan(time) / 2)
+	.diff(osc(() => -1 * Math.tan(time) / 2)
+		.rotate(.5 * (22 / 7)))
+	.colorama([1, 10, 100, 1000])
+	.kaleid(10)
+	.blend(o0)
+	.out(o0)
+})().catch(err=>log(err.message,"log-error"))

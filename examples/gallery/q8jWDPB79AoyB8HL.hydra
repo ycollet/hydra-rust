@@ -1,0 +1,11 @@
+// ALLGENRE
+
+speed=0.2
+osc(20, 0.2,1).color(2, 2).mask(noise(0.8)).out(o1);
+noise(10)
+  .diff(osc(30,0.1,1).modulate(o1, 2))
+  .diff(osc(1, 0.1))
+  .modulate(o0, 0.03)
+  .scrollY(0.1)
+  .modulateScrollY(o0, 0.1)
+  .out();

@@ -1,0 +1,15 @@
+s0.initCam()
+s1.initCam()
+a.show()
+
+src(s0)
+  .blend(
+    src(s0)
+      .diff(src(s1).scrollX(0.05)) 
+      .pixelate(() => 50 + a.fft[1]*100, () => 1 + a.fft[1]*30) 
+      .contrast(3)
+      .posterize(2) 
+      .invert()
+      .modulate(noise(1), () => a.fft[1]*0.2)
+  , 0.2)
+  .out()

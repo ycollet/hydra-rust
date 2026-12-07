@@ -1,0 +1,6 @@
+// galactic sight
+//instagram: sebastnlopz___
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/5/5e/Messier83_-_Heic1403a.jpg")
+s2.initImage("https://upload.wikimedia.org/wikipedia/commons/b/b7/Eye_I.jpg")
+
+osc(0.6,1).modulate(src(s0).rotate(1,0.25).modulate(noise(),0.03),4).modulate(src(s2).rotate(1,-0.25),2).out(o0)

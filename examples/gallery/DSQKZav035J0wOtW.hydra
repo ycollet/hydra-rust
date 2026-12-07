@@ -1,0 +1,9 @@
+
+  shape(() => Math.sin(time)+1*2)
+.rotate(() => Math.PI * mouse.x /180)
+.repeatY(()=>Math.sin(time)*10)
+.scale(() => Math.PI/4).kaleid(100)
+  .saturate(5)
+  .modulatePixelate(noise(50,1),300)
+  .out(o0)
+

@@ -1,0 +1,68 @@
+// Arquitecturas de la memoria · Karen · el centro de Medellín en blanco y negro, al ritmo de la canción
+// Ctrl + Shift + Enter corre todo · Ctrl + Shift + H oculta el código
+const cancion = "https://raw.githubusercontent.com/Saralunarm1/Hydra/main/My%20Song.mp3"
+const repo = "https://raw.githubusercontent.com/Saralunarm1/Karen/main/"
+const fotos = ["Cupula%20Rafael%20Uribe%20Uribe.jpeg", "Torre%20San%20Ignacio.jpeg", "WhatsApp%20Image%202026-09-21%20at%204.37.02%20PM.jpeg",
+  "rafaelribeuribe%20%281%29.jpg", "TORRE%20SAN%20IGNACIO%20%281%29.jpeg"].map(f => repo + f)
+
+// 1 · audio: golpe = picos del bajo · chispa = picos de medios · brillo = picos de agudos
+if (!window.sonido) {
+  const audio = new Audio(cancion); audio.crossOrigin = "anonymous"; audio.loop = true
+  const ctx = new AudioContext(), an = ctx.createAnalyser(); an.fftSize = 1024
+  ctx.createMediaElementSource(audio).connect(an); an.connect(ctx.destination)
+  const data = new Uint8Array(an.frequencyBinCount)
+  const prom = (a, b) => data.slice(a, b).reduce((s, x) => s + x, 0) / (b - a) / 255
+  const pico = (v, base, antes, f) => Math.max(antes * 0.9, Math.min(1, Math.max(0, (v - base) * f)))
+  window.sonido = { audio, ctx, bajo: 0, medio: 0, alto: 0, bB: 0, bM: 0, bA: 0, golpe: 0, chispa: 0, brillo: 0, deriva: 0 }
+  const leer = () => {
+    an.getByteFrequencyData(data)
+    const r = sonido, b = prom(1, 5), m = prom(10, 60), a = prom(80, 250)
+    r.bajo += (b - r.bajo) * 0.2; r.medio += (m - r.medio) * 0.2; r.alto += (a - r.alto) * 0.2
+    r.bB += (r.bajo - r.bB) * 0.01; r.bM += (r.medio - r.bM) * 0.01; r.bA += (r.alto - r.bA) * 0.01
+    r.golpe = pico(r.bajo, r.bB, r.golpe, 8); r.chispa = pico(r.medio, r.bM, r.chispa, 10); r.brillo = pico(r.alto, r.bA, r.brillo, 14)
+    r.deriva += 0.0002 + r.golpe * 0.002
+    requestAnimationFrame(leer)
+  }
+  leer()
+}
+sonido.ctx.resume(); sonido.audio.play() // para pausar: sonido.audio.pause()
+
+// 2 · fotos: s0 y s1 se turnan; en un golpe fuerte (o cada 12 s) entra la siguiente foto
+if (!window.memoria) {
+  s0.initImage(fotos[0]); s1.initImage(fotos[1])
+  window.memoria = { i: 1, activa: 0, mezcla: 0, ultimo: performance.now(), pendiente: false }
+  const paso = () => {
+    const m = memoria, ahora = performance.now(), espera = ahora - m.ultimo
+    if (!m.pendiente && ((sonido.golpe > 0.85 && espera > 6000) || espera > 12000)) { m.activa = 1 - m.activa; m.ultimo = ahora; m.pendiente = true }
+    m.mezcla += (m.activa - m.mezcla) * 0.04
+    if (m.pendiente && Math.abs(m.activa - m.mezcla) < 0.01) {
+      m.i = (m.i + 1) % fotos.length; (m.activa ? s0 : s1).initImage(fotos[m.i]); m.pendiente = false
+    }
+    requestAnimationFrame(paso)
+  }
+  paso()
+}
+// cada foto mantiene su proporción y se repite a los lados como una trama
+const ajuste = (s) => () => { const i = s.src; return i && i.naturalWidth ? (i.naturalWidth / i.naturalHeight) / (innerWidth / innerHeight) : 1 }
+const foto = (s) => src(s).scale(1, ajuste(s), 1).scroll(() => sonido.deriva, 0)
+
+// 3 · o1: blanco y negro de alto contraste, se deforma con el bajo
+foto(s0).blend(foto(s1), () => memoria.mezcla)
+  .saturate(0).contrast(() => 1.6 + sonido.golpe * 1.2)
+  .modulate(noise(3, 0.1), () => 0.004 + sonido.golpe * 0.03)
+  .out(o1)
+
+// 4 · o2: contornos luminosos que dejan ecos hacia arriba
+src(o1).diff(src(o1).scroll(0.0015, 0.0015)).contrast(3)
+  .add(src(o2).scroll(0, () => -0.002 - sonido.chispa * 0.006), 0.75)
+  .out(o2)
+
+// 5 · o0: negativo (se voltea en los golpes más fuertes) + contornos + doble exposición + grano
+src(o1)
+  .invert(() => sonido.golpe > 0.92 ? 0 : 1)
+  .blend(src(o1).invert().scale(() => 1.25 + sonido.chispa * 0.2), 0.15)
+  .add(src(o2), () => 0.3 + sonido.brillo * 0.5)
+  .add(noise(400, 4), () => 0.05 + sonido.brillo * 0.1)
+  .saturate(0).contrast(1.2)
+  .out(o0)
+render(o0)

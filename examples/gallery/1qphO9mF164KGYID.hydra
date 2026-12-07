@@ -1,0 +1,4 @@
+voronoi(2,1,3).
+add(shape(5,0.1,0.5)).
+add(osc(1,1,2)).
+out()

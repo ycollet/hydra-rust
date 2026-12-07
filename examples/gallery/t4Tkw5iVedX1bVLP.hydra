@@ -1,0 +1,16 @@
+(async() => {
+    //Guava Lamp
+//Elijah melanson @elmelanson
+//
+
+gradient(.5,0).colorama(()=>time/20).luma(.4)
+.diff(shape(8,.4,0).rotate(.5,.4,1).repeat(6,2)
+.blend(shape(4,.1,0).rotate(.5,.4,1).repeat(4,4)).repeat(2,2))
+.rotate(.1,-.1,-.2).repeat(1,2,59,2).diff(src(o0).rotate(-.1,.1,.2))
+.modulateHue(o0, Math.sin(1,1)).diff(osc(.5,1,0))
+.modulateScale(o0)
+.modulateScale(o0, Math.sin(1,3)).blend(o0).blend(o0).blend(o0).blend(o0)
+
+.out(o0)
+
+})().catch(err=>log(err.message,"log-error"))

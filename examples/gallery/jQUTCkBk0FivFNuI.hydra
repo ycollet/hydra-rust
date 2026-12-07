@@ -1,0 +1,15 @@
+
+//danielsamama
+//instagram.com/dnlsmm.studio
+
+A = window.innerHeight/window.innerWidth
+
+solid(0,0,0).add(noise(400,.5).scale(1,A,1),.4)
+.layer(shape(300,.49).scale(.33,A,1).luma(.1).scrollX(()=>Math.sin(time*2)/15).scrollX(.0665))
+
+.layer(shape(300,.5).scale(1,A,1).repeat(3,3).invert().luma(.1))
+
+
+.out()
+
+//hush()

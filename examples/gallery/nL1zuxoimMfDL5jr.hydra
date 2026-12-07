@@ -1,0 +1,18 @@
+gradient(1).repeat(1,1)
+.scrollY(()=>time*.5).scrollX(()=>time*.2)
+.kaleid(4)
+.mask(osc(20, [.1,.1,.1, -.4].fast(1.3)).modulate(noise(3), [0,0,0,.03]))
+.add(src(o0).scale(.94).kaleid(2), [.1,.7].ease('sin'))
+.blend(
+  shape(3,.3, .3).mult(gradient()).repeat(4,4).rotate(()=>time).add(src(o0).scale(.7).hue(), .5)
+, [0,1,0,0,1].fast(4))
+.blend(
+  osc(40, .1, .9).pixelate(18,12).rotate(Math.PI/2).modulate(voronoi(2, 1.3, .3)).kaleid(2).scrollX(.2).rotate(.2).kaleid(2)
+  .diff(src(o0).scale(2))
+  .modulateScale(src(o0).scale(1.3))
+, [0,0,0,1,0,1].fast(4))
+.blend(o0, [0,.95].ease('sin'))
+.add(src(o0).contrast(1.5), [0,0,0,0,0,0,0,3].fast(26))
+.out()
+
+speed = 2.5

@@ -1,0 +1,42 @@
+(async() => {
+    s0.initImage("https://i.imgur.com/fSetTpo.png")
+
+A = window.innerHeight/window.innerWidth
+R=1
+
+
+
+src(s0).scale(2,A,1)
+
+.modulate(noise(1,0).pixelate(5,20),2)
+.modulateRotate(src(s0),-.5)
+.mult(src(s0),.2)
+
+
+
+.modulateScrollX(src(o0),-.25)
+//.modulate(src(o0).repeat(10,1),.075)
+// .add(src(s0).luma(2))
+.hue(-.015)
+  .saturate(2)
+
+.scrollY(.2)
+
+.blend(o0).blend(o0)
+
+.out(o0)
+
+src(o0)
+.rotate(.35)
+.modulateRotate(gradient(),-.2)
+.modulateRotate(shape(100,.5,2).scale(1,A),.25)
+.out(o1)
+
+render(o1)
+
+
+
+setResolution(innerWidth*R,innerWidth*R)
+// setResolution(8268, 5906)
+
+})().catch(err=>log(err.message,"log-error"))

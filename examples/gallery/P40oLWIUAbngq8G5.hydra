@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+pb.setName("paco")
+
+noise(2,0.5,.04)
+.modulateScale(o0,2)
+.diff(src(o0).scale(1.2))
+.out()

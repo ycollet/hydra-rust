@@ -1,0 +1,5 @@
+ // cosmos eye
+// instagram: sebastnlopz___
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/5/5e/Messier83_-_Heic1403a.jpg")
+s2.initImage("https://upload.wikimedia.org/wikipedia/commons/b/b7/Eye_I.jpg")
+osc(2,0.21).rotate(1,0.25).modulate(noise(10,0.1),0.2).modulate(s2,1).rotate(0,0.3).modulate(noise(200,1),0.0052).modulate(s0,0.1).out(o0)

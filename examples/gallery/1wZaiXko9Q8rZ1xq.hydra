@@ -1,0 +1,22 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// 3.0
+// by ΔNDR0M3DΔ
+// https://www.instagram.com/androm3_da/
+
+osc(3000,-0.1,1)
+.mult(osc(2000,-50,-150).rotate(0.7))
+.posterize([40, 20, 20].smooth(10))
+.color(142, 68, 173 )
+.out(o5)
+speed=10
+
+voronoi(-11,-0.7,-0.1,8).kaleid(-110,-20,45).hue(150).modulate((voronoi(0.1,22,5))).modulate(osc(10,0,0.1)).rotate(-1,0.8,-1.5).scrollX(2,0).colorama(142, 68, 173 ).diff(o10).out(o10)
+
+gradient([155, 89, 18]).diff(o5).blend(o10).out(o3)
+voronoi(204, 204, 255).rotate(5,0.5,0).modulateScale(o20,0.15).color(142, 68, 173 ).brightness(30).out(o3)
+shape(3500,0.5,500).invert(({time})=>Math.csin(time)*5).out(o20)
+.out()
+
+
+render(o1)
+

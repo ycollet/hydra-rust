@@ -1,0 +1,11 @@
+s0.initVideo('https://upload.wikimedia.org/wikipedia/commons/c/ce/Computer-assisted-quantification-of-motile-and-invasive-capabilities-of-cancer-cells-srep15338-s7.ogv',{mag:'linear',min:'linear'})
+
+src(o0)
+  .diff(s0)
+  .luma(.1)
+  .scale(.98)
+  .blend(s0,.1)
+  .colorama(.02)
+  .rotate(Math.PI/8)
+  .blend(o0)
+  .out()

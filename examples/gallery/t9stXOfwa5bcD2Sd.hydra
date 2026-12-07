@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// CNDSD
+// http://malitzincortes.net/
+// crazy squares
+shape(6.198, (0.01, () => 0.2 + a.fft[2]), 1.899)
+	.mult(osc(1, 1)
+		.modulate(osc(9.354)
+			.rotate(0.709, 0.005), 3))
+	.color(1, 2, 4)
+	.saturate(0.2)
+	.luma(1.073, 0.05, (5, () => 1.783 + a.fft[3]))
+	.scale3(0.337, () => 0.9 + a.fft[3])
+	.diff(o0)
+	.out(o0);

@@ -1,0 +1,14 @@
+
+//Ángel Jara
+solid()
+.layer(osc(120).rotate(1,1)
+.diff(osc(90,.01).thresh(0.65,0.1).rotate(Math.PI/2).diff(osc(90,.01).thresh(0.1,0.1).rotate(Math.PI/3)))
+.mask(shape(3,0.7).scale(()=>Math.sin(time)*0.5+1.5,0.5))
+.luma(0.9))
+.layer(osc(80).rotate(11)
+.diff(osc(90,.05).thresh(0.65,0.1).rotate(Math.PI/2).diff(osc(90,.01).thresh(0.1,0.1).rotate(Math.PI/3)))
+.mask(shape(3,1)
+.rotate(1,1)
+).luma())
+.mask(shape(4,0.8))
+.out()

@@ -1,0 +1,25 @@
+// Design System: Dark Dubstep / Acid-Vectordelia
+// Paleta: #000000 (Onyx), #00FF41 (Matrix Green), #5D00FF (Electric Indigo)
+// BPM: 140 (2.33 Hz)
+a.setSmooth(0.8);
+a.setBins(4);
+const bpm = 140;
+const beat = () => Math.sin(time * (bpm / 60) * Math.PI);
+shape(0.773, () => a.fft[0] * 1.5 + 0.1, 0)
+	.color(0.3, 0, 1)
+	.repeat(10, 10)
+	.modulate(noise(2.088, 0.15)
+		.scrollX(() => time * 0.05)
+		.scrollY(() => time * 0.05))
+	.layer(osc(40, 0.01, 1.5)
+		.mask(shape(121.215, () => a.fft[1] * 0.8))
+		.color(0, 1, 0.25)
+		.luma(0.146, 0.05))
+	.posterize(4)
+	.contrast(3.585)
+	.brightness(-0.15)
+	.rotate(() => time * 0.2 + a.fft[2])
+	.modulateScale(osc(2, 0.5)
+		.mult(noise(5.476), 0.5))
+	.scale(() => 1 + a.fft[0] * 0.4)
+	.out(o0);

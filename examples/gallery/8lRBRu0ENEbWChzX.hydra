@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+shape(7,0.4,0.001)//esta funcion crea una figura geometrica segun los numeros
+  .rotate(-45,77)//esta funcion hace que la figura rote segun los grados
+  .color(0.5,0.5,0.7).//esta funcion puso 0.5 de red, 0.5 de green y 0.7 de blue
+sub(voronoi(5,0.3,0.5).kaleid(7))//esta funcion crea el voronoid y el kailed unos cuadrados distorcionados y el sub lo fuciona con la otra funsion
+  .out()//punto final.

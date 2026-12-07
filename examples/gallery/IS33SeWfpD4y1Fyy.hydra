@@ -1,0 +1,22 @@
+/* Corte dark, viaje en el tiempo
+@lucasuait
+*/
+
+osc(50, 0.4, 1)
+  .modulateScale(noise(0.1, 1, 0.1))
+  .colorama(-0.02)
+  .kaleid(100)
+  .hue(0.5)
+  .layer(
+    osc(0.5, 500, 0.5).mask(shape(6, 0.2, 0.2))
+  )
+  .blend(
+    shape(4).color(1).colorama(-0.02),
+    () => Math.sin(time) * 5 + 5
+  )
+  .scale(
+    1,
+    1,
+    () => window.innerWidth / window.innerHeight
+  )
+  .out();

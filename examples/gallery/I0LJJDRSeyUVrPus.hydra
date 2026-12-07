@@ -1,0 +1,102 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Noise Floor 34 Visual 1
+//Cam Mansanarez | @noir_mak
+
+// --- Audio setup (subtle + smooth) ---
+//a.show()
+a.setBins(6)
+a.setSmooth(0.9)
+a.setScale(8)     
+a.setCutoff(2)
+//a.show()
+
+// Time helpers
+// --- helpers (drop near your other audio helpers) ---
+const lerp  = (a,b,t) => a + (b - a) * t
+const clamp = (x) => Math.max(0, Math.min(1, x))
+
+// Slow time ramp (≈ 30–35s to reach 1 if speed=0.03)
+const rampSpeed = 0.03
+const ramp = () => clamp(time * rampSpeed)
+
+// Audio energy (bias to bass, smoothness uses your a.setSmooth)
+const energy = () => clamp(bass() * 0.7 + mids() * 0.3)
+
+// Final visibility envelope: starts near 0, grows with time, perks up with music
+const vis = () => clamp( ramp() * 0.7 + energy() * 0.6 )
+
+// Handy band helpers
+const bass  = () => a.fft[0]
+const mids  = () => a.fft[3]
+const highs = () => a.fft[5]
+
+
+// --- Sources ---
+s0.initVideo("https://videos.pexels.com/video-files/32446624/13838164_1920_1080_30fps.mp4")
+s1.initVideo("https://videos.pexels.com/video-files/27980888/12280599_1920_1080_30fps.mp4")
+
+// Mask Layer
+src(s0)
+  	.rotate(0.1, 0.03)
+  	.modulate(osc(10, 0.2, 1.5).rotate(0.3),() => 0.05 + bass() * 0.25)
+	//.layer(src(o0).mask(shape(4,0.5,0.01))) //activate for tunnel   
+
+    //Color Line 1 CL1
+    //.saturate(0).thresh(0.3, 0.1) //Begin with black and white compsition, add color as music develops. 
+	//Color Line 2 CL2
+    .hue([-0.5, -0.25, 0, 0.25, 0.3, 0.5, 1].smooth().fast(0.2)).saturate(0.5) //First color activation, disable CL1
+  	//Color Line 3 CL3
+    //.colorama([0.1, 0.2, 0.3].smooth().fast(0.5)).saturate(0.75) //Second color activation, disable CL1 +CL2
+	.contrast(() => 1.4 + mids() * 0.2) //always on
+  	.mask(shape([4, 5, 7, 23], [0.1, 0.4], 0.15).scrollY(0.015).rotate(0.5)) //always on
+    .scale([0.5, 2].smooth())
+	
+    //Orb Modulation Options
+    //.modulateRotate(osc(1,0.5,0).kaleid(50).scale(0.5),15,0) //Rotate Orb Pixels
+    //.modulateRepeat(noise( () => Math.sin(time/10)*3 , () => Math.sin(time/10)/500 ), 3.0, 3.0, 0.5, 0.5) //Scatter and Modulate Noise Orb Pixels
+    //.modulate(osc(() => Math.sin(time/1), 5, 0.3).rotate(0.2, 2), 0.5) //Scatter and Glitch Orb Pixels
+  
+  .out(o0)
+
+// Final Mix (keep it calm; react mostly in the layer + rotation mod)
+src(s1)
+  //Background Layer
+  .saturate(0)
+  .contrast(2)
+  .kaleid([2, 3, 4, 5]) //start with no Kaleid, add Kaleid for more depth/action
+  //.modulateRotate(shape(999, -0.3, 0.5), 0.3) //add with .kaleid if extra rotation wanted
+  //.modulatePixelate(noise([1, 5, 10, 25], 0.5),[10, 50, 100, 200]) //Modulate Pixelation of Background
+  //.modulatePixelate(noise(3).pixelate([1, 3],[6, 8, 10]),1024,8) //optional to deepen pixelation
+
+  .layer(
+    src(o0).scale([2, 1])
+  	//.modulateRepeat(osc(10), 5, [1, 3, 5], 0.5, [0.1, 0.5]) //option to add more Orbs
+)
+
+//Another diff() overlay updated:
+//.scale(0.7, 0.7)
+//.diff(o0)
+
+
+//Blend experiment:
+ //       .colorama(0.4).invert()//.contrast()
+  //  .blend(o1, 0.9)
+   // .scale(0.99)
+
+
+//Coloring:
+  	.add(
+  osc(2, 1, 90)
+  .color(0.2,0,1)
+)
+.hue(()=>time/50)
+
+  .out(o1)
+
+speed = 0.5
+a.hide()
+//hush()
+
+//begin with just render buffer o0 and then switch to buffer o1 when ready to add background.
+render(o1)
+

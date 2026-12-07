@@ -1,0 +1,33 @@
+//Inspirado en una estrofa de "juntos y en soledad" de los mil jinetes
+//CON SHIFT+CONTROL+H ESCONDES EL CODIGO :) Y PUEDES MOVER EL MOUSE Y VER QUE PASA :)
+
+s0.initImage("https://i.ibb.co/xmHdSH4/Firefly-Extremely-realistic-and-detailed-night-scene-a-person-smoking-sitting-on-the-window-looking.jpg")
+s1.initImage("https://i.ibb.co/8M189G3/Firefly-Extremely-realistic-and-detailed-night-scene-a-person-smoking-sitting-on-the-window-looking.png")
+p1 = new P5() 
+s2.init({src: p1.canvas})
+textArray = ["Llegó igual que un ladrón","justo yo fumaba en la ventana","primera fila para contarte lo qué pasó","juro que pasó","suspendida sobre el techo del vecino apareció","una esfera de luz","y sentí mi cuerpo congelarse","luego fulminantemente volver en calor","todo enrojeció","fue estar dentro de un rubí"]
+
+p1.draw = () => {
+  p1.clear();
+  newTime = Math.trunc(time/4);
+	index = Math.floor(newTime%textArray.length);
+    p1.textAlign(p1.CENTER);
+  p1.fill(255);
+     p1.textFont("Times",25);
+  p1.text(textArray[index], p1.width/2, p1.height/1.05); 
+}
+
+src(s0)
+  .scale(1,0.9).add(noise(1)).saturate(5).color(0.0,0.1,.5).
+layer(shape(500,0.1,[0.9,0.5].smooth(1)
+           ).color(10).luma().scale(1,0.5).scroll(() => -mouse.x*0.001, () => -mouse.y*0.001).blend(o0,.9))
+  .layer(src(s1)
+         .colorama(0.01)
+         .saturate(0.1).color(0.0,0.1,.5)
+         .scale(1,0.9).modulate(s1,.0005).modulateScale(o0,.05))
+.modulate(o0,.0075).blend(o0,.25).modulateScale(o0,.05)
+.saturate([1,1.5].ease('easeInOutCubic').fast(0.1))
+  .layer(src(s2).modulate(s2,0.99925))
+  .out()
+
+render(o0)

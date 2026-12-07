@@ -1,0 +1,5 @@
+osc(10,0).shift(()=>Math.sin(time),0,0).add(solid(0,0,0)).out(o0)
+osc(10,0).shift(0,()=>Math.sin(time),0).add(solid(0,0,0)).out(o1)
+osc(10,0).shift(0,0,()=>Math.sin(time)).add(solid(0,0,0)).out(o2)
+noise(2,0.1).shift(()=>Math.sin(time),()=>Math.sin(time),()=>Math.sin(time)).add(solid(0,0,0)).out(o3)
+render()

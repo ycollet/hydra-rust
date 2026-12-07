@@ -1,0 +1,8 @@
+//instagram @flaviogfonseca
+//twitter @Fl4vioGoncalves
+s0.initCam(1)
+src(s0)
+.mult(shape(4).color(1,2,0).diff(osc(10,2,4)))
+.diff(shape(1).color(1,2,0).diff(osc(1,2,4)))
+.mult(shape(2).color(1,1,0).diff(osc(2,2,4)))
+.out()

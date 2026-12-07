@@ -1,0 +1,96 @@
+
+ // -----------------------------
+// 1. Inicializar o0 vacío
+// -----------------------------
+osc(1,0,0).out(o0)
+
+
+// -----------------------------
+// 2. TUS CAPAS LÍQUIDAS
+// -----------------------------
+
+// Verde → o1
+osc(3, 0.03, 0.8)
+  .color(0.649, 1, 0)
+  .modulateScale(noise(2, 0.2), 0.5)
+  .scale(1.2)
+  .out(o1);
+
+// Rojo → o2
+osc(2.2, 0.025, 0.9)
+  .color(1, 0, 0)
+  .rotate(0.2)
+  .modulate(noise(3, 0.15), 0.668)
+  .scale(1.1)
+  .out(o2);
+
+// Azul → o3 (antes azul, pero ahora lo usaremos también como buffer de mezcla)
+osc(1.406, 0.03, 0.9)
+  .color(0.554, 0, 1)
+  .rotate(-0.3)
+  .modulate(noise(4, 0.18), 0.6)
+  .scale(1.25)
+  .out(o3);
+
+
+// -----------------------------
+// 3. ESTÁTICA + SCANLINES
+// (todo hecho dentro de o3 para no usar o4/o5/o6)
+// -----------------------------
+
+noise(4, 0.4)
+  .modulate(noise(6, 0.3), 0.3)
+  .scrollY(() => Math.sin(time * 0.8) * 0.01)
+  .contrast(1.4)
+  .brightness(5)
+
+  .add(
+    shape(4, 0.18, 0.001)   // <<< más gruesas (antes 0.1)
+      .repeat(1, 380)
+      .scrollY(() => Math.sin(time * 0.5) * 0.02)
+      .brightness(0.15)     // <<< más luminosas (antes -0.4)
+      .contrast(1.5),       // <<< menos contraste interno para que brillen más
+    0.6
+  )
+
+  .modulate(noise(3, 0.2), 0.2)
+  .contrast(1.15)
+  .out(o3)
+
+  // <<–– ESTO ES IMPORTANTE: toda la estática queda en o3
+
+
+// -----------------------------
+// 4. FUSIÓN FINAL: lava + estática
+// -----------------------------
+
+src(o1)
+  .add(src(o2), 1.415)
+  // azul ya existe dentro de o3, así que lo reintroducimos aquí
+  .add(
+    osc(1.406, 0.03, 0.9)
+      .color(0.554, 0, 1)
+      .rotate(-0.3)
+      .modulate(noise(4, 0.18), 0.6)
+      .scale(1.25),
+    0.8
+  )
+  .modulate(noise(2, 0.094), 0.2)
+  .colorama(0.005)
+  .saturate(0.39)
+  .brightness(0.15)
+  .contrast(1.2)
+
+  // integrar la estática (que ahora está en o3)
+  .blend(src(o3), () => 0.25 + 0.25 * Math.sin(time * 0.3))
+
+  // máscara para que la estática quede dentro de las gotas
+  .mask(
+    src(o1)
+      .add(src(o2), 1.415)
+      .luma()
+      .thresh(0.15, 0.5)
+  )
+
+  .out(o0);
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

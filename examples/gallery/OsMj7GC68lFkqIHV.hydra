@@ -1,0 +1,7 @@
+// twitter: @fipiaggio
+osc(30, 0.1, [1,2,3,4])
+.mask(shape([4,20, 50]).scale(() => Math.sin(time)*0.5+2).modulate(noise(() => Math.cos(time*0.5)*5)))
+.blend(o0)
+.modulate(o0,0.2)
+.rotate(0,0.05)
+.out()

@@ -1,0 +1,8 @@
+osc(5,.4,1).rotate(0, 0.2).kaleid().repeat(33,[1,2,3])
+.diff(osc(5,.05,7).rotate(0,0.2))
+.mask(shape(7,.7,0).scrollX(0,.03).scrollY(0,0.1).repeat(2,2).rotate(0,.04))
+.diff(shape(99,.1,[.4,.4,.6,.6,.4,]).repeat(33,33).rotate(0,.025))
+.kaleid(99)
+.pixelate(300,400)
+.out()
+

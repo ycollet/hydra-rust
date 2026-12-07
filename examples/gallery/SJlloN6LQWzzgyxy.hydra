@@ -1,0 +1,7 @@
+// sinanatraa
+
+osc(25).add(noise(a.ttf[1]* 5,a.ttf[1]* 2)).color(0, 0, 3).colorama(10).out()
+
+
+
+

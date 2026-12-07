@@ -1,0 +1,14 @@
+src(o0).layer(
+  shape(4,.2,0).scale(1,0.5).r().mult(osc(3,.2,1))
+  .modulate(
+    osc(1,1).brightness(-.5)
+    .color(1,0),1)
+  .modulateRotate(
+    osc(1,1).mult(osc(1,1))
+    .add(osc(2,1),0.3).pixelate(1,1).brightness(-.5),Math.PI))
+.kaleid(0.9).scrollX(0,0.1)
+.blend(o0,.75)
+.colorama(0.00075)
+  .contrast(1)
+.saturate(1.001)
+  .out()

@@ -1,0 +1,14 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+voronoi(4,0.4,0.7)
+.rotate(9)
+.modulateRepeatX(osc(10))
+.color(1,2,116)
+.brightness(0.5)
+.pixelate(90,90)
+.modulateScrollY(osc(8),0.5,0.1)
+.luma(0.5,0.1)
+.mult(osc(13,0.3,6606))
+
+.out(o0)

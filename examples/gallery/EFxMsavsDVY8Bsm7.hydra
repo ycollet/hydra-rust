@@ -1,0 +1,22 @@
+(async() => {
+    // ee_1 . EYE IN THE SKY
+// example of mask and function modulation
+// e_e // @eerie_ear
+noise(4.911)
+	.colorama(1.706)
+	.posterize(3.966)
+	.kaleid(50)
+	.mask(shape(25, 0.25)
+		.modulateScale(noise(400.5, 0.484)))
+	.mask(shape(400, 1, 2.225))
+	.modulateScale(osc(7.258, 0.04, 0.062)
+		.kaleid(50))
+	.mult(osc(20, 0.25, 2.4)
+		.kaleid(50), 0.25)
+	.scale(2.75, 0.65, 0.5)
+	.modulate(noise(0.5))
+	.saturate(5.897)
+	.posterize(0.93, 0.2)
+	.scale(1.5)
+	.out();
+})().catch(err=>log(err.message,"log-error"))

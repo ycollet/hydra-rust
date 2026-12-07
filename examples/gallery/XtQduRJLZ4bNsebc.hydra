@@ -1,0 +1,47 @@
+
+//Glitchtober 2025 10.3.2025 Uncanny
+//Cam Mansanarez | @noir_mak
+
+a.show()
+a.setBins(6)
+a.setScale(8)
+a.setSmooth(.9)
+a.setCutoff(2)
+
+s0.initVideo("https://files.catbox.moe/essd0z.mp4")
+
+shape(2, .001, 0.15)
+.color(1, 1, 1)
+.scrollY(0.5, () => a.fft[0]*-.15)
+.modulate(osc(10, 0.1, 0).rotate(0), 0.1)   // sine-like scanning distortion
+//.modulate(osc(() => 10 + a.fft[0]*.20, 0.1, 0), 2)
+//.rotate(Math.PI/2)
+  .out(o0)
+
+// Mirrored
+src(s0)
+  .out(o1)
+
+// Ghost Clone
+src(o1)
+  .layer(src(o1).scrollX(0.01).blend(o1, 2))
+  .diff(src(o1).scale(1.001))           // ghosting effect
+  .saturate(1.2)
+  .contrast(1.2)
+  .out(o2)
+
+//Layer Mix
+src(o0)
+.add(src(o2),.95)
+.rotate(Math.PI/2)
+.scale(1, 1, 2, 1)
+  //.modulate(noise(3, 0.2).pixelate(100,60), () => a.fft[3]*0.3) // audio-driven glitch blocks
+  .scrollX(() => a.fft[0]*0.01)                                // bass nudges the frame
+.out(o3)
+
+a.hide()
+render(o2)
+
+
+
+

@@ -1,0 +1,17 @@
+//ANA G ig @muy_mal_ana_gabriela
+s0.initCam()
+src(s0)
+	.diff(o0)
+	.saturate(2)
+//.colorama(-0.161)
+.out(o0)
+
+shape(176, () => a.fft[0] * 2.1761)
+  .modulate(noise(2222,2))
+  .out(o1)
+
+src(o1) 
+  .modulateKaleid(o0) 
+  .out(o3)
+
+render(o3)

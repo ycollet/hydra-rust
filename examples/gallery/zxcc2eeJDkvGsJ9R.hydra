@@ -1,0 +1,13 @@
+//Live-VisualFx
+//By Davide Panicola @pnc.services
+
+s0.initScreen(0)
+  src(s0).scrollX(-20,-0.1,1,9)
+  .pixelate(3000,3000).diff(src(o0).scale(-2))
+  .color([0, 0].smooth(0), 0.25, 0.9)
+  .modulateScale(osc(0.25,0.5).modulateRotate(o1,400,300))
+.out(o0)
+voronoi(30,400)
+  	.modulateScale(osc(200).rotate(Math.sin(time)),0.9)
+  	.thresh(0.39)
+  .out(o1)

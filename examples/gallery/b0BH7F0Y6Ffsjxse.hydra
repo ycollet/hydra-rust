@@ -1,0 +1,16 @@
+
+//2022_07_94
+
+//ブレンド系の関数を使うよ
+
+//modulateScrollY
+//modulateScrollY(texture, scrollX = 0.5, speed )
+//textureにソース、scrollXで具合を, speedでスピードを
+
+
+voronoi(5,2,0.5).modulateScrollY( osc(30), scrollX = 0.2, -0.5 ).out(o0)
+voronoi(5,2,0.5).modulateScrollY( noise(5), scrollX = 0.2, -0.5 ).out(o1)
+voronoi(5,2,0.5).modulateScrollY( voronoi(7), 0.2,-0.5 ).out(o2)
+voronoi(5,2,0.5).modulateScrollY( shape(3), 0.2, -0.5 ).out(o3)
+
+render()

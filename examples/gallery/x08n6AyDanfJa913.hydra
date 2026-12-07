@@ -1,0 +1,33 @@
+// Visuals for Deep Tech House
+// Licensed under CC BY-NC-SA 4.0
+
+// This code is designed to be audio-reactive, with parameters
+// tied to the bass frequencies (a.fft[0]) and mid-low frequencies (a.fft[1]).
+
+// Layer 1: A primary, bass-reactive visual element.
+// The `osc` frequency and scale are driven by the audio.
+// The pattern "breathes" with the bass drum (a.fft[0]).
+osc(() => 10 + Math.sin(time * 0.1) * 5, 0.1, 0.5) // Pattern frequency now evolves slowly over time
+  .color(() => 0.5 + Math.sin(time * 0.5) * 0.5, 0.5, () => 0.5 + Math.cos(time * 0.6) * 0.5) // Colors now change continuously
+  .rotate(() => 0.05 + a.fft[1] * 1.5) // Rotation remains audio-reactive only
+  .scale(() => 1 + a.fft[0] * 4.0) // Scale remains audio-reactive only
+  .modulate(noise(() => 2 + Math.cos(time * 0.3), 0.1), 0.1) // Noise texture also evolves
+  .out(o0)
+
+// Layer 2: A secondary, mid-range reactive layer for added complexity.
+// `noise` creates a grainy texture that reacts to the music.
+// The color reacts strongly to the mid-low frequencies (a.fft[1]).
+noise(() => 2 + Math.cos(time * 0.3), 0.1) // Noise frequency evolves slowly
+  .color(() => Math.sin(time) * 0.5, () => a.fft[1] * 10, () => Math.cos(time) * 0.5) // Color now changes with time and audio
+  .mult(osc(2, 0.1, 0))
+  .diff(o0)
+  .out(o1)
+
+// Final output: Combine the two layers and create a dynamic background.
+// The background color also changes with time and reacts to the bass.
+solid(() => 0.1 + a.sin(time * 0.2), () => 0.1 + a.cos(time * 0.3), () => 0.2 + a.sin(time * 0.4)) // Background color is fully time-based
+  .blend(o0, 0.8) // Blend the first layer
+  .blend(o1, 0.5) // Blend the second layer
+  .out()
+
+

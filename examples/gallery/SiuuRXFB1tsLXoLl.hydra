@@ -1,0 +1,32 @@
+shape(4).
+scale(3).
+mask(
+  src(o1)
+).
+out(o0)
+
+shape(4).
+rotate(({time}) => time*.1).
+modulateScale(
+  noise(({time})=>4*Math.sin(time*.09))
+,2).
+out(o1)
+
+src(o2).
+//invert().
+shift(.01,.01,0).
+colorama(.01).
+//modulateRotate(osc(1)).
+scrollX(({time})=>.001*Math.sin(time*.07)).
+scrollY(({time})=>.001*Math.sin(time*.08)).
+scale(1.001).
+layer(
+	src(o0).
+  	color(({time})=>Math.sin(.4*time),
+          0,({time})=>Math.sin(.5*time))
+).
+//blend(o2,({time})=>Math.abs(sin(.7*time))).
+//blend(o2).
+out(o2)
+
+render(o2)

@@ -1,0 +1,30 @@
+p1 = new P5()
+p1.textSize(23);
+p1.fill('azure');
+p1.stroke('white');
+//p1.strokeWeight([0.7,0.95].smooth());
+p1.textFont('Courier');
+p1.textStyle(p1.ITALIC);
+p1.textAlign(p1.LEFT);
+p1.text('Deja que te acompañe hasta tu casa y pueda ver', (p1.displayWidth/14), p1.displayHeight/3.08);
+p1.text('el brillo de tus ojos antes de dormir...', (p1.displayWidth/14), p1.displayHeight/2.675);
+p1.text('Y dar otro paso que me acerque más a ti,', (p1.displayWidth/14), p1.displayHeight/1.99);
+p1.text('deseo estar dormida escuchando tu voz.', (p1.displayWidth/14), p1.displayHeight/1.8175);
+p1.text('Mirarte hasta al amanecer ❤︎', (p1.displayWidth/14), p1.displayHeight/1.475);
+p1.hide()
+//p1.clear()
+s2.init({src: p1.canvas})
+
+s0.initImage("https://i.ibb.co/XyGQ8zm/Fondo-de-Metal.jpg")
+s1.initImage("https://i.ibb.co/PckTr1W/Flor-de-Metal.jpg")
+
+src(s0).modulateRotate(noise(0.5)).modulateScale(voronoi(0.1)).blend(o0,.95)
+  .layer(src(s1).modulatePixelate(s1,({time})=>Math.cos(time*1)*5+2.5).saturate(1.5).brightness(0.1).scale(0.8,0.35).scrollX(0.075).mask(shape(4,0.79,0.12).scale(0.875,0.35).scrollX(-0.205))).out()
+
+src(o0).colorama(0.005)
+  .brightness(0.05)
+.add(o0,0.15)
+.add(shape(2,0.00001).repeat(200,200).scale(0.1,0.1).mask(shape(4,1).scale(0.6,0.6).scrollX(0.16325)))
+.diff(src(s2).scrollX(-0.1))
+  .out(o1)
+render(o1)

@@ -1,0 +1,11 @@
+
+//Daniel Oropeza
+//based on e_e
+
+shape(4).repeat(4).modulateScale(osc(3,-0.3)).add(src(o0),0.3)
+.modulateScale(osc(0.155),9.9).scale(0.14)
+.scale(0.6)
+.add(solid(0,1,1).mask(o0),1).contrast(1)
+.mult(gradient((5)),()=>Math.cos(time))
+  .posterize(7.5,0.125)
+  .out(o0)

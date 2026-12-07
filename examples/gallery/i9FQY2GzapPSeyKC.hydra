@@ -1,0 +1,8 @@
+osc(95,.001).modulate(shape(.5,.08,1).invert(()=>Math.sin(time)/99.2),()=>a.fft[.3]).out(o0)
+ 
+ 
+voronoi(5000000, .6, 100).add(o0).out(o1)
+ 
+ 
+ 
+render(o1)

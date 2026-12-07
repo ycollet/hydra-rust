@@ -1,0 +1,12 @@
+// Happy Diwali 2023
+
+// In the tradition of the last six years, here is a Hydra sketch to pray for light and prosperity for everyone.
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Abhinay Khoparzi
+// http://khoparzi.com/
+
+gradient().colorama(0.05).hue(0.3).modulateRotate(voronoi().blend(noise())).kaleid(8).out(o1)
+src(o1)
+ .rotate(()=>(Math.sin(time/4) * 0.4)).diff(o1, 0.9).scale(1, 1, ()=>(window.innerWidth/window.innerHeight))
+ .out()

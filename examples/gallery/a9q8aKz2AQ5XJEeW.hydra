@@ -1,0 +1,19 @@
+
+// Resplandor 
+// por Pablo Guchuvo
+render(o0)
+
+noise(3).modulatePixelate(noise(3).pixelate(8,8),512,8)
+
+.layer(noise(3).colorama(2,0.4,2).modulatePixelate(noise(30).pixelate(80,80),512))
+
+.layer(noise(-3).color(1,0.4,2,({time})=>Math.sin(time*0.9)))
+
+.add(osc(1,1,1))
+.add(noise(3,0.4),0.9)       
+.add(voronoi(3,0.4),0.9)       
+
+       
+.out()
+
+

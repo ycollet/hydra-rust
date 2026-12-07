@@ -1,0 +1,5 @@
+shape(60,0.02,0.01).scrollX(({time})=>Math.sin(time*2)/2.1).scrollY(({time})=>Math.sin(time*2.5)/2.05).repeat(20,20).modulate(osc(5))
+.modulateRotate(shape(60,0.01,1.3),-1)
+.add(src(o0).saturate(0.3),0.98975)
+.modulateRotate(shape(16,0.3,0.7),0.01).scale([1,1.2].smooth().fast(0.1))
+.out()

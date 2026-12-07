@@ -1,0 +1,5 @@
+
+
+
+s0.initImage('https://i.ibb.co/LdnQNgY/Cat.png')
+src(s0).color(1,[0,1],1).add(noise(1,0)).colorama([0,0.1].smooth()).out(o0)

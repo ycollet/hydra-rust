@@ -1,0 +1,29 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//CNDSD
+//http://malitzincortes.net/
+//ameba
+
+osc(30, 0.1, 1)
+	.layer(
+  		osc(30)
+  		.colorama(-0.1)
+  		.rotate(0, 0.25)
+		.kaleid(2)
+      	.saturate( () => Math.sin(time) * 10 )
+		.repeat() 
+		.luma()
+		)
+     .layer(
+  		osc(0.8)
+  		.colorama(13)
+  		.rotate(0, 0.1)
+  		.repeat(20)
+  		.scale(2)
+  		.pixelate()
+  		.luma(0.8)
+  	  )
+	.layer(
+  		osc(0.2)
+  		.shape()
+  	)
+  .out(o0)

@@ -1,0 +1,21 @@
+
+s0.initCam(o0)
+src(s0).out(o2)
+>>
+
+
+osc(21,-0.015,0.9).diff(osc(14,0.08).rotate(Math.PI/2))
+	.modulateScale(noise(3.5,0.25).modulateScale(osc(1).rotate(()=>Math.sin(time/1.1))),0.3)
+	.color(0.4,0.8,0.6).contrast(1.4)
+	.add(src(o0).modulate(o2,.04),.6)
+	.invert().brightness(0.1).contrast(1.2)
+	.modulateScale(o2)
+  .out()
+
+render()
+
+s3.initScreen()
+src(s3).out(o3)
+render(o0)
+
+src(o2).mask (src(o3)).out(o1)

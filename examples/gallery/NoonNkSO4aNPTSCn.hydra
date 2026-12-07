@@ -1,0 +1,1 @@
+osc(100,0.4,3).color(0.5, 0.2, 0.2).kaleid(1).rotate(-1,0.8).pixelate(500).modulateRepeat(osc(10), 3.0, 3.0, 0.5, 0.5).modulateKaleid(osc(15,0.8,1),80).kaleid().modulateRepeat(osc(10), 3.0, 3.0, 0.5, 0.5).out()

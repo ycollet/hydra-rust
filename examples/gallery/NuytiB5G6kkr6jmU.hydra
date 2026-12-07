@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// 67 mangos mostardos
+// by Ethan Carquin Quiñones
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+voronoi(50,1).add(solid(67.6))
+  .out()
+

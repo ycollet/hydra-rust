@@ -1,0 +1,14 @@
+(async() => {
+    // Sumet
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+osc(0.5,1).mult(shape(6,0.09).rotate(4))
+  .diff(gradient())
+  .add(shape(12,8).blend(gradient(1)))
+  .modulate(noise()
+            .modulate(noise().scrollY(8,2.0625)))
+  .blend(o0)
+  .color(1,-7.5,-9.25)
+  .out()
+})().catch(err=>log(err.message,"log-error"))

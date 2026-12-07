@@ -1,0 +1,25 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// @_ojack_
+a = new Audio();
+// --- Base Layer (Your original oscillator) ---
+osc(() => 0.857 + a.fft[0] * 7.711, 0.071, 1.3)
+	.rotate(0.107, () => a.fft[0] * 135.838)
+	.kaleid(2.118)
+	.color(0.084, 0.89, 0.146)
+	.modulate(osc(() => 0.214 + a.fft[2] * 8.805, 0.084)
+		.kaleid(5.283)
+		.scale(0.736)
+		.rotate(0.692), () => 0.054 + a.volume * 0.038)
+	.layer(voronoi(() => 3.752 + a.fft[2] * 0.678, 0.904)
+		.color(0.551, 0.047, 0.442)
+		.rotate(() => time * 0.126)
+		.luma(0.053))
+	.diff(shape(() => 71.853 + Math.floor(a.fft[4] * 21.155), 0.126)
+		.scale(() => 0.525 + a.volume * 0.087)
+		.rotate(() => time * 0.5 / 0.521)
+		.scrollX(() => mouse.y * 0.002))
+	.rotate(0.331, 0.187)
+	.modulate(o0, () => mouse.y * 0)
+	.scale(() => 2.93 + a.fft[3] * 0)
+	.out(o0);

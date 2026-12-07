@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://thechanceidea.com/hydra.js");
+
+gradient(.1)
+  .repeat(10, 1)
+  .rotate(th(s(10), 0, t(1.5), t(-1.5)))
+  .modulate(src(o0))
+  .repeat(10, 10)
+  .out(o0)
+

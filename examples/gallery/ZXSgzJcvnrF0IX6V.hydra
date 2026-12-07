@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+shape(5,0.3).kaleid(5).rotate(time*0.05).color(()=>mouse.x*0.01,()=>mouse.y*0.01,1).modulate(osc(10,0.1,1),0.3).out()

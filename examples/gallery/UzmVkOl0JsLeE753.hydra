@@ -1,0 +1,2 @@
+s0.initImage("blob:https://web.whatsapp.com/368b8414-ccc5-49bf-b958-9899c6e65069")
+src(o0).scale().out()

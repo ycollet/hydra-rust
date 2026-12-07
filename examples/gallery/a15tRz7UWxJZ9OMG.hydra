@@ -1,0 +1,112 @@
+// =====================================
+// KABUT HITAM 1979 — HYDRA B/W (WORKING)
+// Control with setScene(n)
+// =====================================
+
+hush()
+
+// --- helpers ---
+const bwKabut = () =>
+  noise(3, 0.35)
+    .saturate(0)
+    .contrast(1.8)
+    .brightness(-0.35)
+
+const bwFlicker = () =>
+  osc(30, 0.015, 0)
+    .thresh(0.85)
+    .saturate(0)
+    .brightness(-0.6)
+
+const bwHard = (v) =>
+  v.thresh(0.55).contrast(2.2).saturate(0)
+
+// --- scene function ---
+setScene = (n) => {
+  hush()
+
+  if (n === 0) {
+    // PRE-STAGE
+    bwKabut()
+      .add(bwFlicker(), 0.15)
+      .scale(1.01)
+      .out(o0)
+
+  } else if (n === 1) {
+    // OPENING (black)
+    solid(0,0,0).out(o0)
+
+  } else if (n === 2) {
+    // 1979 (retak)
+    bwKabut()
+      .modulate(osc(1, 0.04, 0).saturate(0), 0.18)
+      .scrollY(0.015, 0.005)
+      .contrast(2.0)
+      .out(o0)
+
+  } else if (n === 3) {
+    // STATE / STRUCTURE
+    bwHard(
+      shape(4, 0.45, 0.001)
+        .repeat(7,5)
+        .scrollX(0.04, 0.01)
+        .modulate(bwKabut(), 0.12)
+    )
+    .brightness(-0.15)
+    .out(o0)
+
+  } else if (n === 4) {
+    // JUHAYMAN (gravity center)
+    bwHard(
+      osc(2, 0.08, 0)
+        .rotate(0.15)
+        .modulate(noise(4,0.25).saturate(0), 0.22)
+    )
+    .brightness(-0.2)
+    .out(o0)
+
+  } else if (n === 5) {
+    // MAHDI (false light)
+    osc(9, 0.03, 0)
+      .saturate(0)
+      .brightness(0.2)
+      .contrast(1.6)
+      .modulate(osc(25,0.02,0).saturate(0), 0.12)
+      .out(o0)
+
+  } else if (n === 6) {
+    // PROPAGANDA (overload)
+    bwKabut()
+      .add(
+        osc(45,0.08,0)
+          .thresh(0.65)
+          .saturate(0)
+          .brightness(-0.2),
+        0.45
+      )
+      .contrast(2.5)
+      .out(o0)
+
+  } else if (n === 7) {
+    // AFTERMATH (fatigue)
+    noise(2,0.2)
+      .saturate(0)
+      .scrollY(-0.01, 0.003)
+      .brightness(-0.45)
+      .contrast(1.4)
+      .out(o0)
+
+  } else if (n === 8) {
+    // END
+    solid(0,0,0).out(o0)
+  }
+
+  render(o0)
+}
+
+// start default
+setScene(0)
+
+setScene(2)
+setScene(1)
+setScene(0)

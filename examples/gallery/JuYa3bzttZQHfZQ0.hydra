@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+ // BIENVENIDXS // // BIENVENIDXS // // BIENVENIDXS // // BIENVENIDXS // // BIENVENIDXS // // BIENVENIDXS // // BIENVENIDXS // // 
+s0.initCam()
+src(s0).color(3,-0.8).invert(9).diff(noise(10,10)).invert(10)
+.out()
+

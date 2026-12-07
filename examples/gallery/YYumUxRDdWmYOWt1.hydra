@@ -1,0 +1,26 @@
+let ary = [];
+
+function array(term, step) {
+	for (i = 0; i <= term; i += step) {
+		ary.push(i);
+	};
+	return ary;
+};
+
+src(o0)
+	.posterize("st.x", "st.y")
+	.shift("st.x", "st.y")
+	.color("st.x-st.y", "st.y-st.x")
+	.hue("st.x+st.y")
+	.saturate("st.x+st.x")
+	.luma("st.x*st.y")
+	.contrast("st.y+st.x")
+	.modulateScale(src(o0), array(1, 0.1)
+		.smooth(), "st.y+st.y")
+	.layer(osc("st.x/st.y", "st.y/st.x", "st.x*st.y")
+		.mask(shape(array(100, 1)
+			.smooth(), array(1, 0.01)
+			.reverse()
+			.smooth(), array(1, 0.01)
+			.smooth()).colorama("acos(st.y)/asin(st.x)")))
+	.out();

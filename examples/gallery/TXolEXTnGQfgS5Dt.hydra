@@ -1,0 +1,13 @@
+//LA FLEUR ROSè
+//by BABYCOMMANDO
+
+osc(2000000000000000, 0).kaleid(999999)
+.colorama( 8888 )
+  .modulate(noise(1888888888800988))
+  .pixelate(()=>Math.random()*9999999998)
+  .modulatePixelate(noise(11,0.2),111)
+    .modulateScale(osc(1, 2).thresh(0.3, 0.6), () => 0.1 + mouse.y * 0.00009 + mouse.x * 0.00001)
+  
+  .modulateRotate(osc(4, 0.5).thresh(0.3, 0.6), () => 0.1 + mouse.y * 0.0002 + mouse.x * 0.001)
+  
+  .out(o0)

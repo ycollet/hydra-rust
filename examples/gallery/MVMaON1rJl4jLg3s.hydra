@@ -1,0 +1,15 @@
+//:3 ;)
+
+voronoi(-10,-1,4,-3)
+  .color(30,4,-2,1.6)
+  .luma(1).add(shape(100,20,-1).luma(1.4).scrollX(9))
+  .scale(-0.7)
+  .modulate(osc(-19,-1,9))
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+
+  .out()

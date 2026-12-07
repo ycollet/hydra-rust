@@ -1,0 +1,8 @@
+shape(2, "st.x")
+	.diff(shape()
+		.rotate(Math.PI * 17 / 100)
+		.scale(-2))
+	.mult(osc()
+		.kaleid(3)
+		.scale(-1))
+	.out()

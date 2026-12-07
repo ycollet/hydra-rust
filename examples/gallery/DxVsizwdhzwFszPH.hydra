@@ -1,0 +1,10 @@
+//https://upload.wikimedia.org/wikipedia/commons/3/31/Eurasian_eagle-owl_%2844088%29.jpg
+
+gufo="https://upload.wikimedia.org/wikipedia/commons/3/31/Eurasian_eagle-owl_%2844088%29.jpg"
+
+s0.initImage(gufo)
+
+src(s0)
+  .modulate(osc(5, 0.7, 0.8))
+  .modulate(noise(7, 3). color (2, 1.8, 5))
+  .out()

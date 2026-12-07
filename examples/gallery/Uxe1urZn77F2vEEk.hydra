@@ -1,0 +1,24 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initCam()
+
+src(o0)
+.scrollY(() => a.fft[2]*0.001)
+.modulate(o0, () => a.fft [0]*0.001)
+.layer(
+	src(s0)
+.repeat(1, 1)
+.invert()
+.luma()
+.invert()
+.color(1.2, 0.8, -1)
+  .mult(osc(10, -0.1, 0-8))
+)
+//.hue(0.001)
+//.luma(0.2)
+.out(); 
+
+
+

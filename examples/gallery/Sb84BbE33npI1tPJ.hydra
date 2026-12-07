@@ -1,0 +1,8 @@
+
+a.show();
+a.setSmooth(0.8);
+a.setScale(1.2);
+
+noise(3).modulate(o0, 0.1).out(o0);
+osc(10, 0.1, 0.8).modulate(noise(2)).mult(gradient()).out(o0);
+a.setCutoff(2);

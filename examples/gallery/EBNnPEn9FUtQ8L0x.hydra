@@ -1,0 +1,16 @@
+//Trying function test
+//@HirotoshiUchida
+hush()
+var speed=1
+start=()=>speed=1
+stop=()=>fps=0.0001
+speedup=()=>speed*2
+speeddown=()=>speed/2
+rev=()=>speed*-1
+shape(360,.2,.3).repeat([1,4].smooth().fast(1/4),[1,4].smooth().fast(1/4)).modulate(osc(1,2,300).diff(gradient(1)).luma().scale([1/5,1].smooth())).invert().mult(noise().invert().sub(voronoi(5,1,5).invert()).invert()).invert().mult(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth())).out()
+render(o0)
+start()
+speedup()
+speeddown()
+rev()
+stop()

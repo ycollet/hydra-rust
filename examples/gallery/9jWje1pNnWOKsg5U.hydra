@@ -1,0 +1,18 @@
+s0.initImage('https://cdn.discordapp.com/attachments/1136783639951196253/1198749505269534731/IMG_20240121_180038.jpg?ex=661c5279&is=6609dd79&hm=3452e2dc24fe6eac0a1c99df74bf4cf53274d28dab455aefc80c200e21866649&')
+
+src(o0)
+	.scrollX(0, -0.00001)
+	.modulateScale(osc(20, 0.1))
+	.diff(
+		src(s0)
+		.scale(1, 0.35)
+		.scrollX(0, 0.01)
+  		.scrollY(0, 0.1)
+		.thresh(0.5, 0.1)
+		.luma(1, 2)
+		.scale(1.5)
+		.modulateRotate(osc(10, 0.025)))
+	.color(0.5, 0.5, 0)
+	.brightness(0.1)
+	.saturate(12)
+	.out()

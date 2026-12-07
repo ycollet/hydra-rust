@@ -1,0 +1,5 @@
+//colectivechicala@protonmail.com sus videos
+osc(100,0.1).color(0.5,0.1,0.8).rotate(0.1, 0.1).modulate(osc(90)
+.rotate(0.1).add(o0, 0.1)).add(osc(10,0.01,1).color(0,0.8,1)).out(o0)
+osc(30,0.09, 0.7).color(1,0.7,0.5).diff(o0).modulate(o1,0.07).out(o1)
+render(o1)

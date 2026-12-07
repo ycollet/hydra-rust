@@ -1,0 +1,11 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift
+  
+
+
+
+ gradiant(5).repeat(50,50).kalied[3,5,7,9].fast(0.5)
+  .modulateScale(osc(4,-0.5,0).kalied(50).scale(0.5),15,0)
+  .out(o0)
+  

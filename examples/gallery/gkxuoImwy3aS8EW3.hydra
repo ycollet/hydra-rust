@@ -1,0 +1,15 @@
+//@hypereikon
+//Ángel Jara 
+
+osc(37,0.03,8).saturate(1)
+.modulate(noise(15,0.026))
+.blend(o0).hue(-0.01)
+.blend(o0).rotate(Math.PI/2)
+.blend(o0).color(1.01,0.99,1.04).mult(noise(2,0.2),0.2)
+.modulateHue(o0,100).modulate(noise(0.3,0.072),0.03)
+.hue(0.013)
+.modulateScale(o0,3)
+.blend(o0)
+.saturate(1.01)
+.brightness(0.02)
+.out()

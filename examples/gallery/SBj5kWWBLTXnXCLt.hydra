@@ -1,0 +1,6 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+noise (100,10).add(voronoi (5,0.3,0.3)).mult(osc(20,0.1,1.2)).diff(gradient ([1,2,4])).rotate(10,0.3).diff(shape(3,0.3,0.1))
+.kaleid(1)
+.out()

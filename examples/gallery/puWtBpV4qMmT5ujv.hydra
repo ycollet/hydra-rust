@@ -1,0 +1,10 @@
+
+osc([0, 1, 7], [0.01, 0.02, 1], [0.6, 1.2, 0.041, ()=>Math.sin(time)]).out(o0)
+osc().rotate(90).out(o1)
+noise([0.4, 55, 0.712]).luma().out(o2)
+src(o0).modulateScrollX(o1, [0.1, 0.01, 0.04]).modulateScrollY(o2, [0.1, 0.01, 0.004, 0.2])
+  .blend(gradient([1, 0.04, 12]), [0.01, 0, 0.04, 0, 0.1, 0])
+  .modulateScrollY(voronoi([350, 40, 720, 31.2, 0.8], [0.4, 0.06]), [0.1, 0.2, 0.01])
+.out(o0)
+
+src(o0).rotate([90, 270]).kaleid([0.7, 1.4, 2.1, 2.8]).blend([o1, o2, o0]).luma([0.5, 0.01, 0.8]).modulateKaleid(o0, [0.1, 0.7, 2, 0.01]).out(o0)

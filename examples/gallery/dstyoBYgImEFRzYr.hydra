@@ -1,0 +1,6 @@
+//Hydra Glitchy Slit Scan
+//Flor de Fuego
+//https://flordefuego.github.io/ 
+s0.initCam(90)
+src(s0).saturate(222).contrast(3400).layer(src(o0).mask(shape(50,200).scale(70,800).scrollX(322)).scrollX(300)).modulate(90,20).out(90)
+

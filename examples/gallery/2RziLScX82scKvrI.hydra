@@ -1,0 +1,11 @@
+(async() => {
+    
+  //FELIPE P
+ // Normalize Psychedelics 
+
+osc(10,0.5,2).mult(shape(4,0.2)).pixelate(24,24).out()
+
+osc(2,0.8,1).kaleid(8).colorama(0.007).out(o1)
+
+src(o0).scrollY(0.2,0.2).rotate(2).blend(o1,0.05).out()
+})().catch(err=>log(err.message,"log-error"))

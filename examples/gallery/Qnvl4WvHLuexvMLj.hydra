@@ -1,0 +1,30 @@
+x = 40
+b = 1
+a = 10
+c = 40
+w = 10
+z = 10
+
+code = () =>osc([4, 10, 100, 60, 44].fast(3)).blend(noise(100, 2)).kaleid(4).scrollX(2, 1).scrollY(2, 1).rotate(0.5, 0.1).scale([0.5, 0.3, 0.6]).invert(0.3)
+
+
+code1 = () => shape().mult(voronoi(1000, 10).repeat(12, 2).colorama(1)).repeat(2, 2).rotate(1, -1).repeat().add(shape(4, 0.32, 0.5).colorama(1).rotate(1, 1)).modulateKaleid(osc(1, 0.9, 2))
+
+code2 = () => shape(a, b, x).rotate(a).add(osc(a, b, c).modulatePixelate(osc(a, c, z).kaleid(w))).mult(voronoi(x, b, () => Math.sin(time)*a)).saturate(w)
+
+code3 = () => osc().color(z, a, w).mult(osc(x, b, c)).kaleid(a).repeat(b, w).color().pixelate([z, w, 1000].fast(c)).mask(voronoi(x, a)).color(w, z, b)
+
+
+code4 = () => osc(45, 0.2, 1).rotate().layer(osc(1, 9, 3).luma()).thresh().add(shape(3, 0.2, 0.3).colorama([1, 2, 3, 4, 0].fast(3)).repeat().rotate(1, 1)).rotate()
+
+code5 = () => osc().mult(gradient(a, b, c).color(z, w, x).contrast(b)).mask(voronoi(x, a, b)).diff(shape(3, 0.2))
+
+code6 = () => osc(x, w, c).add(osc(x -b, 0.8)).saturate().modulateScale(voronoi(z, a, ()=>Math.sin(time)*c)).blend(noise().color(z, w, c)).pixelate(200, 200).kaleid().rotate(1, 1)
+
+code7 = () => osc(z, b, a).colorama(-a).mask(noise().thresh()).kaleid(10).repeat((1, Math.sin(time)/360)).layer(osc(w, b, x).colorama(c).mask(noise().thresh()).kaleid(10).repeat((1, Math.sin(time)/360)).luma().rotate(c)).blend(o0)
+
+code8 =() =>shape().modulate(osc().luma()).invert(({time})=>Math.sin(time*3)).modulatePixelate(shape()).diff(shape(4, 0.2, 0.4)).thresh()
+
+code9 = () => osc(x, b, a).blend(gradient(b).invert().saturate(w).colorama(a)).kaleid([a, b, x, 3, x, 60, b, a, 4, 3, 2].smooth())
+
+code().out()

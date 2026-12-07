@@ -1,0 +1,14 @@
+
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initImage("https://i.imgur.com/AKZ4I9O.jpeg")
+
+osc(12, 8.0, () => a.fft[9] * 2)
+
+  .Kaleid(src(s0), 0.9)
+
+ .out()
+
+
+//solid(12,33,67,90).out()
+

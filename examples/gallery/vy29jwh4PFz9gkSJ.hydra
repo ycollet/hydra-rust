@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+voronoi(5,0.3,0.3)
+.kaleid(50) 
+ .colorama(30) 
+ .rotate(30,8) 
+ .kaleid(20) 
+.out()

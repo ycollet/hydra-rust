@@ -1,0 +1,18 @@
+
+
+p1 = new P5()
+p1.show()
+
+
+p1.draw = () => {
+  p1.clear()
+  p1.rect(p1.mouseX, p1.mouseY, 200, 200)
+}
+
+s0.init({src: p1.canvas})
+//p1.hide()
+
+osc(24,.05,1.4).luma(.7,-.01)
+	.modulate(src(o0).scale(1.02))
+  	.layer(s0)
+  	.out()

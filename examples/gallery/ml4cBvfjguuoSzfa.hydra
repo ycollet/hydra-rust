@@ -1,0 +1,2 @@
+//@h1r010sh1
+src(o0).layer(osc(6,1/8,300).diff(gradient(1).thresh()).luma().modulate(shape(2).repeatY(10)).add(shape(4,[0,1].smooth(),[0,1].reverse().smooth()).repeat(1,1).sub(osc(6,1/8,300).diff(gradient(1).thresh()).luma().kaleid().rotate(Math.PI/4).diff(osc(6,1/8,300).diff(gradient(1).thresh()).luma().kaleid().kaleid())),1/2)).mask(shape(4).scale([1/2,3/2].reverse().ease('easeInOutQuart').smooth(1/4).fast(1/2).fit(1/2).offset(1/4))).diff(src(o0).rotate(Math.PI/2).scale(1.01)).out()

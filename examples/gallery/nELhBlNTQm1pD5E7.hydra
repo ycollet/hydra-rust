@@ -1,0 +1,12 @@
+//by @ritchse
+noise(3,.23)
+  	.modulateScale(osc(20).modulate(o0,.22).mask(shape(2,.1,.2).invert()),.12)
+  	.brightness(.2)
+	.add(src(o0).scale(.97).invert().luma(.4),.3)
+	.modulateScale(shape(2,.1,1.5),-.65)
+  	.color(1,.5,-.2)
+	.colorama(.52).color(1,1.2,1)
+	.scrollX(-.022).luma(.32)
+	.modulateRotate(shape(4,.3).rotate(Math.PI/4).scale(1.75,.25),.75)
+	.out()
+

@@ -1,0 +1,16 @@
+osc().out()
+voronoi().kaleid(16).out()
+noise().out()
+shape().out()
+voronoi().rotate(4,4).color(1,4,8).out()
+osc().rotate(9,9).color(5,6,7).out()
+shape().color(2,9,0).out()
+voronoi().rotate(5,7).color(0,4,1).out()
+voronoi().P
+
+
+
+
+
+
+

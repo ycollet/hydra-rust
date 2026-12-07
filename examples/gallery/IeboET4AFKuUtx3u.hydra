@@ -1,0 +1,3 @@
+(async() => {
+    noise(6,7,9).kaleid(3,6,3).color(6,2,1).out()
+})().catch(err=>log(err.message,"log-error"))

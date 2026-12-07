@@ -1,0 +1,23 @@
+// Estática de televisor monocromática (ruido blanco analógico)
+// by jose roberto ✦ hydra visual
+
+/////////////////////////////////////////////////////
+// 1) RUIDO BASE
+noise(80, 0.35)          // cantidad de ruido y velocidad del movimiento
+  .contrast(3.2)         // contraste fuerte para granulado tipo TV
+  .brightness(0.05)      // ajusta la luminosidad general
+  .posterize(10)         // da un efecto “pixelado” o de bits
+  .modulate(noise(10, 0.2), 0.15) // añade variación fina al patrón
+  .out(o0);
+
+/////////////////////////////////////////////////////
+// 2) LIGERO PARPADEO DE INTENSIDAD
+src(o0)
+  .modulate(noise(2, 0.3), 0.1)
+  .brightness(() => 0.03 + 0.02 * Math.sin(time * 10))
+  .contrast(() => 2.8 + 0.2 * Math.sin(time * 8))
+  .out(o1);
+
+/////////////////////////////////////////////////////
+// 3) RENDER FINAL
+render(o1);

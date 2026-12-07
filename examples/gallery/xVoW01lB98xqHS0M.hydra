@@ -1,0 +1,34 @@
+//I've still got my quota
+
+a.setBins(8)
+a.setSmooth(0.75)
+a.setScale(8)
+a.setCutoff(0.1)
+a.show()
+
+shape(4,0.3,0.5)
+.blend(o1)
+.color(()=>a.fft[7]*6,()=>a.fft[6]*3,()=>a.fft[2]*3)
+.saturate(()=>a.fft[6]*9)
+.mult(osc(()=>a.fft[2]*90))
+.scale(0.5,2,1)
+.repeatY(()=>a.fft[0]*12, ({time}) => Math.sin(time))
+.out(o0)
+
+src(o1)
+.modulate(noise(()=>a.fft[5],5)).blend((o3),0.25)
+.mask(o2)
+.out(o1)
+
+noise(6,0.3,3)
+.thresh(0.25,0.1)
+.rotate(({time})=>(time%360)*0.75)
+.blend(o0)
+.add(o1)
+.out(o2)
+
+noise(4,1)
+.color(()=>a.fft[7]*6,()=>a.fft[6]*3,()=>a.fft[2]*3)
+.out(o3)
+
+render(o0)

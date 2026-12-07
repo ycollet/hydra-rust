@@ -1,0 +1,6 @@
+voronoi(2, 0.1, 1)
+  .modulate(voronoi(3, 0.4, 4))
+  .modulate(osc(3, 0.4, 2))
+  .colorama(()=> Math.tan(time/7) / 5 + 1.4)
+  .modulatePixelate(o0,3)
+  .out();

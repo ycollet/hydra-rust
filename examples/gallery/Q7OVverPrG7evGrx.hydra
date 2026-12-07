@@ -1,0 +1,10 @@
+a.setSmooth(0.3)
+osc(5)
+voronoi(20,0.4,0.5)
+  .modulateRotate(osc(0.1,0.6,0.1).kaleid(10).scale(0.5),1,0)
+  .modulate(noise(0.5),()=>a.fft[0]).color(9,0.6,8)
+  .brightness( () => Math.sin(0.3) )
+.scroll(
+  () => -mouse.x / width,
+  () => -mouse.y / height)
+  .out(o0)

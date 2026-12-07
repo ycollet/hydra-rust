@@ -1,0 +1,3 @@
+//Flashing afterimage
+//@HirotoshiUchida 
+shape([3,7].smooth()).add(src(o0).modulateScale(src(o0).colorama(10)).scale([.99,1.01].smooth()),[0,1].smooth().fast(1/10)).diff(src(o0).modulateKaleid(osc(1),[3,7].smooth()).kaleid([3,7].smooth())).blend(src(o0).modulateRotate(osc(1),()=>Math.tan(time)).rotate(1,1)).mult(src(o0).modulateHue(src(o0),2).scale([.99,1.01].reverse().smooth()).layer(src(o0).invert().mask(shape([3,7].reverse().smooth()).luma()))).modulate(src(o0).modulateScrollY(voronoi(1).scroll(()=>Math.sin(time),()=>Math.cos(time)).colorama([0,10].smooth())).modulateScrollY(voronoi(2).scroll(()=>Math.cos(time/2),()=>Math.sin(time/2)).colorama([0,10].reverse().smooth()))).out()

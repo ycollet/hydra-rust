@@ -1,0 +1,1 @@
+osc().add(shape(2,0,1)).diff(osc(.1).invert()).thresh(.01).invert().out()

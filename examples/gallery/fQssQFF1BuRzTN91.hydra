@@ -1,0 +1,20 @@
+// un tiburón se come un crusero
+//cruise ship eaten by a shark
+
+
+s1.initVideo("https://media.giphy.com/media/xT5LMq4ZvBojtYs3Nm/giphy.mp4")
+src(s1)
+
+s2.initVideo("https://media.giphy.com/media/UoSj1rlUdz6dm0diEX/giphy.mp4")
+src(s2)
+
+.scrollY(0.7)
+.modulate(s2)
+.layer(src(s1).mask(osc(4).rotate(0.2,0.1)))
+.scrollX(0.1,0.2)
+  .scale(1.3)
+.contrast(0.3)
+
+.out(o2)
+
+render(o2)

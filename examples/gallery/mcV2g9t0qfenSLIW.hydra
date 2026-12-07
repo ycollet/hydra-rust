@@ -1,0 +1,29 @@
+// Base oscillating layer
+osc(10, 0.1, 0.8) // Oscillator with frequency, speed, and sync ratio
+  .color(0.8, 0.4, 1) // Base colors
+  .rotate(0, 0.1) // Rotation with time-based motion
+  .kaleid(5) // Kaleidoscopic symmetry
+  .modulate(noise(3, 0.2), 0.5) // Noise modulation for texture
+  .out(o0) // Send to output 0
+
+// Feedback for glowing, organic feel
+src(o0)
+  .scale(0.99) // Slight scaling for feedback
+  .modulate(osc(15, 0.1).rotate(0, 0.2), 0.1) // Modulation with secondary oscillator
+  .blend(o0, 0.7) // Blending back into itself
+  .out(o1) // Send to output 1
+
+// Layer with gradient and displacement
+gradient(0.5) // Gradient base
+  .colorama(0.3) // Color shifting for added vibrance
+  .modulate(o1, 0.2) // Modulated by the feedback layer
+  .add(src(o0).invert(), 0.5) // Adding inverted base layer
+  .out(o2) // Send to output 2
+
+// Final output composition
+src(o2)
+  .blend(o1, 0.4) // Blend layers for depth
+  .mult(osc(4, 0.2).kaleid(3), 0.8) // Mask with additional oscillator pattern
+  .modulateScale(noise(2).rotate(0, 0.1), 0.2) // Scale modulation for dynamic feel
+  .out() // Output final composition
+

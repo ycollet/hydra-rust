@@ -1,0 +1,2 @@
+//@h1r010sh1
+osc(60,1/8,300).kaleid().rotate(Math.PI/4).layer(osc(60,1/8,300).kaleid().kaleid().add(osc(60,1/8,300).luma().mult(osc(60,1/8,300).luma().rotate(Math.PI/2))).sub(shape(4)).mask(shape(2).diff(shape(2).rotate(Math.PI/2)))).diff(gradient(1)).mask(shape(4).scale(1.5)).add(src(o0).scale(1.5),1/2).out()

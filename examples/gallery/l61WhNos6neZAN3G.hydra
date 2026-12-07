@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+voronoi(5,2,2).scale(1.5).scrollX(0.1).kaleid(6).color(0,0.6,1).modulateRepeat(shape(10)).color(()=>mouse.x*0.01,()=>mouse.y*0.01,1).rotate(time*2).out()

@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-screen.js")
+
+window.frame = 0
+render(o1)
+
+osc(200, 0.1, 2).kaleid(3).out(o1)
+src(o3)
+    .pxsort(0.1, () => {return frame++;})
+    .blend(o2, () => {return ((frame % 100) == 0) ? 2 : 0.01;})
+    .contrast(1.01)
+    .out(o3)

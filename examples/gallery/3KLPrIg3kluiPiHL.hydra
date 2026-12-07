@@ -1,0 +1,31 @@
+//s1.initCam()
+s1.initScreen()
+
+src(s1)
+.blend(o0)
+.modulate(s1,0.02)
+.contrast(()=>Math.abs(Math.sin(time*0.75))+0.8)
+.colorama(0.01)
+.out()
+
+src(s1)
+.modulate(voronoi(30).rotate(()=>time/2%360))
+.color(()=>Math.sin(time/2)*2+2
+  ,()=>Math.sin(time*2)*3+3
+  ,()=>Math.sin(time)*2+1)
+.brightness(-0.2)
+.blend(s1,0.6)
+.out(o1)
+
+src(s1)
+.modulateScale(osc(8,0.2))
+.saturate(10)
+.out(o2)
+
+src(s1)
+.modulate(noise(0.7))
+.blend(src(o3).scale(0.9),0.7)
+.out(o3)
+
+
+render()

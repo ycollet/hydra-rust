@@ -1,0 +1,1 @@
+shape(6,.85).scale(1.18,.88).repeat(5,5).diff(osc(15,1/8,300).luma().kaleid(6).repeat(5,5)).modulateScrollX(osc(2),()=>(time/Math.pow(10,Math.E*2))).modulateScrollY(osc(Math.E),()=>(time/Math.pow(10,Math.PI))).modulateScale(osc(Math.PI+Math.E)).modulateRotate(osc(Math.E)).invert().out()

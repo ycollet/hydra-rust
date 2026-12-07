@@ -1,0 +1,52 @@
+await loadScript("https://hydra-extensions.glitch.me/hydra-canvas.js");
+await loadScript("https://hydra-extensions.glitch.me/hydra-src.js");
+await loadScript("https://hydra-extensions.glitch.me/hydra-wrap.js");
+await loadScript("https://hydra-extensions.glitch.me/hydra-abbreviations.js");
+await loadScript("https://hydra-extensions.glitch.me/hydra-arithmetics.js");
+await loadScript("https://hydra-extensions.glitch.me/hydra-arrays.js");
+await loadScript("https://hydra-extensions.glitch.me/hydra-blend.js");
+await loadScript("https://hydra-extensions.glitch.me/hydra-canvas.js");
+await loadScript("https://hydra-extensions.glitch.me/hydra-colorspaces.js");
+await loadScript("https://hydra-extensions.glitch.me/hydra-debug.js");
+await loadScript("https://hydra-extensions.glitch.me/hydra-fractals.js");
+await loadScript("https://hydra-extensions.glitch.me/hydra-outputs.js");
+await loadScript("https://hydra-extensions.glitch.me/hydra-gif.js");
+await loadScript("https://hydra-extensions.glitch.me/hydra-glsl.js");
+await loadScript("https://hydra-extensions.glitch.me/hydra-mouse.js");
+await loadScript("https://hydra-extensions.glitch.me/hydra-pixels.js");
+await loadScript("https://hydra-extensions.glitch.me/hydra-pip.js");
+await loadScript("https://hydra-extensions.glitch.me/hydra-src.js");
+await loadScript("https://hydra-extensions.glitch.me/hydra-swizzle.js");
+await loadScript("https://hydra-extensions.glitch.me/hydra-text.js");
+await loadScript("https://hydra-extensions.glitch.me/hydra-vec4.js");
+await loadScript('https://cdn.jsdelivr.net/gh/arnoson/hydra-midi@latest/dist/index.js');
+await loadScript("https://nodegl.glitch.me/function-list.js");
+hydraText.font = "serif";
+hydraText.lineWidth = "4%";
+str = " hydra_patterns";
+midi.start({
+	channel: '*',
+	input: '*'
+});
+midi.show();
+o(30)
+	.div(hsb(o0, 1, 1, 1 / 4))
+	.step(zebra(src(o0), 1, 4, Math.cos, 0.5))
+	.unipolar(genAry(100, 0.01, 10)
+		.smooth())
+	.atan()
+	.screen(noise(note('*')
+			.velocity())
+		.pm()
+		.linearBurn(voronoi())
+		.scale(glslAxis("y")))
+	.bl(gradient()
+		.inversion()
+		.mirrorX2())
+	.df(text(str)
+		.scale(glslAxis("pow(x,2)")))
+	.scale(genAry(100, 0.01, 10)
+		.smooth())
+	.bl(pad(10, o0, 4, 0, 1, .99)
+		.diff(particle(o0, .99)))
+	.out();

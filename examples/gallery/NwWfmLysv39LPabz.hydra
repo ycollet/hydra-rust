@@ -1,0 +1,13 @@
+ 
+s0.initImage('https://i.ibb.co/Q3S7TLMN/IMG-2936.jpg')// inicialización fuente externa
+
+src(s0) // función generadora
+.scale(1)// zoom,ancho, alto, pos x, pos y
+.modulateScrollY(osc(2))// modo de fusión (función generadora, intensidad)
+.modulateScrollY(osc(2))// modo de fusión (función generadora, intensidad)
+//.thresh()
+.scrollX(0.1,-0.1)
+
+.modulate(voronoi(3),()=>Math.sin(time)*0.009+0.066)
+.out()
+speed=0.5

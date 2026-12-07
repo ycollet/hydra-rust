@@ -1,0 +1,14 @@
+// alchemy - xas abra
+// https://abraxas1117.amebaownd.com/posts/15738088
+
+s0.initImage(
+  "https://cdn.amebaowndme.com/madrid-prd/madrid-web/images/sites/422397/abd468b655df8a3bf799ebb9161ed3eb_30c360e060a32a22e9dc1f83cb19a919.png"
+)
+src(s0)
+  .rotate(0)
+  .modulate(osc(1)
+            .kaleid(() => (a.fft[1]*1))
+            .scale(() => (a.fft[1]*1))
+            .modulate(noise(1)),
+            0.1)
+  .out()

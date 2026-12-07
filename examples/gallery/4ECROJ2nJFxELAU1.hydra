@@ -1,0 +1,24 @@
+
+//@chagodragon
+p1 = new P5()
+p1.clear();
+p1.textSize(100);
+p1.fill(1000,1000,1000);
+p1.textFont('times');
+p1.text('TENiS FUEGO?', p1.displayWidth/6, p1.displayHeight/4+150);
+p1.hide();
+s1.init({src:p1.canvas})
+s0.initVideo("https://media.giphy.com/media/NXOVucluUUdeE/giphy.mp4")
+voronoi(8,1)
+.mult(osc(10,2,()=>Math.sin(time)*2).saturate(3).kaleid(2))
+.modulate(o0,0.5)
+.add(o0,0.8)
+.scrollY(-0.01)
+.scale(0.99)
+.add(s0)
+.layer(src(s1).luma(.01).saturate(0).color(0,1,1.7)
+           .modulate(noise(()=>mouse.x*0.004,0.3))
+          )
+  .modulate(noise(1.5,0.15)) //suma a tipografia mov e interaccion
+.out()
+speed = 0.1

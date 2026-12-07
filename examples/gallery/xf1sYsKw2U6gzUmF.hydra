@@ -1,0 +1,1 @@
+gradient(1/10).colorama(1).posterize(20,2).saturate(10).hue(.1,.2,.3).brightness(-1).modulateScale(osc(20).modulatePixelate(shape(4,0,1).colorama(.1).mult(osc(15).kaleid().rotate(Math.PI/4)).luma().scale(3/2).repeat(3,3).modulateKaleid(osc(10).thresh().modulateRotate(osc(5).luma(),()=>(time/10)),2))).out()

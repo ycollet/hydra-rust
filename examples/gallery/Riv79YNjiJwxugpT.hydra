@@ -1,0 +1,17 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+// default
+voronoi(1000,10,.1)
+
+
+    .diff(osc(2, 1, 4))
+.modulateRepeatY(osc(10, .5, 4.), 10, 1)
+  .modulateRepeatX(osc(9, .5, 4.), 10, 1)
+.modulate(osc(5, .01, 100), .5)
+  
+.modulate(voronoi(3, 1.4, .1), .5).rotate(.1, .1)
+.modulate(voronoi(-4, 1.4, .1), .5)
+  .blend(osc(.3, .4, .2)).rotate(-.1, .2)
+
+  .out(o0)

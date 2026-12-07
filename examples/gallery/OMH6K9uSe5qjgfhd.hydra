@@ -1,0 +1,23 @@
+speed = 7
+osc(4,-0.9,3).kaleid(5).kaleid(3).kaleid(2)
+  .color([1,0,0,1,0])
+.modulate(noise(3),0.005).blend(shape(4),0.01)
+.modulateRotate(shape(999,0.3,0.5),1.57)
+
+
+
+.mask(shape(5,0.4,6).repeat(3.0, 3.0, 0.0, 0.0))
+.diff( shape(99,.3,.002).scrollX(.15).rotate( ()=>time/30 ).color(1,0,.75) )
+	.diff(src(o0).rotate([-.012,.01,-.002,0]).scrollY(0,[-1/199800,0].fast(0.7)))
+.add(
+  shape([4,5,6].fast(0.1).smooth(1),0.000001,[0.2,0.7,0.3].smooth(1))
+  .color(0.2,0.4,0.6))
+  .brightness([-.02,-.17].smooth().fast(.10))
+.mask(gradient([1,-4,0.7]))
+
+.diff( shape(99,.2,.002).scrollX(.20).rotate( ()=>time/40 ).color(1,0,.75) )
+.add(
+  osc( 5, -0.9, 22 )
+  .color(1,0,1))
+
+.out()

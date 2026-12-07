@@ -1,0 +1,13 @@
+osc(1, 0.1)
+  .colorama(3)
+  .modulate(noise(4), 3)
+  .blend(o0)
+  .modulate(noise(4), 3)
+  .blend(o0)
+  .saturate(0.3)
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+  .blend(o0)
+  .kaleid(3)
+  .out(o0);

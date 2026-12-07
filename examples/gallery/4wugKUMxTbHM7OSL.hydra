@@ -1,0 +1,2 @@
+shape(4).color(2,0,1).rotate(4).scale(3).kaleid(1).out();
+             

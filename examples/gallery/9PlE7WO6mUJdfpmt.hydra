@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by A1219
+// https://a1219.xyz
+
+noise(()=>Math.sin(time/10)*10)
+  .layer(osc().mask(shape(3).modulateRepeat(voronoi())))
+  .layer(voronoi().blend(noise().colorama(8), .25).mask(osc(9)))
+  .out()

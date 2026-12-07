@@ -1,0 +1,18 @@
+// ee_1 . EYE IN THE SKY
+//lysuc remix
+noise(12, 0.3)
+  .colorama(2.3).diff(voronoi(6, 0.06).colorama(1))
+  .posterize(2)
+  .kaleid(4)
+  .mask(
+    shape(4, 0.21).modulateScale(
+      voronoi(100, 0.82)
+    )
+  )
+  .mask(shape(400, 6, 2.125))
+  .mult(shape(5, 3).rotate(1, 1))
+  .saturate(9)
+  .posterize(1, 0.2)
+  .scale(1.5).pixelate(260, 150)
+  .diff(src(o0).hue(0.01).scale(1.077))
+  .out(o0);

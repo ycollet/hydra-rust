@@ -1,0 +1,8 @@
+osc( 30, 600 , 2.9 ).  //// color remapping
+
+osc(3,300,1)
+  .modulate(noise(1,20).add(gradient(),-1),1)
+  .out(o0)
+// default
+
+shape().repeat(3.0, 3.0, 0.0, 0.0).out()

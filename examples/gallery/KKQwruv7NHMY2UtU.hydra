@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initVideo('https://cdn.glitch.global/f8a6cd35-21ce-44b8-b08d-7fa864047d10/SSTQE7985%5B1%5D.MOV?v=1690616524510')
+src(s0).modulate(noise(20,0.5),0.005).brightness(0.085,2,3).saturate(1.2).blend(shape(4,2,4),0.001).blend(shape(4),0.01).repeat(2,1).out(o0)
+

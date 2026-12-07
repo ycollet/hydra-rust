@@ -1,0 +1,53 @@
+// luisipop
+
+pos = 0.05
+shape(4,0.05,0.009)
+	.scale(1,1,8).scrollY(0,1)
+	.color(0,.667,.667).brightness(-0.25)
+	
+	.modulateScale(gradient().g().scale(1.01),-5)
+  	.mask(
+  		shape(3,.3,.003)
+  		.rotate(Math.PI)
+  		.scroll(0,-.145).scale(2,4
+    ),1)
+	.out(o1)
+
+gradient().g().color(0,0.666,1)
+	.layer(src(o1).scrollY(-0.274))
+	.mask(shape(4,0.3,0.003).scroll(0,-1.145).scale(4,4),1)
+	.out(o2)
+
+gradient().g().color(1,0,1)
+	.add(
+  		shape(85,0.35,0.2)
+  		.scrollY(pos)
+  		.color(0,0.5,1)
+  	,0.35)
+	.add(
+  		shape(85,0.333,[0.13,0.1].ease('sin'))
+  		.scrollY(pos)
+  		.mult(
+          osc(100,0.05)
+          .thresh(0.25,0.5)
+          .rotate(-Math.PI/2)
+         ,1)
+  		.color(0,1,1)
+	)
+	.layer(src(o2))
+	.scale(1,height/width)
+	.mult(shape(4,1,0.01).scale(1,height/width))
+  	.add(noise(1301,5).kaleid(6),0.13)
+	.mult(shape(130,0.25,1),0.75)
+	.out(o0)
+
+
+
+
+
+
+
+
+
+
+//

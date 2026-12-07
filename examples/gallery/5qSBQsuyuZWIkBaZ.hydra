@@ -1,0 +1,10 @@
+speed = 0.3
+
+s0.initCam()
+src(s0)
+
+.modulatePixelate(osc(15,0.2),30).invert(-1.5)
+
+.out(o2)
+
+render(o2)

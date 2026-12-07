@@ -1,0 +1,14 @@
+//by giorgia silvestrini
+
+
+osc(5, 6, 0)
+osc(9, 9) .rotate(8, 9)
+.modulate (osc(6,2,8)) 
+.modulate (noise(400))
+.color(1,2,1)
+.blend(o1) .out(o0)
+osc(2, 1, 2) .rotate(2, 8, 6)
+.kaleid(3)
+.modulate(o0, () => mouse.x * 0.02)
+.scale(1)
+.out(o0) 

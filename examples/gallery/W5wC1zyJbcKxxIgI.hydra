@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// @naoto_hieda
+solid(17,0.05
+,0.9).layer(osc(10,10).thresh(0.4).luma().modulate(osc(10,100).rotate(100),5).color(57,96,7)).layer(osc(20,0).thresh(0.4
+).luma().modulate(osc(14,2).rotate(18),16
+)) .kaleid(10) .repeat(2 ) .scrollY(0,0.1) .scrollX(0, 0.1)  .out()

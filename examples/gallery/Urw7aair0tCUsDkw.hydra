@@ -1,0 +1,10 @@
+// here for a good time
+noise()
+	
+	.pixelate(1.1, 23.039)
+	.rotate(8.7, 0.479)
+	.repeat(46, 74, 0, 0.709)
+	.kaleid( 6)
+
+	.out(o0);
+

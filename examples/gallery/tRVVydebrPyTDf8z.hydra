@@ -1,0 +1,28 @@
+setResolution(512, 512)
+
+s0.initCam()
+
+src(s0)
+.scale(1, -1)
+.modulate(src(o3).add(solid(1, 1, 1), -0.5))
+.sub(src(o1))
+.scale(1.2)
+  .out(o0)
+
+voronoi(32, 0)
+.modulateScale(o2, 3)
+.blend(src(o3))
+  .out(o3)
+
+src(o3)
+.diff(src(o3).scroll(0.003, -0.003).scale(0.99).rotate(0.01))
+.thresh(0.1, 0)
+.out(o1)
+
+osc(10, 0)
+.scrollX(0.1)
+.kaleid(32)
+.mask(shape(64, 0.7)).invert()
+.contrast(1)
+.scale(0.8)
+.out(o2)

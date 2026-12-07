@@ -1,0 +1,8 @@
+//@flaviogfonseca
+s0.initCam(1)
+src(s0)
+.diff(osc(1,1,1))
+.mult(osc(1,-0.2,1).modulate(noise(2,1)).rotate(0.1))
+.posterize([2,2,2].fast(1).smooth(7))
+.modulateRotate(o0,()=>mouse.x*0.003)
+.out()

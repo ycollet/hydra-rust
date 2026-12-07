@@ -1,0 +1,7 @@
+
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-blend.js")
+
+osc(30)
+	.screen(noise(3,43).pm())
+	.linearBurn(gradient(1).hue(.3))
+	.out()

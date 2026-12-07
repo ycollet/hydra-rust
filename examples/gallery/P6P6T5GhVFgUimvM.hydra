@@ -1,0 +1,2 @@
+//@htud127
+osc(6,0,300).layer(shape(2,[0,1].smooth(),[0,1].reverse().smooth()).repeatY(1).luma().scrollY(()=>(time))).colorama([0,1].smooth()).add(src(o0).rotate([.00078125,.05].smooth())).sub(src(o0).rotate([-.00078125,-.05].smooth())).invert([0,1].ease('easeInOutQuart').fast(1/2)).out()

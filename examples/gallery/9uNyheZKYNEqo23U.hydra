@@ -1,0 +1,10 @@
+osc(50,0)
+.diff(osc(30,0).rotate(1.56))
+.thresh()
+.modulateScrollX(osc(10,0.1))
+.modulate(shape(300,0.2,0.3).scale(0.5,1,2).scroll(
+  () => -mouse.x / width*2,
+  () => -mouse.y / height*2))
+.invert().color(0,0.7,2)
+.out(1)
+.mult(src)

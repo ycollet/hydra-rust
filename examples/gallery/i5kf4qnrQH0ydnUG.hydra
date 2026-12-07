@@ -1,0 +1,5 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+voronoi(10,1,5).brightness((time)=>Math.random(time)*0.50).kaleid().mulatePixelate(noise(25,0.5),100).color(0, 0, 1).out(o0)
+

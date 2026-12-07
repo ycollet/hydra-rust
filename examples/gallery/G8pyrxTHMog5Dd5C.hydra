@@ -1,0 +1,23 @@
+el=(s,b,l)=>shape(99,s,b)
+  .modulate(
+  gradient().pixelate(2,2)
+  .brightness(-.5).color(0,l*2)
+  .layer(
+  gradient().brightness(-.5)
+  .color(0,1).mask(shape(2,l,0))),-1)
+
+src(o1).mask(shape(4,1,0))
+  .modulate(gradient().pixelate(2,2).brightness(-.5),-.01)//.scrollY(-.001)
+  .layer(
+  el(.0,0.01,.2).r().mult(gradient().hue(.2).saturate(3).colorama(0.5))
+  .rotate(0,Math.PI*1.5)
+)
+  .out(o1)
+
+src(o0).mask(shape(4,.999,0)).color(.99,.99,.99).modulate(
+  solid(0,-1)
+  .mult(noise(9,.1).pixelate(2000,1).thresh(0,0).color(0,1),.3)
+  .add(gradient().r().brightness(-.5),0.8),0.005).layer(
+  src(o1).mask(shape(4,1,0)).scale(1,.9)
+  .modulateScale(gradient().g().color(1,0),1,.5).rotate(-.4).scrollY(.1))
+  .out()

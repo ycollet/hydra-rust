@@ -1,0 +1,32 @@
+
+s0.initScreen()
+
+src(s0)
+	//.contrast(1.1)
+	//.  .saturate(1.8)
+	//.pixelate(1000, 1)
+	.modulateScale(noise(2, 0.2), -1.5, 2)
+   // .modulateScale(noise(3, 0.04), 3, 1)
+	.mask(shape(100, 0.9, 0.0)
+		.scale(1, () => innerHeight / innerWidth)
+		.repeat(3, 3))
+	.out()
+
+src(o1)
+    .scale(1.01)
+	.brightness(-0.001)
+	//.saturate(1.00)
+	//.hue(-0.001)
+	.scrollX(() => mouse.x/innerWidth*0.1)
+  //  .modulate(osc(2).kaleid(100).scale(1, () => innerHeight / innerWidth).posterize(10).color(1, 0), 0.02)
+	// .modulate(osc(4, -0.02).kaleid(100).scale(1, () => innerHeight / innerWidth).posterize(4).color(1, 0), -0.02)
+	.layer(o0)
+	.out(o1)
+
+solid()
+	.out(o1)
+
+render(o1)
+
+
+render(o0)

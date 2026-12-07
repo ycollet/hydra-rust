@@ -1,0 +1,34 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+//TEXTURAS
+//voronoi(100,0.3,0.3)
+//noise(100,10)
+//shape()
+//gradient()
+//solid()
+
+//COMPORTAMIENTOS
+//rotate(,)
+//scale()
+//pixelate()
+//repeat()
+//scroll()
+//kailed()
+
+shape(10, 0.01, 1.1).layer(shape(25,1.5,1.5)).mult(gradient(27))
+.add(voronoi(100,0.3,1.5))
+	.kaleid(5)
+	.color(2.83,0.91,0.39)
+	.rotate(0, 0.1)
+	.scale(0.01)
+
+
+//BLEND
+//add()
+//layer()
+//mult()
+//diff()
+//mask()
+
+  	.out()
+

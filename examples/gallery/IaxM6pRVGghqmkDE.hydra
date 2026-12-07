@@ -1,0 +1,23 @@
+osc(1)
+  .blend(osc(3),({time}) =>Math.sin(time/10))
+  .blend(osc(5),({time}) =>Math.sin(time/10+1))
+  .blend(osc(7),({time}) =>Math.sin(time/10+2))
+  .blend(osc(9),({time}) =>Math.sin(time/10+3))
+  .blend(osc(11),({time}) =>Math.sin(time/10+4))
+  .blend(osc(13), ({time}) =>Math.sin(time/10+5))
+  .kaleid(20)
+.modulate(noise(5).modulateScale(o1))
+.blend(src(o1).colorama(({time}) =>Math.sin(time/10)), .1)
+.contrast(10)
+.repeat(2)
+.kaleid(10)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+  .out();
+
+
+
+

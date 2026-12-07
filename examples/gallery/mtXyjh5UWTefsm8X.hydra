@@ -1,0 +1,13 @@
+//"Mi corazón"
+// Nahuel Rodríguez
+//Ig: nahuelrodriguezfotos
+
+noise(2,.1,1)
+  .rotate(1,.1)
+  .color(3,1,1)  
+  .diff(noise(1,1,2).blend(o0).color(1,1,1.5).rotate(2,.1).modulate(o0,.3)) 
+  .posterize(25,1)
+  .modulate(noise(1))
+  
+  .out()
+

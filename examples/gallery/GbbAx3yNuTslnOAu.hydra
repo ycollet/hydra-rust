@@ -1,0 +1,17 @@
+heart=(a,b)=>
+shape(99,a,b).modulate(
+  gradient().pixelate(2,1).brightness(-.5)
+  .mult(gradient().g().repeat(1,3).invert()),-0.3)
+  .modulate(gradient().repeat(2,1).layer(
+  gradient().repeat(2,1).scale(1,-1).mask(
+    shape(2,0.5,0).rotate(Math.PI/2).scrollX(.25))).r().color(0,1),.1)
+
+n=()=>noise(10,0).modulateScale(gradient().g().color(1,0),1.5,.5).scale(1,2)
+solid()
+  .layer(n().brightness(.5).color(.5,.5,1))
+  .layer(
+  heart(.3,0.005).mult(heart(.1,.2)).r().color(1,0,0,.5).scrollY(.15).scale(1,1,-1)
+  .modulate(n().color(1,0),0.06))
+  .mult(n(),.25)
+  .layer(heart(.3,0.005).r().mult(heart(.1,.2),.5).color(1,0,0).scrollY(.15))
+  .out()

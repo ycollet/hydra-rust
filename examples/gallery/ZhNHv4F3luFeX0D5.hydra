@@ -1,0 +1,39 @@
+setFunction({
+  name: 'modulateSR',type: 'combineCoord',
+  inputs: [
+    {
+      type: 'float',name: 'multiple',default: 1,
+    },
+    {
+      type: 'float',name: 'offset',default: 1,
+    },
+    {
+      type: 'float',name: 'rotateMultiple',default: 1,
+    },
+    {
+      type: 'float',name: 'rotateOffset',default: 1,
+    }
+  ],
+  glsl:
+`   vec2 xy = _st - vec2(0.5);
+   float angle = rotateOffset + _c0.z * rotateMultiple;
+   xy = mat2(cos(angle),-sin(angle), sin(angle),cos(angle))*xy;
+   xy*=(1.0/vec2(offset + multiple*_c0.r, offset + multiple*_c0.g));
+   xy+=vec2(0.5);
+   return xy;`
+})
+src(o1)
+  .color(.99,.99,.99).luma(.2,0)
+  .layer(
+  shape(2,.3,0).modulate(osc(Math.PI*2),.1).r().repeat(1,1)
+  .modulateSR(noise(3).add(solid(1,1,1)).color(.5,.5,.5).posterize(4,.5).invert()
+              .color(1,1,0).add(noise(3).color(0,0,1)), -1.3,1,.3,0)
+  .mult(
+    osc(4,0,1.5).modulate(
+      noise(3).add(solid(1,1)).color(.5,.5).posterize(4,.5).sub(gradient()),1))
+)
+  .out(o1)
+
+solid().layer(o1).out()
+
+

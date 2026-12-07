@@ -1,0 +1,52 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initCam()
+
+synth = () => osc(15, 1 / 8, 300)
+	.luma()
+
+function convert(geo) {
+	if (geo === "x0") {
+		return "st.x+st.x";
+	} else if (geo === "x1") {
+		return "st.x*st.x";
+	} else if (geo === "y0") {
+		return "st.y+st.y";
+	} else if (geo === "y1") {
+		return "st.y*st.y";
+	} else if (geo === "z0") {
+		return "st.x+st.y";
+	} else if (geo === "z1") {
+		return "st.x*st.y";
+	};
+};
+
+var transition = function(axis) {
+	if (axis === "x0") {
+		return synth()
+			.scale(convert(axis), 1 / 2)
+			.scrollX(() => (time / 10));
+	} else if (axis === "x1") {
+		return synth()
+			.scale(convert(axis), 1 / 2)
+			.scrollX(() => (time / -10));
+	} else if (axis === "y0") {
+		return synth()
+			.scale(convert(axis), 1 / 2)
+			.scrollY(() => (time / 10));
+	} else if (axis === "y1") {
+		return synth()
+			.scale(convert(axis), 1 / 2)
+			.scrollY(() => (time / -10));
+	} else if (axis === "z0") {
+		return synth()
+			.scale(convert(axis), 1 / 2)
+			.scroll(() => (time / 10), () => (time / 10));
+	} else if (axis === "z1") {
+		return synth()
+			.scale(convert(axis), 1 / 2)
+			.scroll(() => (time / -10), () => (time / -10));
+	};
+};
+
+transition("z0")
+	.out()

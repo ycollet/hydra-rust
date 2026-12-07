@@ -1,0 +1,25 @@
+// Pig shit, pig shit, pig shit
+// @everythingabili
+
+imgEl = document.createElement('img');
+imgEl.crossOrigin = 'anonymous';
+imgEl.src = 'https://www-users.york.ac.uk/~tas509/cors/Boris_Johnson_AP.jpg'
+s1.init({src: imgEl});
+
+let pigURL = "https://i2-prod.derbytelegraph.co.uk/incoming/article3609031.ece/ALTERNATES/s810/0_Mexico-Retaliates-Against-US-Imposed-Tariffs-Outlining-Tariffs-Of-Their-Own-On-US-Products.jpg"
+imgEl2 = document.createElement('img');
+imgEl2.crossOrigin = 'anonymous';
+imgEl2.src = pigURL;
+s2.init({src: imgEl2});
+
+src(s1)
+	.modulateScale(osc(4,-0.5,0).scale(0.5),15,0)
+	.mult(osc(4,0.25,1))
+ .modulateScrollX(osc(4),0.4,0)
+	.diff(s2)
+ .modulatePixelate(noise(25,0.5),100)
+	.blend(src(s1), 0.7, 0.2, 0.8)
+    .blend(s2, 0.5)
+	 .modulateScrollX(osc(6),0.4,0)
+.out()
+

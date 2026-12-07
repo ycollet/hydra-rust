@@ -1,0 +1,3 @@
+s0.initImage("https://i.postimg.cc/qqPWhWWm/78569156348-C3999999-CA97-475F-BDAE-3A01DF501BA0.jpg")
+osc(15,.2,3).rotate(0, 1).kaleid(80).color(.3,.1,.5)
+  .modulate(s0).out(o0)

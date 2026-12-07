@@ -1,0 +1,15 @@
+shape(2)
+	.diff(shape(10000)
+		.color(100, 10, 1).scale(.8))
+.add(o2)
+.add(o3)
+ .modulateScrollY(osc(2,.4),1,0)
+.pixelate(59,900).posterize([1,100,1000]).contrast(9)
+	.out(o1)
+
+shape(2).color(0,0,100).scrollY(.31).brightness(.20).out(o2)
+
+shape(2).color(0,0,100).scrollY(-.31).out(o3)
+
+
+render(o1)

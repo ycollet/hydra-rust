@@ -1,0 +1,4 @@
+src(s0).modulate(o0,0.03).rotate(Math.PI/2)
+.modulateHue(s0,50)
+.kaleid(1).rotate(Math.PI/2).scrollY(0.5)
+.out()

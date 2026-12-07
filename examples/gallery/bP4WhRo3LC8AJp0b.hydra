@@ -1,0 +1,10 @@
+osc(2,3,4) // es una fuente //
+  .mask(shape(6)) //mask es una funcion que convina fuentes y las enmascara que en este caso es el shape que crea formas//
+.repeat(30,40) //es una fuente que hace que algo se repita segun lo que le indiquemos//
+.rotate(180,3,6)//es una funcion que hace que algo rote dependiendo lo que pongamos//
+.color(.2,.1,.6) //modificador que cambia el color//
+.saturate(2,4,8) //es un modificador que permite ver que tan cerca del negro o blanco esta un color//
+  .out() //funcion que permite ejecutar todo el codigo//
+
+//serena y sheyla//
+

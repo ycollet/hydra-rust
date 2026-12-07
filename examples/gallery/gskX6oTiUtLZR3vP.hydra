@@ -1,0 +1,7 @@
+osc(2,3,4) // es una fuente //
+  .mask(shape(6)) //mask es una funcion que convina fuentes y las enmascara que en este caso es el shape que crea formas//
+.repeat(30,40)
+.rotate(180,3,6)
+.color(.2,.1,.6)
+.saturate(2,4,8)
+  .out()

@@ -1,0 +1,12 @@
+//felis pascuas
+osc(60,-0.023,0.3).diff(osc(22,0.08).rotate(Math.PI/5))
+	.modulateScale(noise(2,0).modulateScale(osc(15).rotate(()=>Math.sin(time/2))),0.6)
+	.color(1,14,0.7).contrast(1.4)
+	.add(src(o0).modulate(o0,.04),.6)
+	.invert().brightness(0.3)
+	.modulateScale(osc(2),-0.2)
+.kaleid(2)
+.kaleid(2)
+.add(src(s1).scrollY(-.04).contrast(3))
+  .out()
+

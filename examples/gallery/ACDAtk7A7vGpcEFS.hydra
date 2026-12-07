@@ -1,0 +1,7 @@
+a.setCutoff(1)
+s0.initScreen()
+src(s0)
+.blend(voronoi(() => 5 + a.fft[0]*5, 2)
+  .colorama(() => 2 + a.fft[0]*5, 2)
+  .pixelate(50,50))
+.out()

@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+osc(2,3,4).mask(shape(6)) //
+.repeat(30,40) //el repeat hace que el shape se repita varias veces.
+.rotate(180,3,6) //el rotate hace que las fuentes roten. 
+.color(.2,.1,.6)
+.saturate(2,4,8)
+  .out()

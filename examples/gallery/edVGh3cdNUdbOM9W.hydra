@@ -1,0 +1,8 @@
+//basado en holodream II @_____aili
+speed=0.3
+pattern = () => osc(15,[0.03,0.0305,0.031].smooth(),4.5).blend(o0,0.7) .modulate(noise(5,0.3),0.05).modulateRotate(noise(5,0.3),0.35)
+
+pattern().modulateScale(o0,0.3)
+.blend(o0,0.7).scale(1.2).blend(pattern().hue(0.9).saturate(2)) .blend(o0,0.02).scale(1.2) .rotate([Math.PI/25,Math.PI/13].fast(0.3)).scrollX(-0.2)
+.modulateHue(o0,20)
+.out(o0)

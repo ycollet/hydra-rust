@@ -1,0 +1,60 @@
+speed = 1.2
+
+pulse = () =>
+  Math.sin(time * 6) > 0
+    ? 2.5
+    : 0.4
+
+osc(12, 0.006, 4)
+
+  .color(0.6,0.6,0.6)
+
+  .modulate(
+    noise(3,0.05)
+      .scrollX(() => 0.02 * pulse())
+      .scrollY(() => 0.008 * pulse())
+  ,0.12)
+
+  .scrollX(() => 0.004 * pulse())
+
+  .rotate(() => 0.004 * pulse())
+
+  .scale(() => 2 + Math.sin(time * 1.2) * 0.3)
+
+  .modulateScale(
+    noise(2,0.03)
+      .scrollY(0.02)
+  ,0.9)
+
+  .modulateRotate(
+    noise(1,0.02),
+    () => 0.12 * pulse()
+  )
+
+  .pixelate(900,500)
+
+  .contrast(3)
+
+  .add(
+    osc(40,0.002,0.15)
+      .color(0.5,0.5,0.5)
+      .pixelate(1000,700)
+      .modulate(noise(8,0.15),0.03)
+      .thresh(0.5)
+  )
+
+  .diff(
+    osc(20,0.08,1)
+      .rotate(() => 0.1 * pulse())
+      .pixelate(700,400)
+      .color(0.7,0.7,0.7)
+  )
+
+  .posterize(16)
+
+  .brightness(-0.5)
+
+  .saturate(0)
+
+  .out()
+

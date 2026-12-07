@@ -1,0 +1,13 @@
+a.show()
+a.setBins(3)
+osc(3,.4,5)
+
+.modulate(noise(2,.05),2)
+.kaleid(()=>time%20)
+.scale(()=>a.fft[0])
+.blend(o0)
+.blend(o0)
+.blend(o0)
+
+
+  .out(o0)

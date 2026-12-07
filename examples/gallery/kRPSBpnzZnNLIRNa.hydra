@@ -1,0 +1,36 @@
+s0.initImage("https://sun9-38.userapi.com/impg/f2HAKJoMA-kK7YTXy5rCRPGDMthMpVtJqgPw5Q/plV0ZKhR7Yk.jpg?size=2560x1440&quality=95&sign=ecb11c9233b93cf41d8a7804ab1a1184&type=album")
+src(s0)
+ // .hue(()=>time*10)
+//.saturate(0)
+.invert([1,0].fast(200))
+//.invert(({time}) => Math.sin(time) * 500)
+  .out(o0)
+
+a.setCutoff(6)
+a.setSmooth(0.99)
+//a.setScale(1)
+
+s1.initImage("https://sun9-70.userapi.com/impg/u_ayTYmQy4utpqPpkamEdj4aNgF84wuN5qkm5A/wzINDCXBBFU.jpg?size=2560x1440&quality=95&sign=b28c0ed130b240ae1449e2b6cb8f2997&type=album")
+src(s1)
+ // .hue(()=>time*10)
+//.saturate(0)
+//.invert([1,0].fast(200))
+//.invert(({time}) => Math.sin(time) * 500)
+  .out(o1)  
+
+
+//этот ок под треки - но зависит от громкости
+
+src(o1)
+.contrast()
+.modulateScale(noise(1,0.2),0.4)
+.modulate(noise(1,0.4)
+          .mask(shape(2,0.2))
+          ,()=>a.fft[3]*2)
+//.scroll(0.1,0.5,0.1,0.1)
+.modulateScale(src(o3),()=>a.fft[3]*20)
+.add(src(o0),()=>a.fft[3]*5)
+.out(o3)
+render(o3)
+
+a.hide()

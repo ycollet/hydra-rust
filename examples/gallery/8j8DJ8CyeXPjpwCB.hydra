@@ -1,0 +1,6 @@
+visual_1 = () => osc(25,89,0.7).diff(noise(40,2)).kaleid(5).color(233,1,0.8).mask(shape(100,0.5))
+visual_2 = () => osc(333,88,5).add(gradient(2,3)).diff(noise(100,4)).diff(voronoi(1000000,6)).add(gradient(2,3))
+.kaleid(8).mask(shape(100,0.5))
+
+//visual_1().out()
+visual_2().out()

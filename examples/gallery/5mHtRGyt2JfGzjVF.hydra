@@ -1,0 +1,17 @@
+voronoi(100,0.15)
+  .modulateScale(osc(8).rotate(Math.sin(time)),.5)
+  .thresh(.8)
+.modulateRotate(osc(7),.4)
+.thresh(.7).color(0.99,1.014,1)
+  .diff(src(o0).scale(1.8))
+osc(20, 0.01, 1.1)
+.kaleid(1)
+.color(.1,.9,.6) .rotate(0, 0.1)
+.modulate(o0, () => mouse.x * 0.0003)
+.scale(1.01)
+.modulateScale(osc(2).modulateRotate(o0,.74)).modulate(o0, () => mouse.x * 0.0003)
+.diff(src(o0).rotate([-.012,.01,-.002,0]).scrollY(0,[-1/199800,0].fast(0.7)))
+.brightness([-.17,-.17].smooth().fast(.5)).color(0.99,1.014,1)
+.out()
+
+

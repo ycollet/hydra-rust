@@ -1,0 +1,42 @@
+// BASE — fills the black a bit
+base = noise(100, 0.0)
+  .contrast(1.1)
+  .brightness(-0.15)
+  .color(0.06, 0.03, 0.15)       // deep violet
+
+// WARM GLITTER — oranges / pinks
+warm = noise(100, 0.0)
+  .contrast(2.0)
+  .thresh(0.42)
+  .color(1.0, 0.45, 0.3)
+
+// COOL GLITTER — blues / teals
+cool = noise(140, 0.0)
+  .contrast(2.0)
+  .thresh(0.45)
+  .color(0.35, 0.75, 1.0)
+
+// MAGENTA GLITTER — pink pops
+magenta = noise(130, 0.0)
+  .contrast(2.2)
+  .thresh(0.46)
+  .color(0.95, 0.35, 0.8)
+
+// HIGHLIGHTS — white-ish, with per-pixel shimmer
+highlights = noise(150, 0.0)
+  .contrast(5)
+  .thresh(0.82)
+  .color(1.0, 0.97, 0.9)
+  .mult(
+    noise(2, 0.5)        // slow moving mask
+      .contrast(3)
+      .brightness(0.3)
+  )
+
+// COMBINE
+base
+  .add(warm, 0.8)
+  .add(cool, 0.8)
+  .add(magenta, 0.8)
+  .add(highlights, 0.8)
+  .out()

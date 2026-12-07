@@ -1,0 +1,9 @@
+s0.initVideo("https://media.giphy.com/media/gf54KkJOdha39oqM9y/giphy.mp4")
+
+src(s0)
+.repeat(1)
+.scrollY(0.1)
+.rotate(0.10)
+.scale([1/2,0.4].smooth())
+.kaleid()
+.out()

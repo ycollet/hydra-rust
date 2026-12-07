@@ -1,0 +1,9 @@
+await loadScript("https://hyper-hydra.glitch.me/hydra-gif.js")
+
+s0.initGif('https://udp.re/gifs/Beholder.gif')
+speed = 1
+b = 5
+
+update = () => b += 0.002 * Math.sin(time)
+src(s0).scrollX([-0.2,0.2].smooth()).rotate([-3.14,3.14].ease('easeInOutCubic')).contrast( () => Math.sin(time) * 5 ).out(o0)
+

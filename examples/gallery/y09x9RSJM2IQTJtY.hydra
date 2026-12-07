@@ -1,0 +1,19 @@
+// load taller.js, always first
+await loadScript(
+  'https://cdn.jsdelivr.net/gh/saralunarm-cpu/HYDRA-STREAM@main/taller.js')
+
+// receive four people, one in each source
+recibir(s0, "usuario1")
+recibir(s1, "usuario2")
+recibir(s2, "usuario3")
+recibir(s3, "usuario4")
+
+// mix them
+src(s0)
+  .blend(src(s1), 0.5)      // half of user 2
+  .modulate(src(s2), 0.1)   // user 3 moves the image
+  .diff(src(s3))            // user 4 cuts the colours
+  .out()
+
+// share the mix as usuario5
+compartir("usuario5")

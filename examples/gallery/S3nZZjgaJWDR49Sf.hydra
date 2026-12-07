@@ -1,0 +1,11 @@
+osc(13.09, 0.773, 1.252)
+	.kaleid()
+	.mask(shape(1.741, 0.419, 1.901))
+	.modulateRotate(shape(1.243, 0.002, 1.973))
+	.modulateRotate(shape(2.124, 0.197, 0.761))
+	.modulateRotate(shape(6.596, 0.149, 1.507))
+	.scale(0.579)
+	.add(shape(4.106, 0.206, 0.724)
+		.color(0.095, 0.943, 0.821, 0.173))
+	.rotate(() => time)
+	.out();

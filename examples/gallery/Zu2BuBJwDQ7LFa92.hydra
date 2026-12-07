@@ -1,0 +1,19 @@
+(async() => {
+    // a7x7 by e7x7
+// twitter.com/e7777777x7
+
+
+osc(7, -.7, -77)
+	.rotate(77, -.7).modulate(osc(.07).rotate(.7, 77))
+	.mult(osc(-77, .0007).modulate(osc(-.07).rotate(-7, -.07), 7))
+	.color(.7, 7, 77).modulate(osc(77))
+	.scrollY(-.777)
+
+.add(
+  shape([2, 77, 1, 777, -7 ].smooth(-777), .0049, [.7, -.7].smooth(49))
+	.color(-.49, .7, 7)
+	.modulate(osc(.7))
+)
+
+.out()
+})().catch(err=>log(err.message,"log-error"))

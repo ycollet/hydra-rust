@@ -1,0 +1,6 @@
+shape (3,0,0.25)
+.repeat(7,5)
+//Modifica los parametros del comando "scrollX" y agrega la funcion "scrollY"
+//Modify the parameters of the "scrollX" command and add the "scrollY" function
+.scrollX(0.3,-0.2)
+.out()

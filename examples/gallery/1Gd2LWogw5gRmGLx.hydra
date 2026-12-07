@@ -1,0 +1,19 @@
+gradient(1)
+  .repeat(6).scrollX(0, 0.25)
+  .kaleid(6)
+  .add(shape(6, 0.2)).mask(shape(6, 0.17).invert())
+  .rotate([3, 0].fast(0.5).smooth(0.25))
+  .rotate([-3, 3].fast(0.25).smooth(), 0)
+  .out(o2)
+
+src(o2)
+  .r().thresh(0.8, 0.0)
+  .out(o1)
+
+solid(0.5)
+  .layer(solid(0).mask(src(o1).scrollY(-0.03)))
+  .layer(solid(1).mask(src(o1)))
+  .hue(() => Math.sin(time * 0.1))
+  .out(o0)
+
+render(o0)

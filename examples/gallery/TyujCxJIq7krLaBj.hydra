@@ -1,0 +1,15 @@
+voronoi(10,1)
+osc([10,50,100,250,100])
+.color(0.15,0.4,0.8,1)
+.colorama([0.005,0.33,0.66,1.0].fast(0.125))
+.rotate(({time})=>(time%360/2))
+.modulate(osc(25,0.1,0.5))
+.repeat(80,50)
+  .kaleid([4,5,7,0.5]
+  .fast(0.5))
+.mult(osc(13,0.5,6))
+.scale(({time})=>Math.sin(time*5.5)*0.1+1)
+.modulate(noise([5,0.4]))
+// .mask(shape(999).scrollX([-0.2,0.2].smooth()))
+.out(o0)
+

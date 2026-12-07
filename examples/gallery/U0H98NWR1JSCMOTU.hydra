@@ -1,0 +1,8 @@
+// modulateHue() example
+// o_jack
+ 
+osc(20, 0.1,0.9)
+	.blend(o0, 0.94)
+    .modulateHue(o0, 4)
+    .saturate(1.1)
+    .out()

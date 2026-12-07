@@ -1,0 +1,5 @@
+
+osc(3,0.4,7).modulateRepeat(noise().rotate(0.3,0.2).posterize(),[0.9,4,7,9,1.2].smooth())
+
+
+.out(o0)

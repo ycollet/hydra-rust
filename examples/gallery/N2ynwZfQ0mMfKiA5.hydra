@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Tigaler//
+shape(7, .2, 0.8)
+	.color(0.3, 1.5, 2)
+	.repeat(3, 3, 0, 0)
+    .rotate (.2)
+.diff(osc(13,0.5,5))
+.saturate(.7)
+	.out();

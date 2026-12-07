@@ -1,0 +1,12 @@
+
+osc(3,0,2).modulate(shape(99,0.2,0.4).scroll(0,0,.1,.2).add(gradient(),-1),1)
+  .modulate(gradient().invert()
+            .add(gradient().scale(.5*4)
+                 .mask(shape(4,0.5,1e-6)).repeat(4,4))
+            .add(gradient().pixelate(4,4),1)
+            .mask(shape(4,0.5,1e-6).repeat(4,4)),1)
+  .out()
+
+render(o0)
+
+

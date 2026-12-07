@@ -1,0 +1,12 @@
+
+speed = 5
+osc(6, 10, 0.8)
+  .kaleid(3)
+  .color(16,11,.8) 
+  .rotate(0.92, 0.3)
+  //.pixelate(20, 10)
+  .kaleid(15)
+  //.modulate(noise(2,1))
+  .rotate(1, .2)
+
+  .out(o0)

@@ -1,0 +1,55 @@
+bpm=100
+
+s0.initCam()
+src(s0).repeat(20).out(o1)
+
+myCanvas = document.createElement('canvas')
+ctx = myCanvas.getContext('2d')
+ctx.font = "30px Arial"
+ctx.fillStyle = "red";
+ctx.fillText("brother", 10, 50)
+
+src(o2)
+  	.modulate(noise(3).modulate(osc(10,.5,0)),0.05)
+	.blend(shape(4),0.1)
+	.rotate(.0001,.0001)
+	.out(o2)
+
+src(s0).modulate(o2).out(o3)
+
+a.setBins(3)
+a.show()
+
+
+
+s1.init({ src: myCanvas, dynamic: false })
+src(s1)
+    .repeat(10,10)
+    .blend(o1)
+	.mult(noise(3,1).modulatePixelate(noise(25,0.5),100))
+    .modulate(osc(20,1,0.1).modulate(noise(3,0.1)).modulate(o2).pixelate(20,20))
+	.modulate(noise(()=>a.fft[0],1))
+    .out(o3)
+
+s2.initScreen()
+
+arr = ()=> [64,128,256,512]
+
+src(s0)
+  .modulateRepeatX(voronoi(()=>a.fft[0])).repeat(()=>a.fft[0]*10,()=>a.fft[0]*10,()=>a.fft[0]*10,()=>a.fft[0]*10).modulate(shape(4,0.9)
+  .mult(osc(4,0.25,1))
+  .modulateRepeatX(osc(10), 5.0, ()=>a.fft[1])
+  .scale(1,0.5,0.05))
+	.rotate(0,0.1)
+	.mult(osc(5,()=>a.fft[0]*0.001).modulate(osc(10).rotate(0,-0.1),1))
+	.out(o0)
+
+
+src(s2)
+	.sub(src(s1).repeat((()=>a.fft[0])).thresh().modulate(o3))
+	.blend(o0)
+  	.modulate(o3)
+	.pixelate(()=>a.fft[0]*700,()=>a.fft[0]*400)
+	.out(o0)
+
+render(o0)

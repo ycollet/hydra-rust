@@ -1,0 +1,7 @@
+voronoi(10,2.5,1.5).contrast( ({time}) => Math.sin(3) * 8).color(148, 0, 211)
+.scale(0.10).blend(shape(5),[0.25,0.5,0.75,10])
+  .modulateRotate(osc(1,0.5,0).kaleid(40).scale(0.10),15,0)
+  .mult(osc(50,-0.1,8).kaleid(1))
+  .out(o0)
+    
+    

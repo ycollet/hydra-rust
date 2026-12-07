@@ -1,0 +1,28 @@
+sin = (amp=1,freq=1) => Math.sin(time*freq)*amp
+cos = (amp=1,freq=1) => Math.cos(time*freq)*amp
+// size, displacement, amplitude
+c = (s=1,d=0,a=((1 - s) / 2 - d)) => 
+	shape(64,s,.005).scroll(()=>sin(a),()=>cos(a)).luma()
+circles = function(amt=10,flip=1){
+  s = solid(0,0,0,0);
+  div = 1/amt;
+  is_yellow = false;
+  for(i=1;i>=div;i-=div){
+      if(i<=(div*flip))
+        circ = c(i,(div*flip)-i)
+      else
+        circ = c(i)
+      if(is_yellow)
+      	circ = circ.color(1,1,0)
+  	  else
+        circ = circ.color(0,0,1)
+    is_yellow = !is_yellow;
+    s = s.layer(circ)}
+  return s;
+}
+circles(17,7)
+	.out()
+
+//Stereokinetic Effect
+//by Ritchse
+//based on https://michaelbach.de/ot/mot-ske/index.html

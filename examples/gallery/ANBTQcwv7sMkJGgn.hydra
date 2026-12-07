@@ -1,0 +1,15 @@
+
+
+src(o1).hue(.01).color(.999,.99,.999).luma(.05,0)
+  .modulate(
+  osc(Math.PI*2,0,1.5).pixelate(Math.PI*2).brightness(-.5)
+  .modulate(noise(3).sub(gradient()),1),.002)
+  .layer(
+  shape(4,.25,0).r().repeat(4,4)
+    .modulateScale(
+    noise(1).add(solid(1,1)).color(.5,.5).posterize(4,1),-1.34,1)
+    .mult(gradient().hue(.8).repeat(4,4))
+  ).out(o1)
+
+solid().layer(
+  src(o1)).out()

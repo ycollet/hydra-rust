@@ -1,0 +1,18 @@
+// backrooms 2.0
+// MDN @markdenardo 2026
+
+bpm = 2
+noise(1,1,1)
+	.modulate(o0)
+	.diff(shape([1, 100].smooth()))
+	.diff(osc(1, 1, 1)
+		.scale(100, 1))
+	.pixelate([1, 100].smooth(), 90)
+	.scale([1, 2, 3, 4], [1, 2, 3])
+	.diff(o0, [1.10].fast())
+	.out(o0)
+render(o0)
+
+src(o0).blend(src(o0).rotate(time,1))
+.out(o1)
+render(o1)

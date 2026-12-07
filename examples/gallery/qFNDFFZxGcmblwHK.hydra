@@ -1,0 +1,16 @@
+// arbeit nr. 4
+s0.initCam()
+src(s0)
+.hue([0.3,0.9].smooth().fast(0.1))
+.modulate(
+noise([2.9,3.5,5,3,4].ease('easeInOutCubic').fast(0.2),0.03)
+  .modulate(osc(5.82,0,0.5))
+  .rotate(0.1,0.07)
+  )
+.luma(0.2)
+.modulateHue(
+  	noise(4,0.04)
+)
+.colorama([0.1,0.5,0.9,0.4].smooth().fast(0.0173))
+//.invert()
+.out(o0)

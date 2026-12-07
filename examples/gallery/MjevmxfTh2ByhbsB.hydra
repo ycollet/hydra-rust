@@ -1,0 +1,5 @@
+s0.initImage("https://th.bing.com/th/id/R.19701f6c4ac4687f704b98a7104de49f?rik=YW236HawacYVqg&pid=ImgRaw&r=0")
+src(s0)
+  .blend(osc(13,0.5,5))
+  .diff(gradient(1,0.5,2))
+  .out(o0)

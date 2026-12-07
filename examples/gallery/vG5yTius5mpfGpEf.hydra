@@ -1,0 +1,36 @@
+value0 = 1.01;
+value1 = 1;
+value2 = Math.PI;
+value3 = 0;
+document.addEventListener('keydown', ()=>{
+	value0 = 1.02 ;
+   value1 = 2;
+   value2 = Math.tan(time/10);
+   value3 = 0.9;
+});
+document.addEventListener('keyup', ()=>{
+	value0 = 1.01;
+   value1 = 1;
+   value2 = Math.PI/2;
+   value3 = 0;
+});
+src(o0)
+.hue("st.x+st.y")
+ .saturate("st.x-st.y")
+.brightness("st.y-st.x")
+ .scale(()=>value0)
+ .color("st.x*st.y","st.x/st.y","st.y/st.x")
+ .modulateHue(src(o1).posterize("st.x").contrast("st.y"),2)
+  .layer(src(o1)
+         .luma()
+         .mult(gradient("atan(st.x,st.y)")
+               .colorama("atan(st.y,st.x)")))
+.blend(o0,()=>value3)
+  .out(o0)
+
+osc(()=>value0,()=>value1,300)
+  .rotate("pow(st.x,st.y)","pow(st.y,st.x)")
+  .layer(src(o0)
+  .scroll("st.x","st.y")
+        .rotate(()=>value2))
+  .out(o1)

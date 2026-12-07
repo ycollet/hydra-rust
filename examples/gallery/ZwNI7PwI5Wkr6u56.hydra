@@ -1,0 +1,33 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0s0.initCam()
+
+src(s0)
+  .scale(1.01)
+  .modulate(
+    osc(4, 0.03, 1)
+      .rotate(0.3),
+    0.03
+  )
+  .layer(
+    src(s0)
+      .scale(1.02)
+      .colorama(0.08)
+      .modulate(
+        noise(3, 0.1),
+        0.04
+      )
+      .luma(0.2)
+  )
+  .blend(
+    osc(10, 0.1, 0.8)
+      .color(1, 0.2, 2),
+    0.12
+  )
+  .colorama(0.8)
+  .saturate(1.8)
+  .contrast(1.3)
+  .out(o0)
+
+render(o0)
+
+
+

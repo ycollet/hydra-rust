@@ -1,0 +1,13 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// disintegration
+// by Ritchse
+// instagram.com/ritchse
+osc(5, 0.077)
+	.modulate(noise(60000), .22)
+	.diff(o000)
+	.modulateScrollY(osc(0.192)
+		.modulate(osc(1)
+			.rotate(360), .33))
+	.scale(.722)
+	.color(1.00, 1.01, 1)
+	.out(4);

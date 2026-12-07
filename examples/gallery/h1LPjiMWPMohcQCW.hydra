@@ -1,0 +1,16 @@
+
+//Daniel Oropeza
+//https://ferdoropeza.wixsite.com/danieloropeza
+
+voronoi(1)
+.rotate(180,0.2)
+.contrast(3.6)
+  .repeat(1.9,0.0)
+  .mult(noise(4).pixelate(1).thresh(.1,0)
+      .saturate()
+      .rotate(()=>time/5+(Math.sin(time/1)*.2)))
+      .diff(
+osc(100,.03).thresh(.9,.02).rotate(Math.PI/2)
+.mult( noise(2).pixelate(5).thresh(.3,0).invert().rotate(()=>time/9) )
+)
+  .out()

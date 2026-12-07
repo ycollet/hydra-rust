@@ -1,0 +1,10 @@
+osc(2)
+.add(solid(2))
+.mult(noise([2, 4].smooth()).scrollX(0,.01))
+.add(noise([4, 2].smooth()).scrollY(0,.01))
+.modulateScrollX(osc(3))
+.modulateScrollY(osc(3))
+.modulateScale(osc(3))
+.out(o0)
+
+render(o0)

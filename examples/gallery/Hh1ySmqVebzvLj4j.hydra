@@ -1,0 +1,16 @@
+//Miss Identify
+//https:www.instagram.com/social.sin/
+//https://twitter.com/moon_nectar_/
+//https://missidentify.wixsite.com/socialsin/
+
+osc (6, 1, 0.3)
+.mult(osc(20,-0.1,1).modulate(noise(3,1)).rotate(0.7))
+.posterize([3,10,2].fast(0.5).smooth(1))
+.modulateRotate(osc (510, 11, 0.9))
+.out (o0)
+
+osc(20, 0.05,1)
+.mult(osc(20,-0.1,1).modulate(noise(5,2)).rotate(0.7))
+.posterize([2,10,5].fast(0.7).smooth(2))
+.modulateRotate(osc (520, 12, 0.9))
+.out()

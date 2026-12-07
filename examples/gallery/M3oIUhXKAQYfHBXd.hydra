@@ -1,0 +1,13 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+chicle = () => osc(5, 0.9, 0.001).kaleid([3,4,5,7,8,9,10].fast(0.1)).color(0.5, 0.3).colorama(0.4).rotate(0.009).scale(0.9)
+e_code = () => osc(5, 0.9, 0.001).kaleid([3,4,5,7,8,9,10].fast(0.1)).color(23, 03,09).rotate(0.009).scale(0.9)
+o_code = () => osc(7,0.5,0.4)
+
+chicle().out(o0)
+e_code().out(o1)
+o_code().out(o2)
+rancio().add(src(o0)).diff(src(o1)).out(o3)
+render()
+
+

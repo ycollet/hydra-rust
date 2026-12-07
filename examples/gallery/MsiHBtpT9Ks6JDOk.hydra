@@ -1,0 +1,23 @@
+// by theJew
+// http://www.kek.com/
+a.show();
+// SOUND
+a.setScale(19.452);
+a.setBins(6);
+// 
+a.settings[0].cutoff = 0.25;
+a.settings[1].cutoff = 3.494;
+a.settings[2].cutoff = 3.453;
+a.settings[3].cutoff = 3.027;
+a.settings[4].cutoff = 2.601;
+a.settings[5].cutoff = 7.074;
+osc(66.621)
+	.color(0.647, 0.961, 0.631)
+	.add(shape(0.045)
+		.color(0.59, 1.102, 3.449)
+		.scale(0.01)
+		.rotate(0))
+	.modulate(noise(() => a.fft[1] * 4.264 + 0.005)
+		.scale(0.723, 0.116))
+	.scale(1.779, 0.018, 5.536)
+	.out(o0);

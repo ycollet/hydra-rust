@@ -1,0 +1,10 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initCam() //initialize webcam as external source 's0'
+src(s0).rotate(6.3,0.3).color(0.5,0.3,0.3,0.4).blend(src(s0).posterize(3).pixelate(100)).out(o0)
+src(s0).posterize(3).pixelate(100).out(o1) // render voronoi to output o1
+src(s0).invert(2).out(o2) // render voronoi to output o2
+src(s0).hue(0.8).add(src(s0).rotate(0.1,-1)).repeat(10,4).out(o3)  // render noise to output o3
+
+render()  // show all outputs

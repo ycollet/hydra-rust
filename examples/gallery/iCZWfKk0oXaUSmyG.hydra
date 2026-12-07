@@ -1,0 +1,13 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+bpm = 100
+
+shape([3, 5, 8].fast(4)).out(o0)
+
+osc([100, 5, 8].fast(2)).diff(o0).out(o1)
+
+
+
+render(o1) 

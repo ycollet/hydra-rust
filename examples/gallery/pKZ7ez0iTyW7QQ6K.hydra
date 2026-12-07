@@ -1,0 +1,17 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(20, 0.3, 0.8)
+  .kaleid(5)
+  .color(0.9, 0.3, 1) // tono morado-rosado
+  .layer(
+    voronoi(30, 0.4, 2)
+      .rotate(0.3)
+      .color(0.2, 1, 0.7) // verde claro
+  )
+  .add(
+    noise(5, 0.2)
+      .pixelate(10, 10)
+      .color(1, 0.8, 0.2) // amarillo-naranja
+  )
+  .out()

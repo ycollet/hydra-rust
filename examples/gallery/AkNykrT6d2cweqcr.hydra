@@ -1,0 +1,5 @@
+osc()
+.modulatePixelate(o0,()=>Math.sin(time))
+.diff(s0)
+.kaleid(2)
+  .out()

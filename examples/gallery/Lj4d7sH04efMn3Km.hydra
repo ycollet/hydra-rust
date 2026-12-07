@@ -1,0 +1,48 @@
+
+p1 = new P5()
+ //Hecho por @flordefuega
+p1.draw=()=>{
+p1.fill(193, 23, 255)
+p1.stroke(5)
+p1.textSize(80)
+p1.text('vivas nos queremos',p1.mouseX,p1.mouseY)  
+}
+
+p1.mousePressed=()=>{
+p1.clear()
+}
+
+p1.mouseWheel=()=>{
+p1.textSize(200)
+p1.fill('purple')
+p1.stroke(3)
+p1.text('vivas nos queremos',p1.mouseX,p1.mouseY)   
+}
+s0.init({src:p1.canvas})
+
+p1.hide();
+//Fragmentos de @solquemal
+
+fragmentos_de_marzo_2017=[
+     "mujer que lucha \n voz que se escucha",
+    "la fuerza de actuar materializa ideas \n ","desnaturalizar el encarcelamiento social",
+ 	"mujer libre",
+     "libre de ser", 
+     "vivas y libres", 
+      "vivas"]
+p2 = new P5();
+p2.hide()
+//
+p2.mousePressed=()=>{
+idx = Math.floor(Math.random()*6);
+p2.textSize(50*idx)
+p2.fill('green')
+p2.stroke(7)
+p2.text(fragmentos_de_marzo_2017[idx],p1.mouseX+0.5,p1.mouseY+0.5)   
+}
+s1.init({src:p2.canvas})
+//
+p2.hide()
+
+
+src(o0).saturate(1.1).layer(src(s0)).layer(src(s1)).out()

@@ -1,0 +1,127 @@
+hush()
+
+//diamante solito
+//https://i.imgur.com/C2Q92dP.mp4
+
+//collar
+//https://i.imgur.com/dYs5CFm.mp4
+
+//lluvia diamantes
+//https://i.imgur.com/exAiOsI.mp4
+
+//rose frame
+//https://i.imgur.com/jmRM9kR.mp4
+
+p1= new P5()
+p1.clear()
+s0.init({src:p1.canvas})
+
+p1.hide();
+
+p1.draw = () =>{
+p1.clear();
+p1.textSize(240);
+p1.textFont('Times');
+p1.fill(255,255,Math.random(0,100));
+p1.stroke(0);
+p1.strokeWeight(10);
+p1.fill(255,255,0);
+p1.text('SÍ A TODO',
+p1.displayWidth*0.2,p1.displayHeight/2);
+}
+
+osc(2).diff(osc(22)).blend(osc(16)).out(o1)
+ 
+noise(2).blend(o0).out(o2)
+ 
+osc(1,0.1,1).diff(src(o1).diff(o2).rotate(Math.PI/2)).out(o3)
+
+src(o3).layer(src(s0)
+  .modulateRepeatY(osc(2), 1.0, ({time}) => Math.sin(time/2))
+  .modulateRepeatX(osc(2), 1.0, ({time}) => Math.cos(time/2))
+  .scale(0.5,0.5)
+  )
+  .out()
+
+src(o3)
+  .layer(src(s0)
+  .modulate(osc(20,0.09,1))
+  //.modulate(noise(2))
+  //.modulate(noise(0.8,0.1), 1.0, ({time}) => Math.sin(time/2))
+  .scale(2,0.5)
+  )
+  .out()
+
+hush()
+
+
+//**********************************************************
+
+
+
+p2=new P5()
+s0.init({src:p2.canvas})
+
+p2.hide()
+
+p2.draw=()=>{
+  p2.clear();
+  p2.fill(255,255,255)
+  p2.stroke(0,0,255)
+  p2.strokeWeight(6)
+  p2.textFont("Times")
+  p2.textSize(180)
+  for(j=0;j<16;j++)
+  p2.text("SÍ A TODO", (time*10+100*j)%p2.width, (time*80+150*j)%p2.height)
+}
+
+src(s0).out()
+
+voronoi(8,1)
+.mult(osc(10,0.1,()=>Math.sin(time)*3).saturate(3).kaleid(200))
+.modulate(o0,0.5)
+.add(o0,0.8)
+.scrollY(-0.01)
+.scale(0.99)
+.modulate(voronoi(8,1),0.008)
+.luma(0.3)
+.diff(src(s0))
+.add(src(s0)).out()
+
+hush()
+
+//**********************************************************
+
+osc(1, 0.001, 1).kaleid(60).add(gradient(),-1).
+add(noise(10, 1)).
+	diff(osc(20,0.09,20).
+	kaleid(40))
+.modulate(noise(0.5,0.3),0.04)
+.modulate(src(o0).scroll([0,0.001,-0.001,0]), 0.01)
+//.diff(src(o0).luma())
+.contrast(1.3)
+  .color([0.46,0.77,3].smooth().fast(2),[0.75,2,0.86].smooth(),[-0.55,0.37,0.27].smooth())
+.out(o3)
+
+src(s0).layer(src(o3).mask(shape(50,1,0.1).scale(0.5),1,1)).out()
+
+s0.initVideo("https://i.imgur.com/jmRM9kR.mp4")
+
+s0.initVideo("https://i.imgur.com/C2Q92dP.mp4")
+
+p1.remove()
+
+
+//****************************************************
+
+s0.initImage("https://i.imgur.com/oJFn3r7.jpg")
+
+s1.initVideo("https://i.imgur.com/dYs5CFm.mp4")
+
+src(s0)
+.modulateRotate(osc(1,0.1,0).kaleid(50).scale(0.5),10,0)
+  	.modulate(src(o0).modulate(voronoi(9,2),0.1	), () => Math.sin(time) * 0.04)
+  .blend(src(o0).colorama(()=>Math.sin(time/10)),0.2)
+  .add(src(s1),3).out(o0)
+
+hush()

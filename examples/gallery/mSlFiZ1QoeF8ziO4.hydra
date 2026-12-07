@@ -1,0 +1,8 @@
+// StarryNightII
+src(o0).mask(shape(4, 0.05).invert()).scale(1.01).invert().luma(0.75).invert().blend(src(o0).scale(1.05)).blend(noise(100).scale(()=> 1.0-(a.fft[0])/4).luma(()=>1-(mouse.x/window.innerWidth/1.5))).out(o1)
+
+src(o1).mult(gradient().hue(()=>time/10).brightness()).out(o2)
+
+src(o2).modulateHue(o2, ()=>1 +(mouse.y/window.innerHeight+30)).rotate(0.05).out()
+
+a.setCutoff(5)

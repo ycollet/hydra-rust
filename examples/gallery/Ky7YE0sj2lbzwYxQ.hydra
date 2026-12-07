@@ -1,0 +1,7 @@
+//Los Planetas    Lupita Quispe
+
+osc(4,0.7,90)
+.repeat(4)
+.modulateKaleid(o0,[Math.random([2,9])],0.5). modulateRotate(o0,0.7,[9,6,3,4,7,6]).add(voronoi(30).modulateScale(src(o0),9))
+.mult(voronoi(()=>a.fft(),0.7,7))
+  .out()

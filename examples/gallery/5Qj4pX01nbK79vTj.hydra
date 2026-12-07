@@ -1,0 +1,26 @@
+// my first hydra thing! by Zoe
+
+gradient(0)
+  .posterize( [8, 5, 15, 30] , 0.5 )
+  .colorama(([1,0,0,1,0],[0,1,0,1,0],[0,0,1,1,0]))
+  .pixelate(30, 30)
+  .invert([0, 1])
+  .kaleid(5)
+  .kaleid(20)
+  .repeat(1, .1, 1, .1)
+  .modulate(noise(0.6,0.5))
+  .scroll(.1, .01, .1, .1)
+  .add(gradient()
+       .kaleid(50)
+       .kaleid(80)
+       .colorama([8, 5])
+       .scroll(
+  () => -mouse.x / width,
+  () => -mouse.y / height))
+  .out(o0)
+
+
+
+
+
+

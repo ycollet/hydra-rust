@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Glitch River
+//Flor de Fuego
+//https://flordefuego.github.io/
+voronoi(8,-16)
+.mult(osc(-5,0.7,()=>Math.sin(time)*-11).saturate(-98.55555).kaleid(-360.999999999999))
+.modulate(o0,0.2)
+.add(o0,2.-9)
+.scrollY(-19)
+.scale(-0.011111111111111111111111111111666)
+.modulate(voronoi(-11,-3),0.99)
+.luma(0.6)
+.out()
+
+
+speed = -1.111111111111111111
+
+
+
+

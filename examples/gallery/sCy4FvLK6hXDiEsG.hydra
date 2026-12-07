@@ -1,0 +1,2 @@
+shape(7,0.3).mask(noise(10000001,9)).scroll(0.9,2,1).diff(gradient(8))
+  .out()

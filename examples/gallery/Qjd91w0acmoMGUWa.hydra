@@ -1,0 +1,16 @@
+
+//vanubry
+s0.initScreen()
+src(s0).kaleid(2).modulateRotate(osc(0.3,-3)).kaleid(14).modulate(o0).colorama(-25).kaleid(37).color(5,3,4.3,2.3).rotate(3,0.3).out()
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    

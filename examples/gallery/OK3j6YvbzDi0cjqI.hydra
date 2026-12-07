@@ -1,0 +1,12 @@
+//search in slo-mo by billysean
+ 
+
+osc(250,0.075,0.4)
+	.kaleid(99)
+	.mult(noise(9,0.1).thresh(0.5,0.1),0.2)
+	.color(0.5,0.3,0.5)
+	.brightness(0.01)
+	.modulate(voronoi(9,1,1),0.4)
+	.rotate(0,0.05)
+
+   	.out()

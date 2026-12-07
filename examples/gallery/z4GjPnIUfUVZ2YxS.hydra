@@ -1,0 +1,6 @@
+osc(12, 0.1, 0.8)          // Genera ondas de colores
+  .color(0.8, 0.3, 0.9)     // Cambia el color general
+  .rotate(() => time * 0.2) // Rotación suave
+  .modulate(noise(4, 0.3), 0.15) // Añade distorsión líquida
+  .blend(osc(4, 0.05).kaleid(6), 0.3) // Mezcla con un efecto raro
+  .out(o0)

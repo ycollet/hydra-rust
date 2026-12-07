@@ -1,0 +1,5 @@
+osc(9999, 0.1, 999.4)
+	.rotate(2, 0.2)
+	.mult(osc(10, 0.1).modulatePixelate(osc(8).rotate(0, -0.1), 10))
+	.color(1.83,0.21,0.89)
+  .out(o0)

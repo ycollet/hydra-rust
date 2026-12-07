@@ -1,0 +1,11 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// @naoto_hieda
+noise(3, 0.2)
+  .mult(osc(10, 0.1).rotate(0.5))
+  .add(src(o0).scale(0.99).rotate(0.001))
+  .out(o0)
+shape(4, 0.4, 0.01)
+  .rotate(() => time * 0.5)
+  .color(0.2, 0.8, 1)
+  .diff(src(o0).scale(1.01).rotate(0.005))
+  .out(o0)

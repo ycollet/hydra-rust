@@ -1,0 +1,8 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// FIESTA DE NOCHE  
+// by alice valdez susanibar  
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+voronoi(50,1). add(gradient(10,11,5))
+
+  .out()

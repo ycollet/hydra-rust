@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Lucas jaramillo
+
+osc(10,0.1,[0.2,0.6].ease('easeInOutCubic').fast(0.1))
+.modulate(noise(11).modulate(noise(50),0.5))
+.modulateRotate(voronoi(4,1,4).colorama(0.2).kaleid()).shift(0.2)
+.modulateRotate(noise(() => Math.sin(time) * 0.05))
+.modulateScale(osc(() => Math.sin(time) * 0.002),0.2)
+.kaleid([4,6].ease('easeInOutCubic').fast(0.05)).kaleid([2,4,6,15].ease('easeInOutCubic').fast(0.1))
+.luma([0,0.9].ease('easeInOutCubic').fast(0.2),0.1)
+.posterize(10,5)
+
+.scale(0.78)
+
+	.out(o0)

@@ -1,0 +1,23 @@
+// spartan pixel factories
+// @tsc67 2021-05-04
+
+let rot = Math.PI / 5;
+s = () => {
+  return osc(20)
+    .modulateScale(
+      noise([2, 4, 8].ease("sin").fast(0.2))
+    )
+    .pixelate(180);
+};
+
+s()
+  .colorama([0.2, 0.3].smooth().fast(0.2))
+  .rotate(rot)
+  .add(s().rotate(-rot))
+  .scale(
+    1,
+    1,
+    window.innerWidth / window.innerHeight
+  )
+  .luma([0.4, 0.8].smooth(), 0.6)
+  .out();

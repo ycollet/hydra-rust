@@ -1,0 +1,4 @@
+//Hide only the parts of lines and borders
+//@HirotoshiUchida
+s0.initCam()
+osc(10,1/2,[0,1/2].smooth().fast(1/4)).posterize(2).mult(osc(10,1/2,[0,1/2].smooth().fast(1/4)).posterize(2).rotate(1.57),[0,1].smooth().fast(1/8)).mult(src(s0).modulateScrollY(osc(1).scroll(()=>Math.sin(time),()=>Math.cos(time))).modulateScrollY(osc(2).scroll(()=>Math.cos(time/2),()=>Math.sin(time)/2)).modulate(voronoi(()=>Math.PI*3/2)).invert(1).colorama(1/16).posterize(5).saturate(10).contrast(5)).out()

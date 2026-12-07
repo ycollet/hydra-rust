@@ -1,0 +1,11 @@
+
+lines=()=>shape(4,1,0).scale(1,.9,.15).rotate(Math.PI/4).r().repeat(100,100)
+voro=(i)=>voronoi(2,0.03,0).modulate(voronoi(3,0.03,0)).color(1,0,0).hue(i/3)
+
+solid().layer(
+  lines().mask(voro(0).thresh(0.01,0)).modulate(voro(0),.1).color(0,0,1)
+  ).layer(
+  lines().mask(voro(0).thresh(0.06,0)).modulate(voro(1),.2).scrollX(.02)
+  ).layer(
+  lines().mask(voro(0).thresh(0.1,0)).modulate(voro(2),.2).color(0,1,0).scrollX(.04)
+  ).scale(1,9/16).out()

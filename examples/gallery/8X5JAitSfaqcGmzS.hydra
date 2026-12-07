@@ -1,0 +1,26 @@
+//mitosis by @kednar
+//License: https://creativecommons.org/public-domain/cc0/
+
+
+shape(99,[.25,.35,.45,.7,.9,.7,.45,.35].ease('easeInOutCubic'),0)
+  .diff(shape(99,[.2,.3,.4,.6,.8,.6,.4,.3].ease('easeInOutCubic'),0).add(shape(99,.15,0))) // cell interior
+  .scale(1,1,[1,1,1.5,.8,1,1,1,1,1,1,1,1,.9,.8,.5,1.1].smooth(.6).fast(16).offset(0),1) // squash&stretch
+  .scrollX([0,.5].ease('easeInOutQuint')) // moves back and forth
+  .modulate(osc(16,1),.01)// cell wobble
+  .kaleid(2) // thou shalt not 
+  .repeat(4,4)
+  .scroll( ///////////////////////////// since we're rotating off-center, this re-centers the cells
+    [1,1,.875,.875].offset(.5),
+    [1,1,.875,.875].offset(.5)
+  )
+  .rotate([Math.PI,Math.PI/2].offset(.5)) //change direction
+  .rotate(Math.PI/4)
+  .mult(osc(4,0,0).mult(osc(8,0,0).rotate(Math.PI/2)).thresh(.01),.8) // big grid
+  .modulate(noise(4,4),.005) //wobble before scale
+  .scale([3,1,.25,.05,.01,.05,.25,1].ease('easeInOutCubic').offset(0)) // zoom
+  .modulate(noise([2,3,4,6,7,6,5,4,3].ease('easeInOutCubic'),.5),.007) // big wobble
+  .modulateScale(gradient().g())
+  .scale(1,9/16) //aspect ratio
+.out(o1)
+
+render(o1)

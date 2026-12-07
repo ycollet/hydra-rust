@@ -1,0 +1,6 @@
+
+
+shape(4,0.1,0.5)
+.color(0.1,1)
+.modulate(voronoi(5,2,2))
+.out()

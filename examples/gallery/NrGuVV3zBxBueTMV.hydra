@@ -1,0 +1,7 @@
+osc(200,0.01,3).kaleid(199).pixelate(100,100).out(o0)
+src(o0).posterize(300,100).out(o1)
+src(o0).kaleid(99).thresh().out(o2)
+src(o2).kaleid(99).out(o3)
+
+render()
+

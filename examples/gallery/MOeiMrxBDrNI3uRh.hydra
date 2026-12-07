@@ -1,0 +1,28 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+vid = document.createElement("video")
+vid.crossOrigin = "anonymous"
+vid.src = "https://multispesies.github.io/video/nasacup.mp4"
+vid.loop = true
+vid.muted = true
+
+vid.onloadeddata = () => {
+  vid.play()
+  s0.init({src: vid})
+}
+
+src(s0).out()
+src(s0)
+
+.repeat(2,2)
+
+.kaleid(1)
+
+.rotate(
+  ()=>time*0.02
+)
+
+.colorama(0.0)
+
+.out()

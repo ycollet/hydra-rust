@@ -1,0 +1,4 @@
+osc(555,.01).thresh(.95,.01)
+.modulateRotate( noise(2,.05), 2)
+.modulateScale( osc(4,.025), 20) 
+.out()

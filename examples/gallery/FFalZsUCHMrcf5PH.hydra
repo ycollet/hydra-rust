@@ -1,0 +1,6 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// acid bayblades
+// moikal
+
+src(o0).colorama().blend(noise(10,.3).color(0,[.5,.7].smooth(),[1,.9].smooth()),.1).scale(1,1,.98,1)
+.kaleid([1,2].smooth().fast(.08)).out()

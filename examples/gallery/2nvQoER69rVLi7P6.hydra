@@ -1,0 +1,5 @@
+
+
+
+voronoi(3,-0.1, 0).color(1.5,1.5,1.5).modulate(o0, () => 0.54).contrast(-3)
+    .scale(0.999).out(o0)

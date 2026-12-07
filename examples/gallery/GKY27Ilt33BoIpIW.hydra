@@ -1,0 +1,38 @@
+// ═══════════════════════════════════════
+//  DATURA – Olas de orilla mental
+// ═══════════════════════════════════════
+
+// Ruido ondulante que se desplaza horizontalmente como olas
+olas = noise(8, 0.8)               // base de ruido suave
+  .scrollX( ({time}) => time*0.1 )   // desplazamiento lento derecha
+  .scrollY( ({time}) => Math.sin(time*0.05)*0.02 ) // leve vaivén vertical
+  .mult(osc(4, 0.2, 1).kaleid(4))    // modula con patrones de interferencia
+  .modulate(noise(3, 0.5), 0.08)     // deformación caótica
+
+// Segunda capa de olas en dirección contraria
+olas2 = noise(8, 0.6)
+  .scrollX( ({time}) => -time*0.07 )
+  .scrollY( ({time}) => Math.cos(time*0.06)*0.03 )
+  .mult(osc(6, 0.3, 0.5).rotate( ({time}) => time*0.01 ))
+  .modulate(noise(2, 0.4), 0.1)
+
+// Mezcla de las dos olas (interferencia = colisión)
+colision = olas.add(olas2, 0.5)   // suma con opacidad para simular superposición
+  .blend(o0, 0.5)                  // mezcla aditiva
+
+// Colorización psicodélica: mapeamos el brillo a un arcoíris cambiante
+conColor = colision
+  .hue( ({time}) => Math.sin(time*0.1)*0.5 + 0.5 )   // ciclo de tono
+  .colorama(0.8)                                     // intensifica colores
+  .contrast(1.5)                                     // más filo
+  .brightness(0.9)
+
+// Añadimos micro-glitches (espuma)
+espuma = noise(32, 0.3)
+  .thresh(0.85)
+  .color(0.8, 1, 0.9)              // tono verde-ácido
+  .brightness(0.6)
+  .modulate(noise(16, 0.2), 0.02)
+
+// Composición final: olas coloridas + espuma sutil
+conColor.add(espuma, 0.3).out()

@@ -1,0 +1,77 @@
+setFunction({
+  name: "thunder",
+  type: "src",
+  inputs: [
+    {
+      type: "float",
+      name: "speed",
+      default: 1.0
+    },
+    {
+      type: "float",
+      name: "branches",
+      default: 12.0
+    }
+  ],
+  glsl: `
+    vec2 uv = _st * 2.0 - 1.0;
+
+    float t = time * speed;
+
+    float flash = pow(
+      max(
+        sin(t * 1.7 + sin(t * 0.43) * 2.0),
+        0.0
+      ),
+      18.0
+    );
+
+    float bolt = 0.0;
+
+    for (int i = 0; i < 12; i++) {
+      float fi = float(i);
+
+      vec2 p = uv;
+
+      p.x += sin(
+        p.y * (8.0 + fi * 0.7)
+        + t * (2.0 + fi * 0.15)
+      ) * 0.08;
+
+      p.x += sin(
+        p.y * (20.0 + fi)
+        - t * (3.0 + fi * 0.1)
+      ) * 0.03;
+
+      float line =
+        0.015 /
+        (abs(p.x + sin(fi * 12.345) * 0.4) + 0.001);
+
+      bolt += line;
+    }
+
+    bolt *= smoothstep(1.2, -0.9, uv.y);
+
+    float glow = pow(bolt, 1.4);
+
+    vec3 col = vec3(
+      glow * 0.7,
+      glow * 0.9,
+      glow * 1.6
+    );
+
+    col += flash * vec3(0.4, 0.5, 0.8);
+
+    return vec4(col, 1.0);
+  `
+})
+
+thunder(
+  () => 0.8 + Math.sin(time * 0.2) * 0.3,
+  120
+)
+.contrast(1.4)
+.brightness(-0.15)
+.modulateRepeatX(src(o0).invert().scrollX(()=>Math.cos(time/3)),3,1)
+.blend(o0)
+.out()

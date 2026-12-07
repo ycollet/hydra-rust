@@ -1,0 +1,31 @@
+// orbital interference pattern
+
+a = () =>
+  osc(180, 0.015, 0)
+    .scale(1, 0.22)
+    .rotate(0)
+
+b = () =>
+  osc(180, -0.015, 0)
+    .scale(0.22, 1)
+    .rotate(Math.PI / 2)
+
+c = () =>
+  osc(60, 0.01, 0.5)
+    .kaleid(12)
+    .rotate(() => time * 0.03)
+
+a()
+  .mult(
+    b()
+      .scrollX(() => Math.sin(time * 0.2) * 0.05)
+      .scrollY(() => Math.cos(time * 0.16) * 0.05)
+  )
+  .mult(c())
+  .modulate(
+    osc(5, 0.02, 0).kaleid(4),
+    0.08
+  )
+  .contrast(2)
+  .brightness(-0.12)
+  .out()

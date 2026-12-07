@@ -1,0 +1,5 @@
+gradient(1)
+	.modulate(noise(2, 2.35, 4))
+	.modulateRepeat(noise(10, 0.415, 5))
+.modulateKaleid(osc(1, 0.415, 5))
+	.out();

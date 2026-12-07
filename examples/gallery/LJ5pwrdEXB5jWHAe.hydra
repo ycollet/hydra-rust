@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+s0.initImage("https://nyc3.digitaloceanspaces.com/rilfun-lidlen/rilfun-lidlen/2023.9.15..20.42.09-image.png")
+src(o0)
+	//.scale(1.01)
+	.blend(src(s0)
+		.mult(o1).scale(1.01))
+	.blend(o0, .2)
+	.out(o0)
+
+shape(4, .8, 1e-6)
+			.scale(() => Math.sin(time) + .01)
+			.rotate(0, .2)
+			.diff(osc(1, 1, 3.5)
+				.scale(.8)
+                 .blend(o1,2))
+.out(o1)
+
+speed = 1

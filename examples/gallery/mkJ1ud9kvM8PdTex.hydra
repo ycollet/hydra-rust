@@ -1,0 +1,10 @@
+voronoi(15, 0.5, 4)
+  .mult(noise(4).color(1, 0, 0)) // Rojo intenso
+  .modulate(noise(1).rotate(0.5), 0.6) // Agregar distorsión más fuerte
+  .rotate(0.5, 0.1)
+  .scale(() => Math.sin(time * 0.2) * 0.3 + 1) // Más pulsante y caótico
+  .contrast(2) // Contraste más fuerte para mayor intensidad
+  .brightness(0.4) // Aumentamos un poco el brillo para resaltar el rojo
+  .blend(noise(2).color(0.8, 0.2, 0.2), 0.5) // Más capas de ruido rojo
+  .out()
+

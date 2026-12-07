@@ -1,0 +1,15 @@
+
+
+noise(6, .4)
+	.rotate(() => Math.sin(4) + 9 / 2)
+	.color(1, 0, 1)
+	.modulate(o0, .4)
+	.hue([.2, 0, 0, .4, 0].smooth(1)
+		.fast(.5))
+	.modulate(o0, .02)
+	.blend(o0)
+	.colorama([.001, .002].smooth(1)
+		.fast(.2))
+
+	.out(o0)
+

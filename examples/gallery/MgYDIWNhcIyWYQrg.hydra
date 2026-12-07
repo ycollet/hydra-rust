@@ -1,0 +1,10 @@
+//Ángel Jara
+osc(8)
+  .colorama([0.56,0.1,1,0.01].smooth())
+.diff(shape(5).scrollY(0,0.1).scale([1,3].smooth()))
+.kaleid(5)
+.modulateHue(osc())
+.modulateKaleid(osc())
+.modulateRotate(osc(120))
+.modulateRotate(osc(o0))
+  .out()

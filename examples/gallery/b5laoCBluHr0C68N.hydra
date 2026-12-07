@@ -1,0 +1,13 @@
+s0.initImage("https://i.ibb.co/1dwkN55/DALL-E-2023-01-13-20-40-07-a-3d-melting-amorphic-colorful-shape-futuristic-style-transparent-backgro.png")
+s2.initImage("https://i.ibb.co/G9qjdVD/limbotext.png")
+speed = .3
+
+gradient(1)
+.add(shape(6,.05,0.1).repeat(5),.1).color(2)
+.mult(src(s2),.4).scale(1).modulate(noise(4,.3),0.01)
+.mask(osc(1000,.5,9),-70)
+.blend(src(s0).repeat(3).scrollX(5,.03).scrollY(1,.01).diff(noise(2,.01)).rotate(7,.3),1.5).modulate(noise(2,.1),0.03)
+
+
+.out(o0)
+

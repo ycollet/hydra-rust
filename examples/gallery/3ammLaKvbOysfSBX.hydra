@@ -1,0 +1,2 @@
+shape(6,0.5).repeat(5,5).rotate(45,2).add(gradient([1,2,4])).out(o0)
+//trabajo n.4 Hebe Kim - Milagros Lascorts.

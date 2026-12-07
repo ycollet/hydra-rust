@@ -1,0 +1,12 @@
+// Black Hole in 2022
+// by Whereischappie
+// https://www.instagram.com/whereischappie
+
+shape(40,.5,.45).scale(1,.6)
+  .mult(noise(2).contrast(1.5).brightness(1.5),.18)
+.diff(
+  shape(40,.13,.25).scale(1,.6).modulateScale(noise(1,.0),.6)
+  )
+.color(2,.8,.2).add(noise(3,.01).mask(shape(40,.38,.4)),.5)
+  .brightness(-.2).scrollX(.2)
+  .out(o1)

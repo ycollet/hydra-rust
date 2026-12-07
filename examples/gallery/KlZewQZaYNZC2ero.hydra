@@ -1,0 +1,25 @@
+//Drinking Buddies
+//@estepar_ia
+// www.instagram.com/border.sollie
+
+s0.initCam()
+src(s0)
+.modulate(src(s0),() => Math.sin(time)*1.5)
+.repeatX(5)
+.repeatY(5)
+.scrollX(1,.05)
+//.pixelate(300,300)
+.modulateRotate(noise(() =>Math.sin(time)*.3))
+.blend(
+	shape(300)
+  	.repeatY(7)
+  	.repeatX(5)
+  	.modulateRepeatX(osc(() =>mouse.y /2))
+  	.modulateRepeatY(noise(() =>mouse.x* 0.002))
+  	.color([1,2,3],.5).colorama(() => Math.sin(time)*0.7).saturate(3)
+  	
+  	
+)
+
+
+.out()

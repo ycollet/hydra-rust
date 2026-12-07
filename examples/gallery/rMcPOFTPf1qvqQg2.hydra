@@ -1,0 +1,17 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Lupin Alvarez 
+//From HackLAb Rlab BSAS
+// IG: @lupin.alvarez_
+
+s0.initCam(0)
+
+src(s0) 
+  .mult(osc(1,0.9,()=>Math.sin(time)*2).saturate(7).kaleid(2).invert(2))
+.modulate(o0,0.1)
+.add(o0,0.8)
+//.invert(2)
+.scrollX(-0.01)
+.scale(0.99)
+.modulate(voronoi(8,1),0.005)
+.out()
+speed = 0.3

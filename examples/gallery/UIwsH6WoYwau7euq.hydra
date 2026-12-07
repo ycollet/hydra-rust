@@ -1,0 +1,26 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+spectrum = (a) => solid("st.x", "st.y", () => Math.sin(time * a))
+
+function gap(b, c) {
+	return spectrum(b)
+		.diff(gradient(c));
+}
+var pixel = function(d, e, f, g) {
+	return shape(4)
+		.mult(osc(15, 1 / 8, 300)
+			.kaleid(4)
+			.rotate(Math.PI / 4)
+			.diff(gap(d, e)
+				.colorama(f)))
+		.diff(src(o0)
+			.pixelate(g, g)
+			.mult(shape(4, 0, 1)
+				.repeat(g, g)
+				.invert())
+			.diff(src(o0)
+				.scale(.99)
+				.diff(src(o0)
+					.scale(1.01))));
+}
+pixel(4, 2, 1, 10)
+	.out()

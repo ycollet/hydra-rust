@@ -1,0 +1,34 @@
+// Teatro dello Zompo
+
+s0.initCam()
+s1.initImage("https://upload.wikimedia.org/wikipedia/commons/9/92/Cave_of_Kyllini_entrance%2C_Kyll312.jpg")
+s2.initImage("https://upload.wikimedia.org/wikipedia/commons/1/13/NASA_Unveils_Celestial_Fireworks_as_Official_Hubble_25th_Anniversary_Image.jpg")
+a.show()
+a.setBins(7)
+
+osc(6, 0, 0.8)
+  .color(1.14, 0.6,.80)
+  .rotate(0.92, 0.3)
+  .pixelate(20, 10)
+  .mult(osc(40, 0.03).thresh(0.4).rotate(0, -0.02))
+  .modulateRotate(osc(20, 0).thresh(0.3, 0.6), () => 0.1 + mouse.x * 0.002)
+  .modulate(s0)
+  .out(o0)
+
+osc(()=>10+a.fft[1]*7)
+.out(o1)
+
+src(s1)
+.rotate(1, -0.5)
+.out(o2)
+
+src(s2)
+.scale(()=>Math.tan(time*0.002))
+.rotate(0.5, 0.005)
+.modulate(shape(100).scale(()=>Math.tan(time*0.3)))
+.modulate(shape(3).scale(()=>Math.sqr(time*0.8)).rotate(0.1, -0.2))
+.modulate(shape(5).scale(()=>Math.tan(time*0.4)))
+.modulate(shape(37).scale(()=>Math.tan(time*0.9)))
+.modulate(osc(2))
+.out(o3)
+render(o3)

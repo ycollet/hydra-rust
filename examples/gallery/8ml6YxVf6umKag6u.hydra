@@ -1,0 +1,1 @@
+src(o0).posterize(2,2).modulateRepeat(src(o0).scale(1.01)).layer(osc(1,2,300).sub(noise().mask(voronoi()))).pixelate().diff(src(o0).scroll(.1,.1).scale(1.1)).out()

@@ -1,0 +1,22 @@
+noise(()=>time *.002,).
+
+color(.99,.90,.47).
+hue(-.23).
+saturate(3.59).
+contrast().
+
+modulate(osc().mult(shape(()=>time *.0012).repeat().rotate(1,.49).scroll(-.1,-.1,.1,-.1))).
+
+
+modulateKaleid(src(o0).colorama(.0069).rotate(.004).thresh(.9),1,.009).
+modulate(osc(()=>a.fft[0]),.91).
+
+modulate(src(o0),-.0001).
+
+layer(src(s0).luma())
+  
+  
+  
+  s0.initCam()
+  
+  .out()

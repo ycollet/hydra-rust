@@ -1,0 +1,1 @@
+osc(15,1/8,"st.x/st.y").rotate("st.x").scale("st.y").out()

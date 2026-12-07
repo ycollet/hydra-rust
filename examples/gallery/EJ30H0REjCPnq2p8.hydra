@@ -1,0 +1,17 @@
+//arbeit nr. 24.1
+speed = 1
+gradient(0.22)
+	.add(gradient(0.2), 0.3)
+	.rotate(2, 0.223)
+	.mult(osc(22, 0)
+		.modulate(noise(2, 0.02))
+		.rotate(Math.PI / 2))
+	.mult(osc(2.2 * 22.2, -0.22)
+		.modulateHue(osc(22, -0.22), 222))
+	.modulateKaleid(osc(2.2, 0.2)
+		.mult(osc(2.2)
+			.rotate(Math.PI / 2).modulate(noise(2.2,0.02))), 222)
+	.rotate(0.2, 0.02)
+	.scale(1.2, height / width, 1)
+	//.modulateHue(src(o0).rotate(0,0.1).pixelate(100,100),40)
+	.out(o0)

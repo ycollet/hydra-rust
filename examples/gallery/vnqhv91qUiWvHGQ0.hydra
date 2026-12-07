@@ -1,0 +1,37 @@
+
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://cdn.statically.io/gl/metagrowing/extra-shaders-for-hydra/main/lib/lib-color.js")
+
+s0.initVideo("https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExZDQwMHdpNWxyNzAyM3ZrbG1hanMxYXo1aW95M3pkb29mYWx1Y3d3bCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/S94JV7XYJfODKj7m1B/giphy.mp4")
+
+myCanvas = document.createElement('canvas')
+ctx = myCanvas.getContext('2d')
+ctx.font = "25px Sans-Serif"
+ctx.fillStyle = "white";
+ctx.fillText("realhousemusic", 50, 50)   
+
+s1.init({ src: myCanvas, dynamic: false })
+
+src(s0).diff(osc(2, 0.1, 1.2)).out()
+
+src(s0)
+.diff(o1)
+//.hsvshift(1,1,1)
+.layer(s1)
+
+.modulate(o0)
+//.repeat(2,2)
+.out(o0)
+
+osc(0.1,1,1)
+.grawave(-2)
+.modulateScale(voronoi(() => Math.cos(time)*10,2))
+.kaleid(3)
+.modulateRotate(osc(3,2,1))
+.scale(0.5)
+.out(o1)
+
+render(o0)
+

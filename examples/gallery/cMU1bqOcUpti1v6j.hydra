@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// default
+let s = 1
+setInterval(() => { s = Math.random() * 1.5 }, 50) 
+
+noise(10, 0.1)
+  .shift(() => Math.random(),0.5,() => Math.random())
+  .sub(osc(100))
+  .kaleid(20)
+  .mult(gradient([1,2,4]))
+  .rotate( () => time % 360 )
+  .scale(() => s, .5)
+  .scrollX(.5, .1)
+  .out(o0)

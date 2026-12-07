@@ -1,0 +1,17 @@
+osc(10, 0.03, 0.3) // reduced sync speed (0.1 → 0.03)
+  .rotate(0.05, 0.05) // slower rotation
+  .kaleid(90)
+  .saturate(-10)
+  .saturate(({time}) => Math.sin(time * 0.3) * 0.5 + 0.5) // slowed saturation pulse
+  .colorama(({time}) => time * 0.03) // slower hue shift
+  .pixelate(20, 60)
+  .out(o0);
+osc(20, -0.01, 0.01) // huge -104 → -0.04 to almost freeze drift
+  .rotate(0.10, 0.03) // slower rotation
+  .kaleid(-20)
+  .colorama(time * 0.0) // slow hue change
+  .pixelate(200, 150)
+  .out(o1);
+src(o0)
+  .blend(o1, () => Math.min(time * 0.02, 0.1)) // slower fade-in (0.1 → 0.05)
+  .out();

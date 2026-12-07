@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// @t1mb3r_music
+osc(10.137, 0.032, 1.544)
+	.color(25.562, 16.009, 0.653)
+	.rotate(2.568 / 0.17)
+	.kaleid(33.614)
+	.out(o1);
+osc(0.021, 0.389, () => a.fft[0] * 0.154)
+	.color(0.217, 0.61, 0.083)
+	.modulate(o1, 3.687)
+	.add(o1, 4.977)
+	.modulatePixelate(o1, 6444, 4555).scale(0.3,-4,5)
+	.colorama(0.322)
+	.out(o0);

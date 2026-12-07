@@ -1,0 +1,28 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+solid(.2,.2,0.9).modulateScrollX(osc(150),5.5,55)
+.mask(shape(3,.4,.90).rotate( () => time%500))  
+.repeat(400,70)
+
+.add
+solid(.2,.2,0.9).modulateScrollX(osc(150),5.5,55)
+.mask(shape(3,.4,.90).rotate( () => time%500))  
+.repeat(300,30)
+
+.add
+(shape(3,1,-0.08).color(10,.4,10)
+.scrollY(-.1,-.01).scrollX(.1,-.01).modulate(osc(6).rotate(4),0.04))
+
+.add
+(shape(3,.2,0.2).color(10,.4,10)
+.scrollY(-.1,-.01).scrollX(.1,-.01).modulate(osc(18).rotate(4),0.04))
+
+.add
+(shape(3,.25,0.25).color(2,.4,9)
+.scrollY(-.1,-.01).scrollX(.1,-.01).modulate(osc(18).rotate(4),0.04))
+
+
+ .out(o0)
+
+

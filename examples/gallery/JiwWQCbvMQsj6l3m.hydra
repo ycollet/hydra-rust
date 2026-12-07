@@ -1,0 +1,30 @@
+
+//by @cy2 : cyWaves990
+await loadScript("https://unpkg.com/hydra-nodegl")
+
+osc(5,0.4,2).mult(osc(20,0.0,2),0.9).scale(2).polar().repeat().polar().repeat(20,9).scrollX(0,0.01).polar().mult(osc(20,0.1,2).polar(),0.5).modulateRotate(osc(90,0).polar(),0.5).modulateScale(osc(1,0).scale(0.5,1,1,"1.1").scale(1).scale(2).polar().mult(gradient ().r().polar(),1.0).mult(gradient ().r().polar()).mult(gradient ().r().scale(4).polar()).scale(1),10).scale(1).hue("time*0.1").color(-1,1,-1).hue("time*0.1").out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

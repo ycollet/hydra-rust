@@ -1,0 +1,10 @@
+
+ s0.initCam();
+src(s0)
+  .colorama(0.2)
+  .kaleid(2)
+  .repeat(3.3)
+  .rotate(1,0.2)
+  .scrollX(1,0.2)
+  .out(o2)
+render(o2)

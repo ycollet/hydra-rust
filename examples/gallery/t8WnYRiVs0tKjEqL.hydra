@@ -1,0 +1,3 @@
+voronoi(0.20,0.90,0.80)// es una función que sirve como fuente y además es un diagrama matematico que divide planos
+  .color(0)//es un modificador que cambia el color, en este caso no cambia.
+  .out()// el out es lo que utilizamos para mostrar una imagen  

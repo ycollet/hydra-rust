@@ -1,0 +1,13 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+osc(6,0.03,2)
+.mult(shape(4))
+.out(o1)
+
+src(o0)
+.modulateHue(src(o0)
+.scale(1.02),3)
+.blend(o1,0.02)
+.out()

@@ -1,0 +1,6 @@
+// arbeit nr.25
+osc(23,0.07,0.3).mult(osc(146,0.0123,0.94).rotate(Math.PI/2).add(osc(78,0.01,0.5)))
+.scale(4)
+.modulateKaleid(osc(2.3,0.04).mult(osc(3.4,0.12).rotate(0,0.123)),22)
+.scale(0.42,height/width,1)
+  .out()

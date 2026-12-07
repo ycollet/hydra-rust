@@ -1,0 +1,7 @@
+
+ 
+//ANA G
+voronoi(11,0.5,1) 
+  .diff(voronoi(9999,0.9,1)) 
+  .color(2, 1, 7) 
+  .out()

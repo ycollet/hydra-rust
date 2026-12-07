@@ -1,0 +1,9 @@
+//visual_1 = (a) => osc(20,0.1,1.2).color(0).rotate(200,-5).pixelate(12).kaleid().repeat(12).diff(osc(20,0.1,1.2)) 
+
+//visual_2 = (b) => osc(20,0.1,1.2).color(0).rotate(200,-5).pixelate(12).kaleid().repeat(12).diff(osc(20,0.1,1.2)).add(voronoi(100,60,2))
+
+
+osc(20,0.1,1.2).color(0).rotate(200,-5).pixelate(12).kaleid().repeat(12).diff(osc(20,0.1,1.2))
+
+
+.out()

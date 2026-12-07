@@ -1,0 +1,81 @@
+//NIMBY, CO Logo Modulation
+//Code Preview
+//by Cam Mansanarez | @noir_mak
+
+//AUDIO SETTINGS
+a.setScale(10)
+a.setBins(5)
+a.setCutoff(2)
+//a.show()
+a.hide()
+
+//IMAGE SRC
+s0.initImage("https://files.catbox.moe/m1uoo3.png") //Logo
+s1.initImage("https://files.catbox.moe/rg0fxs.png") //Layer
+s2.initImage("https://files.catbox.moe/5kwjs1.png") //Standalone Texture
+
+//TOPOGRAPHY TEXTURE
+osc(3,0.01,0)
+.mult(
+  osc(20,-0.1,0.1)
+    .colorama(0.00124)
+    .modulate(noise(3,1))
+    .rotate(0.7)
+)
+.posterize([13,10,12].fast(0.5).smooth(1))
+.modulateRotate(
+  src(o0),
+  [0, 0.003].fast(0.5).smooth(0.05)
+)
+.modulate(
+  noise(4,0.2),
+  ()=>0.02 + a.fft[2]*0.08
+)
+.add(
+  src(o0)
+    .scale(1.01)
+    .rotate(0.002),
+  0.15
+)
+.out(o0)
+
+//IMAGE LAYER
+src(o0)
+.mult(
+  src(s1)
+    .thresh(0.1, 0.1)
+    .contrast(1.2)
+    .scrollX(0, [0.01, 0.05].smooth(0.4))
+    .modulate(src(o1), 0.1),
+  ()=>0.45 + a.fft[0]*0.8
+)
+.modulateScale(
+  src(o0),
+  ()=>0.01 + a.fft[1]*0.04
+)
+.out(o1)
+
+//LOGO MIX + MODULATION
+src(s2)
+.scale(()=>1 + a.fft[0]*0.25)
+.mult(src(o1), [0.4, 1.1].smooth(1))
+.layer(
+  src(s0)
+    .invert([0,1].fast(0.25).smooth(0.8))
+    .brightness(()=>-0.1 + a.fft[1]*0.2)
+    .contrast(1.4)
+)
+.modulate(
+  src(o2)
+    .scale(0.9)
+    .rotate(0.001),
+  [0, 0.1].fast(1).smooth(1)
+)
+.modulateRotate(
+  src(o1),
+  ()=>a.fft[2]*0.02
+)
+.scale(1.2)
+.out(o2)
+
+render(o2)

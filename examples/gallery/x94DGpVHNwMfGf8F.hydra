@@ -1,0 +1,25 @@
+
+gradient().hue(-.15).scale(1.5)
+.layer(gradient().hue().scale(1.5).mult(noise(2,.1).thresh().luma()))
+
+.diff(gradient().hue(.2).scale(1.5).mult(osc(2,.1).thresh().luma())
+     .modulate(noise(5,.1))
+      .modulateRotate(src(o0))
+     )
+
+
+.saturate()
+
+.modulate(noise(2000),.02)
+
+//.mult(shape(4,.99).repeat(4,4))
+
+.blend(src(o0).scrollX(.025).scrollY(.025),.5)
+.scale(.9)
+.hue(.15)
+.add(shape(300,.5).modulate(noise(2,.2)),.7)
+.out()
+
+
+
+//hush()

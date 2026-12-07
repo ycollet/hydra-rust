@@ -1,0 +1,7 @@
+shape([4, 100, 2, 100], 0.1, 0.5).posterize(1,1)
+ .repeatX(4).repeatY(4)
+ .modulateScrollY((osc([10, -5, 3, -4.5],0.3,[1, 0, 4])), 3.0, 0.3)
+.diff(voronoi(0.1,0.25,0.1).modulatePixelate(osc(10,0.5),[2,4,5,10,0]).colorama(0.4))
+.sub(voronoi([0.1,1,0.5,2,0.3,4],0.25,0.8).color(0.7,0,0.5).modulateScale(o0,0.5,0.1))
+.diff(o0)
+.out(o0)

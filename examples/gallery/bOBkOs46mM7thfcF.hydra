@@ -1,0 +1,14 @@
+//e_e @sebzabs // travelling trapezoid
+shape(4)
+// .modulateScale(osc(2,0,1).r().rotate(0.7))
+.modulateScale(noise(1.8,0).rotate(4).scale(4)).scale(2.5)
+.diff(src(o0).scale([1.002,1.003,1.001]).scrollY(0.01))
+.scale(0.996).contrast(1.01)
+.scale(0.996).rotate([0.002,0,-0.003].smooth())
+.out()
+
+hush()
+
+
+
+

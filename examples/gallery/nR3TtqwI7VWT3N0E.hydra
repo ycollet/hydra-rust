@@ -1,0 +1,17 @@
+
+voronoi( scale = 100, speed = 1 )
+.rotate( angle = 10, speed = 0.5 )
+.color( r = 0, g = 0, b = 1, a = 0.6 )
+
+.add(shape(100).rotate(10,10).color(1,0,0).repeat(4,2))
+
+.saturate( amount = 1 )
+  .modulate(osc(25,0.1,0.5)
+            .kaleid(50)
+            .scale(({time})=>Math.sin(time*1)*0.5+1)
+              .modulate(noise(0.6,0.5)),
+            0.5).repeat(100,1)
+
+// .pixelate(200,200)
+
+.out()

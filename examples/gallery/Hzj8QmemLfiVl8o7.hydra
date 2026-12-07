@@ -1,0 +1,47 @@
+osc(30,0.1,1.5).out(o0)
+noise().out(o1)
+solid(1).out(o2)
+gradient().out(o3)
+render()
+
+s0.initCam()
+src(s0).invert(2)
+.saturate( () => Math.sin(time) * 22 )
+.scrollX([-0.2,0.2].smooth())
+.scroll(
+  () => -mouse.x / width,
+  () => -mouse.y / height)
+.mask(voronoi(),3,0.5)
+  .out(o0)
+
+
+s1.initImage("https://png.pngtree.com/thumb_back/fh260/background/20230516/pngtree-purple-lillies-are-sitting-against-a-dark-background-image_2571660.jpg")
+osc(11).modulate(src(s1),1)
+.thresh(0.5,0.04).mult(osc(13,0.5,5))
+.saturate( () => Math.sin(time) * 22 )
+.scrollX([-0.2,0.2].smooth())
+.scroll(
+  () => -mouse.x / width,
+  () => -mouse.y / height)
+  .modulate(osc(5,0.1,0.5))
+              .kaleid(5)
+  .out(o1)
+
+s2.initVideo("https://media.giphy.com/media/s1P4kzgXdyZK8/giphy.mp4")
+src(s2) .modulateRepeatY(osc(10))
+.saturate( () => Math.sin(time) * 22 )
+.scrollX([-0.2,0.2].smooth())
+.scroll(
+  () => -mouse.x / width,
+  () => -mouse.y / height)
+.mask(shape(10,0.5,0.1).rotate([-3.14,3.14].ease('easeInOutCubic')))
+  .out(o2)
+
+s3.initScreen()
+src(s3).colorama(0.9)
+.scrollX([-0.2,0.2].smooth())
+.scroll(
+  () => -mouse.x / width,
+  () => -mouse.y / height)
+.out(o3)
+.mask(layer(shape(4).color(0,1,0,()=>Math.sin(time*2))))

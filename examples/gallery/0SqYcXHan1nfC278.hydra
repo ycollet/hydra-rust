@@ -1,0 +1,12 @@
+// Miss Virgacs
+ 
+osc(100, .1, 3)
+.rotate()
+.pixelate(10)
+.color(.4, .6, .7)
+  .modulateScale(noise(3, .5))
+  .blend(osc(10, .1, .1)).color(.6, .2, .5).rotate(.2, .2)
+.add(o0, .8).modulate(osc(1, 1.1, .2)).rotate(.2, .2)
+.out(o0)
+
+

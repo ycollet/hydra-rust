@@ -1,0 +1,2 @@
+n=3
+solid().add(shape(2,.1),[0,1].smooth(1/2)).add(gradient().thresh().colorama(2).posterize(10).saturate(10).rotate(.289),[0,1].reverse().smooth(1/2)).modulate(osc(()=>(a.fft[n]*60+15)).contrast(()=>(a.fft[n]*10))).out()

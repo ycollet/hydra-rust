@@ -1,0 +1,26 @@
+
+bpm = 120 
+//Color Example
+
+
+osc(10, 0.1, [0, 2].fast(0.22).smooth(1))
+//noise(6, 3)
+//solid(1, 1, 0)
+
+.color(0.267, 1, 0.819, 1)
+//.invert([0,1].fast(0.5).smooth(0.7))
+/*red = (1, 0, 0)
+green = (0, 1, 0)
+blue = (0, 0, 1)
+
+//secondary color (CMY)
+cyan (0, 1, 1)
+magenta (1, 0, 1)
+yellow (1, 1, 0)
+*/
+
+.blend(noise(6, 3), 0.5)
+.colorama(10)
+.out()
+
+

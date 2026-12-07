@@ -1,0 +1,1 @@
+osc(3).modulateScale(noise(70).modulateRotate(osc(4).kaleid(2))).out()

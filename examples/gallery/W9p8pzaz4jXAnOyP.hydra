@@ -1,0 +1,6 @@
+//fft TST01 by ABDX fft noise, shit Needs Microphone :P
+a.show()
+osc(3, .1, 0).modulate(o0, ()=>a.fft[1]*9).out(o0)
+shape(2).modulate(o1, .0).diff(o0).out(o1)
+shape(4,()=>a.fft[0]).blend(o1).modulate(o1, ()=>a.fft[0]).out(o2)
+render(o2)

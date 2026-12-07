@@ -1,0 +1,14 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Asdrúbal Gomez
+
+noise(3,0,7)
+.rotate(1,-1,-2).mask(shape(20))
+.colorama(8)
+.modulateScale(o0)
+.modulateScale(o0,1,3)
+.blend(0,5)
+.blend(o0)
+.blend(3)
+.blend(o0)
+.out(o0)
+

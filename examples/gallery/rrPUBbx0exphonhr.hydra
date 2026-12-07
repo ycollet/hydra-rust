@@ -1,0 +1,2 @@
+//@HirotoshiUchida 
+shape(360,.4,.9).mult(osc(60,1/8,300).luma().kaleid(360),[0,1].reverse().smooth()).repeat(20,20).diff(voronoi(20,1,5).mult(gradient().colorama([0,5].smooth().fast(1/5)).kaleid(360),[0,1].smooth())).scale(4).out()

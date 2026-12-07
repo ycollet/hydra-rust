@@ -1,0 +1,15 @@
+// Inicializa a imagem no buffer s0
+s0.initImage("https://i.imgur.com/baViwyk.jpg");
+
+// Inicializa a imagem no buffer s1
+s1.initImage("https://i.imgur.com/KQyoEjl.jpg");
+
+// Exibe a imagem de s0 no lado esquerdo da tela
+src(s0)
+  .scale(0.5)  // Reduz o tamanho da imagem para metade
+  .out(o0);    // Exibe em o0 (lado esquerdo da tela)
+
+// Exibe a imagem de s1 no lado direito da tela
+src(s1)
+  .scale(0.5)    // Reduz o tamanho da imagem para metade
+  .out(o1);      // Exibe em o1 (lado direito da tela)

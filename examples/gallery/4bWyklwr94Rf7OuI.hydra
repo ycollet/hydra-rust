@@ -1,0 +1,23 @@
+osc( 300, 0.1, 2 )
+.brightness( ({time}) => Math.sin(time) * 0.5 - 0.3 )
+.modulate(
+  osc( 3, -0.3, 100 )
+  .rotate()
+)
+
+.mult(
+  voronoi(25,2,10).color(1,1,0).brightness(0.15)
+  .luma(0.1)
+
+)
+.modulate(
+  osc( 4, -0.3, 900 )
+  .rotate( 6 )
+)
+.add(
+  osc(4, 1, 90)
+  .rotate( ({time}) => time%360, ({time}) => Math.sin(time*0.1)*0.05 )
+  .brightness()
+  .color(({time}) => Math.sin(time)*0.5 ,({time}) => Math.sin(time) * 0.4 ,({time}) => Math.sin(time) * 0.3 )
+)
+.out()

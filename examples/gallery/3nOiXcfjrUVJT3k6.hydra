@@ -1,0 +1,7 @@
+(async() => {
+    setFunction({"name":"blur","type":"src","inputs":[{"type":"sampler2D","name":"tex","default":null},{"type":"float","name":"multiplier","default":1}],"glsl":" const int mSize = 10; // default 11\n  const int kSize = (mSize-1)/2;\n  float kernel[mSize];\n  vec3 final_colour = vec3(0.0);\n\n  //create the 1-D kernel\n  float sigma = 7.0;\n  float Z = 0.0;\n  for (int j = 0; j <= kSize; ++j) {\n    float x = float(j);\n    kernel[kSize+j] = kernel[kSize-j] = .39894*exp(-0.5*x*x/(sigma*sigma))/sigma;\n  }\n\n  //get the normalization factor (as the gaussian has been clamped)\n  for (int j = 0; j < mSize; ++j) {\n    Z += kernel[j];\n  }\n\n  //read out the texels\n  for (int i=-kSize; i <= kSize; ++i) {\n    for (int j=-kSize; j <= kSize; ++j) {\n      final_colour += kernel[kSize+j]*kernel[kSize+i] * texture2D(tex, (gl_FragCoord.xy+vec2(float(i),float(j))) / resolution.xy).rgb * multiplier;\n    }\n  }\n  return vec4(final_colour/(Z*Z), 1.0);"});
+
+shape(4,0.5,0).scrollX(0, 1).out(o1)
+
+blur(o1,1).out(o0)
+})().catch(err=>log(err.message,"log-error"))

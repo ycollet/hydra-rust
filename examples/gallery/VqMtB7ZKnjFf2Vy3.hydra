@@ -1,0 +1,8 @@
+shape (80,.30,.50)
+.scrollX(20,.5)
+.posterize(-40)
+.hue(20,.20,.20)
+.luma(.150,.50)
+.pixelate(500,500)
+.blend (noise(.50,.20))
+.out()

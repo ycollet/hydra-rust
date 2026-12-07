@@ -1,0 +1,21 @@
+
+
+
+
+
+a.show()
+a.setBins(8)
+osc(1, 0.9, 300)
+.rotate(1)
+.color(0.9, 0.7, 0.8)
+.scrollX(() => time/1000)
+.diff(
+  osc(3).rotate(4)
+)
+.repeatX(6)
+.repeatY(4)
+.kaleid(5)
+.luma()
+.rotate(() => time*2)
+.scale(() => a.fft[0]*0.2+1)
+.out()

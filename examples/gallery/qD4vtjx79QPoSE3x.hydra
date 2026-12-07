@@ -1,0 +1,9 @@
+// Tag & Sweep
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+//MATTHIUM GAMBOA
+
+osc(10,0.125,0.3).colorama()
+.kaleid(2)
+.rotancion(0.5,5)
+  .out()

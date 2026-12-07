@@ -1,0 +1,6 @@
+noise(100,10)
+	.modulate(noise(10,5))
+	.color(0,1,0)
+	.add(o0,0.77)
+	.hue(0.33)
+	.out(o0)

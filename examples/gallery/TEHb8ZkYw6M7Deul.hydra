@@ -1,0 +1,15 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(5, 0.05, 0.5)
+//   .thresh(0.5, 0.4)
+  .repeat(4)
+  .kaleid(18)
+  .diff(src(o0).scale(3).color(0.5, 0.9, 0.5))
+  .mult(src(o0)
+         .kaleid(2)
+         .scale(0.5)
+         .repeat(4), 0.5)
+  .pixelate(189, 80)
+  .repeat(7, 8)
+  .kaleid(4)
+  .out();
+// .kaleid(5)

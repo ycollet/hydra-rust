@@ -1,0 +1,9 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//filet mignon
+// AFALFL
+// instagram/a_f_alfl 
+osc(21, 54,0.6).scroll(43).add(gradient(6))
+gradient(21 ,5 ,89).scroll(23).add(noise(788,12))
+voronoi(45,5,76).kaleid(7).add(osc(56,76,90).rotate(100,0.5))
+sold(67).scroll(43).add(gradient(43))
+  .out()

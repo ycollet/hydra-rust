@@ -1,0 +1,3 @@
+//Puddles moving through the dots
+//@HirotoshiUchida 
+voronoi(20,1,5).contrast(3).layer(shape(4,[0,1].smooth(),[0,1].reverse().smooth()).sub(osc().luma()).mask(osc().luma().rotate(1.57)).repeat()).modulate(src(o0).scale([1,5].smooth().fast(1/5))).scale([3/2,3].reverse().smooth().fast(1/2)).out()

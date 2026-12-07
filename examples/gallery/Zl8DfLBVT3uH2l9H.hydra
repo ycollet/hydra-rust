@@ -1,0 +1,13 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+shape(4).color(0.8, 0.4, 0.2).scale(() => 1 + Math.sin(time * 5) * 0.05).out();
+s0.initImage("https://lh5.googleusercontent.com/p/AF1QipPyn0AU7KscFopeB4JHqEnNL7jVaRZMWWSILNaU");
+src(s0).out();
+
+src(s0)
+  .kaleid(3)  // Número de secciones simétricas
+  .scale(() => 1 + Math.sin(time * 1) * .5)  // Pulsación
+  .rotate(time * 0.5)  // Rotación lenta
+  .out();

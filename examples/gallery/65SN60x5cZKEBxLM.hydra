@@ -1,0 +1,22 @@
+// @mattiwheels
+
+osc(-1.001,1,-.6)
+  .mult(osc(1.17,.1).kaleid(100))
+  .kaleid(4)
+  .diff(noise(5,1).modulatePixelate(o0).mask(shape(() => Math.sin(time)+2.5)
+    .modulateScale(o0, () => Math.sin(time)+.21)
+    .scale(1.2)
+    .invert()
+    .rotate(0,.5)
+    .blend(solid(1,1,1), .05)
+    .modulate(o0,-.1)))
+  .out(o0)
+
+osc(-1,.1)
+  .modulateScale(o1, () => Math.sin(time*1))
+  .sub(o0)
+  .invert()
+  .diff(osc(.1,0,.42).scale(4),.7)
+  .out(o2)
+
+render(o2)

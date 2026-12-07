@@ -1,0 +1,31 @@
+// Inspired by Takagi Masakatsu & Puertas II by Celeste Betancur
+// Dreamlike, organic visuals with smooth transitions
+
+s = () =>
+  shape(6, 0.6, 0.3) // Soft organic shape
+    .scrollX([-0.3, 0.2, -0.1, 0.05].smooth(0.9).fast(0.08))
+    .scrollY([0.2, -0.15, 0.1, -0.05].smooth(0.9).fast(0.08))
+    .rotate([0, 0.05, -0.03].smooth(0.9).fast(0.05))
+    .kaleid(3); // Adds smooth mirroring
+
+osc(13, 0.1, 1) // Oscillating background texture
+  .kaleid(4) // Organic symmetry
+  .mask(shape(4, 0.4, 0.8)) // Soft geometric mask
+  .modulateRotate(shape(4, 0.2, 0.9)) // Smooth morphing effect
+  .modulateRotate(shape(4, 0.1, 0.85)) // Additional layer of motion
+  .scale(0.5) // Keep the pattern smaller
+  .add(shape(4, 0.3, 1).color(0.3, 1, 1, 0.4)) // Soft overlay
+  .rotate(() => time * 0.3) // Slower, continuous rotation
+  .mult(s(), 0.7) // Blend with primary shape
+  .blend(
+    s()
+      .modulateRotate(shape(3, 0.2, 0.8))
+      .scale(() => Math.max(a.fft[0] * 1.5, 0.9)), // Prevent blackout
+    0.5
+  )
+  .blend(src(o0), 0.7) // Adds feedback for fluidity
+  .add(gradient(2).contrast(1.2), () => Math.max(a.fft[2] * 0.6, 0.2)) // Smooth contrast shifts
+  .out();
+
+speed = 0.7; // Fine-tuned speed for natural movement
+a.setSmooth(0.98); // High smoothing to avoid flickering

@@ -1,0 +1,28 @@
+// Luis Aguirre
+// IG: @laguirrepop
+
+speed = .33
+
+ball = ()=>shape(50,0.025,0.3)
+  .repeat(1,1)
+  .scrollX(0.5-Math.random(),0.5-Math.random())
+  .scrollY(0.5-Math.random(),0.5-Math.random())
+  .color(1.5,.5,1.5)
+  .hue(0.1+Math.random()/6)
+
+var pool = ball();
+
+for (var i = 0; i<20; i++) {
+	pool = ball().add(pool) 
+}
+
+pool.out(o1)
+
+src(o1)
+  .thresh(.5,.01)
+  .mult(o1,1.5)
+  .add(o1,.1)
+  .color(1,1,1)
+  .add(solid(0,.08,.1))
+  .out(o0)
+

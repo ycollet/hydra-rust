@@ -1,0 +1,11 @@
+// link to original sketch : https://hydra.ojack.xyz/?sketch_id=example_15
+// this sketch is an edited version of the above sketch
+
+osc(100, 0.01, 1.4)
+	.rotate(0, 0.1)
+	.mult(osc(10, 0.1).modulate(osc(10).rotate(0, -0.1), 1))
+	.color(2.83,0.91,0.39)
+	.pixelate(100, 200)
+	.saturate( () => Math.sin(time) * 10 )
+	.kaleid( 3 )
+  .out(o0)

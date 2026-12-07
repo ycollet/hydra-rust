@@ -1,0 +1,39 @@
+
+//@feroropeza
+
+src(o0)
+  .scale(1)
+  .scrollY(-0, 0.0002)
+  .layer(
+    src(s0)
+      .invert([1, 1.01].smooth())
+      .rotate(
+        () => ((Math.abs(time * 2) / 4) % 30) + 7
+      )
+      .modulateScale(osc(2), 2, 0.1)
+  )
+  .diff(solid(0, 0, 1).hue(0.15))
+  .out(o0);
+
+p1 = new P5();
+p1.textSize(200);
+p1.fill(252, 57, 3);
+p1.stroke("red");
+p1.textFont("Courier");
+p1.fill("yellow");
+p1.text("Círculo",
+  p1.displayWidth / 4 + 100,
+  p1.displayHeight / 4 + 5
+);
+p1.textSize(150);
+p1.fill("blue");
+p1.stroke("white");
+p1.strokeWeight(5);
+p1.textFont("helvetica");
+p1.text("vicioso",
+  p1.displayWidth / 4 + 100,
+  p1.displayHeight / 4 + 150
+);
+
+p1.hide();
+s0.init({ src: p1.canvas });

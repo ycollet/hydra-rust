@@ -1,0 +1,8 @@
+
+
+a.show()
+shape(1,0.001,0.001)
+shape(2,0.02,0.001)
+  .modulateScrollY(osc( ()=>a.fft[0]*75),0.1,10)
+  .out(o0)
+

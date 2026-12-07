@@ -1,0 +1,10 @@
+// The Hydra-Virus -> By Rafa puyana @rfpuyana
+osc(2,-1,1)
+  .mult(solid(0,1,0))
+	.blend(noise(10).kaleid(),()=>1+Math.sin(time))
+	.add(src(o0).contrast(1).rotate(1,.2),1)
+	.mask(shape(100,.8,.2))
+	.scale(()=>.51+Math.abs(Math.cos(time/10)))
+	.modulate(noise(.1,.9).rotate(1,2),.1)
+	.scale(.6)
+.out(o0)

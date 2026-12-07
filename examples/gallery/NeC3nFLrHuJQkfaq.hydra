@@ -1,0 +1,41 @@
+// بيانات مستخرجة من النوتة [citeconst chords = ["Dm", "Bb", "F", "C", "Am"]; 
+let beatCounter = 0;
+
+function setup() {
+  // إنشاء مساحة رسم ذكية تتناسب مع حجم شاشتك
+  createCanvas(windowWidth, windowHeight);
+  // حساب توقيت النبضة بناءً على 136 BPM
+  let beatDuration = (60 / bpm) * 1000; 
+  
+  setInterval(() => {
+    beatCounter++;
+  }, beatDuration);
+}
+
+function draw() {
+  background(15, 15, 30); // لون داكن يعبر عن طابع سلم Dm 
+
+  // رسم أوتار الغيتار (Guitar Tabs) [cite: 46]
+  drawStrings();
+  
+  // رسم النبضة المركزية (Bass/Drums) [cite: 10, 11]
+  drawPulse();
+}
+
+function drawStrings() {
+  stroke(100, 150, 255, 150);
+  for (let i = 0; i < 6; i++) {
+    let y = map(i, 0, 5, height * 0.2, height * 0.8);
+    // حركة الموجة تعتمد على الإيقاع 136
+    let wave = sin(frameCount * 0.1 + i) * (beatCounter % 4 == 0 ? 30 : 10);
+    line(100, y + wave, width - 100, y - wave);
+  }
+}
+
+function drawPulse() {
+  if (beatCounter % 1 == 0) {
+    noFill();
+    stroke(255, 100);
+    ellipse(width / 2, height / 2, (frameCount % 50) * 5);
+  }
+}

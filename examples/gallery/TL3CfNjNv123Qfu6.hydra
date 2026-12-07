@@ -1,0 +1,36 @@
+//by @cy2 : cyWave40
+osc(3,0.3,2).modulate(osc(2,0,1).modulateRotate(noise()).scale(3),0.8).modulateKaleid(shape(4,0,1),2).scale(0.5,1,1,0.9). modulateRotate (osc(20).kaleid(360),1).scale(0.15).modulateScale(gradient().r().kaleid(8),5.0).hue(()=>time*0.2).color(0.5).hue(()=>time*0.2).color(1,-0.5).hue(()=>time*0.2).modulate(osc(2).color(0,1,0).add(osc(2).rotate(1.55).color(1,0,0)).kaleid(9).modulateScale(shape(30,0,3),-1.0)). modulateRotate (shape(99,-0.2,1).repeat(9,9). modulateRotate (osc(9).kaleid(99)),0.3). modulateRotate (gradient ().r().kaleid(99).modulateScale(gradient ().r().kaleid(89),3.5),30).scale(0.5,1,1,-0.5,-0.5).kaleid(2).repeat(1,1).kaleid(6).scale(1,1,1). modulateRotate (gradient ().r().kaleid(6),3).rotate(0,0.3).modulate(noise(6),0.1).modulateScale(shape(69,0,1),-0.99).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

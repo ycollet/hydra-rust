@@ -1,0 +1,62 @@
+
+//shitty draft cover remake
+//make sure your window is square like the cover
+//crazywizard.ca
+voronoi([4,6,2,5],0.5).brightness(0.3).rotate(0.7)
+.modulateRotate(noise(1,0))
+.sub(shape(2,0.2,0.5).rotate(1.5708).invert(),10)
+.modulateScale(voronoi(6,0).modulateRotate(voronoi(1,0)))
+.modulateRotate(shape(2,0.3,0.2).rotate(1.5708).scale(1.7,0.7).scrollX(-0.1).modulateRotate(osc(1.5,0)).rotate(3.14159),0.5)
+.out(o0)
+
+noise(2)
+  .thresh(0.5)
+  .invert()
+  .diff(noise(2.01)).modulateRotate(noise(4)).contrast(5).modulateScale(shape(2,0.01,0.4).rotate(1.5708))
+  .contrast(2)
+  
+  .out(o1)
+
+src(o0).mult(src(o1)).add(shape(2,0.35,0.6).rotate(1.5708).scrollX(0.5).rotate(3.14159)
+.modulateRotate(shape(2,0.3,0.2).rotate(1.5708).scale(1.7,0.7).scrollX(-0.1).modulateRotate(osc(1.5,0)).rotate(3.14159),0.5),1).mult(src(o1)).scale().out(o2)
+render(o2)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

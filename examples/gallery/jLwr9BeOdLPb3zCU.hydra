@@ -1,0 +1,15 @@
+
+//abby
+//holi
+
+voronoi(5,2,5,45)
+.color(0,4,0).invert([0.3]). brightness (0.55)
+.modulateRotate(osc(1,70,5)
+.kaleid(5).scale(4),4,5)
+.mult(osc(60,4,3).kaleid(4))
+//tomemos partes de personas que no nos pertenecen mientras las canciones nos recuerdan partes de nosotros que hemos perdido
+
+//y besamos a personas que no conocemos aunque yo haya venido a besarte a ti
+.out(o0)
+//eres invisible como las cosas importantes
+

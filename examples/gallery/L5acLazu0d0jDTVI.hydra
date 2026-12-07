@@ -1,0 +1,13 @@
+//@nachoal2090
+osc(2,0.2,1.5)
+.diff(noise(0.2,1))
+.mask(
+shape(2,0.1,[0.9,0].smooth(0.4)).modulate(osc(4,0.4).pixelate(16).brightness(-0.5).color(0,1),0.9))
+.modulate(noise([0.5,1,2].smooth(),0.4))
+.modulateScale(noise(1,0.2),0.8)
+.out(o1)
+
+src(o0).scale(1.007).scrollX(0,[0.000001,-0.000003]).scrollY(0,-0.000001)
+.modulate(noise(1,1),0.02)
+.layer(src(o1))
+.out()

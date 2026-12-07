@@ -1,0 +1,4 @@
+osc(3,4,5).diff(noise(34,2)).scale(4,2,6).layer(osc(3.2,5,2)).add(noise(45,45)).repeat(67)
+.add(gradient(7)).add(noise(4,3)).scroll(4,3).diff(voronoi(28383,29))
+.kaleid(6,5)
+  .out()

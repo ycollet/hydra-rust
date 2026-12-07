@@ -1,0 +1,2 @@
+//@HirotoshiUchida 
+shape(2,.001,.005).luma().modulate(osc(100,.01,300)).blend(src(o0).scale(1.5)).blend(src(o0).scale(-1.5)).contrast(1.01).brightness(.01).out()

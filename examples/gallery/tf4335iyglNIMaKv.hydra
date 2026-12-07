@@ -1,0 +1,9 @@
+// xas abra
+// It moves in response to sound.
+
+noise(1,() => (a.fft[1]*1))
+  .modulateKaleid(osc(20,0.1,1),1)
+  .scale(3,3)
+  .modulate(noise(1,1.1))
+  .mult(solid(1,4,4.1))
+.out()

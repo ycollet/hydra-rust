@@ -1,0 +1,5 @@
+noise(({time}) => Math.sin(time) )
+.color(0.4,0.4,0.4)
+  .colorama(50)
+  .rotate(({time}) => Math.sin(time) )
+  .out()

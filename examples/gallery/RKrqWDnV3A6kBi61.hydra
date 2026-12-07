@@ -1,0 +1,9 @@
+// by Débora Falleiros Gonzales
+// https://www.gonzalesdebora.com/
+
+osc(2).add(noise(sin(0.2*osc(2)),2)).color(8.5, 5, 3).colorama(0.04).out()
+
+
+
+
+

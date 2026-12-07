@@ -1,0 +1,15 @@
+
+ 
+osc(2)
+  .blend(osc(6),({time}) =>Math.sin(time/2))
+  .blend(osc(10),({time}) =>Math.sin(time))
+  .blend(osc(14),({time}) =>Math.sin(-time-.5))
+  .blend(osc(18),({time}) =>Math.sin(time/3))
+  .blend(osc(22),({time}) =>Math.sin(-time/3))
+  .blend(osc(26), ({time}) =>Math.sin(-time))
+  //.kaleid(20)
+  .out(o1);
+
+osc().modulate(o1).kaleid(2).kaleid(10).modulateRotate(o1).out(o2);
+
+render(o2)

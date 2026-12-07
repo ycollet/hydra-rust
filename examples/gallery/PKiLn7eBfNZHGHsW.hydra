@@ -1,0 +1,10 @@
+voronoi(7.007, 4.853, 2.102)
+	.colorama(-0.92, -1)
+	.rotate(-5.455, 5.223)
+	.posterize(2.474)
+	.saturate(2)
+	.blend(osc(3.659, 4.49, 4)
+		.posterize(1.283)
+		)
+	.out(o0);
+speed = 0.12;

@@ -1,0 +1,1 @@
+noise(9,0.5).pixelate(10,200).color(2,2,3).modulate(osc(400)).out()

@@ -1,0 +1,42 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Velvet Pool
+// by Mahalia H-R
+// IG: mm_hr_
+
+
+a.show()
+s0.initCam()
+src(s0)
+.color(() => a.fft[2] * 0.75, a.fft[1] * 0.65, a.fft[3] * 0.85 + 0.15)
+.modulate(noise(() => a.fft[0]*10))
+.scale(()=> 0.15 + a.fft[2]*3)
+.layer(
+  src(o0)
+  .mask(osc(10).modulateRotate(osc(),90,0))
+  .scale(() => a.fft[0]*2)
+  .luma(0.2,0.3)
+)
+.blend(o0)
+.out(o0)
+
+osc()
+.modulate(noise(() => a.fft[1]+5))
+.color(a.fft[0] * 1, a.fft[1] * 1, a.fft[2] * 1)
+.colorama(0.05)
+.kaleid(6)
+// .invert(1)
+.out(o1)
+
+src(o0)
+// .modulate(o1)
+.layer(
+  src(o1)
+  .invert(1)
+  .mask(o1)
+  .saturate(7)
+)
+.modulateRotate(o1)
+.out(o2)
+// 
+// render(o2)
+render()

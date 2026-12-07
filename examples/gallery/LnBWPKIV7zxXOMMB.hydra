@@ -1,0 +1,51 @@
+// Membuat fraktal kulit jeruk
+h1 = () => src(s0).layer(src(s1).modulate(noise(0.1), 0.5)).out();
+h2 = () => src(s1).rotate(0.1).scale(1.5).out();
+h3 = () => src(s0).hue(0.1).repeat(4, 4).out();
+
+s0 = s0.init({ src: "video_orange_peel.mp4" }); 
+s1 = s0.init({ src: "video_fractal.mp4" }); 
+
+// Menggabungkan efek
+render = () => {
+  h1();
+  h2();
+  h3();
+};
+
+// Menjalankan render
+render();
+
+// Membuat fraktal kulit jeruk
+h1 = () => src(s0).layer(src(s1).modulate(noise(0.1), 0.5)).out();
+h2 = () => src(s1).rotate(0.1).scale(1.5).out();
+h3 = () => src(s0).hue(0.1).repeat(4, 4).out();
+
+s0 = s0.init({ src: "video_orange_peel.mp4" }); // Ganti dengan video kulit jeruk
+s1 = s0.init({ src: "video_fractal.mp4" }); // Ganti dengan video fraktal
+
+// Menggabungkan efek
+render = () => {
+  h1();
+  h2();
+  h3();
+}
+// Contoh sederhana menggunakan Hydra
+src(o0) // Menggunakan sumber video atau canvas
+  .color(0.5, 0.2, 0.7) // Menambahkan warna
+  .modulate(noise(2), 0.5) // Memodulasi dengan noise
+  .out(o0); // Mengeluarkan ke layar
+
+// Mengulangi pola
+src(o0)
+  .scale(0.5)
+  .repeat(4, 4) // Mengulang pola
+  .out(o1); // Mengeluarkan ke layer kedua
+
+// Menggabungkan output
+src(o1)
+  .blend(o0, 0.5) // Menggabungkan layer
+  .out(); // Menampilkan hasil akhir
+
+
+

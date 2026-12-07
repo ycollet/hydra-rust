@@ -1,0 +1,50 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+// sarah
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+speed=0.3
+a.setScale(2)
+a.setCutoff(1.8)
+a.setBins(8)
+a.show()
+a.setSmooth(0.9)
+hush()
+// so.initVideo("https://media.giphy.com/media/TF1754g0SHMxOgYiuN/giphy.mp4")
+// s1.initVideo("https://media.giphy.com/media/ogdNs2pvJhZkbOsPDF/giphy.mp4")
+osc(
+  // ()=>a.fft[6]*4
+  () => Math.sin(time)*7
+  ,0,2)
+.hue(() => Math.sin(time))
+// .colorama()
+  .out(o1)
+src(o1).mask(shape(3,()=>a.fft[6]*0.1,0)).scale(1.01).rotate(1.05,0.2).blend(o2,0.9)
+.modulate(src(o2).scale(1.01).blend(o0,0.9).scrollX(0.1).blend(o2,0.01))
+.kaleid(3)
+.modulateRotate(osc(1,0.5,0))
+.modulate(noise(2,0.1))
+.modulateScale(osc(1))
+.diff(o0,0.5)
+//.sub(src(s0),[0.00001,0.2].fast(0.1).smooth())
+//.mask(src(s1),[0.00001,0,2].fast(0.1).smooth())
+//src(o2)
+  //.modulate(src(o2).scale(1.01).scrollX(()=>a.fft[2]*0.00001,0.2),0.2).blend(o2,0.1)
+// .modulate(src(o2).scale(1.01).scrollY(()=>a.fft[2]*0.00001,0.2),0.2).blend(o2,0.1)
+ //.modulateScale(osc(3).rotate(1.67))
+.out(o2)
+src(o0).blend(shape(3,()=>a.fft[6]*0.2,0.1)
+ .repeat().rotate([3,-3].smooth(1),0.00001)
+.color(1,0,3),0.2)
+.blend(o0,0.9)
+.scale(1.01).blend(o0,0.6)
+  .out(o0)
+src(o3).modulate(noise(3.3)).blend(shape(3,()=>a.fft[6]*0.15,0.1).color(1,0,3),0.2).rotate([-0.1,0.1].smooth()).blend(o3,0.9)
+.scale(1.02).blend(o3,0.8)
+// .modulateScale(osc(7,0.1,0).modulate(noise()),0.3,[0.8,0.9].smooth(1).fast(0.5)).colorama(0.00005).luma(() => Math.sin(time)).blend(o2,0.2)
+.out(o3)
+//a.hide()
+render(o2)
+// render(o2)
+// render(o3)

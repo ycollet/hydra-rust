@@ -1,0 +1,56 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+a.show();
+a.setBins(4);
+
+// Main visual
+osc(4, 0.2, 0.8)
+  .color(.5, .1, 0.8)
+  .rotate(0.1, 0.1)
+  .pixelate(osc(10, () => a.fft[1] * 0.5 + 0.5).kaleid(50), () => a.fft[0] * 0.5 + 0.5)
+  .add(osc(10, 0.1).color(7, 0.3, 1), () => a.fft[2] * 0.5 + 0.5)
+
+.brightness(-.27)
+  .out(o0);
+
+// Source video input
+s0.initVideo('https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExb2p5c3p0YmIwejc3Z2Q4YWZnMXkwb2l5dzN6OXlld3VxeGkydmJ5MCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/NslL5ONd8pvvz2LjnK/giphy.mp4');
+s0.init({src: s0, dynamic: true});
+src(s0)
+.contrast(3)
+  .out(o1);
+
+// Blending main visual video input
+src(o0)
+  .blend(src(o1), 0.5)
+	.contrast()
+  .out(o2);
+//
+a.setSmooth(.95)
+osc(0.5,0.05)
+  .mult(osc(2,0.09).rotate(1.5))
+.modulateKaleid(noise())
+//   .blend(src(o0))
+  .sub(voronoi(2).mult(shape(1)))
+  .modulate(noise()
+            .modulate(noise(8,.01)
+                      //1,0.0625)
+                     )           )
+// .modulate(osc(-8,.01))
+//   .blend(o0)
+// 	.color(0,.2,2)
+.contrast(.7)
+.brightness(.1)
+.scrollX(()=>a.fft[1])
+.scroll(0,0,0,.07)
+.modulateRotate(osc())
+// .mask(gradient())
+// .color(()=>a.fft[0]*9,.3,4)
+// .colorama(()=>a.fft[1]*2) //flashier w/ color a.fft
+// .luma(()=>a.fft[3]*1.3)
+.thresh(()=>a.fft[1]*1.5) //this works for the intro/outro WITH color a.fft on
+.diff(o2)
+.saturate(0)
+  .out(o3)
+// render();
+
+render(o3);

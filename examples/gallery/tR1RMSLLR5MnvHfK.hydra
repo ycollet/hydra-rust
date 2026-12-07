@@ -1,0 +1,11 @@
+
+//PabloTarea 
+
+//https://youtu.be/TmDkzVvherk
+
+a.show()
+
+osc(2,1,).modulate(noise(90),.9).diff(o0)
+.modulate(osc(8).rotate(9),.11)
+.scale(()=>a.fft[3]-5).color(1,1,1)
+.out()

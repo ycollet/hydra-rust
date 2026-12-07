@@ -1,0 +1,11 @@
+// e.h.o.
+
+shape(2,100)
+  .mask(shape(4))
+  .repeat([3,7])
+  .diff(o0)
+  .scrollX(0.01,[0.16])
+  .scrollY([1],0.0004)
+  .scale(0.999)
+  .diff(o0)
+.out(o0)

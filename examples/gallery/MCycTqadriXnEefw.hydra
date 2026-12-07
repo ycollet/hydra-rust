@@ -1,0 +1,6 @@
+s0.initCam()
+src(s0).invert().layer(osc(-1,() => a.fft[0]*1 ,0).luma()) .out(o0)
+s1.initVideo("https://hyper-death.neocities.org/snuffbaitflames.webm")
+src(s1).invert().luma().modulate(noise(() => a.fft[3]*1 )).out(o1)
+src(o0).layer(o1).out(o3)
+render(o3)

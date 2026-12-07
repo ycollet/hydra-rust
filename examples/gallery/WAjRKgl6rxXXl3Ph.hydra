@@ -1,0 +1,21 @@
+
+//Ha ha! Boris' bald patch slowly reveals itself. 
+
+var audio = new Audio('https://www-users.york.ac.uk/~tas509/cors/boris_responsibly%20and%20legally.mp3');
+audio.play();
+
+imgEl = document.createElement('img');
+imgEl.crossOrigin = 'anonymous';
+imgEl.src = 'https://www-users.york.ac.uk/~tas509/cors/Boris_Johnson_AP.jpg'
+
+s0.init({src: imgEl});
+
+src(s0)
+  .modulate(osc( 5))
+  .kaleid(3)
+  .rotate(17/Math.cos(44))
+  .repeat(1.5,1.5)
+  .kaleid( function(){
+      return 13 * Math.cos(time * 0.05)
+    })
+  .out()

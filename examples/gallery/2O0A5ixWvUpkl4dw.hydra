@@ -1,0 +1,5 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initCam()
+src(s0).saturate(0.5).contrast(5).layer(src(o0).mask(shape(4,1).scale(0.3,2).scrollY(0.25)).scrollY(0.005)).modulate(o0,0.1).out(o0)

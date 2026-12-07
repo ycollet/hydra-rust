@@ -1,0 +1,11 @@
+//by Lilu Herlambang (a.v.suals)
+
+voronoi(5,0.2,0.3)
+.modulate(s0)
+.modulateScale(o0, ()=>mouse.x*0.003, ()=>mouse.y*0.0008)
+.color(7, -1, 3, 0.3, 0.06,  0.1, 0.2, 5)
+.brightness(-2)
+.blend(o0)
+.blend(o0)
+.blend(o0)
+.out()

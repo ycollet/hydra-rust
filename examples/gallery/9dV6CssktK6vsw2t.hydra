@@ -1,0 +1,19 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+
+src(o1)
+  .color(.995,.99,.995)
+  .luma(.2,0)
+  .modulate(
+  osc(Math.PI*2,0,Math.PI/2).pixelate(Math.PI/4).brightness(-.5)
+  .modulate(noise(1).sub(gradient()),1),.002)
+  .layer(
+  shape(4,.3,0).r().repeat(1,1)
+    .modulateScale(
+    noise(1).modulate(solid(.03,0),1)
+      .add(solid(1,1)).color(.5,.5).posterize(4,1),-1.32,1)
+  .mult(osc(6,0,1.5).modulate(noise(1).posterize(4,1),1))
+  ).out(o1)
+
+solid().layer(
+  src(o1)).out()

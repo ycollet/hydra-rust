@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// TEBA!
+// CC-By Pablo Ramirez
+// @By MonoCanal~
+await loadScript("https://hyper-hydra.glitch.me/hydra-text.js")
+
+hydraText.font = "sans-serif"
+hydraText.lineWidth = "12%"
+str = " TEBA! "
+noise(1,.2).colorama(1)
+	.blend(src(o0).scale(1.02).colorama(.02))
+	.diff(strokeText(str) .scale(0.7, () => a.fft[0] * 0.1 + 1.1).modulateScale(noise(2,1), .9))
+      	
+
+	.out()

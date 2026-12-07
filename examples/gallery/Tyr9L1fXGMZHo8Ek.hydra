@@ -1,0 +1,10 @@
+// default
+noise(10, 0.1)
+  .shift(() => a.fft[2] * 5,0.5,() => a.fft[0] * 5)
+  .sub(osc(100))
+  .kaleid(20)
+  .mult(gradient([1,2,4]))
+  .rotate( () => time % 360 )
+  .scale(() => a.fft[0] * .5, .5)
+  .scrollX(.5, .1)
+  .out(o0)

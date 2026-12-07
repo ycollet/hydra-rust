@@ -1,0 +1,9 @@
+// Hydra Lasers: Mill
+// IG: @beatmelab
+
+shape(99)
+	.scale(.2,1,.1)
+	.repeat(20,1)
+	.rotate([0,Math.PI*4].smooth().fast(1/16))
+	.mult(gradient(1).brightness())
+	.out()

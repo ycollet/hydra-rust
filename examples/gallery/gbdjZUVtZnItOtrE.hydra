@@ -1,0 +1,33 @@
+x=() => 8
+
+y=() => -0.25
+
+z=() => 50
+
+
+
+
+
+visual_1 = () => osc(x,2,z)
+
+visual_2 = () => voronoi(2,-y,z)
+
+visual_3 = () => shape(x)
+
+visual_4 = () => gradient(x,x,x).add(solid(20)).scrollX(y,2).scrollY(y,2)
+
+
+
+visual_1() .add(src(o1)).diff(src(o2)).out(o1)
+
+visual_2() .layer(solid(20)).scrollX(y,2).scrollY(y,2).out(o1)
+
+visual_3().add(solid(z)).scrollX(y,2).scrollY(y,2).rotate(2,5).add(noise(2,y)) .out(o3)
+
+visual_4().out(o1)
+
+visual_1().rotate(-80,0).add(src(o1)).diff(src(o2)).out(o2)
+
+
+
+render()

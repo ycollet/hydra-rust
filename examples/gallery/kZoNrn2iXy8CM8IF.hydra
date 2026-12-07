@@ -1,0 +1,35 @@
+// Base pattern with slow, very small oscillating wave
+osc(500, 0.1, 1.2)
+  .color(0.24,0.09,.38) //violet
+//  .color(0.3,0.09,.38)//slightly warmer violet
+  .rotate(0.2, 0.1)
+  .modulate(noise(0.3), 0.2)
+// 
+  .out(o0)
+
+// Overlay smaller oscillating wave-pttern 
+osc(2000, 0.05, 2)
+ .color(.8, 0.1, 0.5) // dark purple
+//.color(.65, 0.28,0) // dark red
+  .rotate(0.1, 0.2)
+  .modulate(noise(0.3), 0.1)
+.contrast()
+  .blend(o0, 0.6)
+.modulateKaleid(osc(1))
+  .out(o1)
+
+// Set up audio input
+a.show()
+a.setSmooth(.6)
+a.setBins(4)
+
+// Add audioreactive sun-like bubble
+shape(50, .3, 0.1)
+  .color([.65, 900, 2.9].smooth()) // bright pink 'light in darkness', sharp border
+  .rotate(.57) 
+  .scale((.94),() => (a.fft[2]*1.4 + 1)) // Scale reacts to audio, a.fft[3] reacts on louder/higher? noises
+  .modulate(noise(() => (a.fft[1] * 2 + 0.1)), () => (a.fft[2] * 0.2 + 0.1))
+  .blend(o1, 0.89) 
+ .blend(src(o2), 0.89)
+  .out(o2)
+render(o2)

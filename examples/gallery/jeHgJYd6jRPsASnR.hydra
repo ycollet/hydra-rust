@@ -1,0 +1,37 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//by @cy2:hues wraps
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-softpattern.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-fractals.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-arithmetics.js")
+await loadScript("https://unpkg.com/hydra-nodegl")
+
+
+osc(2,0.4,2).brightness(-0.1).brightness(0.1).contrast().clamp().polar().mult(shape().mirrorWrap(),0.4).scale("pow(length(st-0.5),2.5)*3.3").modulateScale(solid(0,0).diff(blobs(0.5,0,1).scale(0.5).abs()),1,-1).scale("pow(length(st-0.5)+_noise(vec3(st*1.9,time*0.5+0.03/length(st-0.5)))*0.1,2.0)*10.0").mirrorX().out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

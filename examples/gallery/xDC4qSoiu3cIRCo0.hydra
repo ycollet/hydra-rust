@@ -1,0 +1,64 @@
+s0.initCam()
+s2.initImage("https://i.ibb.co/nqB5vB4J/goethe.jpg")
+
+speed=2
+voronoi(4,1,1.5)
+.color(2,2,3)
+.brightness(0.15)
+.modulate(noise())
+
+.add(shape(3)
+     .modulate(noise(20))
+	.rotate(() => Math.PI)
+	.scrollY(-0.3)
+	.scale(1.7,1,() => 0.6 + Math.sin(time) * 0.1)
+	.color(8,0,0)	
+     .colorama())
+
+
+.add(shape(3)
+     .modulate(noise(20))
+	.rotate(() => Math.PI)
+	.scrollY(0.3)
+	.scale(1.7,1,() => 0.6 + Math.sin(time) * 0.1)
+	.color(4,7,3)	
+     .colorama())
+
+.sub(shape(3)
+    .modulate(osc(80))
+    .scrollY(0.3).kaleid(5)
+    .pixelate(100,100))
+     .scale(0.4)
+
+.modulateRotate(shape(3)
+     .modulate(noise())
+	.rotate(() => Math.PI)
+	.scrollY(-0.3)
+	.scale(2,1,() => 0.6 + Math.sin(time) * 0.2)
+	.color(0,1,2)
+    .contrast(() =>  Math.sin(time) * 4))
+.layer(src(o2).modulate(voronoi()).scale(1.5).modulate(o0).modulate(o0).modulate(o0))
+.layer(src(o1).modulate(noise(0.5)))
+
+.modulate(o0)
+.layer(src(o2).modulate(voronoi()).scale(0.7))
+.layer(src(o1).modulate(noise(0.5)))
+
+.saturate(()=>Math.sin(time) * 0.5+1.5)
+  .out(o0)
+
+solid(0,0,0)
+.add(src(s0).scale(2).color(0.6,0,0.5))
+.mask(shape(999).scale(3.7))
+  .scale(0.2,0.5,1)
+.scroll(0,0,() => Math.sin(time) * 0.005,() => Math.sin(time) * 0.002)
+
+  .out(o1)
+
+solid(0,0,0)
+.add(src(s2))
+.mask(shape(999).scale(3.7))
+  .scale(0.2,0.5,1)
+.scroll(0,0,() => Math.sin(time) * 0.005,() => Math.sin(time) * 0.002)
+
+  .out(o2)

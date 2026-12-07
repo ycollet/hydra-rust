@@ -1,0 +1,13 @@
+// busted GPU
+
+// please do whatever you want
+// no licenses, no masters (A)
+
+
+shape(100).scale(3, 1).scrollY(0.5, 0.1).kaleid(20).repeat(5).rotate(() => time * 0.5 % 360).out(o0)
+
+gradient().colorama(() => Math.sin(time / 8) * 5).out(o1)
+
+src(o1).mult(o0).saturate(() => Math.sin(time)).out(o2)
+
+render(o2)

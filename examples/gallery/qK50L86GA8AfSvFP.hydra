@@ -1,0 +1,8 @@
+
+osc(45, 0.21, 0.).color(1.04,0, -1.1).rotate(0.10, 0.1).pixelate(2, 40)
+shape(4,0.9)
+voronoi(25,2,10).color(1,1,0).brightness(0.15)
+  .modulateRepeatX(osc(10), 5.0, ({time}) => Math.sin(time) * 5)
+  .scrollX(8,-0.25)
+  .scale(1,3,0.005)
+  .out(o0)

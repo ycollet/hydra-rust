@@ -1,0 +1,5 @@
+// Francisco Portilho 3812 exercício1
+osc(7.763, 0.177, 1.738)
+	.rotate(9.053)
+	.color(1.611, 3.705, 7.44)
+	.out();

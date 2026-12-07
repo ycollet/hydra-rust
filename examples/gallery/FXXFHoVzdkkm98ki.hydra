@@ -1,0 +1,10 @@
+solid(.9,.9,.9)
+	.layer(shape(64,.04).luma().color(0,0,1))
+	.layer(shape(4,.02,0).scale(1,.7,8).scrollY(.1).luma().color(0,0,1))
+	.layer(shape(4,.02,0).scale(1,.7,7).scrollY(.27)
+           .luma([2,2,2,2,2,2,2,2,.5].fast(25)).color(0,0,1))
+	.rotate(0,2.5)
+	.out()
+//Flash-Lag Effect
+//code by Ritchse
+//based on https://michaelbach.de/ot/mot-flashLag/index.html

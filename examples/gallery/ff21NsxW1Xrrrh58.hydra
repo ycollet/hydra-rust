@@ -1,0 +1,64 @@
+//Blood Moon Banter
+// Cam Mansanarez | @noir_mak
+
+// ---------- Audio ----------
+a.setScale(6)
+a.setBins(5)
+a.setSmooth(0.89)
+a.setCutoff(2)
+a.show()
+
+bpm = 60
+
+// ---------- Helpers ----------
+bass = () => Math.max(0, a.fft[0] - 0.03)
+bassPunch = () => Math.pow(bass(), 1.8)
+
+mid = () => Math.max(0, a.fft[2] - 0.02)           // mids band (with 5 bins, 2 is usually mid)
+midPunch = () => Math.pow(mid(), 1.6)              // curve for clearer “hits”
+midAmt = (lo = 0, hi = 1) => lo + (hi - lo) * Math.min(1, midPunch() * 3.0) // mapped + clamped
+
+// ---------- Buffer o0: Chromatic Aberration base (mids-reactive) ----------
+osc(105)
+  .color(0.5, 0.1, 0.5)
+  // mids drive hue wobble
+  .hue(() => 1.05 + midAmt(0, 0.35))
+  // mids drive contrast punch
+  .contrast(() => 1.6 + midAmt(0, 1.4))
+  .modulate(
+    osc(10)
+      .rotate(0.3, [0.5, 0.1].smooth(0.1).fast(0.5))
+      .add(o0, 0.5),
+    // mids drive modulation depth (glitch intensity)
+    () => 0.08 + midAmt(0, 0.45)
+  )
+  .add(
+    osc(20, [-0.01, 0.01].smooth(1).fast(0.01), 1)
+      .color(0.1, 0.8, 1.1)
+  )
+  // mids drive a subtle “breath” zoom so it feels alive
+  .scale(() => 1 + midAmt(0, 0.08))
+  // keep your base look but let mids open it up a touch
+  .brightness(() => 0.18 + midAmt(0, 0.12))
+  .contrast(() => 1.15 + midAmt(0, 0.55))
+  .out(o0)
+
+// ---------- Poster Layer: s0 + bass scale + sine blend ----------
+s0.initImage("https://files.catbox.moe/v58fsy.png")
+s1.initVideo("https://files.catbox.moe/88hofs.mp4")
+
+posterScale = () => 1 + bassPunch() //* 5.0
+blendLFO = () => 0.2 + 0.65 * (0.5 + 0.5 * Math.sin(time * 0.35))
+
+src(o0)
+  .layer(
+    src(s1).brightness(0.2)
+      .luma(() => a.fft[0])
+      .scale(posterScale)
+      .rotate(Math.PI / 2),
+    blendLFO
+  )
+.contrast(1.2)
+  .out(o1)
+
+render(o1)

@@ -1,0 +1,24 @@
+// @estepar_ia
+src(o0)
+  	.scale([1.35,1.8,2.5,3,2.5,1.8].ease())
+	.layer(
+  		osc(100,.01,5)
+  		.luma(.5)
+  		.modulateRotate(noise(1),2,.83)
+  		.modulateScale(osc(10).scale(.5))
+  		.blend(
+    		src(o0)
+    		.scrollX(.01)
+  		)
+ 		.mask(
+   		shape(4)
+ 		)
+	)
+.posterize(15)
+.modulate(o1,[.001,.003,.007,.03,.007,.003].smooth(.5))
+.out()
+voronoi(100,.3,3)
+.out(o1)
+render(o0)
+
+speed = 3

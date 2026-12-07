@@ -1,0 +1,22 @@
+
+
+
+
+//@XPRMNTLAB
+
+
+ osc(5,-.1,1)
+
+.rotate(0,.2)
+.hue(.3)
+.saturate(2)
+.rotate(0,-.1)
+.contrast(1)
+.posterize(1)
+.modulateScale(osc(18,.2).rotate(0,-.1))
+.rotate(0,.1)
+.modulate(o0,()=>a.fft[1])
+//.scrollX(0,-.1)
+//.rotate(0,.1)
+.out()
+

@@ -1,0 +1,7 @@
+
+
+osc(1000,0.008,7000)
+  .modulate(osc(10,0.100,300))
+  .modulateScale(osc(10))
+  .modulateKaleid(osc(5),10000,10)
+  .out(5000)

@@ -1,0 +1,6 @@
+speed = 2
+osc(6, 0.01, 1.4)
+	.rotate(0, 0.1)
+	.mult(osc(5, 0.1).modulate(osc(3).rotate(0, -0.1), 1))
+	.color(0.3,1,0.3)
+  .out(o0)

@@ -1,0 +1,6 @@
+osc(10, 0.1, 2)
+	.modulateKaleid(osc(16), 1)
+	.saturate(() => a.fft[2] * 2)
+	.colorama()
+	.thresh(.4)
+	.out(o0)

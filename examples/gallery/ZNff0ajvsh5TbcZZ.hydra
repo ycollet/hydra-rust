@@ -1,0 +1,4 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+shape(1,0.0).modulateRotate(shape(1000,0.4,2),99). out(o0) 

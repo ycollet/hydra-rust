@@ -1,0 +1,13 @@
+// Pomegranate by El Bee
+
+src(o0)
+voronoi(10, 5, () => Math.PI * mouse.y / 20)
+	.scale()
+	.color([1,0.6], 0, () => Math.PI * mouse.x / 150)
+	.modulate(voronoi(10, 0.5, 0.95))
+	.saturate(2)
+	.out(o0)
+
+render(o0)
+
+speed = 0.25

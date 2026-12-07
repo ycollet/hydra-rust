@@ -1,0 +1,19 @@
+speed = -.25
+osc(5,.33,.5)
+  .rotate(({time}) => time%360)
+  .modulate(noise(5))
+  .posterize(10,5)
+  .out(o0)
+
+src(o0)
+  .diff(src(o0).scale(-1,1))
+  .out(o1)
+
+src(o1)
+  .hue()
+  .saturate(1)
+  .out(o2)
+
+render(o2)
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

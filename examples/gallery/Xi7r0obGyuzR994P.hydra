@@ -1,0 +1,147 @@
+(async() => {
+    speed = 0.1;
+
+function random(min, max) {
+  let rand = Math.random();
+  if (typeof min === "undefined") {
+    return rand;
+  } else if (typeof max === "undefined") {
+    if (min instanceof Array) {
+      return min[Math.floor(rand * min.length)];
+    } else {
+      return rand * min;
+    }
+  } else {
+    if (min > max) {
+      const tmp = min;
+      min = max;
+      max = tmp;
+    }
+
+    return rand * (max - min) + min;
+  }
+}
+
+function map(current, in_min, in_max, out_min, out_max) {
+  return (
+    ((current - in_min) * (out_max - out_min)) / (in_max - in_min) + out_min
+  );
+}
+
+let rStart = random(10);
+let gStart = random(10);
+let bStart = random(10);
+
+let rRangeEnd = random(0.5, 1);
+let rRangeStart = random(0, 0.5);
+let gRangeEnd = random(0.5, 1);
+let gRangeStart = random(0, 0.5);
+let bRangeEnd = random(0.5, 1);
+let bRangeStart = random(0, 0.5);
+
+let mainOscFreq = random(100, 500);
+let mainOscSync = random(0.5);
+let mainOscOff = random(10);
+
+let mainRotate = random(Math.PI);
+
+let modOscFreq = random(5, 10);
+let modOscSync = random(0.5);
+let modOscOff = random(10);
+
+let shapeSides = random(random([1, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]), random(5, 20));
+let shapeSize = random(0.1, 0.8);
+
+let maskScrollXFreq = random(2, 10);
+let maskScrollXSync = random(2);
+let maskScrollXOff = random(1);
+let maskScrollYFreq = random(2, 10);
+let maskScrollYSync = random(2);
+let maskScrollYOff = random(1);
+
+let maskRepeatFreq = random(1, 8);
+let maskRepeatSync = random(2, 5);
+let maskRepeatOff = random(1);
+
+let maskRepeatX = random(0, 3);
+let maskRepeatY = random(0, 3);
+
+let modOffset = random(1, 2);
+let modMult = random(1, 2);
+
+let feedbackRotateOff = random(Math.PI);
+
+osc(() => modOscFreq, () => modOscSync, () => modOscOff)
+  .modulateRotate(
+    noise(random(2, 5), random(0.2, 0.8), random())
+      .modulate(osc(random(), random()))
+  )
+  .scale(0.5)
+  .scale(
+    ({ time }) => map(Math.sin(time * 0.1), -1, 1, 1, 10),
+    ({ time }) => map(Math.cos(time * 0.1), -1, 1, 1, 10)
+  )
+  .mask(
+    shape(() => shapeSides, () => shapeSize, 1)
+      .rotate(random(Math.PI))
+      .scale(0.5)
+      .rotate(({ time }) => map(Math.sin(Math.cos(time * 0.5)), -1, 1, 0.1, 1))
+      .modulateRotate(osc(random(1, 3), random(1, 3)))
+  )
+  .modulateScrollX(osc(() => maskScrollXFreq, () => maskScrollXSync, () => maskScrollXOff))
+  .modulateScrollY(osc(() => maskScrollYFreq, () => maskScrollYSync, () => maskScrollYOff))
+  .modulateRepeat(
+    noise(() => maskRepeatFreq, () => maskRepeatSync, () => maskRepeatOff)
+      .modulateRotate(
+        osc(random(1, 2), random(2, 8), random())
+          .modulate(osc(random(), random()))
+      )
+      .modulateScale(osc(random(4, 8), random(2), random(1)))
+    , () => maskRepeatX, () => maskRepeatY, random(), random()
+  )
+  .out(o2)
+
+osc(() => mainOscFreq, () => mainOscSync, () => mainOscOff)
+  .color(
+    ({ time }) => map(Math.abs(Math.sin(Math.sin(time * 0.1) * Math.PI + rStart)), 0, 0.3, rRangeStart, rRangeEnd),
+    ({ time }) => map(Math.abs(Math.cos(Math.sin(time * 0.2) * Math.PI + gStart)), 0, 0.3, gRangeStart, gRangeEnd),
+    ({ time }) => map(Math.abs(Math.tan(Math.sin(time * 0.3) * Math.PI + bStart)), 0, 0.3, bRangeStart, bRangeEnd)
+  )
+  .luma(
+    () => map(mouse.y, 0, window.innerHeight, 1, 0.1),
+    () => map(mouse.y, 0, window.innerHeight, 0.5, 1)
+  )
+  .rotate(() => mainRotate)
+  .modulateRotate(
+    src(o2)
+    ,
+    () => modOffset
+    ,
+    () => modMult
+  )
+  .modulate(o1, 0.01)
+  .blend(o1, 0.9)
+  .out(o1)
+
+shape(4, 1)
+  .color(0, 0, 0)
+  .layer(o1)
+  .diff(
+    src(o1)
+      .hue(() => map(mouse.x, 0, window.innerWidth, 0, 1))
+      .invert()
+    ,
+    0.9
+  )
+  .invert()
+  .out(o0)
+
+
+
+
+
+
+
+
+
+})().catch(err=>log(err.message,"log-error"))

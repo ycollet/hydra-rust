@@ -1,0 +1,23 @@
+//arbeit nr. 16
+osc(5., 0.05, 0.1)
+	.shift(0.4, 0.2, 0.6)
+	.mult(
+		shape(96, 0.5, 0.2)
+		.mult(osc(6, 0.1, 1.5)
+			.mult(osc(0.3, .2, 0.9)
+				.rotate(0.23, 0.84)))
+		.shift(0, 0, 0.1)
+		.rotate(0.34, 1.4)
+		.scale(0.4, .6, 2)
+		.modulate(osc(9, 0.2, 1)
+			.mult(osc(13.64, -0.2, 2)
+				.mult(
+					noise(4, 0.4).modulate(osc(4,0.003))
+				)
+			)
+         .saturate(4)
+		)
+		.scale(0.9)
+  		
+	)
+	.out()

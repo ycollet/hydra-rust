@@ -1,0 +1,11 @@
+//BellaTenebrosa
+osc(8).modulateKaleid(osc(13,0.5,13,30,40,03,04).kaleid(9999),10)
+
+.color([1,0.6,0])
+.colorama([0.005,0.33,0.77,1.0].fast(10))
+shape(100)
+.mult(osc(10,6,10))
+.modulateRepeat(osc(30),10,35,35)
+.modulate(noise(5),
+               ()=>a.fft[01])
+  .out()

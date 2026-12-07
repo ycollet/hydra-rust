@@ -1,0 +1,8 @@
+
+
+
+// Shihpin Lin   Kichijoji, Japan     Jan 31,  2020
+
+
+osc(9).modulate(noise(6),0.3).blend(noise(12).pixelate(40,40),0.9).kaleid(9).colorama(2.1).rotate(({time}) => Math.sin(time))
+  .modulateScale(noise(0.48),-1.33).out()

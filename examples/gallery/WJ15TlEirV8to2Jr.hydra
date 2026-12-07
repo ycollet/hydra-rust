@@ -1,0 +1,5 @@
+
+ 
+ //ELWEYMASEPILEPTICO livecoding
+
+osc(5,1000.675,76).out()

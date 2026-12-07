@@ -1,0 +1,29 @@
+src(o0)
+	.modulateRotate(osc(10, 0.1, 1.3), 0.006)
+	.layer(osc(30, 0.073, 1.3)
+		.mask(shape(4, 0.2, 0)))
+	.out(o0);
+osc(8, 0.2, 0)
+	.modulateRotate(osc(20, 0.1))
+	.modulate(noise(19.658)
+		.pixelate(50, 9))
+	.out(o1);
+src(o0)
+	.diff(o3)
+	.diff(o1)
+	.out(o2);
+// .colorama(0.03)
+src(o3)
+	.modulate(src(o0)
+		.diff(o1)
+		.add(solid(0, 0, 0), -0.5), 0.01)
+	.blend(o0, 0.2)
+	.modulateScale(osc(17, 0.01))
+	.blend(o2)
+	.saturate(1.1)
+	.out(o3);
+// .modulateKaleid(osc(0.01))
+// .modulate(osc(0.1))
+// .modulateHue(osc(0.1))
+// .mask(shape(4,0.5,0.01))
+render(o3);

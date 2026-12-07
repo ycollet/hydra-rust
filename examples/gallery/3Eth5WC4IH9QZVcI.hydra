@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+osc(19.253, 0.029, 0.142)
+	.kaleid()
+	.mult(osc(18.736, 0.001, 0.315)
+		.rotate(1.732))
+	.blend(o0, 0.485)
+	.modulateScale(osc(19.855, 0.698), -0.034)
+	.scale(0.111, () => 1.204 + 0.104 * Math.sin(0.098 * time))
+	.out(o0);

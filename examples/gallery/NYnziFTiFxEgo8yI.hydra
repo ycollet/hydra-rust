@@ -1,0 +1,49 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//fracturas explained
+//in its simplest form
+//fracturas was made as a project for fxhash, worked during june 2022
+//exploring the emergence of complex patterns through feedback
+//lilcode - hypereikon
+// remix by ojack
+
+//first set the resolution some times lower than the original, to get chunky pixels
+setResolution(width/3,height/3)
+
+fps=60
+//these help to keep proportions to the square
+A = () => height / width
+B = height / width
+
+solid().out()
+
+//set the feedback loop, it feeds the output to the input, kind of 'no-input' in audio synths
+src(o0)
+//the only thing happening inside the feedback chain is this modulate, which moves pixels around.
+//the red channel moves them horizontally and the green channel moves them vertically
+//in the modulation matrix we start with a solid() black which doesnt do anything, but we can add to it 
+.modulate(solid()
+//we add a gradient().brightness(-.5) , which inside a modulate pushes all the pixels to the edges of the canvas, kinda like a scale(), but funnier
+//pixelating it with a low nº changes the motion of this scale effect
+.add(gradient().brightness(-.5).pixelate(2,2).color(B,1),[0,.375])
+.add(gradient().brightness(-.5).pixelate(4,4).color(B,1),[.375,0])
+//then it gets multiplied, allowing only some parts of the 'scale' to affect the feedback. this is where the 'blobiness' of the feedback comes from
+//try chaining different generators, osc(), noise(), voronoi(), etc. putting a color(1,0) at the end is to make it multiply only the red, or green channel
+.mult(solid()
+.add(noise(.6,-.025).scale(1,A).color(1,0))
+.add(noise(.8,.025).scale(1,A).color(0,1))
+)
+//the modulate() amount must be negative to push the pixels to the edge, or it will push them towards the center 
+,-.05)
+//difference feedback, stroby black/white effect
+//.diff(o0)
+//the only shape() , from this simple shape all the feedback is constructed
+.layer(osc(4, 0.010, 1.60)
+         .rotate(3, -0.027)
+   // .diff(gradient(-0.09)
+   .colorama(10)
+      // .luma()
+       //.scale(.375,A)
+       .mask(shape(4,.15,0).repeat(width/2.5,height/2.5)))
+//difference feedback, to make it even stronger
+//.diff(o0)
+.out()

@@ -1,0 +1,18 @@
+// ee_1 . EYE IN THE SKY
+//example of mask and function modulation
+// e_e // @eerie_ear
+noise(20, 0.3)
+  .colorama(2.3).diff(voronoi(6, 0.06).colorama(1))
+  .posterize(2)
+  .kaleid(6)
+  .mask(
+    shape(35, 0.21).modulateScale(
+      voronoi(100, 0.82)
+    )
+  )
+  .mask(shape(400, 6, 2.125))
+  .mult(shape(5, 3).rotate(1, 1))
+  .saturate(5)
+  .posterize(1, 0.2)
+  .scale(1.5).pixelate(200, 200)
+  .out();

@@ -1,0 +1,27 @@
+//Ángel Jara
+elTexto = "Soy un ser humano/" 
+elTexto01 = "no soy una máquina/"
+elTexto02 = "soy un ciborg"
+tamano = 120
+x=0
+laX = ()=>x+=0.00001
+p5 = new P5()
+p5.hide()
+s0.init({src:p5.canvas})
+solid(1,0,1)
+.layer(src(s0).scrollY(0.1,0.1).modulateScale(noise(),0.07))
+.diff(src(s0).scrollY(0.1,0.1).modulateScale(noise()).repeat())
+.color(()=>x+=0.1,0,1).colorama(1)
+.kaleid(3)
+.blend(src(s0).modulate(o0))
+  .out()
+
+p5.draw = () => {
+  p5.background(0,0,0);
+  p5.textAlign(p5.CENTER);
+  p5.fill(255);
+  p5.textSize(tamano);
+  p5.text(elTexto, p5.width/2, p5.height/2-(tamano));
+  p5.text(elTexto01, p5.width/2, p5.height/2);
+    p5.text(elTexto02, p5.width/2, p5.height/2+(tamano));
+}

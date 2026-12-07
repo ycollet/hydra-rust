@@ -1,0 +1,54 @@
+shape(2, 0.01, 0.05)
+  .modulate(osc(() => 10 * (a.fft[2] * 10), 0.05))
+  .rotate(() => a.fft[3] * 2)
+  .color(1, () => (time % 50) * 0.5, () => Math.sin(time) / 5)
+  .repeatY(5)
+  .scrollY(0, 0.25)
+  .rotate(0, () => Math.sin(time * 0.0025) * 0.5)
+  .scale(0.5)
+  .modulateRotate(
+    shape([2, 4, 8].fast(0.0025), 0.15, 0.25)
+    .repeatX(5)
+    .repeatY([5, 4, 3, 2, 1].fast(0.25))
+    .scrollX(0, 1)
+    .rotate(45, Math.cos(time * 0.25))
+    .diff(
+      shape(4, () => 0.75 * a.fft[0]), 0.75)
+      .rotate(0, -0.5)
+  )
+  .scrollY(0, 0.5)
+  .contrast(5)
+  .modulate(
+    noise(1)
+    .add(shape(4)))
+    .rotate(0, 0.25)
+  .blend(osc(10, 0.25, 0.5).rotate(0, 0.25).modulate(noise(2).thresh(0.25)))
+  .luma(1, 2, 3)
+  .scrollX(0, 0.25)
+  .posterize([0.25, 0.5, 1, 2, 3, 4, 8, 12])
+  .mult(shape(2, 0.5).color(1, 0, 0)
+  .repeat(2)
+  .modulateRotate(osc(40).rotate(0, 1)))
+  .diff(
+    shape(4, 0.25, 0.15).rotate(0, -0.25).modulate(noise(4)).diff(shape(2, 0.025, 0.05).rotate(0, -0.25)).diff(shape(2, 0.025).rotate(Math.PI/2).rotate(0, 0.25))
+    .modulate(osc(10, 0.025)) //.scrollY(0, 0.25)
+  ).color(0.85, 0.05, 0.13)
+  .modulate(noise(() => Math.cos(time * 0.005) * 200).scrollX(0, 0.25).scrollY(0, 0.05))
+  .mult(voronoi(() => Math.cos(time * 0.015) * 100, 0.75, 0.25).rotate(0, 0.05))
+  .out(0)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,8 @@
+//Interactive Media Design
+//2
+//Anabel Miryana
+
+
+noise( () => Math.sin(time/16)*200 , () => Math.sin(time/2)/250 ).rotate(2)
+
+.color( ()=> Math.sin(time/2)*300 ).kaleid(2).out(o0)

@@ -1,0 +1,7 @@
+s0.initImage("https://i.imgur.com/vcNBRIM.png")
+
+src(s0).
+modulate(voronoi(30,0.2,1)).
+add(osc(1,2,100).rotate(2)).
+diff(osc(1,2,100)).
+out();

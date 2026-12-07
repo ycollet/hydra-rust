@@ -1,0 +1,11 @@
+
+ //@musenartistx
+ // naked-trinkets
+
+gradient(()=>a.fft[0]*100)
+.modulateRepeatX(noise(2),20,50,4)
+.kaleid(()=>mouse.x/50)
+.colorama(()=>mouse.y/10)
+.mult(osc(()=>a.fft[3]*80))
+.pixelate(20)
+.out()

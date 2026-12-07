@@ -1,0 +1,8 @@
+(async() => {
+    osc().color(4,3 -1).rotate(100).pixelate(23).out()
+osc(23 , 4).color(45, -32).pixelate().out()
+osc(10, 23).color(1.04,0, -1.1).out()
+osc(1.2).color(12,02).pixelate(23, 98).out()
+osc(12).color(19,02).brightness(0.6).out()
+osc(4,0.1,0.8).color(1.04,0,-1.1).rotate(0.30,0.9).pixelate(20,20).repeat().diff(noise(40,-0.1)).out()
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,33 @@
+//Glitchtober 2025 10.1.2025
+//Cam Mansanarez | @noir_mak
+
+//Audio Reactivity
+a.show()
+a.setBins(5)
+a.setScale(8)
+a.setCutoff(3)
+
+//Base Video w/ Glitch Effect
+s0.initVideo("https://files.catbox.moe/wesfph.mp4")
+src(s0)
+  .saturate(0.7)
+  .brightness(0.25)
+  .modulate(noise(6, 0.2).pixelate(80, 40), 0.05) // bitrate style "blockiness"
+  .diff(src(o0).scale(1.01).rotate(0.005))      // subtle ghost feedback
+  .contrast([1, 2].fast(10))
+  .add(s0, 0.3)
+  .out(o0)
+
+// Composite
+src(o0)
+  .modulate(o0,.1)
+.modulateScale(gradient(),2,0.1)
+ .scrollX(0.9, () => a.fft[0]*.01)
+  .add(s0, .5)
+  .add(o0, 0.75)
+.contrast(1.2)
+//.modulateScale(o1,.01)
+.out(o1)
+render(o1)
+
+a.hide()

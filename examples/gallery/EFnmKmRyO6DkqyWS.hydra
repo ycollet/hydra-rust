@@ -1,0 +1,5 @@
+
+voronoi(200,10,0.1)
+.layer(shape(100,1,5).color(10,10,10,()=>Math.sin(time*500)))
+.kaleid(50)
+  .out(o0)

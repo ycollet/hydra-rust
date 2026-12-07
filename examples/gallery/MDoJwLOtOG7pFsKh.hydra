@@ -1,0 +1,2 @@
+s0.initCam()
+src(s0).posterize(10,2).invert(0).scale(.4).mult(shape(4)).out()

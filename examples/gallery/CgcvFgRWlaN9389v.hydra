@@ -1,0 +1,16 @@
+osc(8,0.2)
+
+.mult(osc(88,0.1,()=>Math.sin(3.14159265359)*3).saturate(3).kaleid(88))
+.modulateRotate(o0,0.5, 0.2)
+.add(o0,0.8).scrollX(0.5, Math.sin(time))
+.modulateKaleid(o0, 88)
+.mult(osc(88,0.1,()=>Math.sin(time)*Math.sin(90)))
+.thresh(0.3).mult(osc(88).colorama(0.314159265359).kaleid(0.5))
+.out()
+
+
+speed = -0.314159265359
+
+
+
+

@@ -1,0 +1,31 @@
+// Camera
+//www.twoforlarry.com
+s0.initCam()
+noise(5,.125).out(o1)
+osc(50,[.125,-.125].fit(.125,-.125),0)
+  .kaleid(6)
+  .diff(
+  	osc(50,[.125,-.125]
+        .fit(.125,-.125),0)
+  		.kaleid(6)
+  		.rotate(1.57,0))
+  .brightness(.2)
+  .contrast(50)
+  .mult(
+  	osc(30,0,0)
+  	.contrast(50)
+  	.rotate(1.57,0)
+  	.kaleid(6)).rotate(0,[.125,-.125].fit(.125,.125)).kaleid([3,9].fit(.0125,.0125)).rotate(0.0125)
+  .out(o2)
+src(s0).scroll(0,0,.125,.125).repeat(2,2,[2,0].fit(.125,.125),[0,2].fit(.125,.125)).rotate(0,.125)
+  .mult(o2)
+  .add(
+  	src(s0).scroll(-.125,-.125,.125,.125)
+  	.rotate(0,-.125)
+  	.mult(
+      src(o2)
+      .invert()))
+  .brightness(.2)
+  .contrast(2).saturate(2)
+  .kaleid([4,6].fit(.125,.125)).modulate(o1,.04)
+  .out(o0)

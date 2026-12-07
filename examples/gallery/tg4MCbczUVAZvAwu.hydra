@@ -1,0 +1,26 @@
+// 1. your images (edit)
+const repo = "https://raw.githubusercontent.com/saralunarm-cpu/hydra-fotos-videos/main/"
+const images = [
+  repo + "plantas/plantas-01.jpg",
+  repo + "tecnologia/tecnologia-01.jpg",
+  repo + "micro-universe/formas-marinas-01.jpg"
+]
+
+// 2. seconds per image (edit)
+const seconds = 4
+
+// 3. the machine (copy, do not change)
+let current = -1
+update = () => {                                     // runs every frame
+  const n = Math.floor(time / seconds) % images.length   // which image now
+  if (n !== current) {                               // only when it changes
+    current = n
+    s0.initImage(images[n])                          // load it in s0
+  }
+}
+
+// 4. your effect (edit)
+src(s0)
+  .modulate(osc(10, 0.1), 0.2)
+  .kaleid(4)
+  .out()

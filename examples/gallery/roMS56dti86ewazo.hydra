@@ -1,0 +1,17 @@
+//// Computational Mama
+//// For Nanditi's bday 
+//// DOB is hidden in the code
+/// 
+//// New Delhi, India
+
+a.show()
+a.setSmooth(0.7)
+a.setBins(6)
+
+noise(2,0.3,7)
+.invert()
+.color(0.3,0.2,7)
+.modulate(osc(10))
+// .colorama(0.1)
+.modulate(shape(4,() => a.fft[3],0.2).modulatePixelate(osc(10),20,20))
+  .out()

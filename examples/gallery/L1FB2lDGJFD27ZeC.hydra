@@ -1,0 +1,1 @@
+osc().color(1,0,3).rotate( () => time%360 ).sub(osc(6)).mult(osc(13,0.5,5)).diff(osc(13,0.5,5)).out(o0)

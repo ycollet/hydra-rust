@@ -1,0 +1,5 @@
+voronoi(5,1,1)//Voronoi es un conjunto de puntos en el plano es la división de dicho plano en regiones
+.pixelate(100,100)//el pixelate modifica a la fuente pixeleandolo. el pixel es un punto en una imagen.
+.add(noise(10.10)//el add noise añade una segunda fuente a nuestro plano.
+.color(0,1.0,1.0,7) )//la funcion color modifica el color que esta en la fuente segun el numero que denomina a red, green y blue 
+.out()

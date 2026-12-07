@@ -1,0 +1,4 @@
+
+s0.initCam()
+src(s0).colorama(1.9) .modulatePixelate(noise(250,9.5),1500)
+  .out(o0)      

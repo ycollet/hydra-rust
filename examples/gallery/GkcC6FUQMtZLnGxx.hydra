@@ -1,0 +1,18 @@
+
+ 
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/E_coli_at_10000x%2C_original.jpg/500px-E_coli_at_10000x%2C_original.jpg")
+
+s1.initVideo("https://vkvideo.ru/video-227153924_456239217?list=ln-5enBTzeKjZf8AY2Koh")
+
+// s2.initScreen()
+
+src(s0).modulate(noise(3)).kaleid(8).modulate(osc()).out()
+
+src(o0)
+// .thresh(0.7, 0.0001)
+  .luma(0.2, 0.001)
+  .colorama( () => Math.sin(time*0.1) )
+  .saturate(0.5)
+  .out(o3)
+
+render(o3)

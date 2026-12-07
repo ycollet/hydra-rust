@@ -1,0 +1,17 @@
+// Aqautic blubs
+// By Khoparzi
+// https://khoparzi.com
+s0.initCam()
+
+src(s0).out(o1)
+a.show()
+
+gradient(0.25)
+.add(noise(), ()=>Math.cos(time))
+.modulateRotate(src(o0).rotate(0, -0.52), 0.2).mult(shape(360), 0.8)
+.repeat(10,5).mult(shape(360).scale(()=>Math.sin(time)), 0.8).rotate(0, 0.2)
+.blend(src(o0).rotate(0, a.fft[1]), 0.2)
+.blend(o1)
+.kaleid(6)
+  .out()
+

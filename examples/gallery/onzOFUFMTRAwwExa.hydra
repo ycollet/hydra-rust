@@ -1,0 +1,1 @@
+osc().kaleid(4).rotate([Math.PI/2,Math.PI/4].smooth().fast(1/Math.E)).modulateScale(osc(Math.PI+Math.E).shift("st.y","st.x").r(Math.PI),"st.x","st.y").pixelate(3,3).out()

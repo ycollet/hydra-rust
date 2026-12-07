@@ -1,0 +1,18 @@
+await loadScript("https://hydra-mediapipe.glitch.me/hydra-mediapipe-hands.js")
+
+setTimeout(() => {
+
+	setResolution(1024, 1024)
+
+	s0.initHands()
+
+	src(o0)
+  		.scale(()=>1+(hands[1].palm.y/10))
+  		.followHand(0,-.1,.1)
+		.add(noise(20,2),.1)
+  		.layer(solid(1,.5,0,.4).mask(shape(64,.03,0)).followHand(0,-1))
+  		.layer(solid(0,.5,1,.4).mask(shape(64,.03,0)).followHand(1,-1))
+  		.blend(o0,.1)
+		.out()
+
+}, 5000) // this extensions takes quite some time to load

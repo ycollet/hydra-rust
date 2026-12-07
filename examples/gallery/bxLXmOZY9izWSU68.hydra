@@ -1,0 +1,8 @@
+
+setResolution(960,540)
+fps = 1280
+src(o0).hue(0.1).scroll(0,0,0,0).scale(1,0.75,0.75).rotate(0,Math.PI/10).layer(//shape(4,1,0)
+osc(Math.PI*15,0,Math.PI*12/6).mask(shape(4,0.95,0).invert())//.color(1.0,0.0,0.0)
+  //.luma(0.1,0.1)
+).out()
+

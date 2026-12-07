@@ -1,0 +1,21 @@
+//by Andrei Slach
+
+//twitter: @HypnagogiaTV
+
+//instagram: @hypnagogic_states
+
+a.setScale(15)
+a.setBins(2)
+
+a.settings[0].cutoff = 4
+a.settings[1].cutoff = 3
+
+osc(15,4,1.1)
+.modulate(o0).blend(o0,1).scale(1.02).brightness(0.026).out(o1)
+
+shape(4,0.052, 0)
+.repeat(5).color(2.9,0.695,0.3)
+.scale(()=> a.fft[0]*6*1.5).pixelate(666,66).modulateScale(o1,()=> a.fft[0]*0.7*1).blend(o0,1.5)
+.diff(o1,1).scale(1.02).out(o0)
+
+

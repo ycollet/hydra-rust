@@ -1,0 +1,7 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+//gradient([1,2,4]).out(o0)
+osc(50).rotate( () => time%360 ).color([1,0,0,1,0],[0,1,0,1,0],[0,0,1,1,0]).out(o0)
+

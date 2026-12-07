@@ -1,0 +1,16 @@
+src(o0)
+	.scale(.67)
+	.rotate(1.14)
+	.kaleid(4)
+	.blend(osc(40,-.1,.8).luma(.2,.5), 0.1)
+	.blend(gradient(50),.05)
+	.out(o0);
+
+src(o0)
+	.scroll(.35)
+  	.scale(2.,.5)
+	.contrast(2)
+	.hue(.45)
+  	.out(o1)
+
+render(o1)

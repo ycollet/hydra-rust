@@ -1,0 +1,11 @@
+(async() => {
+    await loadScript('https://hydra-antlia-2-0.glitch.me/antlia-math.js')
+await loadScript('https://hydra-antlia-2-0.glitch.me/antlia-shapes.js')
+
+osc(60,.1,()=>sint(8))
+	.layer(star(.8,6,.5))
+	.out()
+
+setResolution(innerWidth/2,innerHeight/2)
+
+})().catch(err=>log(err.message,"log-error"))

@@ -1,0 +1,10 @@
+speed = 0.5
+
+osc(20,0.002)
+  .kaleid(200)
+  .modulateScale(osc(20,0.2))
+  .scale(1,2)
+  .rotate(1,0.2)
+  .color(0.6,0.4,0.2)
+  .add(solid(0.2))
+  .out()

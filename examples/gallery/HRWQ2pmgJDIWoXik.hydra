@@ -1,0 +1,22 @@
+
+ 
+osc([3,90,5,67,3,200].smooth(),0.5,5)
+//.color([0.2,2,1,0.4].smooth(),[ 0.3, 5, 0.4, 0.2], 0)
+.modulateScale(voronoi(9,3,5))
+.kaleid([3,5,7,2,90,7,12,6,4,11,0.4].smooth(),0.4,4)
+.modulateScale(o1)
+.repeat(4,[2, 0.5, 3, 1, 7])
+  //.pixelate(4000,20)
+
+.out()
+
+voronoi(5, 0.6, 4)
+//.modulateScale(o0)
+//.color(1,0,1)
+.add(shape([4,6,9,12,56,34].smooth(),4).modulateScale(o0))
+.modulate(o1)
+  //.rotate(3,0.5,6)
+  .diff(gradient(4,0.6,8))
+//.diff(shape(4,2,1))
+.out(o1)
+render(o0)

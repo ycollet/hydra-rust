@@ -1,0 +1,3 @@
+//Rotate intersection
+//@HirotoshiUchida 
+shape(2,[.001,.01].smooth(),[.005,.05].smooth()).blend(shape(2,[.001,.01].smooth(),[.005,.05].smooth()).rotate(1.57).scrollX()).diff(src(o0).scale(.5)).blend(src(o0).rotate(()=>(time)).scale([1/2,2].smooth())).mult(osc(10,1/2,300).diff(gradient(1)).diff(solid([0,1].smooth().fast(1/8),[0,1].smooth().fast(1/4),[0,1].smooth().fast(1/2),[0,1].smooth())).invert().contrast(1.1)).out()

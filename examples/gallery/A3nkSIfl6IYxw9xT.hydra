@@ -1,0 +1,15 @@
+// blue shifting reality fields
+// josh g.
+osc(800, 0.04)
+  .diff(
+    osc(800, 0.043, 0.1).modulateScale(
+      noise(1, 0.1)
+    )
+  )
+  .color(0.0, 0.7, 0.9)
+  .kaleid(6)
+	.rotate(0.2, 0.2, 0.2)
+  //.pixelate(320, 240)
+  .blend(o0)
+  .blend(o0)
+  .out();

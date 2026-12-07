@@ -1,0 +1,1 @@
+osc (function () {return 1400 * Math.sin (time * 0.1)}). out ()

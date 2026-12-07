@@ -1,0 +1,14 @@
+
+ 
+ // codigo de txvxr
+osc().pixelate([120,200,5,3],[3,44,23,8].fast(500)).out(o0)
+
+osc().rotate(1,15).diff(src(o1)).out(o1)
+
+noise(6,.5).repeat(3,0.8).out(o2)
+
+osc().kaleid(200).out(o3)
+
+
+render(o0)
+hush()

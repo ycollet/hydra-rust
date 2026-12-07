@@ -1,0 +1,13 @@
+//DEXTRO NIGHTS
+//JAIME LOBATO
+//http://www.jaimelobato.com/
+osc(() => (3 * Math.sin(time * 0.333)) + 60)
+.mult(osc(() => (10 * Math.sin(time * 0.1)) + 10, 0.1, 32))
+.add(osc(), () => (1 * Math.sin(time * 0.7)) + 1)
+.diff(noise(2))
+.add(o1, 0.3)
+  .out(o0);
+
+osc(() => (20 * Math.sin(time * 0.1)) + 20)
+  .rotate(() => 10 * Math.sin(time))
+  .out(o1)

@@ -1,0 +1,16 @@
+//by @frurso
+//Sun
+
+
+
+shape(3,.5,2)
+  .scale(1,1.1,2).kaleid(5).scale(5,1,1.5).modulateRotate(noise(20,.2)).kaleid(.000001).scale(.06,.5,1)
+
+
+  
+  
+  
+  
+  
+  
+  .out(o0)

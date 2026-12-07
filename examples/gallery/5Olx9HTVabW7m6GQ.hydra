@@ -1,0 +1,7 @@
+speed=Math.random()/5
+fps=30
+frame=1000
+time=1/10
+linear=2
+smooth=100
+osc(2,0,300).diff(gradient(1)).diff(solid([0,0,0,0,1,1,1,1].smooth(),[0,0,1,1,0,0,1,1].smooth(),[0,1,0,1,0,1,0,1].smooth())).hue(()=>Math.sin(time),()=>Math.cos(time),()=>Math.tan(time)).invert([0,1].smooth()).modulateKaleid(shape([3,7].smooth(),[0,1].smooth(),[1,0].smooth()).rotate([0,1].ease('sin'),[1,0].ease('easeInOut')),[3,7].smooth()).modulateRotate(voronoi([0,2].smooth().offset()),()=>Math.sin(time),()=>Math.cos(time)).modulateScrollY(osc(1).repeat(()=>Math.sin(time),()=>Math.cos(time)).scroll(()=>Math.cos(time),()=>Math.sin(time)),()=>Math.tan(time)).repeat(()=>Math.sin(time),()=>Math.cos(time)).modulateScrollY(osc(2).repeat(()=>Math.sin(time)*2,()=>Math.cos(time)*2).scroll(()=>Math.cos(time)/2,()=>Math.sin(time)/2),()=>Math.tan(time)/2).repeat(()=>Math.sin(time)*2,()=>Math.cos(time)*2).modulateScale(osc([0,10].smooth().fast(1/100)),()=>Math.sin(time),()=>Math.cos(time)).blend(o0,[0,1].smooth()).posterize(()=>Math.sin(time)*5,()=>Math.cos(time)).saturate([0,5].smooth()).contrast(2).out()

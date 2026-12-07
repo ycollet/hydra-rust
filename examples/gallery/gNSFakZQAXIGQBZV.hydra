@@ -1,0 +1,25 @@
+
+
+// Ojo dimensional ; so ma 22
+
+shape(100,2.5,.5)
+.scale(0.5,0.5)
+.color([0.8,2])
+.repeat(2,2)
+.modulateScale(osc(3,0.5),0.5)
+.scale(0.08)
+.out(o0)
+
+noise(3,.67)
+.diff(osc(5,.3,-9))
+.modulateKaleid(o0,20)
+.out(o1)
+
+src(o1).rotate([0.04,0.09,0.2,0.4]).modulateRotate(src(o0),0.002).out()
+
+
+
+
+
+
+

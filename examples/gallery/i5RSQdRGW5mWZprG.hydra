@@ -1,0 +1,21 @@
+//Andrik CODE 2
+
+osc([5,30,6].fast(9),.06,100).out(o0)
+
+noise(6,.4).colorama([3,.8,.7]).out(o1)
+
+voronoi(3,0.5,6).colorama(3).kaleid(30,3).add(o1).out(o2)
+
+shape(5,.6,.3).rotate(60,6).colorama(10).add(o0).out(o3)
+
+render()
+
+
+
+
+
+
+
+
+
+hush()

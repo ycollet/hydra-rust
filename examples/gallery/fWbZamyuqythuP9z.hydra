@@ -1,0 +1,22 @@
+// Sharpen courtesy of https://livecode.emptyfla.sh/hydra/all.js
+// modified by ludens
+
+setFunction({
+  name: 'sharpen',
+  type: 'src',
+  inputs: [
+    { name: 'tex', type: 'sampler2D', default: 'tex0' },
+    { name: 'spacing', type: 'float', default: '1.0' },
+  ],
+  glsl: `
+  vec3 outputColor;
+	outputColor  = -1.0 * texture2D(tex, (gl_FragCoord.xy + vec2( 0,  spacing))/resolution.xy).rgb;
+	outputColor += -1.0 * texture2D(tex, (gl_FragCoord.xy + vec2(-spacing,  0))/resolution.xy).rgb;
+	outputColor += 5.0 *      texture2D(tex, (gl_FragCoord.xy)/resolution.xy).rgb;
+	outputColor += -1.0 * texture2D(tex, (gl_FragCoord.xy + vec2( spacing,  0))/resolution.xy).rgb;
+	outputColor += -1.0 * texture2D(tex, (gl_FragCoord.xy + vec2( 0, -spacing))/resolution.xy).rgb;
+  return vec4(outputColor, texture2D(tex, gl_FragCoord.xy).a);
+`})
+
+noise(12,0).out(o1)
+sharpen(o1,[1,2,3,4].fast(1/2)).out()

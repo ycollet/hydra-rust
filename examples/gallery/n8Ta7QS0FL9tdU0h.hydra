@@ -1,0 +1,9 @@
+//musenartistx
+// trinkets | pretty
+
+osc(10, 0.01, 1)
+  .color(1, 0.1, 0.3)
+  .kaleid(2)
+  .modulate(noise(3, 0.1))
+.modulateRotate(osc(9),1,()=> mouse.y)
+  .out()

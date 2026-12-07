@@ -1,0 +1,12 @@
+
+ 
+
+osc()
+
+.kaleid(5)
+.repeat(0.1,11.5)
+.pixelate(71,5)
+.mult(osc(10,0.1,()=>Math.tan(time)*3).saturate().kaleid(0.20))
+  .out()
+speed = 0.1
+

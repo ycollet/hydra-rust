@@ -1,0 +1,4 @@
+src(o0).modulate(noise([3,4,5,6]),0.005).blend(shape([4,5,6,7]),0.01).modulateHue(src(o0),3)
+.mult(shape(999,1).color([.9,.6,.2],[.3,.7,.8],.9).brightness(.2))
+  .out(o0)
+

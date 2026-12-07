@@ -1,0 +1,19 @@
+//Ángel Jara
+s0.initImage("https://bruveping.github.io/PruebasPaginasWeb/IlustracionesInstalacion/insumos0.jpg")
+s1.initImage("https://bruveping.github.io/PruebasPaginasWeb/IlustracionesInstalacion/insumos1.jpg")
+s2.initImage("https://bruveping.github.io/PruebasPaginasWeb/IlustracionesInstalacion/insumos2.jpg")
+s3.initImage("https://bruveping.github.io/PruebasPaginasWeb/IlustracionesInstalacion/insumos3.jpg")
+
+
+src(s1)
+.modulate(osc().modulateScale(osc().rotate(Math.PI/2)),0.05)
+.mult(src(s0).kaleid(5).scrollY(0.1,0.1))
+.mult(src(s2))
+.kaleid(3)
+//.mult(src(s3))
+//.rotate(0.1,0.1)
+//.repeat(2,2)
+.modulate(src(o0).modulate(osc().modulate(voronoi())))
+.scrollX(1,[0.1,0.05,0.03,0.0,0.15])
+.scrollY(1,[0.0,0.15,0.1,0.05,0.03])
+  .out()

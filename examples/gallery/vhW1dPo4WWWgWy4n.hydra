@@ -1,0 +1,10 @@
+t = ({time})=>(time%360)/8
+
+voronoi(15,1,0.3)
+  .color(0.8,0.2,1.6)
+  .rotate(t)
+  .modulatePixelate(noise().kaleid().modulate(osc(1), 0.05), 100, 5)
+  .modulate(noise(), 0.05)
+  .kaleid(4)
+  .pixelate(800,800)
+  .out()

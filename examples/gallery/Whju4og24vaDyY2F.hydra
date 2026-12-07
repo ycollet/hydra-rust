@@ -1,0 +1,15 @@
+a.setSmooth(.95)
+shape(200,0.5,1.5)
+  .add(osc(4,.1),1.4)
+  .sub(o3)
+// .scale(0.8, () => (1.05 + 0.1 * Math.sin(0.05 * time))) //adds sharper edges
+  .scale(0.5,.7)
+ .rotate(()=>a.fft[1]) //stretches graphic
+ // .scrollY(()=>a.fft[3]*3)
+ .kaleid(()=>a.fft[1]/.008)
+ // .kaleid() //gears
+ // .modulateRotate(noise(10)) //wet/fingerprint
+.out(o3)
+render(o3)
+
+.modulateRotate(o3,()=>Math.sin(time) * 0.003)

@@ -1,0 +1,6 @@
+// fibonacci - xas abra
+// https://abraxas1117.bandcamp.com/album/fibonacci
+
+osc(1,() => (a.fft[1]*1))
+.rotate(() => (a.fft[1]*1))
+.out()

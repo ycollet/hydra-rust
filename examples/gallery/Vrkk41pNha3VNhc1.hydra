@@ -1,0 +1,6 @@
+
+ 
+bpm=97
+voronoi(1.9,3,6)
+        .modulateScrollY(osc(50,4,.35),6,.15)
+        .out(o0)

@@ -1,0 +1,7 @@
+shape(2,.4).rotate(Math.PI/2).repeatX(10)
+.layer(shape(4,.4).luma(.75).color(0,0,0).scrollY(0,-.1))
+.layer(shape(4,.4).scale(1,.5,1).luma(.75).color(0,0,0).scrollX(.4).scrollY(0,-.15))
+.layer(shape(4,.4).scale(1,.5,1).luma(.75).color(0,0,0).scrollX(-.4).scrollY(0,-.075))
+.modulateRotate(osc(10),[0,1].smooth(1).fast(.125).ease('sin'))
+
+.out()

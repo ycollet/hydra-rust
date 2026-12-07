@@ -1,0 +1,2 @@
+s0.initCam(2)
+src(s0).colorama(0.5).luma(0.9,-35).kaleid(6).rotate(5,1).out(o0)

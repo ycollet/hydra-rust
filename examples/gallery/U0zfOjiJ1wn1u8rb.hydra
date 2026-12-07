@@ -1,0 +1,56 @@
+(async() => {
+    // 
+A = ()=> window.innerHeight/window.innerWidth
+
+p1 = new P5({mode: 'WEBGL'}) 
+
+s0.init({src: p1.canvas}) 
+p1.hide()
+
+p1.draw = () => {    
+p1.windowResized = ()=> {
+p1.resizeCanvas(p1.windowWidth, p1.windowHeight);}
+p1.background(0, 0, 0, 0) ;
+p1.orbitControl(1,1,0);
+p1.rotateX(time /5);
+p1.rotateY(time /5);
+   p1.scale(.9+(p1.sin(time/5))/10);
+p1.sphere(p1.windowHeight/2.75);
+ 
+}
+
+
+
+osc(5,.1,2).luma(.75,-.01).scale(.2)
+.modulateRotate(src(o0),3)
+.modulateScale(src(s0).scale(1.2))
+.modulate(noise())
+.blend(o1)
+.mult(shape(4,.86).thresh()
+//       .scale(()=>.9+(Math.sin(time/5))/-10)
+     )
+.out(o1)
+
+src(o1)
+// .layer(src(s0).invert().scale([1.5,.75].ease('sin').fast(.5)).repeat())
+.layer(src(s0).invert())
+.layer(src(o1).mult(src(s0).scale(.9).invert()))
+.layer(src(o1).mult(src(s0).scale(.8).invert()))
+.layer(src(o1).mult(src(s0).scale(.7).invert()))
+.layer(src(o1).mult(src(s0).scale(.5).mult(shape(4,1))))
+         
+   .out()
+
+
+
+render(o0)
+
+
+//hush()
+
+
+
+
+
+
+})().catch(err=>log(err.message,"log-error"))

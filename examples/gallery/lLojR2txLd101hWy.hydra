@@ -1,0 +1,9 @@
+
+osc(5, 0.2, 0.100)
+	.modulateScale(osc(1, 0, 1)
+		.kaleid(2))
+	.repeat(2, 4)
+	.modulate(o0, 0.05)
+	.modulateKaleid(shape(8, 0.013, 10))
+	.out(o0);noise(4)
+    

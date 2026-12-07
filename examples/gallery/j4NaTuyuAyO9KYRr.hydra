@@ -1,0 +1,21 @@
+                  osc()
+                  .diff(osc().rotate(1.15))
+                  .diff(shape())
+                  .diff(shape(3,1.3,.01))
+
+                  .diff(shape(3,1,1).scale(.2).colorama())
+                  .diff(shape(4,.45,.1).scale(.4).colorama())
+                  .diff(shape(2,.015,.01))
+                  .diff(shape(2,.015,.01).rotate(1.15).colorama())
+                  .diff(shape(2,.015,.01).rotate(2.15).colorama())
+                  .scale([1.7,2,3.5,.8,.33,.11,2,2.5].fast(5).smooth())
+.modulateRotate(shape().modulateRotate(shape()))
+.modulateRotate(shape())
+.modulateRotate(shape(100,.1))
+.modulateRotate(shape(2,.01).rotate(1.55).color(3,0,0))
+
+
+
+
+
+                  .out()

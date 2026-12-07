@@ -1,0 +1,9 @@
+s0.initVideo("https://media.giphy.com/media/xT77XHUkpCtKbmtuH6/giphy.mp4")
+
+src(s0).modulateRotate(osc().repeat(5).scale(3).add(noise(1)))
+  .color(40,1,5)
+  .diff(noise(1,0))
+  .modulate(noise(3),.22).rotate(20,0.5).mult(osc(1,-0.1))
+  .diff(o0)
+  .modulateKaleid(voronoi(0),2).out()
+

@@ -1,0 +1,17 @@
+// 1. CARGAR LA NUBE (link raw de tu GitHub)
+s0.initImage("https://raw.githubusercontent.com/Saralunarm1/Hydra/main/Nube.jpg")
+
+// 2. EL COLOR: un oscilador suave que gira lento
+osc(8, 0.03, 1.5)
+  .rotate(() => time * 0.05)
+
+  // 3. LA NUBE COMO MÁSCARA
+  // Solo se ve el color donde la nube es blanca.
+  // El fondo negro de la foto desaparece.
+  .mask(
+    src(s0)
+      .modulate(noise(2, 0.15), 0.04)                   // viento: la nube se deforma suave
+      .scale(() => 1 + Math.sin(time * 0.5) * 0.08)     // respira: crece y se encoge
+  )
+
+  .out(o0)

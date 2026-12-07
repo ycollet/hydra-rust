@@ -1,0 +1,10 @@
+
+ 
+s0.initImage("https://d2w9rnfcy7mm78.cloudfront.net/43511076/original_7f532c1a0a7867fe17b84644b156b959.png?1770781816?bc=0")
+
+src(o0)
+  .scale(1.02)
+  .rotate(0.005)
+  .hue(0.004)
+  .blend(src(s0), 0.06)      
+  .out(o0)

@@ -1,0 +1,2 @@
+s0.initCam()
+src(s0).colorama([.12,.3,0.2]).brightness(-.2).saturate(3).out(o0)

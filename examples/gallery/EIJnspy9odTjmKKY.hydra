@@ -1,0 +1,3 @@
+
+ 
+ osc().repeat(5,3,1,1).luma().b(10).mult(osc(1,3,5)).modulateRotate(osc(0.5,1,0)).out()

@@ -1,0 +1,8 @@
+//Hirotoshi Uchida
+s0.initCam()
+h=()=>Math.sin(time/10)*25
+i=()=>Math.cos(time/10)*3
+p=2
+q=5
+synth=(j,k,l,m,n,o)=>solid().add(osc(j,j/j/j,j*20),[1,0,0,0,0,0].smooth(1/j).fast(1/j)).add(noise(k,1/k),[0,1,0,0,0,0].smooth(1/k).fast(1/k)).add(shape(l,0,l/l),[0,0,1,0,0,0].smooth(1/l).fast(1/l)).add(gradient(m),[0,0,0,1,0,0].smooth(1/m).fast(1/m)).add(voronoi(n,n/n,n),[0,0,0,0,1,0].smooth(1/n).fast(1/n)).add(src(s0),[0,0,0,0,0,1].smooth(1/o).fast(1/o))
+synth(15,Math.PI,4,1,5,2).colorama(i).invert().posterize(2,2).luma(3/5).modulateScale(src(o0).shift([0,1].ease('easeInOutQuint'),[0,1].ease('easeInOutQuint')).thresh()).blend(o0,[0,9/10].smooth(1/p).fast(1/q)).diff(src(o0).pixelate(h,h).diff(src(o0).mult(shape(4,0,1).colorama(i).luma().repeat(h,h)).diff(src(o0).scale(.99).diff(src(o0).scale(1.01))))).out()

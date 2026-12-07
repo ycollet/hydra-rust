@@ -1,0 +1,12 @@
+p1=new P5({mode:"WEBGL"})
+p1.hide()
+s0.init({src:p1.canvas})
+src(s0).modulate(noise(3),0.05).out()
+
+p1.draw=()=>{
+  p1.background(0)
+  p1.rotateY(time)
+  p1.rotateX(time/2)
+  p1.normalMaterial()
+  p1.box(200)
+}

@@ -1,0 +1,6 @@
+s0.initScreen()
+src(s0).out()
+
+osc(1110, 3,9).rotate().pixelate(555, 33).out()
+
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

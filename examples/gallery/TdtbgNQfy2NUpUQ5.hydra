@@ -1,0 +1,4 @@
+s0.initCam() //loads a camera
+
+src(s0).color(1,0.1,1).voronoi(10,1,0.5).out() //camera modulated by a shape
+

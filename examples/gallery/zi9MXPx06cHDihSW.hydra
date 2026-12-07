@@ -1,0 +1,16 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+
+noise (3, 0.1,7)
+.rotate (0.2, -0.15).mask (shape(25))
+.colorama(0.65)
+.modulateScale(o0)
+.modulateScale(o0,1,2)
+.blend(o0)
+.blend(o0)
+.colorama(0.12)
+.blend(o0)
+.add(o0,0.03)
+.rotate(time%360*0.01,0.002)
+.blend(o0)
+.out(o0)

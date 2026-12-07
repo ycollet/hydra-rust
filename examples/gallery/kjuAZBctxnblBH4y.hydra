@@ -1,0 +1,13 @@
+a.show
+a.setBins(3)
+s0.initCam()
+src(s0)
+  .contrast(5).modulate(noise(15,2))  .repeat(3,3) .modulate(noise(16,.2)
+                        .blend(shape(3,0.3,0.75))
+                       .shift(0.1,0.9,0.3)     
+       
+                       )
+  
+  
+  .out(o0)
+ 

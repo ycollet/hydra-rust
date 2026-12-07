@@ -1,0 +1,12 @@
+
+ 
+solid().layer(osc(100).thresh().rotate(0.79).kaleid(4).scale(1,0.3,1).scrollY(0.2).mult(osc(10,0)).modulateScale(osc(10,0),0.9)).layer(shape(4).luma(0.5).mult(osc(250,-0.05).thresh().rotate(11).mult(osc(16,0).rotate(11),0.5).add(osc(30,0).rotate(11),0.1)).modulateScale(osc(15,0).rotate(11),-0.9).scale(1.2,2,3)).layer(shape(4).scale(1,0.25,1).luma().mult(osc(150,0.05).thresh().rotate(0.79).kaleid(4).scale(1,0.3,1)).mult(osc(5,0).rotate(11)).scrollY(0.2)).out()
+
+src(o2)
+  .layer(src(o0).mask(shape(300,0.6,0).scale(1,0.6).repeat(5,5).modulateScale(gradient().g())))
+  .scrollX([0.001, 0])
+  .scrollY([0, 0.001])
+  .modulateScale(osc(1), 0.02, 0.99)
+  .out(o2)
+
+render(o2)

@@ -1,0 +1,18 @@
+setFunction({
+  name: 'modulateXYS',
+  type: 'combineCoord',
+  inputs: [
+    {
+      type: 'float',
+      name: 'n',
+      default: 10,
+    }
+  ],
+  glsl:
+`   vec2 s=fract(_st*n)+vec2(_st-0.5);return (_st-s) * (1. + _c0.z) + s;`
+})
+
+n=50
+shape(99,0.15,0.1).repeat(n,n)
+  .modulateXYS(osc(20).modulate(noise(3)).pixelate(n,n).color(0,0,.015),n)
+  .out()

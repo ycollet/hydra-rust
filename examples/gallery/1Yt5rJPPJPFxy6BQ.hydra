@@ -1,0 +1,31 @@
+//Claudix Vanesx
+//Sexualmente osada
+ 
+ s0.initVideo('https://media.giphy.com/media/zu5KaECVfC9AOPgOpj/giphy.mp4')
+  p1 = new P5()
+p1.frameRate(20);
+textArray = ["USADA", "SIGO SIENDO", "OSADA", "SEXUALMENTE USADA"]
+p1.draw = () =>{
+  p1.clear()
+  p1.textSize(50);
+  p1.fill(255,200,200);
+  p1.stroke(33);
+   index = Math.floor(time%textArray.length)
+  p1.text(textArray[index],p1.mouseX,p1.mouseY);}
+p1.hide()
+s1.init({src:p1.canvas})
+
+/////////
+osc()
+.luma([0.001,0.0001].smooth())
+.brightness( ({time}) => Math.sin(time*2-6) )
+
+.mult(
+  src(s0)
+  
+  .add(src(o0)        .saturate()       .contrast()       .scrollX([-0.009,0.0009].smooth())
+       .rotate(0.00001),[-0.39]
+    )
+)
+.layer(src(s1))
+.out()

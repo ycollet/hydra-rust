@@ -1,0 +1,3 @@
+noise(3,1).out(o0)
+src(o0).scale(0.5).diff(o0).rotate(Math.PI/4).kaleid(2).scale(1.3).rotate(Math.PI/4).kaleid(2).rotate(Math.PI/4).luma(0.3).color(1,1,0).add(o1,0.7).modulateScale(o1,0.4).hue(-0.04).blend(o1).rotate(0.01).out(o1)
+render(o1)

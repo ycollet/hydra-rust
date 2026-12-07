@@ -1,0 +1,6 @@
+s0.initCam()
+
+src(s0).modulate(noise(7),.22).diff(o0)
+  .modulateScrollY(osc(1).modulate(osc().rotate(),.11))
+  .scale(.55).color(0.85,1.014,1.01)
+  .out()

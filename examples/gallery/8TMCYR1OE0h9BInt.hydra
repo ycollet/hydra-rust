@@ -1,0 +1,3 @@
+noiz=(n)=>noise(n).thresh().pixelate(n,n).repeat(n,n)
+noiz(10).colorama().posterize().out();
+screencap();

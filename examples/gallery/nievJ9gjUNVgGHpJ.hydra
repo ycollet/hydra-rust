@@ -1,0 +1,17 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Dreamy Diamond
+// by Rangga Purnama Aji
+// https://ranggapurnamaaji1.wixsite.com/portfolio
+
+s0.initImage("https://i.postimg.cc/rprjn1gB/ABP-night-shift.png")
+
+// show the image on the screen
+src(s0).add(noise(1000,0.5).thresh()
+            .rotate(20)
+           .color(0.5,0.1,0.4))
+.add(noise(7,0.5).thresh()
+            .rotate(20)
+           .color(0.2,0.6,0.2))
+            .out()
+
+

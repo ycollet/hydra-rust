@@ -1,0 +1,11 @@
+//Meh
+
+shape(256,0.4,3.56)
+.scale(0.3,0.3)
+.color([0.5,2].smooth(1),0.3,0)
+.repeat(36,36)
+.modulateScale(osc(3,0.10),-0.36)
+.add(o0,0.20)
+.scale(0.30)
+.out()
+noise(77)

@@ -1,0 +1,2 @@
+//kpocius.bandcamp.com
+noise(2,0.2,2).colorama(0.2).saturate(0.9,0,0.9).luma().color(0.9,0,0.9).mult(osc(20,2,0.2).luma().modulate(noise(20,0.20).pixelate(16,16).rotate(0,1))).diff(src(o0).scale(0.9,0.9).mult(noise(16,0.3).diff(noise(160,0.31).rotate(-1,0)).pixelate(120,2).modulate(shape(3).rotate(0.9,0.9).modulate(o0)))).scrollX(0.09,-0.09).add(src(o0).mask(shape(3).scale(0.5,0.5).colorama(1.1).color(1,0,1))).out()

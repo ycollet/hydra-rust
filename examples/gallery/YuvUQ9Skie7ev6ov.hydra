@@ -1,0 +1,5 @@
+shape(5).add(osc(3,0.5,4), 1).add(
+voronoi(2.7,0.8,3.0)).add(
+noise(3.5,0.2,0.6)).add(
+gradient(2))
+  .out()

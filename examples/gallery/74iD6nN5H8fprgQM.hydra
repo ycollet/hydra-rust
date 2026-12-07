@@ -1,0 +1,8 @@
+s0.initImage("https://i.imgur.com/QsqdxH7.jpeg")
+
+src(s0)
+  .modulateRotate(osc(1, 0.5), 0.3)
+  .modulateScale(noise(2), 0.2)
+  .colorama(0.1)
+  .contrast(1.2)
+  .out()

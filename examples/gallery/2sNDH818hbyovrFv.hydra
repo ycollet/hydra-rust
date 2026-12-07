@@ -1,0 +1,44 @@
+speed=1.5
+a.setSmooth(0.9)
+
+
+pattern1 = () => 
+osc(10,0,0)
+.modulateScale(osc(2,0.5),5,0.4)
+.kaleid([1,2,3,4].smooth().fast(2))
+ .modulateRepeatY(osc(3), 2.0, ({time}) => Math.sin(time) * 3)
+.mult(shape(100,0.01,1).modulateScale(osc(4,-0.5,0).kaleid(5).scale(0.5),15,0),10)
+//.invert()
+.repeat(10,2)
+.modulateScale(noise(0.5,-0.3,0).kaleid([1,2,3,4].smooth()).scale(0.4),1,0)
+//.modulateRepeatY(osc(10), 5.0, ({time}) => Math.sin(time) * 5)
+.posterize(3,1)
+.contrast()
+.hue(()=>time)
+.modulateScale(src(o0))
+
+pattern2 = () => 
+osc(10,0,0)
+.modulateScale(osc(2,10),5,0.4)
+.kaleid([1,2,3,4].smooth().fast(20))
+ .modulateRepeatY(osc(3), 2.0, ({time}) => Math.sin(time) * 3)
+.mult(shape(100,0.01,1).modulateScale(osc(4,-0.5,0).kaleid(5).scale(0.5),15,0),10)
+//.invert()
+.repeat(10,2)
+.modulateScale(noise(0.5,-0.3,0).kaleid([1,2,3,4].smooth()).scale(0.4),1,0)
+//.modulateRepeatY(osc(10), 5.0, ({time}) => Math.sin(time) * 5)
+//.posterize(3,1)
+.contrast()
+.hue(()=>time)
+.modulateScale(pattern1(),.1,10)
+//.scrollX(()=>time/2)
+speed = 0.1
+
+
+pattern1().diff(pattern2()).out()
+
+
+
+
+render(o0)
+a.hide()

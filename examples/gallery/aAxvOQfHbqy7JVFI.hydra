@@ -1,0 +1,23 @@
+let p5 = new P5();
+s0.init({
+	src: p5.canvas
+});
+a.show()
+let textList = ["LUST", "TRUST", "MUST", "RUST", "DUST"];
+update = () => {
+
+	p5.clear()
+	p5.textAlign(p5.CENTER, p5.CENTER);
+	p5.fill(255, 255, 255);
+	p5.textSize(250);
+	p5.text(textList[Math.ceil(time / 10 % 3)], p5.width / 2, p5.height / 2)
+}
+
+src(o0)
+	.diff(osc(1, 1, 127))
+	.scale(0.9)
+	.scrollY(.1, .1)
+	.rotate(0.1, 0.1)
+	.kaleid(2)
+	.diff(src(s0))
+	.out()

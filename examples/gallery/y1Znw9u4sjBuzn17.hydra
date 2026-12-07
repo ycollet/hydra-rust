@@ -1,0 +1,7 @@
+y = ()=> (-mouse.y/innerHeight)+.5 // 0.5→-0.5
+s0.initImage("https://i.ibb.co/99WDNxh/yop.jpg")
+src(s0)
+  .modulateScrollY(s0,()=>y())
+ .modulateScrollX(s0,() => (1 * Math.sin(time * 0.1)))
+.add(s0,0.15)
+  .out()

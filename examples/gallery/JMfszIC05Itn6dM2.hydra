@@ -1,0 +1,37 @@
+//medic attention
+//by silentmodemz
+osc(0.5, 2, 2) //color background
+  .layer(
+    osc(80, 0.3, 0) //main web
+      .rotate(0.6)
+      .thresh(0.8)
+      .luma()
+      .modulate(osc(1, 10).rotate(2), 0.05) //web mod
+      .color(0, 0, 0)
+  )
+  .kaleid(6) //web kaleid
+  .rotate(({ time }) => time % 360) //web turn
+  .diff(
+    osc(31.4, 0, 1) //cum layer
+      .thresh(0.7)
+      .luma()
+  .mask(osc(1,2))
+      .modulate(osc(10, 0.8).rotate(2), 0.1) //cum mod
+      //.modulate(osc([10,100].fast(3), 1))
+  )
+  .add( //rollin & scratchin layer
+    shape(360, 0.3, 0.01)
+.diff(shape(4,0.16,0.01).scale(1,0.3).add(shape(4,0.16,0.01).scale(1,1,0.3)))
+  //.mult(solid(0.8, 0.1, 0.1)) //r&s color
+  .scale(1.5)
+  .rotate(10,5)
+  //.scale([2,1.8,1.6,1.4,1.2,1,0.8,0.6,0.4,0.2,].fast(46)) //beat sequence, fast is speed
+  .mask(osc(1,2))
+    ,1
+  )
+.add(shape(3,0.1)
+.rotate(5,[0,20].fast(5))
+.repeat(2,2)
+.rotate(0.5)
+.kaleid(4),1)
+  .out();

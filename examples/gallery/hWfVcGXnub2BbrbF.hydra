@@ -1,0 +1,13 @@
+//focus
+//@_____aili
+
+noise(999,0.1).colorama(0.05) 
+.add(shape(9,0.2,0.5))
+.color(0.92,0,0.33).brightness(0.5)
+.add(solid(0.2,0.3,2).kaleid(2))
+.mult(noise(5,0.2).scrollY(1,0.1).kaleid(9,0.2))
+.modulate(osc(13).scrollX(0.2,0.25).scrollY(0.5,0.1))
+.repeat(56).kaleid(99).modulate(osc(9,0.2))
+.kaleid(25)
+.add(osc(9).color(0.1,0,0.92))
+  .out(o0)

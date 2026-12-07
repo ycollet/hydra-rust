@@ -1,0 +1,11 @@
+//this is made by @levoxtrip
+
+shape([3,7,4,2].fast(4),0.6).diff(src(o0).scale(0.99).rotate([0,0.01,-0.02].fast(4)))
+  
+  
+  
+  .color(1,0,3).colorama(5)
+  
+  .out(o0)
+
+

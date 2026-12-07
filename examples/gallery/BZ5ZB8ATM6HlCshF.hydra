@@ -1,0 +1,16 @@
+// Configurar la entrada de audio
+a.show()        // Muestra el visualizador de audio
+a.setBins(4)    // Divide el espectro de audio en 4 bandas
+a.setSmooth(0.8) // Suaviza las fluctuaciones para un movimiento más fluido
+
+// Generar una serie de estrellas que reaccionan al sonido
+shape(5, () => Math.max(a.fft[0], .001) * 0.15) // Tamaño de las estrellas reaccionando al ritmo, con un mínimo para que no desaparezcan
+  .repeat(5, 5)                        // Repite el shape en una cuadrícula de 5x5
+  .scale(() => Math.random() * 2.5 + .25)  // Escala base para las estrellas, ajustada aleatoriamente
+  .rotate(() => Math.random() * Math.PI)   // Rota cada estrella aleatoriamente
+  .scrollX(() => Math.random() * 0.02 - 0.01) // Desplazamiento horizontal aleatorio
+  .scrollY(() => Math.random() * 0.02 - 0.01) // Desplazamiento vertical aleatorio
+  .out(o0)                                   // Salida al buffer o0
+
+// Mostrar la visualización en la pantalla
+render(o0)

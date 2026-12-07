@@ -1,0 +1,13 @@
+s0.initCam()
+src(s0).thresh(0.3,0.004)
+  .invert()
+  .mult(o1)
+  .out(o0)
+
+osc(Math.PI * 2,0).thresh(0.9)
+  .color(0,1,1)
+  .invert()
+  .rotate(Math.PI /2)
+  .out(o1)
+
+render(o0)

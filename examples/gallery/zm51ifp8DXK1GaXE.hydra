@@ -1,0 +1,4 @@
+
+shape(4) .brightness(2) .mask(voronoi(7,1,-1) .diff(o0)) .scale(1.,1,2,1) .modulateScale(o1) .blend(o0) .blend(o0) .blend(o0) .blend(o0) .out(o0)
+
+osc(5) .out(o1)

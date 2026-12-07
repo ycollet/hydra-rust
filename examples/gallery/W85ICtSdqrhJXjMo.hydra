@@ -1,0 +1,19 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Waffleleroo
+
+// Bloodied waves
+
+solid(0.5, 0.5, 0.5)
+.scale(amount = 1, xMult = 0.6)
+.color(1.2,1,1)
+.saturate(0.4)
+.luma (0.4)
+.shift(0.1, 0, 0)
+.contrast(1.3)
+.scale(1)
+.blend(solid(0.5,0,0))
+.blend(osc(5,.1).modulate(noise(6),.22).diff(o0)
+  	.modulateScrollY(osc(2).modulate(osc().rotate(),.11))
+	.scale(.72))
+.out()
+

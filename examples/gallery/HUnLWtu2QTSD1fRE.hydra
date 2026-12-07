@@ -1,0 +1,18 @@
+osc(30,0.1,1.5).out(o0) 
+
+s1.initCam() 
+src(s1).modulateRepeat(osc(10), 3.0, 3.0, 0.5, 0.5).rotate( () => time%360 ).luma(0.5,0.1).layer(gradient().g()).out(o1) 
+
+s2.initImage("https://cdn.pixabay.com/photo/2015/12/23/22/36/minecraft-1106252_1280.jpg") 
+osc(10,0,1).kaleid(50).saturate( () => Math.sin(time) * 10 ).modulateKaleid(osc(11,0.5,0),50)
+  .scale(0.1,0.3)
+  .modulate(noise(5,0.1)).out(o2)
+
+s0.initVideo("https://media.giphy.com/media/Yh0qLwfpAogL9vVxhL/giphy.mp4") 
+src(s0).invert([0,1]).modulate(voronoi().add(gradient(),-1),1).out(o0) 
+
+s3.initScreen() 
+src(s3).color([1,0,0,1,0],[0,1,0,1,0],[0,0,1,1,0])
+  .colorama([0.005,0.33,0.66,1.0].fast(0.125)).out(o3) 
+
+render()

@@ -1,0 +1,43 @@
+
+//@ferdoropeza
+s0.initCam()
+
+src(o0)
+.scrollX(() => -a.fft[2]*0.01)
+.modulate(o0,() => a.fft[0]*0.01)
+.scale(1.01)
+.layer(
+  src(s0)
+       .repeat(1,1)
+       .invert()
+       .luma()
+       .invert()
+       .color(1.2,0.7,-1)
+  )
+.hue(0.001)
+.thresh(0.4)
+.brightness(0.1)
+  .diff(src(o1).blend(o0,0.01).luma(0.35))
+  .mult(shape(4,.95).repeat(10,10).scale([.8,.8].fast(.25),0.6,1).scale(0.75).mask(shape(4,0.75,0))
+  .rotate(.3)
+  .modulateScale(
+  gradient().scale(0.75).g().color(1,0)
+  .add(solid(0,.1)),2.5,0.5).scrollY(-.05).color(.5,.5,.5)
+.modulateScale(
+    osc(10, 0.1, 1)
+      .scale(1, 0.6)
+      .g(),
+    1,
+    1.1,
+    () => (time * 1) % 2
+  ).invert(1.5).add(o0,0.4))
+.out()
+
+src(o1)
+  .blend(s0, [0.02, 0.002])
+  .modulate(o1, 0.004)
+  //.saturate(1.01)
+ // .contrast(1.01)
+  .colorama()
+  .scale(1.01)
+  .out(o1)

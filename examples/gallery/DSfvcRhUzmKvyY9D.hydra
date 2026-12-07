@@ -1,0 +1,5 @@
+
+ 
+gradient(0.25)
+	.diff(voronoi(2))
+      .out()

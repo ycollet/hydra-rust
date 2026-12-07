@@ -1,0 +1,9 @@
+(async() => {
+    
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(160)
+.rotate(40)
+.kaleid(69)
+.out()
+})().catch(err=>log(err.message,"log-error"))

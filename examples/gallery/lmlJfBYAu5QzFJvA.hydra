@@ -1,0 +1,11 @@
+s0.initCam()
+src(s0) 
+.saturate(0).contrast(1.2)
+.modulate(shape(50,0.1,0.4).scale(1,0.6).scrollX([0,0.1].smooth(1)),0.1)
+.modulate(shape(50,0.3,0.1).scale(1,0.6).scrollX([-0.1,-0.2].smooth(0.1)))
+
+.modulate(shape(50,0.5,0.1).scale(1,0.6).scrollX(0.1,0.1),0.3)
+.modulate(shape(50,0.7,0.1).scale(1,0.6).scrollX(0.1,-0.1))
+
+.out(o0)
+

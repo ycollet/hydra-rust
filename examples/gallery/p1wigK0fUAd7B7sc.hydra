@@ -1,0 +1,16 @@
+//Ángel Jara
+osc(4,0.2,2)
+.mask(shape(6)
+     .kaleid(3)
+     )
+.scale([0,3].smooth())
+
+.out(o1)
+
+src(o0)
+.layer(o1)
+.scrollY(-0.01)
+.modulate(noise(),0.01)
+.out()
+
+//hush()

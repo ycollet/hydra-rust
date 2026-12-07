@@ -1,0 +1,10 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Puertas
+// por Celeste Betancur
+// https://github.com/essteban
+osc(13, 0.342, 1)
+	.modulate(osc(210, 25, 0.715))
+	.modulateScale(osc(3.00))
+	.modulateKaleid(osc(50.274), 0.1, 1)
+	.color(1.5, .90, .1)
+	.out();s

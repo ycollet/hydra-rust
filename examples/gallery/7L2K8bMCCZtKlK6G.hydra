@@ -1,0 +1,25 @@
+//1poiop
+//IG:alone_alin3
+voronoi(8,1)
+  .mult(
+    osc(8,0.5,()=>Math.sin(time)*2)
+      .kaleid(()=>Math.floor(Math.sin(time)*3+4))
+      .add(
+        shape(2,0.2,0.2)
+          .rotate(()=>time*180) 
+          .scrollY(()=>Math.PI(time*3)*0.9,2), 0.15)
+      .brightness(0.15) )
+  .modulate(noise(3,0.3),0.3)
+  .modulate(o0,0.4)
+  .add(gradient(0.5).hue(()=>Math.sin(time)*0.5),0.25)
+  .add(o0,0.5)
+  .colorama(()=>Math.sin(time*180/2)*0.8+0.2)
+  .scale(()=>0.6+Math.sin(time*0.1)*0.2) 
+  .modulate(voronoi(2,8),0.8)
+  .mult(
+    src(o0)
+      .modulate(noise(0.1,0.2),0.08)
+     .blend(shape(1).rotate(0.3),3))
+  .out(o0)
+
+speed = 0.02

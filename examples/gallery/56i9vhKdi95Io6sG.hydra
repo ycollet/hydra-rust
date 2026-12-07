@@ -1,0 +1,5 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(4, 0.5,()=>time*0.5).modulateRotate(noise(1,0.9,9.0),2).color(0.3,0.5,1.0).hue(()=>time*0.3).modulateScale(shape(3)).modulateKaleid(osc(29,0.03,1).kaleid(5)).modulateScale(noise(1),0.4).kaleid(8).modulateRotate(osc(0.3).kaleid(1000),99.0).modulateScale(osc(29).kaleid(99),1).out(o0) 

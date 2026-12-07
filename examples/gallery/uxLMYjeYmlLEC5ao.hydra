@@ -1,0 +1,9 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+s0.initImage("https://i.imgur.com/wWlaJFS.jpeg")
+osc(20, 0.1, () => a.fft[0] * 2)
+.blend(src(s0), 0.5)
+.out()
+

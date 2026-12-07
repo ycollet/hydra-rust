@@ -1,0 +1,37 @@
+// After Woody and Steina Vasulka's 'Noisefields'
+// @alexachrome
+
+
+bpm = 120
+a.show()
+a.setBins(6)
+
+osc(2000,-.01)
+  .diff(noise(400))
+  .thresh()
+  .color(.3,.3,.3)
+  .rotate(1.56)
+  .out(o0)
+
+
+shape(200,[.3,.31,.32,.325,.32,.31,.3].smooth())
+  .scale(1,.5)
+  .color([1,1,0],[1,0,.25],[0,0,.75])
+  .mask(shape(200,.29).scale(1,.5).invert())
+  .out(o1)
+
+src(o0)
+.layer(src(o1).invert().modulateScale(src(o2).diff(noise(()=>mouse.x / 10)),()=>mouse.x / 1000),5)
+  .out(o2)
+
+src(o2)
+  .mult(osc(2000,-.01).diff(noise(400)).thresh().color(.3,.3,.3).rotate(1.56))
+  .diff(osc(.1,4,()=>a.fft[0]*4).color(.1,.1,.1))
+  .saturate(3)
+  .layer(src(o1).luma(.1).modulateScale(src(o2).diff(noise(()=>mouse.x / 10)),()=>mouse.x / 1000))
+  .out(o3)
+
+render(o3)
+
+
+render(o3)

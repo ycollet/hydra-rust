@@ -1,0 +1,6 @@
+// Miss Virgacs
+
+solid(0, .1, 0.05)
+.diff(o0).diff(osc(10, .1, 1)).scrollX(-.01, 0).rotate(.3, .03).modulate(osc(0.1), .1, 0)
+.add(shape(3, .05, .1).repeat(4, 4))
+.out(o0)

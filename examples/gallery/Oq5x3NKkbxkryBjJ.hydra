@@ -1,0 +1,1 @@
+solid([0.2, 0.4], [0.52, -0.4, -0.792], [0.8, 0.1]).blend(shape(8).color(0.796, 0, 1).repeat([28.64, 70, 100]).rotate(20, 0.187).modulate(osc(20))).mask(shape([2, 3, 0.197]).color(1, 1, 1).repeat(30, 20)).diff(shape([2, 4, 3]).color(0.8, 0.373, 0.3).modulateScale(osc([30, 50]), 0.117).repeat(10, 10).scrollX(50, 0.2).rotate(180)).modulate(osc()).out();

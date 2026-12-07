@@ -1,0 +1,25 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Artist: SERIES
+// IG: https://www.instagram.com/seriesgenerativeworks/
+// YT: https://www.youtube.com/@seriesgenerativeworks
+// Heat Flux
+src(o1)
+	.modulate(
+		noise( 
+			() => Math.sin(time/100) * 150, () => Math.sin(time) / 100
+		), 0.005
+	)
+	.blend(
+		voronoi(10,1,0.3)
+			.color(1.5, () => Math.sin(time) * 1.1, 0)
+			.scale(()=> Math.sin(time/5) * 0.5), 0.01
+	)
+	.shift(-1,-2)
+	.scale(1.01)
+	.rotate( .002 )
+.out(o1)
+
+src(o1)
+	.colorama(.1)
+	.scrollX(0.7, .1)
+.out(o0)

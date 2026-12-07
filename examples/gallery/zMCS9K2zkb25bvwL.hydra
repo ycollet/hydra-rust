@@ -1,0 +1,6 @@
+// I have no idea what is happening
+
+src(o0)
+  .modulateHue(src(o0).scale([4,0,0.01,0.001].smooth()),4)
+.layer(solid(()=>Math.sin(time*.86)*0.25+0.75).hue(()=>time*0.1).mask(shape(4,0.3,0.001).scale(1,height/width)))
+  .out(o0)

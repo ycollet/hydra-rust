@@ -1,0 +1,6 @@
+//Ángel Jara
+ 
+osc(24,0.1,[0.5,1,2,3,5])
+.blend(osc(24,0.1,1).rotate(Math.PI/2))
+  .modulateScale(shape([4,2,3,5,6]).modulate(noise(15,1,2)).scale([3,2,0.5].smooth(),1).modulate(src(o0)))
+  .out()

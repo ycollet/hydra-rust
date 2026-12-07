@@ -1,0 +1,6 @@
+
+ 
+//Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+//@magdaarques
+s0.initCam()
+src(s0).thresh().sub(o0,2).hue(()=>Math.sin(time)).color(()=>Math.sin(time)).out(o0)

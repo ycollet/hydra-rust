@@ -1,0 +1,4 @@
+//@librenauta
+//lluvia, polvo y pixeles
+
+osc(6.2, () => (10.500 * Math.cos(time *10.1)), 310).add(voronoi(1, 1.03)).diff(src(o0).scale(5)).modulate(o0,() => (0.500 * Math.sin(time *0.1))).blend(o0,0.93).contrast(1.1).out(o0);

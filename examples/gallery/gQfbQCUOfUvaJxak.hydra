@@ -1,0 +1,23 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ 
+//i have no idea what i am doing but this looks nice
+//@trsctr
+a.setBins(5)
+a.setScale(1)
+a.setSmooth(.9)
+b = 2.8
+update = () => b += 0.01 * Math.sin(time)
+
+shape(4).rotate(0,0.3).color(0.,1.,1.0).out(o1)
+src(o0).diff(src(o1).modulate(osc(9122999,42),()=>a.fft[4]*.2.color(0.2,0.9,0.59))).out(o0)
+
+src(o0).sub(shape(4).rotate(.0,-.5).scale(.7).modulate(noise(),()=>a.fft[2]*9))
+	.add(src(o3)).mask(voronoi()).saturate(0).brightness(0.3).contrast(()=>b).out(o2)
+
+voronoi().modulate(voronoi(93),()=>a.fft[3].mult(src(o3).color(4,194,4))).mult(src(o2).color(3,.201,.1)).out(o3)
+
+render(o2)
+
+
+a.show()

@@ -1,0 +1,12 @@
+//lava gris
+// por sergio Quiroga 
+// @serrrggio
+
+ noise(666).color(9)
+ .modulateRotate(osc(20).thresh(8,15), () => 8 + mouse.x * 0.0090)
+  .modulate(o0,0,1)
+.modulateScale(osc(2).rotate(Math.sin(time)),.2)
+.thresh(0.7,0.99)
+	.modulateRotate(osc(6),2,5)
+
+  .out(o0)

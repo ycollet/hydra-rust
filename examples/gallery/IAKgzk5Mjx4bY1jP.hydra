@@ -1,0 +1,7 @@
+s0.initImage("https://i.ytimg.com/vi/r-2dysAcwCs/sddefault.jpeg?v=694774d1")
+src(o0)
+	.layer(src(s0)
+		.luma())
+	.modulate(osc(5, 1), 0.05)
+    .color(0, () => Math.sin(time*2))
+	.out(o0)

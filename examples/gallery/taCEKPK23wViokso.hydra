@@ -1,0 +1,39 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//by @cy2:cyWave763
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-color.js")
+await loadScript("https://unpkg.com/hydra-nodegl")
+huecircle().kaleid(2).rotate(0.5).scale(1.5).repeat(9,9).coldot(huecircle().kaleid(1).repeat(9,9),0.5).hsvshift(()=>time*-0.3,2).modulateKaleid(chaos(4).scale(9).color(0.2),1).scale(5).diff(osc(1,0).repeat(9,9).scale(6).hsvshift(0,1,0.5)).modulateScale(osc(8,0).polar(),-0.9).hsvshift(()=>time*0.3).out()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

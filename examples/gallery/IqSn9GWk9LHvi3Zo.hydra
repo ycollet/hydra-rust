@@ -1,0 +1,9 @@
+// Nishioka Diddley
+
+shape(3,.45)
+.mult(osc(5,-0.05,5).color(1,-.8,10).rotate(Math.PI/2))
+.repeat(5,5)
+.modulate(osc(20).rotate(Math.PI/4))
+.diff(o0)
+.scale(1.05)
+  .out(o0)

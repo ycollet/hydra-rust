@@ -1,0 +1,10 @@
+solid().layer(
+  gradient().g().mask(solid(1,1,1)).thresh(.3,0)
+.modulate(voronoi(4,.1,0).contrast(3),.3).r().color(.2,.2,.2))
+  .layer(
+  gradient().g().mask(solid(1,1,1)).thresh(.5,0)
+.modulate(voronoi(6,.1,0).contrast(3),.3).r().color(.5,.5,.5))
+  .layer(
+  gradient().g().mask(solid(1,1,1)).thresh(.7,0)
+.modulate(voronoi(8,.1,0).contrast(3),.3).r())
+  .out()

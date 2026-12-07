@@ -1,0 +1,13 @@
+// Show audio analyzer
+a.show();
+// number of frequency bands
+a.setBins(6);
+a.setSmooth(0.8);
+// Basic reactive visual
+osc(10, 0.159, 0.8)
+	.kaleid(3.764)
+	.modulate(noise(3)
+		.rotate(0.3), () => a.fft[0] * 2)
+	.color(1, 0.3, 1)
+	.saturate(2.358)
+	.out();

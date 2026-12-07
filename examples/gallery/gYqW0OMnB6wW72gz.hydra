@@ -1,0 +1,2 @@
+s0.initCam() 
+src(o0).modulate(o1).out(o0)

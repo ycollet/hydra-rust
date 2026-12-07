@@ -1,0 +1,27 @@
+
+// heart
+shape(3, 0.27).scroll(0, -0.1)
+  .hue( ()=>Math.sin(time/2)+2)
+  .add(shape(999, 0.3).scroll(0.1, 0.10))
+  .color(10, 0, 0)
+  .hue( ()=>Math.sin(time/2)+2)
+  .add(shape(999, 0.3).scroll(0.9, 0.10))
+  .color(10, 0, 0)
+  .hue( ()=>Math.sin(time/2)+2)
+  .rotate( ()=>(time*2) )
+  .out(o0)
+
+src(o0)
+.diff(
+  src(o1)
+  .scrollX([0.01, -0.01])
+  .scrollY(0.01, -0.01)
+  .scale(0.99)
+)
+.rotate( ()=>(time/100000000000) )
+// .layer(o0)
+  .out(o1)
+
+render()
+
+solid().out(o1)

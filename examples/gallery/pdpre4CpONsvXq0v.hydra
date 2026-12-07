@@ -1,0 +1,4 @@
+// Puertas
+// por Celeste Betancur
+// https://github.com/essteban
+osc(25.05, 0.606, 0.375).modulate(osc(32.952, 0.288, 0.568)).modulateScale(osc(34)).modulateKaleid(osc(106.694), 0.002, 0.863).out();

@@ -1,0 +1,25 @@
+s0.initImage("https://i.postimg.cc/SNZQnJDv/Salta-Noche.jpg")
+s1.initImage("https://i.postimg.cc/bJQNrgBc/Salta-1.jpg")
+
+a.show()
+
+src(s0).blend(src(s1), () => a.fft[0] * 3).out()
+s0.initImage("https://i.postimg.cc/SNZQnJDv/Salta-Noche.jpg")
+s1.initImage("https://i.postimg.cc/bJQNrgBc/Salta-1.jpg")
+
+src(s0).out()
+s0.initImage("https://i.postimg.cc/SNZQnJDv/Salta-Noche.jpg")
+s1.initImage("https://i.postimg.cc/bJQNrgBc/Salta-1.jpg")
+
+s0.initImage("https://i.postimg.cc/SNZQnJDv/Salta-Noche.jpg")
+s1.initImage("https://i.postimg.cc/bJQNrgBc/Salta-1.jpg")
+
+a.show()
+
+src(s0).blend(src(s1), () => a.fft[0] * 3).out()
+s0.initImage("https://i.postimg.cc/SNZQnJDv/Salta-Noche.jpg")
+s1.initImage("https://i.postimg.cc/bJQNrgBc/Salta-1.jpg")
+
+a.show()
+
+src(s0).blend(src(s1), () => a.fft[0] * 8).out()

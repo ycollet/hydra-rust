@@ -1,0 +1,11 @@
+// by @vaglib
+
+osc( 1,0,0 )
+  .add (voronoi(30,7,3))
+  .add (noise(10,0.1))
+  .add (voronoi (100,10,7))
+  .add (noise(300,1))
+  .invert([-0.1,0.1])
+  
+
+  .out(o0)

@@ -1,0 +1,10 @@
+voronoi(1.83, -0.017, 20)
+	.add(osc(1, 0.784, 0.989))
+	.kaleid(9.338)
+	.scale(1.534, 1, 2)
+	.colorama()
+	.out(o1);
+src(o1)
+	.mult(src(s0)
+		.modulateRotate(o1, 100), -0.825)
+	.out(o0);

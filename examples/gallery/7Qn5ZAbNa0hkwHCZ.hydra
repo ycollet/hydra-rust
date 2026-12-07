@@ -1,0 +1,9 @@
+//JYC
+
+osc(30, 0.1, 0.2)
+  .kaleid(10)
+  .rotate(3, 0.02)
+  .modulateKaleid(osc(10))
+  .modulate(noise(30))
+  .rotate(4, 0.3)
+  .out(o0);

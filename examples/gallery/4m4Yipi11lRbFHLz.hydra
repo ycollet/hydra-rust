@@ -1,0 +1,9 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+noise(.8, -.02)
+  .color(2, 0.02, 4)
+  .modulate(osc(.23, 0.23, .23))
+  .out()

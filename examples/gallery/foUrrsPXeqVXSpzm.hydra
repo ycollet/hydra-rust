@@ -1,0 +1,10 @@
+(async() => {
+    // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+s0.initCam();
+src(s0)
+	.modulateRepeat(osc(10))
+	.diff(osc(2)
+		.color(0, 10, 20))
+	.add(noise(1, 0.2))
+	.out();
+})().catch(err=>log(err.message,"log-error"))

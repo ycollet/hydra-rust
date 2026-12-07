@@ -1,0 +1,46 @@
+//A nasty bastards fever dream
+
+var baseURL = 'https://www-users.york.ac.uk/~tas509/cors/'
+s0.initImage(baseURL+'ready.jpg')
+s1.initImage(baseURL+'penfold.jpg')
+s2.initImage(baseURL+'guido.jpg')
+osc(1, .3)
+	.blend(
+  		src(s0).modulateScale(
+          osc(.2, -3, 0).scale(-0.3),-0.8,1)
+  //.saturate( () => Math.sin(time) * 2 )
+  .contrast( () => Math.sin(time) * 5 )
+  .luma(0.5,0.1)
+  
+  )
+.blend(
+  		src(s1).modulateScale(
+          osc(.31, -2, 2).scale(-0.7),-0.9,0.8)
+  .modulateRotate(osc(1,0.5,0))
+  //.saturate( () => Math.sin(time) * 20 )
+  //.thresh(0.5,0.04)
+  )
+.blend(
+  		src(s2).modulateScale(
+          osc(.4, -2, 0).scale(-0.4),-3,3)
+  //	.saturate( () => Math.sin(time) * 5 )
+  //.modulateRotate(osc(1,0.5,0))
+  //.contrast( () => Math.sin(time) * 5 )
+  )
+.blend(
+  		src(s2).modulateScale(
+          osc(.3, -2, 0).scale(-0.1),-2,2)
+  .saturate( () => Math.sin(time) * 20 )
+  .luma(0.5,0.1)
+  //.thresh(0.5,0.04)
+  )
+
+.blend(
+  		src(s0).modulateScale(
+          osc(.3, -4, 2).scale(-0.3),-0.4,1)
+     .saturate( () => Math.sin(time) * 5 )
+  .modulateRotate(osc(1,0.5,0))
+  )
+
+.out(o0)
+

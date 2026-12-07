@@ -1,0 +1,18 @@
+//Mareas
+//@ferdoropeza
+
+src(o0)
+  .modulateHue(src(o1), 4)
+  .layer(
+    src(o1).mask(
+      noise(1.5).modulate(osc(4, 0.1), 1).add(o0)
+    )
+  )
+  .out();
+
+osc(Math.PI * 2, 0, 2)
+  .modulateKaleid(voronoi(4), 20)
+  .modulateScale(o0, 3)
+  .out(o1);
+
+render(o1);

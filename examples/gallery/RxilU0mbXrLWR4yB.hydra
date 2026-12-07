@@ -1,0 +1,1 @@
+solid(0,0,"smoothstep(.2,.3,length(st-vec2(.5)))*.7").modulateRotate(osc(30,.05,400),40,()=>time).mult(shape(8,.8).scrollY(0,.1).rotate(0,.2).add(src(o0),.995)).add(shape(3,.2).rotate(0,.7).modulateRotate(src(o0)).colorama(2)).out()

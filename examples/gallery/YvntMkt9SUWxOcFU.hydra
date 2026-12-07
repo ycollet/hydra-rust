@@ -1,0 +1,10 @@
+//duvan pacheco
+s0.initScreen()
+src(o0).modulate(noise(200),0.005)
+  .blend(shape(12),0.01).out(o0) 
+noise(3).color([11,0,10],[0,1,1],[158,4,1])
+  .rotate(0.3,0.3).out(o1) 
+src(o1).modulate(o0,0.2).scale(1.4).out(o2) 
+render(o2)
+noise(50).thresh(120).out(o3) 
+src(s0).modulate(o3,0.1).out(o0)

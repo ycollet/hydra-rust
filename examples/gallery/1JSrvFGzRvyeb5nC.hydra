@@ -1,0 +1,23 @@
+
+//@ferdoropeza
+
+p5 = new P5({mode: 'WEBGL'})
+p5.hide()
+
+s0.init({ src: p5.canvas } )
+
+src(o0).modulateHue(src(o0).scale(1.01),4).colorama(0.002).hue(0.04).layer(src(s0)).modulate(osc(2),0.002).out()
+
+
+p5.draw = () => {
+  p5.background(0,0,0,0)
+  p5.rotateY(p5.radians(p5.frameCount));
+  p5.rotateX(p5.radians(p5.frameCount/1.2));
+  p5.fill(p5.frameCount%255);
+  p5.translate(100,0,100)
+  p5.push()
+  p5.box(Math.abs(Math.sin(p5.frameCount*.01))*height/2)
+  p5.pop() 
+}
+
+render(o0)

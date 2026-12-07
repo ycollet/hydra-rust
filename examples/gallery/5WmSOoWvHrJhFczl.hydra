@@ -1,0 +1,2 @@
+	//feedPropio
+osc(40,0.03,1.2).kaleid(3).rotate(0,0.2).blend(o0,0.99).modulateHue(o0,4).scale(()=>a.fft[0]*3).out()

@@ -1,0 +1,11 @@
+noise(1, 100000)
+	.out(o0);
+noise(300, 900)
+	.kaleid(89969.304)
+	.kaleid(999999999)
+	.pixelate(500, 400)
+	.color(0, 2, 7)
+	.scroll(10, 10)
+	.rotate(1000, 999)
+	.add(voronoi(130000000000000000, 1, 5))
+	.out();
