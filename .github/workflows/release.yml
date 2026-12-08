@@ -83,6 +83,9 @@ jobs:
         if: matrix.format == 'deb'
         run: |
           apt-get install -y "$PWD"/dist/*.deb
+          test -f /usr/share/hydra-rust/examples/gallery/README.md
+          test -f /usr/share/hydra-rust/examples/gallery/0Kx21nIeNiCq2ig4.hydra
+          test -f /usr/share/hydra-rust/examples/gallery/0Kx21nIeNiCq2ig4.json
           ldd /usr/bin/hydra | tee target/installer-libraries.txt
           if grep -q 'not found' target/installer-libraries.txt; then exit 1; fi
           dpkg --remove hydra-rust
@@ -90,6 +93,9 @@ jobs:
         if: matrix.format == 'rpm'
         run: |
           dnf install -y "$PWD"/dist/*.rpm
+          test -f /usr/share/hydra-rust/examples/gallery/README.md
+          test -f /usr/share/hydra-rust/examples/gallery/0Kx21nIeNiCq2ig4.hydra
+          test -f /usr/share/hydra-rust/examples/gallery/0Kx21nIeNiCq2ig4.json
           ldd /usr/bin/hydra | tee target/installer-libraries.txt
           if grep -q 'not found' target/installer-libraries.txt; then exit 1; fi
           rpm --erase hydra-rust
@@ -125,7 +131,12 @@ jobs:
       - name: Build desktop app
         run: cargo build --locked --release --package hydra-rust --bin hydra --target "${{ matrix.target }}"
       - name: Build disk image
-        run: bash scripts/package-macos.sh "${{ matrix.target }}"
+        run: |
+          bash scripts/package-macos.sh "${{ matrix.target }}"
+          gallery="target/installer-${{ matrix.target }}/Hydra.app/Contents/Resources/examples/gallery"
+          test -f "$gallery/README.md"
+          test -f "$gallery/0Kx21nIeNiCq2ig4.hydra"
+          test -f "$gallery/0Kx21nIeNiCq2ig4.json"
       - uses: actions/upload-artifact@v4
         with:
           name: installer-${{ matrix.target }}
@@ -172,9 +183,13 @@ jobs:
           $process = Start-Process $installer -ArgumentList "/S" -Wait -PassThru
           if ($process.ExitCode -ne 0) { throw "Installer failed: $($process.ExitCode)" }
           if (-not (Test-Path "$installDir\hydra.exe")) { throw "Missing installed executable" }
+          foreach ($file in @("README.md", "0Kx21nIeNiCq2ig4.hydra", "0Kx21nIeNiCq2ig4.json")) {
+            if (-not (Test-Path "$installDir\examples\gallery\$file")) { throw "Missing gallery file: $file" }
+          }
           $process = Start-Process "$installDir\Uninstall.exe" -ArgumentList "/S", "_?=$installDir" -Wait -PassThru
           if ($process.ExitCode -ne 0) { throw "Uninstaller failed: $($process.ExitCode)" }
           if (Test-Path "$installDir\hydra.exe") { throw "Uninstaller left the executable behind" }
+          if (Test-Path "$installDir\examples\gallery") { throw "Uninstaller left the gallery behind" }
       - uses: actions/upload-artifact@v4
         with:
           name: installer-windows-x86_64

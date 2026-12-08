@@ -9,6 +9,8 @@ mkdir -p "$stage/usr/bin" "$stage/usr/share/applications" \
   "$stage/usr/share/doc/hydra-rust" "$root/dist"
 install -m 755 target/release/hydra "$stage/usr/bin/hydra"
 install -m 644 LICENSE README.md "$stage/usr/share/doc/hydra-rust/"
+mkdir -p "$stage/usr/share/hydra-rust/examples/gallery"
+cp -R examples/gallery/. "$stage/usr/share/hydra-rust/examples/gallery/"
 cat > "$stage/usr/share/applications/hydra-rust.desktop" <<'EOF'
 [Desktop Entry]
 Type=Application
@@ -77,6 +79,7 @@ cp -a "$stage/usr" %{buildroot}/
 %files
 /usr/bin/hydra
 /usr/share/applications/hydra-rust.desktop
+/usr/share/hydra-rust/
 %doc /usr/share/doc/hydra-rust/README.md
 %license /usr/share/doc/hydra-rust/LICENSE
 EOF

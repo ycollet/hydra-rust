@@ -482,7 +482,19 @@ Community scripts may require browser APIs or optional build features.
 The gallery uses your current language mode for `.hydra` files.
 Files ending in `.js` or `.mjs` select JavaScript mode.
 Choose **Refresh** after adding or editing scripts, or **Choose folder** to browse another gallery.
-The default directory is `examples/gallery`.
+The browser checks installed locations before falling back to `examples/gallery` in the working directory or source checkout.
+Installers include the gallery in these locations:
+
+| Platform | Gallery location |
+|---|---|
+| Linux | `/usr/share/hydra-rust/examples/gallery` |
+| macOS | `Hydra.app/Contents/Resources/examples/gallery` |
+| Windows | `examples\gallery` beside `hydra.exe` |
+
+For example, the default Windows installer uses `%LOCALAPPDATA%\Programs\Hydra\examples\gallery`.
+Linux also supports `/usr/local/share/hydra-rust/examples/gallery` and the executable's installation prefix.
+For example, `/opt/hydra/bin/hydra` finds `/opt/hydra/share/hydra-rust/examples/gallery`.
+Portable installations can place `examples/gallery` beside the executable.
 The repository includes community scripts and metadata, but the executable does not embed them.
 Their original licenses remain separate from the project's license.
 See [gallery notices](examples/gallery/README.md) before reusing scripts.

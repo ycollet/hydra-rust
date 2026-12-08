@@ -35,15 +35,14 @@ pub(super) struct Gallery {
 
 impl Default for Gallery {
     fn default() -> Self {
-        let directory = PathBuf::from("examples/gallery");
-        let bundled = Path::new(env!("CARGO_MANIFEST_DIR")).join(&directory);
+        let executable = std::env::current_exe().ok();
+        let directory = find_gallery(gallery_candidates(
+            executable.as_deref(),
+            std::env::consts::OS,
+        ));
         Self {
             open: false,
-            directory: if directory.is_dir() || !bundled.is_dir() {
-                directory
-            } else {
-                bundled
-            },
+            directory,
             entries: Vec::new(),
             receiver: None,
             initialized: false,
@@ -55,6 +54,34 @@ impl Default for Gallery {
             error: None,
         }
     }
+}
+
+fn gallery_candidates(executable: Option<&Path>, platform: &str) -> Vec<PathBuf> {
+    let mut candidates = Vec::new();
+    if let Some(directory) = executable.and_then(Path::parent) {
+        candidates.push(directory.join("examples/gallery"));
+        if let Some(parent) = directory.parent() {
+            match platform {
+                "macos" => candidates.push(parent.join("Resources/examples/gallery")),
+                "linux" => candidates.push(parent.join("share/hydra-rust/examples/gallery")),
+                _ => {}
+            }
+        }
+    }
+    if platform == "linux" {
+        candidates.push("/usr/local/share/hydra-rust/examples/gallery".into());
+        candidates.push("/usr/share/hydra-rust/examples/gallery".into());
+    }
+    candidates.push("examples/gallery".into());
+    candidates.push(Path::new(env!("CARGO_MANIFEST_DIR")).join("examples/gallery"));
+    candidates
+}
+
+fn find_gallery(candidates: Vec<PathBuf>) -> PathBuf {
+    candidates
+        .into_iter()
+        .find(|path| path.is_dir())
+        .unwrap_or_else(|| PathBuf::from("examples/gallery"))
 }
 
 fn scan(directory: &Path) -> Result<Vec<Entry>, String> {
@@ -341,17 +368,59 @@ impl Gallery {
 mod tests {
     use super::*;
 
+    #[test]
+    fn installed_gallery_candidates_cover_platform_layouts() {
+        let linux = gallery_candidates(Some(Path::new("/opt/hydra/bin/hydra")), "linux");
+        assert!(linux.contains(&PathBuf::from(
+            "/opt/hydra/share/hydra-rust/examples/gallery"
+        )));
+        assert!(linux.contains(&PathBuf::from("/usr/share/hydra-rust/examples/gallery")));
+        assert!(linux.contains(&PathBuf::from(
+            "/usr/local/share/hydra-rust/examples/gallery"
+        )));
+        let macos = gallery_candidates(
+            Some(Path::new("/Applications/Hydra.app/Contents/MacOS/hydra")),
+            "macos",
+        );
+        assert!(macos.contains(&PathBuf::from(
+            "/Applications/Hydra.app/Contents/Resources/examples/gallery"
+        )));
+        let windows = gallery_candidates(Some(Path::new("Hydra/hydra.exe")), "windows");
+        assert_eq!(windows[0], PathBuf::from("Hydra/examples/gallery"));
+        assert!(gallery_candidates(None, "linux").contains(&PathBuf::from("examples/gallery")));
+    }
+
+    #[test]
+    fn discovery_selects_first_existing_directory_and_falls_back_when_missing() {
+        let fixture = Fixture::new();
+        let missing = fixture.0.join("missing");
+        let installed = fixture.0.join("installed");
+        let source = fixture.0.join("source");
+        std::fs::create_dir(&installed).unwrap();
+        std::fs::create_dir(&source).unwrap();
+        assert_eq!(
+            find_gallery(vec![missing.clone(), installed.clone(), source]),
+            installed
+        );
+        assert_eq!(
+            find_gallery(vec![missing]),
+            PathBuf::from("examples/gallery")
+        );
+    }
+
     struct Fixture(PathBuf);
 
     impl Fixture {
         fn new() -> Self {
+            static NEXT_ID: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
             let path = std::env::temp_dir().join(format!(
-                "hydra-gallery-{}-{}",
+                "hydra-gallery-{}-{}-{}",
                 std::process::id(),
                 std::time::SystemTime::now()
                     .duration_since(std::time::UNIX_EPOCH)
                     .unwrap()
-                    .as_nanos()
+                    .as_nanos(),
+                NEXT_ID.fetch_add(1, std::sync::atomic::Ordering::Relaxed),
             ));
             std::fs::create_dir(&path).unwrap();
             Self(path)

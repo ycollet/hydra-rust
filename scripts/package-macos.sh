@@ -10,6 +10,8 @@ app="$stage/Hydra.app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" dist
 install -m 755 "target/$target/release/hydra" "$app/Contents/MacOS/hydra"
 install -m 644 LICENSE "$app/Contents/Resources/LICENSE"
+mkdir -p "$app/Contents/Resources/examples/gallery"
+cp -R examples/gallery/. "$app/Contents/Resources/examples/gallery/"
 cat > "$app/Contents/Info.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
