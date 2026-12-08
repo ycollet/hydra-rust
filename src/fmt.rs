@@ -15,15 +15,11 @@ use crate::srcscan;
 /// `this.cm.getSelection()`).
 ///
 /// Deliberately conservative, unlike `js-beautify`:
-/// - Operates per "block" (a contiguous run of non-blank lines - the
-///   same granularity `Alt`+`Enter`'s "eval block" uses). A block that
-///   already spans multiple lines is left completely untouched - this
-///   keeps formatting idempotent (running it twice is a no-op) and never
-///   risks mis-joining an already-broken chain's own inline comments.
-///   Only a genuinely single-line block gets split.
+/// - Formats top-level lines independently, including lines following comments.
+///   Preserves existing continuation lines and lines inside brackets.
 /// - A "chain dot" is only recognized as a `.` immediately followed by
 ///   an identifier and then `(` - a real method call - at bracket depth
-///   0 relative to the block's own start, and only outside string
+///   0, and only outside string
 ///   literals/comments (via `srcscan::classify`). This correctly leaves
 ///   decimal points (`0.5`'s `.` is never followed by an identifier),
 ///   property access without a call (e.g. `foo.bar` alone), and anything
@@ -48,48 +44,19 @@ pub fn format_code(code: &str) -> String {
     }
     lines.push((start, n));
 
-    let is_blank = |(s, e): (usize, usize)| chars[s..e].iter().all(|c| c.is_whitespace());
-
     let mut out = String::with_capacity(code.len() + 32);
-    let mut i = 0;
-    while i < lines.len() {
-        if is_blank(lines[i]) {
-            out.extend(chars[lines[i].0..lines[i].1].iter());
-            if i + 1 < lines.len() {
-                out.push('\n');
-            }
-            i += 1;
-            continue;
-        }
-
-        // Expand to the full block: every contiguous non-blank line.
-        let block_start = i;
-        let mut j = i;
-        while j + 1 < lines.len() && !is_blank(lines[j + 1]) {
-            j += 1;
-        }
-        let (bs, _) = lines[block_start];
-        let (_, be) = lines[j];
-
-        if block_start == j {
-            out.push_str(&format_single_line_block(&chars, &mask, bs, be));
-        } else {
-            out.extend(chars[bs..be].iter());
-        }
-
-        if j + 1 < lines.len() {
+    let mut depth = 0;
+    for (index, &(start, end)) in lines.iter().enumerate() {
+        out.push_str(&format_line(&chars, &mask, start, end, &mut depth));
+        if index + 1 < lines.len() {
             out.push('\n');
         }
-        i = j + 1;
     }
 
     out
 }
 
-/// Formats one already-known-single-line block `[s, e)` of `chars`,
-/// breaking every depth-0, non-string/comment "chain dot" onto its own
-/// line, indented two spaces past the block's own leading whitespace.
-fn format_single_line_block(chars: &[char], mask: &[bool], s: usize, e: usize) -> String {
+fn format_line(chars: &[char], mask: &[bool], s: usize, e: usize, depth: &mut i32) -> String {
     let indent: String = chars[s..e]
         .iter()
         .take_while(|c| **c == ' ' || **c == '\t')
@@ -100,15 +67,15 @@ fn format_single_line_block(chars: &[char], mask: &[bool], s: usize, e: usize) -
     let is_ident_continue = |c: char| c.is_alphanumeric() || c == '_';
 
     let mut out = String::with_capacity(e - s + 16);
-    let mut depth: i32 = 0;
+    let format = *depth == 0 && chars[s..e].iter().find(|c| !c.is_whitespace()) != Some(&'.');
     let mut k = s;
     while k < e {
         let c = chars[k];
         if !mask[k] {
             match c {
-                '(' | '[' | '{' => depth += 1,
-                ')' | ']' | '}' => depth -= 1,
-                '.' if depth == 0 => {
+                '(' | '[' | '{' => *depth += 1,
+                ')' | ']' | '}' => *depth -= 1,
+                '.' if format && *depth == 0 => {
                     // Only a `.identifier(` at depth 0 counts as a chain
                     // call - not a decimal point or a bare property
                     // access.
@@ -183,5 +150,34 @@ mod tests {
     fn preserves_leading_indentation_when_breaking_an_indented_block() {
         let code = "  osc(60).out()";
         assert_eq!(format_code(code), "  osc(60)\n    .out()");
+    }
+
+    #[test]
+    fn formats_chains_after_comments_and_on_adjacent_lines() {
+        let code = "// title\n// author\nosc().rotate(0.1).out()\nnoise().out(o1)";
+        let formatted = "// title\n// author\nosc()\n  .rotate(0.1)\n  .out()\nnoise()\n  .out(o1)";
+        assert_eq!(format_code(code), formatted);
+        assert_eq!(format_code(formatted), formatted);
+    }
+
+    #[test]
+    fn formats_reported_gallery_script_without_changing_shader_output() {
+        let code = include_str!("../examples/gallery/0E43Yh2pYh1Qem4W.hydra");
+        let formatted = format_code(code);
+        assert_ne!(formatted, code);
+        assert!(formatted.contains("\n  .contrast(3)"));
+        assert_eq!(format_code(&formatted), formatted);
+        assert_eq!(
+            crate::eval(code).unwrap().shaders,
+            crate::eval(&formatted).unwrap().shaders,
+        );
+    }
+
+    #[test]
+    fn preserves_multiline_strings_comments_and_nested_calls() {
+        let code = "setFunction({\nglsl: `line one\nc0.rgb.x; // .method()\nline three`\n});\n/* comment\n.fake()\n*/\nosc(\n  noise().rotate(1)\n).out()\nosc().out()";
+        let expected = code.strip_suffix("osc().out()").unwrap().to_owned() + "osc()\n  .out()";
+        assert_eq!(format_code(code), expected);
+        assert_eq!(format_code(&expected), expected);
     }
 }
