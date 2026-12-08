@@ -336,6 +336,15 @@
     if (sources.includes(buffer)) return new Node([{name:"ext_src",args:[value(buffer.index)],other:null}]);
     throw new Error("src requires an output or source buffer");
   }
+  let playbackSpeed = 1;
+  Object.defineProperty(globalThis, "speed", {
+    get() { return playbackSpeed; },
+    set(value) {
+      if (typeof value !== "number" || !Number.isFinite(value) || !Number.isFinite(Math.fround(value)))
+        throw new Error("speed must be a finite number within graphics precision");
+      playbackSpeed = value;
+    }
+  });
   Object.assign(globalThis, {Node,src,setFunction,window:globalThis,
     setHistoryLimit(limit) {editing();integer(limit,1,8,"history limit");historyLimit=limit;},
     setRegionSampling(rate,asynchronous=false) {
@@ -558,7 +567,7 @@
   globalThis.__bridge = Object.freeze({
     begin() {
       declaredParameters=new Set();
-      saved={parameters:new Map(parameters),callbacks:callbacks.slice(),buffers:buffers.slice(),definitions:new Map(definitions),definitionBytes,
+      saved={playbackSpeed,parameters:new Map(parameters),callbacks:callbacks.slice(),buffers:buffers.slice(),definitions:new Map(definitions),definitionBytes,
         renderBuffer,all,resolution,filters:filters.slice(),capture,audioRead,
         committedCallbacks:committedCallbacks.slice(),committedUpdate,activeSlots,savedUpdate:update,textRequest,clear:clear.slice(),
         commands:commands.slice(),midiBindings:new Map(midiBindings),envelopes:new Map(envelopes),oscBindings:new Map(oscBindings),
@@ -572,7 +581,7 @@
     },
     rollback() {
       const oldDefinitions = definitions;
-      ({parameters,callbacks,buffers,definitions,definitionBytes,renderBuffer,all,resolution,filters,capture,audioRead,committedCallbacks,committedUpdate,activeSlots,textRequest,clear,commands,midiBindings,envelopes,oscBindings,audioSettings,regions,regionOutputs,historyLimit,regionSampling}=saved);
+      ({playbackSpeed,parameters,callbacks,buffers,definitions,definitionBytes,renderBuffer,all,resolution,filters,capture,audioRead,committedCallbacks,committedUpdate,activeSlots,textRequest,clear,commands,midiBindings,envelopes,oscBindings,audioSettings,regions,regionOutputs,historyLimit,regionSampling}=saved);
       globalThis.update=saved.savedUpdate;
       for (const [name,def] of oldDefinitions) {
         if (!definitions.has(name)) {
@@ -595,7 +604,7 @@
     snapshot() {
       pendingActiveSlots=new Set();
       const encodedBuffers=buffers.map(serialize);
-      return JSON.stringify({parameters:[...parameters.values()].map(entry=>entry.spec),buffers:encodedBuffers,definitions:[...definitions.values()],
+      return JSON.stringify({speed:playbackSpeed,parameters:[...parameters.values()].map(entry=>entry.spec),buffers:encodedBuffers,definitions:[...definitions.values()],
         render:renderBuffer,all,resolution,filters,screencap:capture,slots:callbacks.length,audio:audioRead,text:textRequest,clear,
         commands:[...commands,...midiBindings.values(),...envelopes.values(),...oscBindings.values()],regions,region_outputs:regionOutputs,region_sampling:regionSampling,history_limit:historyLimit});
     },

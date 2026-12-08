@@ -10,6 +10,7 @@ use std::collections::HashSet;
 /// `eval::eval`) - assignments to these are reassignments, not declarations.
 const BUILTIN_NAMES: &[&str] = &[
     "time",
+    "speed",
     "beat",
     "tempo",
     "phase",
@@ -136,15 +137,15 @@ mod tests {
     #[test]
     fn inserts_let_on_first_assignment() {
         assert_eq!(
-            insert_missing_let("speed = 0.8\nosc(60).out()"),
-            "let speed = 0.8\nosc(60).out()"
+            insert_missing_let("rate = 0.8\nosc(60).out()"),
+            "let rate = 0.8\nosc(60).out()"
         );
     }
 
     #[test]
     fn does_not_double_declare_on_reassignment() {
-        let src = "speed = 0.8\nspeed = 1.2";
-        assert_eq!(insert_missing_let(src), "let speed = 0.8\nspeed = 1.2");
+        let src = "rate = 0.8\nrate = 1.2";
+        assert_eq!(insert_missing_let(src), "let rate = 0.8\nrate = 1.2");
     }
 
     #[test]
@@ -157,6 +158,7 @@ mod tests {
     fn leaves_builtin_reassignment_alone() {
         // unusual, but shouldn't be double-`let`-ed
         assert_eq!(insert_missing_let("mouseX = 1"), "mouseX = 1");
+        assert_eq!(insert_missing_let("speed = 0.5"), "speed = 0.5");
     }
 
     #[test]

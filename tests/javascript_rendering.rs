@@ -129,11 +129,12 @@ fn live_parameters_and_previews_preserve_programs_feedback_and_graphics_state() 
     let mut renderer = ShaderRenderer::new(gl.clone());
     renderer.ensure_resolution_checked(8, 8).unwrap();
     let graph = hydra_rust::eval(
-        "src(o0).add(solid(parameter('level',0.1,0,1),0,0,0)).out(o0);\
+        "speed=0.5;src(o0).add(solid(parameter('level',0.1,0,1),0,0,0)).out(o0);\
          solid(0,1,0,1).out(o1);solid(0,0,1,1).out(o2);solid(1,1,1,1).out(o3)",
     )
     .unwrap();
     assert!(renderer.compile_result_atomic(&graph).is_empty());
+    assert_eq!(renderer.playback_speed(), 0.5);
     unsafe {
         let texture = gl.create_texture().unwrap();
         gl.bind_texture(glow::TEXTURE_2D, Some(texture));
@@ -272,8 +273,13 @@ fn live_parameters_and_previews_preserve_programs_feedback_and_graphics_state() 
         );
         assert!((pixel()[0] as i32 - 77).abs() <= 1);
         let mut invalid = hydra_rust::eval("solid(parameter('other',0.8,0,1)).out()").unwrap();
+        invalid.speed = -2.0;
         invalid.shaders[0] = Some("void mainImage(out vec4 c,in vec2 st){c=invalid;}".into());
         assert!(!renderer.compile_result_atomic(&invalid).is_empty());
+        assert_eq!(renderer.playback_speed(), 0.5);
+        invalid.speed = f64::NAN;
+        assert!(!renderer.compile_result_atomic(&invalid).is_empty());
+        assert_eq!(renderer.playback_speed(), 0.5);
         renderer.set_parameter_values(&values).unwrap();
         let bad: ParameterValues = serde_json::from_str(r#"{"level":2}"#).unwrap();
         assert!(renderer.set_parameter_values(&bad).is_err());
@@ -285,17 +291,21 @@ fn live_parameters_and_previews_preserve_programs_feedback_and_graphics_state() 
         );
         assert!((pixel()[0] as i32 - 128).abs() <= 1);
         let effect =
-            hydra_rust::eval("solid(parameter('level',0.25,0,1),0,0,1).blur(1).out()").unwrap();
+            hydra_rust::eval("speed=0;solid(parameter('level',0.25,0,1),0,0,1).blur(1).out()")
+                .unwrap();
         assert!(
             !renderer
                 .compile_result_with_parameters_atomic(&effect, &bad)
                 .is_empty()
         );
+        assert_eq!(renderer.playback_speed(), 0.5);
         assert!(
             renderer
                 .compile_result_with_parameters_atomic(&effect, &values)
                 .is_empty()
         );
+        assert_eq!(renderer.playback_speed(), 0.0);
+        let paused_time = renderer.playback_time();
         render_multipass(
             &gl,
             &renderer.snapshot(),
@@ -303,6 +313,7 @@ fn live_parameters_and_previews_preserve_programs_feedback_and_graphics_state() 
             uniforms([0.0; 128]),
         );
         assert!((pixel()[0] as i32 - 51).abs() <= 1);
+        assert_eq!(renderer.playback_time(), paused_time);
         let ramp = hydra_rust::eval(
             "setFunction({name:'previewRamp',type:'src',inputs:[],glsl:'return vec4(st.y,0.0,0.0,1.0);'});previewRamp().out()",
         ).unwrap();

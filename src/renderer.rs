@@ -212,6 +212,7 @@ impl ExtendedTargets {
 }
 
 pub struct ShaderRenderer {
+    playback: crate::playback::PlaybackClock,
     snapshot: RenderSnapshot,
     vbo: glow::Buffer,
     gl: Arc<glow::Context>,
@@ -313,6 +314,7 @@ impl ShaderRenderer {
         let slot0 = Some(resolve_program_state(&gl, default_program));
 
         let mut renderer = Self {
+            playback: crate::playback::PlaybackClock::new(std::time::Instant::now()),
             snapshot: RenderSnapshot {
                 parameter_values: [0.0; crate::parameters::MAX_PARAMETERS],
                 targets,
@@ -349,6 +351,18 @@ impl ShaderRenderer {
 
     pub fn resolution(&self) -> [u32; 2] {
         self.resolution
+    }
+
+    pub fn playback_time(&self) -> f32 {
+        self.playback.time(std::time::Instant::now()) as f32
+    }
+
+    pub fn playback_speed(&self) -> f64 {
+        self.playback.speed()
+    }
+
+    pub fn set_playback_speed(&mut self, speed: f64) -> Result<(), String> {
+        self.playback.set_speed(speed, std::time::Instant::now())
     }
 
     pub fn prepare_capture(&mut self, resolution: [u32; 2]) -> Result<(), String> {
@@ -744,6 +758,9 @@ impl ShaderRenderer {
     }
 
     pub fn compile_result_atomic(&mut self, result: &crate::eval::EvalResult) -> Vec<String> {
+        if let Err(error) = crate::playback::validate_speed(result.speed) {
+            return vec![error];
+        }
         if let Err(error) = crate::parameters::validate(&result.parameters) {
             return vec![error];
         }
@@ -765,6 +782,8 @@ impl ShaderRenderer {
             !result.regions.is_empty(),
         );
         if errors.is_empty() {
+            self.set_playback_speed(result.speed)
+                .expect("validated playback speed");
             self.snapshot.parameter_values = [0.0; crate::parameters::MAX_PARAMETERS];
             for (index, parameter) in result.parameters.iter().enumerate() {
                 self.snapshot.parameter_values[index] = parameter.default;

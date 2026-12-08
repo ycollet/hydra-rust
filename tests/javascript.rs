@@ -11,6 +11,44 @@ fn runtime() -> JavascriptRuntime {
 }
 
 #[test]
+fn playback_speed_persists_and_rolls_back_failed_evaluations_and_frames() {
+    let mut js = runtime();
+    assert_eq!(js.eval("speed=0.5;osc().out()").unwrap().speed, 0.5);
+    assert_eq!(js.eval("noise().out()").unwrap().speed, 0.5);
+    assert_eq!(js.eval("speed*=2;shape().out()").unwrap().speed, 1.0);
+    js.rollback_last_eval().unwrap();
+    assert_eq!(js.playback_speed(), 0.5);
+    assert_eq!(js.eval("").unwrap().speed, 0.5);
+    assert!(js.eval("speed=0;throw new Error('failed')").is_err());
+    assert_eq!(js.playback_speed(), 0.5);
+    assert_eq!(js.eval("").unwrap().speed, 0.5);
+    for code in [
+        "speed='invalid'",
+        "speed=true",
+        "speed=NaN",
+        "speed=Infinity",
+        "speed=1e300",
+    ] {
+        assert!(js.eval(code).is_err(), "{code}");
+        assert_eq!(js.eval("").unwrap().speed, 0.5);
+    }
+    js.set_playback_speed(2.0).unwrap();
+    assert_eq!(js.eval("speed*=0.5").unwrap().speed, 1.0);
+    js.eval("update=()=>{speed=0};osc(()=>time).out()").unwrap();
+    js.frame(JavascriptFrame {
+        time: 3.0,
+        ..Default::default()
+    })
+    .unwrap();
+    assert_eq!(js.playback_speed(), 0.0);
+    js.eval("update=()=>{speed=-1;throw new Error('frame failed')}")
+        .unwrap();
+    assert!(js.frame(Default::default()).is_err());
+    assert_eq!(js.playback_speed(), 0.0);
+    assert_eq!(js.eval("speed=-2;update=()=>{}").unwrap().speed, -2.0);
+}
+
+#[test]
 fn named_parameters_share_native_slots_and_rollback_failed_declarations() {
     let mut js = runtime();
     let code = "var frequency=parameter('frequency',10,1,40); osc(frequency).rotate(parameter('angle',0,-1,1)).out();parameter('frequency',10,1,40)";

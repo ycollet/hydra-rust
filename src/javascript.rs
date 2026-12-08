@@ -82,6 +82,7 @@ impl Default for JavascriptFrame {
 }
 
 pub struct JavascriptRuntime {
+    playback_speed: f64,
     context: Context,
     runtime: Runtime,
     deadline: Arc<Mutex<Instant>>,
@@ -100,6 +101,7 @@ pub struct JavascriptRuntime {
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Snapshot {
+    speed: f64,
     parameters: Vec<crate::parameters::Parameter>,
     buffers: [Option<Graph>; 4],
     definitions: Vec<Definition>,
@@ -421,6 +423,7 @@ impl JavascriptRuntime {
                 .map_err(|e| js_error(&ctx, e))
         })?;
         Ok(Self {
+            playback_speed: 1.0,
             context,
             runtime,
             deadline,
@@ -595,6 +598,7 @@ impl JavascriptRuntime {
             self.previous_audio = self.uses_audio;
             self.uses_audio = snapshot.audio;
             self.can_rollback = true;
+            self.playback_speed = snapshot.speed;
             Ok(result)
         })();
         if result.is_err() {
@@ -694,11 +698,19 @@ impl JavascriptRuntime {
                 };
                 call().map_err(|e| js_error(&ctx, e))
             })?;
+            let speed: f64 = self.context.with(|ctx| {
+                ctx.globals()
+                    .get("speed")
+                    .map_err(|error| js_error(&ctx, error))
+            })?;
+            crate::playback::validate_speed(speed)?;
+            self.playback_speed = speed;
             Ok(values)
         })();
         if result.is_err() {
             self.cancel_jobs();
             self.jobs_blocked = self.runtime.is_job_pending();
+            self.set_playback_speed(self.playback_speed)?;
         }
         self.start();
         self.context.with(|ctx| {
@@ -714,6 +726,22 @@ impl JavascriptRuntime {
 
     pub fn uses_audio(&self) -> bool {
         self.uses_audio
+    }
+
+    pub fn playback_speed(&self) -> f64 {
+        self.playback_speed
+    }
+
+    pub fn set_playback_speed(&mut self, speed: f64) -> Result<(), String> {
+        crate::playback::validate_speed(speed)?;
+        self.start();
+        self.context.with(|ctx| {
+            ctx.globals()
+                .set("speed", speed)
+                .map_err(|error| js_error(&ctx, error))
+        })?;
+        self.playback_speed = speed;
+        Ok(())
     }
 
     pub fn reset(&mut self, settings: JavascriptSettings) -> Result<(), String> {
@@ -743,6 +771,11 @@ impl JavascriptRuntime {
         }
         self.start();
         self.run("__bridge.rollback(); ''")?;
+        self.playback_speed = self.context.with(|ctx| {
+            ctx.globals()
+                .get("speed")
+                .map_err(|error| js_error(&ctx, error))
+        })?;
         self.uses_audio = self.previous_audio;
         self.can_rollback = false;
         Ok(())
@@ -767,6 +800,7 @@ fn kind_name(kind: OpKind) -> &'static str {
 }
 
 fn compile_snapshot(snapshot: &Snapshot) -> Result<EvalResult, String> {
+    crate::playback::validate_speed(snapshot.speed)?;
     if snapshot.slots > NUM_JS_VALUES || snapshot.definitions.len() > functions::MAX_FUNCTIONS {
         return Err("JavaScript graph resource limit".into());
     }
@@ -860,6 +894,7 @@ fn compile_snapshot(snapshot: &Snapshot) -> Result<EvalResult, String> {
         }
     };
     let mut result = EvalResult {
+        speed: snapshot.speed,
         parameters: snapshot.parameters.clone(),
         shaders,
         render_mode,

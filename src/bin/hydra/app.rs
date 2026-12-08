@@ -147,7 +147,6 @@ pub struct HydraApp {
     javascript_values: [f32; 128],
     renderer: Option<ShaderRenderer>,
     error: Option<(String, Instant)>,
-    start_time: Instant,
     highlighter: HydraHighlighter,
     tempo: f32,
     font_size: f32,
@@ -304,7 +303,6 @@ impl HydraApp {
             javascript_values: [0.0; 128],
             renderer: cc.gl.clone().map(ShaderRenderer::new),
             error: None,
-            start_time: Instant::now(),
             highlighter: HydraHighlighter::new(),
             tempo: session.tempo,
             font_size: session.font_size,
@@ -573,9 +571,9 @@ impl HydraApp {
 
     fn evaluate_code(&mut self, code: &str) {
         self.pending_confirmation = false;
-        if self.renderer.is_none() {
+        let Some(renderer) = &self.renderer else {
             return;
-        }
+        };
         #[cfg(not(feature = "javascript"))]
         if self.javascript {
             self.error = Some((
@@ -586,6 +584,7 @@ impl HydraApp {
         }
         #[allow(unused_mut)]
         let mut request = hydra_rust::background_eval::EvalRequest::rhai(code);
+        request.speed = renderer.playback_speed();
         #[cfg(feature = "audio")]
         {
             request.audio_settings = self.audio_manager.settings().clone();
@@ -943,7 +942,7 @@ impl HydraApp {
 
         ctx.request_repaint();
         let rect = ctx.available_rect();
-        let time = self.start_time.elapsed().as_secs_f32();
+        let time = renderer.playback_time();
         let ppp = ctx.pixels_per_point();
         let res_w = (rect.width() * ppp) as u32;
         let res_h = (rect.height() * ppp) as u32;
@@ -1083,7 +1082,13 @@ impl HydraApp {
             };
             if let Some(completion) = self.evaluator.poll_frame() {
                 match completion.values {
-                    Ok(values) => self.javascript_values = values,
+                    Ok(values) => {
+                        self.javascript_values = values;
+                        if let Err(error) = renderer.set_playback_speed(completion.speed) {
+                            Self::report_error(&mut self.error, error);
+                            self.javascript_suspended = true;
+                        }
+                    }
                     Err(error) => {
                         self.javascript_suspended = true;
                         log::error!("JavaScript frame error: {error}");

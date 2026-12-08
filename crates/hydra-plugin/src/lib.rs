@@ -837,6 +837,7 @@ impl HydraGlWindow {
 
     fn submit_evaluation(&self, code: &str) {
         let mut request = hydra_rust::background_eval::EvalRequest::rhai(code);
+        request.speed = self.renderer.playback_speed();
         request.audio_settings = self.audio_analyzer.settings().clone();
         self.evaluator.submit(request);
     }
@@ -1093,7 +1094,7 @@ impl baseview::WindowHandler for HydraGlWindow {
         let midi_frame = self.midi_poller.poll();
         let uniforms = RenderUniforms {
             region_values: [0.0; hydra_rust::extended::MAX_REGIONS],
-            time: self.start.elapsed().as_secs_f32(),
+            time: self.renderer.playback_time(),
             resolution: [w as f32, h as f32],
             mouse: [
                 (self.cursor_pos.0 / w as f32).clamp(0.0, 1.0),

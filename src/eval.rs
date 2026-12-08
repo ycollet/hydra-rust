@@ -166,6 +166,7 @@ pub enum BroadcastRequest {
 }
 
 pub struct EvalResult {
+    pub speed: f64,
     pub parameters: Vec<crate::parameters::Parameter>,
     pub shaders: [Option<String>; 4],
     pub render_mode: RenderMode,
@@ -2461,6 +2462,7 @@ fn rewrite_marked<'a>(
 pub fn eval(code: &str) -> Result<EvalResult, String> {
     eval_impl(
         code,
+        1.0,
         #[cfg(feature = "fft")]
         AudioSettings::default(),
         None,
@@ -2474,16 +2476,18 @@ pub fn eval_with_audio_settings(
     code: &str,
     settings: &AudioSettings,
 ) -> Result<EvalResult, String> {
-    eval_impl(code, settings.clone(), None)
+    eval_impl(code, 1.0, settings.clone(), None)
 }
 
 pub(crate) fn eval_cancellable(
     code: &str,
+    speed: f64,
     #[cfg(feature = "fft")] settings: AudioSettings,
     cancellation: crate::background_eval::Cancellation,
 ) -> Result<EvalResult, String> {
     eval_impl(
         code,
+        speed,
         #[cfg(feature = "fft")]
         settings,
         Some(cancellation),
@@ -2492,9 +2496,11 @@ pub(crate) fn eval_cancellable(
 
 fn eval_impl(
     code: &str,
+    speed: f64,
     #[cfg(feature = "fft")] audio_settings: AudioSettings,
     cancellation: Option<crate::background_eval::Cancellation>,
 ) -> Result<EvalResult, String> {
+    crate::playback::validate_speed(speed)?;
     let deadline = std::time::Instant::now() + std::time::Duration::from_millis(200);
     if cancellation
         .as_ref()
@@ -3620,6 +3626,7 @@ fn eval_impl(
     // evaluation - it doesn't reset the live iTime uniform - but that's a
     // reasonable approximation, and it's strictly better than a hard error.
     scope.push("time", GlslExpr("iTime".to_string()));
+    scope.push("speed", speed);
     scope.push_constant("beat", GlslExpr("iBeat".to_string()));
     scope.push_constant("tempo", GlslExpr("iTempo".to_string()));
     scope.push_constant("phase", GlslExpr("iPhase".to_string()));
@@ -3674,6 +3681,11 @@ fn eval_impl(
             error.to_string()
         })?;
 
+    let speed = scope
+        .get_value::<Dynamic>("speed")
+        .and_then(|value| crate::numeric::as_number(&value))
+        .ok_or("speed must be a static number")?;
+    crate::playback::validate_speed(speed)?;
     let mut patch = state.lock().unwrap();
 
     if patch.buffers.iter().all(|b| b.is_none()) && result.is::<Node>() {
@@ -3703,6 +3715,7 @@ fn eval_impl(
     }
 
     Ok(EvalResult {
+        speed,
         parameters: std::mem::take(&mut patch.parameters),
         shaders,
         render_mode: patch.render_mode,

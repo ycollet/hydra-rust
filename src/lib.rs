@@ -37,6 +37,7 @@ mod objlit;
 pub mod osc;
 pub mod parameters;
 mod patcall;
+mod playback;
 mod quotes;
 pub mod renderer;
 pub mod shader;

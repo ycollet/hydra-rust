@@ -49,6 +49,7 @@ chains implicitly write to `o0`; an explicit `.out()` is also valid.
 - [Other core functions](#other-core-functions)
 - [Non compatible Hydra functions](#non-compatible-hydra-functions)
 - [Reactive values](#reactive-values)
+- [Playback speed](#playback-speed)
 - [Math functions](#math-functions)
 - [Patterns](#patterns)
 - [Feature: `webcam`](#feature-webcam)
@@ -1235,7 +1236,7 @@ hydra-rust is the visual engine of [Sova](https://github.com/Bubobubobubobubo/So
 - **Two scripting backends.** Rhai remains the default. The optional [JavaScript backend](#javascript-scripting) supports local libraries, not browser APIs.
 - **Expression variables.** Rhai's `time`, `beat`, `tempo`, and `phase` reference GLSL uniforms. JavaScript reads numeric frame values.
 - **Mouse input.** `mouseX` and `mouseY` are normalized to `[0, 1]`.
-- **No `speed` global.** Animation speed is per-source, controlled through function arguments.
+- **Global playback speed.** Both scripting backends support `speed`; see [Playback speed](#playback-speed).
 - **GLSL 330.** Targets OpenGL 3.3 core profile.
 
 ## Custom GLSL functions (`setFunction`)
@@ -2047,6 +2048,58 @@ The operation evaluates the preceding graph four times per pixel, so complex
 graphs cost more and nested `.tileable()` calls multiply that cost. It makes
 each animation frame spatially tileable, not temporally looping. It is not a
 periodic-noise generator and does not preserve the original image unchanged.
+
+## Playback speed
+
+The global `speed` controls animation time in the standalone application and plugin.
+It starts at `1` and persists when subsequent scripts omit it.
+Speed changes preserve the current animation time instead of jumping to a new position.
+Failed evaluation or graphics compilation preserves the previous speed.
+
+| Assignment | Effect |
+|---|---|
+| `speed = 1` | Normal playback |
+| `speed = 0.5` | Half-speed playback |
+| `speed = 2` | Double-speed playback |
+| `speed = 0` | Pause animation time |
+| `speed = -1` | Run animation time backward |
+
+Use the same assignment syntax in Rhai and JavaScript:
+
+```javascript
+speed = 0.5
+osc(30, 0.1, 0).rotate(0, 0.2).out()
+```
+
+In Rhai, speed requires a static number, not a reactive expression such as `time`.
+Both backends reject nonnumeric, infinite, or graphics-precision-overflowing values.
+For example, `speed = "fast"` fails instead of changing playback.
+JavaScript can also change speed from its `update` callback:
+
+```javascript
+update = () => { speed = mouse.x * 2 }
+```
+
+The scaled clock drives shader time, patterns, native modulation, and JavaScript frame time.
+The standalone application's derived `beat` follows that clock.
+Speed does not change audio capture, MIDI timing, camera frames, or video playback.
+For example, `speed = 0` freezes time-driven motion but does not stop feedback rendering.
+Negative speed reverses time-driven motion, not previously rendered feedback frames.
+Restarting the application resets speed unless the restored script assigns it again.
+
+Library hosts must pass the current speed into evaluation requests and use the renderer's clock:
+
+```rust
+let mut request = hydra_rust::background_eval::EvalRequest::rhai("osc().out()");
+request.speed = renderer.playback_speed();
+evaluator.submit(request);
+uniforms.time = renderer.playback_time();
+```
+
+Successful `compile_result_atomic` applies the evaluated speed.
+Standalone `eval()` calls start with speed `1` because they have no persistent host state.
+Custom JavaScript hosts can synchronize speed through `JavascriptRuntime::set_playback_speed` and `playback_speed`.
+For example, apply the runtime's speed to the renderer after a successful frame callback.
 
 ## Reactive values
 

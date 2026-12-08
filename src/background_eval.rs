@@ -46,6 +46,7 @@ pub struct JavascriptConfig {
 }
 
 pub struct EvalRequest {
+    pub speed: f64,
     pub code: String,
     #[cfg(feature = "fft")]
     pub audio_settings: crate::audio::AudioSettings,
@@ -60,6 +61,7 @@ pub struct EvalRequest {
 impl EvalRequest {
     pub fn rhai(code: impl Into<String>) -> Self {
         Self {
+            speed: 1.0,
             code: code.into(),
             #[cfg(feature = "fft")]
             audio_settings: Default::default(),
@@ -97,6 +99,7 @@ enum Command {
 
 #[cfg(feature = "javascript")]
 pub struct FrameCompletion {
+    pub speed: f64,
     pub values: Result<[f32; crate::shader::NUM_JS_VALUES], String>,
     pub uses_audio: bool,
 }
@@ -302,6 +305,7 @@ fn run(shared: &Shared) {
                                         )?);
                                 }
                                 let runtime = runtime.as_mut().unwrap();
+                                runtime.set_playback_speed(request.speed)?;
                                 #[cfg(feature = "fft")]
                                 runtime.sync_audio_settings(&request.audio_settings)?;
                                 runtime.set_cancellation(Some(cancellation.clone()));
@@ -324,6 +328,7 @@ fn run(shared: &Shared) {
                         } else {
                             crate::eval::eval_cancellable(
                                 &request.code,
+                                request.speed,
                                 #[cfg(feature = "fft")]
                                 request.audio_settings,
                                 cancellation.clone(),
@@ -332,6 +337,7 @@ fn run(shared: &Shared) {
                         #[cfg(not(feature = "javascript"))]
                         crate::eval::eval_cancellable(
                             &request.code,
+                            request.speed,
                             #[cfg(feature = "fft")]
                             request.audio_settings,
                             cancellation.clone(),
@@ -390,6 +396,7 @@ fn run(shared: &Shared) {
                 runtime.set_cancellation(None);
                 let failed = values.is_err();
                 let completion = FrameCompletion {
+                    speed: runtime.playback_speed(),
                     values,
                     uses_audio: runtime.uses_audio(),
                 };
@@ -431,6 +438,36 @@ mod tests {
     }
 
     #[test]
+    fn playback_speed_accepts_host_state_and_rejects_non_numeric_values() {
+        let worker = BackgroundEvaluator::new();
+        let first = worker.submit(EvalRequest::rhai("speed=0.5;osc().out()"));
+        let graph = evaluated(&worker, first);
+        assert_eq!(graph.speed, 0.5);
+        worker.resolve(first, true);
+        let mut next = EvalRequest::rhai("speed *= 0.5;noise().out()");
+        next.speed = graph.speed;
+        let second = worker.submit(next);
+        let graph = evaluated(&worker, second);
+        assert_eq!(graph.speed, 0.25);
+        worker.resolve(second, true);
+        let mut next = EvalRequest::rhai("shape().out()");
+        next.speed = graph.speed;
+        let third = worker.submit(next);
+        assert_eq!(evaluated(&worker, third).speed, 0.25);
+        worker.resolve(third, true);
+        for code in ["speed='invalid'", "speed=true", "speed=time", "speed=1e300"] {
+            assert!(crate::eval(code).is_err(), "{code}");
+        }
+        for code in [
+            "speed=0;osc().out()",
+            "speed=-2;osc().out()",
+            "let speed=0.5;osc().out()",
+        ] {
+            assert!(crate::eval(code).is_ok(), "{code}");
+        }
+    }
+
+    #[test]
     fn latest_request_replaces_pending_work_and_unaccepted_results() {
         let worker = BackgroundEvaluator::new();
         let first = worker.submit(EvalRequest::rhai("solid(0.1).out()"));
@@ -468,6 +505,7 @@ mod tests {
         let token = Cancellation::new(generation, 1);
         let error = crate::eval::eval_cancellable(
             "osc().out()",
+            1.0,
             #[cfg(feature = "fft")]
             Default::default(),
             token,
@@ -492,6 +530,7 @@ mod tests {
         token.progress = Some(progress);
         let result = crate::eval::eval_cancellable(
             "while true {}",
+            1.0,
             #[cfg(feature = "fft")]
             Default::default(),
             token,
@@ -512,6 +551,21 @@ mod tests {
             },
         });
         request
+    }
+
+    #[cfg(feature = "javascript")]
+    #[test]
+    fn javascript_frame_speed_changes_reach_the_host() {
+        let worker = BackgroundEvaluator::new();
+        let mut request = js("osc(()=>time).out();update=()=>{speed=0}");
+        request.speed = 0.5;
+        let id = worker.submit(request);
+        assert_eq!(evaluated(&worker, id).speed, 0.5);
+        worker.resolve(id, true);
+        worker.frame(crate::javascript::JavascriptFrame::default());
+        let completion = wait(|| worker.poll_frame());
+        assert!(completion.values.is_ok());
+        assert_eq!(completion.speed, 0.0);
     }
 
     #[cfg(feature = "javascript")]
