@@ -46,6 +46,7 @@ pub struct JavascriptConfig {
 }
 
 pub struct EvalRequest {
+    pub preview: bool,
     pub speed: f64,
     pub code: String,
     #[cfg(feature = "fft")]
@@ -61,6 +62,7 @@ pub struct EvalRequest {
 impl EvalRequest {
     pub fn rhai(code: impl Into<String>) -> Self {
         Self {
+            preview: false,
             speed: 1.0,
             code: code.into(),
             #[cfg(feature = "fft")]
@@ -297,7 +299,12 @@ fn run(shared: &Shared) {
                         #[cfg(feature = "javascript")]
                         if let Some(config) = request.javascript {
                             (|| {
-                                if runtime.is_none() {
+                                if request.preview {
+                                    runtime =
+                                        Some(crate::javascript::JavascriptRuntime::for_preview(
+                                            config.library_root,
+                                        )?);
+                                } else if runtime.is_none() {
                                     runtime =
                                         Some(crate::javascript::JavascriptRuntime::with_settings(
                                             config.library_root,
@@ -551,6 +558,37 @@ mod tests {
             },
         });
         request
+    }
+
+    #[cfg(feature = "javascript")]
+    #[test]
+    fn preview_javascript_is_fresh_and_cannot_load_library_files() {
+        let worker = BackgroundEvaluator::new();
+        let mut request = js("globalThis.previewOnly=1;solid(1,0,0,1).out()");
+        request.preview = true;
+        let id = worker.submit(request);
+        evaluated(&worker, id);
+        worker.resolve(id, true);
+        let mut request = js(
+            "if(typeof previewOnly!=='undefined') throw new Error('shared state');noise().out()",
+        );
+        request.preview = true;
+        let id = worker.submit(request);
+        evaluated(&worker, id);
+        worker.resolve(id, false);
+        for code in [
+            "loadScript('./Cargo.toml')",
+            "await import('./Cargo.toml')",
+            "fetch('https://example.com')",
+        ] {
+            let mut request = js(code);
+            request.preview = true;
+            worker.submit(request);
+            match wait(|| worker.poll()) {
+                Completion::Evaluated { result, .. } => assert!(result.is_err(), "{code}"),
+                _ => panic!("unexpected completion"),
+            }
+        }
     }
 
     #[cfg(feature = "javascript")]

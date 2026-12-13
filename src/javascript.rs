@@ -270,6 +270,18 @@ impl JavascriptRuntime {
         library_root: PathBuf,
         settings: JavascriptSettings,
     ) -> Result<Self, String> {
+        Self::with_library_policy(library_root, settings, true)
+    }
+
+    pub(crate) fn for_preview(library_root: PathBuf) -> Result<Self, String> {
+        Self::with_library_policy(library_root, JavascriptSettings::default(), false)
+    }
+
+    fn with_library_policy(
+        library_root: PathBuf,
+        settings: JavascriptSettings,
+        allow_libraries: bool,
+    ) -> Result<Self, String> {
         settings.validate()?;
         let root = library_root
             .canonicalize()
@@ -280,7 +292,8 @@ impl JavascriptRuntime {
         let runtime = Runtime::new().map_err(|e| e.to_string())?;
         runtime.set_memory_limit(settings.memory_mib * 1024 * 1024);
         runtime.set_max_stack_size(settings.stack_kib * 1024);
-        let libraries = Libraries::new(root.clone(), settings.clone());
+        let mut libraries = Libraries::new(root.clone(), settings.clone());
+        libraries.allowed = allow_libraries;
         runtime.set_loader(libraries.clone(), libraries.clone());
         let rejections: Rejections = Rc::new(RefCell::new(HashMap::new()));
         let tracked = rejections.clone();

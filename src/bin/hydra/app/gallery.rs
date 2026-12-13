@@ -3,6 +3,8 @@ use std::sync::mpsc::{self, Receiver, TryRecvError};
 
 use super::egui;
 
+mod preview;
+
 const MAX_SCRIPT_BYTES: u64 = 4 * 1024 * 1024;
 const MAX_METADATA_BYTES: u64 = 64 * 1024;
 
@@ -20,6 +22,8 @@ pub(super) struct LoadedScript {
 }
 
 pub(super) struct Gallery {
+    preview: preview::Preview,
+    preview_selection: Option<(usize, bool)>,
     pub open: bool,
     directory: PathBuf,
     entries: Vec<Entry>,
@@ -41,6 +45,8 @@ impl Default for Gallery {
             std::env::consts::OS,
         ));
         Self {
+            preview: Default::default(),
+            preview_selection: None,
             open: false,
             directory,
             entries: Vec::new(),
@@ -250,11 +256,19 @@ impl Gallery {
         }
     }
 
-    pub fn show(&mut self, ctx: &egui::Context, javascript: bool) -> Option<LoadedScript> {
+    pub fn show(
+        &mut self,
+        ctx: &egui::Context,
+        javascript: bool,
+        gl: Option<&std::sync::Arc<glow::Context>>,
+    ) -> Option<LoadedScript> {
         self.poll();
         if !self.open {
+            self.preview.clear();
+            self.preview_selection = None;
             return None;
         }
+        self.preview.update(ctx, gl);
         if !self.initialized {
             self.refresh(ctx);
         }
@@ -284,7 +298,7 @@ impl Gallery {
                         self.filter();
                     }
                 });
-                ui.small("Load a script into the editor, then evaluate it explicitly. Loading does not run code.");
+                ui.small("Selection generates an isolated preview. Load and evaluate explicitly to run the script in the live scene.");
                 if let Some(error) = &self.error {
                     ui.colored_label(egui::Color32::RED, error);
                 }
@@ -304,6 +318,8 @@ impl Gallery {
                                 if ui.selectable_label(self.selected == Some(index), &self.entries[index].name).clicked() {
                                     self.selected = Some(index);
                                     self.metadata = metadata(&self.entries[index].path);
+                                    self.preview.clear();
+                                    self.preview_selection = None;
                                 }
                             }
                         });
@@ -325,6 +341,8 @@ impl Gallery {
                                     }
                                 }
                             }
+                            ui.separator();
+                            self.preview.show(ui);
                             ui.separator();
                             if let Ok(Some(fields)) = &self.metadata
                                 && let Some(value) = fields.get("sketch_id")
@@ -360,6 +378,20 @@ impl Gallery {
                 });
             });
         self.open = open && loaded.is_none();
+        let selection = self
+            .selected
+            .filter(|_| self.open)
+            .map(|index| (index, javascript));
+        if self.preview_selection != selection {
+            self.preview_selection = selection;
+            if let Some((index, javascript)) = selection {
+                let entry = &self.entries[index];
+                self.preview.select(&entry.path, &entry.code, javascript);
+                ctx.request_repaint();
+            } else {
+                self.preview.clear();
+            }
+        }
         loaded
     }
 }
@@ -551,7 +583,7 @@ mod tests {
         let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
         while gallery.receiver.is_some() {
             let _ = ctx.run(Default::default(), |ctx| {
-                assert!(gallery.show(ctx, false).is_none());
+                assert!(gallery.show(ctx, false, None).is_none());
             });
             assert!(std::time::Instant::now() < deadline);
             std::thread::sleep(std::time::Duration::from_millis(1));
@@ -562,7 +594,7 @@ mod tests {
         gallery.selected = Some(0);
         gallery.metadata = metadata(&gallery.entries[0].path);
         let _ = ctx.run(Default::default(), |ctx| {
-            assert!(gallery.show(ctx, false).is_none());
+            assert!(gallery.show(ctx, false, None).is_none());
         });
     }
 }

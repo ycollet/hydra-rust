@@ -11,6 +11,7 @@ use crate::javascript_settings::JavascriptSettings;
 
 #[derive(Clone)]
 pub(super) struct Libraries {
+    pub allowed: bool,
     pub root: PathBuf,
     settings: JavascriptSettings,
     total: Rc<Cell<usize>>,
@@ -20,6 +21,7 @@ pub(super) struct Libraries {
 impl Libraries {
     pub fn new(root: PathBuf, settings: JavascriptSettings) -> Self {
         Self {
+            allowed: true,
             root,
             settings,
             total: Rc::new(Cell::new(0)),
@@ -28,6 +30,9 @@ impl Libraries {
     }
 
     pub fn resolve_path(&self, base: &Path, name: &str) -> Result<PathBuf, String> {
+        if !self.allowed {
+            return Err("Library loading is disabled for gallery previews".into());
+        }
         if name.contains("://") || name.starts_with("data:") || name.starts_with("node:") {
             return Err("Remote libraries and built-in package imports are unsupported".into());
         }

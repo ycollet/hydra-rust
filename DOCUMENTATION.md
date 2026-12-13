@@ -469,9 +469,11 @@ Press **Esc** or **F1**, or close the help window, to dismiss it.
 - Press **Tab** to open the sidebar, then click **Script gallery...**.
 - Search filenames or code and select a script.
 - Read its matching JSON metadata, including the sketch identifier, date, and parent when available.
+- View the automatically generated static preview.
 - Click **Load into editor**, then evaluate explicitly when ready.
 
 Loading replaces the editor text but does not run the script or overwrite its gallery file.
+Selecting a script evaluates it separately to generate a preview without changing your live scene.
 Save your current script before loading another one.
 For example, select `example.hydra` to display information from `example.json`.
 Scripts without metadata remain loadable.
@@ -508,6 +510,22 @@ The fetch command saves script files and matching JSON metadata.
 The browser reads metadata only when you select a script.
 It indexes code in the background when opening or refreshing the gallery.
 It lists scripts in the selected folder, without scanning subfolders.
+
+### Static gallery previews
+
+Selecting a script automatically generates a `256x256` still image.
+For example, select a script containing `osc().out()` to see its oscillator pattern before loading it.
+Preview evaluation runs in a separate worker with the usual script execution limits.
+The image uses eight frames of the selected graph at a fixed one-second playback position.
+The preview centers the mouse and uses zero audio, MIDI, and region values.
+For example, a script driven entirely by microphone input may show black.
+Preview rendering uses separate graphics buffers and never advances the live scene's feedback.
+The preview ignores device, network, screenshot, and output requests.
+It never starts capture, loads media, or sends control messages.
+JavaScript previews disable library loading and start with a fresh interpreter.
+Scripts requiring external sources or unsupported features show a preview error instead.
+Loading and evaluating the script explicitly remains necessary for full playback.
+The preview is approximate, particularly for feedback-heavy sketches and scripts with custom resolutions.
 
 ### Gallery licensing
 

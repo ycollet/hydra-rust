@@ -2012,7 +2012,7 @@ impl eframe::App for HydraApp {
 
         self.show_editor(ctx);
         self.help.show(ctx, self.javascript);
-        if let Some(script) = self.gallery.show(ctx, self.javascript) {
+        if let Some(script) = self.gallery.show(ctx, self.javascript, _frame.gl()) {
             self.code = script.code;
             self.javascript = script.javascript;
             self.javascript_module = script.module;

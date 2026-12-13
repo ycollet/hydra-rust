@@ -1555,3 +1555,5 @@ fn compile_program(
         Ok(program)
     }
 }
+mod preview;
+pub use preview::render_static_preview;

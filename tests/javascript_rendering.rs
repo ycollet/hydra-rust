@@ -201,6 +201,41 @@ fn live_parameters_and_previews_preserve_programs_feedback_and_graphics_state() 
         gl.enable(glow::SCISSOR_TEST);
         gl.scissor(0, 0, 8, 8);
         let ping = renderer.ping().load(Ordering::Relaxed);
+        let still = hydra_rust::eval("solid(1,0,0,1).out()").unwrap();
+        let image =
+            hydra_rust::renderer::render_static_preview(gl.clone(), &still, [0.0; 128]).unwrap();
+        assert_eq!(image.len(), 256 * 256 * 4);
+        assert!(
+            image
+                .as_chunks::<4>()
+                .0
+                .iter()
+                .all(|pixel| *pixel == [255, 0, 0, 255])
+        );
+        let mut invalid_preview = hydra_rust::eval("osc().out()").unwrap();
+        invalid_preview.shaders[0] =
+            Some("void mainImage(out vec4 c,in vec2 st){c=invalid;}".into());
+        assert!(
+            hydra_rust::renderer::render_static_preview(gl.clone(), &invalid_preview, [0.0; 128])
+                .is_err()
+        );
+        let ramp_preview = hydra_rust::eval(
+            "setFunction({name:'stillRamp',type:'src',inputs:[],glsl:'return vec4(st.y,0.0,0.0,1.0);'});stillRamp().out()",
+        ).unwrap();
+        let ramp =
+            hydra_rust::renderer::render_static_preview(gl.clone(), &ramp_preview, [0.0; 128])
+                .unwrap();
+        assert!(ramp[0] < 5);
+        assert!(ramp[255 * 256 * 4] > 250);
+        assert_eq!(pixel()[0], 26);
+        assert_eq!(
+            gl.get_parameter_i32(glow::DRAW_FRAMEBUFFER_BINDING),
+            target.0.get() as i32
+        );
+        assert_eq!(
+            gl.get_parameter_i32(glow::READ_FRAMEBUFFER_BINDING),
+            target.0.get() as i32
+        );
         for (output, expected) in [
             (0, [26, 0, 0]),
             (1, [0, 255, 0]),
