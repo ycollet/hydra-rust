@@ -2184,6 +2184,14 @@ cargo run --features audio --bin hydra
 The microphone only opens once a script actually uses one of these (a setter, or reading
 `a.fft[i]`) — never just because the feature is compiled in.
 
+The standalone sidebar provides an **Audio gain** slider from `0x` to `10x`, initially `1x`.
+For example, set `5x` to amplify a quiet microphone before frequency and rhythm analysis.
+Click **Reset gain** to return to `1x`.
+Changing gain does not start capture or change script cutoff, scale, or smoothing settings.
+Existing smoothing can make gain changes gradual.
+The control applies to microphone and JACK input, and resets to `1x` when the application restarts.
+It does not change system recording volume or provide audio playback.
+
 | Function | Description | Example |
 |---|---|---|
 | `a.fft[i]` | A frequency bin's magnitude (roughly `0`-`1`, shaped by the setters below); usable as any numeric argument | `osc(60, 0.1, a.fft[0]).out()` |

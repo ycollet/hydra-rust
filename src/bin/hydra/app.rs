@@ -1345,6 +1345,25 @@ impl HydraApp {
                     ui.label("Tempo (BPM)");
                     ui.add(egui::Slider::new(&mut self.tempo, 20.0..=300.0));
 
+                    #[cfg(feature = "audio")]
+                    {
+                        ui.add_space(4.0);
+                        ui.label("Audio gain");
+                        let mut gain = self.audio_manager.input_gain();
+                        let changed = ui
+                            .add(egui::Slider::new(&mut gain, 0.0..=10.0).suffix("x"))
+                            .on_hover_text("Amplify audio input before analysis for a.fft and audio rhythm detection.")
+                            .changed();
+                        let reset = ui.button("Reset gain").clicked();
+                        if (changed || reset)
+                            && let Err(error) = self.audio_manager.set_input_gain(
+                                if reset { 1.0 } else { gain },
+                            )
+                        {
+                            Self::report_error(&mut self.error, error);
+                        }
+                    }
+
                     ui.add_space(4.0);
                     ui.label("Font size");
                     ui.add(egui::Slider::new(&mut self.font_size, 10.0..=40.0));

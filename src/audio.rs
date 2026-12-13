@@ -211,6 +211,7 @@ mod analysis {
         settings: AudioSettings,
         rhythm: RhythmDetector,
         pending_samples: Vec<f32>,
+        input_gain: f32,
     }
 
     impl Default for AudioAnalyzer {
@@ -238,6 +239,7 @@ mod analysis {
                 settings: AudioSettings::default(),
                 rhythm: RhythmDetector::new(44_100),
                 pending_samples: Vec::with_capacity(CAPACITY),
+                input_gain: 1.0,
             }
         }
 
@@ -248,6 +250,21 @@ mod analysis {
 
         pub fn settings(&self) -> &AudioSettings {
             &self.settings
+        }
+
+        pub fn input_gain(&self) -> f32 {
+            self.input_gain
+        }
+
+        pub fn set_input_gain(&mut self, gain: f32) -> Result<(), String> {
+            if !gain.is_finite() || !(0.0..=10.0).contains(&gain) {
+                return Err("Audio gain must be between 0 and 10".into());
+            }
+            if self.input_gain != gain {
+                self.input_gain = gain;
+                self.last_window = Weak::new();
+            }
+            Ok(())
         }
 
         pub fn set_cutoff(&mut self, c: f32) {
@@ -307,6 +324,11 @@ mod analysis {
                     window.revision = window.revision.wrapping_add(1);
                 }
             }
+            if self.input_gain != 1.0 {
+                for sample in &mut self.pending_samples {
+                    *sample *= self.input_gain;
+                }
+            }
             self.rhythm.process(
                 &self.pending_samples,
                 self.fft.as_ref(),
@@ -326,7 +348,7 @@ mod analysis {
                         } else {
                             window.samples[i - offset]
                         };
-                        *slot = Complex::new(sample * self.window[i], 0.0);
+                        *slot = Complex::new(sample * self.input_gain * self.window[i], 0.0);
                     }
                     self.last_window = Arc::downgrade(&buffer.window);
                     self.last_revision = window.revision;
@@ -513,6 +535,55 @@ mod analysis {
             analyzer.poll(&buffer);
             assert_eq!(analyzer.features(), AudioFeatures::default());
             assert_eq!(buffer.pending.samples.capacity(), CAPACITY);
+        }
+
+        #[test]
+        fn input_gain_updates_cached_spectrum_without_modifying_shared_samples() {
+            let buffer = AudioBuffer::new();
+            let samples: Vec<_> = (0..FFT_SIZE)
+                .map(|i| (i as f32 * 0.17).sin() * 0.01)
+                .collect();
+            buffer.push(&samples, 1);
+            let mut analyzer = AudioAnalyzer::new();
+            analyzer.set_smooth(0.0);
+            let baseline = analyzer.poll(&buffer);
+            assert!(baseline[1] > 0.0);
+            let settings = analyzer.settings().clone();
+            analyzer.set_input_gain(5.0).unwrap();
+            let amplified = analyzer.poll(&buffer);
+            for i in 0..NUM_FFT_BINS {
+                assert!((amplified[i] - baseline[i] * 5.0).abs() < 1e-6);
+            }
+            assert_eq!(analyzer.settings().bins, settings.bins);
+            assert_eq!(analyzer.settings().defaults, settings.defaults);
+            assert_eq!(analyzer.settings().settings, settings.settings);
+            let mut independent = AudioAnalyzer::new();
+            independent.set_smooth(0.0);
+            assert_eq!(independent.poll(&buffer), baseline);
+            analyzer.set_input_gain(0.0).unwrap();
+            assert_eq!(analyzer.poll(&buffer), [0.0; NUM_FFT_BINS]);
+            analyzer.set_input_gain(1.0).unwrap();
+            assert_eq!(analyzer.poll(&buffer), baseline);
+            for gain in [-1.0, 10.1, f32::NAN, f32::INFINITY] {
+                assert!(analyzer.set_input_gain(gain).is_err());
+                assert_eq!(analyzer.input_gain(), 1.0);
+            }
+        }
+
+        #[test]
+        fn input_gain_matches_amplified_audio_for_spectrum_and_rhythm() {
+            let original = AudioBuffer::new();
+            let amplified = AudioBuffer::new();
+            let mut gained = AudioAnalyzer::new();
+            gained.set_input_gain(10.0).unwrap();
+            let mut reference = AudioAnalyzer::new();
+            for chunk in click_track(44_100, 3.25).chunks(512) {
+                let quiet: Vec<_> = chunk.iter().map(|sample| sample * 0.1).collect();
+                original.push(&quiet, 1);
+                amplified.push(chunk, 1);
+                assert_eq!(gained.poll(&original), reference.poll(&amplified));
+                assert_eq!(gained.features(), reference.features());
+            }
         }
 
         #[test]
@@ -781,6 +852,14 @@ mod capture {
 
         pub fn settings(&self) -> &super::AudioSettings {
             self.analyzer.settings()
+        }
+
+        pub fn input_gain(&self) -> f32 {
+            self.analyzer.input_gain()
+        }
+
+        pub fn set_input_gain(&mut self, gain: f32) -> Result<(), String> {
+            self.analyzer.set_input_gain(gain)
         }
 
         pub fn set_cutoff(&mut self, c: f32) {
