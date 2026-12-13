@@ -173,6 +173,12 @@ fn load_script(path: &Path, javascript: bool) -> Result<LoadedScript, String> {
 }
 
 impl Gallery {
+    pub fn handle_shortcuts(&mut self, ctx: &egui::Context) {
+        if ctx.input_mut(|input| input.consume_key(egui::Modifiers::NONE, egui::Key::F2)) {
+            self.open = !self.open;
+        }
+    }
+
     fn refresh(&mut self, ctx: &egui::Context) {
         let (sender, receiver) = mpsc::channel();
         let directory = self.directory.clone();
@@ -399,6 +405,35 @@ impl Gallery {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn f2_opens_and_closes_the_gallery() {
+        let ctx = egui::Context::default();
+        let mut gallery = Gallery::default();
+        for expected_open in [true, false] {
+            let _ = ctx.run(
+                egui::RawInput {
+                    events: vec![egui::Event::Key {
+                        key: egui::Key::F2,
+                        physical_key: None,
+                        pressed: true,
+                        repeat: false,
+                        modifiers: egui::Modifiers::NONE,
+                    }],
+                    ..Default::default()
+                },
+                |ctx| {
+                    gallery.handle_shortcuts(ctx);
+                    assert_eq!(gallery.open, expected_open);
+                    assert!(!ctx.input(|input| input.key_pressed(egui::Key::F2)));
+                },
+            );
+            let _ = ctx.run(Default::default(), |ctx| {
+                gallery.handle_shortcuts(ctx);
+                assert_eq!(gallery.open, expected_open);
+            });
+        }
+    }
 
     #[test]
     fn installed_gallery_candidates_cover_platform_layouts() {

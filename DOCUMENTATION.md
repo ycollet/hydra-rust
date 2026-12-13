@@ -466,13 +466,14 @@ Press **Esc** or **F1**, or close the help window, to dismiss it.
 
 ## Script gallery
 
-- Press **Tab** to open the sidebar, then click **Script gallery...**.
+- Press **F2**, or open the sidebar with **Tab** and click **Script gallery... (F2)**.
 - Search filenames or code and select a script.
 - Read its matching JSON metadata, including the sketch identifier, date, and parent when available.
 - View the automatically generated static preview.
 - Click **Load into editor**, then evaluate explicitly when ready.
 
 Loading replaces the editor text but does not run the script or overwrite its gallery file.
+Press **F2** again to close the gallery.
 Selecting a script evaluates it separately to generate a preview without changing your live scene.
 Save your current script before loading another one.
 For example, select `example.hydra` to display information from `example.json`.
@@ -559,6 +560,7 @@ The `Enter`-based shortcuts mirror [upstream Hydra](https://github.com/hydra-syn
 | Shortcut | Action |
 |----------|--------|
 | `F1` | Open or close the offline language reference |
+| `F2` | Open or close the script gallery |
 | `Esc` | Close the offline language reference when open |
 | `Ctrl/Cmd + Enter` | Evaluate only the line the cursor is on |
 | `Alt + Enter` | Evaluate the current "block": the contiguous run of non-blank lines around the cursor, stopping at the first blank line (or file boundary) above/below |

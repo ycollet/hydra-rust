@@ -1250,7 +1250,7 @@ impl HydraApp {
                     if ui.button("Help (F1)").clicked() {
                         self.help.open = true;
                     }
-                    if ui.button("Script gallery...").clicked() {
+                    if ui.button("Script gallery... (F2)").clicked() {
                         self.gallery.open = true;
                     }
                     ui.add_space(8.0);
@@ -1845,6 +1845,7 @@ impl eframe::App for HydraApp {
         self.poll_evaluation();
         self.paint_background(ctx);
         self.help.handle_shortcuts(ctx);
+        self.gallery.handle_shortcuts(ctx);
 
         // Keep the active slot's persisted content in sync with the
         // editor's live code every frame - otherwise recalling a
