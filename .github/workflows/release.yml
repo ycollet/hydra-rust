@@ -63,20 +63,22 @@ jobs:
           apt-get update
           apt-get install -y --no-install-recommends \
             ca-certificates curl git build-essential pkg-config dpkg-dev \
-            libwayland-dev libxkbcommon-dev libxkbcommon-x11-dev libegl1-mesa-dev
+            libwayland-dev libxkbcommon-dev libxkbcommon-x11-dev libegl1-mesa-dev \
+            libclang-dev libpipewire-0.3-dev
       - name: Install Fedora build dependencies
         if: matrix.format == 'rpm'
         run: |
           dnf install -y \
             ca-certificates curl git gcc gcc-c++ make pkgconf-pkg-config rpm-build \
-            wayland-devel libxkbcommon-devel libxkbcommon-x11-devel mesa-libEGL-devel
+            wayland-devel libxkbcommon-devel libxkbcommon-x11-devel mesa-libEGL-devel \
+            clang pipewire-devel
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
           key: release-${{ matrix.format }}
       - name: Build desktop app
-        run: cargo build --locked --release --package hydra-rust --bin hydra
+        run: cargo build --locked --release --package hydra-rust --bin hydra --features screen
       - name: Build installer
         run: bash scripts/package-linux.sh "${{ matrix.format }}"
       - name: Check Debian installation
@@ -119,7 +121,7 @@ jobs:
     env:
       VERSION: ${{ needs.metadata.outputs.version }}
       NUMERIC_VERSION: ${{ needs.metadata.outputs.numeric-version }}
-      MACOSX_DEPLOYMENT_TARGET: "12.0"
+      MACOSX_DEPLOYMENT_TARGET: "12.3"
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -129,7 +131,7 @@ jobs:
         with:
           key: release-${{ matrix.target }}
       - name: Build desktop app
-        run: cargo build --locked --release --package hydra-rust --bin hydra --target "${{ matrix.target }}"
+        run: cargo build --locked --release --package hydra-rust --bin hydra --features screen --target "${{ matrix.target }}"
       - name: Build disk image
         run: |
           bash scripts/package-macos.sh "${{ matrix.target }}"
@@ -159,7 +161,7 @@ jobs:
         with:
           key: release-windows-x86_64
       - name: Build desktop app
-        run: cargo build --locked --release --package hydra-rust --bin hydra --target x86_64-pc-windows-msvc
+        run: cargo build --locked --release --package hydra-rust --bin hydra --features screen --target x86_64-pc-windows-msvc
       - name: Install NSIS
         shell: pwsh
         run: |

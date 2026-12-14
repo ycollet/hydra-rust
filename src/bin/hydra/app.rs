@@ -26,8 +26,15 @@ use hydra_rust::midi::MidiManager;
 use hydra_rust::osc::OscManager;
 use hydra_rust::parameters::{Parameter, ParameterValues};
 use hydra_rust::renderer::{self, RenderUniforms, ShaderRenderer};
+#[cfg(feature = "screen")]
+use hydra_rust::screen::{ScreenManager, ScreenStatus};
 #[cfg(all(
-    any(feature = "image_url", feature = "video", feature = "stream"),
+    any(
+        feature = "image_url",
+        feature = "video",
+        feature = "stream",
+        feature = "screen"
+    ),
     not(feature = "webcam")
 ))]
 use hydra_rust::source::NUM_SOURCES;
@@ -44,6 +51,7 @@ mod editor;
 mod gallery;
 mod help;
 #[cfg(any(
+    feature = "screen",
     feature = "webcam",
     feature = "image_url",
     feature = "video",
@@ -190,6 +198,8 @@ pub struct HydraApp {
     render_resolution_override: Option<(u32, u32)>,
     #[cfg(feature = "webcam")]
     source_manager: SourceManager,
+    #[cfg(feature = "screen")]
+    screen_manager: ScreenManager,
     #[cfg(feature = "audio")]
     audio_manager: AudioManager,
     /// Toggled by a script's `a.show()`/`a.hide()` - see `show_audio_overlay`.
@@ -330,6 +340,8 @@ impl HydraApp {
             render_resolution_override: None,
             #[cfg(feature = "webcam")]
             source_manager: SourceManager::new(),
+            #[cfg(feature = "screen")]
+            screen_manager: ScreenManager::new(),
             #[cfg(feature = "audio")]
             audio_manager,
             #[cfg(feature = "audio")]
@@ -740,6 +752,7 @@ impl HydraApp {
                     None => {}
                 }
                 #[cfg(any(
+                    feature = "screen",
                     feature = "webcam",
                     feature = "image_url",
                     feature = "video",
@@ -756,6 +769,8 @@ impl HydraApp {
                         &mut self.video_manager,
                         #[cfg(feature = "stream")]
                         &mut self.stream_manager,
+                        #[cfg(feature = "screen")]
+                        &mut self.screen_manager,
                     );
                 }
                 #[cfg(feature = "audio")]
@@ -993,6 +1008,17 @@ impl HydraApp {
         for slot in 0..NUM_SOURCES {
             if let Some(frame) = self.stream_manager.poll(slot) {
                 renderer.upload_source(slot, &frame);
+            }
+        }
+        #[cfg(feature = "screen")]
+        {
+            for slot in 0..NUM_SOURCES {
+                if let Some(frame) = self.screen_manager.poll(slot) {
+                    renderer.upload_source(slot, &frame);
+                }
+            }
+            if let Some(error) = self.screen_manager.take_error() {
+                Self::report_error(&mut self.error, error);
             }
         }
 
@@ -1414,6 +1440,26 @@ impl HydraApp {
                     ui.add_space(12.0);
                     ui.separator();
                     ui.add_space(4.0);
+                    #[cfg(feature = "screen")]
+                    {
+                        ui.label("Screen capture");
+                        for slot in 0..NUM_SOURCES {
+                            let status = self.screen_manager.status(slot);
+                            if status == ScreenStatus::Idle { continue; }
+                            ui.horizontal_wrapped(|ui| {
+                                match status {
+                                    ScreenStatus::Starting => { ui.small(format!("s{slot}: requesting screen access...")); }
+                                    ScreenStatus::Active { width, height } => { ui.small(format!("s{slot}: screen {width}x{height}")); }
+                                    ScreenStatus::Error(error) => { ui.colored_label(Color32::YELLOW, error); }
+                                    ScreenStatus::Idle => {}
+                                }
+                                if ui.small_button(format!("Stop s{slot}")).clicked() {
+                                    self.screen_manager.stop(slot);
+                                }
+                            });
+                        }
+                        ui.add_space(8.0);
+                    }
                     ui.label(format!("Bank {} / {NUM_BANKS}", self.current_bank + 1));
                     ui.horizontal_wrapped(|ui| {
                         let slots = self.banks[self.current_bank].slots.clone();
@@ -2025,6 +2071,8 @@ impl eframe::App for HydraApp {
         self.source_manager.stop_all();
         #[cfg(feature = "video")]
         self.video_manager.stop_all();
+        #[cfg(feature = "screen")]
+        self.screen_manager.stop_all();
         #[cfg(feature = "stream")]
         self.stream_manager.stop_all();
         #[cfg(feature = "stream")]

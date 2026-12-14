@@ -643,6 +643,7 @@ fn osc_controls_bind_deduplicated_native_slots() {
 #[test]
 fn sources_only_queue_explicit_feature_gated_requests() {
     for (code, enabled) in [
+        ("s2.initScreen(0);src(s2).out()", cfg!(feature = "screen")),
         ("s2.initCam(1);src(s2).out()", cfg!(feature = "webcam")),
         (
             "s2.initImage('local.png');src(s2).out()",
@@ -669,6 +670,7 @@ fn sources_only_queue_explicit_feature_gated_requests() {
                 hydra_rust::eval("src(s2).out()").unwrap().shaders
             );
             #[cfg(any(
+                feature = "screen",
                 feature = "webcam",
                 feature = "image_url",
                 feature = "video",
@@ -681,6 +683,32 @@ fn sources_only_queue_explicit_feature_gated_requests() {
         } else {
             assert!(js.eval(code).err().unwrap().contains("requires"));
         }
+    }
+    #[cfg(feature = "screen")]
+    {
+        let mut js = runtime();
+        let result = js.eval("s3.initScreen(); src(s3).out()").unwrap();
+        assert!(matches!(
+            result.source_requests.as_slice(),
+            [hydra_rust::SourceRequest::InitScreen {
+                slot: 3,
+                screen_index: 0
+            }]
+        ));
+        for code in [
+            "s0.initScreen(-1)",
+            "s0.initScreen(0.5)",
+            "s0.initScreen('0')",
+            "s0.initScreen(4294967296)",
+        ] {
+            assert!(js.eval(code).is_err());
+        }
+        js.eval("update=()=>s0.initScreen()").unwrap();
+        assert!(
+            js.frame(JavascriptFrame::default())
+                .unwrap_err()
+                .contains("during frame")
+        );
     }
     #[cfg(feature = "webcam")]
     {
@@ -1486,14 +1514,11 @@ fn frame_inputs_audio_errors_and_explicit_unsupported_methods() {
         js.eval("new Node([{name:'osc',args:[{type:'injection',value:'evil'}],other:null}]).out()")
             .is_err()
     );
-    for code in [
-        "s0.initScreen()",
-        "midi.value()",
-        "fetch('https://example.com')",
-    ] {
+    for code in ["midi.value()", "fetch('https://example.com')"] {
         assert!(js.eval(code).err().unwrap().contains("unsupported"));
     }
     for (code, enabled) in [
+        ("s0.initScreen()", cfg!(feature = "screen")),
         ("s0.initCam()", cfg!(feature = "webcam")),
         ("a.setBins(4)", cfg!(feature = "fft")),
         ("midi.start()", cfg!(feature = "midi")),

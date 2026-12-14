@@ -6,8 +6,11 @@ pub(super) fn apply_request(
     #[cfg(feature = "image_url")] images: &mut hydra_rust::imageload::ImageManager,
     #[cfg(feature = "video")] videos: &mut hydra_rust::video::VideoManager,
     #[cfg(feature = "stream")] streams: &mut hydra_rust::stream::StreamManager,
+    #[cfg(feature = "screen")] screens: &mut hydra_rust::screen::ScreenManager,
 ) {
     let slot = match request {
+        #[cfg(feature = "screen")]
+        SourceRequest::InitScreen { slot, .. } => *slot,
         #[cfg(feature = "webcam")]
         SourceRequest::InitCam { slot, .. } => *slot,
         #[cfg(feature = "image_url")]
@@ -37,7 +40,13 @@ pub(super) fn apply_request(
     if !matches!(request, SourceRequest::InitStream { .. }) {
         streams.stop(slot);
     }
+    #[cfg(feature = "screen")]
+    if !matches!(request, SourceRequest::InitScreen { .. }) {
+        screens.stop(slot);
+    }
     match request {
+        #[cfg(feature = "screen")]
+        SourceRequest::InitScreen { screen_index, .. } => screens.init_screen(slot, *screen_index),
         #[cfg(feature = "webcam")]
         SourceRequest::InitCam { camera_index, .. } => cameras.init_cam(slot, *camera_index),
         #[cfg(feature = "image_url")]
@@ -63,6 +72,8 @@ mod tests {
 
     #[derive(Default)]
     struct Inputs {
+        #[cfg(feature = "screen")]
+        screens: hydra_rust::screen::ScreenManager,
         #[cfg(feature = "webcam")]
         cameras: hydra_rust::source::SourceManager,
         images: hydra_rust::imageload::ImageManager,
@@ -81,6 +92,8 @@ mod tests {
                 &mut self.videos,
                 #[cfg(feature = "stream")]
                 &mut self.streams,
+                #[cfg(feature = "screen")]
+                &mut self.screens,
             );
         }
     }

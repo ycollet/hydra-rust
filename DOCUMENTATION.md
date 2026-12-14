@@ -53,6 +53,7 @@ chains implicitly write to `o0`; an explicit `.out()` is also valid.
 - [Math functions](#math-functions)
 - [Patterns](#patterns)
 - [Feature: `webcam`](#feature-webcam)
+- [Feature: `screen`](#feature-screen)
 - [Feature: `audio`](#feature-audio)
 - [Feature: `image_url`](#feature-image_url)
 - [Feature: `midi`](#feature-midi)
@@ -110,11 +111,11 @@ Once all builds succeed, installers and `SHA256SUMS` are attached to the tag's
 |----------|-----------|
 | Debian 12+ (x86-64) | `.deb` |
 | Fedora 43+ (x86-64) | `.rpm` |
-| macOS 12+ (Intel and Apple Silicon) | Separate `.dmg` files; drag Hydra to Applications |
+| macOS 12.3+ (Intel and Apple Silicon) | Separate `.dmg` files; drag Hydra to Applications |
 | Windows (x86-64) | Per-user setup `.exe`, with Start menu entry and uninstaller |
 
-These package the `hydra` desktop app with the default Cargo features (`gui`,
-`nsm`), not the VST3/CLAP plugin or optional device/network features. Linux
+These package the `hydra` desktop app with `gui`, `nsm`, and `screen`.
+Other device/network features and the VST3/CLAP plugin remain excluded. Linux
 packages declare their runtime dependencies; install them with `apt install
 ./file.deb` or `dnf install ./file.rpm`. All platforms require OpenGL 3.3.
 
@@ -615,10 +616,11 @@ The `-bs` option instead sets the destination for later bank exports.
 Optional device and network functions require their matching Cargo features:
 
 ```bash
-cargo run --features webcam,audio,image_url,midi,osc,video,stream --bin hydra
+cargo run --features webcam,screen,audio,image_url,midi,osc,video,stream --bin hydra
 ```
 
 See the [webcam](#feature-webcam), [audio](#feature-audio),
+[screen capture](#feature-screen),
 [image/GIF](#feature-image_url), [MIDI](#feature-midi), [OSC](#feature-osc),
 [video](#feature-video), and [streaming](#feature-stream) references below
 for commands, parameters, examples, and dependencies. `fft` provides the
@@ -1068,6 +1070,7 @@ They do not create browser cameras, canvases, or media elements.
 | Method | Required feature | Example |
 |--------|------------------|---------|
 | `initCam(index=0)` | `webcam` | `s0.initCam(0); src(s0).out();` |
+| `initScreen(index=0)` | `screen` | `s0.initScreen(); src(s0).out();` |
 | `initImage(url)` | `image_url` | `s0.initImage("https://example.com/picture.png"); src(s0).out();` |
 | `initGif(url)` | `image_url` | `s0.initGif("https://example.com/animation.gif"); src(s0).out();` |
 | `initVideo(location)` | `video` | `s0.initVideo("clip.mp4"); src(s0).out();` |
@@ -1079,7 +1082,7 @@ In the standalone app, reinitializing a slot stops its previous source.
 For example, `s0.initImage(...)` stops a video previously assigned to `s0`.
 Sources in other slots remain unchanged.
 For example, camera capture requires a build with `javascript,webcam`.
-Browser-only `initScreen` and generic canvas initialization remain unsupported.
+Generic browser canvas initialization remains unsupported.
 
 #### Audio controls
 
@@ -1747,7 +1750,7 @@ These are registered so scripts calling them don't hard-error, but they don't do
 | `initVideo(idx, url)` | Real implementation behind the `video` feature: streams frames from a local file or URL via a standalone `ffmpeg` subprocess (not linked into this binary — `ffmpeg` must be on `PATH` at runtime; missing it logs one clear warning rather than failing), looping indefinitely. Without that feature, it's a no-op (returns the source as a chainable value) |
 | `initGif(idx, url)` | Real implementation behind the `image_url` feature: fetches the URL, decodes every frame up front, and cycles through them by elapsed time once loaded, looping indefinitely — same texture path webcam frames use. Without that feature, it's a no-op (returns the source as a chainable value) |
 | `initStream(idx, url)` | Real implementation behind the `stream` feature: connects to another hydra-rust instance over WebRTC (see [Feature: `stream`](#feature-stream)) — not real hydra.js's own (currently broken) `initStream`. Without that feature, it's a no-op (returns the source as a chainable value) |
-| `initScreen(idx[, screen])` | No-op (returns the source as a chainable value) — no screen/display capture |
+| `initScreen(idx[, screen])` | Native capture with the `screen` feature. Otherwise, Rhai logs a warning and returns a chainable source. |
 | `sN.init({src: ...})` | No-op (returns the slot's source as a chainable value) — not a real hydra.js API at all, but a pattern some external platforms use to feed a p5.js canvas/DOM element into a source slot; no such capture pipeline exists here |
 | `P5(...)` / `new P5(...)` | Returns a plain settable map (like `hydraText`) rather than hard-erroring, so an assignment (`let p1 = P5(...)`) and later property reads/writes on it still work — p5.js is a whole separate creative-coding framework with no Rust equivalent here. A handful of its most commonly-called instance methods (`hide`, `show`, `textSize`, `fill`, `stroke`, `strokeWeight`, `noStroke`, `noFill`, `textFont`, `color`, `text`) are additionally registered as no-ops on that map; the rest of its (large) API isn't, and unregistered numeric properties (`p1.frameCount`, `mouseX`, ...) read as `()`, which arithmetic (`+`/`-`/`*`/`/`) treats as `0` rather than hard-failing. p5.js's global-mode `color(r,g,b[,a])` constructor (no `p1.` prefix) is also registered separately from hydra's own `.color()` chain method |
 | `new THREE.PerspectiveCamera(...)` / `new THREE.WebGLRenderer(...)` / `renderer.setSize(...)` | No-ops (return a settable map) — three.js setup boilerplate. `THREE` itself is never a real module — `let THREE = await import(url)` degrades to a plain string once `await`/`import` are stripped as bare keywords — so these are registered against that string receiver too. No 3D rendering pipeline exists here |
@@ -2198,6 +2201,65 @@ correct for `nokhwa`'s decoded row order (top-down on both the AVFoundation/
 macOS and V4L2/Linux backends we've tested) versus the source-sampling
 shader's Y-flip (`1.0 - st.y`, eval.rs), which expects bottom-up rows.
 
+## Feature: `screen`
+
+The standalone app captures displays through native operating-system APIs.
+Official installers include this feature.
+Source builds enable it explicitly:
+
+```bash
+cargo run --features screen --bin hydra
+```
+
+Evaluate this sketch to start capture:
+
+```javascript
+s0.initScreen()
+src(s0).out()
+```
+
+Both Rhai and JavaScript support `sN.initScreen(index=0)` for source slots `s0` through `s3`.
+Evaluating an initializer starts capture, including when the app loads a script.
+Gallery previews never start capture.
+The plugin does not implement screen capture.
+
+- On Wayland, approve the desktop sharing dialog and choose a display or window.
+- Wayland accepts index `0` only because the desktop controls selection.
+- On X11, macOS, and Windows, index `0` selects the primary display.
+- For example, `s1.initScreen(1)` selects the second display on those platforms.
+- macOS requires version 12.3 or later and Screen Recording permission in System Settings.
+- Restart Hydra after granting macOS permission if capture remains unavailable.
+
+Capture delivers at most 30 frames per second.
+Uploaded frames fit within `1280x720` while preserving their aspect ratio.
+The application keeps only the newest frame, rather than building a playback queue.
+Capture does not include audio.
+Screen capture needs neither a browser nor FFmpeg.
+Protected windows may appear black.
+Capturing Hydra's own window can create a repeating feedback effect.
+
+Open the sidebar with **Tab** to see capture status.
+Click **Stop s0** to stop capture for `s0`.
+Stopping leaves the last uploaded image visible until another source replaces it.
+Reinitializing the slot with another source also stops capture.
+For example, `s0.initImage("https://example.com/image.png")` replaces capture when the `image_url` feature is enabled.
+Other source slots remain unchanged.
+
+Linux source builds need PipeWire development headers and Clang:
+
+```bash
+# Debian / Ubuntu
+sudo apt install libpipewire-0.3-dev libclang-dev
+# Fedora
+sudo dnf install pipewire-devel clang
+```
+
+Wayland additionally needs PipeWire, `xdg-desktop-portal`, and a screen-sharing portal backend for the desktop.
+For example, GNOME uses `xdg-desktop-portal-gnome`; KDE uses `xdg-desktop-portal-kde`.
+The GTK file-picker portal alone does not provide screen sharing.
+Permission requests time out after two minutes on Wayland.
+Cancellation and capture failures appear in the sidebar and application error messages.
+
 ## Feature: `audio`
 
 ```bash
@@ -2426,7 +2488,7 @@ cargo run --features stream --example webrtc_broadcast -- 9000
 In Rhai, some accepted functions do nothing or only partially implement browser
 Hydra/community-extension behavior. See the
 [stub-function table](#stub-functions-accepted-but-not-yet-implemented)
-for the status and rationale of `initScreen`, `P5(...)`, `Scene(...)`,
+for the status and rationale of `P5(...)`, `Scene(...)`,
 `loadScript`, browser DOM helpers, and feature-disabled source initializers.
 SPEC.md §9 describes these gaps in the language-spec context.
 JavaScript rejects unsupported browser APIs instead of providing these Rhai stubs.

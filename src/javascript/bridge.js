@@ -254,6 +254,11 @@
   }));
   const sources = Array.from({length:4}, (_,i) => new Proxy({
     index:i,
+    initScreen(index = 0) {
+      editing(); requireFeature("screen");
+      queue({kind:"screen",slot:i,index:integer(index,0,4294967295,"screen index")});
+      return this;
+    },
     initCam(index = 0) {
       editing(); requireFeature("webcam");
       queue({kind:"cam",slot:i,index:integer(index,0,4294967295,"camera index")});

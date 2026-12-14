@@ -32,6 +32,7 @@ Installer versions come from `[package].version` in the root `Cargo.toml`,
 not the tag name. Use a new version and tag for each release. Cargo prerelease
 versions, such as `0.2.0-beta.1`, produce prerelease GitHub Releases.
 
-The installers package the desktop app with default Cargo features, not the
-VST3/CLAP plugin. Windows installers are unsigned, and macOS apps are ad-hoc
+The installers include the desktop app's default Cargo features and native screen capture, not the VST3/CLAP plugin.
+macOS installers require version 12.3 or later.
+Windows installers are unsigned, and macOS apps are ad-hoc
 signed but not notarized.

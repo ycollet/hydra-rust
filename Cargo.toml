@@ -81,8 +81,21 @@ tokio = { version = "1", optional = true, default-features = false, features = [
 bytes = { version = "1", optional = true }
 async-trait = { version = "0.1", optional = true }
 
+[target.'cfg(any(target_os = "macos", target_os = "windows"))'.dependencies]
+xcap = { version = "0.10.1", optional = true }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-core-graphics = { version = "0.3.2", default-features = false, features = ["std", "CGWindow"], optional = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+ashpd = { version = "0.11.1", default-features = false, features = ["async-std"], optional = true }
+async-io = { version = "2", optional = true }
+futures-lite = { version = "2", optional = true }
+pipewire = { version = "0.10", optional = true }
+x11rb = { version = "0.13", features = ["randr"], optional = true }
+
 [features]
-all = ["gui", "nsm", "javascript", "webcam", "fft", "audio", "jack", "image_url", "midi", "osc", "video", "stream"]
+all = ["gui", "nsm", "javascript", "webcam", "fft", "audio", "jack", "image_url", "midi", "osc", "video", "stream", "screen"]
 javascript = ["dep:rquickjs"]
 # Enabled by default so plain `cargo build`/`cargo run` keeps building the
 # `hydra` desktop app unchanged. Library-only consumers should depend with
@@ -107,6 +120,7 @@ midi = ["dep:midir", "dep:crossbeam-queue"]
 osc = ["dep:rosc"]
 video = ["dep:ffmpeg-sidecar"]
 stream = ["dep:webrtc", "dep:rtc", "dep:tokio", "dep:bytes", "dep:async-trait", "video"]
+screen = ["dep:xcap", "dep:objc2-core-graphics", "dep:ashpd", "dep:async-io", "dep:futures-lite", "dep:pipewire", "dep:x11rb"]
 
 # Real-time rendering app: thin LTO's cross-crate inlining meaningfully
 # helps the hot per-frame path (renderer.rs) and eval()'s Rhai-engine/

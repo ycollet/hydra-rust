@@ -425,6 +425,7 @@ impl JavascriptRuntime {
                 })
             )).map_err(|e| js_error(&ctx, e))?;
             ctx.eval::<(), _>(format!("globalThis.__features = {};", serde_json::json!({
+                "screen": cfg!(feature = "screen"),
                 "webcam": cfg!(feature = "webcam"), "image_url": cfg!(feature = "image_url"),
                 "video": cfg!(feature = "video"), "stream": cfg!(feature = "stream"),
                 "fft": cfg!(feature = "fft"), "midi": cfg!(feature = "midi"), "osc": cfg!(feature = "osc")
@@ -940,6 +941,7 @@ fn compile_snapshot(snapshot: &Snapshot) -> Result<EvalResult, String> {
         region_outputs: snapshot.region_outputs.clone(),
         region_sampling: snapshot.region_sampling,
         #[cfg(any(
+            feature = "screen",
             feature = "webcam",
             feature = "image_url",
             feature = "video",

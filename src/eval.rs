@@ -59,6 +59,7 @@ pub enum BufferFilter {
 }
 
 #[cfg(any(
+    feature = "screen",
     feature = "webcam",
     feature = "image_url",
     feature = "video",
@@ -66,6 +67,8 @@ pub enum BufferFilter {
 ))]
 #[derive(Debug, Clone)]
 pub enum SourceRequest {
+    #[cfg(feature = "screen")]
+    InitScreen { slot: usize, screen_index: u32 },
     #[cfg(feature = "webcam")]
     InitCam { slot: usize, camera_index: u32 },
     #[cfg(feature = "image_url")]
@@ -188,6 +191,7 @@ pub struct EvalResult {
     pub region_outputs: Vec<crate::extended::RegionOutput>,
     pub region_sampling: crate::extended::RegionSampling,
     #[cfg(any(
+        feature = "screen",
         feature = "webcam",
         feature = "image_url",
         feature = "video",
@@ -2046,6 +2050,7 @@ struct PatchState {
     render_resolution: Option<(u32, u32)>,
     buffer_filter: [Option<BufferFilter>; 4],
     #[cfg(any(
+        feature = "screen",
         feature = "webcam",
         feature = "image_url",
         feature = "video",
@@ -2529,6 +2534,7 @@ fn eval_impl(
         render_resolution: None,
         buffer_filter: [None; 4],
         #[cfg(any(
+            feature = "screen",
             feature = "webcam",
             feature = "image_url",
             feature = "video",
@@ -3177,18 +3183,7 @@ fn eval_impl(
         }
     }
 
-    // initVideo/initScreen/initGif (external video/GIF/display capture) and
-    // setResolution have no implementation here (no video, GIF, or
-    // screen-capture pipeline, and no script-driven canvas resize) - these
-    // are no-ops, logged once per call, purely so sketches that call them
-    // still evaluate their other effects instead of hard erroring at this
-    // line. Real hydra.js returns the source object itself for chaining
-    // (`sN.initVideo(url).out(o0)` is a common real-world shape); these
-    // return the equivalent Node (`src(idx)`, reading whatever - nothing,
-    // in practice - is already in that slot) so such chains keep evaluating
-    // too. initImage is a real implementation when the `image_url` feature
-    // is enabled (network fetch + decode, see imageload.rs) - the plain
-    // no-op stub below is only registered without it.
+    // Feature-disabled source initializers remain chainable for compatibility with gallery scripts.
     #[cfg(feature = "image_url")]
     {
         let s = state.clone();
@@ -3309,12 +3304,37 @@ fn eval_impl(
             s.lock().unwrap().broadcast_request = Some(BroadcastRequest::Stop);
         });
     }
+    #[cfg(feature = "screen")]
+    {
+        let state = state.clone();
+        let init = move |idx: i64, screen: i64| -> Result<Node, Box<rhai::EvalAltResult>> {
+            if !(100..104).contains(&idx) {
+                return Err("initScreen() must be called on a source (s0-s3)".into());
+            }
+            let screen_index = u32::try_from(screen)
+                .map_err(|_| "Screen index must be an integer in 0..4294967295")?;
+            state
+                .lock()
+                .unwrap()
+                .source_requests
+                .push(SourceRequest::InitScreen {
+                    slot: (idx - 100) as usize,
+                    screen_index,
+                });
+            Ok(idx_to_source(idx))
+        };
+        let init_default = init.clone();
+        engine.register_fn("initScreen", move |idx: i64| init_default(idx, 0));
+        engine.register_fn("initScreen", init);
+    }
+    #[cfg(not(feature = "screen"))]
     engine.register_fn("initScreen", |idx: i64| -> Node {
-        log::warn!("initScreen({idx}) ignored: screen capture is not supported");
+        log::warn!("initScreen({idx}) ignored: enable the screen Cargo feature");
         idx_to_source(idx)
     });
+    #[cfg(not(feature = "screen"))]
     engine.register_fn("initScreen", |idx: i64, screen: i64| -> Node {
-        log::warn!("initScreen({idx}, {screen}) ignored: screen capture is not supported");
+        log::warn!("initScreen({idx}, {screen}) ignored: enable the screen Cargo feature");
         idx_to_source(idx)
     });
     // Real sketches often call this with reactive values (e.g.
@@ -3729,6 +3749,7 @@ fn eval_impl(
         region_outputs: std::mem::take(&mut patch.region_outputs),
         region_sampling: patch.region_sampling,
         #[cfg(any(
+            feature = "screen",
             feature = "webcam",
             feature = "image_url",
             feature = "video",

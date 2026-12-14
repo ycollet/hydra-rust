@@ -672,6 +672,12 @@ errors from `eval()`, surfaced to the caller as `Err(String)`.
   connected, incoming RTP is relayed to a standalone `ffmpeg` subprocess
   for VP8 decoding, the same "spawn `ffmpeg`, never link a codec library"
   treatment `initVideo` already gets.
+- **`initScreen(slot[, screenIndex])`** requires a source slot and a nonnegative integer screen index.
+  The `screen` feature queues native display capture for the standalone application.
+  The default index is `0`.
+  Wayland uses the desktop sharing dialog instead of selecting a display by index.
+  Without `screen`, Rhai logs a warning and returns a chainable source.
+  See [screen capture](DOCUMENTATION.md#feature-screen) for permissions, limits, and platform dependencies.
 
 ## 6. Function reference
 
@@ -897,26 +903,26 @@ place and returns nothing).
 
 ## 8. Feature flags
 
-Seven Cargo features gate optional hardware/network/dependency-heavy
-functionality, all off by default:
+Optional Cargo features enable hardware, network, and dependency-heavy functionality.
+These features remain off by default in source builds.
 
 | Feature | Deps | Enables |
 |---|---|---|
 | `webcam` | `nokhwa` | `initCam(slot[, cameraIndex])`, populating `s0`-`s3` from a physical camera |
+| `screen` | `xcap` on macOS/Windows; `ashpd`, `pipewire`, `x11rb` on Linux | `initScreen(slot[, screenIndex])`, populating `s0`-`s3` from native screen capture |
 | `audio` | `cpal`, `rustfft` | `a.fft[i]`, `a.setBins(n)`, `a.setCutoff(c)`, `a.setScale(s)`, `a.setSmooth(s)`, `a.show()`/`a.hide()` (toggles an on-screen FFT-bins overlay) |
 | `jack` | `audio`, CPAL's `jack` backend | Linux desktop `hydra --jack`: lazy JACK input instead of the default audio backend, also usable through PipeWire's JACK compatibility layer. The client is named `<NSM client ID>_in` when managed, otherwise `hydra_in`; inputs are not automatically connected |
 | `image_url` | `image`, `ureq` | `initImage(slot, url)` / `initGif(slot, url)`, fetching and decoding the URL in the background (see `imageload.rs`) and populating `s0`-`s3` from it, the same way `initCam` populates them from a camera |
 | `midi` | `midir` | `note(...)`, `cc(...)`, `_note`/`_cc`/`_noteVelocity`, `midi.*` - a native port of the real-world `hydra-midi` extension, see §6.1 |
 | `video` | `ffmpeg-sidecar` | `initVideo(slot, url)`, streaming decoded frames from a local file or URL via a standalone `ffmpeg` subprocess (see `video.rs`) into `s0`-`s3`. Unlike the other deps here, `ffmpeg` itself isn't a Rust crate linked into the binary - it must be a separate executable on `PATH` at *runtime* |
-| `stream` | `webrtc`, `rtc`, `tokio`, `bytes`, `async-trait` (+ `video`, for its `ffmpeg-sidecar`) | `initStream(slot, "host:port")`, receiving a WebRTC video stream from another hydra-rust instance (see `stream.rs`, §5) into `s0`-`s3`, and `broadcastStream(port)`/`stopBroadcast()`, sending this sketch's own rendered output the other way (see `broadcast.rs`, §6). The first async dependency in this project - confined entirely to `stream.rs`'s/`broadcast.rs`'s own background threads (`webrtc::runtime::default_runtime().block_on(...)`), nothing else here is async |
+| `stream` | `webrtc`, `rtc`, `tokio`, `bytes`, `async-trait` (+ `video`, for its `ffmpeg-sidecar`) | `initStream(slot, "host:port")`, receiving a WebRTC video stream from another hydra-rust instance (see `stream.rs`, §5) into `s0`-`s3`, and `broadcastStream(port)`/`stopBroadcast()`, sending this sketch's own rendered output the other way (see `broadcast.rs`, §6). Networking runs on background threads. |
 
 Calling `initCam`/`a.fft[]`/`note()`/etc. in a build without `webcam`/
 `audio`/`midi` produces a plain "Function not found" error from `eval()`
 — there is no separate "feature not compiled in" error path. `initImage`/
-`initGif`/`initVideo`/`initStream` are the exceptions: they're *always*
+`initGif`/`initVideo`/`initStream`/`initScreen` are the exceptions: they're *always*
 registered (see §9), so they never hard-error either way; without
-`image_url`/`video`/`stream` they're just no-ops instead of a real
-fetch/decode/connect.
+`image_url`/`video`/`stream`/`screen` they're just no-ops instead of real media sources.
 
 The `fft` feature alone registers the audio scripting API for host-fed
 audio without CPAL capture. `a.settings[i].cutoff`, `.scale`, and `.smooth`
@@ -976,13 +982,10 @@ automatically. Changing it resets rhythm history.
 These functions are registered, but they do **not** do anything real.
 See the [stub-function table](DOCUMENTATION.md#stub-functions-accepted-but-not-yet-implemented) for the current list.
 That table remains the single reference for stub behavior.
-As of this writing it covers `initScreen`
-(return a chainable no-op source, see §5; `initImage`/`initGif`/
-`initVideo`/`initStream` are real implementations behind `image_url`/
-`video`/`stream` respectively, see §8; `setResolution`/`o0-o3.setNearest()`/
-`.setLinear()`/`.setMode()` and desktop `screencap()` are real too, see §6),
-and `loadScript` (see §6 for the community-extension
-functions ported natively instead).
+`initScreen`, `initImage`, `initGif`, `initVideo`, and `initStream` have native implementations behind their matching features.
+See §5 and §8 for source behavior.
+`setResolution`, output sampling modes, and desktop `screencap()` also have native implementations.
+See §6 for these functions and native alternatives to `loadScript`.
 
 Not registered at all, and not silently tolerated: general JS callback
 execution outside the supported shader-expression and setup-time closure

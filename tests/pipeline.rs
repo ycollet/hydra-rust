@@ -1038,6 +1038,34 @@ fn init_image_queues_a_source_request_without_touching_the_network() {
 }
 
 #[test]
+#[cfg(feature = "screen")]
+fn init_screen_queues_validated_requests_without_starting_capture() {
+    use hydra_rust::SourceRequest;
+    for (code, slot, screen_index) in [
+        ("s0.initScreen().out()", 0, 0),
+        ("s2.initScreen(1).out()", 2, 1),
+    ] {
+        let result = eval(code).unwrap();
+        assert!(matches!(result.source_requests.as_slice(),
+            [SourceRequest::InitScreen { slot: actual_slot, screen_index: actual_screen }]
+                if *actual_slot == slot && *actual_screen == screen_index));
+        assert_eq!(
+            result.shaders,
+            eval(&format!("src(s{slot}).out()")).unwrap().shaders
+        );
+    }
+    for code in [
+        "o0.initScreen()",
+        "s0.initScreen(-1)",
+        "s0.initScreen(0.5)",
+        "s0.initScreen(4294967296)",
+    ] {
+        assert!(eval(code).is_err(), "{code}");
+    }
+    assert!(eval("osc().out()").unwrap().source_requests.is_empty());
+}
+
+#[test]
 #[cfg(feature = "image_url")]
 fn init_gif_queues_a_source_request_without_touching_the_network() {
     // same "eval() never touches the network" guarantee as initImage -
