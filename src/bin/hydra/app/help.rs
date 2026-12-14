@@ -21,7 +21,12 @@ impl Entry {
     }
 
     fn matches(&self, query: &str, category: &str) -> bool {
-        (category == "All" || self.category == category)
+        (category == "All"
+            || self.category == category
+            || self
+                .category
+                .strip_prefix(category)
+                .is_some_and(|suffix| suffix.starts_with(" / ")))
             && query
                 .split_whitespace()
                 .all(|word| self.search.contains(word))
@@ -61,6 +66,8 @@ fn cells(line: &str) -> Vec<&str> {
 fn entries(document: &str) -> Vec<Entry> {
     let mut result = Vec::new();
     let mut title = "";
+    let mut group = "";
+    let mut function_title = "";
     let mut body = String::new();
     let mut code = false;
     let mut functions = false;
@@ -68,16 +75,32 @@ fn entries(document: &str) -> Vec<Entry> {
         if line.starts_with("```") {
             code = !code;
         }
-        if !code && let Some(next) = line.strip_prefix("## ") {
-            if !title.is_empty() && title != "Contents" {
+        let heading = if code {
+            None
+        } else {
+            line.strip_prefix("## ")
+                .map(|next| (true, next))
+                .or_else(|| line.strip_prefix("### ").map(|next| (false, next)))
+        };
+        if let Some((top_level, next)) = heading {
+            if !title.is_empty() && title != "Contents" && !body.trim().is_empty() {
                 result.push(Entry::new(
                     title.into(),
-                    "Guides".into(),
+                    if title == group && top_level {
+                        "Guides"
+                    } else {
+                        group
+                    }
+                    .into(),
                     std::mem::take(&mut body),
                 ));
             }
             body.clear();
+            if top_level {
+                group = next;
+            }
             title = next;
+            function_title = next;
             functions = false;
             continue;
         }
@@ -86,6 +109,9 @@ fn entries(document: &str) -> Vec<Entry> {
         if code {
             continue;
         }
+        if let Some(next) = line.strip_prefix("#### ") {
+            function_title = next;
+        }
         if line.starts_with('|') {
             let columns = cells(line);
             if columns.first() == Some(&"Function") {
@@ -93,7 +119,11 @@ fn entries(document: &str) -> Vec<Entry> {
             } else if functions && columns.len() == 4 && columns[0].starts_with('`') {
                 result.push(Entry::new(
                     columns[0].replace('`', ""),
-                    title.into(),
+                    if function_title == group {
+                        function_title.into()
+                    } else {
+                        format!("{group} / {function_title}")
+                    },
                     format!(
                         "### Arguments and defaults\n{}\n\n### Definition\n{}\n\n### Example\n```\n{}\n```",
                         columns[1], columns[2], columns[3].trim_matches('`')
@@ -350,19 +380,49 @@ mod tests {
                 "{name}"
             );
         }
-        for name in [
-            "Modulation toolkit",
-            "Performance workspace",
-            "JavaScript scripting",
-            "Differences from browser Hydra",
+        assert_eq!(entries.first().unwrap().title, "Keyboard shortcuts");
+        for (name, category) in [
+            ("Modulation toolkit", "EXTENSION"),
+            ("Performance workspace", "EXTENSION"),
+            ("JavaScript scripting", "LANGUAGE"),
+            ("Differences from browser Hydra", "LANGUAGE"),
         ] {
             assert!(
                 entries
                     .iter()
-                    .any(|entry| entry.title == name && entry.category == "Guides"),
+                    .any(|entry| entry.title == name && entry.category == category),
                 "{name}"
             );
         }
+    }
+
+    #[test]
+    fn grouped_reference_filters_topics_and_nested_functions() {
+        let document = "## LANGUAGE\n### Sources\n| Function | Parameters | Description | Example |\n|---|---|---|---|\n| `osc` | frequency | Oscillator | `osc().out()` |\n## EXTENSION\n### Additional shader functions\n#### Source extensions\n| Function | Parameters | Description | Example |\n|---|---|---|---|\n| `spiral` | a, b | Spiral | `spiral().out()` |\n```\n### Not a topic\n#### Not a category\n| `fake` | x | y | z |\n```\n";
+        let entries = entries(document);
+        let oscillator = entries.iter().find(|entry| entry.title == "osc").unwrap();
+        assert_eq!(oscillator.category, "LANGUAGE / Sources");
+        assert!(oscillator.matches("frequency", "LANGUAGE"));
+        assert!(oscillator.matches("osc", "LANGUAGE / Sources"));
+        assert!(!oscillator.matches("osc", "EXTENSION"));
+        let spiral = entries
+            .iter()
+            .find(|entry| entry.title == "spiral")
+            .unwrap();
+        assert_eq!(spiral.category, "EXTENSION / Source extensions");
+        assert!(spiral.matches("spiral", "EXTENSION"));
+        assert!(!spiral.matches("spiral", "LANGUAGE"));
+        assert!(!spiral.matches("spiral", "EXT"));
+        assert!(
+            entries
+                .iter()
+                .any(|entry| entry.title == "Sources" && entry.category == "LANGUAGE")
+        );
+        assert!(
+            !entries
+                .iter()
+                .any(|entry| entry.title == "fake" || entry.title == "Not a topic")
+        );
     }
 
     #[test]
@@ -371,7 +431,7 @@ mod tests {
         let mut help = Help {
             open: true,
             query: "OSC frequency".into(),
-            category: "Sources".into(),
+            category: "LANGUAGE / Sources".into(),
             ..Default::default()
         };
         let _ = ctx.run(Default::default(), |ctx| help.show(ctx, false));
@@ -380,12 +440,16 @@ mod tests {
         let _ = ctx.run(Default::default(), |ctx| help.show(ctx, false));
         assert!(help.selected.is_none());
         help.query.clear();
-        help.category = "Guides".into();
-        for title in ["JavaScript scripting", "Sources", "Modulation toolkit"] {
+        for (title, category) in [
+            ("JavaScript scripting", "LANGUAGE"),
+            ("Sources", "LANGUAGE"),
+            ("Modulation toolkit", "EXTENSION"),
+        ] {
+            help.category = category.into();
             help.selected = help
                 .entries
                 .iter()
-                .position(|entry| entry.category == "Guides" && entry.title == title);
+                .position(|entry| entry.category == category && entry.title == title);
             let _ = ctx.run(Default::default(), |ctx| help.show(ctx, true));
             assert_eq!(help.entries[help.selected.unwrap()].title, title);
         }
