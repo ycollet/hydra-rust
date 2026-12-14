@@ -24,7 +24,7 @@ baseview = { git = "https://github.com/robbert-vdh/baseview.git", rev = "3e12973
 
 [package]
 name = "hydra-rust"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2024"
 description = "Hydra visual synthesizer — Rhai scripting to GLSL, rendered via OpenGL"
 license = "AGPL-3.0-or-later"
