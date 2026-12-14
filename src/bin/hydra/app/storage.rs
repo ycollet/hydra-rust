@@ -21,6 +21,10 @@ pub(super) struct Session {
     pub(super) font_size: f32,
     pub(super) text_opacity: f32,
     pub(super) current_file: Option<PathBuf>,
+    #[serde(default)]
+    pub(super) example_file: Option<PathBuf>,
+    #[serde(default)]
+    pub(super) pending_confirmation: bool,
     /// Scene banks (see `Bank`) - `#[serde(default)]` so a session file
     /// saved before this feature existed still loads (missing field, not
     /// a parse error).
@@ -43,6 +47,8 @@ impl Default for Session {
             font_size: 20.0,
             text_opacity: 0.55,
             current_file: None,
+            example_file: None,
+            pending_confirmation: false,
             banks: Vec::new(),
             current_bank: 0,
         }

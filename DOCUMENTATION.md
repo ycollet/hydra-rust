@@ -97,6 +97,15 @@ The `Enter`-based shortcuts mirror [upstream Hydra](https://github.com/hydra-syn
 | `Alt/⌥ + X` | Export the active bank (16 slots) as a `.bhr` file |
 | `Alt/⌥ + I` | Import a `.bhr` file into the active bank, replacing its 16 slots |
 
+The help viewer adds these shortcuts:
+
+| Shortcut | Action |
+|----------|--------|
+| `Ctrl/Cmd + F` | Focus search while help is open |
+| `Up` / `Down` | Select results when help has keyboard focus |
+| `Enter` | Open the selected result when help has keyboard focus |
+| `Alt + Left` / `Right` | Browse visited topics instead of scene banks when help has keyboard focus |
+
 ## LANGUAGE
 
 This section covers shader chains, values, patterns, and scripting backends.
@@ -1743,12 +1752,43 @@ The search bar receives keyboard focus when you open help.
 The standalone application opens a searchable, offline language reference.
 Search function names, arguments, descriptions, or examples.
 For example, search `osc frequency` to find the oscillator and its default frequency.
+Exact function names appear before prefixes and description matches.
+For example, `blur` finds `.blur(radius)` before guides that mention it.
 Choose a category to narrow the results.
 Choose **LANGUAGE** for core functions and scripting.
 Choose **EXTENSION** for native additions and optional feature requirements.
 For example, choose **LANGUAGE / Sources** and search for `osc`.
 For example, open **JavaScript scripting** for callback and module syntax.
 Click **Copy example** to copy code without running it or replacing your sketch.
+Tables preserve their columns, and sketch code uses the editor's syntax colors.
+For example, [Sources](#sources) displays the function table.
+Open `osc` to see its highlighted example.
+Entries show supported languages, standalone/plugin restrictions, and required build features.
+Badges describe build support, not device readiness.
+For example, `initScreen` shows whether this build enables `screen`.
+
+Internal links open the matching topic inside help.
+Use **Back** and **Forward** to revisit topics.
+For example, follow [text rendering](#text-rendering), then click **Back** to return.
+
+While help is open:
+
+- **Ctrl/Cmd+F** focuses search.
+- **Up/Down** selects results.
+- **Enter** opens the selected result.
+- **Alt+Left/Right** moves backward or forward through visited topics instead of switching scene banks.
+
+Example-file links load code into the editor without evaluating it.
+Pending examples still require explicit evaluation after restarting the application.
+For example, open [the Rhai blur sketch](examples/extensions/blur.hydra).
+A confirmation dialog protects any nonempty editor, including unsaved edits.
+Choose **Cancel** to keep your current sketch.
+Loaded examples are drafts, so loading never overwrites their original files.
+JavaScript examples require the `javascript` build feature.
+Module examples use their bundled JavaScript library directory.
+Evaluating an example from another library directory starts a fresh JavaScript context, clearing previous JavaScript variables.
+The current scene continues until evaluation succeeds.
+
 The reference uses the documentation bundled with your application build.
 Official documentation links open your browser and require internet access.
 Press **Esc** or **F1**, or close the help window, to dismiss it.

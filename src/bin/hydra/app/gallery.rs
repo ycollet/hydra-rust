@@ -63,24 +63,10 @@ impl Default for Gallery {
 }
 
 fn gallery_candidates(executable: Option<&Path>, platform: &str) -> Vec<PathBuf> {
-    let mut candidates = Vec::new();
-    if let Some(directory) = executable.and_then(Path::parent) {
-        candidates.push(directory.join("examples/gallery"));
-        if let Some(parent) = directory.parent() {
-            match platform {
-                "macos" => candidates.push(parent.join("Resources/examples/gallery")),
-                "linux" => candidates.push(parent.join("share/hydra-rust/examples/gallery")),
-                _ => {}
-            }
-        }
-    }
-    if platform == "linux" {
-        candidates.push("/usr/local/share/hydra-rust/examples/gallery".into());
-        candidates.push("/usr/share/hydra-rust/examples/gallery".into());
-    }
-    candidates.push("examples/gallery".into());
-    candidates.push(Path::new(env!("CARGO_MANIFEST_DIR")).join("examples/gallery"));
-    candidates
+    super::resources::example_roots(executable, platform)
+        .into_iter()
+        .map(|root| root.join("gallery"))
+        .collect()
 }
 
 fn find_gallery(candidates: Vec<PathBuf>) -> PathBuf {
@@ -162,7 +148,7 @@ fn metadata(path: &Path) -> Result<Option<serde_json::Map<String, serde_json::Va
     }
 }
 
-fn load_script(path: &Path, javascript: bool) -> Result<LoadedScript, String> {
+pub(super) fn load_script(path: &Path, javascript: bool) -> Result<LoadedScript, String> {
     let code = read_text(path, MAX_SCRIPT_BYTES)?;
     let extension = path.extension().and_then(|value| value.to_str());
     Ok(LoadedScript {
