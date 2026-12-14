@@ -698,7 +698,7 @@ reactive expression (§3), or a pattern (§7). GLSL semantics are in
 
 The following are ported from popular community extensions real hydra.js
 sketches load via `loadScript()` (a permanent no-op here, see the
-stub-function table in README.md) — `metagrowing/extra-shaders-for-hydra`,
+[stub-function table](DOCUMENTATION.md#stub-functions-accepted-but-not-yet-implemented)) — `metagrowing/extra-shaders-for-hydra`,
 AGPL-3.0, by Thomas Jourdan, unless noted otherwise:
 
 | Function | Parameters (defaults) | Description |
@@ -736,8 +736,8 @@ AGPL-3.0, by Thomas Jourdan, unless noted otherwise:
 | `cart()` | | Polar → Cartesian coordinates |
 | `fold(amount=1)` | | Mirror-fold coordinates |
 
-The following are ported from popular community extensions (`loadScript`
-itself is a permanent no-op, see README.md):
+The following are ported from popular community extensions.
+`loadScript` itself remains a no-op; see the [stub-function table](DOCUMENTATION.md#stub-functions-accepted-but-not-yet-implemented).
 
 | Function | Parameters (defaults) | Description |
 |---|---|---|
@@ -973,10 +973,10 @@ automatically. Changing it resets rhythm history.
 
 ## 9. Known gaps and stub functions
 
-These are registered (so a script calling them doesn't hard-error) but do
-**not** do anything real; see README.md's stub-function table for the
-full, currently-accurate list (kept there rather than duplicated here, so
-there's one place to update). As of this writing it covers `initScreen`
+These functions are registered, but they do **not** do anything real.
+See the [stub-function table](DOCUMENTATION.md#stub-functions-accepted-but-not-yet-implemented) for the current list.
+That table remains the single reference for stub behavior.
+As of this writing it covers `initScreen`
 (return a chainable no-op source, see §5; `initImage`/`initGif`/
 `initVideo`/`initStream` are real implementations behind `image_url`/
 `video`/`stream` respectively, see §8; `setResolution`/`o0-o3.setNearest()`/
@@ -996,8 +996,9 @@ that file loaded (falling back to the previous session's sketch, with a
 logged warning, if the path can't be read). Both `eval()` errors ("patch
 eval error: ...") and GLSL compile failures ("shader compile error: ...")
 are shown as an in-app toast and logged via `log::error!`, so `RUST_LOG=error`
-(or lower) surfaces either on the console for scripted workflows. See
-`README.md` for the full list of editor keybindings and build instructions.
+(or lower) surfaces either on the console for scripted workflows.
+See [keyboard shortcuts](DOCUMENTATION.md#keyboard-shortcuts) for editor keybindings.
+See [build instructions](DOCUMENTATION.md#build) for installation and compilation.
 
 A sketch loaded via the CLI argument is **not** run automatically - it's
 shown in the editor, with a persistent on-screen banner, until the user

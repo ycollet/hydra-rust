@@ -16,8 +16,8 @@ the same `glow` version `hydra-rust`'s own `ShaderRenderer` uses) to render
 Hydra's GLSL output straight into the host's editor window. A small
 `egui`/`egui_glow` overlay provides file loading; there is no
 `eframe`/winit dependency. It depends on
-`hydra-rust` itself with `default-features = false`, matching the plain
-library-embedding path the main crate's README documents for Sova.
+`hydra-rust` itself with `default-features = false`.
+This matches the [library embedding instructions](../../DOCUMENTATION.md#from-source) used by hosts such as Sova.
 
 ## Status: v1 (functional, with real limitations)
 
