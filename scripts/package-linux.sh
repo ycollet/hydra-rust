@@ -66,7 +66,8 @@ Summary: Live-codable visual synthesizer
 License: AGPL-3.0-or-later
 URL: https://github.com/sova-org/hydra-rust
 Requires: mesa-libEGL, mesa-libGL, libX11, libXcursor, libXi, libXrandr
-Requires: libxkbcommon, libxkbcommon-x11, wayland-libs, xdg-desktop-portal
+Requires: libxkbcommon, libxkbcommon-x11, xdg-desktop-portal
+Requires: libwayland-client, libwayland-cursor, libwayland-egl
 Recommends: xdg-desktop-portal-gtk
 
 %description
