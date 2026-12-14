@@ -287,9 +287,7 @@ mod imp {
                 log::warn!("Media source slot {slot} is out of range");
                 return;
             }
-            self.pending[slot] = None;
-            self.animated[slot] = None;
-            self.errors[slot] = None;
+            self.stop(slot);
             if self.loader.is_none() {
                 match Loader::new() {
                     Ok(loader) => self.loader = Some(loader),
@@ -314,6 +312,17 @@ mod imp {
                 sender,
                 budget: self.budget.clone(),
             });
+        }
+
+        pub fn stop(&mut self, slot: usize) {
+            if slot < NUM_SOURCES {
+                self.pending[slot] = None;
+                self.animated[slot] = None;
+                self.errors[slot] = None;
+                if let Some(loader) = &self.loader {
+                    loader.queue.state.lock().unwrap().jobs[slot] = None;
+                }
+            }
         }
 
         pub fn take_error(&mut self) -> Option<String> {
@@ -732,6 +741,47 @@ mod imp {
             drop(manager);
             assert!(cancelled.load(Ordering::Acquire));
             assert!(queue.take().is_none());
+        }
+
+        #[test]
+        fn stopping_a_slot_cancels_pending_loads_and_preserves_other_slots() {
+            let queue = Arc::new(JobQueue::default());
+            let mut manager = ImageManager {
+                loader: Some(Loader {
+                    queue: queue.clone(),
+                }),
+                ..Default::default()
+            };
+            manager.init_image(0, "replaced".into());
+            manager.init_image(1, "preserved".into());
+            let cancelled = manager.pending[0].as_ref().unwrap().cancelled.clone();
+            manager.errors[0] = Some("old error".into());
+            manager.stop(0);
+            assert!(cancelled.load(Ordering::Acquire));
+            assert!(manager.poll(0).is_none());
+            assert!(manager.take_error().is_none());
+            assert!(manager.pending[1].is_some());
+            let state = queue.state.lock().unwrap();
+            assert!(state.jobs[0].is_none());
+            assert_eq!(state.jobs[1].as_ref().unwrap().url, "preserved");
+        }
+
+        #[test]
+        fn stopping_an_animation_releases_its_frames_and_storage() {
+            let mut manager = ImageManager::new();
+            let mut reservation = Reservation::new(manager.budget.clone());
+            reservation.grow(12, MAX_MEDIA_BYTES).unwrap();
+            manager.animated[0] = Some(AnimatedState {
+                frames: vec![(solid_frame(2, 2, 1), 10)],
+                total_duration_ms: 10,
+                started_at: Instant::now(),
+                last_index: 0,
+                _reservation: reservation,
+            });
+            manager.stop(0);
+            assert!(manager.animated[0].is_none());
+            assert_eq!(manager.budget.used.load(Ordering::Acquire), 0);
+            assert!(manager.poll(0).is_none());
         }
 
         #[test]

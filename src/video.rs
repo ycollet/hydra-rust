@@ -139,6 +139,12 @@ mod imp {
                 .take()
         }
 
+        pub fn stop(&mut self, slot: usize) {
+            if let Some(video) = self.slots.get_mut(slot) {
+                *video = None;
+            }
+        }
+
         /// Stops every playing video - called on app exit, mirroring
         /// `SourceManager::stop_all` for the camera.
         pub fn stop_all(&mut self) {

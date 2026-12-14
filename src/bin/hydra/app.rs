@@ -16,13 +16,6 @@ use hydra_rust::eval::BroadcastRequest;
 use hydra_rust::eval::MidiRequest;
 #[cfg(feature = "osc")]
 use hydra_rust::eval::OscRequest;
-#[cfg(any(
-    feature = "webcam",
-    feature = "image_url",
-    feature = "video",
-    feature = "stream"
-))]
-use hydra_rust::eval::SourceRequest;
 use hydra_rust::format_code;
 #[cfg(feature = "image_url")]
 use hydra_rust::imageload::ImageManager;
@@ -50,6 +43,13 @@ use crate::highlight::HydraHighlighter;
 mod editor;
 mod gallery;
 mod help;
+#[cfg(any(
+    feature = "webcam",
+    feature = "image_url",
+    feature = "video",
+    feature = "stream"
+))]
+mod sources;
 mod storage;
 mod workspace;
 
@@ -746,28 +746,17 @@ impl HydraApp {
                     feature = "stream"
                 ))]
                 for req in &result.source_requests {
-                    match req {
+                    sources::apply_request(
+                        req,
                         #[cfg(feature = "webcam")]
-                        SourceRequest::InitCam { slot, camera_index } => {
-                            self.source_manager.init_cam(*slot, *camera_index);
-                        }
+                        &mut self.source_manager,
                         #[cfg(feature = "image_url")]
-                        SourceRequest::InitImage { slot, url } => {
-                            self.image_manager.init_image(*slot, url.clone());
-                        }
-                        #[cfg(feature = "image_url")]
-                        SourceRequest::InitGif { slot, url } => {
-                            self.image_manager.init_gif(*slot, url.clone());
-                        }
+                        &mut self.image_manager,
                         #[cfg(feature = "video")]
-                        SourceRequest::InitVideo { slot, url } => {
-                            self.video_manager.init_video(*slot, url.clone());
-                        }
+                        &mut self.video_manager,
                         #[cfg(feature = "stream")]
-                        SourceRequest::InitStream { slot, addr } => {
-                            self.stream_manager.init_stream(*slot, addr.clone());
-                        }
-                    }
+                        &mut self.stream_manager,
+                    );
                 }
                 #[cfg(feature = "audio")]
                 {

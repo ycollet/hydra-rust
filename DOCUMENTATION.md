@@ -1075,6 +1075,9 @@ They do not create browser cameras, canvases, or media elements.
 
 Locations use the same rules as their native source managers.
 Image and animated-image loading use network URLs; JavaScript library loading remains local-only.
+In the standalone app, reinitializing a slot stops its previous source.
+For example, `s0.initImage(...)` stops a video previously assigned to `s0`.
+Sources in other slots remain unchanged.
 For example, camera capture requires a build with `javascript,webcam`.
 Browser-only `initScreen` and generic canvas initialization remain unsupported.
 

@@ -191,6 +191,12 @@ mod imp {
                 .take()
         }
 
+        pub fn stop(&mut self, slot: usize) {
+            if let Some(stream) = self.slots.get_mut(slot) {
+                *stream = None;
+            }
+        }
+
         /// Stops every active stream - called on app exit, mirroring
         /// `VideoManager::stop_all`.
         pub fn stop_all(&mut self) {
@@ -423,6 +429,32 @@ mod imp {
         fn poll_on_a_never_used_slot_is_none() {
             let mut mgr = StreamManager::new();
             assert!(mgr.poll(0).is_none());
+        }
+
+        #[test]
+        fn stopping_one_slot_closes_its_session_and_discards_pending_frames() {
+            let mut manager = StreamManager::new();
+            let mut receivers = Vec::new();
+            for slot in 0..2 {
+                let (sender, receiver) = tokio::sync::oneshot::channel();
+                receivers.push(receiver);
+                manager.slots[slot] = Some(StreamSlot {
+                    stop_tx: Some(sender),
+                    latest: Arc::new(Mutex::new(Some(SourceFrame {
+                        pixels: vec![slot as u8; 3],
+                        width: 1,
+                        height: 1,
+                    }))),
+                });
+            }
+            manager.stop(0);
+            assert_eq!(receivers[0].try_recv(), Ok(()));
+            assert!(manager.poll(0).is_none());
+            assert!(matches!(
+                receivers[1].try_recv(),
+                Err(tokio::sync::oneshot::error::TryRecvError::Empty)
+            ));
+            assert_eq!(manager.poll(1).unwrap().pixels, [1; 3]);
         }
 
         #[test]
