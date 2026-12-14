@@ -26,8 +26,15 @@ use hydra_rust::midi::MidiManager;
 use hydra_rust::osc::OscManager;
 use hydra_rust::parameters::{Parameter, ParameterValues};
 use hydra_rust::renderer::{self, RenderUniforms, ShaderRenderer};
+#[cfg(feature = "screen")]
+use hydra_rust::screen::{ScreenManager, ScreenStatus};
 #[cfg(all(
-    any(feature = "image_url", feature = "video", feature = "stream"),
+    any(
+        feature = "image_url",
+        feature = "video",
+        feature = "stream",
+        feature = "screen"
+    ),
     not(feature = "webcam")
 ))]
 use hydra_rust::source::NUM_SOURCES;
@@ -43,7 +50,9 @@ use crate::highlight::HydraHighlighter;
 mod editor;
 mod gallery;
 mod help;
+mod resources;
 #[cfg(any(
+    feature = "screen",
     feature = "webcam",
     feature = "image_url",
     feature = "video",
@@ -155,13 +164,9 @@ pub struct HydraApp {
     editor_opacity: f32,
     sidebar_open: bool,
     current_file: Option<PathBuf>,
-    /// True while a file opened from the gallery or command line is sitting in the editor
-    /// without having been run yet. Unlike the restored previous session
-    /// (the user's own code, already run by them before), a freshly-opened
-    /// file could be from an untrusted source (e.g. shared online) -
-    /// running it automatically would let it silently call `initCam()`
-    /// with no confirmation beyond the OS's one-time, blanket camera
-    /// permission. Cleared the first time the user explicitly evaluates.
+    example_file: Option<PathBuf>,
+    example_library_root: Option<PathBuf>,
+    /// Do not run newly opened code before the user approves it.
     pending_confirmation: bool,
     /// Set by `Ctrl`/`Cmd`+`P`; consumed (and cleared) by the very next
     /// `paint_background` render-callback invocation, which reads back
@@ -190,6 +195,8 @@ pub struct HydraApp {
     render_resolution_override: Option<(u32, u32)>,
     #[cfg(feature = "webcam")]
     source_manager: SourceManager,
+    #[cfg(feature = "screen")]
+    screen_manager: ScreenManager,
     #[cfg(feature = "audio")]
     audio_manager: AudioManager,
     /// Toggled by a script's `a.show()`/`a.hide()` - see `show_audio_overlay`.
@@ -313,7 +320,9 @@ impl HydraApp {
             help: help::Help::default(),
             gallery: gallery::Gallery::default(),
             current_file: session.current_file,
-            pending_confirmation: false,
+            example_file: session.example_file,
+            example_library_root: None,
+            pending_confirmation: session.pending_confirmation,
             pending_screenshot: false,
             pending_buffer_clear: [false; 4],
             regions: Vec::new(),
@@ -330,6 +339,8 @@ impl HydraApp {
             render_resolution_override: None,
             #[cfg(feature = "webcam")]
             source_manager: SourceManager::new(),
+            #[cfg(feature = "screen")]
+            screen_manager: ScreenManager::new(),
             #[cfg(feature = "audio")]
             audio_manager,
             #[cfg(feature = "audio")]
@@ -410,13 +421,10 @@ impl HydraApp {
         }
 
         if loaded_from_file {
-            // Don't silently run a file just because it was opened - it
-            // may not be a sketch the user wrote themselves (see the
-            // `pending_confirmation` field doc comment). The restored
-            // previous session, by contrast, is always the user's own
-            // already-run code, so it's fine to resume automatically.
+            app.example_file = None;
+            app.example_library_root = None;
             app.pending_confirmation = !app.code.is_empty();
-        } else if !app.code.is_empty() {
+        } else if !app.code.is_empty() && !app.pending_confirmation {
             app.evaluate();
         }
         #[cfg(feature = "nsm")]
@@ -457,12 +465,19 @@ impl HydraApp {
             code: self.code.clone(),
             javascript: self.javascript,
             javascript_module: self.javascript_module,
-            library_root: Some(self.library_root.clone()),
+            library_root: Some(
+                self.example_library_root
+                    .as_ref()
+                    .unwrap_or(&self.library_root)
+                    .clone(),
+            ),
             javascript_settings: self.javascript_settings.clone(),
             tempo: self.tempo,
             font_size: self.font_size,
             text_opacity: self.text_opacity,
             current_file: self.current_file.clone(),
+            example_file: self.example_file.clone(),
+            pending_confirmation: self.pending_confirmation,
             banks: self.banks.clone(),
             current_bank: self.current_bank,
         }
@@ -477,6 +492,8 @@ impl HydraApp {
             self.javascript = scene.language.unwrap_or_default() == ScriptLanguage::Javascript;
             self.javascript_module = scene.module;
             self.current_file = None;
+            self.example_file = None;
+            self.example_library_root = None;
             self.active_slot = Some(index);
             self.evaluate();
             self.parameter_preset = Some((self.evaluation_id, scene.parameters));
@@ -591,13 +608,22 @@ impl HydraApp {
         }
         #[cfg(feature = "javascript")]
         if self.javascript {
+            request.fresh_javascript = self
+                .example_library_root
+                .as_ref()
+                .is_some_and(|root| !self.javascript_initialized || *root != self.library_root);
             request.javascript = Some(hydra_rust::background_eval::JavascriptConfig {
-                library_root: self.library_root.clone(),
+                library_root: self
+                    .example_library_root
+                    .as_ref()
+                    .unwrap_or(&self.library_root)
+                    .clone(),
                 settings: self.javascript_settings.clone(),
             });
             request.filename = self
                 .current_file
                 .as_ref()
+                .or(self.example_file.as_ref())
                 .map(|path| std::path::absolute(path).unwrap_or_else(|_| path.clone()));
             request.module = self.javascript_module;
         }
@@ -620,13 +646,17 @@ impl HydraApp {
                 #[cfg(feature = "javascript")]
                 runtime_config,
             } => {
+                let accepted = self.apply_evaluation(id, javascript, uses_audio, result);
                 #[cfg(feature = "javascript")]
                 if let Some(config) = runtime_config {
-                    self.library_root = config.library_root;
-                    self.javascript_settings = config.settings;
+                    if accepted {
+                        self.library_root = config.library_root;
+                        self.javascript_settings = config.settings;
+                    }
                     self.javascript_initialized = true;
                 }
-                self.apply_evaluation(id, javascript, uses_audio, result);
+                #[cfg(not(feature = "javascript"))]
+                let _ = accepted;
             }
             #[cfg(feature = "javascript")]
             Completion::Reset { result } => match result {
@@ -656,10 +686,10 @@ impl HydraApp {
         _javascript: bool,
         _uses_audio: bool,
         result: Result<Box<hydra_rust::EvalResult>, String>,
-    ) {
+    ) -> bool {
         let Some(renderer) = &mut self.renderer else {
             self.evaluator.resolve(id, false);
-            return;
+            return false;
         };
         match result {
             Ok(mut result) => {
@@ -674,7 +704,7 @@ impl HydraApp {
                     Err(error) => {
                         self.evaluator.resolve(id, false);
                         Self::report_error(&mut self.error, error);
-                        return;
+                        return false;
                     }
                 };
                 if self.evaluation_empty {
@@ -701,7 +731,7 @@ impl HydraApp {
                     let message = format!("shader compile error: {}", errors.join("; "));
                     self.evaluator.resolve(id, false);
                     Self::report_error(&mut self.error, message);
-                    return;
+                    return false;
                 }
                 self.evaluator.resolve(id, true);
                 self.parameters = result.parameters.clone();
@@ -740,6 +770,7 @@ impl HydraApp {
                     None => {}
                 }
                 #[cfg(any(
+                    feature = "screen",
                     feature = "webcam",
                     feature = "image_url",
                     feature = "video",
@@ -756,6 +787,8 @@ impl HydraApp {
                         &mut self.video_manager,
                         #[cfg(feature = "stream")]
                         &mut self.stream_manager,
+                        #[cfg(feature = "screen")]
+                        &mut self.screen_manager,
                     );
                 }
                 #[cfg(feature = "audio")]
@@ -869,10 +902,12 @@ impl HydraApp {
                 }
                 self.pending_screenshot |= result.screencap;
                 self.error = None;
+                true
             }
             Err(e) => {
                 log::error!("patch eval error: {e}");
                 self.error = Some((e, Instant::now()));
+                false
             }
         }
     }
@@ -903,6 +938,8 @@ impl HydraApp {
         if let Some(p) = path {
             let _ = std::fs::write(&p, &self.code);
             self.current_file = Some(p);
+            self.example_file = None;
+            self.example_library_root = None;
         }
     }
 
@@ -916,12 +953,26 @@ impl HydraApp {
             self.code = contents;
             self.javascript_module = p.extension().is_some_and(|extension| extension == "mjs");
             self.current_file = Some(p);
+            self.example_file = None;
+            self.example_library_root = None;
             #[cfg(feature = "nsm")]
             if self.nsm.is_some() {
                 self.current_file = None;
             }
             self.evaluate();
         }
+    }
+
+    fn load_help_example(&mut self, example: help::Example) {
+        self.code = example.script.code;
+        self.javascript = example.script.javascript;
+        self.javascript_module = example.script.module;
+        self.current_file = None;
+        self.example_file = Some(example.filename);
+        self.example_library_root = example.library_root;
+        self.active_slot = None;
+        self.editor_visible = true;
+        self.pending_confirmation = !self.code.is_empty();
     }
 
     fn paint_background(&mut self, ctx: &egui::Context) {
@@ -993,6 +1044,17 @@ impl HydraApp {
         for slot in 0..NUM_SOURCES {
             if let Some(frame) = self.stream_manager.poll(slot) {
                 renderer.upload_source(slot, &frame);
+            }
+        }
+        #[cfg(feature = "screen")]
+        {
+            for slot in 0..NUM_SOURCES {
+                if let Some(frame) = self.screen_manager.poll(slot) {
+                    renderer.upload_source(slot, &frame);
+                }
+            }
+            if let Some(error) = self.screen_manager.take_error() {
+                Self::report_error(&mut self.error, error);
             }
         }
 
@@ -1414,6 +1476,26 @@ impl HydraApp {
                     ui.add_space(12.0);
                     ui.separator();
                     ui.add_space(4.0);
+                    #[cfg(feature = "screen")]
+                    {
+                        ui.label("Screen capture");
+                        for slot in 0..NUM_SOURCES {
+                            let status = self.screen_manager.status(slot);
+                            if status == ScreenStatus::Idle { continue; }
+                            ui.horizontal_wrapped(|ui| {
+                                match status {
+                                    ScreenStatus::Starting => { ui.small(format!("s{slot}: requesting screen access...")); }
+                                    ScreenStatus::Active { width, height } => { ui.small(format!("s{slot}: screen {width}x{height}")); }
+                                    ScreenStatus::Error(error) => { ui.colored_label(Color32::YELLOW, error); }
+                                    ScreenStatus::Idle => {}
+                                }
+                                if ui.small_button(format!("Stop s{slot}")).clicked() {
+                                    self.screen_manager.stop(slot);
+                                }
+                            });
+                        }
+                        ui.add_space(8.0);
+                    }
                     ui.label(format!("Bank {} / {NUM_BANKS}", self.current_bank + 1));
                     ui.horizontal_wrapped(|ui| {
                         let slots = self.banks[self.current_bank].slots.clone();
@@ -1835,6 +1917,7 @@ impl eframe::App for HydraApp {
         self.paint_background(ctx);
         self.help.handle_shortcuts(ctx);
         self.gallery.handle_shortcuts(ctx);
+        let help_keyboard = self.help.captures_keyboard(ctx);
 
         // Keep the active slot's persisted content in sync with the
         // editor's live code every frame - otherwise recalling a
@@ -1866,7 +1949,8 @@ impl eframe::App for HydraApp {
 
         let is_mac = ctx.os().is_mac();
         let cmd = |i: &egui::InputState, key: egui::Key| {
-            i.key_pressed(key)
+            !help_keyboard
+                && i.key_pressed(key)
                 && if is_mac {
                     i.modifiers.mac_cmd
                 } else {
@@ -1884,7 +1968,9 @@ impl eframe::App for HydraApp {
         // selection-eval feature (added before these upstream bindings)
         // moved to, since `Ctrl`/`Cmd`+`Shift`+`Enter` was needed for
         // "eval all" instead.
-        if let Some(mods) = ctx.input(|i| i.key_pressed(egui::Key::Enter).then_some(i.modifiers)) {
+        if let Some(mods) = ctx
+            .input(|i| (!help_keyboard && i.key_pressed(egui::Key::Enter)).then_some(i.modifiers))
+        {
             let primary = if is_mac { mods.mac_cmd } else { mods.ctrl };
             if primary && mods.shift {
                 self.evaluate();
@@ -1924,7 +2010,8 @@ impl eframe::App for HydraApp {
             }
         }
         if ctx.input(|i| {
-            i.key_pressed(egui::Key::H)
+            !help_keyboard
+                && i.key_pressed(egui::Key::H)
                 && i.modifiers.shift
                 && if is_mac {
                     i.modifiers.mac_cmd
@@ -1934,7 +2021,7 @@ impl eframe::App for HydraApp {
         }) {
             self.editor_visible = !self.editor_visible;
         }
-        if ctx.input(|i| i.key_pressed(egui::Key::Tab)) {
+        if !help_keyboard && ctx.input(|i| i.key_pressed(egui::Key::Tab)) {
             self.sidebar_open = !self.sidebar_open;
         }
 
@@ -1943,7 +2030,7 @@ impl eframe::App for HydraApp {
         // in the active bank, Alt+Shift+<same> saves the current code into
         // it instead, Alt+Left/Right cycles between the 4 banks, and
         // Alt+X/Alt+I export/import the active bank as a `.bhr` file.
-        if ctx.input(|i| i.modifiers.alt) {
+        if !help_keyboard && ctx.input(|i| i.modifiers.alt) {
             // Alt/Option is reserved for the bank shortcuts below - on
             // some keyboard layouts, Option(+Shift)+digit is an OS-level
             // dead-key/symbol composition (e.g. producing "≠", "»", ...),
@@ -2001,12 +2088,16 @@ impl eframe::App for HydraApp {
         }
 
         self.show_editor(ctx);
-        self.help.show(ctx, self.javascript);
+        if let Some(example) = self.help.show(ctx, self.javascript, self.code.is_empty()) {
+            self.load_help_example(example);
+        }
         if let Some(script) = self.gallery.show(ctx, self.javascript, _frame.gl()) {
             self.code = script.code;
             self.javascript = script.javascript;
             self.javascript_module = script.module;
             self.current_file = None;
+            self.example_file = None;
+            self.example_library_root = None;
             self.active_slot = None;
             self.pending_confirmation = !self.code.is_empty();
         }
@@ -2025,6 +2116,8 @@ impl eframe::App for HydraApp {
         self.source_manager.stop_all();
         #[cfg(feature = "video")]
         self.video_manager.stop_all();
+        #[cfg(feature = "screen")]
+        self.screen_manager.stop_all();
         #[cfg(feature = "stream")]
         self.stream_manager.stop_all();
         #[cfg(feature = "stream")]
@@ -2298,6 +2391,28 @@ mod tests {
         )
         .unwrap();
         assert_eq!(old.javascript_settings, JavascriptSettings::default());
+        assert!(!old.pending_confirmation);
+        assert!(old.example_file.is_none());
+    }
+
+    #[test]
+    fn sessions_keep_examples_untitled_and_pending_until_explicit_evaluation() {
+        let session = Session {
+            code: "import './libraries/pulse.mjs';".into(),
+            javascript: true,
+            javascript_module: true,
+            example_file: Some(PathBuf::from("examples/javascript/module.mjs")),
+            library_root: Some(PathBuf::from("examples/javascript")),
+            pending_confirmation: true,
+            ..Default::default()
+        };
+        let restored: Session =
+            serde_json::from_slice(&serde_json::to_vec(&session).unwrap()).unwrap();
+        assert!(restored.pending_confirmation);
+        assert!(restored.current_file.is_none());
+        assert_eq!(restored.example_file, session.example_file);
+        assert_eq!(restored.library_root, session.library_root);
+        assert!(restored.javascript && restored.javascript_module);
     }
 
     #[test]

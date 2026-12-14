@@ -11,6 +11,8 @@ install -m 755 target/release/hydra "$stage/usr/bin/hydra"
 install -m 644 LICENSE README.md "$stage/usr/share/doc/hydra-rust/"
 mkdir -p "$stage/usr/share/hydra-rust/examples/gallery"
 cp -R examples/gallery/. "$stage/usr/share/hydra-rust/examples/gallery/"
+cp -R examples/extensions examples/javascript "$stage/usr/share/hydra-rust/examples/"
+cp examples/*.hydra "$stage/usr/share/hydra-rust/examples/"
 cat > "$stage/usr/share/applications/hydra-rust.desktop" <<'EOF'
 [Desktop Entry]
 Type=Application

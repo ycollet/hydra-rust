@@ -40,6 +40,7 @@ mod patcall;
 mod playback;
 mod quotes;
 pub mod renderer;
+pub mod screen;
 pub mod shader;
 pub mod source;
 mod srcscan;
@@ -62,6 +63,7 @@ pub use eval::MidiRequest;
 #[cfg(feature = "osc")]
 pub use eval::OscRequest;
 #[cfg(any(
+    feature = "screen",
     feature = "webcam",
     feature = "image_url",
     feature = "video",

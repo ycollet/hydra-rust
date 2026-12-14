@@ -16,6 +16,8 @@ pub(super) fn audio_settings(settings: &crate::audio::AudioSettings) -> serde_js
 #[derive(Deserialize)]
 #[serde(tag = "kind", rename_all = "camelCase", deny_unknown_fields)]
 pub(super) enum Command {
+    #[cfg(feature = "screen")]
+    Screen { slot: usize, index: u32 },
     #[cfg(feature = "webcam")]
     Cam { slot: usize, index: u32 },
     #[cfg(feature = "image_url")]
@@ -91,6 +93,7 @@ fn filter(channel: Option<u8>, input: &Option<Input>) -> Result<crate::midi::Mid
 
 pub(super) fn apply(commands: &[Command], _result: &mut EvalResult) -> Result<(), String> {
     #[cfg(any(
+        feature = "screen",
         feature = "webcam",
         feature = "image_url",
         feature = "video",
@@ -104,6 +107,7 @@ pub(super) fn apply(commands: &[Command], _result: &mut EvalResult) -> Result<()
         return Err("Native request limit exceeded".into());
     }
     #[cfg(not(any(
+        feature = "screen",
         feature = "webcam",
         feature = "image_url",
         feature = "video",
@@ -116,6 +120,7 @@ pub(super) fn apply(commands: &[Command], _result: &mut EvalResult) -> Result<()
         return Err("Native requests require their matching Cargo features".into());
     }
     #[cfg(any(
+        feature = "screen",
         feature = "webcam",
         feature = "image_url",
         feature = "video",
@@ -126,6 +131,15 @@ pub(super) fn apply(commands: &[Command], _result: &mut EvalResult) -> Result<()
     ))]
     for command in commands {
         match command {
+            #[cfg(feature = "screen")]
+            Command::Screen { slot, index } if *slot < 4 => {
+                result
+                    .source_requests
+                    .push(crate::eval::SourceRequest::InitScreen {
+                        slot: *slot,
+                        screen_index: *index,
+                    })
+            }
             #[cfg(feature = "webcam")]
             Command::Cam { slot, index } if *slot < 4 => {
                 result

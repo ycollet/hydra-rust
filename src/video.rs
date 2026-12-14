@@ -85,6 +85,8 @@ mod imp {
                 // arrive roughly in real time, not all at once).
                 .args(["-stream_loop", "-1", "-re"])
                 .input(&url)
+                // Source textures expect bottom-up rows, matching camera and screen frames.
+                .args(["-vf", "vflip"])
                 .rawvideo();
 
             let mut child = match command.spawn() {
@@ -192,6 +194,74 @@ mod imp {
             mgr.init_video(0, "does-not-matter.mp4".into());
             mgr.stop_all();
             assert!(mgr.poll(0).is_none());
+        }
+
+        #[test]
+        fn decoded_video_rows_match_source_texture_orientation() {
+            if !ffmpeg_sidecar::command::ffmpeg_is_installed() {
+                eprintln!("Skipping video orientation regression: ffmpeg is unavailable");
+                return;
+            }
+            struct Fixture(std::path::PathBuf);
+            impl Drop for Fixture {
+                fn drop(&mut self) {
+                    if self.0.exists() {
+                        std::fs::remove_file(&self.0).unwrap();
+                    }
+                }
+            }
+            let fixture = Fixture(std::env::temp_dir().join(format!(
+                "hydra-video-orientation-{}.nut",
+                std::process::id()
+            )));
+            let output = std::process::Command::new(ffmpeg_sidecar::paths::ffmpeg_path())
+                .args([
+                    "-nostdin",
+                    "-v",
+                    "error",
+                    "-f",
+                    "lavfi",
+                    "-i",
+                    "color=c=red:s=16x16:r=5,drawbox=x=0:y=8:w=iw:h=8:color=blue:t=fill",
+                    "-frames:v",
+                    "2",
+                    "-c:v",
+                    "ffv1",
+                    "-y",
+                ])
+                .arg(&fixture.0)
+                .output()
+                .unwrap();
+            assert!(
+                output.status.success(),
+                "{}",
+                String::from_utf8_lossy(&output.stderr)
+            );
+            let mut manager = VideoManager::new();
+            manager.init_video(0, fixture.0.to_str().unwrap().into());
+            let deadline = std::time::Instant::now() + std::time::Duration::from_secs(10);
+            let frame = loop {
+                if let Some(frame) = manager.poll(0) {
+                    break frame;
+                }
+                assert!(
+                    std::time::Instant::now() < deadline,
+                    "Video did not produce a frame"
+                );
+                std::thread::sleep(std::time::Duration::from_millis(10));
+            };
+            assert_eq!((frame.width, frame.height), (16, 16));
+            let bottom = &frame.pixels[..3];
+            let top_offset = (frame.height as usize - 1) * frame.width as usize * 3;
+            let top = &frame.pixels[top_offset..top_offset + 3];
+            assert!(
+                bottom[2] > 200 && bottom[0] < 20 && bottom[1] < 20,
+                "The bottom source row should be blue, got {bottom:?}"
+            );
+            assert!(
+                top[0] > 200 && top[1] < 20 && top[2] < 20,
+                "The top source row should be red, got {top:?}"
+            );
         }
     }
 }

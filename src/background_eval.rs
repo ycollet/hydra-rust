@@ -57,6 +57,8 @@ pub struct EvalRequest {
     pub filename: Option<std::path::PathBuf>,
     #[cfg(feature = "javascript")]
     pub module: bool,
+    #[cfg(feature = "javascript")]
+    pub fresh_javascript: bool,
 }
 
 impl EvalRequest {
@@ -73,6 +75,8 @@ impl EvalRequest {
             filename: None,
             #[cfg(feature = "javascript")]
             module: false,
+            #[cfg(feature = "javascript")]
+            fresh_javascript: false,
         }
     }
 }
@@ -250,6 +254,9 @@ fn run(shared: &Shared) {
     let mut runtime: Option<crate::javascript::JavascriptRuntime> = None;
     #[cfg(feature = "javascript")]
     let mut callbacks_paused = true;
+    // Keep the live interpreter until the renderer accepts its replacement.
+    #[cfg(feature = "javascript")]
+    let mut previous_runtime = None;
     let mut awaiting: Option<(u64, bool)> = None;
     loop {
         let mut state = shared.state.lock().unwrap();
@@ -265,6 +272,12 @@ fn run(shared: &Shared) {
                 #[cfg(feature = "javascript")]
                 if accepted {
                     callbacks_paused = !javascript;
+                    previous_runtime = None;
+                }
+                #[cfg(feature = "javascript")]
+                if javascript && !accepted && previous_runtime.is_some() {
+                    runtime = previous_runtime.take();
+                    continue;
                 }
                 #[cfg(feature = "javascript")]
                 if javascript
@@ -304,12 +317,12 @@ fn run(shared: &Shared) {
                                         Some(crate::javascript::JavascriptRuntime::for_preview(
                                             config.library_root,
                                         )?);
-                                } else if runtime.is_none() {
-                                    runtime =
-                                        Some(crate::javascript::JavascriptRuntime::with_settings(
-                                            config.library_root,
-                                            config.settings,
-                                        )?);
+                                } else if runtime.is_none() || request.fresh_javascript {
+                                    let next = crate::javascript::JavascriptRuntime::with_settings(
+                                        config.library_root,
+                                        config.settings,
+                                    )?;
+                                    previous_runtime = runtime.replace(next);
                                 }
                                 let runtime = runtime.as_mut().unwrap();
                                 runtime.set_playback_speed(request.speed)?;
@@ -350,6 +363,10 @@ fn run(shared: &Shared) {
                             cancellation.clone(),
                         )
                     };
+                    #[cfg(feature = "javascript")]
+                    if result.is_err() && previous_runtime.is_some() {
+                        runtime = previous_runtime.take();
+                    }
                     #[cfg(feature = "javascript")]
                     let uses_audio = javascript && runtime.as_ref().is_some_and(|r| r.uses_audio());
                     #[cfg(not(feature = "javascript"))]
@@ -558,6 +575,60 @@ mod tests {
             },
         });
         request
+    }
+
+    #[cfg(feature = "javascript")]
+    #[test]
+    fn examples_can_change_library_roots_without_losing_a_rejected_live_runtime() {
+        let worker = BackgroundEvaluator::new();
+        let id = worker.submit(js("globalThis.saved=42;solid(()=>saved).out()"));
+        evaluated(&worker, id);
+        worker.resolve(id, true);
+        assert_eq!(frame(&worker)[0], 42.0);
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("examples/javascript")
+            .canonicalize()
+            .unwrap();
+        let filename = root.join("module.mjs");
+        let code = std::fs::read_to_string(&filename).unwrap();
+        for accept in [false, true] {
+            let mut request = js(&code);
+            request.javascript.as_mut().unwrap().library_root = root.clone();
+            request.filename = Some(filename.clone());
+            request.module = true;
+            request.fresh_javascript = true;
+            let id = worker.submit(request);
+            assert!(evaluated(&worker, id).shaders[0].is_some());
+            worker.resolve(id, accept);
+            if !accept {
+                assert_eq!(frame(&worker)[0], 42.0);
+                let mut failed = js("throw Error('rejected example')");
+                failed.javascript.as_mut().unwrap().library_root = root.clone();
+                failed.fresh_javascript = true;
+                worker.submit(failed);
+                assert!(matches!(
+                    wait(|| worker.poll()),
+                    Completion::Evaluated { result: Err(_), .. }
+                ));
+                assert_eq!(frame(&worker)[0], 42.0);
+            }
+        }
+        let id = worker.submit(js(
+            "if(typeof saved!=='undefined')throw Error('old globals');solid(1).out()",
+        ));
+        match wait(|| worker.poll()) {
+            Completion::Evaluated {
+                id: actual,
+                runtime_config: Some(config),
+                result: Ok(_),
+                ..
+            } => {
+                assert_eq!(actual, id);
+                assert_eq!(config.library_root, root);
+            }
+            _ => panic!("example runtime was not preserved"),
+        }
+        worker.resolve(id, true);
     }
 
     #[cfg(feature = "javascript")]
