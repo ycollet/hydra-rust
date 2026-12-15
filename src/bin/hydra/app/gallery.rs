@@ -2,8 +2,13 @@ use std::path::{Path, PathBuf};
 use std::sync::mpsc::{self, Receiver, TryRecvError};
 
 use super::egui;
+use super::help::Example;
 
+mod compatibility;
+mod preferences;
 mod preview;
+mod thumbnails;
+mod view;
 
 const MAX_SCRIPT_BYTES: u64 = 4 * 1024 * 1024;
 const MAX_METADATA_BYTES: u64 = 64 * 1024;
@@ -11,8 +16,45 @@ const MAX_METADATA_BYTES: u64 = 64 * 1024;
 struct Entry {
     path: PathBuf,
     name: String,
+    name_lower: String,
     search: String,
     code: Result<String, String>,
+    metadata_error: Option<String>,
+}
+
+impl Entry {
+    fn javascript(&self, current: bool) -> bool {
+        current
+            || self
+                .path
+                .extension()
+                .is_some_and(|extension| extension == "js" || extension == "mjs")
+    }
+
+    fn rank(&self, query: &str) -> u8 {
+        let query = query.trim();
+        let stem = self
+            .name_lower
+            .rsplit_once('.')
+            .map_or(self.name_lower.as_str(), |(stem, _)| stem);
+        if query.is_empty() || self.name_lower == query || stem == query {
+            0
+        } else if self.name_lower.starts_with(query) {
+            1
+        } else if self.name_lower.contains(query) {
+            2
+        } else {
+            3
+        }
+    }
+}
+
+#[derive(Clone, Copy, Default, PartialEq, Eq)]
+enum Collection {
+    #[default]
+    All,
+    Favorites,
+    Recent,
 }
 
 pub(super) struct LoadedScript {
@@ -22,9 +64,13 @@ pub(super) struct LoadedScript {
 }
 
 pub(super) struct Gallery {
-    preview: preview::Preview,
-    preview_selection: Option<(usize, bool)>,
+    thumbnails: thumbnails::Thumbnails,
     pub open: bool,
+    was_open: bool,
+    layer: Option<egui::LayerId>,
+    focus_search: bool,
+    search_id: Option<egui::Id>,
+    navigation_ids: Vec<egui::Id>,
     directory: PathBuf,
     entries: Vec<Entry>,
     receiver: Option<Receiver<Result<Vec<Entry>, String>>>,
@@ -34,7 +80,24 @@ pub(super) struct Gallery {
     filtered: Vec<usize>,
     selected: Option<usize>,
     metadata: Result<Option<serde_json::Map<String, serde_json::Value>>, String>,
+    preferences: preferences::Preferences,
+    preferences_path: PathBuf,
+    preferences_loaded: bool,
+    preferences_writable: bool,
+    collection: Collection,
+    grid: bool,
+    grid_columns: usize,
+    browser_offset: f32,
+    browser_height: f32,
+    scroll_selection: bool,
+    scroll_detail: bool,
+    pending_load: Option<Example>,
+    highlighter: crate::highlight::HydraHighlighter,
+    highlighted: Option<view::CodeView>,
+    report: Option<(usize, bool, compatibility::Report)>,
+    preview_size: f32,
     error: Option<String>,
+    notification: Option<String>,
 }
 
 impl Default for Gallery {
@@ -45,9 +108,13 @@ impl Default for Gallery {
             std::env::consts::OS,
         ));
         Self {
-            preview: Default::default(),
-            preview_selection: None,
+            thumbnails: Default::default(),
             open: false,
+            was_open: false,
+            layer: None,
+            focus_search: false,
+            search_id: None,
+            navigation_ids: Vec::new(),
             directory,
             entries: Vec::new(),
             receiver: None,
@@ -57,7 +124,25 @@ impl Default for Gallery {
             filtered: Vec::new(),
             selected: None,
             metadata: Ok(None),
+            preferences: Default::default(),
+            preferences_path: super::storage::session_path()
+                .with_file_name(".hydra-rust-gallery.json"),
+            preferences_loaded: false,
+            preferences_writable: false,
+            collection: Collection::All,
+            grid: false,
+            grid_columns: 1,
+            browser_offset: 0.0,
+            browser_height: 400.0,
+            scroll_selection: false,
+            scroll_detail: false,
+            pending_load: None,
+            highlighter: crate::highlight::HydraHighlighter::new(),
+            highlighted: None,
+            report: None,
+            preview_size: 384.0,
             error: None,
+            notification: None,
         }
     }
 }
@@ -77,7 +162,10 @@ fn find_gallery(candidates: Vec<PathBuf>) -> PathBuf {
 }
 
 fn scan(directory: &Path) -> Result<Vec<Entry>, String> {
-    let files = std::fs::read_dir(directory)
+    let directory = directory
+        .canonicalize()
+        .map_err(|error| format!("Cannot open gallery {}: {error}", directory.display()))?;
+    let files = std::fs::read_dir(&directory)
         .map_err(|error| format!("Cannot open gallery {}: {error}", directory.display()))?;
     let mut entries = Vec::new();
     for file in files {
@@ -100,11 +188,36 @@ fn scan(directory: &Path) -> Result<Vec<Entry>, String> {
             search.push('\n');
             search.push_str(&code.to_lowercase());
         }
+        let metadata_error = match metadata(&path) {
+            Ok(Some(fields)) => {
+                for key in [
+                    "author",
+                    "authors",
+                    "creator",
+                    "username",
+                    "tags",
+                    "title",
+                    "name",
+                    "sketch_id",
+                    "date",
+                ] {
+                    if let Some(value) = fields.get(key) {
+                        search.push('\n');
+                        search.push_str(&value.to_string().to_lowercase());
+                    }
+                }
+                None
+            }
+            Ok(None) => None,
+            Err(error) => Some(error),
+        };
         entries.push(Entry {
             path,
             search,
+            name_lower: name.to_lowercase(),
             name,
             code,
+            metadata_error,
         });
     }
     entries.sort_by(|left, right| left.name.cmp(&right.name));
@@ -159,10 +272,196 @@ pub(super) fn load_script(path: &Path, javascript: bool) -> Result<LoadedScript,
 }
 
 impl Gallery {
+    pub fn captures_keyboard(&self, ctx: &egui::Context) -> bool {
+        self.open
+            && (self.pending_load.is_some()
+                || self.focus_search
+                || !self.was_open
+                || ctx.memory(|memory| memory.focused()).map_or_else(
+                    || {
+                        self.layer.is_some()
+                            && ctx.memory(|memory| memory.areas().top_layer_id(egui::Order::Middle))
+                                == self.layer
+                    },
+                    |id| {
+                        self.search_id == Some(id)
+                            || ctx
+                                .read_response(id)
+                                .is_some_and(|response| Some(response.layer_id) == self.layer)
+                    },
+                ))
+    }
+
     pub fn handle_shortcuts(&mut self, ctx: &egui::Context) {
         if ctx.input_mut(|input| input.consume_key(egui::Modifiers::NONE, egui::Key::F2)) {
             self.open = !self.open;
         }
+        if !self.captures_keyboard(ctx) {
+            return;
+        }
+        if ctx.input_mut(|input| input.consume_key(egui::Modifiers::NONE, egui::Key::Escape)) {
+            if self.pending_load.is_some() {
+                self.pending_load = None;
+            } else {
+                self.open = false;
+            }
+            return;
+        }
+        if self.pending_load.is_some() {
+            return;
+        }
+        if ctx.input_mut(|input| input.consume_key(egui::Modifiers::COMMAND, egui::Key::F)) {
+            self.focus_search = true;
+        }
+        let focused = ctx.memory(|memory| memory.focused());
+        if self.was_open
+            && focused
+                .is_some_and(|id| self.search_id != Some(id) && !self.navigation_ids.contains(&id))
+        {
+            return;
+        }
+        let step = if self.grid { self.grid_columns } else { 1 } as isize;
+        for (key, delta) in [
+            (egui::Key::ArrowDown, step),
+            (egui::Key::ArrowUp, -step),
+            (egui::Key::PageDown, step * 10),
+            (egui::Key::PageUp, -step * 10),
+        ] {
+            if ctx.input_mut(|input| input.consume_key(egui::Modifiers::NONE, key)) {
+                ctx.memory_mut(|memory| memory.move_focus(egui::FocusDirection::None));
+                self.move_selection(delta);
+            }
+        }
+        if self.grid && focused != self.search_id {
+            for (key, delta) in [(egui::Key::ArrowRight, 1), (egui::Key::ArrowLeft, -1)] {
+                if ctx.input_mut(|input| input.consume_key(egui::Modifiers::NONE, key)) {
+                    ctx.memory_mut(|memory| memory.move_focus(egui::FocusDirection::None));
+                    self.move_selection(delta);
+                }
+            }
+        }
+        if ctx.input_mut(|input| input.consume_key(egui::Modifiers::NONE, egui::Key::Enter)) {
+            if self.selected.is_none()
+                && let Some(index) = self.filtered.first().copied()
+            {
+                self.select(index);
+            }
+            if let Some(id) = self.search_id {
+                ctx.memory_mut(|memory| memory.surrender_focus(id));
+            }
+            self.scroll_detail = true;
+        }
+    }
+
+    fn select(&mut self, index: usize) {
+        if self.selected != Some(index) {
+            self.selected = Some(index);
+            self.metadata = metadata(&self.entries[index].path);
+            self.highlighted = None;
+            self.report = None;
+            self.scroll_detail = true;
+        }
+    }
+
+    fn move_selection(&mut self, delta: isize) {
+        if self.filtered.is_empty() {
+            return;
+        }
+        let position = self
+            .selected
+            .and_then(|selected| self.filtered.iter().position(|index| *index == selected))
+            .map_or(0, |position| {
+                position
+                    .saturating_add_signed(delta)
+                    .min(self.filtered.len() - 1)
+            });
+        self.select(self.filtered[position]);
+        self.scroll_selection = true;
+    }
+
+    fn report_error(&mut self, error: String) {
+        log::error!("{error}");
+        self.notification = Some(error.clone());
+        self.error = Some(error);
+    }
+
+    pub fn take_error(&mut self) -> Option<String> {
+        self.notification.take()
+    }
+
+    fn load_preferences(&mut self) {
+        if self.preferences_loaded {
+            return;
+        }
+        self.preferences_loaded = true;
+        match preferences::Preferences::load(&self.preferences_path) {
+            Ok(preferences) => {
+                self.preferences = preferences;
+                self.preferences_writable = true;
+            }
+            Err(error) => self.report_error(error),
+        }
+    }
+
+    fn save_preferences(&mut self) {
+        let result = if self.preferences_writable {
+            self.preferences.save(&self.preferences_path)
+        } else {
+            Err("Gallery preferences were not loaded. Existing preferences will not be overwritten.".into())
+        };
+        if let Err(error) = result {
+            self.report_error(error);
+        }
+    }
+
+    fn toggle_favorite(&mut self, index: usize) {
+        let path = &self.entries[index].path;
+        if !self.preferences.favorites.remove(path) {
+            self.preferences.favorites.insert(path.clone());
+        }
+        self.filtered_query = None;
+        self.save_preferences();
+    }
+
+    fn queue_load(&mut self, index: usize, javascript: bool) {
+        let path = self.entries[index].path.clone();
+        match load_script(&path, javascript) {
+            Ok(script) => {
+                if script.javascript && !cfg!(feature = "javascript") {
+                    self.report_error(
+                        "This example requires a build with --features javascript.".into(),
+                    );
+                    return;
+                }
+                let library_root = if script.javascript {
+                    let Some(root) = path.parent() else {
+                        self.report_error("Gallery script has no parent directory.".into());
+                        return;
+                    };
+                    Some(root.to_path_buf())
+                } else {
+                    None
+                };
+                self.pending_load = Some(Example {
+                    script,
+                    filename: path,
+                    library_root,
+                });
+            }
+            Err(error) => self.report_error(error),
+        }
+    }
+
+    fn complete_load(&mut self, accepted: bool) -> Option<Example> {
+        if !accepted {
+            return None;
+        }
+        let example = self.pending_load.take()?;
+        self.preferences.record_load(&example.filename);
+        self.filtered_query = None;
+        self.save_preferences();
+        self.open = false;
+        Some(example)
     }
 
     fn refresh(&mut self, ctx: &egui::Context) {
@@ -182,6 +481,10 @@ impl Gallery {
                 self.filtered.clear();
                 self.selected = None;
                 self.metadata = Ok(None);
+                self.thumbnails.clear();
+                self.highlighted = None;
+                self.report = None;
+                self.scroll_selection = true;
                 self.filtered_query = None;
                 self.error = None;
             }
@@ -205,9 +508,13 @@ impl Gallery {
         match result {
             Ok(entries) => {
                 let unreadable = entries.iter().filter(|entry| entry.code.is_err()).count();
-                if unreadable > 0 {
+                let invalid_metadata = entries
+                    .iter()
+                    .filter(|entry| entry.metadata_error.is_some())
+                    .count();
+                if unreadable > 0 || invalid_metadata > 0 {
                     let error = format!(
-                        "{unreadable} scripts could not be indexed. Select them to see the read error."
+                        "{unreadable} scripts and {invalid_metadata} metadata files could not be indexed. Select them to see the error."
                     );
                     log::error!("{error}");
                     self.error = Some(error);
@@ -235,10 +542,30 @@ impl Gallery {
                 query
                     .split_whitespace()
                     .all(|word| entry.search.contains(word))
+                    && match self.collection {
+                        Collection::All => true,
+                        Collection::Favorites => self.preferences.favorites.contains(&entry.path),
+                        Collection::Recent => self.preferences.recent.contains(&entry.path),
+                    }
             })
             .map(|(index, _)| index)
             .collect();
+        self.filtered.sort_by_key(|index| {
+            (
+                self.entries[*index].rank(&query),
+                if self.collection == Collection::Recent {
+                    self.preferences
+                        .recent
+                        .iter()
+                        .position(|path| *path == self.entries[*index].path)
+                        .unwrap_or(usize::MAX)
+                } else {
+                    0
+                },
+            )
+        });
         self.filtered_query = Some(query);
+        self.scroll_selection = true;
         if self
             .selected
             .is_some_and(|index| !self.filtered.contains(&index))
@@ -253,25 +580,31 @@ impl Gallery {
         ctx: &egui::Context,
         javascript: bool,
         gl: Option<&std::sync::Arc<glow::Context>>,
-    ) -> Option<LoadedScript> {
+        editor_empty: bool,
+    ) -> Option<Example> {
         self.poll();
         if !self.open {
-            self.preview.clear();
-            self.preview_selection = None;
+            self.thumbnails.pause();
+            self.pending_load = None;
+            self.was_open = false;
             return None;
         }
-        self.preview.update(ctx, gl);
+        self.thumbnails.update(ctx, gl);
         if !self.initialized {
             self.refresh(ctx);
         }
+        self.load_preferences();
         self.filter();
+        let focus_search = std::mem::take(&mut self.focus_search) || !self.was_open;
         let mut open = self.open;
-        let mut loaded = None;
+        let mut visible = Vec::new();
         egui::Window::new("Script gallery")
             .open(&mut open)
-            .default_size([850.0, 580.0])
-            .min_size([480.0, 320.0])
+            .default_size([1050.0, 700.0])
+            .min_size([640.0, 400.0])
             .show(ctx, |ui| {
+                self.layer = Some(ui.layer_id());
+                self.navigation_ids.clear();
                 ui.horizontal(|ui| {
                     if ui.add_enabled(self.receiver.is_none(), egui::Button::new("Choose folder")).clicked()
                         && let Some(directory) = rfd::FileDialog::new().set_directory(&self.directory).pick_folder()
@@ -284,106 +617,87 @@ impl Gallery {
                     }
                 });
                 ui.label(self.directory.display().to_string());
-                ui.horizontal(|ui| {
-                    ui.label("Search names and code");
-                    if ui.text_edit_singleline(&mut self.query).changed() {
+                ui.horizontal_wrapped(|ui| {
+                    ui.label("Search");
+                    let search = ui.add(egui::TextEdit::singleline(&mut self.query).id_salt("gallery_search").hint_text("Name, code, author, tags"));
+                    self.search_id = Some(search.id);
+                    if focus_search { search.request_focus(); }
+                    if search.changed() {
                         self.filter();
                     }
+                    if ui.button("Clear").clicked() { self.query.clear(); self.filter(); }
+                    if ui.selectable_label(!self.grid, "List").clicked() { self.grid = false; self.scroll_selection = true; }
+                    if ui.selectable_label(self.grid, "Thumbnails").clicked() { self.grid = true; self.scroll_selection = true; }
+                });
+                ui.horizontal_wrapped(|ui| {
+                    for (collection, name) in [(Collection::All, "All"), (Collection::Favorites, "Favorites"), (Collection::Recent, "Recent")] {
+                        if ui.selectable_value(&mut self.collection, collection, name).changed() {
+                            self.filtered_query = None;
+                            self.filter();
+                        }
+                    }
+                    ui.small("Ctrl/Cmd+F: search | Arrows: select | Enter: details");
                 });
                 ui.small("Selection generates an isolated preview. Load and evaluate explicitly to run the script in the live scene.");
                 if let Some(error) = &self.error {
                     ui.colored_label(egui::Color32::RED, error);
                 }
                 if self.receiver.is_some() {
-                    ui.label("Reading and indexing gallery code...");
+                    ui.label("Indexing gallery names, code, and metadata...");
                 } else if self.entries.is_empty() && self.error.is_none() {
                     ui.label("No scripts found. Choose a folder or run scripts/fetch_corpus.py.");
                 }
                 ui.separator();
-                ui.columns(2, |columns| {
-                    columns[0].small(format!("{} scripts", self.filtered.len()));
-                    let row_height = columns[0].text_style_height(&egui::TextStyle::Body);
-                    egui::ScrollArea::vertical().id_salt("gallery_scripts")
-                        .show_rows(&mut columns[0], row_height, self.filtered.len(), |ui, rows| {
-                            for row in rows {
-                                let index = self.filtered[row];
-                                if ui.selectable_label(self.selected == Some(index), &self.entries[index].name).clicked() {
-                                    self.selected = Some(index);
-                                    self.metadata = metadata(&self.entries[index].path);
-                                    self.preview.clear();
-                                    self.preview_selection = None;
-                                }
-                            }
-                        });
-                    egui::ScrollArea::vertical().id_salt(("gallery_metadata", self.selected))
-                        .show(&mut columns[1], |ui| {
-                            let Some(index) = self.selected else {
-                                ui.label("Select a script to see its metadata.");
-                                return;
-                            };
-                            let entry = &self.entries[index];
-                            ui.heading(&entry.name);
-                            ui.small("Community scripts may require unsupported browser APIs or optional build features.");
-                            if ui.button("Load into editor").clicked() {
-                                match load_script(&entry.path, javascript) {
-                                    Ok(script) => loaded = Some(script),
-                                    Err(error) => {
-                                        log::error!("{error}");
-                                        self.error = Some(error);
-                                    }
-                                }
-                            }
-                            ui.separator();
-                            self.preview.show(ui);
-                            ui.separator();
-                            if let Ok(Some(fields)) = &self.metadata
-                                && let Some(value) = fields.get("sketch_id")
-                            {
-                                ui.strong("sketch_id");
-                                ui.label(value.as_str().map_or_else(|| value.to_string(), str::to_owned));
-                                ui.add_space(4.0);
-                            }
-                            ui.strong("Code");
-                            match &entry.code {
-                                Ok(code) => {
-                                    ui.add(egui::Label::new(egui::RichText::new(code).monospace()).wrap().selectable(true));
-                                }
-                                Err(error) => { ui.colored_label(egui::Color32::RED, error); }
-                            }
-                            ui.add_space(8.0);
-                            match &self.metadata {
-                                Ok(Some(fields)) => {
-                                    for (key, value) in fields.iter().filter(|(key, _)| key.as_str() != "sketch_id") {
-                                        ui.strong(key);
-                                        let text = match value {
-                                            serde_json::Value::String(text) => text.clone(),
-                                            _ => value.to_string(),
-                                        };
-                                        ui.add(egui::Label::new(text).wrap());
-                                        ui.add_space(4.0);
-                                    }
-                                }
-                                Ok(None) => { ui.label("No matching JSON metadata file."); }
-                                Err(error) => { ui.colored_label(egui::Color32::RED, error); }
-                            }
-                        });
+                let width = ui.available_width();
+                ui.scope(|ui| {
+                    egui::SidePanel::left("gallery_browser")
+                        .resizable(true).default_width(330.0).width_range(180.0..=(width - 240.0).max(180.0))
+                        .show_inside(ui, |ui| self.show_browser(ui, javascript, &mut visible));
+                    egui::CentralPanel::default().frame(egui::Frame::NONE)
+                        .show_inside(ui, |ui| self.show_details(ui, javascript, &mut visible));
                 });
             });
-        self.open = open && loaded.is_none();
-        let selection = self
-            .selected
-            .filter(|_| self.open)
-            .map(|index| (index, javascript));
-        if self.preview_selection != selection {
-            self.preview_selection = selection;
-            if let Some((index, javascript)) = selection {
-                let entry = &self.entries[index];
-                self.preview.select(&entry.path, &entry.code, javascript);
-                ctx.request_repaint();
+        self.open = open;
+        let mut accepted = false;
+        if self.open && self.pending_load.is_some() {
+            if editor_empty {
+                accepted = true;
             } else {
-                self.preview.clear();
+                egui::Modal::new(egui::Id::new("gallery_replace_editor")).show(ctx, |ui| {
+                    ui.heading("Replace editor contents?");
+                    ui.label("Save or copy your current sketch before replacing it.");
+                    ui.label("The selected script will load without running.");
+                    if let Some(example) = &self.pending_load {
+                        ui.monospace(example.filename.display().to_string());
+                    }
+                    ui.horizontal(|ui| {
+                        if ui.button("Replace editor").clicked() {
+                            accepted = true;
+                        }
+                        if ui.button("Cancel").clicked() {
+                            self.pending_load = None;
+                        }
+                    });
+                });
             }
         }
+        let loaded = self.complete_load(accepted);
+        if self.open && self.pending_load.is_none() {
+            if self.thumbnails.schedule(
+                &visible,
+                self.selected
+                    .map(|index| (index, self.entries[index].javascript(javascript))),
+                &self.entries,
+            ) {
+                ctx.request_repaint();
+            }
+        } else {
+            self.thumbnails.pause();
+            if !self.open {
+                self.pending_load = None;
+            }
+        }
+        self.was_open = self.open;
         loaded
     }
 }
@@ -461,10 +775,10 @@ mod tests {
         );
     }
 
-    struct Fixture(PathBuf);
+    pub(super) struct Fixture(pub(super) PathBuf);
 
     impl Fixture {
-        fn new() -> Self {
+        pub(super) fn new() -> Self {
             static NEXT_ID: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
             let path = std::env::temp_dir().join(format!(
                 "hydra-gallery-{}-{}-{}",
@@ -477,6 +791,19 @@ mod tests {
             ));
             std::fs::create_dir(&path).unwrap();
             Self(path)
+        }
+
+        fn gallery(&self) -> Gallery {
+            Gallery {
+                open: true,
+                initialized: true,
+                directory: self.0.clone(),
+                entries: scan(&self.0).unwrap(),
+                preferences_path: self.0.join("preferences.json"),
+                preferences_loaded: true,
+                preferences_writable: true,
+                ..Default::default()
+            }
         }
     }
 
@@ -557,20 +884,332 @@ mod tests {
     }
 
     #[test]
+    fn search_ranks_names_before_code_and_includes_authors_and_tags() {
+        let fixture = Fixture::new();
+        for name in [
+            "body.hydra",
+            "oscillator.hydra",
+            "osc.hydra",
+            "tagged.hydra",
+        ] {
+            std::fs::write(fixture.0.join(name), "osc().out()").unwrap();
+        }
+        std::fs::write(
+            fixture.0.join("tagged.json"),
+            r#"{"author":"Alice","tags":["waves","blue"]}"#,
+        )
+        .unwrap();
+        let mut gallery = fixture.gallery();
+        gallery.query = "OSC".into();
+        gallery.filter();
+        let names: Vec<_> = gallery
+            .filtered
+            .iter()
+            .map(|index| gallery.entries[*index].name.as_str())
+            .collect();
+        assert_eq!(&names[..3], ["osc.hydra", "oscillator.hydra", "body.hydra"]);
+        gallery.query = "ALICE waves".into();
+        gallery.filter();
+        assert_eq!(gallery.filtered.len(), 1);
+        assert_eq!(gallery.entries[gallery.filtered[0]].name, "tagged.hydra");
+    }
+
+    #[test]
+    fn favorites_and_recent_filters_use_saved_paths_and_load_order() {
+        let fixture = Fixture::new();
+        for name in ["alpha.hydra", "beta.hydra"] {
+            std::fs::write(fixture.0.join(name), "solid().out()").unwrap();
+        }
+        let mut gallery = fixture.gallery();
+        gallery.toggle_favorite(1);
+        gallery.collection = Collection::Favorites;
+        gallery.filter();
+        assert_eq!(gallery.filtered, [1]);
+        gallery.preferences.record_load(&gallery.entries[1].path);
+        gallery.preferences.record_load(&gallery.entries[0].path);
+        gallery.collection = Collection::Recent;
+        gallery.filtered_query = None;
+        gallery.filter();
+        assert_eq!(gallery.filtered, [0, 1]);
+        gallery.preferences.record_load(&gallery.entries[1].path);
+        gallery.filtered_query = None;
+        gallery.filter();
+        assert_eq!(gallery.filtered, [1, 0]);
+        gallery.save_preferences();
+        let preferences = preferences::Preferences::load(&gallery.preferences_path).unwrap();
+        assert!(preferences.favorites.contains(&gallery.entries[1].path));
+        assert_eq!(preferences.recent[0], gallery.entries[1].path);
+    }
+
+    #[test]
+    fn unreadable_preferences_are_reported_and_never_replaced_by_empty_defaults() {
+        let fixture = Fixture::new();
+        std::fs::write(fixture.0.join("example.hydra"), "osc().out()").unwrap();
+        let mut gallery = fixture.gallery();
+        gallery.preferences_loaded = false;
+        gallery.preferences_writable = false;
+        std::fs::write(&gallery.preferences_path, "{broken").unwrap();
+        let ctx = egui::Context::default();
+        let _ = ctx.run(Default::default(), |ctx| {
+            gallery.show(ctx, false, None, true);
+        });
+        assert!(
+            gallery
+                .take_error()
+                .unwrap()
+                .contains("Invalid gallery preferences")
+        );
+        gallery.toggle_favorite(0);
+        assert!(
+            gallery
+                .take_error()
+                .unwrap()
+                .contains("will not be overwritten")
+        );
+        gallery.queue_load(0, false);
+        assert!(gallery.complete_load(true).is_some());
+        assert!(gallery.take_error().is_some());
+        assert_eq!(
+            std::fs::read_to_string(&gallery.preferences_path).unwrap(),
+            "{broken"
+        );
+    }
+
+    #[test]
+    fn loading_requires_confirmation_and_cancel_does_not_record_a_recent_script() {
+        let fixture = Fixture::new();
+        std::fs::write(fixture.0.join("example.hydra"), "osc().out()").unwrap();
+        let mut gallery = fixture.gallery();
+        let ctx = egui::Context::default();
+        gallery.queue_load(0, false);
+        let _ = ctx.run(Default::default(), |ctx| {
+            assert!(gallery.show(ctx, false, None, false).is_none());
+            assert!(gallery.captures_keyboard(ctx));
+        });
+        assert!(gallery.pending_load.is_some());
+        assert!(gallery.preferences.recent.is_empty());
+        let _ = ctx.run(key_input(egui::Key::Escape, egui::Modifiers::NONE), |ctx| {
+            gallery.handle_shortcuts(ctx)
+        });
+        assert!(gallery.pending_load.is_none());
+        assert!(gallery.open);
+        assert!(gallery.preferences.recent.is_empty());
+        gallery.queue_load(0, false);
+        let example = gallery.complete_load(true).unwrap();
+        assert_eq!(example.script.code, "osc().out()");
+        assert_eq!(gallery.preferences.recent, [example.filename]);
+        assert!(!gallery.open);
+        gallery.open = true;
+        gallery.queue_load(0, false);
+        let _ = ctx.run(Default::default(), |ctx| {
+            assert_eq!(
+                gallery.show(ctx, false, None, true).unwrap().script.code,
+                "osc().out()"
+            );
+        });
+    }
+
+    fn key_input(key: egui::Key, modifiers: egui::Modifiers) -> egui::RawInput {
+        egui::RawInput {
+            modifiers,
+            events: vec![egui::Event::Key {
+                key,
+                physical_key: None,
+                pressed: true,
+                repeat: false,
+                modifiers,
+            }],
+            ..Default::default()
+        }
+    }
+
+    #[test]
+    fn keyboard_navigation_focuses_search_and_opens_details_without_loading() {
+        let fixture = Fixture::new();
+        for name in ["one.hydra", "two.hydra"] {
+            std::fs::write(fixture.0.join(name), "osc().out()").unwrap();
+        }
+        let mut gallery = fixture.gallery();
+        let ctx = egui::Context::default();
+        let _ = ctx.run(Default::default(), |ctx| {
+            gallery.show(ctx, false, None, false);
+        });
+        let search = gallery.search_id.unwrap();
+        assert!(ctx.memory(|memory| memory.has_focus(search)));
+        for (key, modifiers) in [
+            (egui::Key::ArrowDown, egui::Modifiers::NONE),
+            (egui::Key::PageDown, egui::Modifiers::NONE),
+            (egui::Key::Enter, egui::Modifiers::NONE),
+            (egui::Key::F, egui::Modifiers::COMMAND),
+        ] {
+            let _ = ctx.run(key_input(key, modifiers), |ctx| {
+                let focused = ctx.memory(|memory| memory.focused());
+                gallery.handle_shortcuts(ctx);
+                assert!(
+                    !ctx.input(|input| input.key_pressed(key)),
+                    "{key:?}: focus={focused:?}, search={:?}, navigation={:?}",
+                    gallery.search_id,
+                    gallery.navigation_ids
+                );
+                assert!(gallery.show(ctx, false, None, false).is_none());
+            });
+        }
+        assert_eq!(gallery.selected, Some(1));
+        assert!(gallery.pending_load.is_none());
+        assert!(gallery.preferences.recent.is_empty());
+        assert!(ctx.memory(|memory| memory.has_focus(search)));
+        let _ = ctx.run(
+            key_input(egui::Key::ArrowUp, egui::Modifiers::NONE),
+            |ctx| {
+                ctx.memory_mut(|memory| memory.request_focus(egui::Id::new("another_editor")));
+                gallery.handle_shortcuts(ctx);
+                assert!(ctx.input(|input| input.key_pressed(egui::Key::ArrowUp)));
+                assert_eq!(gallery.selected, Some(1));
+                assert!(!gallery.captures_keyboard(ctx));
+            },
+        );
+    }
+
+    #[test]
+    fn both_gallery_layouts_render_and_highlight_code_without_a_graphics_context() {
+        let fixture = Fixture::new();
+        for name in ["one.hydra", "two.hydra"] {
+            std::fs::write(fixture.0.join(name), "osc().out()").unwrap();
+        }
+        let mut gallery = fixture.gallery();
+        gallery.select(0);
+        let ctx = egui::Context::default();
+        for grid in [false, true] {
+            gallery.grid = grid;
+            let _ = ctx.run(
+                egui::RawInput {
+                    screen_rect: Some(egui::Rect::from_min_size(
+                        egui::Pos2::ZERO,
+                        egui::vec2(1200.0, 900.0),
+                    )),
+                    ..Default::default()
+                },
+                |ctx| {
+                    assert!(gallery.show(ctx, false, None, false).is_none());
+                },
+            );
+            assert!(gallery.highlighted.is_some());
+            assert!(gallery.browser_height.is_finite() && gallery.browser_height > 0.0);
+            assert!(gallery.browser_height < 900.0);
+        }
+    }
+
+    #[test]
+    fn thumbnail_navigation_preserves_search_caret_and_focused_controls() {
+        let fixture = Fixture::new();
+        std::fs::write(fixture.0.join("example.hydra"), "osc().out()").unwrap();
+        let mut gallery = fixture.gallery();
+        gallery.grid = true;
+        let ctx = egui::Context::default();
+        let _ = ctx.run(Default::default(), |ctx| {
+            gallery.show(ctx, false, None, false);
+        });
+        let _ = ctx.run(
+            key_input(egui::Key::ArrowRight, egui::Modifiers::NONE),
+            |ctx| {
+                gallery.handle_shortcuts(ctx);
+                assert!(ctx.input(|input| input.key_pressed(egui::Key::ArrowRight)));
+                assert!(gallery.selected.is_none());
+            },
+        );
+        let mut control = None;
+        let _ = ctx.run(Default::default(), |ctx| {
+            egui::Area::new(gallery.layer.unwrap().id).show(ctx, |ui| {
+                let mut value = 0.0;
+                let response = ui.add(egui::Slider::new(&mut value, 0.0..=1.0));
+                response.request_focus();
+                control = Some(response.id);
+            });
+        });
+        let _ = ctx.run(
+            key_input(egui::Key::ArrowRight, egui::Modifiers::NONE),
+            |ctx| {
+                assert!(ctx.memory(|memory| memory.has_focus(control.unwrap())));
+                assert!(gallery.captures_keyboard(ctx));
+                gallery.handle_shortcuts(ctx);
+                assert!(ctx.input(|input| input.key_pressed(egui::Key::ArrowRight)));
+                assert!(gallery.selected.is_none());
+            },
+        );
+    }
+
+    #[cfg(feature = "javascript")]
+    #[test]
+    fn loaded_modules_keep_their_filename_and_local_library_directory() {
+        let fixture = Fixture::new();
+        let path = fixture.0.join("module.mjs");
+        std::fs::create_dir(fixture.0.join("libraries")).unwrap();
+        std::fs::write(
+            fixture.0.join("libraries/level.mjs"),
+            "export const level=0.25;",
+        )
+        .unwrap();
+        std::fs::write(
+            &path,
+            "import {level} from './libraries/level.mjs';solid(level).out();",
+        )
+        .unwrap();
+        let mut gallery = fixture.gallery();
+        gallery.queue_load(0, false);
+        let example = gallery.complete_load(true).unwrap();
+        assert!(example.script.javascript && example.script.module);
+        assert_eq!(example.filename, path.canonicalize().unwrap());
+        assert_eq!(
+            example.library_root,
+            Some(fixture.0.canonicalize().unwrap())
+        );
+        let mut runtime =
+            hydra_rust::javascript::JavascriptRuntime::new(example.library_root.unwrap()).unwrap();
+        assert!(
+            runtime
+                .eval_module_named(&example.script.code, &example.filename)
+                .unwrap()
+                .shaders[0]
+                .is_some()
+        );
+    }
+
+    #[cfg(not(feature = "javascript"))]
+    #[test]
+    fn javascript_loading_reports_the_missing_feature_without_replacing_the_editor() {
+        let fixture = Fixture::new();
+        std::fs::write(fixture.0.join("example.js"), "osc().out();").unwrap();
+        let mut gallery = fixture.gallery();
+        gallery.queue_load(0, false);
+        assert!(gallery.pending_load.is_none());
+        assert!(
+            gallery
+                .take_error()
+                .unwrap()
+                .contains("--features javascript")
+        );
+        assert!(gallery.preferences.recent.is_empty());
+    }
+
+    #[test]
     fn filename_filter_is_case_insensitive_and_clears_hidden_selection() {
         let mut gallery = Gallery {
             entries: vec![
                 Entry {
                     path: "Alpha.hydra".into(),
                     name: "Alpha.hydra".into(),
+                    name_lower: "alpha.hydra".into(),
                     search: "alpha.hydra".into(),
                     code: Ok(String::new()),
+                    metadata_error: None,
                 },
                 Entry {
                     path: "beta.js".into(),
                     name: "beta.js".into(),
+                    name_lower: "beta.js".into(),
                     search: "beta.js".into(),
                     code: Ok(String::new()),
+                    metadata_error: None,
                 },
             ],
             query: "ALPHA hydra".into(),
@@ -595,6 +1234,7 @@ mod tests {
             directory: fixture.0.clone(),
             entries: scan(&fixture.0).unwrap(),
             selected: Some(0),
+            preferences_path: fixture.0.join("preferences.json"),
             ..Default::default()
         };
         gallery.filter();
@@ -604,7 +1244,7 @@ mod tests {
         let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
         while gallery.receiver.is_some() {
             let _ = ctx.run(Default::default(), |ctx| {
-                assert!(gallery.show(ctx, false, None).is_none());
+                assert!(gallery.show(ctx, false, None, true).is_none());
             });
             assert!(std::time::Instant::now() < deadline);
             std::thread::sleep(std::time::Duration::from_millis(1));
@@ -615,7 +1255,7 @@ mod tests {
         gallery.selected = Some(0);
         gallery.metadata = metadata(&gallery.entries[0].path);
         let _ = ctx.run(Default::default(), |ctx| {
-            assert!(gallery.show(ctx, false, None).is_none());
+            assert!(gallery.show(ctx, false, None, true).is_none());
         });
     }
 }

@@ -5,16 +5,51 @@ use hydra_rust::background_eval::{BackgroundEvaluator, Completion, EvalRequest};
 
 use super::super::egui;
 
+#[derive(Clone, Debug)]
+pub(super) enum PreviewError {
+    Evaluation(String),
+    Rendering(String),
+    ExternalSource,
+    Limit,
+    MissingJavascript,
+}
+
+impl PreviewError {
+    pub fn label(&self) -> String {
+        match self {
+            Self::Evaluation(error) => format!("Script evaluation failed: {error}"),
+            Self::Rendering(error) => format!("Preview rendering failed: {error}"),
+            Self::ExternalSource => {
+                "Live input required. Isolated previews never open external sources.".into()
+            }
+            Self::Limit => "Preview limit: more than eight intermediate render passes.".into(),
+            Self::MissingJavascript => "Missing build feature: javascript.".into(),
+        }
+    }
+
+    pub fn short_label(&self) -> &'static str {
+        match self {
+            Self::Evaluation(_) => "Evaluation failed",
+            Self::Rendering(_) => "Rendering failed",
+            Self::ExternalSource => "Live input required",
+            Self::Limit => "Preview limit",
+            Self::MissingJavascript => "JavaScript not built",
+        }
+    }
+}
+
+pub(super) type Outcome = Result<egui::TextureHandle, PreviewError>;
+
 #[derive(Default)]
 pub(super) struct Preview {
     evaluator: Option<BackgroundEvaluator>,
     request: Option<u64>,
     graph: Option<Box<hydra_rust::EvalResult>>,
     texture: Option<egui::TextureHandle>,
-    error: Option<String>,
+    error: Option<PreviewError>,
 }
 
-fn validate(result: &hydra_rust::EvalResult) -> Result<(), String> {
+fn validate(result: &hydra_rust::EvalResult) -> Result<(), PreviewError> {
     if result
         .shaders
         .iter()
@@ -22,12 +57,10 @@ fn validate(result: &hydra_rust::EvalResult) -> Result<(), String> {
         .chain(&result.render_plan.passes)
         .any(|source| source.contains("iSource"))
     {
-        return Err("This preview requires an external source. Load and evaluate the script explicitly instead.".into());
+        return Err(PreviewError::ExternalSource);
     }
     if result.render_plan.passes.len() > 8 {
-        return Err(
-            "This script exceeds the preview limit of eight intermediate render passes.".into(),
-        );
+        return Err(PreviewError::Limit);
     }
     Ok(())
 }
@@ -49,18 +82,25 @@ impl Preview {
         let code = match code {
             Ok(code) => code,
             Err(error) => {
-                self.error = Some(error.clone());
+                self.error = Some(PreviewError::Evaluation(error.clone()));
                 return;
             }
         };
         let mut request = EvalRequest::rhai(code);
         request.preview = true;
         let extension = path.extension().and_then(|value| value.to_str());
+        if (javascript || matches!(extension, Some("js" | "mjs"))) && !cfg!(feature = "javascript")
+        {
+            self.error = Some(PreviewError::MissingJavascript);
+            return;
+        }
         if javascript || matches!(extension, Some("js" | "mjs")) {
             #[cfg(feature = "javascript")]
             {
                 let Some(root) = path.parent() else {
-                    self.error = Some("Preview script has no parent directory".into());
+                    self.error = Some(PreviewError::Evaluation(
+                        "Preview script has no parent directory".into(),
+                    ));
                     return;
                 };
                 request.javascript = Some(hydra_rust::background_eval::JavascriptConfig {
@@ -69,12 +109,6 @@ impl Preview {
                 });
                 request.filename = Some(path.to_path_buf());
                 request.module = extension == Some("mjs");
-            }
-            #[cfg(not(feature = "javascript"))]
-            {
-                self.error =
-                    Some("JavaScript previews require a build with the javascript feature.".into());
-                return;
             }
         }
         let evaluator = self.evaluator.get_or_insert_with(BackgroundEvaluator::new);
@@ -97,7 +131,10 @@ impl Preview {
                         evaluator.resolve(id, false);
                         return;
                     }
-                    match result.and_then(|result| validate(&result).map(|()| result)) {
+                    match result
+                        .map_err(PreviewError::Evaluation)
+                        .and_then(|result| validate(&result).map(|()| result))
+                    {
                         Ok(result) => {
                             evaluator.resolve(id, javascript);
                             if javascript {
@@ -123,7 +160,7 @@ impl Preview {
                 }
                 Completion::Failed(error) => {
                     self.request = None;
-                    self.error = Some(error);
+                    self.error = Some(PreviewError::Evaluation(error));
                 }
                 #[cfg(feature = "javascript")]
                 Completion::Reset { .. } => {}
@@ -140,7 +177,7 @@ impl Preview {
                 Ok(values) => self.finish(ctx, gl, &result, values),
                 Err(error) => {
                     self.request = None;
-                    self.error = Some(error);
+                    self.error = Some(PreviewError::Evaluation(error));
                 }
             }
         }
@@ -168,26 +205,15 @@ impl Preview {
                     egui::TextureOptions::LINEAR,
                 ));
             }
-            Err(error) => self.error = Some(error),
+            Err(error) => self.error = Some(PreviewError::Rendering(error)),
         }
     }
 
-    pub fn show(&self, ui: &mut egui::Ui) {
-        ui.strong("Static preview");
-        if let Some(texture) = &self.texture {
-            let size = ui.available_width().min(256.0);
-            ui.image((texture.id(), egui::vec2(size, size)));
-            ui.small(
-                "Approximation: eight frames at one second, centered mouse, and no live inputs.",
-            );
-        } else if let Some(error) = &self.error {
-            ui.colored_label(
-                egui::Color32::YELLOW,
-                format!("Preview unavailable: {error}"),
-            );
-        } else if self.request.is_some() {
-            ui.label("Generating preview...");
-        }
+    pub fn take_result(&mut self) -> Option<Outcome> {
+        self.texture
+            .take()
+            .map(Ok)
+            .or_else(|| self.error.take().map(Err))
     }
 }
 
@@ -216,6 +242,8 @@ mod tests {
             &Err("missing file".into()),
             false,
         );
-        assert_eq!(preview.error.as_deref(), Some("missing file"));
+        assert!(
+            matches!(preview.error, Some(PreviewError::Evaluation(ref error)) if error == "missing file")
+        );
     }
 }
