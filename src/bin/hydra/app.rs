@@ -197,6 +197,8 @@ pub struct HydraApp {
     source_manager: SourceManager,
     #[cfg(feature = "screen")]
     screen_manager: ScreenManager,
+    #[cfg(feature = "screen")]
+    screen_index_choices: [Option<(u32, u32)>; NUM_SOURCES],
     #[cfg(feature = "audio")]
     audio_manager: AudioManager,
     /// Toggled by a script's `a.show()`/`a.hide()` - see `show_audio_overlay`.
@@ -341,6 +343,8 @@ impl HydraApp {
             source_manager: SourceManager::new(),
             #[cfg(feature = "screen")]
             screen_manager: ScreenManager::new(),
+            #[cfg(feature = "screen")]
+            screen_index_choices: [None; NUM_SOURCES],
             #[cfg(feature = "audio")]
             audio_manager,
             #[cfg(feature = "audio")]
@@ -1479,9 +1483,17 @@ impl HydraApp {
                     #[cfg(feature = "screen")]
                     {
                         ui.label("Screen capture");
+                        let picker = ScreenManager::uses_desktop_picker();
                         for slot in 0..NUM_SOURCES {
                             let status = self.screen_manager.status(slot);
-                            if status == ScreenStatus::Idle { continue; }
+                            if status == ScreenStatus::Idle {
+                                self.screen_index_choices[slot] = None;
+                                continue;
+                            }
+                            let current = self.screen_manager.screen_index(slot).unwrap_or_default();
+                            let mut index = self.screen_index_choices[slot]
+                                .filter(|(captured, _)| *captured == current)
+                                .map_or(current, |(_, choice)| choice);
                             ui.horizontal_wrapped(|ui| {
                                 match status {
                                     ScreenStatus::Starting => { ui.small(format!("s{slot}: requesting screen access...")); }
@@ -1491,7 +1503,22 @@ impl HydraApp {
                                 }
                                 if ui.small_button(format!("Stop s{slot}")).clicked() {
                                     self.screen_manager.stop(slot);
+                                    self.screen_index_choices[slot] = None;
                                 }
+                            });
+                            ui.push_id(("screen_selection", slot), |ui| {
+                                ui.horizontal_wrapped(|ui| {
+                                    if !picker && ui.add(egui::DragValue::new(&mut index).prefix("Screen ")).on_hover_text("Screen 0 is the primary display.").changed() {
+                                        self.screen_index_choices[slot] = Some((current, index));
+                                    }
+                                    if ui.small_button("Change screen")
+                                        .on_hover_text("Stop this capture and select a screen again.")
+                                        .clicked()
+                                    {
+                                        self.screen_manager.restart_screen(slot, if picker { 0 } else { index });
+                                        self.screen_index_choices[slot] = None;
+                                    }
+                                });
                             });
                         }
                         ui.add_space(8.0);

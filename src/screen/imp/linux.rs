@@ -21,9 +21,7 @@ use x11rb::protocol::xproto::{ConnectionExt as _, ImageFormat, ImageOrder};
 use super::{CaptureContext, FPS, PixelFormat, rgb_frame};
 
 pub(super) fn capture(context: &CaptureContext, index: u32) -> Result<(), String> {
-    if std::env::var_os("WAYLAND_DISPLAY").is_some_and(|display| !display.is_empty())
-        || std::env::var("XDG_SESSION_TYPE").is_ok_and(|session| session == "wayland")
-    {
+    if super::ScreenManager::uses_desktop_picker() {
         if index != 0 {
             return Err(
                 "Wayland uses the desktop picker; use initScreen() or initScreen(0).".into(),

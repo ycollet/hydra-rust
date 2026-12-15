@@ -1499,8 +1499,14 @@ Protected windows may appear black.
 Capturing Hydra's own window can create a repeating feedback effect.
 
 Open the sidebar with **Tab** to see capture status.
+Click **Change screen** beside a capture to choose another screen for the same source slot.
+On Wayland, this reopens the desktop sharing dialog.
+On X11, macOS, and Windows, choose a screen index beside the button first.
+For example, choose **Screen 1**, then click **Change screen** to use the second display.
+Changing screens stops the current capture first.
+Canceling the desktop sharing dialog leaves capture stopped.
 Click **Stop s0** to stop capture for `s0`.
-Stopping leaves the last uploaded image visible until another source replaces it.
+Stopping or changing screens leaves the last image visible until a source delivers new frames.
 Reinitializing the slot with another source also stops capture.
 For example, `s0.initImage("https://example.com/image.png")` replaces capture when the `image_url` feature is enabled.
 Other source slots remain unchanged.
