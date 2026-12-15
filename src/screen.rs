@@ -96,9 +96,10 @@ mod imp {
             })
         }
 
-        fn start(&mut self, index: u32) {
+        fn start(&mut self, index: u32, restart: bool) {
             let mut state = self.shared.state.lock().unwrap_or_else(|e| e.into_inner());
-            if state.index == Some(index)
+            if !restart
+                && state.index == Some(index)
                 && matches!(
                     state.status,
                     ScreenStatus::Starting | ScreenStatus::Active { .. }
@@ -152,6 +153,37 @@ mod imp {
         }
 
         pub fn init_screen(&mut self, slot: usize, index: u32) {
+            self.request_screen(slot, index, false);
+        }
+
+        pub fn restart_screen(&mut self, slot: usize, index: u32) {
+            self.request_screen(slot, index, true);
+        }
+
+        pub fn uses_desktop_picker() -> bool {
+            #[cfg(target_os = "linux")]
+            {
+                std::env::var_os("WAYLAND_DISPLAY").is_some_and(|display| !display.is_empty())
+                    || std::env::var("XDG_SESSION_TYPE").is_ok_and(|session| session == "wayland")
+            }
+            #[cfg(not(target_os = "linux"))]
+            {
+                false
+            }
+        }
+
+        pub fn screen_index(&self, slot: usize) -> Option<u32> {
+            self.slots
+                .get(slot)?
+                .as_ref()?
+                .shared
+                .state
+                .lock()
+                .unwrap_or_else(|e| e.into_inner())
+                .index
+        }
+
+        fn request_screen(&mut self, slot: usize, index: u32, restart: bool) {
             let Some(entry) = self.slots.get_mut(slot) else {
                 let error = format!("initScreen: source slot {slot} is out of range");
                 log::warn!("{error}");
@@ -171,7 +203,7 @@ mod imp {
                     }
                 }
             }
-            entry.as_mut().unwrap().start(index);
+            entry.as_mut().unwrap().start(index, restart);
         }
 
         pub fn poll(&mut self, slot: usize) -> Option<SourceFrame> {
@@ -451,7 +483,7 @@ mod imp {
                 height: 1,
             };
             old.publish(frame());
-            manager.slots[0].as_mut().unwrap().start(1);
+            manager.slots[0].as_mut().unwrap().start(1, false);
             old.publish(frame());
             assert!(manager.poll(0).is_none());
             let current = CaptureContext {
@@ -491,8 +523,62 @@ mod imp {
                 worker: None,
             };
             slot.stop();
-            slot.start(0);
+            slot.start(0, false);
             slot.stop();
+        }
+
+        #[test]
+        fn explicit_reselection_restarts_pending_and_active_captures_of_the_same_screen() {
+            let shared = Arc::new(Shared::default());
+            let (done, waiting) = std::sync::mpsc::channel::<()>();
+            let worker = thread::spawn(move || {
+                let _ = waiting.recv();
+            });
+            let mut manager = ScreenManager::new();
+            manager.slots[0] = Some(ScreenSlot {
+                shared: shared.clone(),
+                worker: Some(worker),
+            });
+            manager.init_screen(0, 0);
+            manager.init_screen(0, 0);
+            assert_eq!(shared.generation.load(Ordering::Acquire), 1);
+            let pending = CaptureContext {
+                shared: shared.clone(),
+                generation: 1,
+            };
+            manager.restart_screen(0, 0);
+            assert!(pending.cancelled());
+            assert_eq!(shared.generation.load(Ordering::Acquire), 2);
+            let active = CaptureContext {
+                shared: shared.clone(),
+                generation: 2,
+            };
+            let frame = || SourceFrame {
+                pixels: vec![1, 2, 3],
+                width: 1,
+                height: 1,
+            };
+            active.publish(frame());
+            manager.init_screen(0, 0);
+            assert_eq!(shared.generation.load(Ordering::Acquire), 2);
+            assert!(shared.state.lock().unwrap().frame.is_some());
+            manager.restart_screen(0, 0);
+            active.publish(frame());
+            assert!(active.cancelled());
+            let state = shared.state.lock().unwrap();
+            assert_eq!(state.pending, Some((3, 0)));
+            assert_eq!(state.status, ScreenStatus::Starting);
+            assert!(state.frame.is_none());
+            drop(state);
+            done.send(()).unwrap();
+            manager.slots[0]
+                .as_mut()
+                .unwrap()
+                .worker
+                .take()
+                .unwrap()
+                .join()
+                .unwrap();
         }
     }
 }

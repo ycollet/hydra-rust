@@ -106,6 +106,8 @@ The help viewer adds these shortcuts:
 | `Enter` | Open the selected result when help has keyboard focus |
 | `Alt + Left` / `Right` | Browse visited topics instead of scene banks when help has keyboard focus |
 
+For gallery browsing shortcuts, see [Script gallery](#script-gallery).
+
 ## LANGUAGE
 
 This section covers shader chains, values, patterns, and scripting backends.
@@ -1499,8 +1501,14 @@ Protected windows may appear black.
 Capturing Hydra's own window can create a repeating feedback effect.
 
 Open the sidebar with **Tab** to see capture status.
+Click **Change screen** beside a capture to choose another screen for the same source slot.
+On Wayland, this reopens the desktop sharing dialog.
+On X11, macOS, and Windows, choose a screen index beside the button first.
+For example, choose **Screen 1**, then click **Change screen** to use the second display.
+Changing screens stops the current capture first.
+Canceling the desktop sharing dialog leaves capture stopped.
 Click **Stop s0** to stop capture for `s0`.
-Stopping leaves the last uploaded image visible until another source replaces it.
+Stopping or changing screens leaves the last image visible until a source delivers new frames.
 Reinitializing the slot with another source also stops capture.
 For example, `s0.initImage("https://example.com/image.png")` replaces capture when the `image_url` feature is enabled.
 Other source slots remain unchanged.
@@ -1796,24 +1804,50 @@ Press **Esc** or **F1**, or close the help window, to dismiss it.
 ### Script gallery
 
 - Press **F2**, or open the sidebar with **Tab** and click **Script gallery... (F2)**.
-- Search filenames or code and select a script.
+- Search filenames, code, authors, or tags and select a script.
 - Read its matching JSON metadata, including the sketch identifier, date, and parent when available.
 - View the automatically generated static preview.
 - Click **Load into editor**, then evaluate explicitly when ready.
 
 Loading replaces the editor text but does not run the script or overwrite its gallery file.
+Nonempty editor contents require confirmation before replacement.
+Choose **Cancel** to keep your current sketch.
+Pending scripts still require explicit evaluation after restarting the application.
 Press **F2** again to close the gallery.
 Selecting a script evaluates it separately to generate a preview without changing your live scene.
-Save your current script before loading another one.
 For example, select `example.hydra` to display information from `example.json`.
 Scripts without metadata remain loadable.
-The code appears below `sketch_id`, or above the metadata when no identifier exists.
+Expand **Code** to read the highlighted sketch, or **Metadata** to inspect its JSON fields.
+Click **Copy code** to copy the complete sketch without loading it.
 For example, search `modulate` to find scripts containing that command.
-Search ignores letter case and matches every word across the filename and code.
+Search ignores letter case and matches every word across filenames, code, and supported metadata fields.
+Exact filenames appear before prefixes, partial filenames, and code or metadata matches.
+For example, searching `osc` lists `osc.hydra` before `oscillator.hydra` and sketches mentioning `osc` only in code.
+Author and tag searches require matching fields in the JSON metadata.
 The browser reports unreadable scripts and invalid metadata.
 Community scripts may require browser APIs or optional build features.
+Detected requirements show enabled or missing build features separately from browser API warnings.
+For example, `s0.initScreen()` shows whether the application includes `screen`.
+These hints do not guarantee compatibility or device availability.
 The gallery uses your current language mode for `.hydra` files.
 Files ending in `.js` or `.mjs` select JavaScript mode.
+JavaScript loading requires the `javascript` build feature.
+Local modules keep their original filename and use the selected gallery folder as their library directory.
+Switching library directories starts a fresh JavaScript context only when you explicitly evaluate the loaded sketch.
+
+While the gallery has keyboard focus:
+
+- **Ctrl/Cmd+F** focuses search.
+- **Up/Down** selects scripts in search or the browser.
+- **Left/Right** moves between thumbnail columns when the browser has focus.
+- **Page Up/Page Down** moves through larger groups.
+- **Enter** opens details without loading or running the selected script.
+- **Esc** cancels a replacement confirmation, or closes the gallery when no confirmation is open.
+
+For example, search `noise`, press **Down**, then **Enter** to inspect the first matching sketch.
+Drag the separator between the browser and details to resize their panels.
+Use **Display size** to enlarge the preview without changing its rendering resolution.
+For example, choose **Thumbnails** to browse images, then enlarge the details panel to inspect one.
 Choose **Refresh** after adding or editing scripts, or **Choose folder** to browse another gallery.
 The browser checks installed locations before falling back to `examples/gallery` in the working directory or source checkout.
 Installers include the gallery in these locations:
@@ -1837,15 +1871,35 @@ python3 scripts/fetch_corpus.py
 ```
 
 The fetch command saves script files and matching JSON metadata.
-The browser reads metadata only when you select a script.
-It indexes code in the background when opening or refreshing the gallery.
+The browser indexes names, code, and searchable metadata in the background when opening or refreshing the gallery.
 It lists scripts in the selected folder, without scanning subfolders.
+
+#### Favorites and recent scripts
+
+Click **Favorite** in the details panel to mark a sketch.
+For example, favorite `example.hydra`, then choose **Favorites** to find it again.
+Click **Unfavorite** to remove the mark.
+Favorite sketches show an asterisk beside their names.
+The **Recent** filter lists the last 64 loaded sketches, with the most recent first.
+Canceled loads and preview selections do not change this list.
+Both filters apply to the currently selected folder.
+
+Personal selections persist in `~/.hydra-rust-gallery.json`.
+On Windows, the file uses `%USERPROFILE%` instead of `~`.
+The gallery never adds favorites or history to community script files or their metadata.
+For example, marking `example.hydra` leaves both `example.hydra` and `example.json` unchanged.
 
 #### Static gallery previews
 
-Selecting a script automatically generates a `256x256` still image.
+Visible previews generate a `256x256` still image on demand.
 For example, select a script containing `osc().out()` to see its oscillator pattern before loading it.
 Preview evaluation runs in a separate worker with the usual script execution limits.
+The **Thumbnails** view generates only visible previews, one at a time.
+The selected visible preview has priority.
+A memory cache keeps up to 128 results and reuses them when browsing.
+For example, revisiting a cached sketch displays its image without evaluating it again.
+Refreshing clears cached results after script changes.
+Very large viewports show queued placeholders beyond the 128-result working limit.
 The image uses eight frames of the selected graph at a fixed one-second playback position.
 The preview centers the mouse and uses zero audio, MIDI, and region values.
 For example, a script driven entirely by microphone input may show black.
@@ -1854,6 +1908,9 @@ The preview ignores device, network, screenshot, and output requests.
 It never starts capture, loads media, or sends control messages.
 JavaScript previews disable library loading and start with a fresh interpreter.
 Scripts requiring external sources or unsupported features show a preview error instead.
+Messages distinguish missing JavaScript support, required live sources, evaluation failures, rendering failures, and preview limits.
+For example, `src(s0).out()` reports that it needs a live source rather than opening capture.
+Click **Retry preview** to retry a failed result.
 Loading and evaluating the script explicitly remains necessary for full playback.
 The preview is approximate, particularly for feedback-heavy sketches and scripts with custom resolutions.
 

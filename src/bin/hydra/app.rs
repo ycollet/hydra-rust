@@ -47,6 +47,7 @@ use hydra_rust::video::VideoManager;
 
 use crate::highlight::HydraHighlighter;
 
+mod capabilities;
 mod editor;
 mod gallery;
 mod help;
@@ -197,6 +198,8 @@ pub struct HydraApp {
     source_manager: SourceManager,
     #[cfg(feature = "screen")]
     screen_manager: ScreenManager,
+    #[cfg(feature = "screen")]
+    screen_index_choices: [Option<(u32, u32)>; NUM_SOURCES],
     #[cfg(feature = "audio")]
     audio_manager: AudioManager,
     /// Toggled by a script's `a.show()`/`a.hide()` - see `show_audio_overlay`.
@@ -341,6 +344,8 @@ impl HydraApp {
             source_manager: SourceManager::new(),
             #[cfg(feature = "screen")]
             screen_manager: ScreenManager::new(),
+            #[cfg(feature = "screen")]
+            screen_index_choices: [None; NUM_SOURCES],
             #[cfg(feature = "audio")]
             audio_manager,
             #[cfg(feature = "audio")]
@@ -963,7 +968,7 @@ impl HydraApp {
         }
     }
 
-    fn load_help_example(&mut self, example: help::Example) {
+    fn load_example(&mut self, example: help::Example) {
         self.code = example.script.code;
         self.javascript = example.script.javascript;
         self.javascript_module = example.script.module;
@@ -1479,9 +1484,17 @@ impl HydraApp {
                     #[cfg(feature = "screen")]
                     {
                         ui.label("Screen capture");
+                        let picker = ScreenManager::uses_desktop_picker();
                         for slot in 0..NUM_SOURCES {
                             let status = self.screen_manager.status(slot);
-                            if status == ScreenStatus::Idle { continue; }
+                            if status == ScreenStatus::Idle {
+                                self.screen_index_choices[slot] = None;
+                                continue;
+                            }
+                            let current = self.screen_manager.screen_index(slot).unwrap_or_default();
+                            let mut index = self.screen_index_choices[slot]
+                                .filter(|(captured, _)| *captured == current)
+                                .map_or(current, |(_, choice)| choice);
                             ui.horizontal_wrapped(|ui| {
                                 match status {
                                     ScreenStatus::Starting => { ui.small(format!("s{slot}: requesting screen access...")); }
@@ -1491,7 +1504,22 @@ impl HydraApp {
                                 }
                                 if ui.small_button(format!("Stop s{slot}")).clicked() {
                                     self.screen_manager.stop(slot);
+                                    self.screen_index_choices[slot] = None;
                                 }
+                            });
+                            ui.push_id(("screen_selection", slot), |ui| {
+                                ui.horizontal_wrapped(|ui| {
+                                    if !picker && ui.add(egui::DragValue::new(&mut index).prefix("Screen ")).on_hover_text("Screen 0 is the primary display.").changed() {
+                                        self.screen_index_choices[slot] = Some((current, index));
+                                    }
+                                    if ui.small_button("Change screen")
+                                        .on_hover_text("Stop this capture and select a screen again.")
+                                        .clicked()
+                                    {
+                                        self.screen_manager.restart_screen(slot, if picker { 0 } else { index });
+                                        self.screen_index_choices[slot] = None;
+                                    }
+                                });
                             });
                         }
                         ui.add_space(8.0);
@@ -1915,9 +1943,10 @@ impl eframe::App for HydraApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         self.poll_evaluation();
         self.paint_background(ctx);
-        self.help.handle_shortcuts(ctx);
         self.gallery.handle_shortcuts(ctx);
-        let help_keyboard = self.help.captures_keyboard(ctx);
+        self.help.handle_shortcuts(ctx);
+        let viewer_keyboard =
+            self.help.captures_keyboard(ctx) || self.gallery.captures_keyboard(ctx);
 
         // Keep the active slot's persisted content in sync with the
         // editor's live code every frame - otherwise recalling a
@@ -1949,7 +1978,7 @@ impl eframe::App for HydraApp {
 
         let is_mac = ctx.os().is_mac();
         let cmd = |i: &egui::InputState, key: egui::Key| {
-            !help_keyboard
+            !viewer_keyboard
                 && i.key_pressed(key)
                 && if is_mac {
                     i.modifiers.mac_cmd
@@ -1969,7 +1998,7 @@ impl eframe::App for HydraApp {
         // moved to, since `Ctrl`/`Cmd`+`Shift`+`Enter` was needed for
         // "eval all" instead.
         if let Some(mods) = ctx
-            .input(|i| (!help_keyboard && i.key_pressed(egui::Key::Enter)).then_some(i.modifiers))
+            .input(|i| (!viewer_keyboard && i.key_pressed(egui::Key::Enter)).then_some(i.modifiers))
         {
             let primary = if is_mac { mods.mac_cmd } else { mods.ctrl };
             if primary && mods.shift {
@@ -2010,7 +2039,7 @@ impl eframe::App for HydraApp {
             }
         }
         if ctx.input(|i| {
-            !help_keyboard
+            !viewer_keyboard
                 && i.key_pressed(egui::Key::H)
                 && i.modifiers.shift
                 && if is_mac {
@@ -2021,7 +2050,7 @@ impl eframe::App for HydraApp {
         }) {
             self.editor_visible = !self.editor_visible;
         }
-        if !help_keyboard && ctx.input(|i| i.key_pressed(egui::Key::Tab)) {
+        if !viewer_keyboard && ctx.input(|i| i.key_pressed(egui::Key::Tab)) {
             self.sidebar_open = !self.sidebar_open;
         }
 
@@ -2030,7 +2059,7 @@ impl eframe::App for HydraApp {
         // in the active bank, Alt+Shift+<same> saves the current code into
         // it instead, Alt+Left/Right cycles between the 4 banks, and
         // Alt+X/Alt+I export/import the active bank as a `.bhr` file.
-        if !help_keyboard && ctx.input(|i| i.modifiers.alt) {
+        if !viewer_keyboard && ctx.input(|i| i.modifiers.alt) {
             // Alt/Option is reserved for the bank shortcuts below - on
             // some keyboard layouts, Option(+Shift)+digit is an OS-level
             // dead-key/symbol composition (e.g. producing "≠", "»", ...),
@@ -2089,17 +2118,16 @@ impl eframe::App for HydraApp {
 
         self.show_editor(ctx);
         if let Some(example) = self.help.show(ctx, self.javascript, self.code.is_empty()) {
-            self.load_help_example(example);
+            self.load_example(example);
         }
-        if let Some(script) = self.gallery.show(ctx, self.javascript, _frame.gl()) {
-            self.code = script.code;
-            self.javascript = script.javascript;
-            self.javascript_module = script.module;
-            self.current_file = None;
-            self.example_file = None;
-            self.example_library_root = None;
-            self.active_slot = None;
-            self.pending_confirmation = !self.code.is_empty();
+        if let Some(example) =
+            self.gallery
+                .show(ctx, self.javascript, _frame.gl(), self.code.is_empty())
+        {
+            self.load_example(example);
+        }
+        if let Some(error) = self.gallery.take_error() {
+            Self::report_error(&mut self.error, error);
         }
         self.show_error_toast(ctx);
         self.show_pending_confirmation_banner(ctx);
