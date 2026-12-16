@@ -1862,6 +1862,8 @@ For example, search `noise`, press **Down**, then **Enter** to inspect the first
 Drag the separator between the browser and details to resize their panels.
 Use **Display size** to enlarge the preview without changing its rendering resolution.
 For example, choose **Thumbnails** to browse images, then enlarge the details panel to inspect one.
+Double-click a thumbnail or its filename to load that script into the editor without running it.
+Nonempty editor contents still require confirmation.
 Choose **Refresh** after adding or editing scripts, or **Choose folder** to browse another gallery.
 The browser checks installed locations before falling back to `examples/gallery` in the working directory or source checkout.
 Installers include the gallery in these locations:
