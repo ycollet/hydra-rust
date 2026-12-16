@@ -16,7 +16,7 @@ use crate::srcscan;
 ///
 /// Deliberately conservative, unlike `js-beautify`:
 /// - Formats top-level lines independently, including lines following comments.
-///   Preserves existing continuation lines and lines inside brackets.
+///   Preserves existing chain indentation and lines inside brackets.
 /// - A "chain dot" is only recognized as a `.` immediately followed by
 ///   an identifier and then `(` - a real method call - at bracket depth
 ///   0, and only outside string
@@ -27,6 +27,8 @@ use crate::srcscan;
 ///   string literal, so `c0.rgb`-style GLSL swizzles are never touched).
 /// - Indents with two spaces, not upstream's tabs, matching this
 ///   project's own existing convention (see `examples/*.hydra`).
+/// - Wraps single-line call arguments beyond 80 columns, including nested calls.
+///   Keeps strings, comments, and existing multiline argument lists intact.
 pub fn format_code(code: &str) -> String {
     let chars: Vec<char> = code.chars().collect();
     let mask = srcscan::mask_strings_and_comments(&chars);
@@ -53,6 +55,111 @@ pub fn format_code(code: &str) -> String {
         }
     }
 
+    wrap_arguments(&out)
+}
+
+struct Arguments {
+    end: usize,
+    commas: Vec<usize>,
+}
+
+fn wrap_arguments(code: &str) -> String {
+    let chars: Vec<char> = code.chars().collect();
+    let mask = srcscan::mask_strings_and_comments(&chars);
+    let mut out = String::with_capacity(code.len());
+    let mut start = 0;
+    for end in 0..=chars.len() {
+        if end == chars.len() || chars[end] == '\n' {
+            out.push_str(&wrap_argument_line(&chars[start..end], &mask[start..end]));
+            if end < chars.len() {
+                out.push('\n');
+            }
+            start = end + 1;
+        }
+    }
+    out
+}
+
+fn wrap_argument_line(chars: &[char], mask: &[bool]) -> String {
+    let mut delimiters: Vec<(char, usize, Vec<usize>)> = Vec::new();
+    let mut calls = std::collections::BTreeMap::new();
+    for (index, &c) in chars.iter().enumerate() {
+        if mask[index] {
+            continue;
+        }
+        match c {
+            '(' | '[' | '{' => delimiters.push((c, index, Vec::new())),
+            ',' => {
+                if let Some(('(', _, commas)) = delimiters.last_mut() {
+                    commas.push(index);
+                }
+            }
+            ')' | ']' | '}' => {
+                if let Some((opening, start, commas)) = delimiters.pop() {
+                    if !matches!((opening, c), ('(', ')') | ('[', ']') | ('{', '}')) {
+                        return chars.iter().collect();
+                    }
+                    let previous = chars[..start].iter().rposition(|c| !c.is_whitespace());
+                    if opening == '('
+                        && !commas.is_empty()
+                        && previous.is_some_and(|i| {
+                            !mask[i] && (chars[i].is_alphanumeric() || chars[i] == '_')
+                        })
+                    {
+                        calls.insert(start, Arguments { end: index, commas });
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+
+    let mut out = String::with_capacity(chars.len());
+    let mut indent: String = chars
+        .iter()
+        .take_while(|c| matches!(c, ' ' | '\t'))
+        .collect();
+    let mut wrapped: Vec<(Arguments, String)> = Vec::new();
+    let mut column = 0;
+    let mut index = 0;
+    while index < chars.len() {
+        if wrapped.last().is_some_and(|(call, _)| call.end == index) {
+            let (_, base) = wrapped.pop().unwrap();
+            out.truncate(out.trim_end_matches([' ', '\t']).len());
+            out.push('\n');
+            out.push_str(&base);
+            indent = base;
+            column = indent.chars().count();
+        }
+        out.push(chars[index]);
+        column += 1;
+        let next_indent = if let Some(call) = calls.remove(&index)
+            && column + call.end - index > 80
+        {
+            let next_indent = format!("{indent}  ");
+            wrapped.push((call, indent.clone()));
+            Some(next_indent)
+        } else if wrapped.last().is_some_and(|(call, _)| {
+            call.commas.binary_search(&index).is_ok()
+                && chars[index + 1..call.end]
+                    .iter()
+                    .any(|c| !matches!(c, ' ' | '\t'))
+        }) {
+            Some(format!("{}  ", wrapped.last().unwrap().1))
+        } else {
+            None
+        };
+        index += 1;
+        if let Some(next_indent) = next_indent {
+            out.push('\n');
+            out.push_str(&next_indent);
+            indent = next_indent;
+            column = indent.chars().count();
+            while index < chars.len() && !mask[index] && matches!(chars[index], ' ' | '\t') {
+                index += 1;
+            }
+        }
+    }
     out
 }
 
@@ -179,5 +286,60 @@ mod tests {
         let expected = code.strip_suffix("osc().out()").unwrap().to_owned() + "osc()\n  .out()";
         assert_eq!(format_code(code), expected);
         assert_eq!(format_code(&expected), expected);
+    }
+
+    #[test]
+    fn wraps_long_arguments_with_two_space_indentation() {
+        let argument = "time / 100 + time / 200 + time / 300";
+        let code = format!("osc(10).rotate({argument}, {argument}).out()");
+        let expected =
+            format!("osc(10)\n  .rotate(\n    {argument},\n    {argument}\n  )\n  .out()");
+        assert_eq!(format_code(&code), expected);
+        assert_eq!(format_code(&expected), expected);
+        assert_eq!(
+            crate::eval(&code).unwrap().shaders,
+            crate::eval(&expected).unwrap().shaders
+        );
+    }
+
+    #[test]
+    fn wraps_nested_calls_without_splitting_arrays_strings_or_comments() {
+        let argument = "[0.123456789, 0.234567890, 0.345678901, 0.456789012]";
+        let code =
+            format!("osc(1).modulate(noise({argument}, {argument}), 0.5).out() // keep, this");
+        let expected = format!(
+            "osc(1)\n  .modulate(\n    noise(\n      {argument},\n      {argument}\n    ),\n    0.5\n  )\n  .out() // keep, this"
+        );
+        assert_eq!(format_code(&code), expected);
+        assert_eq!(format_code(&expected), expected);
+
+        let code =
+            format!("call(\"comma, dot.method()\", /* keep, this */ {argument}, {argument},)");
+        let formatted = format_code(&code);
+        assert!(formatted.contains("\"comma, dot.method()\","));
+        assert!(formatted.contains(&format!("/* keep, this */ {argument},")));
+        assert_eq!(format_code(&formatted), formatted);
+    }
+
+    #[test]
+    fn wraps_reported_long_gallery_arguments_idempotently() {
+        let code = include_str!("../examples/gallery/du8mmm3YRFykP2xB.hydra");
+        let formatted = format_code(code);
+        assert!(formatted.contains(".modulateScale(\n"));
+        assert!(formatted.contains(".contrast(\n"));
+        assert!(
+            formatted
+                .lines()
+                .filter(|line| !line.trim_start().starts_with("//"))
+                .all(|line| line.chars().count() <= 80),
+            "{formatted}"
+        );
+        assert_eq!(format_code(&formatted), formatted);
+        let tokens = |text: &str| {
+            text.chars()
+                .filter(|c| !c.is_whitespace())
+                .collect::<String>()
+        };
+        assert_eq!(tokens(code), tokens(&formatted));
     }
 }

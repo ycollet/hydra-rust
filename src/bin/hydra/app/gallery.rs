@@ -1100,6 +1100,73 @@ mod tests {
     }
 
     #[test]
+    fn double_clicking_thumbnail_or_caption_loads_through_editor_confirmation() {
+        for target in 0..2 {
+            for editor_empty in [false, true] {
+                let fixture = Fixture::new();
+                std::fs::write(fixture.0.join("example.hydra"), "osc().out()").unwrap();
+                let mut gallery = fixture.gallery();
+                gallery.grid = true;
+                let ctx = egui::Context::default();
+                for _ in 0..3 {
+                    let _ = ctx.run(Default::default(), |ctx| {
+                        assert!(gallery.show(ctx, false, None, editor_empty).is_none());
+                    });
+                }
+                let position = ctx
+                    .read_response(gallery.navigation_ids[target])
+                    .unwrap()
+                    .rect
+                    .center();
+                let mut loaded = None;
+                for click in 0..2 {
+                    let input = egui::RawInput {
+                        time: Some(1.0 + f64::from(click) * 0.1),
+                        events: vec![
+                            egui::Event::PointerMoved(position),
+                            egui::Event::PointerButton {
+                                pos: position,
+                                button: egui::PointerButton::Primary,
+                                pressed: true,
+                                modifiers: egui::Modifiers::NONE,
+                            },
+                            egui::Event::PointerButton {
+                                pos: position,
+                                button: egui::PointerButton::Primary,
+                                pressed: false,
+                                modifiers: egui::Modifiers::NONE,
+                            },
+                        ],
+                        ..Default::default()
+                    };
+                    let _ = ctx.run(input, |ctx| {
+                        loaded = gallery.show(ctx, false, None, editor_empty);
+                    });
+                    assert_eq!(gallery.selected, Some(0));
+                    if click == 0 {
+                        assert!(loaded.is_none());
+                        assert!(gallery.pending_load.is_none());
+                        assert!(gallery.preferences.recent.is_empty());
+                    }
+                }
+                if editor_empty {
+                    assert_eq!(loaded.unwrap().script.code, "osc().out()");
+                    assert!(!gallery.open);
+                    assert_eq!(gallery.preferences.recent.len(), 1);
+                } else {
+                    assert!(loaded.is_none());
+                    assert!(gallery.open);
+                    assert_eq!(
+                        gallery.pending_load.as_ref().unwrap().script.code,
+                        "osc().out()"
+                    );
+                    assert!(gallery.preferences.recent.is_empty());
+                }
+            }
+        }
+    }
+
+    #[test]
     fn thumbnail_navigation_preserves_search_caret_and_focused_controls() {
         let fixture = Fixture::new();
         std::fs::write(fixture.0.join("example.hydra"), "osc().out()").unwrap();

@@ -172,6 +172,9 @@ impl Gallery {
                 if response.clicked() || label.clicked() {
                     self.select(index);
                 }
+                if response.double_clicked() || label.double_clicked() {
+                    self.queue_load(index, javascript);
+                }
             });
         });
     }
