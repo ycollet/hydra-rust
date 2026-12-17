@@ -1100,6 +1100,49 @@ mod tests {
     }
 
     #[test]
+    fn filtered_thumbnail_layout_stays_stable_after_switching_from_list() {
+        let fixture = Fixture::new();
+        for name in ["bxM1tXpP9d4NSO4i.hydra", "another.hydra"] {
+            std::fs::write(fixture.0.join(name), "src(s0).out()").unwrap();
+        }
+        let mut gallery = fixture.gallery();
+        gallery.query = "bxM1tXpP9d4NSO4i".into();
+        let ctx = egui::Context::default();
+        let input = || egui::RawInput {
+            screen_rect: Some(egui::Rect::from_min_size(
+                egui::Pos2::ZERO,
+                egui::vec2(1200.0, 900.0),
+            )),
+            ..Default::default()
+        };
+        for _ in 0..3 {
+            let _ = ctx.run(input(), |ctx| {
+                assert!(gallery.show(ctx, false, None, false).is_none());
+            });
+        }
+        assert_eq!(gallery.filtered.len(), 1);
+        gallery.grid = true;
+        gallery.scroll_selection = true;
+        let mut widths = Vec::new();
+        for _ in 0..10 {
+            let _ = ctx.run(input(), |ctx| {
+                assert!(gallery.show(ctx, false, None, false).is_none());
+            });
+            assert_eq!(gallery.navigation_ids.len(), 2);
+            let thumbnail = ctx.read_response(gallery.navigation_ids[0]).unwrap().rect;
+            let caption = ctx.read_response(gallery.navigation_ids[1]).unwrap().rect;
+            assert!(caption.top() >= thumbnail.bottom());
+            widths.push(thumbnail.width());
+        }
+        assert!(
+            widths[3..]
+                .iter()
+                .all(|width| (width - widths[3]).abs() < 1.0),
+            "{widths:?}"
+        );
+    }
+
+    #[test]
     fn double_clicking_thumbnail_or_caption_loads_through_editor_confirmation() {
         for target in 0..2 {
             for editor_empty in [false, true] {

@@ -106,7 +106,8 @@ impl Gallery {
         visible: &mut Vec<thumbnails::Key>,
     ) {
         ui.push_id(index, |ui| {
-            ui.allocate_ui(egui::vec2(width, height), |ui| {
+            let layout = egui::Layout::top_down(egui::Align::Min);
+            ui.allocate_ui_with_layout(egui::vec2(width, height), layout, |ui| {
                 ui.set_min_size(egui::vec2(width, height));
                 let key = (index, self.entries[index].javascript(javascript));
                 let size = (width - 4.0).max(1.0);
