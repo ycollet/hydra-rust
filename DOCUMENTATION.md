@@ -82,7 +82,7 @@ The `Enter`-based shortcuts mirror [upstream Hydra](https://github.com/hydra-syn
 | `Esc` | Close the offline language reference when open |
 | `Ctrl/Cmd + Enter` | Evaluate only the line the cursor is on |
 | `Alt + Enter` | Evaluate the current "block": the contiguous run of non-blank lines around the cursor, stopping at the first blank line (or file boundary) above/below |
-| `Ctrl/Cmd + Shift + Enter` | Evaluate the whole sketch |
+| `Ctrl/Cmd + Shift + Enter` | Evaluate the whole sketch and reset output buffers on success |
 | `Ctrl/Cmd + Alt + Enter` | Evaluate only the selected text in the editor (falls back to the whole sketch if there's no selection) |
 | `Ctrl/Cmd + S` | Save the current sketch to a `.hydra` file |
 | `Ctrl/Cmd + O` | Open a `.hydra` file |
@@ -1285,6 +1285,15 @@ Failed evaluation preserves the current graphics and slider values.
 Older scenes without parameter values use their declared defaults.
 New bank and slot exports use format version 3; versions 1 and 2 remain readable.
 Plain `.hydra` files store code, not live slider values.
+
+#### Buffer reset
+
+Whole-script evaluation resets all output buffers after the new script compiles successfully.
+Line, block, and selection evaluations keep feedback history.
+Failed evaluations leave the running script and its buffers unchanged.
+Use **Reset buffers** in the sidebar to clear `o0`–`o3` and their stored delay history without reevaluating.
+The button does not stop the script, reset playback time, or disconnect live inputs.
+For example, reset buffers before restarting a feedback pattern with `src(o0).add(noise(4), 0.1).out(o0)`.
 
 #### Output previews
 

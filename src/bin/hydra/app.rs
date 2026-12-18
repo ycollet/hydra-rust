@@ -133,6 +133,7 @@ pub struct HydraApp {
     parameters: Vec<Parameter>,
     parameter_values: ParameterValues,
     evaluation_id: u64,
+    evaluation_reset_buffers: Option<u64>,
     parameter_preset: Option<(u64, ParameterValues)>,
     #[cfg(feature = "nsm")]
     nsm: Option<hydra_rust::nsm::NsmClient>,
@@ -287,6 +288,7 @@ impl HydraApp {
             parameters: Vec::new(),
             parameter_values: session.parameters,
             evaluation_id: 0,
+            evaluation_reset_buffers: None,
             parameter_preset: None,
             #[cfg(feature = "nsm")]
             nsm,
@@ -588,10 +590,14 @@ impl HydraApp {
 
     fn evaluate(&mut self) {
         let code = self.code.clone();
-        self.evaluate_code(&code);
+        self.evaluate_code_with_reset(&code, true);
     }
 
     fn evaluate_code(&mut self, code: &str) {
+        self.evaluate_code_with_reset(code, false);
+    }
+
+    fn evaluate_code_with_reset(&mut self, code: &str, reset_buffers: bool) {
         self.pending_confirmation = false;
         let Some(renderer) = &self.renderer else {
             return;
@@ -634,6 +640,7 @@ impl HydraApp {
         }
         self.evaluation_empty = code.is_empty() && !self.javascript;
         self.evaluation_id = self.evaluator.submit(request);
+        self.evaluation_reset_buffers = reset_buffers.then_some(self.evaluation_id);
         self.parameter_preset = None;
     }
 
@@ -737,6 +744,9 @@ impl HydraApp {
                     self.evaluator.resolve(id, false);
                     Self::report_error(&mut self.error, message);
                     return false;
+                }
+                if self.evaluation_reset_buffers.take() == Some(id) {
+                    self.pending_buffer_clear.fill(true);
                 }
                 self.evaluator.resolve(id, true);
                 self.parameters = result.parameters.clone();
@@ -1320,6 +1330,15 @@ impl HydraApp {
                     if ui.button("Script gallery... (F2)").clicked() {
                         self.gallery.open = true;
                     }
+                    if ui
+                        .button("Reset buffers")
+                        .on_hover_text(
+                            "Clear o0-o3 and their history without stopping the script or live inputs.",
+                        )
+                        .clicked()
+                    {
+                        self.pending_buffer_clear.fill(true);
+                    }
                     ui.add_space(8.0);
                     #[cfg(feature = "javascript")]
                     {
@@ -1589,7 +1608,7 @@ impl HydraApp {
                         ui.small("Tab — toggle this panel");
                         ui.small("Ctrl+Enter — evaluate line");
                         ui.small("Alt+Enter — evaluate block");
-                        ui.small("Ctrl+Shift+Enter — evaluate all");
+                        ui.small("Ctrl+Shift+Enter — evaluate all, reset buffers");
                         ui.small("Ctrl+Alt+Enter — evaluate selection");
                         ui.small("Ctrl+Shift+H — toggle editor");
                         ui.small("Ctrl+S — save");
