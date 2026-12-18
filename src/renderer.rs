@@ -703,6 +703,18 @@ impl ShaderRenderer {
         }
     }
 
+    /// Removes the previous producer's image while a replacement starts.
+    pub fn clear_source(&mut self, slot: usize) {
+        self.upload_source(
+            slot,
+            &SourceFrame {
+                pixels: vec![0; 3],
+                width: 1,
+                height: 1,
+            },
+        );
+    }
+
     /// Compiles each buffer's shader, swapping in the new program on
     /// success (the previous one, if any, is deleted either way - a
     /// compile failure just means that buffer keeps rendering nothing

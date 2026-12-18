@@ -1487,6 +1487,17 @@ cargo run --features webcam --bin hydra
 (`o0`-`o3`, e.g. `o0.initCam()`) is a common typo and now raises an eval
 error instead of silently doing nothing.
 
+In the standalone app, `initCam()` stops the previous producer and clears its last image from that source slot.
+The slot stays black until the camera supplies a frame, instead of showing an old video.
+Camera startup, capture, and decoding failures appear in the error notification and camera status.
+Reevaluating `initCam()` retries a failed camera.
+For example:
+
+```javascript
+s0.initCam()
+src(s0).out(o0)
+```
+
 Captured frames are flipped vertically before upload on every platform, to
 correct for `nokhwa`'s decoded row order (top-down on both the AVFoundation/
 macOS and V4L2/Linux backends we've tested) versus the source-sampling

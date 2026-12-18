@@ -1429,6 +1429,47 @@ fn native_rendering_uploads_callbacks_and_preserves_programs_after_compile_failu
             glow::PixelPackData::Slice(Some(&mut pixel)),
         );
         assert_eq!(&pixel[..3], &[255, 0, 0]);
+        renderer.clear_source(2);
+        render_multipass(
+            &gl,
+            &renderer.snapshot(),
+            renderer.ping(),
+            uniforms([0.0; 128]),
+        );
+        gl.read_pixels(
+            4,
+            4,
+            1,
+            1,
+            glow::RGBA,
+            glow::UNSIGNED_BYTE,
+            glow::PixelPackData::Slice(Some(&mut pixel)),
+        );
+        assert_eq!(&pixel[..3], &[0, 0, 0]);
+        renderer.upload_source(
+            2,
+            &hydra_rust::source::SourceFrame {
+                pixels: [0, 0, 255].repeat(4),
+                width: 2,
+                height: 2,
+            },
+        );
+        render_multipass(
+            &gl,
+            &renderer.snapshot(),
+            renderer.ping(),
+            uniforms([0.0; 128]),
+        );
+        gl.read_pixels(
+            4,
+            4,
+            1,
+            1,
+            glow::RGBA,
+            glow::UNSIGNED_BYTE,
+            glow::PixelPackData::Slice(Some(&mut pixel)),
+        );
+        assert_eq!(&pixel[..3], &[0, 0, 255]);
         gl.bind_framebuffer(glow::FRAMEBUFFER, None);
         gl.delete_framebuffer(target);
         gl.delete_texture(texture);

@@ -7,7 +7,7 @@ pub(super) fn apply_request(
     #[cfg(feature = "video")] videos: &mut hydra_rust::video::VideoManager,
     #[cfg(feature = "stream")] streams: &mut hydra_rust::stream::StreamManager,
     #[cfg(feature = "screen")] screens: &mut hydra_rust::screen::ScreenManager,
-) {
+) -> Option<usize> {
     let slot = match request {
         #[cfg(feature = "screen")]
         SourceRequest::InitScreen { slot, .. } => *slot,
@@ -61,6 +61,7 @@ pub(super) fn apply_request(
         #[cfg(feature = "stream")]
         SourceRequest::InitStream { addr, .. } => streams.init_stream(slot, addr.clone()),
     }
+    (!defer_replacement).then_some(slot)
 }
 
 #[cfg(feature = "image_url")]

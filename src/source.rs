@@ -59,11 +59,6 @@ mod imp {
         pub name: String,
     }
 
-    enum SlotMessage {
-        Frame(SourceFrame),
-        Status(CameraStatus),
-    }
-
     enum CameraCommand {
         Open(u32),
         Close,
@@ -72,7 +67,8 @@ mod imp {
 
     struct CameraSlot {
         command_tx: mpsc::Sender<CameraCommand>,
-        message_rx: Receiver<SlotMessage>,
+        frame_rx: Receiver<SourceFrame>,
+        status_rx: Receiver<CameraStatus>,
         status: CameraStatus,
         current_camera: Option<u32>,
     }
@@ -80,16 +76,18 @@ mod imp {
     impl CameraSlot {
         fn new(slot: usize) -> Self {
             let (cmd_tx, cmd_rx) = mpsc::channel();
-            let (msg_tx, msg_rx) = mpsc::sync_channel(2);
+            let (frame_tx, frame_rx) = mpsc::sync_channel(2);
+            let (status_tx, status_rx) = mpsc::channel();
 
             thread::Builder::new()
                 .name(format!("hydra-cam-{slot}"))
-                .spawn(move || slot_thread(slot, cmd_rx, msg_tx))
+                .spawn(move || slot_thread(slot, cmd_rx, frame_tx, status_tx))
                 .expect("spawn camera slot thread");
 
             Self {
                 command_tx: cmd_tx,
-                message_rx: msg_rx,
+                frame_rx,
+                status_rx,
                 status: CameraStatus::Idle,
                 current_camera: None,
             }
@@ -106,6 +104,7 @@ mod imp {
     pub struct SourceManager {
         slots: [Option<CameraSlot>; NUM_SOURCES],
         cached_cameras: Vec<CameraInfo>,
+        errors: [Option<String>; NUM_SOURCES],
     }
 
     impl SourceManager {
@@ -133,13 +132,16 @@ mod imp {
                 .is_ok()
             {
                 camera_slot.current_camera = Some(camera_index);
+                camera_slot.status = CameraStatus::Opening { camera_index };
             } else {
                 self.slots[slot] = None;
                 self.slots[slot] = Some(CameraSlot::new(slot));
                 let s = self.slots[slot].as_mut().unwrap();
                 let _ = s.command_tx.send(CameraCommand::Open(camera_index));
                 s.current_camera = Some(camera_index);
+                s.status = CameraStatus::Opening { camera_index };
             }
+            self.errors[slot] = None;
         }
 
         pub fn close_cam(&mut self, slot: usize) {
@@ -156,14 +158,29 @@ mod imp {
             let s = self.slots[slot].as_mut()?;
             let mut latest_frame = None;
 
-            while let Ok(msg) = s.message_rx.try_recv() {
-                match msg {
-                    SlotMessage::Frame(f) => latest_frame = Some(f),
-                    SlotMessage::Status(status) => s.status = status,
+            while let Ok(status) = s.status_rx.try_recv() {
+                if let CameraStatus::Active { camera_index, .. } = &status {
+                    s.current_camera = Some(*camera_index);
                 }
+                if let CameraStatus::Error {
+                    camera_index,
+                    message,
+                } = &status
+                {
+                    self.errors[slot] =
+                        Some(format!("initCam: s{slot} camera {camera_index}: {message}"));
+                    s.current_camera = None;
+                }
+                s.status = status;
             }
-
+            while let Ok(frame) = s.frame_rx.try_recv() {
+                latest_frame = Some(frame);
+            }
             latest_frame
+        }
+
+        pub fn take_error(&mut self) -> Option<String> {
+            self.errors.iter_mut().find_map(Option::take)
         }
 
         pub fn status(&self, slot: usize) -> &CameraStatus {
@@ -198,6 +215,7 @@ mod imp {
         pub fn stop(&mut self, slot: usize) {
             if slot < NUM_SOURCES {
                 self.slots[slot] = None;
+                self.errors[slot] = None;
             }
         }
 
@@ -211,7 +229,8 @@ mod imp {
     fn slot_thread(
         slot: usize,
         command_rx: mpsc::Receiver<CameraCommand>,
-        message_tx: SyncSender<SlotMessage>,
+        frame_tx: SyncSender<SourceFrame>,
+        status_tx: mpsc::Sender<CameraStatus>,
     ) {
         let mut camera: Option<Camera> = None;
         let mut active_index: u32 = 0;
@@ -234,16 +253,14 @@ mod imp {
                         drop(cam);
                         thread::sleep(Duration::from_millis(50));
                     }
-                    let _ = message_tx.try_send(SlotMessage::Status(CameraStatus::Opening {
-                        camera_index: idx,
-                    }));
-                    camera = open_camera(slot, idx, &message_tx);
+                    let _ = status_tx.send(CameraStatus::Opening { camera_index: idx });
+                    camera = open_camera(slot, idx, &status_tx);
                 }
                 Some(CameraCommand::Close) => {
                     if let Some(mut cam) = camera.take() {
                         let _ = cam.stop_stream();
                     }
-                    let _ = message_tx.try_send(SlotMessage::Status(CameraStatus::Idle));
+                    let _ = status_tx.send(CameraStatus::Idle);
                 }
                 Some(CameraCommand::Shutdown) => {
                     if let Some(mut cam) = camera.take() {
@@ -278,30 +295,35 @@ mod imp {
                                 height,
                                 pixels,
                             };
-                            match message_tx.try_send(SlotMessage::Frame(frame)) {
+                            match frame_tx.try_send(frame) {
                                 Ok(()) | Err(TrySendError::Full(_)) => {}
                                 Err(TrySendError::Disconnected(_)) => break,
                             }
                         }
                         Err(e) => {
                             log::warn!("slot {slot} decode error: {e}");
+                            let _ = status_tx.send(CameraStatus::Error {
+                                camera_index: active_index,
+                                message: format!("decode error: {e}"),
+                            });
+                            camera = None;
                         }
                     },
                     Ok(Err(e)) => {
                         let msg = e.to_string();
                         log::warn!("slot {slot} frame error: {msg}");
-                        let _ = message_tx.try_send(SlotMessage::Status(CameraStatus::Error {
+                        let _ = status_tx.send(CameraStatus::Error {
                             camera_index: active_index,
                             message: msg,
-                        }));
+                        });
                         camera = None;
                     }
                     Err(_) => {
                         log::warn!("slot {slot} camera crashed (caught panic)");
-                        let _ = message_tx.try_send(SlotMessage::Status(CameraStatus::Error {
+                        let _ = status_tx.send(CameraStatus::Error {
                             camera_index: active_index,
                             message: "camera crashed".into(),
-                        }));
+                        });
                         camera = None;
                     }
                 }
@@ -341,7 +363,7 @@ mod imp {
         )
     }
 
-    fn open_camera(slot: usize, index: u32, tx: &SyncSender<SlotMessage>) -> Option<Camera> {
+    fn open_camera(slot: usize, index: u32, tx: &mpsc::Sender<CameraStatus>) -> Option<Camera> {
         let mut camera = match try_open(index, RequestedFormatType::None)
             .or_else(|_| try_open(index, RequestedFormatType::AbsoluteHighestFrameRate))
             .or_else(|_| try_open(index, RequestedFormatType::AbsoluteHighestResolution))
@@ -349,20 +371,20 @@ mod imp {
             Ok(c) => c,
             Err(e) => {
                 log::warn!("slot {slot}: failed to open camera {index}: {e}");
-                let _ = tx.try_send(SlotMessage::Status(CameraStatus::Error {
+                let _ = tx.send(CameraStatus::Error {
                     camera_index: index,
                     message: format!("failed to open: {e}"),
-                }));
+                });
                 return None;
             }
         };
 
         if let Err(e) = camera.open_stream() {
             log::warn!("slot {slot}: failed to start camera {index}: {e}");
-            let _ = tx.try_send(SlotMessage::Status(CameraStatus::Error {
+            let _ = tx.send(CameraStatus::Error {
                 camera_index: index,
                 message: format!("failed to start stream: {e}"),
-            }));
+            });
             return None;
         }
 
@@ -374,14 +396,60 @@ mod imp {
             res.height()
         );
 
-        let _ = tx.try_send(SlotMessage::Status(CameraStatus::Active {
+        let _ = tx.send(CameraStatus::Active {
             camera_index: index,
             camera_name: name,
             width: res.width(),
             height: res.height(),
-        }));
+        });
 
         Some(camera)
+    }
+
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+
+        #[test]
+        fn camera_errors_survive_a_full_frame_queue_and_allow_retry() {
+            let (command_tx, command_rx) = mpsc::channel();
+            let (frame_tx, frame_rx) = mpsc::sync_channel(2);
+            let (status_tx, status_rx) = mpsc::channel();
+            let mut manager = SourceManager::default();
+            manager.slots[0] = Some(CameraSlot {
+                command_tx,
+                frame_rx,
+                status_rx,
+                status: CameraStatus::Opening { camera_index: 0 },
+                current_camera: Some(0),
+            });
+            for _ in 0..2 {
+                frame_tx
+                    .try_send(SourceFrame {
+                        pixels: vec![0; 3],
+                        width: 1,
+                        height: 1,
+                    })
+                    .ok()
+                    .unwrap();
+            }
+            status_tx
+                .send(CameraStatus::Error {
+                    camera_index: 0,
+                    message: "camera unavailable".into(),
+                })
+                .unwrap();
+            manager.poll(0);
+            assert!(matches!(manager.status(0), CameraStatus::Error { .. }));
+            assert_eq!(
+                manager.take_error().as_deref(),
+                Some("initCam: s0 camera 0: camera unavailable")
+            );
+            assert!(manager.take_error().is_none());
+            manager.init_cam(0, 0);
+            assert!(matches!(command_rx.try_recv(), Ok(CameraCommand::Open(0))));
+            assert!(matches!(manager.status(0), CameraStatus::Opening { .. }));
+        }
     }
 }
 

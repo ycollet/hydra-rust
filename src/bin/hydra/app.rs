@@ -792,7 +792,7 @@ impl HydraApp {
                     feature = "stream"
                 ))]
                 for req in &result.source_requests {
-                    sources::apply_request(
+                    if let Some(slot) = sources::apply_request(
                         req,
                         #[cfg(feature = "webcam")]
                         &mut self.source_manager,
@@ -804,7 +804,9 @@ impl HydraApp {
                         &mut self.stream_manager,
                         #[cfg(feature = "screen")]
                         &mut self.screen_manager,
-                    );
+                    ) {
+                        renderer.clear_source(slot);
+                    }
                 }
                 #[cfg(feature = "audio")]
                 {
@@ -1039,6 +1041,10 @@ impl HydraApp {
             if let Some(frame) = self.source_manager.poll(slot) {
                 renderer.upload_source(slot, &frame);
             }
+        }
+        #[cfg(feature = "webcam")]
+        if let Some(error) = self.source_manager.take_error() {
+            Self::report_error(&mut self.error, error);
         }
         #[cfg(feature = "image_url")]
         for slot in 0..NUM_SOURCES {
