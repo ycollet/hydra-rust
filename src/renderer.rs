@@ -1294,29 +1294,7 @@ pub fn render_output_preview(
     }
     unsafe {
         if snapshot.programs[output].is_none() {
-            let scissor_enabled = gl.is_enabled(glow::SCISSOR_TEST);
-            let mut scissor = [0; 4];
-            let mut mask = [0; 4];
-            gl.get_parameter_i32_slice(glow::SCISSOR_BOX, &mut scissor);
-            gl.get_parameter_i32_slice(glow::COLOR_WRITEMASK, &mut mask);
-            let mut clip = viewport;
-            if scissor_enabled {
-                for axis in 0..2 {
-                    let end = (viewport[axis] + viewport[axis + 2])
-                        .min(scissor[axis] + scissor[axis + 2]);
-                    clip[axis] = viewport[axis].max(scissor[axis]);
-                    clip[axis + 2] = (end - clip[axis]).max(0);
-                }
-            }
-            gl.enable(glow::SCISSOR_TEST);
-            gl.scissor(clip[0], clip[1], clip[2], clip[3]);
-            gl.color_mask(true, true, true, true);
-            gl.clear_buffer_f32_slice(glow::COLOR, 0, &[0.0, 0.0, 0.0, 1.0]);
-            gl.color_mask(mask[0] != 0, mask[1] != 0, mask[2] != 0, mask[3] != 0);
-            gl.scissor(scissor[0], scissor[1], scissor[2], scissor[3]);
-            if !scissor_enabled {
-                gl.disable(glow::SCISSOR_TEST);
-            }
+            clear_preview_channels(gl, viewport, [true; 4]);
             return Ok(());
         }
         // Blitting avoids sharing shader and vertex state with the surrounding menu.
@@ -1343,6 +1321,7 @@ pub fn render_output_preview(
                 glow::READ_FRAMEBUFFER,
                 std::num::NonZeroU32::new(previous_read as u32).map(glow::NativeFramebuffer),
             );
+            clear_preview_channels(gl, viewport, [false, false, false, true]);
             return Ok(());
         }
         let mut previous_viewport = [0; 4];
@@ -1381,8 +1360,38 @@ pub fn render_output_preview(
         if blend {
             gl.enable(glow::BLEND);
         }
+        clear_preview_channels(gl, viewport, [false, false, false, true]);
     }
     Ok(())
+}
+
+unsafe fn clear_preview_channels(gl: &glow::Context, viewport: [i32; 4], channels: [bool; 4]) {
+    unsafe {
+        let scissor_enabled = gl.is_enabled(glow::SCISSOR_TEST);
+        let mut scissor = [0; 4];
+        let mut mask = [0; 4];
+        gl.get_parameter_i32_slice(glow::SCISSOR_BOX, &mut scissor);
+        gl.get_parameter_i32_slice(glow::COLOR_WRITEMASK, &mut mask);
+        let mut clip = viewport;
+        if scissor_enabled {
+            for axis in 0..2 {
+                let end =
+                    (viewport[axis] + viewport[axis + 2]).min(scissor[axis] + scissor[axis + 2]);
+                clip[axis] = viewport[axis].max(scissor[axis]);
+                clip[axis + 2] = (end - clip[axis]).max(0);
+            }
+        }
+        gl.enable(glow::SCISSOR_TEST);
+        gl.scissor(clip[0], clip[1], clip[2], clip[3]);
+        gl.color_mask(channels[0], channels[1], channels[2], channels[3]);
+        // Preview transparency must not expose interface content behind the buffer.
+        gl.clear_buffer_f32_slice(glow::COLOR, 0, &[0.0, 0.0, 0.0, 1.0]);
+        gl.color_mask(mask[0] != 0, mask[1] != 0, mask[2] != 0, mask[3] != 0);
+        gl.scissor(scissor[0], scissor[1], scissor[2], scissor[3]);
+        if !scissor_enabled {
+            gl.disable(glow::SCISSOR_TEST);
+        }
+    }
 }
 
 pub fn read_capture(

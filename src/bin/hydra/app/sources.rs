@@ -20,29 +20,32 @@ pub(super) fn apply_request(
         #[cfg(feature = "stream")]
         SourceRequest::InitStream { slot, .. } => *slot,
     };
-    // Old producers can overwrite the replacement unless they stop before loading starts.
-    #[cfg(feature = "webcam")]
-    if !matches!(request, SourceRequest::InitCam { .. }) {
-        cameras.stop(slot);
-    }
     #[cfg(feature = "image_url")]
-    if !matches!(
+    let defer_replacement = matches!(
         request,
         SourceRequest::InitImage { .. } | SourceRequest::InitGif { .. }
-    ) {
+    );
+    #[cfg(not(feature = "image_url"))]
+    let defer_replacement = false;
+    if !defer_replacement {
+        #[cfg(feature = "webcam")]
+        if !matches!(request, SourceRequest::InitCam { .. }) {
+            cameras.stop(slot);
+        }
+        #[cfg(feature = "image_url")]
         images.stop(slot);
-    }
-    #[cfg(feature = "video")]
-    if !matches!(request, SourceRequest::InitVideo { .. }) {
-        videos.stop(slot);
-    }
-    #[cfg(feature = "stream")]
-    if !matches!(request, SourceRequest::InitStream { .. }) {
-        streams.stop(slot);
-    }
-    #[cfg(feature = "screen")]
-    if !matches!(request, SourceRequest::InitScreen { .. }) {
-        screens.stop(slot);
+        #[cfg(feature = "video")]
+        if !matches!(request, SourceRequest::InitVideo { .. }) {
+            videos.stop(slot);
+        }
+        #[cfg(feature = "stream")]
+        if !matches!(request, SourceRequest::InitStream { .. }) {
+            streams.stop(slot);
+        }
+        #[cfg(feature = "screen")]
+        if !matches!(request, SourceRequest::InitScreen { .. }) {
+            screens.stop(slot);
+        }
     }
     match request {
         #[cfg(feature = "screen")]
@@ -58,6 +61,30 @@ pub(super) fn apply_request(
         #[cfg(feature = "stream")]
         SourceRequest::InitStream { addr, .. } => streams.init_stream(slot, addr.clone()),
     }
+}
+
+#[cfg(feature = "image_url")]
+pub(super) fn poll_image<T>(
+    images: &mut hydra_rust::imageload::ImageManager,
+    slot: usize,
+    consume: impl FnOnce(&hydra_rust::source::SourceFrame) -> T,
+    #[cfg(feature = "webcam")] cameras: &mut hydra_rust::source::SourceManager,
+    #[cfg(feature = "video")] videos: &mut hydra_rust::video::VideoManager,
+    #[cfg(feature = "stream")] streams: &mut hydra_rust::stream::StreamManager,
+    #[cfg(feature = "screen")] screens: &mut hydra_rust::screen::ScreenManager,
+) -> Option<T> {
+    // Failed downloads must not interrupt the source currently feeding this slot.
+    images.poll_with(slot, |frame| {
+        #[cfg(feature = "webcam")]
+        cameras.stop(slot);
+        #[cfg(feature = "video")]
+        videos.stop(slot);
+        #[cfg(feature = "stream")]
+        streams.stop(slot);
+        #[cfg(feature = "screen")]
+        screens.stop(slot);
+        consume(frame)
+    })
 }
 
 #[cfg(all(test, feature = "image_url", feature = "video"))]
@@ -95,6 +122,21 @@ mod tests {
                 #[cfg(feature = "screen")]
                 &mut self.screens,
             );
+        }
+
+        fn poll_image(&mut self, slot: usize) -> Option<hydra_rust::source::SourceFrame> {
+            poll_image(
+                &mut self.images,
+                slot,
+                Clone::clone,
+                #[cfg(feature = "webcam")]
+                &mut self.cameras,
+                &mut self.videos,
+                #[cfg(feature = "stream")]
+                &mut self.streams,
+                #[cfg(feature = "screen")]
+                &mut self.screens,
+            )
         }
     }
 
@@ -163,6 +205,14 @@ mod tests {
                     let name = match request.split_whitespace().nth(1).unwrap() {
                         "/image.png" => "image.png",
                         "/video.gif" => "video.gif",
+                        "/missing.png" => {
+                            socket
+                                .write_all(
+                                    b"HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n",
+                                )
+                                .unwrap();
+                            continue;
+                        }
                         other => panic!("unexpected test HTTP path: {other}"),
                     };
                     let bytes = std::fs::read(root.join(name)).unwrap();
@@ -234,10 +284,10 @@ mod tests {
             slot: 0,
             url: fixture.image_url("image.png"),
         });
+        wait_frame(|| inputs.videos.poll(0));
         let image = wait_frame(|| {
-            assert!(inputs.videos.poll(0).is_none());
             assert!(inputs.images.take_error().is_none());
-            inputs.images.poll(0)
+            inputs.poll_image(0)
         });
         assert_eq!(&image.pixels[..3], &[0, 0, 255]);
         wait_frame(|| inputs.videos.poll(1));
@@ -247,7 +297,7 @@ mod tests {
             slot: 0,
             url: fixture.image_url("video.gif"),
         });
-        wait_frame(|| inputs.images.poll(0));
+        wait_frame(|| inputs.poll_image(0));
         inputs.apply(SourceRequest::InitVideo {
             slot: 0,
             url: fixture.url("video.gif"),
@@ -256,5 +306,39 @@ mod tests {
             assert!(inputs.images.poll(0).is_none());
             inputs.videos.poll(0)
         });
+    }
+
+    #[test]
+    fn failed_image_download_preserves_live_source_and_reports_error() {
+        if !ffmpeg_sidecar::command::ffmpeg_is_installed() {
+            eprintln!("Skipping video replacement regression: ffmpeg is unavailable");
+            return;
+        }
+        let fixture = Fixture::new();
+        let mut inputs = Inputs::default();
+        inputs.apply(SourceRequest::InitVideo {
+            slot: 0,
+            url: fixture.url("video.gif"),
+        });
+        wait_frame(|| inputs.videos.poll(0));
+        inputs.apply(SourceRequest::InitImage {
+            slot: 0,
+            url: fixture.image_url("missing.png"),
+        });
+        let deadline = Instant::now() + Duration::from_secs(10);
+        let error = loop {
+            assert!(inputs.poll_image(0).is_none());
+            if let Some(error) = inputs.images.take_error() {
+                break error;
+            }
+            assert!(Instant::now() < deadline, "download error was not reported");
+            std::thread::sleep(Duration::from_millis(10));
+        };
+        assert!(
+            error.contains("initImage") && error.contains("404"),
+            "{error}"
+        );
+        wait_frame(|| inputs.videos.poll(0));
+        assert!(inputs.images.take_error().is_none());
     }
 }

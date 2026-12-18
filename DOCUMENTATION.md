@@ -1293,6 +1293,10 @@ Previews retain each output's aspect ratio and match the main display's orientat
 They sample existing textures without reading pixels back to the processor.
 They do not rerun sketch shaders, advance feedback, or allocate separate render targets.
 Outputs without an active shader show black previews.
+Previews display opaque RGB colors, even when masks or `luma()` produce transparent pixels.
+This prevents shortcut text or other interface content from showing through.
+The synthesis buffers retain their original alpha channels.
+For example, `osc().mask(shape(4)).out(o2)` still supplies its mask when another output reads `o2`.
 Their stored images remain available for feedback when you switch scenes.
 
 ```javascript
@@ -1371,8 +1375,10 @@ They do not create browser cameras, canvases, or media elements.
 
 Locations use the same rules as their native source managers.
 Image and animated-image loading use network URLs; JavaScript library loading remains local-only.
-In the standalone app, reinitializing a slot stops its previous source.
-For example, `s0.initImage(...)` stops a video previously assigned to `s0`.
+In the standalone app, image requests keep the current camera, video, stream, or screen capture running until loading succeeds.
+For example, `s0.initImage(...)` stops a video assigned to `s0` only when the image is ready.
+Failed image requests show an error and leave that live source running.
+Other source requests stop the previous source immediately.
 Sources in other slots remain unchanged.
 For example, camera capture requires a build with `javascript,webcam`.
 Generic browser canvas initialization remains unsupported.
@@ -2360,6 +2366,21 @@ Cancellation checks run between download reads and GIF frames.
 A running native decoder may finish before noticing cancellation.
 For example, evaluating `s0.initImage("https://example.com/new.png")` cancels an older pending load for `s0`.
 Requests use a 20-second timeout and a two-second socket-read timeout.
+
+Image downloads run in the background, without pausing rendering.
+The standalone app replaces a live source only after an image or GIF loads successfully.
+Failed downloads show an error and preserve that live source.
+For example, this patch keeps the camera running if the image request fails:
+
+```javascript
+s0.initCam()
+s0.initImage("https://example.com/picture.png")
+osc(6).mult(src(s0), 1).out(o0)
+render(o0)
+```
+
+An unwritten output buffer starts black, so multiplying by it produces black.
+For example, `src(o0).mult(o1).out(o2)` needs a patch writing to `o1` to show a picture.
 
 Standalone animation uploads borrow decoded pixels instead of cloning whole frames.
 Unchanged frames still produce no upload.

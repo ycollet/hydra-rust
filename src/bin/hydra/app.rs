@@ -1032,8 +1032,19 @@ impl HydraApp {
         }
         #[cfg(feature = "image_url")]
         for slot in 0..NUM_SOURCES {
-            self.image_manager
-                .poll_with(slot, |frame| renderer.upload_source(slot, frame));
+            sources::poll_image(
+                &mut self.image_manager,
+                slot,
+                |frame| renderer.upload_source(slot, frame),
+                #[cfg(feature = "webcam")]
+                &mut self.source_manager,
+                #[cfg(feature = "video")]
+                &mut self.video_manager,
+                #[cfg(feature = "stream")]
+                &mut self.stream_manager,
+                #[cfg(feature = "screen")]
+                &mut self.screen_manager,
+            );
         }
         #[cfg(feature = "image_url")]
         if let Some(error) = self.image_manager.take_error() {

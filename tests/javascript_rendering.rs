@@ -493,9 +493,104 @@ fn live_parameters_and_previews_preserve_programs_feedback_and_graphics_state() 
                     [0, 0, 8, 8],
                 )
                 .unwrap();
-                assert_eq!(pixel(), [0; 4]);
+                assert_eq!(pixel(), [0, 0, 0, 255]);
             }
         }
+        renderer.ensure_resolution_checked(8, 8).unwrap();
+        let transparent = hydra_rust::eval("solid(0.2,0.4,0.6,0).out(o2);render(o2)").unwrap();
+        assert!(renderer.compile_result_atomic(&transparent).is_empty());
+        render_multipass(
+            &gl,
+            &renderer.snapshot(),
+            renderer.ping(),
+            uniforms([0.0; 128]),
+        );
+        assert_eq!(pixel(), [51, 102, 153, 0]);
+        gl.enable(glow::SCISSOR_TEST);
+        gl.scissor(2, 2, 2, 4);
+        gl.color_mask(true, true, true, false);
+        hydra_rust::renderer::render_output_preview(
+            &gl,
+            &renderer.snapshot(),
+            renderer.ping(),
+            2,
+            [2, 2, 4, 4],
+        )
+        .unwrap();
+        gl.read_pixels(
+            0,
+            0,
+            8,
+            8,
+            glow::RGBA,
+            glow::UNSIGNED_BYTE,
+            glow::PixelPackData::Slice(Some(&mut pixels)),
+        );
+        for y in 0..8 {
+            for x in 0..8 {
+                let expected_alpha = if (2..4).contains(&x) && (2..6).contains(&y) {
+                    255
+                } else {
+                    0
+                };
+                assert_eq!(
+                    &pixels[(y * 8 + x) * 4..][..4],
+                    &[51, 102, 153, expected_alpha]
+                );
+            }
+        }
+        let mut mask = [0; 4];
+        gl.get_parameter_i32_slice(glow::COLOR_WRITEMASK, &mut mask);
+        assert_eq!(mask, [1, 1, 1, 0]);
+        gl.disable(glow::SCISSOR_TEST);
+        gl.color_mask(true, true, true, true);
+        render_multipass(
+            &gl,
+            &renderer.snapshot(),
+            renderer.ping(),
+            uniforms([0.0; 128]),
+        );
+        assert_eq!(pixel(), [51, 102, 153, 0]);
+        let multisample = gl.create_framebuffer().unwrap();
+        let storage = gl.create_renderbuffer().unwrap();
+        gl.bind_renderbuffer(glow::RENDERBUFFER, Some(storage));
+        gl.renderbuffer_storage_multisample(glow::RENDERBUFFER, 4, glow::RGBA8, 8, 8);
+        gl.bind_framebuffer(glow::FRAMEBUFFER, Some(multisample));
+        gl.framebuffer_renderbuffer(
+            glow::FRAMEBUFFER,
+            glow::COLOR_ATTACHMENT0,
+            glow::RENDERBUFFER,
+            Some(storage),
+        );
+        assert_eq!(
+            gl.check_framebuffer_status(glow::FRAMEBUFFER),
+            glow::FRAMEBUFFER_COMPLETE
+        );
+        hydra_rust::renderer::render_output_preview(
+            &gl,
+            &renderer.snapshot(),
+            renderer.ping(),
+            2,
+            [0, 0, 8, 8],
+        )
+        .unwrap();
+        gl.bind_framebuffer(glow::DRAW_FRAMEBUFFER, Some(target));
+        gl.blit_framebuffer(
+            0,
+            0,
+            8,
+            8,
+            0,
+            0,
+            8,
+            8,
+            glow::COLOR_BUFFER_BIT,
+            glow::NEAREST,
+        );
+        gl.bind_framebuffer(glow::FRAMEBUFFER, Some(target));
+        assert_eq!(pixel(), [51, 102, 153, 255]);
+        gl.delete_framebuffer(multisample);
+        gl.delete_renderbuffer(storage);
         assert_eq!(gl.get_error(), glow::NO_ERROR);
         drop(renderer);
         gl.delete_sampler(sampler);
