@@ -60,6 +60,10 @@ impl Default for AudioSettings {
 
 #[cfg(feature = "fft")]
 impl AudioSettings {
+    pub fn bin_count(&self) -> usize {
+        self.bins
+    }
+
     pub fn set_bins(&mut self, n: usize) {
         self.bins = n.clamp(1, NUM_FFT_BINS);
         self.settings.fill(self.defaults);

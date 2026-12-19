@@ -1697,7 +1697,7 @@ impl HydraApp {
                                 .small()
                                 .color(Color32::from_gray(200)),
                         );
-                        let n = hydra_rust::audio::NUM_FFT_BINS;
+                        let n = self.audio_manager.settings().bin_count();
                         // A little taller than a purely linear graph would
                         // need, so the 0dB reference line has clear room
                         // above the tallest bar instead of sitting flush
@@ -1713,7 +1713,7 @@ impl HydraApp {
                         let graph_height = rect.bottom() - graph_top;
                         let bar_w = rect.width() / n as f32;
 
-                        for (i, v) in self.last_fft.iter().enumerate() {
+                        for (i, v) in self.last_fft[..n].iter().enumerate() {
                             let x0 = rect.left() + i as f32 * bar_w;
                             let cell = egui::Rect::from_min_max(
                                 egui::pos2(x0 + 1.0, graph_top),

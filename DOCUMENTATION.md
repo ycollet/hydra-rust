@@ -1595,6 +1595,10 @@ It does not change system recording volume or provide audio playback.
 | `a.settings[i].cutoff` / `.scale` / `.smooth` | Reads or sets one active bin's static numeric setting | `a.settings[0].scale = 3` |
 | `a.show()` / `a.hide()` | Shows/hides a small on-screen bar-graph overlay of the current FFT bins | `a.show()` |
 
+The overlay draws only active bins.
+For example, `a.setBins(4); a.show()` displays four bars, while `a.setBins(8)` displays eight.
+Four bins is the default, so `a.setBins(4)` does not change the initial analysis.
+
 `a.settings.length` returns the active bin count (maximum 8). Global
 setters update every bin; `setBins` resets settings to current global
 defaults and clears smoothing history. The `fft` feature alone registers
