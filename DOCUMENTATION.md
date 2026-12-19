@@ -217,6 +217,9 @@ Recolor a chain's output. Call on a chain.
 | `b` | `scale=1, offset=0` | Isolate + scale the blue channel (broadcast) | `osc().b(1, 0).out()` |
 | `a` | `scale=1, offset=0` | Isolate + scale the alpha channel (broadcast) | `osc().a(1, 0).out()` |
 
+These extractors compute `channel * scale + offset` and copy the result into red, green, blue, and alpha.
+For example, `solid(0.2,0.4,0.6,1).g(2,0.1)` produces `0.9` in every channel.
+
 See [color extensions](#color-extensions) for weighted channel sums.
 
 ### Blend

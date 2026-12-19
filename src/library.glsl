@@ -343,15 +343,15 @@ vec4 thresh(vec4 _c0, float threshold, float tolerance) {
 }
 
 vec4 r(vec4 _c0, float scale, float offset) {
-  return vec4(_c0.r * scale + offset, _c0.g, _c0.b, _c0.a);
+  return vec4(_c0.r * scale + offset);
 }
 
 vec4 g(vec4 _c0, float scale, float offset) {
-  return vec4(_c0.r, _c0.g * scale + offset, _c0.b, _c0.a);
+  return vec4(_c0.g * scale + offset);
 }
 
 vec4 b(vec4 _c0, float scale, float offset) {
-  return vec4(_c0.r, _c0.g, _c0.b * scale + offset, _c0.a);
+  return vec4(_c0.b * scale + offset);
 }
 
 vec4 a(vec4 _c0, float scale, float offset) {

@@ -1036,6 +1036,45 @@ fn extended_gpu_passes_history_and_region_readback() {
             assert_eq!(gl.get_error(), glow::NO_ERROR);
             pixels
         };
+        for (channel, input) in [("r", 0.1_f32), ("g", 0.3), ("b", 0.5), ("a", 0.7)] {
+            for (arguments, expected) in [
+                ("", input),
+                ("0.5", input * 0.5),
+                ("0.5,0.1", input * 0.5 + 0.1),
+                ("-1.0,1.0", 1.0 - input),
+            ] {
+                let script = format!("solid(0.1,0.3,0.5,0.7).{channel}({arguments}).out()");
+                js.reset(JavascriptSettings::default()).unwrap();
+                for (language, mut graph) in [
+                    ("Rhai", hydra_rust::eval(&script).unwrap()),
+                    ("JavaScript", js.eval(&script).unwrap()),
+                ] {
+                    graph.regions = (0..4)
+                        .map(|channel| hydra_rust::extended::Region {
+                            output: 0,
+                            rect: [0.0, 0.0, 1.0, 1.0],
+                            channel,
+                        })
+                        .collect();
+                    assert!(renderer.compile_result_atomic(&graph).is_empty());
+                    draw(&renderer, [0.0; 128], 8.0);
+                    let values = hydra_rust::renderer::read_regions(
+                        &gl,
+                        &renderer.snapshot(),
+                        renderer.ping(),
+                        [8, 8],
+                        &graph.regions,
+                    )
+                    .unwrap();
+                    for actual in &values[..4] {
+                        assert!(
+                            (actual - expected).abs() <= 1.0 / 255.0,
+                            "{language}: {script}: {values:?}"
+                        );
+                    }
+                }
+            }
+        }
         for (effect, left, right) in [
             ("blur", 85, 170),
             ("sharpen", 0, 255),
