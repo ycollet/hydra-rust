@@ -206,6 +206,8 @@ pub struct HydraApp {
     /// Toggled by a script's `a.show()`/`a.hide()` - see `show_audio_overlay`.
     #[cfg(feature = "audio")]
     audio_overlay_visible: bool,
+    #[cfg(feature = "audio")]
+    audio_bpm_sync: bool,
     /// This frame's FFT bins, cached from `paint_background`'s own poll so
     /// `show_audio_overlay` (called later, from `update()`) doesn't need to
     /// poll `audio_manager` a second time.
@@ -352,6 +354,8 @@ impl HydraApp {
             audio_manager,
             #[cfg(feature = "audio")]
             audio_overlay_visible: false,
+            #[cfg(feature = "audio")]
+            audio_bpm_sync: false,
             #[cfg(feature = "audio")]
             last_fft: [0.0; hydra_rust::audio::NUM_FFT_BINS],
             #[cfg(feature = "image_url")]
@@ -654,11 +658,13 @@ impl HydraApp {
                 id,
                 javascript,
                 uses_audio,
+                uses_audio_bpm,
                 result,
                 #[cfg(feature = "javascript")]
                 runtime_config,
             } => {
-                let accepted = self.apply_evaluation(id, javascript, uses_audio, result);
+                let accepted =
+                    self.apply_evaluation(id, javascript, uses_audio, uses_audio_bpm, result);
                 #[cfg(feature = "javascript")]
                 if let Some(config) = runtime_config {
                     if accepted {
@@ -697,6 +703,7 @@ impl HydraApp {
         id: u64,
         _javascript: bool,
         _uses_audio: bool,
+        _uses_audio_bpm: bool,
         result: Result<Box<hydra_rust::EvalResult>, String>,
     ) -> bool {
         let Some(renderer) = &mut self.renderer else {
@@ -750,6 +757,7 @@ impl HydraApp {
                     #[cfg(feature = "audio")]
                     {
                         self.audio_overlay_visible = false;
+                        self.audio_bpm_sync = false;
                     }
                 }
                 self.evaluator.resolve(id, true);
@@ -814,6 +822,12 @@ impl HydraApp {
                 }
                 #[cfg(feature = "audio")]
                 {
+                    self.audio_bpm_sync |= (_javascript && _uses_audio_bpm)
+                        || result.shaders.iter().any(|shader| {
+                            shader
+                                .as_deref()
+                                .is_some_and(|shader| shader.contains("iAudioRhythm.z"))
+                        });
                     // Only open the microphone once a script is actually
                     // known to use it - either by calling one of the
                     // setters below, or by reading audio signals (which
@@ -1105,6 +1119,7 @@ impl HydraApp {
         #[cfg(feature = "audio")]
         {
             self.last_fft = fft;
+            self.tempo = detected_audio_tempo(self.tempo, self.audio_bpm_sync, audio.bpm);
             if let Some(error) = self.audio_manager.take_error() {
                 self.error = Some((error, Instant::now()));
             }
@@ -1168,6 +1183,8 @@ impl HydraApp {
                 osc: osc_frame_values,
             };
             if let Some(completion) = self.evaluator.poll_frame() {
+                #[cfg(feature = "audio")]
+                let frame_succeeded = completion.values.is_ok();
                 match completion.values {
                     Ok(values) => {
                         self.javascript_values = values;
@@ -1185,6 +1202,10 @@ impl HydraApp {
                 #[cfg(feature = "audio")]
                 if completion.uses_audio {
                     self.audio_manager.ensure_started();
+                }
+                #[cfg(feature = "audio")]
+                if frame_succeeded {
+                    self.audio_bpm_sync |= completion.uses_audio_bpm;
                 }
             }
             if !self.javascript_suspended {
@@ -1440,6 +1461,10 @@ impl HydraApp {
 
                     ui.label("Tempo (BPM)");
                     ui.add(egui::Slider::new(&mut self.tempo, 20.0..=300.0));
+                    #[cfg(feature = "audio")]
+                    if self.audio_bpm_sync {
+                        ui.small("Tempo follows a.bpm");
+                    }
 
                     #[cfg(feature = "audio")]
                     {
@@ -2198,9 +2223,28 @@ impl eframe::App for HydraApp {
     }
 }
 
+#[cfg(feature = "audio")]
+fn detected_audio_tempo(current: f32, enabled: bool, detected: f32) -> f32 {
+    if enabled && detected.is_finite() && detected > 0.0 {
+        detected
+    } else {
+        current
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[cfg(feature = "audio")]
+    #[test]
+    fn detected_tempo_requires_opt_in_and_preserves_last_tempo_when_unknown() {
+        assert_eq!(detected_audio_tempo(120.0, true, 137.5), 137.5);
+        assert_eq!(detected_audio_tempo(120.0, false, 137.5), 120.0);
+        for unknown in [0.0, -1.0, f32::NAN, f32::INFINITY] {
+            assert_eq!(detected_audio_tempo(137.5, true, unknown), 137.5);
+        }
+    }
 
     #[test]
     fn civil_from_days_matches_known_dates() {

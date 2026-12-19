@@ -1221,7 +1221,18 @@ osc(10 + a.onset * 40)
 `a.onset` is a decaying transient pulse, `a.beat` is the estimated beat phase
 from 0 to 1, and `a.bpm` is the estimated tempo. Beat/tempo remain zero until
 regular onsets establish a tempo; this is a basic 60-200 BPM estimate, not
-downbeat detection. These signals do not change the patch's global tempo.
+downbeat detection. In the desktop app, using `a.bpm` enables audio-driven global tempo.
+The menu BPM and global beat clock follow positive detected tempo values.
+Unknown detection keeps the last tempo.
+Successful whole-script evaluation without `a.bpm` restores manual tempo control.
+Partial evaluations preserve audio-tempo tracking once enabled.
+Using only `a.onset` or `a.beat` does not enable tempo tracking.
+The plugin's global tempo remains unchanged.
+For example:
+
+```javascript
+osc(() => 10 + a.bpm / 10).rotate(() => beat * 0.1).out()
+```
 The plugin analyzes its host audio through the same pipeline.
 See [detection details and embedding API](SPEC.md#audio-onset-and-beat-detection).
 

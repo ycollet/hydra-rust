@@ -86,6 +86,7 @@ pub enum Completion {
         id: u64,
         javascript: bool,
         uses_audio: bool,
+        uses_audio_bpm: bool,
         #[cfg(feature = "javascript")]
         runtime_config: Option<JavascriptConfig>,
         result: Result<Box<EvalResult>, String>,
@@ -108,6 +109,7 @@ pub struct FrameCompletion {
     pub speed: f64,
     pub values: Result<[f32; crate::shader::NUM_JS_VALUES], String>,
     pub uses_audio: bool,
+    pub uses_audio_bpm: bool,
 }
 
 #[derive(Default)]
@@ -371,6 +373,11 @@ fn run(shared: &Shared) {
                     let uses_audio = javascript && runtime.as_ref().is_some_and(|r| r.uses_audio());
                     #[cfg(not(feature = "javascript"))]
                     let uses_audio = false;
+                    #[cfg(feature = "javascript")]
+                    let uses_audio_bpm =
+                        javascript && runtime.as_ref().is_some_and(|r| r.uses_audio_bpm());
+                    #[cfg(not(feature = "javascript"))]
+                    let uses_audio_bpm = false;
                     if result.is_ok() {
                         awaiting = Some((id, javascript));
                     }
@@ -378,6 +385,7 @@ fn run(shared: &Shared) {
                         id,
                         javascript,
                         uses_audio,
+                        uses_audio_bpm,
                         #[cfg(feature = "javascript")]
                         runtime_config: runtime.as_ref().map(|runtime| JavascriptConfig {
                             library_root: runtime.library_root().to_path_buf(),
@@ -423,6 +431,7 @@ fn run(shared: &Shared) {
                     speed: runtime.playback_speed(),
                     values,
                     uses_audio: runtime.uses_audio(),
+                    uses_audio_bpm: runtime.uses_audio_bpm(),
                 };
                 if !cancellation.is_cancelled() {
                     callbacks_paused = failed;
@@ -842,6 +851,46 @@ mod tests {
         evaluated(&worker, id);
         worker.resolve(id, true);
         assert_eq!(frame(&worker)[0], 3.0);
+    }
+
+    #[cfg(all(feature = "javascript", feature = "fft"))]
+    #[test]
+    fn audio_bpm_usage_reaches_the_host_for_setup_and_frame_reads() {
+        let worker = BackgroundEvaluator::new();
+        let id = worker.submit(js("solid(a.bpm).out()"));
+        match wait(|| worker.poll()) {
+            Completion::Evaluated {
+                uses_audio_bpm,
+                result: Ok(_),
+                ..
+            } => assert!(uses_audio_bpm),
+            _ => panic!("expected successful evaluation"),
+        }
+        worker.resolve(id, true);
+
+        let id = worker.submit(js("solid(() => a.bpm).out()"));
+        evaluated(&worker, id);
+        worker.resolve(id, true);
+        worker.frame(crate::javascript::JavascriptFrame {
+            audio_bpm: 137.5,
+            ..Default::default()
+        });
+        let completion = wait(|| worker.poll_frame());
+        assert!(completion.uses_audio_bpm);
+        assert!(completion.values.unwrap().contains(&137.5));
+
+        let id = worker.submit(js("solid(1).out()"));
+        match wait(|| worker.poll()) {
+            Completion::Evaluated {
+                uses_audio_bpm,
+                result: Ok(_),
+                ..
+            } => assert!(!uses_audio_bpm),
+            _ => panic!("expected successful evaluation"),
+        }
+        worker.resolve(id, true);
+        worker.frame(crate::javascript::JavascriptFrame::default());
+        assert!(!wait(|| worker.poll_frame()).uses_audio_bpm);
     }
 
     #[cfg(all(feature = "javascript", feature = "fft"))]

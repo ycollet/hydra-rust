@@ -83,7 +83,7 @@ script does anyway).
 | `a.fft[i]` | `iFft[i]` | **`fft` feature** (included by `audio`). `i` may be an integer literal (clamped to `[0, NUM_FFT_BINS-1]`, currently 8 bins) or itself a reactive `GlslExpr`, in which case the index becomes `int(mod(expr, 8.0))` in GLSL. |
 | `a.onset` | `iAudioRhythm.x` | **`fft` feature**. Transient envelope: jumps to 1 on a detected onset and decays exponentially with a 120 ms time constant. |
 | `a.beat` | `iAudioRhythm.y` | **`fft` feature**. Estimated audio beat phase, `[0, 1)`, anchored to detected onsets; 0 while tempo is unknown. Independent of the host-controlled global `beat`. |
-| `a.bpm` | `iAudioRhythm.z` | **`fft` feature**. Estimated audio tempo, 60-200 BPM; 0 while unknown. Does not change the global tempo. |
+| `a.bpm` | `iAudioRhythm.z` | **`fft` feature**. Estimated audio tempo, 60-200 BPM; 0 while unknown. In the desktop app, using it enables audio-driven menu tempo and global beat timing. |
 
 Arithmetic between these values and plain numbers works via operator
 overloads registered on the underlying `GlslExpr` wrapper type (`+ - * / %`,

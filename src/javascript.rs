@@ -89,6 +89,8 @@ pub struct JavascriptRuntime {
     cancellation: Arc<Mutex<Option<crate::background_eval::Cancellation>>>,
     uses_audio: bool,
     previous_audio: bool,
+    uses_audio_bpm: bool,
+    previous_audio_bpm: bool,
     can_rollback: bool,
     rejections: Rejections,
     jobs_blocked: bool,
@@ -112,6 +114,7 @@ struct Snapshot {
     screencap: bool,
     slots: usize,
     audio: bool,
+    audio_bpm: bool,
     text: Option<TextRequest>,
     clear: [bool; 4],
     commands: Vec<native::Command>,
@@ -443,6 +446,8 @@ impl JavascriptRuntime {
             deadline,
             uses_audio: false,
             previous_audio: false,
+            uses_audio_bpm: false,
+            previous_audio_bpm: false,
             can_rollback: false,
             cancellation,
             rejections,
@@ -611,6 +616,8 @@ impl JavascriptRuntime {
             self.run("__bridge.commit(); ''")?;
             self.previous_audio = self.uses_audio;
             self.uses_audio = snapshot.audio;
+            self.previous_audio_bpm = self.uses_audio_bpm;
+            self.uses_audio_bpm = snapshot.audio_bpm;
             self.can_rollback = true;
             self.playback_speed = snapshot.speed;
             Ok(result)
@@ -712,6 +719,14 @@ impl JavascriptRuntime {
                 };
                 call().map_err(|e| js_error(&ctx, e))
             })?;
+            self.uses_audio_bpm |= self.context.with(|ctx| {
+                let call = || -> rquickjs::Result<bool> {
+                    let bridge: Object = ctx.globals().get("__bridge")?;
+                    let audio_bpm: Function = bridge.get("audioBpm")?;
+                    audio_bpm.call(())
+                };
+                call().map_err(|e| js_error(&ctx, e))
+            })?;
             let speed: f64 = self.context.with(|ctx| {
                 ctx.globals()
                     .get("speed")
@@ -740,6 +755,10 @@ impl JavascriptRuntime {
 
     pub fn uses_audio(&self) -> bool {
         self.uses_audio
+    }
+
+    pub fn uses_audio_bpm(&self) -> bool {
+        self.uses_audio_bpm
     }
 
     pub fn playback_speed(&self) -> f64 {
@@ -791,6 +810,7 @@ impl JavascriptRuntime {
                 .map_err(|error| js_error(&ctx, error))
         })?;
         self.uses_audio = self.previous_audio;
+        self.uses_audio_bpm = self.previous_audio_bpm;
         self.can_rollback = false;
         Ok(())
     }

@@ -20,7 +20,7 @@
   let definitionBytes = 0;
   let parameters = new Map();
   let declaredParameters = new Set();
-  let saved, committedUpdate = null, audioRead = false, running = false;
+  let saved, committedUpdate = null, audioRead = false, audioBpmRead = false, running = false;
   let activeSlots = new Set(), pendingActiveSlots = new Set();
   const callbackFunctions = new WeakMap();
   const modulationSignals = new WeakMap();
@@ -380,7 +380,11 @@
   const audio = new Proxy({}, {
     get(_,key) {
       if (key === "fft") { audioRead=true; return fft; }
-      if (key in rhythm) { audioRead=true; return rhythm[key]; }
+      if (key in rhythm) {
+        audioRead=true;
+        if (key === "bpm") audioBpmRead=true;
+        return rhythm[key];
+      }
       if (key === "bins") {
         requireFeature("fft");
         return Array.from({length:audioSettings.bins},(_,index)=>new Proxy({},{
@@ -573,7 +577,7 @@
     begin() {
       declaredParameters=new Set();
       saved={playbackSpeed,parameters:new Map(parameters),callbacks:callbacks.slice(),buffers:buffers.slice(),definitions:new Map(definitions),definitionBytes,
-        renderBuffer,all,resolution,filters:filters.slice(),capture,audioRead,
+        renderBuffer,all,resolution,filters:filters.slice(),capture,audioRead,audioBpmRead,
         committedCallbacks:committedCallbacks.slice(),committedUpdate,activeSlots,savedUpdate:update,textRequest,clear:clear.slice(),
         commands:commands.slice(),midiBindings:new Map(midiBindings),envelopes:new Map(envelopes),oscBindings:new Map(oscBindings),
         audioSettings:audioSettings ? JSON.parse(JSON.stringify(audioSettings)) : null};
@@ -583,10 +587,11 @@
       capture=false; filters=[null,null,null,null];
       clear=[false,false,false,false];
       commands=[];
+      audioBpmRead=false;
     },
     rollback() {
       const oldDefinitions = definitions;
-      ({playbackSpeed,parameters,callbacks,buffers,definitions,definitionBytes,renderBuffer,all,resolution,filters,capture,audioRead,committedCallbacks,committedUpdate,activeSlots,textRequest,clear,commands,midiBindings,envelopes,oscBindings,audioSettings,regions,regionOutputs,historyLimit,regionSampling}=saved);
+      ({playbackSpeed,parameters,callbacks,buffers,definitions,definitionBytes,renderBuffer,all,resolution,filters,capture,audioRead,audioBpmRead,committedCallbacks,committedUpdate,activeSlots,textRequest,clear,commands,midiBindings,envelopes,oscBindings,audioSettings,regions,regionOutputs,historyLimit,regionSampling}=saved);
       globalThis.update=saved.savedUpdate;
       for (const [name,def] of oldDefinitions) {
         if (!definitions.has(name)) {
@@ -610,10 +615,11 @@
       pendingActiveSlots=new Set();
       const encodedBuffers=buffers.map(serialize);
       return JSON.stringify({speed:playbackSpeed,parameters:[...parameters.values()].map(entry=>entry.spec),buffers:encodedBuffers,definitions:[...definitions.values()],
-        render:renderBuffer,all,resolution,filters,screencap:capture,slots:callbacks.length,audio:audioRead,text:textRequest,clear,
+        render:renderBuffer,all,resolution,filters,screencap:capture,slots:callbacks.length,audio:audioRead,audio_bpm:audioBpmRead,text:textRequest,clear,
         commands:[...commands,...midiBindings.values(),...envelopes.values(),...oscBindings.values()],regions,region_outputs:regionOutputs,region_sampling:regionSampling,history_limit:historyLimit});
     },
     audio() { return audioRead; },
+    audioBpm() { return audioBpmRead; },
     setAudioSettings(settings) { editing(); requireFeature("fft"); audioSettings=settings; },
     finishFrame() { running=false; },
     frame(encoded) {

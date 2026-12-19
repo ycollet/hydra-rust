@@ -547,6 +547,35 @@ fn audio_controls_queue_native_settings_and_preserve_bin_validation() {
     );
 }
 
+#[cfg(feature = "fft")]
+#[test]
+fn audio_bpm_usage_tracks_callbacks_and_survives_evaluation_rollback() {
+    let mut js = runtime();
+    js.eval("osc(() => a.onset).out()").unwrap();
+    js.frame(JavascriptFrame::default()).unwrap();
+    assert!(!js.uses_audio_bpm());
+    js.eval("osc(() => a.bpm).out()").unwrap();
+    let values = js
+        .frame(JavascriptFrame {
+            audio_bpm: 137.5,
+            ..Default::default()
+        })
+        .unwrap();
+    assert_eq!(values[1], 137.5);
+    assert!(js.uses_audio_bpm());
+    assert!(js.eval("throw Error('rejected')").is_err());
+    assert!(js.uses_audio_bpm());
+    js.eval("osc(10).out()").unwrap();
+    assert!(!js.uses_audio_bpm());
+    js.rollback_last_eval().unwrap();
+    assert!(js.uses_audio_bpm());
+    js.eval("osc(10).out()").unwrap();
+    js.frame(JavascriptFrame::default()).unwrap();
+    assert!(!js.uses_audio_bpm());
+    js.eval("osc(a['bpm']).out()").unwrap();
+    assert!(js.uses_audio_bpm());
+}
+
 #[cfg(feature = "midi")]
 #[test]
 fn midi_controls_bind_native_filtered_values_and_envelopes() {
