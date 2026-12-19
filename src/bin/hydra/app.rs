@@ -747,6 +747,10 @@ impl HydraApp {
                 }
                 if self.evaluation_reset_buffers.take() == Some(id) {
                     self.pending_buffer_clear.fill(true);
+                    #[cfg(feature = "audio")]
+                    {
+                        self.audio_overlay_visible = false;
+                    }
                 }
                 self.evaluator.resolve(id, true);
                 self.parameters = result.parameters.clone();

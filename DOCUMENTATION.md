@@ -1598,6 +1598,10 @@ It does not change system recording volume or provide audio playback.
 The overlay draws only active bins.
 For example, `a.setBins(4); a.show()` displays four bars, while `a.setBins(8)` displays eight.
 Four bins is the default, so `a.setBins(4)` does not change the initial analysis.
+Successful whole-script evaluation hides the overlay unless the new script calls `a.show()`.
+Line, block, and selection evaluations preserve visibility unless they call `a.show()` or `a.hide()`.
+Failed evaluations preserve visibility.
+For example, remove `a.show()` and press **Ctrl/Cmd + Shift + Enter** to hide the graph.
 
 `a.settings.length` returns the active bin count (maximum 8). Global
 setters update every bin; `setBins` resets settings to current global
