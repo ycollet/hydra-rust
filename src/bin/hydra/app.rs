@@ -176,6 +176,7 @@ pub struct HydraApp {
     /// (sidebar, code editor) is painted on top - and saves it as a PNG.
     pending_screenshot: bool,
     pending_buffer_clear: [bool; 4],
+    last_buffer_clear: Option<Instant>,
     regions: Vec<hydra_rust::extended::Region>,
     region_sampling: hydra_rust::extended::RegionSampling,
     last_region_sample: Option<Instant>,
@@ -332,6 +333,7 @@ impl HydraApp {
             pending_confirmation: session.pending_confirmation,
             pending_screenshot: false,
             pending_buffer_clear: [false; 4],
+            last_buffer_clear: None,
             regions: Vec::new(),
             region_values: Arc::new(std::sync::Mutex::new(None)),
             region_error: Arc::new(std::sync::Mutex::new(None)),
@@ -1041,7 +1043,11 @@ impl HydraApp {
             Self::report_error(&mut self.error, error);
             return;
         }
-        renderer.clear_buffers(std::mem::take(&mut self.pending_buffer_clear));
+        let buffers_to_clear = std::mem::take(&mut self.pending_buffer_clear);
+        if buffers_to_clear.iter().any(|clear| *clear) {
+            renderer.clear_buffers(buffers_to_clear);
+            self.last_buffer_clear = Some(Instant::now());
+        }
         if let Some(error) = self.region_error.lock().unwrap().take() {
             Self::report_error(&mut self.error, error);
         }
@@ -1364,11 +1370,17 @@ impl HydraApp {
                     if ui
                         .button("Reset buffers")
                         .on_hover_text(
-                            "Clear o0-o3 and their history without stopping the script or live inputs.",
+                            "Clear o0-o3 and their history. The script keeps running and can immediately redraw the image.",
                         )
                         .clicked()
                     {
                         self.pending_buffer_clear.fill(true);
+                    }
+                    if self
+                        .last_buffer_clear
+                        .is_some_and(|when| when.elapsed().as_secs_f32() < 2.0)
+                    {
+                        ui.small("Buffers reset; script still running.");
                     }
                     ui.add_space(8.0);
                     #[cfg(feature = "javascript")]

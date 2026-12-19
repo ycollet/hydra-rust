@@ -1307,6 +1307,8 @@ Line, block, and selection evaluations keep feedback history.
 Failed evaluations leave the running script and its buffers unchanged.
 Use **Reset buffers** in the sidebar to clear `o0`–`o3` and their stored delay history without reevaluating.
 The button does not stop the script, reset playback time, or disconnect live inputs.
+The sidebar briefly shows **Buffers reset; script still running.** after clearing.
+Running scripts can immediately redraw the image, so procedural patterns may look unchanged.
 For example, reset buffers before restarting a feedback pattern with `src(o0).add(noise(4), 0.1).out(o0)`.
 
 #### Output previews
