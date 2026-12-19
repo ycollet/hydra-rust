@@ -644,7 +644,10 @@ For example, `.scale(() => 1 + a.fft[0])` follows the first audio frequency band
 #### Dynamic shader functions
 
 Libraries can call `setFunction()` at runtime to add chain operations and sources.
-Hydra's `_st`, `_c0`, and `_c1` shader argument names are supported.
+Hydra's `_st`, `_c0`, and `_c1` shader argument names are supported in both scripting modes.
+Source and coordinate functions receive `_st`; color functions receive `_c0`.
+Combine functions receive `_c0` and `_c1`; coordinate-combine functions receive `_st` and `_c0`.
+For example, a source body can use `vec2 st = _st * 2.0; return vec4(st, 0.0, 1.0);`.
 The native `st`, `c0`, and `c1` names also remain available.
 Custom definitions can replace built-in shader functions.
 Names beginning with underscores work.

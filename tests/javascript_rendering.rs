@@ -120,6 +120,48 @@ fn uniforms(values: [f32; 128]) -> RenderUniforms {
 }
 
 #[test]
+fn rhai_custom_shaders_support_hydra_argument_names_and_local_coordinates() {
+    let context = NativeContext::new().unwrap();
+    let gl = context.gl();
+    let mut renderer = ShaderRenderer::new(gl.clone());
+    for (kind, body, invocation) in [
+        ("src", "return vec4(_st, 0.0, 1.0);", "customAlias()"),
+        (
+            "src",
+            "vec2 st = _st * 2.0; return vec4(st, 0.0, 1.0);",
+            "customAlias()",
+        ),
+        ("coord", "return _st * 0.5;", "osc().customAlias()"),
+        ("color", "return _c0;", "osc().customAlias()"),
+        (
+            "color",
+            "vec4 c0 = _c0 * 0.5; return c0;",
+            "osc().customAlias()",
+        ),
+        (
+            "combine",
+            "return mix(_c0, _c1, 0.5);",
+            "osc().customAlias(noise())",
+        ),
+        (
+            "combineCoord",
+            "return _st + _c0.xy * 0.1;",
+            "osc().customAlias(noise())",
+        ),
+        ("src", "return vec4(st, 0.0, 1.0);", "customAlias()"),
+    ] {
+        let script = format!(
+            "setFunction({{name:'customAlias',type:'{kind}',inputs:[],glsl:`{body}`}});\
+             {invocation}.out()"
+        );
+        let result = hydra_rust::eval(&script).unwrap();
+        let errors = renderer.compile_result_atomic(&result);
+        assert!(errors.is_empty(), "{script}: {errors:?}");
+    }
+    assert_eq!(unsafe { gl.get_error() }, glow::NO_ERROR);
+}
+
+#[test]
 fn live_parameters_and_previews_preserve_programs_feedback_and_graphics_state() {
     use hydra_rust::parameters::ParameterValues;
     use std::sync::atomic::Ordering;

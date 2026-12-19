@@ -3807,24 +3807,25 @@ fn register_custom_function(engine: &mut Engine, def: &customfn::CustomFnDef) ->
         OpKind::Modulate => register_modulate(engine, &meta),
     }
 
-    // Matches real hydra.js's own signature table for each `type`: the
-    // `glsl` field is only the function *body*, wrapped here the same way
-    // real hydra.js wraps it (`st`/`c0`/`c1` fixed argument names, plus
-    // one `float` per declared input, in declaration order).
-    let (ret_ty, fixed_args) = match def.kind {
-        customfn::CustomFnKind::Src => ("vec4", "vec2 st"),
-        customfn::CustomFnKind::Coord => ("vec2", "vec2 st"),
-        customfn::CustomFnKind::Color => ("vec4", "vec4 c0"),
-        customfn::CustomFnKind::Combine => ("vec4", "vec4 c0, vec4 c1"),
-        customfn::CustomFnKind::CombineCoord => ("vec2", "vec2 st, vec4 c0"),
+    let (ret_ty, fixed_args, aliases) = match def.kind {
+        customfn::CustomFnKind::Src => ("vec4", "vec2 st", "vec2 _st = st;"),
+        customfn::CustomFnKind::Coord => ("vec2", "vec2 st", "vec2 _st = st;"),
+        customfn::CustomFnKind::Color => ("vec4", "vec4 c0", "vec4 _c0 = c0;"),
+        customfn::CustomFnKind::Combine => {
+            ("vec4", "vec4 c0, vec4 c1", "vec4 _c0 = c0; vec4 _c1 = c1;")
+        }
+        customfn::CustomFnKind::CombineCoord => {
+            ("vec2", "vec2 st, vec4 c0", "vec2 _st = st; vec4 _c0 = c0;")
+        }
     };
     let extra_args: String = def
         .inputs
         .iter()
         .map(|(pname, _)| format!(", float {pname}"))
         .collect();
+    // A nested scope allows common Hydra bodies such as `vec2 st = _st * 2.0`.
     format!(
-        "{ret_ty} {name}({fixed_args}{extra_args}) {{\n{}\n}}\n",
+        "{ret_ty} {name}({fixed_args}{extra_args}) {{\n{aliases}\n{{\n{}\n}}\n}}\n",
         def.glsl_body
     )
 }
