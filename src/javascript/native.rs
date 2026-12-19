@@ -183,7 +183,9 @@ pub(super) fn apply(commands: &[Command], _result: &mut EvalResult) -> Result<()
                 value,
                 index,
             } => {
-                use crate::audio::{AudioSettings, BinProperty, NUM_FFT_BINS};
+                use crate::audio::{
+                    AudioSettings, BinProperty, NUM_FFT_BINS, OnsetProperty, OnsetSettings,
+                };
                 use crate::eval::AudioRequest;
                 let request = match method.as_str() {
                     "show" if value.is_none() && index.is_none() => AudioRequest::Show,
@@ -195,6 +197,18 @@ pub(super) fn apply(commands: &[Command], _result: &mut EvalResult) -> Result<()
                             return Err("Audio bin count must be in 1..8".into());
                         }
                         AudioRequest::SetBins(n as usize)
+                    }
+                    "setOnsetThreshold" | "setOnsetMinFlux" | "setOnsetMinInterval"
+                        if index.is_none() =>
+                    {
+                        let value = value.ok_or("Missing onset setting")?;
+                        let property = match method.as_str() {
+                            "setOnsetThreshold" => OnsetProperty::Threshold,
+                            "setOnsetMinFlux" => OnsetProperty::MinFlux,
+                            _ => OnsetProperty::MinInterval,
+                        };
+                        OnsetSettings::default().set(property, value)?;
+                        AudioRequest::SetOnset { property, value }
                     }
                     "cutoff" | "scale" | "smooth" => {
                         let value = value.ok_or("Missing audio setting")?;

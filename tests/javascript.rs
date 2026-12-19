@@ -549,6 +549,56 @@ fn audio_controls_queue_native_settings_and_preserve_bin_validation() {
 
 #[cfg(feature = "fft")]
 #[test]
+fn onset_controls_validate_settings_and_are_transactional() {
+    use hydra_rust::audio::OnsetProperty;
+    use hydra_rust::eval::AudioRequest;
+    let mut js = runtime();
+    let graph = js
+        .eval("a.setOnsetThreshold(3.5).setOnsetMinFlux(0.02).setOnsetMinInterval(0.3);osc(()=>a.onset).out()")
+        .unwrap();
+    for (request, (property, value)) in graph.audio_requests.iter().zip([
+        (OnsetProperty::Threshold, 3.5),
+        (OnsetProperty::MinFlux, 0.02),
+        (OnsetProperty::MinInterval, 0.3),
+    ]) {
+        assert!(matches!(
+            request, AudioRequest::SetOnset { property: actual_property, value: actual_value }
+            if *actual_property == property && *actual_value == value
+        ));
+    }
+    assert_eq!(graph.audio_requests.len(), 3);
+    assert!(js.uses_audio());
+    assert!(js.eval("").unwrap().audio_requests.is_empty());
+    for code in [
+        "a.setOnsetThreshold(0)",
+        "a.setOnsetThreshold(-1)",
+        "a.setOnsetMinFlux(-0.1)",
+        "a.setOnsetMinInterval(-0.1)",
+        "a.setOnsetThreshold(NaN)",
+        "a.setOnsetMinFlux(Infinity)",
+        "a.setOnsetMinInterval(1e100)",
+        "a.setOnsetThreshold('bad')",
+        "a.setOnsetMinFlux(()=>0.1)",
+        "a.setOnsetMinInterval()",
+        "a.setOnsetThreshold(4);osc('bad').out()",
+    ] {
+        assert!(js.eval(code).is_err(), "{code}");
+        let unchanged = js.eval("").unwrap();
+        assert!(unchanged.audio_requests.is_empty());
+        assert_eq!(unchanged.shaders, graph.shaders);
+    }
+    js.eval("a.setOnsetMinFlux(0).setOnsetMinInterval(0)")
+        .unwrap();
+    js.eval("update=()=>a.setOnsetThreshold(4)").unwrap();
+    assert!(
+        js.frame(JavascriptFrame::default())
+            .unwrap_err()
+            .contains("during frame")
+    );
+}
+
+#[cfg(feature = "fft")]
+#[test]
 fn audio_bpm_usage_tracks_callbacks_and_survives_evaluation_rollback() {
     let mut js = runtime();
     js.eval("osc(() => a.onset).out()").unwrap();
@@ -1550,6 +1600,9 @@ fn frame_inputs_audio_errors_and_explicit_unsupported_methods() {
         ("s0.initScreen()", cfg!(feature = "screen")),
         ("s0.initCam()", cfg!(feature = "webcam")),
         ("a.setBins(4)", cfg!(feature = "fft")),
+        ("a.setOnsetThreshold(3.5)", cfg!(feature = "fft")),
+        ("a.setOnsetMinFlux(0.02)", cfg!(feature = "fft")),
+        ("a.setOnsetMinInterval(0.3)", cfg!(feature = "fft")),
         ("midi.start()", cfg!(feature = "midi")),
         ("_osc.start()", cfg!(feature = "osc")),
     ] {

@@ -8,7 +8,7 @@ use crate::arrow;
 use crate::arrowfn;
 use crate::asi;
 #[cfg(feature = "fft")]
-use crate::audio::{AudioSettings, BinProperty, NUM_FFT_BINS};
+use crate::audio::{AudioSettings, BinProperty, NUM_FFT_BINS, OnsetProperty};
 use crate::autolet;
 use crate::closurefn;
 use crate::commaexpr;
@@ -91,6 +91,10 @@ pub enum AudioRequest {
     SetCutoff(f32),
     SetScale(f32),
     SetSmooth(f32),
+    SetOnset {
+        property: OnsetProperty,
+        value: f32,
+    },
     SetBin {
         index: usize,
         property: BinProperty,
@@ -3069,6 +3073,26 @@ fn eval_impl(
                     let mut st = s.lock().unwrap();
                     st.audio_settings.set(None, BinProperty::Smooth, value)?;
                     st.audio_requests.push(AudioRequest::SetSmooth(value));
+                    Ok(())
+                },
+            );
+        }
+        for (name, property) in [
+            ("setOnsetThreshold", OnsetProperty::Threshold),
+            ("setOnsetMinFlux", OnsetProperty::MinFlux),
+            ("setOnsetMinInterval", OnsetProperty::MinInterval),
+        ] {
+            let s = state.clone();
+            engine.register_fn(
+                name,
+                move |_a: Audio, value: Dynamic| -> Result<(), Box<rhai::EvalAltResult>> {
+                    let value = crate::numeric::as_number(&value)
+                        .ok_or("Onset settings require a static numeric value")?
+                        as f32;
+                    let mut st = s.lock().unwrap();
+                    st.audio_settings.set_onset(property, value)?;
+                    st.audio_requests
+                        .push(AudioRequest::SetOnset { property, value });
                     Ok(())
                 },
             );

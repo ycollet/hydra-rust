@@ -953,9 +953,18 @@ osc(10 + a.onset * 40)
 
 The desktop app starts audio capture lazily for these properties, just as for
 `a.fft[]`; the plugin uses its host's audio input. Onsets use positive spectral
-flux from 1024-sample Hann-windowed FFTs, at a fixed 256-sample hop, with an
-adaptive threshold and a 200 ms refractory period. Detection is independent of
-FFT-bin cutoff, scale and smoothing settings.
+flux from 1024-sample Hann-windowed FFTs, at a fixed 256-sample hop.
+The threshold is the greater of recent mean flux times `threshold`, or `min_flux`.
+Defaults are `threshold=2.5`, `min_flux=0.01`, and a minimum trigger interval of `0.2` seconds.
+Detection is independent of FFT-bin cutoff, scale, and smoothing settings.
+
+Scripts configure detection through `a.setOnsetThreshold(value)`, `a.setOnsetMinFlux(value)`, and `a.setOnsetMinInterval(seconds)`.
+The threshold multiplier must be positive; the other values must be nonnegative.
+All three accept finite static numbers only.
+For example, `a.setOnsetThreshold(3.5); a.setOnsetMinFlux(0.02); a.setOnsetMinInterval(0.3)` rejects more transients.
+Defaults preserve existing behavior, including the fixed `0.12` second onset-envelope decay.
+Settings survive sample-rate changes, pending-audio overruns, and FFT-bin changes.
+They also affect the onsets used for beat and tempo estimation.
 
 Tempo is a basic inter-onset estimate, not a downbeat classifier or a full
 music beat tracker. It needs at least four onsets (three intervals) within the
@@ -976,6 +985,11 @@ pushing samples (default 44100 Hz), then call `AudioAnalyzer::poll()` and pass
 `AudioAnalyzer::features()` into `RenderUniforms::audio`, alongside the existing
 FFT bins. Desktop capture and the plugin set the actual sample rate
 automatically. Changing it resets rhythm history.
+
+Embedding hosts apply `AudioRequest::SetOnset` with `AudioAnalyzer::set_onset(property, value)`.
+For example, `analyzer.set_onset(OnsetProperty::MinFlux, 0.02)?` raises the minimum spectral change.
+Import `OnsetProperty` from `hydra_rust::audio`.
+`AudioAnalyzer::settings().onset_settings()` exposes the current detection settings.
 
 ## 9. Known gaps and stub functions
 

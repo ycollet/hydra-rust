@@ -853,6 +853,12 @@ impl HydraApp {
                             AudioRequest::SetCutoff(c) => self.audio_manager.set_cutoff(*c),
                             AudioRequest::SetScale(s) => self.audio_manager.set_scale(*s),
                             AudioRequest::SetSmooth(s) => self.audio_manager.set_smooth(*s),
+                            AudioRequest::SetOnset { property, value } => {
+                                if let Err(error) = self.audio_manager.set_onset(*property, *value)
+                                {
+                                    Self::report_error(&mut self.error, error);
+                                }
+                            }
                             AudioRequest::SetBin {
                                 index,
                                 property,

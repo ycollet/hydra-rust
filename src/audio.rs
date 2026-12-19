@@ -40,11 +40,58 @@ pub enum BinProperty {
 }
 
 #[cfg(feature = "fft")]
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum OnsetProperty {
+    Threshold,
+    MinFlux,
+    MinInterval,
+}
+
+#[cfg(feature = "fft")]
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct OnsetSettings {
+    pub threshold: f32,
+    pub min_flux: f32,
+    pub min_interval: f32,
+}
+
+#[cfg(feature = "fft")]
+impl Default for OnsetSettings {
+    fn default() -> Self {
+        Self {
+            threshold: 2.5,
+            min_flux: 0.01,
+            min_interval: 0.2,
+        }
+    }
+}
+
+#[cfg(feature = "fft")]
+impl OnsetSettings {
+    pub fn set(&mut self, property: OnsetProperty, value: f32) -> Result<(), String> {
+        let (target, name) = match property {
+            OnsetProperty::Threshold => (&mut self.threshold, "threshold multiplier"),
+            OnsetProperty::MinFlux => (&mut self.min_flux, "minimum spectral change"),
+            OnsetProperty::MinInterval => (&mut self.min_interval, "minimum interval in seconds"),
+        };
+        if !value.is_finite() || value < 0.0 {
+            return Err(format!("Onset {name} must be a finite nonnegative number"));
+        }
+        if property == OnsetProperty::Threshold && value == 0.0 {
+            return Err("Onset threshold multiplier must be greater than zero".into());
+        }
+        *target = value;
+        Ok(())
+    }
+}
+
+#[cfg(feature = "fft")]
 #[derive(Debug, Clone)]
 pub struct AudioSettings {
     pub(crate) bins: usize,
     pub(crate) defaults: BinSettings,
     pub(crate) settings: [BinSettings; NUM_FFT_BINS],
+    pub(crate) onset: OnsetSettings,
 }
 
 #[cfg(feature = "fft")]
@@ -54,6 +101,7 @@ impl Default for AudioSettings {
             bins: 4,
             defaults: BinSettings::default(),
             settings: [BinSettings::default(); NUM_FFT_BINS],
+            onset: OnsetSettings::default(),
         }
     }
 }
@@ -62,6 +110,14 @@ impl Default for AudioSettings {
 impl AudioSettings {
     pub fn bin_count(&self) -> usize {
         self.bins
+    }
+
+    pub fn onset_settings(&self) -> &OnsetSettings {
+        &self.onset
+    }
+
+    pub fn set_onset(&mut self, property: OnsetProperty, value: f32) -> Result<(), String> {
+        self.onset.set(property, value)
     }
 
     pub fn set_bins(&mut self, n: usize) {
@@ -115,7 +171,7 @@ mod analysis {
     use rustfft::{Fft, FftPlanner, num_complex::Complex};
 
     use super::rhythm::{CAPACITY, PendingAudio, RhythmDetector};
-    use super::{AudioFeatures, AudioSettings, BinProperty, NUM_FFT_BINS};
+    use super::{AudioFeatures, AudioSettings, BinProperty, NUM_FFT_BINS, OnsetProperty};
 
     pub(super) const FFT_SIZE: usize = 1024;
 
@@ -289,6 +345,10 @@ mod analysis {
             }
         }
 
+        pub fn set_onset(&mut self, property: OnsetProperty, value: f32) -> Result<(), String> {
+            self.settings.set_onset(property, value)
+        }
+
         pub fn set_bin(
             &mut self,
             index: usize,
@@ -339,6 +399,7 @@ mod analysis {
                 &mut self.scratch,
                 &mut self.fft_workspace,
                 &self.window,
+                &self.settings.onset,
             );
             let changed = {
                 let window = buffer.window.lock().unwrap();
@@ -539,6 +600,26 @@ mod analysis {
             analyzer.poll(&buffer);
             assert_eq!(analyzer.features(), AudioFeatures::default());
             assert_eq!(buffer.pending.samples.capacity(), CAPACITY);
+        }
+
+        #[test]
+        fn onset_filtering_survives_sample_rate_changes_overruns_and_bin_changes() {
+            let buffer = AudioBuffer::new();
+            let mut analyzer = AudioAnalyzer::new();
+            analyzer.set_onset(OnsetProperty::MinFlux, 2.0).unwrap();
+            analyzer.set_bins(8);
+            for rate in [44_100, 48_000, 96_000] {
+                buffer.set_sample_rate(rate).unwrap();
+                buffer.push(&vec![0.0; CAPACITY + 1], 1);
+                analyzer.poll(&buffer);
+                let samples = click_track(rate, 0.25);
+                assert!(analyze_chunks(&samples, rate, 256).onset > 0.0);
+                for chunk in samples.chunks(256) {
+                    buffer.push(chunk, 1);
+                    analyzer.poll(&buffer);
+                    assert_eq!(analyzer.features().onset, 0.0);
+                }
+            }
         }
 
         #[test]
@@ -876,6 +957,14 @@ mod capture {
 
         pub fn set_smooth(&mut self, s: f32) {
             self.analyzer.set_smooth(s);
+        }
+
+        pub fn set_onset(
+            &mut self,
+            property: super::OnsetProperty,
+            value: f32,
+        ) -> Result<(), String> {
+            self.analyzer.set_onset(property, value)
         }
 
         pub fn set_bin(

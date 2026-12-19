@@ -1239,6 +1239,38 @@ osc(() => 10 + a.bpm / 10).rotate(() => beat * 0.1).out()
 The plugin analyzes its host audio through the same pipeline.
 See [detection details and embedding API](SPEC.md#audio-onset-and-beat-detection).
 
+#### Tuning onset detection
+
+Both scripting languages expose these controls.
+Desktop and plugin analyzers share their behavior.
+Higher values reject more transients.
+Defaults preserve the original detection behavior.
+
+| Control | Default | Effect |
+|---|---|---|
+| `a.setOnsetThreshold(value)` | `2.5` | Require this multiple of the recent average spectral change. Must be positive. |
+| `a.setOnsetMinFlux(value)` | `0.01` | Require this minimum spectral change. Must be nonnegative. |
+| `a.setOnsetMinInterval(seconds)` | `0.2` | Set the minimum time between triggers. Must be nonnegative. |
+
+Spectral change measures increases in frequency content, not microphone volume or decibels.
+All values must be finite static numbers.
+For example, start with these stricter settings when small transients cause unwanted flashes:
+
+```javascript
+a.setOnsetThreshold(3.5)
+a.setOnsetMinFlux(0.02)
+a.setOnsetMinInterval(0.3)
+osc(() => 10 + a.onset * 40).out()
+```
+
+Increase one control at a time if unwanted triggers remain.
+Longer intervals also reject wanted attacks that arrive too quickly.
+For example, `a.setOnsetMinInterval(0.5)` limits triggers to at most twice per second.
+These controls also affect `a.beat` and `a.bpm`, which use the accepted onsets.
+Settings persist across evaluations until changed.
+Changing bins, restarting detection after an audio overrun, or changing sample rates preserves these settings.
+FFT controls such as `a.setCutoff()` do not change onset detection.
+
 ### Performance workspace
 
 The standalone app provides named sliders, parameter presets, and previews of all four outputs.

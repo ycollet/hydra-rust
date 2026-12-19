@@ -722,6 +722,12 @@ impl HydraGlWindow {
                         AudioRequest::SetCutoff(value) => audio_analyzer.set_cutoff(value),
                         AudioRequest::SetScale(value) => audio_analyzer.set_scale(value),
                         AudioRequest::SetSmooth(value) => audio_analyzer.set_smooth(value),
+                        AudioRequest::SetOnset { property, value } => {
+                            if let Err(error) = audio_analyzer.set_onset(property, value) {
+                                log::error!("hydra-plugin: {error}");
+                                errs.push(error);
+                            }
+                        }
                         AudioRequest::SetBin {
                             index,
                             property,

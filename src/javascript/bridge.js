@@ -405,13 +405,15 @@
           }
         }));
       }
-      if (["setBins","setCutoff","setScale","setSmooth","show","hide"].includes(key)) return v => {
+      if (["setBins","setCutoff","setScale","setSmooth","setOnsetThreshold","setOnsetMinFlux","setOnsetMinInterval","show","hide"].includes(key)) return v => {
         editing(); requireFeature("fft");
         if (key === "setBins") {
           const bins = integer(v,1,8,"audio bin count");
           queue({kind:"audio",method:key,value:bins});
           audioSettings.bins=bins;
           audioSettings.settings=Array.from({length:8},()=>({...audioSettings.defaults}));
+        } else if (key.startsWith("setOnset")) {
+          queue({kind:"audio",method:key,value:finite(v)});
         } else if (key === "show" || key === "hide") {
           if (v !== undefined) throw new Error("Audio show and hide accept no arguments");
           queue({kind:"audio",method:key});

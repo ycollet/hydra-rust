@@ -4,8 +4,8 @@ use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 
 use rustfft::num_complex::Complex;
 
-use super::AudioFeatures;
 use super::analysis::FFT_SIZE as SIZE;
+use super::{AudioFeatures, OnsetSettings};
 
 pub(super) const CAPACITY: usize = 65_536;
 const HOP: usize = 256;
@@ -73,6 +73,7 @@ impl RhythmDetector {
         scratch: &mut [Complex<f32>],
         fft_workspace: &mut [Complex<f32>],
         hann: &[f32; SIZE],
+        settings: &OnsetSettings,
     ) {
         let decay = (-1.0 / (0.12 * self.sample_rate as f32)).exp();
         for &sample in samples {
@@ -85,7 +86,7 @@ impl RhythmDetector {
                     *slot = Complex::new(value * weight, 0.0);
                 }
                 fft.process_with_scratch(scratch, fft_workspace);
-                self.analyze(&scratch[..SIZE / 2]);
+                self.analyze(&scratch[..SIZE / 2], settings);
                 self.window.copy_within(HOP.., 0);
                 self.filled = SIZE - HOP;
             }
@@ -103,17 +104,21 @@ impl RhythmDetector {
         }
     }
 
-    fn analyze(&mut self, spectrum: &[Complex<f32>]) {
+    fn analyze(&mut self, spectrum: &[Complex<f32>], settings: &OnsetSettings) {
         let mut flux = 0.0;
         for (previous, value) in self.previous.iter_mut().zip(spectrum) {
             let magnitude = value.norm() / SIZE as f32;
             flux += (magnitude - *previous).max(0.0);
             *previous = magnitude;
         }
-        let threshold = (self.mean_flux * 2.5).max(0.01);
+        let threshold = (self.mean_flux * settings.threshold).max(settings.min_flux);
         let dt = HOP as f32 / self.sample_rate as f32;
         self.mean_flux += (flux - self.mean_flux) * (1.0 - (-dt / 0.5).exp());
-        if flux <= threshold || self.last_onset.is_some_and(|last| self.time - last < 0.2) {
+        if flux <= threshold
+            || self
+                .last_onset
+                .is_some_and(|last| self.time - last < settings.min_interval as f64)
+        {
             return;
         }
 
@@ -148,5 +153,39 @@ impl RhythmDetector {
             }
         }
         self.last_onset = Some(self.time);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::audio::OnsetProperty;
+
+    #[test]
+    fn stricter_onset_settings_reject_small_or_closely_spaced_transients() {
+        for (property, value, flux, mean_flux, last_onset) in [
+            (OnsetProperty::Threshold, 3.5, 0.3, 0.1, None),
+            (OnsetProperty::MinFlux, 0.02, 0.015, 0.0, None),
+            (OnsetProperty::MinInterval, 0.3, 1.0, 0.0, Some(0.0)),
+        ] {
+            for strict in [false, true] {
+                let mut settings = OnsetSettings::default();
+                if strict {
+                    settings.set(property, value).unwrap();
+                }
+                let mut detector = RhythmDetector::new(48_000);
+                detector.time = 0.25;
+                detector.mean_flux = mean_flux;
+                detector.last_onset = last_onset;
+                let mut spectrum = [Complex::default(); SIZE / 2];
+                spectrum[1] = Complex::new(flux * SIZE as f32, 0.0);
+                detector.analyze(&spectrum, &settings);
+                assert_eq!(
+                    detector.features.onset,
+                    if strict { 0.0 } else { 1.0 },
+                    "{property:?}, strict={strict}"
+                );
+            }
+        }
     }
 }

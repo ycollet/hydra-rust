@@ -773,6 +773,39 @@ fn audio_show_and_hide_queue_requests_without_touching_the_microphone() {
 
 #[test]
 #[cfg(feature = "fft")]
+fn onset_controls_validate_settings_and_queue_requests() {
+    use hydra_rust::{AudioRequest, audio::OnsetProperty};
+    let result = eval(
+        "a.setOnsetThreshold(3.5);a.setOnsetMinFlux(0.02);a.setOnsetMinInterval(0.3);osc(a.onset).out()",
+    )
+    .unwrap();
+    for (request, (property, value)) in result.audio_requests.iter().zip([
+        (OnsetProperty::Threshold, 3.5),
+        (OnsetProperty::MinFlux, 0.02),
+        (OnsetProperty::MinInterval, 0.3),
+    ]) {
+        assert!(matches!(
+            request, AudioRequest::SetOnset { property: actual_property, value: actual_value }
+            if *actual_property == property && *actual_value == value
+        ));
+    }
+    assert_eq!(result.audio_requests.len(), 3);
+    for code in [
+        "a.setOnsetThreshold(0)",
+        "a.setOnsetThreshold(-1)",
+        "a.setOnsetMinFlux(-0.1)",
+        "a.setOnsetMinInterval(-0.1)",
+        "a.setOnsetThreshold('bad')",
+        "a.setOnsetMinFlux(time)",
+        "a.setOnsetMinInterval(1e100)",
+    ] {
+        assert!(eval(code).is_err(), "{code}");
+    }
+    assert!(eval("a.setOnsetMinFlux(0);a.setOnsetMinInterval(0)").is_ok());
+}
+
+#[test]
+#[cfg(feature = "fft")]
 fn audio_bin_settings_support_nested_reads_and_writes() {
     use hydra_rust::{AudioRequest, audio::BinProperty};
     let result = eval(
