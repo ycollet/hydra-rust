@@ -563,7 +563,10 @@ fn live_parameters_and_previews_preserve_programs_feedback_and_graphics_state() 
             }
         }
         renderer.ensure_resolution_checked(8, 8).unwrap();
-        let transparent = hydra_rust::eval("solid(0.2,0.4,0.6,0).out(o2);render(o2)").unwrap();
+        let transparent = hydra_rust::eval(
+            "solid(0.2,0.4,0.6,0).out(o2);render(o2);region(o2,0.0,0.0,1.0,1.0,3)",
+        )
+        .unwrap();
         assert!(renderer.compile_result_atomic(&transparent).is_empty());
         render_multipass(
             &gl,
@@ -571,7 +574,18 @@ fn live_parameters_and_previews_preserve_programs_feedback_and_graphics_state() 
             renderer.ping(),
             uniforms([0.0; 128]),
         );
-        assert_eq!(pixel(), [51, 102, 153, 0]);
+        assert_eq!(pixel(), [51, 102, 153, 255]);
+        let regions = hydra_rust::renderer::read_regions(
+            &gl,
+            &renderer.snapshot(),
+            renderer.ping(),
+            [8, 8],
+            &transparent.regions,
+        )
+        .unwrap();
+        assert_eq!(regions[0], 0.0);
+        gl.color_mask(false, false, false, true);
+        gl.clear_buffer_f32_slice(glow::COLOR, 0, &[0.0; 4]);
         gl.enable(glow::SCISSOR_TEST);
         gl.scissor(2, 2, 2, 4);
         gl.color_mask(true, true, true, false);
@@ -616,7 +630,7 @@ fn live_parameters_and_previews_preserve_programs_feedback_and_graphics_state() 
             renderer.ping(),
             uniforms([0.0; 128]),
         );
-        assert_eq!(pixel(), [51, 102, 153, 0]);
+        assert_eq!(pixel(), [51, 102, 153, 255]);
         let multisample = gl.create_framebuffer().unwrap();
         let storage = gl.create_renderbuffer().unwrap();
         gl.bind_renderbuffer(glow::RENDERBUFFER, Some(storage));
@@ -657,6 +671,57 @@ fn live_parameters_and_previews_preserve_programs_feedback_and_graphics_state() 
         assert_eq!(pixel(), [51, 102, 153, 255]);
         gl.delete_framebuffer(multisample);
         gl.delete_renderbuffer(storage);
+
+        let camera_feedback =
+            include_str!("../examples/gallery/nATep9w13QIg7T9X.hydra").replace("s0.initCam()", "");
+        let camera_feedback = hydra_rust::eval(&camera_feedback).unwrap();
+        assert!(renderer.compile_result_atomic(&camera_feedback).is_empty());
+        renderer.clear_buffers([true; 4]);
+        renderer.upload_source(
+            0,
+            &hydra_rust::source::SourceFrame {
+                pixels: vec![32, 64, 96, 64, 96, 32, 96, 32, 64, 64, 32, 96],
+                width: 2,
+                height: 2,
+            },
+        );
+        for _ in 0..8 {
+            render_multipass(
+                &gl,
+                &renderer.snapshot(),
+                renderer.ping(),
+                uniforms([0.0; 128]),
+            );
+            let mut main = [0; 8 * 8 * 4];
+            gl.read_pixels(
+                0,
+                0,
+                8,
+                8,
+                glow::RGBA,
+                glow::UNSIGNED_BYTE,
+                glow::PixelPackData::Slice(Some(&mut main)),
+            );
+            hydra_rust::renderer::render_output_preview(
+                &gl,
+                &renderer.snapshot(),
+                renderer.ping(),
+                0,
+                [0, 0, 8, 8],
+            )
+            .unwrap();
+            gl.read_pixels(
+                0,
+                0,
+                8,
+                8,
+                glow::RGBA,
+                glow::UNSIGNED_BYTE,
+                glow::PixelPackData::Slice(Some(&mut pixels)),
+            );
+            assert_eq!(main, pixels);
+            assert!(main.as_chunks::<4>().0.iter().all(|pixel| pixel[3] == 255));
+        }
         let filled = hydra_rust::eval(
             "solid(1,0,0,1).out(o0);solid(1,0,0,1).out(o1);\
              solid(1,0,0,1).out(o2);solid(1,0,0,1).out(o3);render(o0)",

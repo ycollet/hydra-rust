@@ -1318,8 +1318,8 @@ Previews retain each output's aspect ratio and match the main display's orientat
 They sample existing textures without reading pixels back to the processor.
 They do not rerun sketch shaders, advance feedback, or allocate separate render targets.
 Outputs without an active shader show black previews.
-Previews display opaque RGB colors, even when masks or `luma()` produce transparent pixels.
-This prevents shortcut text or other interface content from showing through.
+The main view and previews display opaque RGB colors, even when masks or `luma()` produce transparent pixels.
+This prevents window compositing artifacts and stops interface content from showing through.
 The synthesis buffers retain their original alpha channels.
 For example, `osc().mask(shape(4)).out(o2)` still supplies its mask when another output reads `o2`.
 Their stored images remain available for feedback when you switch scenes.

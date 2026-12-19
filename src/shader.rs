@@ -87,6 +87,8 @@ void main() {
   // put buffers in the wrong quadrants) even though the math driving the rotation
   // itself was identical - only this last blit-to-screen step needs the flip.
   fragColor = texture(iBuffer0, vec2(v_uv.x, 1.0 - v_uv.y));
+  // Window compositors expect opaque display colors, even when feedback stores transparent RGB.
+  fragColor.a = 1.0;
 }"
     .to_string()
 }
