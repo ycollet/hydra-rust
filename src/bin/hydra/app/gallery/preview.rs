@@ -50,13 +50,23 @@ pub(super) struct Preview {
 }
 
 fn validate(result: &hydra_rust::EvalResult) -> Result<(), PreviewError> {
-    if result
-        .shaders
-        .iter()
-        .flatten()
-        .chain(&result.render_plan.passes)
-        .any(|source| source.contains("iSource"))
-    {
+    #[cfg(any(
+        feature = "screen",
+        feature = "webcam",
+        feature = "image_url",
+        feature = "video",
+        feature = "stream"
+    ))]
+    let initializes_sources = !result.source_requests.is_empty();
+    #[cfg(not(any(
+        feature = "screen",
+        feature = "webcam",
+        feature = "image_url",
+        feature = "video",
+        feature = "stream"
+    )))]
+    let initializes_sources = false;
+    if initializes_sources {
         return Err(PreviewError::ExternalSource);
     }
     if result.render_plan.passes.len() > 8 {
@@ -222,9 +232,20 @@ mod tests {
     use super::*;
 
     #[test]
-    fn preview_accepts_procedural_graphs_and_rejects_external_sources() {
+    fn preview_accepts_procedural_graphs_with_uninitialized_sources() {
         assert!(validate(&hydra_rust::eval("osc().out()").unwrap()).is_ok());
-        assert!(validate(&hydra_rust::eval("src(s0).out()").unwrap()).is_err());
+        assert!(validate(&hydra_rust::eval("src(s0).out()").unwrap()).is_ok());
+        let script = include_str!("../../../../../examples/gallery/n8UonAiJZlQMLBXZ.hydra");
+        assert!(validate(&hydra_rust::eval(script).unwrap()).is_ok());
+    }
+
+    #[cfg(feature = "webcam")]
+    #[test]
+    fn preview_rejects_explicit_camera_initialization() {
+        assert!(matches!(
+            validate(&hydra_rust::eval("s0.initCam(); src(s0).out()").unwrap()),
+            Err(PreviewError::ExternalSource)
+        ));
     }
 
     #[test]

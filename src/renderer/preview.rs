@@ -198,6 +198,9 @@ pub fn render_static_preview(
         if !errors.is_empty() {
             return Err(errors.join("; "));
         }
+        for slot in 0..NUM_SOURCES {
+            renderer.clear_source(slot);
+        }
         if let Some(text) = &result.text_data {
             renderer.upload_text(text);
         }

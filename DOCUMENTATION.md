@@ -1971,9 +1971,11 @@ Preview rendering uses separate graphics buffers and never advances the live sce
 The preview ignores device, network, screenshot, and output requests.
 It never starts capture, loads media, or sends control messages.
 JavaScript previews disable library loading and start with a fresh interpreter.
-Scripts requiring external sources or unsupported features show a preview error instead.
+Scripts initializing external sources or using unsupported features show a preview error instead.
 Messages distinguish missing JavaScript support, required live sources, evaluation failures, rendering failures, and preview limits.
-For example, `src(s0).out()` reports that it needs a live source rather than opening capture.
+Uninitialized source slots use black textures rather than requiring live input.
+For example, `solid(1,0,0).add(src(s0)).out()` produces a red preview without opening capture.
+An explicit `s0.initCam()` still reports that live input is required.
 Click **Retry preview** to retry a failed result.
 Loading and evaluating the script explicitly remains necessary for full playback.
 The preview is approximate, particularly for feedback-heavy sketches and scripts with custom resolutions.

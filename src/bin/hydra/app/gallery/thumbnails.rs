@@ -172,7 +172,7 @@ mod tests {
         }
         assert!(matches!(
             thumbnails.get((0, false)),
-            Some(Err(preview::PreviewError::ExternalSource))
+            Some(Err(preview::PreviewError::Rendering(_)))
         ));
         assert!(!thumbnails.schedule(&[(0, false)], None, &entries));
         assert!(thumbnails.schedule(&[(1, false)], None, &entries));

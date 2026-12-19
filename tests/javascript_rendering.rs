@@ -269,6 +269,30 @@ fn live_parameters_and_previews_preserve_programs_feedback_and_graphics_state() 
                 .unwrap();
         assert!(ramp[0] < 5);
         assert!(ramp[255 * 256 * 4] > 250);
+        let uninitialized = hydra_rust::eval(
+            "solid(0.25,0.5,0.75,1).add(src(s0)).add(src(s1)).add(src(s2)).add(src(s3)).out()",
+        )
+        .unwrap();
+        let image =
+            hydra_rust::renderer::render_static_preview(gl.clone(), &uninitialized, [0.0; 128])
+                .unwrap();
+        for pixel in image.as_chunks::<4>().0 {
+            for (actual, expected) in pixel.iter().zip([64, 128, 191, 255]) {
+                assert!((*actual as i32 - expected).abs() <= 1, "{pixel:?}");
+            }
+        }
+        let gallery_script =
+            hydra_rust::eval(include_str!("../examples/gallery/n8UonAiJZlQMLBXZ.hydra")).unwrap();
+        let image =
+            hydra_rust::renderer::render_static_preview(gl.clone(), &gallery_script, [0.0; 128])
+                .unwrap();
+        assert!(
+            image
+                .as_chunks::<4>()
+                .0
+                .iter()
+                .any(|pixel| { pixel[..3].iter().any(|&channel| channel > 0) })
+        );
         assert_eq!(pixel()[0], 26);
         assert_eq!(
             gl.get_parameter_i32(glow::DRAW_FRAMEBUFFER_BINDING),
