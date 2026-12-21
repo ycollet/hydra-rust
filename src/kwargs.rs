@@ -24,7 +24,7 @@
 //! Detected structurally: a `(` immediately preceded by the `function`
 //! keyword, or whose matching `)` is immediately followed by `=>`.
 
-use crate::srcscan::mask_strings_and_comments;
+use crate::srcscan::{is_ident_char, is_ident_start, mask_strings_and_comments, skip_ws};
 
 pub fn strip_named_args(src: &str) -> String {
     let chars: Vec<char> = src.chars().collect();
@@ -206,20 +206,6 @@ fn matching_paren(chars: &[char], mask: &[bool], open_idx: usize) -> Option<usiz
         i += 1;
     }
     None
-}
-
-fn is_ident_start(c: char) -> bool {
-    c.is_alphabetic() || c == '_'
-}
-
-fn is_ident_char(c: char) -> bool {
-    c.is_alphanumeric() || c == '_'
-}
-
-fn skip_ws(chars: &[char], mask: &[bool], j: &mut usize) {
-    while *j < chars.len() && (chars[*j].is_whitespace() || mask[*j]) {
-        *j += 1;
-    }
 }
 
 #[cfg(test)]

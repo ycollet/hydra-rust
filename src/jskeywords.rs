@@ -23,7 +23,7 @@
 //! value and type for these dynamically-typed scripts, so dropping the
 //! extra `=` is a direct, safe translation.
 
-use crate::srcscan::mask_strings_and_comments;
+use crate::srcscan::{ident_end, is_ident_char, is_ident_start, mask_strings_and_comments};
 
 const REMOVE: &[&str] = &["new", "await", "async", "import"];
 const REPLACE: &[(&str, &str)] = &[("var", "let"), ("null", "()")];
@@ -92,24 +92,8 @@ pub fn rewrite_keywords(src: &str) -> String {
     out
 }
 
-fn is_ident_start(c: char) -> bool {
-    c.is_alphabetic() || c == '_'
-}
-
-fn is_ident_char(c: char) -> bool {
-    c.is_alphanumeric() || c == '_'
-}
-
 fn preceded_by_ident(chars: &[char], i: usize) -> bool {
     i > 0 && (is_ident_char(chars[i - 1]) || chars[i - 1] == '.')
-}
-
-fn ident_end(chars: &[char], start: usize) -> usize {
-    let mut j = start;
-    while j < chars.len() && is_ident_char(chars[j]) {
-        j += 1;
-    }
-    j
 }
 
 #[cfg(test)]

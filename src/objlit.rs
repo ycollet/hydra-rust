@@ -38,7 +38,7 @@
 //! still sees immediately after `(` is never a destructure pattern - if it
 //! had been one, `arrow.rs` would already have stripped it away.
 
-use crate::srcscan::mask_strings_and_comments;
+use crate::srcscan::{is_ident_char, mask_strings_and_comments};
 
 /// Bare-identifier object keys that Rhai's own grammar reserves for other
 /// use (so they need to be quoted, `"default": ...` instead of `default:
@@ -162,10 +162,6 @@ fn ends_with_return_keyword(chars: &[char], mask: &[bool], end: usize) -> bool {
         return false;
     }
     start == 0 || !is_ident_char(chars[start - 1])
-}
-
-fn is_ident_char(c: char) -> bool {
-    c.is_alphanumeric() || c == '_'
 }
 
 #[cfg(test)]

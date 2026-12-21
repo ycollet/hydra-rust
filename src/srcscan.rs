@@ -119,6 +119,28 @@ pub fn mask_strings_and_comments(chars: &[char]) -> Vec<bool> {
     classify(chars).iter().map(|r| *r != Region::Code).collect()
 }
 
+pub(crate) fn is_ident_start(c: char) -> bool {
+    c.is_alphabetic() || c == '_'
+}
+
+pub(crate) fn is_ident_char(c: char) -> bool {
+    c.is_alphanumeric() || c == '_'
+}
+
+pub(crate) fn ident_end(chars: &[char], start: usize) -> usize {
+    let mut end = start;
+    while end < chars.len() && is_ident_char(chars[end]) {
+        end += 1;
+    }
+    end
+}
+
+pub(crate) fn skip_ws(chars: &[char], mask: &[bool], position: &mut usize) {
+    while *position < chars.len() && (chars[*position].is_whitespace() || mask[*position]) {
+        *position += 1;
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{Region, classify, mask_strings_and_comments};

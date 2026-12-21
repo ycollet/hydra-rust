@@ -3,7 +3,9 @@
 //! global-variable creation (`speed = 0.8`, `pat = ()=>osc(30)`); Rhai
 //! requires an explicit `let` for a variable's first assignment.
 
-use crate::srcscan::mask_strings_and_comments;
+use crate::srcscan::{
+    ident_end, is_ident_char, is_ident_start, mask_strings_and_comments, skip_ws,
+};
 use std::collections::HashSet;
 
 /// Names already in scope before the script runs (see the `Scope` setup in
@@ -104,30 +106,8 @@ fn preceded_by_decl_keyword(chars: &[char], ident_start: usize) -> bool {
     false
 }
 
-fn is_ident_start(c: char) -> bool {
-    c.is_alphabetic() || c == '_'
-}
-
-fn is_ident_char(c: char) -> bool {
-    c.is_alphanumeric() || c == '_'
-}
-
 fn preceded_by_ident_or_dot(chars: &[char], i: usize) -> bool {
     i > 0 && (is_ident_char(chars[i - 1]) || chars[i - 1] == '.')
-}
-
-fn ident_end(chars: &[char], start: usize) -> usize {
-    let mut j = start;
-    while j < chars.len() && is_ident_char(chars[j]) {
-        j += 1;
-    }
-    j
-}
-
-fn skip_ws(chars: &[char], mask: &[bool], j: &mut usize) {
-    while *j < chars.len() && (chars[*j].is_whitespace() || mask[*j]) {
-        *j += 1;
-    }
 }
 
 #[cfg(test)]

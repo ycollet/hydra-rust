@@ -32,7 +32,7 @@
 //!   straight off of its return value (`setFunction({...}).out()`) isn't
 //!   supported - call the new function by name in a later statement.
 
-use crate::srcscan::{Region, classify};
+use crate::srcscan::{Region, classify, is_ident_char};
 
 /// Which of hydra.js's five `setFunction` signature shapes a custom
 /// function uses - mirrors this project's own `OpKind` (kept separate
@@ -108,10 +108,6 @@ pub fn extract(code: &str) -> (String, Vec<CustomFnDef>) {
     }
 
     (out, defs)
-}
-
-fn is_ident_char(c: char) -> bool {
-    c.is_alphanumeric() || c == '_'
 }
 
 /// True if the whole word `ident` starts at `i` (as a `Region::Code`

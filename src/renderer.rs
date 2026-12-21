@@ -440,9 +440,8 @@ impl ShaderRenderer {
         unsafe {
             for target in &mut self.snapshot.targets {
                 target.resolution = self.resolution;
-                for i in 0..2 {
-                    self.gl
-                        .bind_texture(glow::TEXTURE_2D, Some(target.texture[i]));
+                for texture in target.texture {
+                    self.gl.bind_texture(glow::TEXTURE_2D, Some(texture));
                     self.gl.tex_image_2d(
                         glow::TEXTURE_2D,
                         0,
@@ -521,6 +520,17 @@ impl ShaderRenderer {
                     .tex_parameter_i32(glow::TEXTURE_2D, glow::TEXTURE_MAG_FILTER, f);
             }
             self.gl.bind_texture(glow::TEXTURE_2D, None);
+        }
+    }
+
+    pub fn apply_output_settings(&mut self, result: &crate::eval::EvalResult) {
+        if let Some(text) = &result.text_data {
+            self.upload_text(text);
+        }
+        for (index, filter) in result.buffer_filter.iter().enumerate() {
+            if let Some(filter) = filter {
+                self.set_buffer_filter(index, *filter);
+            }
         }
     }
 

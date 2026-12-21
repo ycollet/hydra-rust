@@ -707,38 +707,11 @@ impl HydraGlWindow {
                     log::warn!("hydra-plugin: shader compile error(s): {errs:?}");
                     return (None, Some(errs.join("\n")));
                 }
-                if let Some(ref td) = result.text_data {
-                    renderer.upload_text(td);
-                }
-                for (i, filter) in result.buffer_filter.iter().enumerate() {
-                    if let Some(mode) = filter {
-                        renderer.set_buffer_filter(i, *mode);
-                    }
-                }
+                renderer.apply_output_settings(&result);
                 for req in &result.audio_requests {
-                    use hydra_rust::AudioRequest;
-                    match *req {
-                        AudioRequest::SetBins(n) => audio_analyzer.set_bins(n),
-                        AudioRequest::SetCutoff(value) => audio_analyzer.set_cutoff(value),
-                        AudioRequest::SetScale(value) => audio_analyzer.set_scale(value),
-                        AudioRequest::SetSmooth(value) => audio_analyzer.set_smooth(value),
-                        AudioRequest::SetOnset { property, value } => {
-                            if let Err(error) = audio_analyzer.set_onset(property, value) {
-                                log::error!("hydra-plugin: {error}");
-                                errs.push(error);
-                            }
-                        }
-                        AudioRequest::SetBin {
-                            index,
-                            property,
-                            value,
-                        } => {
-                            if let Err(error) = audio_analyzer.set_bin(index, property, value) {
-                                log::error!("hydra-plugin: {error}");
-                                errs.push(error);
-                            }
-                        }
-                        AudioRequest::Show | AudioRequest::Hide => {}
+                    if let Err(error) = audio_analyzer.apply_request(req) {
+                        log::error!("hydra-plugin: {error}");
+                        errs.push(error);
                     }
                 }
                 for req in &result.midi_requests {

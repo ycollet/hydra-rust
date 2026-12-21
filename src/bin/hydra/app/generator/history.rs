@@ -121,26 +121,13 @@ impl Archive {
         if bytes.len() as u64 > MAX_BYTES {
             return Err("Generator history exceeds 4 MiB.".into());
         }
-        use std::io::Write;
         let temporary = path.with_extension(format!("{}.tmp", std::process::id()));
-        let result = (|| {
-            let mut file = std::fs::File::create(&temporary)?;
-            file.write_all(&bytes)?;
-            file.sync_all()?;
-            std::fs::rename(&temporary, path)
-        })();
-        if let Err(error) = result {
-            if let Err(cleanup) = std::fs::remove_file(&temporary)
-                && cleanup.kind() != std::io::ErrorKind::NotFound
-            {
-                log::warn!("Cannot remove generator history temporary file: {cleanup}");
-            }
-            return Err(format!(
+        super::super::storage::write_atomic(path, &temporary, &bytes).map_err(|error| {
+            format!(
                 "Cannot save generator history to {}: {error}",
                 path.display()
-            ));
-        }
-        Ok(())
+            )
+        })
     }
 }
 

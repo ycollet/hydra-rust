@@ -23,7 +23,7 @@
 //! non-empty one (`(hydra) => { ... }`) is left alone, since dropping the
 //! wrapper would leave `hydra` unbound inside the body.
 
-use crate::srcscan::mask_strings_and_comments;
+use crate::srcscan::{ident_end, mask_strings_and_comments, skip_ws};
 
 pub fn unwrap_iife(src: &str) -> String {
     let chars: Vec<char> = src.chars().collect();
@@ -45,12 +45,6 @@ pub fn unwrap_iife(src: &str) -> String {
     }
 
     out
-}
-
-fn skip_ws(chars: &[char], mask: &[bool], j: &mut usize) {
-    while *j < chars.len() && (chars[*j].is_whitespace() || mask[*j]) {
-        *j += 1;
-    }
 }
 
 fn matching_close(
@@ -194,14 +188,6 @@ fn match_function_head(chars: &[char], mask: &[bool], j: usize) -> Option<usize>
         return None;
     }
     Some(j)
-}
-
-fn ident_end(chars: &[char], start: usize) -> usize {
-    let mut j = start;
-    while j < chars.len() && (chars[j].is_alphanumeric() || chars[j] == '_') {
-        j += 1;
-    }
-    j
 }
 
 #[cfg(test)]

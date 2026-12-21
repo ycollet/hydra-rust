@@ -619,7 +619,6 @@ impl HydraApp {
             ));
             return;
         }
-        #[allow(unused_mut)]
         let mut request = hydra_rust::background_eval::EvalRequest::rhai(code);
         request.speed = renderer.playback_speed();
         #[cfg(feature = "audio")]
@@ -769,9 +768,7 @@ impl HydraApp {
                 self.parameters = result.parameters.clone();
                 self.parameter_values = values;
                 self.parameter_preset = None;
-                if let Some(ref td) = result.text_data {
-                    renderer.upload_text(td);
-                }
+                renderer.apply_output_settings(&result);
                 self.render_resolution_override = result.render_resolution;
                 {
                     self.regions = result.regions.clone();
@@ -788,11 +785,6 @@ impl HydraApp {
                         .zip(result.buffer_clear)
                     {
                         *pending |= clear;
-                    }
-                }
-                for (i, filter) in result.buffer_filter.iter().enumerate() {
-                    if let Some(mode) = filter {
-                        renderer.set_buffer_filter(i, *mode);
                     }
                 }
                 #[cfg(feature = "stream")]
@@ -852,29 +844,13 @@ impl HydraApp {
                     }
                     for req in &result.audio_requests {
                         match req {
-                            AudioRequest::SetBins(n) => self.audio_manager.set_bins(*n),
-                            AudioRequest::SetCutoff(c) => self.audio_manager.set_cutoff(*c),
-                            AudioRequest::SetScale(s) => self.audio_manager.set_scale(*s),
-                            AudioRequest::SetSmooth(s) => self.audio_manager.set_smooth(*s),
-                            AudioRequest::SetOnset { property, value } => {
-                                if let Err(error) = self.audio_manager.set_onset(*property, *value)
-                                {
-                                    Self::report_error(&mut self.error, error);
-                                }
-                            }
-                            AudioRequest::SetBin {
-                                index,
-                                property,
-                                value,
-                            } => {
-                                if let Err(error) =
-                                    self.audio_manager.set_bin(*index, *property, *value)
-                                {
-                                    Self::report_error(&mut self.error, error);
-                                }
-                            }
                             AudioRequest::Show => self.audio_overlay_visible = true,
                             AudioRequest::Hide => self.audio_overlay_visible = false,
+                            _ => {
+                                if let Err(error) = self.audio_manager.apply_request(req) {
+                                    Self::report_error(&mut self.error, error);
+                                }
+                            }
                         }
                     }
                 }

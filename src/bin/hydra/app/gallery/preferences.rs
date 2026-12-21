@@ -45,30 +45,17 @@ impl Preferences {
     }
 
     pub fn save(&self, path: &Path) -> Result<(), String> {
-        use std::io::Write;
         let bytes = serde_json::to_vec_pretty(self).map_err(|error| error.to_string())?;
         if bytes.len() as u64 > MAX_BYTES {
             return Err("Gallery preferences exceed the 2 MiB limit.".into());
         }
         let temporary = path.with_extension(format!("json.{}.tmp", std::process::id()));
-        let result = (|| {
-            let mut file = std::fs::File::create(&temporary)?;
-            file.write_all(&bytes)?;
-            file.sync_all()?;
-            std::fs::rename(&temporary, path)
-        })();
-        if let Err(error) = result {
-            if let Err(cleanup) = std::fs::remove_file(&temporary)
-                && cleanup.kind() != std::io::ErrorKind::NotFound
-            {
-                log::warn!("Cannot remove {}: {cleanup}", temporary.display());
-            }
-            return Err(format!(
+        super::super::storage::write_atomic(path, &temporary, &bytes).map_err(|error| {
+            format!(
                 "Cannot save gallery preferences to {}: {error}",
                 path.display()
-            ));
-        }
-        Ok(())
+            )
+        })
     }
 }
 

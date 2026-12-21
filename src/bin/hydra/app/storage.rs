@@ -1,4 +1,4 @@
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 
@@ -201,6 +201,24 @@ pub(super) fn session_path() -> PathBuf {
         .or_else(|_| std::env::var("USERPROFILE"))
         .unwrap_or_else(|_| ".".into());
     PathBuf::from(home).join(".hydra-rust.json")
+}
+
+pub(super) fn write_atomic(path: &Path, temporary: &Path, bytes: &[u8]) -> std::io::Result<()> {
+    use std::io::Write;
+
+    let result = (|| {
+        let mut file = std::fs::File::create(temporary)?;
+        file.write_all(bytes)?;
+        file.sync_all()?;
+        std::fs::rename(temporary, path)
+    })();
+    if result.is_err()
+        && let Err(error) = std::fs::remove_file(temporary)
+        && error.kind() != std::io::ErrorKind::NotFound
+    {
+        log::warn!("Cannot remove {}: {error}", temporary.display());
+    }
+    result
 }
 
 impl Session {

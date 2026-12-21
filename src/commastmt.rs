@@ -34,7 +34,7 @@
 //! having to somehow guess where a bare comma chain's implied statement
 //! boundaries are.
 
-use crate::srcscan::mask_strings_and_comments;
+use crate::srcscan::{is_ident_char, is_ident_start, mask_strings_and_comments};
 
 pub fn rewrite_top_level_comma_statements(src: &str) -> String {
     let chars: Vec<char> = src.chars().collect();
@@ -97,10 +97,6 @@ fn starts_declarator_keyword(chars: &[char], i: usize) -> bool {
     })
 }
 
-fn is_ident_char(c: char) -> bool {
-    c.is_alphanumeric() || c == '_'
-}
-
 /// True if a depth-0 comma immediately followed (at `j`, skipping
 /// whitespace/comments) by this content can *not* be a continuation of an
 /// already-open `let`/`const` declarator list - i.e. the comma must split
@@ -137,10 +133,6 @@ fn comma_exits_declarator_list(chars: &[char], mask: &[bool], mut j: usize) -> b
         k += 1;
     }
     !matches!(chars.get(k), None | Some(',' | ';' | '='))
-}
-
-fn is_ident_start(c: char) -> bool {
-    c.is_alphabetic() || c == '_'
 }
 
 #[cfg(test)]

@@ -34,7 +34,7 @@
 //!   recognize a preceding call token: a bare `=` (not `==`/`<=`/`>=`/
 //!   `!=`) immediately before this arrow's own opening `(`/`{`.
 
-use crate::srcscan::mask_strings_and_comments;
+use crate::srcscan::{mask_strings_and_comments, skip_ws};
 
 pub fn strip_zero_arg_arrows(src: &str) -> String {
     let chars: Vec<char> = src.chars().collect();
@@ -144,12 +144,6 @@ fn skip_destructure_pattern(chars: &[char], mask: &[bool], j: usize) -> Option<u
         return None;
     }
     Some(k + 1)
-}
-
-fn skip_ws(chars: &[char], mask: &[bool], j: &mut usize) {
-    while *j < chars.len() && (chars[*j].is_whitespace() || mask[*j]) {
-        *j += 1;
-    }
 }
 
 #[cfg(test)]

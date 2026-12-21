@@ -19,7 +19,7 @@
 //! inserted, same as it would outside a loop.
 
 use crate::asi;
-use crate::srcscan::mask_strings_and_comments;
+use crate::srcscan::{is_ident_char, mask_strings_and_comments, skip_ws};
 
 pub fn rewrite_for_loops(src: &str) -> String {
     let chars: Vec<char> = src.chars().collect();
@@ -244,18 +244,8 @@ fn matches_word(chars: &[char], mask: &[bool], pos: usize, word: &str) -> bool {
     !chars.get(pos + wlen).is_some_and(|c| is_ident_char(*c))
 }
 
-fn is_ident_char(c: char) -> bool {
-    c.is_alphanumeric() || c == '_'
-}
-
 fn preceded_by_ident_char(chars: &[char], i: usize) -> bool {
     i > 0 && is_ident_char(chars[i - 1])
-}
-
-fn skip_ws(chars: &[char], mask: &[bool], j: &mut usize) {
-    while *j < chars.len() && (chars[*j].is_whitespace() || mask[*j]) {
-        *j += 1;
-    }
 }
 
 #[cfg(test)]

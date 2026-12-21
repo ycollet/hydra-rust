@@ -360,10 +360,7 @@ impl Pattern {
     fn from_array(arr: Array) -> Self {
         let values = arr
             .iter()
-            .map(|d| {
-                d.as_float()
-                    .unwrap_or_else(|_| d.as_int().map(|i| i as f64).unwrap_or(0.0))
-            })
+            .map(|d| crate::numeric::as_number(d).unwrap_or(0.0))
             .collect();
         Self {
             values,
@@ -986,10 +983,8 @@ fn as_arg(d: Dynamic) -> Arg {
             node: Box::new(d.cast::<Node>()),
             channel: 0,
         }
-    } else if let Ok(v) = d.as_float() {
+    } else if let Some(v) = crate::numeric::as_number(&d) {
         Arg::Lit(v)
-    } else if let Ok(v) = d.as_int() {
-        Arg::Lit(v as f64)
     } else if d.is::<GlslExpr>() {
         Arg::Expr(d.cast::<GlslExpr>().0)
     } else if d.is::<Pattern>() {
@@ -1992,13 +1987,9 @@ fn text_size(value: &Dynamic, property: &str) -> Result<text::TextSize, Box<rhai
     let value = if let Some(value) = value.clone().try_cast::<ImmutableString>() {
         value.to_string()
     } else {
-        let number = value
-            .as_float()
-            .ok()
-            .or_else(|| value.as_int().ok().map(|n| n as f64))
-            .ok_or_else(|| {
-                format!("Text {property} must be a static number, pixel size, or percentage")
-            })?;
+        let number = crate::numeric::as_number(value).ok_or_else(|| {
+            format!("Text {property} must be a static number, pixel size, or percentage")
+        })?;
         (number as f32).to_string()
     };
     text::parse_size(&value, property).map_err(Into::into)

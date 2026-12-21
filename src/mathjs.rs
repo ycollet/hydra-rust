@@ -4,7 +4,7 @@
 //! equivalent. Anything not in `METHOD_MAP`/`CONST_MAP` is deliberately
 //! left alone.
 
-use crate::srcscan::mask_strings_and_comments;
+use crate::srcscan::{ident_end, mask_strings_and_comments};
 
 const MATH_PI: &str = "3.141592653589793";
 const MATH_E: &str = "2.718281828459045";
@@ -91,14 +91,6 @@ fn preceded_by_ident(chars: &[char], i: usize) -> bool {
 
 fn is_ident_char(c: Option<char>) -> bool {
     c.is_some_and(|c| c.is_alphanumeric() || c == '_')
-}
-
-fn ident_end(chars: &[char], start: usize) -> usize {
-    let mut j = start;
-    while j < chars.len() && is_ident_char(Some(chars[j])) {
-        j += 1;
-    }
-    j
 }
 
 fn next_significant_is_paren(chars: &[char], mask: &[bool], mut j: usize) -> bool {

@@ -358,6 +358,28 @@ mod analysis {
             self.settings.set(Some(index), property, value)
         }
 
+        /// Overlay visibility remains the host's responsibility.
+        pub fn apply_request(&mut self, request: &crate::eval::AudioRequest) -> Result<(), String> {
+            use crate::eval::AudioRequest;
+
+            match *request {
+                AudioRequest::SetBins(n) => self.set_bins(n),
+                AudioRequest::SetCutoff(value) => self.set_cutoff(value),
+                AudioRequest::SetScale(value) => self.set_scale(value),
+                AudioRequest::SetSmooth(value) => self.set_smooth(value),
+                AudioRequest::SetOnset { property, value } => {
+                    return self.set_onset(property, value);
+                }
+                AudioRequest::SetBin {
+                    index,
+                    property,
+                    value,
+                } => return self.set_bin(index, property, value),
+                AudioRequest::Show | AudioRequest::Hide => {}
+            }
+            Ok(())
+        }
+
         pub fn poll(&mut self, buffer: &AudioBuffer) -> [f32; NUM_FFT_BINS] {
             self.pending_samples.clear();
             {
@@ -974,6 +996,10 @@ mod capture {
             value: f32,
         ) -> Result<(), String> {
             self.analyzer.set_bin(index, property, value)
+        }
+
+        pub fn apply_request(&mut self, request: &crate::eval::AudioRequest) -> Result<(), String> {
+            self.analyzer.apply_request(request)
         }
 
         pub fn poll(&mut self) -> [f32; NUM_FFT_BINS] {

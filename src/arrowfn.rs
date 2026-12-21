@@ -70,7 +70,9 @@
 
 use crate::asi;
 use crate::jsfunctions::{matching_close, parse_params};
-use crate::srcscan::mask_strings_and_comments;
+use crate::srcscan::{
+    ident_end, is_ident_char, is_ident_start, mask_strings_and_comments, skip_ws,
+};
 
 pub fn rewrite_named_arrows(src: &str) -> String {
     let chars: Vec<char> = src.chars().collect();
@@ -347,30 +349,8 @@ fn is_assignment_shaped(body: &str) -> bool {
     false
 }
 
-fn is_ident_start(c: char) -> bool {
-    c.is_alphabetic() || c == '_'
-}
-
-fn is_ident_char(c: char) -> bool {
-    c.is_alphanumeric() || c == '_'
-}
-
 fn preceded_by_ident_or_dot(chars: &[char], i: usize) -> bool {
     i > 0 && (is_ident_char(chars[i - 1]) || chars[i - 1] == '.')
-}
-
-fn ident_end(chars: &[char], start: usize) -> usize {
-    let mut j = start;
-    while j < chars.len() && is_ident_char(chars[j]) {
-        j += 1;
-    }
-    j
-}
-
-fn skip_ws(chars: &[char], mask: &[bool], j: &mut usize) {
-    while *j < chars.len() && (chars[*j].is_whitespace() || mask[*j]) {
-        *j += 1;
-    }
 }
 
 #[cfg(test)]

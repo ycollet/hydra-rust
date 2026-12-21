@@ -39,7 +39,7 @@
 //! un-braced nested `if`s the outer scan would otherwise skip straight
 //! past, since a matched `if` construct is replaced as one atomic span).
 
-use crate::srcscan::mask_strings_and_comments;
+use crate::srcscan::{is_ident_char, mask_strings_and_comments};
 
 pub fn brace_bare_if_bodies(src: &str) -> String {
     let chars: Vec<char> = src.chars().collect();
@@ -240,10 +240,6 @@ fn matches_word(chars: &[char], i: usize, end: usize, word: &str) -> bool {
     wend <= end
         && chars[i..wend].iter().collect::<String>() == word
         && chars.get(wend).is_none_or(|c| !is_ident_char(*c))
-}
-
-fn is_ident_char(c: char) -> bool {
-    c.is_alphanumeric() || c == '_'
 }
 
 fn preceded_by_ident_char(chars: &[char], i: usize) -> bool {

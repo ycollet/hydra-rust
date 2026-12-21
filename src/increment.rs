@@ -7,7 +7,7 @@
 //! happen in a hydra sketch - these appear almost exclusively as a
 //! `for`-loop's update clause or a bare statement in a loop body.
 
-use crate::srcscan::mask_strings_and_comments;
+use crate::srcscan::{ident_end, is_ident_char, is_ident_start, mask_strings_and_comments};
 
 pub fn rewrite_increment_decrement(src: &str) -> String {
     let chars: Vec<char> = src.chars().collect();
@@ -68,24 +68,8 @@ fn is_op_pair(chars: &[char], mask: &[bool], pos: usize) -> bool {
     chars.get(pos + 1) == Some(&chars[pos]) && !mask.get(pos + 1).copied().unwrap_or(true)
 }
 
-fn is_ident_start(c: char) -> bool {
-    c.is_alphabetic() || c == '_'
-}
-
-fn is_ident_char(c: char) -> bool {
-    c.is_alphanumeric() || c == '_'
-}
-
 fn preceded_by_ident_char(chars: &[char], i: usize) -> bool {
     i > 0 && is_ident_char(chars[i - 1])
-}
-
-fn ident_end(chars: &[char], start: usize) -> usize {
-    let mut j = start;
-    while j < chars.len() && is_ident_char(chars[j]) {
-        j += 1;
-    }
-    j
 }
 
 #[cfg(test)]

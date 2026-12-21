@@ -201,14 +201,7 @@ pub fn render_static_preview(
         for slot in 0..NUM_SOURCES {
             renderer.clear_source(slot);
         }
-        if let Some(text) = &result.text_data {
-            renderer.upload_text(text);
-        }
-        for (index, filter) in result.buffer_filter.iter().enumerate() {
-            if let Some(filter) = filter {
-                renderer.set_buffer_filter(index, *filter);
-            }
-        }
+        renderer.apply_output_settings(result);
         renderer.prepare_capture([SIZE as u32; 2])?;
         let target = renderer.snapshot.capture.unwrap().0;
         gl.bind_framebuffer(glow::FRAMEBUFFER, Some(target.fbo));
