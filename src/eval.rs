@@ -1791,14 +1791,17 @@ impl Emitter {
     }
 
     fn compile_node(&mut self, node: &Node) -> Result<String, String> {
+        self.compile_node_at(node, "st")
+    }
+
+    fn compile_node_at(&mut self, node: &Node, coordinate: &str) -> Result<String, String> {
         if self.depth >= MAX_DEPTH {
             return Err("nesting too deep (max 16)".into());
         }
         self.depth += 1;
 
         let mut source: Option<&Op> = None;
-        let mut geo_mods: Vec<&Op> = Vec::new();
-        let mut colors: Vec<&Op> = Vec::new();
+        let mut colors: Vec<(&Op, String)> = Vec::new();
 
         for op in &node.ops {
             match op {
@@ -1808,8 +1811,7 @@ impl Emitter {
                     }
                     source = Some(op);
                 }
-                Op::Geo { .. } | Op::Modulate { .. } => geo_mods.push(op),
-                Op::Color { .. } | Op::Blend { .. } => colors.push(op),
+                Op::Geo { .. } | Op::Modulate { .. } | Op::Color { .. } | Op::Blend { .. } => {}
                 Op::Effect { .. } => {
                     return Err("Neighborhood effects require an extended render plan".into());
                 }
@@ -1818,8 +1820,8 @@ impl Emitter {
 
         let source = source.ok_or("chain must start with a source (osc, noise, src, etc.)")?;
 
-        let mut current_st = "st".to_string();
-        for op in geo_mods.iter().rev() {
+        let mut current_st = coordinate.to_string();
+        for op in node.ops.iter().rev() {
             match op {
                 Op::Geo { func, args } => {
                     let new_st = self.next_st();
@@ -1830,7 +1832,7 @@ impl Emitter {
                     current_st = new_st;
                 }
                 Op::Modulate { func, other, args } => {
-                    let sub_var = self.compile_node(other)?;
+                    let sub_var = self.compile_node_at(other, &current_st)?;
                     let new_st = self.next_st();
                     let a = self.args(args, &current_st)?;
                     let sep = if a.is_empty() { "" } else { ", " };
@@ -1839,7 +1841,10 @@ impl Emitter {
                     ));
                     current_st = new_st;
                 }
-                _ => unreachable!(),
+                // Later transforms affect both blend inputs, but earlier transforms affect only the preceding chain.
+                Op::Color { .. } | Op::Blend { .. } => colors.push((op, current_st.clone())),
+                Op::Source { .. } | Op::Tileable { .. } => {}
+                Op::Effect { .. } => unreachable!(),
             }
         }
 
@@ -1939,20 +1944,20 @@ impl Emitter {
         }
 
         let mut prev_var = current_var;
-        for op in &colors {
+        for (op, coordinate) in colors.iter().rev() {
             match op {
                 Op::Color { func, args } => {
                     let new_var = self.next_var();
-                    let a = self.args(args, &current_st)?;
+                    let a = self.args(args, coordinate)?;
                     let sep = if a.is_empty() { "" } else { ", " };
                     self.lines
                         .push(format!("  vec4 {new_var} = {func}({prev_var}{sep}{a});"));
                     prev_var = new_var;
                 }
                 Op::Blend { func, other, args } => {
-                    let sub_var = self.compile_node(other)?;
+                    let sub_var = self.compile_node_at(other, coordinate)?;
                     let new_var = self.next_var();
-                    let a = self.args(args, &current_st)?;
+                    let a = self.args(args, coordinate)?;
                     let sep = if a.is_empty() { "" } else { ", " };
                     self.lines.push(format!(
                         "  vec4 {new_var} = {func}({prev_var}, {sub_var}{sep}{a});"
@@ -4542,6 +4547,31 @@ mod tests {
         let glsl = compile_node(&node).unwrap();
         assert!(glsl.contains("noise(st)"), "{glsl}");
         assert!(glsl.contains("modulate("), "{glsl}");
+    }
+
+    #[test]
+    fn compile_node_nested_modulation_inherits_later_geometry() {
+        let other = Node::source("noise", vec![]).push_geo("rotate", vec![Arg::Lit(0.4)]);
+        let node = Node::source("osc", vec![])
+            .push_modulate("modulate", other, vec![Arg::Lit(0.1)])
+            .push_geo("scale", vec![Arg::Lit(0.7)]);
+        let glsl = compile_node(&node).unwrap();
+        assert!(glsl.contains("scale(st, 0.7)"), "{glsl}");
+        assert!(glsl.contains("rotate(_st0, 0.4)"), "{glsl}");
+        assert!(glsl.contains("noise(_st1)"), "{glsl}");
+        assert!(glsl.contains("modulate(_st0, _n0, 0.1)"), "{glsl}");
+    }
+
+    #[test]
+    fn compile_node_blend_samples_at_its_own_geometry_stage() {
+        let node = Node::source("osc", vec![])
+            .push_geo("rotate", vec![Arg::Lit(0.4)])
+            .push_blend("diff", Node::source("noise", vec![]), vec![])
+            .push_geo("scale", vec![Arg::Lit(0.7)]);
+        let glsl = compile_node(&node).unwrap();
+        assert!(glsl.contains("rotate(_st0, 0.4)"), "{glsl}");
+        assert!(glsl.contains("osc(_st1)"), "{glsl}");
+        assert!(glsl.contains("noise(_st0)"), "{glsl}");
     }
 
     #[test]

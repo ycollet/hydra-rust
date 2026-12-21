@@ -181,6 +181,10 @@ See [additional sources](#source-extensions) and [text rendering](#text-renderin
 
 Transform the sampling coordinate (`st`) before the source samples it. Call on a chain.
 
+Later geometry transforms also affect both inputs of an earlier blend or modulation.
+Earlier geometry transforms affect only the preceding chain, not a later blend's second input.
+For example, `osc().rotate(0.4).diff(noise()).scale(0.7).out()` scales both inputs but rotates only the oscillator.
+
 | Function | Parameters (defaults) | Description | Example |
 |---|---|---|---|
 | `rotate` | `angle=10, speed=0` | Rotate around center, optionally spinning over time | `osc().rotate(45, 0.1).out()` |
@@ -822,6 +826,9 @@ The following are ported from `geikha/hyper-hydra` (MIT):
 | `colreflect` | `other, amount=1` | Cross product of the two chains' RGB (ported from `metagrowing/extra-shaders-for-hydra`, AGPL-3.0) | `osc().colreflect(noise(), 1).out()` |
 
 #### Output sampling extensions
+
+Upstream Hydra uses nearest-neighbor filtering for output textures; hydra-rust keeps its existing linear default.
+For closer feedback comparisons, add `o0.setNearest()` before the sketch.
 
 | Function | Parameters (defaults) | Description | Example |
 |---|---|---|---|
