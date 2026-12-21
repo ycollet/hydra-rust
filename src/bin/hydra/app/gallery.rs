@@ -6,7 +6,7 @@ use super::help::Example;
 
 mod compatibility;
 mod preferences;
-mod preview;
+pub(in crate::app) mod preview;
 mod thumbnails;
 mod view;
 

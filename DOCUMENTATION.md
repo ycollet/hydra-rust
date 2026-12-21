@@ -79,6 +79,7 @@ The `Enter`-based shortcuts mirror [upstream Hydra](https://github.com/hydra-syn
 |----------|--------|
 | `F1` | Open or close the offline language reference |
 | `F2` | Open or close the script gallery |
+| `F3` | Open or close the random script generator |
 | `Esc` | Close the offline language reference when open |
 | `Ctrl/Cmd + Enter` | Evaluate only the line the cursor is on |
 | `Alt + Enter` | Evaluate the current "block": the contiguous run of non-blank lines around the cursor, stopping at the first blank line (or file boundary) above/below |
@@ -1270,6 +1271,85 @@ These controls also affect `a.beat` and `a.bpm`, which use the accepted onsets.
 Settings persist across evaluations until changed.
 Changing bins, restarting detection after an audio overrun, or changing sample rates preserves these settings.
 FFT controls such as `a.setCutoff()` do not change onset detection.
+
+### Random script generator
+
+Press `F3`, or open the sidebar with `Tab` and click **Random script generator... (F3)**.
+Press `F3` again to close the window.
+The native window draws inspiration from [Hydra Code Generator](https://github.com/alecominotti/hydracodegenerator).
+It needs neither Python nor a browser.
+
+1. Choose a style preset, seed, and up to eight effects per output.
+2. Expand **Sources** or **Effects** to adjust selection weights.
+3. Expand each function's parameter ranges to adjust its minimum and maximum values.
+4. Click **Generate**, or **Next seed** for another sketch.
+5. Click **Copy**, **Load into editor**, or **Evaluate**.
+
+Weight zero disables a function.
+For example, enable only `noise` to generate noise-based sketches.
+Higher weights make a function more likely.
+Without element locks, the same seed and settings reproduce the same script.
+For example, restore seed `42` to reproduce a previous sketch.
+
+Animation probability controls how often parameters use time-driven sine waves.
+For example, probability `1` animates every parameter with a nonconstant range.
+Optional feedback blends each generated chain with its own output texture.
+For example, feedback amount `0.7` keeps more of the preceding frame.
+Audio reactivity adds an FFT-driven brightness change and requires the desktop `audio` feature.
+For example, build with `cargo run --features audio` to enable that option.
+
+Generation validates code using the selected scripting language.
+It never runs the scene, opens cameras, or loads external media.
+**Load into editor** replaces editor text without changing the running scene.
+**Evaluate** replaces editor text and evaluates the new scene explicitly.
+For example, load a sketch first, edit its colors, then evaluate with `Ctrl/Cmd + Shift + Enter`.
+The generator uses a bounded procedural function selection, not every Hydra function.
+
+#### Preview and recover results
+
+New results receive an isolated static preview unless you disable automatic previews.
+Click **Preview** to render one manually.
+Previews do not advance the live scene or use microphone input.
+For example, preview a feedback sketch before clicking **Evaluate**.
+The preview uses eight frames and silent audio, so it approximates live playback.
+
+Expand **History and favorites** to restore a generated or mutated result.
+Restoring recovers its script, seed, settings, and element locks without loading the editor.
+For example, restore Result 3 after exploring several mutations.
+Mark **Favorite** to protect a result from automatic removal.
+History keeps up to 128 results and removes the oldest nonfavorite when full.
+If every result is a favorite, unfavorite one before saving another result.
+Scripts and settings persist in `~/.hydra-generator.json`.
+Unreadable or corrupt history files are not overwritten.
+
+#### Presets, compositions, and palettes
+
+Choose **Geometric**, **Organic**, **Glitch**, or **Feedback** to apply starting settings.
+Presets adjust function weights, animation, composition, and palette.
+For example, **Organic** favors noise and Voronoi patterns.
+You can customize the preset's settings afterward.
+
+Choose **Blend**, **Mask**, or **Modulate** to combine each chain with another procedural source.
+For example, **Mask** limits the first source using the second source's brightness.
+Select one to four outputs; multiple outputs display together.
+For example, four outputs generate independent `o0` through `o3` chains.
+Choose a warm, cool, random, or monochrome palette.
+For example, **Monochrome** removes saturation and applies equal channel values.
+
+#### Mutate and lock elements
+
+Click **Mutate** to adjust one unlocked parameter without changing the composition's structure.
+Mutation strength controls the size of the adjustment.
+For example, use strength `0.1` to explore smaller changes.
+Mutations enter history as separate results, preserving their parents.
+Restore the saved result to reproduce its exact mutated code.
+
+Expand **Lock elements** to preserve sources, effects, composition sources, or the color palette.
+For example, lock a kaleidoscope effect while exploring different sources.
+Locks apply to both new generation and mutation.
+Locked elements retain their output and effect positions even when you request fewer outputs or effects.
+Unlock them before reducing those counts.
+If every adjustable element is locked or constant, mutation reports an error instead of changing nothing.
 
 ### Performance workspace
 

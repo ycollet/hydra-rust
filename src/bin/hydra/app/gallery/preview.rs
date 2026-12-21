@@ -6,7 +6,7 @@ use hydra_rust::background_eval::{BackgroundEvaluator, Completion, EvalRequest};
 use super::super::egui;
 
 #[derive(Clone, Debug)]
-pub(super) enum PreviewError {
+pub(in crate::app) enum PreviewError {
     Evaluation(String),
     Rendering(String),
     ExternalSource,
@@ -38,10 +38,10 @@ impl PreviewError {
     }
 }
 
-pub(super) type Outcome = Result<egui::TextureHandle, PreviewError>;
+pub(in crate::app) type Outcome = Result<egui::TextureHandle, PreviewError>;
 
 #[derive(Default)]
-pub(super) struct Preview {
+pub(in crate::app) struct Preview {
     evaluator: Option<BackgroundEvaluator>,
     request: Option<u64>,
     graph: Option<Box<hydra_rust::EvalResult>>,

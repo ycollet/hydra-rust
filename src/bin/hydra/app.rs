@@ -50,6 +50,7 @@ use crate::highlight::HydraHighlighter;
 mod capabilities;
 mod editor;
 mod gallery;
+mod generator;
 mod help;
 mod resources;
 #[cfg(any(
@@ -129,6 +130,7 @@ pub fn open_nsm() -> std::io::Result<Option<ManagedSession>> {
 
 pub struct HydraApp {
     gallery: gallery::Gallery,
+    generator: generator::Generator,
     help: help::Help,
     parameters: Vec<Parameter>,
     parameter_values: ParameterValues,
@@ -327,6 +329,7 @@ impl HydraApp {
             sidebar_open: false,
             help: help::Help::default(),
             gallery: gallery::Gallery::default(),
+            generator: generator::Generator::default(),
             current_file: session.current_file,
             example_file: session.example_file,
             example_library_root: None,
@@ -1373,6 +1376,9 @@ impl HydraApp {
                     if ui.button("Script gallery... (F2)").clicked() {
                         self.gallery.open = true;
                     }
+                    if ui.button("Random script generator... (F3)").clicked() {
+                        self.generator.open = true;
+                    }
                     if ui
                         .button("Reset buffers")
                         .on_hover_text(
@@ -2028,8 +2034,10 @@ impl eframe::App for HydraApp {
         self.paint_background(ctx);
         self.gallery.handle_shortcuts(ctx);
         self.help.handle_shortcuts(ctx);
-        let viewer_keyboard =
-            self.help.captures_keyboard(ctx) || self.gallery.captures_keyboard(ctx);
+        self.generator.handle_shortcuts(ctx);
+        let viewer_keyboard = self.help.captures_keyboard(ctx)
+            || self.gallery.captures_keyboard(ctx)
+            || self.generator.captures_keyboard(ctx);
 
         // Keep the active slot's persisted content in sync with the
         // editor's live code every frame - otherwise recalling a
@@ -2211,6 +2219,24 @@ impl eframe::App for HydraApp {
         }
         if let Some(error) = self.gallery.take_error() {
             Self::report_error(&mut self.error, error);
+        }
+        if let Some(action) = self.generator.show(ctx, self.javascript, _frame.gl()) {
+            let (code, javascript, evaluate) = match action {
+                generator::Action::Load { code, javascript } => (code, javascript, false),
+                generator::Action::Evaluate { code, javascript } => (code, javascript, true),
+            };
+            self.code = code;
+            self.javascript = javascript;
+            self.javascript_module = false;
+            self.current_file = None;
+            self.example_file = None;
+            self.example_library_root = None;
+            self.active_slot = None;
+            self.editor_visible = true;
+            self.pending_confirmation = true;
+            if evaluate {
+                self.evaluate();
+            }
         }
         self.show_error_toast(ctx);
         self.show_pending_confirmation_banner(ctx);
