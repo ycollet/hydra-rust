@@ -43,7 +43,7 @@ impl Default for Session {
             javascript_module: false,
             library_root: None,
             javascript_settings: JavascriptSettings::default(),
-            tempo: 120.0,
+            tempo: hydra_rust::DEFAULT_TEMPO,
             font_size: 20.0,
             text_opacity: 0.55,
             current_file: None,

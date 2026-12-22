@@ -11,6 +11,25 @@ fn runtime() -> JavascriptRuntime {
 }
 
 #[test]
+fn initial_tempo_matches_hydra_and_resets_without_overriding_frame_tempo() {
+    let mut js = runtime();
+    for _ in 0..2 {
+        js.eval(
+            "var initialBpm=bpm;var initialTempo=tempo;solid(()=>initialBpm,()=>initialTempo,()=>tempo).out()",
+        )
+        .unwrap();
+        let values = js
+            .frame(JavascriptFrame {
+                tempo: 137.0,
+                ..Default::default()
+            })
+            .unwrap();
+        assert_eq!(&values[..3], &[30.0, 30.0, 137.0]);
+        js.reset(JavascriptSettings::default()).unwrap();
+    }
+}
+
+#[test]
 fn playback_speed_persists_and_rolls_back_failed_evaluations_and_frames() {
     let mut js = runtime();
     assert_eq!(js.eval("speed=0.5;osc().out()").unwrap().speed, 0.5);

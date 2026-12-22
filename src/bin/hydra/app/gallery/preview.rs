@@ -151,7 +151,8 @@ impl Preview {
                                 #[cfg(feature = "javascript")]
                                 evaluator.frame(hydra_rust::javascript::JavascriptFrame {
                                     time: result.speed as f32,
-                                    beat: result.speed as f32 * 2.0,
+                                    beat: result.speed as f32 * hydra_rust::DEFAULT_TEMPO / 60.0,
+                                    tempo: hydra_rust::DEFAULT_TEMPO,
                                     resolution: [256.0; 2],
                                     mouse: [0.5; 2],
                                     ..Default::default()

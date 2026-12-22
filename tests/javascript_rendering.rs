@@ -162,7 +162,7 @@ fn rhai_custom_shaders_support_hydra_argument_names_and_local_coordinates() {
 }
 
 #[test]
-fn disintegration_matches_hydra_coordinate_order_through_feedback() {
+fn feedback_sketches_match_hydra_coordinate_order_and_wrapping() {
     let context = NativeContext::new().unwrap();
     let gl = context.gl();
     let script = include_str!("../examples/gallery/a9yWinCuZRaYxP8C.hydra");
@@ -179,6 +179,30 @@ void mainImage(out vec4 c, in vec2 st) {
     c = color(combined, 0.99, 1.014, 1.673, 1.0);
 }
 "#;
+    let cases = [
+        ("disintegration", script, reference_shader),
+        (
+            "kaleidoscope",
+            r#"
+osc(20, 0.03, 1.7)
+  .kaleid()
+  .mult(osc(20, 0.001, 0).rotate(1.58))
+  .blend(o0, 0.94)
+  .modulateScale(osc(10, 0), -0.03)
+  .scale(0.8, () => (1.05 + 0.1 * Math.sin(0.05 * time)))
+  .out(o0)
+"#,
+            r#"
+void mainImage(out vec4 c, in vec2 st) {
+    vec2 scaled = scale(st, 0.8, 1.05 + 0.1 * sin(0.05 * iTime), 1.0, 0.5, 0.5);
+    vec2 modulated = modulateScale(scaled, osc(scaled, 10.0, 0.0, 0.0), -0.03, 1.0);
+    vec4 foreground = osc(kaleid(modulated, 4.0), 20.0, 0.03, 1.7);
+    vec4 other = osc(rotate(modulated, 1.58, 0.0), 20.0, 0.001, 0.0);
+    c = blend(mult(foreground, other, 1.0), texture(iBuffer0, fract(modulated)), 0.94);
+}
+"#,
+        ),
+    ];
     unsafe {
         let texture = gl.create_texture().unwrap();
         gl.bind_texture(glow::TEXTURE_2D, Some(texture));
@@ -207,8 +231,8 @@ void mainImage(out vec4 c, in vec2 st) {
             glow::FRAMEBUFFER_COMPLETE
         );
         gl.viewport(0, 0, 32, 32);
-        let draw = |renderer: &ShaderRenderer, time: f32| {
-            let mut frame = uniforms([0.0; 128]);
+        let draw = |renderer: &ShaderRenderer, time: f32, values: [f32; 128]| {
+            let mut frame = uniforms(values);
             frame.resolution = [32.0; 2];
             frame.time = time;
             gl.bind_framebuffer(glow::FRAMEBUFFER, Some(target));
@@ -227,39 +251,153 @@ void mainImage(out vec4 c, in vec2 st) {
             assert_eq!(gl.get_error(), glow::NO_ERROR);
             pixels
         };
-        for mode in ["linear", "nearest"] {
-            let script = format!("o0.setMode('{mode}');\n{script}");
-            js.reset(JavascriptSettings::default()).unwrap();
-            for (language, graph) in [
-                ("Rhai", hydra_rust::eval(&script).unwrap()),
-                ("JavaScript", js.eval(&script).unwrap()),
-            ] {
-                let mut renderer = ShaderRenderer::new(gl.clone());
-                let mut reference = ShaderRenderer::new(gl.clone());
-                renderer.ensure_resolution_checked(32, 32).unwrap();
-                reference.ensure_resolution_checked(32, 32).unwrap();
-                assert!(renderer.compile_result_atomic(&graph).is_empty());
-                let mut reference_graph =
-                    hydra_rust::eval(&format!("o0.setMode('{mode}');solid().out()")).unwrap();
-                reference_graph.shaders[0] = Some(reference_shader.into());
-                assert!(reference.compile_result_atomic(&reference_graph).is_empty());
+        for (case, script, reference_shader) in cases {
+            for mode in ["linear", "nearest"] {
+                let script = format!("o0.setMode('{mode}');\n{script}");
+                js.reset(JavascriptSettings::default()).unwrap();
+                for (language, graph) in [
+                    ("Rhai", hydra_rust::eval(&script).unwrap()),
+                    ("JavaScript", js.eval(&script).unwrap()),
+                ] {
+                    let mut renderer = ShaderRenderer::new(gl.clone());
+                    let mut reference = ShaderRenderer::new(gl.clone());
+                    renderer.ensure_resolution_checked(32, 32).unwrap();
+                    reference.ensure_resolution_checked(32, 32).unwrap();
+                    assert!(renderer.compile_result_atomic(&graph).is_empty());
+                    let mut reference_graph =
+                        hydra_rust::eval(&format!("o0.setMode('{mode}');solid().out()")).unwrap();
+                    reference_graph.shaders[0] = Some(reference_shader.into());
+                    assert!(reference.compile_result_atomic(&reference_graph).is_empty());
+                    renderer.clear_buffers([true; 4]);
+                    reference.clear_buffers([true; 4]);
+                    for frame in 0..12 {
+                        let time = 1.0 + frame as f32 / 60.0;
+                        let values = if language == "JavaScript" {
+                            js.frame(JavascriptFrame {
+                                time,
+                                ..Default::default()
+                            })
+                            .unwrap()
+                        } else {
+                            [0.0; 128]
+                        };
+                        let expected = draw(&reference, time, values);
+                        let actual = draw(&renderer, time, values);
+                        let max_difference = actual
+                            .iter()
+                            .zip(expected)
+                            .map(|(actual, expected)| actual.abs_diff(expected))
+                            .max()
+                            .unwrap();
+                        assert!(
+                            max_difference <= 1,
+                            "{case}, {language}, {mode}, frame {frame}: maximum channel difference {max_difference}"
+                        );
+                    }
+                }
+            }
+        }
+        gl.delete_framebuffer(target);
+        gl.delete_texture(texture);
+    }
+}
+
+#[test]
+fn portrait_buffers_ignore_window_clipping_but_display_preserves_it() {
+    let context = NativeContext::new().unwrap();
+    let gl = context.gl();
+    let mut renderer = ShaderRenderer::new(gl.clone());
+    renderer.ensure_resolution_checked(36, 64).unwrap();
+    unsafe {
+        let texture = gl.create_texture().unwrap();
+        gl.bind_texture(glow::TEXTURE_2D, Some(texture));
+        gl.tex_image_2d(
+            glow::TEXTURE_2D,
+            0,
+            glow::RGBA8 as i32,
+            36,
+            64,
+            0,
+            glow::RGBA,
+            glow::UNSIGNED_BYTE,
+            glow::PixelUnpackData::Slice(None),
+        );
+        let target = gl.create_framebuffer().unwrap();
+        gl.bind_framebuffer(glow::FRAMEBUFFER, Some(target));
+        gl.framebuffer_texture_2d(
+            glow::FRAMEBUFFER,
+            glow::COLOR_ATTACHMENT0,
+            glow::TEXTURE_2D,
+            Some(texture),
+            0,
+        );
+        assert_eq!(
+            gl.check_framebuffer_status(glow::FRAMEBUFFER),
+            glow::FRAMEBUFFER_COMPLETE
+        );
+        for script in [
+            "setResolution(36,64);solid(0.2,0.4,0.6).out(o0)",
+            "setResolution(36,64);solid(0.2,0.4,0.6).blur(1).out(o0);history(o0,2).out(o1);region(o1,0.0,0.0,1.0,1.0,0)",
+        ] {
+            let graph = hydra_rust::eval(script).unwrap();
+            assert_eq!(graph.render_resolution, Some((36, 64)));
+            assert!(renderer.compile_result_atomic(&graph).is_empty());
+            for clipped in [false, true] {
                 renderer.clear_buffers([true; 4]);
-                reference.clear_buffers([true; 4]);
-                for frame in 0..12 {
-                    let time = 1.0 + frame as f32 / 60.0;
-                    let expected = draw(&reference, time);
-                    let actual = draw(&renderer, time);
-                    let max_difference = actual
-                        .iter()
-                        .zip(expected)
-                        .map(|(actual, expected)| actual.abs_diff(expected))
-                        .max()
-                        .unwrap();
-                    assert!(
-                        max_difference <= 1,
-                        "{language}, {mode}, frame {frame}: maximum channel difference {max_difference}"
+                gl.bind_framebuffer(glow::FRAMEBUFFER, Some(target));
+                gl.viewport(0, 0, 36, 32);
+                gl.disable(glow::SCISSOR_TEST);
+                gl.clear_buffer_f32_slice(glow::COLOR, 0, &[1.0, 0.0, 1.0, 1.0]);
+                gl.scissor(0, 0, 36, 32);
+                if clipped {
+                    gl.enable(glow::SCISSOR_TEST);
+                }
+                let mut frame = uniforms([0.0; 128]);
+                frame.resolution = [36.0, 64.0];
+                for _ in 0..3 {
+                    render_multipass(&gl, &renderer.snapshot(), renderer.ping(), frame);
+                    assert_eq!(gl.is_enabled(glow::SCISSOR_TEST), clipped);
+                    let mut scissor = [0; 4];
+                    let mut viewport = [0; 4];
+                    gl.get_parameter_i32_slice(glow::SCISSOR_BOX, &mut scissor);
+                    gl.get_parameter_i32_slice(glow::VIEWPORT, &mut viewport);
+                    assert_eq!(scissor, [0, 0, 36, 32]);
+                    assert_eq!(viewport, [0, 0, 36, 32]);
+                }
+                let mut pixels = [0; 36 * 64 * 4];
+                gl.read_pixels(
+                    0,
+                    0,
+                    36,
+                    64,
+                    glow::RGBA,
+                    glow::UNSIGNED_BYTE,
+                    glow::PixelPackData::Slice(Some(&mut pixels)),
+                );
+                for (index, pixel) in pixels.as_chunks::<4>().0.iter().enumerate() {
+                    let expected = if index / 36 < 32 {
+                        [51, 102, 153, 255]
+                    } else {
+                        [255, 0, 255, 255]
+                    };
+                    assert_eq!(
+                        pixel, &expected,
+                        "{script}, clipped={clipped}, pixel={index}"
                     );
                 }
+                if script.contains("history") {
+                    let values = hydra_rust::renderer::read_regions(
+                        &gl,
+                        &renderer.snapshot(),
+                        renderer.ping(),
+                        [36, 64],
+                        &graph.regions,
+                    )
+                    .unwrap();
+                    assert!((values[0] - 0.2).abs() < 1.0 / 255.0);
+                }
+                gl.disable(glow::SCISSOR_TEST);
+                assert_eq!(gl.get_error(), glow::NO_ERROR);
             }
         }
         gl.delete_framebuffer(target);
@@ -360,6 +498,33 @@ fn live_parameters_and_previews_preserve_programs_feedback_and_graphics_state() 
                 .iter()
                 .all(|pixel| *pixel == [255, 0, 0, 255])
         );
+        let pattern_script = "solid([0.25,0.5,0.75],0,0).out()";
+        let native_pattern = hydra_rust::eval(pattern_script).unwrap();
+        let mut preview_js =
+            JavascriptRuntime::new(PathBuf::from(env!("CARGO_MANIFEST_DIR"))).unwrap();
+        let javascript_pattern = preview_js.eval(pattern_script).unwrap();
+        let preview_values = preview_js
+            .frame(JavascriptFrame {
+                time: 1.0,
+                beat: hydra_rust::DEFAULT_TEMPO / 60.0,
+                tempo: hydra_rust::DEFAULT_TEMPO,
+                ..Default::default()
+            })
+            .unwrap();
+        for (graph, values) in [
+            (&native_pattern, [0.0; 128]),
+            (&javascript_pattern, preview_values),
+        ] {
+            let image =
+                hydra_rust::renderer::render_static_preview(gl.clone(), graph, values).unwrap();
+            assert!(
+                image
+                    .as_chunks::<4>()
+                    .0
+                    .iter()
+                    .all(|pixel| *pixel == [64, 0, 0, 255])
+            );
+        }
         let mut invalid_preview = hydra_rust::eval("osc().out()").unwrap();
         invalid_preview.shaders[0] =
             Some("void mainImage(out vec4 c,in vec2 st){c=invalid;}".into());

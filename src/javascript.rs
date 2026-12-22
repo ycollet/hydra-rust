@@ -436,6 +436,9 @@ impl JavascriptRuntime {
             #[cfg(feature = "fft")]
             ctx.eval::<(), _>(format!("globalThis.__audioSettings = {};", native::audio_settings(&crate::audio::AudioSettings::default())))
                 .map_err(|e| js_error(&ctx, e))?;
+            ctx.globals()
+                .set("__defaultTempo", crate::DEFAULT_TEMPO)
+                .map_err(|e| js_error(&ctx, e))?;
             ctx.eval::<(), _>(include_str!("javascript/bridge.js"))
                 .map_err(|e| js_error(&ctx, e))
         })?;

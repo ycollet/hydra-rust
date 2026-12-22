@@ -1903,7 +1903,7 @@ impl Emitter {
                     self.functions.push(format!("uniform sampler2D {sampler};"));
                 }
                 self.lines.push(format!(
-                    "  vec4 {current_var} = texture({sampler}, {current_st});"
+                    "  vec4 {current_var} = texture({sampler}, fract({current_st}));"
                 ));
             } else if *func == "src" {
                 let buf_idx = match args.first() {
@@ -1911,7 +1911,7 @@ impl Emitter {
                     _ => 0,
                 };
                 self.lines.push(format!(
-                    "  vec4 {current_var} = texture(iBuffer{buf_idx}, {current_st});"
+                    "  vec4 {current_var} = texture(iBuffer{buf_idx}, fract({current_st}));"
                 ));
             } else if *func == "text_src" {
                 self.lines.push(format!(
@@ -4577,6 +4577,30 @@ mod tests {
         let node = Node::source("src", vec![Arg::Lit(7.0)]);
         let glsl = compile_node(&node).unwrap();
         assert!(glsl.contains("iBuffer3"), "{glsl}");
+    }
+
+    #[test]
+    fn compile_node_wraps_transformed_output_and_history_coordinates() {
+        for (func, args, sampler) in [
+            ("src", vec![Arg::Lit(2.0)], "iBuffer2"),
+            (
+                "history_src",
+                vec![Arg::Lit(2.0), Arg::Lit(1.0)],
+                "iBuffer2",
+            ),
+            (
+                "history_src",
+                vec![Arg::Lit(2.0), Arg::Lit(3.0)],
+                "iHistory2_3",
+            ),
+        ] {
+            let node = Node::source(func, args).push_geo("scale", vec![Arg::Lit(0.8)]);
+            let glsl = compile_node(&node).unwrap();
+            assert!(
+                glsl.contains(&format!("texture({sampler}, fract(_st0))")),
+                "{glsl}"
+            );
+        }
     }
 
     #[test]

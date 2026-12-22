@@ -276,6 +276,9 @@ Use another chain's color output to distort a chain's coordinates. Same `other` 
 
 See [output sampling extensions](#output-sampling-extensions) for texture filtering controls.
 
+Render buffers ignore interface clipping, even when their resolution exceeds the window size.
+For example, `setResolution(2160,3840);gradient().out()` renders the whole portrait buffer before stretching it into the window.
+
 ### Reactive values
 
 Bare identifiers, not function calls — referencing one splices a live GLSL expression into
@@ -830,6 +833,9 @@ The following are ported from `geikha/hyper-hydra` (MIT):
 Upstream Hydra uses nearest-neighbor filtering for output textures; hydra-rust keeps its existing linear default.
 For closer feedback comparisons, add `o0.setNearest()` before the sketch.
 
+Output and delayed-history sampling wrap transformed coordinates at image borders, matching upstream feedback sampling.
+For example, `src(o0).scale(0.8).out(o0)` samples the opposite border instead of stretching the edge pixels.
+
 | Function | Parameters (defaults) | Description | Example |
 |---|---|---|---|
 | `o0`-`o3`.`setNearest()` | *(none)* | Sets that buffer's texture sampling to nearest-neighbor (blocky) instead of linear. Sticky, like `setResolution` | `o0.setNearest()` |
@@ -1119,6 +1125,10 @@ Use `"beats"` as the final argument for tempo-based timing.
 Beat timing equals elapsed rendering seconds multiplied by global tempo, divided by sixty.
 It does not follow audio onset detection, incoming musical clocks, or host transport.
 Changing tempo changes phase immediately.
+New standalone sessions start at 30 beats per minute, matching upstream Hydra.
+Gallery and generator previews use the same default.
+Saved sessions keep their chosen tempo; change **Tempo** in the sidebar to update an existing session.
+For example, `[10,20]` switches values every two seconds at the default tempo.
 The current plugin supplies a fixed global tempo of 120 beats per minute.
 
 ```javascript

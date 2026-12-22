@@ -50,6 +50,8 @@ mod text;
 pub mod video;
 mod whitespace;
 
+pub const DEFAULT_TEMPO: f32 = 30.0;
+
 #[cfg(feature = "audio")]
 pub use audio::AudioManager;
 #[cfg(feature = "stream")]

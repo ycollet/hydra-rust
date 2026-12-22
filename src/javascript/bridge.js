@@ -9,6 +9,8 @@
   delete globalThis.__functionLimits;
   const features = __features;
   delete globalThis.__features;
+  const defaultTempo = __defaultTempo;
+  delete globalThis.__defaultTempo;
   const consoleLog = __consoleLog;
   delete globalThis.__consoleLog;
   globalThis.console = Object.freeze(Object.fromEntries(
@@ -361,7 +363,7 @@
       editing(); integer(delay,1,8,"history delay");
       return new Node([{name:"native_history",args:[value(outputIndex(output)),value(delay)],other:null}]);
     },
-    time:0,beat:0,tempo:120,bpm:120,phase:0,width:1,height:1,innerWidth:1,innerHeight:1,
+    time:0,beat:0,tempo:defaultTempo,bpm:defaultTempo,phase:0,width:1,height:1,innerWidth:1,innerHeight:1,
     mouse:{x:0,y:0},update:()=>{},
     render(buffer) { editing(); all = buffer === undefined; renderBuffer = all ? null : outputIndex(buffer); },
     setResolution(w,h) {

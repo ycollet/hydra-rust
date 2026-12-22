@@ -2518,11 +2518,13 @@ mod tests {
         let restored: Session =
             serde_json::from_str(&serde_json::to_string(&session).unwrap()).unwrap();
         assert_eq!(restored.javascript_settings, session.javascript_settings);
+        assert_eq!(restored.tempo, 30.0);
         let old: Session = serde_json::from_str(
             r#"{"code":"","tempo":120,"font_size":20,"text_opacity":0.5,"current_file":null}"#,
         )
         .unwrap();
         assert_eq!(old.javascript_settings, JavascriptSettings::default());
+        assert_eq!(old.tempo, 120.0);
         assert!(!old.pending_confirmation);
         assert!(old.example_file.is_none());
     }

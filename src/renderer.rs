@@ -1145,8 +1145,11 @@ pub fn render_multipass(
         let mut saved_vp = [0_i32; 4];
         gl.get_parameter_i32_slice(glow::VIEWPORT, &mut saved_vp);
         let blend_was_on = gl.is_enabled(glow::BLEND);
+        let scissor_was_on = gl.is_enabled(glow::SCISSOR_TEST);
 
         gl.disable(glow::BLEND);
+        // Window clipping coordinates do not match independently sized render buffers.
+        gl.disable(glow::SCISSOR_TEST);
 
         let res_w = u.resolution[0] as i32;
         let res_h = u.resolution[1] as i32;
@@ -1223,8 +1226,6 @@ pub fn render_multipass(
             gl.draw_arrays(glow::TRIANGLE_STRIP, 0, 4);
         }
 
-        let scissor_was_on = gl.is_enabled(glow::SCISSOR_TEST);
-        gl.disable(glow::SCISSOR_TEST);
         for (output, history) in snap.extended.history.iter().enumerate() {
             if history.is_empty() {
                 continue;
