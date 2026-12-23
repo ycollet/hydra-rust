@@ -1116,6 +1116,135 @@ fn sampler_defaults_and_explicit_native_buffers_remain_type_checked() {
 }
 
 #[test]
+fn chain_construction_avoids_repeated_prefix_mapping() {
+    runtime()
+        .eval(
+            "function constructionWork(length) {\
+           const originalMap=Array.prototype.map;\
+           let work=0;\
+           try {\
+             Array.prototype.map=function(...args) {\
+               work+=this.length;\
+               return Reflect.apply(originalMap,this,args);\
+             };\
+             let node=osc(10);\
+             for(let i=0;i<length;i++)node=node.rotate(0.1);\
+             return work;\
+           } finally { Array.prototype.map=originalMap; }\
+         }\
+         const small=constructionWork(64),large=constructionWork(128);\
+         if(large>small*3)throw Error('Repeated prefix mapping: '+small+' -> '+large);\
+         osc(10).out()",
+        )
+        .unwrap();
+}
+
+#[test]
+fn shared_chain_prefixes_keep_edits_local_and_callbacks_live() {
+    let mut js = runtime();
+    let graph = js
+        .eval(
+            "var pattern=[10,20];var prefix=osc(pattern,()=>time,0);\
+         var left=prefix.rotate(0.2);var right=prefix.brightness(0.3);\
+         prefix.transforms[0].userArgs[0]=7;\
+         left.transforms[1].transform.name='brightness';\
+         left.transforms[1].userArgs=[0.2];\
+         left.transforms[0].userArgs[2]=1;\
+         var appended=prefix.rotate(0.4);\
+         prefix.out(o0);left.out(o1);right.out(o2);appended.out(o3)",
+        )
+        .unwrap();
+    let mut expected_js = runtime();
+    let expected = expected_js
+        .eval(
+            "var pattern=[10,20];var callback=()=>time;var unused=osc(pattern,callback,0);\
+         osc(7,callback,0).out(o0);\
+         osc(pattern,callback,1).brightness(0.2).out(o1);\
+         osc(pattern,callback,0).brightness(0.3).out(o2);\
+         osc(7,callback,0).rotate(0.4).out(o3)",
+        )
+        .unwrap();
+    assert_eq!(graph.shaders, expected.shaders);
+    let frame = JavascriptFrame {
+        time: 3.0,
+        tempo: 60.0,
+        ..Default::default()
+    };
+    let values = js.frame(frame).unwrap();
+    assert_eq!(values, expected_js.frame(frame).unwrap());
+    assert!(values.contains(&3.0));
+    assert!(values.contains(&20.0));
+    assert!(
+        js.eval("var invalid=osc(10);invalid.transforms=null;invalid.rotate(1)")
+            .is_err()
+    );
+    assert_eq!(js.eval("").unwrap().shaders, graph.shaders);
+}
+
+#[test]
+fn changed_custom_signatures_validate_shared_prefixes_and_rollback() {
+    let mut js = runtime();
+    let original = js.eval(
+        "setFunction({name:'customColor',type:'color',inputs:[{name:'amount',type:'float',default:0.1}],glsl:'return c0*amount;'});\
+         var prefix=osc(10).customColor(0.5);prefix.rotate(0.2).out()"
+    ).unwrap();
+    assert!(
+        js.eval(
+            "setFunction({name:'customColor',type:'color',inputs:[],glsl:'return c0;'});\
+         var rejected=false;try {prefix.rotate(0.4)} catch(error) {rejected=true}\
+         if(!rejected)throw Error('Changed signature was not checked');\
+         throw Error('cancel')"
+        )
+        .err()
+        .unwrap()
+        .contains("cancel")
+    );
+    assert_eq!(js.eval("").unwrap().shaders, original.shaders);
+    assert!(js.eval("prefix.rotate(0.4).out()").is_ok());
+}
+
+#[test]
+fn shared_prefixes_reacquire_callbacks_and_validate_mutated_patterns_before_append() {
+    let mut js = runtime();
+    js.eval("var pending=osc(()=>time);solid(1).out()").unwrap();
+    let graph = js.eval("pending.rotate(()=>time*2).out()").unwrap();
+    let expected = runtime()
+        .eval("osc(()=>time).rotate(()=>time*2).out()")
+        .unwrap();
+    assert_eq!(graph.shaders, expected.shaders);
+    assert_eq!(
+        &js.frame(JavascriptFrame {
+            time: 3.0,
+            ..Default::default()
+        })
+        .unwrap()[..2],
+        &[3.0, 6.0]
+    );
+    let error = js
+        .eval("var pattern=[1];var invalid=osc(pattern);pattern.length=0;invalid.rotate(1)")
+        .err()
+        .unwrap();
+    assert!(error.contains("empty pattern"), "{error}");
+    assert_eq!(js.eval("").unwrap().shaders, graph.shaders);
+    for code in [
+        "var overridden=osc(1);Object.defineProperty(overridden,'ops',{get(){throw Error('override')}});overridden.rotate(0.2)",
+        "var overridden=osc(1);Object.defineProperty(overridden,'transforms',{get(){throw Error('override')}});overridden.rotate(0.2)",
+    ] {
+        assert!(js.eval(code).err().unwrap().contains("override"));
+    }
+    let error = js
+        .eval(
+            "var inspector=osc(1),privatePrefix=osc(2);\
+         var inputs=inspector.transforms[0].transform.inputs,savedInputs=inputs.slice();\
+         try {inputs.length=0;privatePrefix.rotate(0.2)} finally {inputs.push(...savedInputs)}",
+        )
+        .err()
+        .unwrap();
+    assert!(error.contains("too many arguments"), "{error}");
+    assert_eq!(js.eval("").unwrap().shaders, graph.shaders);
+}
+
+#[test]
 fn transforms_metadata_can_be_copied_and_edited_without_changing_the_original_graph() {
     let mut js = runtime();
     let graph = js.eval(

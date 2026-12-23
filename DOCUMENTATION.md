@@ -726,6 +726,11 @@ copy.transforms = Array.from(original.transforms);
 copy.invert().out();
 ```
 
+Numeric and callback chains share private prefixes instead of copying every earlier transform when appending an operator.
+Reading `transforms` exposes editable metadata and restores full validation until the interpreter resets.
+Graph arguments and custom-definition changes also use the full validation path.
+For example, editing `original.transforms[0].userArgs[0]` changes `original`, but not a previously created `original.rotate(0.2)`.
+
 #### Scope and limitations
 
 The initial goal is local JavaScript libraries, not unrestricted browser Hydra compatibility.

@@ -20,6 +20,7 @@
   ));
   let callbacks = [], committedCallbacks = [], definitions = new Map(), buffers = [null,null,null,null];
   let definitionBytes = 0;
+  let definitionVersion = 0;
   let parameters = new Map();
   let declaredParameters = new Set();
   let saved, committedUpdate = null, audioRead = false, audioBpmRead = false, running = false;
@@ -180,23 +181,78 @@
     if (arg.type === "texture") return arg.value.kind === "output" ? outputs[arg.value.index] : sources[arg.value.index];
     throw new Error("Invalid encoded graph argument");
   };
+  const nodeChains = new WeakMap();
+  let metadataExposed = false;
+  const transformFromOp = op => {
+    let name = op.name;
+    let userArgs = op.args.map(decode);
+    if (name === "src" || name === "ext_src") {
+      userArgs = [name === "src" ? outputs[userArgs[0]] : sources[userArgs[0]]];
+      name = "src";
+    } else if (op.other) userArgs.unshift(op.other);
+    const spec = definitions.get(name) ?? metadata.get(name);
+    return {name,transform:{name,type:spec?.kind ?? "src",inputs:spec?.inputs ?? []},userArgs};
+  };
+  const collectTransforms = (state,copy) => {
+    const transforms = new Array(state.length);
+    let link = state.tail;
+    for (let i = state.length - 1; i >= 0; i--) {
+      const record = link.transform;
+      transforms[i] = copy ? {...record,transform:{...record.transform},userArgs:record.userArgs.slice()} : record;
+      link = link.previous;
+    }
+    return transforms;
+  };
+  const exposeTransforms = state => {
+    if (!state.exposed) {
+      // Public input metadata shares registry objects, so later edits require full validation.
+      metadataExposed = true;
+      state.transforms = collectTransforms(state,true);
+      state.exposed = true;
+      state.tail = null;
+    }
+    return state.transforms;
+  };
   class Node extends OutputNode {
     constructor(ops) {
       super();
-      this.transforms = ops.map(op => {
-        let name = op.name;
-        let userArgs = op.args.map(decode);
-        if (name === "src" || name === "ext_src") {
-          userArgs = [name === "src" ? outputs[userArgs[0]] : sources[userArgs[0]]];
-          name = "src";
-        } else if (op.other) userArgs.unshift(op.other);
-        const spec = definitions.get(name) ?? metadata.get(name);
-        return {name,transform:{name,type:spec?.kind ?? "src",inputs:spec?.inputs ?? []},userArgs};
+      const transforms = ops.map(transformFromOp);
+      const dependencies = new Map();
+      const shareable = transforms.every(record=>record.userArgs.every(arg=>{
+        if (typeof arg === "function") {
+          dependencies.set(arg,null);
+          return true;
+        }
+        if (Array.isArray(arg)) {
+          dependencies.set(arrayCallbacks.get(arg),arg);
+          return true;
+        }
+        return typeof arg === "number";
+      }));
+      const state = {
+        tail:transforms.reduce((previous,transform)=>({previous,transform}),null),
+        length:transforms.length,version:definitionVersion,exposed:false,transforms:null,
+        shareable,dependencies
+      };
+      state.get = () => exposeTransforms(state);
+      nodeChains.set(this,state);
+      Object.defineProperty(this,"transforms",{
+        enumerable:true,configurable:true,get:state.get,
+        set(transforms) {
+          state.transforms=transforms;
+          state.exposed=true;
+          state.tail=null;
+        }
       });
     }
     get ops() {
-      if (!Array.isArray(this.transforms) || this.transforms.length > 4096) throw new Error("Invalid graph transforms");
-      return this.transforms.map(transform => {
+      const state = nodeChains.get(this);
+      const privateTransforms = state && !state.exposed &&
+        Object.getOwnPropertyDescriptor(this,"transforms")?.get === state.get;
+      if (privateTransforms && state.length > 4096) throw new Error("Invalid graph transforms");
+      const transforms = privateTransforms ? collectTransforms(state,false) : this.transforms;
+      if (!Array.isArray(transforms) || transforms.length > 4096) throw new Error("Invalid graph transforms");
+      return transforms.map(transform => {
         if (!transform?.transform || !Array.isArray(transform.userArgs)) throw new Error("Invalid graph transform");
         const name = transform.transform.name;
         const args = transform.userArgs.slice();
@@ -228,6 +284,35 @@
       return this.mult(solid(factor,factor,factor,1));
     }
   }
+  const nodeOpsGetter = Object.getOwnPropertyDescriptor(Node.prototype,"ops").get;
+  const appendOperation = (node,m,supplied) => {
+    const state = nodeChains.get(node);
+    // Exposed metadata can change without notice, so only private prefixes remain shared.
+    if (!state || state.exposed || !state.shareable || metadataExposed || state.version !== definitionVersion ||
+        Object.getOwnPropertyDescriptor(node,"transforms")?.get !== state.get ||
+        Object.hasOwn(node,"ops") || Object.getPrototypeOf(node) !== Node.prototype ||
+        Object.getOwnPropertyDescriptor(Node.prototype,"ops")?.get !== nodeOpsGetter) {
+      return new Node([...node.ops,operation(m,supplied)]);
+    }
+    if (state.length > 4096) throw new Error("Invalid graph transforms");
+    for (const [callback,pattern] of state.dependencies) {
+      if (pattern && !pattern.length) throw new Error("empty pattern");
+      allocateSlot(callback);
+    }
+    const result = new Node([operation(m,supplied)]);
+    const next = nodeChains.get(result);
+    next.tail.previous = state.tail;
+    next.length += state.length;
+    let dependencies = state.dependencies;
+    for (const [callback,pattern] of next.dependencies) {
+      if (!dependencies.has(callback)) {
+        if (dependencies === state.dependencies) dependencies = new Map(dependencies);
+        dependencies.set(callback,pattern);
+      }
+    }
+    next.dependencies = dependencies;
+    return result;
+  };
   const nativeEffects=new Map();
   for (const name of ["blur","sharpen","sobel","emboss","dilate","erode"]) {
     Node.prototype[name] = function(radius = 1) {
@@ -302,7 +387,7 @@
     return {name:m.name,args,other};
   }
   function install(m) {
-    const call = (node, supplied) => new Node(node ? [...node.ops,operation(m,supplied)] : [operation(m,supplied)]);
+    const call = (node, supplied) => node ? appendOperation(node,m,supplied) : new Node([operation(m,supplied)]);
     if (m.kind === "src") {
       delete Node.prototype[m.name];
       globalThis[m.name] = (...args) => call(null,args);
@@ -336,6 +421,7 @@
     if (bytes > functionLimits.bytes) throw new Error("Custom shader registry byte limit exceeded");
     definitionBytes=bytes;
     definitions.set(def.name,{name:def.name,kind:def.type,inputs,glsl:def.glsl});
+    definitionVersion++;
     install(definitions.get(def.name));
   }
   function src(buffer) {
@@ -596,6 +682,7 @@
     rollback() {
       const oldDefinitions = definitions;
       ({playbackSpeed,parameters,callbacks,buffers,definitions,definitionBytes,renderBuffer,all,resolution,filters,capture,audioRead,audioBpmRead,committedCallbacks,committedUpdate,activeSlots,textRequest,clear,commands,midiBindings,envelopes,oscBindings,audioSettings,regions,regionOutputs,historyLimit,regionSampling}=saved);
+      definitionVersion++;
       globalThis.update=saved.savedUpdate;
       for (const [name,def] of oldDefinitions) {
         if (!definitions.has(name)) {
