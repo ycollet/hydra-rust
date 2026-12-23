@@ -21,6 +21,9 @@ unsafe extern "C" {
 struct GlCalls {
     programs: Vec<u32>,
     textures: usize,
+    texture_sizes: Vec<(i32, i32)>,
+    draws: usize,
+    buffer_reads: usize,
     readbacks: usize,
     force_pending: bool,
     fence_waits: Vec<(u32, u64)>,
@@ -64,6 +67,50 @@ unsafe extern "C" fn counted_read_pixels(
     unsafe { read(x, y, width, height, format, kind, pixels) };
 }
 
+unsafe extern "C" fn counted_tex_image_2d(
+    target: u32,
+    level: i32,
+    internal: i32,
+    width: i32,
+    height: i32,
+    border: i32,
+    format: u32,
+    kind: u32,
+    pixels: *const c_void,
+) {
+    let allocate: unsafe extern "C" fn(u32, i32, i32, i32, i32, i32, u32, u32, *const c_void) =
+        unsafe { std::mem::transmute(dlsym((-2_isize) as *mut c_void, c"glTexImage2D".as_ptr())) };
+    GL_CALLS.with_borrow_mut(|calls| calls.texture_sizes.push((width, height)));
+    unsafe {
+        allocate(
+            target, level, internal, width, height, border, format, kind, pixels,
+        )
+    };
+}
+
+unsafe extern "C" fn counted_draw_arrays(mode: u32, first: i32, count: i32) {
+    let draw: unsafe extern "C" fn(u32, i32, i32) =
+        unsafe { std::mem::transmute(dlsym((-2_isize) as *mut c_void, c"glDrawArrays".as_ptr())) };
+    GL_CALLS.with_borrow_mut(|calls| calls.draws += 1);
+    unsafe { draw(mode, first, count) };
+}
+
+unsafe extern "C" fn counted_get_buffer_sub_data(
+    target: u32,
+    offset: isize,
+    size: isize,
+    data: *mut c_void,
+) {
+    let read: unsafe extern "C" fn(u32, isize, isize, *mut c_void) = unsafe {
+        std::mem::transmute(dlsym(
+            (-2_isize) as *mut c_void,
+            c"glGetBufferSubData".as_ptr(),
+        ))
+    };
+    GL_CALLS.with_borrow_mut(|calls| calls.buffer_reads += 1);
+    unsafe { read(target, offset, size, data) };
+}
+
 unsafe extern "C" fn counted_client_wait_sync(fence: *mut c_void, flags: u32, timeout: u64) -> u32 {
     let pending = GL_CALLS.with_borrow_mut(|calls| {
         calls.fence_waits.push((flags, timeout));
@@ -88,6 +135,9 @@ impl NativeContext {
                 "glCreateProgram" => counted_create_program as *const () as *const c_void,
                 "glGenTextures" => counted_gen_textures as *const () as *const c_void,
                 "glReadPixels" => counted_read_pixels as *const () as *const c_void,
+                "glTexImage2D" => counted_tex_image_2d as *const () as *const c_void,
+                "glDrawArrays" => counted_draw_arrays as *const () as *const c_void,
+                "glGetBufferSubData" => counted_get_buffer_sub_data as *const () as *const c_void,
                 "glClientWaitSync" => counted_client_wait_sync as *const () as *const c_void,
                 _ => return None,
             })
@@ -1216,6 +1266,152 @@ fn graph_replacement_reuses_programs_and_targets_and_discards_only_failed_stagin
         failed.programs.len()
     );
     assert_eq!(unsafe { gl.get_error() }, glow::NO_ERROR);
+}
+
+#[test]
+fn ordinary_graphs_reject_oversized_resolution_before_allocating() {
+    let context = NativeContext::new().unwrap();
+    let gl = context.gl();
+    let mut renderer = ShaderRenderer::new(gl.clone());
+    renderer.ensure_resolution_checked(8, 8).unwrap();
+    let graph = hydra_rust::eval("solid(1,0,0).out()").unwrap();
+    assert!(renderer.compile_result_atomic(&graph).is_empty());
+    let before = GL_CALLS.with_borrow(Clone::clone);
+    assert!(
+        renderer
+            .ensure_resolution_checked(4096, 4096)
+            .unwrap_err()
+            .contains("256 MiB")
+    );
+    renderer.ensure_resolution(4096, 4096);
+    assert_eq!(renderer.resolution(), [8, 8]);
+    let after = GL_CALLS.with_borrow(Clone::clone);
+    assert_eq!(after.texture_sizes, before.texture_sizes);
+    assert_eq!(after.textures, before.textures);
+    assert!(renderer.compile_result_atomic(&graph).is_empty());
+    assert_eq!(unsafe { gl.get_error() }, glow::NO_ERROR);
+}
+
+#[test]
+fn incremental_previews_reuse_resources_reset_feedback_and_cancel_pending_readbacks() {
+    use hydra_rust::renderer::{PreviewRenderer, render_static_preview};
+
+    let context = NativeContext::new().unwrap();
+    let gl = context.gl();
+    GL_CALLS.with_borrow_mut(|calls| *calls = GlCalls::default());
+    let script = "src(o0).add(solid(0.02,0,0,0)).out(o0);history(o0,3).out(o1);render(o1)";
+    let graph = hydra_rust::eval(script).unwrap();
+    let mut preview = PreviewRenderer::new(gl.clone());
+    preview.start(&graph, [0.0; 128]).unwrap();
+    let before = GL_CALLS.with_borrow(Clone::clone);
+    assert!(
+        before
+            .texture_sizes
+            .iter()
+            .all(|&(w, h)| w <= 256 && h <= 256)
+    );
+    unsafe {
+        let pack = gl.create_buffer().unwrap();
+        gl.bind_buffer(glow::PIXEL_PACK_BUFFER, Some(pack));
+        gl.buffer_data_size(glow::PIXEL_PACK_BUFFER, 16, glow::STREAM_READ);
+        gl.pixel_store_i32(glow::PACK_ALIGNMENT, 8);
+        gl.pixel_store_i32(glow::PACK_ROW_LENGTH, 7);
+        gl.viewport(1, 2, 6, 5);
+        gl.enable(glow::SCISSOR_TEST);
+        gl.scissor(0, 0, 0, 0);
+        gl.color_mask(false, false, false, false);
+        for frame in 1..=8 {
+            assert!(preview.poll().unwrap().is_none());
+            GL_CALLS.with_borrow(|calls| {
+                assert_eq!(calls.draws - before.draws, frame * 3);
+                assert_eq!(calls.readbacks - before.readbacks, usize::from(frame == 8));
+                assert_eq!(calls.buffer_reads, before.buffer_reads);
+            });
+            let mut viewport = [0; 4];
+            gl.get_parameter_i32_slice(glow::VIEWPORT, &mut viewport);
+            assert_eq!(viewport, [1, 2, 6, 5]);
+            assert!(gl.is_enabled(glow::SCISSOR_TEST));
+            assert_eq!(gl.get_parameter_i32(glow::PACK_ALIGNMENT), 8);
+            assert_eq!(gl.get_parameter_i32(glow::PACK_ROW_LENGTH), 7);
+            assert_eq!(
+                gl.get_parameter_i32(glow::PIXEL_PACK_BUFFER_BINDING),
+                pack.0.get() as i32
+            );
+            let mut mask = [1; 4];
+            gl.get_parameter_i32_slice(glow::COLOR_WRITEMASK, &mut mask);
+            assert_eq!(mask, [0; 4]);
+        }
+        GL_CALLS.with_borrow_mut(|calls| calls.force_pending = true);
+        for _ in 0..3 {
+            assert!(preview.poll().unwrap().is_none());
+        }
+        GL_CALLS.with_borrow(|calls| {
+            assert_eq!(calls.buffer_reads, before.buffer_reads);
+            assert_eq!(calls.fence_waits, [(0, 0); 3]);
+        });
+        preview.cancel();
+        assert!(preview.poll().unwrap().is_none());
+        preview.start(&graph, [0.0; 128]).unwrap();
+        GL_CALLS.with_borrow(|calls| {
+            assert_eq!(calls.programs, before.programs);
+            assert_eq!(calls.textures, before.textures);
+        });
+        for _ in 0..8 {
+            assert!(preview.poll().unwrap().is_none());
+        }
+        assert!(preview.poll().unwrap().is_none());
+        GL_CALLS.with_borrow_mut(|calls| calls.force_pending = false);
+        gl.finish();
+        let actual = preview.poll().unwrap().unwrap();
+        assert!(preview.poll().unwrap().is_none());
+        assert_eq!(
+            actual,
+            render_static_preview(gl.clone(), &graph, [0.0; 128]).unwrap()
+        );
+        assert!((actual[0] as i32 - 25).abs() <= 2);
+
+        let nearest = hydra_rust::eval(
+            "o0.setNearest();noise(8).out(o0);src(o0).rotate(0.2).out(o1);render(o1)",
+        )
+        .unwrap();
+        let linear =
+            hydra_rust::eval("noise(8).out(o0);src(o0).rotate(0.2).out(o1);render(o1)").unwrap();
+        preview.start(&nearest, [0.0; 128]).unwrap();
+        for _ in 0..8 {
+            preview.poll().unwrap();
+        }
+        // Replacing a queued readback must not publish the previous selection.
+        preview.start(&linear, [0.0; 128]).unwrap();
+        assert!(preview.poll().unwrap().is_none());
+        for _ in 1..8 {
+            assert!(preview.poll().unwrap().is_none());
+        }
+        gl.finish();
+        let linear_image = preview.poll().unwrap().unwrap();
+        assert_eq!(
+            linear_image,
+            render_static_preview(gl.clone(), &linear, [0.0; 128]).unwrap()
+        );
+        assert_ne!(
+            linear_image,
+            render_static_preview(gl.clone(), &nearest, [0.0; 128]).unwrap()
+        );
+
+        let mut invalid = hydra_rust::eval(script).unwrap();
+        invalid.shaders[0] = Some("void mainImage(out vec4 c,in vec2 st){c=invalid;}".into());
+        assert!(preview.start(&invalid, [0.0; 128]).is_err());
+        assert!(preview.poll().unwrap().is_none());
+        preview.start(&graph, [0.0; 128]).unwrap();
+        for _ in 0..8 {
+            preview.poll().unwrap();
+        }
+        gl.finish();
+        assert_eq!(preview.poll().unwrap().unwrap(), actual);
+        assert!(GL_CALLS.with_borrow(|calls| calls.fence_waits.iter().all(|wait| *wait == (0, 0))));
+        gl.bind_buffer(glow::PIXEL_PACK_BUFFER, None);
+        gl.delete_buffer(pack);
+        assert_eq!(gl.get_error(), glow::NO_ERROR);
+    }
 }
 
 #[test]

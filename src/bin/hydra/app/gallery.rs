@@ -272,6 +272,10 @@ pub(super) fn load_script(path: &Path, javascript: bool) -> Result<LoadedScript,
 }
 
 impl Gallery {
+    pub fn release_graphics(&mut self) {
+        self.thumbnails.release_graphics();
+    }
+
     pub fn captures_keyboard(&self, ctx: &egui::Context) -> bool {
         self.open
             && (self.pending_load.is_some()

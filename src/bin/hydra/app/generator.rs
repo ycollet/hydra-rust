@@ -6,8 +6,7 @@ mod model;
 use model::{Composition, Palette, Recipe, Settings, Style};
 
 #[cfg(all(test, target_os = "macos"))]
-#[path = "../../../../tests/support/native_gl.rs"]
-mod native_gl;
+use super::native_gl;
 
 #[derive(Clone)]
 struct Parameter {
@@ -189,6 +188,10 @@ impl Default for Generator {
 }
 
 impl Generator {
+    pub fn release_graphics(&mut self) {
+        self.preview.release_graphics();
+    }
+
     pub fn handle_shortcuts(&mut self, ctx: &egui::Context) {
         if ctx.input_mut(|input| input.consume_key(egui::Modifiers::NONE, egui::Key::F3)) {
             self.open = !self.open;

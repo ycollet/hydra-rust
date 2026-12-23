@@ -3,6 +3,9 @@ use std::sync::Arc;
 
 use hydra_rust::background_eval::{BackgroundEvaluator, Completion, EvalRequest};
 
+#[cfg(all(test, target_os = "macos"))]
+use crate::app::native_gl;
+
 use super::super::egui;
 
 #[derive(Clone, Debug)]
@@ -43,6 +46,7 @@ pub(in crate::app) type Outcome = Result<egui::TextureHandle, PreviewError>;
 #[derive(Default)]
 pub(in crate::app) struct Preview {
     evaluator: Option<BackgroundEvaluator>,
+    renderer: Option<hydra_rust::renderer::PreviewRenderer>,
     request: Option<u64>,
     graph: Option<Box<hydra_rust::EvalResult>>,
     texture: Option<egui::TextureHandle>,
@@ -76,11 +80,19 @@ fn validate(result: &hydra_rust::EvalResult) -> Result<(), PreviewError> {
 }
 
 impl Preview {
+    pub fn release_graphics(&mut self) {
+        self.clear();
+        self.renderer = None;
+    }
+
     pub fn clear(&mut self) {
         if self.request.take().is_some()
             && let Some(evaluator) = &self.evaluator
         {
             evaluator.submit(EvalRequest::rhai(""));
+        }
+        if let Some(renderer) = &mut self.renderer {
+            renderer.cancel();
         }
         self.graph = None;
         self.texture = None;
@@ -159,7 +171,7 @@ impl Preview {
                                 });
                                 self.graph = Some(result);
                             } else {
-                                self.finish(ctx, gl, &result, [0.0; 128]);
+                                self.start_rendering(gl, &result, [0.0; 128]);
                             }
                         }
                         Err(error) => {
@@ -185,10 +197,29 @@ impl Preview {
             && let Some(result) = self.graph.take()
         {
             match completion.values {
-                Ok(values) => self.finish(ctx, gl, &result, values),
+                Ok(values) => self.start_rendering(gl, &result, values),
                 Err(error) => {
                     self.request = None;
                     self.error = Some(PreviewError::Evaluation(error));
+                }
+            }
+        }
+        if self.request.is_some()
+            && let Some(renderer) = &mut self.renderer
+        {
+            match renderer.poll() {
+                Ok(Some(pixels)) => {
+                    self.request = None;
+                    self.texture = Some(ctx.load_texture(
+                        "gallery_static_preview",
+                        egui::ColorImage::from_rgba_unmultiplied([256, 256], &pixels),
+                        egui::TextureOptions::LINEAR,
+                    ));
+                }
+                Ok(None) => {}
+                Err(error) => {
+                    self.request = None;
+                    self.error = Some(PreviewError::Rendering(error));
                 }
             }
         }
@@ -197,26 +228,22 @@ impl Preview {
         }
     }
 
-    fn finish(
+    fn start_rendering(
         &mut self,
-        ctx: &egui::Context,
         gl: Option<&Arc<glow::Context>>,
         result: &hydra_rust::EvalResult,
         values: [f32; 128],
     ) {
-        self.request = None;
-        let pixels = gl
+        let started = gl
             .ok_or_else(|| "Preview requires an OpenGL context".to_string())
-            .and_then(|gl| hydra_rust::renderer::render_static_preview(gl.clone(), result, values));
-        match pixels {
-            Ok(pixels) => {
-                self.texture = Some(ctx.load_texture(
-                    "gallery_static_preview",
-                    egui::ColorImage::from_rgba_unmultiplied([256, 256], &pixels),
-                    egui::TextureOptions::LINEAR,
-                ));
-            }
-            Err(error) => self.error = Some(PreviewError::Rendering(error)),
+            .and_then(|gl| {
+                self.renderer
+                    .get_or_insert_with(|| hydra_rust::renderer::PreviewRenderer::new(gl.clone()))
+                    .start(result, values)
+            });
+        if let Err(error) = started {
+            self.request = None;
+            self.error = Some(PreviewError::Rendering(error));
         }
     }
 
@@ -231,6 +258,52 @@ impl Preview {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn previews_remain_pending_until_incremental_rendering_completes() {
+        use glow::HasContext;
+
+        let context = native_gl::NativeContext::new().unwrap();
+        let gl = context.gl_with_loader(|_| None);
+        let ctx = egui::Context::default();
+        for javascript in [false, true]
+            .into_iter()
+            .filter(|javascript| !javascript || cfg!(feature = "javascript"))
+        {
+            let mut preview = Preview::default();
+            let path = Path::new(env!("CARGO_MANIFEST_DIR")).join(if javascript {
+                "preview.js"
+            } else {
+                "preview.hydra"
+            });
+            preview.select(&path, &Ok("solid(1,0,0).out()".into()), javascript);
+            let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
+            while preview.renderer.is_none() {
+                preview.update(&ctx, Some(&gl));
+                assert!(preview.error.is_none(), "{:?}", preview.error);
+                assert!(std::time::Instant::now() < deadline);
+                std::thread::sleep(std::time::Duration::from_millis(1));
+            }
+            for _ in 1..8 {
+                assert!(preview.request.is_some());
+                assert!(preview.take_result().is_none());
+                preview.update(&ctx, Some(&gl));
+            }
+            assert!(preview.request.is_some());
+            assert!(preview.take_result().is_none());
+            unsafe { gl.finish() };
+            preview.update(&ctx, Some(&gl));
+            assert!(preview.request.is_none());
+            assert!(matches!(preview.take_result(), Some(Ok(_))));
+            preview.clear();
+            assert!(preview.renderer.is_some());
+            assert!(preview.take_result().is_none());
+            preview.release_graphics();
+            assert!(preview.renderer.is_none());
+            assert_eq!(unsafe { gl.get_error() }, glow::NO_ERROR);
+        }
+    }
 
     #[test]
     fn preview_accepts_procedural_graphs_with_uninitialized_sources() {

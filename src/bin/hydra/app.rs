@@ -52,6 +52,9 @@ mod editor;
 mod gallery;
 mod generator;
 mod help;
+#[cfg(all(test, target_os = "macos"))]
+#[path = "../../../tests/support/native_gl.rs"]
+mod native_gl;
 mod resources;
 #[cfg(any(
     feature = "screen",
@@ -2225,6 +2228,9 @@ impl eframe::App for HydraApp {
     }
 
     fn on_exit(&mut self, _gl: Option<&glow::Context>) {
+        // Release preview resources before the graphics context closes.
+        self.gallery.release_graphics();
+        self.generator.release_graphics();
         #[cfg(feature = "webcam")]
         self.source_manager.stop_all();
         #[cfg(feature = "video")]

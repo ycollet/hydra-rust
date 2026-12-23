@@ -15,6 +15,11 @@ pub(super) struct Thumbnails {
 }
 
 impl Thumbnails {
+    pub fn release_graphics(&mut self) {
+        self.clear();
+        self.worker.release_graphics();
+    }
+
     pub fn clear(&mut self) {
         self.worker.clear();
         self.active = None;

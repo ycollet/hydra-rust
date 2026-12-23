@@ -296,8 +296,11 @@ impl Drop for ShaderRenderer {
 
 impl ShaderRenderer {
     pub fn new(gl: Arc<glow::Context>) -> Self {
+        Self::new_at_resolution(gl, [512, 512])
+    }
+
+    fn new_at_resolution(gl: Arc<glow::Context>, resolution: [u32; 2]) -> Self {
         let (vao, vbo) = create_fullscreen_quad(&gl);
-        let resolution = [512, 512];
         let targets = std::array::from_fn(|_| create_buffer_target(&gl, resolution));
         let vertex_shader = compile_vertex_shader(&gl).expect("vertex shader must compile");
         let display_program =
@@ -430,6 +433,10 @@ impl ShaderRenderer {
         if self.resolution == [width, height] || width == 0 || height == 0 {
             return;
         }
+        if let Err(error) = self.validate_resolution_budget([width, height]) {
+            log::warn!("{error}");
+            return;
+        }
         self.resolution = [width, height];
         self.snapshot
             .extended
@@ -473,12 +480,7 @@ impl ShaderRenderer {
     }
 
     pub fn ensure_resolution_checked(&mut self, width: u32, height: u32) -> Result<(), String> {
-        let plan = crate::extended::RenderPlan {
-            passes: vec![String::new(); self.snapshot.extended.passes.len()],
-            history: std::array::from_fn(|index| self.snapshot.extended.history[index].len()),
-            ..Default::default()
-        };
-        Self::validate_plan(&plan, [width, height])?;
+        self.validate_resolution_budget([width, height])?;
         let maximum = unsafe { self.gl.get_parameter_i32(glow::MAX_TEXTURE_SIZE) } as u32;
         if width == 0 || height == 0 || width > maximum || height > maximum {
             return Err("Render dimensions exceed the graphics device limit".into());
@@ -544,16 +546,35 @@ impl ShaderRenderer {
         {
             return Err("Render plan exceeds pass or history limits".into());
         }
-        if !plan.passes.is_empty() || plan.history.iter().any(|count| *count > 0) {
-            let count = 8 + plan.passes.len() + plan.history.iter().sum::<usize>();
-            let bytes = (resolution[0] as usize)
-                .checked_mul(resolution[1] as usize)
-                .and_then(|pixels| pixels.checked_mul(4))
-                .and_then(|bytes| bytes.checked_mul(count))
-                .ok_or("Extended texture allocation overflow")?;
-            if bytes > crate::extended::MAX_TEXTURE_BYTES {
-                return Err("Extended render textures exceed the 256 MiB allocation limit".into());
-            }
+        Self::validate_texture_budget(
+            resolution,
+            2 * NUM_BUFFERS + plan.passes.len() + plan.history.iter().sum::<usize>(),
+        )
+    }
+
+    fn validate_resolution_budget(&self, resolution: [u32; 2]) -> Result<(), String> {
+        Self::validate_texture_budget(
+            resolution,
+            2 * NUM_BUFFERS
+                + self.snapshot.extended.passes.len()
+                + self
+                    .snapshot
+                    .extended
+                    .history
+                    .iter()
+                    .map(Vec::len)
+                    .sum::<usize>(),
+        )
+    }
+
+    fn validate_texture_budget(resolution: [u32; 2], count: usize) -> Result<(), String> {
+        let bytes = (resolution[0] as usize)
+            .checked_mul(resolution[1] as usize)
+            .and_then(|pixels| pixels.checked_mul(4))
+            .and_then(|bytes| bytes.checked_mul(count))
+            .ok_or("Render texture allocation overflow")?;
+        if bytes > crate::extended::MAX_TEXTURE_BYTES {
+            return Err("Render textures exceed the 256 MiB allocation limit".into());
         }
         Ok(())
     }
@@ -1588,4 +1609,24 @@ fn compile_program(
     }
 }
 mod preview;
-pub use preview::render_static_preview;
+pub use preview::{PreviewRenderer, render_static_preview};
+
+#[cfg(test)]
+mod budget_tests {
+    use super::*;
+
+    #[test]
+    fn ordinary_graphs_obey_the_texture_budget_including_its_boundary() {
+        let plan = crate::extended::RenderPlan::default();
+        assert!(ShaderRenderer::validate_plan(&plan, [2048, 4096]).is_ok());
+        assert!(ShaderRenderer::validate_plan(&plan, [2160, 3840]).is_ok());
+        assert!(ShaderRenderer::validate_plan(&plan, [2049, 4096]).is_err());
+        assert!(ShaderRenderer::validate_plan(&plan, [4096, 4096]).is_err());
+        assert!(ShaderRenderer::validate_plan(&plan, [u32::MAX; 2]).is_err());
+        let extended = crate::extended::RenderPlan {
+            passes: vec![String::new()],
+            ..Default::default()
+        };
+        assert!(ShaderRenderer::validate_plan(&extended, [2048, 4096]).is_err());
+    }
+}

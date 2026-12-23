@@ -160,15 +160,11 @@ impl Drop for GraphicsState<'_> {
     }
 }
 
-/// Renders a bounded still image without changing the caller's graphics state or live buffers.
-pub fn render_static_preview(
-    gl: Arc<glow::Context>,
-    result: &crate::EvalResult,
-    javascript_values: [f32; 128],
-) -> Result<Vec<u8>, String> {
-    const SIZE: usize = 256;
+const SIZE: usize = 256;
+const BYTES: usize = SIZE * SIZE * 4;
+
+unsafe fn prepare(gl: &glow::Context) {
     unsafe {
-        let _state = GraphicsState::save(&gl);
         for flag in [
             glow::BLEND,
             glow::SCISSOR_TEST,
@@ -192,72 +188,221 @@ pub fn render_static_preview(
         for unit in 0..gl.get_parameter_i32(glow::MAX_TEXTURE_IMAGE_UNITS) {
             gl.bind_sampler(unit as u32, None);
         }
-        let mut renderer = ShaderRenderer::new(gl.clone());
-        renderer.ensure_resolution_checked(SIZE as u32, SIZE as u32)?;
-        let errors = renderer.compile_result_atomic(result);
+    }
+}
+
+/// Reuses isolated graphics resources and advances one preview frame per poll.
+/// Keep its OpenGL context current when calling methods or dropping the renderer.
+pub struct PreviewRenderer {
+    renderer: ShaderRenderer,
+    buffer: Option<glow::Buffer>,
+    fence: Option<glow::Fence>,
+    frame: Option<(RenderUniforms, usize)>,
+}
+
+impl PreviewRenderer {
+    pub fn new(gl: Arc<glow::Context>) -> Self {
+        let renderer = unsafe {
+            let _state = GraphicsState::save(&gl);
+            prepare(&gl);
+            ShaderRenderer::new_at_resolution(gl.clone(), [SIZE as u32; 2])
+        };
+        Self {
+            renderer,
+            buffer: None,
+            fence: None,
+            frame: None,
+        }
+    }
+
+    /// Discards unfinished work without waiting for the graphics device.
+    pub fn cancel(&mut self) {
+        self.frame = None;
+        if let Some(fence) = self.fence.take() {
+            unsafe { self.renderer.gl.delete_sync(fence) };
+        }
+    }
+
+    pub fn start(
+        &mut self,
+        result: &crate::EvalResult,
+        javascript_values: [f32; 128],
+    ) -> Result<(), String> {
+        self.cancel();
+        let gl = self.renderer.gl.clone();
+        let _state = unsafe { GraphicsState::save(&gl) };
+        unsafe { prepare(&gl) };
+        let errors = self.renderer.compile_result_atomic(result);
         if !errors.is_empty() {
             return Err(errors.join("; "));
         }
         for slot in 0..NUM_SOURCES {
-            renderer.clear_source(slot);
+            self.renderer.clear_source(slot);
         }
-        renderer.apply_output_settings(result);
-        renderer.prepare_capture([SIZE as u32; 2])?;
-        let target = renderer.snapshot.capture.unwrap().0;
-        gl.bind_framebuffer(glow::FRAMEBUFFER, Some(target.fbo));
-        gl.viewport(0, 0, SIZE as i32, SIZE as i32);
-        let snapshot = renderer.snapshot();
-        for _ in 0..8 {
-            render_multipass(
-                &gl,
-                &snapshot,
-                renderer.ping(),
-                RenderUniforms {
-                    time: result.speed as f32,
-                    resolution: [SIZE as f32; 2],
-                    mouse: [0.5; 2],
-                    beat: result.speed as f32 * crate::DEFAULT_TEMPO / 60.0,
-                    tempo: crate::DEFAULT_TEMPO,
-                    phase: 0.0,
-                    fft: [0.0; 8],
-                    audio: Default::default(),
-                    midi_note: [0.0; 128],
-                    midi_velocity: [0.0; 128],
-                    midi_cc: [0.0; 128],
-                    midi_cc_smoothed: [0.0; 128],
-                    midi_envelope: [0.0; crate::midi::NUM_MIDI_ENVELOPES],
-                    midi_aftertouch: [0.0; 128],
-                    midi_channel_aftertouch: 0.0,
-                    midi_values: [0.0; crate::midi::NUM_MIDI_VALUES],
-                    osc: [0.0; crate::osc::NUM_OSC_SLOTS],
-                    region_values: [0.0; crate::extended::MAX_REGIONS],
-                    javascript_values,
-                },
-            );
+        for output in 0..NUM_BUFFERS {
+            self.renderer
+                .set_buffer_filter(output, BufferFilter::Linear);
         }
-        gl.bind_framebuffer(glow::READ_FRAMEBUFFER, Some(target.fbo));
-        gl.pixel_store_i32(glow::PACK_ALIGNMENT, 1);
-        gl.pixel_store_i32(glow::PACK_ROW_LENGTH, 0);
-        gl.pixel_store_i32(glow::PACK_SKIP_ROWS, 0);
-        gl.pixel_store_i32(glow::PACK_SKIP_PIXELS, 0);
-        let mut pixels = vec![0; SIZE * SIZE * 4];
-        gl.read_pixels(
-            0,
-            0,
-            SIZE as i32,
-            SIZE as i32,
-            glow::RGBA,
-            glow::UNSIGNED_BYTE,
-            glow::PixelPackData::Slice(Some(&mut pixels)),
-        );
-        let error = gl.get_error();
+        if result.text_data.is_none()
+            && let Some(texture) = self.renderer.snapshot.text_texture.take()
+        {
+            unsafe { gl.delete_texture(texture) };
+        }
+        self.renderer.apply_output_settings(result);
+        self.renderer.prepare_capture([SIZE as u32; 2])?;
+        self.renderer.clear_buffers([true; NUM_BUFFERS]);
+        self.renderer.ping.store(false, Ordering::Relaxed);
+        for cursor in &self.renderer.snapshot.extended.cursor {
+            cursor.store(0, Ordering::Relaxed);
+        }
+        if self.buffer.is_none() {
+            unsafe {
+                let buffer = gl.create_buffer()?;
+                self.buffer = Some(buffer);
+                gl.bind_buffer(glow::PIXEL_PACK_BUFFER, Some(buffer));
+                gl.buffer_data_size(glow::PIXEL_PACK_BUFFER, BYTES as i32, glow::STREAM_READ);
+            }
+            if let Err(error) = self.check() {
+                unsafe { gl.delete_buffer(self.buffer.take().unwrap()) };
+                return Err(error);
+            }
+        }
+        self.frame = Some((
+            RenderUniforms {
+                time: result.speed as f32,
+                resolution: [SIZE as f32; 2],
+                mouse: [0.5; 2],
+                beat: result.speed as f32 * crate::DEFAULT_TEMPO / 60.0,
+                tempo: crate::DEFAULT_TEMPO,
+                phase: 0.0,
+                fft: [0.0; 8],
+                audio: Default::default(),
+                midi_note: [0.0; 128],
+                midi_velocity: [0.0; 128],
+                midi_cc: [0.0; 128],
+                midi_cc_smoothed: [0.0; 128],
+                midi_envelope: [0.0; crate::midi::NUM_MIDI_ENVELOPES],
+                midi_aftertouch: [0.0; 128],
+                midi_channel_aftertouch: 0.0,
+                midi_values: [0.0; crate::midi::NUM_MIDI_VALUES],
+                osc: [0.0; crate::osc::NUM_OSC_SLOTS],
+                region_values: [0.0; crate::extended::MAX_REGIONS],
+                javascript_values,
+            },
+            8,
+        ));
+        Ok(())
+    }
+
+    /// Returns pixels only after a zero-timeout fence check confirms completion.
+    pub fn poll(&mut self) -> Result<Option<Vec<u8>>, String> {
+        let result = self.advance();
+        if result.is_err() {
+            self.cancel();
+        }
+        result
+    }
+
+    fn advance(&mut self) -> Result<Option<Vec<u8>>, String> {
+        let Some((uniforms, remaining)) = self.frame.as_mut() else {
+            return Ok(None);
+        };
+        let gl = self.renderer.gl.clone();
+        let _state = unsafe { GraphicsState::save(&gl) };
+        if *remaining > 0 {
+            unsafe {
+                prepare(&gl);
+                let target = self.renderer.snapshot.capture.unwrap().0;
+                gl.bind_framebuffer(glow::FRAMEBUFFER, Some(target.fbo));
+                gl.viewport(0, 0, SIZE as i32, SIZE as i32);
+                render_multipass(
+                    &gl,
+                    &self.renderer.snapshot,
+                    self.renderer.ping(),
+                    *uniforms,
+                );
+                *remaining -= 1;
+                if *remaining == 0 {
+                    gl.bind_framebuffer(glow::READ_FRAMEBUFFER, Some(target.fbo));
+                    for (field, value) in [
+                        glow::PACK_ALIGNMENT,
+                        glow::PACK_ROW_LENGTH,
+                        glow::PACK_SKIP_ROWS,
+                        glow::PACK_SKIP_PIXELS,
+                    ]
+                    .into_iter()
+                    .zip([1, 0, 0, 0])
+                    {
+                        gl.pixel_store_i32(field, value);
+                    }
+                    gl.bind_buffer(glow::PIXEL_PACK_BUFFER, self.buffer);
+                    gl.read_pixels(
+                        0,
+                        0,
+                        SIZE as i32,
+                        SIZE as i32,
+                        glow::RGBA,
+                        glow::UNSIGNED_BYTE,
+                        glow::PixelPackData::BufferOffset(0),
+                    );
+                    self.fence = Some(gl.fence_sync(glow::SYNC_GPU_COMMANDS_COMPLETE, 0)?);
+                }
+                gl.flush();
+            }
+            self.check()?;
+            return Ok(None);
+        }
+        let fence = self.fence.ok_or("Preview readback has no fence")?;
+        match unsafe { gl.client_wait_sync(fence, 0, 0) } {
+            glow::TIMEOUT_EXPIRED => return Ok(None),
+            glow::ALREADY_SIGNALED | glow::CONDITION_SATISFIED => {}
+            _ => return Err("Preview readback fence failed".into()),
+        }
+        let mut pixels = vec![0; BYTES];
+        unsafe {
+            gl.bind_buffer(glow::PIXEL_PACK_BUFFER, self.buffer);
+            gl.get_buffer_sub_data(glow::PIXEL_PACK_BUFFER, 0, &mut pixels);
+        }
+        self.check()?;
+        self.cancel();
+        for row in 0..SIZE / 2 {
+            let (top, bottom) = pixels.split_at_mut((SIZE - 1 - row) * SIZE * 4);
+            top[row * SIZE * 4..(row + 1) * SIZE * 4].swap_with_slice(&mut bottom[..SIZE * 4]);
+        }
+        Ok(Some(pixels))
+    }
+
+    fn check(&self) -> Result<(), String> {
+        let error = unsafe { self.renderer.gl.get_error() };
         if error != glow::NO_ERROR {
             return Err(format!("Preview rendering failed: OpenGL error {error:#x}"));
         }
-        let mut flipped = Vec::with_capacity(pixels.len());
-        for row in pixels.as_chunks::<{ SIZE * 4 }>().0.iter().rev() {
-            flipped.extend_from_slice(row);
-        }
-        Ok(flipped)
+        Ok(())
     }
+}
+
+impl Drop for PreviewRenderer {
+    fn drop(&mut self) {
+        self.cancel();
+        if let Some(buffer) = self.buffer.take() {
+            unsafe { self.renderer.gl.delete_buffer(buffer) };
+        }
+    }
+}
+
+/// Renders a still image synchronously for callers that do not run an update loop.
+pub fn render_static_preview(
+    gl: Arc<glow::Context>,
+    result: &crate::EvalResult,
+    javascript_values: [f32; 128],
+) -> Result<Vec<u8>, String> {
+    let mut preview = PreviewRenderer::new(gl.clone());
+    preview.start(result, javascript_values)?;
+    for _ in 0..8 {
+        preview.poll()?;
+    }
+    unsafe { gl.finish() };
+    preview
+        .poll()?
+        .ok_or("Preview readback did not complete".into())
 }
