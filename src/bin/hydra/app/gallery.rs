@@ -1,28 +1,40 @@
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 use std::sync::mpsc::{self, Receiver, TryRecvError};
 
 use super::egui;
 use super::help::Example;
 
 mod compatibility;
+mod index;
 mod preferences;
 pub(in crate::app) mod preview;
 mod thumbnails;
 mod view;
 
-const MAX_SCRIPT_BYTES: u64 = 4 * 1024 * 1024;
+const MAX_SCRIPT_BYTES: u64 = hydra_rust::background_eval::MAX_SOURCE_BYTES;
 const MAX_METADATA_BYTES: u64 = 64 * 1024;
 
 struct Entry {
     path: PathBuf,
     name: String,
     name_lower: String,
-    search: String,
-    code: Result<String, String>,
+    search: index::SearchText,
+    code: Result<(), String>,
     metadata_error: Option<String>,
 }
 
 impl Entry {
+    fn read_code(&self) -> Result<String, String> {
+        self.code.as_ref().map_err(Clone::clone)?;
+        read_text(&self.path, MAX_SCRIPT_BYTES)
+    }
+
+    fn matches(&self, query: &str) -> Result<bool, String> {
+        let text = self.search.read(self)?;
+        Ok(query.split_whitespace().all(|word| text.contains(word)))
+    }
+
     fn javascript(&self, current: bool) -> bool {
         current
             || self
@@ -72,7 +84,10 @@ pub(super) struct Gallery {
     search_id: Option<egui::Id>,
     navigation_ids: Vec<egui::Id>,
     directory: PathBuf,
-    entries: Vec<Entry>,
+    entries: Arc<Vec<Entry>>,
+    selected_code: Result<String, String>,
+    search_worker: Option<index::SearchWorker>,
+    search_request: Option<u64>,
     receiver: Option<Receiver<Result<Vec<Entry>, String>>>,
     initialized: bool,
     query: String,
@@ -116,7 +131,10 @@ impl Default for Gallery {
             search_id: None,
             navigation_ids: Vec::new(),
             directory,
-            entries: Vec::new(),
+            entries: Arc::default(),
+            selected_code: Ok(String::new()),
+            search_worker: None,
+            search_request: None,
             receiver: None,
             initialized: false,
             query: String::new(),
@@ -162,6 +180,46 @@ fn find_gallery(candidates: Vec<PathBuf>) -> PathBuf {
 }
 
 fn scan(directory: &Path) -> Result<Vec<Entry>, String> {
+    scan_with_index(directory, index::IndexBuilder::default())
+}
+
+fn search_text(
+    name: &str,
+    code: &Result<String, String>,
+    fields: Result<Option<serde_json::Map<String, serde_json::Value>>, String>,
+) -> (String, Option<String>) {
+    let mut search = name.to_lowercase();
+    if let Ok(code) = code {
+        search.push('\n');
+        search.push_str(&code.to_lowercase());
+    }
+    let error = match fields {
+        Ok(Some(fields)) => {
+            for key in [
+                "author",
+                "authors",
+                "creator",
+                "username",
+                "tags",
+                "title",
+                "name",
+                "sketch_id",
+                "date",
+            ] {
+                if let Some(value) = fields.get(key) {
+                    search.push('\n');
+                    search.push_str(&value.to_string().to_lowercase());
+                }
+            }
+            None
+        }
+        Ok(None) => None,
+        Err(error) => Some(error),
+    };
+    (search, error)
+}
+
+fn scan_with_index(directory: &Path, mut index: index::IndexBuilder) -> Result<Vec<Entry>, String> {
     let directory = directory
         .canonicalize()
         .map_err(|error| format!("Cannot open gallery {}: {error}", directory.display()))?;
@@ -183,40 +241,13 @@ fn scan(directory: &Path) -> Result<Vec<Entry>, String> {
         }
         let name = file.file_name().to_string_lossy().into_owned();
         let code = read_text(&path, MAX_SCRIPT_BYTES);
-        let mut search = name.to_lowercase();
-        if let Ok(code) = &code {
-            search.push('\n');
-            search.push_str(&code.to_lowercase());
-        }
-        let metadata_error = match metadata(&path) {
-            Ok(Some(fields)) => {
-                for key in [
-                    "author",
-                    "authors",
-                    "creator",
-                    "username",
-                    "tags",
-                    "title",
-                    "name",
-                    "sketch_id",
-                    "date",
-                ] {
-                    if let Some(value) = fields.get(key) {
-                        search.push('\n');
-                        search.push_str(&value.to_string().to_lowercase());
-                    }
-                }
-                None
-            }
-            Ok(None) => None,
-            Err(error) => Some(error),
-        };
+        let (search, metadata_error) = search_text(&name, &code, metadata(&path));
         entries.push(Entry {
             path,
-            search,
+            search: index.add(search),
             name_lower: name.to_lowercase(),
             name,
-            code,
+            code: code.map(|_| ()),
             metadata_error,
         });
     }
@@ -360,6 +391,7 @@ impl Gallery {
     fn select(&mut self, index: usize) {
         if self.selected != Some(index) {
             self.selected = Some(index);
+            self.selected_code = self.entries[index].read_code();
             self.metadata = metadata(&self.entries[index].path);
             self.highlighted = None;
             self.report = None;
@@ -481,7 +513,10 @@ impl Gallery {
             Ok(_) => {
                 self.receiver = Some(receiver);
                 self.initialized = true;
-                self.entries.clear();
+                self.search_worker = None;
+                self.search_request = None;
+                self.entries = Arc::default();
+                self.selected_code = Ok(String::new());
                 self.filtered.clear();
                 self.selected = None;
                 self.metadata = Ok(None);
@@ -501,6 +536,22 @@ impl Gallery {
     }
 
     fn poll(&mut self) {
+        self.poll_scan();
+        if let Some((id, result)) = self
+            .search_worker
+            .as_ref()
+            .and_then(index::SearchWorker::poll)
+            && self.search_request == Some(id)
+        {
+            self.search_request = None;
+            match result {
+                Ok(filtered) => self.apply_filtered(filtered, self.query.to_lowercase()),
+                Err(error) => self.report_error(error),
+            }
+        }
+    }
+
+    fn poll_scan(&mut self) {
         let result = match self.receiver.as_ref().map(Receiver::try_recv) {
             Some(Ok(result)) => result,
             Some(Err(TryRecvError::Disconnected)) => {
@@ -523,7 +574,9 @@ impl Gallery {
                     log::error!("{error}");
                     self.error = Some(error);
                 }
-                self.entries = entries;
+                self.search_worker = None;
+                self.search_request = None;
+                self.entries = Arc::new(entries);
             }
             Err(error) => {
                 log::error!("{error}");
@@ -538,22 +591,55 @@ impl Gallery {
         if self.filtered_query.as_ref() == Some(&query) {
             return;
         }
-        self.filtered = self
+        let candidates: Vec<_> = self
             .entries
             .iter()
             .enumerate()
-            .filter(|(_, entry)| {
-                query
-                    .split_whitespace()
-                    .all(|word| entry.search.contains(word))
-                    && match self.collection {
-                        Collection::All => true,
-                        Collection::Favorites => self.preferences.favorites.contains(&entry.path),
-                        Collection::Recent => self.preferences.recent.contains(&entry.path),
-                    }
+            .filter(|(_, entry)| match self.collection {
+                Collection::All => true,
+                Collection::Favorites => self.preferences.favorites.contains(&entry.path),
+                Collection::Recent => self.preferences.recent.contains(&entry.path),
             })
             .map(|(index, _)| index)
             .collect();
+        if !query.trim().is_empty()
+            && candidates
+                .iter()
+                .any(|index| self.entries[*index].search.asynchronous())
+        {
+            if self.search_worker.is_none() {
+                match index::SearchWorker::new(self.entries.clone()) {
+                    Ok(worker) => self.search_worker = Some(worker),
+                    Err(error) => {
+                        self.report_error(error);
+                        return;
+                    }
+                }
+            }
+            self.search_request = Some(
+                self.search_worker
+                    .as_ref()
+                    .unwrap()
+                    .submit(query.clone(), candidates),
+            );
+            self.filtered_query = Some(query);
+            return;
+        }
+        if let Some(worker) = &self.search_worker {
+            worker.cancel();
+        }
+        self.search_request = None;
+        let filtered = candidates
+            .into_iter()
+            .filter(|index| {
+                query.trim().is_empty() || self.entries[*index].matches(&query).unwrap_or(false)
+            })
+            .collect();
+        self.apply_filtered(filtered, query);
+    }
+
+    fn apply_filtered(&mut self, filtered: Vec<usize>, query: String) {
+        self.filtered = filtered;
         self.filtered.sort_by_key(|index| {
             (
                 self.entries[*index].rank(&query),
@@ -575,6 +661,7 @@ impl Gallery {
             .is_some_and(|index| !self.filtered.contains(&index))
         {
             self.selected = None;
+            self.selected_code = Ok(String::new());
             self.metadata = Ok(None);
         }
     }
@@ -599,6 +686,9 @@ impl Gallery {
         }
         self.load_preferences();
         self.filter();
+        if self.search_request.is_some() {
+            ctx.request_repaint();
+        }
         let focus_search = std::mem::take(&mut self.focus_search) || !self.was_open;
         let mut open = self.open;
         let mut visible = Vec::new();
@@ -648,6 +738,8 @@ impl Gallery {
                 }
                 if self.receiver.is_some() {
                     ui.label("Indexing gallery names, code, and metadata...");
+                } else if self.search_request.is_some() {
+                    ui.label("Searching gallery code and metadata...");
                 } else if self.entries.is_empty() && self.error.is_none() {
                     ui.label("No scripts found. Choose a folder or run scripts/fetch_corpus.py.");
                 }
@@ -709,6 +801,74 @@ impl Gallery {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn spilled_indexes_preserve_full_code_search_and_discard_superseded_queries() {
+        for disk_budget in [4096, 0] {
+            let fixture = Fixture::new();
+            std::fs::write(
+                fixture.0.join("Alpha.hydra"),
+                "osc().modulate(noise()).out()",
+            )
+            .unwrap();
+            std::fs::write(fixture.0.join("beta.hydra"), "noise().out()").unwrap();
+            std::fs::write(
+                fixture.0.join("beta.json"),
+                r#"{"author":"Alice","tags":["blue"]}"#,
+            )
+            .unwrap();
+            std::fs::write(fixture.0.join("broken.hydra"), [0xff]).unwrap();
+            let entries =
+                scan_with_index(&fixture.0, index::IndexBuilder::new(0, disk_budget)).unwrap();
+            assert!(entries.iter().all(|entry| entry.search.asynchronous()));
+            let spool_path = match &entries[0].search {
+                index::SearchText::Disk { spool, .. } => Some(spool.lock().unwrap().path.clone()),
+                _ => None,
+            };
+            let mut gallery = Gallery {
+                entries: entries.into(),
+                ..Default::default()
+            };
+            let wait = |gallery: &mut Gallery| {
+                let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
+                while gallery.search_request.is_some() {
+                    gallery.poll();
+                    assert!(std::time::Instant::now() < deadline);
+                    std::thread::sleep(std::time::Duration::from_millis(1));
+                }
+                assert!(gallery.error.is_none(), "{:?}", gallery.error);
+            };
+            gallery.query = "ALPHA modulate".into();
+            gallery.filter();
+            wait(&mut gallery);
+            assert_eq!(gallery.filtered, [0]);
+            gallery.query = "modulate noise".into();
+            gallery.filter();
+            gallery.query = "Alice BLUE noise".into();
+            gallery.filter();
+            wait(&mut gallery);
+            assert_eq!(gallery.filtered, [1]);
+            std::fs::write(fixture.0.join("beta.hydra"), "solid().out()").unwrap();
+            gallery.select(1);
+            assert_eq!(gallery.selected_code.as_ref().unwrap(), "solid().out()");
+            gallery.query = "broken".into();
+            gallery.filter();
+            wait(&mut gallery);
+            assert_eq!(gallery.filtered, [2]);
+            assert!(gallery.entries[2].code.is_err());
+            assert!(gallery.selected.is_none());
+            assert_eq!(gallery.selected_code.as_ref().unwrap(), "");
+            gallery.query = "never-matches".into();
+            gallery.filter();
+            gallery.query.clear();
+            gallery.filter();
+            assert_eq!(gallery.filtered, [0, 1, 2]);
+            drop(gallery);
+            if let Some(path) = spool_path {
+                assert!(!path.exists());
+            }
+        }
+    }
 
     #[test]
     fn f2_opens_and_closes_the_gallery() {
@@ -802,7 +962,7 @@ mod tests {
                 open: true,
                 initialized: true,
                 directory: self.0.clone(),
-                entries: scan(&self.0).unwrap(),
+                entries: Arc::new(scan(&self.0).unwrap()),
                 preferences_path: self.0.join("preferences.json"),
                 preferences_loaded: true,
                 preferences_writable: true,
@@ -868,13 +1028,13 @@ mod tests {
         std::fs::write(fixture.0.join("beta.hydra"), "solid().out()").unwrap();
         std::fs::write(fixture.0.join("broken.hydra"), [0xff]).unwrap();
         let mut gallery = Gallery {
-            entries: scan(&fixture.0).unwrap(),
+            entries: Arc::new(scan(&fixture.0).unwrap()),
             query: "ALPHA MODULATE".into(),
             ..Default::default()
         };
         gallery.filter();
         assert_eq!(gallery.filtered, [0]);
-        assert_eq!(gallery.entries[0].code.as_ref().unwrap(), code);
+        assert_eq!(gallery.entries[0].read_code().unwrap(), code);
         gallery.query = "modulate".into();
         gallery.filter();
         assert_eq!(gallery.filtered, [0]);
@@ -1313,19 +1473,20 @@ mod tests {
                     path: "Alpha.hydra".into(),
                     name: "Alpha.hydra".into(),
                     name_lower: "alpha.hydra".into(),
-                    search: "alpha.hydra".into(),
-                    code: Ok(String::new()),
+                    search: index::SearchText::Memory("alpha.hydra".into()),
+                    code: Ok(()),
                     metadata_error: None,
                 },
                 Entry {
                     path: "beta.js".into(),
                     name: "beta.js".into(),
                     name_lower: "beta.js".into(),
-                    search: "beta.js".into(),
-                    code: Ok(String::new()),
+                    search: index::SearchText::Memory("beta.js".into()),
+                    code: Ok(()),
                     metadata_error: None,
                 },
-            ],
+            ]
+            .into(),
             query: "ALPHA hydra".into(),
             selected: Some(1),
             ..Default::default()
@@ -1346,7 +1507,7 @@ mod tests {
         let mut gallery = Gallery {
             open: true,
             directory: fixture.0.clone(),
-            entries: scan(&fixture.0).unwrap(),
+            entries: scan(&fixture.0).unwrap().into(),
             selected: Some(0),
             preferences_path: fixture.0.join("preferences.json"),
             ..Default::default()
@@ -1366,8 +1527,7 @@ mod tests {
         assert!(gallery.error.is_none());
         assert_eq!(gallery.entries.len(), 1);
         assert_eq!(gallery.filtered, [0]);
-        gallery.selected = Some(0);
-        gallery.metadata = metadata(&gallery.entries[0].path);
+        gallery.select(0);
         let _ = ctx.run(Default::default(), |ctx| {
             assert!(gallery.show(ctx, false, None, true).is_none());
         });

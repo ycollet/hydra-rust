@@ -78,7 +78,7 @@ rtc = { version = "0.21", optional = true }
 # background thread to stop) - `webrtc`'s own default `runtime-tokio`
 # feature already pulls in everything needed to actually drive the async
 # WebRTC stack, via `webrtc::runtime::default_runtime()`.
-tokio = { version = "1", optional = true, default-features = false, features = ["sync"] }
+tokio = { version = "1", optional = true, default-features = false, features = ["sync", "net", "io-util"] }
 bytes = { version = "1", optional = true }
 async-trait = { version = "0.1", optional = true }
 

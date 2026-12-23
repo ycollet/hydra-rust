@@ -1375,6 +1375,11 @@ Press `Tab` to open the sidebar, then use the **Performance** section.
 Sliders update shader values without reevaluating scripts or compiling shaders.
 The plugin accepts parameter declarations and uses their defaults, but does not provide this workspace interface.
 
+The renderer keeps up to 32 unused shader programs.
+Their cached source text uses at most 4 MiB.
+It never evicts installed programs.
+For example, returning to a recent scene can reuse matching shaders instead of compiling them again.
+
 #### Named sliders
 
 Declare a slider with `parameter(name,default,min,max)`.
@@ -1869,7 +1874,13 @@ applied message-by-message, in order; their own timetags aren't specially honore
 | `_osc.start()` | Binds a UDP socket on the default port (`57101`) and starts listening — required before `.get()` reacts to anything. Returns `_osc` again, so `_osc.start().show()` still parses | `_osc.start()` |
 | `_osc.start(port)` | Same, on an explicit port | `_osc.start(9000)` |
 | `_osc.pause()` | Stops listening and releases the UDP socket | `_osc.pause()` |
-| `_osc.show()` / `.hide()` | Shows/hides an on-screen overlay listing every OSC address received so far and its latest arguments — a "current state" snapshot, the same treatment `midi.show()` gives its own monitor | `_osc.show()` |
+| `_osc.show()` / `.hide()` | Shows or hides the latest arguments for retained OSC addresses | `_osc.show()` |
+
+Input retains at most 256 addresses.
+New addresses replace the least recently updated unbound address.
+Active slot bindings protect their addresses from eviction.
+For example, `_osc.get("/hue")` keeps `/hue` available while other addresses arrive.
+The monitor refreshes its shared snapshot at most ten times per second.
 
 ### Feature: `video`
 
@@ -1911,6 +1922,15 @@ transport/RTP relaying, never codec work itself).
 Broadcast capture runs only while viewers connect.
 Frames wider than 1280 pixels shrink on the graphics card before capture and encoding.
 For example, a 1920-by-1080 window broadcasts at 1280-by-720.
+Capture uses three asynchronous readback buffers.
+It polls without waiting and skips new captures when every buffer is busy.
+For example, a slow graphics card drops capture requests instead of delaying the interface.
+Each readback buffer supports frames up to 16 MiB.
+
+Stream setup uses one ten-second deadline.
+Replacing a source cancels its connection attempt and queues only the newest request.
+Each source slot reuses one worker.
+For example, `s0.initStream("127.0.0.1:9001")` cancels a previous `s0` connection attempt.
 
 | Function | Description | Example |
 |---|---|---|
@@ -2071,6 +2091,12 @@ python3 scripts/fetch_corpus.py
 The fetch command saves script files and matching JSON metadata.
 The browser indexes names, code, and searchable metadata in the background when opening or refreshing the gallery.
 It lists scripts in the selected folder, without scanning subfolders.
+The index retains at most 32 MiB of search text.
+Larger indexes use a temporary file limited to 256 MiB.
+Additional scripts remain searchable through background file reads.
+Selected code loads on demand instead of staying in every gallery entry.
+For example, searching `modulate` still finds scripts beyond both index budgets.
+The application removes temporary indexes when it refreshes the gallery or exits.
 
 #### Favorites and recent scripts
 

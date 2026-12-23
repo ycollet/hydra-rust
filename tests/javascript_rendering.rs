@@ -24,6 +24,7 @@ struct GlCalls {
     texture_sizes: Vec<(i32, i32)>,
     draws: usize,
     buffer_reads: usize,
+    buffers: usize,
     readbacks: usize,
     force_pending: bool,
     fence_waits: Vec<(u32, u64)>,
@@ -50,6 +51,13 @@ unsafe extern "C" fn counted_gen_textures(count: i32, textures: *mut u32) {
         unsafe { std::mem::transmute(dlsym((-2_isize) as *mut c_void, c"glGenTextures".as_ptr())) };
     GL_CALLS.with_borrow_mut(|calls| calls.textures += count as usize);
     unsafe { generate(count, textures) };
+}
+
+unsafe extern "C" fn counted_gen_buffers(count: i32, buffers: *mut u32) {
+    let generate: unsafe extern "C" fn(i32, *mut u32) =
+        unsafe { std::mem::transmute(dlsym((-2_isize) as *mut c_void, c"glGenBuffers".as_ptr())) };
+    GL_CALLS.with_borrow_mut(|calls| calls.buffers += count as usize);
+    unsafe { generate(count, buffers) };
 }
 
 unsafe extern "C" fn counted_read_pixels(
@@ -134,6 +142,7 @@ impl NativeContext {
             Some(match symbol {
                 "glCreateProgram" => counted_create_program as *const () as *const c_void,
                 "glGenTextures" => counted_gen_textures as *const () as *const c_void,
+                "glGenBuffers" => counted_gen_buffers as *const () as *const c_void,
                 "glReadPixels" => counted_read_pixels as *const () as *const c_void,
                 "glTexImage2D" => counted_tex_image_2d as *const () as *const c_void,
                 "glDrawArrays" => counted_draw_arrays as *const () as *const c_void,
@@ -1293,6 +1302,78 @@ fn ordinary_graphs_reject_oversized_resolution_before_allocating() {
 }
 
 #[test]
+fn shader_cache_reuses_previous_scenes_across_positions_and_preserves_failed_staging() {
+    let context = NativeContext::new().unwrap();
+    let gl = context.gl();
+    let mut renderer = ShaderRenderer::new(gl.clone());
+    renderer.ensure_resolution_checked(8, 8).unwrap();
+    let first = hydra_rust::eval("solid(0.2,0.3,0.4).blur(1).out()").unwrap();
+    let second = hydra_rust::eval("noise(4).blur(1).out()").unwrap();
+    assert!(renderer.compile_result_atomic(&first).is_empty());
+    assert!(renderer.compile_result_atomic(&second).is_empty());
+    let before = GL_CALLS.with_borrow(Clone::clone);
+    assert!(renderer.compile_result_atomic(&first).is_empty());
+    assert_eq!(
+        GL_CALLS.with_borrow(|calls| calls.programs.len()),
+        before.programs.len()
+    );
+    let mut moved = hydra_rust::eval("solid(0.2,0.3,0.4).blur(1).out()").unwrap();
+    moved.shaders[1] = moved.shaders[0].take();
+    assert!(renderer.compile_result_atomic(&moved).is_empty());
+    assert_eq!(
+        GL_CALLS.with_borrow(|calls| calls.programs.len()),
+        before.programs.len()
+    );
+    let mut invalid = hydra_rust::eval("solid(0.2,0.3,0.4).blur(1).out()").unwrap();
+    invalid.render_plan.passes[0] = "void mainImage(out vec4 c,in vec2 st){c=invalid;}".into();
+    assert!(!renderer.compile_result_atomic(&invalid).is_empty());
+    let failed = GL_CALLS.with_borrow(Clone::clone);
+    assert!(renderer.compile_result_atomic(&second).is_empty());
+    assert_eq!(
+        GL_CALLS.with_borrow(|calls| calls.programs.len()),
+        failed.programs.len()
+    );
+    let early = hydra_rust::eval("solid(0.001,0,0).out()").unwrap();
+    assert!(renderer.compile_result_atomic(&early).is_empty());
+    for number in 2..37 {
+        let graph =
+            hydra_rust::eval(&format!("solid({},0,0).out()", number as f64 / 1000.0)).unwrap();
+        assert!(renderer.compile_result_atomic(&graph).is_empty());
+    }
+    let before = GL_CALLS.with_borrow(|calls| calls.programs.len());
+    assert!(renderer.compile_result_atomic(&early).is_empty());
+    assert_eq!(
+        GL_CALLS.with_borrow(|calls| calls.programs.len()),
+        before + 1
+    );
+    for number in 2..37 {
+        let graph = hydra_rust::eval(&format!(
+            "solid(0.111,0,0).out(o0);solid({},0,0).out(o1)",
+            number as f64 / 1000.0
+        ))
+        .unwrap();
+        assert!(renderer.compile_result_atomic(&graph).is_empty());
+    }
+    let replacement =
+        hydra_rust::eval("solid(0.222,0,0).out(o0);solid(0.036,0,0).out(o1)").unwrap();
+    assert!(renderer.compile_result_atomic(&replacement).is_empty());
+    let before = GL_CALLS.with_borrow(|calls| calls.programs.len());
+    let previous = hydra_rust::eval("solid(0.111,0,0).out(o0);solid(0.036,0,0).out(o1)").unwrap();
+    assert!(renderer.compile_result_atomic(&previous).is_empty());
+    assert_eq!(GL_CALLS.with_borrow(|calls| calls.programs.len()), before);
+    let programs = GL_CALLS.with_borrow(|calls| calls.programs.clone());
+    drop(renderer);
+    for program in programs {
+        assert!(!unsafe {
+            gl.is_program(glow::NativeProgram(
+                std::num::NonZeroU32::new(program).unwrap(),
+            ))
+        });
+    }
+    assert_eq!(unsafe { gl.get_error() }, glow::NO_ERROR);
+}
+
+#[test]
 fn incremental_previews_reuse_resources_reset_feedback_and_cancel_pending_readbacks() {
     use hydra_rust::renderer::{PreviewRenderer, render_static_preview};
 
@@ -1811,6 +1892,79 @@ fn extended_gpu_passes_history_and_region_readback() {
         assert_eq!(gl.get_parameter_i32(glow::DRAW_FRAMEBUFFER_BINDING), write);
         assert_eq!(gl.get_parameter_i32(glow::PACK_ALIGNMENT), 8);
         assert!(gl.is_enabled(glow::SCISSOR_TEST));
+        let pack = gl.create_buffer().unwrap();
+        gl.bind_buffer(glow::PIXEL_PACK_BUFFER, Some(pack));
+        gl.buffer_data_size(glow::PIXEL_PACK_BUFFER, 16, glow::STREAM_READ);
+        gl.pixel_store_i32(glow::PACK_ROW_LENGTH, 7);
+        let before = GL_CALLS.with_borrow(Clone::clone);
+        GL_CALLS.with_borrow_mut(|calls| calls.force_pending = true);
+        for _ in 0..4 {
+            assert!(
+                hydra_rust::renderer::read_capture_async(&gl, &renderer.snapshot(), [8, 8], true,)
+                    .unwrap()
+                    .is_none()
+            );
+        }
+        GL_CALLS.with_borrow(|calls| {
+            assert_eq!(calls.readbacks, before.readbacks + 3);
+            assert_eq!(calls.buffer_reads, before.buffer_reads);
+            assert_eq!(calls.buffers, before.buffers + 3);
+        });
+        GL_CALLS.with_borrow_mut(|calls| calls.force_pending = false);
+        gl.finish();
+        let completed =
+            hydra_rust::renderer::read_capture_async(&gl, &renderer.snapshot(), [8, 8], false)
+                .unwrap()
+                .unwrap();
+        assert_eq!(completed, (4, 3, pixels));
+        assert_eq!(
+            GL_CALLS.with_borrow(|calls| calls.buffer_reads),
+            before.buffer_reads + 1
+        );
+        assert_eq!(gl.get_parameter_i32(glow::READ_FRAMEBUFFER_BINDING), read);
+        assert_eq!(gl.get_parameter_i32(glow::DRAW_FRAMEBUFFER_BINDING), write);
+        assert_eq!(
+            gl.get_parameter_i32(glow::PIXEL_PACK_BUFFER_BINDING),
+            pack.0.get() as i32
+        );
+        assert_eq!(gl.get_parameter_i32(glow::PACK_ALIGNMENT), 8);
+        assert_eq!(gl.get_parameter_i32(glow::PACK_ROW_LENGTH), 7);
+        assert!(gl.is_enabled(glow::SCISSOR_TEST));
+        GL_CALLS.with_borrow_mut(|calls| calls.force_pending = true);
+        assert!(
+            hydra_rust::renderer::read_capture_async(&gl, &renderer.snapshot(), [8, 8], true,)
+                .unwrap()
+                .is_none()
+        );
+        renderer.prepare_capture([2, 2]).unwrap();
+        GL_CALLS.with_borrow_mut(|calls| calls.force_pending = false);
+        assert!(
+            hydra_rust::renderer::read_capture_async(&gl, &renderer.snapshot(), [8, 8], false,)
+                .unwrap()
+                .is_none()
+        );
+        assert!(
+            hydra_rust::renderer::read_capture_async(&gl, &renderer.snapshot(), [8, 8], true,)
+                .unwrap()
+                .is_none()
+        );
+        gl.finish();
+        let (width, height, pixels) =
+            hydra_rust::renderer::read_capture_async(&gl, &renderer.snapshot(), [8, 8], false)
+                .unwrap()
+                .unwrap();
+        assert_eq!((width, height, pixels.len()), (2, 2, 12));
+        renderer.cancel_capture_readback();
+        assert!(
+            hydra_rust::renderer::read_capture_async(&gl, &renderer.snapshot(), [8, 8], false,)
+                .unwrap()
+                .is_none()
+        );
+        assert!(GL_CALLS.with_borrow(|calls| calls.fence_waits.iter().all(|wait| *wait == (0, 0))));
+        gl.bind_buffer(glow::PIXEL_PACK_BUFFER, None);
+        gl.pixel_store_i32(glow::PACK_ROW_LENGTH, 0);
+        gl.delete_buffer(pack);
+        assert_eq!(gl.get_error(), glow::NO_ERROR);
         gl.disable(glow::SCISSOR_TEST);
         gl.delete_framebuffer(target);
         gl.delete_texture(texture);

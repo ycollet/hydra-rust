@@ -108,7 +108,15 @@ impl Preview {
                 return;
             }
         };
-        let mut request = EvalRequest::rhai(code);
+        self.submit(path, EvalRequest::rhai(code), javascript, false);
+    }
+
+    pub fn select_file(&mut self, path: &Path, javascript: bool) {
+        self.clear();
+        self.submit(path, EvalRequest::rhai(""), javascript, true);
+    }
+
+    fn submit(&mut self, path: &Path, mut request: EvalRequest, javascript: bool, from_file: bool) {
         request.preview = true;
         let extension = path.extension().and_then(|value| value.to_str());
         if (javascript || matches!(extension, Some("js" | "mjs"))) && !cfg!(feature = "javascript")
@@ -134,7 +142,11 @@ impl Preview {
             }
         }
         let evaluator = self.evaluator.get_or_insert_with(BackgroundEvaluator::new);
-        self.request = Some(evaluator.submit(request));
+        self.request = Some(if from_file {
+            evaluator.submit_file(request, path.to_path_buf())
+        } else {
+            evaluator.submit(request)
+        });
     }
 
     pub fn update(&mut self, ctx: &egui::Context, gl: Option<&Arc<glow::Context>>) {
@@ -259,6 +271,44 @@ impl Preview {
 mod tests {
     use super::*;
 
+    #[test]
+    fn file_previews_report_read_limits_and_recover_with_a_new_selection() {
+        let fixture = super::super::tests::Fixture::new();
+        let path = fixture.0.join("preview.hydra");
+        let ctx = egui::Context::default();
+        let mut preview = Preview::default();
+        let wait = |preview: &mut Preview| {
+            let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
+            while preview.request.is_some() {
+                preview.update(&ctx, None);
+                assert!(std::time::Instant::now() < deadline);
+                std::thread::sleep(std::time::Duration::from_millis(1));
+            }
+        };
+        preview.select_file(&path, false);
+        wait(&mut preview);
+        assert!(matches!(
+            preview.take_result(),
+            Some(Err(PreviewError::Evaluation(_)))
+        ));
+        std::fs::File::create(&path)
+            .unwrap()
+            .set_len(hydra_rust::background_eval::MAX_SOURCE_BYTES + 1)
+            .unwrap();
+        preview.select_file(&path, false);
+        wait(&mut preview);
+        assert!(
+            matches!(preview.take_result(), Some(Err(PreviewError::Evaluation(error))) if error.contains("4096 KiB"))
+        );
+        std::fs::write(&path, "solid(1,0,0).out()").unwrap();
+        preview.select_file(&path, false);
+        wait(&mut preview);
+        assert!(matches!(
+            preview.take_result(),
+            Some(Err(PreviewError::Rendering(_)))
+        ));
+    }
+
     #[cfg(target_os = "macos")]
     #[test]
     fn previews_remain_pending_until_incremental_rendering_completes() {
@@ -277,7 +327,10 @@ mod tests {
             } else {
                 "preview.hydra"
             });
-            preview.select(&path, &Ok("solid(1,0,0).out()".into()), javascript);
+            let fixture = super::super::tests::Fixture::new();
+            let path = fixture.0.join(path.file_name().unwrap());
+            std::fs::write(&path, "solid(1,0,0).out()").unwrap();
+            preview.select_file(&path, javascript);
             let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
             while preview.renderer.is_none() {
                 preview.update(&ctx, Some(&gl));

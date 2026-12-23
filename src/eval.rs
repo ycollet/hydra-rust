@@ -925,7 +925,7 @@ pub(crate) const FUNCTIONS: &[FnMeta] = &[
 ];
 
 impl Node {
-    fn source(func: &'static str, args: Vec<Arg>) -> Self {
+    fn source(func: impl Into<Cow<'static, str>>, args: Vec<Arg>) -> Self {
         Self {
             ops: vec![Op::Source {
                 func: func.into(),
@@ -934,7 +934,7 @@ impl Node {
         }
     }
 
-    fn push_geo(mut self, func: &'static str, args: Vec<Arg>) -> Self {
+    fn push_geo(mut self, func: impl Into<Cow<'static, str>>, args: Vec<Arg>) -> Self {
         self.ops.push(Op::Geo {
             func: func.into(),
             args,
@@ -942,7 +942,7 @@ impl Node {
         self
     }
 
-    fn push_color(mut self, func: &'static str, args: Vec<Arg>) -> Self {
+    fn push_color(mut self, func: impl Into<Cow<'static, str>>, args: Vec<Arg>) -> Self {
         self.ops.push(Op::Color {
             func: func.into(),
             args,
@@ -950,7 +950,12 @@ impl Node {
         self
     }
 
-    fn push_blend(mut self, func: &'static str, other: Node, args: Vec<Arg>) -> Self {
+    fn push_blend(
+        mut self,
+        func: impl Into<Cow<'static, str>>,
+        other: Node,
+        args: Vec<Arg>,
+    ) -> Self {
         self.ops.push(Op::Blend {
             func: func.into(),
             other,
@@ -959,7 +964,12 @@ impl Node {
         self
     }
 
-    fn push_modulate(mut self, func: &'static str, other: Node, args: Vec<Arg>) -> Self {
+    fn push_modulate(
+        mut self,
+        func: impl Into<Cow<'static, str>>,
+        other: Node,
+        args: Vec<Arg>,
+    ) -> Self {
         self.ops.push(Op::Modulate {
             func: func.into(),
             other,
@@ -969,7 +979,7 @@ impl Node {
     }
 }
 
-fn fill_args(provided: &[Arg], defaults: &'static [f64]) -> Vec<Arg> {
+fn fill_args(provided: &[Arg], defaults: &[f64]) -> Vec<Arg> {
     let mut args = provided.to_vec();
     for d in defaults.iter().skip(args.len()) {
         args.push(Arg::Lit(*d));
@@ -3787,26 +3797,52 @@ fn eval_impl(
     })
 }
 
-/// Dynamically registers one `setFunction`-defined custom function on
-/// `engine`, as a real overload indistinguishable from a built-in
-/// `FUNCTIONS` entry, and returns its generated GLSL function definition
-/// (to be spliced ahead of every buffer's shader text).
-///
-/// `eval()` builds a fresh `Engine` per call, so leaking the name and
-/// defaults slice here is bounded by one evaluation's worth of distinct
-/// custom function names - not an unbounded, run-forever leak - the same
-/// trade-off the rest of `FUNCTIONS` makes by requiring `&'static str`
-/// everywhere (`Node`/`Op` carry function names by reference, not by
-/// owned `String`, to keep codegen's hot path allocation-free).
+struct CustomRegistration {
+    name: String,
+    defaults: Vec<f64>,
+    kind: OpKind,
+}
+
+fn register_owned_operator(engine: &mut Engine, registration: Arc<CustomRegistration>) {
+    use std::any::TypeId;
+
+    let (prefix, maximum) = match registration.kind {
+        OpKind::Source => (vec![], 6),
+        OpKind::Geo => (vec![TypeId::of::<Node>()], 5),
+        OpKind::Color => (vec![TypeId::of::<Node>()], 4),
+        OpKind::Blend => (vec![TypeId::of::<Node>(), TypeId::of::<Dynamic>()], 1),
+        OpKind::Modulate => (vec![TypeId::of::<Node>(), TypeId::of::<Dynamic>()], 4),
+    };
+    let prefix_len = prefix.len();
+    for provided in 0..=registration.defaults.len().min(maximum) {
+        let mut types = prefix.clone();
+        types.extend(std::iter::repeat_n(TypeId::of::<Dynamic>(), provided));
+        let owned = registration.clone();
+        engine.register_raw_fn::<Node>(&registration.name, types, move |_, values| {
+            let args = values[prefix_len..]
+                .iter_mut()
+                .map(|value| as_arg((**value).clone()))
+                .collect::<Vec<_>>();
+            let args = fill_args(&args, &owned.defaults);
+            let name = owned.name.clone();
+            if matches!(owned.kind, OpKind::Source) {
+                return Ok(Node::source(name, args));
+            }
+            let node = (*values[0]).clone().cast::<Node>();
+            Ok(match owned.kind {
+                OpKind::Geo => node.push_geo(name, args),
+                OpKind::Color => node.push_color(name, args),
+                OpKind::Blend => node.push_blend(name, as_node((*values[1]).clone())?, args),
+                OpKind::Modulate => node.push_modulate(name, as_node((*values[1]).clone())?, args),
+                OpKind::Source => unreachable!(),
+            })
+        });
+    }
+}
+
+/// Registers owned custom metadata and returns its shader definition.
 fn register_custom_function(engine: &mut Engine, def: &customfn::CustomFnDef) -> String {
-    let name: &'static str = Box::leak(def.name.clone().into_boxed_str());
-    let defaults: &'static [f64] = Box::leak(
-        def.inputs
-            .iter()
-            .map(|(_, d)| *d)
-            .collect::<Vec<f64>>()
-            .into_boxed_slice(),
-    );
+    let name = &def.name;
     let kind = match def.kind {
         customfn::CustomFnKind::Src => OpKind::Source,
         customfn::CustomFnKind::Coord => OpKind::Geo,
@@ -3814,18 +3850,14 @@ fn register_custom_function(engine: &mut Engine, def: &customfn::CustomFnDef) ->
         customfn::CustomFnKind::Combine => OpKind::Blend,
         customfn::CustomFnKind::CombineCoord => OpKind::Modulate,
     };
-    let meta = FnMeta {
-        name,
-        kind,
-        defaults,
-    };
-    match kind {
-        OpKind::Source => register_source(engine, &meta),
-        OpKind::Geo => register_geo(engine, &meta),
-        OpKind::Color => register_color(engine, &meta),
-        OpKind::Blend => register_blend(engine, &meta),
-        OpKind::Modulate => register_modulate(engine, &meta),
-    }
+    register_owned_operator(
+        engine,
+        Arc::new(CustomRegistration {
+            name: def.name.clone(),
+            kind,
+            defaults: def.inputs.iter().map(|(_, default)| *default).collect(),
+        }),
+    );
 
     let (ret_ty, fixed_args, aliases) = match def.kind {
         customfn::CustomFnKind::Src => ("vec4", "vec2 st", "vec2 _st = st;"),
@@ -4122,6 +4154,73 @@ fn register_modulate(engine: &mut Engine, meta: &FnMeta) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn owned_custom_operators_preserve_defaults_and_reusable_input_nodes() {
+        let graph = eval(
+            "setFunction({name:'customGeo',type:'coord',inputs:[{name:'amount',default:0.25}],glsl:'return st*amount;'});\
+             setFunction({name:'customColor',type:'color',inputs:[{name:'amount',default:0.75}],glsl:'return c0*amount;'});\
+             let base=osc();base.customGeo().out(o0);base.customColor(0.5).out(o1);base.out(o2)"
+        ).unwrap();
+        assert!(
+            graph.shaders[0]
+                .as_ref()
+                .unwrap()
+                .contains("customGeo(st, 0.25)")
+        );
+        assert!(graph.shaders[1].as_ref().unwrap().contains(", 0.5)"));
+        assert_eq!(
+            graph.shaders[2]
+                .as_ref()
+                .unwrap()
+                .split("void mainImage")
+                .last(),
+            eval("osc().out()").unwrap().shaders[0]
+                .as_ref()
+                .unwrap()
+                .split("void mainImage")
+                .last()
+        );
+    }
+
+    #[test]
+    fn custom_registration_metadata_drops_with_the_engine_even_after_failure() {
+        for fail in [false, true] {
+            let registration = Arc::new(CustomRegistration {
+                name: "ownedSource".into(),
+                defaults: vec![0.25, 0.75],
+                kind: OpKind::Source,
+            });
+            let weak = Arc::downgrade(&registration);
+            let mut engine = Engine::new();
+            register_owned_operator(&mut engine, registration.clone());
+            drop(registration);
+            let node = engine.eval::<Node>("ownedSource(0.5)").unwrap();
+            match &node.ops[..] {
+                [
+                    Op::Source {
+                        func: Cow::Owned(name),
+                        args,
+                    },
+                ] => {
+                    assert_eq!(name, "ownedSource");
+                    assert!(matches!(&args[..], [Arg::Lit(0.5), Arg::Lit(0.75)]));
+                }
+                _ => panic!("Custom nodes must own their function names"),
+            }
+            if fail {
+                assert!(
+                    engine
+                        .eval::<Dynamic>("ownedSource(); throw \"failed\"")
+                        .is_err()
+                );
+            }
+            assert!(weak.upgrade().is_some());
+            drop(engine);
+            assert!(weak.upgrade().is_none());
+            assert_eq!(node.ops.len(), 1);
+        }
+    }
 
     #[test]
     fn preprocessing_fast_paths_match_the_unconditional_pipeline() {

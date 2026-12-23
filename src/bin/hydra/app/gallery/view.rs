@@ -202,15 +202,15 @@ impl Gallery {
                     self.toggle_favorite(index);
                 }
                 if ui.button("Load into editor").clicked() { self.queue_load(index, javascript); }
-                if ui.add_enabled(self.entries[index].code.is_ok(), egui::Button::new("Copy code")).clicked()
-                    && let Ok(code) = &self.entries[index].code
+                if ui.add_enabled(self.selected_code.is_ok(), egui::Button::new("Copy code")).clicked()
+                    && let Ok(code) = &self.selected_code
                 {
                     ui.ctx().copy_text(code.clone());
                 }
             });
             let javascript = self.entries[index].javascript(javascript);
             if self.report.as_ref().is_none_or(|(entry, mode, _)| *entry != index || *mode != javascript) {
-                self.report = Some((index, javascript, self.entries[index].code.as_ref()
+                self.report = Some((index, javascript, self.selected_code.as_ref()
                     .map_or_else(|_| super::compatibility::Report::default(), |code| super::compatibility::Report::inspect(code, javascript))));
             }
             if let Some((_, _, report)) = &self.report { report.show(ui); }
@@ -283,7 +283,7 @@ impl Gallery {
     }
 
     fn show_code(&mut self, ui: &mut egui::Ui, index: usize) {
-        let code = match &self.entries[index].code {
+        let code = match &self.selected_code {
             Ok(code) => code,
             Err(error) => {
                 ui.colored_label(egui::Color32::RED, error);

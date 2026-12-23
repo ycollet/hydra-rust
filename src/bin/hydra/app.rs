@@ -792,8 +792,16 @@ impl HydraApp {
                 }
                 #[cfg(feature = "stream")]
                 match result.broadcast_request {
-                    Some(BroadcastRequest::Start(port)) => self.broadcast_manager.start(port),
-                    Some(BroadcastRequest::Stop) => self.broadcast_manager.stop(),
+                    Some(BroadcastRequest::Start(port)) => {
+                        renderer.cancel_capture_readback();
+                        self.last_broadcast_capture = None;
+                        self.broadcast_manager.start(port);
+                    }
+                    Some(BroadcastRequest::Stop) => {
+                        renderer.cancel_capture_readback();
+                        self.last_broadcast_capture = None;
+                        self.broadcast_manager.stop();
+                    }
                     None => {}
                 }
                 #[cfg(any(
@@ -1207,16 +1215,21 @@ impl HydraApp {
             }
         }
 
-        // Capture only useful frames, since readback waits for the GPU.
+        // Poll every active update, but limit new capture submissions to 25 frames per second.
         #[cfg(feature = "stream")]
-        let broadcast_sink = if self.broadcast_manager.needs_capture()
+        let submit_broadcast = self.broadcast_manager.needs_capture()
             && self
                 .last_broadcast_capture
-                .is_none_or(|t| t.elapsed() >= std::time::Duration::from_millis(40))
-        {
-            self.last_broadcast_capture = Some(Instant::now());
+                .is_none_or(|t| t.elapsed() >= std::time::Duration::from_millis(40));
+        #[cfg(feature = "stream")]
+        let broadcast_sink = if self.broadcast_manager.needs_capture() {
             match capture_dimensions(res_w, res_h).and_then(|size| renderer.prepare_capture(size)) {
-                Ok(()) => self.broadcast_manager.frame_sink(),
+                Ok(()) => {
+                    if submit_broadcast {
+                        self.last_broadcast_capture = Some(Instant::now());
+                    }
+                    self.broadcast_manager.frame_sink()
+                }
                 Err(error) => {
                     Self::report_error(&mut self.error, error);
                     None
@@ -1292,10 +1305,16 @@ impl HydraApp {
             }
             #[cfg(feature = "stream")]
             if let Some(sink) = &broadcast_sink {
-                match renderer::read_capture(painter.gl(), &snap, [res_w, res_h]) {
-                    Ok((width, height, pixels)) => {
+                match renderer::read_capture_async(
+                    painter.gl(),
+                    &snap,
+                    [res_w, res_h],
+                    submit_broadcast,
+                ) {
+                    Ok(Some((width, height, pixels))) => {
                         push_owned_captured_frame(sink, width, height, pixels)
                     }
+                    Ok(None) => {}
                     Err(error) => *region_error.lock().unwrap() = Some(error),
                 }
             }
@@ -1839,7 +1858,7 @@ impl HydraApp {
     /// OSC address received so far and its latest arguments, the same
     /// "current state" snapshot treatment `show_midi_overlay` gives MIDI.
     #[cfg(feature = "osc")]
-    fn show_osc_overlay(&self, ctx: &egui::Context) {
+    fn show_osc_overlay(&mut self, ctx: &egui::Context) {
         if !self.osc_overlay_visible {
             return;
         }
@@ -1856,11 +1875,11 @@ impl HydraApp {
                                 .small()
                                 .color(Color32::from_gray(200)),
                         );
-                        let entries = self.osc_manager.snapshot();
+                        let entries = self.osc_manager.monitor_snapshot();
                         if entries.is_empty() {
                             ui.small("(no input yet)");
                         }
-                        for (address, args) in entries {
+                        for (address, args) in entries.iter() {
                             let args_str = args
                                 .iter()
                                 .map(|v| format!("{v:.3}"))
@@ -2231,6 +2250,9 @@ impl eframe::App for HydraApp {
         // Release preview resources before the graphics context closes.
         self.gallery.release_graphics();
         self.generator.release_graphics();
+        if let Some(renderer) = &mut self.renderer {
+            renderer.cancel_capture_readback();
+        }
         #[cfg(feature = "webcam")]
         self.source_manager.stop_all();
         #[cfg(feature = "video")]

@@ -91,7 +91,7 @@ impl ReadbackQueue {
     }
 }
 
-struct SavedState<'a> {
+pub(super) struct SavedState<'a> {
     gl: &'a glow::Context,
     read: i32,
     draw: i32,
@@ -101,7 +101,7 @@ struct SavedState<'a> {
 }
 
 impl<'a> SavedState<'a> {
-    fn new(gl: &'a glow::Context) -> Self {
+    pub(super) fn new(gl: &'a glow::Context) -> Self {
         unsafe {
             let state = Self {
                 gl,

@@ -1,3 +1,4 @@
+use std::collections::{HashSet, VecDeque};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 
@@ -13,6 +14,8 @@ use crate::text::TextData;
 
 mod region_readback;
 pub use region_readback::{read_regions, read_regions_async};
+mod capture_readback;
+pub use capture_readback::read_capture_async;
 
 #[derive(Clone, Copy)]
 pub struct RenderUniforms {
@@ -67,6 +70,54 @@ struct ProgramState {
     loc_history: [[Option<glow::UniformLocation>; crate::extended::MAX_HISTORY]; NUM_BUFFERS],
     loc_regions: Option<glow::UniformLocation>,
     loc_parameters: Option<glow::UniformLocation>,
+}
+
+const MAX_CACHED_PROGRAMS: usize = 32;
+const MAX_CACHED_SOURCE_BYTES: usize = 4 * 1024 * 1024;
+
+#[derive(Default)]
+struct ProgramCache {
+    entries: VecDeque<(String, ProgramState)>,
+}
+
+impl ProgramCache {
+    fn get(&mut self, source: &str) -> Option<ProgramState> {
+        let index = self.entries.iter().position(|(key, _)| key == source)?;
+        let entry = self.entries.remove(index).unwrap();
+        let program = entry.1;
+        self.entries.push_back(entry);
+        Some(program)
+    }
+
+    fn prune(&mut self, gl: &glow::Context, installed: &HashSet<glow::Program>) {
+        for program in self.evict(installed) {
+            unsafe { gl.delete_program(program) };
+        }
+    }
+
+    fn evict(&mut self, installed: &HashSet<glow::Program>) -> Vec<glow::Program> {
+        let mut evicted = Vec::new();
+        let mut count = 0;
+        let mut bytes = 0;
+        for (source, program) in &self.entries {
+            if !installed.contains(&program.program) {
+                count += 1;
+                bytes += source.len();
+            }
+        }
+        while count > MAX_CACHED_PROGRAMS || bytes > MAX_CACHED_SOURCE_BYTES {
+            let index = self
+                .entries
+                .iter()
+                .position(|(_, program)| !installed.contains(&program.program))
+                .unwrap();
+            let (source, program) = self.entries.remove(index).unwrap();
+            count -= 1;
+            bytes -= source.len();
+            evicted.push(program.program);
+        }
+        evicted
+    }
 }
 
 impl ProgramState {
@@ -167,6 +218,7 @@ pub struct RenderSnapshot {
     source_dims: [Option<(u32, u32)>; NUM_SOURCES],
     extended: Arc<ExtendedTargets>,
     capture: Option<(SingleTarget, [u32; 2])>,
+    capture_queue: Arc<std::sync::Mutex<capture_readback::ReadbackQueue>>,
 }
 
 #[derive(Clone, Copy)]
@@ -196,17 +248,14 @@ struct ExtendedTargets {
 impl ExtendedTargets {
     fn destroy(&self, gl: &glow::Context) {
         self.readback_queue.lock().unwrap().destroy(gl);
-        unsafe {
-            for (program, target) in &self.passes {
-                gl.delete_program(program.program);
-                target.destroy(gl);
-            }
-            for target in self.history.iter().flatten() {
-                target.destroy(gl);
-            }
-            if let Some(target) = self.region {
-                target.destroy(gl);
-            }
+        for (_, target) in &self.passes {
+            target.destroy(gl);
+        }
+        for target in self.history.iter().flatten() {
+            target.destroy(gl);
+        }
+        if let Some(target) = self.region {
+            target.destroy(gl);
         }
     }
 }
@@ -222,19 +271,24 @@ pub struct ShaderRenderer {
     shader_sources: [Option<String>; NUM_BUFFERS],
     pass_sources: Vec<String>,
     parameters: Vec<crate::parameters::Parameter>,
+    program_cache: ProgramCache,
 }
 
 struct StagedResources {
     gl: Arc<glow::Context>,
-    programs: Vec<glow::Program>,
+    programs: Vec<(String, ProgramState)>,
     targets: Vec<SingleTarget>,
 }
 
 impl StagedResources {
     fn program(&mut self, vertex: glow::Shader, source: &str) -> Result<ProgramState, String> {
+        if let Some((_, state)) = self.programs.iter().find(|(key, _)| key == source) {
+            return Ok(*state);
+        }
         let program = compile_program(&self.gl, vertex, &shader::fragment_source(source))?;
-        self.programs.push(program);
-        Ok(resolve_program_state(&self.gl, program))
+        let state = resolve_program_state(&self.gl, program);
+        self.programs.push((source.to_owned(), state));
+        Ok(state)
     }
 
     fn target(&mut self, resolution: [u32; 2]) -> Result<SingleTarget, String> {
@@ -243,8 +297,8 @@ impl StagedResources {
         Ok(target)
     }
 
-    fn commit(mut self) {
-        self.programs.clear();
+    fn commit(mut self, cache: &mut ProgramCache) {
+        cache.entries.extend(self.programs.drain(..));
         self.targets.clear();
     }
 }
@@ -252,8 +306,8 @@ impl StagedResources {
 impl Drop for StagedResources {
     fn drop(&mut self) {
         unsafe {
-            for program in &self.programs {
-                self.gl.delete_program(*program);
+            for (_, program) in &self.programs {
+                self.gl.delete_program(program.program);
             }
             for target in &self.targets {
                 target.destroy(&self.gl);
@@ -264,6 +318,7 @@ impl Drop for StagedResources {
 
 impl Drop for ShaderRenderer {
     fn drop(&mut self) {
+        self.cancel_capture_readback();
         unsafe {
             self.snapshot.extended.destroy(&self.gl);
             for target in &self.snapshot.targets {
@@ -274,8 +329,8 @@ impl Drop for ShaderRenderer {
                     self.gl.delete_texture(*tex);
                 }
             }
-            for prog in self.snapshot.programs.iter().flatten() {
-                self.gl.delete_program(prog.program);
+            for (_, program) in self.program_cache.entries.drain(..) {
+                self.gl.delete_program(program.program);
             }
             self.gl.delete_program(self.snapshot.display.program);
             self.gl.delete_shader(self.vertex_shader);
@@ -314,14 +369,14 @@ impl ShaderRenderer {
             &shader::fragment_source(shader::DEFAULT_SHADER),
         )
         .expect("default shader must compile");
-        let slot0 = Some(resolve_program_state(&gl, default_program));
+        let slot0 = resolve_program_state(&gl, default_program);
 
         let mut renderer = Self {
             playback: crate::playback::PlaybackClock::new(std::time::Instant::now()),
             snapshot: RenderSnapshot {
                 parameter_values: [0.0; crate::parameters::MAX_PARAMETERS],
                 targets,
-                programs: [slot0, None, None, None],
+                programs: [Some(slot0), None, None, None],
                 display,
                 vao,
                 render_mode: RenderMode::Single0,
@@ -330,6 +385,7 @@ impl ShaderRenderer {
                 source_dims: [None; NUM_SOURCES],
                 extended: Arc::new(ExtendedTargets::default()),
                 capture: None,
+                capture_queue: Arc::default(),
             },
             vbo,
             gl,
@@ -339,6 +395,9 @@ impl ShaderRenderer {
             shader_sources: [Some(shader::DEFAULT_SHADER.into()), None, None, None],
             pass_sources: Vec::new(),
             parameters: Vec::new(),
+            program_cache: ProgramCache {
+                entries: VecDeque::from([(shader::DEFAULT_SHADER.into(), slot0)]),
+            },
         };
         renderer.clear_buffers([true; NUM_BUFFERS]);
         renderer
@@ -381,10 +440,19 @@ impl ShaderRenderer {
             return Err("Capture dimensions exceed the graphics device limit".into());
         }
         let target = Self::create_single(&self.gl, resolution)?;
+        self.cancel_capture_readback();
         if let Some((previous, _)) = self.snapshot.capture.replace((target, resolution)) {
             previous.destroy(&self.gl);
         }
         Ok(())
+    }
+
+    pub fn cancel_capture_readback(&mut self) {
+        self.snapshot
+            .capture_queue
+            .lock()
+            .unwrap()
+            .destroy(&self.gl);
     }
 
     pub fn clear_buffers(&mut self, buffers: [bool; NUM_BUFFERS]) {
@@ -759,6 +827,7 @@ impl ShaderRenderer {
         shaders: &[Option<String>; NUM_BUFFERS],
         render_mode: RenderMode,
     ) -> Vec<String> {
+        self.touch_installed_programs();
         self.snapshot.extended.destroy(&self.gl);
         self.snapshot.extended = Arc::new(ExtendedTargets::default());
         self.pass_sources.clear();
@@ -767,15 +836,22 @@ impl ShaderRenderer {
             if self.shader_sources[i] == *shader_src {
                 continue;
             }
-            if let Some(old) = self.snapshot.programs[i].take() {
-                unsafe { self.gl.delete_program(old.program) };
-            }
+            self.snapshot.programs[i] = None;
             self.shader_sources[i] = None;
             if let Some(code) = shader_src {
-                let full_src = shader::fragment_source(code);
-                match compile_program(&self.gl, self.vertex_shader, &full_src) {
+                let program = if let Some(program) = self.program_cache.get(code) {
+                    Ok(program)
+                } else {
+                    compile_program(&self.gl, self.vertex_shader, &shader::fragment_source(code))
+                        .map(|program| {
+                            let state = resolve_program_state(&self.gl, program);
+                            self.program_cache.entries.push_back((code.clone(), state));
+                            state
+                        })
+                };
+                match program {
                     Ok(program) => {
-                        self.snapshot.programs[i] = Some(resolve_program_state(&self.gl, program));
+                        self.snapshot.programs[i] = Some(program);
                         self.shader_sources[i] = Some(code.clone());
                     }
                     Err(e) => errors.push(format!("buffer {i}: {e}")),
@@ -783,7 +859,37 @@ impl ShaderRenderer {
             }
         }
         self.snapshot.render_mode = render_mode;
+        self.prune_program_cache();
         errors
+    }
+
+    fn prune_program_cache(&mut self) {
+        let installed = self
+            .snapshot
+            .programs
+            .iter()
+            .flatten()
+            .chain(
+                self.snapshot
+                    .extended
+                    .passes
+                    .iter()
+                    .map(|(program, _)| program),
+            )
+            .map(|program| program.program)
+            .collect();
+        self.program_cache.prune(&self.gl, &installed);
+    }
+
+    fn touch_installed_programs(&mut self) {
+        for source in self
+            .shader_sources
+            .iter()
+            .flatten()
+            .chain(self.pass_sources.iter())
+        {
+            self.program_cache.get(source);
+        }
     }
 
     /// Keeps the current programs when any replacement fails to compile.
@@ -870,6 +976,7 @@ impl ShaderRenderer {
         if let Err(error) = Self::validate_plan(plan, self.resolution) {
             return vec![error];
         }
+        self.touch_installed_programs();
         let mut extended = ExtendedTargets::default();
         let mut resources = StagedResources {
             gl: Arc::clone(&self.gl),
@@ -884,7 +991,12 @@ impl ShaderRenderer {
                     programs[i] = self.snapshot.programs[i];
                     continue;
                 }
-                match resources.program(self.vertex_shader, source) {
+                match self
+                    .program_cache
+                    .get(source)
+                    .map(Ok)
+                    .unwrap_or_else(|| resources.program(self.vertex_shader, source))
+                {
                     Ok(program) => programs[i] = Some(program),
                     Err(error) => errors.push(format!("buffer {i}: {error}")),
                 }
@@ -895,7 +1007,10 @@ impl ShaderRenderer {
             let program = if self.pass_sources.get(index) == Some(source) {
                 Ok(previous.expect("cached pass has a target").0)
             } else {
-                resources.program(self.vertex_shader, source)
+                self.program_cache
+                    .get(source)
+                    .map(Ok)
+                    .unwrap_or_else(|| resources.program(self.vertex_shader, source))
             };
             let program = match program {
                 Ok(program) => program,
@@ -999,13 +1114,8 @@ impl ShaderRenderer {
                 }
             }
         }
-        for (index, (program, target)) in previous.passes.iter().enumerate() {
+        for (index, (_, target)) in previous.passes.iter().enumerate() {
             unsafe {
-                if extended.passes.get(index).map(|(state, _)| state.program)
-                    != Some(program.program)
-                {
-                    self.gl.delete_program(program.program);
-                }
                 if index >= extended.passes.len() {
                     self.gl.delete_texture(target.texture);
                     self.gl.delete_framebuffer(target.fbo);
@@ -1015,19 +1125,13 @@ impl ShaderRenderer {
         if let Some(target) = previous.region.filter(|_| !regions) {
             target.destroy(&self.gl);
         }
-        for (index, state) in self.snapshot.programs.iter().enumerate() {
-            if let Some(state) = state
-                && programs[index].map(|program| program.program) != Some(state.program)
-            {
-                unsafe { self.gl.delete_program(state.program) };
-            }
-        }
         self.snapshot.programs = programs;
         self.snapshot.render_mode = render_mode;
         self.snapshot.extended = Arc::new(extended);
         self.shader_sources = shaders.clone();
         self.pass_sources = plan.passes.clone();
-        resources.commit();
+        resources.commit(&mut self.program_cache);
+        self.prune_program_cache();
         errors
     }
 }

@@ -91,8 +91,7 @@ impl Thumbnails {
         if self.active.is_none()
             && let Some(key @ (index, javascript)) = next
         {
-            self.worker
-                .select(&entries[index].path, &entries[index].code, javascript);
+            self.worker.select_file(&entries[index].path, javascript);
             self.active = Some(key);
         }
         self.active.is_some()

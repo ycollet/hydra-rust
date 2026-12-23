@@ -79,7 +79,35 @@ impl EvalRequest {
             fresh_javascript: false,
         }
     }
+
+    fn load_source(&mut self, path: Option<&std::path::Path>) -> Result<(), String> {
+        use std::io::Read;
+
+        let Some(path) = path else {
+            return Ok(());
+        };
+        let file = std::fs::File::open(path)
+            .map_err(|error| format!("Cannot open {}: {error}", path.display()))?;
+        if !file
+            .metadata()
+            .map_err(|error| error.to_string())?
+            .is_file()
+        {
+            return Err(format!("{} is not a regular script file", path.display()));
+        }
+        let mut code = String::new();
+        file.take(MAX_SOURCE_BYTES + 1)
+            .read_to_string(&mut code)
+            .map_err(|error| format!("Cannot read {}: {error}", path.display()))?;
+        if code.len() as u64 > MAX_SOURCE_BYTES {
+            return Err(format!("{} exceeds the 4096 KiB limit", path.display()));
+        }
+        self.code = code;
+        Ok(())
+    }
 }
+
+pub const MAX_SOURCE_BYTES: u64 = 4 * 1024 * 1024;
 
 pub enum Completion {
     Evaluated {
@@ -99,7 +127,7 @@ pub enum Completion {
 }
 
 enum Command {
-    Evaluate(EvalRequest),
+    Evaluate(Box<EvalRequest>, Option<std::path::PathBuf>),
     #[cfg(feature = "javascript")]
     Reset(JavascriptConfig),
 }
@@ -191,7 +219,11 @@ impl BackgroundEvaluator {
     }
 
     pub fn submit(&self, request: EvalRequest) -> u64 {
-        self.send(Command::Evaluate(request))
+        self.send(Command::Evaluate(Box::new(request), None))
+    }
+
+    pub fn submit_file(&self, request: EvalRequest, path: std::path::PathBuf) -> u64 {
+        self.send(Command::Evaluate(Box::new(request), Some(path)))
     }
 
     #[cfg(feature = "javascript")]
@@ -305,12 +337,15 @@ fn run(shared: &Shared) {
             drop(state);
             let cancellation = Cancellation::new(shared.generation.clone(), id);
             let completion = match command {
-                Command::Evaluate(request) => {
+                Command::Evaluate(request, source_file) => {
+                    let mut request = *request;
                     #[cfg(feature = "javascript")]
                     let javascript = request.javascript.is_some();
                     #[cfg(not(feature = "javascript"))]
                     let javascript = false;
-                    let result = {
+                    let result = if let Err(error) = request.load_source(source_file.as_deref()) {
+                        Err(error)
+                    } else {
                         #[cfg(feature = "javascript")]
                         if let Some(config) = request.javascript {
                             (|| {

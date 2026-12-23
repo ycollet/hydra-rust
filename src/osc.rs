@@ -33,16 +33,50 @@ pub const DEFAULT_OSC_PORT: u16 = 57101;
 
 #[cfg(feature = "osc")]
 mod imp {
-    use std::collections::HashMap;
+    use std::collections::{HashMap, HashSet, VecDeque};
     use std::net::UdpSocket;
     use std::sync::atomic::{AtomicBool, Ordering};
     use std::sync::{Arc, Mutex};
     use std::thread;
-    use std::time::Duration;
+    use std::time::{Duration, Instant};
 
     use rosc::{OscBundle, OscMessage, OscPacket, OscType};
 
     use super::NUM_OSC_SLOTS;
+
+    const MAX_ADDRESSES: usize = 256;
+    const MONITOR_INTERVAL: Duration = Duration::from_millis(100);
+
+    #[derive(Default)]
+    struct AddressValues {
+        values: HashMap<String, Vec<f32>>,
+        order: VecDeque<String>,
+        protected: HashSet<String>,
+    }
+
+    impl AddressValues {
+        fn insert(&mut self, address: String, args: Vec<f32>) {
+            if let Some(index) = self.order.iter().position(|known| *known == address) {
+                self.order.remove(index);
+            } else if self.values.len() == MAX_ADDRESSES {
+                let Some(index) = self
+                    .order
+                    .iter()
+                    .position(|known| !self.protected.contains(known))
+                else {
+                    return;
+                };
+                let oldest = self.order.remove(index).unwrap();
+                self.values.remove(&oldest);
+            }
+            self.order.push_back(address.clone());
+            self.values.insert(address, args);
+        }
+
+        fn get(&self, address: &str) -> Option<&Vec<f32>> {
+            self.values.get(address)
+        }
+    }
 
     fn osc_type_to_f32(v: &OscType) -> Option<f32> {
         match v {
@@ -60,14 +94,14 @@ mod imp {
         }
     }
 
-    fn apply_message(values: &mut HashMap<String, Vec<f32>>, msg: OscMessage) {
+    fn apply_message(values: &mut AddressValues, msg: OscMessage) {
         let args: Vec<f32> = msg.args.iter().filter_map(osc_type_to_f32).collect();
         values.insert(msg.addr, args);
     }
 
     /// Recurses into (possibly nested) bundles - see the module doc
     /// comment on why timetags aren't honored.
-    fn apply_packet(values: &mut HashMap<String, Vec<f32>>, packet: OscPacket) {
+    fn apply_packet(values: &mut AddressValues, packet: OscPacket) {
         match packet {
             OscPacket::Message(msg) => apply_message(values, msg),
             OscPacket::Bundle(OscBundle { content, .. }) => {
@@ -80,13 +114,13 @@ mod imp {
 
     struct SharedState {
         /// Latest received argument list per OSC address.
-        values: HashMap<String, Vec<f32>>,
+        values: AddressValues,
     }
 
     impl SharedState {
         fn new() -> Self {
             Self {
-                values: HashMap::new(),
+                values: AddressValues::default(),
             }
         }
     }
@@ -110,6 +144,8 @@ mod imp {
         thread: Option<thread::JoinHandle<()>>,
         port: Option<u16>,
         slots: [Option<SlotBinding>; NUM_OSC_SLOTS],
+        monitor: Arc<Vec<(String, Vec<f32>)>>,
+        last_snapshot: Option<Instant>,
     }
 
     impl Default for OscManager {
@@ -126,6 +162,8 @@ mod imp {
                 thread: None,
                 port: None,
                 slots: [const { None }; NUM_OSC_SLOTS],
+                monitor: Arc::default(),
+                last_snapshot: None,
             }
         }
 
@@ -206,6 +244,12 @@ mod imp {
         pub fn bind_slot(&mut self, slot: usize, address: String, arg_index: usize) {
             if slot < NUM_OSC_SLOTS {
                 self.slots[slot] = Some(SlotBinding { address, arg_index });
+                self.state.lock().unwrap().values.protected = self
+                    .slots
+                    .iter()
+                    .flatten()
+                    .map(|binding| binding.address.clone())
+                    .collect();
             }
         }
 
@@ -229,11 +273,25 @@ mod imp {
             let state = self.state.lock().unwrap();
             let mut entries: Vec<_> = state
                 .values
+                .values
                 .iter()
                 .map(|(k, v)| (k.clone(), v.clone()))
                 .collect();
+            drop(state);
             entries.sort_by(|a, b| a.0.cmp(&b.0));
             entries
+        }
+
+        pub fn monitor_snapshot(&mut self) -> Arc<Vec<(String, Vec<f32>)>> {
+            let now = Instant::now();
+            if self
+                .last_snapshot
+                .is_none_or(|last| now.duration_since(last) >= MONITOR_INTERVAL)
+            {
+                self.monitor = Arc::new(self.snapshot());
+                self.last_snapshot = Some(now);
+            }
+            self.monitor.clone()
         }
     }
 
@@ -248,8 +306,75 @@ mod imp {
         use super::*;
 
         #[test]
+        fn address_eviction_protects_active_bindings_and_releases_old_bindings() {
+            let mut manager = OscManager::new();
+            manager.bind_slot(0, "/active".into(), 0);
+            let mut state = manager.state.lock().unwrap();
+            apply_message(
+                &mut state.values,
+                OscMessage {
+                    addr: "/active".into(),
+                    args: vec![OscType::Float(0.75)],
+                },
+            );
+            for index in 0..MAX_ADDRESSES {
+                apply_message(
+                    &mut state.values,
+                    OscMessage {
+                        addr: format!("/{index}"),
+                        args: vec![OscType::Int(index as i32)],
+                    },
+                );
+            }
+            assert_eq!(state.values.values.len(), MAX_ADDRESSES);
+            assert!(state.values.get("/0").is_none());
+            drop(state);
+            assert_eq!(manager.poll().values[0], 0.75);
+            manager.bind_slot(0, "/new".into(), 0);
+            let mut state = manager.state.lock().unwrap();
+            apply_message(
+                &mut state.values,
+                OscMessage {
+                    addr: "/extra".into(),
+                    args: vec![OscType::Float(1.0)],
+                },
+            );
+            assert!(state.values.get("/active").is_none());
+            assert_eq!(state.values.values.len(), MAX_ADDRESSES);
+        }
+
+        #[test]
+        fn monitor_reuses_snapshots_until_the_refresh_interval() {
+            let mut manager = OscManager::new();
+            manager
+                .state
+                .lock()
+                .unwrap()
+                .values
+                .insert("/b".into(), vec![0.5]);
+            let first = manager.monitor_snapshot();
+            manager
+                .state
+                .lock()
+                .unwrap()
+                .values
+                .insert("/a".into(), vec![0.75]);
+            assert!(Arc::ptr_eq(&first, &manager.monitor_snapshot()));
+            manager.last_snapshot = Some(Instant::now() - MONITOR_INTERVAL);
+            let refreshed = manager.monitor_snapshot();
+            assert!(!Arc::ptr_eq(&first, &refreshed));
+            assert_eq!(
+                refreshed
+                    .iter()
+                    .map(|(address, _)| address.as_str())
+                    .collect::<Vec<_>>(),
+                ["/a", "/b"]
+            );
+        }
+
+        #[test]
         fn a_plain_message_is_stored_by_address() {
-            let mut values = HashMap::new();
+            let mut values = AddressValues::default();
             apply_message(
                 &mut values,
                 OscMessage {
@@ -262,7 +387,7 @@ mod imp {
 
         #[test]
         fn multiple_args_are_kept_in_order() {
-            let mut values = HashMap::new();
+            let mut values = AddressValues::default();
             apply_message(
                 &mut values,
                 OscMessage {
@@ -275,7 +400,7 @@ mod imp {
 
         #[test]
         fn a_later_message_overwrites_an_earlier_one_at_the_same_address() {
-            let mut values = HashMap::new();
+            let mut values = AddressValues::default();
             apply_message(
                 &mut values,
                 OscMessage {
@@ -295,7 +420,7 @@ mod imp {
 
         #[test]
         fn non_numeric_args_are_dropped_not_a_panic() {
-            let mut values = HashMap::new();
+            let mut values = AddressValues::default();
             apply_message(
                 &mut values,
                 OscMessage {
@@ -312,7 +437,7 @@ mod imp {
 
         #[test]
         fn a_bundle_applies_every_contained_message() {
-            let mut values = HashMap::new();
+            let mut values = AddressValues::default();
             let bundle = OscPacket::Bundle(OscBundle {
                 timetag: rosc::OscTime {
                     seconds: 0,
