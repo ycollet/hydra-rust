@@ -141,6 +141,40 @@ pub(crate) fn skip_ws(chars: &[char], mask: &[bool], position: &mut usize) {
     }
 }
 
+pub(crate) fn matching_close(
+    chars: &[char],
+    mask: &[bool],
+    open_idx: usize,
+    open: char,
+    close: char,
+) -> Option<usize> {
+    matching_close_in(chars, mask, open_idx, open, close, chars.len())
+}
+
+pub(crate) fn matching_close_in(
+    chars: &[char],
+    mask: &[bool],
+    open_idx: usize,
+    open: char,
+    close: char,
+    end: usize,
+) -> Option<usize> {
+    let mut depth = 0i32;
+    for i in open_idx..end {
+        if !mask[i] {
+            if chars[i] == open {
+                depth += 1;
+            } else if chars[i] == close {
+                depth -= 1;
+                if depth == 0 {
+                    return Some(i);
+                }
+            }
+        }
+    }
+    None
+}
+
 #[cfg(test)]
 mod tests {
     use super::{Region, classify, mask_strings_and_comments};

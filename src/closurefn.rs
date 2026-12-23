@@ -36,9 +36,9 @@
 //! done to the body's own content yet.
 
 use crate::arrow::preceded_by_bare_assignment_eq;
-use crate::jsfunctions::{matching_close, parse_params};
+use crate::jsfunctions::parse_params;
 use crate::srcscan::{
-    ident_end, is_ident_char, is_ident_start, mask_strings_and_comments, skip_ws,
+    ident_end, is_ident_char, is_ident_start, mask_strings_and_comments, matching_close, skip_ws,
 };
 
 pub fn rewrite_argument_position_closures(src: &str) -> String {

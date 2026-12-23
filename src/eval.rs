@@ -1478,8 +1478,8 @@ fn register_midi(engine: &mut Engine, state: Arc<Mutex<PatchState>>) {
 
 #[cfg(feature = "midi")]
 fn validate_midi_value_callbacks(code: &str) -> Result<(), String> {
-    use crate::jsfunctions::matching_close;
     use crate::srcscan::mask_strings_and_comments;
+    use crate::srcscan::matching_close;
     let chars: Vec<char> = code.chars().collect();
     let mask = mask_strings_and_comments(&chars);
     for i in 0..chars.len() {

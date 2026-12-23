@@ -2,21 +2,15 @@ use std::collections::VecDeque;
 
 use glow::HasContext;
 
-use super::{RenderSnapshot, region_readback::SavedState};
+use super::RenderSnapshot;
+use super::readback::{FenceHandle, PixelPackState, check_error, fence_ready};
 
 const CAPACITY: usize = 3;
 const MAX_BYTES: usize = 16 * 1024 * 1024;
 
 struct Pending {
     buffer: glow::Buffer,
-    // Snapshots cross threads, but only the graphics thread uses these handles.
-    fence: usize,
-}
-
-impl Pending {
-    fn fence(&self) -> glow::Fence {
-        glow::NativeFence(std::ptr::with_exposed_provenance_mut(self.fence))
-    }
+    fence: FenceHandle,
 }
 
 #[derive(Default)]
@@ -29,7 +23,7 @@ impl ReadbackQueue {
     pub(super) fn destroy(&mut self, gl: &glow::Context) {
         unsafe {
             for pending in self.pending.drain(..) {
-                gl.delete_sync(pending.fence());
+                gl.delete_sync(pending.fence.get());
             }
             for buffer in self.buffers.drain(..) {
                 gl.delete_buffer(buffer);
@@ -55,13 +49,11 @@ impl ReadbackQueue {
     fn poll(&mut self, gl: &glow::Context, bytes: usize) -> Result<Option<Vec<u8>>, String> {
         let mut latest = None;
         while let Some(pending) = self.pending.front() {
-            match unsafe { gl.client_wait_sync(pending.fence(), 0, 0) } {
-                glow::TIMEOUT_EXPIRED => break,
-                glow::ALREADY_SIGNALED | glow::CONDITION_SATISFIED => {}
-                _ => return Err("Asynchronous capture fence failed".into()),
+            if !fence_ready(gl, pending.fence.get(), "Asynchronous capture fence failed")? {
+                break;
             }
             let pending = self.pending.pop_front().unwrap();
-            unsafe { gl.delete_sync(pending.fence()) };
+            unsafe { gl.delete_sync(pending.fence.get()) };
             latest = Some(pending.buffer);
         }
         let Some(buffer) = latest else {
@@ -97,7 +89,7 @@ pub fn read_capture_async(
         .and_then(|pixels| pixels.checked_mul(3))
         .filter(|bytes| *bytes <= MAX_BYTES)
         .ok_or("Asynchronous capture exceeds the 16 MiB frame limit")?;
-    let _state = SavedState::new(gl);
+    let _state = PixelPackState::new(gl);
     let mut queue = snapshot.capture_queue.lock().unwrap();
     let result = (|| {
         let latest = queue.poll(gl, bytes)?.map(|pixels| (width, height, pixels));
@@ -142,7 +134,7 @@ pub fn read_capture_async(
                     let fence = gl.fence_sync(glow::SYNC_GPU_COMMANDS_COMPLETE, 0)?;
                     queue.pending.push_back(Pending {
                         buffer,
-                        fence: fence.0.expose_provenance(),
+                        fence: FenceHandle::new(fence),
                     });
                     gl.flush();
                 }
@@ -158,10 +150,5 @@ pub fn read_capture_async(
 }
 
 fn check(gl: &glow::Context) -> Result<(), String> {
-    let error = unsafe { gl.get_error() };
-    if error == glow::NO_ERROR {
-        Ok(())
-    } else {
-        Err(format!("Capture readback failed: OpenGL error {error:#x}"))
-    }
+    check_error(gl, "Capture readback failed")
 }

@@ -197,24 +197,7 @@ fn split_top_level(chars: &[char], mask: &[bool], start: usize, end: usize) -> V
 }
 
 fn matching_paren(chars: &[char], mask: &[bool], open: usize) -> Option<usize> {
-    let mut depth = 0i32;
-    let mut i = open;
-    while i < chars.len() {
-        if !mask[i] {
-            match chars[i] {
-                '(' => depth += 1,
-                ')' => {
-                    depth -= 1;
-                    if depth == 0 {
-                        return Some(i);
-                    }
-                }
-                _ => {}
-            }
-        }
-        i += 1;
-    }
-    None
+    crate::srcscan::matching_close(chars, mask, open, '(', ')')
 }
 
 fn preceded_by_ident(chars: &[char], i: usize) -> bool {

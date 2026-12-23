@@ -113,24 +113,7 @@ fn last_top_level_comma(chars: &[char], mask: &[bool], start: usize, end: usize)
 }
 
 fn matching_close(chars: &[char], mask: &[bool], open_idx: usize, limit: usize) -> Option<usize> {
-    let mut depth = 0i32;
-    let mut i = open_idx;
-    while i < limit {
-        if !mask[i] {
-            match chars[i] {
-                '(' => depth += 1,
-                ')' => {
-                    depth -= 1;
-                    if depth == 0 {
-                        return Some(i);
-                    }
-                }
-                _ => {}
-            }
-        }
-        i += 1;
-    }
-    None
+    crate::srcscan::matching_close_in(chars, mask, open_idx, '(', ')', limit)
 }
 
 #[cfg(test)]

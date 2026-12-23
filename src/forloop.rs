@@ -19,7 +19,9 @@
 //! inserted, same as it would outside a loop.
 
 use crate::asi;
-use crate::srcscan::{is_ident_char, mask_strings_and_comments, skip_ws};
+use crate::srcscan::{
+    is_ident_char, mask_strings_and_comments, matching_close_in as matching_close, skip_ws,
+};
 
 pub fn rewrite_for_loops(src: &str) -> String {
     let chars: Vec<char> = src.chars().collect();
@@ -203,32 +205,6 @@ fn find_body(chars: &[char], mask: &[bool], start: usize, end: usize) -> Option<
     let inner = transform(chars, mask, j, k);
     let after = if found_semi { k + 1 } else { k };
     Some((format!("{inner};"), after))
-}
-
-fn matching_close(
-    chars: &[char],
-    mask: &[bool],
-    open_idx: usize,
-    open: char,
-    close: char,
-    limit: usize,
-) -> Option<usize> {
-    let mut depth = 0i32;
-    let mut i = open_idx;
-    while i < limit {
-        if !mask[i] {
-            if chars[i] == open {
-                depth += 1;
-            } else if chars[i] == close {
-                depth -= 1;
-                if depth == 0 {
-                    return Some(i);
-                }
-            }
-        }
-        i += 1;
-    }
-    None
 }
 
 /// True if the (whole, word-bounded) keyword `word` starts at `pos`.

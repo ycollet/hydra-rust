@@ -69,9 +69,9 @@
 //! the author or inserted by `asi`).
 
 use crate::asi;
-use crate::jsfunctions::{matching_close, parse_params};
+use crate::jsfunctions::parse_params;
 use crate::srcscan::{
-    ident_end, is_ident_char, is_ident_start, mask_strings_and_comments, skip_ws,
+    ident_end, is_ident_char, is_ident_start, mask_strings_and_comments, matching_close, skip_ws,
 };
 
 pub fn rewrite_named_arrows(src: &str) -> String {

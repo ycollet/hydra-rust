@@ -7,6 +7,14 @@ pub struct SourceFrame {
     pub height: u32,
 }
 
+/// Use this when crossing between top-down images and bottom-up textures.
+pub(crate) fn flip_rows(pixels: &mut [u8], row_bytes: usize, height: usize) {
+    for row in 0..height / 2 {
+        let (top, bottom) = pixels.split_at_mut((height - 1 - row) * row_bytes);
+        top[row * row_bytes..(row + 1) * row_bytes].swap_with_slice(&mut bottom[..row_bytes]);
+    }
+}
+
 #[cfg(feature = "webcam")]
 mod imp {
     use std::sync::Once;
@@ -341,16 +349,7 @@ mod imp {
     /// Reverses row order in-place for a tightly-packed `width x height` image
     /// buffer with `channels` bytes per pixel (no padding/stride).
     fn flip_rows_vertically(pixels: &mut [u8], width: u32, height: u32, channels: u32) {
-        let row_bytes = (width * channels) as usize;
-        let (mut top, mut bottom) = (0usize, height.saturating_sub(1) as usize);
-        while top < bottom {
-            let (top_start, bottom_start) = (top * row_bytes, bottom * row_bytes);
-            let (head, tail) = pixels.split_at_mut(bottom_start);
-            head[top_start..top_start + row_bytes]
-                .swap_with_slice(&mut tail[..row_bytes]);
-            top += 1;
-            bottom -= 1;
-        }
+        super::flip_rows(pixels, (width * channels) as usize, height as usize);
     }
 
     fn try_open(
@@ -455,3 +454,26 @@ mod imp {
 
 #[cfg(feature = "webcam")]
 pub use imp::*;
+
+#[cfg(test)]
+mod row_tests {
+    use super::flip_rows;
+
+    #[test]
+    fn row_reversal_preserves_rgb_rgba_and_odd_middle_rows() {
+        for (row_bytes, height, mut pixels, expected) in [
+            (
+                6,
+                3,
+                (1..=18).collect::<Vec<u8>>(),
+                (13..=18).chain(7..=12).chain(1..=6).collect(),
+            ),
+            (8, 2, (1..=16).collect(), (9..=16).chain(1..=8).collect()),
+            (3, 1, vec![1, 2, 3], vec![1, 2, 3]),
+            (0, 0, vec![], vec![]),
+        ] {
+            flip_rows(&mut pixels, row_bytes, height);
+            assert_eq!(pixels, expected);
+        }
+    }
+}

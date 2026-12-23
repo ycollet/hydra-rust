@@ -241,22 +241,7 @@ fn matching_close(chars: &[char], mask: &[bool], open_idx: usize, end: usize) ->
         '[' => ']',
         _ => return None,
     };
-    let mut depth = 0i32;
-    let mut i = open_idx;
-    while i < end {
-        if !mask[i] {
-            if chars[i] == open {
-                depth += 1;
-            } else if chars[i] == close {
-                depth -= 1;
-                if depth == 0 {
-                    return Some(i);
-                }
-            }
-        }
-        i += 1;
-    }
-    None
+    crate::srcscan::matching_close_in(chars, mask, open_idx, open, close, end)
 }
 
 fn preceded_by_ident_char(chars: &[char], i: usize) -> bool {

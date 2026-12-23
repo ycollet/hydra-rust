@@ -12,6 +12,7 @@ use crate::shader;
 use crate::source::{NUM_SOURCES, SourceFrame};
 use crate::text::TextData;
 
+mod readback;
 mod region_readback;
 pub use region_readback::{read_regions, read_regions_async};
 mod capture_readback;

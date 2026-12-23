@@ -5,6 +5,7 @@ use std::time::{Duration, Instant};
 use glow::HasContext;
 
 use super::RenderSnapshot;
+use super::readback::{FenceHandle, PixelPackState, check_error, fence_ready};
 use crate::extended::{MAX_REGIONS, Region};
 
 const BYTES: usize = 8 * 8 * 4 * MAX_REGIONS;
@@ -12,16 +13,9 @@ const CAPACITY: usize = 3;
 
 struct Pending {
     buffer: glow::Buffer,
-    // Opaque addresses keep snapshots transferable; only the render thread uses these context handles.
-    fence: usize,
+    fence: FenceHandle,
     channels: [usize; MAX_REGIONS],
     count: usize,
-}
-
-impl Pending {
-    fn fence(&self) -> glow::Fence {
-        glow::NativeFence(std::ptr::with_exposed_provenance_mut(self.fence))
-    }
 }
 
 #[derive(Default)]
@@ -35,7 +29,7 @@ impl ReadbackQueue {
     pub(super) fn destroy(&mut self, gl: &glow::Context) {
         unsafe {
             for pending in self.pending.drain(..) {
-                gl.delete_sync(pending.fence());
+                gl.delete_sync(pending.fence.get());
             }
             for buffer in self.buffers.drain(..) {
                 gl.delete_buffer(buffer);
@@ -67,11 +61,12 @@ impl ReadbackQueue {
     fn poll(&mut self, gl: &glow::Context) -> Result<Option<[f32; MAX_REGIONS]>, String> {
         let mut latest = None;
         while let Some(pending) = self.pending.front() {
-            let status = unsafe { gl.client_wait_sync(pending.fence(), 0, 0) };
-            match status {
-                glow::TIMEOUT_EXPIRED => break,
-                glow::ALREADY_SIGNALED | glow::CONDITION_SATISFIED => {}
-                _ => return Err("Asynchronous region readback fence failed".into()),
+            if !fence_ready(
+                gl,
+                pending.fence.get(),
+                "Asynchronous region readback fence failed",
+            )? {
+                break;
             }
             let pending = self.pending.pop_front().unwrap();
             let mut pixels = [0; BYTES];
@@ -82,7 +77,7 @@ impl ReadbackQueue {
                     0,
                     &mut pixels[..pending.count * 8 * 8 * 4],
                 );
-                gl.delete_sync(pending.fence());
+                gl.delete_sync(pending.fence.get());
             }
             check(gl)?;
             latest = Some(reduce(&pixels, &pending.channels[..pending.count]));
@@ -91,89 +86,8 @@ impl ReadbackQueue {
     }
 }
 
-pub(super) struct SavedState<'a> {
-    gl: &'a glow::Context,
-    read: i32,
-    draw: i32,
-    pack: i32,
-    layout: [i32; 4],
-    scissor: bool,
-}
-
-impl<'a> SavedState<'a> {
-    pub(super) fn new(gl: &'a glow::Context) -> Self {
-        unsafe {
-            let state = Self {
-                gl,
-                read: gl.get_parameter_i32(glow::READ_FRAMEBUFFER_BINDING),
-                draw: gl.get_parameter_i32(glow::DRAW_FRAMEBUFFER_BINDING),
-                pack: gl.get_parameter_i32(glow::PIXEL_PACK_BUFFER_BINDING),
-                layout: [
-                    glow::PACK_ALIGNMENT,
-                    glow::PACK_ROW_LENGTH,
-                    glow::PACK_SKIP_ROWS,
-                    glow::PACK_SKIP_PIXELS,
-                ]
-                .map(|field| gl.get_parameter_i32(field)),
-                scissor: gl.is_enabled(glow::SCISSOR_TEST),
-            };
-            gl.disable(glow::SCISSOR_TEST);
-            for (field, value) in [
-                glow::PACK_ALIGNMENT,
-                glow::PACK_ROW_LENGTH,
-                glow::PACK_SKIP_ROWS,
-                glow::PACK_SKIP_PIXELS,
-            ]
-            .into_iter()
-            .zip([1, 0, 0, 0])
-            {
-                gl.pixel_store_i32(field, value);
-            }
-            state
-        }
-    }
-}
-
-impl Drop for SavedState<'_> {
-    fn drop(&mut self) {
-        unsafe {
-            self.gl.bind_framebuffer(
-                glow::READ_FRAMEBUFFER,
-                std::num::NonZeroU32::new(self.read as u32).map(glow::NativeFramebuffer),
-            );
-            self.gl.bind_framebuffer(
-                glow::DRAW_FRAMEBUFFER,
-                std::num::NonZeroU32::new(self.draw as u32).map(glow::NativeFramebuffer),
-            );
-            self.gl.bind_buffer(
-                glow::PIXEL_PACK_BUFFER,
-                std::num::NonZeroU32::new(self.pack as u32).map(glow::NativeBuffer),
-            );
-            for (field, value) in [
-                glow::PACK_ALIGNMENT,
-                glow::PACK_ROW_LENGTH,
-                glow::PACK_SKIP_ROWS,
-                glow::PACK_SKIP_PIXELS,
-            ]
-            .into_iter()
-            .zip(self.layout)
-            {
-                self.gl.pixel_store_i32(field, value);
-            }
-            if self.scissor {
-                self.gl.enable(glow::SCISSOR_TEST);
-            }
-        }
-    }
-}
-
 fn check(gl: &glow::Context) -> Result<(), String> {
-    let error = unsafe { gl.get_error() };
-    if error == glow::NO_ERROR {
-        Ok(())
-    } else {
-        Err(format!("Region readback failed: OpenGL error {error:#x}"))
-    }
+    check_error(gl, "Region readback failed")
 }
 
 fn validate(resolution: [u32; 2], regions: &[Region]) -> Result<(), String> {
@@ -265,7 +179,7 @@ pub fn read_regions(
         return Ok([0.0; MAX_REGIONS]);
     }
     validate(resolution, regions)?;
-    let _state = SavedState::new(gl);
+    let _state = PixelPackState::new(gl);
     blit(gl, snapshot, ping, resolution, regions)?;
     let mut pixels = [0; BYTES];
     unsafe {
@@ -295,7 +209,7 @@ pub fn read_regions_async(
     submit: bool,
 ) -> Result<Option<[f32; MAX_REGIONS]>, String> {
     validate(resolution, regions)?;
-    let _state = SavedState::new(gl);
+    let _state = PixelPackState::new(gl);
     let mut queue = snapshot.extended.readback_queue.lock().unwrap();
     let latest = match queue.poll(gl) {
         Ok(values) => values,
@@ -343,7 +257,7 @@ pub fn read_regions_async(
         let fence = gl.fence_sync(glow::SYNC_GPU_COMMANDS_COMPLETE, 0)?;
         queue.pending.push_back(Pending {
             buffer,
-            fence: fence.0.expose_provenance(),
+            fence: FenceHandle::new(fence),
             channels: std::array::from_fn(|index| {
                 regions.get(index).map_or(0, |region| region.channel)
             }),

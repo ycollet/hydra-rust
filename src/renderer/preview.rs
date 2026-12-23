@@ -1,3 +1,4 @@
+use super::readback::{PACK_LAYOUT, check_error, fence_ready};
 use super::*;
 
 struct GraphicsState<'a> {
@@ -54,13 +55,7 @@ impl<'a> GraphicsState<'a> {
                     glow::FRAMEBUFFER_SRGB,
                 ]
                 .map(|flag| (flag, gl.is_enabled(flag))),
-                pack: [
-                    glow::PACK_ALIGNMENT,
-                    glow::PACK_ROW_LENGTH,
-                    glow::PACK_SKIP_ROWS,
-                    glow::PACK_SKIP_PIXELS,
-                ]
-                .map(|flag| gl.get_parameter_i32(flag)),
+                pack: PACK_LAYOUT.map(|flag| gl.get_parameter_i32(flag)),
                 unpack: [
                     glow::UNPACK_ALIGNMENT,
                     glow::UNPACK_ROW_LENGTH,
@@ -126,15 +121,7 @@ impl Drop for GraphicsState<'_> {
                     gl.disable(flag);
                 }
             }
-            for (flag, value) in [
-                glow::PACK_ALIGNMENT,
-                glow::PACK_ROW_LENGTH,
-                glow::PACK_SKIP_ROWS,
-                glow::PACK_SKIP_PIXELS,
-            ]
-            .into_iter()
-            .zip(self.pack)
-            {
+            for (flag, value) in PACK_LAYOUT.into_iter().zip(self.pack) {
                 gl.pixel_store_i32(flag, value);
             }
             for (flag, value) in [
@@ -324,15 +311,7 @@ impl PreviewRenderer {
                 *remaining -= 1;
                 if *remaining == 0 {
                     gl.bind_framebuffer(glow::READ_FRAMEBUFFER, Some(target.fbo));
-                    for (field, value) in [
-                        glow::PACK_ALIGNMENT,
-                        glow::PACK_ROW_LENGTH,
-                        glow::PACK_SKIP_ROWS,
-                        glow::PACK_SKIP_PIXELS,
-                    ]
-                    .into_iter()
-                    .zip([1, 0, 0, 0])
-                    {
+                    for (field, value) in PACK_LAYOUT.into_iter().zip([1, 0, 0, 0]) {
                         gl.pixel_store_i32(field, value);
                     }
                     gl.bind_buffer(glow::PIXEL_PACK_BUFFER, self.buffer);
@@ -353,10 +332,8 @@ impl PreviewRenderer {
             return Ok(None);
         }
         let fence = self.fence.ok_or("Preview readback has no fence")?;
-        match unsafe { gl.client_wait_sync(fence, 0, 0) } {
-            glow::TIMEOUT_EXPIRED => return Ok(None),
-            glow::ALREADY_SIGNALED | glow::CONDITION_SATISFIED => {}
-            _ => return Err("Preview readback fence failed".into()),
+        if !fence_ready(&gl, fence, "Preview readback fence failed")? {
+            return Ok(None);
         }
         let mut pixels = vec![0; BYTES];
         unsafe {
@@ -365,19 +342,12 @@ impl PreviewRenderer {
         }
         self.check()?;
         self.cancel();
-        for row in 0..SIZE / 2 {
-            let (top, bottom) = pixels.split_at_mut((SIZE - 1 - row) * SIZE * 4);
-            top[row * SIZE * 4..(row + 1) * SIZE * 4].swap_with_slice(&mut bottom[..SIZE * 4]);
-        }
+        crate::source::flip_rows(&mut pixels, SIZE * 4, SIZE);
         Ok(Some(pixels))
     }
 
     fn check(&self) -> Result<(), String> {
-        let error = unsafe { self.renderer.gl.get_error() };
-        if error != glow::NO_ERROR {
-            return Err(format!("Preview rendering failed: OpenGL error {error:#x}"));
-        }
-        Ok(())
+        check_error(&self.renderer.gl, "Preview rendering failed")
     }
 }
 

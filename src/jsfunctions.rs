@@ -37,7 +37,7 @@
 
 use crate::asi;
 use crate::srcscan::{
-    ident_end, is_ident_char, is_ident_start, mask_strings_and_comments, skip_ws,
+    ident_end, is_ident_char, is_ident_start, mask_strings_and_comments, matching_close, skip_ws,
 };
 
 pub fn rewrite_function_decls(src: &str) -> String {
@@ -191,31 +191,6 @@ pub(crate) fn parse_params(
     }
 
     pieces
-}
-
-pub(crate) fn matching_close(
-    chars: &[char],
-    mask: &[bool],
-    open_idx: usize,
-    open: char,
-    close: char,
-) -> Option<usize> {
-    let mut depth = 0i32;
-    let mut i = open_idx;
-    while i < chars.len() {
-        if !mask[i] {
-            if chars[i] == open {
-                depth += 1;
-            } else if chars[i] == close {
-                depth -= 1;
-                if depth == 0 {
-                    return Some(i);
-                }
-            }
-        }
-        i += 1;
-    }
-    None
 }
 
 fn preceded_by_ident_or_dot(chars: &[char], i: usize) -> bool {

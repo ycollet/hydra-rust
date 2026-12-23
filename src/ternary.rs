@@ -131,22 +131,7 @@ fn matching_close(chars: &[char], mask: &[bool], open_idx: usize) -> usize {
         '{' => '}',
         _ => unreachable!(),
     };
-    let mut depth = 0i32;
-    let mut i = open_idx;
-    while i < chars.len() {
-        if !mask[i] {
-            if chars[i] == open {
-                depth += 1;
-            } else if chars[i] == close {
-                depth -= 1;
-                if depth == 0 {
-                    return i;
-                }
-            }
-        }
-        i += 1;
-    }
-    chars.len()
+    crate::srcscan::matching_close(chars, mask, open_idx, open, close).unwrap_or(chars.len())
 }
 
 /// If a Rhai closure parameter list (`|ident,ident,...|`, possibly empty)

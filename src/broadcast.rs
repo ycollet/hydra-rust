@@ -82,10 +82,7 @@ mod imp {
             log::warn!("broadcastStream: captured frame dimensions do not match its pixels");
             return;
         }
-        for y in 0..height as usize / 2 {
-            let (top, bottom) = pixels.split_at_mut((height as usize - 1 - y) * row_bytes);
-            top[y * row_bytes..(y + 1) * row_bytes].swap_with_slice(&mut bottom[..row_bytes]);
-        }
+        crate::source::flip_rows(&mut pixels, row_bytes, height as usize);
         *sink.lock().unwrap() = Some((width, height, pixels));
     }
 
