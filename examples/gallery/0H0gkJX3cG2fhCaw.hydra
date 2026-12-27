@@ -1,0 +1,15 @@
+osc(20,0.1,2)
+.pixelate(20,20)
+.rotate(2,0.2)
+.kaleid(8)
+//.saturate(2)
+//brightness(0.3)
+.out(o0)
+
+//next thing 
+osc(20,0.1,2)
+.rotate(2,0.2)
+.pixelate(20,20) 
+.saturate(2)
+.brightness(0.3)
+.out(o0)

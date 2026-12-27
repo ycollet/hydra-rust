@@ -1,0 +1,28 @@
+
+
+
+setFunction({name:'orb',type:'src',inputs:[],glsl:`
+
+vec2 p=(_st-.5)*3.2;
+
+p.x*=resolution.x/resolution.y;
+
+float r=dot(p,p), z=sqrt(max(0.,1.-r)), t=time*.18;
+
+vec3 q=vec3(p,z)*4.5;
+
+float n=sin(q.x+sin(q.y+t))+cos(q.y+sin(q.z-t))
+
+       +.35*sin(q.x*2.+q.y*2.-t*2.);
+
+float l=smoothstep(.78,.95,abs(sin(n*28.)));
+
+float g=fract(sin(dot(_st,vec2(127.1,311.7)))*43758.5);
+
+vec3 c=mix(vec3(1.,.24,.015),vec3(.72,.82,.57),l*(.7+.3*g));
+
+return vec4(c*(.85+.15*z)*(1.-smoothstep(.99,1.,r)),1.);
+
+`})
+
+orb().out()

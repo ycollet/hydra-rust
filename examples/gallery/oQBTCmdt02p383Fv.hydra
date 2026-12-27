@@ -1,0 +1,76 @@
+
+// VHS RETRO — TRANSICAO ENTRE DOIS VIDEOS
+
+hush()
+speed = 0.3
+
+// CARREGAR OS DOIS VIDEOS
+
+var videos = document.createElement('input')
+videos.type = 'file'
+videos.accept = 'video/*'
+videos.multiple = true
+
+videos.onchange = () => {
+
+  if (videos.files.length !== 2) {
+    alert("Selecione exatamente dois videos")
+    return
+  }
+
+  s0.initVideo(URL.createObjectURL(videos.files[0]))
+  s1.initVideo(URL.createObjectURL(videos.files[1]))
+
+  var inicio = performance.now()
+  var duracao = 12
+
+  // TRANSICAO GRADUAL
+
+  src(s0)
+    .blend(
+      src(s1),
+      ()=>0.5-0.5*Math.cos(
+        Math.PI*(performance.now()-inicio)/1000/duracao
+      )
+    )
+
+    // CORES RETRO
+
+    .color(1.15,0.85,1.3)
+    .saturate(1.5)
+    .contrast(1.15)
+
+    // DISTORCAO ANALOGICA VHS
+
+    .modulate(noise(5,0.15),0.025)
+    .modulate(
+      osc(12,0.03,0).rotate(1.57),
+      0.012
+    )
+
+    // LINHAS DE TELEVISAO ANTIGA
+
+    .mult(
+      osc(300,0,0)
+        .rotate(1.57)
+        .brightness(0.8),
+      0.15
+    )
+
+    // GRANULACAO
+
+    .add(noise(250,2),0.035)
+
+    // RASTROS ANALOGICOS
+
+    .blend(
+      src(o0).scrollY(-0.001),
+      0.18
+    )
+
+    .out(o0)
+
+  render(o0)
+}
+
+videos.click()

@@ -1,0 +1,9 @@
+solid(0,0.7,0.9).add(osc(20,0.3,300)).rotate(20,1).kaleid(8).repeat(1,1).pixelate(64,64).brightness(-0.2).out(o0)
+s0.initImage("https://i.ibb.co/Y4pRcNvF/OPEC.web..")
+noise(20,6).diff(voronoi(200,1,5)).add(solid(1,1,1)).brightness(-0.5).out(o2)
+s1.initCam(o3)
+
+src(s1).add(solid(0,0.7,0.9)).mask(gradient(10,100,1)).modulate(shape([5,7,8],0.3,0.1)).rotate(0,3).kaleid(7).out(o3)
+src(s0).diff(voronoi(40,1,5)).out(o1)
+
+render()

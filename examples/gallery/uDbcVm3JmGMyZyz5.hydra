@@ -1,0 +1,12 @@
+
+voronoi(60, 0.2, 3)
+  .mult(
+    osc(30, 0.1, 1)
+  )
+  .colorama(1)
+  .modulate(
+    noise(4, 0.2),
+    0.2
+  )
+  .out()
+

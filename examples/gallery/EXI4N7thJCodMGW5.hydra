@@ -1,0 +1,15 @@
+a.show()           
+a.setBins(4)      
+src(o0).scale(1.02).hue(0.02)                   // trails on the outside
+  .blend(solid(), 0.1)                          //  fade out the lines to black
+  .layer(
+    osc(300, 0, 1.5).kaleid(64)                 //  reccord groves
+      .layer(osc(30, 0, 1.5).kaleid(3)          // center 
+        .mask(shape(64, 0.2, 0.01)))
+      .mult(shape(64, 0.03, 0.01).invert())     // hole in the center
+      .mask(shape(64, 0.7, 0.01))               // record shape
+      .rotate(() => time * 0.6)                 // spin
+      .modulate(noise(4, 0.8), () => a.fft[2] * 0.15) //melts the image on the sides
+      .scale(() => 1 + a.fft[1] * 0.15, window.innerHeight / window.innerWidth, 1)  // pulses on the bass
+  )
+  .out()

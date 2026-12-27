@@ -1,0 +1,19 @@
+
+
+var picker = document.createElement("input")
+picker.type = "file"
+picker.accept = "image/*"
+picker.onchange = () => {
+  if (!picker.files.length) return
+  s0.initImage(URL.createObjectURL(picker.files[0]))
+  src(s0).out(o0)
+}
+picker.click()
+
+
+src(s0)
+  .saturate(0)
+  .contrast(1.8)
+  .modulate(osc(12, 0.03, 0), 0.12)
+  .modulate(noise(4, 0.15), 0.08)
+  .out(o0)

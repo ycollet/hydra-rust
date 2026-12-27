@@ -1,0 +1,18 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Happy Mandala
+// By Abhinay Khoparzi
+// twitter/github/instagram: @khoparzi
+leon_1 = () => gradient(6,0.3,0.7).diff(noise(100,10).kaleid(100)) 
+leon_2 = () => osc(9,4,4).mask(shape([200,6,3,8,4,7,8,4])).repeat(3,3).scrollY(1,2)
+leon_3 = () => osc(9,2,2).diff(voronoi(5,8,2)).rotate(5,3).kaleid(5)
+leon_4 = () => solid(1,0.1,0.1).mask(shape(5)).diff(shape(3)).diff(shape(7)).rotate(3,5).repeat(1).add(noise(100,10))
+
+leon_1 ().mask(src(o1)) .out(o0)
+leon_2 ().add(src(o2)) .out(o1)
+leon_3 () .out(o2)
+leon_4 ().add(src(o2)) .out(o3)
+
+
+render()
+
+

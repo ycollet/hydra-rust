@@ -1,0 +1,4 @@
+const { datamosh } = await import("https://emptyfla.sh/hydra-datamosh/datamosh.js")
+await s0.initVideo('https://content.jwplatform.com/videos/N4X1NkIR-1hon4Bsu.mp4')
+const newSource = await datamosh(s0)
+src(newSource).out()

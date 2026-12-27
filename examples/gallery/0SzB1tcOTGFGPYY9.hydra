@@ -1,0 +1,20 @@
+s0.initImage("https://i.postimg.cc/15BJYjFN/derk.png")
+s1.initCam()
+
+src(s0)
+  .contrast(1.8)
+  .modulate(
+    noise(3, 0.2)
+      .scale(1.5)
+      .modulate(src(s1), 0.2),
+    0.055
+  )
+  .blend(
+    src(s1)
+      .saturate(0)
+      .contrast(11.5)
+      .brightness(0.03),
+    0.28
+  )
+  .modulateRotate(noise(2, 0.1), 0.035)
+  .out(o0)

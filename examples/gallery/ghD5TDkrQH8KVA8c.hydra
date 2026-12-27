@@ -1,0 +1,20 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Autorretrato(s)
+// por Naybee Cáceres Morán
+// @thenaybee
+
+s0.initCam()
+
+setResolution(1440,1080)
+
+src(s0)
+  .pixelate(80,60)
+  .modulateScale(
+    shape(60,.8)
+  )
+  .saturate(1.1)
+.out()
+
+fps = 60
+
+//hydraSynth.saveFrame = true 

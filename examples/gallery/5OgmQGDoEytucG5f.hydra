@@ -1,0 +1,16 @@
+
+ // LATENT DRIFT: v2 (calm drift + periodic glitch burst)
+noise(4, 0.3)
+  .thresh(0.6, 0.5)
+  .modulate(voronoi(4, 0.3, 0.4), 0.2)
+  .color(1.5, 0.3, 2.5)
+  .blend(
+    src(o0)
+      .scale(() => 1.01 + 0.19 * Math.pow(Math.max(0, Math.sin(time * 0.1)), 8))
+      .rotate(() => 0.005 + 0.095 * Math.pow(Math.max(0, Math.sin(time * 0.1)), 8)),
+    0.9
+  )
+  .modulate(noise(2, 0.1), () => 0.02 + 0.03 * Math.sin(time * 0.2))
+  .contrast(1.2)
+  .out()
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter

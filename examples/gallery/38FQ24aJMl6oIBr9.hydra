@@ -1,0 +1,68 @@
+
+
+
+// J'T'EMMENE AU VENT
+// TOPPING - LED STAGE VERSION
+
+setResolution(1920,1080)
+
+a.hide()
+a.setBins(4)
+a.setSmooth(0.8)
+a.setScale(5)
+
+// Intensite musicale limitee
+var pulse = () => Math.min(a.fft[0] || 0, 1)
+
+// Fond bleu profond
+solid(0.06, 0.18, 0.35)
+  .out(o1)
+
+// Grandes bandes de vent
+osc(5, 0.045, 0)
+  .rotate(0.18)
+  .modulate(noise(2, 0.08), 0.12)
+  .thresh(0.52, 0.015)
+  .color(0.20, 0.58, 0.90)
+  .out(o2)
+
+// Fragments de papier
+shape(4, 0.22, 0.003)
+  .scale(1, 1.8, 0.55)
+  .rotate(0.25)
+  .repeat(3, 2)
+  .scrollX(() => time * 0.055)
+  .scrollY(() => Math.sin(time * 0.25) * 0.08)
+  .color(0.92, 0.86, 0.75)
+  .out(o3)
+
+// Composition principale
+src(o1)
+  .add(src(o2), 0.65)
+  .add(src(o3), 0.32)
+
+  // Traits noirs dessines
+  .mult(
+    osc(13, 0.035, 0)
+      .rotate(0.22)
+      .modulate(noise(2, 0.08), 0.08)
+      .thresh(0.18, 0.008)
+      .brightness(0.18),
+    0.35
+  )
+
+  // Mouvement sur les accents musicaux
+  .scrollX(() => pulse() * 0.025)
+
+  // Centre plus sombre pour les paroles
+  .mult(
+    shape(4, 0.65, 0.25)
+      .scale(1, 1.5, 0.65)
+      .invert()
+      .brightness(0.55)
+  )
+
+  .contrast(1.15)
+  .out(o0)
+
+render(o0)

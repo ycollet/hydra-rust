@@ -1,0 +1,14 @@
+s0.initImage("https://i.postimg.cc/15BJYjFN/derk.png")
+s1.initCam()
+
+src(s0)
+  .scale(1.1)
+  .modulate(src(s1), 0.035)
+  .layer(
+    src(s1)
+      .saturate(0)
+      .contrast(1.5)
+      .luma(0.25, 0.1)
+      .color(1, 0.1, 0.5)
+  )
+  .out(o0)

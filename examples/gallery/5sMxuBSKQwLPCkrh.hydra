@@ -1,0 +1,25 @@
+// carga taller.js, siempre primero
+await loadScript("https://cdn.jsdelivr.net/gh/" +
+  "saralunarm-cpu/HYDRA-STREAM@main/taller.js")
+
+// tu foto de GitHub
+s0.initImage("https://raw.githubusercontent.com/saralunarm-cpu/hydra-fotos-videos/main/macro-universe/colonia-espacial.jpg")
+
+
+
+// edita el color: rojo, verde, azul (de 0 a 1)
+src(s0)
+  .color(4, 12, 8)
+  .saturate(2)
+  .contrast(0.3)
+  .rotate(() => time * 0.1)
+  .diff(shape(7, 0.1, 1.5))
+  .scale(0.5, 0.8, 2)
+  .hue(() => time * 0.2)
+  .out()
+
+// comparte tu pantalla con el nombre usuario33
+compartir("usuario33")
+
+// recibe pantalla de adrian
+recibir(s0, "adrian")

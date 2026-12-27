@@ -1,0 +1,19 @@
+// carga taller.js, siempre primero
+await loadScript("https://cdn.jsdelivr.net/gh/saralunarm-cpu/HYDRA-STREAM@main/taller.js")
+
+// recibe a luna en s1
+recibir(s1, "luna")
+
+// la mueve con un oscilador y le baja un poco el color
+src(s1)
+  .modulate(osc(8, 0.8), 0.8)
+  .color(0.9, 0.9, 0.9)
+  .out()
+
+// comparte el resultado como simona
+compartir("simona")
+
+
+
+
+

@@ -1,0 +1,12 @@
+a.hide();
+a.setScale(6.102);
+a.setSmooth(0.606);
+osc(8.291, 0.014, 0.552)
+	.thresh(0.45, 0.075)
+	.modulate(osc(2.644, 0.15, 0)
+		.rotate(1.26), () => 0.115 + a.fft[0] * 0.0)
+	.modulate(noise(3, 0.131), () => a.fft[2] * 0.087)
+	.kaleid(3.58)
+	.color(0.086, () => 0.316 + a.fft[1] * 0.67, () => 0.575 + a.fft[0] * 0.234)
+	.scale(() => 0.126 + a.fft[0] * 0.231)
+	.out();

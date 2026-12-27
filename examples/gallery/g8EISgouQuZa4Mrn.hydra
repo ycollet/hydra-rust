@@ -1,0 +1,12 @@
+speed = .5
+osc(3,0.15, 0.9)
+.modulateScale(osc(80).rotate(Math.sin(time)),.5)
+.thresh([-0,0.8,0].smooth()).saturate(50)
+.colorama(200,2)
+.modulateRotate(osc(70),.4)
+.thresh()
+.diff(src(o0).scale(-0.8))
+.modulateScale(osc(2).modulateRotate(o0,.74).color(400))
+.diff(src(o0).rotate([-.012,.01,-.002,0]).scrollY(0,[-1/199800,0].fast(0.7)))
+.shift(0.155,5.01,400)
+.out()

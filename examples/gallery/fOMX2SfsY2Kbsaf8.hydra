@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Zach Krall
+// http://zachkrall.online/
+shape(3.5,0.5,0).sub(shape(4,0.5,0).modulateScale(noise(12.5).pixelate(36)))//.repeatX(3)
+  .colorama(0.25,6,12.5,0.16)
+
+
+
+//shape(3.5,0.5,0)//.repeatX(3)
+ // .colorama(0.25,6,12.5,0.16)
+  .blend(shape(3,0.5,0).modulateRepeat(noise(10)).pixelate(48).modulateKaleid(osc(25))).diff(osc(3)).rotate(Math.PI/2)
+  .out()

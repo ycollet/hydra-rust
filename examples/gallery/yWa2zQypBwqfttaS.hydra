@@ -1,0 +1,47 @@
+// Reflection of the Udi · 3D visual music
+// Press Ctrl+Shift+Enter once. Then put the cursor on any line and press Ctrl+Enter.
+// Mouse left and right: steer and tilt. Mouse up and down: camera height.
+
+// The ud, through the microphone. Put // before the last line to play without sound.
+low = mid = high = () => 0
+a.setBins(3); a.setSmooth(0.85)
+low = () => a.fft[0] * react; mid = () => a.fft[1] * react; high = () => a.fft[2] * react
+
+// Space switch (only for this)
+// Hide the code with Ctrl+Shift+H. Space melts the 12 Western steps into the makam, Space again brings them back.
+await loadScript("https://cdn.jsdelivr.net/gh/Saralunarm1/Hydra@main/keys-setup.js")
+
+// Change these while it plays
+react = 0.4        // how much the ud moves the image
+travel = 0.02      // how fast we fly forward
+drift = 0.01       // how fast the colours travel
+meltSpeed = 0.01   // how slowly the steps melt: 0.003 very slow, 0.05 fast
+
+// How it works: no need to change this
+round = () => innerHeight / innerWidth
+mx = () => mouse.x / innerWidth - 0.5
+my = () => mouse.y / innerHeight
+depth = () => 1 + my() * 6
+m = 0; last = 0
+melt = () => (time === last ? m : (last = time, m += ((on.Space ? 1 : 0) - m) * meltSpeed))
+steps = () => 12 * Math.pow(50, melt())        // 12 steps, then 53 commas, then one flow
+frets = () => osc(() => 6.283 * steps(), 0, 0).scrollX(() => -0.25 / steps()).thresh(0.03, 0.01)
+fretsOn = () => Math.max(0, 1 - melt() * 3)
+spectrum = () => osc(6.283, () => drift, 2).saturate(0.7).color(1, 0.85, 0.75)
+bands = () => spectrum().pixelate(steps, 1).mult(frets(), fretsOn)
+strings = () => osc(() => 6.283 * steps(), 0, 0).thresh(0.88, 0.06).mult(spectrum())
+pulses = () => osc(25, () => -travel * 15 - low() * 2, 0).rotate(1.5708).thresh(0.93, 0.03)
+floor = t => t.scrollX(() => mx() * 0.5).modulateScale(gradient().g(), depth, 0.25)
+look = t => t
+  .scale(() => 1 + low() * 0.15)                                       // low tones swell
+  .modulate(noise(2, 0.1), () => mid() * 0.1)                          // middle tones swirl
+  .add(osc(80, 0.05).rotate(0.6).saturate(0), () => high() * 0.25)     // high tones bring a silk sheen
+  .rotate(() => mx() * 0.4)                                            // the camera tilts with the mouse
+  .contrast(1.15)
+  .mult(shape(99, 0.9, 0.5).scale(1, round))
+
+// Four worlds. Ctrl+Enter on one to enter it.
+look(bands().scrollX(0, () => travel).kaleid(99).scale(1, round).modulateScale(shape(99, 0, 1.5).scale(1, round), -0.9, 1)).out()   // tunnel, inside the body of the ud
+look(bands().rotate(1.5708).scrollY(0, () => travel).modulateScale(gradient().g(), depth, 0.3)).out()                                 // horizon, sea and sky at dusk
+look(floor(strings().modulateScrollX(osc(6, 0.8).rotate(1.5708), () => 0.004 + mid() * 0.03).add(pulses(), 0.3))).out()               // strings, vibrating into the distance
+look(floor(bands().add(pulses(), 0.35))).out()                                                                                          // the neck, a road of notes

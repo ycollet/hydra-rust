@@ -1,0 +1,7 @@
+osc(5.327, 0.3, 0.33)
+	.color(2.5, 11, 1)
+	.rotate(-2)
+	.kaleid(8)
+	.pixelate(21)
+	.colorama(1.521)
+	.out();

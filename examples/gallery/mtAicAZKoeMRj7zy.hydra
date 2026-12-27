@@ -1,0 +1,33 @@
+// palette sampled from your image
+const P = [
+  [0.98, 0.95, 0.88], // cream (background)
+  [0.35, 0.59, 0.77], // blue
+  [0.56, 0.64, 0.36], // olive
+  [0.95, 0.80, 0.43], // mustard
+  [0.71, 0.29, 0.18], // brick red
+  [0.96, 0.86, 0.87], // pink
+]
+
+// fills a pattern with flat bands of the palette, darkest areas first, brightest last
+const paint = (pat, steps = [0.2, 0.35, 0.5, 0.65, 0.8]) =>
+  steps.reduce(
+    (out, t, i) => out.layer(solid(...P[i + 1]).mask(pat().thresh(t, 0.01))),
+    solid(...P[0])
+  )
+
+// right pane
+const pattern = () =>
+  shape([3, 5, 7, 10])
+    .modulate(osc(10, 0.2, 1))
+    .rotate(1, 0.4)
+    .add(osc(30, 0.02, 1).kaleid(5).rotate(1, 1).pixelate(10, 10).rotate(0, 0.3))
+    .kaleid(10)
+    .modulate(osc(10, 0.1, 10))
+    .add(noise(3, 1))
+    .mult(solid(0.6, 0.6, 0.6))     // tone it down so less of it hits pink
+    .add(noise(1000, 0.1), 0.35)   // fine grain, so band edges come out speckled
+
+paint(pattern, [0.15, 0.3, 0.45, 0.6, 0.85]).out()
+
+// left pane, using only blue, olive and mustard
+// paint(() => osc(100, 0.01, 1).pixelate(10, 20).rotate(0.2, 0.3).kaleid(3), [0.3, 0.5, 0.7]).out()

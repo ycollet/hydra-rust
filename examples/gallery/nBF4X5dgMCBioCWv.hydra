@@ -1,0 +1,22 @@
+//BY CHEMOTROPH - BASED ON EXTRA SHADERS EXAMPLE
+//HYPERREAL DISCO PANELS
+//FUCK UP A VIDEO
+//DO IT AGAIN
+//DO IT AGAIN
+//DO IT AGAIN
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-color.js")
+
+
+osc(100, 0.01, 1.4).diff(src(o2))
+	.rotate(0, 0.1)
+	.mult(osc(10, 0.1).add(src(o1)).modulate(osc(10).rotate(0, -0.1), 1))
+	.color(.83,1.91,0.93).scale(1.1)
+  .out(o0)
+
+src(o0).pixelate(6,6).mult(src(o0))
+  .contrast(.66).brightness(-.3)
+  .dither4().out(o1);
+
+src(o1).hue(1.1).rotate(()=>time/4).dilate().out(o2)
+render(o2)

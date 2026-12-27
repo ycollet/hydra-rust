@@ -1,0 +1,38 @@
+// Video playlist with a whirlpool · Creative Code
+// Three videos take turns on screen
+// The whirlpool reacts to the sound the microphone hears (allow the mic when the browser asks)
+// Ctrl+Shift+H hides the code, then Space turns the whirlpool on and off
+
+// ===== 1. Helpers (do not change) =====
+a.setBins(4)   // 4 bands: a.fft[0] is the bass
+await loadScript("https://cdn.jsdelivr.net/gh/Saralunarm1/Hydra@main/keys-setup.js")
+
+// ===== 2. Your videos =====
+// Up to four videos, one in each source: s0, s1, s2, s3
+s0.initVideo("https://cdn.jsdelivr.net/gh/Saralunarm1/Hydra@main/11954255_640_360_24fps.mp4")
+s1.initVideo("https://cdn.jsdelivr.net/gh/Saralunarm1/Hydra@main/campesino_machetazo_frente.mp4")
+s2.initVideo("https://cdn.jsdelivr.net/gh/Saralunarm1/Hydra@main/11954257_1280_720_24fps.mp4")
+
+// ===== 3. Timing =====
+// Each step of the lists in section 5 lasts 60 / bpm seconds
+// bpm = 4 is 15 seconds per video, bpm = 6 is 10 seconds
+bpm = 4
+
+// ===== 4. Space on/off · this section is only for that =====
+// Space turns the whirlpool on and off with a soft fade
+on.Space = true
+fx = glide('Space')
+
+// ===== 5. The image =====
+// [0, 1, 0] means: off, on, off. Each list says when that video is on screen
+// smooth(0.1) makes a soft crossfade between videos
+src(s0)
+  .blend(src(s1), [0, 1, 0].smooth(0.1))
+  .blend(src(s2), [0, 0, 1].smooth(0.1))
+  // the whirlpool: twist around the center, stronger on each kick
+  .modulateRotate(shape(64, 0, 1.4), () => (2 + a.fft[0] * 2) * fx(), () => time * 0.3 * fx())
+  // pulled into the center, stronger on each kick
+  .modulateScale(shape(64, 0, 1.4), () => (0.4 + a.fft[0] * 0.3) * fx())
+  // spiral trails: 0 no trails, close to 1 long trails
+  .blend(src(o0).modulateRotate(shape(64, 0, 1.4), 0.05).scale(0.99), () => 0.5 * fx())
+  .out()

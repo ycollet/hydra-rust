@@ -1,0 +1,1 @@
+noise(35).add(osc(74,0.1,1.2)).pixelate(50,400).out()

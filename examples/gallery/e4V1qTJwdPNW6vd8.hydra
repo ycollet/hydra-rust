@@ -1,0 +1,36 @@
+s0.initCam()
+a.setBins(4)
+src(s0).out(o1)
+
+var efectos = [
+  () => src(s0).diff(src(s0).scale(1.02)).contrast(8).color(0.2, 1, 1).out(o0),
+  () => src(s0).diff(src(s0).scale(1.02)).contrast(6).color(1, 0.2, 1).blend(src(o0).scale(1.005).hue(0.02), 0.88).out(o0),
+  () => osc(60, 0, 0).rotate(() => time * 0.2).color(0.2, 1, 0.5).mask(src(s0).diff(src(o1)).thresh(0.08, 0.05)).out(o0),
+  () => src(s0).thresh(0.4, 0.05).invert().out(o0),
+  () => src(s0).pixelate(40, 40).posterize(3).saturate(3).out(o0),
+  () => src(s0).repeat(3, 3).modulateScale(osc(3, 0.1), 0.3).out(o0),
+  () => src(s0).modulate(src(s0), 0.3).modulateRotate(osc(2), () => a.fft[0] * 3).out(o0),
+  () => src(s0).colorama(0.4).out(o0),
+  () => src(s0).kaleid(6).rotate(() => time * 0.1).out(o0)
+]
+
+var actual = 0
+function cambiar() {
+  efectos[actual]()
+  actual = (actual + 1) % efectos.length
+}
+cambiar()
+
+window.onkeydown = (e) => { if (e.code === 'Space') cambiar() }
+
+var prom = 0
+var ultimo = 0
+window.palmas && clearInterval(window.palmas)
+window.palmas = setInterval(() => {
+  var vol = a.fft.reduce((s, v) => s + v, 0) / a.fft.length
+  if (vol > prom * 2.5 + 0.1 && Date.now() - ultimo > 1000) {
+    cambiar()
+    ultimo = Date.now()
+  }
+  prom = prom * 0.9 + vol * 0.1
+}, 50)

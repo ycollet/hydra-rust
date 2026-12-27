@@ -1,0 +1,16 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+var mode = 0
+var ring = () => shape(99,0.42,0.045)
+.scale(1,()=>innerHeight/innerWidth,1)
+var fire = () => noise(5,0.25)
+.modulate(osc(8,0.08,1),0.18)
+.color(1,0.35,0.06).contrast(1.6)
+var water = () => osc(18,0.06,0.7)
+.kaleid(8).modulate(noise(3,0.15),0.12)
+.color(0.08,0.65,0.58)
+solid(0,0,0).layer(
+water().blend(fire(),()=>mode).mask(ring())
+).out(o0)
+render(o0)

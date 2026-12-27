@@ -1,0 +1,9 @@
+s0.initImage("https://i.postimg.cc/Qtc4MZhR/ITLDGYH-album-cover.png")
+src(s0)
+	.saturate(0)
+  	.color(1, 0, 0)
+  	.modulate(noise(2), 0.09)
+	.brightness(() =>
+Math.sin(time) * 0.2)
+	.scale(() => time * 0.0002)
+  .out()

@@ -1,0 +1,30 @@
+// carga taller.js, siempre primero
+await loadScript("https://cdn.jsdelivr.net/gh/" +
+  "saralunarm-cpu/HYDRA-STREAM@main/taller.js")
+
+s2.initImage("https://images.unsplash.com/photo-1634833132582-b8232d09619b?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D")
+
+// recibe a usuario1 en s1
+recibir(s1, "gyo1")
+a.setBins(8)
+// la mueve con un oscilador
+src(s1)
+  .modulate(noise(3),()=>a.fft[0])
+  .scrollX(10)
+  .colorama()
+  .luma()
+  .repeatX(2)
+  .repeatY(2)
+  .scale(() => 1 + Math.sin(time * 0.8) * 0.13)
+  .mult(shape(4, 0.75, 0.01))
+.diff(
+    src(s2)
+      .kaleid(2)                       
+      .scale(0.6)                      
+      .rotate(() => time * 0.05)        
+    )
+  .out()
+
+// comparte el resultado como usuario2
+compartir("gyo")
+

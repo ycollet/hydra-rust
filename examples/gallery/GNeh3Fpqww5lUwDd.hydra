@@ -1,0 +1,28 @@
+hush()
+
+var fotos = document.createElement('input')
+fotos.type = 'file'
+fotos.accept = 'image/*'
+fotos.multiple = true
+
+fotos.onchange = () => {
+  if (fotos.files.length >= 3) {
+    s0.initImage(URL.createObjectURL(fotos.files[0]))
+    s1.initImage(URL.createObjectURL(fotos.files[1]))
+    s2.initImage(URL.createObjectURL(fotos.files[2]))
+  } else {
+    console.log("Selecione pelo menos 3 imagens.")
+  }
+}
+
+fotos.click()
+
+src(s0).out(o0)
+
+speed = 0.5
+
+src(s0)
+  .blend(src(s1),()=>0.5+0.5*Math.sin(time))
+  .modulate(noise(2,0.60),0.12)
+  .saturate(10)
+  .out(o0)

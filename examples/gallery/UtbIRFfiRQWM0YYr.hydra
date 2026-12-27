@@ -1,0 +1,51 @@
+// PERPETUAL | EL CICLO ETERNO 001
+// Ejecuta todo junto. Cambia el 160 al final para ajustar el pulso.
+// Formato horizontal. Para vertical usa setResolution(720,1280)
+setResolution(1280,720)
+speed = 1
+setFunction({
+ name: 'cicloPerpetual',
+ type: 'src',
+ inputs: [{name:'tempo', type:'float', default:160}],
+ glsl: `  vec2 p = (_st-.5)*resolution.xy/min(resolution.x,resolution.y);
+  float t = time*.62;
+  float beat = time*tempo/60.;
+  float pulse = pow(.5+.5*cos(6.283185*beat),4.);
+  float a = atan(p.y,p.x+.00001);
+  float r = length(p);
+  float tau = 6.283185;
+  float rim = .341+.006*pulse+.017*sin(a*3.+t)+.008*cos(a*8.-t);
+  float d = r-rim;
+  float z = log(max(.08,r)/.34);
+  float tilt = a+.18*sin(4.*a+t*.8)+.17*z;
+  vec3 fire = vec3(1.,.071,.032);
+  vec3 haze = vec3(.47,.115,1.);
+  vec3 ink = mix(fire,haze,.5+.46*sin(a*2.-t*.56+z*2.));
+  vec3 c = ink*(.23*exp(-abs(d)*12.)+.035*exp(-abs(d)*3.));
+  // Filamentos de luz alrededor del nucleo
+  for(int i=0;i<9;i++){
+    float n=float(i);
+    float w=d+.034*sin(a*5.+t+n*.42)+.013*sin(11.*a-t*1.4+n*.38)+.018*cos(a*2.+n*.68+t);
+    float f=.45+.55*pow(.5+.5*sin(a*7.+n*.8-t),2.);
+    c+=(ink+.13)*f*(.46+.09*pulse)*(.0016/(abs(w)+.0015));
+  }
+  // Aros mecanicos y marcas de calibracion
+  float marks=step(.78,fract((a+t*.06)*128./tau));
+  float dash=step(.18,fract((a-t*.15)*12./tau));
+  float rings=abs(r-.432-.004*pulse);
+  c+=ink*(.58*marks*step(rings,.009)+.5*dash*exp(-rings*600.));
+  c+=vec3(.62,.53,.64)*exp(-abs(r-.258)*620.)*step(.68,fract((a+t*.24)*8./tau));
+  // Tunel con segmentos en perspectiva
+  float ray=pow(.5+.5*cos(36.*tilt+t*.9),16.);
+  float strip=fract(3.7*z+t*.87);
+  float ramp=smoothstep(.365,.59,r);
+  c+=ink*ramp*(.05+.38*ray)*(.27+.73*pow(strip,3.))*exp(-max(0.,r-.54)*3.);
+  c+=ink*(.22+.12*pulse)*exp(-abs(d)*48.);
+  c*=smoothstep(.155,.275,r);
+  float grain=fract(sin(dot(floor(_st*resolution.xy),vec2(12.9898,78.233)))*4375.545);
+  c+=vec3(.023*grain);
+  return vec4(c,1.);
+`
+})
+cicloPerpetual(160).out(o0)
+render(o0)

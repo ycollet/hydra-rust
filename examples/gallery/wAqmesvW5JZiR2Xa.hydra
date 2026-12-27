@@ -1,0 +1,13 @@
+// Yann Collette
+// The flames to come
+
+shape(5.387902, 0.257532, () => 0.155000 + Math.sin(time * 0.681228) * 0.145000)
+  .scrollX(() => 0.000000 + Math.sin(time * 0.810245) * 0.500000, -0.057046)
+  .scale(() => 1.250000 + Math.sin(time * 0.784032) * 0.750000)
+  .scrollX(-0.302955, 0.035277)
+  .hue(() => 0.500000 + Math.sin(time * 0.521845) * 0.500000)
+  .modulate(noise(5.674233, 0.051894), 0.1)
+  .color(1.054200, 0.480980, 0.161457)
+  .blend(src(o0), 0.700000)
+  .out(o0);
+render(o0);

@@ -1,0 +1,39 @@
+
+ 
+
+let factor = 0;
+let total = 240;
+
+function setup() {
+  createCanvas(windowWidth, windowHeight);
+  colorMode(HSB, 360, 100, 100);
+}
+
+function draw() {
+  background(0);
+
+  translate(width / 2, height / 2);
+
+  let r = min(width, height) * 0.38;
+
+  noFill();
+  strokeWeight(1);
+
+  for (let i = 0; i < total; i++) {
+    let a = TWO_PI * i / total;
+    let b = TWO_PI * ((i * factor) % total) / total;
+
+    stroke((i * 2) % 360, 85, 100, 85);
+
+    line(
+      r * cos(a), r * sin(a),
+      r * cos(b), r * sin(b)
+    );
+  }
+
+  factor += 0.003;
+}
+
+function windowResized() {
+  resizeCanvas(windowWidth, windowHeight);
+}

@@ -1,0 +1,23 @@
+// carga taller.js, siempre primero
+await loadScript("https://cdn.jsdelivr.net/gh/" +
+  "saralunarm-cpu/HYDRA-STREAM@main/taller.js")
+
+s2.initImage("https://raw.githubusercontent.com/saralunarm-cpu/hydra-fotos-videos/main/texturas/textura-01.jpg");
+
+// recibe a usuario1 en s1
+recibir(s1, "usuario33");
+
+// la mueve con un oscilador
+src(s1)
+  .modulate(noise(1.5, 0.05), 0.25)
+  .modulate(src(s2).scale(2),0.02)
+  .sub(shape(100,0.25,0).scrollX(0.25).scrollY(0.25).rotate(0,0.25))
+  .diff(shape(100,0.1,0.2).scrollX(0.8).scrollY(1).rotate(0,0.25))
+  .diff(voronoi(8,0.5,1).mask(shape(5,0.5,0)).scrollX(0.4, 0.05).scrollY(0.4, 0.05))
+  .saturate(2.5)
+  .hue(() => time * 0.05)
+  .colorama(0.0005).diff(shape(4,1,0).color(0.9,0.9,0.9))
+  .out();
+
+// comparte el resultado como usuario2
+compartir("adrian");

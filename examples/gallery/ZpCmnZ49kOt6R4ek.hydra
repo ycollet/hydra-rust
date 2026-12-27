@@ -1,0 +1,11 @@
+s0.initImage("https://i.ibb.co/jPMYWh06/OIP.webp")
+s1.initImage("https://i.ibb.co/TBy9T1jF/50af6636f95faf80a8c460e3c417483579cebe48c592007dff35042c7583a621.webp")
+s2.initImage("https://i.ibb.co/39bh6CFx/animals-with-threatening-auras-pics-6074368da9492-700.jpg")
+s3.initImage("https://i.ibb.co/Q33X7L1k/ajolote-mascota.jpg")
+src(s0).modulateScale(osc(4,0.3,0.5)).modulate(noise(3,1)).diff(gradient(5,8,2)).out(o0)
+src(s1).modulateHue(o0,100).modulateScale(osc(4,0.7,0.5)).pixelate([1000000,100000,1000000]).diff(solid(1,1.1,1.1)).out(o1)
+src(s2).modulateScale(osc(5,0.8,0.4)).kaleid(5).repeat(2,3).diff(osc(20,0.5,0.9)).scrollX(1,0.1).out(o2)
+src(s3).modulateScale(noise(2,1)).modulate(gradient(4,0.3,0.5)).modulateHue(o2,40).modulateScale(gradient(1,0.1,0.1)).modulateScale(osc(4,0.3,0.5)).diff(gradient(5,8,2)).out(o3)
+
+
+render()

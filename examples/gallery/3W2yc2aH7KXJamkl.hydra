@@ -1,0 +1,56 @@
+// 1. Botón para elegir foto desde tu compu
+const inputFoto = document.createElement("input")
+inputFoto.type = "file"
+inputFoto.accept = "image/*"
+inputFoto.style.position = "fixed"
+inputFoto.style.top = "12px"
+inputFoto.style.left = "12px"
+inputFoto.style.zIndex = "9999"
+document.body.appendChild(inputFoto)
+
+const lienzoFoto = document.createElement("canvas")
+const ctxFoto = lienzoFoto.getContext("2d")
+s1.init({ src: lienzoFoto })
+
+inputFoto.onchange = (e) => {
+  const archivo = e.target.files[0]
+  if (!archivo) return
+  const lector = new FileReader()
+  lector.onload = (ev) => {
+    const img = new Image()
+    img.onload = () => {
+      lienzoFoto.width = img.width
+      lienzoFoto.height = img.height
+      ctxFoto.drawImage(img, 0, 0)
+    }
+    img.src = ev.target.result
+  }
+  lector.readAsDataURL(archivo)
+}
+
+// 2. Distorsión de tu foto en o1
+src(s1)
+  .modulate(noise(2.5, 0.2), 0.08)
+  .kaleid(3)
+  .out(o1)
+
+// 3. Poema en P5 en s0
+p5 = new P5()
+p5.hide()
+s0.init({ src: p5.canvas })
+
+p5.draw = () => {
+  p5.clear()
+  p5.fill(255)
+  p5.textAlign(p5.CENTER, p5.CENTER)
+  p5.textSize(36)
+  p5.text("La luz se quiebra\nen el borde del agua", p5.width / 2, p5.height / 2)
+}
+
+// 4. Mezcla final en o0
+src(s0)
+  .modulate(osc(4, 0.1, 1), 0.025)
+  .blend(src(o1), 0.65)
+  .out(o0)
+
+render(o0)

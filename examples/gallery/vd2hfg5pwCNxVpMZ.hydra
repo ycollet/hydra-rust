@@ -1,0 +1,6 @@
+shape(3)
+  .color(0, 1, 0)
+  .repeat(() => time * 1)
+  .rotate(() => time * 1)
+.kaleid(() => time * 1)
+  .out()

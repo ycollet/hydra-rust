@@ -1,0 +1,4 @@
+
+circle = () => shape(64,.03,0).luma().color(1,.1,.2)
+dots = (speed=1) => {dots = solid();for(i=1; i<16; i++){nextCircle = circle().hue((1.0-i)*0.01+0.2).scale(0.5,1,1,i*0.032).rotate(0,i*speed).scale(2);dots.layer(nextCircle);}return dots;}
+dots(0.1).hue(()=>time/5).scale(0.5,1,1,0.5,"(sin(st.x*50.0)*0.05)+0.5").scale(2).rotate("-atan(st.y-0.5,st.x-0.5)").add(osc(500,0).kaleid(64).color(1,0,0).hue("length(st-0.5)/5.0+time/5.0").scale(2).scale(0.5,1,1,0.5,0.4).rotate("-atan(st.y-0.5,st.x-0.5)"),0.5).rotate(0,1).out()

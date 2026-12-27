@@ -1,0 +1,12 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+
+osc(60,0.1,0.8)
+.modulate(shape(3, 0.3,0.3),0.1)
+.modulatePixelate(shape(4,0.3,1),64,3)
+.modulateRotate(gradient(0.5),3,() => mouse.x * 0.005)
+.blend(noise(),0.2)
+
+.out()

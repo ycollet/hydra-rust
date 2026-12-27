@@ -1,0 +1,17 @@
+// One video after another · Creative Code
+
+// One video in each source: s0, s1, s2 (up to s3)
+// Use the Raw link of each video in your GitHub repo
+s0.initVideo("https://raw.githubusercontent.com/__________________________________________")
+s1.initVideo("https://raw.githubusercontent.com/__________________________________________")
+s2.initVideo("https://raw.githubusercontent.com/__________________________________________")
+
+// Each video stays 60 / bpm seconds: bpm = 4 is 15 seconds, bpm = 6 is 10 seconds
+bpm = 4
+
+// [0, 1, 0] = off, on, off: each list says when that video is on screen
+// smooth(0.1) makes a soft crossfade
+src(s0)
+  .blend(src(s1), [0, 1, 0].smooth(0.1))
+  .blend(src(s2), [0, 0, 1].smooth(0.1))
+  .out()

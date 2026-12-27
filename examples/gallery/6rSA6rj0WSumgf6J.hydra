@@ -1,0 +1,53 @@
+//0
+p5 = new P5({width: width, height: height, mode: 'P2D'})
+p5.hide()
+p5.pixelDensity(1)
+s0.init({src: p5.canvas})
+s1.initVideo("https://files.catbox.moe/k60lmm.mp4")
+s2.initImage("https://files.catbox.moe/ubcti8.jpg")
+s3.initImage("https://files.catbox.moe/gtja02.jpg")
+
+
+
+src(s0).out(o0)
+
+
+
+//1
+frases = ['Marhaba Wadad w Samira', 'Ana Shtatilkun ktirr!', 'kiff sahtkon?', 'allhamdulilla','allahbuakbar!','Mashalla Samira Zakiyye w Jamila','sub7ana rabi l3azim', 'Shu akbarkon?', '🏥', '🐮', '🙏🏽🧡', '🍊']
+p5.frameRate(2)
+p5.draw = () => {
+  p5.clear()
+  p5.noStroke()
+  p5.textFont('monospace')
+  p5.textAlign(p5.CENTER, p5.CENTER)
+  p5.fill(220, 40, 140)
+  p5.textSize(p5.random(80, 160))
+  i = Math.floor(time * 0.5) % frases.length
+  p5.push()
+  p5.translate(p5.random(p5.width * 0.2, p5.width * 0.8), p5.random(p5.height * 0.2, p5.height * 0.8))
+  p5.rotate(Math.sin(time) * 0.15)
+  p5.text(frases[i], 0, 0)
+  p5.pop()
+}
+src(o0)
+  .scrollY(-0.002)
+  .scrollX(0.0015)
+  .brightness(-0.02)
+  .layer(src(s0))
+  .out(o0)
+
+//1
+
+src(s2).out(o1)
+//2
+
+src(s3).out(o2)
+
+ //3
+
+src(s1).out(o3)
+
+render ()
+
+

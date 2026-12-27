@@ -1,0 +1,14 @@
+// A wave draws an image (Laposky)
+
+// SPACE ON/OFF: this section is only for the Space key 
+// press Space to turn the image off, press again to turn it on
+await loadScript("https://github.com/vashishtaavadhanide-alt/automatic-palm-tree/blob/main/README.md")
+off = () => on.Space ? 1 : 0
+
+// THE PATCH
+osc(10, 0.1, 1.2)
+  .modulate(osc(3), 0.3)  
+  .mult(solid(), off)
+  .out()
+
+// try: change 3 to 1 or 8

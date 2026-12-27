@@ -1,0 +1,57 @@
+/*
+ * ----------------------------------------------------------------------------
+ * COPYRIGHT © 2026 
+ * HECHO POR: nostalgic_future
+ * LICENCIA: Creative Commons Attribution-NonCommercial-ShareAlike
+ * ----------------------------------------------------------------------------
+ * "Neon Psychedelic Spheres"
+ * ----------------------------------------------------------------------------
+ */
+
+setFunction({
+  name: 'neonPsychedelicSpheres',
+  type: 'src',
+  inputs: [
+    { type: 'float', name: 'loopCount', default: 5.0 }
+  ],
+  glsl: `
+    float t = time;
+    vec2 centered = _st - 0.5;
+    centered.x *= resolution.x / resolution.y;
+    vec2 uv = centered * 20.0;
+
+    float f = 0.3;
+    float d_origin = length(uv);
+
+    for (float i = 0.3; i < 5.0; i++) {
+      vec3 p = vec3(uv.x, uv.y, i * 0.1);
+      float val = 0.0;
+      float a = atan(p.y, p.x) * 3.0;
+      float d = length(p);
+
+      p.xy *= mat2(
+        cos(a + t * 0.8) * d, sin(a) * d,
+        -sin(a) * d, cos(a + t * 0.7) * d
+      );
+
+      val += length(sin(p));
+      val *= sin(p.z + t + cos(length(p.xy) + t));
+      val = abs(val);
+      val = pow(max(val, 0.0001), p.z);
+      val = sin(val * d + t);
+      f += val;
+    }
+
+    f /= max(loopCount, 0.0001);
+
+    vec3 c_a = vec3(0.5, 0.5, 0.5);
+    vec3 c_b = vec3(0.5, 0.5, 0.5);
+    vec3 c_c = vec3(1.0, 1.0, 1.0);
+    vec3 c_d = vec3(0.263, 0.430, 0.500);
+    vec3 color = c_a + c_b * cos(9.28318 * (c_c * (f + d_origin * 0.6 + t * 0.2) + c_d));
+
+    return vec4(color * f, 1.0);
+  `
+})
+
+neonPsychedelicSpheres(5.0).out(o0)

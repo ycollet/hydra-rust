@@ -1,0 +1,10 @@
+
+voronoi(5)
+  .color(0.4, 0.2, 1)
+  .add(
+    osc(8, 0.1, 1)
+      .color(0.4, 08, 2)
+  )
+  .rotate(0.2)
+  .modulate(noise(3), 0.2)
+  .out()

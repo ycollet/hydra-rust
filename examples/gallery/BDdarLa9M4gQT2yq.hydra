@@ -1,0 +1,128 @@
+
+// ======================================
+// BLACK FOREST
+// Audio Reactive Visual Prototype
+// ======================================
+
+// AUDIO SETTINGS
+a.setBins(8)
+a.setSmooth(0.8)
+a.setScale(5)
+a.show()
+
+// MANUAL SECTION CONTROL
+// 對應 Strudel 的 PART 0 - 7
+let PART = 0
+
+// AUDIO VALUES
+let bass = () => a.fft[0] || 0
+let mid = () => a.fft[2] || 0
+let high = () => a.fft[5] || 0
+
+// COLOR PALETTE
+let red = () => 0.25 + bass() * 0.8
+let green = () => 0.35 + mid() * 0.5
+let blue = () => 0.15 + high() * 0.8
+
+// BASE TEXTURE
+let forest = () =>
+  noise(
+    () => 2 + bass() * 5,
+    () => 0.08 + mid() * 0.15
+  )
+  .color(
+    red,
+    green,
+    blue
+  )
+  .contrast(1.5)
+
+// ORGANIC DISTORTION
+let distortion = () =>
+  osc(
+    () => 3 + bass() * 12,
+    0.08,
+    () => 0.5 + mid()
+  )
+  .rotate(
+    () => time * 0.03 + mid() * 0.2
+  )
+  .modulate(
+    noise(3, 0.2),
+    () => 0.1 + bass() * 0.3
+  )
+
+// KALEIDOSCOPE
+let mirror = () =>
+  forest()
+  .modulate(
+    distortion(),
+    () => 0.15 + high() * 0.3
+  )
+  .kaleid(
+    () => 3 + Math.floor(mid() * 5)
+  )
+
+// SECTION VISUALS
+let intro = () =>
+  mirror()
+  .scale(0.9)
+  .brightness(-0.2)
+
+let build = () =>
+  mirror()
+  .scale(() => 1 + bass() * 0.3)
+  .rotate(() => time * 0.05)
+
+let brass = () =>
+  mirror()
+  .colorama(() => 0.3 + high())
+  .contrast(1.8)
+
+let verse = () =>
+  forest()
+  .kaleid(4)
+  .scale(1.1)
+
+let ambient = () =>
+  forest()
+  .modulate(
+    noise(2, 0.1),
+    () => 0.2 + bass() * 0.2
+  )
+  .blur(2)
+
+let rising = () =>
+  mirror()
+  .modulateScale(
+    noise(4, 0.2),
+    () => 0.2 + mid() * 0.5
+  )
+  .scale(() => 1 + bass() * 0.5)
+
+let climax = () =>
+  mirror()
+  .colorama(() => 0.5 + high() * 2)
+  .contrast(2.5)
+  .modulate(
+    osc(20, 0.1, 1),
+    () => 0.3 + bass() * 0.5
+  )
+
+let outro = () =>
+  forest()
+  .scale(0.8)
+  .brightness(-0.4)
+  .blur(4)
+
+// OUTPUT
+if (PART === 0) intro().out()
+if (PART === 1) build().out()
+if (PART === 2) brass().out()
+if (PART === 3) verse().out()
+if (PART === 4) ambient().out()
+if (PART === 5) rising().out()
+if (PART === 6) climax().out()
+if (PART === 7) outro().out()
+
+

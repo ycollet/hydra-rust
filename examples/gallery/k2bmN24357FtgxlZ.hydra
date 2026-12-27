@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+
+osc(4, 0.1, 0.8).color(1.04,0, -1.1).rotate(0.30, 0.1).pixelate(2, 20).modulate(noise(2.5), () => 1.5 * Math.sin(0.08 * time)).out(o0)
+
+// --- #1 : Oscillateurs Classiques & Kaléidoscope ---
+osc(10, 0.1, 1.2).out(o0)
+osc(20, -0.1, 0.8).rotate(1.57).out(o1)
+osc(15, 0.2, 1.5).kaleid(4).out(o2)
+osc(30, -0.2, 0.5).pixelate(20, 20).out(o3)
+render()

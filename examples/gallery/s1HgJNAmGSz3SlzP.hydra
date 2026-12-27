@@ -1,0 +1,15 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//CNDSD
+//http://malitzincortes.net/
+// sand spirals
+s0.initCam()
+s1.initImage("https://i.ibb.co/m5Dpv62N/d970bf7eb5de322e001bc1f56cb367fc.jpg")
+s2.initImage("https://i.ibb.co/ycWPp75w/images-2.jpg")
+s3.initImage("https://i.ibb.co/dJsCgK2z/images-3.jpg")
+src(s2).diff(solid(1,1.1,0.1)).out(o1)
+src(s0).diff(osc(20,0.5,0.9)).rotate(1,1).scrollX(3,0.8,0.5).out(o2)
+src(s1).add(noise(1,1)).add(gradient(9,0.4,0.7)).out(o0)
+src(s3).mask(shape(200,0.2,0.9)).add(solid(1,0.1,0.1)).out(o3)
+
+
+render()

@@ -1,0 +1,15 @@
+// carga taller.js, siempre primero
+await loadScript("https://cdn.jsdelivr.net/gh/" +
+  "saralunarm-cpu/HYDRA-STREAM@main/taller.js")
+
+// tu foto de GitHub
+s0.initImage("https://raw.githubusercontent.com/JUANHercs/HydraMoon/main/Lava1.mp4")
+
+// edita el color: rojo, verde, azul (de 0 a 1)
+src(s0)
+  .color(0, 1, 0.8)
+  .saturate(1.5)
+  .out()
+
+// comparte tu pantalla con el nombre usuario1
+compartir("luna")

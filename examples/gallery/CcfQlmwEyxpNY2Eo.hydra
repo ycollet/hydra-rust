@@ -1,0 +1,17 @@
+//neurons - dec 2026
+//by Yuè Conrad
+//https://organica.social/@yueconrad
+
+bpm=150
+
+noise(1,0.1)
+  .thresh( ()=>Math.sin(time/3) , [0.06,0.29,0.75,1].fast(0.50) )
+voronoi(10,1,5).brightness(()=>Math.random()*0.15)
+  .modulatePixelate(noise(25,0.5),100)
+.color(1,0,1)
+  .out(o0)
+
+
+
+
+ 

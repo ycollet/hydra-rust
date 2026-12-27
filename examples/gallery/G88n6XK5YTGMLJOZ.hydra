@@ -1,0 +1,11 @@
+
+
+
+osc(5,0.5,2).rotate(0.6).kaleid(3,5).repeat(6).rotate(-0.54)
+ .color(0.7, 0.7)
+  .colorama(0.5)
+   .modulate(o0, -0.02).repeat()
+    .scale(1)
+.modulate(osc(10).rotate(0.3).add(o0,0.1))
+  .out(o0)
+

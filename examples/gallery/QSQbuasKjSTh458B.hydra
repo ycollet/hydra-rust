@@ -1,0 +1,94 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+// TULAKAL — ECHOES OF MEXICO
+// ACT II — FIRE
+// Organic Audioreactive Flames — Fullscreen
+
+// AUDIO SETUP
+a.show()
+a.setBins(4)
+a.setSmooth(0.85)
+a.setScale(10)
+a.setCutoff(2)
+
+// AUDIO FREQUENCIES
+var bass = () => Math.max(0, Math.min(1, a.fft[0] || 0))
+var low  = () => Math.max(0, Math.min(1, a.fft[1] || 0))
+var mid  = () => Math.max(0, Math.min(1, a.fft[2] || 0))
+var high = () => Math.max(0, Math.min(1, a.fft[3] || 0))
+
+// 01 — BREATHING EMBERS
+var embers = () =>
+  noise(4, 0.06)
+    .color(0.65, 0.08, 0.015)
+    .brightness(() =>
+      -0.08 + bass() * 0.18
+      + Math.sin(time * 0.4) * 0.025
+    )
+
+// 02 — ORGANIC FLAME TEXTURE
+var flames = () =>
+  noise(5, 0.15)
+    .scale(
+      () => 1 + bass() * 0.25,
+      1.2,
+      () => 1.6 + bass() * 0.5
+    )
+    .scrollY(0, -0.12)
+    .modulate(
+      osc(7, 0.05, 0.5),
+      () => 0.15 + mid() * 0.20
+    )
+    .color(1, 0.28, 0.025)
+    .contrast(() => 1.3 + bass() * 0.45)
+
+// 03 — GOLDEN FLAME HIGHLIGHTS
+var heat = () =>
+  noise(7, 0.18)
+    .scale(1, 1, 2.2)
+    .scrollY(0, -0.18)
+    .modulate(
+      noise(3, 0.12),
+      () => 0.18 + low() * 0.15
+    )
+    .thresh(() => 0.62 - bass() * 0.12, 0.15)
+    .color(1, 0.65, 0.12)
+
+// 04 — FLOATING SPARKS
+var sparks = () =>
+  voronoi(35, 0.15, 0.3)
+    .thresh(0.91, 0.035)
+    .scrollY(0, -0.15)
+    .color(1, 0.78, 0.25)
+
+// FINAL COMPOSITION
+solid(0.08, 0.008, 0.002)
+
+  .add(embers(), 0.45)
+
+  .add(flames(),
+    () => 0.45 + bass() * 0.40
+  )
+
+  .add(heat(),
+    () => 0.12 + bass() * 0.45
+  )
+
+  .add(sparks(),
+    () => high() * 0.35
+  )
+
+  .modulate(
+    noise(2, 0.08),
+    () => 0.04 + mid() * 0.08
+  )
+
+  .brightness(() => bass() * 0.08)
+
+  .saturate(1.15)
+
+  .out(o0)
+
+render(o0)

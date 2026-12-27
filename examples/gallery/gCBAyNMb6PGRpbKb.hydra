@@ -1,0 +1,110 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+
+// TULAKAL — ECHOES OF MEXICO
+// ACT V — WATER
+// Return to the Cenote
+// Smooth Audioreactive Water — Fullscreen
+
+// AUDIO SETUP
+a.show()
+a.setBins(4)
+a.setSmooth(0.94)
+a.setScale(10)
+a.setCutoff(2)
+
+// AUDIO FREQUENCIES
+var bass = () => Math.min(1, a.fft[0] || 0)
+var low  = () => Math.min(1, a.fft[1] || 0)
+var mid  = () => Math.min(1, a.fft[2] || 0)
+var high = () => Math.min(1, a.fft[3] || 0)
+
+// 01 — DEEP WATER BACKGROUND
+var ocean = () =>
+  solid(0.015, 0.19, 0.24)
+    .brightness(() =>
+      0.025 * Math.sin(time * 0.3)
+      + bass() * 0.035
+    )
+
+// 02 — ORGANIC WATER CURRENTS
+var currents = () =>
+  osc(7, 0.025, 0)
+    .rotate(0.6)
+    .modulate(
+      noise(2, 0.08),
+      () => 0.30 + low() * 0.12
+    )
+    .modulate(
+      osc(3, 0.02, 0).rotate(1.2),
+      0.15
+    )
+    .color(0.04, 0.65, 0.58)
+    .contrast(0.85)
+    .brightness(-0.15)
+
+// 03 — EXPANDING WATER RIPPLES
+var ripples = () =>
+  shape(99, 0.25, 0.025)
+    .diff(shape(99, 0.23, 0.025))
+    .scale(() =>
+      0.6 + (time * 0.12 % 1) * 2.8
+      + bass() * 0.15
+    )
+    .modulate(
+      noise(2, 0.05),
+      () => 0.03 + mid() * 0.04
+    )
+    .color(0.35, 0.85, 0.78)
+    .mult(
+      solid(() => 1 - (time * 0.12 % 1))
+    )
+
+// 04 — UNDERWATER LIGHT REFLECTIONS
+var reflections = () =>
+  voronoi(7, 0.08, 0.3)
+    .modulate(
+      noise(3, 0.07),
+      () => 0.12 + mid() * 0.06
+    )
+    .thresh(0.75, 0.12)
+    .color(0.55, 0.95, 0.85)
+
+// 05 — SOFT LIGHT FLOW
+var light = () =>
+  osc(12, 0.018, 0)
+    .rotate(1.2)
+    .modulate(noise(2.5, 0.06), 0.35)
+    .color(0.15, 0.55, 0.75)
+    .brightness(-0.3)
+
+// FINAL COMPOSITION
+ocean()
+
+  .add(currents(), 0.65)
+
+  .add(ripples(),
+    () => 0.08 + bass() * 0.35
+  )
+
+  .add(reflections(),
+    () => 0.06 + high() * 0.22
+  )
+
+  .add(light(),
+    () => 0.12 + mid() * 0.10
+  )
+
+  .modulate(
+    noise(1.5, 0.035),
+    () => 0.025 + low() * 0.025
+  )
+
+  .contrast(1.08)
+
+  .saturate(0.95)
+
+  .out(o0)
+
+render(o0)

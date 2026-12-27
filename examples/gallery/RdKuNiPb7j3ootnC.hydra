@@ -1,0 +1,1 @@
+osc(10, 0.1, () => a.fft[0] * 2).kaleid(() => Math.floor(a.fft[1] * 6) + 3).rotate(() => time * 0.2).out()

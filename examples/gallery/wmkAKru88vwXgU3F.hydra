@@ -1,0 +1,9 @@
+s0.initCam();
+src(s0)
+	.modulate(noise(3, 0.15)
+		.scale(0.793, 0.936), 0.1)
+	.modulate(osc(0.808, 0.043, 1)
+		.rotate(1.57), 0.04)
+	.color(1.483, 1.1, 1.3)
+	.contrast(1.3)
+	.out();

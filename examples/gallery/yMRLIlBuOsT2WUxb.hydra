@@ -1,0 +1,57 @@
+
+ 
+
+// ORGANIC RITUAL
+// Generative organic morphing
+// Red / White / Black
+// Designed for Instagram Story visuals
+
+speed = 0.18
+
+osc(7, 0.04, 1.2)
+  .mult(
+    noise(2, 0.3)
+      .scale(1.4)
+      .modulate(
+        osc(3, 0.1, 0.5),
+        0.35
+      )
+  )
+  .color(1, 0.015, 0.025)
+  .add(
+    voronoi(4, 0.25, 2)
+      .color(1, 1, 1)
+      .rotate(() => time * 0.08)
+      .scale(1.3)
+      .modulate(
+        noise(2, 0.4),
+        0.4
+      ),
+    0.35
+  )
+  .modulate(
+    osc(2, 0.1, 1)
+      .rotate(Math.PI / 2)
+      .scale(1.2),
+    0.2
+  )
+  .diff(
+    shape(8, 0.35, 0.15)
+      .scale(1.5)
+      .rotate(() => time * 0.04)
+      .color(0, 0, 0),
+    0.2
+  )
+  .blend(
+    src(o0)
+      .scale(1.005)
+      .rotate(() => Math.sin(time * 0.15) * 0.015),
+    0.82
+  )
+  .colorama(0.03)
+  .contrast(1.5)
+  .saturate(1.8)
+  .brightness(-0.12)
+  .out(o0)
+
+render(o0)

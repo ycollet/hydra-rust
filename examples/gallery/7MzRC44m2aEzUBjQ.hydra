@@ -1,0 +1,37 @@
+// / --- 1. CONFIGURACIÓN DE FUENTES EXTERNAS ---
+// Inicia la cámara web en el buffer s0
+s0.initCam();
+// Carga una imagen de internet en el buffer s1 (reemplaza el enlace por uno que termine en .jpg/.png)
+// Nota: la página debe permitir CORS (puedes usar imágenes de Unsplash, Wikimedia o Imgur)
+s1.initImage("https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/640px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg");
+// --- 2. DEFINICIÓN DE LAS 4 PROPUESTAS (BUFFERS o0 a o3) ---
+// CUADRANTE 1 (Arriba Izquierda): Cámara web intervenida (Estética de vigilancia / Glitch)
+src(s0)
+	.contrast(1.4)
+	.modulate(noise(10, 0.1), 0.05)
+	.color(0.2, 1.0, 0.3)
+	.posterize(4)
+	.out(o0);
+// Tono cámara de seguridad verde
+// CUADRANTE 2 (Arriba Derecha): Imagen de internet deformada (Cultura digital / Ruido)
+src(s1)
+	.kaleid(4)
+	.modulateRotate(osc(2, 0.1, 0), 1.5)
+	.saturate(2)
+	.out(o1);
+// CUADRANTE 3 (Abajo Izquierda): Patrón generativo / Algoritmo visual
+osc(15, 0.1, 1.2)
+	.rotate(() => time * 0.2)
+	.pixelate(20, 20)
+	.mult(shape(4, 0.5, 0.01)
+		.repeat(3, 3))
+	.out(o2);
+// CUADRANTE 4 (Abajo Derecha): Retroalimentación (Feedback) o síntesis de color
+voronoi(1.075, 0.3, 0.3)
+	.colorama(0.5)
+	.diff(osc(10, 0.142, 0))
+	.out(o3);
+// --- 3. RENDER FINAL: UNIÓN DE LAS 4 PARTES ---
+// Si quieres ver los 4 buffers simultáneamente en el lienzo principal (o0),
+// usa esta función especial de Hydra:
+render();

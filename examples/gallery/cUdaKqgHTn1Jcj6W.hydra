@@ -1,0 +1,8 @@
+url = "https://raw.githubusercontent.com/ssoggycat/drive-3/refs/heads/main/soggy%20cat/creature.jpg"
+
+s0.initImage(url)
+osc(30)
+  .color(.8, 0, 0)
+  .modulate(src(s0), 1)
+  .modulateScale(voronoi().pixelate(), .1)
+  .posterize(16).out(o0)

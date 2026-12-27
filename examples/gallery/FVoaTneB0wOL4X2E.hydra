@@ -1,0 +1,15 @@
+// 26/12/20 raining tokyo, feels like 0 degrees, que sera sera
+// opheliagame
+
+pi = Math.PI
+
+osc([20,200,2000],0.01,[pi/2,1].smooth())
+.diff(
+  shape(1000)
+  .scale(1,1,2).scale([1,1.5].smooth())
+  .repeat([6,6],[4,4],[2,2])
+  .modulate(noise(0.8))
+  .modulate(o0,[0.1,0.05,0.005])
+)
+.modulate(src(o0),[0.1,0.05,0.005].smooth())
+.out()

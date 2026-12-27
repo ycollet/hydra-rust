@@ -1,0 +1,22 @@
+// BANLEZ
+// Esteban Gonzalez Garza
+// Generative Art / Live Coding
+// Licensed under CC BY-NC-SA 4.0
+// https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+s0.initCam();
+// Imagen de cámara
+src(s0)
+	.scale(1.696)
+	.modulate(noise(3, 0.15)
+		.scale(1.443, 0.786), 0.063)
+	.modulate(osc(1.333, 0.142, 1)
+		.rotate(1.57), 0.08)
+	.modulate(voronoi(8, 0.3), 0.018)
+	.diff(src(o0)
+		.scale(1.656))
+	.color(1.156, 2.176, 1.4)
+	.saturate(1.5)
+	.contrast(0.592)
+	.out();
+render(o0);

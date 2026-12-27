@@ -1,0 +1,80 @@
+// black & white video · Hydra live coding
+// 1. Ctrl+Shift+Enter once: loads everything
+// 2. Ctrl+Enter on a patch line to switch patch
+// 3. Ctrl+Enter on a number line to change it live (no jumps)
+
+// ---------- video ----------
+s0.src?.pause?.()   // stops the old video if you run everything again
+s0.initVideo("https://raw.githubusercontent.com/saralunarm-cpu/Class-2/main/movie.mp4")
+setResolution(1280, 720)   // slow laptop? use 960, 540
+
+// ---------- audio button (only for this) ----------
+btn = document.getElementById('audioBtn') || document.body.appendChild(document.createElement('button'))
+btn.id = 'audioBtn'; btn.textContent = 'audio off'
+btn.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:9999;padding:8px 14px;font:14px monospace;color:#fff;background:#000;border:1px solid #fff;cursor:pointer'
+btn.onclick = () => { s0.src.muted = !s0.src.muted; s0.src.play(); btn.textContent = s0.src.muted ? 'audio off' : 'audio on'; btn.blur() }
+
+// ---------- space switch (only for this) ----------
+// Ctrl+Shift+H hides the code, then Space fades to the plain video and back
+await loadScript("https://cdn.jsdelivr.net/gh/Saralunarm1/Hydra@main/keys-setup.js")
+fx = glide('Space')
+
+// ---------- audio reactivity (comment the last line and nothing breaks) ----------
+audio = () => 0
+a.setSmooth(0.8)
+audio = () => a.fft[0]   // the mic listens to the room and the speakers
+
+// ---------- live controls ----------
+opacity = 0.8     // 0 black, 1 full image
+zoom = 1          // 0.8 zoom out, 1.5 zoom in
+zoomMove = 0      // 0 still, 0.1 slow zoom in and out
+zoomSpeed = 0.2   // how fast the zoom moves
+punch = 1.4       // contrast
+react = 0.2       // how much the sound moves the image
+
+// ---------- patch settings ----------
+grain = 0.1       // patch 2
+levels = 4        // patch 3
+cut = 0.5         // patch 4
+wave = 0.03       // patch 5
+sides = 4         // patch 6
+pixels = 80       // patch 7
+trail = 0.85      // patch 8 and 10, from 0 to 0.95
+inv = 1           // patch 9, 0 normal, 1 inverted
+
+// ---------- base and master (do not touch) ----------
+bw = () => src(s0).saturate(0).contrast(() => punch)
+zoomNow = () => zoom + Math.sin(time * zoomSpeed) * zoomMove + audio() * react
+src(o1).scale(zoomNow).blend(bw().scale(zoomNow), fx).brightness(() => audio() * react * 0.3).color(() => opacity, () => opacity, () => opacity).out(o0)
+render(o0)
+
+// ---------- patches ----------
+// 1 clean
+bw().out(o1)
+
+// 2 grain
+bw().add(noise(400, 2), () => grain).out(o1)
+
+// 3 poster
+bw().posterize(() => levels, 0.6).out(o1)
+
+// 4 hard cut
+bw().thresh(() => cut, 0.04).out(o1)
+
+// 5 wave
+bw().modulate(osc(8, 0.05).rotate(1.2), () => wave).out(o1)
+
+// 6 kaleid
+bw().kaleid(() => sides).rotate(0, 0.03).out(o1)
+
+// 7 pixel
+bw().pixelate(() => pixels, () => pixels * 0.5625).out(o1)
+
+// 8 trail
+bw().blend(src(o1).scale(1.008), () => trail).out(o1)
+
+// 9 invert
+bw().invert(() => inv).out(o1)
+
+// 10 melt
+bw().modulate(src(o1), 0.02).blend(src(o1).scale(1.01), () => trail * 0.6).out(o1)

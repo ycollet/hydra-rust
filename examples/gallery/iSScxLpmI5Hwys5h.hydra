@@ -1,0 +1,80 @@
+// Tulakal · the cultural portal
+// Press Ctrl+Shift+Enter once to start everything.
+// After that, put the cursor on any line and press Ctrl+Enter to run just that line.
+
+// Colors from the Tulakal guide
+passion   = [0.90, 0.22, 0.18]
+joy       = [0.96, 0.60, 0.00]
+earth     = [0.61, 0.17, 0.11]
+mystery   = [0.04, 0.31, 0.43]
+light     = [0.98, 0.94, 0.85]
+turquoise = [0.35, 0.85, 0.80]
+paint = (c, tex) => solid(...c).mask(tex)
+round = () => innerHeight / innerWidth
+
+// Space switch (only for this)
+// Hide the code with Ctrl+Shift+H. Space pauses on the current texture, Space again goes on.
+await loadScript("https://cdn.jsdelivr.net/gh/Saralunarm1/Hydra@main/keys-setup.js")
+
+// Microphone (optional). Put // before the last line and it simply stops listening.
+voice = () => 0
+a.setSmooth(0.9)
+a.setCutoff(2)
+voice = () => a.fft[1] * react
+
+// Change these numbers while it plays
+react = 0.3     // how much your voice moves the image (0 = nothing)
+heat = 0.4      // fire: 0.2 calm, 0.6 wild
+sparks = 0.8    // embers: lower number = more sparks
+rings = 150     // water: higher number = thinner ripples
+glow = 0.3      // glow: size of the sleeping light
+
+// Timing, in seconds, in this order: glow, fire, embers, water
+holds = [12, 20, 10, 15]   // how long each one stays
+fades = [6, 4, 5, 8]       // how long it takes to fade into each one
+
+// The four textures
+glowTex = () => solid(0, 0, 0).layer(paint(earth, shape(99, () => glow + voice() * 0.1, 0.6).modulate(noise(2, 0.1), 0.05).scale(() => 1 + Math.sin(time * 0.6) * 0.1, round)))
+
+field = () => noise(5, 0.3).scrollY(0, 0.1).modulate(noise(2, 0.2), () => 0.3 + voice() * 0.2).add(shape(99, 0.2, 0.7), () => heat + voice() * 0.1).add(solid(1, 1, 1), 0.15)
+fireTex = () => solid(...earth)
+  .layer(paint(passion, field().thresh(0.4, 0.06)))
+  .layer(paint(joy, field().thresh(0.6, 0.05)))
+  .layer(paint(light, field().thresh(0.8, 0.04)))
+
+emberTex = () => solid(0.08, 0.02, 0.01)
+  .layer(paint(earth, noise(3, 0.1).thresh(0.5, 0.3)))
+  .layer(paint(joy, noise(50, 0.5).scrollY(0, 0.08).thresh(() => sparks - voice() * 0.05, 0.01)))
+  .layer(paint(passion, noise(30, 0.3).scrollY(0, 0.05).thresh(() => sparks + 0.05, 0.01)))
+
+waterTex = () => solid(...mystery).layer(paint(turquoise, osc(() => rings, -0.03, 0).kaleid(99).modulate(noise(2, 0.1), () => 0.01 + voice() * 0.03).thresh(0.8, 0.05).scale(1, round)))
+
+// The engine behind the fades. No need to change it.
+n = 4; pos = 0; aim = 0; clock = 0; last = 0; scene = 0
+step = () => {
+  if (time === last) return
+  const dt = Math.min(time - last, 0.1); last = time
+  const now = ((Math.round(pos) % n) + n) % n
+  if (!auto) aim = scene + Math.round((pos - scene) / n) * n
+  else if (!on.Space && pos === aim && (clock += dt) > holds[now]) { clock = 0; aim = pos + 1 }
+  const d = aim - pos
+  pos += Math.sign(d) * Math.min(Math.abs(d), dt / fades[((aim % n) + n) % n])
+}
+weight = i => () => { step(); const d = (((pos - i) % n) + n) % n; const s = Math.max(0, 1 - Math.min(d, n - d)); return s * s * (3 - 2 * s) }
+portal = () => solid(0, 0, 0).add(glowTex(), weight(0)).add(fireTex(), weight(1)).add(emberTex(), weight(2)).add(waterTex(), weight(3))
+
+// Show one texture alone, with a hard cut
+glowTex().out()
+fireTex().out()
+emberTex().out()
+waterTex().out()
+
+// Show the portal: the textures fade into each other
+portal().out()
+
+// Choose what the portal shows, with a soft fade
+auto = 0; scene = 0   // stay on the glow
+auto = 0; scene = 1   // stay on the fire
+auto = 0; scene = 2   // stay on the embers
+auto = 0; scene = 3   // stay on the water
+auto = 1              // let it change by itself, using the timing above

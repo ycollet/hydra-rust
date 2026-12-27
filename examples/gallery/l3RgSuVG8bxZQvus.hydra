@@ -1,0 +1,1 @@
+voronoi(4,8).kaleid([6,8,9].fast(9)).rotate(4,1).add(gradient(7)).pixelate(9,7).out()

@@ -1,0 +1,39 @@
+//twoforlarry.com
+s0.initImage("https://upload.wikimedia.org/wikipedia/commons/f/f7/Honey_comb.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled")
+shape(6,.25,0)
+  .color(.729, .427, .004) // Orange center
+  .layer(solid(.055, .18, .49).mask(shape(6,.25,0).scroll(-.216,-.125))) //Dark Blue bottom right
+  .layer(solid(.008, .408, .443).mask(shape(6,.25,0).scroll(-.216,.125))) //Teal top right
+  .layer(solid(.035, .267, .471).mask(shape(6,.25,0).scroll(0,.25))) // Medium Blue top center
+  .layer(solid(.055, .18, .49).mask(shape(6,.25,0).scroll(.216,.125))) //Dark Blue top left
+  .layer(solid(.008, .408, .443).mask(shape(6,.25,0).scroll(.216,-.125))) //Teal bottom left
+  .layer(solid(.035, .267, .471).mask(shape(6,.25,0).scroll(0,-.25))) // Medium Blue bottom center
+  .layer(solid(.729, .427, .004).mask(shape(6,.25,0).scroll(-.4325,0))) // Orange center far right
+  .layer(solid(.035, .267, .471).mask(shape(6,.25,0).scroll(-.4325,.25))) // Medium Blue top center
+  .layer(solid(.729, .427, .004).mask(shape(6,.25,0).scroll(-.216,.375))) // Orange right top
+  .layer(solid(.035, .267, .471).mask(shape(6,.25,0).scroll(-.4325,-.25))) // Medium Blue bottom center
+  .layer(solid(.008, .408, .443).mask(shape(6,.25,0).scroll(-.4325,.5))) //Teal far top right
+  .layer(solid(.729, .427, .004).mask(shape(6,.25,0).scroll(-.216,-.375))) // Orange right top
+  .layer(solid(.008, .408, .443).mask(shape(6,.25,0).scroll(0,.5))) //Teal center top
+  .layer(solid(.729, .427, .004).mask(shape(6,.25,0).scroll(.216,-.375))) // Orange left bottom
+  .layer(solid(.729, .427, .004).mask(shape(6,.25,0).scroll(.216,.375))) // Orange left top
+  .rotate(3.1415*.25)
+  .repeat(2,2,0,0).kaleid(2)
+  .scroll(0,0,.0625,.0156)
+  .rotate(0,-.0312)
+  .repeat(2,2,0,0).kaleid(2)
+  .scroll(0,0,-.0156,-.0078)
+  .rotate(0,.0156)
+  .kaleid(6)
+  .repeat(2,2,0,0).kaleid(2)
+  .scroll(0,0,.0078,.0156)
+  .rotate(0,.0312)
+  .kaleid(6)
+  .mult(src(o1).contrast(2),.25)
+  .add(src(o1).contrast(2),.125)
+  .out(o0)
+src(s0)
+  .scale(1.25)
+  .repeat(2,2,0,0).kaleid(2)
+  .scroll(0,0,-.0078,-.0078)
+  .out(o1)

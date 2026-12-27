@@ -1,0 +1,13 @@
+a.setBins(4)
+a.setSmooth(0.4)
+
+osc(20, 0.1, 0)
+  .modulate(osc(6, 0.2).rotate(1.5), () => 0.2 + a.fft[1] * 1.5) // Reagiert auf 303-Filter
+  .thresh(0.4, 0.05)
+  .kaleid(() => 3 + Math.floor(a.fft[0] * 4))
+  .color(0.2, 1, 0.1) // Giftiges Acid-Grün
+  .diff(shape(3, 0.3, 0.01).scale(() => 1 + a.fft[0] * 0.8).rotate(() => time * -0.5))
+  .modulatePixelate(noise(5, 0.5), () => 100 - a.fft[3] * 80) // Verpixelt bei Hi-Hats
+  .contrast(2)
+  .out()
+

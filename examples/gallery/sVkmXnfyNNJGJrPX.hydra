@@ -1,0 +1,18 @@
+// load an image into a source object
+s0.initImage("https://eggs.ca/wp-content/uploads/2024/06/fluffy-pancakes-1664x832-1.jpg")
+
+// show the image on the screen
+src(s0).out(o0)
+
+osc(9,0.1,2).mult(osc(3,0.9,5)).out(o1) // render mult to output o1
+
+osc().rotate([-1,1]).out(o2) // render rotate to output o2
+
+// load an image into a source object
+s3.initImage("https://i.pinimg.com/736x/a2/ba/46/a2ba46fae4d74516c4922b9ec5083d72.jpg")
+
+// show the image on the screen
+src(s3).out(o3)
+
+
+render()  // show all outputs

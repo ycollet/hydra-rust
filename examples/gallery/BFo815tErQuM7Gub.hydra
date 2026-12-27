@@ -1,0 +1,5 @@
+
+ 
+//dnlzqn.xyz
+
+osc(12,.08,1.6).pixelate(30).scale(2).layer(src(o0).modulate(osc(30,.05,1.6).color(0,.81).r().brightness([.116,.10]),0.012)).modulate(noise([0,1]).pixelate(30),.001).mask(shape(4,.6,0).scale(.99,1,width/height)).out()

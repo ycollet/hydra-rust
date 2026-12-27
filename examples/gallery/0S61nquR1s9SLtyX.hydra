@@ -1,0 +1,12 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+a.show()
+
+osc(40,0.2,1)
+.modulateScale(osc(40,0,1).kaleid(8),()=>0.1+a.fft[1]*0.5)
+.repeat(2,4)
+.modulate(o0,()=>0.05+a.fft[1]*0.2)
+.modulateKaleid(shape(4,0.1,1),()=>2+a.fft[0]*8)
+.scale(()=>1+a.fft[0]*0.1)
+.color(0,0,2)
+.saturate(2)
+.out(o0)

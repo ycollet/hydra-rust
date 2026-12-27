@@ -1,0 +1,3 @@
+//modifica los parámetros de la función "osc"
+//modify the parameters of the "osc" function
+shape(1).modulateScale(osc(3,7.5,1.1)).out()

@@ -1,0 +1,107 @@
+s0.initCam()
+
+// ===== SOM =====
+a.setBins(4)
+a.setSmooth(0.85)
+a.setCutoff(3)
+a.setScale(8)
+a.show()  // troque por a.hide() na hora de projetar
+
+// ===== AJUSTES =====
+window.limite = 0.35   // som abaixo disso é ignorado
+window.queda = 0.04    // menor = volta mais devagar
+window.ponto = 4       // tamanho do ponto do dithering
+window.gatilho = 0.15  // força do grave para disparar a cor
+window.rastro = 0.93   // 0.85 = curto, 0.97 = longo
+window.cores = [
+  [1, 0.1, 0.3],   // vermelho
+  [0, 0.9, 1],     // ciano
+  [1, 0.85, 0],    // amarelo
+  [0.6, 0.2, 1]    // roxo
+]
+
+// ===== REAÇÃO AO SOM =====
+window.grave = 0
+window.agudo = 0
+window.cor = 0
+window.bateu = false
+
+const filtro = (atual, som) => {
+  const alvo = Math.max(0, (som - window.limite) / (1 - window.limite))
+  return atual + (alvo - atual) * (alvo > atual ? 0.3 : window.queda)
+}
+
+update = () => {
+  window.grave = filtro(window.grave, a.fft[0])
+  window.agudo = filtro(window.agudo, a.fft[2])
+
+  if (!window.bateu && window.grave > window.gatilho) {
+    window.bateu = true
+    window.cor = (window.cor + 1) % window.cores.length
+  }
+  if (window.grave < window.gatilho * 0.6) window.bateu = false
+}
+
+const canal = (i) => () =>
+  window.bateu ? window.cores[window.cor][i] : 0
+
+// ===== EFEITOS =====
+setFunction({
+  name: 'dither',
+  type: 'color',
+  inputs: [{ type: 'float', name: 'tam', default: 4 }],
+  glsl: `
+    vec2 p = mod(floor(gl_FragCoord.xy / tam), 8.0);
+    vec2 q = floor(p / 2.0);
+    vec2 r = floor(p / 4.0);
+    float b = fract(p.x * 0.5 + p.y * p.y * 0.75)
+      + fract(q.x * 0.5 + q.y * q.y * 0.75) * 0.25
+      + fract(r.x * 0.5 + r.y * r.y * 0.75) * 0.0625
+      + 0.008;
+    float luz = dot(_c0.rgb, vec3(0.299, 0.587, 0.114));
+    return vec4(vec3(step(b, luz)), 1.0);
+  `
+}) 
+
+setFunction({
+  name: 'maximo',
+  type: 'combine',
+  inputs: [{ type: 'float', name: 'forca', default: 0.9 }],
+  glsl: `return vec4(max(_c0.rgb, _c1.rgb * forca), 1.0);`
+})
+
+setFunction({
+  name: 'pintar',
+  type: 'combine',
+  inputs: [],
+  glsl: `
+    float m = clamp(max(_c1.r, max(_c1.g, _c1.b)), 0.0, 1.0);
+    return vec4(mix(_c0.rgb, _c1.rgb / max(m, 0.001), m), 1.0);
+  `
+})
+
+// ===== VISUAL =====
+// imagem + movimento + rastro
+src(s0)
+  .saturate(0)
+  .contrast(1.5)
+  .modulate(noise(2, 0.1), () => window.grave * 0.25)
+  .scale(() => 1 + window.grave * 0.2)
+  .blend(src(o0).scale(1.01), () => 0.5 + window.agudo * 0.35)
+  .out(o0)
+
+// traços coloridos nos contornos
+src(o0)
+  .diff(src(o0).scrollX(0.005).scrollY(0.005))
+  .thresh(0.12, 0.03)
+  .color(canal(0), canal(1), canal(2))
+  .maximo(src(o2).scale(1.015), () => window.rastro)
+  .out(o2)
+
+// dithering + traços por cima
+src(o0)
+  .dither(() => window.ponto)
+  .pintar(src(o2))
+  .out(o1)
+
+render(o1)

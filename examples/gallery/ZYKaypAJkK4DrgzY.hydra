@@ -1,0 +1,102 @@
+
+// LIQUID CLAP V2
+// Original visual concept: Olivia Jack
+// CC BY-NC-SA 4.0
+
+// ----------------------------------
+// 1. AUDIO
+// ----------------------------------
+
+a.setBins(6)
+a.setSmooth(0.15)
+a.setCutoff(2)
+a.setScale(5)
+a.show()
+
+// ----------------------------------
+// 2. ESTADOS VISUALES
+// ----------------------------------
+
+let mode = 0
+let lastClap = 0
+let wasHigh = false
+
+let palettes = [
+  {r: 1.04, g: 0.0, b: -1.1, freq: 4, rot: 0.30, noise: 2.5, power: 1.5},
+  {r: 0.0, g: 0.8, b: 1.3, freq: 7, rot: 0.48, noise: 4.0, power: 2.2},
+  {r: 1.2, g: 0.1, b: 0.55, freq: 3, rot: 0.18, noise: 2.0, power: 1.8},
+  {r: 0.2, g: 1.1, b: 0.35, freq: 9, rot: 0.58, noise: 5.0, power: 2.5},
+  {r: 1.1, g: 0.4, b: 1.2, freq: 5, rot: 0.38, noise: 3.5, power: 2.0},
+  {r: 1.2, g: 0.75, b: 0.05, freq: 6, rot: 0.68, noise: 6.0, power: 2.8}
+]
+
+// ----------------------------------
+// 3. DETECCION DE APLAUSOS
+// ----------------------------------
+
+update = () => {
+
+  let level = Math.max(
+    a.fft[1] || 0,
+    a.fft[2] || 0,
+    a.fft[3] || 0,
+    a.fft[4] || 0,
+    a.fft[5] || 0
+  )
+
+  let now = Date.now()
+
+  // Nuevo pico de sonido
+  if (level > 0.32 && !wasHigh && now - lastClap > 300) {
+    mode = (mode + 1) % palettes.length
+    lastClap = now
+  }
+
+  // Rearmar detector
+  if (level < 0.16) {
+    wasHigh = false
+  } else {
+    wasHigh = true
+  }
+}
+
+// ----------------------------------
+// 4. CUERPO LIQUIDO
+// ----------------------------------
+
+osc(
+  () => palettes[mode].freq,
+  0.1,
+  0.8
+)
+  .color(
+    () => palettes[mode].r,
+    () => palettes[mode].g,
+    () => palettes[mode].b
+  )
+  .rotate(
+    () => palettes[mode].rot,
+    0.1
+  )
+  .pixelate(
+    () => 2 + palettes[mode].freq,
+    () => 20 + palettes[mode].noise * 4
+  )
+  .modulate(
+    noise(
+      () => palettes[mode].noise,
+      0.12
+    ),
+    () => palettes[mode].power *
+      Math.sin(0.143 * time)
+  )
+  .modulateScale(
+    osc(5, 0.04, 1),
+    () => 0.04 + palettes[mode].power * 0.035
+  )
+  .colorama(
+    () => mode * 0.18
+  )
+  .out(o0)
+
+render(o0)

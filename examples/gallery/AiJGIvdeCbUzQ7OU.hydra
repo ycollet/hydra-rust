@@ -1,0 +1,13 @@
+noise(110,.4)
+.modulateScale(osc(3,4))
+.modulate(voronoi(4,3))
+.modulateRotate(osc(10,.9))
+  .pixelate(800,700)
+.color(.9,4,7)
+saturate(4)
+
+
+
+  .out()
+
+

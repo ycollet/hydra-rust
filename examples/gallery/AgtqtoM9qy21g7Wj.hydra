@@ -1,0 +1,40 @@
+a.show()
+a.setSmooth(0.95)
+a.setBins(6)
+a.setScale(7)
+
+osc(1,.7,20)
+.modulateKaleid(noise(() => Math.sin(time*0.01)*75))
+.out(o0)
+
+sound_low=()=>a.fft[0]*10
+sound_mid=()=>a.fft[3]*0.1
+sound_high=()=>a.fft[5]*10
+
+
+triangle=shape(5)
+.modulateScrollX(noise(9))
+.modulateScrollY(noise(()=> Math.sin(time*0.01)*40))
+.rotate(() => Math.cos(time))
+
+triangle2=shape(3)
+.modulateScrollY(noise(10))
+.rotate(() => Math.sin(time*0.1)*10)
+.modulate(noise(sound_high))
+
+
+
+triangle
+.diff(triangle2)
+.out(o1)
+
+src(o1)
+.sub(o0)
+.modulate(noise(sound_low))
+.out(o2)
+
+
+src(o2)
+.out(o3)
+
+render(o3)

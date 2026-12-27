@@ -1,0 +1,43 @@
+//CHEMOTROPHS DISSENTIGRATING FUCKIN HEXAGRAM MAELSTROM 
+
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-pattern.js")
+await loadScript("https://metagrowing.org/extra-shaders-for-hydra/lib-cond.js")
+
+
+brick(.4, .2, .05)
+	.scale(.5)
+	.layer(src(o0)
+		.saturate(.981)
+		.contrast(1.001)
+		.brightness(.001)
+		.scale(.99)
+		.rotate(() => -.0000001 * time))
+	.contrast(1.04)
+	.brightness(-.000001)
+	.hue(.008)
+	.pixelate(
+		[3000, 100].ease('easeInOutCubic'), [3000, 100].ease('easeInOutCubic')
+	)
+	.ifpos(
+		shape(6)
+		.color(
+			() => Math.sin(time * 7) + 1,
+			() => Math.asin(time / 70) + 1,
+			() => Math.atan(time / 420) + 1
+		)
+		.rotate(() => -.2 * time)
+		.scrollX(-.05)
+		.diff(src(o0))
+		.rotate(.0001)
+		.scale(1.02),
+		() => Math.abs(Math.sin(time/2)) - .94
+	)
+	.modulate(src(o0))
+	.add(src(o0), .00001)
+	.rotate(.01)
+
+
+	.out(o0)
+
+render(o0)

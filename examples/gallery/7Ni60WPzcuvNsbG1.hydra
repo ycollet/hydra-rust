@@ -1,0 +1,19 @@
+
+ 
+//p5 = new P5()
+
+p5.draw = () =>
+{
+//p5.clear()
+p5.strokeWeight(4);
+p5.stroke(0,255,0);
+p5.fill(0,255,255)
+p5.textSinze(40);
+p5.text('CEFAPLÉXIS',p5.mouseX, p5.mouseY)
+p5.textFont('Courier New');
+p5.frameRate(4)
+}
+
+s0.init({src:p5.canvas})
+
+src(s0).out()

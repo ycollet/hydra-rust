@@ -1,0 +1,38 @@
+// Variables
+lados = 6
+repeticiones = 3
+velocidad = 0.25
+frecuencia = 18
+
+// Encapsulamientos (Texturas + Comportamientos + Blends)
+visual_1 = () =>
+  osc(frecuencia, velocidad, 0.4)
+    .kaleid(lados)
+    .rotate(0.2)
+    .diff(voronoi(10, 0.3, 1.2).scale(1.1))
+
+visual_2 = () =>
+  noise(50, velocidad)
+    .pixelate(24, 24)
+    .mult(gradient(2))
+
+visual_3 = () =>
+  shape(lados, 0.4)
+    .repeat(repeticiones, repeticiones)
+    .scroll(0.05, -0.05)
+    .mask(osc(40, velocidad, 1.4))
+
+// SRC + Blend (reutiliza o0, o1 y o2)
+visual_4 = () =>
+  src(o0)
+    .scale(0.9)
+    .layer(src(o2).rotate(-0.3))
+    .add(src(o1).mult(solid(0.4, 0.7, 1)))
+
+// Salidas y Render
+visual_1().out(o0)
+visual_2().out(o1)
+visual_3().out(o2)
+visual_4().out(o3)
+
+render()

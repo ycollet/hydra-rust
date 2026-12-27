@@ -1,0 +1,12 @@
+s0.initCam();
+s1.initImage(NaN);
+src(s0)
+	.modulate(src(s1)
+		.contrast(3.018)
+		.scale(1.49), 0.017)
+	.layer(src(s1)
+		.modulate(voronoi(11.461, 0.143, 1.399), 0.125)
+		.modulateRotate(noise(0.912, 0.155), 0.025)
+		.contrast(0.648)
+		.blend(src(s0), 1.554))
+	.out(o0);

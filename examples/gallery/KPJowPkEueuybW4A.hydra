@@ -1,0 +1,68 @@
+
+ 
+NAME = 'DJ YOSHI'
+VW = 1280; VH = 720
+
+// 背景: コードの雨
+rainCv = document.createElement('canvas'); rainCv.width = VW; rainCv.height = VH
+rainCtx = rainCv.getContext('2d')
+chars = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿ01{}<>/=+*#$'.split('')
+FS = 20
+drops = Array.from({length: Math.floor(VW / FS)}, () => -Math.random() * 40)
+
+// 名前 + カーソル
+nameCv = document.createElement('canvas'); nameCv.width = VW; nameCv.height = VH
+nameCtx = nameCv.getContext('2d')
+
+burst = 0
+draw = () => {
+  rainCtx.fillStyle = 'rgba(0,0,0,0.12)'
+  rainCtx.fillRect(0, 0, VW, VH)
+  rainCtx.font = FS + 'px monospace'
+  rainCtx.fillStyle = '#fff'
+  drops.forEach((y, i) => {
+    rainCtx.fillText(chars[Math.floor(Math.random() * chars.length)], i * FS, y * FS)
+    drops[i] = (y * FS > VH && Math.random() > 0.975) ? 0 : y + 1
+  })
+
+  nameCtx.fillStyle = '#000'
+  nameCtx.fillRect(0, 0, VW, VH)
+  size = 240
+  nameCtx.font = 'bold ' + size + 'px Menlo, Consolas, monospace'
+  while (nameCtx.measureText(NAME).width > 1000 && size > 40) {
+    size -= 10
+    nameCtx.font = 'bold ' + size + 'px Menlo, Consolas, monospace'
+  }
+  w = nameCtx.measureText(NAME).width
+  x0 = (VW - w - size * 0.5) / 2
+  nameCtx.fillStyle = '#fff'
+  nameCtx.textAlign = 'left'
+  nameCtx.textBaseline = 'middle'
+  nameCtx.fillText(NAME, x0, VH / 2)
+  if (Math.floor(Date.now() / 500) % 2) {
+    nameCtx.fillRect(x0 + w + size * 0.06, VH / 2 + size * 0.3, size * 0.45, size * 0.08)
+  }
+  if (burst > 0) burst--
+}
+clearInterval(window.vjTimer)
+window.vjTimer = setInterval(draw, 50)
+window.onkeydown = e => { if (e.code === 'Space') burst = 12 }
+draw()
+
+s0.init({src: rainCv, dynamic: true})
+s1.init({src: nameCv, dynamic: true})
+
+kick = () => (a.fft[0] || 0)
+fringe = (r, g, b, dx) => src(s1).color(r, g, b)
+  .scale(() => 1 + burst * 0.006)
+  .scrollX(() => dx() + (Math.random() < 0.03 ? (Math.random() - 0.5) * 0.08 : 0))
+
+src(s0).color(0, 0.9, 1).brightness(-0.1)
+  .add(osc(4, 0.05, 1).color(1, 0.15, 0.7).rotate(0.4).brightness(-0.4), 0.6)
+  .mult(shape(999, 0.9, 0.9).add(solid(0.3, 0.3, 0.3), 1))
+  .sub(osc(360, 0, 0).rotate(1.5708).color(0.18, 0.18, 0.18))
+  .add(solid(1, 0.2, 0.7), () => burst / 12 * 0.5)
+  .add(fringe(1, 0.2, 0.6, () => -0.004 - kick() * 0.03))
+  .add(fringe(0, 1, 1, () => 0.004 + kick() * 0.03))
+  .add(src(s1))
+  .out()

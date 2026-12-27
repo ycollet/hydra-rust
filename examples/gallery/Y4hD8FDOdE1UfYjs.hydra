@@ -1,0 +1,50 @@
+
+
+
+//SPIRAL
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+shape(2,.01,0).color(1,1,1)
+.modulateRotate(osc(20,-.05).kaleid(20))
+.rotate(5.79)
+.diff(src(o0).colorama(.05).thresh(.165).scale(1.1))
+.sub(src(o0).colorama(.05)
+.thresh(.165).scale(.9))
+.modulateRotate(osc(3).kaleid(2))
+
+
+  .blend(shape(2,.01,0).color(1,1,1))
+.modulateRotate(osc(20,-.05).kaleid(20))
+.rotate(1.5)
+.diff(src(o0).colorama(.05).thresh(.165).scale(1.1))
+.sub(src(o0).colorama(.05)
+.thresh(.165).scale(.9))
+.modulateRotate(osc(3).kaleid(2))
+
+  
+  .modulate(o0,.00001)
+  .blend(o0).blend(o0)
+
+.scale(1.01)
+  .contrast(1.5)
+
+.out(o0)

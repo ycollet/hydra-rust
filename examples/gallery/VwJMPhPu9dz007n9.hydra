@@ -1,0 +1,25 @@
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-tap.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-text.js")
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-arithmetics.js")
+
+
+hydraText.font = "serif"
+hydraText.lineWidth = "2%"
+str = "Daniel"
+
+text(str)
+	.colorama(0)
+	.scale(beats(1)
+		.curve(0.4)
+		.range(0.5, 1.5))
+	.diff(o0)
+	.scale(1.1)
+	.diff(text(str)
+		.colorama(0.4)
+		.acos())
+	.layer(text(str)
+		.colorama(0.4)).modulate(noise(1).mult(osc(1,1)))
+	.out()
+
+// Ctrl + Space Bar for tapping
+// Ctrl + , (Comma) for re-sync

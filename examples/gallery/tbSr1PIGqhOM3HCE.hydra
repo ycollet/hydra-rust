@@ -1,0 +1,13 @@
+
+
+
+
+
+shape(12,1,0.2)
+.color(0,0,1)
+.rotate(100,15)
+.kaleid(2)
+.scale(3,2)
+ .repeat(6,3)
+.out()
+

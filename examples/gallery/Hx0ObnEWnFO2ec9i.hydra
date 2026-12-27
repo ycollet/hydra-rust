@@ -1,0 +1,28 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+// by Olivia Jack
+// https://ojack.github.io
+// ELSEWHERE - Episode 001 - Sketch 1: MEMORY COLLAPSE
+
+// ---- KNOBS (change these, then re-run) ----
+speed    = 0.4   // overall tempo: 0.2 = very dreamy, 1 = normal
+sides    = 7     // kaleidoscope mirrors (4 to 12)
+detail   = 15    // pattern complexity (4 to 20)
+fracture = 0.25  // how much it cracks apart (0 to 0.6)
+memory   = 0.75  // trail / smear strength (0.5 to 0.9)
+
+voronoi(() => detail, 0.2, 0.5)
+  .color(0.35, 0.12, 0.75)
+  .add(
+    osc(() => detail * 2, 0.03, 0)
+      .color(1.0, 0.55, 0.15)
+      .mult(shape(60, 0.3, 0.4)),
+    0.5)
+  .modulate(noise(1.5, 0.05), 0.08)
+  .kaleid(() => sides)
+  .modulateScale(voronoi(5, 0.1),
+    () => fracture * (0.6 + 0.4 * Math.sin(time * 0.15)))
+  .rotate(0, 0.03)
+  .scale(1, () => window.innerHeight / window.innerWidth, 1)
+  .blend(src(o0).scale(1.008).rotate(0.002), () => memory)
+  .mult(shape(60, 0.75, 0.5))
+  .out(o0)

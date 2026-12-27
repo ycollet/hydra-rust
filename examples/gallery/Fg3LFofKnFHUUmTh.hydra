@@ -1,0 +1,12 @@
+//CHEMOTROPHS FUCKIN WORMS FROM THE SKY
+//LET THESE BAD BOYS SQUIGGLE
+//FUCKIN SKY WORM ATTACK
+await loadScript("https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/hydra-arithmetics.js")
+
+osc(1,.1,2).mult(src(o1)).max(shape(6).rotate(()=>time/10).invert().scrollX(0,1.8).hue(.3).diff(osc(.25,.756,1.25)))
+	.mod(gradient().atan().cos())
+	.step(noise(2).unipolar().layer(src(o0))).add(src(o0).rotate(()=>time/1).scale(1.1))
+	.layer(blur(o0),.4).brightness(-2).contrast(2.5).hue(1.3).rotate(.1).scale(.9)
+	.out(o1)
+
+render(o1)

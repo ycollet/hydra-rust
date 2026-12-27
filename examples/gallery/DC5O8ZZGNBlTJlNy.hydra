@@ -1,0 +1,25 @@
+// 1. Load a direct .mp4 or .webm link (YouTube links won't work due to CORS)
+s0.initVideo("YOUR_DIRECT_VIDEO_LINK.mp4")
+
+// 2. Track your mouse over the character's face
+x = () => (-mouse.x / width) + 0.5
+y = () => (-mouse.y / height) + 0.5
+
+// 3. Create the glitching window shape at your cursor
+windowBox = () => shape(4, 0.25, 0.001)
+  .sub(shape(4, 0.22, 0.001))
+  .add(osc(40, 0.2, 1.5).mult(shape(4, 0.22, 0.001)))
+  .scroll(x, y)
+
+// 4. Build the multicolored feedback loop on output o1
+src(o1)
+  .hue(0.03)
+  .modulatePixelate(noise(10, 0.2), 100)
+  .layer(windowBox().luma(0.1))
+  .out(o1)
+
+// 5. Layer the glitch trail over your character video on o0
+src(s0)
+  .layer(src(o1).luma(0.05))
+  .out(o0)
+

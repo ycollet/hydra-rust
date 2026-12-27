@@ -1,0 +1,101 @@
+// 1. Saca el cursor del editor automáticamente al ejecutar el código
+if (document.activeElement) document.activeElement.blur()
+// Setup de canción · Click = reproducir · Esc = pausa
+await loadScript("https://cdn.jsdelivr.net/gh/Saralunarm1/Hydra@main/audio-setup.js")
+loadSong("https://raw.githubusercontent.com/gyogar/GyoHydra/main/Godmode Hypnosis.mp3")
+//loadSong("https://raw.githubusercontent.com/saralunarm-cpu/hydra-musica/main/audios/everything.mp3")
+// Track de sonido de libreria Youtube - Libre de derechos de autor
+
+// Switch Barra Espaciadora Ctrl+Shift+H (Espacio para activar / desactivar)
+await loadScript("https://cdn.jsdelivr.net/gh/Saralunarm1/Hydra@main/keys-setup.js")
+listen = () => on.Space ? 0 : 1   // 1 = escucha, 0 = ignora el sonido
+
+// Fuentes:
+let img = "https://raw.githubusercontent.com/gyogar/GyoHydra/main/Planet 2 Unsplash.jpg"
+let vid = "https://raw.githubusercontent.com/gyogar/GyoHydra/main/constructo.mp4"
+let imag = "https://raw.githubusercontent.com/gyogar/GyoHydra/main/dolar unsplash.jpg"
+let imag2 = "https://raw.githubusercontent.com/gyogar/GyoHydra/main/micro unsplash.jpg"
+let imag3 = "https://raw.githubusercontent.com/gyogar/GyoHydra/main/ciudad 2 unsplash.jpg"
+let imag4 = "https://raw.githubusercontent.com/gyogar/GyoHydra/main/vegetal 2 unsplash.jpg"
+
+
+
+// Slot 0 llama fuente Macro - Zoom y afectación con sonido
+s0.initImage(img)
+src(s0)
+  .scale(() => 1 + bass() * 0.1 * listen())
+  .modulate(noise(4, 0.8), () => mids() * 0.3 * listen())
+.add(shape(3,0.3, 0.01)
+  .color(0.8, 0.3, 0)
+  .rotate(() => time)
+  .scrollX(() => Math.sin(time) * 0.3)
+  .blend(o0, 0.9))
+  .out(o0)
+
+
+// Slot 1 llama fuente Social - Zoom y afectación con sonido
+s1.initVideo(vid)
+src(s1)
+  .scale(() => 1 + bass() * 0.1 * listen())
+  .modulate(noise(2, 0.1), () => mids() * 0.3 * listen())
+.diff(src(s1).rotate(0.02,0.02).color(1,1,0.2))
+  .modulate(osc(0.04,2,0.03),1)
+  .rotate(0.5)
+  .kaleid(2)
+  .scrollY(0.2)
+  .out(o1)
+
+
+// Slot 2 llama fuente Social 2 - Zoom y afectación con sonido
+s2.initImage(imag)
+src(s2)
+  .scroll(listen())
+  .modulate(noise(1, 0.1), () => mids() * 0.1 * listen())
+  .color(0.08,2,0.2)
+  .rotate(() => time * 0.05)
+.diff(
+    src(s1)
+      .kaleid(3))
+.add(shape(3, listen()/20, 0.01).rotate(() => time).scrollX(() => Math.sin(time) * 0.3),[0, 1].fast(2))
+.out(o2)
+
+// Slot 3 llama fuente Vegetal - Zoom y afectación con sonido
+s3.initImage(imag2)
+src(s3)
+.modulate(noise(1, 0.1), () => mids() * 0.1 * listen())
+.rotate(0.5).pixelate(200,200).kaleid(2).scroll().scrollY(0.2)
+  .diff(src(s3)
+   .scrollX(5)
+      .kaleid(30)
+      .scale(20)
+      .mult(shape(4, 0.75, 0.01)))
+.blend(osc(5).add(noise(5, 2)).color(0, 0, 3).colorama(0.4))
+.add(shape(8, 0.3, 0.01)
+  .color(1, 1, 0)
+  .rotate(() => time)
+  .scrollX(() => Math.sin(time) * listen()).scale(() => 1 + bass() * 0.8 * listen()))
+  .out(o3)
+
+
+
+// Teclas del 0 al 3 cambia escenas, 4 muestra todas (click fuera del código al inicio)
+//window.onkeydown = (e) => {
+  //if (e.target.closest('.CodeMirror, .cm-editor')) return
+  //if (e.key === '0') render(o0)
+  //if (e.key === '1') render(o1)
+  //if (e.key === '2') render(o2)
+  //if (e.key === '3') render(o3)
+  //if (e.key === '4') render()
+//}
+//render(o0)
+
+// Código corregido para que las teclas de dígito funcionen al ocultar el código
+onKey = (code) => {
+  if (code === 'Digit0') render(o0)
+  if (code === 'Digit1') render(o1)
+  if (code === 'Digit2') render(o2)
+  if (code === 'Digit3') render(o3)
+  if (code === 'Digit4') render()
+}
+
+render(o0)

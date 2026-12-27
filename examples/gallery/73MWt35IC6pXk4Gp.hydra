@@ -1,0 +1,9 @@
+// Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+noise(110,.7)
+.modulateScale(osc(6,8))
+.modulate(voronoi(.6,1))
+.modulaRptate(osc(2,.5,9))
+.pixelate(900,89)
+.color(.8,9,.2)
+.saturate(8)
+.out()

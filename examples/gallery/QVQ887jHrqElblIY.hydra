@@ -1,0 +1,5 @@
+s0.initImage("https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Watercock_in_Bhigwan_August_2025_by_Tisha_Mukherjee_04.jpg/1920px-Watercock_in_Bhigwan_August_2025_by_Tisha_Mukherjee_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20250812110625")
+osc(7,3,5).out(o1)
+
+src(s0).modulateHue(osc(4,2,2).scale(700),10).modulateScale(o0.blend(o1)).out()
+

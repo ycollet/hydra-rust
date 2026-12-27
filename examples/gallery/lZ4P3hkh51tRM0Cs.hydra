@@ -1,0 +1,29 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+//Glitch River
+//Flor de Fuego
+//https://flordefuego.github.io/
+
+MEM1="https://i.ibb.co/rWcw2P9/EDITADA0.png"
+MEM2="https://i.ibb.co/Hpz83pQ0/EDITADA1.png"
+MEM3="https://i.ibb.co/XZ8rvMCv/EDITADA2.png"
+
+s0.initImage(MEM1)
+
+
+voronoi(40,2)
+.mult(osc(90,0.1,()=>Math.cos(time)*3).saturate(3).kaleid(1000))
+.modulate(o0,.8)
+.add(o0,.3)
+.scrollY(-0.01)
+.scale(1.1)
+.modulate(voronoi(2,1),0.008)
+.luma(0.3)
+//.layer(src(s0).rotate(()=>time*10).color(1,1,1,.333))
+.out()
+
+
+speed = 0.1
+
+
+
+

@@ -1,0 +1,40 @@
+// licensed with CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+// LA PRESENCIA — Terror audiovisual
+
+a.setBins(4);
+a.setSmooth(0.85);
+a.setScale(5);
+
+// Fondo oscuro y ondas rojas
+osc(8, 0.08, 1.5)
+  .color(0.8, 0.01, 0.02)
+  .modulate(
+    noise(3, 0.15),
+    () => a.fft[0] * 0.8
+  )
+  .kaleid(3)
+  .scale(() => 1 + a.fft[1] * 0.3)
+  .contrast(1.8)
+  .saturate(1.5)
+  .modulate(
+    osc(3, 0.1, 0.5),
+    () => a.fft[2] * 0.4
+  )
+  .out(o0);
+
+// Mostrar el sonido
+a.show();
+
+ // Puertas II
+// por Celeste Betancur
+// https://github.com/essteban
+
+osc(13,0,1)
+  .kaleid()
+  .mask(shape(4,0.3,1))
+  .modulateRotate(shape(4,0.1,1))
+  .modulateRotate(shape(4,0.1,0.9))
+  .modulateRotate(shape(4,0.1,0.8))
+  .scale(0.3)
+  .add(shape(4,0.2,1).color(0.3,1,1,0.5))

@@ -1,0 +1,28 @@
+const breath = () => Math.sin(time * 0.3927)
+const slowArc = () => Math.sin(time * 0.3927 / 7)   // Matches Orbit 2 7-cycle drift
+const ternaryArc = () => Math.sin(time * 0.3927 / 13) // Matches Orbit 5 13-cycle drift
+
+// Layer A: Ternary geometric interference (3-fold -> 9-fold soft nodal rings)
+osc(3, 0.015, 0.6)
+  .kaleid(3)
+  .rotate(() => time * 0.02)
+  .scale(() => 1.15 + 0.12 * breath())
+  .color(0.45, 0.22, 0.55) // Muted indigo/violet (upper partials)
+  // Layer B: Binary concentric breathing halo (4-fold symmetry, warm sub-bass amber)
+  .blend(
+    shape(4, () => 0.35 + 0.08 * breath(), 0.45)
+      .rotate(() => -time * 0.015)
+      .color(0.65, 0.28, 0.12), // Low-luminance warm amber (27.5 Hz anchor)
+    0.55
+  )
+  // Gentle organic liquid modulation (avoids sharp edges or harsh strobe)
+  .modulate(
+    noise(1.8, 0.02).rotate(() => 0.2 * slowArc()),
+    () => 0.08 + 0.04 * ternaryArc()
+  )
+  // Soft Ganzfeld luminance roll-off at screen edges
+  .mult(shape(64, 0.65, 0.55))
+  .luma(0.08, 0.35)
+  .contrast(1.05)
+  .brightness(-0.08) // Keeps overall luminance calm in a dim room
+  .out(o0)

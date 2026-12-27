@@ -1,0 +1,12 @@
+s0.initImage(NaN);
+s1.initCam();
+src(s0)
+	.scale(1.1)
+	.modulate(src(s1), 0.09)
+	.layer(src(s1)
+		.saturate(0.919)
+		.contrast(2)
+		.luma(0.479, 0.12)
+		.color(1.476, 0.25, 0.02)
+		.hue(() => Math.sin(time * 0.3) * 0.222))
+	.out(o0);

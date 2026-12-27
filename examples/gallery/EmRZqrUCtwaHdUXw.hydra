@@ -1,0 +1,6 @@
+
+ 
+ // Type some code on a new line (such as "osc().out()"), and press CTRL+shift+enter
+osc(8, 0.05, 0.8).out()
+osc(8, 0.05, 0.8).kaleid(3).out()
+osc(8, 0.05, 0.8).kaleid(3).modulate(noise(2, 0.1)).out()

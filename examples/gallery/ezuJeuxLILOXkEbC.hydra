@@ -1,0 +1,23 @@
+// LIQUID BODY
+s0.initCam();
+src(s0)
+	.saturate(0)
+	.contrast(1.35)
+	.brightness(-0.08)
+	.out(o1);
+src(s0)
+	.color(1.4, 0.12, 0.821)
+	.modulate(noise(15, 0.15)
+		.scale(2), 0.342)
+	.modulate(osc(6, 0.04, 1)
+		.rotate(3.046), 0.057)
+	.blend(src(s0)
+		.scrollX(0.015)
+		.color(0.1, 0.7, 1.2), 0.465)
+	.out(o2);
+src(o2)
+	.modulate(noise(1.286, 0.1), 0.09)
+	.blend(src(o1)
+		.color(0.3, 0.8, 1.765), 0.143)
+	.out(o0);
+render(o0);

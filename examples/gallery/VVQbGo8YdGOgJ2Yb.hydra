@@ -1,0 +1,26 @@
+
+// Made only with Hydra: no videos, no images, no external files
+
+// ===== 1. The water =====
+// texture 1: bands of water flowing into the center
+osc(30, 0.15, 0)
+  .color(0.15, 0.35, 0.55)
+  // texture 2: soft currents
+  .modulate(noise(3, 0.1), 0.2)
+  // texture 3: foam
+  .add(voronoi(14, 0.6, 0.4).thresh(0.7, 0.1).color(0.75, 0.9, 1), 0.4)
+  // texture 4: depth, darker and lighter areas of water
+  .mult(noise(2, 0.05).brightness(0.5), 0.5)
+
+// ===== 2. The whirlpool =====
+  // twist: the closer to the center, the more it turns
+  .modulateRotate(shape(64, 0, 1.6), 6, () => time * 0.4)
+  // depth: the center shrinks away like a tunnel
+  .modulateScale(shape(64, 0, 1.6), -0.6)
+  // trails that spiral inwards
+  .blend(src(o0).scale(0.985).rotate(0.03), 0.45)
+
+// ===== 3. The hole =====
+  // dark in the middle, soft edge
+  .mult(shape(64, 0.08, 0.35).invert())
+  .out()
