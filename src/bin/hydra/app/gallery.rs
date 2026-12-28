@@ -5,6 +5,7 @@ use std::sync::mpsc::{self, Receiver, TryRecvError};
 use super::egui;
 use super::help::Example;
 
+mod ancestry;
 mod compatibility;
 mod index;
 mod preferences;
@@ -22,6 +23,7 @@ struct Entry {
     search: index::SearchText,
     code: Result<(), String>,
     metadata_error: Option<String>,
+    ancestry: ancestry::Link,
 }
 
 impl Entry {
@@ -95,6 +97,7 @@ pub(super) struct Gallery {
     filtered: Vec<usize>,
     selected: Option<usize>,
     metadata: Result<Option<serde_json::Map<String, serde_json::Value>>, String>,
+    parent_history: ancestry::History,
     preferences: preferences::Preferences,
     preferences_path: PathBuf,
     preferences_loaded: bool,
@@ -142,6 +145,7 @@ impl Default for Gallery {
             filtered: Vec::new(),
             selected: None,
             metadata: Ok(None),
+            parent_history: Default::default(),
             preferences: Default::default(),
             preferences_path: super::storage::session_path()
                 .with_file_name(".hydra-rust-gallery.json"),
@@ -241,7 +245,9 @@ fn scan_with_index(directory: &Path, mut index: index::IndexBuilder) -> Result<V
         }
         let name = file.file_name().to_string_lossy().into_owned();
         let code = read_text(&path, MAX_SCRIPT_BYTES);
-        let (search, metadata_error) = search_text(&name, &code, metadata(&path));
+        let fields = metadata(&path);
+        let ancestry = ancestry::Link::from_metadata(&fields);
+        let (search, metadata_error) = search_text(&name, &code, fields);
         entries.push(Entry {
             path,
             search: index.add(search),
@@ -249,9 +255,11 @@ fn scan_with_index(directory: &Path, mut index: index::IndexBuilder) -> Result<V
             name,
             code: code.map(|_| ()),
             metadata_error,
+            ancestry,
         });
     }
     entries.sort_by(|left, right| left.name.cmp(&right.name));
+    ancestry::resolve(&mut entries);
     Ok(entries)
 }
 
@@ -393,10 +401,22 @@ impl Gallery {
             self.selected = Some(index);
             self.selected_code = self.entries[index].read_code();
             self.metadata = metadata(&self.entries[index].path);
+            self.parent_history = ancestry::History::new(&self.entries, index);
             self.highlighted = None;
             self.report = None;
             self.scroll_detail = true;
         }
+    }
+
+    fn select_ancestor(&mut self, index: usize) {
+        if !self.filtered.contains(&index) || self.search_request.is_some() {
+            self.query.clear();
+            self.collection = Collection::All;
+            self.filtered_query = None;
+            self.filter();
+        }
+        self.select(index);
+        self.scroll_selection = true;
     }
 
     fn move_selection(&mut self, delta: isize) {
@@ -520,6 +540,7 @@ impl Gallery {
                 self.filtered.clear();
                 self.selected = None;
                 self.metadata = Ok(None);
+                self.parent_history = Default::default();
                 self.thumbnails.clear();
                 self.highlighted = None;
                 self.report = None;
@@ -663,6 +684,7 @@ impl Gallery {
             self.selected = None;
             self.selected_code = Ok(String::new());
             self.metadata = Ok(None);
+            self.parent_history = Default::default();
         }
     }
 
@@ -969,6 +991,12 @@ mod tests {
                 ..Default::default()
             }
         }
+
+        fn parent_script(&self, name: &str, fields: serde_json::Value) {
+            let path = self.0.join(name);
+            std::fs::write(&path, format!("// {name}\nsolid().out()")).unwrap();
+            std::fs::write(path.with_extension("json"), fields.to_string()).unwrap();
+        }
     }
 
     impl Drop for Fixture {
@@ -1018,6 +1046,173 @@ mod tests {
         let loaded = load_script(&module, false).unwrap();
         assert!(loaded.javascript && loaded.module);
         assert!(load_script(&fixture.0.join("missing.hydra"), false).is_err());
+    }
+
+    #[test]
+    fn parent_history_follows_metadata_ids_and_filename_aliases_from_cached_links() {
+        let fixture = Fixture::new();
+        fixture.parent_script("oldest.js", serde_json::json!({"sketch_id": "oldest-id"}));
+        fixture.parent_script(
+            "middle.hydra",
+            serde_json::json!({"sketch_id": "middle-id", "parent": "oldest-id"}),
+        );
+        fixture.parent_script("child.hydra", serde_json::json!({"parent": "middle"}));
+        let mut gallery = fixture.gallery();
+        std::fs::remove_file(fixture.0.join("middle.json")).unwrap();
+        std::fs::remove_file(fixture.0.join("oldest.json")).unwrap();
+        gallery.select(0);
+        let parents: Vec<_> = gallery
+            .parent_history
+            .parents
+            .iter()
+            .map(|parent| (parent.id.as_str(), parent.index.unwrap()))
+            .collect();
+        assert_eq!(parents, [("middle", 1), ("oldest-id", 2)]);
+        assert!(gallery.parent_history.error.is_none());
+        gallery.select_ancestor(1);
+        assert_eq!(gallery.parent_history.parents[0].id, "oldest-id");
+        assert_eq!(gallery.selected, Some(1));
+        assert!(gallery.pending_load.is_none());
+        assert!(gallery.preferences.recent.is_empty());
+    }
+
+    #[test]
+    fn parent_history_handles_roots_missing_scripts_cycles_and_invalid_metadata() {
+        let fixture = Fixture::new();
+        for (name, fields) in [
+            ("root.hydra", serde_json::json!({"parent": ""})),
+            ("null.hydra", serde_json::json!({"parent": null})),
+            (
+                "missing.hydra",
+                serde_json::json!({"parent": "../../outside"}),
+            ),
+            ("cycle-a.hydra", serde_json::json!({"parent": "cycle-b"})),
+            ("cycle-b.hydra", serde_json::json!({"parent": "cycle-a"})),
+            ("self.hydra", serde_json::json!({"parent": "self"})),
+            ("invalid.hydra", serde_json::json!({"parent": ["root"]})),
+            ("broken.hydra", serde_json::json!({})),
+            ("child.hydra", serde_json::json!({"parent": "broken"})),
+        ] {
+            fixture.parent_script(name, fields);
+        }
+        std::fs::write(fixture.0.join("bare.js"), "solid().out()").unwrap();
+        std::fs::write(fixture.0.join("broken.json"), "{broken").unwrap();
+        let entries = scan(&fixture.0).unwrap();
+        let history = |name| {
+            ancestry::History::new(
+                &entries,
+                entries.iter().position(|entry| entry.name == name).unwrap(),
+            )
+        };
+        for name in ["root.hydra", "null.hydra", "bare.js"] {
+            let history = history(name);
+            assert!(history.parents.is_empty());
+            assert!(history.error.is_none());
+        }
+        let missing = history("missing.hydra");
+        assert_eq!(missing.parents[0].id, "../../outside");
+        assert!(missing.parents[0].index.is_none());
+        assert!(missing.error.unwrap().contains("missing"));
+        let cycle = history("cycle-a.hydra");
+        assert_eq!(cycle.parents.len(), 1);
+        assert_eq!(cycle.parents[0].id, "cycle-b");
+        assert!(cycle.error.unwrap().contains("cycle"));
+        let cycle = history("self.hydra");
+        assert!(cycle.parents.is_empty());
+        assert!(cycle.error.unwrap().contains("cycle"));
+        assert!(
+            history("invalid.hydra")
+                .error
+                .unwrap()
+                .contains("string or null")
+        );
+        let broken = history("child.hydra");
+        assert_eq!(broken.parents[0].id, "broken");
+        assert!(broken.parents[0].index.is_some());
+        assert!(broken.error.unwrap().contains("Invalid metadata"));
+    }
+
+    #[test]
+    fn clicking_a_parent_id_opens_hidden_ancestor_details_without_loading() {
+        let fixture = Fixture::new();
+        fixture.parent_script(
+            "ancestor.js",
+            serde_json::json!({"sketch_id": "ancestor-id"}),
+        );
+        fixture.parent_script("child.hydra", serde_json::json!({"parent": "ancestor-id"}));
+        let mut gallery = fixture.gallery();
+        gallery.collection = Collection::Favorites;
+        gallery
+            .preferences
+            .favorites
+            .insert(gallery.entries[1].path.clone());
+        gallery.query = "child".into();
+        gallery.filter();
+        gallery.select(1);
+        let ctx = egui::Context::default();
+        let input = || egui::RawInput {
+            screen_rect: Some(egui::Rect::from_min_size(
+                egui::Pos2::ZERO,
+                egui::vec2(1200.0, 900.0),
+            )),
+            ..Default::default()
+        };
+        let _ = ctx.run(input(), |ctx| {
+            assert!(gallery.show(ctx, false, None, false).is_none());
+        });
+        let output = ctx.run(input(), |ctx| {
+            assert!(gallery.show(ctx, false, None, false).is_none());
+        });
+        let position = output
+            .shapes
+            .iter()
+            .find_map(|shape| {
+                if let egui::epaint::Shape::Text(text) = &shape.shape
+                    && text.galley.job.text == "ancestor-id"
+                {
+                    Some(text.pos + text.galley.size() * 0.5)
+                } else {
+                    None
+                }
+            })
+            .expect("parent identifier should appear as a link");
+        let mut click = input();
+        click.events = vec![
+            egui::Event::PointerMoved(position),
+            egui::Event::PointerButton {
+                pos: position,
+                button: egui::PointerButton::Primary,
+                pressed: true,
+                modifiers: egui::Modifiers::NONE,
+            },
+            egui::Event::PointerButton {
+                pos: position,
+                button: egui::PointerButton::Primary,
+                pressed: false,
+                modifiers: egui::Modifiers::NONE,
+            },
+        ];
+        let _ = ctx.run(click, |ctx| {
+            assert!(gallery.show(ctx, false, None, false).is_none());
+        });
+        assert_eq!(gallery.selected, Some(0));
+        assert!(gallery.collection == Collection::All);
+        assert!(gallery.query.is_empty());
+        assert_eq!(gallery.filtered, [0, 1]);
+        assert!(
+            gallery
+                .selected_code
+                .as_ref()
+                .unwrap()
+                .contains("ancestor.js")
+        );
+        assert!(gallery.parent_history.parents.is_empty());
+        assert!(gallery.pending_load.is_none());
+        assert!(gallery.preferences.recent.is_empty());
+        let _ = ctx.run(input(), |ctx| {
+            assert!(gallery.show(ctx, false, None, false).is_none());
+        });
+        assert_eq!(gallery.selected, Some(0));
     }
 
     #[test]
@@ -1476,6 +1671,7 @@ mod tests {
                     search: index::SearchText::Memory("alpha.hydra".into()),
                     code: Ok(()),
                     metadata_error: None,
+                    ancestry: Default::default(),
                 },
                 Entry {
                     path: "beta.js".into(),
@@ -1484,6 +1680,7 @@ mod tests {
                     search: index::SearchText::Memory("beta.js".into()),
                     code: Ok(()),
                     metadata_error: None,
+                    ancestry: Default::default(),
                 },
             ]
             .into(),

@@ -2039,6 +2039,12 @@ Selecting a script evaluates it separately to generate a preview without changin
 For example, select `example.hydra` to display information from `example.json`.
 Scripts without metadata remain loadable.
 Expand **Code** to read the highlighted sketch, or **Metadata** to inspect its JSON fields.
+Expand **Parent history** to follow the metadata's parent identifiers, from nearest parent to oldest ancestor.
+Click an identifier to open that script's gallery details without loading it into the editor.
+Navigation clears filters when they hide the ancestor.
+Missing scripts and parent cycles stop the history with a message.
+For example, a sketch with `"parent": "eerie_ear_0"` links to `eerie_ear_0.hydra`.
+Choose **Refresh** after changing parent metadata.
 Click **Copy code** to copy the complete sketch without loading it.
 For example, search `modulate` to find scripts containing that command.
 Search ignores letter case and matches every word across filenames, code, and supported metadata fields.

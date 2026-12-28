@@ -85,7 +85,6 @@ impl Gallery {
                             .truncate()
                             .min_size(egui::vec2(ui.available_width(), row_height)),
                     );
-                    self.navigation_ids.push(response.id);
                     if response.clicked() {
                         self.select(index);
                     }
@@ -194,6 +193,7 @@ impl Gallery {
         if std::mem::take(&mut self.scroll_detail) {
             scroll = scroll.vertical_scroll_offset(0.0);
         }
+        let mut ancestor = None;
         scroll.show(ui, |ui| {
             ui.heading(&self.entries[index].name);
             ui.horizontal_wrapped(|ui| {
@@ -214,6 +214,10 @@ impl Gallery {
                     .map_or_else(|_| super::compatibility::Report::default(), |code| super::compatibility::Report::inspect(code, javascript))));
             }
             if let Some((_, _, report)) = &self.report { report.show(ui); }
+            ui.separator();
+            egui::CollapsingHeader::new("Parent history").default_open(true).show(ui, |ui| {
+                ancestor = self.show_parent_history(ui);
+            });
             ui.separator();
             egui::CollapsingHeader::new("Static preview").default_open(true).show(ui, |ui| {
                 ui.add(egui::Slider::new(&mut self.preview_size, 128.0..=640.0).text("Display size"));
@@ -239,6 +243,51 @@ impl Gallery {
                 }
             });
         });
+        if let Some(index) = ancestor {
+            self.select_ancestor(index);
+        }
+    }
+
+    fn show_parent_history(&mut self, ui: &mut egui::Ui) -> Option<usize> {
+        let mut selected = None;
+        if self.parent_history.parents.is_empty() && self.parent_history.error.is_none() {
+            ui.label("No parent recorded.");
+        } else if !self.parent_history.parents.is_empty() {
+            ui.small("Nearest parent first. Click an identifier to open its gallery details.");
+            let row_height = ui.spacing().interact_size.y;
+            egui::ScrollArea::vertical()
+                .id_salt("gallery_parent_history")
+                .max_height(180.0)
+                .show_rows(
+                    ui,
+                    row_height,
+                    self.parent_history.parents.len(),
+                    |ui, rows| {
+                        for row in rows {
+                            let parent = &self.parent_history.parents[row];
+                            ui.horizontal(|ui| {
+                                ui.label(format!("{}.", row + 1));
+                                if let Some(index) = parent.index {
+                                    let response = ui
+                                        .link(&parent.id)
+                                        .on_hover_text(&self.entries[index].name);
+                                    self.navigation_ids.push(response.id);
+                                    if response.clicked() {
+                                        selected = Some(index);
+                                    }
+                                } else {
+                                    ui.label(&parent.id);
+                                    ui.weak("Not in this gallery.");
+                                }
+                            });
+                        }
+                    },
+                );
+        }
+        if let Some(error) = &self.parent_history.error {
+            ui.colored_label(egui::Color32::YELLOW, error);
+        }
+        selected
     }
 
     fn show_preview(
