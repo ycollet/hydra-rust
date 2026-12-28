@@ -1476,10 +1476,10 @@ impl HydraApp {
                     if ui.button("Help (F1)").clicked() {
                         self.help.open = true;
                     }
-                    if ui.button("Script gallery... (F2)").clicked() {
+                    if ui.button("Script gallery (F2)").clicked() {
                         self.gallery.open = true;
                     }
-                    if ui.button("Random script generator... (F3)").clicked() {
+                    if ui.button("Random script generator (F3)").clicked() {
                         self.generator.open = true;
                     }
                     if ui
