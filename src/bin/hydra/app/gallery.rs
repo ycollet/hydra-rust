@@ -23,6 +23,7 @@ pub(super) struct Entry {
     search: index::SearchText,
     code: Result<(), String>,
     pub(super) metadata_error: Option<String>,
+    publication_date: Option<i128>,
     ancestry: ancestry::Link,
 }
 
@@ -74,6 +75,7 @@ impl Entry {
 enum Collection {
     #[default]
     All,
+    Newest,
     Favorites,
     Recent,
 }
@@ -253,6 +255,12 @@ fn scan_with_index(directory: &Path, mut index: index::IndexBuilder) -> Result<V
         let name = file.file_name().to_string_lossy().into_owned();
         let code = read_text(&path, MAX_SCRIPT_BYTES);
         let fields = metadata(&path);
+        let publication_date = fields
+            .as_ref()
+            .ok()
+            .and_then(Option::as_ref)
+            .and_then(|fields| fields.get("date"))
+            .and_then(publication_date);
         let ancestry = ancestry::Link::from_metadata(&fields);
         let (search, metadata_error) = search_text(&name, &code, fields);
         entries.push(Entry {
@@ -262,12 +270,29 @@ fn scan_with_index(directory: &Path, mut index: index::IndexBuilder) -> Result<V
             name,
             code: code.map(|_| ()),
             metadata_error,
+            publication_date,
             ancestry,
         });
     }
     entries.sort_by(|left, right| left.name.cmp(&right.name));
     ancestry::resolve(&mut entries);
     Ok(entries)
+}
+
+fn publication_date(value: &serde_json::Value) -> Option<i128> {
+    use time::{Date, OffsetDateTime, format_description::well_known::Rfc3339};
+
+    let value = value.as_str()?;
+    OffsetDateTime::parse(value, &Rfc3339)
+        .or_else(|_| {
+            Date::parse(
+                value,
+                time::macros::format_description!("[year]-[month]-[day]"),
+            )
+            .map(|date| date.midnight().assume_utc())
+        })
+        .ok()
+        .map(|date| date.unix_timestamp_nanos())
 }
 
 fn read_text(path: &Path, limit: u64) -> Result<String, String> {
@@ -660,7 +685,7 @@ impl Gallery {
             .iter()
             .enumerate()
             .filter(|(_, entry)| match self.collection {
-                Collection::All => true,
+                Collection::All | Collection::Newest => true,
                 Collection::Favorites => self.preferences.favorites.contains(&entry.path),
                 Collection::Recent => self.preferences.recent.contains(&entry.path),
             })
@@ -704,20 +729,30 @@ impl Gallery {
 
     fn apply_filtered(&mut self, filtered: Vec<usize>, query: String) {
         self.filtered = filtered;
-        self.filtered.sort_by_key(|index| {
-            (
-                self.entries[*index].rank(&query),
-                if self.collection == Collection::Recent {
-                    self.preferences
-                        .recent
-                        .iter()
-                        .position(|path| *path == self.entries[*index].path)
-                        .unwrap_or(usize::MAX)
-                } else {
-                    0
-                },
-            )
-        });
+        if self.collection == Collection::Newest {
+            self.filtered.sort_by_key(|index| {
+                (
+                    std::cmp::Reverse(self.entries[*index].publication_date),
+                    self.entries[*index].rank(&query),
+                    *index,
+                )
+            });
+        } else {
+            self.filtered.sort_by_key(|index| {
+                (
+                    self.entries[*index].rank(&query),
+                    if self.collection == Collection::Recent {
+                        self.preferences
+                            .recent
+                            .iter()
+                            .position(|path| *path == self.entries[*index].path)
+                            .unwrap_or(usize::MAX)
+                    } else {
+                        0
+                    },
+                )
+            });
+        }
         self.filtered_query = Some(query);
         self.scroll_selection = true;
         if self
@@ -789,7 +824,7 @@ impl Gallery {
                     if ui.selectable_label(self.grid, "Thumbnails").clicked() { self.grid = true; self.scroll_selection = true; }
                 });
                 ui.horizontal_wrapped(|ui| {
-                    for (collection, name) in [(Collection::All, "All"), (Collection::Favorites, "Favorites"), (Collection::Recent, "Recent")] {
+                    for (collection, name) in [(Collection::All, "All"), (Collection::Newest, "Newest"), (Collection::Favorites, "Favorites"), (Collection::Recent, "Recently loaded")] {
                         if ui.selectable_value(&mut self.collection, collection, name).changed() {
                             self.filtered_query = None;
                             self.filter();
@@ -1317,6 +1352,105 @@ mod tests {
     }
 
     #[test]
+    fn newest_uses_publication_dates_without_changing_loaded_history() {
+        let fixture = Fixture::new();
+        for (name, fields) in [
+            (
+                "a-older.hydra",
+                serde_json::json!({"date": "2026-09-26T13:18:38.266Z"}),
+            ),
+            (
+                "z-newer.hydra",
+                serde_json::json!({"date": "2026-12-22T23:24:19.407Z"}),
+            ),
+            (
+                "m-date-only.hydra",
+                serde_json::json!({"date": "2026-12-22"}),
+            ),
+            ("b-undated.hydra", serde_json::json!({})),
+            ("c-invalid.hydra", serde_json::json!({"date": "2026-02-30"})),
+            ("d-numeric.hydra", serde_json::json!({"date": 123})),
+        ] {
+            fixture.parent_script(name, fields);
+        }
+        std::fs::write(fixture.0.join("z-newer.hydra"), "// a-older\nsolid().out()").unwrap();
+        let mut gallery = fixture.gallery();
+        let newer = gallery
+            .entries
+            .iter()
+            .position(|entry| entry.name == "z-newer.hydra")
+            .unwrap();
+        gallery
+            .preferences
+            .record_load(&gallery.entries[newer].path);
+        gallery.preferences.record_load(&gallery.entries[0].path);
+        gallery.collection = Collection::Newest;
+        gallery.filter();
+        let names = |gallery: &Gallery| {
+            gallery
+                .filtered
+                .iter()
+                .map(|index| gallery.entries[*index].name.clone())
+                .collect::<Vec<_>>()
+        };
+        let expected = [
+            "z-newer.hydra",
+            "m-date-only.hydra",
+            "a-older.hydra",
+            "b-undated.hydra",
+            "c-invalid.hydra",
+            "d-numeric.hydra",
+        ];
+        assert_eq!(names(&gallery), expected);
+        gallery.query = "solid".into();
+        gallery.filter();
+        assert_eq!(names(&gallery), expected);
+        gallery.query = "a-older".into();
+        gallery.filter();
+        assert_eq!(names(&gallery), ["z-newer.hydra", "a-older.hydra"]);
+        gallery.query = "2026-12-22".into();
+        gallery.filter();
+        assert_eq!(names(&gallery), ["z-newer.hydra", "m-date-only.hydra"]);
+        gallery.collection = Collection::Recent;
+        gallery.query.clear();
+        gallery.filtered_query = None;
+        gallery.filter();
+        assert_eq!(names(&gallery), ["a-older.hydra", "z-newer.hydra"]);
+    }
+
+    #[test]
+    fn newest_normalizes_time_zones_and_fractional_seconds() {
+        let fixture = Fixture::new();
+        for (name, date) in [
+            ("a-offset.hydra", "2026-12-22T01:00:00+02:00"),
+            ("b-fraction.hydra", "2026-12-22T00:00:00.1Z"),
+            ("c-date-only.hydra", "2026-12-22"),
+            ("d-utc.hydra", "2026-12-22T00:00:00.000Z"),
+            ("z-fraction.hydra", "2026-12-22T00:00:00.11Z"),
+        ] {
+            fixture.parent_script(name, serde_json::json!({"date": date}));
+        }
+        let mut gallery = fixture.gallery();
+        gallery.collection = Collection::Newest;
+        gallery.filter();
+        let names: Vec<_> = gallery
+            .filtered
+            .iter()
+            .map(|index| gallery.entries[*index].name.as_str())
+            .collect();
+        assert_eq!(
+            names,
+            [
+                "z-fraction.hydra",
+                "b-fraction.hydra",
+                "c-date-only.hydra",
+                "d-utc.hydra",
+                "a-offset.hydra",
+            ]
+        );
+    }
+
+    #[test]
     fn favorites_and_recent_filters_use_saved_paths_and_load_order() {
         let fixture = Fixture::new();
         for name in ["alpha.hydra", "beta.hydra"] {
@@ -1714,6 +1848,7 @@ mod tests {
                     search: index::SearchText::Memory("alpha.hydra".into()),
                     code: Ok(()),
                     metadata_error: None,
+                    publication_date: None,
                     ancestry: Default::default(),
                 },
                 Entry {
@@ -1723,6 +1858,7 @@ mod tests {
                     search: index::SearchText::Memory("beta.js".into()),
                     code: Ok(()),
                     metadata_error: None,
+                    publication_date: None,
                     ancestry: Default::default(),
                 },
             ]

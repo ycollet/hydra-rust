@@ -51,6 +51,7 @@ getrandom = { version = "0.3", optional = true }
 env_logger = "0.11"
 regex = "1"
 rfd = { version = "0.15", optional = true }
+time = { version = "0.3", default-features = false, features = ["parsing", "macros"], optional = true }
 cpal = { version = "0.15", optional = true }
 rustfft = { version = "6", optional = true }
 crossbeam-queue = { version = "0.3", optional = true }
@@ -104,7 +105,7 @@ mcp = ["dep:getrandom"]
 # `hydra` desktop app unchanged. Library-only consumers should depend with
 # `default-features = false` to skip the windowing stack entirely.
 default = ["gui", "nsm"]
-gui = ["dep:eframe", "dep:rfd", "dep:pulldown-cmark"]
+gui = ["dep:eframe", "dep:rfd", "dep:pulldown-cmark", "dep:time"]
 nsm = ["dep:rosc"]
 webcam = ["dep:nokhwa"]
 # `fft`: just the sample-buffer + FFT-analysis pipeline (`AudioBuffer`/

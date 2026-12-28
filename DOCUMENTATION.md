@@ -2112,15 +2112,22 @@ Selected code loads on demand instead of staying in every gallery entry.
 For example, searching `modulate` still finds scripts beyond both index budgets.
 The application removes temporary indexes when it refreshes the gallery or exits.
 
-#### Favorites and recent scripts
+#### Newest, favorites, and recently loaded scripts
+
+Choose **Newest** to sort matching scripts by their metadata publication date, newest first.
+For example, a sketch dated `2026-12-22` appears before one dated `2026-09-26`.
+Scripts with missing or invalid dates appear last.
+Dates without a time use midnight in Coordinated Universal Time.
+For example, `2026-12-22` sorts like `2026-12-22T00:00:00Z`.
 
 Click **Favorite** in the details panel to mark a sketch.
 For example, favorite `example.hydra`, then choose **Favorites** to find it again.
 Click **Unfavorite** to remove the mark.
 Favorite sketches show an asterisk beside their names.
-The **Recent** filter lists the last 64 loaded sketches, with the most recent first.
+The **Recently loaded** filter lists the last 64 loaded sketches, with the most recent load first.
+For example, loading an older sketch moves it ahead of newer sketches in this history.
 Canceled loads and preview selections do not change this list.
-Both filters apply to the currently selected folder.
+These views apply to the currently selected folder.
 
 Personal selections persist in `~/.hydra-rust-gallery.json`.
 On Windows, the file uses `%USERPROFILE%` instead of `~`.
