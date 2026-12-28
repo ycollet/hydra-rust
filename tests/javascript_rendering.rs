@@ -241,6 +241,33 @@ void mainImage(out vec4 c, in vec2 st) {
     let cases = [
         ("disintegration", script, reference_shader),
         (
+            "sumet",
+            r#"
+osc(0.5, 1.25).mult(shape(1, 0.09).rotate(1.5))
+  .diff(gradient())
+  .add(shape(2, 2).blend(gradient(1)))
+  .modulate(noise().modulate(noise().scrollY(1, 0.0625)))
+  .blend(o0)
+  .color(1, -0.5, -0.75)
+  .out()
+"#,
+            r#"
+void mainImage(out vec4 c, in vec2 st) {
+    vec4 inner = noise(scrollY(st, 1.0, 0.0625), 10.0, 0.1);
+    vec4 outer = noise(modulate(st, inner, 0.1), 10.0, 0.1);
+    vec2 distorted = modulate(st, outer, 0.1);
+    vec4 foreground = mult(osc(distorted, 0.5, 1.25, 0.0),
+        shape(rotate(distorted, 1.5, 0.0), 1.0, 0.09, 0.01), 1.0);
+    foreground = diff(foreground, gradient(distorted, 0.0));
+    vec4 other = blend(shape(distorted, 2.0, 2.0, 0.01),
+        gradient(distorted, 1.0), 0.5);
+    foreground = add(foreground, other, 1.0);
+    c = color(blend(foreground, texture(iBuffer0, fract(st)), 0.5),
+        1.0, -0.5, -0.75, 1.0);
+}
+"#,
+        ),
+        (
             "kaleidoscope",
             r#"
 osc(20, 0.03, 1.7)
@@ -329,8 +356,14 @@ void mainImage(out vec4 c, in vec2 st) {
                     assert!(reference.compile_result_atomic(&reference_graph).is_empty());
                     renderer.clear_buffers([true; 4]);
                     reference.clear_buffers([true; 4]);
-                    for frame in 0..12 {
-                        let time = 1.0 + frame as f32 / 60.0;
+                    let warmup = if case == "sumet" { 32 } else { 0 };
+                    let mut first = None;
+                    for frame in -warmup..12 {
+                        let time = if case == "sumet" {
+                            1.0 + frame.max(0) as f32 / 2.0
+                        } else {
+                            1.0 + frame as f32 / 60.0
+                        };
                         let values = if language == "JavaScript" {
                             js.frame(JavascriptFrame {
                                 time,
@@ -352,6 +385,20 @@ void mainImage(out vec4 c, in vec2 st) {
                             max_difference <= 1,
                             "{case}, {language}, {mode}, frame {frame}: maximum channel difference {max_difference}"
                         );
+                        if case == "sumet" {
+                            if frame == 0 {
+                                first = Some(actual);
+                            } else if frame == 11 {
+                                let changed = actual
+                                    .as_chunks::<4>()
+                                    .0
+                                    .iter()
+                                    .zip(first.as_ref().unwrap().as_chunks::<4>().0)
+                                    .filter(|(actual, first)| actual[0].abs_diff(first[0]) > 2)
+                                    .count();
+                                assert!(changed > 0, "{language}, {mode}: the shape stayed static");
+                            }
+                        }
                     }
                 }
             }
