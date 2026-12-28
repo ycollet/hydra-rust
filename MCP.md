@@ -1,6 +1,7 @@
 # MCP control
 
 MCP (Model Context Protocol) lets compatible assistants control an existing Hydra window.
+Read the [official MCP introduction](https://modelcontextprotocol.io/docs/getting-started/intro) to learn how the protocol connects assistants and tools.
 The optional `hydra-mcp` executable connects your assistant to the desktop application.
 It exchanges protocol messages through standard input and standard output.
 It does not launch another Hydra window.
