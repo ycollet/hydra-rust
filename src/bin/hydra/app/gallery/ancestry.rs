@@ -11,6 +11,10 @@ pub(super) struct Link {
 }
 
 impl Link {
+    #[cfg(feature = "mcp")]
+    pub(super) fn id(&self) -> Option<&str> {
+        self.id.as_deref()
+    }
     pub fn from_metadata(
         metadata: &Result<Option<serde_json::Map<String, serde_json::Value>>, String>,
     ) -> Self {
@@ -72,13 +76,13 @@ pub(super) fn resolve(entries: &mut [Entry]) {
     }
 }
 
-pub(super) struct Ancestor {
+pub(in crate::app) struct Ancestor {
     pub id: String,
     pub index: Option<usize>,
 }
 
 #[derive(Default)]
-pub(super) struct History {
+pub(in crate::app) struct History {
     pub parents: Vec<Ancestor>,
     pub error: Option<String>,
 }

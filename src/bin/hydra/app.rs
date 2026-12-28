@@ -48,6 +48,8 @@ use hydra_rust::video::VideoManager;
 use crate::highlight::HydraHighlighter;
 
 mod capabilities;
+#[cfg(feature = "mcp")]
+mod control;
 mod editor;
 mod gallery;
 mod generator;
@@ -132,6 +134,19 @@ pub fn open_nsm() -> std::io::Result<Option<ManagedSession>> {
 }
 
 pub struct HydraApp {
+    #[cfg(feature = "mcp")]
+    control: Option<hydra_rust::control::Server>,
+    #[cfg(feature = "mcp")]
+    control_evaluation: Option<(u64, hydra_rust::control::Request)>,
+    #[cfg(feature = "mcp")]
+    control_capture: Option<control::Capture>,
+    #[cfg(feature = "mcp")]
+    control_gallery: (
+        std::sync::mpsc::Sender<control::GalleryCompletion>,
+        std::sync::mpsc::Receiver<control::GalleryCompletion>,
+    ),
+    #[cfg(feature = "mcp")]
+    control_gallery_waiting: Vec<hydra_rust::control::Request>,
     gallery: gallery::Gallery,
     generator: generator::Generator,
     help: help::Help,
@@ -257,6 +272,33 @@ impl HydraApp {
         #[cfg(feature = "audio")] audio_manager: AudioManager,
         #[cfg(feature = "nsm")] managed: Option<ManagedSession>,
     ) -> Self {
+        #[cfg(feature = "nsm")]
+        let (nsm, session) = match managed {
+            Some(managed) => (Some(managed.client), managed.session),
+            None => (None, Session::load()),
+        };
+        #[cfg(not(feature = "nsm"))]
+        let session = Session::load();
+        Self::from_session(
+            &cc.egui_ctx,
+            cc.gl.clone(),
+            cli,
+            session,
+            #[cfg(feature = "nsm")]
+            nsm,
+            #[cfg(feature = "audio")]
+            audio_manager,
+        )
+    }
+
+    fn from_session(
+        ctx: &egui::Context,
+        gl: Option<Arc<glow::Context>>,
+        cli: super::CliArgs,
+        mut session: Session,
+        #[cfg(feature = "nsm")] nsm: Option<hydra_rust::nsm::NsmClient>,
+        #[cfg(feature = "audio")] audio_manager: AudioManager,
+    ) -> Self {
         let super::CliArgs {
             input: file_arg,
             javascript,
@@ -265,17 +307,11 @@ impl HydraApp {
             bank_load,
             slot_save,
             slot_load,
+            #[cfg(feature = "mcp")]
+            mcp_port,
             ..
         } = cli;
-        cc.egui_ctx.set_theme(egui::ThemePreference::Dark);
-
-        #[cfg(feature = "nsm")]
-        let (nsm, mut session) = match managed {
-            Some(managed) => (Some(managed.client), managed.session),
-            None => (None, Session::load()),
-        };
-        #[cfg(not(feature = "nsm"))]
-        let mut session = Session::load();
+        ctx.set_theme(egui::ThemePreference::Dark);
         if session.banks.len() != NUM_BANKS {
             session.banks = vec![Bank::default(); NUM_BANKS];
         }
@@ -293,6 +329,16 @@ impl HydraApp {
         let startup_javascript = cli_javascript || session.javascript;
         let startup_module = file_is_module || session.javascript_module;
         let mut app = Self {
+            #[cfg(feature = "mcp")]
+            control: None,
+            #[cfg(feature = "mcp")]
+            control_evaluation: None,
+            #[cfg(feature = "mcp")]
+            control_capture: None,
+            #[cfg(feature = "mcp")]
+            control_gallery: std::sync::mpsc::channel(),
+            #[cfg(feature = "mcp")]
+            control_gallery_waiting: Vec::new(),
             parameters: Vec::new(),
             parameter_values: session.parameters,
             evaluation_id: 0,
@@ -321,7 +367,7 @@ impl HydraApp {
             javascript_suspended: false,
             #[cfg(feature = "javascript")]
             javascript_values: [0.0; 128],
-            renderer: cc.gl.clone().map(ShaderRenderer::new),
+            renderer: gl.map(ShaderRenderer::new),
             error: None,
             highlighter: HydraHighlighter::new(),
             tempo: session.tempo,
@@ -389,6 +435,27 @@ impl HydraApp {
             #[cfg(feature = "stream")]
             last_broadcast_capture: None,
         };
+
+        #[cfg(feature = "mcp")]
+        if let Some(port) = mcp_port {
+            let port: u16 = port.parse().expect("CLI port validation");
+            let ctx = ctx.clone();
+            let result = hydra_rust::control::Server::bind(
+                ([127, 0, 0, 1], port).into(),
+                Arc::new(move || ctx.request_repaint()),
+            )
+            .and_then(|mut server| {
+                server.publish(hydra_rust::control::endpoint_path(port)?)?;
+                Ok(server)
+            });
+            match result {
+                Ok(server) => {
+                    log::info!("Hydra MCP control listening on {}", server.endpoint.address);
+                    app.control = Some(server);
+                }
+                Err(error) => Self::report_error(&mut app.error, format!("MCP control: {error}")),
+            }
+        }
 
         if let Some(path) = bank_load {
             match std::fs::read_to_string(&path).map(|s| {
@@ -672,6 +739,8 @@ impl HydraApp {
             } => {
                 let accepted =
                     self.apply_evaluation(id, javascript, uses_audio, uses_audio_bpm, result);
+                #[cfg(feature = "mcp")]
+                self.finish_control_evaluation(id, accepted);
                 #[cfg(feature = "javascript")]
                 if let Some(config) = runtime_config {
                     if accepted {
@@ -696,6 +765,10 @@ impl HydraApp {
                 Err(error) => self.error = Some((error, Instant::now())),
             },
             Completion::Failed(error) => {
+                #[cfg(feature = "mcp")]
+                if let Some((_, request)) = self.control_evaluation.take() {
+                    request.respond(Err(error.clone()));
+                }
                 #[cfg(feature = "javascript")]
                 {
                     self.javascript_suspended = true;
@@ -1240,6 +1313,11 @@ impl HydraApp {
         };
 
         let take_screenshot = std::mem::take(&mut self.pending_screenshot);
+        #[cfg(feature = "mcp")]
+        let control_capture = self
+            .control_capture
+            .as_ref()
+            .map(|capture| capture.result.clone());
 
         let snap = renderer.snapshot();
         let ping = renderer.ping().clone();
@@ -1280,6 +1358,28 @@ impl HydraApp {
         let region_error = self.region_error.clone();
         let cb = eframe::egui_glow::CallbackFn::new(move |_info, painter| {
             renderer::render_multipass(painter.gl(), &snap, &ping, uniforms);
+            #[cfg(feature = "mcp")]
+            if let Some(result) = &control_capture {
+                let mut result = result.lock().unwrap();
+                if result.is_none() {
+                    match renderer::read_control_capture_async(
+                        painter.gl(),
+                        &snap,
+                        [res_w, res_h],
+                        true,
+                    ) {
+                        Ok(Some((width, height, pixels))) => {
+                            *result = Some(Ok(hydra_rust::control::Frame {
+                                width,
+                                height,
+                                pixels,
+                            }));
+                        }
+                        Ok(None) => {}
+                        Err(error) => *result = Some(Err(error)),
+                    }
+                }
+            }
             if !regions.is_empty() && (sample_regions || region_sampling.asynchronous) {
                 let sampled = if region_sampling.asynchronous {
                     renderer::read_regions_async(
@@ -2028,6 +2128,8 @@ fn civil_from_days(days_since_epoch: i64) -> (i64, u32, u32) {
 
 impl eframe::App for HydraApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        #[cfg(feature = "mcp")]
+        self.poll_control(ctx);
         self.poll_evaluation();
         self.paint_background(ctx);
         self.gallery.handle_shortcuts(ctx);

@@ -5,7 +5,7 @@ use std::sync::mpsc::{self, Receiver, TryRecvError};
 use super::egui;
 use super::help::Example;
 
-mod ancestry;
+pub(super) mod ancestry;
 mod compatibility;
 mod index;
 mod preferences;
@@ -16,23 +16,30 @@ mod view;
 const MAX_SCRIPT_BYTES: u64 = hydra_rust::background_eval::MAX_SOURCE_BYTES;
 const MAX_METADATA_BYTES: u64 = 64 * 1024;
 
-struct Entry {
-    path: PathBuf,
-    name: String,
+pub(super) struct Entry {
+    pub(super) path: PathBuf,
+    pub(super) name: String,
     name_lower: String,
     search: index::SearchText,
     code: Result<(), String>,
-    metadata_error: Option<String>,
+    pub(super) metadata_error: Option<String>,
     ancestry: ancestry::Link,
 }
 
 impl Entry {
+    #[cfg(feature = "mcp")]
+    pub(super) fn control_id(&self) -> &str {
+        self.ancestry
+            .id()
+            .or_else(|| self.path.file_stem().and_then(|stem| stem.to_str()))
+            .unwrap_or(&self.name)
+    }
     fn read_code(&self) -> Result<String, String> {
         self.code.as_ref().map_err(Clone::clone)?;
         read_text(&self.path, MAX_SCRIPT_BYTES)
     }
 
-    fn matches(&self, query: &str) -> Result<bool, String> {
+    pub(super) fn matches(&self, query: &str) -> Result<bool, String> {
         let text = self.search.read(self)?;
         Ok(query.split_whitespace().all(|word| text.contains(word)))
     }
@@ -45,7 +52,7 @@ impl Entry {
                 .is_some_and(|extension| extension == "js" || extension == "mjs")
     }
 
-    fn rank(&self, query: &str) -> u8 {
+    pub(super) fn rank(&self, query: &str) -> u8 {
         let query = query.trim();
         let stem = self
             .name_lower
@@ -281,7 +288,9 @@ fn read_text(path: &Path, limit: u64) -> Result<String, String> {
     Ok(text)
 }
 
-fn metadata(path: &Path) -> Result<Option<serde_json::Map<String, serde_json::Value>>, String> {
+pub(super) fn metadata(
+    path: &Path,
+) -> Result<Option<serde_json::Map<String, serde_json::Value>>, String> {
     let path = path.with_extension("json");
     match path.try_exists() {
         Ok(false) => return Ok(None),
@@ -311,6 +320,40 @@ pub(super) fn load_script(path: &Path, javascript: bool) -> Result<LoadedScript,
 }
 
 impl Gallery {
+    #[cfg(all(test, feature = "mcp"))]
+    pub(super) fn control_fixture(directory: &Path) -> Self {
+        Self {
+            directory: directory.to_path_buf(),
+            entries: Arc::new(scan(directory).unwrap()),
+            initialized: true,
+            ..Default::default()
+        }
+    }
+
+    #[cfg(feature = "mcp")]
+    pub(super) fn control_directory(&self) -> &Path {
+        &self.directory
+    }
+
+    #[cfg(feature = "mcp")]
+    pub(super) fn control_ready(&mut self, ctx: &egui::Context) -> bool {
+        self.poll();
+        if !self.initialized {
+            self.refresh(ctx);
+        }
+        self.receiver.is_none()
+    }
+
+    #[cfg(feature = "mcp")]
+    pub(super) fn control_read(
+        &self,
+        request: hydra_rust::control::Request,
+        javascript: bool,
+        sender: std::sync::mpsc::Sender<super::control::GalleryCompletion>,
+    ) {
+        super::control::gallery_read(request, self.entries.clone(), javascript, sender);
+    }
+
     pub fn release_graphics(&mut self) {
         self.thumbnails.release_graphics();
     }

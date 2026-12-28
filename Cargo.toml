@@ -6,14 +6,14 @@
 # `.cargo/config.toml`/`bundler.toml`) to produce an actual loadable
 # `.vst3`/`.clap` bundle.
 #
-# `default-members` deliberately excludes both: plain `cargo
+# `default-members` deliberately excludes auxiliary members: plain `cargo
 # build`/`cargo test`/`cargo run` (this project's long-established
 # rebuild/test workflow) must keep building/testing only the main
 # `hydra-rust` crate + `hydra` binary, without also pulling in nih-plug's
 # git dependencies. Build the plugin explicitly with `-p hydra-plugin`,
 # or bundle it with `cargo xtask bundle hydra-plugin --release`.
 [workspace]
-members = [".", "crates/hydra-plugin", "xtask"]
+members = [".", "crates/hydra-plugin", "crates/hydra-mcp", "xtask"]
 default-members = ["."]
 
 # Override nih-plug's older standalone baseview as well as the plugin editor.
@@ -47,6 +47,7 @@ eframe = { version = "0.33.3", optional = true }
 pulldown-cmark = { version = "0.13", default-features = false, optional = true }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+getrandom = { version = "0.3", optional = true }
 env_logger = "0.11"
 regex = "1"
 rfd = { version = "0.15", optional = true }
@@ -96,8 +97,9 @@ pipewire = { version = "0.10", optional = true }
 x11rb = { version = "0.13", features = ["randr"], optional = true }
 
 [features]
-all = ["gui", "nsm", "javascript", "webcam", "fft", "audio", "jack", "image_url", "midi", "osc", "video", "stream", "screen"]
+all = ["gui", "nsm", "javascript", "mcp", "webcam", "fft", "audio", "jack", "image_url", "midi", "osc", "video", "stream", "screen"]
 javascript = ["dep:rquickjs"]
+mcp = ["dep:getrandom"]
 # Enabled by default so plain `cargo build`/`cargo run` keeps building the
 # `hydra` desktop app unchanged. Library-only consumers should depend with
 # `default-features = false` to skip the windowing stack entirely.

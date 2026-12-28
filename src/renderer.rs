@@ -17,6 +17,8 @@ mod region_readback;
 pub use region_readback::{read_regions, read_regions_async};
 mod capture_readback;
 pub use capture_readback::read_capture_async;
+#[cfg(feature = "mcp")]
+pub use capture_readback::read_control_capture_async;
 
 #[derive(Clone, Copy)]
 pub struct RenderUniforms {
@@ -220,6 +222,10 @@ pub struct RenderSnapshot {
     extended: Arc<ExtendedTargets>,
     capture: Option<(SingleTarget, [u32; 2])>,
     capture_queue: Arc<std::sync::Mutex<capture_readback::ReadbackQueue>>,
+    #[cfg(feature = "mcp")]
+    control_capture: Option<(SingleTarget, [u32; 2])>,
+    #[cfg(feature = "mcp")]
+    control_capture_queue: Arc<std::sync::Mutex<capture_readback::ReadbackQueue>>,
 }
 
 #[derive(Clone, Copy)]
@@ -320,6 +326,8 @@ impl Drop for StagedResources {
 impl Drop for ShaderRenderer {
     fn drop(&mut self) {
         self.cancel_capture_readback();
+        #[cfg(feature = "mcp")]
+        self.cancel_control_capture();
         unsafe {
             self.snapshot.extended.destroy(&self.gl);
             for target in &self.snapshot.targets {
@@ -336,6 +344,10 @@ impl Drop for ShaderRenderer {
             self.gl.delete_program(self.snapshot.display.program);
             self.gl.delete_shader(self.vertex_shader);
             if let Some((target, _)) = self.snapshot.capture {
+                target.destroy(&self.gl);
+            }
+            #[cfg(feature = "mcp")]
+            if let Some((target, _)) = self.snapshot.control_capture {
                 target.destroy(&self.gl);
             }
             if let Some(tex) = self.snapshot.text_texture {
@@ -387,6 +399,10 @@ impl ShaderRenderer {
                 extended: Arc::new(ExtendedTargets::default()),
                 capture: None,
                 capture_queue: Arc::default(),
+                #[cfg(feature = "mcp")]
+                control_capture: None,
+                #[cfg(feature = "mcp")]
+                control_capture_queue: Arc::default(),
             },
             vbo,
             gl,
@@ -429,23 +445,55 @@ impl ShaderRenderer {
     }
 
     pub fn prepare_capture(&mut self, resolution: [u32; 2]) -> Result<(), String> {
-        if self
-            .snapshot
-            .capture
-            .is_some_and(|(_, size)| size == resolution)
-        {
+        Self::prepare_capture_target(
+            &self.gl,
+            &mut self.snapshot.capture,
+            &self.snapshot.capture_queue,
+            resolution,
+        )
+    }
+
+    fn prepare_capture_target(
+        gl: &glow::Context,
+        capture: &mut Option<(SingleTarget, [u32; 2])>,
+        queue: &std::sync::Mutex<capture_readback::ReadbackQueue>,
+        resolution: [u32; 2],
+    ) -> Result<(), String> {
+        if capture.is_some_and(|(_, size)| size == resolution) {
             return Ok(());
         }
-        let maximum = unsafe { self.gl.get_parameter_i32(glow::MAX_TEXTURE_SIZE) } as u32;
+        let maximum = unsafe { gl.get_parameter_i32(glow::MAX_TEXTURE_SIZE) } as u32;
         if resolution.contains(&0) || resolution.iter().any(|dimension| *dimension > maximum) {
             return Err("Capture dimensions exceed the graphics device limit".into());
         }
-        let target = Self::create_single(&self.gl, resolution)?;
-        self.cancel_capture_readback();
-        if let Some((previous, _)) = self.snapshot.capture.replace((target, resolution)) {
-            previous.destroy(&self.gl);
+        let target = Self::create_single(gl, resolution)?;
+        queue.lock().unwrap().destroy(gl);
+        if let Some((previous, _)) = capture.replace((target, resolution)) {
+            previous.destroy(gl);
         }
         Ok(())
+    }
+
+    #[cfg(feature = "mcp")]
+    pub fn prepare_control_capture(&mut self, resolution: [u32; 2]) -> Result<(), String> {
+        if resolution.iter().any(|dimension| *dimension > 512) {
+            return Err("MCP capture dimensions must not exceed 512 pixels".into());
+        }
+        Self::prepare_capture_target(
+            &self.gl,
+            &mut self.snapshot.control_capture,
+            &self.snapshot.control_capture_queue,
+            resolution,
+        )
+    }
+
+    #[cfg(feature = "mcp")]
+    pub fn cancel_control_capture(&mut self) {
+        self.snapshot
+            .control_capture_queue
+            .lock()
+            .unwrap()
+            .destroy(&self.gl);
     }
 
     pub fn cancel_capture_readback(&mut self) {

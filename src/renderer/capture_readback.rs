@@ -2,8 +2,8 @@ use std::collections::VecDeque;
 
 use glow::HasContext;
 
-use super::RenderSnapshot;
 use super::readback::{FenceHandle, PixelPackState, check_error, fence_ready};
+use super::{RenderSnapshot, SingleTarget};
 
 const CAPACITY: usize = 3;
 const MAX_BYTES: usize = 16 * 1024 * 1024;
@@ -76,6 +76,38 @@ pub fn read_capture_async(
     source_resolution: [u32; 2],
     submit: bool,
 ) -> Result<Option<(u32, u32, Vec<u8>)>, String> {
+    read_target_async(
+        gl,
+        snapshot.capture,
+        &snapshot.capture_queue,
+        source_resolution,
+        submit,
+    )
+}
+
+#[cfg(feature = "mcp")]
+pub fn read_control_capture_async(
+    gl: &glow::Context,
+    snapshot: &RenderSnapshot,
+    source_resolution: [u32; 2],
+    submit: bool,
+) -> Result<Option<(u32, u32, Vec<u8>)>, String> {
+    read_target_async(
+        gl,
+        snapshot.control_capture,
+        &snapshot.control_capture_queue,
+        source_resolution,
+        submit,
+    )
+}
+
+fn read_target_async(
+    gl: &glow::Context,
+    capture: Option<(SingleTarget, [u32; 2])>,
+    queue: &std::sync::Mutex<ReadbackQueue>,
+    source_resolution: [u32; 2],
+    submit: bool,
+) -> Result<Option<(u32, u32, Vec<u8>)>, String> {
     if source_resolution.contains(&0)
         || source_resolution
             .iter()
@@ -83,14 +115,14 @@ pub fn read_capture_async(
     {
         return Err("Capture requires valid render dimensions".into());
     }
-    let (target, [width, height]) = snapshot.capture.ok_or("Capture target is not configured")?;
+    let (target, [width, height]) = capture.ok_or("Capture target is not configured")?;
     let bytes = (width as usize)
         .checked_mul(height as usize)
         .and_then(|pixels| pixels.checked_mul(3))
         .filter(|bytes| *bytes <= MAX_BYTES)
         .ok_or("Asynchronous capture exceeds the 16 MiB frame limit")?;
     let _state = PixelPackState::new(gl);
-    let mut queue = snapshot.capture_queue.lock().unwrap();
+    let mut queue = queue.lock().unwrap();
     let result = (|| {
         let latest = queue.poll(gl, bytes)?.map(|pixels| (width, height, pixels));
         if submit {

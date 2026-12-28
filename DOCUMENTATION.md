@@ -9,6 +9,9 @@ preprocessing, reactive semantics, and shader-chain model. The
 [plugin guide](crates/hydra-plugin/README.md) covers VST3/CLAP builds and
 the plugin's loader-only interface.
 
+The [MCP guide](MCP.md) covers optional assistant control through the `hydra-mcp` companion.
+For example, prepare a gallery script, evaluate it explicitly, and request a rendered image.
+
 The scripting reference describes the default Rhai backend and optional Cargo features.
 See [JavaScript scripting](#javascript-scripting) for the separate interpreter backend.
 Examples can be evaluated in the standalone editor or through

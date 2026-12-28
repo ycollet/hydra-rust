@@ -19,6 +19,7 @@ struct CliArgs {
     bank_load: Option<PathBuf>,
     slot_save: Option<PathBuf>,
     slot_load: Option<PathBuf>,
+    mcp_port: Option<String>,
 }
 
 fn parse_args<I: IntoIterator<Item = String>>(args: I) -> CliArgs {
@@ -28,6 +29,8 @@ fn parse_args<I: IntoIterator<Item = String>>(args: I) -> CliArgs {
         match arg.as_str() {
             "--jack" => out.jack = true,
             "--javascript" => out.javascript = true,
+            "--mcp" => out.mcp_port = Some("42857".into()),
+            "--mcp-port" => out.mcp_port = Some(args.next().unwrap_or_default()),
             "--library-root" => {
                 out.library_root = Some(args.next().map(PathBuf::from).unwrap_or_default());
             }
@@ -47,6 +50,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     env_logger::init();
 
     let cli = parse_args(std::env::args().skip(1));
+    if let Some(port) = &cli.mcp_port {
+        if !cfg!(feature = "mcp") {
+            return Err(std::io::Error::other("--mcp requires a build with --features mcp").into());
+        }
+        if port.parse::<u16>().ok().is_none_or(|port| port == 0) {
+            return Err(std::io::Error::other("--mcp-port requires a port from 1 to 65535").into());
+        }
+    }
     if cli
         .library_root
         .as_ref()
@@ -171,6 +182,18 @@ mod tests {
     fn missing_library_root_is_detectable() {
         let args = parse_args(s(&["--library-root"]));
         assert_eq!(args.library_root, Some(PathBuf::new()));
+    }
+
+    #[test]
+    fn mcp_flags_preserve_script_arguments_and_missing_ports() {
+        let args = parse_args(s(&["--mcp", "sketch.js"]));
+        assert_eq!(args.mcp_port.as_deref(), Some("42857"));
+        assert_eq!(args.input, Some("sketch.js".into()));
+        assert_eq!(
+            parse_args(s(&["--mcp-port", "43123"])).mcp_port.as_deref(),
+            Some("43123")
+        );
+        assert_eq!(parse_args(s(&["--mcp-port"])).mcp_port.as_deref(), Some(""));
     }
 
     #[test]

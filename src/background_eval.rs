@@ -222,6 +222,31 @@ impl BackgroundEvaluator {
         self.send(Command::Evaluate(Box::new(request), None))
     }
 
+    #[cfg(feature = "mcp")]
+    pub fn cancel(&self, id: u64) {
+        let mut state = self
+            .shared
+            .state
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        if self
+            .shared
+            .generation
+            .compare_exchange(id, id + 1, Ordering::AcqRel, Ordering::Acquire)
+            .is_ok()
+        {
+            state.command = None;
+            state.completion = None;
+            state.decision = Some((id, false));
+            #[cfg(feature = "javascript")]
+            {
+                state.frame = None;
+                state.frame_completion = None;
+            }
+            self.shared.wake.notify_one();
+        }
+    }
+
     pub fn submit_file(&self, request: EvalRequest, path: std::path::PathBuf) -> u64 {
         self.send(Command::Evaluate(Box::new(request), Some(path)))
     }

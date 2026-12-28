@@ -9,6 +9,8 @@ pub mod broadcast;
 mod closurefn;
 mod commaexpr;
 mod commastmt;
+#[cfg(feature = "mcp")]
+pub mod control;
 mod customfn;
 mod destructure;
 pub mod eval;

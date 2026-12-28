@@ -33,8 +33,8 @@ Device, network, and JavaScript features are opt-in when building from source.
 
 ## Documentation
 
-- [User guide and function reference](DOCUMENTATION.md): installation, JavaScript,
-  shortcuts, scenes, sessions, optional features, embedding, and limitations.
+- [User guide and function reference](DOCUMENTATION.md): installation, scripting, scenes, sessions, features, and embedding.
+- [Model Context Protocol (MCP)](MCP.md): connect an assistant to the running desktop application.
 - [Language specification](SPEC.md): scripting syntax, reactive values, and compatibility.
 - [Plugin guide](crates/hydra-plugin/README.md): VST3/CLAP and plugin standalone usage.
 - [License: AGPL-3.0-or-later](https://www.gnu.org/licenses/agpl-3.0.html)
