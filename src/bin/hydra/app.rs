@@ -58,6 +58,8 @@ mod help;
 #[path = "../../../tests/support/native_gl.rs"]
 mod native_gl;
 mod resources;
+#[cfg(all(test, not(feature = "audio")))]
+mod sidebar_tests;
 #[cfg(any(
     feature = "screen",
     feature = "webcam",
@@ -1464,9 +1466,12 @@ impl HydraApp {
 
     fn show_sidebar(&mut self, ctx: &egui::Context) {
         egui::SidePanel::right("options")
-            .exact_width(200.0)
+            .default_width(300.0)
+            .min_width(260.0)
+            .resizable(true)
             .show(ctx, |ui| {
-                egui::ScrollArea::vertical().show(ui, |ui| {
+                let scroll = egui::ScrollArea::vertical().auto_shrink([false, false]);
+                scroll.show(ui, |ui| {
                     ui.heading("Options");
                     if ui.button("Help (F1)").clicked() {
                         self.help.open = true;
@@ -1521,33 +1526,33 @@ impl HydraApp {
                         }
                         ui.collapsing("JavaScript runtime limits", |ui| {
                             let settings = &mut self.javascript_settings_draft;
+                            ui.label("Time (ms)");
                             ui.add(
-                                egui::Slider::new(&mut settings.execution_ms, 1..=2000)
-                                    .text("Time (ms)"),
+                                egui::Slider::new(&mut settings.execution_ms, 1..=2000),
                             );
+                            ui.label("Heap (MiB)");
                             ui.add(
-                                egui::Slider::new(&mut settings.memory_mib, 8..=256)
-                                    .text("Heap (MiB)"),
+                                egui::Slider::new(&mut settings.memory_mib, 8..=256),
                             );
+                            ui.label("Stack (KiB)");
                             ui.add(
-                                egui::Slider::new(&mut settings.stack_kib, 128..=2048)
-                                    .text("Stack (KiB)"),
+                                egui::Slider::new(&mut settings.stack_kib, 128..=2048),
                             );
+                            ui.label("Script (KiB)");
                             ui.add(
-                                egui::Slider::new(&mut settings.script_kib, 1..=4096)
-                                    .text("Script (KiB)"),
+                                egui::Slider::new(&mut settings.script_kib, 1..=4096),
                             );
+                            ui.label("Library (KiB)");
                             ui.add(
-                                egui::Slider::new(&mut settings.library_kib, 1..=4096)
-                                    .text("Library (KiB)"),
+                                egui::Slider::new(&mut settings.library_kib, 1..=4096),
                             );
+                            ui.label("Loaded (MiB)");
                             ui.add(
-                                egui::Slider::new(&mut settings.loaded_mib, 1..=64)
-                                    .text("Loaded (MiB)"),
+                                egui::Slider::new(&mut settings.loaded_mib, 1..=64),
                             );
+                            ui.label("Promise jobs");
                             ui.add(
-                                egui::Slider::new(&mut settings.pending_jobs, 1..=4096)
-                                    .text("Promise jobs"),
+                                egui::Slider::new(&mut settings.pending_jobs, 1..=4096),
                             );
                             ui.small("Applying limits resets JavaScript state.");
                             if ui.button("Apply limits and reset").clicked() {
