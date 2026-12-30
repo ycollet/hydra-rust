@@ -258,6 +258,18 @@ impl Generator {
         Ok(())
     }
 
+    fn generate_new(&mut self, javascript: bool) {
+        if self
+            .archive
+            .entries
+            .iter()
+            .any(|entry| Some(entry.id) == self.current_id && entry.settings.seed == self.seed)
+        {
+            self.seed = self.seed.wrapping_add(1);
+        }
+        self.generate_validated(javascript);
+    }
+
     fn generate_validated(&mut self, javascript: bool) {
         let result = self
             .recipe()
@@ -425,12 +437,14 @@ impl Generator {
                         "Preview new results automatically",
                     );
                     ui.horizontal(|ui| {
-                        if ui.button("Generate").clicked() {
-                            self.generate_validated(javascript);
-                        }
-                        if ui.button("Next seed").clicked() {
-                            self.seed = self.seed.wrapping_add(1);
-                            self.generate_validated(javascript);
+                        if ui
+                            .button("Generate")
+                            .on_hover_text(
+                                "Generate a new sketch. Repeated clicks advance the seed.",
+                            )
+                            .clicked()
+                        {
+                            self.generate_new(javascript);
                         }
                         if ui
                             .add_enabled(self.generated.is_some(), egui::Button::new("Mutate"))
@@ -773,6 +787,89 @@ mod tests {
         };
         assert_eq!(code, generator.generated.as_ref().unwrap().0);
         assert!(!javascript);
+    }
+
+    #[test]
+    fn generate_button_advances_seed_and_creates_another_result() {
+        let ctx = egui::Context::default();
+        ctx.style_mut(|style| style.animation_time = 0.0);
+        let mut generator = Generator {
+            open: true,
+            archive: Default::default(),
+            automatic_preview: false,
+            ..Default::default()
+        };
+        let size = egui::vec2(1200.0, 1200.0);
+        let _ = generator_frame(&mut generator, &ctx, size, Vec::new());
+        let mut output = generator_frame(&mut generator, &ctx, size, Vec::new()).0;
+        let mut codes = Vec::new();
+        for seed in [1, 2] {
+            assert!(!output.shapes.iter().any(|shape| {
+                matches!(&shape.shape, egui::Shape::Text(text) if text.galley.job.text == "Next seed")
+            }));
+            let position = output
+                .shapes
+                .iter()
+                .find_map(|shape| {
+                    if let egui::Shape::Text(text) = &shape.shape
+                        && text.galley.job.text == "Generate"
+                    {
+                        Some(text.pos + text.galley.size() * 0.5)
+                    } else {
+                        None
+                    }
+                })
+                .unwrap();
+            let (_, action) = generator_frame(
+                &mut generator,
+                &ctx,
+                size,
+                vec![
+                    egui::Event::PointerMoved(position),
+                    egui::Event::PointerButton {
+                        pos: position,
+                        button: egui::PointerButton::Primary,
+                        pressed: true,
+                        modifiers: egui::Modifiers::NONE,
+                    },
+                    egui::Event::PointerButton {
+                        pos: position,
+                        button: egui::PointerButton::Primary,
+                        pressed: false,
+                        modifiers: egui::Modifiers::NONE,
+                    },
+                ],
+            );
+            assert!(action.is_none());
+            assert_eq!(generator.seed, seed);
+            codes.push(generator.generated.as_ref().unwrap().0.clone());
+            output = generator_frame(&mut generator, &ctx, size, Vec::new()).0;
+        }
+        assert_ne!(codes[0], codes[1]);
+        assert_eq!(generator.archive.entries.len(), 2);
+    }
+
+    #[test]
+    fn generating_respects_manual_seeds_and_advances_restored_seeds_with_wrapping() {
+        let mut generator = Generator {
+            seed: u64::MAX,
+            archive: Default::default(),
+            automatic_preview: false,
+            ..Default::default()
+        };
+        generator.generate_new(false);
+        assert_eq!(generator.seed, u64::MAX);
+        let original = generator.current_id.unwrap();
+        generator.generate_new(false);
+        assert_eq!(generator.seed, 0);
+        let zero_code = generator.generated.as_ref().unwrap().0.clone();
+        generator.seed = 42;
+        generator.generate_new(false);
+        assert_eq!(generator.seed, 42);
+        generator.restore(original);
+        generator.generate_new(false);
+        assert_eq!(generator.seed, 0);
+        assert_eq!(generator.generated.as_ref().unwrap().0, zero_code);
     }
 
     #[test]

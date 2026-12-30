@@ -1299,7 +1299,7 @@ FFT controls such as `a.setCutoff()` do not change onset detection.
 
 ### Random script generator
 
-Press `F3`, or open the sidebar with `Tab` and click **Random script generator... (F3)**.
+Press `F3`, or open the sidebar with `Tab` and click **Random script generator (F3)**.
 Press `F3` again to close the window.
 The native window draws inspiration from [Hydra Code Generator](https://github.com/alecominotti/hydracodegenerator).
 It needs neither Python nor a browser.
@@ -1307,14 +1307,18 @@ It needs neither Python nor a browser.
 1. Choose a style preset, seed, and up to eight effects per output.
 2. Expand **Sources** or **Effects** to adjust selection weights.
 3. Expand each function's parameter ranges to adjust its minimum and maximum values.
-4. Click **Generate**, or **Next seed** for another sketch.
+4. Click **Generate** again whenever you want another sketch.
 5. Click **Copy**, **Load into editor**, or **Evaluate**.
 
 Weight zero disables a function.
 For example, enable only `noise` to generate noise-based sketches.
 Higher weights make a function more likely.
+The first **Generate** click uses the selected seed.
+Repeated clicks advance the seed automatically.
+For example, two clicks starting from seed `42` generate sketches using seeds `42` and `43`.
+Manually entering a different seed uses that seed on the next click.
 Without element locks, the same seed and settings reproduce the same script.
-For example, restore seed `42` to reproduce a previous sketch.
+For example, enter seed `42` after generating seed `43` to reproduce the earlier sketch.
 
 Animation probability controls how often parameters use time-driven sine waves.
 For example, probability `1` animates every parameter with a nonconstant range.

@@ -347,7 +347,7 @@ impl FunctionSettings {
 
 #[derive(Clone, Serialize, Deserialize)]
 pub(super) struct Settings {
-    seed: u64,
+    pub(super) seed: u64,
     effects: usize,
     animation: f64,
     feedback: bool,
