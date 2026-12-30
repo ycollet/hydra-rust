@@ -204,3 +204,106 @@ JavaScript execution in the plugin also remains outside this scope.
   Example: load `import { pulse } from "./helpers.js";` without allowing network access.
 - [x] **Runtime settings:** expose bounded execution, memory, and library-size settings without removing protective limits.
   Example: adjust the script timeout while retaining memory and pending-job limits.
+
+## FizzyHydra-inspired standalone additions
+
+These ideas come from the [FizzyHydra documentation](https://github.com/Xon77/FizzyHydra/blob/824ac2bd9f5809d1dfbe3c96bf13b5ef69601cb4/README.md).
+They describe proposed native features, not verified compatibility with FizzyHydra.
+Build on existing scene banks, parameter controls, four outputs, audio analysis, and device inputs.
+These tasks extend the audiovisual tracker and timeline ideas without duplicating their parameter tracks.
+
+### Highest-value additions
+
+- [ ] **Scene playlists:** sequence existing bank slots with names, durations, repeat counts, and manual advance.
+  Preserve each scene's language and parameter preset.
+  Keep the current visual when a scene fails to evaluate.
+  Example: alternate two saved scenes every eight beats.
+- [ ] **Beat-aligned scheduling:** apply queued scene changes at beat or bar boundaries, or after specified seconds.
+  Honor scheduled external events without resetting sketch time.
+  Bound pending cues and define how late events behave.
+  Example: queue bank 1, slot 3 for the next four-beat boundary.
+- [ ] **Manual, automatic, and hybrid control:** combine playlist playback with manual triggers and external scene actions.
+  Map TidalCycles tracks through existing Open Sound Control inputs.
+  Define trigger priority and support skipping every chosen number of incoming events.
+  Example: let track 1 recall a scene for every four incoming events.
+- [ ] **Independent output sequencing:** give visual layers separate cue sequences and explicit targets among `o0` through `o3`.
+  Keep existing four-output sketches working unchanged.
+  Define shared-buffer and feedback behavior before allowing independent graph replacement.
+  Example: change `o0` every four beats while a manually controlled `o1` continues running.
+- [ ] **Scene selection rules:** add sequential, shuffled, ping-pong, weighted, and gradual random-walk selection.
+  Offer bounded recent-scene exclusion and reproducible random seeds.
+  These rules select scenes, unlike existing random sketch generation and signal modulation.
+  Example: shuffle six saved scenes without repeating one until all six have played.
+
+### Supporting performance tools
+
+- [ ] **Optional scene transitions:** fade between outgoing and incoming scenes instead of cutting immediately.
+  Bound concurrent graphs and keep immediate cuts as the default.
+  Example: fade from an oscillator scene to noise over two beats.
+- [ ] **Sequencer presets:** save playlist timing, selection rules, event routing, and output assignments together.
+  Keep these separate from generator styles and individual scene parameter presets.
+  Example: an ambient preset changes scenes every sixteen beats; an energetic preset changes them every two beats.
+- [ ] **Unified stop and panic controls:** stop sequencing and cancel pending scene actions with one command.
+  Offer a separate panic action that clears outputs and feedback using existing reset and `hush` behavior.
+  Require explicit resume so automatic events cannot immediately undo the stop.
+  Example: one button stops an automatic set and leaves every output black.
+- [ ] **Per-channel audio levels:** measure smoothed input loudness separately for up to four selected channels.
+  Preserve existing mixed-input frequency analysis and beat/onset signals.
+  Make channel selection explicit and test channel isolation with synthetic audio.
+  Example: input channel 1 controls `o0` brightness while channel 2 controls `o1`.
+- [ ] **Sequencer diagnostics:** show active and next scenes, trigger sources, queue size, late events, and evaluation failures.
+  Keep event history bounded and distinguish scheduled time from actual application time.
+  Example: show that a late TidalCycles event skipped a scene change instead of silently losing it.
+- [ ] **Optional performance profiles:** configure frame-rate caps and optional preview work without changing playback speed or shader precision.
+  Reuse existing resource limits rather than introducing conflicting budgets.
+  Make automatic reductions explicit and reversible.
+  Example: a 24-frame-per-second profile preserves the sketch's real-time rotation speed.
+
+### Advanced sequencing experiments
+
+- [ ] **Euclidean trigger patterns:** distribute a chosen number of triggers evenly across a fixed number of steps.
+  Support pattern rotation and separate patterns per output sequence.
+  Example: trigger three scene changes across eight steps while another output follows five triggers.
+- [ ] **Learned scene transitions:** use Markov selection to learn which scene usually follows another.
+  Bound transition tables and expose learned weights for inspection and reset.
+  Example: learn a preference for scene B after scene A from manual scene changes.
+- [ ] **Chaotic scene selection:** offer Lorenz dynamics as an optional selector after basic sequencing works.
+  Lorenz dynamics use three linked equations to produce deterministic, irregular changes.
+  Save starting conditions for reproducible runs.
+  Example: replay the same irregular scene sequence from a saved starting state.
+
+### Community shader libraries
+
+FizzyHydra also lists external libraries using the OpenGL Shading Language (GLSL), alongside JavaScript helpers.
+NodeGL's package name is `hydra-nodegl`, not `hydra-node`.
+Hydra-FCS means Functional Curves and Surfaces, according to its own documentation.
+Each dependency has its own license, separate from FizzyHydra's license.
+
+| Library | Existing standalone coverage |
+|---------|------------------------------|
+| [Hyper-Hydra](https://github.com/geikha/hyper-hydra) | Representative GLSL helpers, arrays, and fractal helpers already work; browser-dependent extensions remain unsupported. |
+| [NodeGL](https://github.com/Uchida16104/NodeGL) | Documented shader generators and JavaScript helpers need compatibility checks. |
+| [Extra shaders for Hydra](https://gitlab.com/metagrowing/extra-shaders-for-hydra) | Native ports already include turbulence, spirals, geometric patterns, and color reflection. |
+| [rings.js](https://github.com/ncavazos/rings) | Native `rings` already exists; this does not verify loading the external library. |
+| [Hydra-FCS](https://github.com/ymaltsman/Hydra-FCS) | Documented equation-based curves and surfaces need compatibility checks. |
+
+- [ ] **NodeGL compatibility:** review `hydra-nodegl` for local JavaScript loading through existing library support.
+  Classify shader generators, array/easing helpers, and output-switching helpers separately.
+  Reuse custom-function registration rather than adding a Node.js runtime.
+  Example: check whether `glslAxis("y")` can drive an oscillator's scale.
+- [ ] **Extra shader coverage:** compare documented categories with existing native ports and record remaining functions.
+  Prioritize dithering, graded color reduction, palette mapping, and spatial wave patterns.
+  Dithering uses small pixel patterns to simulate intermediate tones.
+  Reuse native multipass effects and keep pixel sorting under its existing task.
+  Example: add a two-color ordered-dither filter that remains correct after resizing the window.
+- [ ] **Functional curves and surfaces:** evaluate Hydra-FCS through existing custom-shader support.
+  Prioritize equation-based curves and coordinate/color mappings rather than a new three-dimensional renderer.
+  Track representative checks separately from full library compatibility.
+  Example: combine a circle field with a spiral coordinate transform.
+
+### Source and implementation approach
+
+The reviewed revision is `824ac2bd9f5809d1dfbe3c96bf13b5ef69601cb4`.
+FizzyHydra uses the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 license](https://github.com/Xon77/FizzyHydra/blob/824ac2bd9f5809d1dfbe3c96bf13b5ef69601cb4/LICENCE.md).
+Implement these ideas independently rather than importing its browser or Pulsar implementation.
+The review covered documentation, not upstream code execution or timing measurements.
