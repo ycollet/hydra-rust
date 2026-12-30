@@ -1,5 +1,6 @@
 mod app;
 mod highlight;
+mod perf_index;
 
 use std::path::PathBuf;
 
@@ -20,6 +21,7 @@ struct CliArgs {
     slot_save: Option<PathBuf>,
     slot_load: Option<PathBuf>,
     mcp_port: Option<String>,
+    perf_index: Option<PathBuf>,
 }
 
 fn parse_args<I: IntoIterator<Item = String>>(args: I) -> CliArgs {
@@ -29,6 +31,9 @@ fn parse_args<I: IntoIterator<Item = String>>(args: I) -> CliArgs {
         match arg.as_str() {
             "--jack" => out.jack = true,
             "--javascript" => out.javascript = true,
+            "--perf-index" => {
+                out.perf_index = Some(args.next().map(PathBuf::from).unwrap_or_default());
+            }
             "--mcp" => out.mcp_port = Some("42857".into()),
             "--mcp-port" => out.mcp_port = Some(args.next().unwrap_or_default()),
             "--library-root" => {
@@ -50,6 +55,27 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     env_logger::init();
 
     let cli = parse_args(std::env::args().skip(1));
+    let performance = cli
+        .perf_index
+        .as_deref()
+        .map(perf_index::Config::load)
+        .transpose()
+        .map_err(std::io::Error::other)?;
+    if performance.is_some()
+        && (cli.input.is_some()
+            || cli.library_root.is_some()
+            || cli.bank_load.is_some()
+            || cli.bank_save.is_some()
+            || cli.slot_load.is_some()
+            || cli.slot_save.is_some()
+            || cli.mcp_port.is_some()
+            || cli.jack)
+    {
+        return Err(std::io::Error::other(
+            "--perf-index uses isolated built-in workloads; do not combine it with file, device, or session controls",
+        )
+        .into());
+    }
     if let Some(port) = &cli.mcp_port {
         if !cfg!(feature = "mcp") {
             return Err(std::io::Error::other("--mcp requires a build with --features mcp").into());
@@ -84,7 +110,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .into());
     }
     #[cfg(feature = "nsm")]
-    let managed = app::open_nsm()?;
+    let managed = if performance.is_some() {
+        None
+    } else {
+        app::open_nsm()?
+    };
 
     #[cfg(feature = "audio")]
     let audio_manager = if cli.jack {
@@ -107,13 +137,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         height: icon.height(),
         rgba: icon.into_raw(),
     };
+    let viewport = if let Some(config) = &performance {
+        egui::ViewportBuilder::default()
+            .with_inner_size(config.size.map(|size| size as f32))
+            .with_resizable(false)
+    } else {
+        egui::ViewportBuilder::default()
+            .with_maximized(true)
+            .with_min_inner_size([400.0, 300.0])
+    };
     let options = eframe::NativeOptions {
         renderer: eframe::Renderer::Glow,
-        viewport: egui::ViewportBuilder::default()
-            .with_title("Hydra")
-            .with_icon(icon)
-            .with_maximized(true)
-            .with_min_inner_size([400.0, 300.0]),
+        viewport: viewport.with_title("Hydra").with_icon(icon),
         ..Default::default()
     };
 
@@ -124,6 +159,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             Ok(Box::new(app::HydraApp::new(
                 cc,
                 cli,
+                performance,
                 #[cfg(feature = "audio")]
                 audio_manager,
                 #[cfg(feature = "nsm")]
@@ -145,6 +181,18 @@ mod tests {
     #[test]
     fn no_args_is_all_none() {
         assert_eq!(parse_args(s(&[])), CliArgs::default());
+    }
+
+    #[test]
+    fn performance_configuration_requires_an_explicit_path() {
+        assert_eq!(
+            parse_args(s(&["--perf-index", "config.json"])).perf_index,
+            Some(PathBuf::from("config.json"))
+        );
+        assert_eq!(
+            parse_args(s(&["--perf-index"])).perf_index,
+            Some(PathBuf::new())
+        );
     }
 
     #[test]

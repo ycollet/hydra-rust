@@ -136,6 +136,7 @@ pub fn open_nsm() -> std::io::Result<Option<ManagedSession>> {
 }
 
 pub struct HydraApp {
+    performance: Option<Arc<std::sync::Mutex<super::perf_index::Recorder>>>,
     #[cfg(feature = "mcp")]
     control: Option<hydra_rust::control::Server>,
     #[cfg(feature = "mcp")]
@@ -271,17 +272,26 @@ impl HydraApp {
     pub fn new(
         cc: &eframe::CreationContext,
         cli: super::CliArgs,
+        performance: Option<super::perf_index::Config>,
         #[cfg(feature = "audio")] audio_manager: AudioManager,
         #[cfg(feature = "nsm")] managed: Option<ManagedSession>,
     ) -> Self {
         #[cfg(feature = "nsm")]
-        let (nsm, session) = match managed {
-            Some(managed) => (Some(managed.client), managed.session),
-            None => (None, Session::load()),
+        let (nsm, session) = if performance.is_some() {
+            (None, Session::default())
+        } else {
+            match managed {
+                Some(managed) => (Some(managed.client), managed.session),
+                None => (None, Session::load()),
+            }
         };
         #[cfg(not(feature = "nsm"))]
-        let session = Session::load();
-        Self::from_session(
+        let session = if performance.is_some() {
+            Session::default()
+        } else {
+            Session::load()
+        };
+        let mut app = Self::from_session(
             &cc.egui_ctx,
             cc.gl.clone(),
             cli,
@@ -290,7 +300,18 @@ impl HydraApp {
             nsm,
             #[cfg(feature = "audio")]
             audio_manager,
-        )
+        );
+        if let Some(config) = performance {
+            app.code = config.script().unwrap().into();
+            app.javascript = config.javascript;
+            app.tempo = 120.0;
+            app.sidebar_open = true;
+            app.performance = Some(Arc::new(std::sync::Mutex::new(
+                super::perf_index::Recorder::new(config),
+            )));
+            app.evaluate();
+        }
+        app
     }
 
     fn from_session(
@@ -331,6 +352,7 @@ impl HydraApp {
         let startup_javascript = cli_javascript || session.javascript;
         let startup_module = file_is_module || session.javascript_module;
         let mut app = Self {
+            performance: None,
             #[cfg(feature = "mcp")]
             control: None,
             #[cfg(feature = "mcp")]
@@ -741,6 +763,11 @@ impl HydraApp {
             } => {
                 let accepted =
                     self.apply_evaluation(id, javascript, uses_audio, uses_audio_bpm, result);
+                if accepted && let Some(performance) = &self.performance {
+                    let mut performance = performance.lock().unwrap();
+                    self.render_resolution_override = Some(performance.config.size.into());
+                    performance.activate();
+                }
                 #[cfg(feature = "mcp")]
                 self.finish_control_evaluation(id, accepted);
                 #[cfg(feature = "javascript")]
@@ -1358,6 +1385,7 @@ impl HydraApp {
         }
         let region_values = self.region_values.clone();
         let region_error = self.region_error.clone();
+        let performance = self.performance.clone();
         let cb = eframe::egui_glow::CallbackFn::new(move |_info, painter| {
             renderer::render_multipass(painter.gl(), &snap, &ping, uniforms);
             #[cfg(feature = "mcp")]
@@ -1443,6 +1471,9 @@ impl HydraApp {
                     gl.pixel_store_i32(glow::PACK_ALIGNMENT, alignment);
                 }
                 save_screenshot(res_w, res_h, &buf);
+            }
+            if let Some(performance) = &performance {
+                performance.lock().unwrap().observe(Instant::now());
             }
         });
 
@@ -2136,6 +2167,38 @@ impl eframe::App for HydraApp {
         #[cfg(feature = "mcp")]
         self.poll_control(ctx);
         self.poll_evaluation();
+        if let Some(performance) = &self.performance {
+            let mut performance = performance.lock().unwrap();
+            if performance.complete() || self.error.is_some() {
+                let graphics = if let Some(gl) = _frame.gl() {
+                    use glow::HasContext;
+                    unsafe {
+                        serde_json::json!({
+                            "vendor": gl.get_parameter_string(glow::VENDOR),
+                            "renderer": gl.get_parameter_string(glow::RENDERER),
+                            "version": gl.get_parameter_string(glow::VERSION),
+                            "window_pixels": [
+                                ctx.viewport_rect().width() * ctx.pixels_per_point(),
+                                ctx.viewport_rect().height() * ctx.pixels_per_point(),
+                            ],
+                            "editor_visible": self.editor_visible,
+                            "sidebar_visible": self.sidebar_open,
+                        })
+                    }
+                } else {
+                    serde_json::Value::Null
+                };
+                if let Err(error) = performance.write(
+                    "desktop_paint",
+                    graphics,
+                    self.error.as_ref().map(|(error, _)| error.as_str()),
+                ) {
+                    log::error!("Performance report failed: {error}");
+                }
+                ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+                return;
+            }
+        }
         self.paint_background(ctx);
         self.gallery.handle_shortcuts(ctx);
         self.help.handle_shortcuts(ctx);
@@ -2374,7 +2437,9 @@ impl eframe::App for HydraApp {
         if self.nsm.is_some() {
             return;
         }
-        self.session().save();
+        if self.performance.is_none() {
+            self.session().save();
+        }
     }
 }
 

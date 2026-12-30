@@ -1,0 +1,5 @@
+osc(12, 0.1, 0.5)
+  .rotate(0.2, 0.1)
+  .kaleid(5)
+  .modulate(noise(3, 0.1), 0.1)
+  .out()
