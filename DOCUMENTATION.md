@@ -92,7 +92,7 @@ The `Enter`-based shortcuts mirror [upstream Hydra](https://github.com/hydra-syn
 | `Ctrl/Cmd + O` | Open a `.hydra` file |
 | `Ctrl/Cmd + P` or `Ctrl/Cmd + Shift + S` | Save a screenshot of the current render (no sidebar/editor) as `hydra_screenshot_DD_MM_YYYY.png` in the current directory |
 | `Ctrl/Cmd + /` | Toggle `//` line comments on the selected lines (or the cursor's current line, with no selection) |
-| `Ctrl/Cmd + Shift + F` | Format Rhai chains and wrap long argument lists at commas, using an 80-column target. |
+| `Ctrl/Cmd + Shift + F` | Align Rhai chains and wrap long argument lists at commas, using an 80-column target. |
 | `Ctrl/Cmd + Shift + H` | Toggle editor visibility (hide the code overlay, keep the visuals running) |
 | `Tab` | Toggle the options sidebar — tempo/font/text-opacity, camera status, and the scene-bank grid (see below) |
 | `Alt/⌥ + 0`-`9` / `A`-`F` | Recall slot `0`-`F` (hex) in the active bank — loads and immediately evaluates its saved code |
@@ -112,8 +112,24 @@ The help viewer adds these shortcuts:
 
 For gallery browsing shortcuts, see [Script gallery](#script-gallery).
 
-Formatting places long call arguments on separate lines, indented two spaces deeper than the call.
-It preserves strings, comments, and existing multiline argument layouts.
+Formatting aligns chained calls two spaces beyond the chain's first line.
+It places long call arguments on separate lines, indented two spaces deeper than the call.
+It preserves strings, comments, and intentionally multiline arguments.
+It joins a closing-only line when all arguments already occupy the opening line.
+For example, this split call:
+
+```rhai
+osc(10, 0.1
+                              ).out()
+```
+
+becomes:
+
+```rhai
+osc(10, 0.1)
+  .out()
+```
+
 The 80-column target cannot split a long string or an expression without commas.
 For example, a long `rotate` call becomes:
 

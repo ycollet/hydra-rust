@@ -16,7 +16,8 @@ use crate::srcscan;
 ///
 /// Deliberately conservative, unlike `js-beautify`:
 /// - Formats top-level lines independently, including lines following comments.
-///   Preserves existing chain indentation and lines inside brackets.
+///   Aligns continuation lines two spaces beyond the chain's first line.
+///   Preserves intentional multiline argument lists.
 /// - A "chain dot" is only recognized as a `.` immediately followed by
 ///   an identifier and then `(` - a real method call - at bracket depth
 ///   0, and only outside string
@@ -28,8 +29,10 @@ use crate::srcscan;
 /// - Indents with two spaces, not upstream's tabs, matching this
 ///   project's own existing convention (see `examples/*.hydra`).
 /// - Wraps single-line call arguments beyond 80 columns, including nested calls.
-///   Keeps strings, comments, and existing multiline argument lists intact.
+///   Keeps strings and comments intact.
+/// - Joins closing-only lines when their arguments already occupy one line.
 pub fn format_code(code: &str) -> String {
+    let code = join_split_closing_parentheses(code);
     let chars: Vec<char> = code.chars().collect();
     let mask = srcscan::mask_strings_and_comments(&chars);
     let n = chars.len();
@@ -48,14 +51,65 @@ pub fn format_code(code: &str) -> String {
 
     let mut out = String::with_capacity(code.len() + 32);
     let mut depth = 0;
+    let mut chain_indent = None;
     for (index, &(start, end)) in lines.iter().enumerate() {
-        out.push_str(&format_line(&chars, &mask, start, end, &mut depth));
+        out.push_str(&format_line(
+            &chars,
+            &mask,
+            start,
+            end,
+            &mut depth,
+            &mut chain_indent,
+        ));
         if index + 1 < lines.len() {
             out.push('\n');
         }
     }
 
     wrap_arguments(&out)
+}
+
+fn join_split_closing_parentheses(code: &str) -> String {
+    let chars: Vec<char> = code.chars().collect();
+    let regions = srcscan::classify(&chars);
+    let mut omitted = vec![false; chars.len()];
+    let mut delimiters: Vec<(char, usize, Option<usize>)> = Vec::new();
+    let mut line = 0;
+    let mut previous = None;
+    for (index, &c) in chars.iter().enumerate() {
+        if !c.is_whitespace() {
+            if let Some((_, _, first_line)) = delimiters.last_mut() {
+                first_line.get_or_insert(line);
+            }
+            if regions[index] == srcscan::Region::Code {
+                match c {
+                    '(' | '[' | '{' => delimiters.push((c, line, None)),
+                    ')' | ']' | '}' => {
+                        if let Some(('(', opening_line, Some(first_line))) = delimiters.pop()
+                            && c == ')'
+                            && line == opening_line + 1
+                            && first_line == opening_line
+                            && let Some((last, last_line)) = previous
+                            && last_line == opening_line
+                            && regions[last] != srcscan::Region::Comment
+                        {
+                            omitted[last + 1..index].fill(true);
+                        }
+                    }
+                    _ => {}
+                }
+            }
+            previous = Some((index, line));
+        }
+        if c == '\n' {
+            line += 1;
+        }
+    }
+    chars
+        .into_iter()
+        .zip(omitted)
+        .filter_map(|(c, omitted)| (!omitted).then_some(c))
+        .collect()
 }
 
 struct Arguments {
@@ -163,26 +217,51 @@ fn wrap_argument_line(chars: &[char], mask: &[bool]) -> String {
     out
 }
 
-fn format_line(chars: &[char], mask: &[bool], s: usize, e: usize, depth: &mut i32) -> String {
-    let indent: String = chars[s..e]
+fn format_line(
+    chars: &[char],
+    mask: &[bool],
+    s: usize,
+    e: usize,
+    depth: &mut i32,
+    chain_indent: &mut Option<String>,
+) -> String {
+    let mut indent: String = chars[s..e]
         .iter()
         .take_while(|c| **c == ' ' || **c == '\t')
         .collect();
-    let continuation_indent = format!("{indent}  ");
+    let first = (s..e).find(|index| !chars[*index].is_whitespace());
+    let continuation =
+        *depth == 0 && first.is_some_and(|index| chars[index] == '.' && !mask[index]);
+    if continuation {
+        if let Some(base) = chain_indent.as_ref() {
+            indent = format!("{base}  ");
+        }
+    } else if *depth == 0 && first.is_some_and(|index| !mask[index]) {
+        *chain_indent = Some(indent.clone());
+    }
+    let continuation_indent = if continuation {
+        indent.clone()
+    } else {
+        format!("{indent}  ")
+    };
 
     let is_ident_start = |c: char| c.is_alphabetic() || c == '_';
     let is_ident_continue = |c: char| c.is_alphanumeric() || c == '_';
 
     let mut out = String::with_capacity(e - s + 16);
-    let format = *depth == 0 && chars[s..e].iter().find(|c| !c.is_whitespace()) != Some(&'.');
+    let format = *depth == 0;
     let mut k = s;
+    if continuation {
+        out.push_str(&indent);
+        k = first.unwrap();
+    }
     while k < e {
         let c = chars[k];
         if !mask[k] {
             match c {
                 '(' | '[' | '{' => *depth += 1,
                 ')' | ']' | '}' => *depth -= 1,
-                '.' if format && *depth == 0 => {
+                '.' if format && *depth == 0 && !(continuation && Some(k) == first) => {
                     // Only a `.identifier(` at depth 0 counts as a chain
                     // call - not a decimal point or a bare property
                     // access.
@@ -281,6 +360,57 @@ mod tests {
     }
 
     #[test]
+    fn aligns_reported_gallery_chain_continuations() {
+        let code = include_str!("../examples/gallery/0BAo4av6LPrksVAE.hydra");
+        let formatted = format_code(code);
+        assert_ne!(formatted, code);
+        assert!(formatted.contains("\n  .modulateScale("), "{formatted}");
+        assert_eq!(formatted.lines().next(), code.lines().next());
+        assert_eq!(format_code(&formatted), formatted);
+        assert_eq!(
+            crate::eval(code).unwrap().shaders,
+            crate::eval(&formatted).unwrap().shaders,
+        );
+        assert_eq!(
+            format_code("  osc().color(1,1,1)\n.rotate(1).out()"),
+            "  osc()\n    .color(1,1,1)\n    .rotate(1)\n    .out()",
+        );
+    }
+
+    #[test]
+    fn joins_reported_split_arguments_without_leaving_large_indentation() {
+        let code = include_str!("../examples/gallery/0BK9iwASBoB7CJvA.hydra");
+        let formatted = format_code(code);
+        assert!(
+            formatted.contains("\n  .modulateScale(osc(10, 30),-0.03)"),
+            "{formatted}"
+        );
+        assert!(!formatted.contains(&" ".repeat(40)));
+        assert_eq!(format_code(&formatted), formatted);
+        assert_eq!(
+            crate::eval(code).unwrap().shaders,
+            crate::eval(&formatted).unwrap().shaders,
+        );
+    }
+
+    #[test]
+    fn preserves_intentional_multiline_arguments_and_comment_line_breaks() {
+        for code in [
+            "call(\n  1,\n  2\n)",
+            "call(1, 2 // Keep the closing parenthesis outside this comment.\n)",
+            "call(`first line\nsecond line`\n)",
+            "call(1, 2 /* Keep this comment. */\n)",
+        ] {
+            assert_eq!(format_code(code), code);
+        }
+        assert_eq!(format_code("call(1, 2\n      )"), "call(1, 2)");
+        assert_eq!(
+            format_code("call(\"keep, .out()\", 'x'\n      )"),
+            "call(\"keep, .out()\", 'x')"
+        );
+    }
+
+    #[test]
     fn preserves_multiline_strings_comments_and_nested_calls() {
         let code = "setFunction({\nglsl: `line one\nc0.rgb.x; // .method()\nline three`\n});\n/* comment\n.fake()\n*/\nosc(\n  noise().rotate(1)\n).out()\nosc().out()";
         let expected = code.strip_suffix("osc().out()").unwrap().to_owned() + "osc()\n  .out()";
@@ -326,7 +456,7 @@ mod tests {
         let code = include_str!("../examples/gallery/du8mmm3YRFykP2xB.hydra");
         let formatted = format_code(code);
         assert!(formatted.contains(".modulateScale(\n"));
-        assert!(formatted.contains(".contrast(\n"));
+        assert!(formatted.contains("\n  .contrast(0.18, 0.3, 0.1, 0.2, 0.03, 1)"));
         assert!(
             formatted
                 .lines()
