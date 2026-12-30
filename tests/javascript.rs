@@ -11,6 +11,67 @@ fn runtime() -> JavascriptRuntime {
 }
 
 #[test]
+fn operator_calls_ignore_extra_arguments_but_evaluate_their_expressions() {
+    for (code, expected) in [
+        (
+            "var evaluated=0;osc(5,0.2,0,(evaluated++,NaN),()=>{throw Error('unused')})\
+             .rotate(0.5,0.1,{}).out();if(evaluated!==1)throw Error('argument not evaluated')",
+            "osc(5,0.2,0).rotate(0.5,0.1).out()",
+        ),
+        (
+            "osc().modulateKaleid(noise(),7,()=>{throw Error('unused')}).out()",
+            "osc().modulateKaleid(noise(),7).out()",
+        ),
+        (
+            "osc().polar(1,()=>{throw Error('unused')}).out()",
+            "osc().polar().out()",
+        ),
+    ] {
+        let mut js = runtime();
+        let graph = js.eval(code).unwrap();
+        assert_eq!(graph.shaders, runtime().eval(expected).unwrap().shaders);
+        js.frame(Default::default()).unwrap();
+    }
+}
+
+#[test]
+fn custom_operator_calls_ignore_extra_arguments() {
+    let definition = "setFunction({name:'customColor',type:'color',\
+        inputs:[{name:'amount',type:'float',default:0.1}],glsl:'return c0*amount;'});";
+    let mut js = runtime();
+    let graph = js
+        .eval(&format!(
+            "{definition}osc().customColor(0.5,()=>{{throw Error('unused')}}).out()"
+        ))
+        .unwrap();
+    let expected = runtime()
+        .eval(&format!("{definition}osc().customColor(0.5).out()"))
+        .unwrap();
+    assert_eq!(graph.shaders, expected.shaders);
+    js.frame(Default::default()).unwrap();
+}
+
+#[cfg(feature = "fft")]
+#[test]
+fn gallery_audio_sketch_with_extra_modulation_arguments_evaluates_in_javascript() {
+    let code = include_str!("../examples/gallery/07i4f9kgGryoxXAC.hydra");
+    hydra_rust::eval(code).unwrap();
+    let mut js = runtime();
+    let graph = js.eval(code).unwrap();
+    let expected = runtime().eval(&code.replace(",20,3)", ",20)")).unwrap();
+    assert_eq!(graph.shaders, expected.shaders);
+    for level in [0.25, 0.75] {
+        let values = js
+            .frame(JavascriptFrame {
+                fft: [0.0, 0.0, 0.0, level, 0.0, 0.0, 0.0, 0.0],
+                ..Default::default()
+            })
+            .unwrap();
+        assert_eq!(values[0], level);
+    }
+}
+
+#[test]
 fn initial_tempo_matches_hydra_and_resets_without_overriding_frame_tempo() {
     let mut js = runtime();
     for _ in 0..2 {

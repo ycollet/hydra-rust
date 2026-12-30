@@ -387,7 +387,12 @@
     return {name:m.name,args,other};
   }
   function install(m) {
-    const call = (node, supplied) => node ? appendOperation(node,m,supplied) : new Node([operation(m,supplied)]);
+    const call = (node, supplied) => {
+      // Upstream ignores extra call arguments; stored graph operations still require strict validation.
+      const count = (m.inputs ?? m.defaults).length + (m.kind === "combine" || m.kind === "combineCoord" ? 1 : 0);
+      if (supplied.length > count) supplied.length = count;
+      return node ? appendOperation(node,m,supplied) : new Node([operation(m,supplied)]);
+    };
     if (m.kind === "src") {
       delete Node.prototype[m.name];
       globalThis[m.name] = (...args) => call(null,args);
