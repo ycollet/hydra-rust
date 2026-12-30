@@ -351,45 +351,79 @@ impl Generator {
         let mut action = None;
         let shown = egui::Window::new("Random script generator")
             .open(&mut open)
-            .default_width(560.0)
+            .default_size([560.0, 650.0])
             .show(ctx, |ui| {
-                egui::ScrollArea::vertical().max_height(650.0).show(ui, |ui| {
+                let scroll = egui::ScrollArea::vertical().auto_shrink([false, false]);
+                scroll.show(ui, |ui| {
                     ui.label("Generate a procedural sketch without changing the running scene.");
                     ui.small("Inspired by alecominotti/hydracodegenerator.");
                     let previous_style = self.style;
-                    egui::ComboBox::from_label("Style preset").selected_text(format!("{:?}", self.style)).show_ui(ui, |ui| {
-                        for style in Style::ALL {
-                            ui.selectable_value(&mut self.style, style, format!("{style:?}"));
-                        }
-                    });
-                    if self.style != previous_style { self.apply_style(self.style); }
+                    egui::ComboBox::from_label("Style preset")
+                        .selected_text(format!("{:?}", self.style))
+                        .show_ui(ui, |ui| {
+                            for style in Style::ALL {
+                                ui.selectable_value(&mut self.style, style, format!("{style:?}"));
+                            }
+                        });
+                    if self.style != previous_style {
+                        self.apply_style(self.style);
+                    }
                     ui.horizontal(|ui| {
                         ui.label("Seed");
                         ui.add(egui::DragValue::new(&mut self.seed));
                     });
                     ui.add(egui::Slider::new(&mut self.effects, 0..=8).text("Effects"));
                     ui.add(egui::Slider::new(&mut self.outputs, 1..=4).text("Outputs"));
-                    egui::ComboBox::from_label("Composition").selected_text(format!("{:?}", self.composition)).show_ui(ui, |ui| {
-                        for composition in Composition::ALL {
-                            ui.selectable_value(&mut self.composition, composition, format!("{composition:?}"));
-                        }
-                    });
-                    egui::ComboBox::from_label("Palette").selected_text(format!("{:?}", self.palette)).show_ui(ui, |ui| {
-                        for palette in Palette::ALL { ui.selectable_value(&mut self.palette, palette, format!("{palette:?}")); }
-                    });
-                    ui.add(egui::Slider::new(&mut self.animation, 0.0..=1.0).text("Animation probability"));
+                    egui::ComboBox::from_label("Composition")
+                        .selected_text(format!("{:?}", self.composition))
+                        .show_ui(ui, |ui| {
+                            for composition in Composition::ALL {
+                                ui.selectable_value(
+                                    &mut self.composition,
+                                    composition,
+                                    format!("{composition:?}"),
+                                );
+                            }
+                        });
+                    egui::ComboBox::from_label("Palette")
+                        .selected_text(format!("{:?}", self.palette))
+                        .show_ui(ui, |ui| {
+                            for palette in Palette::ALL {
+                                ui.selectable_value(
+                                    &mut self.palette,
+                                    palette,
+                                    format!("{palette:?}"),
+                                );
+                            }
+                        });
+                    ui.add(
+                        egui::Slider::new(&mut self.animation, 0.0..=1.0)
+                            .text("Animation probability"),
+                    );
                     ui.checkbox(&mut self.feedback, "Feedback from each output");
                     if self.feedback {
-                        ui.add(egui::Slider::new(&mut self.feedback_amount, 0.0..=0.95).text("Feedback amount"));
+                        ui.add(
+                            egui::Slider::new(&mut self.feedback_amount, 0.0..=0.95)
+                                .text("Feedback amount"),
+                        );
                     }
-                    ui.add_enabled(cfg!(feature = "audio"), egui::Checkbox::new(&mut self.audio, "Audio reactivity"));
+                    ui.add_enabled(
+                        cfg!(feature = "audio"),
+                        egui::Checkbox::new(&mut self.audio, "Audio reactivity"),
+                    );
                     ui.small("Audio reactivity starts microphone capture only when evaluated.");
                     Self::choices(ui, "Sources", &mut self.sources);
                     Self::choices(ui, "Effects", &mut self.transforms);
                     self.show_history(ui);
                     self.show_locks(ui);
-                    ui.add(egui::Slider::new(&mut self.mutation_strength, 0.01..=1.0).text("Mutation strength"));
-                    ui.checkbox(&mut self.automatic_preview, "Preview new results automatically");
+                    ui.add(
+                        egui::Slider::new(&mut self.mutation_strength, 0.01..=1.0)
+                            .text("Mutation strength"),
+                    );
+                    ui.checkbox(
+                        &mut self.automatic_preview,
+                        "Preview new results automatically",
+                    );
                     ui.horizontal(|ui| {
                         if ui.button("Generate").clicked() {
                             self.generate_validated(javascript);
@@ -398,10 +432,16 @@ impl Generator {
                             self.seed = self.seed.wrapping_add(1);
                             self.generate_validated(javascript);
                         }
-                        if ui.add_enabled(self.generated.is_some(), egui::Button::new("Mutate")).clicked() {
+                        if ui
+                            .add_enabled(self.generated.is_some(), egui::Button::new("Mutate"))
+                            .clicked()
+                        {
                             self.mutate();
                         }
-                        if ui.add_enabled(self.generated.is_some(), egui::Button::new("Preview")).clicked() {
+                        if ui
+                            .add_enabled(self.generated.is_some(), egui::Button::new("Preview"))
+                            .clicked()
+                        {
                             self.preview_requested = true;
                         }
                     });
@@ -414,8 +454,12 @@ impl Generator {
                         ui.code(code);
                         if let Some(result) = &self.preview_result {
                             match result {
-                                Ok(texture) => { ui.image((texture.id(), egui::vec2(256.0, 256.0))); }
-                                Err(error) => { ui.colored_label(egui::Color32::LIGHT_RED, error.label()); }
+                                Ok(texture) => {
+                                    ui.image((texture.id(), egui::vec2(256.0, 256.0)));
+                                }
+                                Err(error) => {
+                                    ui.colored_label(egui::Color32::LIGHT_RED, error.label());
+                                }
                             }
                         } else if self.preview_busy || self.preview_requested {
                             ui.small("Preparing isolated preview...");
@@ -425,10 +469,22 @@ impl Generator {
                                 ctx.copy_text(code.clone());
                             }
                             if ui.button("Load into editor").clicked() {
-                                action = Some(Action::Load { code: code.clone(), javascript: *language });
+                                action = Some(Action::Load {
+                                    code: code.clone(),
+                                    javascript: *language,
+                                });
                             }
-                            if ui.button("Evaluate").on_hover_text("Replace the editor script and evaluate the generated scene.").clicked() {
-                                action = Some(Action::Evaluate { code: code.clone(), javascript: *language });
+                            if ui
+                                .button("Evaluate")
+                                .on_hover_text(
+                                    "Replace the editor script and evaluate the generated scene.",
+                                )
+                                .clicked()
+                            {
+                                action = Some(Action::Evaluate {
+                                    code: code.clone(),
+                                    javascript: *language,
+                                });
                             }
                         });
                         ui.small("Loading replaces editor text, but does not evaluate it.");
@@ -546,6 +602,178 @@ impl Generator {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn generator_frame(
+        generator: &mut Generator,
+        ctx: &egui::Context,
+        size: egui::Vec2,
+        events: Vec<egui::Event>,
+    ) -> (egui::FullOutput, Option<Action>) {
+        let mut action = None;
+        let output = ctx.run(
+            egui::RawInput {
+                screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, size)),
+                events,
+                ..Default::default()
+            },
+            |ctx| action = generator.show(ctx, false, None),
+        );
+        (output, action)
+    }
+
+    fn long_result_generator() -> Generator {
+        Generator {
+            open: true,
+            archive: Default::default(),
+            automatic_preview: false,
+            generated: Some((
+                format!("{}solid().out()", "// Generated line\n".repeat(80)),
+                false,
+            )),
+            ..Default::default()
+        }
+    }
+
+    #[test]
+    fn resizing_generator_increases_the_content_viewport_beyond_650_pixels() {
+        let ctx = egui::Context::default();
+        ctx.style_mut(|style| style.animation_time = 0.0);
+        let mut generator = long_result_generator();
+        let code = generator.generated.as_ref().unwrap().0.clone();
+        let size = egui::vec2(1200.0, 1600.0);
+        let _ = generator_frame(&mut generator, &ctx, size, Vec::new());
+        let (output, _) = generator_frame(&mut generator, &ctx, size, Vec::new());
+        let clip = |output: &egui::FullOutput| {
+            output
+                .shapes
+                .iter()
+                .find_map(|shape| {
+                    if let egui::Shape::Text(text) = &shape.shape
+                        && text.galley.job.text == code
+                    {
+                        Some(shape.clip_rect)
+                    } else {
+                        None
+                    }
+                })
+                .unwrap()
+        };
+        let before = clip(&output);
+        let window = ctx
+            .memory(|memory| memory.area_rect("Random script generator"))
+            .unwrap();
+        let start = window.right_bottom() - egui::vec2(4.0, 4.0);
+        let end = start + egui::vec2(0.0, 350.0);
+        let _ = generator_frame(
+            &mut generator,
+            &ctx,
+            size,
+            vec![
+                egui::Event::PointerMoved(start),
+                egui::Event::PointerButton {
+                    pos: start,
+                    button: egui::PointerButton::Primary,
+                    pressed: true,
+                    modifiers: egui::Modifiers::NONE,
+                },
+            ],
+        );
+        let _ = generator_frame(
+            &mut generator,
+            &ctx,
+            size,
+            vec![egui::Event::PointerMoved(end)],
+        );
+        let _ = generator_frame(
+            &mut generator,
+            &ctx,
+            size,
+            vec![egui::Event::PointerButton {
+                pos: end,
+                button: egui::PointerButton::Primary,
+                pressed: false,
+                modifiers: egui::Modifiers::NONE,
+            }],
+        );
+        let (output, _) = generator_frame(&mut generator, &ctx, size, Vec::new());
+        let after = clip(&output);
+        assert!(after.height() > 650.0, "{before:?} -> {after:?}");
+        assert!(
+            after.height() > before.height() + 200.0,
+            "{before:?} -> {after:?}"
+        );
+    }
+
+    #[test]
+    fn generator_bottom_controls_are_reachable_in_a_short_window() {
+        let ctx = egui::Context::default();
+        ctx.style_mut(|style| style.animation_time = 0.0);
+        let mut generator = long_result_generator();
+        let size = egui::vec2(800.0, 480.0);
+        let _ = generator_frame(&mut generator, &ctx, size, Vec::new());
+        let _ = generator_frame(&mut generator, &ctx, size, Vec::new());
+        let window = ctx
+            .memory(|memory| memory.area_rect("Random script generator"))
+            .unwrap();
+        let position = egui::pos2(window.right() - 24.0, window.center().y);
+        let _ = generator_frame(
+            &mut generator,
+            &ctx,
+            size,
+            vec![
+                egui::Event::PointerMoved(position),
+                egui::Event::MouseWheel {
+                    unit: egui::MouseWheelUnit::Point,
+                    delta: egui::vec2(0.0, -10000.0),
+                    modifiers: egui::Modifiers::NONE,
+                },
+            ],
+        );
+        let mut output = generator_frame(&mut generator, &ctx, size, Vec::new()).0;
+        for _ in 0..12 {
+            output = generator_frame(&mut generator, &ctx, size, Vec::new()).0;
+        }
+        let position = output
+            .shapes
+            .iter()
+            .find_map(|shape| {
+                if let egui::Shape::Text(text) = &shape.shape
+                    && text.galley.job.text == "Load into editor"
+                {
+                    let rect = text.galley.rect.translate(text.pos.to_vec2());
+                    assert!(shape.clip_rect.contains_rect(rect));
+                    Some(rect.center())
+                } else {
+                    None
+                }
+            })
+            .expect("Bottom controls should be visible after scrolling");
+        let (_, action) = generator_frame(
+            &mut generator,
+            &ctx,
+            size,
+            vec![
+                egui::Event::PointerMoved(position),
+                egui::Event::PointerButton {
+                    pos: position,
+                    button: egui::PointerButton::Primary,
+                    pressed: true,
+                    modifiers: egui::Modifiers::NONE,
+                },
+                egui::Event::PointerButton {
+                    pos: position,
+                    button: egui::PointerButton::Primary,
+                    pressed: false,
+                    modifiers: egui::Modifiers::NONE,
+                },
+            ],
+        );
+        let Some(Action::Load { code, javascript }) = action else {
+            panic!("The bottom button should load the generated script");
+        };
+        assert_eq!(code, generator.generated.as_ref().unwrap().0);
+        assert!(!javascript);
+    }
 
     #[test]
     fn f3_toggles_window_without_generating_or_loading_scripts() {
