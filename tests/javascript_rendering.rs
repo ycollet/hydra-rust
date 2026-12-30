@@ -268,6 +268,25 @@ void mainImage(out vec4 c, in vec2 st) {
 "#,
         ),
         (
+            "olivia-pixelated-oscillator",
+            r#"
+osc(2.826, 1, 0.089)
+  .color(1.9, 0.5, -3.1)
+  .rotate(1, 0.119)
+  .pixelate(10, 64)
+  .modulate(noise(8), () => 2 * Math.sin(0.01 * time))
+  .out(o0);
+"#,
+            r#"
+void mainImage(out vec4 c, in vec2 st) {
+    vec2 distorted = modulate(st, noise(st, 8.0, 0.1), 2.0 * sin(0.01 * iTime));
+    vec2 snapped = pixelate(distorted, 10.0, 64.0);
+    vec2 rotated = rotate(snapped, 1.0, 0.119);
+    c = color(osc(rotated, 2.826, 1.0, 0.089), 1.9, 0.5, -3.1, 1.0);
+}
+"#,
+        ),
+        (
             "kaleidoscope",
             r#"
 osc(20, 0.03, 1.7)
@@ -359,10 +378,10 @@ void mainImage(out vec4 c, in vec2 st) {
                     let warmup = if case == "sumet" { 32 } else { 0 };
                     let mut first = None;
                     for frame in -warmup..12 {
-                        let time = if case == "sumet" {
-                            1.0 + frame.max(0) as f32 / 2.0
-                        } else {
-                            1.0 + frame as f32 / 60.0
+                        let time = match case {
+                            "sumet" => 1.0 + frame.max(0) as f32 / 2.0,
+                            "olivia-pixelated-oscillator" => frame as f32 * 25.0,
+                            _ => 1.0 + frame as f32 / 60.0,
                         };
                         let values = if language == "JavaScript" {
                             js.frame(JavascriptFrame {
